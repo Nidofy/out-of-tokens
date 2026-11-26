@@ -2,13 +2,15 @@ import { suggestAssignmentsFromSnapshot } from './suggestions.js';
 import { ExperienceProjection, rebuildExperience } from './experience-projection.js';
 import { createInitialState, dispatchCommand, getViewModel, forecastAssignment, activityEffects, previewPeriod, explainCapacity, explainDuos, explainMoney } from 'oot-core';
 import type { Command, Content, DomainEvent, State, Member } from 'oot-core';
-import { saveBrowser, restoreBrowser } from 'oot-persistence/browser';
+import { saveBrowser, restoreBrowser, migrateSaveBrowser, applyMigrationSnapshot } from 'oot-persistence/browser';
+import type { MigrationSnapshot } from 'oot-persistence/browser';
 import { EXPERIENCE_CONTRACT } from './checkpoint-contract.js';
 import type { ActivityPreview, NextPeriodPreview, ExperienceView, ExperienceSession, Fact, Draft, SuggestResult, CapacityExplanation, DuoExplanation, FinanceExplanation } from './experience-contract.js';
 import type { WorkerSnapshot, CheckpointSnapshot } from './checkpoint-contract.js';
 export class GameSession implements ExperienceSession {
     private state: State;
     private commands: unknown[] = [];
+    private baseSnapshot: MigrationSnapshot | undefined = undefined;
     private revision = 0;
     private experience = new ExperienceProjection();
     private readonly content: Content;
@@ -26,7 +28,7 @@ export class GameSession implements ExperienceSession {
     }
     checkpointSnapshot(): CheckpointSnapshot {
         const snapshot = this.workerSnapshot();
-        return { ...snapshot, input: { content: structuredClone(this.content), seed: snapshot.seed, commands: structuredClone(this.commands), state: snapshot.state } };
+        return { ...snapshot, input: { content: structuredClone(this.content), seed: snapshot.seed, commands: structuredClone(this.commands), state: snapshot.state, ...(this.baseSnapshot ? { baseSnapshot: structuredClone(this.baseSnapshot) } : {}) } };
     }
     get view() { return getViewModel(this.state, this.content); }
     private identity() { return {contract:EXPERIENCE_CONTRACT,contentVersion:this.content.version,revision:this.revision,lineageId:this.lineage}; }
@@ -75,17 +77,19 @@ export class GameSession implements ExperienceSession {
         }
         return { error: result.error, events: result.events };
     }
-    exportSave() { return saveBrowser(this.content, this.state.seed, this.commands, this.state); }
+    exportSave() { return saveBrowser(this.content, this.state.seed, this.commands, this.state, this.baseSnapshot); }
     async prepareImport(text: string, lineageId?: string): Promise<() => void> {
         const revision = this.revision, result = await restoreBrowser(this.content, text);
         if (this.revision !== revision) throw Error('SESSION_CHANGED');
         if (lineageId !== undefined && !lineageId.trim()) throw Error('INVALID_LINEAGE');
         const nextLineage = lineageId ?? globalThis.crypto.randomUUID();
-        const experience = rebuildExperience(this.content, result.state.seed, result.commands);
+        const initial = result.baseSnapshot ? applyMigrationSnapshot(this.content, result.baseSnapshot) : undefined;
+        const experience = rebuildExperience(this.content, result.state.seed, result.commands, initial);
         let applied = false;
         return () => {
             if (applied || this.revision !== revision) throw Error('SESSION_CHANGED');
             this.state = result.state;
+            this.baseSnapshot = result.baseSnapshot ? structuredClone(result.baseSnapshot) : undefined;
             this.experience = experience;
             this.commands = result.commands;
             this.lineage = nextLineage;
@@ -94,5 +98,24 @@ export class GameSession implements ExperienceSession {
         };
     }
     async importSave(text: string, lineageId?: string) { (await this.prepareImport(text, lineageId))(); }
+    async prepareMigrationImport(text: string, lineageId?: string): Promise<() => void> {
+        const revision = this.revision, migrated = await migrateSaveBrowser(this.content, text);
+        if (this.revision !== revision) throw Error('SESSION_CHANGED');
+        if (lineageId !== undefined && !lineageId.trim()) throw Error('INVALID_LINEAGE');
+        const nextLineage = lineageId ?? globalThis.crypto.randomUUID();
+        const experience = new ExperienceProjection();
+        let applied = false;
+        return () => {
+            if (applied || this.revision !== revision) throw Error('SESSION_CHANGED');
+            this.state = migrated.state;
+            this.baseSnapshot = structuredClone(migrated.baseSnapshot);
+            this.experience = experience;
+            this.commands = [];
+            this.lineage = nextLineage;
+            this.revision++;
+            applied = true;
+        };
+    }
+    async importMigratedSave(text: string, lineageId?: string) { (await this.prepareMigrationImport(text, lineageId))(); }
 }
 export type GameView = GameSession['view'];

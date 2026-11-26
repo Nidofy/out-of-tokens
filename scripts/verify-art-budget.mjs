@@ -1,6 +1,6 @@
-import {readFileSync,readdirSync,writeFileSync} from 'node:fs';
+import {existsSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-const root='apps/web/public/art/ai-village',rows=[];
+const root=existsSync('art/legacy-archive/ai-village/bluewhale')?'art/legacy-archive/ai-village':'apps/web/public/art/ai-village',rows=[];
 for(const e of readdirSync(root,{withFileTypes:true}).filter(e=>e.isDirectory()&&e.name!=='portraits')){
  const character=JSON.parse(readFileSync(`${root}/${e.name}/character.json`));const files=[...new Set(character.parts.flatMap(p=>[p.file,...Object.values(p.expressions??{})].filter(Boolean)))];let rgba=0,bytes=0;
  for(const f of files){const b=readFileSync(`${root}/${e.name}/${f}`);rgba+=b.readUInt32BE(16)*b.readUInt32BE(20)*4;bytes+=b.length;}

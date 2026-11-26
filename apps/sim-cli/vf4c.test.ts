@@ -12,18 +12,18 @@ test('nameplates avoid another visible face without hiding or shrinking labels',
  const overlap=Math.max(0,Math.min(result.x+result.width/2,face.x+face.width)-Math.max(result.x-result.width/2,face.x))*Math.max(0,Math.min(result.y+result.height,face.y+face.height)-Math.max(result.y,face.y));
  expect(overlap).toBe(0);expect(result.y).toBeGreaterThanOrEqual(0);
 });
-test('Stage B manifest verifies every source/output and all derived assets are precached',()=>{
- const manifest=JSON.parse(readFileSync(new URL('../web/public/art/stage-b/manifest.json',import.meta.url),'utf8')) as {file:string;sha256:string;bytes:number;width:number;height:number;alphaRange:number[];sources:{file:string;sha256:string}[]}[];
+test('Stage B archive preserves every source/output hash and excludes retired assets from dist precache',()=>{
+ const manifest=JSON.parse(readFileSync(new URL('../../art/legacy-archive/stage-b/manifest.json',import.meta.url),'utf8')) as {file:string;sha256:string;bytes:number;width:number;height:number;alphaRange:number[];sources:{file:string;sha256:string}[]}[];
  const offline=JSON.parse(readFileSync(new URL('../web/dist/offline-assets.json',import.meta.url),'utf8')) as {assets:string[]};
  expect(manifest).toHaveLength(12);
  expect(new Set(manifest.map(e=>e.file)).size).toBe(12);
  for(const entry of manifest){
   expect(entry.sources).toHaveLength(1);expect(entry.alphaRange).toEqual([0,255]);
   expect([entry.width,entry.height]).toEqual([512,512]);expect(entry.bytes).toBeLessThan(200000);
-  expect(readFileSync(new URL(`../web/public/art/stage-b/${entry.file}`,import.meta.url)).length).toBe(entry.bytes);
-  expect(digest(readFileSync(new URL(`../web/public/art/stage-b/${entry.file}`,import.meta.url)))).toBe(entry.sha256);
-  expect(offline.assets).toContain(`art/stage-b/${entry.file}`);
-  for(const source of entry.sources)expect(digest(readFileSync(new URL(`../web/public/art/ai-village/${source.file}`,import.meta.url)))).toBe(source.sha256);
+  expect(readFileSync(new URL(`../../art/legacy-archive/stage-b/${entry.file}`,import.meta.url)).length).toBe(entry.bytes);
+  expect(digest(readFileSync(new URL(`../../art/legacy-archive/stage-b/${entry.file}`,import.meta.url)))).toBe(entry.sha256);
+  expect(offline.assets).not.toContain(`art/stage-b/${entry.file}`);
+  for(const source of entry.sources)expect(digest(readFileSync(new URL(`../../art/legacy-archive/ai-village/${source.file}`,import.meta.url)))).toBe(source.sha256);
  }
 });
 test('public twelve-person rows leave body/label clearance and later chapters clear workstations',()=>{

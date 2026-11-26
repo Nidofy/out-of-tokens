@@ -1,29 +1,48 @@
-# Out of Tokens
-纯 TypeScript 经营模拟原型；源需求见 docs/GDD-v0.1.md。
+# Out of Tokens（算力告急）
 
-需要 Node 24.16.0 和 pnpm 11.25.0。PowerShell 中先 cd 到本目录。只有Corepack时先运行 `corepack enable` 使子进程也能找到pnpm。
-运行 `pnpm install --frozen-lockfile`、`pnpm check`。
-开发恢复入口：docs/STATUS.md；规则：AGENTS.md。
-M0 CLI可用；M1浏览器宿主首切片可用，玩法放行仍受M05-03约束。pnpm dev:web 启动本机预览；pnpm preview:web 预览生产构建。
+AI-Village 世界观的 Q 版 AI 工作室轻策略经营模拟游戏（纯 TypeScript 确定性核心 + Preact / PixiJS v8 前端 + Web Worker 异步存档与评估层）。设计基准见 `docs/GDD-v0.1.md`，当前开发状态见 `docs/STATUS.md`，开发规范见 `AGENTS.md`。
 
-`pnpm sim:play` 启动交互控制台；输入 `help`、`status` 查看命令和状态。
-例如 `accept 0-0` 后 `assign 0-0 bluewhale:worker:cloud qwen:reviewer:local`，
-用 `advance` 推进；出现事件时 `choose 0`；验收后 `deliver 0-0` 或 `rework 0-0`。
-`save` / `load` 使用本地 saves/manual.json；`quit` 退出。存档采用临时文件写完后rename。
-`pnpm sim:replay saves/manual.json` 校验回放hash。
-`pnpm sim:batch 5 14` 运行五策略×5种子×14天，结果写harness/results（会覆盖上次报告）。
-当前4角色、30委托、20事件，支持多轮/长期合同、加班、贷款/还款、三次危机和继承重开。资源预览提示本地/云端共享容量竞争。
-M0.0–M0.2已经逐项验收，证据见 docs/M0.0-M0.2_ACCEPTANCE.md。
-当前引擎0.5.0 / 内容m0.5-1，旧存档请在对应历史检查点打开；新版不会静默重算旧档。
-`node scripts/format.mjs` 使用已固定TypeScript打印器整理源码；提交前仍需pnpm check。
+## 环境要求与快速启动
 
-`pnpm sim:batch 100 60 1 harness/training` 指定次数、天数、起始种子和报告目录，生成逐局CSV/JSON、指标summary、最差/破产案例、资金曲线及可重放命令。末尾可加 `--enforce`，四项M0门禁不通过时退出码为1；短窗口不能伪装通过60天门禁。
-规则见docs/M0_RULES_FINAL.md，平衡协议见docs/BALANCE.md，外部意见逐项处理见docs/REVIEW_RESPONSE.md。
-JSON内容为当前唯一数据源；历史内容生成器已删除以免覆盖调参结果，旧配方在29862c2可查。
-M0.5工程检查点为73222ef，验收见docs/M0.5_ACCEPTANCE.md；56测试、5000局未见种子和14例回放通过。三份独立审查已收到，当前整改见docs/REVIEW_M05_INTEGRATION.md；M1基础宿主已实现，完整M1未完成。`node scripts/verify-m05.mjs` 仅在历史a8fb63c检出复核旧证据；当前用 node scripts/verify-m06.mjs。
+需要 **Node 24.16.0** 与 **pnpm 11.25.0**（仅安装 Corepack 时请先执行 `corepack enable`）：
 
-## GitHub Pages 试玩部署
+```bash
+pnpm install --frozen-lockfile
+pnpm check        # 运行类型检查、ESLint、全量测试套件与 Web/DSH 双端构建
+pnpm dev:web      # 启动本机浏览器开发预览 (http://127.0.0.1:5173)
+pnpm preview:web  # 预览生产离线构建包 (http://127.0.0.1:4173)
+```
 
-在仓库设置中将 Pages 来源设为 **GitHub Actions**。推送此配置到 `codex/m1-foundation` 后，该分支每次 push 自动构建和部署，也可在 Actions 中手动运行 Deploy game to GitHub Pages。更换发布分支时，请修改 `.github/workflows/pages.yml`。部署地址以 Actions 输出为准，通常为 `https://nidofy.github.io/out-of-tokens/`；仓库可见性和 GitHub 套餐须支持 Pages。
+若需重跑全部美术批次的 Python 母版双导出字节级复算（GitHub Actions CI 默认自动开启），可运行：
 
-存档保存在当前浏览器中，换设备或清除数据前请在游戏内导出备份。当前版本仍处于开发和独立复审阶段。
+```bash
+pnpm test:art-repro
+```
+
+## 当前版本概览（Engine `0.16.0` · Web 公开试玩冲刺基线）
+
+- **完整五章战役与无尽挑战**：覆盖第 0–4 章工作室演进（车库 → 孵化器 → 独立办公室 → 园区 → AGI 实验室）、5 种通关结局、异世界远征、合同竞标与每周轮换无尽挑战。
+- **12 位伙伴与鲜活生态（Living Studio 3.0 / 3.1）**：
+  - 12 位角色 × 20 个模型版本（开源本地部署 / 闭源云端 API 双轨经济）、21 项软件研发与 4 类硬件升级；
+  - 110 个双语委托模板、64 张双语事件卡、60 段重写双语个人羁绊、12 组搭档默契茶会、6 款心意礼物、每日茶歇与 20 组 0 槽消耗群聊；
+  - 渐进式 7 节点新手引导、跨时段推进只读事实预览、3 套可编辑派单草案与 18 组双语成果回执。
+- **全面升级的视觉与声效表现（Art-Batch 1–15B）**：
+  - 全员 12 人 MapleChibi 五姿态动态骨骼、A* 寻路、HFSM 社交巡游与 18 枚情绪/道具粒子；
+  - 8 类分层手绘交互家具与工作室/食堂/图书馆 8 件可点击彩蛋摆件；
+  - 12 人双档赛璐璐立绘（日常基础态 / 高阶觉醒态）、高清圆章头像、36 张对话微表情差分、手绘街区地图与高清结局 CG；
+  - 原生 Web Audio 程序化纸木拟音、12 人声纹与三场景昼夜氛围底噪（零音频资源体积）。
+- **分级离线缓存与存档兼容保护**：
+  - Service Worker 采用 **首屏核心包预缓存（`< 6 MB`）+ 中后期资产后台预热与按需缓存**，并在版本激活时自动淘汰过期缓存；已退役旧版纸娃娃与 Stage B 资产统一归档于 `art/legacy-archive/`，不进入生产发布包。
+  - `oot-persistence` 已分离 **`rulesHash`（模拟规则哈希）** 与纯叙事/翻译文案：润色文案或修错别字不影响玩家已有存档确定性回放；跨引擎/跨规则大版本升级支持通过 **`snapshotHash` 校验的跨版本进度继承导入**。
+
+## 命令行模拟与平衡工具
+
+- `pnpm sim:play`：启动 CLI 交互控制台（`help`、`status`、`accept`、`assign`、`advance`、`choose`、`deliver`、`save`、`load`）。
+- `pnpm sim:replay saves/manual.json`：校验存档确定性回放哈希。
+- `pnpm sim:batch 100 60 1 harness/training`：批量运行多策略 × 多种子自动模拟，输出 CSV/JSON 报表、资金曲线与诊断回放。
+
+## GitHub Pages 公开试玩部署
+
+仓库在 `.github/workflows/pages.yml` 已配置 GitHub Actions 自动构建部署：推送至 `codex/m1-foundation`（或在 Actions 页面手动触发 *Deploy game to GitHub Pages*）即构建 `apps/web/dist` 并发布至 GitHub Pages（通常为 `https://nidofy.github.io/out-of-tokens/`）。
+
+浏览器存档保存在当前源的 IndexedDB 中；更换设备或清理浏览器数据前，可在游戏内「存档与备份」面板导出 JSON 备份文件。当前公开试玩版仍处于真人试玩验证与 `M05-03` 经营平衡封板阶段。

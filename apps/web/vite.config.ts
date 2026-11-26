@@ -13,13 +13,16 @@ export default defineConfig({
     },{name:'offline-build',closeBundle(){
  const art=readdirSync('dist/art',{recursive:true,withFileTypes:true}).filter(e=>e.isFile()).map(e=>(e.parentPath+'/'+e.name).replaceAll('\\','/').replace(/^dist\//,''));
  const assets=[...art,'index.html','icon.svg','icon-192.png','icon-512.png','icon-maskable-512.png','manifest.webmanifest','PAPER-DOLL-LICENSE.txt',...readdirSync('dist/assets').map(f=>'assets/'+f)];
+ const isCoreAsset=(f:string)=>!f.startsWith('art/')||f==='art/ai-village/LICENSE.txt'||f.endsWith('/catalog.json')||/^art\/(garage|canteen|library)(-night)?\.webp$/.test(f)||f.startsWith('art/chibi/fx/')||/^art\/chibi\/characters\/(bluewhale|qwen|llama|mistral)\//.test(f)||f.startsWith('art/portraits/avatars/')||f.startsWith('art/furniture/')||f.startsWith('art/office/')||f.startsWith('art/upgrades/')||f.startsWith('art/living/')||/^art\/story\/(mascot-|client-)/.test(f);
+ const coreAssets=assets.filter(isCoreAsset);
+ const deferredAssets=assets.filter(f=>!isCoreAsset(f));
  const key='oot-alpha-'+createHash('sha256').update(assets.map(f=>f+createHash('sha256').update(readFileSync('dist/'+f)).digest('hex')).join('|')).digest('hex').slice(0,12);
- const script=`const CACHE=${JSON.stringify(key)},FILES=${JSON.stringify(assets)};
- self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new URL(f,self.registration.scope).href)))));
+ const script=`const CACHE=${JSON.stringify(key)},CORE=${JSON.stringify(coreAssets)},DEFERRED=${JSON.stringify(deferredAssets)};
+ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(f=>new URL(f,self.registration.scope).href)))));
  self.addEventListener('message',e=>{if(e.data?.type==='ACTIVATE')self.skipWaiting();});
- self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
- self.addEventListener('fetch',e=>{const u=new URL(e.request.url),base=new URL(self.registration.scope);if(e.request.method!=='GET'||u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||u.pathname.includes('/api/'))return;e.respondWith(caches.open(CACHE).then(async c=>{const hit=await c.match(e.request,{ignoreVary:true});if(hit)return hit;const legacy=await caches.match(e.request,{ignoreVary:true});if(legacy)return legacy;try{return await fetch(e.request);}catch(error){if(e.request.mode==='navigate')return (await c.match(new URL('index.html',self.registration.scope).href,{ignoreVary:true}));throw error;}}));});`;
- writeFileSync('dist/sw.js',script);writeFileSync('dist/offline-assets.json',JSON.stringify({key,assets},null,2));
+ self.addEventListener('activate',e=>e.waitUntil((async()=>{if(typeof caches.keys==='function'){const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith('oot-alpha-')&&k!==CACHE).map(k=>caches.delete(k)));}await self.clients.claim();if(typeof fetch==='function'){const c=await caches.open(CACHE);if(typeof c.put==='function'){for(const f of DEFERRED){const u=new URL(f,self.registration.scope).href;try{if(!(await c.match(u,{ignoreVary:true}))){const r=await fetch(u);if(r&&r.ok)await c.put(u,r);}}catch{}}}}})()));
+ self.addEventListener('fetch',e=>{const u=new URL(e.request.url),base=new URL(self.registration.scope);if(e.request.method!=='GET'||u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||u.pathname.includes('/api/'))return;e.respondWith(caches.open(CACHE).then(async c=>{const hit=await c.match(e.request,{ignoreVary:true});if(hit)return hit;const legacy=await caches.match(e.request,{ignoreVary:true});if(legacy)return legacy;try{const res=await fetch(e.request);if(res&&res.ok&&res.status===200&&typeof c.put==='function'){try{await c.put(e.request,res.clone());}catch{}}return res;}catch(error){if(e.request.mode==='navigate')return (await c.match(new URL('index.html',self.registration.scope).href,{ignoreVary:true}));throw error;}}));});`;
+ writeFileSync('dist/sw.js',script);writeFileSync('dist/offline-assets.json',JSON.stringify({key,assets,coreAssets,deferredAssets},null,2));
  }},{ name: 'browser-only-boundary', enforce: 'pre', resolveId(id) {
                 if (id.startsWith('node:'))
                     throw Error('NODE_IMPORT_IN_BROWSER:' + id);

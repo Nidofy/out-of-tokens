@@ -29,6 +29,7 @@ class StorageFeedbackError extends Error {
 export interface ManualSlotLoadParams {
  id:SaveSlot;
  confirmed:boolean;
+ migrate?:boolean;
  storageUnavailable:boolean;
  session:GameSession;
  coordinator:CheckpointCoordinator;
@@ -56,6 +57,7 @@ export interface ManualSlotLoadResult {
 export async function executeManualSlotLoad({
  id,
  confirmed,
+ migrate,
  storageUnavailable,
  session,
  coordinator,
@@ -63,14 +65,15 @@ export async function executeManualSlotLoad({
  readSlotLineage,
  writeSlotLineage,
  bindCoordinator
-}:ManualSlotLoadParams):Promise<ManualSlotLoadResult>{
+}:ManualSlotLoadParams):Promise<ManualSlotLoadResult&{migrated:boolean}>{
  if(storageUnavailable&&!confirmed)throw Error('SWITCH_REQUIRES_CONFIRMATION');
  const row=await storage.read(id);
  if(!row)throw Error('NO_SAVE');
  const nextLineage=row.meta?.lineageId??readSlotLineage(id)??undefined;
- await switchImportedSession(session,coordinator,row.text,{
+ const switched=await switchImportedSession(session,coordinator,row.text,{
   ...(nextLineage?{lineageId:nextLineage}:{}),
-  ...(confirmed?{confirmed:true as const}:{})
+  ...(confirmed?{confirmed:true as const}:{}),
+  ...(migrate?{migrate:true}:{})
  });
  let autoRev=0,available=true;
  try{autoRev=(await storage.read('auto'))?.revision??0;}catch{available=false;}
@@ -83,6 +86,7 @@ export async function executeManualSlotLoad({
    selectedRevision:row.revision,
    available:false,
    lineageReset:!!row.lineageReset,
+   migrated:!!switched.migrated,
    status:{
     kind:'imported-unsaved',
     revision:snap.revision,
@@ -102,6 +106,7 @@ export async function executeManualSlotLoad({
   selectedRevision:row.revision,
   available:true,
   lineageReset:!!row.lineageReset,
+  migrated:!!switched.migrated,
   status:{
    kind:'dirty',
    revision:snap.revision,
@@ -487,12 +492,13 @@ export function useGame(){
   },target);
  };
 
- const load=(id:SaveSlot,confirmed=false)=>run(async()=>{
+ const load=(id:SaveSlot,confirmed=false,migrate=false)=>run(async()=>{
   const coord=coordinatorRef.current;
   if(!coord)throw Error('COORDINATOR_MISSING');
   const res=await executeManualSlotLoad({
    id,
    confirmed,
+   migrate,
    storageUnavailable:storageUnavailableRef.current,
    session,
    coordinator:coord,
@@ -516,7 +522,7 @@ export function useGame(){
    report('IMPORTED_NO_STORAGE',{surface:'saves'},true);
    return;
   }
-  report(res.lineageReset?'LINEAGE_RESET':'LOADED',{surface:'saves'});
+  report(res.migrated?'MIGRATED':res.lineageReset?'LINEAGE_RESET':'LOADED',{surface:'saves'});
   await list().catch(()=>{/* Listing refresh after switch is non-fatal; load boundary will refresh records. */});
  },{surface:'saves'});
 
@@ -545,14 +551,17 @@ export function useGame(){
   report('EXPORTED',{surface:'saves'});
  },{surface:'saves'});
 
- const importFile=(file:File|undefined,confirmed=false)=>run(async()=>{
+ const importFile=(file:File|undefined,confirmed=false,migrate=false)=>run(async()=>{
   if(!file)return;
   if(file.size===0||file.size>8000000)throw Error('INVALID_SAVE_SIZE');
   const coord=coordinatorRef.current;
   if(!coord)throw Error('COORDINATOR_MISSING');
   if(storageUnavailableRef.current&&!confirmed)throw Error('SWITCH_REQUIRES_CONFIRMATION');
   const text=await file.text();
-  await switchImportedSession(session,coord,text,confirmed?{confirmed:true as const}:{});
+  const switched=await switchImportedSession(session,coord,text,{
+   ...(confirmed?{confirmed:true as const}:{}),
+   ...(migrate?{migrate:true}:{})
+  });
   let autoRev=0,available=true;
   try{autoRev=(await storage.read('auto'))?.revision??0;}catch{available=false;}
   paused.current=!available;
@@ -570,7 +579,7 @@ export function useGame(){
    storageUnavailable:!available
   });
   if(available)nextCoord.enqueue('import');
-  report(available?'LOADED':'IMPORTED_NO_STORAGE',{surface:'saves'});
+  report(!available?'IMPORTED_NO_STORAGE':switched.migrated?'MIGRATED':'LOADED',{surface:'saves'});
  },{surface:'saves'});
 
  const reconcileEmpty=()=>run(async()=>{
@@ -625,7 +634,7 @@ export function useGame(){
 
  const requestLoad=(id:SaveSlot,afterSwitch?:()=>void)=>{
   const [zh,en]=slotLabel(id);
-  const execute=async(confirmed:boolean)=>{const ok=await load(id,confirmed);if(ok)afterSwitch?.();return ok;};
+  const execute=async(confirmed:boolean)=>{const ok=await load(id,confirmed,false);if(ok)afterSwitch?.();return ok;};
   if(needsSwitchConfirmation()){
    setExportedInSwitchModal(false);
    setPendingSwitch({kind:'load',targetLabelZh:zh,targetLabelEn:en,reason:switchReasonFromSaveStatus(saveStatus),execute:()=>execute(true)});
@@ -634,12 +643,34 @@ export function useGame(){
   void execute(false);
  };
 
+ const requestMigrateSlot=(id:SaveSlot,afterSwitch?:()=>void)=>{
+  const [zh,en]=slotLabel(id);
+  const execute=async(confirmed:boolean)=>{const ok=await load(id,confirmed,true);if(ok)afterSwitch?.();return ok;};
+  if(needsSwitchConfirmation()){
+   setExportedInSwitchModal(false);
+   setPendingSwitch({kind:'load',targetLabelZh:`${zh}（跨版本继承）`,targetLabelEn:`${en} (migrate)`,reason:switchReasonFromSaveStatus(saveStatus),execute:()=>execute(true)});
+   return;
+  }
+  void execute(false);
+ };
+
  const requestImportFile=(file:File|undefined,afterSwitch?:()=>void)=>{
   if(!file)return;
-  const execute=async(confirmed:boolean)=>{const ok=await importFile(file,confirmed);if(ok)afterSwitch?.();return ok;};
+  const execute=async(confirmed:boolean)=>{const ok=await importFile(file,confirmed,false);if(ok)afterSwitch?.();return ok;};
   if(needsSwitchConfirmation()){
    setExportedInSwitchModal(false);
    setPendingSwitch({kind:'import',targetLabelZh:file.name,targetLabelEn:file.name,reason:switchReasonFromSaveStatus(saveStatus),execute:()=>execute(true)});
+   return;
+  }
+  void execute(false);
+ };
+
+ const requestMigrateFile=(file:File|undefined,afterSwitch?:()=>void)=>{
+  if(!file)return;
+  const execute=async(confirmed:boolean)=>{const ok=await importFile(file,confirmed,true);if(ok)afterSwitch?.();return ok;};
+  if(needsSwitchConfirmation()){
+   setExportedInSwitchModal(false);
+   setPendingSwitch({kind:'import',targetLabelZh:`${file.name}（跨版本继承）`,targetLabelEn:`${file.name} (migrate)`,reason:switchReasonFromSaveStatus(saveStatus),execute:()=>execute(true)});
    return;
   }
   void execute(false);
@@ -692,7 +723,7 @@ export function useGame(){
   lab,feedback,dismissFeedback,dismissLocalFeedback,reconcile,reconcileEmpty,hosted,session,view,busy,records,
   lineageId,saveStatus,pendingSwitch,exportedInSwitchModal,
   send,load,save,exportFile,importFile,retrySave,requestSuggestions,
-  requestLoad,requestImportFile,requestRestart,confirmPendingSwitch,cancelPendingSwitch,exportFromSwitchModal,
+  requestLoad,requestMigrateSlot,requestImportFile,requestMigrateFile,requestRestart,confirmPendingSwitch,cancelPendingSwitch,exportFromSwitchModal,
   refresh:()=>run(list)
  };
 }

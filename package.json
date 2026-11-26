@@ -11,6 +11,7 @@
     "typecheck": "tsc -b --pretty false",
     "lint": "eslint packages apps",
     "test": "pnpm build && vitest run",
+    "test:art-repro": "pnpm build && node -e \"process.env.OOT_FULL_ART_REEXPORT='1';import('node:child_process').then(({execSync})=>execSync('pnpm exec vitest run apps/web/package-verification.test.ts',{stdio:'inherit'}))\"",
     "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build",
     "sim:play": "pnpm build && tsx apps/sim-cli/src/main.ts",
     "sim:batch": "pnpm build && tsx apps/sim-cli/src/batch.ts",

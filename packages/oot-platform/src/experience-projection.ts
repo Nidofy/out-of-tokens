@@ -50,8 +50,8 @@ export class ExperienceProjection {
         return {learning:nodes.map(node=>({node,observed:this.learned.has(node)})),goal:{certainty:'certain',reason,...(jobId?{jobId}:{})},receipts:structuredClone(this.receipts)};
     }
 }
-export function rebuildExperience(content:Content,seed:number,commands:readonly unknown[]) {
-    const projection=new ExperienceProjection();let state=createInitialState(content,seed);
+export function rebuildExperience(content:Content,seed:number,commands:readonly unknown[],initialState?:State) {
+    const projection=new ExperienceProjection();let state=initialState?structuredClone(initialState):createInitialState(content,seed);
     for(const command of commands){const result=dispatchCommand(state,command,content);if(result.error)throw Error('EXPERIENCE_REPLAY:'+result.error);projection.observe(state,result,command as Command,content);state=result.state;}
     return projection;
 }

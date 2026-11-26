@@ -1,3 +1,11 @@
+2026-11-26 Web 公开试玩版 Phase 1 工程减重、存档解耦与工作区收口完成（基线 `073ca16` 后续）：
+1. **父目录历史工作树归档清理**：扫描全部 28 个历史审查/基线 git worktree，为所有工作树 HEAD 创建 `archive/wt/*` 标签并将 8 个含未跟踪/修改记录的工作树完整备份至仓库外 `../_archived_worktrees_20261126/` 后安全移除，主工作区唯一收敛至 `out-of-tokens`。
+2. **退役美术剥离与分级离线预缓存**：按用户批准解冻并将已退役 `apps/web/public/art/ai-village/`（保留 `LICENSE.txt` 归属说明）与 `stage-b/` 共 25.14 MB 移入 `art/legacy-archive/`（历史各批次 `manifest.json` 溯源 SHA256 校验零改动保持全绿），`apps/web/public` 从 39.16 MB 降至 14.02 MB；重构 `apps/web/vite.config.ts` 的 `sw.js` 为 `coreAssets` 首屏核心预缓存（<= 8 MB）+ `deferredAssets` 激活后静默预热与按需读写缓存，并补齐 `activate` 淘汰历史 `oot-alpha-*` 缓存逻辑。
+3. **存档规则哈希解耦与跨版本快照继承**：按用户批准升级 `packages/oot-persistence`、`packages/oot-platform` 与 Web 存档面板，分离 `rulesHash`（纯数值与模拟结构哈希）与叙事/双语文案，纯文案润色不再触发 `INCOMPATIBLE_SAVE`；新增经 `snapshotHash` 完整性校验的 `MigrationSnapshot` 跨版本进度继承导入（严格 `restore` 仍明确拒绝跨引擎猜测重放），支持继承后继续执行命令、自动存档与周目重开。
+4. **测试分层提速与文档归位**：`package-verification.test.ts` 默认执行全量清单/像素/目录 SHA256 校验，Python 母版双重重导出按 `CI=true` 或 `pnpm test:art-repro` 触发；补记 `073ca16`（Art-Batch 13/14/15 全量前端接入）状态并刷新 `README.md`、`ROADMAP.md`。待推进 Phase 2：首轮 5–10 人真人盲测、新美术引擎基线下的正式 VF5 性能与 600s 长驻复验，以及 `M05-03` 经营平衡封板。
+
+2026-11-21 Art-Batch 13、14、15 全量前端表现层接入完成（提交 `073ca16`）：统一接入 6 位客户新圆章头像、5 张 1280×720 结局 CG、3 张异世界卡片、回形针引导吉祥物、食堂/图书馆 4 件可点彩蛋摆件、6 张中后期成果插画、8 枚细分软件图标、3 张里程碑横幅、手绘园区地图四锚点及 12 角色 × 3 情绪（欣喜/慌张/专注）对话头像路由，保留 `?story=legacy` 与 `?portraits=legacy` 降级开关。
+
 2026-11-21 Art-Batch 15B 已补齐最后六位伙伴的 18 张表情。12 人的 36 张差分全部进入 Web 与 DSH，Gemini 两个睁眼表情均通过左粉右金色相校验。[验收记录](../harness/reviews/art-batch-15b.md)
 
 2026-11-21 Art-Batch 15A 完成前六位伙伴的 18 张表情差分。解码后的轮廓高度及双轴质心与默认头像一致。[验收记录](../harness/reviews/art-batch-15a.md)
