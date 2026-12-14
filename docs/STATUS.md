@@ -1,3 +1,5 @@
+2026-12-14 已交付 [M6 Revision 2 规划候选](M6_PRODUCT_SPEC.md)，核查产品 SHA `2f865162d9c7c657378afb3b7ce6739c87f127a2`，仍为 0.16.0 / office-2。只读探针复现旧快照缺竞标记录及一级算力 200 → 180 的继承差异，见[基线证据](M6_BASELINE.md)。未实施城市、未动真实档与封存种子。当前产品优先级仍是下文 Phase 2。M6 可做 [R00/R01 复核](M6_ROADMAP.md)，G0 尚未冻结，不能以本次文档或基线自检代替人测、M05-03、VF5、整体视觉或 DSH 放行。
+
 2026-11-26 Web 公开试玩版 Phase 1 工程减重、存档解耦与工作区收口完成（基线 `073ca16` 后续）：
 1. **父目录历史工作树归档清理**：扫描全部 28 个历史审查/基线 git worktree，为所有工作树 HEAD 创建 `archive/wt/*` 标签并将 8 个含未跟踪/修改记录的工作树完整备份至仓库外 `../_archived_worktrees_20261126/` 后安全移除，主工作区唯一收敛至 `out-of-tokens`。
 2. **退役美术剥离与分级离线预缓存**：按用户批准解冻并将已退役 `apps/web/public/art/ai-village/`（保留 `LICENSE.txt` 归属说明）与 `stage-b/` 共 25.14 MB 移入 `art/legacy-archive/`（历史各批次 `manifest.json` 溯源 SHA256 校验零改动保持全绿），`apps/web/public` 从 39.16 MB 降至 14.02 MB；重构 `apps/web/vite.config.ts` 的 `sw.js` 为 `coreAssets` 首屏核心预缓存（<= 8 MB）+ `deferredAssets` 激活后静默预热与按需读写缓存，并补齐 `activate` 淘汰历史 `oot-alpha-*` 缓存逻辑。

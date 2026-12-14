@@ -1,0 +1,108 @@
+# M6 Revision 2 基线核查与复现
+
+[返回产品规格](M6_PRODUCT_SPEC.md)　[查看兼容方案](M6_SYSTEM_DESIGN.md)　[查看放行条件](M6_ACCEPTANCE.md)
+
+2026-12-14 在本地分支 `codex/m1-foundation` 核查，产品 SHA 为 `2f865162d9c7c657378afb3b7ce6739c87f127a2`。本页只陈述这个快照及标明日期的历史证据。规划文档不改变引擎、内容、历史存档或封存种子。
+
+**决策摘要**　当前可以评审设计。进入产品实现之前，先完成 Phase 2 收口并重新固定开发基线。M6.1 最容易踩到的三个问题是旧胜标没有进迁移快照、命令行默认缺少战役数据、直接复制 campaign 给界面会暴露城市私有字段。
+
+## 输入和取证顺序
+
+两份用户材料位于本地 docs，原文件均未纳入本次提交。下面的 SHA-256 用于核对来源。决策表完整记录实施取舍，开发者无须依赖原件或聊天记录。
+
+| 输入 | 用法 | SHA-256 |
+|---|---|---|
+| 《Out of Tokens》M6 扩展项目计划书.docx | 五节原案、协议与三张表，用作逐项追踪基准 | `ac4ecf6cfac86d9e6cd6c3ed950bbe742d16b2726ac2aaf67ea5312fa079a0c9` |
+| 《Out of Tokens》M6 扩展项目计划书-初步版.md | §18 定义交付，§3–17、19 确定产品取舍和范围 | `11198ed285438db64e885c68bfb31fe2bee9c640bf544af7547a5c5669f308b6` |
+
+以 [开发约定](../AGENTS.md)、[状态](STATUS.md) 和 [路线图](ROADMAP.md) 的 2026-11-26 条目判断当前优先级。按 [GDD §2、3、6–11、14、16、18](GDD-v0.1.md)、[M0 规则](M0_RULES_FINAL.md)、[M5 规则](M5_RULES.md) 与 [决策记录](DECISIONS.md) 解释意图。实现是否存在看固定源码、测试和构建。早期 [架构说明](ARCHITECTURE.md) 中“未来 platform”已过时，STATUS 后段记录的旧入口不覆盖页首。版本号、源文件名和旧测试通过都不能单独证明玩家体验。
+
+## 已实施的基础
+
+以下路径按仓库根目录解析。源码锚点均在上述产品 SHA，后续版本应按符号重查。
+
+| 范围 | 查到的行为 | 对 M6 的直接影响 |
+|---|---|---|
+| 纯模拟与事务 | [version.ts](../packages/oot-core/src/version.ts) 为 0.16.0。[model.ts](../packages/oot-core/src/model.ts) 定义 State、Command、Member、Job。[simulation.ts](../packages/oot-core/src/simulation.ts) 的 parse 和 dispatchCommand 校验、复制、失败返回原引用与空事件。board/event/quality 在 state.rng，clarifyRng 在 campaign | 新命令须经过解析和回滚。cloneCampaign 逐层复制，新嵌套字段须补齐 |
+| 时钟与事件 | [simulation.ts 的 resolve、advance、choose](../packages/oot-core/src/simulation.ts) 按 absoluteSlot 推进。抽到事件只挂 pending，choose 完成该槽。4 槽一天，前两槽工作，28 槽周结。refill 日更 5 单，posted 有到期清理。tickCampaign、reserveOffice、crisis 在命令尾部执行 | 城市只在真正结槽时推进。公告单独保存，避免日刷误删 |
+| 角色、工位与生活 | [campaign.ts](../packages/oot-core/src/campaign.ts) 的 actorScene、livingOccupied、teaAvailable、duo、chat-reply、gift、训练与切版，[office.ts](../packages/oot-core/src/office.ts) 的 requiredFacility、reserveOffice、reserveClarification 以及 simulation.occupied、远征各有检查。第 2/3 章工作位布局上限分别 9/12，实际看已放家具 | 不能假设 12 人永远超席。夜间茶歇有例外，不能把 busyUntil 当唯一真相。巡游展示不决定人员空闲 |
+| 调度与费用 | resolve 按工作单顺序及角色职责分配，云端先 quota 再 purchased，本地每槽共享 localCapacity，电费累积至周结。resources 记用量，ledger 记资金。[economy.ts](../packages/oot-core/src/economy.ts) 的 liquidCash 扣贷款及活跃预付 | 禁止第二份算力池、重复扣电费或把预付当利润 |
+| 委托与项目 | [jobs.ts](../packages/oot-core/src/jobs.ts) 的 postedJob、accept、assign、review、rework、deliver、自动 breach 及 [settlement.ts](../packages/oot-core/src/settlement.ts) 已处理多阶段、评级、迟交、CRM、预付款、SLA 等。[projects.ts](../packages/oot-core/src/projects.ts) 支持路线路径、重约。完整配置仅第 1 章 incubator | 有多路线执行基础。第 2–4 章旗舰内容尚未配置。不是每次 deliver 都到终态 |
+| 章节与旧竞标 | [campaign.ts](../packages/oot-core/src/campaign.ts) 的 chapter 实际调用 [chapterGoal](../packages/oot-core/src/chapter-goal.ts)。[finale.ts](../packages/oot-core/src/finale.ts) 的 finaleGoal 也写了后两章条件。第 2 章起 campaign/bid 选 posted 单，每单一次付 60。budget 需无隐藏且声望 ≥10，boutique 需声望 ≥20 和研究 ≥10，wrapper 需 novice 且无隐藏。胜出倍率 0.85/1.15/1.5，之后另接单，失败 rejected。Web [finale-panel](../apps/web/src/finale-panel.tsx) 展示入口 | 第 3 章判的是曾赢，尚不要求履约。仅改 finaleGoal 会漏掉真实路径。旧对手没有现金、队列和学习 |
+| 远征、结局 | finale 第 3 章起，有 8/12/16 槽的三处远征与一次性返程处理，五结局、显式无尽和周挑战。见 [M5 验收](M5_ACCEPTANCE.md) 与 [合成回放](../apps/sim-cli/finale-replay.test.ts) | 合成测试调整了资金、属性、模板，无法证明正式经济通关 |
+| 内容 | [Node 加载器](../packages/oot-content/src/index.ts)、[严格 Zod 与引用校验](../packages/oot-content/src/browser.ts)、[Web 组装](../apps/web/src/content.ts) 及 [DSH 构建](../apps/dsh/build.mjs)。完整内容 office-2，12 人 20 版本、114 个模板、64 个事件、60 段故事、21 项软件、12 对搭档、20 条群聊、6 件礼物 | living-m6.json 是现有生活内容。能力为 code/write/reason/create/media/recall，speed 单列，部署看版本 modes。没有“情商”字段 |
+| 平台 | [GameSession](../packages/oot-platform/src/session.ts) 暴露 send、view、previewAssignment、存取档。[ExperienceSession](../packages/oot-platform/src/experience-contract.ts) v1 包含时段、活动、解释、建议、体验投影、Worker 快照。[投影](../packages/oot-platform/src/experience-projection.ts) 取交付前质量，可重放重建 | getViewModel 会克隆 campaign 并展开 catalog，workerSnapshot 含完整 State。必须独立构造公开城市视图。检查点快照不能传风味层 |
+| 存档 | [shared.ts](../packages/oot-persistence/src/shared.ts)、[Node](../packages/oot-persistence/src/index.ts)、[Browser](../packages/oot-persistence/src/browser.ts) 的 schemaVersion=1，严格读档匹配 engine/content 版本及 contentHash 或合法同 rulesHash，按可选 baseSnapshot 与命令重放核对 stateHash。迁移另验 snapshotHash，重新初始化并继承部分进度 | simulationContent 明列字段且含 version。仅同版本纯文案变更可走规则指纹兼容，新增数值字段不自动进入投影。快照未带 bids、进行中的单、贷款、时钟、RNG 或 pending，无法无损续局 |
+| 风味与资源 | [M4 范围](M4_SCOPE.md)、[flavor-panel](../apps/web/src/flavor-panel.tsx)、[worker](../apps/web/src/flavor-worker.ts)、[flavor](../apps/web/src/flavor.ts) 有默认关闭的原创字符 bigram、双语模板与可选台词包。当前每请求新 Worker、id=1、500 ms 终止兜底。地图四锚、6 客户章、36 表情已在包内 | 复用基础，补请求身份和过期丢弃。现有 [Vite 分类](../apps/web/vite.config.ts) 把非 art 文件都算入核心，动态 import 不自动减少 SW 预缓存 |
+| CLI 与 harness | [main](../apps/sim-cli/src/main.ts)、[batch](../apps/sim-cli/src/batch.ts)、[replay](../apps/sim-cli/src/replay.ts) 默认 loadContent() 为 m0.6-1，无 campaign。[policy](../apps/sim-cli/src/policy.ts) 五策略，runs 是每策略局数，report 和 --enforce 仍为原门禁。harness 已有 training-v*、validation-v*、m07、m5、product-b-* | 200 × 5 是 1,000 局、200 种子，无法验证中期城市。main 读档后再保存也须透传 baseSnapshot。历史报告留原处 |
+
+## 待验收、未实施和仅有规划
+
+| 状态 | 证据与界限 |
+|---|---|
+| Phase 1 工程已实施，Phase 2 待验收 | 11 月 26 日在 STATUS 和 ROADMAP 标明 Web 公开试玩优先。第 0–1 章 5–10 人外部盲测未见本轮合格记录。[早期 0/10 表](PLAYTEST_M1.md) 不能当作今日人数 |
+| M05-03 仍为 P1 | [冻结口径](M0.7_PROTOCOL.md) 与 [训练诊断](M5_RULES.md) 记录低心情小费拒绝严格胜出 34/152 = 22.37%，低于 25%。不能删平局。7001–8000 仍留给原协议，M6 不消费 |
+| VF5 待新基线复验，整体 Visual Freeze 继续 HOLD | [11 月 19 日复验](visual-vcr4-codex-20261119.md) 的 443cd699 有 36 样本及双方约 605 秒，仅 reduced-still。后有 073ca16 美术合流和本次基线。真实完整动态、系统 200% 字号、真机触控、Tier 正式接入等不得从旧结果推断。见 [VF5](VF5_CHECKPOINT.md)、[视觉范围](VISUAL_FREEZE_1.md) |
+| DSH 构建存在，实机阻塞 | [M3 工程](M3_ACCEPTANCE.md) 与 [安装记录](experience31/dsh-native-20261118.md) 分开看。manifest 仍要求 0.2.1-rc.5，历史 0.2.2-rc.1 拒装。认证、共存、冲突、卸载待真宿主验收 |
+| 未实施 | 此 SHA 无 CityState、动态机构与对手经营、城市外派、PoC、商业答辩、城市预览及合同桥接。既有第 1 章路演、群聊、竞标按钮不能作这些功能的证据 |
+| 仅有规划 | Engine 0.17.0、后续联合投标、独立产品、神经策略及 WASM 风味模型。无正式 M6 平衡、性能、外审或乐趣结论 |
+
+## 可复现检查
+
+Node v24.16.0，项目锁定 pnpm 11.25.0。仓库根运行 `pnpm check`，本次退出码 0，59 个测试文件、541 项测试通过，含类型、lint、Web 与 DSH 构建。首次沙箱内 Corepack 查询遇到 DNS 失败，切到获准环境执行成功。未运行正式平衡队列、真实用户档案、真人测试或 VF5。
+
+构建后从仓库根进入 `apps/sim-cli`，将以下代码用 `node --input-type=module` 从标准输入执行。只读取构建产物，内存里使用种子 41。最后两项是隔离的转换探针，未改写存档。
+
+```js
+import {readFileSync,statSync} from 'node:fs'
+import {loadFullContent,loadContent} from 'oot-content'
+import {engineVersion,createInitialState,dispatchCommand,chapterGoal} from 'oot-core'
+import {hash,hashRules,save,restore,extractMigrationSnapshot,applyMigrationSnapshot} from 'oot-persistence'
+const c=loadFullContent(), p=c.campaign, b=loadContent()
+const dir='../web/dist/', off=JSON.parse(readFileSync(dir+'offline-assets.json','utf8'))
+for(const k of ['coreAssets','deferredAssets','assets'])
+  console.log(k,off[k].length,off[k].reduce((n,f)=>n+statSync(dir+f).size,0))
+console.log(engineVersion,c.version,b.version,!!b.campaign)
+console.log(hash(c),hashRules(c),hash(JSON.parse(readFileSync('../dsh/dist/content.json','utf8')))===hash(c))
+console.log(new Set(c.versions.map(v=>v.character)).size,c.versions.length,c.commissions.length,
+  c.events.length,p.stories.length,p.software.length,p.living.duos.length,p.living.threads.length,
+  p.living.gifts.length,p.projects.map(x=>x.id))
+const s=createInitialState(c,41), cmd={type:'advance'}, t=dispatchCommand(s,cmd,c).state
+console.log(hash(t),hash(restore(c,save(c,41,[cmd],t)).state)===hash(t))
+const u=structuredClone(c)
+u.commissions[0].title+='!'
+console.log('copy',hash(u)===hash(c),hashRules(u)===hashRules(c))
+u.commissions[0].reward++
+console.log('reward',hashRules(u)===hashRules(c))
+// 人工构造的边界样本，只比较投影，不用于自然通关或存档验收。
+const a=structuredClone(s)
+Object.assign(a.campaign,{chapter:3,completed:[0,1,2],research:10})
+a.reputation=20
+a.campaign.hardware.network=2
+const win=dispatchCommand(a,{type:'campaign',action:'bid',id:a.jobs[0].id,target:'boutique'},c)
+if(win.error) throw Error(win.error)
+const z=applyMigrationSnapshot(c,extractMigrationSnapshot(win.state))
+for(const x of [win.state,z])console.log(x.cash,x.campaign.finale.bids.length,chapterGoal(x,c).ready)
+const h=dispatchCommand(s,{type:'campaign',action:'hardware',id:'compute'},c)
+if(h.error)throw Error(h.error)
+console.log('capacity',h.state.localCapacity,applyMigrationSnapshot(c,extractMigrationSnapshot(h.state)).localCapacity)
+```
+
+本次标准输出如下。copy 两列分别比较完整哈希与规则哈希。最后三行依次为胜标后、进度投影重建后、一级算力购买后与重建后。前两行的三列是现金、胜标记录总数、章节就绪。
+
+```text
+coreAssets 181 5940350
+deferredAssets 176 10866142
+assets 357 16806492
+0.16.0 office-2 m0.6-1 false
+6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116 20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067 true
+12 20 114 64 60 21 12 20 6 [ 'incubator' ]
+689d0027887df54db07d537b474251236b9f9e0d601181add3f4615702095a26 true
+copy false true
+reward false
+4940 1 true
+4940 0 false
+capacity 200 180
+```
+
+首屏清单按文件原始字节求和，5,940,350 B，距十进制 6 MB 只剩 59,650 B。现有 [包测试](../apps/web/package-verification.test.ts) 上限是 8 × 1024² B。上述 true 只证明 Node 完整内容与 DSH 导出等值、单条命令的 Node 回放等值，不能推导跨浏览器一致或离线可玩。
