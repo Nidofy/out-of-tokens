@@ -1,0 +1,6875 @@
+{
+  "training": true,
+  "range": {
+    "first": 1,
+    "last": 100,
+    "pairedThrough": 100
+  },
+  "passed": true,
+  "identity": {
+    "engineVersion": "0.16.4",
+    "contentVersion": "m0.6-1",
+    "contentHash": "0c7a07d2829482d1efbd42f122946815ca551c4c00aea7da8cf96cd6a29a727d",
+    "rulesHash": "1ea392af9c8599dbb182e10ff283082353fb18ef8b162c66d8723a8ccb5689bb",
+    "strategy": 4,
+    "strategies": [
+      "value",
+      "greedy",
+      "random",
+      "no-clarify",
+      "clear-only"
+    ],
+    "pairedModes": {
+      "energy60": {
+        "overtime": "energy60"
+      },
+      "always": {
+        "overtime": "always",
+        "fork": true
+      },
+      "night": {
+        "overtime": "night"
+      },
+      "ahead": {
+        "buy": "ahead"
+      },
+      "energy-ahead": {
+        "buy": "ahead",
+        "overtime": "energy60"
+      },
+      "random-loan": {
+        "loan": "panic"
+      },
+      "skilled": {
+        "buy": "ahead",
+        "overtime": "energy60",
+        "local": "ds-qwen"
+      }
+    },
+    "instrumentedSource": "6f4d30e13e37c92865c4b5616188fd33e60f10a42108c1f6a91a53e85492266a",
+    "days": 60,
+    "parameters": {
+      "startingCash": 5000,
+      "debt": 8000,
+      "debtSlot": 56,
+      "weekly": 2300,
+      "dailyQuota": 90,
+      "upgradedQuota": 180,
+      "localCapacity": 120,
+      "loanLimit": 5000,
+      "interest": 0.05,
+      "eventChance": 0.25,
+      "rewardScale": 0.83,
+      "crisisLength": 12,
+      "bankruptcyFloor": -20000
+    }
+  },
+  "claimed": 100,
+  "completed": 100,
+  "journalSha256": "14fa64ad49ec176fba40632ac01eb085f4b7f02115a8bb5542c5315646ae4396",
+  "traces": 1200,
+  "calibration": 500,
+  "commands": 458520,
+  "pairedCommands": 19403,
+  "allTips": 208,
+  "integerCheck": {
+    "chapterSurvival": true,
+    "randomRisk": true,
+    "characterCoverage": true,
+    "clarification": true
+  },
+  "engineVersion": "0.16.4",
+  "contentVersion": "m0.6-1",
+  "contentHash": "0c7a07d2829482d1efbd42f122946815ca551c4c00aea7da8cf96cd6a29a727d",
+  "rulesHash": "1ea392af9c8599dbb182e10ff283082353fb18ef8b162c66d8723a8ccb5689bb",
+  "mainRuns": 500,
+  "mainGates": {
+    "chapterSurvival": true,
+    "randomRisk": true,
+    "characterCoverage": true,
+    "clarification": true
+  },
+  "summary": [
+    {
+      "strategy": "value",
+      "runs": 100,
+      "days": 60,
+      "bankruptcy": 0.01,
+      "chapterBankruptcy": 0,
+      "chapterSolvent": 0.81,
+      "sustainedSolvent": 0.8,
+      "chapterLiquid": 1159.8683,
+      "chapterCash": 1470.9937999999995,
+      "netCash": 13102.020299999998,
+      "deliveryRate": 0.8982052720134605,
+      "breachRate": 0.04991587212563096,
+      "active": 185,
+      "noviceClosed": 466,
+      "noviceBreached": 15,
+      "noviceBreachRate": 0.032188841201716736,
+      "tokens": 6939.129599999998,
+      "localCompute": 0,
+      "outOfTokens": 1164,
+      "tokenPurchases": 204,
+      "participation": {
+        "bluewhale": 7512,
+        "qwen": 6708,
+        "llama": 4740,
+        "mistral": 3037
+      },
+      "participationRate": {
+        "bluewhale": 0.3415011137882438,
+        "qwen": 0.30495067509205803,
+        "llama": 0.2154839296267673,
+        "mistral": 0.13806428149293085
+      },
+      "grades": {
+        "failed": 160,
+        "pass": 3322,
+        "good": 735,
+        "great": 23
+      },
+      "operatingMargin": 0.784644245109342
+    },
+    {
+      "strategy": "greedy",
+      "runs": 100,
+      "days": 60,
+      "bankruptcy": 0.77,
+      "chapterBankruptcy": 0,
+      "chapterSolvent": 0.11,
+      "sustainedSolvent": 0.09,
+      "chapterLiquid": -1899.4441000000004,
+      "chapterCash": -1779.7996000000007,
+      "netCash": -3780.339499999999,
+      "deliveryRate": 0.8218905472636816,
+      "breachRate": 0.020895522388059702,
+      "active": 158,
+      "noviceClosed": 60,
+      "noviceBreached": 0,
+      "noviceBreachRate": 0,
+      "tokens": 2679.8398000000016,
+      "localCompute": 0,
+      "outOfTokens": 256,
+      "tokenPurchases": 93,
+      "participation": {
+        "bluewhale": 3696,
+        "qwen": 3525,
+        "llama": 2133,
+        "mistral": 1739
+      },
+      "participationRate": {
+        "bluewhale": 0.3331830884341477,
+        "qwen": 0.31776796177769767,
+        "llama": 0.19228342197782386,
+        "mistral": 0.15676552781033085
+      },
+      "grades": {
+        "failed": 2,
+        "pass": 652,
+        "good": 565,
+        "great": 79
+      },
+      "operatingMargin": 0.6930102825477543
+    },
+    {
+      "strategy": "random",
+      "runs": 100,
+      "days": 60,
+      "bankruptcy": 0.5,
+      "chapterBankruptcy": 0,
+      "chapterSolvent": 0.19,
+      "sustainedSolvent": 0.17,
+      "chapterLiquid": -1536.7704000000003,
+      "chapterCash": -1349.0244000000002,
+      "netCash": -929.3407000000003,
+      "deliveryRate": 0.8608695652173913,
+      "breachRate": 0.04521739130434783,
+      "active": 162,
+      "noviceClosed": 67,
+      "noviceBreached": 0,
+      "noviceBreachRate": 0,
+      "tokens": 3952.6818999999996,
+      "localCompute": 0,
+      "outOfTokens": 506,
+      "tokenPurchases": 82,
+      "participation": {
+        "bluewhale": 4430,
+        "qwen": 4394,
+        "llama": 3971,
+        "mistral": 3130
+      },
+      "participationRate": {
+        "bluewhale": 0.2781789638932496,
+        "qwen": 0.27591836734693875,
+        "llama": 0.2493563579277865,
+        "mistral": 0.19654631083202512
+      },
+      "grades": {
+        "failed": 52,
+        "pass": 1536,
+        "good": 468,
+        "great": 58
+      },
+      "operatingMargin": 0.690615312913596
+    },
+    {
+      "strategy": "no-clarify",
+      "runs": 100,
+      "days": 60,
+      "bankruptcy": 0.11,
+      "chapterBankruptcy": 0,
+      "chapterSolvent": 0.63,
+      "sustainedSolvent": 0.61,
+      "chapterLiquid": 630.7561000000001,
+      "chapterCash": 1079.0806000000002,
+      "netCash": 9665.582400000003,
+      "deliveryRate": 0.7718881856540084,
+      "breachRate": 0.16561181434599156,
+      "active": 237,
+      "noviceClosed": 1095,
+      "noviceBreached": 291,
+      "noviceBreachRate": 0.26575342465753427,
+      "tokens": 8397.213000000003,
+      "localCompute": 0,
+      "outOfTokens": 2226,
+      "tokenPurchases": 431,
+      "participation": {
+        "bluewhale": 8826,
+        "qwen": 8841,
+        "llama": 4289,
+        "mistral": 2844
+      },
+      "participationRate": {
+        "bluewhale": 0.35588709677419356,
+        "qwen": 0.356491935483871,
+        "llama": 0.17294354838709677,
+        "mistral": 0.1146774193548387
+      },
+      "grades": {
+        "failed": 597,
+        "pass": 3173,
+        "good": 658,
+        "great": 15
+      },
+      "operatingMargin": 0.7114653959424758
+    },
+    {
+      "strategy": "clear-only",
+      "runs": 100,
+      "days": 60,
+      "bankruptcy": 0.04,
+      "chapterBankruptcy": 0,
+      "chapterSolvent": 0.68,
+      "sustainedSolvent": 0.68,
+      "chapterLiquid": 716.3061,
+      "chapterCash": 967.4225999999996,
+      "netCash": 10052.670900000003,
+      "deliveryRate": 0.8993641139065524,
+      "breachRate": 0.05197677633397844,
+      "active": 176,
+      "noviceClosed": 0,
+      "noviceBreached": 0,
+      "noviceBreachRate": 0,
+      "tokens": 6812.4833000000035,
+      "localCompute": 0,
+      "outOfTokens": 1090,
+      "tokenPurchases": 188,
+      "participation": {
+        "bluewhale": 6832,
+        "qwen": 6791,
+        "llama": 6159,
+        "mistral": 4827
+      },
+      "participationRate": {
+        "bluewhale": 0.27762200820837907,
+        "qwen": 0.27595595107481,
+        "llama": 0.25027428989394124,
+        "mistral": 0.19614775082286967
+      },
+      "grades": {
+        "failed": 158,
+        "pass": 3271,
+        "good": 615,
+        "great": 99
+      },
+      "operatingMargin": 0.7655459337374678
+    }
+  ],
+  "groups": {
+    "none": {
+      "income14": 9120.993800000002,
+      "chapterCash": 1470.9937999999995,
+      "bankruptcy60": 0.01
+    },
+    "energy60": {
+      "income14": 9949.181200000006,
+      "chapterCash": 2296.2091999999984,
+      "bankruptcy60": 0.04
+    },
+    "always": {
+      "income14": 7612.577299999995,
+      "chapterCash": -123.0467,
+      "bankruptcy60": 0.96
+    },
+    "night": {
+      "income14": 778.5814999999999,
+      "chapterCash": -6989.854499999999,
+      "bankruptcy60": 1
+    }
+  },
+  "incomeGain": 0.0908001275036503,
+  "legacyCashGain": 0.5609917594486116,
+  "strict": {
+    "n": 173,
+    "decline": 47,
+    "accept": 22,
+    "tie": 104,
+    "share": 0.27167630057803466
+  },
+  "historicM5Tolerance1": {
+    "n": 173,
+    "decline": 47,
+    "accept": 22,
+    "tie": 104,
+    "share": 0.27167630057803466
+  },
+  "byMood": [
+    {
+      "n": 44,
+      "decline": 4,
+      "accept": 1,
+      "tie": 39,
+      "share": 0.09090909090909091
+    },
+    {
+      "n": 75,
+      "decline": 18,
+      "accept": 10,
+      "tie": 47,
+      "share": 0.24
+    },
+    {
+      "n": 54,
+      "decline": 25,
+      "accept": 11,
+      "tie": 18,
+      "share": 0.46296296296296297
+    }
+  ],
+  "checks": {
+    "income": true,
+    "overwork": true,
+    "night": true,
+    "tip": true
+  },
+  "forks": [
+    {
+      "seed": 1,
+      "slot": 20,
+      "job": "12-4",
+      "mood": 37,
+      "accept": 9924.95,
+      "decline": 10564.05
+    },
+    {
+      "seed": 1,
+      "slot": 160,
+      "job": "156-0",
+      "mood": 0,
+      "accept": -22051.1,
+      "decline": -20025
+    },
+    {
+      "seed": 2,
+      "slot": 46,
+      "job": "28-4",
+      "mood": 0,
+      "accept": -2051.24,
+      "decline": -2051.24
+    },
+    {
+      "seed": 3,
+      "slot": 62,
+      "job": "56-3",
+      "mood": 0,
+      "accept": 2935.12,
+      "decline": 2935.12
+    },
+    {
+      "seed": 3,
+      "slot": 90,
+      "job": "88-2",
+      "mood": 0,
+      "accept": 3000.62,
+      "decline": 3000.62
+    },
+    {
+      "seed": 3,
+      "slot": 118,
+      "job": "116-2",
+      "mood": 0,
+      "accept": 650.82,
+      "decline": 650.82
+    },
+    {
+      "seed": 4,
+      "slot": 194,
+      "job": "192-4",
+      "mood": 33,
+      "accept": 3281.58,
+      "decline": 3372.88
+    },
+    {
+      "seed": 5,
+      "slot": 33,
+      "job": "32-2",
+      "mood": 43,
+      "accept": 309.9,
+      "decline": 1222.9
+    },
+    {
+      "seed": 5,
+      "slot": 56,
+      "job": "52-1",
+      "mood": 24,
+      "accept": 657.6,
+      "decline": 840.2
+    },
+    {
+      "seed": 5,
+      "slot": 88,
+      "job": "84-1",
+      "mood": 32,
+      "accept": -256.3,
+      "decline": 872.5
+    },
+    {
+      "seed": 5,
+      "slot": 121,
+      "job": "120-0",
+      "mood": 2,
+      "accept": -497.9,
+      "decline": -497.9
+    },
+    {
+      "seed": 6,
+      "slot": 32,
+      "job": "28-2",
+      "mood": 28,
+      "accept": 994.45,
+      "decline": -271.3
+    },
+    {
+      "seed": 6,
+      "slot": 53,
+      "job": "48-4",
+      "mood": 13,
+      "accept": 1359.65,
+      "decline": 1359.65
+    },
+    {
+      "seed": 6,
+      "slot": 72,
+      "job": "68-2",
+      "mood": 4,
+      "accept": -185.05,
+      "decline": -185.05
+    },
+    {
+      "seed": 7,
+      "slot": 25,
+      "job": "16-1",
+      "mood": 28,
+      "accept": 11916.95,
+      "decline": 11916.95
+    },
+    {
+      "seed": 7,
+      "slot": 41,
+      "job": "40-3",
+      "mood": 39,
+      "accept": 3560.81,
+      "decline": 4639.81
+    },
+    {
+      "seed": 7,
+      "slot": 180,
+      "job": "176-1",
+      "mood": 3,
+      "accept": 191.49,
+      "decline": 191.49
+    },
+    {
+      "seed": 7,
+      "slot": 206,
+      "job": "196-1",
+      "mood": 0,
+      "accept": -1793.11,
+      "decline": -784.25
+    },
+    {
+      "seed": 7,
+      "slot": 220,
+      "job": "216-1",
+      "mood": 15,
+      "accept": -21154.01,
+      "decline": -20606.21
+    },
+    {
+      "seed": 8,
+      "slot": 42,
+      "job": "40-4",
+      "mood": 38,
+      "accept": 3347.5,
+      "decline": 3347.5
+    },
+    {
+      "seed": 8,
+      "slot": 73,
+      "job": "68-4",
+      "mood": 4,
+      "accept": 2018.6,
+      "decline": 2018.6
+    },
+    {
+      "seed": 8,
+      "slot": 96,
+      "job": "88-3",
+      "mood": 5,
+      "accept": 258.1,
+      "decline": 258.1
+    },
+    {
+      "seed": 9,
+      "slot": 26,
+      "job": "16-0",
+      "mood": 28,
+      "accept": 9369.05,
+      "decline": 11217.87
+    },
+    {
+      "seed": 10,
+      "slot": 114,
+      "job": "108-0",
+      "mood": 27,
+      "accept": -45.75,
+      "decline": 751.05
+    },
+    {
+      "seed": 10,
+      "slot": 145,
+      "job": "144-0",
+      "mood": 0,
+      "accept": -1349.75,
+      "decline": 343.45
+    },
+    {
+      "seed": 11,
+      "slot": 58,
+      "job": "48-0",
+      "mood": 5,
+      "accept": -502.52,
+      "decline": 1811.94
+    },
+    {
+      "seed": 11,
+      "slot": 73,
+      "job": "68-4",
+      "mood": 3,
+      "accept": -751.52,
+      "decline": -751.52
+    },
+    {
+      "seed": 12,
+      "slot": 57,
+      "job": "52-2",
+      "mood": 30,
+      "accept": -20018.15,
+      "decline": -20018.15
+    },
+    {
+      "seed": 12,
+      "slot": 74,
+      "job": "64-1",
+      "mood": 0,
+      "accept": -20018.15,
+      "decline": -20018.15
+    },
+    {
+      "seed": 13,
+      "slot": 17,
+      "job": "16-2",
+      "mood": 42,
+      "accept": 8951.98,
+      "decline": 8951.98
+    },
+    {
+      "seed": 14,
+      "slot": 77,
+      "job": "64-2",
+      "mood": 2,
+      "accept": -22031.8,
+      "decline": -22031.8
+    },
+    {
+      "seed": 14,
+      "slot": 90,
+      "job": "72-3",
+      "mood": 0,
+      "accept": -22031.8,
+      "decline": -22031.8
+    },
+    {
+      "seed": 15,
+      "slot": 80,
+      "job": "72-4",
+      "mood": 36,
+      "accept": 1350.45,
+      "decline": 1512.3
+    },
+    {
+      "seed": 15,
+      "slot": 98,
+      "job": "84-0",
+      "mood": 0,
+      "accept": -21223.45,
+      "decline": -21223.45
+    },
+    {
+      "seed": 15,
+      "slot": 118,
+      "job": "104-3",
+      "mood": 0,
+      "accept": -21223.45,
+      "decline": -21223.45
+    },
+    {
+      "seed": 16,
+      "slot": 37,
+      "job": "28-2",
+      "mood": 19,
+      "accept": 222.55,
+      "decline": 222.55
+    },
+    {
+      "seed": 16,
+      "slot": 68,
+      "job": "60-0",
+      "mood": 3,
+      "accept": -23173.05,
+      "decline": -23173.05
+    },
+    {
+      "seed": 18,
+      "slot": 49,
+      "job": "40-1",
+      "mood": 2,
+      "accept": 816,
+      "decline": 816
+    },
+    {
+      "seed": 18,
+      "slot": 102,
+      "job": "96-1",
+      "mood": 0,
+      "accept": -21741.3,
+      "decline": -21741.3
+    },
+    {
+      "seed": 19,
+      "slot": 12,
+      "job": "8-3",
+      "mood": 45,
+      "accept": 8152.9,
+      "decline": 9248.5
+    },
+    {
+      "seed": 19,
+      "slot": 62,
+      "job": "56-1",
+      "mood": 0,
+      "accept": -21566.1,
+      "decline": -21566.1
+    },
+    {
+      "seed": 20,
+      "slot": 92,
+      "job": "84-2",
+      "mood": 0,
+      "accept": -20722.06,
+      "decline": -20722.06
+    },
+    {
+      "seed": 21,
+      "slot": 44,
+      "job": "32-0",
+      "mood": 3,
+      "accept": -20243.08,
+      "decline": -20243.08
+    },
+    {
+      "seed": 21,
+      "slot": 62,
+      "job": "52-2",
+      "mood": 0,
+      "accept": -20243.08,
+      "decline": -20243.08
+    },
+    {
+      "seed": 22,
+      "slot": 33,
+      "job": "32-0",
+      "mood": 2,
+      "accept": -760.8,
+      "decline": 318.2
+    },
+    {
+      "seed": 22,
+      "slot": 53,
+      "job": "44-4",
+      "mood": 10,
+      "accept": -20171.5,
+      "decline": -20171.5
+    },
+    {
+      "seed": 23,
+      "slot": 41,
+      "job": "40-1",
+      "mood": 40,
+      "accept": -4832.15,
+      "decline": -3205.35
+    },
+    {
+      "seed": 24,
+      "slot": 26,
+      "job": "20-3",
+      "mood": 31,
+      "accept": 11846.4,
+      "decline": 12095.4
+    },
+    {
+      "seed": 24,
+      "slot": 52,
+      "job": "48-0",
+      "mood": 32,
+      "accept": 2828.75,
+      "decline": 2828.75
+    },
+    {
+      "seed": 24,
+      "slot": 88,
+      "job": "80-4",
+      "mood": 3,
+      "accept": -634.15,
+      "decline": -634.15
+    },
+    {
+      "seed": 24,
+      "slot": 133,
+      "job": "128-3",
+      "mood": 14,
+      "accept": -21377.9,
+      "decline": -20589.4
+    },
+    {
+      "seed": 25,
+      "slot": 124,
+      "job": "116-2",
+      "mood": 30,
+      "accept": 1615.91,
+      "decline": 3998.01
+    },
+    {
+      "seed": 25,
+      "slot": 201,
+      "job": "192-1",
+      "mood": 2,
+      "accept": -1387.24,
+      "decline": -1387.24
+    },
+    {
+      "seed": 25,
+      "slot": 234,
+      "job": "232-1",
+      "mood": 37,
+      "accept": -21387.24,
+      "decline": -21387.24
+    },
+    {
+      "seed": 28,
+      "slot": 44,
+      "job": "32-4",
+      "mood": 15,
+      "accept": 39.95,
+      "decline": 1011.05
+    },
+    {
+      "seed": 29,
+      "slot": 49,
+      "job": "40-4",
+      "mood": 21,
+      "accept": 4098.65,
+      "decline": 4082.05
+    },
+    {
+      "seed": 29,
+      "slot": 148,
+      "job": "136-2",
+      "mood": 5,
+      "accept": -22212.95,
+      "decline": -22212.95
+    },
+    {
+      "seed": 30,
+      "slot": 57,
+      "job": "56-3",
+      "mood": 33,
+      "accept": -21779.62,
+      "decline": -21897.9
+    },
+    {
+      "seed": 30,
+      "slot": 69,
+      "job": "60-0",
+      "mood": 0,
+      "accept": -21779.62,
+      "decline": -21779.62
+    },
+    {
+      "seed": 32,
+      "slot": 40,
+      "job": "28-1",
+      "mood": 7,
+      "accept": -857.7,
+      "decline": -857.7
+    },
+    {
+      "seed": 33,
+      "slot": 46,
+      "job": "36-1",
+      "mood": 0,
+      "accept": -4533.15,
+      "decline": -4533.15
+    },
+    {
+      "seed": 33,
+      "slot": 73,
+      "job": "68-1",
+      "mood": 0,
+      "accept": -24769.7,
+      "decline": -24769.7
+    },
+    {
+      "seed": 34,
+      "slot": 57,
+      "job": "44-4",
+      "mood": 2,
+      "accept": -22499.85,
+      "decline": -22499.85
+    },
+    {
+      "seed": 34,
+      "slot": 69,
+      "job": "64-1",
+      "mood": 0,
+      "accept": -22499.85,
+      "decline": -22499.85
+    },
+    {
+      "seed": 35,
+      "slot": 17,
+      "job": "16-0",
+      "mood": 48,
+      "accept": 7982.95,
+      "decline": 9335.85
+    },
+    {
+      "seed": 35,
+      "slot": 72,
+      "job": "68-1",
+      "mood": 32,
+      "accept": 2188.95,
+      "decline": 636.85
+    },
+    {
+      "seed": 35,
+      "slot": 90,
+      "job": "88-1",
+      "mood": 0,
+      "accept": 254.15,
+      "decline": -20409.85
+    },
+    {
+      "seed": 35,
+      "slot": 113,
+      "job": "108-4",
+      "mood": 9,
+      "accept": -20256.3,
+      "decline": -21170.2
+    },
+    {
+      "seed": 36,
+      "slot": 61,
+      "job": "56-1",
+      "mood": 15,
+      "accept": 2350.6,
+      "decline": 3222.51
+    },
+    {
+      "seed": 36,
+      "slot": 86,
+      "job": "76-4",
+      "mood": 0,
+      "accept": 1303.9,
+      "decline": 1303.9
+    },
+    {
+      "seed": 36,
+      "slot": 114,
+      "job": "108-2",
+      "mood": 0,
+      "accept": 647.3,
+      "decline": 2730.6
+    },
+    {
+      "seed": 36,
+      "slot": 153,
+      "job": "152-1",
+      "mood": 13,
+      "accept": -382.8,
+      "decline": -382.8
+    },
+    {
+      "seed": 38,
+      "slot": 48,
+      "job": "44-3",
+      "mood": 26,
+      "accept": -2781.85,
+      "decline": -2781.85
+    },
+    {
+      "seed": 40,
+      "slot": 26,
+      "job": "20-0",
+      "mood": 19,
+      "accept": 9460.15,
+      "decline": 9377.15
+    },
+    {
+      "seed": 40,
+      "slot": 48,
+      "job": "48-3",
+      "mood": 13,
+      "accept": -20474.65,
+      "decline": -20474.65
+    },
+    {
+      "seed": 41,
+      "slot": 21,
+      "job": "4-0",
+      "mood": 37,
+      "accept": 8709.2,
+      "decline": 8609.6
+    },
+    {
+      "seed": 41,
+      "slot": 50,
+      "job": "48-3",
+      "mood": 11,
+      "accept": -403.9,
+      "decline": -1590.8
+    },
+    {
+      "seed": 42,
+      "slot": 49,
+      "job": "40-0",
+      "mood": 2,
+      "accept": -1196.34,
+      "decline": -1196.34
+    },
+    {
+      "seed": 43,
+      "slot": 29,
+      "job": "24-4",
+      "mood": 34,
+      "accept": -2428.47,
+      "decline": -220.67
+    },
+    {
+      "seed": 44,
+      "slot": 26,
+      "job": "20-1",
+      "mood": 22,
+      "accept": 9854.6,
+      "decline": 8626.2
+    },
+    {
+      "seed": 44,
+      "slot": 72,
+      "job": "60-1",
+      "mood": 0,
+      "accept": -21441.4,
+      "decline": -21441.4
+    },
+    {
+      "seed": 45,
+      "slot": 24,
+      "job": "16-0",
+      "mood": 42,
+      "accept": 8787.85,
+      "decline": 9945.7
+    },
+    {
+      "seed": 45,
+      "slot": 48,
+      "job": "36-3",
+      "mood": 19,
+      "accept": 1600.35,
+      "decline": 2496.75
+    },
+    {
+      "seed": 45,
+      "slot": 89,
+      "job": "88-4",
+      "mood": 11,
+      "accept": 1345.4,
+      "decline": 4320.95
+    },
+    {
+      "seed": 45,
+      "slot": 104,
+      "job": "96-3",
+      "mood": 3,
+      "accept": 1984.5,
+      "decline": 1071.5
+    },
+    {
+      "seed": 46,
+      "slot": 41,
+      "job": "28-2",
+      "mood": 19,
+      "accept": 816,
+      "decline": 816
+    },
+    {
+      "seed": 46,
+      "slot": 93,
+      "job": "80-2",
+      "mood": 0,
+      "accept": -22040.1,
+      "decline": -22040.1
+    },
+    {
+      "seed": 47,
+      "slot": 14,
+      "job": "12-1",
+      "mood": 27,
+      "accept": 6385,
+      "decline": 6385
+    },
+    {
+      "seed": 47,
+      "slot": 48,
+      "job": "40-0",
+      "mood": 22,
+      "accept": -3358.9,
+      "decline": -3358.9
+    },
+    {
+      "seed": 48,
+      "slot": 28,
+      "job": "16-3",
+      "mood": 18,
+      "accept": -3669.12,
+      "decline": -3669.12
+    },
+    {
+      "seed": 48,
+      "slot": 60,
+      "job": "56-4",
+      "mood": 0,
+      "accept": -22673.12,
+      "decline": -22673.12
+    },
+    {
+      "seed": 49,
+      "slot": 49,
+      "job": "44-3",
+      "mood": 34,
+      "accept": 3061.15,
+      "decline": 4513.65
+    },
+    {
+      "seed": 49,
+      "slot": 154,
+      "job": "152-3",
+      "mood": 0,
+      "accept": 1092.52,
+      "decline": 1092.52
+    },
+    {
+      "seed": 50,
+      "slot": 97,
+      "job": "88-2",
+      "mood": 4,
+      "accept": 2162.95,
+      "decline": 2162.95
+    },
+    {
+      "seed": 50,
+      "slot": 110,
+      "job": "108-4",
+      "mood": 0,
+      "accept": 3715.05,
+      "decline": 3715.05
+    },
+    {
+      "seed": 50,
+      "slot": 156,
+      "job": "148-3",
+      "mood": 11,
+      "accept": -478.25,
+      "decline": -478.25
+    },
+    {
+      "seed": 51,
+      "slot": 41,
+      "job": "36-0",
+      "mood": 30,
+      "accept": -578.2,
+      "decline": -578.2
+    },
+    {
+      "seed": 52,
+      "slot": 132,
+      "job": "128-1",
+      "mood": 3,
+      "accept": -2494.45,
+      "decline": -2494.45
+    },
+    {
+      "seed": 53,
+      "slot": 20,
+      "job": "16-3",
+      "mood": 49,
+      "accept": 8781.62,
+      "decline": 11111.85
+    },
+    {
+      "seed": 53,
+      "slot": 36,
+      "job": "28-4",
+      "mood": 23,
+      "accept": -879.28,
+      "decline": 1450.95
+    },
+    {
+      "seed": 54,
+      "slot": 44,
+      "job": "36-1",
+      "mood": 26,
+      "accept": 1824.25,
+      "decline": 1629.2
+    },
+    {
+      "seed": 55,
+      "slot": 61,
+      "job": "52-0",
+      "mood": 10,
+      "accept": -591.75,
+      "decline": -591.75
+    },
+    {
+      "seed": 57,
+      "slot": 37,
+      "job": "36-4",
+      "mood": 30,
+      "accept": 1278.31,
+      "decline": 2162.26
+    },
+    {
+      "seed": 58,
+      "slot": 21,
+      "job": "16-3",
+      "mood": 36,
+      "accept": 8812.54,
+      "decline": 7874.64
+    },
+    {
+      "seed": 58,
+      "slot": 50,
+      "job": "48-3",
+      "mood": 0,
+      "accept": 1774.44,
+      "decline": 1774.44
+    },
+    {
+      "seed": 58,
+      "slot": 74,
+      "job": "64-2",
+      "mood": 0,
+      "accept": -20782.86,
+      "decline": -20782.86
+    },
+    {
+      "seed": 60,
+      "slot": 50,
+      "job": "44-3",
+      "mood": 24,
+      "accept": 2567.5,
+      "decline": 1953.3
+    },
+    {
+      "seed": 60,
+      "slot": 77,
+      "job": "72-0",
+      "mood": 2,
+      "accept": 558,
+      "decline": 558
+    },
+    {
+      "seed": 60,
+      "slot": 104,
+      "job": "104-2",
+      "mood": 21,
+      "accept": -21194.2,
+      "decline": -20281.2
+    },
+    {
+      "seed": 61,
+      "slot": 77,
+      "job": "72-0",
+      "mood": 2,
+      "accept": 1699.05,
+      "decline": 1699.05
+    },
+    {
+      "seed": 61,
+      "slot": 152,
+      "job": "152-4",
+      "mood": 40,
+      "accept": 3846.05,
+      "decline": 3846.05
+    },
+    {
+      "seed": 61,
+      "slot": 192,
+      "job": "184-3",
+      "mood": 3,
+      "accept": 1064.65,
+      "decline": 1064.65
+    },
+    {
+      "seed": 62,
+      "slot": 22,
+      "job": "12-0",
+      "mood": 26,
+      "accept": 8094.17,
+      "decline": 8094.17
+    },
+    {
+      "seed": 62,
+      "slot": 76,
+      "job": "68-3",
+      "mood": 0,
+      "accept": -21940.23,
+      "decline": -21940.23
+    },
+    {
+      "seed": 65,
+      "slot": 69,
+      "job": "52-2",
+      "mood": 12,
+      "accept": -1312.19,
+      "decline": -1312.19
+    },
+    {
+      "seed": 65,
+      "slot": 96,
+      "job": "88-0",
+      "mood": 0,
+      "accept": -20673.09,
+      "decline": -20673.09
+    },
+    {
+      "seed": 67,
+      "slot": 78,
+      "job": "72-0",
+      "mood": 0,
+      "accept": -23357.66,
+      "decline": -23357.66
+    },
+    {
+      "seed": 69,
+      "slot": 38,
+      "job": "32-1",
+      "mood": 24,
+      "accept": 1492.25,
+      "decline": 3424.07
+    },
+    {
+      "seed": 69,
+      "slot": 92,
+      "job": "88-1",
+      "mood": 0,
+      "accept": 519.35,
+      "decline": 519.35
+    },
+    {
+      "seed": 70,
+      "slot": 58,
+      "job": "48-3",
+      "mood": 0,
+      "accept": -1147.85,
+      "decline": -1147.85
+    },
+    {
+      "seed": 72,
+      "slot": 28,
+      "job": "28-2",
+      "mood": 46,
+      "accept": -619.9,
+      "decline": -711.2
+    },
+    {
+      "seed": 72,
+      "slot": 46,
+      "job": "40-3",
+      "mood": 23,
+      "accept": 932.2,
+      "decline": 1845.2
+    },
+    {
+      "seed": 72,
+      "slot": 66,
+      "job": "8-3",
+      "mood": 41,
+      "accept": -1152,
+      "decline": -1152
+    },
+    {
+      "seed": 73,
+      "slot": 36,
+      "job": "32-4",
+      "mood": 35,
+      "accept": 1035.12,
+      "decline": 1856.82
+    },
+    {
+      "seed": 74,
+      "slot": 17,
+      "job": "16-0",
+      "mood": 48,
+      "accept": 11680.4,
+      "decline": 11680.4
+    },
+    {
+      "seed": 74,
+      "slot": 32,
+      "job": "28-4",
+      "mood": 27,
+      "accept": 757.9,
+      "decline": 3538.4
+    },
+    {
+      "seed": 75,
+      "slot": 69,
+      "job": "60-1",
+      "mood": 2,
+      "accept": 4052.1,
+      "decline": 3915.15
+    },
+    {
+      "seed": 75,
+      "slot": 104,
+      "job": "92-4",
+      "mood": 14,
+      "accept": 3129.9,
+      "decline": 3129.9
+    },
+    {
+      "seed": 75,
+      "slot": 177,
+      "job": "164-0",
+      "mood": 0,
+      "accept": -20988.7,
+      "decline": -20988.7
+    },
+    {
+      "seed": 76,
+      "slot": 37,
+      "job": "24-4",
+      "mood": 13,
+      "accept": 1836.9,
+      "decline": 1836.9
+    },
+    {
+      "seed": 76,
+      "slot": 98,
+      "job": "88-0",
+      "mood": 0,
+      "accept": -1659.2,
+      "decline": -1659.2
+    },
+    {
+      "seed": 78,
+      "slot": 70,
+      "job": "68-2",
+      "mood": 46,
+      "accept": -20180,
+      "decline": -20180
+    },
+    {
+      "seed": 80,
+      "slot": 17,
+      "job": "12-3",
+      "mood": 45,
+      "accept": 11285.32,
+      "decline": 11285.32
+    },
+    {
+      "seed": 80,
+      "slot": 57,
+      "job": "40-1",
+      "mood": 9,
+      "accept": 291.37,
+      "decline": 291.37
+    },
+    {
+      "seed": 80,
+      "slot": 116,
+      "job": "112-0",
+      "mood": 8,
+      "accept": -20066.43,
+      "decline": -20066.43
+    },
+    {
+      "seed": 81,
+      "slot": 38,
+      "job": "24-2",
+      "mood": 3,
+      "accept": 537.95,
+      "decline": 537.95
+    },
+    {
+      "seed": 81,
+      "slot": 60,
+      "job": "56-3",
+      "mood": 3,
+      "accept": -533.65,
+      "decline": -533.65
+    },
+    {
+      "seed": 83,
+      "slot": 80,
+      "job": "76-0",
+      "mood": 12,
+      "accept": 4795.15,
+      "decline": 4795.15
+    },
+    {
+      "seed": 83,
+      "slot": 104,
+      "job": "104-0",
+      "mood": 22,
+      "accept": 1889.25,
+      "decline": 3159.15
+    },
+    {
+      "seed": 83,
+      "slot": 132,
+      "job": "128-4",
+      "mood": 12,
+      "accept": -1307.15,
+      "decline": -1307.15
+    },
+    {
+      "seed": 85,
+      "slot": 53,
+      "job": "48-1",
+      "mood": 44,
+      "accept": 5057.3,
+      "decline": 4426.5
+    },
+    {
+      "seed": 85,
+      "slot": 68,
+      "job": "48-1",
+      "mood": 21,
+      "accept": 5247.3,
+      "decline": 2546.06
+    },
+    {
+      "seed": 85,
+      "slot": 82,
+      "job": "80-1",
+      "mood": 0,
+      "accept": 6957.1,
+      "decline": 6957.1
+    },
+    {
+      "seed": 85,
+      "slot": 124,
+      "job": "120-4",
+      "mood": 11,
+      "accept": 6988.5,
+      "decline": 6988.5
+    },
+    {
+      "seed": 85,
+      "slot": 177,
+      "job": "164-1",
+      "mood": 10,
+      "accept": 3343,
+      "decline": 2371.9
+    },
+    {
+      "seed": 85,
+      "slot": 229,
+      "job": "228-1",
+      "mood": 11,
+      "accept": 5706.7,
+      "decline": 7524.2
+    },
+    {
+      "seed": 86,
+      "slot": 21,
+      "job": "8-4",
+      "mood": 31,
+      "accept": 10427.1,
+      "decline": 11149.2
+    },
+    {
+      "seed": 86,
+      "slot": 78,
+      "job": "72-2",
+      "mood": 0,
+      "accept": 860.75,
+      "decline": 860.75
+    },
+    {
+      "seed": 86,
+      "slot": 101,
+      "job": "96-1",
+      "mood": 2,
+      "accept": -609.25,
+      "decline": -609.25
+    },
+    {
+      "seed": 87,
+      "slot": 33,
+      "job": "28-2",
+      "mood": 43,
+      "accept": 3650.45,
+      "decline": 3501.05
+    },
+    {
+      "seed": 87,
+      "slot": 109,
+      "job": "48-2",
+      "mood": 43,
+      "accept": 5283.75,
+      "decline": 6470.65
+    },
+    {
+      "seed": 87,
+      "slot": 181,
+      "job": "168-1",
+      "mood": 3,
+      "accept": -1085.05,
+      "decline": -1085.05
+    },
+    {
+      "seed": 88,
+      "slot": 32,
+      "job": "28-3",
+      "mood": 34,
+      "accept": -1524.4,
+      "decline": -1524.4
+    },
+    {
+      "seed": 90,
+      "slot": 24,
+      "job": "20-3",
+      "mood": 40,
+      "accept": 9580.5,
+      "decline": 9580.5
+    },
+    {
+      "seed": 90,
+      "slot": 44,
+      "job": "32-2",
+      "mood": 5,
+      "accept": -1292.2,
+      "decline": -1292.2
+    },
+    {
+      "seed": 90,
+      "slot": 72,
+      "job": "64-0",
+      "mood": 0,
+      "accept": -20653.1,
+      "decline": -20653.1
+    },
+    {
+      "seed": 91,
+      "slot": 32,
+      "job": "28-1",
+      "mood": 35,
+      "accept": 1720.7,
+      "decline": 666.6
+    },
+    {
+      "seed": 91,
+      "slot": 93,
+      "job": "84-4",
+      "mood": 0,
+      "accept": -22056.7,
+      "decline": -22056.7
+    },
+    {
+      "seed": 91,
+      "slot": 106,
+      "job": "104-0",
+      "mood": 0,
+      "accept": -22056.7,
+      "decline": -22056.7
+    },
+    {
+      "seed": 92,
+      "slot": 26,
+      "job": "20-3",
+      "mood": 28,
+      "accept": 10422.95,
+      "decline": 10286
+    },
+    {
+      "seed": 92,
+      "slot": 44,
+      "job": "32-3",
+      "mood": 14,
+      "accept": 15.05,
+      "decline": 15.05
+    },
+    {
+      "seed": 93,
+      "slot": 18,
+      "job": "12-3",
+      "mood": 34,
+      "accept": 5717.05,
+      "decline": 7999.55
+    },
+    {
+      "seed": 94,
+      "slot": 172,
+      "job": "168-1",
+      "mood": 3,
+      "accept": -960.55,
+      "decline": -960.55
+    },
+    {
+      "seed": 94,
+      "slot": 185,
+      "job": "180-1",
+      "mood": 23,
+      "accept": -1334.05,
+      "decline": -421.05
+    },
+    {
+      "seed": 95,
+      "slot": 48,
+      "job": "44-0",
+      "mood": 27,
+      "accept": 1762,
+      "decline": 1762
+    },
+    {
+      "seed": 95,
+      "slot": 97,
+      "job": "96-1",
+      "mood": 0,
+      "accept": -21518.3,
+      "decline": -21518.3
+    },
+    {
+      "seed": 96,
+      "slot": 34,
+      "job": "28-4",
+      "mood": 16,
+      "accept": -4425.45,
+      "decline": -3022.75
+    },
+    {
+      "seed": 98,
+      "slot": 56,
+      "job": "56-4",
+      "mood": 3,
+      "accept": -1919.95,
+      "decline": 628.15
+    },
+    {
+      "seed": 98,
+      "slot": 81,
+      "job": "72-2",
+      "mood": 2,
+      "accept": -20492.35,
+      "decline": -20492.35
+    },
+    {
+      "seed": 98,
+      "slot": 98,
+      "job": "84-0",
+      "mood": 0,
+      "accept": -20492.35,
+      "decline": -20492.35
+    },
+    {
+      "seed": 99,
+      "slot": 22,
+      "job": "16-0",
+      "mood": 27,
+      "accept": 9386.28,
+      "decline": 9812.9
+    },
+    {
+      "seed": 99,
+      "slot": 94,
+      "job": "80-4",
+      "mood": 0,
+      "accept": -20665.62,
+      "decline": -20665.62
+    },
+    {
+      "seed": 100,
+      "slot": 22,
+      "job": "20-2",
+      "mood": 48,
+      "accept": 8829.15,
+      "decline": 9924.75
+    }
+  ],
+  "p2": {
+    "loanRate": 0.53,
+    "rescued": [],
+    "harmed": [
+      4,
+      86,
+      92
+    ],
+    "loan": false,
+    "solo": 0,
+    "paidSolo": 0,
+    "target": 10,
+    "niche": false,
+    "paidNiche": false
+  },
+  "diagnostics": {
+    "none": {
+      "income14": 9120.993800000002,
+      "chapterCash": 1470.9937999999995,
+      "bankruptcy60": 0.01,
+      "n": 100,
+      "chapterLiquid": 1159.8683,
+      "sustained": 0.8,
+      "firstCrisis": 20,
+      "loanRuns": 0,
+      "orders14": 0,
+      "lowMoodBeforeShift": 0,
+      "lowMoodAfterShift": 0,
+      "energyBelow60": 0
+    },
+    "random": {
+      "income14": 6284.975600000001,
+      "chapterCash": -1349.0244000000002,
+      "bankruptcy60": 0.5,
+      "n": 100,
+      "chapterLiquid": -1536.7704000000003,
+      "sustained": 0.17,
+      "firstCrisis": 84,
+      "loanRuns": 0,
+      "orders14": 0,
+      "lowMoodBeforeShift": 0,
+      "lowMoodAfterShift": 0,
+      "energyBelow60": 0
+    },
+    "energy60": {
+      "income14": 9949.181200000006,
+      "chapterCash": 2296.2091999999984,
+      "bankruptcy60": 0.04,
+      "n": 100,
+      "chapterLiquid": 1983.2161999999987,
+      "sustained": 0.87,
+      "firstCrisis": 13,
+      "loanRuns": 0,
+      "orders14": 1916,
+      "lowMoodBeforeShift": 233,
+      "lowMoodAfterShift": 559,
+      "energyBelow60": 0
+    },
+    "always": {
+      "income14": 7612.577299999995,
+      "chapterCash": -123.0467,
+      "bankruptcy60": 0.96,
+      "n": 100,
+      "chapterLiquid": -467.7872000000001,
+      "sustained": 0.23,
+      "firstCrisis": 100,
+      "loanRuns": 0,
+      "orders14": 2652,
+      "lowMoodBeforeShift": 1010,
+      "lowMoodAfterShift": 1387,
+      "energyBelow60": 1257
+    },
+    "night": {
+      "income14": 778.5814999999999,
+      "chapterCash": -6989.854499999999,
+      "bankruptcy60": 1,
+      "n": 100,
+      "chapterLiquid": -7417.387500000001,
+      "sustained": 0,
+      "firstCrisis": 100,
+      "loanRuns": 0,
+      "orders14": 4105,
+      "lowMoodBeforeShift": 3057,
+      "lowMoodAfterShift": 3447,
+      "energyBelow60": 3137
+    },
+    "ahead": {
+      "income14": 9985.5223,
+      "chapterCash": 2263.2473000000005,
+      "bankruptcy60": 0.01,
+      "n": 100,
+      "chapterLiquid": 1960.5878000000002,
+      "sustained": 0.88,
+      "firstCrisis": 12,
+      "loanRuns": 0,
+      "orders14": 0,
+      "lowMoodBeforeShift": 0,
+      "lowMoodAfterShift": 0,
+      "energyBelow60": 0
+    },
+    "energy-ahead": {
+      "income14": 11408.686300000001,
+      "chapterCash": 3614.296299999998,
+      "bankruptcy60": 0,
+      "n": 100,
+      "chapterLiquid": 3336.0388000000003,
+      "sustained": 0.98,
+      "firstCrisis": 2,
+      "loanRuns": 0,
+      "orders14": 1715,
+      "lowMoodBeforeShift": 164,
+      "lowMoodAfterShift": 421,
+      "energyBelow60": 0
+    },
+    "random-loan": {
+      "income14": 6284.975600000001,
+      "chapterCash": -1349.0244000000002,
+      "bankruptcy60": 0.53,
+      "n": 100,
+      "chapterLiquid": -1536.7704000000003,
+      "sustained": 0.17,
+      "firstCrisis": 84,
+      "loanRuns": 84,
+      "orders14": 0,
+      "lowMoodBeforeShift": 0,
+      "lowMoodAfterShift": 0,
+      "energyBelow60": 0
+    },
+    "skilled": {
+      "income14": 11640.504999999997,
+      "chapterCash": 3872.6760000000013,
+      "bankruptcy60": 0,
+      "n": 100,
+      "chapterLiquid": 3597.282000000001,
+      "sustained": 0.98,
+      "firstCrisis": 4,
+      "loanRuns": 0,
+      "orders14": 1699,
+      "lowMoodBeforeShift": 144,
+      "lowMoodAfterShift": 412,
+      "energyBelow60": 0
+    }
+  },
+  "prefixes": [
+    [
+      1,
+      49,
+      "7239074c28a2a858f57ec0e09027799938a61e86227a0e9ecf4f86df2e9aa13e"
+    ],
+    [
+      1,
+      367,
+      "287579ad1d902f0f9f555f1673c2105efa5aa34eb2472e27b00b93e842f3e0da"
+    ],
+    [
+      2,
+      135,
+      "d91707a6e2ad5b5010735718c9b0b5e1d9b1f839b5fadade227ebef545745235"
+    ],
+    [
+      3,
+      166,
+      "a47178513a8fdf264a72b0eddd9d21c226bb200ca0a9d21d28153ada9bcc72cf"
+    ],
+    [
+      3,
+      226,
+      "dfbbb405305381dabab900bf7fa9d9f3707e48ac787244497e885e5224f8387e"
+    ],
+    [
+      3,
+      289,
+      "1b79daf3bacf2d115cf0bcb1f3059fa3bfed90c38aea8ce5d844c0d0b9646704"
+    ],
+    [
+      4,
+      418,
+      "5015e2be13a8d2f314a74ab09d36a5e28ff01fbe275e80820bb55e337b9a8f6a"
+    ],
+    [
+      5,
+      83,
+      "719d046bfd19ab9d3f426ada92f5fe5d2f97d41cf3c88cbae5c386407fa02a2c"
+    ],
+    [
+      5,
+      139,
+      "d7e7e16a2d2b1b84f3fd77ca3fb6f22c52bd74e1f7509d7e0d972b24c5a66c8c"
+    ],
+    [
+      5,
+      209,
+      "9ecc740713c394a0f19eae07c56a837a63ecad0b168b909795fc2cc4be8c7cd2"
+    ],
+    [
+      5,
+      287,
+      "08a3ea95f7e8a1efa47903dde18cb88f2da27b261117e0299d15bc8cab3ab548"
+    ],
+    [
+      6,
+      83,
+      "11bd2e705c029c46386608c3a8d57bfc7246a54a930a1dbf99b2ae4b681c3f0d"
+    ],
+    [
+      6,
+      131,
+      "277b4a61e2d5c7a24977fb7487ccb6fcf5a5049e30263092628705377b5b5584"
+    ],
+    [
+      6,
+      175,
+      "5270c69b4430b2e55d4ec35d26f18de5ef708b81cfc773edb3f84ffdaf4c5248"
+    ],
+    [
+      7,
+      73,
+      "59c3dc24192b29388bb3f59305715a24e853165ad3a5e5d8891f88779d79879e"
+    ],
+    [
+      7,
+      111,
+      "1f4034d270f246112ade4d0883a6bd18ce2a58ef1d5e6f47e31cd3224da420c1"
+    ],
+    [
+      7,
+      422,
+      "941cc679fd847a7701072de120227a17d1728da77052f3a1ecfc56f3a80847ff"
+    ],
+    [
+      7,
+      476,
+      "c62513dc309e405c31e7313b17f4619500dfa47991c8c62322cc7e17bf91a10b"
+    ],
+    [
+      7,
+      507,
+      "eec17f1d11b643070f75481daab0a2346ee119dfebb9d72e74a2ccdbc3f2be1a"
+    ],
+    [
+      8,
+      114,
+      "10a84f9c74b2f85ad1734b13e0940c9b6df8ce27212440947010eaad47212da4"
+    ],
+    [
+      8,
+      199,
+      "d88a87213e612511601650475e2f572b3b557f44492f1aa1bce3247e7856eaeb"
+    ],
+    [
+      8,
+      259,
+      "bd031e9ab54915aa851f3d3774ff6e4d50f50212c74e5be33e6d4d8214c216f0"
+    ],
+    [
+      9,
+      63,
+      "ee37f4a2506a88773f0432d1f91e52fcb4c8095d16f490a4d56144404480dc03"
+    ],
+    [
+      10,
+      291,
+      "ba61baaaec9cfd42ec5e078256a854e7edd9c52127224faf383c4b9cc6f446da"
+    ],
+    [
+      10,
+      366,
+      "4f00dd954f23b23dd2063bb7aae48126fc198dcf8e36dd13f90a3ea174516a43"
+    ],
+    [
+      11,
+      167,
+      "bb7875ed2ae94f2ffea22b5eac96dd6f0fce4e644f711f90e83cf7bbde778896"
+    ],
+    [
+      11,
+      199,
+      "86936a46f8911dd8d9292d293b2e5804135540a7ccb7a69070ef2f1b74e420f0"
+    ],
+    [
+      12,
+      150,
+      "2b8133578cf218a37a454f1d32b871e50afe98d464b3ac70bf673592af41aaf3"
+    ],
+    [
+      12,
+      182,
+      "fdb726959f7fa50235b6544da536bce69bdf04735aa876c2b9d4a25989f7fe12"
+    ],
+    [
+      13,
+      48,
+      "b835ec5d7e14f72b868bfbcc4859f597460e00c96260c43c32e0313e25e9f241"
+    ],
+    [
+      14,
+      198,
+      "992a425c1578e8aa230dd0847e551647bd4db2cefba2e3f6c9bd99100afd3dde"
+    ],
+    [
+      14,
+      230,
+      "70782048e5ec538418bc03e1ac5f650b28c7d23fd37210aee109724a5d57be2f"
+    ],
+    [
+      15,
+      162,
+      "b96e835fdd0f40ce7532a3e98dfd56a832562563eaf4b2b7f9185c337a8d8ee4"
+    ],
+    [
+      15,
+      213,
+      "fce0371f677650e9cba18c3cc750357119a83838cbcff5da9c5099d2b14fa96d"
+    ],
+    [
+      15,
+      252,
+      "8b3df1644eab400c1875fbd5520bf28ba6b4b4fc5830b98c92224eeedb5511eb"
+    ],
+    [
+      16,
+      102,
+      "bd216125ba7f0148f5d3734754b6bc644ca7606b716f53b2d75555c43035e5a9"
+    ],
+    [
+      16,
+      164,
+      "e6c0b12e3eba2f91e4fa610f736eb083e7175a9a2e5844b37bd2174780892409"
+    ],
+    [
+      18,
+      128,
+      "b55c219dcf7fe151e488a1b2387287a330b492c5506debef4b4d4e38b7045050"
+    ],
+    [
+      18,
+      249,
+      "65106068afa7409ea997a2a9b96227991029dea7ec36c3460f8aaec553a16a98"
+    ],
+    [
+      19,
+      43,
+      "9c84d8ceec8e74d6ba6daeadb4065b7b782596dd1b7d143f4994d9635401af54"
+    ],
+    [
+      19,
+      158,
+      "312fc2f7e1af150d16ec9c2881a56014031f444009ec037e673064be6f792ff5"
+    ],
+    [
+      20,
+      226,
+      "aade2ff76042a8b76f064a4e563afafe2b001a770b4061e2824d11cd28e044b4"
+    ],
+    [
+      21,
+      113,
+      "0eb6b22c91875367d78663609f09a7551140f311a9e82b4fa7d80bdde5a658ac"
+    ],
+    [
+      21,
+      157,
+      "bb07d80d746e18d02ec3bf68e4b49168b552c01cb5e68aafca96d7d65334bc1f"
+    ],
+    [
+      22,
+      80,
+      "c05336f0f73964ebf70fffa0060482a4a514cf71adab159efd8928886f180976"
+    ],
+    [
+      22,
+      126,
+      "7465464f31d230a8fbff07ab422c736af72d2cc471f59a12bc6d75a167083057"
+    ],
+    [
+      23,
+      115,
+      "38b25c32326b373c1a8f92d40abaf7621f6f9e6534530a1e6a517ffc9a94f55b"
+    ],
+    [
+      24,
+      75,
+      "e0efdacc2488820e578ef4843b82af8e8d3a0119a1617b4b77422afc20e84261"
+    ],
+    [
+      24,
+      127,
+      "eeea608ccc3b335678db84a3aec6fee47079c3dd4fa6a695ac258248e853a352"
+    ],
+    [
+      24,
+      205,
+      "047646f4985fa8157400a249aae1b91a4f2a0a666497f56143b65dd4452bdc08"
+    ],
+    [
+      24,
+      324,
+      "5afc8545978d3e05f990ebb9db9a8091a102ae54bd6246cc22674a9c31973d01"
+    ],
+    [
+      25,
+      275,
+      "d2decd229bb8ed2c06916138f106a5922e33305f4a8d35e071d00a06c9d0570f"
+    ],
+    [
+      25,
+      448,
+      "735817c68b99911894511db1601830b90b29db4c9f56bf672946217509f6125f"
+    ],
+    [
+      25,
+      530,
+      "4de42698faad278271d7e64fad6cfe6e4b077f1841892b9ba20e257e2739a4ae"
+    ],
+    [
+      28,
+      106,
+      "08d1c81dc9edfa840b3f2b44385e71c678d3c5e52a58361e1d2560cc7d5d145a"
+    ],
+    [
+      29,
+      130,
+      "0639ffa55f6a2eb41c348605d6132ccc82b4e12a939263fc5bcfe70f2b714c2a"
+    ],
+    [
+      29,
+      361,
+      "67ac5995f7835cf40d825b3eba8baa01130d92c88347027404be6b3a15a73e1e"
+    ],
+    [
+      30,
+      153,
+      "5ca190fde94387bc764f77595820febc9c47db839625f926d0491dba617d8af3"
+    ],
+    [
+      30,
+      191,
+      "5f0ef0a1645f19e911883873c812bc1025333eaf7747b4d69d78e062a2732506"
+    ],
+    [
+      32,
+      112,
+      "a7d795de4805d1c2be661759c2802691bb2453a7da357b12c67ec5cf80b29a0c"
+    ],
+    [
+      33,
+      120,
+      "228f8959fb3b9b4f293885db2d561cdb38f42218b453785c82a5fb7e9884eb46"
+    ],
+    [
+      33,
+      182,
+      "14ee2a69de0ac8d7b2802ae44de5a4cadd1a4eac8a6008b1af7d9594b8e86a84"
+    ],
+    [
+      34,
+      145,
+      "9138da5ffcd0f0e4b89fab81b15db0d6e4cce541563db95c3725491c873030de"
+    ],
+    [
+      34,
+      173,
+      "e12d26af4987073768068cceff97d2000c3b9ece429df939d7589d4dc97f9bd9"
+    ],
+    [
+      35,
+      50,
+      "443dd0c65335d8bb8741fd5c05785068998ed5eb65becc8d8f009bf0538a39bc"
+    ],
+    [
+      35,
+      177,
+      "91bf76771558aaa512fce69110181c2a3235852af334023cb6138444903035fe"
+    ],
+    [
+      35,
+      221,
+      "d79b83433329d75c3dcd2b345a86498626407d29adb1708fcd4f937404c48cef"
+    ],
+    [
+      35,
+      283,
+      "f207017a2d7f7229ee57c5b803b5df4eded000f2067273c3a8e0a88607707ed2"
+    ],
+    [
+      36,
+      151,
+      "b4e7efbc19f6fc65e82d0632ff071487d627cf47210575f035f014ff5c931056"
+    ],
+    [
+      36,
+      202,
+      "e58fbb576db72d661cce880ebd8676bac75f3653a24a77c224e05be45a56b6be"
+    ],
+    [
+      36,
+      257,
+      "0fa9f9fabb09370b1c6d8042e71a7567bbb00016d9e8ce6b3d677389f91ffadc"
+    ],
+    [
+      36,
+      335,
+      "48a543428953ec9fe458c257f42e6a88161b147d6661f2d04707d45919511d2a"
+    ],
+    [
+      38,
+      135,
+      "4bad3fb66cc8b0d04b4749fc32b1aac46249f0dcac1eb59fe113a73ff91f4029"
+    ],
+    [
+      40,
+      73,
+      "4b70b6cfe8154adb2489b1db085fff85e12f279432bcdbdab7674cb5327f97c7"
+    ],
+    [
+      40,
+      126,
+      "f3d9857fa2ee657237eac47a878c89adb1f26c62eff48daf3979c3726059c949"
+    ],
+    [
+      41,
+      54,
+      "fb22ba850564a0152e75484c7fb963ae48ecb2f0ecbc1086cf7bc79322158eea"
+    ],
+    [
+      41,
+      131,
+      "970a765cb1c2887311d41107ded003d8d0ce16b3dd2bcf3d9714f102cbf564f2"
+    ],
+    [
+      42,
+      113,
+      "e4b0907b26d4e4a75f61552aadeb865528cb67582c348fe0787345354ab98336"
+    ],
+    [
+      43,
+      74,
+      "0ddc1612b74539d9c7432bee72a7df3a0b3c759471b54c69b37907229d6771aa"
+    ],
+    [
+      44,
+      78,
+      "773070ffc339c20bfde97f468467d7f791798c2c68e5d14076a8408dd6b5b325"
+    ],
+    [
+      44,
+      201,
+      "f5bb2bfe9a129fba441ac9ce2aaf2e54f8e56e10784bceca34d1677171d13872"
+    ],
+    [
+      45,
+      60,
+      "daf28217507e7291fa54161d7703e8c51bb17f0cafb755fd60909ca774a455a4"
+    ],
+    [
+      45,
+      104,
+      "05ae20e67621c74140255f8e7372835d83aa1c78d6c367436d008d8e07c720b9"
+    ],
+    [
+      45,
+      204,
+      "863ee2fb6f5bcbae29ee95fcefcbf232b48c32b3dcb6df6ded9cc85f91faa3aa"
+    ],
+    [
+      45,
+      247,
+      "061d02e163015b879b3159411332eb7600226a142ad0788cb813d37a3d57eaa5"
+    ],
+    [
+      46,
+      106,
+      "8332bbc069cea6e0f26091a2707a7ed98a9d33e3322e4c5fc665aefa6335d3b1"
+    ],
+    [
+      46,
+      219,
+      "5f0f3ee61710bfab7e137bb4961b2c7394808519b385bfb35c70541679a13dba"
+    ],
+    [
+      47,
+      52,
+      "b2d9bc593440d511c856313f65ba2d4c1d3c5593c9899f4216f5561865908f6d"
+    ],
+    [
+      47,
+      128,
+      "4593d077d37f1723084681b30f3f03b0b61822fc639808accdb0d076fff2210a"
+    ],
+    [
+      48,
+      76,
+      "b2157513e48bf7619bba9ad41c122e90f9cd7b68b1137db17d89ec7321b63ce2"
+    ],
+    [
+      48,
+      161,
+      "404426dc0228dd2f7f155e8d66b661b9edc54d7403da32668aaa61cf5ba93891"
+    ],
+    [
+      49,
+      119,
+      "296120d5e074e5a97c22047dd6dc141db79d5204c35a5fc0b0fedd4285826ef9"
+    ],
+    [
+      49,
+      346,
+      "09e9ae96198c63a5fa7b3c009f69284259a8e3e97a60a3b006a616c5e4a99576"
+    ],
+    [
+      50,
+      237,
+      "95ec5024acdd6b6cc51768a01e659e8d864aab693ce973edeacd6a3666e3edb0"
+    ],
+    [
+      50,
+      275,
+      "9e4e8c078466b617f29eca2b1900d531cd4d0cdeeda2c3fcb2c1021f8546590d"
+    ],
+    [
+      50,
+      388,
+      "2cb4e39e36cf1417522bb95e5b813824b3f7e4aecc9b65549acc012519b4bc51"
+    ],
+    [
+      51,
+      114,
+      "ab412cbce15ac10a6300ec644f80320e4b863edde89664fe748750c940cf31d6"
+    ],
+    [
+      52,
+      342,
+      "6163caad929eb2dd2321f11ab196068eb96f49b735f65699211a43447d44c21f"
+    ],
+    [
+      53,
+      51,
+      "7de3cb6bab831817a3a7eccc01cea389007325dd7dbdcc944283c635e6db707c"
+    ],
+    [
+      53,
+      87,
+      "2ff33858273e4202f6c3134b6bdb5a2041cc6a94bacfa33037691ab3cc6ebd96"
+    ],
+    [
+      54,
+      104,
+      "7f4ad255acea55d4d2b49d266af541c8084a897e4cbc140dddd883bef174ca27"
+    ],
+    [
+      55,
+      168,
+      "c9632edc460ea1671468c5235036efbbfd059c849be2cc7a55d73037e9a1622c"
+    ],
+    [
+      57,
+      100,
+      "cb10aeefc6f93b440555dc07acc7c2b49661e4db25c32b91ef9af92fe0711dda"
+    ],
+    [
+      58,
+      65,
+      "d6479f9b990ff68c96a861705ee493a2ff9a1ff59f277cbb8042e9de597429b5"
+    ],
+    [
+      58,
+      142,
+      "e3aa69bbce99d6e59e235d23b223b758a1448c1937bba905d1b44f4fdeaea89c"
+    ],
+    [
+      58,
+      205,
+      "b72940e3c95033fd96eeb9f99738666c7c5a03d5b735cd524233c725818de03c"
+    ],
+    [
+      60,
+      139,
+      "f9fa86afe66280ecaf42d9783f957eac7a4a8c2694dbe5262bdabd08cdbb2a0f"
+    ],
+    [
+      60,
+      206,
+      "5e9ee12f479c7e2ad685e3e8b6192efe1796ab5d086ec76fe7206df54a7d18a6"
+    ],
+    [
+      60,
+      257,
+      "488ec266fc065f054fb3fcd043c0afe242aae4be47d4ed4c62456a0b27bcc161"
+    ],
+    [
+      61,
+      197,
+      "299300879cdb200320b5eeaf6c4c30401aef5657ef876575d0c5bb45c756354f"
+    ],
+    [
+      61,
+      364,
+      "813f36500ff8c9114292f9f65ee102dbcb4e3493f2de85be9193c1087ae31d4e"
+    ],
+    [
+      61,
+      455,
+      "a61938bbe738e7b2e0d204eebc263b48d5271022cb6d644d02ae40a2dc1c5a21"
+    ],
+    [
+      62,
+      64,
+      "e48d723066d38b3ba4626511545aa8c48e381c348bc30be54d0fd11e0f859b99"
+    ],
+    [
+      62,
+      189,
+      "4e41a9f811d6bf869b86060a11038dcabf2fbd1c4fba33a011cc65e771728e09"
+    ],
+    [
+      65,
+      165,
+      "71dcf43b49c1c011459dcd610387777fd351b9bd4814af7f49015274da9f818e"
+    ],
+    [
+      65,
+      223,
+      "579ee967e5494edf0cec333d7c3785cc131c6e51ace79e45d4f0f39bce0de669"
+    ],
+    [
+      67,
+      185,
+      "cd88f7facbc7d2c672484a3c976faabd443925353acb07e027ae12cf71969d41"
+    ],
+    [
+      69,
+      103,
+      "9b5669e1c3b8e5daa11b76db546ef80382300f82355a06d323c0b2bef1f92bb0"
+    ],
+    [
+      69,
+      232,
+      "6b753ea1350901043f4ddb5dc4fecaba8068f4ba85bb30ecd4c09be74e06064d"
+    ],
+    [
+      70,
+      152,
+      "0621d98c94bec3cbd8dfe01ef36a175bfef7374be9b2473e04ff1a0b9606b332"
+    ],
+    [
+      72,
+      62,
+      "89760f670ecb8b85bdca68e62bc9fdb6e394b89a4feddbdfbbb9b6aff41ca1a4"
+    ],
+    [
+      72,
+      100,
+      "d774338737236206fa9bdb71615d1c7b99512e0c3a3792e1a11df287553cee0c"
+    ],
+    [
+      72,
+      137,
+      "a7c042896609391c7192e094be95f5ed74cbd9e265cb9e8c9438095cfbf384e4"
+    ],
+    [
+      73,
+      110,
+      "04c2e03212d8522a20b7775882757ba06d65192779b89f63857217c1d239ae4a"
+    ],
+    [
+      74,
+      57,
+      "4606c363f0bee6301e6c75a6046d0f14c7bbbac8a20cc0340ddafe1303609a88"
+    ],
+    [
+      74,
+      102,
+      "90159c2595d11814eb05b47f33e9fa49d9953bae5bf7d2c5dc34d32dfe54e61f"
+    ],
+    [
+      75,
+      176,
+      "0319142df965468d7aa0748017fd876db2b2c156afbc9c832a66c2ae7536ef5f"
+    ],
+    [
+      75,
+      270,
+      "47289996ef4220b980881c2be5a88931347afa7e51e67703aa073fb6282359c8"
+    ],
+    [
+      75,
+      407,
+      "fc123172bf25b8d998d894e742d83e6872a2a49c39fbb3d4807ef27245f52a1e"
+    ],
+    [
+      76,
+      102,
+      "8c0b139939edfcef42593884da91bf6d8fc67814bccdbfe80eee7665f9dabc03"
+    ],
+    [
+      76,
+      241,
+      "1f8620a21e2af5cbb71aaeb03e8db841e7d72d08204213ce10364b106e16d525"
+    ],
+    [
+      78,
+      158,
+      "221972308c6c8f21848a532f5c0c20a7576ace0560c68cb5349cdff8d9a3cba8"
+    ],
+    [
+      80,
+      49,
+      "42b073a321c9575eed6d2fbb49cf805f7fcd86f31dca745735139413c460dc8d"
+    ],
+    [
+      80,
+      149,
+      "e32be47a3a04c53f4fcbaaf62d1419722b75fb3939fa76e07907eba0aeb0c170"
+    ],
+    [
+      80,
+      267,
+      "d7bc992f484ac36bd0b41b2b694798d3c228d50b29163de898d02a64744cab46"
+    ],
+    [
+      81,
+      104,
+      "841e8d4aad5ceecf2d4a6ba735e7278f3e86a73a4c8b5efe1f81860cd72aa0ab"
+    ],
+    [
+      81,
+      152,
+      "79377a8d42b40dfb451df17e03e44f3d2184cee6dceb52d5529bf2b8a359c50b"
+    ],
+    [
+      83,
+      218,
+      "14eee6e166e40cf865e6ab7c3893d623ab4abe6837b010b6dc82ca8f0acae7a4"
+    ],
+    [
+      83,
+      284,
+      "8d1c67f77061c131363a26f5562629a986e8b47153058c852c262fe2620725bb"
+    ],
+    [
+      83,
+      353,
+      "8e4a5bab40280542138212efba0e5fe558b873f8b486c3d01e051f00661173f2"
+    ],
+    [
+      85,
+      118,
+      "9b58d3ef2d1e83c4006599237592c676c58f9bd5da7b1a60b68416731fff5369"
+    ],
+    [
+      85,
+      147,
+      "f01d469cbef19b8e11dac3b95f2dd7d0d6ba3ef878ef1df4d57f0b2f4067845a"
+    ],
+    [
+      85,
+      188,
+      "4339dfa6db08a68347809ca054803087de7f0d3a1147442a85343c163c7279a1"
+    ],
+    [
+      85,
+      303,
+      "22b5f5b25d0f694a00a099600b8b3d377353d7d355a90f073ce18642f465f280"
+    ],
+    [
+      85,
+      429,
+      "c4b77d7df7f2d4c70adee5c93f0296290b33eb04de4338d8c26b874ce0186038"
+    ],
+    [
+      85,
+      573,
+      "2b77c3dd5f824b1a91179708f430fb160174f2ce20574ab4f073dffd01851614"
+    ],
+    [
+      86,
+      59,
+      "17a92c808efd739b6b3467732a097c8a0c42138945faac175ed46332c5f49770"
+    ],
+    [
+      86,
+      206,
+      "15ed24d2d0a698232e46a0d43ef20901b6b8298fa3328e95ef39afcf7624bce1"
+    ],
+    [
+      86,
+      251,
+      "b058f3acea2f7ed5f508f518ff2f8961ecfe3a86e32b5a80606f549a21d13fed"
+    ],
+    [
+      87,
+      89,
+      "87b532ce4eddb3a1edddd629cf86583aaa43569a3f5e04203bfd8382d92fdf7a"
+    ],
+    [
+      87,
+      251,
+      "86ace5ff8894faad055815711b2a289f468444fc8e3bdece6f7391b66a1c9471"
+    ],
+    [
+      87,
+      428,
+      "fcceaabe0b0a7e5db63de22716f87d2f4ffa1048cef0d987f2c20079cc038608"
+    ],
+    [
+      88,
+      74,
+      "f0544cc9d683f3c8c47f10b9bea7d48da9cec1692fcf6cd21f1d1951ec6e29a7"
+    ],
+    [
+      90,
+      66,
+      "c5c6294d68b1f769f95c64c9e1eb91f756c2c44bb4141f682502fb39ffeb3363"
+    ],
+    [
+      90,
+      110,
+      "e53747eec82da23b2e622b9af0e2fba43ff99a45f129bc34d159bc6e5e0b4e53"
+    ],
+    [
+      90,
+      163,
+      "2660d63cb61da75f4033d5c672272abb9d909c05083413bbf00d070b6359e993"
+    ],
+    [
+      91,
+      87,
+      "5656ac8c474ef6192c28c40eb9d291e86b191b6b83cdfcc2bcdb5f72003ec48d"
+    ],
+    [
+      91,
+      240,
+      "117b6b59f5fbf6541d0b9d988d98e95d375956a7e92c22a5427ea8140b0a6f65"
+    ],
+    [
+      91,
+      276,
+      "1050a2c019d5d0ba1e66a9d42ed0ec0593a2c54a1465d53e1c3a65bf49680e5f"
+    ],
+    [
+      92,
+      76,
+      "fe3f59927e23f5b2d5696781347bfc4a91d4c38e4e76a3f96ef2673912208990"
+    ],
+    [
+      92,
+      115,
+      "71f406066d4151a4cf336d2634a9733103dcb797e0f5f750bfcd0698a9d40331"
+    ],
+    [
+      93,
+      51,
+      "cb928373f2cf6dc50f10d2e8b5c3b31014f8fe5aaf226c5df5acd0671814d731"
+    ],
+    [
+      94,
+      387,
+      "db13411c2f002a0b4ef7ac376715da877db6f9d2b5269b1af1d4cb3b74b82cbd"
+    ],
+    [
+      94,
+      415,
+      "18cdb164c83519ed1a0bb3fe3802f52e97687cafc30f4e4ef940d23874abbc33"
+    ],
+    [
+      95,
+      115,
+      "bbb5be813caf2dba713ee638732f8c57c89884f7463c8108a558b23df7479c64"
+    ],
+    [
+      95,
+      220,
+      "f2f13fd004b53ce6bc0f490a80c6a940e36e5cd38e3d7a26695feb74d90962c9"
+    ],
+    [
+      96,
+      97,
+      "8ba1c9aa6e516b94c4361cb92402f848e64e0ac9bc3107bc4f1cc79c779b1e2a"
+    ],
+    [
+      98,
+      141,
+      "0ff0edd0fd7737655bf21202722989e88d9b7386dd431a51feb4e4346fda9b99"
+    ],
+    [
+      98,
+      191,
+      "d27ce85d513d312d807874377cdef372b8dea61d64ac755ce04c1f4e9b186793"
+    ],
+    [
+      98,
+      224,
+      "359118fa25713888034feffbca5158d47326fda3e9ff43b34593cf5912d6d038"
+    ],
+    [
+      99,
+      62,
+      "6c24d45406599a2158939f894ea00bd9ce9ddca026032a05911b4328eb65c41b"
+    ],
+    [
+      99,
+      239,
+      "b12caede75071d98a640b36af81bc211009277a54711a552403fa89f207261ad"
+    ],
+    [
+      100,
+      68,
+      "5645541b2f6679b337965468653236540b8a5e45f0814cc1ee43a0af1b95acde"
+    ]
+  ],
+  "failures": {
+    "solvency": [
+      [
+        1,
+        96
+      ],
+      [
+        33,
+        112
+      ],
+      [
+        38,
+        126
+      ],
+      [
+        39,
+        126
+      ],
+      [
+        45,
+        96
+      ],
+      [
+        48,
+        128
+      ],
+      [
+        57,
+        116
+      ],
+      [
+        60,
+        117
+      ],
+      [
+        61,
+        110
+      ],
+      [
+        62,
+        122
+      ],
+      [
+        63,
+        92
+      ],
+      [
+        66,
+        123
+      ],
+      [
+        70,
+        124
+      ],
+      [
+        72,
+        93
+      ],
+      [
+        74,
+        95
+      ],
+      [
+        78,
+        110
+      ],
+      [
+        79,
+        103
+      ],
+      [
+        92,
+        122
+      ],
+      [
+        93,
+        115
+      ]
+    ],
+    "sustained": [
+      1,
+      17,
+      33,
+      38,
+      39,
+      45,
+      48,
+      57,
+      60,
+      61,
+      62,
+      63,
+      66,
+      70,
+      72,
+      74,
+      78,
+      79,
+      92,
+      93
+    ],
+    "randomBankruptcy": [
+      1,
+      5,
+      6,
+      9,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      22,
+      24,
+      25,
+      27,
+      28,
+      29,
+      32,
+      33,
+      36,
+      38,
+      42,
+      43,
+      45,
+      46,
+      50,
+      51,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      61,
+      62,
+      65,
+      68,
+      70,
+      71,
+      73,
+      75,
+      77,
+      78,
+      82,
+      90,
+      94,
+      98,
+      100
+    ],
+    "tip": [
+      [
+        2,
+        135,
+        46,
+        "28-4",
+        0,
+        0
+      ],
+      [
+        3,
+        166,
+        62,
+        "56-3",
+        0,
+        0
+      ],
+      [
+        3,
+        226,
+        90,
+        "88-2",
+        0,
+        0
+      ],
+      [
+        3,
+        289,
+        118,
+        "116-2",
+        0,
+        0
+      ],
+      [
+        5,
+        287,
+        121,
+        "120-0",
+        2,
+        0
+      ],
+      [
+        6,
+        83,
+        32,
+        "28-2",
+        28,
+        -1265.75
+      ],
+      [
+        6,
+        131,
+        53,
+        "48-4",
+        13,
+        0
+      ],
+      [
+        6,
+        175,
+        72,
+        "68-2",
+        4,
+        0
+      ],
+      [
+        7,
+        73,
+        25,
+        "16-1",
+        28,
+        0
+      ],
+      [
+        7,
+        422,
+        180,
+        "176-1",
+        3,
+        0
+      ],
+      [
+        8,
+        114,
+        42,
+        "40-4",
+        38,
+        0
+      ],
+      [
+        8,
+        199,
+        73,
+        "68-4",
+        4,
+        0
+      ],
+      [
+        8,
+        259,
+        96,
+        "88-3",
+        5,
+        0
+      ],
+      [
+        11,
+        199,
+        73,
+        "68-4",
+        3,
+        0
+      ],
+      [
+        12,
+        150,
+        57,
+        "52-2",
+        30,
+        0
+      ],
+      [
+        12,
+        182,
+        74,
+        "64-1",
+        0,
+        0
+      ],
+      [
+        13,
+        48,
+        17,
+        "16-2",
+        42,
+        0
+      ],
+      [
+        14,
+        198,
+        77,
+        "64-2",
+        2,
+        0
+      ],
+      [
+        14,
+        230,
+        90,
+        "72-3",
+        0,
+        0
+      ],
+      [
+        15,
+        213,
+        98,
+        "84-0",
+        0,
+        0
+      ],
+      [
+        15,
+        252,
+        118,
+        "104-3",
+        0,
+        0
+      ],
+      [
+        16,
+        102,
+        37,
+        "28-2",
+        19,
+        0
+      ],
+      [
+        16,
+        164,
+        68,
+        "60-0",
+        3,
+        0
+      ],
+      [
+        18,
+        128,
+        49,
+        "40-1",
+        2,
+        0
+      ],
+      [
+        18,
+        249,
+        102,
+        "96-1",
+        0,
+        0
+      ],
+      [
+        19,
+        158,
+        62,
+        "56-1",
+        0,
+        0
+      ],
+      [
+        20,
+        226,
+        92,
+        "84-2",
+        0,
+        0
+      ],
+      [
+        21,
+        113,
+        44,
+        "32-0",
+        3,
+        0
+      ],
+      [
+        21,
+        157,
+        62,
+        "52-2",
+        0,
+        0
+      ],
+      [
+        22,
+        126,
+        53,
+        "44-4",
+        10,
+        0
+      ],
+      [
+        24,
+        127,
+        52,
+        "48-0",
+        32,
+        0
+      ],
+      [
+        24,
+        205,
+        88,
+        "80-4",
+        3,
+        0
+      ],
+      [
+        25,
+        448,
+        201,
+        "192-1",
+        2,
+        0
+      ],
+      [
+        25,
+        530,
+        234,
+        "232-1",
+        37,
+        0
+      ],
+      [
+        29,
+        130,
+        49,
+        "40-4",
+        21,
+        -16.599999999999454
+      ],
+      [
+        29,
+        361,
+        148,
+        "136-2",
+        5,
+        0
+      ],
+      [
+        30,
+        153,
+        57,
+        "56-3",
+        33,
+        -118.28000000000247
+      ],
+      [
+        30,
+        191,
+        69,
+        "60-0",
+        0,
+        0
+      ],
+      [
+        32,
+        112,
+        40,
+        "28-1",
+        7,
+        0
+      ],
+      [
+        33,
+        120,
+        46,
+        "36-1",
+        0,
+        0
+      ],
+      [
+        33,
+        182,
+        73,
+        "68-1",
+        0,
+        0
+      ],
+      [
+        34,
+        145,
+        57,
+        "44-4",
+        2,
+        0
+      ],
+      [
+        34,
+        173,
+        69,
+        "64-1",
+        0,
+        0
+      ],
+      [
+        35,
+        177,
+        72,
+        "68-1",
+        32,
+        -1552.1
+      ],
+      [
+        35,
+        221,
+        90,
+        "88-1",
+        0,
+        -20664
+      ],
+      [
+        35,
+        283,
+        113,
+        "108-4",
+        9,
+        -913.9000000000015
+      ],
+      [
+        36,
+        202,
+        86,
+        "76-4",
+        0,
+        0
+      ],
+      [
+        36,
+        335,
+        153,
+        "152-1",
+        13,
+        0
+      ],
+      [
+        38,
+        135,
+        48,
+        "44-3",
+        26,
+        0
+      ],
+      [
+        40,
+        73,
+        26,
+        "20-0",
+        19,
+        -83
+      ],
+      [
+        40,
+        126,
+        48,
+        "48-3",
+        13,
+        0
+      ],
+      [
+        41,
+        54,
+        21,
+        "4-0",
+        37,
+        -99.60000000000036
+      ],
+      [
+        41,
+        131,
+        50,
+        "48-3",
+        11,
+        -1186.9
+      ],
+      [
+        42,
+        113,
+        49,
+        "40-0",
+        2,
+        0
+      ],
+      [
+        44,
+        78,
+        26,
+        "20-1",
+        22,
+        -1228.3999999999996
+      ],
+      [
+        44,
+        201,
+        72,
+        "60-1",
+        0,
+        0
+      ],
+      [
+        45,
+        247,
+        104,
+        "96-3",
+        3,
+        -913
+      ],
+      [
+        46,
+        106,
+        41,
+        "28-2",
+        19,
+        0
+      ],
+      [
+        46,
+        219,
+        93,
+        "80-2",
+        0,
+        0
+      ],
+      [
+        47,
+        52,
+        14,
+        "12-1",
+        27,
+        0
+      ],
+      [
+        47,
+        128,
+        48,
+        "40-0",
+        22,
+        0
+      ],
+      [
+        48,
+        76,
+        28,
+        "16-3",
+        18,
+        0
+      ],
+      [
+        48,
+        161,
+        60,
+        "56-4",
+        0,
+        0
+      ],
+      [
+        49,
+        346,
+        154,
+        "152-3",
+        0,
+        0
+      ],
+      [
+        50,
+        237,
+        97,
+        "88-2",
+        4,
+        0
+      ],
+      [
+        50,
+        275,
+        110,
+        "108-4",
+        0,
+        0
+      ],
+      [
+        50,
+        388,
+        156,
+        "148-3",
+        11,
+        0
+      ],
+      [
+        51,
+        114,
+        41,
+        "36-0",
+        30,
+        0
+      ],
+      [
+        52,
+        342,
+        132,
+        "128-1",
+        3,
+        0
+      ],
+      [
+        54,
+        104,
+        44,
+        "36-1",
+        26,
+        -195.04999999999995
+      ],
+      [
+        55,
+        168,
+        61,
+        "52-0",
+        10,
+        0
+      ],
+      [
+        58,
+        65,
+        21,
+        "16-3",
+        36,
+        -937.9000000000005
+      ],
+      [
+        58,
+        142,
+        50,
+        "48-3",
+        0,
+        0
+      ],
+      [
+        58,
+        205,
+        74,
+        "64-2",
+        0,
+        0
+      ],
+      [
+        60,
+        139,
+        50,
+        "44-3",
+        24,
+        -614.2
+      ],
+      [
+        60,
+        206,
+        77,
+        "72-0",
+        2,
+        0
+      ],
+      [
+        61,
+        197,
+        77,
+        "72-0",
+        2,
+        0
+      ],
+      [
+        61,
+        364,
+        152,
+        "152-4",
+        40,
+        0
+      ],
+      [
+        61,
+        455,
+        192,
+        "184-3",
+        3,
+        0
+      ],
+      [
+        62,
+        64,
+        22,
+        "12-0",
+        26,
+        0
+      ],
+      [
+        62,
+        189,
+        76,
+        "68-3",
+        0,
+        0
+      ],
+      [
+        65,
+        165,
+        69,
+        "52-2",
+        12,
+        0
+      ],
+      [
+        65,
+        223,
+        96,
+        "88-0",
+        0,
+        0
+      ],
+      [
+        67,
+        185,
+        78,
+        "72-0",
+        0,
+        0
+      ],
+      [
+        69,
+        232,
+        92,
+        "88-1",
+        0,
+        0
+      ],
+      [
+        70,
+        152,
+        58,
+        "48-3",
+        0,
+        0
+      ],
+      [
+        72,
+        62,
+        28,
+        "28-2",
+        46,
+        -91.30000000000007
+      ],
+      [
+        72,
+        137,
+        66,
+        "8-3",
+        41,
+        0
+      ],
+      [
+        74,
+        57,
+        17,
+        "16-0",
+        48,
+        0
+      ],
+      [
+        75,
+        176,
+        69,
+        "60-1",
+        2,
+        -136.94999999999982
+      ],
+      [
+        75,
+        270,
+        104,
+        "92-4",
+        14,
+        0
+      ],
+      [
+        75,
+        407,
+        177,
+        "164-0",
+        0,
+        0
+      ],
+      [
+        76,
+        102,
+        37,
+        "24-4",
+        13,
+        0
+      ],
+      [
+        76,
+        241,
+        98,
+        "88-0",
+        0,
+        0
+      ],
+      [
+        78,
+        158,
+        70,
+        "68-2",
+        46,
+        0
+      ],
+      [
+        80,
+        49,
+        17,
+        "12-3",
+        45,
+        0
+      ],
+      [
+        80,
+        149,
+        57,
+        "40-1",
+        9,
+        0
+      ],
+      [
+        80,
+        267,
+        116,
+        "112-0",
+        8,
+        0
+      ],
+      [
+        81,
+        104,
+        38,
+        "24-2",
+        3,
+        0
+      ],
+      [
+        81,
+        152,
+        60,
+        "56-3",
+        3,
+        0
+      ],
+      [
+        83,
+        218,
+        80,
+        "76-0",
+        12,
+        0
+      ],
+      [
+        83,
+        353,
+        132,
+        "128-4",
+        12,
+        0
+      ],
+      [
+        85,
+        118,
+        53,
+        "48-1",
+        44,
+        -630.8000000000002
+      ],
+      [
+        85,
+        147,
+        68,
+        "48-1",
+        21,
+        -2701.2400000000002
+      ],
+      [
+        85,
+        188,
+        82,
+        "80-1",
+        0,
+        0
+      ],
+      [
+        85,
+        303,
+        124,
+        "120-4",
+        11,
+        0
+      ],
+      [
+        85,
+        429,
+        177,
+        "164-1",
+        10,
+        -971.0999999999999
+      ],
+      [
+        86,
+        206,
+        78,
+        "72-2",
+        0,
+        0
+      ],
+      [
+        86,
+        251,
+        101,
+        "96-1",
+        2,
+        0
+      ],
+      [
+        87,
+        89,
+        33,
+        "28-2",
+        43,
+        -149.39999999999964
+      ],
+      [
+        87,
+        428,
+        181,
+        "168-1",
+        3,
+        0
+      ],
+      [
+        88,
+        74,
+        32,
+        "28-3",
+        34,
+        0
+      ],
+      [
+        90,
+        66,
+        24,
+        "20-3",
+        40,
+        0
+      ],
+      [
+        90,
+        110,
+        44,
+        "32-2",
+        5,
+        0
+      ],
+      [
+        90,
+        163,
+        72,
+        "64-0",
+        0,
+        0
+      ],
+      [
+        91,
+        87,
+        32,
+        "28-1",
+        35,
+        -1054.1
+      ],
+      [
+        91,
+        240,
+        93,
+        "84-4",
+        0,
+        0
+      ],
+      [
+        91,
+        276,
+        106,
+        "104-0",
+        0,
+        0
+      ],
+      [
+        92,
+        76,
+        26,
+        "20-3",
+        28,
+        -136.95000000000073
+      ],
+      [
+        92,
+        115,
+        44,
+        "32-3",
+        14,
+        0
+      ],
+      [
+        94,
+        387,
+        172,
+        "168-1",
+        3,
+        0
+      ],
+      [
+        95,
+        115,
+        48,
+        "44-0",
+        27,
+        0
+      ],
+      [
+        95,
+        220,
+        97,
+        "96-1",
+        0,
+        0
+      ],
+      [
+        98,
+        191,
+        81,
+        "72-2",
+        2,
+        0
+      ],
+      [
+        98,
+        224,
+        98,
+        "84-0",
+        0,
+        0
+      ],
+      [
+        99,
+        239,
+        94,
+        "80-4",
+        0,
+        0
+      ]
+    ]
+  },
+  "firstCrises": {
+    "value": [
+      {
+        "seed": 1,
+        "prefix": 96,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -803.96,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -803.96,
+        "bankrupt": false
+      },
+      {
+        "seed": 17,
+        "prefix": 173,
+        "crisis": 84,
+        "slot": 84,
+        "cash": -35.65,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -35.65,
+        "bankrupt": false
+      },
+      {
+        "seed": 33,
+        "prefix": 112,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -109.45,
+        "loan": 0,
+        "advances": 896.3999999999999,
+        "liquid": -1005.85,
+        "bankrupt": false
+      },
+      {
+        "seed": 38,
+        "prefix": 126,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 583.8,
+        "loan": 0,
+        "advances": 921.3,
+        "liquid": -337.5,
+        "bankrupt": false
+      },
+      {
+        "seed": 39,
+        "prefix": 126,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 529.86,
+        "loan": 0,
+        "advances": 672.3,
+        "liquid": -142.44,
+        "bankrupt": false
+      },
+      {
+        "seed": 45,
+        "prefix": 96,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -673.85,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -673.85,
+        "bankrupt": false
+      },
+      {
+        "seed": 48,
+        "prefix": 128,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 497.89,
+        "loan": 0,
+        "advances": 572.7,
+        "liquid": -74.81,
+        "bankrupt": false
+      },
+      {
+        "seed": 57,
+        "prefix": 116,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -237.49,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -561.19,
+        "bankrupt": false
+      },
+      {
+        "seed": 60,
+        "prefix": 117,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1098.61,
+        "loan": 0,
+        "advances": 348.6,
+        "liquid": -1447.21,
+        "bankrupt": false
+      },
+      {
+        "seed": 61,
+        "prefix": 110,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1425,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -1748.7,
+        "bankrupt": false
+      },
+      {
+        "seed": 62,
+        "prefix": 122,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -263,
+        "loan": 0,
+        "advances": 423.3,
+        "liquid": -686.3,
+        "bankrupt": false
+      },
+      {
+        "seed": 63,
+        "prefix": 92,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1171.85,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1171.85,
+        "bankrupt": false
+      },
+      {
+        "seed": 66,
+        "prefix": 123,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -378.59,
+        "loan": 0,
+        "advances": 298.8,
+        "liquid": -677.39,
+        "bankrupt": false
+      },
+      {
+        "seed": 70,
+        "prefix": 124,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 396.85,
+        "loan": 0,
+        "advances": 547.8,
+        "liquid": -150.95,
+        "bankrupt": false
+      },
+      {
+        "seed": 72,
+        "prefix": 93,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -482.95,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -482.95,
+        "bankrupt": false
+      },
+      {
+        "seed": 74,
+        "prefix": 95,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1424.39,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1424.39,
+        "bankrupt": false
+      },
+      {
+        "seed": 78,
+        "prefix": 110,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -731.74,
+        "loan": 0,
+        "advances": 547.8,
+        "liquid": -1279.54,
+        "bankrupt": false
+      },
+      {
+        "seed": 79,
+        "prefix": 103,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -408.25,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -408.25,
+        "bankrupt": false
+      },
+      {
+        "seed": 92,
+        "prefix": 122,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1800.99,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -2124.69,
+        "bankrupt": false
+      },
+      {
+        "seed": 93,
+        "prefix": 115,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 327.54,
+        "loan": 0,
+        "advances": 784.3499999999999,
+        "liquid": -456.81,
+        "bankrupt": false
+      }
+    ],
+    "greedy": [
+      {
+        "seed": 1,
+        "prefix": 68,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3724.1,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -3724.1,
+        "bankrupt": false
+      },
+      {
+        "seed": 2,
+        "prefix": 100,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -949,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -949,
+        "bankrupt": false
+      },
+      {
+        "seed": 4,
+        "prefix": 79,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2374.74,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2374.74,
+        "bankrupt": false
+      },
+      {
+        "seed": 5,
+        "prefix": 74,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2300.65,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2300.65,
+        "bankrupt": false
+      },
+      {
+        "seed": 6,
+        "prefix": 84,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2416.02,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -2689.92,
+        "bankrupt": false
+      },
+      {
+        "seed": 7,
+        "prefix": 85,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1595.58,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1595.58,
+        "bankrupt": false
+      },
+      {
+        "seed": 8,
+        "prefix": 83,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2139.63,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2139.63,
+        "bankrupt": false
+      },
+      {
+        "seed": 9,
+        "prefix": 69,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3861.05,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -3861.05,
+        "bankrupt": false
+      },
+      {
+        "seed": 10,
+        "prefix": 95,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -347.05,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -347.05,
+        "bankrupt": false
+      },
+      {
+        "seed": 11,
+        "prefix": 92,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1358.6,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1358.6,
+        "bankrupt": false
+      },
+      {
+        "seed": 12,
+        "prefix": 80,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2267.25,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2267.25,
+        "bankrupt": false
+      },
+      {
+        "seed": 13,
+        "prefix": 78,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2396.1,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2396.1,
+        "bankrupt": false
+      },
+      {
+        "seed": 14,
+        "prefix": 89,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -74.37,
+        "loan": 0,
+        "advances": 236.55,
+        "liquid": -310.92,
+        "bankrupt": false
+      },
+      {
+        "seed": 15,
+        "prefix": 71,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2491.55,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2491.55,
+        "bankrupt": false
+      },
+      {
+        "seed": 16,
+        "prefix": 86,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -991.33,
+        "loan": 0,
+        "advances": 298.8,
+        "liquid": -1290.13,
+        "bankrupt": false
+      },
+      {
+        "seed": 17,
+        "prefix": 100,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1930.48,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1930.48,
+        "bankrupt": false
+      },
+      {
+        "seed": 18,
+        "prefix": 92,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2092.33,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -2366.23,
+        "bankrupt": false
+      },
+      {
+        "seed": 19,
+        "prefix": 103,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1615.48,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -1889.38,
+        "bankrupt": false
+      },
+      {
+        "seed": 20,
+        "prefix": 93,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1566.1,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -1840,
+        "bankrupt": false
+      },
+      {
+        "seed": 21,
+        "prefix": 94,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -551.84,
+        "loan": 0,
+        "advances": 298.8,
+        "liquid": -850.64,
+        "bankrupt": false
+      },
+      {
+        "seed": 22,
+        "prefix": 80,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2524.75,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2524.75,
+        "bankrupt": false
+      },
+      {
+        "seed": 23,
+        "prefix": 94,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1192.4,
+        "loan": 0,
+        "advances": 597.5999999999999,
+        "liquid": -1790,
+        "bankrupt": false
+      },
+      {
+        "seed": 25,
+        "prefix": 86,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -4251.15,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -4525.05,
+        "bankrupt": false
+      },
+      {
+        "seed": 26,
+        "prefix": 77,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2578.7,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2578.7,
+        "bankrupt": false
+      },
+      {
+        "seed": 27,
+        "prefix": 87,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1803.69,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1803.69,
+        "bankrupt": false
+      },
+      {
+        "seed": 28,
+        "prefix": 79,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2852.6,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2852.6,
+        "bankrupt": false
+      },
+      {
+        "seed": 29,
+        "prefix": 99,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -825.32,
+        "loan": 0,
+        "advances": 547.8,
+        "liquid": -1373.12,
+        "bankrupt": false
+      },
+      {
+        "seed": 30,
+        "prefix": 98,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -63.39,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -337.29,
+        "bankrupt": false
+      },
+      {
+        "seed": 31,
+        "prefix": 80,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1599.3,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1599.3,
+        "bankrupt": false
+      },
+      {
+        "seed": 32,
+        "prefix": 134,
+        "crisis": 84,
+        "slot": 84,
+        "cash": -82.14,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -356.04,
+        "bankrupt": false
+      },
+      {
+        "seed": 33,
+        "prefix": 85,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1642.46,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1642.46,
+        "bankrupt": false
+      },
+      {
+        "seed": 34,
+        "prefix": 90,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1864.69,
+        "loan": 0,
+        "advances": 547.8,
+        "liquid": -2412.49,
+        "bankrupt": false
+      },
+      {
+        "seed": 36,
+        "prefix": 93,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -383.35,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -707.05,
+        "bankrupt": false
+      },
+      {
+        "seed": 38,
+        "prefix": 93,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -935.3,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -935.3,
+        "bankrupt": false
+      },
+      {
+        "seed": 39,
+        "prefix": 83,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -4616.15,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -4616.15,
+        "bankrupt": false
+      },
+      {
+        "seed": 41,
+        "prefix": 91,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2121.37,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -2445.07,
+        "bankrupt": false
+      },
+      {
+        "seed": 42,
+        "prefix": 77,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2511.89,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2511.89,
+        "bankrupt": false
+      },
+      {
+        "seed": 43,
+        "prefix": 68,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3724.1,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -3724.1,
+        "bankrupt": false
+      },
+      {
+        "seed": 44,
+        "prefix": 79,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2089,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2089,
+        "bankrupt": false
+      },
+      {
+        "seed": 45,
+        "prefix": 75,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3358.9,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -3358.9,
+        "bankrupt": false
+      },
+      {
+        "seed": 46,
+        "prefix": 87,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1350.1,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1350.1,
+        "bankrupt": false
+      },
+      {
+        "seed": 47,
+        "prefix": 119,
+        "crisis": 84,
+        "slot": 84,
+        "cash": -778.5,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -778.5,
+        "bankrupt": false
+      },
+      {
+        "seed": 48,
+        "prefix": 103,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1603.25,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -1926.95,
+        "bankrupt": false
+      },
+      {
+        "seed": 49,
+        "prefix": 97,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -34.55,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -308.45,
+        "bankrupt": false
+      },
+      {
+        "seed": 50,
+        "prefix": 72,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -5225.99,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -5225.99,
+        "bankrupt": false
+      },
+      {
+        "seed": 51,
+        "prefix": 93,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2941,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -3214.9,
+        "bankrupt": false
+      },
+      {
+        "seed": 52,
+        "prefix": 95,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1869.46,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1869.46,
+        "bankrupt": false
+      },
+      {
+        "seed": 53,
+        "prefix": 88,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1891.46,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1891.46,
+        "bankrupt": false
+      },
+      {
+        "seed": 54,
+        "prefix": 69,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3035,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -3035,
+        "bankrupt": false
+      },
+      {
+        "seed": 55,
+        "prefix": 83,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2132.99,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2132.99,
+        "bankrupt": false
+      },
+      {
+        "seed": 56,
+        "prefix": 88,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2060.36,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -2334.26,
+        "bankrupt": false
+      },
+      {
+        "seed": 58,
+        "prefix": 96,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1602.2,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -1925.9,
+        "bankrupt": false
+      },
+      {
+        "seed": 59,
+        "prefix": 84,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1761.15,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1761.15,
+        "bankrupt": false
+      },
+      {
+        "seed": 60,
+        "prefix": 70,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3666,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -3666,
+        "bankrupt": false
+      },
+      {
+        "seed": 61,
+        "prefix": 75,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2292.35,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2292.35,
+        "bankrupt": false
+      },
+      {
+        "seed": 62,
+        "prefix": 84,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2711.5,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2711.5,
+        "bankrupt": false
+      },
+      {
+        "seed": 63,
+        "prefix": 67,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3724.1,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -3724.1,
+        "bankrupt": false
+      },
+      {
+        "seed": 64,
+        "prefix": 76,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1831.7,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1831.7,
+        "bankrupt": false
+      },
+      {
+        "seed": 65,
+        "prefix": 100,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1630.84,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -1954.54,
+        "bankrupt": false
+      },
+      {
+        "seed": 66,
+        "prefix": 85,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1536.44,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1536.44,
+        "bankrupt": false
+      },
+      {
+        "seed": 67,
+        "prefix": 79,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3281.08,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -3281.08,
+        "bankrupt": false
+      },
+      {
+        "seed": 68,
+        "prefix": 77,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3142.69,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -3142.69,
+        "bankrupt": false
+      },
+      {
+        "seed": 70,
+        "prefix": 83,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1781.7,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1781.7,
+        "bankrupt": false
+      },
+      {
+        "seed": 71,
+        "prefix": 84,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2053.73,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -2327.63,
+        "bankrupt": false
+      },
+      {
+        "seed": 72,
+        "prefix": 90,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1336.6,
+        "loan": 0,
+        "advances": 298.8,
+        "liquid": -1635.4,
+        "bankrupt": false
+      },
+      {
+        "seed": 73,
+        "prefix": 90,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -960.61,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -960.61,
+        "bankrupt": false
+      },
+      {
+        "seed": 74,
+        "prefix": 88,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -878.45,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -878.45,
+        "bankrupt": false
+      },
+      {
+        "seed": 75,
+        "prefix": 71,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3126.3,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -3126.3,
+        "bankrupt": false
+      },
+      {
+        "seed": 76,
+        "prefix": 99,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -557.45,
+        "loan": 0,
+        "advances": 298.8,
+        "liquid": -856.25,
+        "bankrupt": false
+      },
+      {
+        "seed": 77,
+        "prefix": 88,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2250.85,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -2574.55,
+        "bankrupt": false
+      },
+      {
+        "seed": 78,
+        "prefix": 89,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2963.41,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -3237.31,
+        "bankrupt": false
+      },
+      {
+        "seed": 79,
+        "prefix": 94,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -411.98,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -685.88,
+        "bankrupt": false
+      },
+      {
+        "seed": 81,
+        "prefix": 99,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -412.19,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -735.89,
+        "bankrupt": false
+      },
+      {
+        "seed": 82,
+        "prefix": 92,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -830.32,
+        "loan": 0,
+        "advances": 373.5,
+        "liquid": -1203.82,
+        "bankrupt": false
+      },
+      {
+        "seed": 83,
+        "prefix": 91,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -756.85,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -756.85,
+        "bankrupt": false
+      },
+      {
+        "seed": 84,
+        "prefix": 73,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -4034.52,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -4034.52,
+        "bankrupt": false
+      },
+      {
+        "seed": 85,
+        "prefix": 87,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1582.7,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -1856.6,
+        "bankrupt": false
+      },
+      {
+        "seed": 86,
+        "prefix": 83,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1773.4,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1773.4,
+        "bankrupt": false
+      },
+      {
+        "seed": 87,
+        "prefix": 76,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3408.7,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -3408.7,
+        "bankrupt": false
+      },
+      {
+        "seed": 88,
+        "prefix": 77,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2009.73,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2009.73,
+        "bankrupt": false
+      },
+      {
+        "seed": 89,
+        "prefix": 68,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -5550.1,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -5550.1,
+        "bankrupt": false
+      },
+      {
+        "seed": 90,
+        "prefix": 79,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2483.25,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2483.25,
+        "bankrupt": false
+      },
+      {
+        "seed": 91,
+        "prefix": 91,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -565.54,
+        "loan": 0,
+        "advances": 298.8,
+        "liquid": -864.34,
+        "bankrupt": false
+      },
+      {
+        "seed": 92,
+        "prefix": 91,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -4275.85,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -4549.75,
+        "bankrupt": false
+      },
+      {
+        "seed": 93,
+        "prefix": 78,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3952.56,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -3952.56,
+        "bankrupt": false
+      },
+      {
+        "seed": 94,
+        "prefix": 85,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1636.65,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1636.65,
+        "bankrupt": false
+      },
+      {
+        "seed": 96,
+        "prefix": 77,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2563.35,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2563.35,
+        "bankrupt": false
+      },
+      {
+        "seed": 97,
+        "prefix": 74,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3342.1,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -3342.1,
+        "bankrupt": false
+      },
+      {
+        "seed": 98,
+        "prefix": 95,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 121.29,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -152.61,
+        "bankrupt": false
+      },
+      {
+        "seed": 99,
+        "prefix": 92,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2699.46,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2699.46,
+        "bankrupt": false
+      },
+      {
+        "seed": 100,
+        "prefix": 93,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3500.2,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -3774.1,
+        "bankrupt": false
+      }
+    ],
+    "random": [
+      {
+        "seed": 1,
+        "prefix": 92,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2142.54,
+        "loan": 0,
+        "advances": 236.55,
+        "liquid": -2379.09,
+        "bankrupt": false
+      },
+      {
+        "seed": 2,
+        "prefix": 120,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1569.22,
+        "loan": 0,
+        "advances": 298.8,
+        "liquid": -1868.02,
+        "bankrupt": false
+      },
+      {
+        "seed": 4,
+        "prefix": 131,
+        "crisis": 84,
+        "slot": 84,
+        "cash": 93,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -180.9,
+        "bankrupt": false
+      },
+      {
+        "seed": 5,
+        "prefix": 86,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2296.3,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2296.3,
+        "bankrupt": false
+      },
+      {
+        "seed": 6,
+        "prefix": 83,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -972.24,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -972.24,
+        "bankrupt": false
+      },
+      {
+        "seed": 8,
+        "prefix": 109,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -22.3,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -296.2,
+        "bankrupt": false
+      },
+      {
+        "seed": 9,
+        "prefix": 87,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2919,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2919,
+        "bankrupt": false
+      },
+      {
+        "seed": 10,
+        "prefix": 179,
+        "crisis": 112,
+        "slot": 112,
+        "cash": -127.85,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -401.75,
+        "bankrupt": false
+      },
+      {
+        "seed": 12,
+        "prefix": 82,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3450.2,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -3773.9,
+        "bankrupt": false
+      },
+      {
+        "seed": 13,
+        "prefix": 97,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2761.1,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2761.1,
+        "bankrupt": false
+      },
+      {
+        "seed": 14,
+        "prefix": 99,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -30.6,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -30.6,
+        "bankrupt": false
+      },
+      {
+        "seed": 15,
+        "prefix": 67,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -4637.1,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -4637.1,
+        "bankrupt": false
+      },
+      {
+        "seed": 16,
+        "prefix": 97,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -189.76,
+        "loan": 0,
+        "advances": 236.55,
+        "liquid": -426.31,
+        "bankrupt": false
+      },
+      {
+        "seed": 17,
+        "prefix": 88,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1898.1,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1898.1,
+        "bankrupt": false
+      },
+      {
+        "seed": 18,
+        "prefix": 78,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3865,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -3865,
+        "bankrupt": false
+      },
+      {
+        "seed": 19,
+        "prefix": 100,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -701.46,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -701.46,
+        "bankrupt": false
+      },
+      {
+        "seed": 20,
+        "prefix": 95,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1068.1,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -1342,
+        "bankrupt": false
+      },
+      {
+        "seed": 22,
+        "prefix": 99,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 255.75,
+        "loan": 0,
+        "advances": 298.8,
+        "liquid": -43.05,
+        "bankrupt": false
+      },
+      {
+        "seed": 23,
+        "prefix": 96,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -341.85,
+        "loan": 0,
+        "advances": 672.3,
+        "liquid": -1014.15,
+        "bankrupt": false
+      },
+      {
+        "seed": 24,
+        "prefix": 103,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2587.41,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2587.41,
+        "bankrupt": false
+      },
+      {
+        "seed": 25,
+        "prefix": 72,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -4861,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -4861,
+        "bankrupt": false
+      },
+      {
+        "seed": 27,
+        "prefix": 107,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1787.92,
+        "loan": 0,
+        "advances": 572.7,
+        "liquid": -2360.62,
+        "bankrupt": false
+      },
+      {
+        "seed": 28,
+        "prefix": 85,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -4695,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -4695,
+        "bankrupt": false
+      },
+      {
+        "seed": 29,
+        "prefix": 91,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2885.8,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2885.8,
+        "bankrupt": false
+      },
+      {
+        "seed": 32,
+        "prefix": 107,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2288.2,
+        "loan": 0,
+        "advances": 298.8,
+        "liquid": -2587,
+        "bankrupt": false
+      },
+      {
+        "seed": 33,
+        "prefix": 100,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2891.61,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2891.61,
+        "bankrupt": false
+      },
+      {
+        "seed": 34,
+        "prefix": 106,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -126.25,
+        "loan": 0,
+        "advances": 547.8,
+        "liquid": -674.05,
+        "bankrupt": false
+      },
+      {
+        "seed": 35,
+        "prefix": 97,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -752.7,
+        "loan": 0,
+        "advances": 298.8,
+        "liquid": -1051.5,
+        "bankrupt": false
+      },
+      {
+        "seed": 36,
+        "prefix": 84,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -263,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -263,
+        "bankrupt": false
+      },
+      {
+        "seed": 37,
+        "prefix": 109,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1137.82,
+        "loan": 0,
+        "advances": 522.9,
+        "liquid": -1660.72,
+        "bankrupt": false
+      },
+      {
+        "seed": 38,
+        "prefix": 107,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1914.5,
+        "loan": 0,
+        "advances": 547.8,
+        "liquid": -2462.3,
+        "bankrupt": false
+      },
+      {
+        "seed": 39,
+        "prefix": 88,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3429.45,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -3429.45,
+        "bankrupt": false
+      },
+      {
+        "seed": 42,
+        "prefix": 88,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2788.49,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2788.49,
+        "bankrupt": false
+      },
+      {
+        "seed": 43,
+        "prefix": 88,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2125.74,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -2399.64,
+        "bankrupt": false
+      },
+      {
+        "seed": 44,
+        "prefix": 95,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1091.14,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1091.14,
+        "bankrupt": false
+      },
+      {
+        "seed": 45,
+        "prefix": 85,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1902.25,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -2225.95,
+        "bankrupt": false
+      },
+      {
+        "seed": 46,
+        "prefix": 110,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1688.33,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1688.33,
+        "bankrupt": false
+      },
+      {
+        "seed": 48,
+        "prefix": 122,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -745.44,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -1019.34,
+        "bankrupt": false
+      },
+      {
+        "seed": 50,
+        "prefix": 80,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -4176.04,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -4176.04,
+        "bankrupt": false
+      },
+      {
+        "seed": 51,
+        "prefix": 93,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1733.15,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1733.15,
+        "bankrupt": false
+      },
+      {
+        "seed": 52,
+        "prefix": 102,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -418.21,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -418.21,
+        "bankrupt": false
+      },
+      {
+        "seed": 53,
+        "prefix": 68,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3998,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -3998,
+        "bankrupt": false
+      },
+      {
+        "seed": 54,
+        "prefix": 65,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -4724.05,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -4724.05,
+        "bankrupt": false
+      },
+      {
+        "seed": 55,
+        "prefix": 75,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -4166.49,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -4166.49,
+        "bankrupt": false
+      },
+      {
+        "seed": 56,
+        "prefix": 84,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2952.2,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -3226.1,
+        "bankrupt": false
+      },
+      {
+        "seed": 57,
+        "prefix": 95,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1930.27,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1930.27,
+        "bankrupt": false
+      },
+      {
+        "seed": 58,
+        "prefix": 108,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1117.9,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -1441.6,
+        "bankrupt": false
+      },
+      {
+        "seed": 59,
+        "prefix": 94,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -806.65,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -806.65,
+        "bankrupt": false
+      },
+      {
+        "seed": 60,
+        "prefix": 101,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1366.9,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -1690.6,
+        "bankrupt": false
+      },
+      {
+        "seed": 61,
+        "prefix": 83,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -4072.5,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -4072.5,
+        "bankrupt": false
+      },
+      {
+        "seed": 62,
+        "prefix": 94,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2510.22,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -2784.12,
+        "bankrupt": false
+      },
+      {
+        "seed": 63,
+        "prefix": 113,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1206.92,
+        "loan": 0,
+        "advances": 298.8,
+        "liquid": -1505.72,
+        "bankrupt": false
+      },
+      {
+        "seed": 64,
+        "prefix": 77,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2126.35,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2126.35,
+        "bankrupt": false
+      },
+      {
+        "seed": 65,
+        "prefix": 120,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2761.1,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -3035,
+        "bankrupt": false
+      },
+      {
+        "seed": 66,
+        "prefix": 132,
+        "crisis": 84,
+        "slot": 84,
+        "cash": -180.29,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -180.29,
+        "bankrupt": false
+      },
+      {
+        "seed": 67,
+        "prefix": 100,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 204.29,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -69.61,
+        "bankrupt": false
+      },
+      {
+        "seed": 68,
+        "prefix": 79,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3166.96,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -3166.96,
+        "bankrupt": false
+      },
+      {
+        "seed": 69,
+        "prefix": 94,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -184.15,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -184.15,
+        "bankrupt": false
+      },
+      {
+        "seed": 70,
+        "prefix": 81,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -4643.32,
+        "loan": 0,
+        "advances": 547.8,
+        "liquid": -5191.12,
+        "bankrupt": false
+      },
+      {
+        "seed": 71,
+        "prefix": 95,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1761.15,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -2035.05,
+        "bankrupt": false
+      },
+      {
+        "seed": 72,
+        "prefix": 100,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1511.95,
+        "loan": 0,
+        "advances": 622.5,
+        "liquid": -2134.45,
+        "bankrupt": false
+      },
+      {
+        "seed": 73,
+        "prefix": 107,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1776.92,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -2050.82,
+        "bankrupt": false
+      },
+      {
+        "seed": 74,
+        "prefix": 102,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1158.99,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1158.99,
+        "bankrupt": false
+      },
+      {
+        "seed": 75,
+        "prefix": 115,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1165.42,
+        "loan": 0,
+        "advances": 597.5999999999999,
+        "liquid": -1763.02,
+        "bankrupt": false
+      },
+      {
+        "seed": 77,
+        "prefix": 105,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1564.66,
+        "loan": 0,
+        "advances": 547.8,
+        "liquid": -2112.46,
+        "bankrupt": false
+      },
+      {
+        "seed": 78,
+        "prefix": 108,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2229.9,
+        "loan": 0,
+        "advances": 547.8,
+        "liquid": -2777.7,
+        "bankrupt": false
+      },
+      {
+        "seed": 80,
+        "prefix": 112,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -677.8,
+        "loan": 0,
+        "advances": 249,
+        "liquid": -926.8,
+        "bankrupt": false
+      },
+      {
+        "seed": 81,
+        "prefix": 118,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -568.02,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -841.92,
+        "bankrupt": false
+      },
+      {
+        "seed": 82,
+        "prefix": 79,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2948.05,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2948.05,
+        "bankrupt": false
+      },
+      {
+        "seed": 83,
+        "prefix": 114,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 189.55,
+        "loan": 0,
+        "advances": 572.7,
+        "liquid": -383.15,
+        "bankrupt": false
+      },
+      {
+        "seed": 84,
+        "prefix": 104,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -486.69,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -810.39,
+        "bankrupt": false
+      },
+      {
+        "seed": 85,
+        "prefix": 103,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -827.4,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -827.4,
+        "bankrupt": false
+      },
+      {
+        "seed": 86,
+        "prefix": 92,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -918.7,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -1192.6,
+        "bankrupt": false
+      },
+      {
+        "seed": 88,
+        "prefix": 94,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1093,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1093,
+        "bankrupt": false
+      },
+      {
+        "seed": 89,
+        "prefix": 102,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2101.25,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -2424.95,
+        "bankrupt": false
+      },
+      {
+        "seed": 90,
+        "prefix": 93,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -985.1,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -1259,
+        "bankrupt": false
+      },
+      {
+        "seed": 92,
+        "prefix": 103,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2293.19,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -2567.09,
+        "bankrupt": false
+      },
+      {
+        "seed": 93,
+        "prefix": 99,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -30.6,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -30.6,
+        "bankrupt": false
+      },
+      {
+        "seed": 94,
+        "prefix": 101,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2014.3,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2014.3,
+        "bankrupt": false
+      },
+      {
+        "seed": 96,
+        "prefix": 108,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -97,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -97,
+        "bankrupt": false
+      },
+      {
+        "seed": 97,
+        "prefix": 112,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1482.9,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -1806.6,
+        "bankrupt": false
+      },
+      {
+        "seed": 98,
+        "prefix": 97,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1698.7,
+        "loan": 0,
+        "advances": 647.4,
+        "liquid": -2346.1,
+        "bankrupt": false
+      },
+      {
+        "seed": 99,
+        "prefix": 100,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1468.57,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -1742.47,
+        "bankrupt": false
+      },
+      {
+        "seed": 100,
+        "prefix": 115,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1632.5,
+        "loan": 0,
+        "advances": 547.8,
+        "liquid": -2180.3,
+        "bankrupt": false
+      }
+    ],
+    "no-clarify": [
+      {
+        "seed": 2,
+        "prefix": 115,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -117.95,
+        "loan": 0,
+        "advances": 697.2,
+        "liquid": -815.15,
+        "bankrupt": false
+      },
+      {
+        "seed": 3,
+        "prefix": 97,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1765.5,
+        "loan": 0,
+        "advances": 373.5,
+        "liquid": -2139,
+        "bankrupt": false
+      },
+      {
+        "seed": 5,
+        "prefix": 102,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -243.9,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -517.8,
+        "bankrupt": false
+      },
+      {
+        "seed": 6,
+        "prefix": 107,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2502.74,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -2826.44,
+        "bankrupt": false
+      },
+      {
+        "seed": 8,
+        "prefix": 109,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1934.82,
+        "loan": 0,
+        "advances": 1020.9,
+        "liquid": -2955.72,
+        "bankrupt": false
+      },
+      {
+        "seed": 9,
+        "prefix": 97,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -348.08,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -671.78,
+        "bankrupt": false
+      },
+      {
+        "seed": 10,
+        "prefix": 112,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 120.06,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -153.84,
+        "bankrupt": false
+      },
+      {
+        "seed": 12,
+        "prefix": 99,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -4582.33,
+        "loan": 0,
+        "advances": 697.2,
+        "liquid": -5279.53,
+        "bankrupt": false
+      },
+      {
+        "seed": 13,
+        "prefix": 103,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -497.48,
+        "loan": 0,
+        "advances": 747,
+        "liquid": -1244.48,
+        "bankrupt": false
+      },
+      {
+        "seed": 16,
+        "prefix": 98,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3965,
+        "loan": 0,
+        "advances": 697.2,
+        "liquid": -4662.2,
+        "bankrupt": false
+      },
+      {
+        "seed": 17,
+        "prefix": 108,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 256.59,
+        "loan": 0,
+        "advances": 846.6,
+        "liquid": -590.01,
+        "bankrupt": false
+      },
+      {
+        "seed": 22,
+        "prefix": 96,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 683.61,
+        "loan": 0,
+        "advances": 846.6,
+        "liquid": -162.99,
+        "bankrupt": false
+      },
+      {
+        "seed": 23,
+        "prefix": 111,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 66.72,
+        "loan": 0,
+        "advances": 871.4999999999999,
+        "liquid": -804.78,
+        "bankrupt": false
+      },
+      {
+        "seed": 24,
+        "prefix": 102,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 493.76,
+        "loan": 0,
+        "advances": 747,
+        "liquid": -253.24,
+        "bankrupt": false
+      },
+      {
+        "seed": 27,
+        "prefix": 105,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -375.25,
+        "loan": 0,
+        "advances": 722.0999999999999,
+        "liquid": -1097.35,
+        "bankrupt": false
+      },
+      {
+        "seed": 31,
+        "prefix": 120,
+        "crisis": 61,
+        "slot": 61,
+        "cash": 51.8,
+        "loan": 0,
+        "advances": 348.6,
+        "liquid": -296.8,
+        "bankrupt": false
+      },
+      {
+        "seed": 33,
+        "prefix": 106,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2584.51,
+        "loan": 0,
+        "advances": 547.8,
+        "liquid": -3132.31,
+        "bankrupt": false
+      },
+      {
+        "seed": 36,
+        "prefix": 151,
+        "crisis": 84,
+        "slot": 84,
+        "cash": 366.7,
+        "loan": 0,
+        "advances": 622.5,
+        "liquid": -255.8,
+        "bankrupt": false
+      },
+      {
+        "seed": 38,
+        "prefix": 111,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1481.65,
+        "loan": 0,
+        "advances": 647.4,
+        "liquid": -2129.05,
+        "bankrupt": false
+      },
+      {
+        "seed": 41,
+        "prefix": 96,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1184.3,
+        "loan": 0,
+        "advances": 647.4,
+        "liquid": -1831.7,
+        "bankrupt": false
+      },
+      {
+        "seed": 42,
+        "prefix": 97,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -388.95,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -388.95,
+        "bankrupt": false
+      },
+      {
+        "seed": 45,
+        "prefix": 101,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -429.2,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -752.9,
+        "bankrupt": false
+      },
+      {
+        "seed": 48,
+        "prefix": 114,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 601.66,
+        "loan": 0,
+        "advances": 747,
+        "liquid": -145.34,
+        "bankrupt": false
+      },
+      {
+        "seed": 49,
+        "prefix": 89,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1566.1,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -1889.8,
+        "bankrupt": false
+      },
+      {
+        "seed": 51,
+        "prefix": 102,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 208.65,
+        "loan": 0,
+        "advances": 298.8,
+        "liquid": -90.15,
+        "bankrupt": false
+      },
+      {
+        "seed": 53,
+        "prefix": 98,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -938.21,
+        "loan": 0,
+        "advances": 722.1,
+        "liquid": -1660.31,
+        "bankrupt": false
+      },
+      {
+        "seed": 58,
+        "prefix": 103,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 176.7,
+        "loan": 0,
+        "advances": 373.5,
+        "liquid": -196.8,
+        "bankrupt": false
+      },
+      {
+        "seed": 59,
+        "prefix": 95,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -5539.31,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -5813.21,
+        "bankrupt": false
+      },
+      {
+        "seed": 64,
+        "prefix": 86,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2126.55,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2126.55,
+        "bankrupt": false
+      },
+      {
+        "seed": 65,
+        "prefix": 113,
+        "crisis": 61,
+        "slot": 61,
+        "cash": 162.8,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -160.9,
+        "bankrupt": false
+      },
+      {
+        "seed": 66,
+        "prefix": 111,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2961.95,
+        "loan": 0,
+        "advances": 298.8,
+        "liquid": -3260.75,
+        "bankrupt": false
+      },
+      {
+        "seed": 67,
+        "prefix": 100,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -888.19,
+        "loan": 0,
+        "advances": 771.9,
+        "liquid": -1660.09,
+        "bankrupt": false
+      },
+      {
+        "seed": 71,
+        "prefix": 102,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1010,
+        "loan": 0,
+        "advances": 722.1,
+        "liquid": -1732.1,
+        "bankrupt": false
+      },
+      {
+        "seed": 72,
+        "prefix": 90,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -9.44,
+        "loan": 0,
+        "advances": 373.5,
+        "liquid": -382.94,
+        "bankrupt": false
+      },
+      {
+        "seed": 75,
+        "prefix": 98,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -967.26,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -1290.96,
+        "bankrupt": false
+      },
+      {
+        "seed": 78,
+        "prefix": 100,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -748.95,
+        "loan": 0,
+        "advances": 796.8,
+        "liquid": -1545.75,
+        "bankrupt": false
+      },
+      {
+        "seed": 82,
+        "prefix": 100,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1609.87,
+        "loan": 0,
+        "advances": 373.5,
+        "liquid": -1983.37,
+        "bankrupt": false
+      },
+      {
+        "seed": 83,
+        "prefix": 101,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -101.35,
+        "loan": 0,
+        "advances": 622.5,
+        "liquid": -723.85,
+        "bankrupt": false
+      },
+      {
+        "seed": 92,
+        "prefix": 95,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -3151.2,
+        "loan": 0,
+        "advances": 423.3,
+        "liquid": -3574.5,
+        "bankrupt": false
+      },
+      {
+        "seed": 96,
+        "prefix": 109,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 286.47,
+        "loan": 0,
+        "advances": 398.4,
+        "liquid": -111.93,
+        "bankrupt": false
+      }
+    ],
+    "clear-only": [
+      {
+        "seed": 2,
+        "prefix": 101,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 413.45,
+        "loan": 0,
+        "advances": 572.7,
+        "liquid": -159.25,
+        "bankrupt": false
+      },
+      {
+        "seed": 9,
+        "prefix": 87,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1976.95,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1976.95,
+        "bankrupt": false
+      },
+      {
+        "seed": 13,
+        "prefix": 82,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2430.55,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2430.55,
+        "bankrupt": false
+      },
+      {
+        "seed": 16,
+        "prefix": 91,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -296.2,
+        "loan": 0,
+        "advances": 298.8,
+        "liquid": -595,
+        "bankrupt": false
+      },
+      {
+        "seed": 24,
+        "prefix": 89,
+        "crisis": 56,
+        "slot": 56,
+        "cash": 48.25,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -275.45,
+        "bankrupt": false
+      },
+      {
+        "seed": 27,
+        "prefix": 90,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -304.5,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -628.2,
+        "bankrupt": false
+      },
+      {
+        "seed": 31,
+        "prefix": 94,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1.75,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -325.45,
+        "bankrupt": false
+      },
+      {
+        "seed": 38,
+        "prefix": 96,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1379.15,
+        "loan": 0,
+        "advances": 597.5999999999999,
+        "liquid": -1976.75,
+        "bankrupt": false
+      },
+      {
+        "seed": 43,
+        "prefix": 90,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -615.75,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -615.75,
+        "bankrupt": false
+      },
+      {
+        "seed": 44,
+        "prefix": 90,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -346.2,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -346.2,
+        "bankrupt": false
+      },
+      {
+        "seed": 45,
+        "prefix": 92,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -536.9,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -860.6,
+        "bankrupt": false
+      },
+      {
+        "seed": 49,
+        "prefix": 89,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -304.3,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -578.2,
+        "bankrupt": false
+      },
+      {
+        "seed": 50,
+        "prefix": 78,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2234.05,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -2234.05,
+        "bankrupt": false
+      },
+      {
+        "seed": 53,
+        "prefix": 89,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1395.95,
+        "loan": 0,
+        "advances": 236.55,
+        "liquid": -1632.5,
+        "bankrupt": false
+      },
+      {
+        "seed": 54,
+        "prefix": 86,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -422.36,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -422.36,
+        "bankrupt": false
+      },
+      {
+        "seed": 55,
+        "prefix": 84,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -80.4,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -80.4,
+        "bankrupt": false
+      },
+      {
+        "seed": 57,
+        "prefix": 88,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -141.2,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -141.2,
+        "bankrupt": false
+      },
+      {
+        "seed": 60,
+        "prefix": 88,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -174.61,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -498.31,
+        "bankrupt": false
+      },
+      {
+        "seed": 62,
+        "prefix": 87,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -947.75,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -947.75,
+        "bankrupt": false
+      },
+      {
+        "seed": 63,
+        "prefix": 86,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1391.8,
+        "loan": 0,
+        "advances": 298.8,
+        "liquid": -1690.6,
+        "bankrupt": false
+      },
+      {
+        "seed": 64,
+        "prefix": 80,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1478.54,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1478.54,
+        "bankrupt": false
+      },
+      {
+        "seed": 65,
+        "prefix": 81,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1732.1,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1732.1,
+        "bankrupt": false
+      },
+      {
+        "seed": 66,
+        "prefix": 90,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -296.2,
+        "loan": 0,
+        "advances": 298.8,
+        "liquid": -595,
+        "bankrupt": false
+      },
+      {
+        "seed": 68,
+        "prefix": 91,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -204.9,
+        "loan": 0,
+        "advances": 535.35,
+        "liquid": -740.25,
+        "bankrupt": false
+      },
+      {
+        "seed": 78,
+        "prefix": 86,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2317.66,
+        "loan": 0,
+        "advances": 510.45,
+        "liquid": -2828.11,
+        "bankrupt": false
+      },
+      {
+        "seed": 82,
+        "prefix": 89,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1000.45,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -1324.15,
+        "bankrupt": false
+      },
+      {
+        "seed": 83,
+        "prefix": 84,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -1511.95,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -1511.95,
+        "bankrupt": false
+      },
+      {
+        "seed": 85,
+        "prefix": 92,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -416.55,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -740.25,
+        "bankrupt": false
+      },
+      {
+        "seed": 89,
+        "prefix": 105,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -515.32,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -789.22,
+        "bankrupt": false
+      },
+      {
+        "seed": 92,
+        "prefix": 89,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -902.1,
+        "loan": 0,
+        "advances": 273.9,
+        "liquid": -1176,
+        "bankrupt": false
+      },
+      {
+        "seed": 96,
+        "prefix": 92,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -159.25,
+        "loan": 0,
+        "advances": 0,
+        "liquid": -159.25,
+        "bankrupt": false
+      },
+      {
+        "seed": 99,
+        "prefix": 94,
+        "crisis": 56,
+        "slot": 56,
+        "cash": -2211.22,
+        "loan": 0,
+        "advances": 323.7,
+        "liquid": -2534.92,
+        "bankrupt": false
+      }
+    ]
+  }
+}

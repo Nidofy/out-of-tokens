@@ -1,0 +1,66 @@
+{
+  "identity": {
+    "engineVersion": "0.16.4",
+    "contentVersion": "m0.6-1",
+    "contentHash": "0c7a07d2829482d1efbd42f122946815ca551c4c00aea7da8cf96cd6a29a727d",
+    "rulesHash": "1ea392af9c8599dbb182e10ff283082353fb18ef8b162c66d8723a8ccb5689bb",
+    "strategy": 4,
+    "strategies": [
+      "value",
+      "greedy",
+      "random",
+      "no-clarify",
+      "clear-only"
+    ],
+    "pairedModes": {
+      "energy60": {
+        "overtime": "energy60"
+      },
+      "always": {
+        "overtime": "always",
+        "fork": true
+      },
+      "night": {
+        "overtime": "night"
+      },
+      "ahead": {
+        "buy": "ahead"
+      },
+      "energy-ahead": {
+        "buy": "ahead",
+        "overtime": "energy60"
+      },
+      "random-loan": {
+        "loan": "panic"
+      },
+      "skilled": {
+        "buy": "ahead",
+        "overtime": "energy60",
+        "local": "ds-qwen"
+      }
+    },
+    "instrumentedSource": "6f4d30e13e37c92865c4b5616188fd33e60f10a42108c1f6a91a53e85492266a",
+    "days": 60,
+    "parameters": {
+      "startingCash": 5000,
+      "debt": 8000,
+      "debtSlot": 56,
+      "weekly": 2300,
+      "dailyQuota": 90,
+      "upgradedQuota": 180,
+      "localCapacity": 120,
+      "loanLimit": 5000,
+      "interest": 0.05,
+      "eventChance": 0.25,
+      "rewardScale": 0.83,
+      "crisisLength": 12,
+      "bankruptcyFloor": -20000
+    }
+  },
+  "range": {
+    "first": 1,
+    "last": 100,
+    "pairedThrough": 100
+  },
+  "training": true
+}

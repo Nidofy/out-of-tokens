@@ -1,3 +1,5 @@
+2026-12-15 P2-V。a0810db [驱动校准](harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/calibration-verify/summary.json)成功，六个无头场景初轮关闭按钮识别失败，修复后全通过。[前台预检](harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/vf5-pre-1/run.log)通过。[三版预登记](harness/m07/vf5-203b08367655dc9e47cb/protocol.json)，[48 个反例](harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/vf5-bounds/bounds.log)均拒绝。pnpm check 60 文件 562 项、git diff --check 和 A01 通过。未启封经营样本或运行正式性能批。
+
 2026-12-15 [固定 a0810db](reviews/phase2-e5-a0810db-packet.md)。归档离线安装和全量检查、清单与 A01–A03 复算成功。主树与归档的产品文件差异只含 CRLF 到 LF，构建、离线资源与原始轨迹一致。
 
 2026-12-15 [Phase 2 E0–E5](../docs/PHASE2_LEDGER.md)，入场 a0a123a，执行 [D058](../docs/DECISIONS.md)。[运行目录](harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/commands.log) 下 e1–e5 逐步保留 100 种子两套输出、红测、失败与诊断。E5 训练四主门四专项通过。旧 fixtures 原件不变，保留旧哈希投影断言并加新全量断言。沙箱回环 EACCES 后在获准环境重跑 DSH 9 项和全量 562 项成功。A01 在原比较失败后验证完整清单与版本投影，三段 12/21/14 行、算例 44 行通过。A02/A03 两版全量跟踪均留存。未消耗 7001–8000、M6 队列或 VF5 正式批。
