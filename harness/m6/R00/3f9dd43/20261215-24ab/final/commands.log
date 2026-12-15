@@ -1,0 +1,6 @@
+$ pnpm check => check.log exit=0
+$ git diff --check => diff.log exit=0
+$ node harness/phase2/verify-planning.mjs => planning.log exit=0
+$ pnpm exec tsx harness/phase2/manifest.mjs => build.json exit=0
+$ Get-Content -Raw -Encoding UTF8 -LiteralPath "harness/m6/R00/3f9dd43/20261215-24ab/modules-1-input.txt" | node --input-type=module => modules.json exit=0
+$ node harness/phase2/traces.mjs "$run/traces-entry.json" => traces.json exit=0

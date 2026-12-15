@@ -1,3 +1,5 @@
+2026-12-15 **R00 PASS · R01 当前 · G0 HOLD**　产品 3f9dd43，签收 572bb80，原规划 d4c49e9。已核 [A01、生产模块与 21 个差异路径](../harness/m6/R00/3f9dd43/20261215-24ab/summary.md)，[记录](../harness/m6/R00/3f9dd43/20261215-24ab/final/commands.log)。仅维护 docs/M6_*、决策、证据与检查点。下一条 `node harness/phase2/verify-planning.mjs`，按[二轮问题](../harness/reviews/m6-r2-d4c49e9-packet.md)和 D057 核 A02/A03、迁移、合同及保底。正式样本与性能批禁止重启。
+
 2026-12-15 **当前 R00 · Phase 2 PASS · G0 HOLD**　[签收包](../harness/reviews/phase2-close-572bb80-packet.md)绑定 572bb80，产品 3f9dd43，规划 d4c49e9。已在完整归档复核，正式队列及 VF5 锁死，仅准解析现有结果。[诊断及首次失败](PHASE2_LEDGER.md)分列。按 M6 任务卡只更新基线、台账和证据。下一条 `node harness/phase2/verify-planning.mjs`。
 
 2026-12-15 **Phase 2 PASS · 当前 R00 · G0 HOLD**　产品 3f9dd438aef11a2e8460ff457692a301e8172c32，二轮规划 d4c49e9。以 [T0 终表](PHASE2_LEDGER.md)与 D061 为准，以下启封指令全部过期。经营 1,000/1,000、同批专项 200/200 已消耗，Web 首批通过、双侧完成，禁止再采。贷款与角色 P2 开放。回看仅用 [只读报表与复算](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-formal-1/commands.log)，[全检通过](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-formal-check/commands.log)。下一步核固定审查包、`node harness/phase2/verify-planning.mjs`，在 docs/M6_* 与 harness/m6 做基线、迁移契约和独审准备，不写 M6 产品。

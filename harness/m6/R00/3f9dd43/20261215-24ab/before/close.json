@@ -1,0 +1,78 @@
+{
+  "archive": {
+    "sha": "572bb80db6e57b6904eaee4c59d71a627ad6adec",
+    "path": "../artifacts/p2-572bb80-24ab/tree",
+    "archiveSha256": "648a9cd725c174db594a2b807a91455e5ada29eda0e215b802c3794cdb052620",
+    "files": 7343,
+    "indexSha256": "a57ab24e891ba6b45775a0f2f95b80b894741f27215a3b693a310e2f382a9010",
+    "productFiles": 1427,
+    "productSha256": "de7f5019f0d7716e7d2819c84b8a017e0ca2151e5063770503f4429caf9a7aec"
+  },
+  "comparisons": [
+    {
+      "old": "p2-3f9dd43-24ab-local-store/manifest.json",
+      "copy": "p2-572bb80-24ab-local-store/manifest.json",
+      "firstSha256": "a057a29f5e081b364b566322009f8270ddbbadb6d1d09fa75902b392a23c9500",
+      "secondSha256": "a057a29f5e081b364b566322009f8270ddbbadb6d1d09fa75902b392a23c9500",
+      "byteEqual": true,
+      "lfEqual": true
+    },
+    {
+      "old": "m07-formal-check/manifest.json",
+      "copy": "p2-572bb80-24ab-local-store/manifest.json",
+      "firstSha256": "3bff5a805bff69b228c635086f8f6d37d9b4beefd36fad578f4a8b4f1da76c8c",
+      "secondSha256": "a057a29f5e081b364b566322009f8270ddbbadb6d1d09fa75902b392a23c9500",
+      "byteEqual": false,
+      "lfEqual": false
+    },
+    {
+      "old": "m07-formal-check/traces.json",
+      "copy": "p2-572bb80-24ab-local-store/traces.json",
+      "firstSha256": "a04a228305195d1c7d5fad01914a437c9eaa51f3baba6c19a9c07192799a584b",
+      "secondSha256": "0f8e078790167974384835a710860a34bc01ad851c96e04a9057dc9cd8ef91b3",
+      "byteEqual": false,
+      "lfEqual": true
+    },
+    {
+      "old": "m07-formal-1/summary.json",
+      "copy": "p2-572bb80-24ab-local-store/summary.json",
+      "firstSha256": "56d2123c85d8f5fadf3a38bb9407d256383f8fee57ba11b4381e7c32e08d9765",
+      "secondSha256": "56d2123c85d8f5fadf3a38bb9407d256383f8fee57ba11b4381e7c32e08d9765",
+      "byteEqual": true,
+      "lfEqual": true
+    },
+    {
+      "old": "m07-formal-1/audit.json",
+      "copy": "p2-572bb80-24ab-local-store/audit.json",
+      "firstSha256": "b744d3a83d5fa7c208a5f5b595622eaf0cf425e3bf76e55daf5df5c28563449d",
+      "secondSha256": "6fe34effef3dc9d56fd64b9e8c45315a432ff10105cd63471b845c49faa309f3",
+      "byteEqual": false,
+      "lfEqual": false
+    },
+    {
+      "old": "m07-formal-check/vf5-proof.log",
+      "copy": "p2-572bb80-24ab-local-store/vf5.log",
+      "firstSha256": "70b58dc901251aa5d80b8ce107ca960a72658650b585059081b1e83010dced01",
+      "secondSha256": "323f95fbacceaa2a8fb363bbd79c7aa1a5f3c57f4d6b6dfa87c460d8eb722d01",
+      "byteEqual": false,
+      "lfEqual": true
+    }
+  ],
+  "windowsHash": "56d2123c85d8f5fadf3a38bb9407d256383f8fee57ba11b4381e7c32e08d9765",
+  "gitHash": "79eb1869bd2ee4c6ed1dbc5baa49394d2104e0ba1e65a267eb040529f5b8f468",
+  "identicalFormalInputs": 1003,
+  "exactIntegerRecount": true,
+  "identicalBuild": true,
+  "sourceLineEndingDifferences": {
+    "files": [
+      "apps/dsh/build.mjs",
+      "docs/M0.7_PROTOCOL.md"
+    ],
+    "groups": [
+      "packages/oot-core/src/",
+      "packages/oot-content/src/",
+      "apps/web/src/",
+      "content/"
+    ]
+  }
+}

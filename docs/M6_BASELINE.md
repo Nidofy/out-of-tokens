@@ -1,5 +1,23 @@
 # M6 Revision 2 基线核查与复现
 
+## 当前 R00 · 2026-12-15 · T0
+
+**R00 通过，R01 与 G0 另判。** 固定产品 `3f9dd438aef11a2e8460ff457692a301e8172c32`，Phase 2 签收 `572bb80db6e57b6904eaee4c59d71a627ad6adec`，记录 `2f2c5a2ee202688f6c113eefde8bfdeeedeed3b6`。规划参照 `d4c49e96878dcac5994a985854d982f255b84a22`，早于 D057。下文关于缺项和 2f86516 的记载为历史。[签收包](../harness/reviews/phase2-close-572bb80-packet.md)、[R00 原始检查](../harness/m6/R00/3f9dd43/20261215-24ab/before/commands.log)、[A01 控制台输出](../harness/m6/R00/3f9dd43/20261215-24ab/before/planning.log)。
+
+| 版本与依据 | 结论 |
+|---|---|
+| Node 24.16.0、pnpm 11.25.0、引擎 0.16.4 | 产品、签收及入卡工作树的 1,427 个输入用 [Git 和文件摘要](../harness/m6/R00/3f9dd43/20261215-24ab/before/product-tree.json)核过。相对 0.16.0 有 [21 个文件](../harness/m6/R00/3f9dd43/20261215-24ab/before/changes.log)，仅 Core 的经营、预览、版本，Web 音效、场景及提示，CLI 展示及回归。无规则数据、资产、存档包、宿主协议、策略、报表或依赖变化 |
+| 完整战役 office-2 | contentHash `6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116`，rulesHash `20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067`。Node/Web/DSH 一致。完整战役只证程序回归与所列回放 |
+| 经济片 m0.6-1 | contentHash `0c7a07d2829482d1efbd42f122946815ca551c4c00aea7da8cf96cd6a29a727d`，rulesHash `1ea392af9c8599dbb182e10ff283082353fb18ef8b162c66d8723a8ccb5689bb`。仅用于原 M05-03。两套指纹各自在新旧引擎不变，不能单凭指纹放行跨版命令 |
+| A01 | 独立 [W3](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/p2-3f9dd43-24ab-local-store/check.log) 与 [签收归档](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/p2-572bb80-24ab-local-store/check.log) 均 62 文件 574 测试。三段基线 12、21、14 行与 44 行算例复现，首段差异明列，非同版直读许可。原四段与历次报警保留 |
+| 依赖与发布 | [只读检查输入](../harness/m6/R00/3f9dd43/20261215-24ab/modules-1-input.txt)和[模块图与逐项结果](../harness/m6/R00/3f9dd43/20261215-24ab/modules-1/result.json)。7 个应用及包、137 个 src 文件静态入口核查。以不落盘的生产构建记录主图 947、体验 130、编码 24、风味 20 个模块。跳过写盘的 offline-build，24 个内存产物的文件名和内容逐个等于正常构建。核心包外部导入 0，Web 图中无 Node、开发夹具或训练路径，Zod 由 Content 的 browser/presentation 引用 |
+| 包预算 | [357 件逐文件清单及缓存键](../harness/m6/R00/3f9dd43/20261215-24ab/before/build.json) `oot-alpha-97dc09de0703`。入口 700,378 B，体验、编码、风味 Worker 分别 433,061、56,418、2,181 B。核心 5,941,975 B（比入场 +1,625 B），距 8 MiB 余 2,446,633 B，距 6 MB 余 58,025 B。旧引擎迁移专用包尚不存在 |
+| 离线 | [生产 UI](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-offline/verdict.json)与[双标签缓存、IndexedDB 和版本诊断](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/legacy-browser-2/verdict.json)。测试 origin 内核对 357 件，断网冷刷新、删块后重试。另以真实 SW 更新清旧，缺一张图时须联网修复。双版 API 测试注入只在内存，不能证明 M6 旧档 Worker 已存在或可离线加载 |
+
+按 [D057、D061](DECISIONS.md)，早期外测不入分母。R00 不消耗任何种子或性能批，按只读原件和同 SHA 等价性判定。产品身份、协议、数据或生产入口变化须先重核依赖。授予写权限仍须独立 G0 结论。
+
+## 原始探针及历史基准
+
 **2026-12-15 W3 构建**　在 W2 上优化 Web 舞台。保留[清单变化报警](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-integrated/old.log.stderr.log)。[新清单](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-integrated/manifest.json)仅主入口 +196 B、场景 −102 B，其他内容寻址分块大小相同，非 Web 产品源码组、完整与经济数据、延迟件逐一复核。核心 181 件 5,941,975 B，低于 8 MiB 2,446,633 B，低于 6 MB 58,025 B。延迟 176 件 10,866,142 B，全量 357 件 16,808,117 B。状态与 E5 对应轨迹逐字一致。保留以下历史参照，当前裁决以[台账](PHASE2_LEDGER.md)为准。
 
 **2026-12-15 W2 构建**　在下述 E5 之上仅修 Web 首次输入的音效准备。新清单 [w2-resume](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w2-resume/manifest.json) 与 [原比较失败](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w2-resume/verify.log.stderr.log)分开。主入口 699,530 → 700,182 B，关联分块内容寻址改名，大小不变。核心 181 件 5,941,881 B，离 8 MiB 余 2,446,727 B，离 6 MB 余 58,119 B。延迟内容仍为 176 件 10,866,142 B，总量 16,808,023 B。单步状态、engineVersion、两套规则与三端内容见下节 E5。清单和离线可用性分开检查。[Service Worker 实测](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w2-offline-5/verdict.json)在接管时仅有 198 件，[完整覆盖](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w2-offline-5/cache-progress.json)后才核对全部哈希和离线重载，可见控制器不能证明缓存就绪。删除临时测试 origin 的独立分块后离线失败，联网补取并再次离线可读，委托面板正常。无 M6 旧版 Worker 实装结论。
@@ -10,7 +28,7 @@
 
 2026-12-14 在本地分支 `codex/m1-foundation` 核查，产品 SHA 为 `2f865162d9c7c657378afb3b7ce6739c87f127a2`。本页只陈述这个快照及标明日期的历史证据。规划文档不改变引擎、内容、历史存档或封存种子。
 
-**2026-12-15 复核**　首轮审查针对 0835896，二轮复审针对 bdaeda0。产品仍是上述基线。下文三段独立探针依次核验原版重放、继承损失与展示资源。R00 外部证据仍缺，R01 有条件通过后的补丁需定点复核。
+**2026-12-15 二轮审查时点**　首轮审查针对 0835896，二轮复审针对 bdaeda0。产品仍是上述基线。下文三段独立探针依次核验原版重放、继承损失与展示资源。当时尚缺 R00 外部证据，后续实测见页首。
 
 ## 输入和取证顺序
 
@@ -47,8 +65,8 @@
 | 状态 | 证据与界限 |
 |---|---|
 | Phase 1 工程已实施，Phase 2 待验收 | Web 公开试玩优先。依 [D057](DECISIONS.md)，第 0–1 章 5–10 人外部盲测延期且非阻塞。[早期 0/10 表](PLAYTEST_M1.md) 仅供历史查阅 |
-| M05-03 仍为 P1 | [原协议](M0.7_PROTOCOL.md) 的 1–100 训练在当前引擎配 m0.6-1 时，[实测](../harness/m07/phase2-2f86516-training.json)拒绝胜 18/116（15.52%），随机策略破产 33%。[M5 旧记录](M5_RULES.md) 的 34/152 仅作历史对照。7001–8000 留给 Phase 2 原协议，M6 不消费 |
-| VF5 待新基线复验，整体 Visual Freeze 继续 HOLD | [11 月 19 日复验](visual-vcr4-codex-20261119.md) 的 443cd699 有 36 样本及双方约 605 秒，仅 reduced-still。后有 073ca16 美术合流和本次基线。真实完整动态、系统 200% 字号、真机触控、Tier 正式接入等不得从旧结果推断。见 [VF5](VF5_CHECKPOINT.md)、[视觉范围](VISUAL_FREEZE_1.md) |
+| 2f86516 当时 M05-03 为 P1 | [原协议](M0.7_PROTOCOL.md) 的 1–100 训练在当前引擎配 m0.6-1 时，[实测](../harness/m07/phase2-2f86516-training.json)拒绝胜 18/116（15.52%），随机策略破产 33%。[M5 旧记录](M5_RULES.md) 的 34/152 仅作历史对照。7001–8000 已由 Phase 2 原协议消耗，M6 永不复用 |
+| 2f86516 当时待 VF5 复验，整体 Visual Freeze 继续 HOLD | [11 月 19 日复验](visual-vcr4-codex-20261119.md) 的 443cd699 有 36 样本及双方约 605 秒，仅 reduced-still。后有 073ca16 美术合流和本次基线。真实完整动态、系统 200% 字号、真机触控、Tier 正式接入等不得从旧结果推断。见 [VF5](VF5_CHECKPOINT.md)、[视觉范围](VISUAL_FREEZE_1.md) |
 | DSH 构建存在，实机阻塞 | [M3 工程](M3_ACCEPTANCE.md) 与 [安装记录](experience31/dsh-native-20261118.md) 分开看。manifest 仍要求 0.2.1-rc.5，历史 0.2.2-rc.1 拒装。认证、共存、冲突、卸载待真宿主验收 |
 | 未实施 | 此 SHA 无 CityState、动态机构与对手经营、城市外派、PoC、商业答辩、城市预览及合同桥接。既有第 1 章路演、群聊、竞标按钮不能作这些功能的证据 |
 | 仅有规划 | Engine 0.17.0、后续联合投标、独立产品、神经策略及 WASM 风味模型。无正式 M6 平衡、性能、产品外审或乐趣结论 |
@@ -198,10 +216,10 @@ aliases true true true
 
 | 依赖 | 收件人与完成证据 | 2026-12-15 判定 |
 |---|---|---|
-| Phase 2 基线 | T0 核对两类正式证据、固定通过 SHA、版本与哈希，复做 A01。R01 另收 A02/A03 与独立签审 | G0 HOLD |
+| Phase 2 基线 | T0 核对两类正式证据、3f9dd43、版本与哈希，复做 A01。R01 另收 A02/A03 与独立签审 | R00 PASS |
 | 早期体验（备忘） | 第 0–1 章 5–10 人外部盲测延期，不招募、不等待，无需追加豁免 | 非阻塞，未执行，不计入验收 |
-| M05-03 | Phase 2 平衡负责人按原冻结协议交专项与主门裁决 | G0 HOLD，训练小费 18/116 和随机破产 33/100 未达标，正式未跑 |
-| 美术与长驻 | 视觉负责人交当前美术基线适用分支的正式 VF5、双端对照各 ≥600 秒及未覆盖范围 | G0 HOLD，旧 reduced-still 不继承 |
+| M05-03 | [整数复核](../harness/m6/R00/3f9dd43/20261215-24ab/before/audit.json)。每策略 1,000 局，子集 200。78.2% 净偿付，随机破产 50.4%，小费拒绝胜 117/377，收入 +5.7011% | 正式四主门与四专项 PASS，贷款和单人定位 P2 仍失败 |
+| 美术与长驻 | [同机 Web 只读复核](../harness/m6/R00/3f9dd43/20261215-24ab/before/vf5.log)，36 样本相对 1745653、c68541d 最大 +5.814%。当前和 c68541d 十二人各 605 秒。系统 reduce，游戏 full，当前实际 full，基线实际 still | 适用范围 PASS，仅限当前美术与本机分支 |
 | 真机、系统字号和完整动态 | T2 分设备记录 U02、X01、X03，T0 单独裁决 | G5 对应范围 HOLD |
 | 真实 DSH | 宿主负责人提供 0.2.1-rc.5 兼容环境或正式版本裁决并补齐实机证据 | X05 实机 HOLD，0.2.2-rc.1 冲突不阻断 Web 规划 |
 

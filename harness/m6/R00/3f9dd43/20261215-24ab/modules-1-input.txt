@@ -1,0 +1,88 @@
+// Read-only A01 command transcript. Run after pnpm check at archive root.
+// Mirror the production bundler in memory. No hash or size comparisons against mock chunks.
+import {createRequire} from 'node:module'
+import {readFileSync,readdirSync} from 'node:fs'
+import {join,resolve,relative,dirname} from 'node:path'
+import {pathToFileURL} from 'node:url'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+import ts from 'typescript'
+const root=process.cwd(),web=join(root,'apps/web')
+const abs=p=>resolve(root,p)
+const norm=p=>p.replaceAll('\\','/')
+const rel=p=>norm(relative(root,p))
+const read=p=>readFileSync(abs(p),'utf8')
+const data=p=>JSON.parse(read(p))
+const sha=b=>createHash('sha256').update(b).digest('hex')
+const inputs={},external={}
+for(const pkg of ['packages/oot-core','packages/oot-platform','packages/oot-persistence','packages/oot-content','apps/web','apps/sim-cli','apps/dsh']){
+  const folder=pkg+'/src'
+  const files=readdirSync(abs(folder),{recursive:true}).map(norm).filter(p=>/\.(?:ts|tsx)$/.test(p))
+  const imports=new Set()
+  for(const p of files){
+    const filename=folder+'/'+p
+    const src=ts.createSourceFile(filename,read(filename),ts.ScriptTarget.Latest,true)
+    const walk=node=>{
+      const expr=node.moduleSpecifier??(ts.isCallExpression(node)&&node.expression.kind===ts.SyntaxKind.ImportKeyword?node.arguments[0]:null)
+      if(expr&&ts.isStringLiteral(expr)){
+        const id=expr.text
+        if(!id.startsWith('.')){
+          imports.add(id)
+          if(id.startsWith('oot-')){
+            const [name,...tail]=id.split('/')
+            const group=data('packages/'+name+'/package.json').exports
+            const entry=tail.length?'./'+tail.join('/') : '.'
+            assert(group[entry]||(entry==='.'&&group.default),filename+' '+id)
+          }
+        }else{
+          const target=rel(resolve(dirname(abs(filename)),id))
+          if(target.startsWith('packages/')||target.startsWith('apps/'))assert(target.startsWith(pkg+'/'),filename+' '+id)
+          if(pkg==='packages/oot-core')assert(target.startsWith(folder+'/'),filename+' '+id)
+        }
+      }
+      ts.forEachChild(node,walk)
+    }
+    walk(src)
+  }
+  inputs[pkg]=files.length
+  external[pkg]=[...imports].sort()
+}
+assert.deepEqual(external['packages/oot-core'],[])
+assert.deepEqual(data('packages/oot-core/package.json').dependencies??{},{})
+const require=createRequire(join(web,'package.json')),vite=await import(pathToFileURL(require.resolve('vite')).href)
+process.chdir(web)
+const logs=[]
+function observer(which){
+  return {name:'a01-'+which,generateBundle(){
+    const modules=[...this.getModuleIds()].map(norm)
+    const local=modules.filter(p=>p.startsWith(norm(root)+'/')&&!p.includes('/node_modules/')).map(rel).sort()
+    const forbidden=modules.filter(p=>/^(?:node:|__vite-browser-external)|\/(?:fixtures|harness|sim-cli|training)\/|oot-platform\/(?:src|dist)\/fixtures[.]/.test(p))
+    const zodParents=[...this.getModuleIds()].filter(p=>norm(p).includes('/zod/')).flatMap(p=>this.getModuleInfo(p).importers).map(norm)
+      .filter(p=>!p.includes('/node_modules/')).map(rel)
+    const entry=local.find(p=>/worker\.ts$/.test(p))??'index.html'
+    logs.push({which,entry,count:modules.length,local,forbidden,zodParents:[...new Set(zodParents)].sort()})
+  }}
+}
+const built=await vite.build({root:web,logLevel:'error',build:{write:false},plugins:[
+  {name:'a01-disable-dist-side-effect',configResolved(config){
+    const i=config.plugins.findIndex(p=>p.name==='offline-build')
+    assert(i>=0)
+    config.plugins[i]={name:'a01-no-rewrite'}
+  }},observer('main')],worker:{plugins:()=>[observer('worker')]}})
+const records=built.output.map(ch=>{
+  const value=ch.type==='chunk'?ch.code:ch.source
+  const p=join(web,'dist',ch.fileName)
+  const same=sha(value)===sha(readFileSync(p))
+  return {name:ch.fileName,bytes:Buffer.byteLength(value),hash:sha(value),same}
+})
+const disk=readdirSync(join(web,'dist','assets')).map(f=>'assets/'+f).sort()
+const result={inputs,external,modules:logs,records,disk}
+console.log(JSON.stringify(result,null,2))
+assert.deepEqual(records.map(r=>r.name).sort(),['index.html',...disk].sort())
+assert(records.every(x=>x.same))
+assert.equal(logs.filter(l=>l.which==='worker').length,3)
+assert.equal(logs.filter(l=>l.which==='main').length,1)
+for(const g of logs){
+  assert.deepEqual(g.forbidden,[])
+  for(const f of g.zodParents)assert(f.startsWith('packages/oot-content/'),f)
+}
