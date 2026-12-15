@@ -1,0 +1,5 @@
+$ pnpm check => check.log exit=0
+$ git diff --check => diff.log exit=0
+$ node harness/phase2/verify-planning.mjs => planning.log exit=0
+$ git diff --check 2f2c5a2ee202688f6c113eefde8bfdeeedeed3b6 b43179dac0bfc1e19d14231c4815e04d916065d4 => committed-diff.log exit=0
+$ git diff --exit-code 3f9dd438aef11a2e8460ff457692a301e8172c32 b43179dac0bfc1e19d14231c4815e04d916065d4 -- apps packages content art scripts package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json eslint.config.js => product.log exit=0

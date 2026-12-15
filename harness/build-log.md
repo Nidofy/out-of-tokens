@@ -1,3 +1,5 @@
+2026-12-15 [R00 b43179d 固定包](reviews/m6-r00-b43179d-packet.md)。复核全检与文件摘要，应用、包、内容、图、脚本及根配置相对 3f9dd43 零差异。
+
 2026-12-15 T0 R00 PASS。3f9dd43 对应 572bb80，两套内容及指纹、A01 原始探针差异、旧轨迹、Web 同版 VF5 和双侧长驻、正式整数复算见 [R00 汇总](../harness/m6/R00/3f9dd43/20261215-24ab/summary.md)和[指纹](../harness/m6/R00/3f9dd43/20261215-24ab/manifest.json)。登记后全检 62 文件 574 测试，生产应用与三个 Worker 的 24 个文件哈希重建一致。P2 贷款、角色未过。未用新样本。
 
 2026-12-15 T0 [572bb80 记录包](reviews/phase2-close-572bb80-packet.md)。独立快照全检、A01–A03 及原件复算一致，行尾与摘要指纹分别记录。v1 浏览器临时双标签首轮缓存等待失败，修正探针后同版 8 项通过、交叉 8 项拒绝，离线补取与原档哈希符合预期。见[复核](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/legacy-browser-2/verdict.json)、[全检及路径](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/close-check/commands.log)。下一步 R00。

@@ -1,0 +1,13 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {gunzipSync} from 'node:zlib'
+const root='harness/m6/R00/3f9dd43/20261215-24ab'
+const hash=b=>createHash('sha256').update(b).digest('hex')
+const read=p=>fs.readFileSync(p)
+const manifest=JSON.parse(read(root+'/manifest.json'))
+assert.equal(manifest.dir,root)
+for(const [f,sha] of Object.entries(manifest.files))assert.equal(hash(read(root+'/'+f)),sha,f)
+for(const {f,original} of manifest.rawFiles)assert.equal(hash(gunzipSync(read(root+'/'+f+'.raw.gz'))),original,f)
+for(const [p,expected] of Object.entries(manifest.refs))assert.equal(hash(read(p)),expected,p)
+console.log(JSON.stringify({manifest:hash(read(root+'/manifest.json')),checked:Object.keys(manifest.files).length,raw:manifest.rawFiles.length,refs:Object.keys(manifest.refs).length},null,2))
