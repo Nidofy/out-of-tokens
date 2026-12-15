@@ -1,0 +1,20 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+205 !== 357
+
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/phase2/web-offline.mjs:47:10
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:472:9) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 205,
+  expected: 357,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.16.0

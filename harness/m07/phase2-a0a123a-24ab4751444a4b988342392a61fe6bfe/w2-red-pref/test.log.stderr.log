@@ -1,0 +1,23 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/web/phase2-audio.test.ts > the first effect can run before the game motion preference reaches the document
+AssertionError: expected [] to deeply equal [ 'new' ]
+
+- Expected
++ Received
+
+- [
+-   "new",
+- ]
++ []
+
+ ❯ apps/web/phase2-audio.test.ts:77:19
+     75|     doc.documentElement.dataset.motion='full';
+     76|     flush();
+     77|     expect(calls).toEqual(['new']);
+       |                   ^
+     78| });
+     79|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯

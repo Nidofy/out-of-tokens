@@ -1,0 +1,4 @@
+$ pnpm exec vitest run apps/web/phase2-audio.test.ts => test.log exit=0
+$ pnpm build => build.log exit=0
+$ pnpm exec tsx harness/phase2/manifest.mjs => manifest.json exit=0
+$ node harness/phase2/verify-planning.mjs => verify.log exit=1

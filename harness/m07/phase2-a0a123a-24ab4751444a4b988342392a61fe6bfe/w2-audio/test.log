@@ -1,0 +1,10 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ apps/web/phase2-audio.test.ts (5 tests | 1 failed) 21ms
+   × prepare a silent running context and reuse for first real gesture 4ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  12:26:42
+   Duration  408ms (transform 47ms, setup 0ms, import 56ms, tests 21ms, environment 0ms)

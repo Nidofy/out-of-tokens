@@ -1,0 +1,47 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/web/phase2-audio.test.ts > asynchronous resume keeps the first sound and rechecks reduced motion (false)
+AssertionError: expected [ 'new', 'resume', 'resume' ] to deeply equal [ 'new', 'resume', 'flip' ]
+
+- Expected
++ Received
+
+  [
+    "new",
+    "resume",
+-   "flip",
++   "resume",
+  ]
+
+ ❯ apps/web/phase2-audio.test.ts:89:19
+     87|     if(still)doc.documentElement.dataset.motion='still';
+     88|     await new Promise(resolve=>setTimeout(resolve,0));
+     89|     expect(calls).toEqual(still?['new','resume']:['new','resume','flip…
+       |                   ^
+     90| });
+     91|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  apps/web/phase2-audio.test.ts > asynchronous resume keeps the first sound and rechecks reduced motion (true)
+AssertionError: expected [ 'new', 'resume', 'resume' ] to deeply equal [ 'new', 'resume' ]
+
+- Expected
++ Received
+
+  [
+    "new",
+    "resume",
++   "resume",
+  ]
+
+ ❯ apps/web/phase2-audio.test.ts:89:19
+     87|     if(still)doc.documentElement.dataset.motion='still';
+     88|     await new Promise(resolve=>setTimeout(resolve,0));
+     89|     expect(calls).toEqual(still?['new','resume']:['new','resume','flip…
+       |                   ^
+     90| });
+     91|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯

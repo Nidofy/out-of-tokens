@@ -36,7 +36,7 @@ import {isFlagshipUnlocked,resolveGlobalShortcut} from './ui2-logic.js';
 import type {HubPanel,ProfileTab} from './ui2-logic.js';
 import {formatAdvanceDisplay} from './experience-adapter.js';
 import type {ActorHeadAnchor} from './office-scene.js';
-import {readAudioPrefs,writeAudioPrefs,unlockAudio,playFoley,playVoiceBlip,syncAmbience} from './audio-foley.js';
+import {readAudioPrefs,writeAudioPrefs,prepareFoley,unlockAudio,playFoley,playVoiceBlip,syncAmbience} from './audio-foley.js';
 import {getLivingCatalog,getLivingView,giftReactionTier,pickSocialBark,pickEventQuote,pickSlotBeat,pickStageChatter} from './living-adapter.js';
 import type {DuoDef,GiftDef} from './living-adapter.js';
 import {EmoteBadge,StageChatterOverlay,PeriodBeatBanner} from './stage-chatter.js';
@@ -479,6 +479,7 @@ export function AlphaApp(){
   window.addEventListener('keydown',unlock,{once:true,passive:true});
   return()=>{window.removeEventListener('pointerdown',unlock);window.removeEventListener('keydown',unlock);syncAmbience('workshop',false,false);};
  },[]);
+ useEffect(()=>still?undefined:prepareFoley(audioPrefs),[audioPrefs,still]);
  useEffect(()=>{syncAmbience(p.scene,view.absoluteSlot%4>=2,audioPrefs.ambience&&!still);},[p.scene,view.absoluteSlot,audioPrefs.ambience,still]);
  useEffect(()=>{
   if(busy)return;

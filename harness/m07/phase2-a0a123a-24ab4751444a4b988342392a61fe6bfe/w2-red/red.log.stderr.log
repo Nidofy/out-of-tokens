@@ -1,0 +1,51 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/web/phase2-audio.test.ts > prepare a silent suspended context and reuse for first real gesture
+ FAIL  apps/web/phase2-audio.test.ts > prepare a silent running context and reuse for first real gesture
+TypeError: f.prepareFoley is not a function
+ ❯ apps/web/phase2-audio.test.ts:36:20
+     34| test.each(['suspended','running'] as const)('prepare a silent %s conte…
+     35|     const {f,calls,flush}=await lab(start);
+     36|     const cancel=f.prepareFoley(on);
+       |                    ^
+     37|     expect(calls).toEqual([]);
+     38|     flush();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  apps/web/phase2-audio.test.ts > a gesture before idle wins and the idle task never suspends its sound
+TypeError: f.prepareFoley is not a function
+ ❯ apps/web/phase2-audio.test.ts:50:7
+     48| test('a gesture before idle wins and the idle task never suspends its …
+     49|     const {f,calls,flush}=await lab('running');
+     50|     f.prepareFoley(on);f.unlockAudio();flush();f.playFoley('flip');
+       |       ^
+     51|     expect(calls).toEqual(['new','flip']);
+     52| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  apps/web/phase2-audio.test.ts > no preparation while muted, unmounted, hidden or motion suppressed
+TypeError: f.prepareFoley is not a function
+ ❯ apps/web/phase2-audio.test.ts:56:7
+     54| test('no preparation while muted, unmounted, hidden or motion suppress…
+     55|     const {f,calls,doc,flush}=await lab();
+     56|     f.prepareFoley({...on,sfx:false});flush();
+       |       ^
+     57|     f.prepareFoley(on)();flush();
+     58|     doc.hidden=true;f.prepareFoley(on);flush();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  apps/web/phase2-audio.test.ts > discard an unavailable device without blocking the next unlock attempt
+TypeError: f.prepareFoley is not a function
+ ❯ apps/web/phase2-audio.test.ts:66:7
+     64| test('discard an unavailable device without blocking the next unlock a…
+     65|     const {f,calls,flush}=await lab('unavailable');
+     66|     f.prepareFoley(on);flush();f.unlockAudio();
+       |       ^
+     67|     expect(calls).toEqual(['new','new']);
+     68| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯

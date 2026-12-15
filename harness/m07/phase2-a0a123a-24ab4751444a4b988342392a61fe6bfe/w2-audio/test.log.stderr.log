@@ -1,0 +1,27 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/web/phase2-audio.test.ts > prepare a silent running context and reuse for first real gesture
+AssertionError: expected [ 'new', 'suspend', 'resume', …(3) ] to deeply equal [ 'new', 'suspend', 'resume', 'flip' ]
+
+- Expected
++ Received
+
+  [
+    "new",
+    "suspend",
+    "resume",
++   "resume",
+    "flip",
++   "resume",
+  ]
+
+ ❯ apps/web/phase2-audio.test.ts:44:19
+     42|     f.playFoley('flip',true);
+     43|     f.prepareFoley(on);flush();f.unlockAudio();
+     44|     expect(calls).toEqual([...prepared,'resume','flip']);
+       |                   ^
+     45|     cancel();
+     46| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯

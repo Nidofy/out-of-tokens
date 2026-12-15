@@ -1,0 +1,25 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'oot-alpha-1931ff576662'
+- 'oot-alpha-c2f7725e0053'
+             ^
+
+    at firstProbe (file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/phase2/a01-delta.mjs:27:10)
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/phase2/verify-planning.mjs:78:48
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:633:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'oot-alpha-1931ff576662',
+  expected: 'oot-alpha-c2f7725e0053',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.16.0

@@ -40,14 +40,44 @@ function audioSuppressed():boolean{
  return matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-function getContext():AudioContext|null{
+function createContext():AudioContext|null{
+ if(ctx)return ctx;
  if(typeof window==='undefined')return null;
  const Ctor=(window as Window&{AudioContext?:typeof AudioContext;webkitAudioContext?:typeof AudioContext}).AudioContext
   ??(window as Window&{webkitAudioContext?:typeof AudioContext}).webkitAudioContext;
  if(!Ctor)return null;
- if(!ctx)try{ctx=new Ctor();}catch{return null;}
- if(ctx.state==='suspended')void ctx.resume().catch(()=>{});
+ try{ctx=new Ctor();}catch{return null;}
  return ctx;
+}
+
+let suspending=false;
+let resuming:Promise<void>|null=null;
+function getContext():AudioContext|null{
+ const ac=createContext();
+ // A gesture can arrive between requesting suspension and the device
+ // acknowledging it. Queue resume in the same gesture even in that case.
+ if(ac&&!resuming&&(suspending||ac.state==='suspended')){
+  suspending=false;
+  resuming=ac.resume().catch(()=>{}).finally(()=>{resuming=null;});
+ }
+ return ac;
+}
+
+/** Prepare an unconnected context off the first input path. The gesture
+ * listeners still unlock it. Unsupported browsers retain on-demand audio. */
+export function prepareFoley(prefs:AudioPrefs):()=>void{
+ if(ctx||!prefs.sfx||prefs.ambience||typeof window==='undefined'||typeof window.requestIdleCallback!=='function')return ()=>{};
+ // The display effect sets the game preference later in this render pass.
+ // Read it only when the browser can actually perform the preparation.
+ const ticket=window.requestIdleCallback(()=>{
+  if(ctx||document.hidden||audioSuppressed())return;
+  const ac=createContext();
+  if(ac?.state==='running'&&typeof ac.suspend==='function'){
+   suspending=true;
+   void ac.suspend().catch(()=>{}).finally(()=>{suspending=false;});
+  }
+ },{timeout:250});
+ return ()=>window.cancelIdleCallback(ticket);
 }
 
 export function readAudioPrefs():AudioPrefs{
@@ -77,7 +107,15 @@ export function unlockAudio():void{
 export function playFoley(kind:'flip'|'tap'|'stamp'|'coin'|'message'|'advance'|'emote',enabled=true):void{
  if(!enabled||audioSuppressed())return;
  const ac=getContext();
- if(!ac||ac.state!=='running')return;
+ if(!ac)return;
+ if(ac.state!=='running'){
+  // A real input may commit its UI while the device is still waking up.
+  // Never queue automatic scene emotes across the autoplay boundary.
+  if(resuming&&kind!=='emote')void resuming.then(()=>{
+   if(ac.state==='running'&&readAudioPrefs().sfx)playFoley(kind);
+  });
+  return;
+ }
  const now=ac.currentTime;
  try{
   if(kind==='emote'){
@@ -133,7 +171,13 @@ export function playFoley(kind:'flip'|'tap'|'stamp'|'coin'|'message'|'advance'|'
 export function playVoiceBlip(actorId:string,syllables=2,enabled=true):void{
  if(!enabled||audioSuppressed())return;
  const ac=getContext();
- if(!ac||ac.state!=='running')return;
+ if(!ac)return;
+ if(ac.state!=='running'){
+  if(resuming)void resuming.then(()=>{
+   if(ac.state==='running'&&readAudioPrefs().sfx)playVoiceBlip(actorId,syllables);
+  });
+  return;
+ }
  const spec=voiceprints[actorId]??voiceprints.qwen!;
  const now=ac.currentTime;
  const count=Math.max(1,Math.min(4,syllables));

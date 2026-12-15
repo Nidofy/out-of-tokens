@@ -1,0 +1,16 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 4500ms exceeded.
+Call log:
+  - waiting for locator('.commission-workbench, .commission-shell, .commission-list, .commission-grid') to be visible
+
+    at D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\harness\phase2\web-offline.mjs:98:14 {
+  log: [
+    "  - waiting for locator('.commission-workbench, .commission-shell, .commission-list, .commission-grid') to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.16.0

@@ -1,0 +1,10 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ apps/web/phase2-audio.test.ts (6 tests | 1 failed) 18ms
+   × the first effect can run before the game motion preference reaches the document 4ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  12:31:10
+   Duration  252ms (transform 32ms, setup 0ms, import 41ms, tests 18ms, environment 0ms)

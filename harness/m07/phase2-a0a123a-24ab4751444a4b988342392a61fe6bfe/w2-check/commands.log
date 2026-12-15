@@ -1,0 +1,7 @@
+$ pnpm check => check.log exit=0
+$ git diff --check => diff.log exit=0
+$ node harness/phase2/verify-planning.mjs => planning.log exit=0
+$ pnpm exec tsx harness/phase2/manifest.mjs => manifest.json exit=0
+$ node harness/phase2/traces.mjs "$run/traces-entry.json" => traces.json exit=0
+$ pnpm exec tsx harness/phase2/training.mjs => training.json exit=0
+$ pnpm exec tsx harness/phase2/m07-report.mjs "$run/calibrate-1/driver" => recount.json exit=0
