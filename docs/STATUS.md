@@ -1,3 +1,5 @@
+2026-12-15 [P2-V3 已冻结](../harness/reviews/phase2-v3-47487e0-packet.md)　产品 3f9dd43，驱动 47487e0。Web 通过。仅 T0 先核对 [台账](PHASE2_LEDGER.md)和已有记录，若尚无 open 或正式目录则执行 `pnpm exec tsx harness/phase2/m07-vault.mjs open`。G0 HOLD。
+
 2026-12-15 **P2-V3 驱动待冻结**　产品 3f9dd43，[执行约束](PHASE2_LEDGER.md)与[只读预检](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-v3-check/commands.log)合格。7001–8000 消耗 0。仅 T0 在没有已建 seal、open 和正式目录时执行 `pnpm exec tsx harness/phase2/m07-vault.mjs freeze`。G0 HOLD。
 
 2026-12-15 **VF5 和双侧长驻 PASS**　产品 3f9dd438aef11a2e8460ff457692a301e8172c32，适用分支及原件见 [W3 结果](PHASE2_LEDGER.md)。禁止追加。当前卡 P2-V3，正式经营尚未启封，允许 harness/phase2、harness/m07、记录与规划。第一步核对 `node harness/phase2/m07-inventory.mjs`。G0 HOLD。

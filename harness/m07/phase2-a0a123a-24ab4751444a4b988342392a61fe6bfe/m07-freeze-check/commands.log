@@ -1,0 +1,5 @@
+$ pnpm check => check.log exit=0
+$ git diff --check => diff.log exit=0
+$ node harness/phase2/verify-planning.mjs => planning.log exit=0
+$ node harness/phase2/m07-selftest.mjs => guard.json exit=0
+$ git diff --name-only dbac0ec 47487e0 -- apps packages content art scripts => delta.log exit=0
