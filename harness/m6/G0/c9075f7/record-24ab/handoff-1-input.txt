@@ -1,0 +1,48 @@
+// Source-side pre-commit handoff check. No product or protocol writes.
+import fs from 'node:fs'
+import {execFileSync} from 'node:child_process'
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+const dir='harness/m6/G0/c9075f7/record-24ab',p='harness/reviews/m6-g0-c9075f7-packet.md',target='c9075f7df644222d39292dabd894723f03facf58',g='harness/m6/G0/8f6f6d7/evidence-24ab',still='3f9dd438aef11a2e8460ff457692a301e8172c32'
+const read=f=>fs.readFileSync(f),sha=b=>createHash('sha256').update(b).digest('hex')
+const text=f=>read(f).toString('utf8').replaceAll('\r',''),obj=f=>JSON.parse(read(f))
+const log=dir+'/record-check/',record=text(log+'commands.log').trim().split('\n')
+assert.equal(record.length,19)
+assert(record.every(line=>line.endsWith('exit=0')))
+assert(text(log+'check.log').includes('574 passed (574)'))
+const ids=[still,'d4c49e96878dcac5994a985854d982f255b84a22','572bb80db6e57b6904eaee4c59d71a627ad6adec','b43179dac0bfc1e19d14231c4815e04d916065d4','8f6f6d7df73c112dd1613ef11f1a78af546d7940','2bcf0d860c63a66bab3b0be99972ae13ad46979e',target]
+const script='docs/M6_CODEX_IMPLEMENTATION_TASKS.md',doc=text(script)
+const card=doc.split('#### T1 开工单 · R10 READY，未开工')[1].split('### R11')[0]
+for(const id of ids){
+ assert(card.includes(id),id)
+ assert(text(p).includes(id),id)
+}
+for(const [file,relative] of [['docs/STATUS.md','../'+p],['docs/M6_ROADMAP.md','../'+p],[script,'../'+p],['harness/build-log.md',p.slice(8)]]){
+ assert(text(file).includes(']('+relative+')'),file)
+}
+const same=[]
+for(const [key,src] of [
+ ['verified-references',dir+'/refs/result.json'],['sources-1','harness/m6/R01/b43179d/contract-24ab/sources-1/result.json'],
+ ['traces-w3',g+'/t1-start/traces-w3.json'],['build',g+'/t1-start/build-manifest.json'],
+ ...['binding-1','contract-1','portable-2','upstream-1','old-bid-1','agreement-1'].map(x=>[x,g+'/'+x+'/result.json'])
+]){
+ const current=obj(log+key+'.json')
+ assert.deepEqual(current,obj(src),key)
+ same.push({key,src,jsonSHA256:sha(JSON.stringify(current))})
+}
+const expected=obj(dir+'/packet/result.json')
+assert.equal(expected.packetHash,sha(read(p)))
+assert.equal(expected.sha,target)
+assert.equal(expected.links,35)
+const fromGit=f=>execFileSync('git',['show',target+':'+f],{encoding:'utf8'}).replaceAll('\r','')
+const diff=(file,a,b)=>{
+ const l=a.trimEnd().split('\n'),r=b.trimEnd().split('\n')
+ assert.equal(l.length,r.length)
+ const changes=l.flatMap((line,i)=>line===r[i]?[]:[i+1])
+ assert.equal(changes.length,1,file)
+ assert(r[changes[0]-1].includes(target))
+ return {file,line:changes[0]}
+}
+const changed=[script,'docs/M6_ROADMAP.md'].map(f=>diff(f,fromGit(f),text(f)))
+for(const file of ['docs/STATUS.md','harness/build-log.md'])assert(text(file).endsWith(fromGit(file)))
+console.log(JSON.stringify({ids,packet:expected,commands:record.length,changed,statusAndBuildLog:'append-only history, new entries first',same},null,2))

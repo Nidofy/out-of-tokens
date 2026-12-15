@@ -1,0 +1,57 @@
+{
+  "target": "c9075f7df644222d39292dabd894723f03facf58",
+  "same": [
+    {
+      "key": "build",
+      "ref": "harness/m6/R01/8f6f6d7/record-24ab/verify/build.json",
+      "digest": "cbb8730c72638c75ea09620c85fb81fdc9e627f72628d759d2d70ffe5bdc9944"
+    },
+    {
+      "key": "traces",
+      "ref": "harness/m6/R01/8f6f6d7/record-24ab/verify/traces.json",
+      "digest": "9047153637d37eebbe6d4b978b6f25cb2b430ab1be0cab56ada82dae501c4dc8"
+    },
+    {
+      "key": "traces-w3",
+      "ref": "harness/m6/G0/8f6f6d7/evidence-24ab/t1-start/traces-w3.json",
+      "digest": "fe39faa277bc72c4cf2d7d5b05e662d340875489db7c80289f49432132c59ff6"
+    },
+    {
+      "key": "modules",
+      "ref": "harness/m6/R00/3f9dd43/20261215-24ab/modules-1/result.json",
+      "digest": "07be37ed0f4dbbd1fa5120175d555254ff35190294a8f0d37de8a549122f64a9"
+    },
+    {
+      "key": "full-refs",
+      "ref": "harness/m6/G0/c9075f7/record-24ab/refs/result.json",
+      "digest": "cd8587d1ae34c738d1352a2453a1b880008abac092fee5c8fc3bb3babf58b36b"
+    },
+    {
+      "key": "portable-2",
+      "ref": "harness/m6/G0/8f6f6d7/evidence-24ab/portable-2/result.json",
+      "digest": "fd3ef92ca2c25927a7e249312376a62dd3145f3d981126d7db1f83b40b04d227"
+    },
+    {
+      "key": "binding-1",
+      "ref": "harness/m6/G0/8f6f6d7/evidence-24ab/binding-1/result.json",
+      "digest": "2a50042b091c520b598472f493f89192bf76109a6722b59626c8f600548443f2"
+    },
+    {
+      "key": "old-bid-1",
+      "ref": "harness/m6/G0/8f6f6d7/evidence-24ab/old-bid-1/result.json",
+      "digest": "35859702c82697c1a3412987d6b58cf03052ed84849f222b197015cbc6be7173"
+    },
+    {
+      "key": "agreement-1",
+      "ref": "harness/m6/G0/8f6f6d7/evidence-24ab/agreement-1/result.json",
+      "digest": "5431743a27e28c575b8a500359faa9637a0ac949835df6eb114479ba2705b452"
+    }
+  ],
+  "differences": [
+    {
+      "value": "    at file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/m6-g0-c9075f7-24ab/tree/apps/sim-cli/[eval1]:87:26\r",
+      "prior": "    at file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/m6-r01-8f6f6d7-24ab/tree/apps/sim-cli/[eval1]:87:26\r"
+    }
+  ],
+  "otherHistoricalFieldsEqual": true
+}

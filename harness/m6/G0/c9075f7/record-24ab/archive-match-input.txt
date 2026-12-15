@@ -1,0 +1,30 @@
+// Compare frozen objects, preserving machine-specific stack prefixes as separate fields.
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {pathToFileURL} from 'node:url'
+import {resolve} from 'node:path'
+const old='harness/m6/R01/8f6f6d7/record-24ab/verify',g0='harness/m6/G0/8f6f6d7/evidence-24ab',dir='harness/m6/G0/c9075f7/record-24ab'
+const read=p=>JSON.parse(fs.readFileSync(p)),digest=b=>createHash('sha256').update(JSON.stringify(b)).digest('hex')
+const same=[]
+for(const [key,ref] of [
+ ['build',old+'/build.json'],['traces',old+'/traces.json'],['traces-w3',g0+'/t1-start/traces-w3.json'],['modules','harness/m6/R00/3f9dd43/20261215-24ab/modules-1/result.json'],
+ ['full-refs',dir+'/refs/result.json'],...['portable-2','binding-1','old-bid-1','agreement-1'].map(k=>[k,g0+'/'+k+'/result.json'])
+]){
+ const earlier=read(ref),actual=read(dir+'/verify/'+key+'.json')
+ assert.deepEqual(actual,earlier,key)
+ same.push({key,ref,digest:digest(actual)})
+}
+const expected=read(old+'/old-850-original.json'),variant=read(dir+'/verify/historical-850.json')
+const differences=[]
+for(const [index,value] of variant.negative.stderr.entries()){
+ const prior=expected.negative.stderr[index]
+ if(value===prior)continue
+ const next=pathToFileURL(resolve('../artifacts/m6-g0-c9075f7-24ab/tree')).href,before=pathToFileURL(resolve('../artifacts/m6-r01-8f6f6d7-24ab/tree')).href
+ assert(value.includes(next+'/apps/sim-cli/[eval1]:87:26'))
+ assert.equal(value.replace(next,before),prior)
+ differences.push({value,prior})
+ variant.negative.stderr[index]=prior
+}
+assert.deepEqual(variant,expected)
+console.log(JSON.stringify({target:'c9075f7df644222d39292dabd894723f03facf58',same,differences,otherHistoricalFieldsEqual:true},null,2))

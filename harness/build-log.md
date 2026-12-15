@@ -1,3 +1,5 @@
+2026-12-15 **[G0 c9075f7](reviews/m6-g0-c9075f7-packet.md) 固定交接。** 完整归档 7,997 文件，产品 1,427 文件与 3f9dd43 相同。预提交与[归档全检](m6/G0/c9075f7/record-24ab/verify/commands.log)各 62 文件 574 项。[清单](m6/G0/c9075f7/record-24ab/verify/full-refs.json) 118 文件、22 份原件、14 引用通过。比较 572bb80 的完整证据目录退出 1，[74 项](m6/G0/c9075f7/record-24ab/history-1/result.json)全部为后置记录新加，原件不变。登记 R10 READY，未开工。
+
 2026-12-15 G0 · D064。独审 [8f6f6d7](reviews/m6-r01-8f6f6d7-t4.md)确认首评五项闭环，P2 06 入 R13 前台账。[T0 复验表](m6/G0/8f6f6d7/evidence-24ab/summary.md)核 13 个提交和 6 份清单。开工前 CLI 47 文件 495 项，其中旧竞标与结局 9 项单独复核。同版 1,033 个状态逐项一致。首次 portable-1 误用记录路径，修正后 portable-2 通过。原日志 5 处多写 harness/ 的链接已纠正，复查 478 处失效 0。未启用新产品、样本或性能批。
 
 2026-12-15 [R01 修订目标 8f6f6d7](reviews/m6-r01-8f6f6d7-packet.md)和首评报告固定。两份归档均含 7,785 文件，索引与 ZIP 各自完全相同。[T0 独立导出全检](m6/R01/8f6f6d7/record-24ab/verify/commands.log) 574 项、[修订清单](m6/R01/8f6f6d7/record-24ab/refs/result.json) 127 文件、20 份原始字节与 6 项引用通过。新价格入口、AST、只读正式复算均退出 0。等待 T4 独立复审。

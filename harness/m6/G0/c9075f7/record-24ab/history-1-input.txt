@@ -1,0 +1,19 @@
+// git diff against the signed target reports additions from the separate record commit.
+// Verify that all 74 paths are additions in that commit and there is no later delta.
+import {execFileSync} from 'node:child_process'
+import fs from 'node:fs'
+import {gunzipSync} from 'node:zlib'
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+const path='harness/m6/G0/c9075f7/record-24ab/gate-integrity/phase2.log.gz',a='572bb80db6e57b6904eaee4c59d71a627ad6adec',b='2f2c5a2ee202688f6c113eefde8bfdeeedeed3b6',c='c9075f7df644222d39292dabd894723f03facf58'
+const compare=(x,y)=>execFileSync('git',['diff','--no-renames','--name-status',x,y,'--','harness/m07','harness/phase2'],{encoding:'utf8'}).split('\n').filter(Boolean)
+const added=compare(a,b)
+assert.deepEqual(added,compare(a,c))
+assert.equal(added.length,74)
+assert(added.every(p=>p.startsWith('A\t')))
+assert.deepEqual(compare(b,c),[])
+const raw=gunzipSync(fs.readFileSync(path)),hash=createHash('sha256').update(raw).digest('hex')
+assert.equal(hash,'3ccbcea14cd26c11bf054211a690af9da02fbe3d58cc1de54a01d6281b55560b')
+assert.equal(raw.length,1645575)
+assert.equal((raw.toString().match(/^diff --git /gm)??[]).length,74)
+console.log(JSON.stringify({a,b,c,path,rawBytes:raw.length,hash,addedOnly:added,noSubsequentChanges:true},null,2))

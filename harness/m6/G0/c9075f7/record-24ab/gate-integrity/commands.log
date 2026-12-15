@@ -1,0 +1,8 @@
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/G0/8f6f6d7/evidence-24ab/links-input.txt" | node --input-type=module - c9075f7df644222d39292dabd894723f03facf58 => links.json exit=0
+$ git diff --check a0a123a c9075f7df644222d39292dabd894723f03facf58 => diff-overall.log exit=0
+$ git diff --exit-code 572bb80db6e57b6904eaee4c59d71a627ad6adec c9075f7df644222d39292dabd894723f03facf58 -- harness/m07 harness/phase2 => phase2.log exit=1
+$ git diff --name-status 2f865162d9c7c657378afb3b7ce6739c87f127a2 c9075f7df644222d39292dabd894723f03facf58 -- apps packages content art scripts package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json eslint.config.js => product-paths.log exit=0
+$ git log --reverse --format="%H %s" a0a123a..c9075f7df644222d39292dabd894723f03facf58 => history.log exit=0
+$ git diff --exit-code 572bb80db6e57b6904eaee4c59d71a627ad6adec c9075f7df644222d39292dabd894723f03facf58 -- harness/m07/phase2-7001-8000 harness/m07/vf5-ed296d3d8df470052d52 "$run/m07-formal-1" "$run/m07-freeze" => unchanged.log exit=0
+$ git diff --exit-code 2f2c5a2ee202688f6c113eefde8bfdeeedeed3b6 c9075f7df644222d39292dabd894723f03facf58 -- harness/m07 harness/phase2 => signed-evidence.log exit=0
+$ git diff --exit-code 2bcf0d860c63a66bab3b0be99972ae13ad46979e c9075f7df644222d39292dabd894723f03facf58 -- harness/m6/R01 harness/m6/R00 => review-sources.log exit=0

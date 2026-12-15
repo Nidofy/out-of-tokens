@@ -62,7 +62,7 @@
 | 规划与产品 | 原规划 `d4c49e96878dcac5994a985854d982f255b84a22`。产品 `3f9dd438aef11a2e8460ff457692a301e8172c32`，0.16.4 / office-2，两个内容指纹见[基线](M6_BASELINE.md) |
 | Phase 2 与 R00 | [签收](../harness/reviews/phase2-close-572bb80-packet.md) `572bb80db6e57b6904eaee4c59d71a627ad6adec`，[R00](../harness/reviews/m6-r00-b43179d-packet.md) `b43179dac0bfc1e19d14231c4815e04d916065d4` |
 | 最终 R01 | [复审目标](../harness/reviews/m6-r01-8f6f6d7-packet.md) `8f6f6d7df73c112dd1613ef11f1a78af546d7940`，记录 `2bcf0d860c63a66bab3b0be99972ae13ad46979e`。[T4 独立复审](../harness/reviews/m6-r01-8f6f6d7-t4.md)已关闭 01–05，06 仅限 R13 启用前。首评 4463d0e 不可作为开工依据 |
-| G0 | [D064](DECISIONS.md) 与 [T0 证据表](../harness/m6/G0/8f6f6d7/evidence-24ab/summary.md)通过。G0 自身目标 SHA 和固定包由紧随检查点的后置记录填写。交接时核三项，缺任何一项即停 |
+| G0 | [D064](DECISIONS.md) 通过。[G0 固定包](../harness/reviews/m6-g0-c9075f7-packet.md)对应目标 `c9075f7df644222d39292dabd894723f03facf58`，[T0 证据表](../harness/m6/G0/8f6f6d7/evidence-24ab/summary.md)。以含本包的后置记录为交接点，核 R01 SHA、T4 报告、G0 固定包，缺任何一项即停 |
 | 起步对照 | [命令及退出码](../harness/m6/G0/8f6f6d7/evidence-24ab/t1-start/commands.log)、[同版零差异](../harness/m6/G0/8f6f6d7/evidence-24ab/old-bid-1/result.json)和[只读证据核验](../harness/m6/G0/8f6f6d7/evidence-24ab/portable-2-input.txt)。在最后一个未改产品的完整树先运行 `pnpm check` 及 `node harness/phase2/verify-planning.mjs`，保留 0.16.4 对照。下一步先写下方四组失败测试，不运行任何经营或性能批 |
 
 **路径边界**　T1 只写下列 14 个模块及指定测试。无扩展名为 .ts。除新增 city-*.test.ts 外，原有 CLI 测试的写入权限只有表中的两处。各人串行交 T0 集成。

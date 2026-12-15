@@ -13,7 +13,7 @@
 
 按 [D057](DECISIONS.md)，第 0–1 章 5–10 人外部盲测延期、非阻塞，未执行。任何阶段都不等待这批玩家。后续 P01 内部切片与 P02 中后期形成性测试保留各自用途。本表只约束 M6。[Phase 2 执行 Prompt](PHASE2_M6_ASTRA_PERSISTENT_PROMPT.md) 单列平衡和性能工作。真机字号、完整动态与真实 DSH 分项留证，不作为 Web 规划前置。
 
-**G0 裁决**　[8f6f6d7 复审包](../harness/reviews/m6-r01-8f6f6d7-packet.md)和[独立报告](../harness/reviews/m6-r01-8f6f6d7-t4.md)已确认五项闭环。[D064](DECISIONS.md)与[复核汇总](../harness/m6/G0/8f6f6d7/evidence-24ab/summary.md)只签开发前提。T4-R01-06 为 P2，R13 开工前 T0 核[第 9 节限定范围](M6_DECISIONS.md)，T2 关闭手账旧收费入口，T3/T1 保留旧夹具和新拒绝配对。R15/G1 再验。当前旧版路径不动。
+**G0 裁决**　固定目标 [c9075f7df644222d39292dabd894723f03facf58](../harness/reviews/m6-g0-c9075f7-packet.md)。[8f6f6d7 复审包](../harness/reviews/m6-r01-8f6f6d7-packet.md)和[独立报告](../harness/reviews/m6-r01-8f6f6d7-t4.md)已确认五项闭环。[D064](DECISIONS.md)与[复核汇总](../harness/m6/G0/8f6f6d7/evidence-24ab/summary.md)只签开发前提。T4-R01-06 为 P2，R13 开工前 T0 核[第 9 节限定范围](M6_DECISIONS.md)，T2 关闭手账旧收费入口，T3/T1 保留旧夹具和新拒绝配对。R15/G1 再验。当前旧版路径不动。
 
 **R01 首评 FAIL**　[4463d0e 定点包](../harness/reviews/m6-r01-4463d0e-packet.md)与[独立报告](../harness/reviews/m6-r01-4463d0e-t4.md)。1 项 P1 阻断 R10，另 3 项 P2、1 项 P3。[D063](DECISIONS.md) 与[分项处置](M6_DECISIONS.md)登记更正和责任，含[原始字节入口及复算](../harness/m6/R01/4463d0e/t0-delta-24ab/summary.md)。当时判定 G0 HOLD，后由 D064 对修订目标另判。
 

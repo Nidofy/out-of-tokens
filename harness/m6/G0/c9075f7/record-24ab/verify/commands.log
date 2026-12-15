@@ -1,0 +1,15 @@
+$ pnpm --dir "../artifacts/m6-g0-c9075f7-24ab/tree" install --offline --frozen-lockfile --store-dir "D:\.pnpm-store" => install.log exit=0
+$ pnpm --dir "../artifacts/m6-g0-c9075f7-24ab/tree" build:core => build-core.log exit=0
+$ pnpm --dir "../artifacts/m6-g0-c9075f7-24ab/tree" check => check.log exit=0
+$ pnpm --dir "../artifacts/m6-g0-c9075f7-24ab/tree" exec tsx harness/phase2/manifest.mjs => build.json exit=0
+$ pnpm --dir "../artifacts/m6-g0-c9075f7-24ab/tree" exec node harness/phase2/verify-planning.mjs => a01.log exit=0
+$ pnpm --dir "../artifacts/m6-g0-c9075f7-24ab/tree" exec node harness/phase2/traces.mjs "harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/traces-entry.json" => traces.json exit=0
+$ node harness/phase2/equivalence.mjs harness/m6/G0/c9075f7/record-24ab/snapshot/snapshot.json "$run/w3-check/manifest.json" harness/m6/G0/c9075f7/record-24ab/verify/build.json "$run/w3-check/traces.json" harness/m6/G0/c9075f7/record-24ab/verify/traces.json => equivalence.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "../artifacts/m6-g0-c9075f7-24ab/tree/harness/m6/G0/8f6f6d7/evidence-24ab/portable-2-input.txt" | pnpm --dir "../artifacts/m6-g0-c9075f7-24ab/tree" exec node --input-type=module => portable-2.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "../artifacts/m6-g0-c9075f7-24ab/tree/harness/m6/G0/8f6f6d7/evidence-24ab/binding-1-input.txt" | pnpm --dir "../artifacts/m6-g0-c9075f7-24ab/tree" exec node --input-type=module => binding-1.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "../artifacts/m6-g0-c9075f7-24ab/tree/harness/m6/G0/8f6f6d7/evidence-24ab/old-bid-1-input.txt" | pnpm --dir "../artifacts/m6-g0-c9075f7-24ab/tree" exec node --input-type=module => old-bid-1.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "../artifacts/m6-g0-c9075f7-24ab/tree/harness/m6/G0/8f6f6d7/evidence-24ab/agreement-1-input.txt" | pnpm --dir "../artifacts/m6-g0-c9075f7-24ab/tree" exec node --input-type=module => agreement-1.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/G0/c9075f7/record-24ab/refs-input.txt" | pnpm --dir "../artifacts/m6-g0-c9075f7-24ab/tree" exec node --input-type=module => full-refs.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "../artifacts/m6-g0-c9075f7-24ab/tree/harness/m6/R00/3f9dd43/20261215-24ab/modules-1-input.txt" | pnpm --dir "../artifacts/m6-g0-c9075f7-24ab/tree" exec node --input-type=module => modules.json exit=0
+$ pnpm --dir "../artifacts/m6-g0-c9075f7-24ab/tree" exec node harness/phase2/traces.mjs "$run/w3-check/traces.json" => traces-w3.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "../artifacts/m6-g0-c9075f7-24ab/tree/harness/m6/R01/4463d0e/t0-delta-24ab/old-850-original-input.txt" | pnpm --dir "../artifacts/m6-g0-c9075f7-24ab/tree" exec node --input-type=module => historical-850.json exit=0

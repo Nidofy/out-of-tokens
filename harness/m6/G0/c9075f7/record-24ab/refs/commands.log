@@ -1,0 +1,4 @@
+$ Get-Content -LiteralPath "harness/m6/G0/c9075f7/record-24ab/refs-input.txt" -Raw -Encoding utf8 | node --input-type=module => result.json exit=0
+$ git diff --exit-code 3f9dd438aef11a2e8460ff457692a301e8172c32 c9075f7df644222d39292dabd894723f03facf58 -- apps packages content art scripts package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json eslint.config.js => source-diff.log exit=0
+$ git diff --name-status c9075f7df644222d39292dabd894723f03facf58^ c9075f7df644222d39292dabd894723f03facf58 => paths.log exit=0
+$ git show --format=fuller --no-patch c9075f7df644222d39292dabd894723f03facf58 => target.log exit=0

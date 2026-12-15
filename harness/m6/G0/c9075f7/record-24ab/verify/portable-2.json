@@ -1,0 +1,297 @@
+{
+  "scope": "Static pre-development evidence. Mutations only on disposable recorded fields. No R10 execution, T4 verdict or G0 decision.",
+  "target": "8f6f6d7df73c112dd1613ef11f1a78af546d7940",
+  "product": "3f9dd438aef11a2e8460ff457692a301e8172c32",
+  "manifests": 6,
+  "totals": {
+    "files": 449,
+    "refs": 31,
+    "raw": 92,
+    "distinctFiles": 1893
+  },
+  "originals": 7,
+  "reviews": {
+    "P1": 10,
+    "P2": 20,
+    "P3": 15
+  },
+  "content": {
+    "full": {
+      "version": "office-2",
+      "content": "6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116",
+      "rules": "20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067"
+    },
+    "economic": {
+      "version": "m0.6-1",
+      "content": "0c7a07d2829482d1efbd42f122946815ca551c4c00aea7da8cf96cd6a29a727d",
+      "rules": "1ea392af9c8599dbb182e10ff283082353fb18ef8b162c66d8723a8ccb5689bb"
+    }
+  },
+  "offline": {
+    "core": {
+      "count": 181,
+      "bytes": 5941975
+    },
+    "deferred": {
+      "count": 176,
+      "bytes": 10866142
+    },
+    "total": {
+      "count": 357,
+      "bytes": 16808117
+    },
+    "remaining6MB": 58025,
+    "remaining8MiB": 2446633
+  },
+  "groups": {
+    "current standard full": 6,
+    "1745653 standard still": 6,
+    "c68541d standard still": 6,
+    "current twelve full": 6,
+    "1745653 twelve still": 6,
+    "c68541d twelve still": 6
+  },
+  "formal": {
+    "existing": 1000,
+    "paired": 200,
+    "tests": {
+      "value": true,
+      "random": true,
+      "participation": true,
+      "clarify": true,
+      "income": true,
+      "always": true,
+      "night": true,
+      "tips": true
+    },
+    "tip": {
+      "events": 487,
+      "eligible": 377,
+      "decline": 117,
+      "accept": 34,
+      "tie": 226
+    },
+    "loanAndSolo": {
+      "loan": {
+        "bankrupt": 120,
+        "rescued": [],
+        "harmed": [
+          7007,
+          7040,
+          7081,
+          7118,
+          7130,
+          7146,
+          7166
+        ]
+      },
+      "solo": 0
+    }
+  },
+  "traces": {
+    "build-2": {
+      "commands": 529,
+      "states": 530,
+      "commandsHash": "25a91c4ea2ba6b2e0a3a8b6d603f3985b3511419e0ba3723e7cdb899b0e04796",
+      "oldFinal": "5331752b7622761a346ac6b941b863e416537a3815111e663267d693687e324a",
+      "current": "e4c857f5740f8a286e53939bbdb1d0989cbabc651e9a54587782947314a9ac04",
+      "onlyExpectedLabel": "92e1ab75790e5bfa3a8e7d1d877c339c56f178b535372f334851246876be3ba8",
+      "lastSlot": 126
+    },
+    "guide-1": {
+      "commands": 419,
+      "states": 420,
+      "commandsHash": "16948a99b05fef990767eddbdba76566c999821c5f332ed6fd4bd058e9028acd",
+      "oldFinal": "cc8c2fa317317772221e6f53499fafee92da5b05a6d337eb365a4c29a1718607",
+      "current": "8a0f2eb01f94a2f413558657aed15c50e218e5cecaf590232bf376c2e9099c02",
+      "onlyExpectedLabel": "bc0cc7d38fd881ac338951682a626ab842f939d94c7c2d2e3d82bcc9c072f658",
+      "lastSlot": 98
+    },
+    "restart": {
+      "commands": 82,
+      "states": 83,
+      "commandsHash": "7169a28a60da620ad9c7ca5c35301c522d5321baf0855697dc42d92910d343bd",
+      "oldFinal": "2bb2b3a492281c96e594b6a23da76ef622419239b40371794176d7dfe0e101af",
+      "current": "1a86dbf82c04685383f3d5047fabb8196a4c5fcfda081e045e4cc58c778cf1bb",
+      "onlyExpectedLabel": "2bb6d0eda3ff138ff02ede1528398188da7fdcb4c8c53a2589c0738c5a3177df",
+      "lastSlot": 1
+    }
+  },
+  "mutatedRowsDetected": [
+    {
+      "name": "build-2",
+      "prefix": 264,
+      "field": "board"
+    },
+    {
+      "name": "build-2",
+      "prefix": 264,
+      "field": "event"
+    },
+    {
+      "name": "build-2",
+      "prefix": 264,
+      "field": "quality"
+    },
+    {
+      "name": "build-2",
+      "prefix": 264,
+      "field": "clarify"
+    },
+    {
+      "name": "build-2",
+      "prefix": 264,
+      "field": "resources"
+    },
+    {
+      "name": "build-2",
+      "prefix": 264,
+      "field": "ledger"
+    },
+    {
+      "name": "build-2",
+      "prefix": 264,
+      "field": "events"
+    },
+    {
+      "name": "build-2",
+      "prefix": 264,
+      "field": "projection"
+    },
+    {
+      "name": "guide-1",
+      "prefix": 209,
+      "field": "board"
+    },
+    {
+      "name": "guide-1",
+      "prefix": 209,
+      "field": "event"
+    },
+    {
+      "name": "guide-1",
+      "prefix": 209,
+      "field": "quality"
+    },
+    {
+      "name": "guide-1",
+      "prefix": 209,
+      "field": "clarify"
+    },
+    {
+      "name": "guide-1",
+      "prefix": 209,
+      "field": "resources"
+    },
+    {
+      "name": "guide-1",
+      "prefix": 209,
+      "field": "ledger"
+    },
+    {
+      "name": "guide-1",
+      "prefix": 209,
+      "field": "events"
+    },
+    {
+      "name": "guide-1",
+      "prefix": 209,
+      "field": "projection"
+    },
+    {
+      "name": "restart",
+      "prefix": 41,
+      "field": "board"
+    },
+    {
+      "name": "restart",
+      "prefix": 41,
+      "field": "event"
+    },
+    {
+      "name": "restart",
+      "prefix": 41,
+      "field": "quality"
+    },
+    {
+      "name": "restart",
+      "prefix": 41,
+      "field": "clarify"
+    },
+    {
+      "name": "restart",
+      "prefix": 41,
+      "field": "resources"
+    },
+    {
+      "name": "restart",
+      "prefix": 41,
+      "field": "ledger"
+    },
+    {
+      "name": "restart",
+      "prefix": 41,
+      "field": "events"
+    },
+    {
+      "name": "restart",
+      "prefix": 41,
+      "field": "projection"
+    }
+  ],
+  "a03Cents": {
+    "win": {
+      "source": {
+        "job": "124-2",
+        "rival": "budget",
+        "won": true
+      },
+      "cash": 658883,
+      "advance": 107834,
+      "net": 551049,
+      "unpaid": 6997,
+      "expectedOnly": 544052
+    },
+    "loss": {
+      "source": {
+        "job": "124-1",
+        "rival": "budget",
+        "won": false
+      },
+      "cash": 632173,
+      "advance": 81124,
+      "net": 551049,
+      "unpaid": 6997,
+      "expectedOnly": 544052
+    }
+  },
+  "catalogueComparison": [
+    {
+      "name": "commandCoverage",
+      "original": 17,
+      "missing": 17,
+      "renamed": 17,
+      "reclassified": 17
+    },
+    {
+      "name": "campaignCoverage",
+      "original": 26,
+      "missing": 26,
+      "renamed": 26,
+      "reclassified": 26
+    }
+  ],
+  "oldCounterexample": [
+    0,
+    1
+  ],
+  "existingRisks": {
+    "productionLedgerReference": true,
+    "productionClarifyRng": true,
+    "hypotheticalCityShared": true,
+    "hypotheticalCatalogShared": true,
+    "hypotheticalFallbackShared": true,
+    "hypotheticalJobShared": true,
+    "hypotheticalNextSharesTerms": true
+  }
+}

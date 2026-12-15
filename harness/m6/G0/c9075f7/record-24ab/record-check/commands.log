@@ -1,0 +1,19 @@
+$ pnpm check => check.log exit=0
+$ git diff --check => diff.log exit=0
+$ node harness/phase2/verify-planning.mjs => planning.log exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/G0/c9075f7/record-24ab/refs-input.txt" | node --input-type=module => verified-references.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/G0/8f6f6d7/evidence-24ab/binding-1-input.txt" | node --input-type=module => binding-1.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/G0/8f6f6d7/evidence-24ab/contract-1-input.txt" | node --input-type=module => contract-1.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/G0/8f6f6d7/evidence-24ab/portable-2-input.txt" | node --input-type=module => portable-2.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/G0/8f6f6d7/evidence-24ab/upstream-1-input.txt" | node --input-type=module => upstream-1.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/G0/8f6f6d7/evidence-24ab/old-bid-1-input.txt" | node --input-type=module => old-bid-1.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/G0/8f6f6d7/evidence-24ab/agreement-1-input.txt" | node --input-type=module => agreement-1.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/R01/b43179d/contract-24ab/sources-1-input.txt" | node --input-type=module => sources-1.json exit=0
+$ git diff --exit-code 3f9dd438aef11a2e8460ff457692a301e8172c32 -- apps packages content art scripts package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json eslint.config.js => product.log exit=0
+$ git diff --exit-code 2f2c5a2ee202688f6c113eefde8bfdeeedeed3b6 -- harness/phase2 harness/m07 => phase2-signatures.log exit=0
+$ git diff --exit-code 2bcf0d860c63a66bab3b0be99972ae13ad46979e -- harness/m6/R00 harness/m6/R01 => planning-signatures.log exit=0
+$ git diff --exit-code c9075f7df644222d39292dabd894723f03facf58 -- harness/m6/G0/8f6f6d7/evidence-24ab harness/reviews/m6-r01-8f6f6d7-t4.md => g0-signatures.log exit=0
+$ git diff --check a0a123a c9075f7df644222d39292dabd894723f03facf58 => history-whitespace.log exit=0
+$ pnpm exec tsx harness/phase2/manifest.mjs => build.json exit=0
+$ node harness/phase2/traces.mjs "$run/w3-check/traces.json" => traces-w3.json exit=0
+$ git status -sb => tree.log exit=0

@@ -1,0 +1,87 @@
+{
+  "ids": [
+    "3f9dd438aef11a2e8460ff457692a301e8172c32",
+    "d4c49e96878dcac5994a985854d982f255b84a22",
+    "572bb80db6e57b6904eaee4c59d71a627ad6adec",
+    "b43179dac0bfc1e19d14231c4815e04d916065d4",
+    "8f6f6d7df73c112dd1613ef11f1a78af546d7940",
+    "2bcf0d860c63a66bab3b0be99972ae13ad46979e",
+    "c9075f7df644222d39292dabd894723f03facf58"
+  ],
+  "packet": {
+    "sha": "c9075f7df644222d39292dabd894723f03facf58",
+    "file": "harness/reviews/m6-g0-c9075f7-packet.md",
+    "packetHash": "630e3d5d7f40597f59f315f5646466a515e65b90aec316c2f998af408acb8905",
+    "links": 35,
+    "summaries": [
+      {
+        "path": "../artifacts/m6-g0-c9075f7-24ab/tree",
+        "count": 7997
+      }
+    ]
+  },
+  "commands": 19,
+  "changed": [
+    {
+      "file": "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+      "line": 65
+    },
+    {
+      "file": "docs/M6_ROADMAP.md",
+      "line": 16
+    }
+  ],
+  "statusAndBuildLog": "append-only history, new entries first",
+  "same": [
+    {
+      "key": "verified-references",
+      "src": "harness/m6/G0/c9075f7/record-24ab/refs/result.json",
+      "jsonSHA256": "cd8587d1ae34c738d1352a2453a1b880008abac092fee5c8fc3bb3babf58b36b"
+    },
+    {
+      "key": "sources-1",
+      "src": "harness/m6/R01/b43179d/contract-24ab/sources-1/result.json",
+      "jsonSHA256": "d4e4e74463396df4ae09f74f1bb9c7c2746bb891145da9ea3bab67ffbdea3dda"
+    },
+    {
+      "key": "traces-w3",
+      "src": "harness/m6/G0/8f6f6d7/evidence-24ab/t1-start/traces-w3.json",
+      "jsonSHA256": "fe39faa277bc72c4cf2d7d5b05e662d340875489db7c80289f49432132c59ff6"
+    },
+    {
+      "key": "build",
+      "src": "harness/m6/G0/8f6f6d7/evidence-24ab/t1-start/build-manifest.json",
+      "jsonSHA256": "c73c85d369039dbfd56300bc952ff611f8b56927a768ae70470d91e3c3343746"
+    },
+    {
+      "key": "binding-1",
+      "src": "harness/m6/G0/8f6f6d7/evidence-24ab/binding-1/result.json",
+      "jsonSHA256": "2a50042b091c520b598472f493f89192bf76109a6722b59626c8f600548443f2"
+    },
+    {
+      "key": "contract-1",
+      "src": "harness/m6/G0/8f6f6d7/evidence-24ab/contract-1/result.json",
+      "jsonSHA256": "e4d4011f7dd013080408d5a4f6bdd355ae3e43d6b62da92e812f3124ea6d2e93"
+    },
+    {
+      "key": "portable-2",
+      "src": "harness/m6/G0/8f6f6d7/evidence-24ab/portable-2/result.json",
+      "jsonSHA256": "fd3ef92ca2c25927a7e249312376a62dd3145f3d981126d7db1f83b40b04d227"
+    },
+    {
+      "key": "upstream-1",
+      "src": "harness/m6/G0/8f6f6d7/evidence-24ab/upstream-1/result.json",
+      "jsonSHA256": "41f6a1841363bb75d757fec4eb332bb4e9d7ac5795233e0a2a1683de74d93a08"
+    },
+    {
+      "key": "old-bid-1",
+      "src": "harness/m6/G0/8f6f6d7/evidence-24ab/old-bid-1/result.json",
+      "jsonSHA256": "35859702c82697c1a3412987d6b58cf03052ed84849f222b197015cbc6be7173"
+    },
+    {
+      "key": "agreement-1",
+      "src": "harness/m6/G0/8f6f6d7/evidence-24ab/agreement-1/result.json",
+      "jsonSHA256": "5431743a27e28c575b8a500359faa9637a0ac949835df6eb114479ba2705b452"
+    }
+  ]
+}
