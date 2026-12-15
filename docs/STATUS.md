@@ -1,3 +1,5 @@
+2026-12-15 [W3 固定包](../harness/reviews/phase2-w3-3f9dd43-packet.md)　产品 3f9dd438aef11a2e8460ff457692a301e8172c32，独立全量、资格与登记通过。按 [W3 台账](PHASE2_LEDGER.md)和 [注册协议](../harness/m07/vf5-ed296d3d8df470052d52/protocol.json)核 start 后执行余下步骤。G0 HOLD。
+
 2026-12-15 **W3 诊断和程序回归完成，待固定**　[D060](DECISIONS.md)仅调整 Web 绘制、标签和气泡更新。当前卡 P2-W3，先在新产品归档复查 [A01 和轨迹](PHASE2_LEDGER.md)，再按原协议预检。前两产品均封账。7001–8000 未启封，G0 HOLD。
 
 2026-12-15 **W2 FAIL，当前卡 P2-W3 场景诊断**　[台账](PHASE2_LEDGER.md)已封账 ba23fc9 两批，禁止第三批。四人首批帧相对超线，十二人确认输入相对超线。下一步仅做独立成本诊断及有证据的 Web 修复。G0 HOLD。

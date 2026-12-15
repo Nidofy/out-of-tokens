@@ -1,3 +1,5 @@
+2026-12-15　[W3 快照与注册](../harness/reviews/phase2-w3-3f9dd43-packet.md)。3f9dd438aef11a2e8460ff457692a301e8172c32 归档摘要 3a88017377979c396cdaf6f39c651c5f2bd7db70696bca6e8888847b8fe07b91。冻结依赖离线安装和 574 测试成功。已核双基线生产与插桩哈希相同，当前产物不同，六场景预检通过。正式状态看对应 start 与 verdict。
+
 2026-12-15　P2-W3 [最终检查](./m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-check/commands.log)，62 文件 574 测试、A01、命令轨迹与校准重算通过。两次清单 JSON SHA-256 同为 3bff5a805bff69b228c635086f8f6d37d9b4beefd36fad578f4a8b4f1da76c8c。保留 [W2 失败、W3 限定诊断和整帧差异](../docs/PHASE2_LEDGER.md)。下一项为新 SHA 独立归档复验。
 
 2026-12-15　P2-W2 ba23fc9，注册 28a1b91。首批及唯一确认 36+36 复核完毕，帧、输入分别相对超线，未长驻。见 [W2 封账](../docs/PHASE2_LEDGER.md)及[检查现场](./m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-entry/commands.log)。W3 先诊断，7001–8000 没有启动。

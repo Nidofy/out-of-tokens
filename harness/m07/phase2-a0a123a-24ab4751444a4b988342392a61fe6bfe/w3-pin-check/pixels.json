@@ -1,0 +1,164 @@
+{
+  "diagnosticOnly": true,
+  "base": "p2-ba23fc9-24ab",
+  "cases": [
+    {
+      "key": "standard-start",
+      "controls": [
+        "84a1518335e4e5ca870057fc5b70e1558a43331444c024d89ed41fa79810fb4a",
+        "84a1518335e4e5ca870057fc5b70e1558a43331444c024d89ed41fa79810fb4a",
+        "84a1518335e4e5ca870057fc5b70e1558a43331444c024d89ed41fa79810fb4a"
+      ],
+      "hash": "84a1518335e4e5ca870057fc5b70e1558a43331444c024d89ed41fa79810fb4a",
+      "drawsBefore": 6,
+      "draws": 2,
+      "directMatch": true,
+      "matchesOldBuffer": true
+    },
+    {
+      "key": "standard-zoom",
+      "controls": [
+        "c08bf639cbfa13cf23169a09e73e4696f8d563e3649b72cbf4e837e271fee5e1",
+        "ec8eae502edaed611ead84ffaa8d3241673a073e287f6e0ded81bce468559a48",
+        "ec8eae502edaed611ead84ffaa8d3241673a073e287f6e0ded81bce468559a48"
+      ],
+      "hash": "c08bf639cbfa13cf23169a09e73e4696f8d563e3649b72cbf4e837e271fee5e1",
+      "drawsBefore": 6,
+      "draws": 2,
+      "directMatch": false,
+      "matchesOldBuffer": true
+    },
+    {
+      "key": "standard-pan",
+      "controls": [
+        "00b06bffa6723a79c515880fa3a9437402f85437afb006f3e9ba801fd7d9469b",
+        "00b06bffa6723a79c515880fa3a9437402f85437afb006f3e9ba801fd7d9469b",
+        "00b06bffa6723a79c515880fa3a9437402f85437afb006f3e9ba801fd7d9469b"
+      ],
+      "hash": "00b06bffa6723a79c515880fa3a9437402f85437afb006f3e9ba801fd7d9469b",
+      "drawsBefore": 6,
+      "draws": 2,
+      "directMatch": true,
+      "matchesOldBuffer": true
+    },
+    {
+      "key": "standard-portrait",
+      "controls": [
+        "f1305154344f8eeb53980ef7b792184773c43f6a10dbd33413cca9af16dc6032",
+        "f1305154344f8eeb53980ef7b792184773c43f6a10dbd33413cca9af16dc6032",
+        "f1305154344f8eeb53980ef7b792184773c43f6a10dbd33413cca9af16dc6032"
+      ],
+      "hash": "f1305154344f8eeb53980ef7b792184773c43f6a10dbd33413cca9af16dc6032",
+      "drawsBefore": 6,
+      "draws": 2,
+      "directMatch": true,
+      "matchesOldBuffer": true
+    },
+    {
+      "key": "twelve-start",
+      "controls": [
+        "4147ee3d0e72c00d229c171a9471d0b9ec6cd9d5021bb68f4fdbc598ceb25ea2",
+        "4147ee3d0e72c00d229c171a9471d0b9ec6cd9d5021bb68f4fdbc598ceb25ea2",
+        "4147ee3d0e72c00d229c171a9471d0b9ec6cd9d5021bb68f4fdbc598ceb25ea2"
+      ],
+      "hash": "4147ee3d0e72c00d229c171a9471d0b9ec6cd9d5021bb68f4fdbc598ceb25ea2",
+      "drawsBefore": 7,
+      "draws": 3,
+      "directMatch": true,
+      "matchesOldBuffer": true
+    },
+    {
+      "key": "twelve-zoom",
+      "controls": [
+        "85bded90f4becfdb92996db756deb27798671d050c10400cbf8b652a15847821",
+        "85bded90f4becfdb92996db756deb27798671d050c10400cbf8b652a15847821",
+        "b93d5d14a8ee13aee1e9bd273bd1bc7b527b169c86a45f66e33883717e6f21fd"
+      ],
+      "hash": "85bded90f4becfdb92996db756deb27798671d050c10400cbf8b652a15847821",
+      "drawsBefore": 7,
+      "draws": 2,
+      "directMatch": false,
+      "matchesOldBuffer": true
+    },
+    {
+      "key": "twelve-pan",
+      "controls": [
+        "e8cd528b8f66a478c320ffbd2ca44a8f8fc59180a326fcb9f57cada627c3db83",
+        "e8cd528b8f66a478c320ffbd2ca44a8f8fc59180a326fcb9f57cada627c3db83",
+        "e8cd528b8f66a478c320ffbd2ca44a8f8fc59180a326fcb9f57cada627c3db83"
+      ],
+      "hash": "e8cd528b8f66a478c320ffbd2ca44a8f8fc59180a326fcb9f57cada627c3db83",
+      "drawsBefore": 7,
+      "draws": 3,
+      "directMatch": true,
+      "matchesOldBuffer": true
+    },
+    {
+      "key": "twelve-portrait",
+      "controls": [
+        "b1b11a352c470e9cc2b698ba80924bd19a909daa2a539835037a0c6826b7e8b7",
+        "b1b11a352c470e9cc2b698ba80924bd19a909daa2a539835037a0c6826b7e8b7",
+        "b1b11a352c470e9cc2b698ba80924bd19a909daa2a539835037a0c6826b7e8b7"
+      ],
+      "hash": "b1b11a352c470e9cc2b698ba80924bd19a909daa2a539835037a0c6826b7e8b7",
+      "drawsBefore": 7,
+      "draws": 2,
+      "directMatch": true,
+      "matchesOldBuffer": true
+    }
+  ],
+  "direct": 6,
+  "oldSet": 8,
+  "mixedDeltas": [
+    {
+      "key": "web1",
+      "k": "standard-zoom",
+      "channels": 4,
+      "max": 10,
+      "minX": 0,
+      "minY": 12,
+      "maxX": 0,
+      "maxY": 12,
+      "count": 117371,
+      "nonempty": 117371
+    },
+    {
+      "key": "web2",
+      "k": "twelve-zoom",
+      "channels": 4,
+      "max": 10,
+      "minX": 0,
+      "minY": 12,
+      "maxX": 0,
+      "maxY": 12,
+      "count": 181187,
+      "nonempty": 181187
+    }
+  ],
+  "finalDeltas": [
+    {
+      "key": "web1",
+      "k": "standard-zoom",
+      "channels": 4,
+      "max": 10,
+      "minX": 0,
+      "minY": 12,
+      "maxX": 0,
+      "maxY": 12,
+      "count": 117371,
+      "nonempty": 117371
+    },
+    {
+      "key": "web1",
+      "k": "twelve-zoom",
+      "channels": 4,
+      "max": 10,
+      "minX": 0,
+      "minY": 12,
+      "maxX": 0,
+      "maxY": 12,
+      "count": 181187,
+      "nonempty": 181187
+    }
+  ]
+}

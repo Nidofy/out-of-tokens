@@ -1,0 +1,117 @@
+{
+  links: 174,
+  cards: 18,
+  tests: 29,
+  original: 63,
+  reviews: 32,
+  second: 13
+}
+A01 delta {"delta":1625,"previous":"0.16.0","engineVersion":"0.16.4","oldHash":"689d0027887df54db07d537b474251236b9f9e0d601181add3f4615702095a26","actual":"5d9e6be131034ed1e48e171e366bc54c24bc2298917cbe51079ec83015c7196d"}
+BASELINE actual
+coreAssets 181 5941975
+deferredAssets 176 10866142
+assets 357 16808117
+0.16.4 office-2 m0.6-1 false
+6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116 20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067 true
+12 20 114 64 60 21 12 20 6 [ 'incubator' ]
+5d9e6be131034ed1e48e171e366bc54c24bc2298917cbe51079ec83015c7196d true
+copy false true
+reward false
+4940 1 true
+4940 0 false
+capacity 200 180
+
+BASELINE matched lines 12
+BASELINE actual
+compute 0 0 120 120 0 0
+compute 1 0 200 180 0 20
+compute 2 0 800 240 0 40
+compute 3 0 3000 300 0 60
+compute 4 0 10000 360 0 80
+compute 5 0 24000 420 0 100
+compute 0 1 120 160 0 0
+compute 1 1 200 220 0 20
+compute 2 1 800 280 0 40
+compute 3 1 3000 340 0 60
+compute 4 1 10000 400 0 80
+compute 5 1 24000 460 0 100
+office 6 4 4820
+office 5 3 4820
+incubator true
+incubator false
+funds 10273.9 5000 273.9 5000
+funds 10273.9 0 0 10273.9
+snapshot chapter,chapterZero,completed,ending,endless,hardware,recruited,relations,research,software,souvenirs,subscription,unlocked
+opening true
+aliases true true true
+
+BASELINE matched lines 21
+BASELINE actual
+required 6.75 7.96
+notice 7.99 8.76
+verified 7.10 7.20
+expired 4.59 4.94
+load 5.87/4.68/5.85 7.61/8.46/8.48
+contract 5.07/5.85 9.06/7.74
+district 5.49/5.42/5.36 8.38/7.38/8.40
+clients coreAssets 6 101304
+avatars coreAssets 12 262364
+desk coreAssets 1 14342
+rivals deferredAssets 3 65644
+faces deferredAssets 36 771058
+map deferredAssets 1 175756
+seal deferredAssets 1 10346
+
+BASELINE matched lines 14
+BALANCE_PROTOCOL actual
+book budget 10/63/46/47/48 0/676/81/100/121 978
+book boutique 10/44/38/52/42 0/324/144/676/256 1400
+book wrapper 10/-/-/-/- 676/0/0/0/0 676
+book collective 10/62/46/47/63 0/625/81/100/676 1482
+tea budget 10/63/48/44/43 0/676/121/49/36 882
+tea boutique 10/20/18/27/14 81/361/289/676/169 1576
+tea wrapper 10/74/75/58/- 0/625/676/81/0 1382
+tea collective 10/32/26/22/33 9/625/361/225/676 1896
+book boutique 56/37/29/43/33 676/49/0/169/9 903
+cents 40 166000 49800 116200 49800 -99600 800
+cents 4 16600 4980 11620 4980 -9960 80
+cents 10 47725 14318 33407 12450 -26768 200
+ref qwen.2.5 832 693 707 762 100
+book qwen.2.5 63 77 70 73
+grid 2 0.2703/0.0000/0.0316
+grid 4 0.2201/0.0000/0.0096
+ref kimi.1.5 580 725 493 653 100
+book kimi.1.5 73 81 77 77
+grid 2 0.9451/0.2422/0.2703
+grid 4 0.9451/0.1802/0.2201
+ref qwen.2.5 713 594 606 653 100
+tea qwen.2.5 54 78 67 68
+grid 2 0.3515/0.0566/0.0566
+grid 4 0.1925/0.0015/0.0018
+ref gemini.flash 1001 1201 851 1101 100
+tea gemini.flash 77 85 79 75
+grid 2 1.0000/0.5283/0.2112
+grid 4 1.0000/0.2894/0.0362
+price 1050 900 900 0
+price 850 850 850 2.6
+price 850 800 850 2.4
+old-price-delta -3.35
+load 99 0
+load 100 0
+load 101 0
+load 115 5
+load 130 10
+load 131 skip
+phases 2 5 67 133
+phases 3 5 67 200
+phases 3 6 56 167
+partial 10 0.575 20750 23863 7159 16704 6225 -13384
+partial 10 0.4921875 36313 49022 14707 34315 10894 -25601
+team-pm 332+594 1027
+
+BALANCE_PROTOCOL matched lines 44
+{
+  promptLinks: 24,
+  earlyPlaytest: 'deferred',
+  laterPlaytests: [ 'P01', 'P02' ]
+}

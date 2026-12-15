@@ -1,0 +1,2 @@
+$ node harness/phase2/vf5-batch.mjs register "$run/vf5-build-w3" "$run/vf5-pre-w3" => registered.log exit=0
+$ node harness/phase2/vf5-read.mjs harness/m07/vf5-ed296d3d8df470052d52 => bounds.log exit=0
