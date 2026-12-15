@@ -1,0 +1,7 @@
+$ pnpm check => check.log exit=0
+$ git diff --check => diff.log exit=0
+$ node harness/phase2/verify-planning.mjs => planning.log exit=0
+$ node harness/phase2/vf5-read.mjs harness/m07/vf5-ed296d3d8df470052d52 => vf5-proof.log exit=0
+$ node harness/phase2/equivalence.mjs "$run/p2-3f9dd43-24ab/snapshot.json" "$run/w3-check/manifest.json" "$run/p2-3f9dd43-24ab-local-store/manifest.json" "$run/w3-check/traces.json" "$run/p2-3f9dd43-24ab-local-store/traces.json" => equal.json exit=0
+$ node harness/phase2/traces.mjs "$run/traces-entry.json" => traces.json exit=0
+$ pnpm exec tsx harness/phase2/manifest.mjs => manifest.json exit=0

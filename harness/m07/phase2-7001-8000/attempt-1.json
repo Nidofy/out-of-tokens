@@ -1,0 +1,111 @@
+{
+  "at": "2026-12-15T05:42:02.095Z",
+  "head": "a48d3b42397d7d7041631b1fa2a9ef8be82cc7c2",
+  "product": "3f9dd438aef11a2e8460ff457692a301e8172c32",
+  "sealHash": "4e8705419142a448327614a9c9345452269040e60980e3e6cc72a75d968e960b",
+  "openHash": "e7b9e94ef70e19c9e693cdc2c86a13b65f29b5f5a30a0ab7f32d56d258bef754",
+  "attempt": 1,
+  "audit": {
+    "checked": "2026-12-15T05:42:02.033Z",
+    "head": "a48d3b42397d7d7041631b1fa2a9ef8be82cc7c2",
+    "scope": "explicit seed fields in harness json/jsonl/ndjson/csv/log/txt/gz, reachable refs and reflogs plus working and ignored local evidence",
+    "byKind": {
+      "history": {
+        "files": 3466,
+        "compressed": 130,
+        "seedFields": 48800,
+        "withSeeds": 583,
+        "bytes": 225699808
+      },
+      "worktree": {
+        "files": 3524,
+        "compressed": 130,
+        "seedFields": 51157,
+        "withSeeds": 586,
+        "bytes": 229537009
+      },
+      "ignored": {
+        "files": 50,
+        "compressed": 0,
+        "seedFields": 1050,
+        "withSeeds": 27,
+        "bytes": 995750
+      }
+    },
+    "intervals": [
+      [
+        1,
+        100
+      ],
+      [
+        1001,
+        2000
+      ],
+      [
+        3001,
+        4005
+      ],
+      [
+        9101,
+        9300
+      ],
+      [
+        9501,
+        9505
+      ],
+      [
+        9601,
+        9700
+      ]
+    ],
+    "validations": [
+      {
+        "path": "harness/validation-v3/batch.json",
+        "commit": "73222ef263bb6a4c3eda373827daa54b4b08e6a9",
+        "rows": 5000,
+        "range": [
+          1001,
+          2000
+        ]
+      },
+      {
+        "path": "harness/validation-v4/batch.json",
+        "commit": "e4e86f6d57445198c3e846b8f4bd10df62627056",
+        "rows": 5000,
+        "range": [
+          3001,
+          4000
+        ]
+      }
+    ],
+    "historicalReviewRanges": [
+      [
+        4001,
+        4020
+      ],
+      [
+        5001,
+        5200
+      ],
+      [
+        8101,
+        8120
+      ],
+      [
+        8201,
+        8400
+      ]
+    ],
+    "sources": [
+      "docs/M0.6_VALIDATION_PROTOCOL.md",
+      "docs/M0.7_PROTOCOL.md",
+      "harness/reviews/m0.6-41dd3c4-gemini-report.md",
+      "harness/reviews/m0.6-41dd3c4-opus-report.md"
+    ],
+    "inventorySha256": "31ef4b7fa9b299ddbf2b6e4ff23ebd33695e6d1beefbbf88afafcd13458ca784",
+    "prior": [],
+    "occupied": false,
+    "hits": [],
+    "free": true
+  }
+}

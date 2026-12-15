@@ -1,3 +1,5 @@
+2026-12-15 **Phase 2 PASS · 当前 R00 · G0 HOLD**　产品 3f9dd438aef11a2e8460ff457692a301e8172c32，二轮规划 d4c49e9。以 [T0 终表](PHASE2_LEDGER.md)与 D061 为准，以下启封指令全部过期。经营 1,000/1,000、同批专项 200/200 已消耗，Web 首批通过、双侧完成，禁止再采。贷款与角色 P2 开放。回看仅用 [只读报表与复算](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-formal-1/commands.log)，[全检通过](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-formal-check/commands.log)。下一步核固定审查包、`node harness/phase2/verify-planning.mjs`，在 docs/M6_* 与 harness/m6 做基线、迁移契约和独审准备，不写 M6 产品。
+
 2026-12-15 **T0 启封已登记**　冻结 9ec92b5，产品 3f9dd43，驱动 47487e0。先读 [P2-V3](PHASE2_LEDGER.md)，核 `harness/m07/phase2-7001-8000`。目录已存在禁止 launch，查进程、journal 和原件。仅提交启封登记后且正式目录不存在时，T0 一次执行 `pnpm exec tsx harness/phase2/m07-vault.mjs launch`。G0 HOLD。
 
 2026-12-15 [P2-V3 已冻结](../harness/reviews/phase2-v3-47487e0-packet.md)　产品 3f9dd43，驱动 47487e0。Web 通过。仅 T0 先核对 [台账](PHASE2_LEDGER.md)和已有记录，若尚无 open 或正式目录则执行 `pnpm exec tsx harness/phase2/m07-vault.mjs open`。G0 HOLD。

@@ -1,0 +1,2 @@
+$ pnpm exec tsx harness/phase2/m07-report.mjs harness/m07/phase2-7001-8000 => summary.json exit=0
+$ node harness/phase2/m07-audit.mjs harness/m07/phase2-7001-8000 "$stage/summary.json" => audit.json exit=0
