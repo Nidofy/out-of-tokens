@@ -4,7 +4,7 @@
 
 2026-12-14 在本地分支 `codex/m1-foundation` 核查，产品 SHA 为 `2f865162d9c7c657378afb3b7ce6739c87f127a2`。本页只陈述这个快照及标明日期的历史证据。规划文档不改变引擎、内容、历史存档或封存种子。
 
-**决策摘要**　当前可以评审设计。进入产品实现之前，先完成 Phase 2 收口并重新固定开发基线。M6.1 最容易踩到的三个问题是旧胜标没有进迁移快照、命令行默认缺少战役数据、直接复制 campaign 给界面会暴露城市私有字段。
+**2026-12-15 复核**　两份审查都针对 0835896。产品仍是上述基线，现有测试未覆盖跨规则继承的等价性。下方第二组探针补齐算力、资产、经济与引用边界。R00 外部证据仍缺，R01 返修待独立复审。
 
 ## 输入和取证顺序
 
@@ -45,7 +45,7 @@
 | VF5 待新基线复验，整体 Visual Freeze 继续 HOLD | [11 月 19 日复验](visual-vcr4-codex-20261119.md) 的 443cd699 有 36 样本及双方约 605 秒，仅 reduced-still。后有 073ca16 美术合流和本次基线。真实完整动态、系统 200% 字号、真机触控、Tier 正式接入等不得从旧结果推断。见 [VF5](VF5_CHECKPOINT.md)、[视觉范围](VISUAL_FREEZE_1.md) |
 | DSH 构建存在，实机阻塞 | [M3 工程](M3_ACCEPTANCE.md) 与 [安装记录](experience31/dsh-native-20261118.md) 分开看。manifest 仍要求 0.2.1-rc.5，历史 0.2.2-rc.1 拒装。认证、共存、冲突、卸载待真宿主验收 |
 | 未实施 | 此 SHA 无 CityState、动态机构与对手经营、城市外派、PoC、商业答辩、城市预览及合同桥接。既有第 1 章路演、群聊、竞标按钮不能作这些功能的证据 |
-| 仅有规划 | Engine 0.17.0、后续联合投标、独立产品、神经策略及 WASM 风味模型。无正式 M6 平衡、性能、外审或乐趣结论 |
+| 仅有规划 | Engine 0.17.0、后续联合投标、独立产品、神经策略及 WASM 风味模型。无正式 M6 平衡、性能、产品外审或乐趣结论 |
 
 ## 可复现检查
 
@@ -105,4 +105,96 @@ reward false
 capacity 200 180
 ```
 
-首屏清单按文件原始字节求和，5,940,350 B，距十进制 6 MB 只剩 59,650 B。现有 [包测试](../apps/web/package-verification.test.ts) 上限是 8 × 1024² B。上述 true 只证明 Node 完整内容与 DSH 导出等值、单条命令的 Node 回放等值，不能推导跨浏览器一致或离线可玩。
+首屏清单按文件原始字节求和，5,940,350 B，距十进制 6 MB 只剩 59,650 B。现有 [包测试](../apps/web/package-verification.test.ts) 上限是 8 × 1024² B。在本次构建中，清单内体验、存档编码和风味三个 Worker 入口分别为 432,902、56,383、2,181 B，未将 webworkerAll 共享块计作第四个入口。后续按 X04 逐项比增量。上述 true 只证明 Node 完整内容与 DSH 导出等值、单条命令的 Node 回放等值，不能推导跨浏览器一致或离线可玩。
+
+## 复审补证 · 0.16.0 的继承与引用
+
+2026-12-15 重跑，目录与执行方式同上，两段 JS **各用一个进程**。首行起六列数依次为等级、vllm 开关、实时与重建容量、实时与重建电费。购桌用真实命令，章节、软件开关、大额测试资金、已完成标记、群聊及未知字段为内存夹具。此处直接调用 extract/apply，绕过文件外壳，验证转换的损失范围。资金组从自然新局借款再接首单。没有改真实存档。
+
+```js
+import {loadFullContent} from 'oot-content'
+import {createInitialState,dispatchCommand,chapterGoal,liquidCash,getViewModel} from 'oot-core'
+import {applyMigrationSnapshot,extractMigrationSnapshot} from 'oot-persistence'
+const c=loadFullContent(), start=()=>createInitialState(c,41)
+function send(s,cmd){
+  const r=dispatchCommand(s,cmd,c)
+  if(r.error)throw Error(r.error)
+  return r.state
+}
+const project=s=>applyMigrationSnapshot(c,extractMigrationSnapshot(s))
+for(const v of [0,1]){
+  let a=start()
+  a.cash=100000
+  if(v)a.campaign.software.push('vllm')
+  for(let i=0;i<=5;i++){
+    if(i)a=send(a,{type:'campaign',action:'hardware',id:'compute'})
+    const b=project(a)
+    console.log('compute',i,v,a.localCapacity,b.localCapacity,a.electricity,b.electricity)
+  }
+}
+const s=start()
+s.campaign.chapter=2
+const t=send(s,{type:'office',revision:0,items:[...s.campaign.office.items,
+  {id:'new:1',kind:'basic',slot:'work-4'}]})
+for(const x of [t,project(t)]){
+  const items=x.campaign.office.items
+  console.log('office',items.length,items.filter(i=>i.slot?.startsWith('work-')).length,x.cash)
+}
+const a=start()
+a.campaign.chapter=1
+a.campaign.projects.incubator={completed:true,history:[]}
+for(const x of [a,project(a)])console.log('incubator',chapterGoal(x,c).requirements.find(r=>r.id==='incubator').met)
+const b=send(start(),{type:'loan',amount:5000})
+const f=send(b,{type:'accept',job:b.jobs[0].id})
+for(const x of [f,project(f)])console.log('funds',x.cash,x.loan,x.jobs[0].advance,liquidCash(x))
+const m=start()
+m.campaign.chapter=3
+m.campaign.chatLog={fixture:0}
+const n=extractMigrationSnapshot(m)
+console.log('snapshot',Object.keys(n.campaign).sort().join(','))
+console.log('opening',project(m).jobs.map(j=>j.template).join(',')===start().jobs.map(j=>j.template).join(','))
+m.campaign.city={sentinel:1}
+const vm=getViewModel(m,c)
+console.log('aliases','clarifyRng' in vm.campaign,vm.campaign.city===m.campaign.city,
+  send(m,{type:'loan',amount:1}).campaign.city===m.campaign.city)
+```
+
+```text
+compute 0 0 120 120 0 0
+compute 1 0 200 180 0 20
+compute 2 0 800 240 0 40
+compute 3 0 3000 300 0 60
+compute 4 0 10000 360 0 80
+compute 5 0 24000 420 0 100
+compute 0 1 120 160 0 0
+compute 1 1 200 220 0 20
+compute 2 1 800 280 0 40
+compute 3 1 3000 340 0 60
+compute 4 1 10000 400 0 80
+compute 5 1 24000 460 0 100
+office 6 4 4820
+office 5 3 4820
+incubator true
+incubator false
+funds 10273.9 5000 273.9 5000
+funds 10273.9 0 0 10273.9
+snapshot chapter,chapterZero,completed,ending,endless,hardware,recruited,relations,research,software,souvenirs,subscription,unlocked
+opening true
+aliases true true true
+```
+
+- 12 格仅 0 级未装 vllm 一格同时满足两项。升级表见 campaign.ts 的 hardware 分支，本地 reason 提升不加容量。现有 shared.ts 使用初值加等级 ×60 再加软件 40，另写等级 ×20 的电费。
+- office 为件数、摆放工作位、现金。花 180 后少一桌，现金未恢复。incubator 只查章节条件的单项布尔值。funds 为现金、贷款、首单预付、liquidCash。净偿付差 5273.90 来自贷款 5000 与预付 273.90 一并消失，不能据此推断其他章节条件已满足。
+- 字段清单不含 office、projects、chatLog、bids、在途远征、事故、chapterStarted、clarifyRng、场景。纪念物、结局和无尽标记另有扁平字段。relations 只带 xp、affinity、bonuses、stories。顶层没有在手单、贷款、旧时钟、RNG、pending。第 3 章重建仍抽到教学开局组合。
+- aliases 依次检查 VM 暴露 clarifyRng、VM 与原对象共用模拟 city、合法命令的新状态与原对象共用该引用。city 是人为注入的未知字段，证明浅拷贝的风险。现版没有真实城市数据。对应 A03、A04、A09、A11。
+
+## R00 证据归属
+
+| 依赖 | 收件人与完成证据 | 2026-12-15 判定 |
+|---|---|---|
+| Phase 2 基线 | T0 收齐固定通过 SHA、版本、哈希、A01–A03 和 R01 独立签审，重做差异核对 | G0 HOLD |
+| 早期体验 | Phase 2 试玩负责人交第 0–1 章 5–10 人外部盲测原始记录与裁决 | G0 HOLD，无新记录 |
+| M05-03 | Phase 2 平衡负责人按原冻结协议交专项与主门裁决 | G0 HOLD，训练 34/152 仍低于线 |
+| 美术与长驻 | 视觉负责人交当前美术基线适用分支的正式 VF5、双端对照各 ≥600 秒及未覆盖范围 | G0 HOLD，旧 reduced-still 不继承 |
+| 真机、系统字号和完整动态 | T2 分设备记录 U02、X01、X03，T0 单独裁决 | G5 对应范围 HOLD |
+| 真实 DSH | 宿主负责人提供 0.2.1-rc.5 兼容环境或正式版本裁决并补齐实机证据 | X05 实机 HOLD，0.2.2-rc.1 冲突不阻断 Web 规划 |
