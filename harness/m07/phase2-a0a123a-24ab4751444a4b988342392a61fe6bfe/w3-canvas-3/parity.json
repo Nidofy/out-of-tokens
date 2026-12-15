@@ -1,0 +1,182 @@
+{
+  "diagnosticOnly": true,
+  "source": {
+    "web0": {
+      "sources": {
+        "alpha-app.tsx": "019cc0ad1571d621ea53be23e2290f4bd3e6583359b352e2d70f7d0af3a65bff",
+        "office-scene.ts": "17b4a6f3217d7ceec5ea2c7ad22f35e849bd09c614fc0596ca297fa846c4483a",
+        "furniture-rig.ts": "3f8d596b8c245752979ef7db84793251b8606981d17a14a94cdbbe47b4a12db5"
+      },
+      "r": "harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-frame-cost-2",
+      "files": "cbe81c595596b78a674ef71ea0b9fd2bb451f0623ea44c0d71e25e0cc9c0d47a"
+    },
+    "web1": {
+      "sources": {
+        "alpha-app.tsx": "019cc0ad1571d621ea53be23e2290f4bd3e6583359b352e2d70f7d0af3a65bff",
+        "office-scene.ts": "17b4a6f3217d7ceec5ea2c7ad22f35e849bd09c614fc0596ca297fa846c4483a",
+        "furniture-rig.ts": "3f8d596b8c245752979ef7db84793251b8606981d17a14a94cdbbe47b4a12db5"
+      },
+      "r": "harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-frame-cost-2",
+      "files": "cbe81c595596b78a674ef71ea0b9fd2bb451f0623ea44c0d71e25e0cc9c0d47a"
+    },
+    "web2": {
+      "sources": {
+        "alpha-app.tsx": "6450271606b5e5aefbe6d61c227bb09f9d32f7b59232fcd9dd5e181a6f4169cf",
+        "office-scene.ts": "4c649a2a2b0112f116ab3b3de3b0ebf212e35a1a9fee75035107d176fc34650d",
+        "furniture-rig.ts": "3f8d596b8c245752979ef7db84793251b8606981d17a14a94cdbbe47b4a12db5"
+      },
+      "r": "harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-frame-cost-3",
+      "files": "a49574b6daecd3b5c1a76468627ebc3e321c8b43474056fe43f8bae433fafba7"
+    },
+    "web3": {
+      "sources": {
+        "alpha-app.tsx": "6450271606b5e5aefbe6d61c227bb09f9d32f7b59232fcd9dd5e181a6f4169cf",
+        "office-scene.ts": "4c649a2a2b0112f116ab3b3de3b0ebf212e35a1a9fee75035107d176fc34650d",
+        "furniture-rig.ts": "3f8d596b8c245752979ef7db84793251b8606981d17a14a94cdbbe47b4a12db5"
+      },
+      "experiment": "canvas",
+      "r": "harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-frame-cost-4",
+      "files": "2b7e5bce2d913555148bd5b751e4f734e3bcdb10c0c0d7a10753015d1b23b9b1"
+    }
+  },
+  "deltas": [
+    {
+      "key": "web1",
+      "k": "standard-zoom",
+      "channels": 4,
+      "max": 10,
+      "minX": 0,
+      "minY": 12,
+      "maxX": 0,
+      "maxY": 12,
+      "count": 117371,
+      "nonempty": 117371
+    },
+    {
+      "key": "web2",
+      "k": "twelve-zoom",
+      "channels": 4,
+      "max": 10,
+      "minX": 0,
+      "minY": 12,
+      "maxX": 0,
+      "maxY": 12,
+      "count": 181187,
+      "nonempty": 181187
+    }
+  ],
+  "scenes": {
+    "standard-start": {
+      "sha": "84a1518335e4e5ca870057fc5b70e1558a43331444c024d89ed41fa79810fb4a",
+      "nonempty": 84501,
+      "draws": [
+        6,
+        6,
+        6,
+        2
+      ],
+      "bubble": [
+        "223px",
+        "339px",
+        "DeepSeek\n早，白板擦好了，先圈最难的那个条件。"
+      ]
+    },
+    "standard-zoom": {
+      "sha": "c08bf639cbfa13cf23169a09e73e4696f8d563e3649b72cbf4e837e271fee5e1",
+      "nonempty": 117371,
+      "draws": [
+        6,
+        6,
+        6,
+        2
+      ],
+      "bubble": [
+        "170px",
+        "347px",
+        "DeepSeek\n早，白板擦好了，先圈最难的那个条件。"
+      ]
+    },
+    "standard-pan": {
+      "sha": "00b06bffa6723a79c515880fa3a9437402f85437afb006f3e9ba801fd7d9469b",
+      "nonempty": 110511,
+      "draws": [
+        6,
+        6,
+        6,
+        2
+      ],
+      "bubble": [
+        "148px",
+        "307px",
+        "DeepSeek\n早，白板擦好了，先圈最难的那个条件。"
+      ]
+    },
+    "standard-portrait": {
+      "sha": "f1305154344f8eeb53980ef7b792184773c43f6a10dbd33413cca9af16dc6032",
+      "nonempty": 125678,
+      "draws": [
+        6,
+        6,
+        6,
+        2
+      ],
+      "bubble": null
+    },
+    "twelve-start": {
+      "sha": "4147ee3d0e72c00d229c171a9471d0b9ec6cd9d5021bb68f4fdbc598ceb25ea2",
+      "nonempty": 146777,
+      "draws": [
+        7,
+        7,
+        7,
+        3
+      ],
+      "bubble": [
+        "333px",
+        "305px",
+        "DeepSeek\n早，白板擦好了，先圈最难的那个条件。"
+      ]
+    },
+    "twelve-zoom": {
+      "sha": "85bded90f4becfdb92996db756deb27798671d050c10400cbf8b652a15847821",
+      "nonempty": 181187,
+      "draws": [
+        7,
+        7,
+        7,
+        2
+      ],
+      "bubble": [
+        "302px",
+        "306px",
+        "DeepSeek\n早，白板擦好了，先圈最难的那个条件。"
+      ]
+    },
+    "twelve-pan": {
+      "sha": "e8cd528b8f66a478c320ffbd2ca44a8f8fc59180a326fcb9f57cada627c3db83",
+      "nonempty": 185933,
+      "draws": [
+        7,
+        7,
+        7,
+        3
+      ],
+      "bubble": [
+        "222px",
+        "266px",
+        "DeepSeek\n早，白板擦好了，先圈最难的那个条件。"
+      ]
+    },
+    "twelve-portrait": {
+      "sha": "b1b11a352c470e9cc2b698ba80924bd19a909daa2a539835037a0c6826b7e8b7",
+      "nonempty": 184131,
+      "draws": [
+        7,
+        7,
+        7,
+        2
+      ],
+      "bubble": null
+    }
+  }
+}

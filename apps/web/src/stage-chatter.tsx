@@ -1,3 +1,5 @@
+import {useLayoutEffect,useState} from 'preact/hooks';
+import type {createActorAnchors} from './office-scene-spec.js';
 import {Icon} from './icons.js';
 import {characterPosters} from './character-profiles.js';
 import {names} from './presentation.js';
@@ -5,7 +7,6 @@ import type {EmoteKind,StageBubbleItem} from './living-adapter.js';
 import {emoteAssetSrc} from './living-adapter.js';
 import type {GameView} from 'oot-platform';
 
-type AnchorMap=Record<string,{x:number;y:number;visible:boolean}>;
 
 export function EmoteBadge({emote}:{emote:EmoteKind;view?:GameView}){
  return <img class="ui2-emote-img" src={emoteAssetSrc(emote)} alt=""/>;
@@ -21,15 +22,17 @@ export function StageChatterOverlay({
 }:{
  bubble:StageBubbleItem|null;
  step:0|1;
- anchors:AnchorMap;
+ anchors:ReturnType<typeof createActorAnchors>;
  view:GameView;
  hidden:boolean;
  onInspectActor:(id:string)=>void;
 }){
+ const [positions,setPositions]=useState(anchors.read);
+ useLayoutEffect(()=>anchors.subscribe(setPositions),[anchors]);
  if(!bubble)return null;
  const activeId=step===1&&bubble.buddyId?bubble.buddyId:bubble.actorId;
  const text=step===1&&bubble.buddyText?bubble.buddyText:bubble.text;
- const anchor=anchors[activeId];
+ const anchor=positions[activeId];
  if(!anchor||!anchor.visible)return null;
 
  const vw=typeof window!=='undefined'?window.innerWidth:1280;

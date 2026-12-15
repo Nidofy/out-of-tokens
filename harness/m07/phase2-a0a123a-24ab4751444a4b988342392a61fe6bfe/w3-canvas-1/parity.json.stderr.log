@@ -1,0 +1,16 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: TypeError: Cannot read properties of undefined (reading 'state')
+    at eval (eval at predicate (eval at evaluate (:311:30)), <anonymous>:1:20)
+    at predicate (eval at evaluate (:311:30), <anonymous>:7:27)
+    at next (eval at evaluate (:311:30), <anonymous>:29:33)
+    at eval (eval at evaluate (:311:30), <anonymous>:42:13)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\harness\phase2\scene-parity.mjs:46:16 {
+  log: []
+}
+
+Node.js v24.16.0

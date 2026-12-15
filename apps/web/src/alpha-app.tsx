@@ -3,7 +3,7 @@ import './generated-art.css';
 import {sceneCamera,initialSceneCamera,dismissPresence} from './scene-navigation.js';
 import {loadScene,preloadWorkshop} from './scene-preload.js';
 import {visualReviewEnabled} from './visual-review.js';
-import {actorFocus,jobFocus,zoneNames,clampOfficePan,zoomOfficeCamera,defaultCameraPan} from './office-scene-spec.js';
+import {createActorAnchors,actorFocus,jobFocus,zoneNames,clampOfficePan,zoomOfficeCamera,defaultCameraPan} from './office-scene-spec.js';
 import type {CameraPan,OfficeFocus,CameraZone} from './office-scene-spec.js';
 import type {Furniture} from 'oot-core';
 import {Onboarding} from './onboarding.js';
@@ -205,7 +205,7 @@ export function AlphaApp(){
  const [activeBark,setActiveBark]=useState<BarkPayload|null>(null);
  const [chatOpen,setChatOpen]=useState(false);
  const [periodBeat,setPeriodBeat]=useState<string|null>(null);
- const [anchors,setAnchors]=useState<Record<string,ActorHeadAnchor>>({});
+ const [anchors]=useState(createActorAnchors);
  const [chatterStep,setChatterStep]=useState(0),[banterPhase,setBanterPhase]=useState<0|1>(0);
  const [dismissedSaveKey,setDismissedSaveKey]=useState<string|null>(null);
  const [uiStore]=useState(()=>game.lab?createMemoryUiStore():createBrowserUiStore());
@@ -410,13 +410,6 @@ export function AlphaApp(){
    });
   }
  };
- const updateAnchors=(next:Record<string,ActorHeadAnchor>)=>{
-  setAnchors(prev=>{
-   const keys=Object.keys(next);
-   if(keys.length===Object.keys(prev).length&&keys.every(k=>{const a=prev[k],b=next[k];return a&&b&&a.x===b.x&&a.y===b.y&&a.visible===b.visible;}))return prev;
-   return next;
-  });
- };
  const toggleSfx=()=>{unlockAudio();setAudioPrefs(prev=>{const next={...prev,sfx:!prev.sfx};writeAudioPrefs(next);if(next.sfx)playFoley('tap',true);return next;});};
  const toggleAmbience=()=>{unlockAudio();setAudioPrefs(prev=>{const next={...prev,ambience:!prev.ambience};writeAudioPrefs(next);return next;});};
  const scene=(id:keyof typeof sceneText|'expedition')=>id==='expedition'?tr('远征中','On expedition'):sceneText[id][english?1:0];
@@ -608,12 +601,12 @@ export function AlphaApp(){
   </div>
  ):null,[activeHub,actorId,actorFilter,studioTab,journalTab,english,view.actors.length]);
 
- const appCbRef=useRef({openOffice,openDirectActor,openSavesModal,openMapModal,setJobId,setHud,setLocationsOpen,setOffscreen,updateAnchors,cameraDispatch,closeLocations,stepZoom,resetCamera,setTrackedJobId,setPanel,setJobFilter,setStudioTab,handleReplyChat,dismissBark,updatePanel,setMapOpen,setSaves,fx,unlockAudio,send,readThreadIds,uiStore,game,clearTransientState,markThreadRead});
- appCbRef.current={openOffice,openDirectActor,openSavesModal,openMapModal,setJobId,setHud,setLocationsOpen,setOffscreen,updateAnchors,cameraDispatch,closeLocations,stepZoom,resetCamera,setTrackedJobId,setPanel,setJobFilter,setStudioTab,handleReplyChat,dismissBark,updatePanel,setMapOpen,setSaves,fx,unlockAudio,send,readThreadIds,uiStore,game,clearTransientState,markThreadRead};
+ const appCbRef=useRef({openOffice,openDirectActor,openSavesModal,openMapModal,setJobId,setHud,setLocationsOpen,setOffscreen,cameraDispatch,closeLocations,stepZoom,resetCamera,setTrackedJobId,setPanel,setJobFilter,setStudioTab,handleReplyChat,dismissBark,updatePanel,setMapOpen,setSaves,fx,unlockAudio,send,readThreadIds,uiStore,game,clearTransientState,markThreadRead});
+ appCbRef.current={openOffice,openDirectActor,openSavesModal,openMapModal,setJobId,setHud,setLocationsOpen,setOffscreen,cameraDispatch,closeLocations,stepZoom,resetCamera,setTrackedJobId,setPanel,setJobFilter,setStudioTab,handleReplyChat,dismissBark,updatePanel,setMapOpen,setSaves,fx,unlockAudio,send,readThreadIds,uiStore,game,clearTransientState,markThreadRead};
 
  const sceneStageLayer=useMemo(()=>(
   <div class="scene-stage" data-period={view.absoluteSlot%4}>
-   <Scene paused={modalOpen&&!arranging} camera={arranging?editorFocus:sceneFocus} zone={arranging?'overview':cameraZone} zoom={arranging?1:cameraZoom} pan={arranging?defaultCameraPan:cameraPan} capacityByActor={capacityByActor} onCamera={next=>appCbRef.current.cameraDispatch({type:'zoom',zoom:next.zoom,pan:next.pan,clearFocus:next.clearFocus})} presence={ids=>appCbRef.current.setOffscreen(ids)} anchors={next=>appCbRef.current.updateAnchors(next)} view={sceneView} english={english} select={id=>appCbRef.current.openDirectActor(id)} furniture={id=>{const reservation=Object.values(sceneView.office?.reservations??{}).find(r=>r.item===id);if(reservation&&!reservation.job.startsWith('clarify:'))appCbRef.current.setJobId(reservation.job);else if(sceneView.campaign?.scene==='workshop'&&!locked){appCbRef.current.openOffice();}}}/>
+   <Scene paused={modalOpen&&!arranging} camera={arranging?editorFocus:sceneFocus} zone={arranging?'overview':cameraZone} zoom={arranging?1:cameraZoom} pan={arranging?defaultCameraPan:cameraPan} capacityByActor={capacityByActor} onCamera={next=>appCbRef.current.cameraDispatch({type:'zoom',zoom:next.zoom,pan:next.pan,clearFocus:next.clearFocus})} presence={ids=>appCbRef.current.setOffscreen(ids)} anchors={anchors.publish} view={sceneView} english={english} select={id=>appCbRef.current.openDirectActor(id)} furniture={id=>{const reservation=Object.values(sceneView.office?.reservations??{}).find(r=>r.item===id);if(reservation&&!reservation.job.startsWith('clarify:'))appCbRef.current.setJobId(reservation.job);else if(sceneView.campaign?.scene==='workshop'&&!locked){appCbRef.current.openOffice();}}}/>
    <StageChatterOverlay bubble={chatterBubble} step={banterPhase} anchors={anchors} view={sceneView} hidden={modalOpen||arranging||urgentPriorityActive} onInspectActor={id=>{appCbRef.current.unlockAudio();appCbRef.current.fx('tap',id);appCbRef.current.openDirectActor(id);}}/>
    {hud==='view'&&<nav class="office-camera" aria-label={tr('场景视角','Scene camera')}><div class="camera-zones">{(Object.keys(zoneNames) as CameraZone[]).map(id=><button key={id} aria-pressed={!sceneFocus&&cameraZone===id&&Math.abs(cameraPan.x)<1&&Math.abs(cameraPan.y)<1} onClick={()=>{appCbRef.current.cameraDispatch({type:'zone',zone:id});}}>{zoneNames[id][english?1:0]}</button>)}</div><div class="camera-zoom-row" role="group" aria-label={tr('镜头缩放','Camera zoom')}><button aria-label={tr('缩小','Zoom out')} disabled={!sceneFocus&&cameraZoom<=1} onClick={()=>appCbRef.current.stepZoom(-.1)}>−</button><output aria-label={tr('当前缩放','Current zoom')}>{Math.round((sceneFocus?1.6*cameraZoom:cameraZoom)*100)}%</output><button aria-label={tr('放大','Zoom in')} disabled={cameraZoom>=1.5} onClick={()=>appCbRef.current.stepZoom(.1)}>+</button><button disabled={!cameraMoved} onClick={()=>appCbRef.current.resetCamera()}>{tr('恢复全景','Reset view')}</button></div><small class="camera-hint">{tr('单指拖动平移 · 双指或滚轮缩放','Drag to pan · Pinch or wheel to zoom')}</small></nav>}
   </div>

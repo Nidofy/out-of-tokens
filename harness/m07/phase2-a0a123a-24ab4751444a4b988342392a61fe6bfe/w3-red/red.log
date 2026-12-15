@@ -1,0 +1,12 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ apps/web/phase2-scene.test.ts (3 tests | 3 failed) 8ms
+   × stationary camera leaves the DOM and mask clean, moving camera and resize invalidate separately 3ms
+   × head positions drive only the subscribed bubble, replay the latest map and clear lost actors 0ms
+   × face avoidance keeps stable tie order and computes at most one distance per candidate 5ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  12:51:32
+   Duration  307ms (transform 56ms, setup 0ms, import 78ms, tests 8ms, environment 0ms)

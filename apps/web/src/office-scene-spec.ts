@@ -1,5 +1,41 @@
 import type {GameView} from 'oot-platform';
 import {activityFor} from './scene-layout.js';
+import type {CameraTargetValues} from './ui2-logic.js';
+
+/** Exact equality keeps small drag and damping steps. The canvas clips the full viewport. */
+export function createCameraPresenter(move:(camera:CameraTargetValues)=>void){
+ let previous:CameraTargetValues|undefined;
+ return (camera:CameraTargetValues)=>{
+  if(!previous||previous.x!==camera.x||previous.y!==camera.y||previous.scale!==camera.scale){
+   move(camera);
+   previous={...camera};
+  }
+ };
+}
+
+type HeadMap=Record<string,{x:number;y:number;visible:boolean}>;
+/** Per workshop. Keep the last positions even while the bubble is unmounted. */
+export function createActorAnchors(){
+ let latest:HeadMap={};
+ const listeners=new Set<(value:HeadMap)=>void>();
+ return {
+  read:()=>latest,
+  subscribe(render:(value:HeadMap)=>void){
+   listeners.add(render);
+   render(latest);
+   return ()=>{listeners.delete(render);};
+  },
+  publish(next:HeadMap){
+   const keys=Object.keys(next);
+   if(keys.length===Object.keys(latest).length&&keys.every(k=>{
+    const a=latest[k],b=next[k];
+    return a&&b&&a.x===b.x&&a.y===b.y&&a.visible===b.visible;
+   }))return;
+   latest=next;
+   for(const render of listeners)render(next);
+  }
+ };
+}
 export type OfficeFocus={x:number;y:number}|null;
 export const workLabelOffset=-32;
 /** Ignore SVG padding and low-alpha floor shadows; both layers use the shared (0,0) anchor. */
@@ -11,23 +47,37 @@ export function workFurnitureHitArea(rgba:ArrayLike<number>,width=280,height=240
 /** Resolve small same-row label collisions without shrinking the 12px text. */
 export function separateOfficeLabels(rows:{id:string;x:number;y:number;width:number;height:number}[],viewportWidth:number,viewportHeight=Infinity,faces:{x:number;y:number;width:number;height:number}[]=[]){
  const placed:typeof rows=[];
+ const blocks=faces.map(f=>({x:f.x+f.width/2,y:f.y,width:f.width,height:f.height}));
+ type Box=Omit<(typeof rows)[number],'id'>;
+ const overlaps=(a:Box,b:Box)=>Math.min(a.y+a.height,b.y+b.height)>Math.max(a.y,b.y)&&Math.min(a.x+a.width/2,b.x+b.width/2)>Math.max(a.x-a.width/2,b.x-b.width/2);
  for(const row of [...rows].sort((a,b)=>a.y-b.y||a.x-b.x)){
   const next={...row};for(const previous of placed){if(Math.min(next.y+next.height,previous.y+previous.height)<=Math.max(next.y,previous.y))continue;const left=next.x-next.width/2,right=previous.x+previous.width/2;if(left<right+3&&next.x+next.width/2>previous.x-previous.width/2)next.x=right+3+next.width/2;}
   next.x=Math.min(viewportWidth-next.width/2,next.x);
-  const overlaps=(a:typeof row,b:typeof row)=>Math.min(a.y+a.height,b.y+b.height)>Math.max(a.y,b.y)&&Math.min(a.x+a.width/2,b.x+b.width/2)>Math.max(a.x-a.width/2,b.x-b.width/2);
   if(Math.abs(next.x-row.x)>40||placed.some(p=>overlaps(next,p))){
    next.x=Math.max(row.width/2,Math.min(viewportWidth-row.width/2,row.x));next.y=row.y;
    for(let n=0;n<=placed.length;n++){const hits=placed.filter(p=>overlaps(next,p));if(!hits.length)break;next.y=Math.max(...hits.map(p=>p.y+p.height))+3;}
    if(next.y+next.height>viewportHeight){next.y=row.y;for(let n=0;n<=placed.length;n++){const hits=placed.filter(p=>overlaps(next,p));if(!hits.length)break;next.y=Math.min(...hits.map(p=>p.y))-next.height-3;}}
   }
-  const blocks=faces.map((f,i)=>({id:`face-${i}`,x:f.x+f.width/2,y:f.y,width:f.width,height:f.height}));
   if(blocks.some(f=>overlaps(next,f))){
-   const candidates=[...blocks,...placed].flatMap(b=>[
-    {...next,x:b.x-b.width/2-next.width/2-3},{...next,x:b.x+b.width/2+next.width/2+3},
-    {...next,y:b.y-next.height-3},{...next,y:b.y+b.height+3}
-   ]).sort((a,b)=>Math.hypot(a.x-row.x,a.y-row.y)-Math.hypot(b.x-row.x,b.y-row.y));
-   const free=candidates.find(p=>p.x-p.width/2>=0&&p.x+p.width/2<=viewportWidth&&p.y>=0&&p.y+p.height<=viewportHeight&&![...blocks,...placed].some(b=>overlaps(p,b)));
-   if(free)Object.assign(next,free);
+   // Match stable distance sort: visit faces first, then placed labels, keep the first tie.
+   const occupied=[...blocks,...placed],candidate={...next};
+   let nearest=Infinity;
+   const consider=(x:number,y:number)=>{
+    if(x-next.width/2<0||x+next.width/2>viewportWidth||y<0||y+next.height>viewportHeight)return;
+    const distance=Math.hypot(x-row.x,y-row.y);
+    if(distance>=nearest)return;
+    candidate.x=x;candidate.y=y;
+    for(const b of occupied)if(overlaps(candidate,b))return;
+    nearest=distance;
+    next.x=x;next.y=y;
+   };
+   const {x,y}=next;
+   for(const b of occupied){
+    consider(b.x-b.width/2-next.width/2-3,y);
+    consider(b.x+b.width/2+next.width/2+3,y);
+    consider(x,b.y-next.height-3);
+    consider(x,b.y+b.height+3);
+   }
   }
   placed.push(next);
  }

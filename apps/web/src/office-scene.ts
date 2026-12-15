@@ -9,7 +9,7 @@ import {resolveActorBrain} from './art/actor-brain.js';
 import type {CharacterVisualRig,Facing,PoiKind} from './art/chibi-types.js';
 import {loadVillageCharacter,characterHeight} from './village-characters.js';
 import {reactionFor} from './scene-layout.js';
-import {officeCamera,clampZoom,clampOfficePan,zoomOfficeCamera,defaultCameraPan,slotPoint,actorPlacements,actorOutsideFrame,workFurnitureHitArea,separateOfficeLabels,syncWorkstationTarget,stepWorkstationTrajectory} from './office-scene-spec.js';
+import {createCameraPresenter,officeCamera,clampZoom,clampOfficePan,zoomOfficeCamera,defaultCameraPan,slotPoint,actorPlacements,actorOutsideFrame,workFurnitureHitArea,separateOfficeLabels,syncWorkstationTarget,stepWorkstationTrajectory} from './office-scene-spec.js';
 import type {CameraPan,CameraZone,OfficeFocus,WorkstationMotionState,WorkstationStage} from './office-scene-spec.js';
 import {bakeOfficeNavGrid,extractOfficePois,findNavPath,pickRoamTarget} from './office-nav.js';
 import type {NavPoint,OfficeNavGrid,OfficePoi} from './office-nav.js';
@@ -58,7 +58,8 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   warmWorkshopAssets(initialView);
  }
  const app=new Application();await app.init({resizeTo:host,backgroundAlpha:0,antialias:true,resolution:Math.min(devicePixelRatio||1,2),autoDensity:true,preference:'webgl'});host.appendChild(app.canvas);app.canvas.setAttribute('aria-hidden','true');app.canvas.style.touchAction='none';
- const world=new Container(),labels=new Container(),mask=new Graphics(),pulseRing=new Graphics();world.sortableChildren=true;world.addChild(pulseRing);app.stage.addChild(world,labels,mask);world.mask=mask;labels.mask=mask;
+ // officeCamera always clips to the canvas bounds. No second stencil pass for either layer.
+ const world=new Container(),labels=new Container(),pulseRing=new Graphics();world.sortableChildren=true;world.addChild(pulseRing);app.stage.addChild(world,labels);
  let latest:GameView|undefined,latestCapacity:Readonly<Record<string,CapacityExplanation>>|undefined,english=false,dead=false,paused=false,elapsed=0,zone:CameraZone='overview',zoom=1,pan:CameraPan=defaultCameraPan,size='',layout=false,lastScene='',layoutFocus:OfficeFocus=null,gestureMoved=false,suppressTapUntil=0,pinchDist=0;
  let camDisplay:CameraTargetValues|null=null,camBypass=true,syncedOnce=false,syncQueued=false,pulseTimer=0,pulseTarget:{x:number;y:number}|null=null,lastAnchorEmit=0,anchorDirty=true;
  const inputAbort=new AbortController(),sig={signal:inputAbort.signal},pointers=new Map<number,{startX:number;startY:number;x:number;y:number}>();
@@ -159,13 +160,12 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   return {node,sprite,key};
  }
 
- function applyCameraValues(target:ReturnType<typeof officeCamera>,values:CameraTargetValues){
+ const presentCamera=createCameraPresenter(values=>{
   world.position.set(values.x,values.y);world.scale.set(values.scale);
-  mask.clear().rect(target.clip.x,target.clip.y,target.clip.width,target.clip.height).fill(0xffffff);
   host.style.backgroundSize=`${1920*values.scale}px ${1080*values.scale}px`;
   host.style.backgroundPosition=`${values.x}px ${values.y}px`;
   host.style.backgroundRepeat='no-repeat';
- }
+ });
 
  function isSceneStill(){
   if(Number.isFinite(fixed))return true;
@@ -181,7 +181,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   if(scene!==lastScene){for(const a of walkers.values()){a.x=100;a.y=980;a.bx=100;a.by=980;a.tx=100;a.ty=980;a.stage='idle';a.station=null;a.arrived=0;a.path=[];a.poiId=null;a.poiKind=null;a.socialPartnerId=null;a.facing='right';a.walkingBack=false;a.nextRoamAt=0;}lastScene=scene;anchorDirty=true;}
   const targetCam=officeCamera(app.screen.width,app.screen.height,layout?'overview':zone,layoutFocus,layout?1:zoom,layout?defaultCameraPan:pan);
   if(!camDisplay||camBypass||still||layout)camDisplay={x:targetCam.x,y:targetCam.y,scale:targetCam.scale};
-  applyCameraValues(targetCam,camDisplay);
+  presentCamera(camDisplay);
   background.set(sceneArt(scene,chapter,v.absoluteSlot%4>=2),v.absoluteSlot%4>=2);
   const items=scene==='workshop'?(v.office?.items??[]):[{id:'public-table',kind:scene==='canteen'?'dining':'reading',slot:'meeting-1'}];
   ensureNav(scene,chapter,items);
@@ -222,7 +222,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   if(ms>0){
    const damped=stepDampedCamera(camDisplay??{x:targetCam.x,y:targetCam.y,scale:targetCam.scale},{x:targetCam.x,y:targetCam.y,scale:targetCam.scale},ms,still||camBypass||pointers.size>0);
    camDisplay=damped.values;
-   applyCameraValues(targetCam,camDisplay);
+   presentCamera(camDisplay);
    if(damped.settled)camBypass=false;
   }
   const activeCam=camDisplay??{x:targetCam.x,y:targetCam.y,scale:targetCam.scale};

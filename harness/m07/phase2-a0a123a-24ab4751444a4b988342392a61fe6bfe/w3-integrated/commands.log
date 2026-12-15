@@ -1,0 +1,7 @@
+$ pnpm check => check.log exit=0
+$ git diff --check => diff.log exit=0
+$ node harness/phase2/verify-planning.mjs => old.log exit=1
+$ pnpm exec tsx harness/phase2/manifest.mjs => manifest.json exit=0
+$ node harness/phase2/traces.mjs "$run/traces-entry.json" => traces.json exit=0
+$ pnpm exec tsx harness/phase2/training.mjs => training.json exit=0
+$ pnpm exec tsx harness/phase2/label-parity.mjs p2-ba23fc9-24ab => labels.json exit=0

@@ -1,0 +1,123 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: standard-zoom web1
++ actual - expected
+... Skipped lines
+
+  {
+    bg: [
+      '1536px 864px',
+      '-98px -60px',
+      'url("./art/garage.webp")'
+...
+    ready: true,
++   sha: 'c08bf639cbfa13cf23169a09e73e4696f8d563e3649b72cbf4e837e271fee5e1',
+-   sha: 'ec8eae502edaed611ead84ffaa8d3241673a073e287f6e0ded81bce468559a48',
+    still: true,
+    visible: true,
+    width: 1280
+  }
+
+    at sample (file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/phase2/scene-parity.mjs:78:14)
+    at async file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/phase2/scene-parity.mjs:89:18 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: {
+    width: 1280,
+    height: 720,
+    sha: 'c08bf639cbfa13cf23169a09e73e4696f8d563e3649b72cbf4e837e271fee5e1',
+    nonempty: 117371,
+    labels: [
+      [
+        'bluewhale',
+        true,
+        169.99998801946685,
+        476.79997600317114,
+        77.646484375,
+        20
+      ],
+      [
+        'qwen',
+        true,
+        413.9999771118173,
+        550.3999727129949,
+        136.63671875,
+        20
+      ],
+      [
+        'llama',
+        true,
+        580.399969673158,
+        460.7999767184269,
+        90.181640625,
+        20
+      ],
+      [
+        'mistral',
+        true,
+        293.9999824762351,
+        476.79997600317114,
+        61,
+        20
+      ]
+    ],
+    camera: [ -98.00000000000011, -59.99999999999994, 0.7999999642372148 ],
+    bg: [ '1536px 864px', '-98px -60px', 'url("./art/garage.webp")' ],
+    still: true,
+    ready: true,
+    bubble: [ '170px', '347px', 'DeepSeek\n早，白板擦好了，先圈最难的那个条件。' ],
+    visible: true
+  },
+  expected: {
+    width: 1280,
+    height: 720,
+    sha: 'ec8eae502edaed611ead84ffaa8d3241673a073e287f6e0ded81bce468559a48',
+    nonempty: 117371,
+    labels: [
+      [
+        'bluewhale',
+        true,
+        169.99998801946685,
+        476.79997600317114,
+        77.646484375,
+        20
+      ],
+      [
+        'qwen',
+        true,
+        413.9999771118173,
+        550.3999727129949,
+        136.63671875,
+        20
+      ],
+      [
+        'llama',
+        true,
+        580.399969673158,
+        460.7999767184269,
+        90.181640625,
+        20
+      ],
+      [
+        'mistral',
+        true,
+        293.9999824762351,
+        476.79997600317114,
+        61,
+        20
+      ]
+    ],
+    camera: [ -98.00000000000011, -59.99999999999994, 0.7999999642372148 ],
+    bg: [ '1536px 864px', '-98px -60px', 'url("./art/garage.webp")' ],
+    still: true,
+    ready: true,
+    bubble: [ '170px', '347px', 'DeepSeek\n早，白板擦好了，先圈最难的那个条件。' ],
+    visible: true
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.16.0

@@ -1,0 +1,3 @@
+$ pnpm exec vitest run apps/web/phase2-scene.test.ts apps/sim-cli/vf2.test.ts apps/sim-cli/vf4c.test.ts => unit.log exit=0
+$ pnpm typecheck => typecheck.log exit=0
+$ pnpm lint => lint.log exit=0

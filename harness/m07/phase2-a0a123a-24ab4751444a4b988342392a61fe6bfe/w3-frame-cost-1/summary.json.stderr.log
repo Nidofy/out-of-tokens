@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(data.focus&&!events('blur').length&&!events('visibility').length)
+
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/phase2/vf5-frame-cost.mjs:109:5 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.16.0
