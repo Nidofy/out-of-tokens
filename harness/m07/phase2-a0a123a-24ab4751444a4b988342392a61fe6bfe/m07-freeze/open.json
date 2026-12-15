@@ -1,0 +1,119 @@
+{
+  "at": "2026-12-15T05:40:05.756Z",
+  "authorization": "docs/PHASE2_M6_ASTRA_PERSISTENT_PROMPT.md",
+  "owner": "T0",
+  "freezeCommit": "9ec92b51cecd138912bd145682094b3fb4a097aa",
+  "sealHash": "4e8705419142a448327614a9c9345452269040e60980e3e6cc72a75d968e960b",
+  "product": "3f9dd438aef11a2e8460ff457692a301e8172c32",
+  "root": "harness/m07/phase2-7001-8000",
+  "range": {
+    "first": 7001,
+    "last": 8000,
+    "pairedThrough": 7200
+  },
+  "attempt": 1,
+  "consumedAtOpen": 0,
+  "audit": {
+    "checked": "2026-12-15T05:40:05.695Z",
+    "head": "9ec92b51cecd138912bd145682094b3fb4a097aa",
+    "scope": "explicit seed fields in harness json/jsonl/ndjson/csv/log/txt/gz, reachable refs and reflogs plus working and ignored local evidence",
+    "byKind": {
+      "history": {
+        "files": 3461,
+        "compressed": 130,
+        "seedFields": 48800,
+        "withSeeds": 583,
+        "bytes": 225691689
+      },
+      "worktree": {
+        "files": 3516,
+        "compressed": 130,
+        "seedFields": 51155,
+        "withSeeds": 585,
+        "bytes": 229523539
+      },
+      "ignored": {
+        "files": 49,
+        "compressed": 0,
+        "seedFields": 1050,
+        "withSeeds": 27,
+        "bytes": 994853
+      }
+    },
+    "intervals": [
+      [
+        1,
+        100
+      ],
+      [
+        1001,
+        2000
+      ],
+      [
+        3001,
+        4005
+      ],
+      [
+        9101,
+        9300
+      ],
+      [
+        9501,
+        9505
+      ],
+      [
+        9601,
+        9700
+      ]
+    ],
+    "validations": [
+      {
+        "path": "harness/validation-v3/batch.json",
+        "commit": "73222ef263bb6a4c3eda373827daa54b4b08e6a9",
+        "rows": 5000,
+        "range": [
+          1001,
+          2000
+        ]
+      },
+      {
+        "path": "harness/validation-v4/batch.json",
+        "commit": "e4e86f6d57445198c3e846b8f4bd10df62627056",
+        "rows": 5000,
+        "range": [
+          3001,
+          4000
+        ]
+      }
+    ],
+    "historicalReviewRanges": [
+      [
+        4001,
+        4020
+      ],
+      [
+        5001,
+        5200
+      ],
+      [
+        8101,
+        8120
+      ],
+      [
+        8201,
+        8400
+      ]
+    ],
+    "sources": [
+      "docs/M0.6_VALIDATION_PROTOCOL.md",
+      "docs/M0.7_PROTOCOL.md",
+      "harness/reviews/m0.6-41dd3c4-gemini-report.md",
+      "harness/reviews/m0.6-41dd3c4-opus-report.md"
+    ],
+    "inventorySha256": "0387e76e18b1b0257cb8536e81d1a640b127203157cd2db7fe474206217b334a",
+    "prior": [],
+    "occupied": false,
+    "hits": [],
+    "free": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "training": true,
+  "negative": 21,
+  "complete": 100,
+  "interrupted": {
+    "claimed": 2,
+    "done": [
+      {
+        "at": "2026-12-15T04:04:16.328Z",
+        "attempt": 1,
+        "seed": 1,
+        "event": "complete",
+        "sha256": "b22c2f0387d0dbe706376e67fe37dc274fd1bbc471c29871538e6d69523bbb37",
+        "bytes": 19922
+      }
+    ],
+    "lost": [
+      2
+    ],
+    "next": 3
+  },
+  "failed": {
+    "claimed": 2,
+    "done": [
+      {
+        "at": "2026-12-15T04:04:16.328Z",
+        "attempt": 1,
+        "seed": 1,
+        "event": "complete",
+        "sha256": "b22c2f0387d0dbe706376e67fe37dc274fd1bbc471c29871538e6d69523bbb37",
+        "bytes": 19922
+      }
+    ],
+    "lost": [
+      2
+    ],
+    "next": 3
+  },
+  "formatChecks": 5
+}

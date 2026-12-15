@@ -1,3 +1,5 @@
+2026-12-15 **T0 启封已登记**　冻结 9ec92b5，产品 3f9dd43，驱动 47487e0。先读 [P2-V3](PHASE2_LEDGER.md)，核 `harness/m07/phase2-7001-8000`。目录已存在禁止 launch，查进程、journal 和原件。仅提交启封登记后且正式目录不存在时，T0 一次执行 `pnpm exec tsx harness/phase2/m07-vault.mjs launch`。G0 HOLD。
+
 2026-12-15 [P2-V3 已冻结](../harness/reviews/phase2-v3-47487e0-packet.md)　产品 3f9dd43，驱动 47487e0。Web 通过。仅 T0 先核对 [台账](PHASE2_LEDGER.md)和已有记录，若尚无 open 或正式目录则执行 `pnpm exec tsx harness/phase2/m07-vault.mjs open`。G0 HOLD。
 
 2026-12-15 **P2-V3 驱动待冻结**　产品 3f9dd43，[执行约束](PHASE2_LEDGER.md)与[只读预检](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-v3-check/commands.log)合格。7001–8000 消耗 0。仅 T0 在没有已建 seal、open 和正式目录时执行 `pnpm exec tsx harness/phase2/m07-vault.mjs freeze`。G0 HOLD。

@@ -129,3 +129,7 @@ W2 固定 [ba23fc9](../harness/reviews/phase2-w2-ba23fc9-packet.md)。两条旧�
 - 进程中断须先停止同一写进程，保留原目录、日志、未完成文件，核实 journal 整行、连续前缀和每个完成件哈希。将实际故障 reason、journalSha256 和 preserveEveryClaim 为 true 的 recovery.json 写在本轮 m07-freeze/，连同中断原件本地提交。仅在输入未变且仍有未认领后缀时 T0 可执行一次 resume。跳过每个 claim，包括孤立和失败。末行不完整、无可核对前缀、二次故障或缺样一律不签，已认领不可替补。失效只另立新协议。未使用任何 M6 样本。
 
 P2-V3 驱动固定 [47487e0b7bad504988712b861b4ea8103f86b586](../harness/reviews/phase2-v3-47487e0-packet.md)。2026-12-15 13:37:51 上海时间，T0 按约定生成 [seal](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-freeze/seal.json)，哈希 4e8705419142a448327614a9c9345452269040e60980e3e6cc72a75d968e960b。产品 3f9dd438aef11a2e8460ff457692a301e8172c32。冻结现场 3,456 份历史数据，0 命中，0 已用。下一步核对 open.json、正式目录和日志，在二者均不存在且清单已提交时仅 T0 执行 open，无读者启动权限。
+
+### P2-V3 启封记录
+
+2026-12-15 13:40:05 上海时间。T0 按[冻结提交 9ec92b51cecd138912bd145682094b3fb4a097aa](../harness/reviews/phase2-v3-47487e0-packet.md)执行 [open](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-open-1/run.log)。[启封原件](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-freeze/open.json) SHA-256 e7b9e94ef70e19c9e693cdc2c86a13b65f29b5f5a30a0ab7f32d56d258bef754。现场无正式目录、既往提交或种子冲突。登记时认领 0，已完成 0。只允许在该记录正式提交后、正式目录仍不存在时 T0 一次执行 launch。若目录存在，以 attempt、journal 和 records 为准，禁止重启、删改或在新目录补测。
