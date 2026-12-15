@@ -223,3 +223,25 @@
 | T4-R01-05 | P3 | [内容手册](M6_GAMEPLAY_AND_CONTENT.md)将准时表扬信与信任结算分开。只在终态一次写入准时 +8、迟交达标 +2 或违约 −12 | T3/T1 R12/R13 A10 及后续多期回归，含迟一槽、换期、返工和重放 |
 
 附带核对[接口](M6_SYSTEM_DESIGN.md)的关闭态、旧版来源标识与章前订单，补齐[界面](M6_UX_FLOW.md)的显式载入和禁用说明。原版行为、已签经营和性能的[只读复算](../harness/m6/R01/4463d0e/t0-delta-24ab/summary.md)与新实现验收分列。
+
+## 9. R01 复审与 G0 结论 · 2026-12-15
+
+**最终受审 SHA `8f6f6d7df73c112dd1613ef11f1a78af546d7940`，记录 `2bcf0d860c63a66bab3b0be99972ae13ad46979e`。** [复审包](../harness/reviews/m6-r01-8f6f6d7-packet.md)和[独立 T4 原文](../harness/reviews/m6-r01-8f6f6d7-t4.md)逐项覆盖 7 件原件、首轮 32 项与二轮 13 项。T0 按 [D064](DECISIONS.md) 和[复验证据](../harness/m6/G0/8f6f6d7/evidence-24ab/summary.md)冻结 R01，G0 PASS。报告由同一独立审查者在第二份专属完整归档完成，正文仅补文件末换行。历史 4463d0e 保留 FAIL。以下“已闭环”限规划、授权和复现入口，未签新玩法代码。
+
+| ID | 级别与裁决 | 复核依据与保留工作 |
+|---|---|---|
+| T4-R01-01 | P1 已闭环 | T1 的原 CLI 清单断言与 T0 版本断言分开。旧 17/26 和新 18/28/10 清单、关闭态及 A01/A02/A04/A09 条件已获独审。R10 实测必须另交 |
+| T4-R01-02 | P2 已闭环 | 4,527 字节原件复验，外层 0、历史 0、反例在第 87 行原业务断言退出 1。[栈路径对照](../harness/m6/R01/8f6f6d7/record-24ab/compare/result.json)仅工作目录不同 |
+| T4-R01-03 | P2 已闭环 | 三组 C=100/80/80，乙均无实得证明或参考产能，保留 R12/R13 控制变量断言 |
+| T4-R01-04 | P2 已闭环 | R13/R15 已有迁移来源和旧入口分流权限。v2 功能及真实格式升版、清旧回退、独立新槽仍须 G1 实测 |
+| T4-R01-05 | P3 已闭环 | 初始信任 50 的三终态为 58、52、38，准时表扬单列。A10 待实现 |
+| T4-R01-06 | P2 已登记，实测未做 | R13 统一启用前处理旧竞标授权与测试时序。只约束该次启用。R10 不启用城市，保持现有行为 |
+
+### 第 06 项 · R13 启用前的责任与限定范围
+
+[T0 可达性核查](../harness/m6/G0/8f6f6d7/evidence-24ab/old-bid-1/result.json)和 [T4 §四](../harness/reviews/m6-r01-8f6f6d7-t4.md)一致。现版实际加载 [alpha-app.tsx](../apps/web/src/alpha-app.tsx) → [secondary-panels.ts](../apps/web/src/secondary-panels.ts) → [journal-hub.tsx](../apps/web/src/journal-hub.tsx)。[旧 FinalePanel](../apps/web/src/finale-panel.tsx)虽留有按钮，未进入本次生产图。现版 [9 项回归](../harness/m6/G0/8f6f6d7/evidence-24ab/t1-start/bid-controls.log)保持通过。
+
+- T0 在 R13 开工前核对当时的生产模块图及下列按卡补充的责任，列入启用检查。R10–R12 不改变旧竞标行为，不提前开放 R15 的城市界面权限。
+- T2 仅在 R13 最后统一启用时同步处理 Web/alpha-app.tsx 与 Web/journal-hub.tsx 的旧竞标入口及相关测试。按公开能力关闭外层与后备页签中的收费动作，旧页签残留选中态可安全返回或只读历史。不得让键盘、重载或双语旧提示再次发起旧 bid。暂不改动未入图的 FinalePanel，若重新引入则同验。
+- T3 串行负责 [finale.test.ts](../apps/sim-cli/finale.test.ts) 和 [finale-replay.test.ts](../apps/sim-cli/finale-replay.test.ts) 的旧竞标夹具分流与配对断言，T1 负责 Core/finale 的规则拒绝与无副作用。明确无 city 的旧规则夹具须保留成功、落标、扣 60 一次、0.85 报酬倍率及对应预付、重复拒绝与章节、结局和无尽回放。启用 city 的完整内容对同形合法旧命令返回 LEGACY_BID_DISABLED，状态原引用与深哈希、事件、现金、流水、游标和历史均不变。可读取已验证旧胜，不补发、不复开旧交易。不得改原数据或封存日志。
+- R13 同步核 Core、Web、CLI。任一入口或对照遗漏，保持该次新规则开关关闭。R15/G1 复核 A03/A04/E06/U01。该项不阻塞 G0、R10，不据此签收 R13。

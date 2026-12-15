@@ -2,7 +2,7 @@
 
 [总入口](M6_PRODUCT_SPEC.md)　[任务顺序](M6_ROADMAP.md)　[接口](M6_SYSTEM_DESIGN.md)　[验收编号](M6_ACCEPTANCE.md)
 
-**裁决 · 2026-12-15**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。当前允许范围为 R00 证据核查、R01 定点修订和开发准备。G0 HOLD，暂不写 M6 产品代码。R10 以后的卡片只在上游固定 SHA 与门禁真实通过后生效。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
+**裁决 · 2026-12-15**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。[D064](DECISIONS.md) 已登记 R00、R01 和 G0 PASS。**R10 READY，本次准备轮到此停止，未开工。** 下一实施轮由 T1 按下方 R10 开工单执行。后续各卡依实际验收逐项放行。R13 另核[第 06 项补充范围](M6_DECISIONS.md)，不得提前至 R10。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
 
 **持续执行交接**　每次恢复先读 AGENTS、STATUS、最新固定包和最近的门禁记录，再对照 git status/log。保留当前卡、输入 SHA、可改路径、最后一条成功命令、失败轨迹、剩余阻塞与下一步。单次只推进依赖已满足的卡，不以会话持续时间、旧版结论或模型名称替代签审。通过 G0 后第一张产品卡为 R10。不能将同一实施会话自测登记为 T4。
 
@@ -53,15 +53,17 @@
 - **并行与失败**　协议文件由 T1 独占。T3 在 R10 通过后依 R12 准备不接线的 JSON。旧轨迹发生非版本差异先回到最小克隆或解析改动。
 - **检查点**　K 加公开导出清单、未激活旧轨迹、分流向量和深复制测试。
 
-#### T1 开工单 · 草案，禁止开工
+#### T1 开工单 · R10 READY，未开工
 
-**执行条件**　等 T0 在独立复核后登记 G0 PASS 和 R10 READY。此单只交接，当前准备轮到此为止。下一实施轮在仓库根核对 AGENTS、STATUS、这张卡、[验收矩阵](M6_ACCEPTANCE.md)、[系统 §2/4/6/7](M6_SYSTEM_DESIGN.md)和最新固定包。用 `git status -sb`、`git log -6 --oneline`、`git rev-parse HEAD` 验证来源。逐路径比较下列依赖，未核变动交 T0 先重审。不得从旧规划 SHA 另起产品基线。
+**执行条件**　T0 已据独立复审登记 G0 PASS。仅在后续获准的实施轮启动 R10，先核下表固定包。此单不启动 R11 或 R12。下一实施轮在仓库根核对 AGENTS、STATUS、这张卡、[验收矩阵](M6_ACCEPTANCE.md)、[系统 §2/4/6/7](M6_SYSTEM_DESIGN.md)和最新固定包。用 `git status -sb`、`git log -6 --oneline`、`git rev-parse HEAD` 验证来源。逐路径比较下列依赖，未核变动交 T0 先重审。不得从旧规划 SHA 另起产品基线。
 
 | 依赖 | 固定输入 |
 |---|---|
 | 规划与产品 | 原规划 `d4c49e96878dcac5994a985854d982f255b84a22`。产品 `3f9dd438aef11a2e8460ff457692a301e8172c32`，0.16.4 / office-2，两个内容指纹见[基线](M6_BASELINE.md) |
 | Phase 2 与 R00 | [签收](../harness/reviews/phase2-close-572bb80-packet.md) `572bb80db6e57b6904eaee4c59d71a627ad6adec`，[R00](../harness/reviews/m6-r00-b43179d-packet.md) `b43179dac0bfc1e19d14231c4815e04d916065d4` |
-| R01 与 G0 | 以 T0 后续登记的 R01 最终受审 SHA、T4 报告和 G0 固定包为准。三项缺一即停 |
+| 最终 R01 | [复审目标](../harness/reviews/m6-r01-8f6f6d7-packet.md) `8f6f6d7df73c112dd1613ef11f1a78af546d7940`，记录 `2bcf0d860c63a66bab3b0be99972ae13ad46979e`。[T4 独立复审](../harness/reviews/m6-r01-8f6f6d7-t4.md)已关闭 01–05，06 仅限 R13 启用前。首评 4463d0e 不可作为开工依据 |
+| G0 | [D064](DECISIONS.md) 与 [T0 证据表](../harness/m6/G0/8f6f6d7/evidence-24ab/summary.md)通过。G0 自身目标 SHA 和固定包由紧随检查点的后置记录填写。交接时核三项，缺任何一项即停 |
+| 起步对照 | [命令及退出码](../harness/m6/G0/8f6f6d7/evidence-24ab/t1-start/commands.log)、[同版零差异](../harness/m6/G0/8f6f6d7/evidence-24ab/old-bid-1/result.json)和[只读证据核验](../harness/m6/G0/8f6f6d7/evidence-24ab/portable-2-input.txt)。在最后一个未改产品的完整树先运行 `pnpm check` 及 `node harness/phase2/verify-planning.mjs`，保留 0.16.4 对照。下一步先写下方四组失败测试，不运行任何经营或性能批 |
 
 **路径边界**　T1 只写下列 14 个模块及指定测试。无扩展名为 .ts。除新增 city-*.test.ts 外，原有 CLI 测试的写入权限只有表中的两处。各人串行交 T0 集成。
 

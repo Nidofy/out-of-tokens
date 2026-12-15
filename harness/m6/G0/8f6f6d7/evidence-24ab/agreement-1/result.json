@@ -1,0 +1,61 @@
+{
+  "commands": 17,
+  "equalJSON": 11,
+  "summary": [
+    {
+      "name": "build",
+      "ref": "harness/m6/G0/8f6f6d7/evidence-24ab/t1-start/build-manifest.json",
+      "sha256": "c73c85d369039dbfd56300bc952ff611f8b56927a768ae70470d91e3c3343746"
+    },
+    {
+      "name": "traces-w3",
+      "ref": "harness/m6/G0/8f6f6d7/evidence-24ab/t1-start/traces-w3.json",
+      "sha256": "fe39faa277bc72c4cf2d7d5b05e662d340875489db7c80289f49432132c59ff6"
+    },
+    {
+      "name": "modules-1",
+      "ref": "harness/m6/R00/3f9dd43/20261215-24ab/modules-1/result.json",
+      "sha256": "07be37ed0f4dbbd1fa5120175d555254ff35190294a8f0d37de8a549122f64a9"
+    },
+    {
+      "name": "sources-1",
+      "ref": "harness/m6/R01/b43179d/contract-24ab/sources-1/result.json",
+      "sha256": "d4e4e74463396df4ae09f74f1bb9c7c2746bb891145da9ea3bab67ffbdea3dda"
+    },
+    {
+      "name": "inventory-1",
+      "ref": "harness/m6/R01/4463d0e/t0-delta-24ab/final/inventory-1.json",
+      "sha256": "7b8f0c2adc84f2f1c7e26feea513c5c85f6da1157508dbf61f1ccf0c411b5e3b"
+    },
+    {
+      "name": "old-850-original",
+      "ref": "harness/m6/R01/4463d0e/t0-delta-24ab/final/old-850-original.json",
+      "sha256": "42b2dc4f7dc5f26aa9297b151cfe23d5addfc799d233874100e224c0e9fb1d0f"
+    },
+    {
+      "name": "lineage-1",
+      "ref": "harness/m6/R01/4463d0e/t0-delta-24ab/final/lineage-1.json",
+      "sha256": "219985f444cb0759d690983a219d67a0af1090506b6c0c7589b6e128a38844c2"
+    },
+    {
+      "name": "upstream-1",
+      "ref": "harness/m6/G0/8f6f6d7/evidence-24ab/upstream-1/result.json",
+      "sha256": "41f6a1841363bb75d757fec4eb332bb4e9d7ac5795233e0a2a1683de74d93a08"
+    },
+    {
+      "name": "portable-2",
+      "ref": "harness/m6/G0/8f6f6d7/evidence-24ab/portable-2/result.json",
+      "sha256": "fd3ef92ca2c25927a7e249312376a62dd3145f3d981126d7db1f83b40b04d227"
+    },
+    {
+      "name": "old-bid-1",
+      "ref": "harness/m6/G0/8f6f6d7/evidence-24ab/old-bid-1/result.json",
+      "sha256": "35859702c82697c1a3412987d6b58cf03052ed84849f222b197015cbc6be7173"
+    },
+    {
+      "name": "contract-1",
+      "ref": "harness/m6/G0/8f6f6d7/evidence-24ab/contract-1/result.json",
+      "sha256": "e4d4011f7dd013080408d5a4f6bdd355ae3e43d6b62da92e812f3124ea6d2e93"
+    }
+  ]
+}

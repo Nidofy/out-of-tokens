@@ -1,0 +1,34 @@
+// Validate links introduced by this local round. Source repository only.
+import fs from 'node:fs'
+import path from 'node:path'
+import {execFileSync} from 'node:child_process'
+import assert from 'node:assert/strict'
+const base='a0a123ab2ddf85ee385afa20b5f24cc1d47e7a99'
+const git=(...args)=>execFileSync('git',args,{maxBuffer:64*1024**2,encoding:'utf8'})
+const local=process.argv[2]??'HEAD',end=local==='--working'?[]:local==='--staged'?['--cached']:[local]
+const diff=git('-c','core.quotepath=false','diff','--unified=0','--no-color',base,...end,'--','*.md')
+let source,lines=0
+const seen=new Set(),miss=[],outside=[],perFile={}
+for(const line of diff.split('\n')){
+ if(line.startsWith('+++ b/')){source=line.slice(6);continue}
+ if(!source||!line.startsWith('+')||line.startsWith('+++'))continue
+ for(const m of line.matchAll(/\]\(([^)]+)\)/g)){
+  const ref=m[1].split('#')[0]
+  if(!ref||/^[a-z]+:|^\/\//i.test(ref))continue
+  const f=path.posix.normalize(path.posix.join(path.posix.dirname(source),decodeURIComponent(ref)))
+  if(f.startsWith('../')){outside.push({source,ref});continue}
+  const present=fs.existsSync(f)
+  if(!present)miss.push({source,ref})
+  perFile[source]=(perFile[source]??0)+1
+  seen.add(f);lines++
+ }
+}
+const tracked=new Set((local==='--staged'?git('ls-files','-z'):git('ls-tree','-rz','--name-only',local==='--working'?'HEAD':local)).split('\0'))
+for(const f of Array.from(tracked)){
+ let dir=path.posix.dirname(f)
+ while(dir!=='.'&&!tracked.has(dir)){tracked.add(dir);dir=path.posix.dirname(dir)}
+}
+const newFiles=Array.from(seen).filter(p=>!tracked.has(p))
+console.log(JSON.stringify({base,local,sourceDocs:Object.keys(perFile).length,lines,distinct:seen.size,missing:miss,outside,newFiles,perFile},null,2))
+assert.equal(miss.length,0)
+if(local!=='--working')assert.deepEqual(newFiles,[])

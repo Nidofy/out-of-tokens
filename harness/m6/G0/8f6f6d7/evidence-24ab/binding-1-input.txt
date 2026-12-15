@@ -1,0 +1,37 @@
+// Cross-check the exact handoff, report, external source hashes and upstream evidence.
+// No synthesis of a review from test results. The complete independent report is a frozen input.
+import {readFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+const base='harness/m6/G0/8f6f6d7/evidence-24ab',root='harness/m6/R01/8f6f6d7/record-24ab',target='8f6f6d7df73c112dd1613ef11f1a78af546d7940',record='2bcf0d860c63a66bab3b0be99972ae13ad46979e'
+const open=p=>readFileSync(p),json=p=>JSON.parse(open(p)),text=p=>open(p).toString('utf8'),sha=p=>createHash('sha256').update(open(p)).digest('hex')
+const review='harness/reviews/m6-r01-8f6f6d7-t4.md',first='harness/reviews/m6-r01-4463d0e-t4.md',packet='harness/reviews/m6-r01-8f6f6d7-packet.md'
+const report=text(review),card=text('docs/M6_CODEX_IMPLEMENTATION_TASKS.md'),ledger=text('docs/M6_DECISIONS.md'),verdict=text('docs/DECISIONS.md')
+const inputs=json('harness/m6/R01/b43179d/contract-24ab/sources-1/result.json')
+const snapshot=json(root+'/independent/snapshot.json')
+assert.equal(snapshot.sha,target)
+const summary=json(base+'/portable-2/result.json')
+const hashes=[sha(first),sha(packet),sha(root+'/manifest.json'),sha('harness/m6/R01/4463d0e/t0-delta-24ab/manifest.json'),sha('harness/m6/R01/b43179d/contract-24ab/manifest.json'),snapshot.archiveSha256,snapshot.indexSha256,snapshot.productSha256,...Object.values(inputs.files)]
+assert.equal(sha(review),'683f9e6eb100e9beabb9ae87b3dee6219743ea85989ffcbc673b3da3d9c2b1c7')
+for(const field of [...hashes,target,record,'3f9dd438aef11a2e8460ff457692a301e8172c32','b43179dac0bfc1e19d14231c4815e04d916065d4','572bb80db6e57b6904eaee4c59d71a627ad6adec','4463d0e46f59c02bbc554ee6a14280dc2c57a044','d4c49e96878dcac5994a985854d982f255b84a22'])assert(report.includes(field),field)
+for(const [k,v] of Object.entries(summary.traces))assert(report.includes(v.current),k)
+for(const [k,v] of Object.entries(summary.content))assert(report.includes(v.content)&&report.includes(v.rules),k)
+const sourceLines=[...report.matchAll(/^### (T4-R01-\d{2}) · (P[0-3]) · (.+)$/gm)]
+assert.deepEqual(sourceLines.map(m=>m[2]),['P1','P2','P2','P2','P3','P2'])
+for(const m of sourceLines){
+ assert(ledger.includes('| '+m[1]+' | '+m[2]))
+ if(m[1]!=='T4-R01-06')assert(m[3].includes('已闭环'))
+}
+const ids=[...report.matchAll(/^\| ((?:(?:T4|OPUS-R2|BDA)-)?\d{2}) \|/gm)].map(m=>'M6R2-'+m[1])
+assert.equal(ids.length,45)
+assert.deepEqual(new Set(inputs.results.map(x=>x.id)),new Set(ids))
+for(const path of [review,packet])assert(card.includes(path))
+assert(report.includes('R01 PASS、G0 PASS')&&verdict.includes('D064（2026-12-15）'))
+assert(card.includes('#### T1 开工单 · R10 READY，未开工'))
+const within=card.split('#### T1 开工单')[1].split('### R11')[0]
+for(const word of [target,record,'3f9dd438aef11a2e8460ff457692a301e8172c32','572bb80db6e57b6904eaee4c59d71a627ad6adec','b43179dac0bfc1e19d14231c4815e04d916065d4','| A01 ','| A02 ','| A04 ','| A09 ','**交付与回退**','experience-activity.test.ts','fixtures/assert-natural.ts','0.17.0-dev.r10'])assert(within.includes(word),word)
+const ranges=json(base+'/contract-1/result.json')
+assert.equal(ranges.target,target)
+assert.equal(ranges.reviewedSections.length,12)
+const result={target,record,report:review,reportSHA256:sha(review),sourceHashes:hashes.length,priorIDs:ids.length,issues:sourceLines.map(m=>({id:m[1],severity:m[2],disposition:m[3]})),scope:'Only the identity, citations, issue mapping, frozen contract sections and R10 handoff references are checked here. See signed report for the independent determination.'}
+console.log(JSON.stringify(result,null,2))

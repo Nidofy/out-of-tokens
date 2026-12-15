@@ -1,0 +1,48 @@
+// Baseline only. Compare command traces to W3 itself and locate legacy bid consumers.
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import {createHash} from 'node:crypto'
+const read=p=>fs.readFileSync(p),json=p=>JSON.parse(read(p)),text=p=>read(p).toString('utf8').replaceAll('\r','')
+const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
+const root='harness/m6/G0/8f6f6d7/evidence-24ab/t1-start',w3='harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-check',modules=json('harness/m6/R00/3f9dd43/20261215-24ab/modules-1/result.json')
+const a=json(root+'/traces-w3.json'),b=json(w3+'/traces.json'),m=json(root+'/build-manifest.json')
+assert.deepEqual(m,json(w3+'/manifest.json'))
+assert.equal(a.engineVersion,'0.16.4')
+assert.equal(a.projectionComparedWith,b.engineVersion)
+assert.equal(b.projectionComparedWith,'0.16.0')
+assert.deepEqual(a.differences,[])
+assert.deepEqual(a.A03,b.A03)
+const counts={}
+for(const [name,current] of Object.entries(a.traces)){
+ const past=b.traces[name]
+ assert.equal(current.changedStates,0)
+ assert.equal(past.changedStates,past.steps.length)
+ assert.deepEqual({...current,changedStates:past.changedStates},past)
+ counts[name]={commands:past.commands.length,states:past.steps.length,againstOld:past.changedStates,againstW3:current.changedStates,final:current.final}
+}
+const main=modules.modules.find(g=>g.which==='main')
+const prefix='apps/web/src/',paths={
+ host:prefix+'alpha-app.tsx',panel:prefix+'secondary-panels.ts',journal:prefix+'journal-hub.tsx',spare:prefix+'finale-panel.tsx',
+ oldRule:'packages/oot-core/src/finale.ts',fee:'apps/sim-cli/finale.test.ts',campaign:'apps/sim-cli/finale-replay.test.ts'}
+const sites=[]
+for(const [name,needle] of [['host',"'bids',tr("],['host','<secondary.JournalHub'],['panel','export {JournalHub}'],['journal',"tab==='bids'"],['journal',"act('bid',j.id,r)"],['spare',"act('bid',j.id,r)"],['oldRule',"if(cmd.action==='bid')"],['oldRule',"reason:'bid:'"],['fee',"act(s,c,'bid'"],['campaign',"life('bid'"]]){
+ const path=paths[name],ln=text(path).split('\n').findIndex(l=>l.includes(needle))+1
+ assert(ln>0,needle)
+ const present=main.local.includes(path)
+ if(path.startsWith(prefix))assert.equal(present,name!=='spare')
+ sites.push({path,ln,needle,webGraph:path.startsWith(prefix)?present:null,lfSHA256:digest(text(path))})
+}
+const hits=[],labels=['Rival bids','Available contracts to bid (Fee ¥60)','Chapter 2; one bid per contract','Tomorrow at the studio']
+for(const {name} of modules.records.filter(r=>r.name.endsWith('.js'))){
+ const bytes=read('apps/web/dist/'+name)
+ assert.equal(digest(bytes),m.offline.items[name].sha256)
+ const seen=labels.filter(s=>bytes.toString('utf8').includes(s))
+ if(seen.length>0)hits.push({name,seen,sha256:digest(bytes)})
+}
+assert.equal(hits.length,2)
+assert(hits.some(x=>x.name.includes('secondary-panels-')&&x.seen.includes(labels[1])))
+assert(hits.some(x=>x.name.includes('index-')&&x.seen.includes(labels[0])))
+assert(!hits.some(x=>x.seen.includes(labels[2])||x.seen.includes(labels[3])))
+assert(text(root+'/cli.log').includes('495 passed (495)'))
+assert(text(root+'/bid-controls.log').includes('9 passed (9)'))
+console.log(JSON.stringify({scope:'W3 vs W3, default CLI and legacy fixtures only. No city implementation. UI source and bundle checks only.',product:'3f9dd438aef11a2e8460ff457692a301e8172c32',target:'8f6f6d7df73c112dd1613ef11f1a78af546d7940',counts,buildSame:true,cli:495,legacySubset:9,sites,hits},null,2))

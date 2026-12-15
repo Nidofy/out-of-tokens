@@ -2,22 +2,22 @@
 
 [规划入口](M6_PRODUCT_SPEC.md)　[详细任务和启动 Prompt](M6_CODEX_IMPLEMENTATION_TASKS.md)　[验收矩阵](M6_ACCEPTANCE.md)
 
-2026-12-15。**R00 PASS，当前 R01，G0 HOLD。** 产品 `3f9dd438aef11a2e8460ff457692a301e8172c32`，[Phase 2 固定签收](../harness/reviews/phase2-close-572bb80-packet.md)，原规划 d4c49e9。[R00 基线](M6_BASELINE.md)、[两轮处理记录](M6_DECISIONS.md)、[验收矩阵](M6_ACCEPTANCE.md)。R01 仅作契约和独审准备，禁止产品写入。
+2026-12-15。**Phase 2、R00、R01、G0 PASS。R10 READY，未开工。** 产品 `3f9dd438aef11a2e8460ff457692a301e8172c32`，[Phase 2 固定签收](../harness/reviews/phase2-close-572bb80-packet.md)，原规划 d4c49e9。[R00 基线](M6_BASELINE.md)、[两轮处理记录](M6_DECISIONS.md)、[验收矩阵](M6_ACCEPTANCE.md)。本轮按 D064 交[开工单](M6_CODEX_IMPLEMENTATION_TASKS.md)即止，未写 M6 产品。
 
 | 决策 | 允许开展的工作 | 结束条件 |
 |---|---|---|
 | 执行方式可采用 | 用用户指定的 6.3 Astra Persistent 按任务卡持续推进。每次恢复先核最新 SHA、证据和工作区。T0 统一集成，T4 独立复核 | 模型选择与门禁分别记录。本次未切换或启动开发会话 |
 | R00 PASS | M05-03 原经济片主门与专项、当前美术适用范围 Web VF5 与候选/基线各 ≥600 秒长驻均通过 | 同一产品 3f9dd43，A01 与[旧轨迹](../harness/m6/R00/3f9dd43/20261215-24ab/before/traces.json)核过，[差异](../harness/m6/R00/3f9dd43/20261215-24ab/before/changes.log)和 P2 见基线。未消耗任何 M6 队列 |
-| R01 定点复核 | 验证新版 Web 旧档路径与包预算、Job.work 与期限、保底状态和投影，复算负载边界、角色节律及报价，核 S4–S7 范围 | T4 对本次修订的固定快照给出结论。若后续 Phase 2 改变依赖，对受影响部分重审 |
-| R10 起暂缓 | 当前不新增城市运行时代码、生产内容、打包脚本、真实存档操作或新图。允许整理反例、文档和只读设计复算 | 仅在 R00 与 R01 都有证据且 T0 记录 G0 PASS 后，从 R10 进入类型、可见性和确定性工作。不得越过 R16 直接扩城 |
+| R01 PASS | 验证新版 Web 旧档路径与包预算、Job.work 与期限、保底状态和投影，复算负载边界、角色节律及报价，核 S4–S7 范围 | T4 对 8f6f6d7 的独立复审通过。若上游改变依赖，对受影响部分重审 |
+| R10 READY | 后续实施轮先按开工单写 A01/A02/A04/A09 失败用例。类型、可见性和确定性完成后仍不得启用城市玩法 | G1–G5 未测。按卡逐项验收，不得越过 R16 直接扩城 |
 
 按 [D057](DECISIONS.md)，第 0–1 章 5–10 人外部盲测延期、非阻塞，未执行。任何阶段都不等待这批玩家。后续 P01 内部切片与 P02 中后期形成性测试保留各自用途。本表只约束 M6。[Phase 2 执行 Prompt](PHASE2_M6_ASTRA_PERSISTENT_PROMPT.md) 单列平衡和性能工作。真机字号、完整动态与真实 DSH 分项留证，不作为 Web 规划前置。
 
-**当前复审目标**　[8f6f6d7](../harness/reviews/m6-r01-8f6f6d7-packet.md)，依 D063 复核五项及有关依赖。两份完整导出均按 SHA 逐文件校验。保留 4463d0e 的原始结论，禁止将 T0 全检视作 T4 复审。
+**G0 裁决**　[8f6f6d7 复审包](../harness/reviews/m6-r01-8f6f6d7-packet.md)和[独立报告](../harness/reviews/m6-r01-8f6f6d7-t4.md)已确认五项闭环。[D064](DECISIONS.md)与[复核汇总](../harness/m6/G0/8f6f6d7/evidence-24ab/summary.md)只签开发前提。T4-R01-06 为 P2，R13 开工前 T0 核[第 9 节限定范围](M6_DECISIONS.md)，T2 关闭手账旧收费入口，T3/T1 保留旧夹具和新拒绝配对。R15/G1 再验。当前旧版路径不动。
 
-**R01 首评 FAIL**　[4463d0e 定点包](../harness/reviews/m6-r01-4463d0e-packet.md)与[独立报告](../harness/reviews/m6-r01-4463d0e-t4.md)。1 项 P1 阻断 R10，另 3 项 P2、1 项 P3。[D063](DECISIONS.md) 与[分项处置](M6_DECISIONS.md)登记更正和责任，含[原始字节入口及复算](../harness/m6/R01/4463d0e/t0-delta-24ab/summary.md)。在新目标复审前不解除 G0 HOLD。
+**R01 首评 FAIL**　[4463d0e 定点包](../harness/reviews/m6-r01-4463d0e-packet.md)与[独立报告](../harness/reviews/m6-r01-4463d0e-t4.md)。1 项 P1 阻断 R10，另 3 项 P2、1 项 P3。[D063](DECISIONS.md) 与[分项处置](M6_DECISIONS.md)登记更正和责任，含[原始字节入口及复算](../harness/m6/R01/4463d0e/t0-delta-24ab/summary.md)。当时判定 G0 HOLD，后由 D064 对修订目标另判。
 
-**R01 送审入口**　上游目标 [b43179d](../harness/reviews/m6-r00-b43179d-packet.md)，记录提交 ab61779。A02 原轨迹、A03 原证据及预期、当前公开边界、合同精度和旧版园区见 [T0 证据](../harness/m6/R01/b43179d/contract-24ab/summary.md)。七份输入和两轮 ID [按行列出](../harness/m6/R01/b43179d/contract-24ab/sources-1/result.json)。现版引用与游标缺口由 T1 R10 首测，历史 850‰ 反例及角色集中风险由 R30/R50 复验。D062 送审不代签。R10 草案在任务卡内，须以新目标的独立结论和 G0 裁决补齐依赖。
+**R01 首次送审记录**　上游目标 [b43179d](../harness/reviews/m6-r00-b43179d-packet.md)，记录提交 ab61779。A02 原轨迹、A03 原证据及预期、当前公开边界、合同精度和旧版园区见 [T0 证据](../harness/m6/R01/b43179d/contract-24ab/summary.md)。七份输入和两轮 ID [按行列出](../harness/m6/R01/b43179d/contract-24ab/sources-1/result.json)。现版引用与游标缺口由 T1 R10 首测，历史 850‰ 反例及角色集中风险由 R30/R50 复验。D062 送审不代签。当时的 R10 草案已在上方交接单更新。
 
 ## 1. 与现有路线衔接
 
@@ -27,8 +27,8 @@
 
 | 阶段 | 窗口 | 任务与责任 | 交付及出口 | 现状 |
 |---|---|---|---|---|
-| M6.0 | 准备期及第 1 周 | R00、R01，T0 + T4 | 固定产品 SHA、旧轨迹、预算、范围、最小规则与契约。G0 | R00 已过，R01 待独立核查 |
-| M6.1 | 第 2–3 周 | R10、R11、R12、R13、R14、R15、R16 | 两客户两同行、三定位、尽调、制作、简答、签约、交付或失败。完整 CLI 与真实 Web 名册、旧档迁移 Worker、内容校验与升级离线抽检。G1 | 等 G0 |
+| M6.0 | 准备期及第 1 周 | R00、R01，T0 + T4 | 固定产品 SHA、旧轨迹、预算、范围、最小规则与契约。G0 | R00、R01、G0 PASS |
+| M6.1 | 第 2–3 周 | R10、R11、R12、R13、R14、R15、R16 | 两客户两同行、三定位、尽调、制作、简答、签约、交付或失败。完整 CLI 与真实 Web 名册、旧档迁移 Worker、内容校验与升级离线抽检。G1 | R10 READY，后卡未测 |
 | M6.2 | 第 4–5 周 | R20、R21 | 完整 6+4、趋势、经营压力、直签、救火与分包来单、三街区与等价名册，默认零新图。G2 | 等 G1 |
 | M6.3 | 第 6–7 周 | R30、R31 | 三档投入、弹性报价、最多三轮与多阶段合同、分项解释、队伍预设。G3 | 等 G2 |
 | M6.4 | 第 8 周 | R40 | 自主商机、搭档故事、两类有限复用、五种经营倾向与章节回归。G4 | 等 G3 |

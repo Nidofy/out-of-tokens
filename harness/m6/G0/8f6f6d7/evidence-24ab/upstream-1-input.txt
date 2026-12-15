@@ -1,0 +1,113 @@
+// Run in the source repository. Read only immutable Git objects, never simulate a sample.
+import {execFileSync} from 'node:child_process'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+import {gunzipSync} from 'node:zlib'
+const root="harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe"
+const ids=[
+  "3f9dd438aef11a2e8460ff457692a301e8172c32",
+  "dbac0ece9321ed4b7220c572a651f7e3a7de4e10",
+  "47487e0b7bad504988712b861b4ea8103f86b586",
+  "9ec92b51cecd138912bd145682094b3fb4a097aa",
+  "a48d3b42397d7d7041631b1fa2a9ef8be82cc7c2",
+  "572bb80db6e57b6904eaee4c59d71a627ad6adec",
+  "2f2c5a2ee202688f6c113eefde8bfdeeedeed3b6",
+  "b43179dac0bfc1e19d14231c4815e04d916065d4",
+  "ab617796a2481ae901855157d9148b9e9640dde9",
+  "4463d0e46f59c02bbc554ee6a14280dc2c57a044",
+  "ec64054ed4795b228f2cdbe2aad0946f318b120a",
+  "8f6f6d7df73c112dd1613ef11f1a78af546d7940",
+  "2bcf0d860c63a66bab3b0be99972ae13ad46979e"
+]
+const signed=ids[5],fix=ids[11],record=ids[12],product=ids[0]
+const git=(...args)=>execFileSync('git',args,{maxBuffer:48*1024*1024})
+const hash=x=>createHash('sha256').update(x).digest('hex')
+const sequence=git('log','--reverse','--format=%H',product+'^..'+record).toString().trim().split('\n')
+assert.deepEqual(sequence,ids)
+const all=ids.map(x=>git('ls-tree','-r','-z',x).toString().split('\0').filter(Boolean))
+const getFile=row=>row.split('\t')[1]
+const pick=(n,rule)=>all[n].filter(r=>rule(getFile(r)))
+const prod=f=>/^(apps|packages|content|art|scripts)\//.test(f)||!f.includes('/')&&!['README.md','AGENTS.md'].includes(f)
+const paid=f=>f.startsWith('harness/m07/phase2-7001-8000/')
+const performance=f=>f.startsWith('harness/m07/vf5-ed296d3d8df470052d52/')
+const closing=f=>f.startsWith(root+'/m07-formal-1/')||f.startsWith(root+'/m07-freeze/')
+const records=[]
+for(const [n,id] of ids.entries()){
+ const snapshots={product:pick(n,prod)}
+ assert.deepEqual(snapshots.product,pick(0,prod))
+ assert.equal(snapshots.product.length,1427)
+ if(n>=5){
+  for(const [label,test] of Object.entries({paid,performance,closing})){
+   snapshots[label]=pick(n,test)
+   assert(snapshots[label].length>0)
+   assert.deepEqual(snapshots[label],pick(5,test))
+  }
+  assert.equal(snapshots.paid.length,1003)
+ }
+ records.push({id,files:all[n].length,equality:Object.fromEntries(Object.entries(snapshots).map(([k,rows])=>[k,{files:rows.length,gitRows:hash(rows.join('\n')+'\n')}]))})
+}
+const index=all[12],byFile=new Map(index.map(row=>[getFile(row),row.split('\t')[0].split(' ')[2]]))
+const frozen=['harness/reviews/phase2-close-572bb80-packet.md','harness/reviews/m6-r00-b43179d-packet.md','harness/reviews/m6-r01-4463d0e-packet.md','harness/reviews/m6-r01-8f6f6d7-packet.md']
+for(const [k,path] of frozen.entries()){
+ const target=5+k*2,after=target+1
+ assert.equal(pick(target,f=>f===path).length,0)
+ assert.deepEqual(pick(after,f=>f===path),pick(12,f=>f===path))
+ assert.equal(pick(after,f=>f===path).length,1)
+ const packet=git('show',ids[after]+':'+path)
+ assert(packet.toString().includes(ids[target]))
+}
+const dirs=[
+  "harness/m6/R00/3f9dd43/20261215-24ab",
+  "harness/m6/R00/b43179d/record-24ab",
+  "harness/m6/R01/b43179d/contract-24ab",
+  "harness/m6/R01/4463d0e/record-24ab",
+  "harness/m6/R01/4463d0e/t0-delta-24ab",
+  "harness/m6/R01/8f6f6d7/record-24ab"
+]
+const inputs=['8c99cdd48041c167c88640dbda330a06514a3fd697026793680fae410a7cc0be','ef1c233e2e6f8e609f91ec67c618ddb1f372b5ff91c83721876fce7fae14021a','f542260e37dab66708535f7783ab7028fabf119532325d3a8080991319b57736','3f95f3fcda912add51126d9232d4348953a3753be0303664be4a07a2473fbc05','a2e6d8d7b5afe834e27ae64c85d54505fc8641125d81dc027bb2ac84895a762c','d8e94676ff0f48d249cc28db1659c478ae7da78857b0880f560c8eb8b56da28e']
+const manifests=dirs.map((dir,i)=>{
+ const raw=git('show',record+':'+dir+'/manifest.json'),m=JSON.parse(raw)
+ assert.equal(hash(raw),inputs[i])
+ assert.equal(m.dir,dir)
+ assert.equal(m.target,ids[[0,7,7,9,9,11][i]])
+ assert.equal(m.product,product)
+ assert.equal(m.phase2,signed)
+ assert.equal(m.formalConsumption,0)
+ const incorporated=7+i
+ assert.deepEqual(pick(incorporated,f=>f.startsWith(dir+'/')),pick(12,f=>f.startsWith(dir+'/')))
+ return m
+})
+const paths=new Set([...pick(0,prod).map(getFile),...frozen])
+for(const m of manifests){
+ for(const name of Object.keys(m.files))paths.add(m.dir+'/'+name)
+ for(const path of Object.keys(m.refs))paths.add(path)
+}
+const names=Array.from(paths),blobs=names.map(f=>{const id=byFile.get(f);assert(id,f);return id})
+// Read the Git objects in bounded groups. Check byte counts, object IDs and evidence hashes separately.
+const digests=new Map(),rows=new Map(),gzip=new Set(manifests.flatMap(m=>m.rawFiles.map(x=>m.dir+'/'+x.f+'.raw.gz')))
+for(let i=0;i<names.length;i+=128){
+ const part=blobs.slice(i,i+128)
+ const raw=execFileSync('git',['cat-file','--batch'],{input:part.join('\n')+'\n',maxBuffer:256*1024*1024})
+ let offset=0
+ for(const [j,id] of part.entries()){
+  const k=raw.indexOf(10,offset),[sha,type,length]=raw.subarray(offset,k).toString().split(' '),name=names[i+j]
+  assert.equal(type,'blob')
+  assert.equal(sha,id)
+  const b=raw.subarray(k+1,k+1+Number(length))
+  offset=k+1+Number(length)
+  assert.equal(raw[offset++],10)
+  assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),id)
+  digests.set(name,hash(b))
+  if(gzip.has(name))rows.set(name,hash(gunzipSync(b)))
+ }
+ assert.equal(offset,raw.length)
+}
+const checks=manifests.map((m,i)=>{
+ for(const [f,digest] of Object.entries(m.files))assert.equal(digests.get(m.dir+'/'+f),digest,m.dir+'/'+f)
+ for(const [f,digest] of Object.entries(m.refs))assert.equal(digests.get(f),digest,f)
+ for(const {f,original} of m.rawFiles)assert.equal(rows.get(m.dir+'/'+f+'.raw.gz'),original,f)
+ return {dir:m.dir,digest:inputs[i],files:Object.keys(m.files).length,refs:Object.keys(m.refs).length,raw:m.rawFiles.length}
+})
+const productSha=hash(pick(0,prod).map(getFile).map(f=>digests.get(f)+'  '+f+'\n').join(''))
+assert.equal(productSha,'de7f5019f0d7716e7d2819c84b8a017e0ca2151e5063770503f4429caf9a7aec')
+console.log(JSON.stringify({scope:'Fixed Git inputs only, no new gameplay or performance data, no release decision',product,signed,fix,record,productSha,records,packets:Object.fromEntries(frozen.map(f=>[f,digests.get(f)])),checks,totals:{files:checks.reduce((sum,x)=>sum+x.files,0),refs:checks.reduce((sum,x)=>sum+x.refs,0),raw:rows.size,distinctFiles:names.length}},null,2))

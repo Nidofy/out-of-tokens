@@ -1,0 +1,17 @@
+$ pnpm check => check.log exit=0
+$ git diff --check => diff.log exit=0
+$ node harness/phase2/verify-planning.mjs => planning.log exit=0
+$ git diff --check a0a123a HEAD => history-whitespace.log exit=0
+$ git diff --exit-code 3f9dd438aef11a2e8460ff457692a301e8172c32 -- apps packages content art scripts package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json eslint.config.js => product.log exit=0
+$ git diff --exit-code 572bb80db6e57b6904eaee4c59d71a627ad6adec -- harness/m07/phase2-7001-8000 harness/m07/vf5-ed296d3d8df470052d52 harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-formal-1 => samples.log exit=0
+$ node harness/phase2/traces.mjs "$run/w3-check/traces.json" => traces-w3.json exit=0
+$ pnpm exec tsx harness/phase2/manifest.mjs => build.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/R00/3f9dd43/20261215-24ab/modules-1-input.txt" | node --input-type=module => modules-1.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/R01/b43179d/contract-24ab/sources-1-input.txt" | node --input-type=module => sources-1.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/R01/4463d0e/t0-delta-24ab/old-850-original-input.txt" | node --input-type=module => old-850-original.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/R01/4463d0e/t0-delta-24ab/inventory-1-input.txt" | node --input-type=module => inventory-1.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/R01/4463d0e/t0-delta-24ab/lineage-1-input.txt" | node --input-type=module => lineage-1.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/G0/8f6f6d7/evidence-24ab/upstream-1-input.txt" | node --input-type=module => upstream-1.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/G0/8f6f6d7/evidence-24ab/portable-2-input.txt" | node --input-type=module => portable-2.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/G0/8f6f6d7/evidence-24ab/old-bid-1-input.txt" | node --input-type=module => old-bid-1.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/G0/8f6f6d7/evidence-24ab/contract-1-input.txt" | node --input-type=module => contract-1.json exit=0

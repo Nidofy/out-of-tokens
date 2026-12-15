@@ -1,0 +1,31 @@
+// Validation of the reviewed contract portions. Source repository only.
+// Compare the candidates in this checkout to the exact reviewed Git object.
+import {execFileSync} from 'node:child_process'
+import fs from 'node:fs'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+const target='8f6f6d7df73c112dd1613ef11f1a78af546d7940',root='docs/M6_',sha=x=>createHash('sha256').update(x).digest('hex')
+const get=(p,old)=>old?execFileSync('git',['show',target+':'+p],{encoding:'utf8'}):fs.readFileSync(p,'utf8').replaceAll('\r','')
+const between=(src,start='',end='')=>{
+ const i=src.indexOf(start),j=end?src.indexOf(end,i+start.length):src.length
+ assert(i>=0&&j>i,start+' // '+end)
+ return src.slice(i,j).trimEnd()
+}
+const sections=[]
+for(const [page,start,end] of [
+ ['BALANCE_PROTOCOL'],['GAMEPLAY_AND_CONTENT'],['UX_FLOW'],['BASELINE','## R01 · A02/A03'],
+ ['SYSTEM_DESIGN','## 1. 模块所有权与入口'],['ACCEPTANCE','## 1. 放行表'],
+ ['PRODUCT_SPEC','## 开发从哪里开始'],['DECISIONS','','## 9. '],
+ ['ROADMAP','## 2. 依赖与文件所有权'],
+ ['CODEX_IMPLEMENTATION_TASKS','## 通用执行合同','#### T1 开工单'],
+ ['CODEX_IMPLEMENTATION_TASKS','**路径边界**','### R11'],
+ ['CODEX_IMPLEMENTATION_TASKS','### R11']
+]){
+ const file=root+page+'.md',left=get(file,true),right=get(file,false)
+ const orig=between(left,start,page==='DECISIONS'?'':end)
+ const current=between(right,start,end)
+ assert.equal(sha(current),sha(orig),page+' '+start)
+ sections.push({file,start:start||'BOF',end:end||'EOF',bytes:Buffer.byteLength(current),sha256:sha(current)})
+}
+assert.equal(new Set(sections.map(s=>s.file)).size,10)
+console.log(JSON.stringify({target,reviewedSections:sections,scope:'Contract sections only. Decision updates, evidence, acceptance status, handoff header and historical notes are outside the digest.'},null,2))

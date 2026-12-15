@@ -2,7 +2,7 @@
 
 [产品](M6_PRODUCT_SPEC.md)　[阶段台账](M6_ROADMAP.md)　[平衡协议](M6_BALANCE_PROTOCOL.md)　[任务与审查](M6_CODEX_IMPLEMENTATION_TASKS.md)
 
-2026-12-15，**G0 HOLD，G1–G4 未测，G5 Web 未测，真机、完整动态、系统字号及真实 DSH 未获放行。** bdaeda0 的两份复审均仅为 R01 有条件通过。本轮已将旧档验证、执行量、保底状态与城镇 UI 写入候选，待新 SHA 定点复核。[R00 和 A02/A03](M6_BASELINE.md)覆盖新旧两个引擎，设计演算不能替代产品验收。
+2026-12-15，**G0 PASS，G1–G4 未测，G5 Web 未测，真机、完整动态、系统字号及真实 DSH 未获放行。** [当前独审](../harness/reviews/m6-r01-8f6f6d7-t4.md)以 8f6f6d7 确认规划充分。T0 已登记[D064](DECISIONS.md)及[证据边界](../harness/m6/G0/8f6f6d7/evidence-24ab/summary.md)。R13 启用前另处理第 06 项旧竞标分流。[R00 和 A02/A03](M6_BASELINE.md)覆盖新旧两个引擎，设计演算不能替代产品验收。
 
 ## 1. 放行表
 

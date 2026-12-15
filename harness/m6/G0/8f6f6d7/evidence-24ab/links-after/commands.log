@@ -1,0 +1,1 @@
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/G0/8f6f6d7/evidence-24ab/links-input.txt" | node --input-type=module - --working => links.json exit=0

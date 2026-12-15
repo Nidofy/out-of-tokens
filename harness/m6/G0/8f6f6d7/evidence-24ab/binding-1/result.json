@@ -1,0 +1,41 @@
+{
+  "target": "8f6f6d7df73c112dd1613ef11f1a78af546d7940",
+  "record": "2bcf0d860c63a66bab3b0be99972ae13ad46979e",
+  "report": "harness/reviews/m6-r01-8f6f6d7-t4.md",
+  "reportSHA256": "683f9e6eb100e9beabb9ae87b3dee6219743ea85989ffcbc673b3da3d9c2b1c7",
+  "sourceHashes": 15,
+  "priorIDs": 45,
+  "issues": [
+    {
+      "id": "T4-R01-01",
+      "severity": "P1",
+      "disposition": "已闭环，解除规划阻断"
+    },
+    {
+      "id": "T4-R01-02",
+      "severity": "P2",
+      "disposition": "已闭环，修订入口真实复现"
+    },
+    {
+      "id": "T4-R01-03",
+      "severity": "P2",
+      "disposition": "已闭环，人数和证明分离"
+    },
+    {
+      "id": "T4-R01-04",
+      "severity": "P2",
+      "disposition": "已闭环，旧迁移测试与宿主入口均有授权"
+    },
+    {
+      "id": "T4-R01-05",
+      "severity": "P3",
+      "disposition": "已闭环，终态信任只计算一次"
+    },
+    {
+      "id": "T4-R01-06",
+      "severity": "P2",
+      "disposition": "R13 启用新规则时关闭旧竞标入口的授权时序"
+    }
+  ],
+  "scope": "Only the identity, citations, issue mapping, frozen contract sections and R10 handoff references are checked here. See signed report for the independent determination."
+}

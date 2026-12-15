@@ -1,0 +1,5 @@
+$ Get-Content -LiteralPath "harness/m6/G0/8f6f6d7/evidence-24ab/upstream-1-input.txt" -Raw -Encoding utf8 | node --input-type=module => result.json exit=0
+$ git status -sb => status.log exit=0
+$ git log -6 --oneline => log.log exit=0
+$ git diff --exit-code 3f9dd438aef11a2e8460ff457692a301e8172c32 2bcf0d860c63a66bab3b0be99972ae13ad46979e -- apps packages content art scripts package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json eslint.config.js => product.log exit=0
+$ git diff --exit-code 572bb80db6e57b6904eaee4c59d71a627ad6adec 2bcf0d860c63a66bab3b0be99972ae13ad46979e -- harness/m07/phase2-7001-8000 harness/m07/vf5-ed296d3d8df470052d52 harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-formal-1 => samples.log exit=0

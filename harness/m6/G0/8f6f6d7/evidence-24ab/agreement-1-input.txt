@@ -1,0 +1,20 @@
+// Compare the last independent T0 output files to their previously frozen observations.
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+const base='harness/m6/G0/8f6f6d7/evidence-24ab',d='harness/m6/R01/4463d0e/t0-delta-24ab',e='harness/m6/R01/b43179d/contract-24ab',summary=[]
+const read=f=>JSON.parse(fs.readFileSync(f))
+for(const [name,ref] of [
+ ['build',base+'/t1-start/build-manifest.json'],['traces-w3',base+'/t1-start/traces-w3.json'],
+ ['modules-1','harness/m6/R00/3f9dd43/20261215-24ab/modules-1/result.json'],['sources-1',e+'/sources-1/result.json'],
+ ...['inventory-1','old-850-original','lineage-1'].map(n=>[n,d+'/final/'+n+'.json']),
+ ...['upstream-1','portable-2','old-bid-1','contract-1'].map(n=>[n,base+'/'+n+'/result.json'])
+]){
+ const initial=read(ref),last=read(base+'/final/'+name+'.json')
+ assert.deepEqual(last,initial,name)
+ summary.push({name,ref,sha256:createHash('sha256').update(JSON.stringify(last)).digest('hex')})
+}
+const cmd=fs.readFileSync(base+'/final/commands.log','utf8').trim().split('\n')
+assert.equal(cmd.length,17)
+assert(cmd.every(line=>line.trimEnd().endsWith('exit=0')))
+console.log(JSON.stringify({commands:cmd.length,equalJSON:summary.length,summary},null,2))

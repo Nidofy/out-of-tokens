@@ -1,0 +1,8 @@
+$ pnpm typecheck => typecheck.log exit=0
+$ pnpm build => build.log exit=0
+$ pnpm exec vitest run apps/sim-cli => cli.log exit=0
+$ pnpm exec vitest run apps/sim-cli/finale.test.ts apps/sim-cli/finale-replay.test.ts => bid-controls.log exit=0
+$ node harness/phase2/traces.mjs "$run/w3-check/traces.json" => traces-w3.json exit=0
+$ pnpm exec tsx harness/phase2/manifest.mjs => build-manifest.json exit=0
+$ node harness/phase2/verify-planning.mjs => planning.log exit=0
+$ git diff --check => diff.log exit=0

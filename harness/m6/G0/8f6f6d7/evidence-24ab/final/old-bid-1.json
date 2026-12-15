@@ -1,0 +1,120 @@
+{
+  "scope": "W3 vs W3, default CLI and legacy fixtures only. No city implementation. UI source and bundle checks only.",
+  "product": "3f9dd438aef11a2e8460ff457692a301e8172c32",
+  "target": "8f6f6d7df73c112dd1613ef11f1a78af546d7940",
+  "counts": {
+    "build-2": {
+      "commands": 529,
+      "states": 530,
+      "againstOld": 530,
+      "againstW3": 0,
+      "final": "e4c857f5740f8a286e53939bbdb1d0989cbabc651e9a54587782947314a9ac04"
+    },
+    "guide-1": {
+      "commands": 419,
+      "states": 420,
+      "againstOld": 420,
+      "againstW3": 0,
+      "final": "8a0f2eb01f94a2f413558657aed15c50e218e5cecaf590232bf376c2e9099c02"
+    },
+    "restart": {
+      "commands": 82,
+      "states": 83,
+      "againstOld": 83,
+      "againstW3": 0,
+      "final": "1a86dbf82c04685383f3d5047fabb8196a4c5fcfda081e045e4cc58c778cf1bb"
+    }
+  },
+  "buildSame": true,
+  "cli": 495,
+  "legacySubset": 9,
+  "sites": [
+    {
+      "path": "apps/web/src/alpha-app.tsx",
+      "ln": 600,
+      "needle": "'bids',tr(",
+      "webGraph": true,
+      "lfSHA256": "6450271606b5e5aefbe6d61c227bb09f9d32f7b59232fcd9dd5e181a6f4169cf"
+    },
+    {
+      "path": "apps/web/src/alpha-app.tsx",
+      "ln": 872,
+      "needle": "<secondary.JournalHub",
+      "webGraph": true,
+      "lfSHA256": "6450271606b5e5aefbe6d61c227bb09f9d32f7b59232fcd9dd5e181a6f4169cf"
+    },
+    {
+      "path": "apps/web/src/secondary-panels.ts",
+      "ln": 5,
+      "needle": "export {JournalHub}",
+      "webGraph": true,
+      "lfSHA256": "93e4cd956000c64a70d8f9de2445c8fefa0afd62e46eb80ce1e72f5c7d02b960"
+    },
+    {
+      "path": "apps/web/src/journal-hub.tsx",
+      "ln": 193,
+      "needle": "tab==='bids'",
+      "webGraph": true,
+      "lfSHA256": "efb87b6f077b5a5ef429d991f1a5de391fb0a1721626607b56b7ac90055a4898"
+    },
+    {
+      "path": "apps/web/src/journal-hub.tsx",
+      "ln": 216,
+      "needle": "act('bid',j.id,r)",
+      "webGraph": true,
+      "lfSHA256": "efb87b6f077b5a5ef429d991f1a5de391fb0a1721626607b56b7ac90055a4898"
+    },
+    {
+      "path": "apps/web/src/finale-panel.tsx",
+      "ln": 24,
+      "needle": "act('bid',j.id,r)",
+      "webGraph": false,
+      "lfSHA256": "8b87e1f0aaadb2ed65976b4c21e35078b78729df77316a51dde30b90a9427b8b"
+    },
+    {
+      "path": "packages/oot-core/src/finale.ts",
+      "ln": 56,
+      "needle": "if(cmd.action==='bid')",
+      "webGraph": null,
+      "lfSHA256": "16e74654ae80a5208be8b77ceef3b38134b7d10431ea7bbbed88e11a9c2f2bd3"
+    },
+    {
+      "path": "packages/oot-core/src/finale.ts",
+      "ln": 60,
+      "needle": "reason:'bid:'",
+      "webGraph": null,
+      "lfSHA256": "16e74654ae80a5208be8b77ceef3b38134b7d10431ea7bbbed88e11a9c2f2bd3"
+    },
+    {
+      "path": "apps/sim-cli/finale.test.ts",
+      "ln": 26,
+      "needle": "act(s,c,'bid'",
+      "webGraph": null,
+      "lfSHA256": "10885c12a501dd8c0547475504945baa34d076bb2b74817f93241c1e2a1fa5bb"
+    },
+    {
+      "path": "apps/sim-cli/finale-replay.test.ts",
+      "ln": 20,
+      "needle": "life('bid'",
+      "webGraph": null,
+      "lfSHA256": "76894f02289748b0c3a13db37509d8cf41371fdd9e11283f05a0c4bdc5ff9df6"
+    }
+  ],
+  "hits": [
+    {
+      "name": "assets/index-BgKdCA5o.js",
+      "seen": [
+        "Rival bids"
+      ],
+      "sha256": "13c899e73384bfebc2e91ebb19c031678f8984d2ae24ec6909be749d76e684a2"
+    },
+    {
+      "name": "assets/secondary-panels-BgCRqROi.js",
+      "seen": [
+        "Rival bids",
+        "Available contracts to bid (Fee ¥60)"
+      ],
+      "sha256": "ed8e3fd05c0b61eb0067e853f2c27630a3a80d1d2824c9141f61d2593de49e61"
+    }
+  ]
+}

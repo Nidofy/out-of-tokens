@@ -2,7 +2,7 @@
 
 ## 当前 R00 · 2026-12-15 · T0
 
-**R00 通过，R01 与 G0 另判。** 固定产品 `3f9dd438aef11a2e8460ff457692a301e8172c32`，Phase 2 签收 `572bb80db6e57b6904eaee4c59d71a627ad6adec`，记录 `2f2c5a2ee202688f6c113eefde8bfdeeedeed3b6`。规划参照 `d4c49e96878dcac5994a985854d982f255b84a22`，早于 D057。下文关于缺项和 2f86516 的记载为历史。[签收包](../harness/reviews/phase2-close-572bb80-packet.md)、[R00 原始检查](../harness/m6/R00/3f9dd43/20261215-24ab/before/commands.log)、[A01 控制台输出](../harness/m6/R00/3f9dd43/20261215-24ab/before/planning.log)。
+**R00 通过。R01 与 G0 已在 [D064](DECISIONS.md) 另行签收。** 固定产品 `3f9dd438aef11a2e8460ff457692a301e8172c32`，Phase 2 签收 `572bb80db6e57b6904eaee4c59d71a627ad6adec`，记录 `2f2c5a2ee202688f6c113eefde8bfdeeedeed3b6`。规划参照 `d4c49e96878dcac5994a985854d982f255b84a22`，早于 D057。下文关于缺项和 2f86516 的记载为历史。[签收包](../harness/reviews/phase2-close-572bb80-packet.md)、[R00 原始检查](../harness/m6/R00/3f9dd43/20261215-24ab/before/commands.log)、[A01 控制台输出](../harness/m6/R00/3f9dd43/20261215-24ab/before/planning.log)。
 
 | 版本与依据 | 结论 |
 |---|---|
@@ -14,7 +14,7 @@
 | 包预算 | [357 件逐文件清单及缓存键](../harness/m6/R00/3f9dd43/20261215-24ab/before/build.json) `oot-alpha-97dc09de0703`。入口 700,378 B，体验、编码、风味 Worker 分别 433,061、56,418、2,181 B。核心 5,941,975 B（比入场 +1,625 B），距 8 MiB 余 2,446,633 B，距 6 MB 余 58,025 B。旧引擎迁移专用包尚不存在 |
 | 离线 | [生产 UI](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-offline/verdict.json)与[双标签缓存、IndexedDB 和版本诊断](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/legacy-browser-2/verdict.json)。测试 origin 内核对 357 件，断网冷刷新、删块后重试。另以真实 SW 更新清旧，缺一张图时须联网修复。双版 API 测试注入只在内存，不能证明 M6 旧档 Worker 已存在或可离线加载 |
 
-按 [D057、D061](DECISIONS.md)，早期外测不入分母。R00 不消耗任何种子或性能批，按只读原件和同 SHA 等价性判定。产品身份、协议、数据或生产入口变化须先重核依赖。授予写权限仍须独立 G0 结论。
+按 [D057、D061](DECISIONS.md)，早期外测不入分母。R00 不消耗任何种子或性能批，按只读原件和同 SHA 等价性判定。产品身份、协议、数据或生产入口变化须先重核依赖。下一实施轮的写入范围按[已复审开工单](M6_CODEX_IMPLEMENTATION_TASKS.md)执行。
 
 ## R01 · A02/A03 锁定输入与映射预期
 

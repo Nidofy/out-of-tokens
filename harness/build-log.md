@@ -1,3 +1,5 @@
+2026-12-15 G0 · D064。独审 [8f6f6d7](reviews/m6-r01-8f6f6d7-t4.md)确认首评五项闭环，P2 06 入 R13 前台账。[T0 复验表](m6/G0/8f6f6d7/evidence-24ab/summary.md)核 13 个提交和 6 份清单。开工前 CLI 47 文件 495 项，其中旧竞标与结局 9 项单独复核。同版 1,033 个状态逐项一致。首次 portable-1 误用记录路径，修正后 portable-2 通过。原日志 5 处多写 harness/ 的链接已纠正，复查 478 处失效 0。未启用新产品、样本或性能批。
+
 2026-12-15 [R01 修订目标 8f6f6d7](reviews/m6-r01-8f6f6d7-packet.md)和首评报告固定。两份归档均含 7,785 文件，索引与 ZIP 各自完全相同。[T0 独立导出全检](m6/R01/8f6f6d7/record-24ab/verify/commands.log) 574 项、[修订清单](m6/R01/8f6f6d7/record-24ab/refs/result.json) 127 文件、20 份原始字节与 6 项引用通过。新价格入口、AST、只读正式复算均退出 0。等待 T4 独立复审。
 
 2026-12-15 [R01 4463d0e 独立审查](reviews/m6-r01-4463d0e-t4.md) FAIL。T0 [逐项修订](../docs/M6_DECISIONS.md)，[复核](m6/R01/4463d0e/t0-delta-24ab/summary.md)记录原清单 17/26、旧路径哈希错误与新路径业务反例。选测 4 文件 61 项，首次修订全检和收到报告后的[全检](m6/R01/4463d0e/t0-delta-24ab/after-t4/commands.log)均通过。正式经营与 VF5 只读，未用新额度。待新 SHA 独审，G0 HOLD。
@@ -32,11 +34,11 @@
 
 2026-12-15 [P2-W1/W2](../docs/PHASE2_LEDGER.md)。a0810db 两批 72 个合法样本相对输入 FAIL。24 次归因观察、5 + 1 + 2 个音效先红测试，保留失败和实际浏览器复核。D059 修订后 pnpm check 61 文件 570 项。原 A01 与变化的入口哈希不符，新清单核对后通过。E5 数值与轨迹输出逐字节复现。旧产品性能封账，正式经营未启用。
 
-2026-12-15 P2-V。a0810db [驱动校准](harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/calibration-verify/summary.json)成功，六个无头场景初轮关闭按钮识别失败，修复后全通过。[前台预检](harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/vf5-pre-1/run.log)通过。[三版预登记](harness/m07/vf5-203b08367655dc9e47cb/protocol.json)，[48 个反例](harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/vf5-bounds/bounds.log)均拒绝。pnpm check 60 文件 562 项、git diff --check 和 A01 通过。未启封经营样本或运行正式性能批。
+2026-12-15 P2-V。a0810db [驱动校准](m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/calibration-verify/summary.json)成功，六个无头场景初轮关闭按钮识别失败，修复后全通过。[前台预检](m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/vf5-pre-1/run.log)通过。[三版预登记](m07/vf5-203b08367655dc9e47cb/protocol.json)，[48 个反例](m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/vf5-bounds/bounds.log)均拒绝。pnpm check 60 文件 562 项、git diff --check 和 A01 通过。未启封经营样本或运行正式性能批。
 
 2026-12-15 [固定 a0810db](reviews/phase2-e5-a0810db-packet.md)。归档离线安装和全量检查、清单与 A01–A03 复算成功。主树与归档的产品文件差异只含 CRLF 到 LF，构建、离线资源与原始轨迹一致。
 
-2026-12-15 [Phase 2 E0–E5](../docs/PHASE2_LEDGER.md)，入场 a0a123a，执行 [D058](../docs/DECISIONS.md)。[运行目录](harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/commands.log) 下 e1–e5 逐步保留 100 种子两套输出、红测、失败与诊断。E5 训练四主门四专项通过。旧 fixtures 原件不变，保留旧哈希投影断言并加新全量断言。沙箱回环 EACCES 后在获准环境重跑 DSH 9 项和全量 562 项成功。A01 在原比较失败后验证完整清单与版本投影，三段 12/21/14 行、算例 44 行通过。A02/A03 两版全量跟踪均留存。未消耗 7001–8000、M6 队列或 VF5 正式批。
+2026-12-15 [Phase 2 E0–E5](../docs/PHASE2_LEDGER.md)，入场 a0a123a，执行 [D058](../docs/DECISIONS.md)。[运行目录](m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/commands.log) 下 e1–e5 逐步保留 100 种子两套输出、红测、失败与诊断。E5 训练四主门四专项通过。旧 fixtures 原件不变，保留旧哈希投影断言并加新全量断言。沙箱回环 EACCES 后在获准环境重跑 DSH 9 项和全量 562 项成功。A01 在原比较失败后验证完整清单与版本投影，三段 12/21/14 行、算例 44 行通过。A02/A03 两版全量跟踪均留存。未消耗 7001–8000、M6 队列或 VF5 正式批。
 
 2026-12-15 [Phase 2 交接](../docs/PHASE2_M6_ASTRA_PERSISTENT_PROMPT.md) 和 D057。入场 44bd30d，产品相对 2f86516 零差异。前后两次 `pnpm check` 均退出 0，各 59 文件 541 测试，Web/DSH 构建通过。PowerShell 7.7 解析两段指令无误，`node harness/phase2/verify-planning.mjs` 复算 10 页、161 个链接及 Prompt 的 24 个链接、18 卡、29 例、63 决策、32+13 审查编号、7 个现场来源指纹，基线 12/21/14 行及平衡 44 行一致。第 0–1 章外部盲测延期、非阻塞，P01/P02 保留。
 

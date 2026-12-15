@@ -1,0 +1,188 @@
+// Portable evidence check for the pre-development baseline. Reads JSON and text only.
+// No engine, product imports, statistical runs, browser launch, real save or Git required.
+import fs from 'node:fs'
+import {createHash} from 'node:crypto'
+import {gunzipSync} from 'node:zlib'
+import assert from 'node:assert/strict'
+const records=[
+  "harness/m6/R00/3f9dd43/20261215-24ab",
+  "harness/m6/R00/b43179d/record-24ab",
+  "harness/m6/R01/b43179d/contract-24ab",
+  "harness/m6/R01/4463d0e/record-24ab",
+  "harness/m6/R01/4463d0e/t0-delta-24ab",
+  "harness/m6/R01/8f6f6d7/record-24ab"
+]
+const [r00,base,r01,initial,delta,revised]=records
+const run='harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe',vf='harness/m07/vf5-ed296d3d8df470052d52',product='3f9dd438aef11a2e8460ff457692a301e8172c32',target='8f6f6d7df73c112dd1613ef11f1a78af546d7940'
+const read=p=>fs.readFileSync(p),obj=f=>JSON.parse(read(f)),sha=b=>createHash('sha256').update(b).digest('hex')
+const noDuplicates=arr=>assert.equal(new Set(arr).size,arr.length)
+const archive=obj('harness/m6/G0/8f6f6d7/evidence-24ab/upstream-1/result.json')
+assert.equal(archive.fix,target)
+assert.equal(archive.product,product)
+for(const [i,dir] of records.entries()){
+ const bytes=read(dir+'/manifest.json'),m=JSON.parse(bytes)
+ assert.equal(sha(bytes),archive.checks[i].digest)
+ for(const [name,digest] of Object.entries(m.files))assert.equal(sha(read(dir+'/'+name)),digest,name)
+ for(const {f,original} of m.rawFiles)assert.equal(sha(gunzipSync(read(dir+'/'+f+'.raw.gz'))),original,f)
+ for(const [f,hash] of Object.entries(m.refs))assert.equal(sha(read(f)),hash,f)
+}
+const source=obj(r01+'/sources-1/result.json')
+assert.equal(Object.keys(source.files).length,7)
+assert.equal(source.count,45)
+assert.deepEqual(source.bySeverity,{P1:10,P2:20,P3:15})
+noDuplicates(source.results.map(x=>x.id))
+const actual=obj(revised+'/verify/build.json'),eq=obj(revised+'/verify/equivalence.json')
+assert.equal(eq.files,1427)
+assert.equal(eq.productSha256,archive.productSha)
+assert.equal(eq.commandsChecked,true)
+for(const dir of [r00+'/final',initial+'/verify',revised+'/verify']){
+ const next=obj(dir+'/build.json')
+ for(const f of ['engineVersion','full','economic','dsh','offline'])assert.deepEqual(next[f],actual[f],f)
+}
+const web=actual.offline
+assert.deepEqual([actual.engineVersion,actual.full.version,actual.economic.version],['0.16.4','office-2','m0.6-1'])
+assert.deepEqual([web.core.count,web.core.bytes,web.deferred.count,web.deferred.bytes,web.total.count,web.total.bytes],[181,5941975,176,10866142,357,16808117])
+assert.equal(Object.keys(web.items).length,357)
+for(const k of ['core','deferred']){
+ const entries=Object.values(web.items).filter(x=>x.group===k)
+ assert.equal(entries.length,web[k].count)
+ assert.equal(entries.reduce((v,x)=>x.bytes+v,0),web[k].bytes)
+}
+assert.equal(web.remaining6MB,6000000-web.core.bytes)
+assert.equal(web.remaining8MiB,8*1024*1024-web.core.bytes)
+assert(web.remaining8MiB>0&&web.remaining6MB>0)
+const sm=obj(run+'/m07-formal-1/summary.json'),audit=obj(run+'/m07-formal-1/audit.json')
+const check=obj(delta+'/recount-1/result.json'),e=check.economics
+assert.equal(check.product,product)
+assert.equal(sm.training,false)
+assert.equal(sm.passed,true)
+assert.equal(audit.passed,true)
+assert.deepEqual([sm.engineVersion,sm.contentHash,sm.rulesHash],[actual.engineVersion,actual.economic.content,actual.economic.rules])
+assert.deepEqual([sm.claimed,sm.completed,sm.mainRuns,audit.n,audit.pairs,e.consumed,e.subgroup],[1000,1000,5000,1000,200,1000,200])
+assert.deepEqual(audit.range,{first:7001,last:8000,pairedThrough:7200})
+assert.equal(audit.journalSha256,sha(read('harness/m07/phase2-7001-8000/journal.jsonl')))
+for(const [set,n] of [[audit.mainGates,4],[audit.checks,4],[e.test,8]]){
+ assert.equal(Object.keys(set).length,n)
+ assert(Object.values(set).every(v=>v===true))
+}
+const {decline,accept,tie,eligible}=audit.tips
+assert.deepEqual([decline,accept,tie,eligible],[117,34,226,377])
+assert.equal(decline+accept+tie,eligible)
+assert.equal(decline/eligible,e.strict)
+assert(!e.retainedP2.loan.rescued.length)
+assert.equal(e.retainedP2.loan.harmed.length,7)
+assert.equal(e.retainedP2.solo,0)
+const first=obj(vf+'/first/verdict.json')
+assert(first.pass&&first.complete)
+assert.equal(first.samples.length,36)
+const groups={}
+for(const s of first.samples){
+ assert(s.valid&&!s.faults.length&&s.ready<1500&&s.frames===180&&s.inputs===12&&s.max<250)
+ assert(s.systemReduce)
+ const key=s.version+' '+s.scenario+' '+(s.effectiveStill?'still':'full')
+ groups[key]=(groups[key]||0)+1
+}
+assert.equal(Object.keys(groups).length,6)
+assert(Object.values(groups).every(n=>n===6))
+assert(check.highest.result<=0.1)
+for(const [version,record] of Object.entries(check.stays)){
+ const raw=obj(vf+'/long-'+version+'/verdict.json')
+ assert(raw.pass&&raw.complete)
+ assert(record.duration>=600000&&record.inputs===120&&record.windows===60&&record.over50===0)
+}
+const hist=obj(r01+'/historic-1/result.json'),old=obj(run+'/traces-entry.json'),t=obj(revised+'/verify/traces.json'),pr=obj(r01+'/projection-1/result.json')
+assert.deepEqual([old.engineVersion,t.engineVersion,pr.label],['0.16.0','0.16.4','0.17.0-dev.r10'])
+assert.equal(t.contentHash,actual.full.content)
+assert.equal(t.rulesHash,actual.full.rules)
+assert.deepEqual(t.differences,[])
+const traces={},failures=[]
+function difference(a,b){
+ if(a.steps.length!==b.steps.length)return {field:'steps',prefix:Math.min(a.steps.length,b.steps.length)}
+ for(let i=0;i<a.steps.length;i++){
+  const left=a.steps[i],right=b.steps[i]
+  for(const key of ['slot','chapter','projection','events','ledger','resources'])if(left[key]!==right[key])return {prefix:i,field:key}
+  for(const key of ['board','event','quality','clarify'])if(left.rng[key]!==right.rng[key])return {prefix:i,field:key}
+ }
+ return null
+}
+for(const [name,count] of Object.entries({'build-2':529,'guide-1':419,restart:82})){
+ const a=old.traces[name],b=t.traces[name],h=hist.trajectories[name],f=pr.expected[name]
+ assert.deepEqual(a.commands,b.commands)
+ assert.equal(a.commandsHash,h.commandsHash)
+ assert.equal(b.commandsHash,h.commandsHash)
+ assert.equal(b.commands.length,count)
+ assert.equal(b.steps.length,count+1)
+ assert.equal(h.n,count)
+ assert.equal(h.otherDifferences,0)
+ assert.equal(h.versionDifferences,count+1)
+ assert.equal(a.final,h.oldFinal)
+ assert.equal(b.final,h.newFinal)
+ assert.equal(b.final,f.actual)
+ assert.equal(f.expectedHashes.length,count+1)
+ assert.equal(f.last,f.expectedHashes.at(-1))
+ assert.equal(difference(a,b),null)
+ for(const [n,row] of b.steps.entries()){
+  assert.notEqual(row.state,a.steps[n].state)
+  assert.notEqual(row.state,f.expectedHashes[n])
+ }
+ // Mutate disposable copies of saved observations. These are comparator controls only.
+ const prefix=Math.floor(count/2)
+ for(const k of ['board','event','quality','clarify','resources','ledger','events','projection']){
+  const shadow=structuredClone(b)
+  if(k in shadow.steps[prefix].rng)shadow.steps[prefix].rng[k]=(shadow.steps[prefix].rng[k]+1)>>>0
+  else shadow.steps[prefix][k]='changed'
+  const first=difference(a,shadow)
+  assert.deepEqual(first,{prefix,field:k})
+  failures.push({name,...first})
+ }
+ traces[name]={commands:count,states:count+1,commandsHash:b.commandsHash,oldFinal:a.final,current:b.final,onlyExpectedLabel:f.last,lastSlot:b.steps.at(-1).slot}
+}
+const a03={}
+for(const k of ['win','loss']){
+ const s=hist.sources[k],row=t.A03.outcomes[k]
+ assert.equal(row.strict,s.hash)
+ assert(s.strict)
+ assert.equal(s.bids.length,1)
+ assert.equal(s.bids[0].won,k==='win')
+ assert.deepEqual(row.completed,[0,1])
+ assert.equal(s.office.items.length,7)
+ assert.equal(s.office.items.filter(x=>x.slot.startsWith('work-')).length,4)
+ assert(s.project.completed&&s.project.history.length===4&&s.office.nextId===8)
+ assert.equal(s.v1.bids.length,0)
+ assert.equal(s.cash-s.unearned-s.loan,551049)
+ assert.equal(s.liquid-s.electricity,544052)
+ assert.equal(s.expectedNetCents,544052)
+ a03[k]={source:s.bids[0],cash:s.cash,advance:s.unearned,net:s.liquid,unpaid:s.electricity,expectedOnly:s.expectedNetCents}
+}
+assert.deepEqual(hist.boundaries.map(x=>x.expectedMigrationOnly.nextIfUnchanged),[270000,-760000])
+assert.equal(t.A03.debtCase.states[1].liquid,-7650)
+const inventory=obj(delta+'/inventory-1/result.json'),changes=inventory.constant
+assert.deepEqual(changes.oldCounts,[17,26])
+assert.deepEqual(changes.futureCounts,[18,28])
+assert.equal(changes.line,100)
+const all=[...inventory.documented.cards,inventory.documented.exception]
+assert.equal(all.length,10)
+noDuplicates(all)
+const controls=[]
+for(const [name,count] of [['commandCoverage',17],['campaignCoverage',26]]){
+ const original=inventory[name],keys=Object.keys(original)
+ assert.equal(keys.length,count)
+ for(const key of keys){
+  const missing={...original};delete missing[key]
+  assert.notDeepEqual(missing,original)
+  const swapped={...missing,['changed-'+key]:original[key]}
+  assert.equal(Object.keys(swapped).length,count)
+  assert.notDeepEqual(swapped,original)
+  const wrong={...original,[key]:'changed'}
+  assert.notDeepEqual(wrong,original)
+ }
+ controls.push({name,original:count,missing:count,renamed:count,reclassified:count})
+}
+const old850=obj(revised+'/verify/old-850-original.json')
+assert.deepEqual([old850.historical.exit,old850.negative.exit],[0,1])
+assert(old850.negative.stdout.includes('compare tea qwen.2.5 1 1'))
+assert(obj(revised+'/compare/result.json').allOtherFieldsEqual)
+const boundary=obj(r01+'/boundaries-1/result.json')
+assert(boundary.leak.productionClarifyRng&&boundary.leak.productionLedgerReference)
+assert.equal(boundary.cityError,'UNSUPPORTED_COMMAND')
+console.log(JSON.stringify({scope:'Static pre-development evidence. Mutations only on disposable recorded fields. No R10 execution, T4 verdict or G0 decision.',target,product,manifests:records.length,totals:archive.totals,originals:Object.keys(source.files).length,reviews:source.bySeverity,content:{full:actual.full,economic:actual.economic},offline:{core:web.core,deferred:web.deferred,total:web.total,remaining6MB:web.remaining6MB,remaining8MiB:web.remaining8MiB},groups,formal:{existing:e.consumed,paired:e.subgroup,tests:e.test,tip:audit.tips,loanAndSolo:e.retainedP2},traces,mutatedRowsDetected:failures,a03Cents:a03,catalogueComparison:controls,oldCounterexample:[old850.historical.exit,old850.negative.exit],existingRisks:boundary.leak},null,2))

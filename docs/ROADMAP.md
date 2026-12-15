@@ -1,3 +1,5 @@
+2026-12-15 **Phase 2、R00、R01、G0 已通过，R10 READY，未开工。** [D064](DECISIONS.md)与[验收范围](M6_ACCEPTANCE.md)为准。[8f6f6d7 独立复审](../harness/reviews/m6-r01-8f6f6d7-t4.md)已关闭首评阻断。后续实施从 [R10 开工单](M6_CODEX_IMPLEMENTATION_TASKS.md)开始。R13 前另核手账旧竞标入口和 CLI 夹具分流。G1–G5、真实 DSH 及整体视觉未获放行。下列历史状态按当时目标保留。
+
 2026-12-15 [Phase 2 已收口](PHASE2_LEDGER.md)，D061。3f9dd43 的 M05-03 正式门、当前美术适用 Web 及双方长驻通过。正式种子已用完，性能批关闭。贷款及角色 P2 跟踪，早期盲测按 D057。转 [R00/R01](M6_ROADMAP.md) 与 G0 复核。
 
 2026-12-15 [Phase 2 W1/W2](PHASE2_LEDGER.md)　保留 a0810db 双批失败，按 D059 修正首次手势同步初始化和异步恢复。须按新产品完整复验，不能沿用旧长驻。
