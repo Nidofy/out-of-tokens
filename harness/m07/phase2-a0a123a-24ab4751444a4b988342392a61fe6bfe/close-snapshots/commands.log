@@ -1,0 +1,3 @@
+$ node harness/phase2/verify-planning.mjs => a01.log exit=0
+$ node harness/phase2/snapshot.mjs 572bb80db6e57b6904eaee4c59d71a627ad6adec p2-572bb80-24ab => p2-572bb80-24ab.json exit=0
+$ node harness/phase2/snapshot.mjs 2f865162d9c7c657378afb3b7ce6739c87f127a2 p2-2f86516-24ab-z => p2-2f86516-24ab-z.json exit=0

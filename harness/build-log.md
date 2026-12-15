@@ -1,3 +1,5 @@
+2026-12-15 T0 [572bb80 记录包](reviews/phase2-close-572bb80-packet.md)。独立快照全检、A01–A03 及原件复算一致，行尾与摘要指纹分别记录。v1 浏览器临时双标签首轮缓存等待失败，修正探针后同版 8 项通过、交叉 8 项拒绝，离线补取与原档哈希符合预期。见[复核](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/legacy-browser-2/verdict.json)、[全检及路径](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/close-check/commands.log)。下一步 R00。
+
 2026-12-15 T0 Phase 2 收口，产品 3f9dd43，冻结 9ec92b5，启封 a48d3b4。[执行](m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-launch-1/commands.log) 1,000/1,000 claim 和 complete，单次成功。五策略与同批配对 [汇总、整数复算](m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-formal-1/commands.log) 0，四门四专项均通过。P2 贷款、角色失败保留。[收口检查](m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-formal-check/commands.log) 0，62 文件 574 测试、A01、VF5 只读、归档比对、A02/A03、清单全部通过。不得重跑正式样本。下一卡 R00。
 
 2026-12-15　[启封原件](./m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-freeze/open.json)，输入 9ec92b5，启封时零认领，绑定唯一目标 harness/m07/phase2-7001-8000。后续认领与消耗只查实际 journal，不以本行推断未运行。

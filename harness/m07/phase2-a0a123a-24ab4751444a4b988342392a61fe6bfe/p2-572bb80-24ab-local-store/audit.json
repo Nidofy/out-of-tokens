@@ -1,0 +1,112 @@
+{
+  "scope": "read-only integer recount; exit 0 means consistent, not necessarily passed",
+  "training": false,
+  "range": {
+    "first": 7001,
+    "last": 8000,
+    "pairedThrough": 7200
+  },
+  "reportSha256": "79eb1869bd2ee4c6ed1dbc5baa49394d2104e0ba1e65a267eb040529f5b8f468",
+  "journalSha256": "f4225739ba2a47c8081e39d0dd48e8dbe33954b1ef13944a6f4975c3282f1526",
+  "passed": true,
+  "mainGates": {
+    "chapterSurvival": true,
+    "randomRisk": true,
+    "characterCoverage": true,
+    "clarification": true
+  },
+  "checks": {
+    "income": true,
+    "overwork": true,
+    "night": true,
+    "tip": true
+  },
+  "n": 1000,
+  "pairs": 200,
+  "commands": 2287035,
+  "branches": 41921,
+  "rows": {
+    "value": {
+      "solvent": 782,
+      "continuous": 779,
+      "bankrupt": 23,
+      "closed": 4343,
+      "breached": 147
+    },
+    "greedy": {
+      "solvent": 136,
+      "continuous": 117,
+      "bankrupt": 669,
+      "closed": 660,
+      "breached": 11
+    },
+    "random": {
+      "solvent": 241,
+      "continuous": 227,
+      "bankrupt": 504,
+      "closed": 647,
+      "breached": 20
+    },
+    "no-clarify": {
+      "solvent": 588,
+      "continuous": 571,
+      "bankrupt": 124,
+      "closed": 10816,
+      "breached": 2909
+    },
+    "clear-only": {
+      "solvent": 693,
+      "continuous": 682,
+      "bankrupt": 60,
+      "closed": 0,
+      "breached": 0
+    }
+  },
+  "service": {
+    "bluewhale": 73691,
+    "qwen": 67536,
+    "llama": 46540,
+    "mistral": 30293
+  },
+  "total": 218060,
+  "incomeCents": {
+    "value": 183751291,
+    "energy60": 194227133,
+    "always": 156958968,
+    "night": 17488723
+  },
+  "chapterCashCents": {
+    "value": 30686291,
+    "energy60": 41165303,
+    "always": 2448238,
+    "night": -137048137
+  },
+  "risk": {
+    "value": 5,
+    "energy60": 6,
+    "always": 189,
+    "night": 200
+  },
+  "tips": {
+    "events": 487,
+    "eligible": 377,
+    "decline": 117,
+    "accept": 34,
+    "tie": 226
+  },
+  "loan": {
+    "bankrupt": 120,
+    "rescued": [],
+    "harmed": [
+      7007,
+      7040,
+      7081,
+      7118,
+      7130,
+      7146,
+      7166
+    ]
+  },
+  "solo": 0,
+  "paidSolo": 0
+}

@@ -1,0 +1,258 @@
+{
+  "passed": true,
+  "scope": "existing Phase 2 APIs only, no city or new migration code",
+  "url": "http://127.0.0.1:58814/v1/qa/",
+  "environment": {
+    "time": "2026-12-15T05:55:17.957Z",
+    "node": "v24.16.0",
+    "windows": "10.0.26200",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285H",
+    "threads": 16,
+    "ram": 33820106752,
+    "free": 10047733760,
+    "playwright": "1.62.1",
+    "original": {
+      "width": 1356,
+      "height": 771,
+      "dpr": 1,
+      "lang": "zh-CN",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "reduce": true,
+      "screen": [
+        800,
+        600
+      ]
+    },
+    "headless": true,
+    "browser": "158.0.8127.109"
+  },
+  "strict": {
+    "oldReadsNew": {
+      "win": "INCOMPATIBLE_SAVE",
+      "loss": "INCOMPATIBLE_SAVE",
+      "pending": "INCOMPATIBLE_SAVE",
+      "loan55": "INCOMPATIBLE_SAVE"
+    },
+    "newReadsOld": {
+      "win": "INCOMPATIBLE_SAVE",
+      "loss": "INCOMPATIBLE_SAVE",
+      "pending": "INCOMPATIBLE_SAVE",
+      "loan55": "INCOMPATIBLE_SAVE"
+    }
+  },
+  "before": [
+    [
+      "auto",
+      3,
+      "f44c02ce89abb1e9917566e4c960cc13ae16c92e4c3099fc117cfd81b4c85914"
+    ],
+    [
+      "backup-1",
+      1,
+      "e6ee99981cc3e767d2010f698cd412c83f26311e420bf5a72e88b1b27bd5d70f"
+    ],
+    [
+      "boundary-head",
+      2,
+      "51356d16d73dbb878f94edba3e64d3b444c8597ac42954d484f1b883eebadcf9"
+    ],
+    [
+      "manual-1",
+      1,
+      "96f2386fe1ddd57f16b0c5abec0fe7974631a01af1fcfbb1f080d065859f2a40"
+    ]
+  ],
+  "old": {
+    "keys": [
+      "oot-alpha-94c711aa4ec3"
+    ],
+    "count": 357,
+    "observations": [
+      [
+        null,
+        0
+      ],
+      [
+        null,
+        0
+      ],
+      [
+        "activating",
+        181
+      ],
+      [
+        "activating",
+        192
+      ],
+      [
+        "activating",
+        219
+      ],
+      [
+        "activating",
+        243
+      ],
+      [
+        "activating",
+        255
+      ],
+      [
+        "activating",
+        293
+      ],
+      [
+        "activating",
+        327
+      ],
+      [
+        "activated",
+        357
+      ]
+    ]
+  },
+  "waiting": {
+    "keys": [
+      "oot-alpha-94c711aa4ec3",
+      "oot-alpha-97dc09de0703"
+    ],
+    "state": "installed"
+  },
+  "new": {
+    "keys": [
+      "oot-alpha-97dc09de0703"
+    ],
+    "count": 356,
+    "observations": [
+      [
+        "activated",
+        181
+      ],
+      [
+        "activating",
+        181
+      ],
+      [
+        "activating",
+        181
+      ],
+      [
+        "activating",
+        181
+      ],
+      [
+        "activating",
+        181
+      ],
+      [
+        "activating",
+        181
+      ],
+      [
+        "activating",
+        181
+      ],
+      [
+        "activating",
+        181
+      ],
+      [
+        "activating",
+        181
+      ],
+      [
+        "activating",
+        181
+      ],
+      [
+        "activating",
+        190
+      ],
+      [
+        "activating",
+        217
+      ],
+      [
+        "activating",
+        242
+      ],
+      [
+        "activating",
+        263
+      ],
+      [
+        "activating",
+        294
+      ],
+      [
+        "activating",
+        329
+      ],
+      [
+        "activated",
+        356
+      ]
+    ]
+  },
+  "controllerChanges": [
+    2,
+    2
+  ],
+  "afterUpgrade": [
+    [
+      "auto",
+      3,
+      "f44c02ce89abb1e9917566e4c960cc13ae16c92e4c3099fc117cfd81b4c85914"
+    ],
+    [
+      "backup-1",
+      1,
+      "e6ee99981cc3e767d2010f698cd412c83f26311e420bf5a72e88b1b27bd5d70f"
+    ],
+    [
+      "boundary-head",
+      2,
+      "51356d16d73dbb878f94edba3e64d3b444c8597ac42954d484f1b883eebadcf9"
+    ],
+    [
+      "manual-1",
+      1,
+      "96f2386fe1ddd57f16b0c5abec0fe7974631a01af1fcfbb1f080d065859f2a40"
+    ]
+  ],
+  "miss": "offline",
+  "retry": {
+    "status": 200,
+    "hash": "6f64f8524923cd0063b182f16464f163450e93d64e59adfc8a5f3ca00fea184f"
+  },
+  "recovered": {
+    "status": 200,
+    "hash": "6f64f8524923cd0063b182f16464f163450e93d64e59adfc8a5f3ca00fea184f"
+  },
+  "cas": {
+    "read": "INCOMPATIBLE_SAVE",
+    "stale": "SAVE_CONFLICT"
+  },
+  "afterFailure": [
+    [
+      "auto",
+      3,
+      "f44c02ce89abb1e9917566e4c960cc13ae16c92e4c3099fc117cfd81b4c85914"
+    ],
+    [
+      "backup-1",
+      1,
+      "e6ee99981cc3e767d2010f698cd412c83f26311e420bf5a72e88b1b27bd5d70f"
+    ],
+    [
+      "boundary-head",
+      2,
+      "51356d16d73dbb878f94edba3e64d3b444c8597ac42954d484f1b883eebadcf9"
+    ],
+    [
+      "manual-1",
+      1,
+      "96f2386fe1ddd57f16b0c5abec0fe7974631a01af1fcfbb1f080d065859f2a40"
+    ]
+  ],
+  "sourceRestore": "bde86bef3c13d2280610c00ceb325b1f0587e7f4beb4727651f4caf7a9163cd5"
+}

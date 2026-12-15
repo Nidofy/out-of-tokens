@@ -1,0 +1,3 @@
+$ pnpm --dir "../artifacts/p2-2f86516-24ab-z/tree" install --offline --frozen-lockfile --store-dir "D:\.pnpm-store" => install.log exit=0
+$ pnpm --dir "../artifacts/p2-2f86516-24ab-z/tree" build:core => build-core.log exit=0
+$ pnpm --dir "../artifacts/p2-2f86516-24ab-z/tree" check => check.log exit=0

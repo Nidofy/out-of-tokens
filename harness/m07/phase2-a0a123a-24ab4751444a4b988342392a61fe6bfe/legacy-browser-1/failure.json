@@ -1,0 +1,71 @@
+{
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 357\n",
+  "scope": "existing Phase 2 APIs only, no city or new migration code",
+  "url": "http://127.0.0.1:65503/v1/qa/",
+  "environment": {
+    "time": "2026-12-15T05:54:37.536Z",
+    "node": "v24.16.0",
+    "windows": "10.0.26200",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285H",
+    "threads": 16,
+    "ram": 33820106752,
+    "free": 10357309440,
+    "playwright": "1.62.1",
+    "original": {
+      "width": 1356,
+      "height": 771,
+      "dpr": 1,
+      "lang": "zh-CN",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "reduce": true,
+      "screen": [
+        800,
+        600
+      ]
+    },
+    "headless": true,
+    "browser": "158.0.8127.109"
+  },
+  "strict": {
+    "oldReadsNew": {
+      "win": "INCOMPATIBLE_SAVE",
+      "loss": "INCOMPATIBLE_SAVE",
+      "pending": "INCOMPATIBLE_SAVE",
+      "loan55": "INCOMPATIBLE_SAVE"
+    },
+    "newReadsOld": {
+      "win": "INCOMPATIBLE_SAVE",
+      "loss": "INCOMPATIBLE_SAVE",
+      "pending": "INCOMPATIBLE_SAVE",
+      "loan55": "INCOMPATIBLE_SAVE"
+    }
+  },
+  "before": [
+    [
+      "auto",
+      3,
+      "5761f60374ec5979d17b385397830f2c9c1a11f00874dbbb5cbaa5a4e171b5af"
+    ],
+    [
+      "backup-1",
+      1,
+      "2d2d43a693bd66968ef3ed5891e43ace082be0bdddd61cd64f6d051a9c199101"
+    ],
+    [
+      "boundary-head",
+      2,
+      "5e1b0d342571478c03f5171b19e99e9ec1bc85b3045e02c00978d3fa40ca102c"
+    ],
+    [
+      "manual-1",
+      1,
+      "fafe5b00c0d63a210e130f47f5353275455ac9a4e19bbbe1eee52c8f8e840a02"
+    ]
+  ],
+  "old": {
+    "keys": [
+      "oot-alpha-94c711aa4ec3"
+    ],
+    "count": 0
+  }
+}

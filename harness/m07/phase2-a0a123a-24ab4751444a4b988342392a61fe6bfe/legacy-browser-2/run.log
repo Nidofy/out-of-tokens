@@ -1,0 +1,51 @@
+PASS {
+  keys: [ 'oot-alpha-94c711aa4ec3' ],
+  count: 357,
+  observations: [
+    [ undefined, 0 ],
+    [ undefined, 0 ],
+    [ 'activating', 181 ],
+    [ 'activating', 192 ],
+    [ 'activating', 219 ],
+    [ 'activating', 243 ],
+    [ 'activating', 255 ],
+    [ 'activating', 293 ],
+    [ 'activating', 327 ],
+    [ 'activated', 357 ]
+  ]
+} {
+  keys: [ 'oot-alpha-97dc09de0703' ],
+  count: 356,
+  observations: [
+    [ 'activated', 181 ],
+    [ 'activating', 181 ],
+    [ 'activating', 181 ],
+    [ 'activating', 181 ],
+    [ 'activating', 181 ],
+    [ 'activating', 181 ],
+    [ 'activating', 181 ],
+    [ 'activating', 181 ],
+    [ 'activating', 181 ],
+    [ 'activating', 181 ],
+    [ 'activating', 190 ],
+    [ 'activating', 217 ],
+    [ 'activating', 242 ],
+    [ 'activating', 263 ],
+    [ 'activating', 294 ],
+    [ 'activating', 329 ],
+    [ 'activated', 356 ]
+  ]
+} {
+  oldReadsNew: {
+    win: 'INCOMPATIBLE_SAVE',
+    loss: 'INCOMPATIBLE_SAVE',
+    pending: 'INCOMPATIBLE_SAVE',
+    loan55: 'INCOMPATIBLE_SAVE'
+  },
+  newReadsOld: {
+    win: 'INCOMPATIBLE_SAVE',
+    loss: 'INCOMPATIBLE_SAVE',
+    pending: 'INCOMPATIBLE_SAVE',
+    loan55: 'INCOMPATIBLE_SAVE'
+  }
+} { read: 'INCOMPATIBLE_SAVE', stale: 'SAVE_CONFLICT' }

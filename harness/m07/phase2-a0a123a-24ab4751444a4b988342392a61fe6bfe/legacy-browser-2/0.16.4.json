@@ -1,0 +1,306 @@
+{
+  "win": {
+    "engineVersion": "0.16.4",
+    "commands": 531,
+    "stateHash": "fa5f514d6c60a9cc1761032fd5a58ebf4b5af955d39828e9dd932c0421bc5134",
+    "hash": "b08f3e557c008aa3da17fc169ecd33ded2ec538070d008353cd793d76807841d",
+    "content": "6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116",
+    "rules": "20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067",
+    "reload": {
+      "hash": "fa5f514d6c60a9cc1761032fd5a58ebf4b5af955d39828e9dd932c0421bc5134",
+      "slot": 126,
+      "liquid": 5510.49,
+      "loan": 0,
+      "paid": true,
+      "pending": null,
+      "chapter": 2,
+      "office": 1,
+      "completed": [
+        0,
+        1
+      ],
+      "bids": [
+        {
+          "job": "124-2",
+          "rival": "budget",
+          "won": true
+        }
+      ],
+      "projects": {
+        "incubator": {
+          "route": "build",
+          "step": 2,
+          "job": "project:incubator:3",
+          "attempts": 1,
+          "history": [
+            "project:incubator:0",
+            "project:incubator:1",
+            "project:incubator:2",
+            "project:incubator:3"
+          ],
+          "completed": true
+        }
+      }
+    },
+    "next": null,
+    "snapshot": {
+      "hash": "ba4e1d4026c510f397c41068119bba7d774f8d6650ea785568becf36f53f357c",
+      "slot": 0,
+      "liquid": 6588.83,
+      "loan": 0,
+      "paid": true,
+      "pending": null,
+      "chapter": 2,
+      "office": 0,
+      "completed": [
+        0,
+        1
+      ],
+      "bids": [],
+      "projects": {}
+    },
+    "base": {
+      "hash": "ba4e1d4026c510f397c41068119bba7d774f8d6650ea785568becf36f53f357c",
+      "slot": 0,
+      "liquid": 6588.83,
+      "loan": 0,
+      "paid": true,
+      "pending": null,
+      "chapter": 2,
+      "office": 0,
+      "completed": [
+        0,
+        1
+      ],
+      "bids": [],
+      "projects": {}
+    }
+  },
+  "loss": {
+    "engineVersion": "0.16.4",
+    "commands": 530,
+    "stateHash": "6c37dab29565a15f6286a7c66256d897d15c7d24f0eca6a816bce6e9bc3bf8f4",
+    "hash": "38b8f3a88c6dfdda2c7f1e8a24c84a8ed575c944a4e568977051565b6298c111",
+    "content": "6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116",
+    "rules": "20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067",
+    "reload": {
+      "hash": "6c37dab29565a15f6286a7c66256d897d15c7d24f0eca6a816bce6e9bc3bf8f4",
+      "slot": 126,
+      "liquid": 5510.49,
+      "loan": 0,
+      "paid": true,
+      "pending": null,
+      "chapter": 2,
+      "office": 1,
+      "completed": [
+        0,
+        1
+      ],
+      "bids": [
+        {
+          "job": "124-1",
+          "rival": "budget",
+          "won": false
+        }
+      ],
+      "projects": {
+        "incubator": {
+          "route": "build",
+          "step": 2,
+          "job": "project:incubator:3",
+          "attempts": 1,
+          "history": [
+            "project:incubator:0",
+            "project:incubator:1",
+            "project:incubator:2",
+            "project:incubator:3"
+          ],
+          "completed": true
+        }
+      }
+    },
+    "next": null,
+    "snapshot": {
+      "hash": "3c7cd4df67a5e4a40e96748388296b8325aa585c2de0d1664b98146d1d720bfb",
+      "slot": 0,
+      "liquid": 6321.73,
+      "loan": 0,
+      "paid": true,
+      "pending": null,
+      "chapter": 2,
+      "office": 0,
+      "completed": [
+        0,
+        1
+      ],
+      "bids": [],
+      "projects": {}
+    },
+    "base": {
+      "hash": "3c7cd4df67a5e4a40e96748388296b8325aa585c2de0d1664b98146d1d720bfb",
+      "slot": 0,
+      "liquid": 6321.73,
+      "loan": 0,
+      "paid": true,
+      "pending": null,
+      "chapter": 2,
+      "office": 0,
+      "completed": [
+        0,
+        1
+      ],
+      "bids": [],
+      "projects": {}
+    }
+  },
+  "pending": {
+    "engineVersion": "0.16.4",
+    "commands": 7,
+    "stateHash": "ca0364f4a86d73d596ba333aa1ea68f988a56caed2dfb819949cf4d9d0418114",
+    "hash": "bec86759066c4f2d56c824464851718fd39df8e8b6916aa308c69c745115f2ec",
+    "content": "6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116",
+    "rules": "20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067",
+    "reload": {
+      "hash": "ca0364f4a86d73d596ba333aa1ea68f988a56caed2dfb819949cf4d9d0418114",
+      "slot": 0,
+      "liquid": 4580,
+      "loan": 0,
+      "paid": false,
+      "pending": "format",
+      "chapter": 0,
+      "office": 1,
+      "completed": [],
+      "bids": [],
+      "projects": {}
+    },
+    "next": {
+      "error": null,
+      "end": {
+        "hash": "b581df6595624b94db54aef9fa24d7b60e530a4bde17978594e3ae7687135be9",
+        "slot": 1,
+        "liquid": 4580,
+        "loan": 0,
+        "paid": false,
+        "pending": null,
+        "chapter": 0,
+        "office": 1,
+        "completed": [],
+        "bids": [],
+        "projects": {}
+      },
+      "ledger": [
+        {
+          "slot": 0,
+          "reason": "event:format:0-0",
+          "amount": 0
+        }
+      ]
+    },
+    "snapshot": {
+      "hash": "56e11539292a2fc6b4b10f158b8bda40ab80948bb8624b04e66f0759a0e2a245",
+      "slot": 0,
+      "liquid": 4853.9,
+      "loan": 0,
+      "paid": false,
+      "pending": null,
+      "chapter": 0,
+      "office": 0,
+      "completed": [],
+      "bids": [],
+      "projects": {}
+    },
+    "base": {
+      "hash": "56e11539292a2fc6b4b10f158b8bda40ab80948bb8624b04e66f0759a0e2a245",
+      "slot": 0,
+      "liquid": 4853.9,
+      "loan": 0,
+      "paid": false,
+      "pending": null,
+      "chapter": 0,
+      "office": 0,
+      "completed": [],
+      "bids": [],
+      "projects": {}
+    }
+  },
+  "loan55": {
+    "engineVersion": "0.16.4",
+    "commands": 56,
+    "stateHash": "e6170743407173e54eb5b87f68a77aded52fd12386c7d0e039ff6ee988421ec3",
+    "hash": "62233e89a08c3bfbea52eb6db0ec44033eb949d60b2d63ed9265edef7474c86a",
+    "content": "6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116",
+    "rules": "20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067",
+    "reload": {
+      "hash": "e6170743407173e54eb5b87f68a77aded52fd12386c7d0e039ff6ee988421ec3",
+      "slot": 55,
+      "liquid": 2700,
+      "loan": 1000,
+      "paid": false,
+      "pending": null,
+      "chapter": 0,
+      "office": 0,
+      "completed": [],
+      "bids": [],
+      "projects": {}
+    },
+    "next": {
+      "error": null,
+      "end": {
+        "hash": "ce58200dc6cacf60aa45156577ebe6d718154ca07b1239267de36115c6504d5b",
+        "slot": 56,
+        "liquid": -7650,
+        "loan": 1000,
+        "paid": true,
+        "pending": null,
+        "chapter": 0,
+        "office": 0,
+        "completed": [],
+        "bids": [],
+        "projects": {}
+      },
+      "ledger": [
+        {
+          "slot": 56,
+          "reason": "weekly",
+          "amount": -2300
+        },
+        {
+          "slot": 56,
+          "reason": "loan-interest",
+          "amount": -50
+        },
+        {
+          "slot": 56,
+          "reason": "inherited-debt",
+          "amount": -8000
+        }
+      ]
+    },
+    "snapshot": {
+      "hash": "e675d75f745250c785715ab7c35e6f296b5e981e649ed70a3946f49805dcdb75",
+      "slot": 0,
+      "liquid": 3700,
+      "loan": 0,
+      "paid": false,
+      "pending": null,
+      "chapter": 0,
+      "office": 0,
+      "completed": [],
+      "bids": [],
+      "projects": {}
+    },
+    "base": {
+      "hash": "e675d75f745250c785715ab7c35e6f296b5e981e649ed70a3946f49805dcdb75",
+      "slot": 0,
+      "liquid": 3700,
+      "loan": 0,
+      "paid": false,
+      "pending": null,
+      "chapter": 0,
+      "office": 0,
+      "completed": [],
+      "bids": [],
+      "projects": {}
+    }
+  }
+}

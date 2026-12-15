@@ -1,0 +1,7 @@
+$ pnpm check => check.log exit=0
+$ git diff --check => diff.log exit=0
+$ node harness/phase2/verify-planning.mjs => planning.log exit=0
+$ node --check harness/phase2/legacy-browser.mjs => browser-syntax.log exit=0
+$ node harness/phase2/close-proof.mjs "$run" => proof.json exit=0
+$ git diff --check 2f86516 3f9dd43 -- apps packages content art scripts => product-check.log exit=0
+$ git diff --name-status 2f86516 3f9dd43 -- apps packages content art scripts => product-diff.log exit=0
