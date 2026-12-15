@@ -45,4 +45,4 @@ pnpm test:art-repro
 
 仓库在 `.github/workflows/pages.yml` 已配置 GitHub Actions 自动构建部署：推送至 `codex/m1-foundation`（或在 Actions 页面手动触发 *Deploy game to GitHub Pages*）即构建 `apps/web/dist` 并发布至 GitHub Pages（通常为 `https://nidofy.github.io/out-of-tokens/`）。
 
-浏览器存档保存在当前源的 IndexedDB 中；更换设备或清理浏览器数据前，可在游戏内「存档与备份」面板导出 JSON 备份文件。当前公开试玩版仍处于真人试玩验证与 `M05-03` 经营平衡封板阶段。
+浏览器存档保存在当前源的 IndexedDB 中。更换设备或清理浏览器数据前，可在游戏内「存档与备份」面板导出 JSON 备份文件。当前公开试玩版正在做 `M05-03` 经营平衡和 Web 性能验证。第 0–1 章外部盲测延期，不影响推进。详见[当前状态](docs/STATUS.md)。

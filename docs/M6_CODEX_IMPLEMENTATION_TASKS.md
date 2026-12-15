@@ -27,9 +27,11 @@
 
 ### R00　T0，核对 Phase 2 入口
 
+先读 [Phase 2 收口与 M6 准备 Prompt](PHASE2_M6_ASTRA_PERSISTENT_PROMPT.md)。Phase 2 可在其自身范围内整改，R00 只登记结果。依 [D057](DECISIONS.md)，第 0–1 章 5–10 人外部盲测延期、非阻塞。T0 和 T4 均不得据历史审查包恢复这一条件。
+
 - **目标与依赖**　基于当前 HEAD 和主路线明确是否允许产品写入。无需其他 M6 卡。
 - **修改与禁止**　只维护 M6 台账、基线证据索引。禁止改 Phase 2 协议、使用 7001–8000、改动代码或把历史 VF5 当本次结论。
-- **接口与验收**　交付 baseSHA、engine/content/rulesHash、check、早期盲测、M05-03、视觉范围及 VF5 证据表。复做 A01，逐项判 G0 外部依赖。
+- **接口与验收**　交付 baseSHA、engine/content/rulesHash、check、M05-03 主门及专项、VF5 适用范围与双侧各 ≥600 秒证据表。复做 A01，逐项判 G0 外部依赖。
 - **并行与失败**　可与 R01 文档评审并行。缺项保留 HOLD，指向原负责阶段，不开产品分支。
 - **检查点**　K 加原始输出、输入哈希、待办责任与后续固定基线差异。
 
@@ -204,7 +206,7 @@
 ### Independent Reviewer · T4
 
 ```text
-你在当前 Codex + Astra 环境做 M6 独立只读评审。先读 AGENTS.md、docs/REVIEW_PROTOCOL.md、STATUS.md、M6_PRODUCT_SPEC.md 及其索引的整套文档，找 harness/reviews 中最新 M6 固定 SHA 审查包，核对基线与目标。无包时只列缺失输入和可审的文档风险，不给通过结论。按包在独立 worktree 或 git archive 快照复验，禁止在主工作树取代固定快照或改任何产品文件。
+你在当前 Codex + Astra 环境做 M6 独立只读评审。先读 AGENTS.md、docs/REVIEW_PROTOCOL.md、STATUS.md、M6_PRODUCT_SPEC.md 及其索引的整套文档，找 harness/reviews 中最新 M6 固定 SHA 审查包，核对基线与目标。依 D057 排除已延期的第 0–1 章外部盲测，独立判断 R01 与 G0。无包时只列缺失输入和可审的文档风险，不给通过结论。按包在独立 worktree 或 git archive 快照复验，禁止在主工作树取代固定快照或改任何产品文件。
 规划复审须在独立的完整树根目录复现，先核对 bdaeda0 两份复审的 13 项与三份输入指纹。重跑三段基线与平衡夹具。重点检查旧缓存被清后的浏览器验证、Job.work 与阶段重置、保底状态、旧债期限、报价与负载、S4–S7 可见性及 G1 证据。检查历史 32 项无回退。代码包另验失败轨迹、pending 只推进一次、重复签约、U02 分层和 VF5。不读取真实档、消费封存队列或复跑已用尽确认批的性能样本。
 按 ID、P0/P1/P2/P3、SHA、file:line、最小复现、证据、影响、最小修复、阻塞依赖输出。逐门给 PASS/FAIL/HOLD/未测和适用范围。只交报告给 T0，不合并、不签未验证范围、不推送。
 ```

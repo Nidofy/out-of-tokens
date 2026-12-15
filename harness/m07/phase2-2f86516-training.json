@@ -1,0 +1,1218 @@
+{
+  "scope": "training only, seeds 1-100, 60 days, loadContent",
+  "engineVersion": "0.16.0",
+  "contentVersion": "m0.6-1",
+  "contentHash": "0c7a07d2829482d1efbd42f122946815ca551c4c00aea7da8cf96cd6a29a727d",
+  "rulesHash": "1ea392af9c8599dbb182e10ff283082353fb18ef8b162c66d8723a8ccb5689bb",
+  "mainRuns": 500,
+  "mainGates": {
+    "chapterSurvival": true,
+    "randomRisk": false,
+    "characterCoverage": true,
+    "clarification": true
+  },
+  "summary": [
+    {
+      "strategy": "value",
+      "runs": 100,
+      "days": 60,
+      "bankruptcy": 0.01,
+      "chapterBankruptcy": 0,
+      "chapterSolvent": 0.86,
+      "sustainedSolvent": 0.85,
+      "chapterLiquid": 1798.3936000000008,
+      "chapterCash": 2169.9016000000006,
+      "netCash": 16186.3915,
+      "deliveryRate": 0.884,
+      "breachRate": 0.06213333333333333,
+      "active": 202,
+      "noviceClosed": 1160,
+      "noviceBreached": 51,
+      "noviceBreachRate": 0.04396551724137931,
+      "tokens": 7571.384100000001,
+      "localCompute": 0,
+      "outOfTokens": 1493,
+      "tokenPurchases": 278,
+      "participation": {
+        "bluewhale": 8175,
+        "qwen": 7335,
+        "llama": 4364,
+        "mistral": 2603
+      },
+      "participationRate": {
+        "bluewhale": 0.36370512079014106,
+        "qwen": 0.3263335854428972,
+        "llama": 0.19415402411353827,
+        "mistral": 0.1158072696534235
+      },
+      "grades": {
+        "failed": 215,
+        "pass": 3435,
+        "good": 736,
+        "great": 8
+      },
+      "operatingMargin": 0.7949657995013989
+    },
+    {
+      "strategy": "greedy",
+      "runs": 100,
+      "days": 60,
+      "bankruptcy": 0.72,
+      "chapterBankruptcy": 0,
+      "chapterSolvent": 0.06,
+      "sustainedSolvent": 0.05,
+      "chapterLiquid": -1904.0550999999998,
+      "chapterCash": -1776.1936,
+      "netCash": -3308.6508000000003,
+      "deliveryRate": 0.834280303030303,
+      "breachRate": 0.023674242424242424,
+      "active": 150,
+      "noviceClosed": 115,
+      "noviceBreached": 3,
+      "noviceBreachRate": 0.02608695652173913,
+      "tokens": 2966.356600000003,
+      "localCompute": 0,
+      "outOfTokens": 303,
+      "tokenPurchases": 98,
+      "participation": {
+        "bluewhale": 4156,
+        "qwen": 3898,
+        "llama": 2242,
+        "mistral": 1924
+      },
+      "participationRate": {
+        "bluewhale": 0.34009819967266774,
+        "qwen": 0.3189852700490998,
+        "llama": 0.1834697217675941,
+        "mistral": 0.1574468085106383
+      },
+      "grades": {
+        "failed": 7,
+        "pass": 671,
+        "good": 643,
+        "great": 92
+      },
+      "operatingMargin": 0.6980543267160187
+    },
+    {
+      "strategy": "random",
+      "runs": 100,
+      "days": 60,
+      "bankruptcy": 0.33,
+      "chapterBankruptcy": 0,
+      "chapterSolvent": 0.28,
+      "sustainedSolvent": 0.27,
+      "chapterLiquid": -947.9907,
+      "chapterCash": -753.7706999999998,
+      "netCash": 2133.4742999999994,
+      "deliveryRate": 0.8801155512758787,
+      "breachRate": 0.0495907558979297,
+      "active": 146,
+      "noviceClosed": 188,
+      "noviceBreached": 9,
+      "noviceBreachRate": 0.047872340425531915,
+      "tokens": 4872.9464,
+      "localCompute": 0,
+      "outOfTokens": 630,
+      "tokenPurchases": 104,
+      "participation": {
+        "bluewhale": 5575,
+        "qwen": 5364,
+        "llama": 4501,
+        "mistral": 3628
+      },
+      "participationRate": {
+        "bluewhale": 0.2923746591147472,
+        "qwen": 0.2813089993706734,
+        "llama": 0.23604992657856094,
+        "mistral": 0.19026641493601845
+      },
+      "grades": {
+        "failed": 73,
+        "pass": 1897,
+        "good": 597,
+        "great": 56
+      },
+      "operatingMargin": 0.7136889014351901
+    },
+    {
+      "strategy": "no-clarify",
+      "runs": 100,
+      "days": 60,
+      "bankruptcy": 0.11,
+      "chapterBankruptcy": 0,
+      "chapterSolvent": 0.63,
+      "sustainedSolvent": 0.61,
+      "chapterLiquid": 630.7561000000001,
+      "chapterCash": 1079.0806000000002,
+      "netCash": 9665.582400000003,
+      "deliveryRate": 0.7718881856540084,
+      "breachRate": 0.16561181434599156,
+      "active": 237,
+      "noviceClosed": 1095,
+      "noviceBreached": 291,
+      "noviceBreachRate": 0.26575342465753427,
+      "tokens": 8397.213000000003,
+      "localCompute": 0,
+      "outOfTokens": 2226,
+      "tokenPurchases": 431,
+      "participation": {
+        "bluewhale": 8826,
+        "qwen": 8841,
+        "llama": 4289,
+        "mistral": 2844
+      },
+      "participationRate": {
+        "bluewhale": 0.35588709677419356,
+        "qwen": 0.356491935483871,
+        "llama": 0.17294354838709677,
+        "mistral": 0.1146774193548387
+      },
+      "grades": {
+        "failed": 597,
+        "pass": 3173,
+        "good": 658,
+        "great": 15
+      },
+      "operatingMargin": 0.7114653959424758
+    },
+    {
+      "strategy": "clear-only",
+      "runs": 100,
+      "days": 60,
+      "bankruptcy": 0.04,
+      "chapterBankruptcy": 0,
+      "chapterSolvent": 0.68,
+      "sustainedSolvent": 0.68,
+      "chapterLiquid": 716.3061,
+      "chapterCash": 967.4225999999996,
+      "netCash": 10052.670900000003,
+      "deliveryRate": 0.8993641139065524,
+      "breachRate": 0.05197677633397844,
+      "active": 176,
+      "noviceClosed": 0,
+      "noviceBreached": 0,
+      "noviceBreachRate": 0,
+      "tokens": 6812.4833000000035,
+      "localCompute": 0,
+      "outOfTokens": 1090,
+      "tokenPurchases": 188,
+      "participation": {
+        "bluewhale": 6832,
+        "qwen": 6791,
+        "llama": 6159,
+        "mistral": 4827
+      },
+      "participationRate": {
+        "bluewhale": 0.27762200820837907,
+        "qwen": 0.27595595107481,
+        "llama": 0.25027428989394124,
+        "mistral": 0.19614775082286967
+      },
+      "grades": {
+        "failed": 158,
+        "pass": 3271,
+        "good": 615,
+        "great": 99
+      },
+      "operatingMargin": 0.7655459337374678
+    }
+  ],
+  "groups": {
+    "none": {
+      "income14": 9833.9016,
+      "chapterCash": 2169.9016000000006,
+      "bankruptcy60": 0.01
+    },
+    "energy60": {
+      "income14": 9822.2243,
+      "chapterCash": 2162.2682999999997,
+      "bankruptcy60": 0.79
+    },
+    "always": {
+      "income14": 7608.995700000004,
+      "chapterCash": -145.8133000000002,
+      "bankruptcy60": 1
+    },
+    "night": {
+      "income14": 1064.7821000000001,
+      "chapterCash": -6713.133900000003,
+      "bankruptcy60": 1
+    }
+  },
+  "incomeGain": -0.0011874534111668833,
+  "legacyCashGain": -0.0035178092868363153,
+  "strict": {
+    "n": 116,
+    "decline": 18,
+    "accept": 12,
+    "tie": 86,
+    "share": 0.15517241379310345
+  },
+  "historicM5Tolerance1": {
+    "n": 116,
+    "decline": 18,
+    "accept": 12,
+    "tie": 86,
+    "share": 0.15517241379310345
+  },
+  "byMood": [
+    {
+      "n": 24,
+      "decline": 0,
+      "accept": 0,
+      "tie": 24,
+      "share": 0
+    },
+    {
+      "n": 65,
+      "decline": 3,
+      "accept": 4,
+      "tie": 58,
+      "share": 0.046153846153846156
+    },
+    {
+      "n": 27,
+      "decline": 15,
+      "accept": 8,
+      "tie": 4,
+      "share": 0.5555555555555556
+    }
+  ],
+  "checks": {
+    "income": true,
+    "overwork": true,
+    "night": true,
+    "tip": false
+  },
+  "forks": [
+    {
+      "seed": 1,
+      "slot": 21,
+      "job": "20-4",
+      "mood": 37,
+      "accept": 8310.6,
+      "decline": 9252.65
+    },
+    {
+      "seed": 1,
+      "slot": 50,
+      "job": "36-4",
+      "mood": 1,
+      "accept": -586.7,
+      "decline": -586.7
+    },
+    {
+      "seed": 2,
+      "slot": 46,
+      "job": "28-4",
+      "mood": 1,
+      "accept": -1400.93,
+      "decline": -1400.93
+    },
+    {
+      "seed": 3,
+      "slot": 26,
+      "job": "20-1",
+      "mood": 29,
+      "accept": 7310.65,
+      "decline": 7310.65
+    },
+    {
+      "seed": 3,
+      "slot": 61,
+      "job": "56-1",
+      "mood": 0,
+      "accept": -23835.95,
+      "decline": -23835.95
+    },
+    {
+      "seed": 4,
+      "slot": 88,
+      "job": "76-3",
+      "mood": 3,
+      "accept": -2115.91,
+      "decline": -2115.91
+    },
+    {
+      "seed": 7,
+      "slot": 26,
+      "job": "16-1",
+      "mood": 34,
+      "accept": 11199,
+      "decline": 12307.05
+    },
+    {
+      "seed": 7,
+      "slot": 73,
+      "job": "72-3",
+      "mood": 4,
+      "accept": -1342.9,
+      "decline": -1342.9
+    },
+    {
+      "seed": 8,
+      "slot": 56,
+      "job": "52-3",
+      "mood": 3,
+      "accept": -861.5,
+      "decline": -861.5
+    },
+    {
+      "seed": 8,
+      "slot": 73,
+      "job": "60-2",
+      "mood": 2,
+      "accept": 1255,
+      "decline": 1255
+    },
+    {
+      "seed": 9,
+      "slot": 28,
+      "job": "28-1",
+      "mood": 41,
+      "accept": -1756.8,
+      "decline": -2030.7
+    },
+    {
+      "seed": 10,
+      "slot": 84,
+      "job": "72-0",
+      "mood": 3,
+      "accept": -20326.98,
+      "decline": -20326.98
+    },
+    {
+      "seed": 11,
+      "slot": 76,
+      "job": "64-4",
+      "mood": 0,
+      "accept": -20343.51,
+      "decline": -20343.51
+    },
+    {
+      "seed": 12,
+      "slot": 68,
+      "job": "60-2",
+      "mood": 0,
+      "accept": -21202.15,
+      "decline": -21202.15
+    },
+    {
+      "seed": 13,
+      "slot": 64,
+      "job": "52-2",
+      "mood": 3,
+      "accept": 1161.83,
+      "decline": 1161.83
+    },
+    {
+      "seed": 15,
+      "slot": 57,
+      "job": "40-1",
+      "mood": 2,
+      "accept": -25.69,
+      "decline": -25.69
+    },
+    {
+      "seed": 15,
+      "slot": 89,
+      "job": "84-0",
+      "mood": 0,
+      "accept": -20025.69,
+      "decline": -20025.69
+    },
+    {
+      "seed": 16,
+      "slot": 36,
+      "job": "24-3",
+      "mood": 4,
+      "accept": 210.1,
+      "decline": 210.1
+    },
+    {
+      "seed": 16,
+      "slot": 73,
+      "job": "68-3",
+      "mood": 0,
+      "accept": -22148,
+      "decline": -22148
+    },
+    {
+      "seed": 16,
+      "slot": 90,
+      "job": "84-2",
+      "mood": 0,
+      "accept": -22148,
+      "decline": -22148
+    },
+    {
+      "seed": 17,
+      "slot": 56,
+      "job": "48-2",
+      "mood": 5,
+      "accept": -24256.13,
+      "decline": -24256.13
+    },
+    {
+      "seed": 19,
+      "slot": 30,
+      "job": "20-2",
+      "mood": 34,
+      "accept": -117.34,
+      "decline": 6.75
+    },
+    {
+      "seed": 19,
+      "slot": 62,
+      "job": "56-1",
+      "mood": 0,
+      "accept": -21164.04,
+      "decline": -21164.04
+    },
+    {
+      "seed": 21,
+      "slot": 46,
+      "job": "36-0",
+      "mood": 11,
+      "accept": 1318.15,
+      "decline": 1318.15
+    },
+    {
+      "seed": 22,
+      "slot": 38,
+      "job": "24-4",
+      "mood": 25,
+      "accept": -2072.2,
+      "decline": -1250.5
+    },
+    {
+      "seed": 23,
+      "slot": 68,
+      "job": "60-1",
+      "mood": 0,
+      "accept": -21956.2,
+      "decline": -21956.2
+    },
+    {
+      "seed": 24,
+      "slot": 24,
+      "job": "20-3",
+      "mood": 42,
+      "accept": 9504.55,
+      "decline": 9248.5
+    },
+    {
+      "seed": 25,
+      "slot": 118,
+      "job": "104-0",
+      "mood": 2,
+      "accept": -1888.35,
+      "decline": -1888.35
+    },
+    {
+      "seed": 26,
+      "slot": 70,
+      "job": "68-0",
+      "mood": 0,
+      "accept": -21470.45,
+      "decline": -21470.45
+    },
+    {
+      "seed": 27,
+      "slot": 34,
+      "job": "32-0",
+      "mood": 32,
+      "accept": 2210.4,
+      "decline": 1836.9
+    },
+    {
+      "seed": 27,
+      "slot": 116,
+      "job": "108-0",
+      "mood": 0,
+      "accept": -21426.8,
+      "decline": -21426.8
+    },
+    {
+      "seed": 28,
+      "slot": 42,
+      "job": "32-4",
+      "mood": 1,
+      "accept": -1831.29,
+      "decline": -1831.29
+    },
+    {
+      "seed": 29,
+      "slot": 56,
+      "job": "44-3",
+      "mood": 3,
+      "accept": -21466.5,
+      "decline": -21466.5
+    },
+    {
+      "seed": 29,
+      "slot": 69,
+      "job": "56-4",
+      "mood": 0,
+      "accept": -21466.5,
+      "decline": -21466.5
+    },
+    {
+      "seed": 30,
+      "slot": 46,
+      "job": "44-0",
+      "mood": 2,
+      "accept": -4498.29,
+      "decline": -4498.29
+    },
+    {
+      "seed": 30,
+      "slot": 61,
+      "job": "56-3",
+      "mood": 0,
+      "accept": -24498.29,
+      "decline": -24498.29
+    },
+    {
+      "seed": 32,
+      "slot": 68,
+      "job": "60-2",
+      "mood": 3,
+      "accept": -20583.45,
+      "decline": -20583.45
+    },
+    {
+      "seed": 33,
+      "slot": 72,
+      "job": "64-1",
+      "mood": 0,
+      "accept": -21856.4,
+      "decline": -21856.4
+    },
+    {
+      "seed": 34,
+      "slot": 60,
+      "job": "56-3",
+      "mood": 5,
+      "accept": -319.92,
+      "decline": -319.92
+    },
+    {
+      "seed": 34,
+      "slot": 72,
+      "job": "64-1",
+      "mood": 3,
+      "accept": 1506.08,
+      "decline": 1506.08
+    },
+    {
+      "seed": 35,
+      "slot": 56,
+      "job": "48-3",
+      "mood": 3,
+      "accept": 4587.45,
+      "decline": 3703.5
+    },
+    {
+      "seed": 35,
+      "slot": 101,
+      "job": "100-3",
+      "mood": 2,
+      "accept": 4412.25,
+      "decline": 3225.35
+    },
+    {
+      "seed": 35,
+      "slot": 124,
+      "job": "124-0",
+      "mood": 4,
+      "accept": 1464.85,
+      "decline": 1464.85
+    },
+    {
+      "seed": 35,
+      "slot": 173,
+      "job": "152-0",
+      "mood": 0,
+      "accept": -20703.25,
+      "decline": -20703.25
+    },
+    {
+      "seed": 35,
+      "slot": 194,
+      "job": "184-1",
+      "mood": 1,
+      "accept": -20703.25,
+      "decline": -20703.25
+    },
+    {
+      "seed": 36,
+      "slot": 77,
+      "job": "68-0",
+      "mood": 2,
+      "accept": 599.3,
+      "decline": 599.3
+    },
+    {
+      "seed": 37,
+      "slot": 80,
+      "job": "68-1",
+      "mood": 3,
+      "accept": 1334.26,
+      "decline": 1334.26
+    },
+    {
+      "seed": 40,
+      "slot": 26,
+      "job": "20-2",
+      "mood": 28,
+      "accept": 11250.46,
+      "decline": 12224.05
+    },
+    {
+      "seed": 41,
+      "slot": 21,
+      "job": "0-2",
+      "mood": 36,
+      "accept": 7559.65,
+      "decline": 8472.65
+    },
+    {
+      "seed": 43,
+      "slot": 110,
+      "job": "104-2",
+      "mood": 3,
+      "accept": -20609.25,
+      "decline": -20609.25
+    },
+    {
+      "seed": 44,
+      "slot": 26,
+      "job": "20-1",
+      "mood": 40,
+      "accept": 9178.15,
+      "decline": 8530.75
+    },
+    {
+      "seed": 44,
+      "slot": 65,
+      "job": "60-1",
+      "mood": 0,
+      "accept": -21080.35,
+      "decline": -21080.35
+    },
+    {
+      "seed": 45,
+      "slot": 33,
+      "job": "28-2",
+      "mood": 23,
+      "accept": -1591,
+      "decline": -1665.7
+    },
+    {
+      "seed": 45,
+      "slot": 82,
+      "job": "68-1",
+      "mood": 1,
+      "accept": -20927.9,
+      "decline": -20927.9
+    },
+    {
+      "seed": 46,
+      "slot": 40,
+      "job": "24-1",
+      "mood": 3,
+      "accept": 2293.4,
+      "decline": 2293.4
+    },
+    {
+      "seed": 46,
+      "slot": 90,
+      "job": "80-2",
+      "mood": 1,
+      "accept": -1285.7,
+      "decline": -1285.7
+    },
+    {
+      "seed": 46,
+      "slot": 108,
+      "job": "96-3",
+      "mood": 4,
+      "accept": -22082.5,
+      "decline": -22082.5
+    },
+    {
+      "seed": 46,
+      "slot": 132,
+      "job": "132-4",
+      "mood": 0,
+      "accept": -22082.5,
+      "decline": -22082.5
+    },
+    {
+      "seed": 48,
+      "slot": 32,
+      "job": "20-2",
+      "mood": 35,
+      "accept": -1700.77,
+      "decline": 137.68
+    },
+    {
+      "seed": 48,
+      "slot": 58,
+      "job": "48-3",
+      "mood": 3,
+      "accept": -21484.97,
+      "decline": -21484.97
+    },
+    {
+      "seed": 49,
+      "slot": 57,
+      "job": "48-0",
+      "mood": 45,
+      "accept": 2018.8,
+      "decline": 831.9
+    },
+    {
+      "seed": 49,
+      "slot": 141,
+      "job": "136-3",
+      "mood": 2,
+      "accept": -21759.5,
+      "decline": -21759.5
+    },
+    {
+      "seed": 51,
+      "slot": 14,
+      "job": "12-4",
+      "mood": 47,
+      "accept": 8775.6,
+      "decline": 8775.6
+    },
+    {
+      "seed": 53,
+      "slot": 109,
+      "job": "100-4",
+      "mood": 2,
+      "accept": -21808.6,
+      "decline": -21808.6
+    },
+    {
+      "seed": 53,
+      "slot": 122,
+      "job": "116-1",
+      "mood": 0,
+      "accept": -21808.6,
+      "decline": -21808.6
+    },
+    {
+      "seed": 54,
+      "slot": 104,
+      "job": "88-0",
+      "mood": 3,
+      "accept": 1880.55,
+      "decline": 1880.55
+    },
+    {
+      "seed": 55,
+      "slot": 64,
+      "job": "52-0",
+      "mood": 0,
+      "accept": -21317.1,
+      "decline": -21317.1
+    },
+    {
+      "seed": 56,
+      "slot": 56,
+      "job": "44-4",
+      "mood": 3,
+      "accept": -20831.55,
+      "decline": -20831.55
+    },
+    {
+      "seed": 57,
+      "slot": 36,
+      "job": "24-4",
+      "mood": 22,
+      "accept": -305.75,
+      "decline": 715.15
+    },
+    {
+      "seed": 58,
+      "slot": 21,
+      "job": "16-3",
+      "mood": 35,
+      "accept": 6704.34,
+      "decline": 8264.74
+    },
+    {
+      "seed": 58,
+      "slot": 48,
+      "job": "40-4",
+      "mood": 3,
+      "accept": -3404.76,
+      "decline": -3404.76
+    },
+    {
+      "seed": 58,
+      "slot": 73,
+      "job": "64-2",
+      "mood": 0,
+      "accept": -23404.760000000002,
+      "decline": -23404.760000000002
+    },
+    {
+      "seed": 60,
+      "slot": 64,
+      "job": "60-1",
+      "mood": 3,
+      "accept": -1973.5,
+      "decline": -1973.5
+    },
+    {
+      "seed": 60,
+      "slot": 84,
+      "job": "76-1",
+      "mood": 3,
+      "accept": -21060.5,
+      "decline": -21060.5
+    },
+    {
+      "seed": 61,
+      "slot": 32,
+      "job": "28-1",
+      "mood": 35,
+      "accept": 1629.4,
+      "decline": 1629.4
+    },
+    {
+      "seed": 61,
+      "slot": 69,
+      "job": "64-3",
+      "mood": 2,
+      "accept": -189.2,
+      "decline": -189.2
+    },
+    {
+      "seed": 65,
+      "slot": 66,
+      "job": "52-2",
+      "mood": 1,
+      "accept": -1956.69,
+      "decline": -1956.69
+    },
+    {
+      "seed": 65,
+      "slot": 86,
+      "job": "76-3",
+      "mood": 0,
+      "accept": -21956.69,
+      "decline": -21956.69
+    },
+    {
+      "seed": 66,
+      "slot": 104,
+      "job": "104-2",
+      "mood": 0,
+      "accept": -21639.21,
+      "decline": -21639.21
+    },
+    {
+      "seed": 69,
+      "slot": 37,
+      "job": "32-1",
+      "mood": 23,
+      "accept": 316.14,
+      "decline": 1287.24
+    },
+    {
+      "seed": 72,
+      "slot": 45,
+      "job": "40-3",
+      "mood": 28,
+      "accept": 1430.2,
+      "decline": 3667.05
+    },
+    {
+      "seed": 72,
+      "slot": 78,
+      "job": "64-3",
+      "mood": 1,
+      "accept": -20243.15,
+      "decline": -20243.15
+    },
+    {
+      "seed": 73,
+      "slot": 36,
+      "job": "24-4",
+      "mood": 23,
+      "accept": -3985.55,
+      "decline": -3985.55
+    },
+    {
+      "seed": 73,
+      "slot": 68,
+      "job": "60-3",
+      "mood": 0,
+      "accept": -24583.15,
+      "decline": -24583.15
+    },
+    {
+      "seed": 74,
+      "slot": 17,
+      "job": "16-0",
+      "mood": 48,
+      "accept": 10352.4,
+      "decline": 10352.4
+    },
+    {
+      "seed": 74,
+      "slot": 30,
+      "job": "28-4",
+      "mood": 28,
+      "accept": -246.4,
+      "decline": 2754.05
+    },
+    {
+      "seed": 75,
+      "slot": 73,
+      "job": "64-4",
+      "mood": 2,
+      "accept": -22056.7,
+      "decline": -22056.7
+    },
+    {
+      "seed": 76,
+      "slot": 62,
+      "job": "52-4",
+      "mood": 1,
+      "accept": 657.4,
+      "decline": 657.4
+    },
+    {
+      "seed": 78,
+      "slot": 109,
+      "job": "92-4",
+      "mood": 2,
+      "accept": 1403.5,
+      "decline": 1386.9
+    },
+    {
+      "seed": 78,
+      "slot": 152,
+      "job": "144-4",
+      "mood": 3,
+      "accept": -22329.15,
+      "decline": -22329.15
+    },
+    {
+      "seed": 80,
+      "slot": 17,
+      "job": "12-2",
+      "mood": 46,
+      "accept": 10356.35,
+      "decline": 11609.65
+    },
+    {
+      "seed": 80,
+      "slot": 33,
+      "job": "20-1",
+      "mood": 16,
+      "accept": 172.55,
+      "decline": 1791.05
+    },
+    {
+      "seed": 80,
+      "slot": 60,
+      "job": "56-1",
+      "mood": 6,
+      "accept": -1861.85,
+      "decline": -1861.85
+    },
+    {
+      "seed": 81,
+      "slot": 48,
+      "job": "44-4",
+      "mood": 4,
+      "accept": 87.46,
+      "decline": 87.46
+    },
+    {
+      "seed": 81,
+      "slot": 78,
+      "job": "68-3",
+      "mood": 1,
+      "accept": -22212.54,
+      "decline": -22212.54
+    },
+    {
+      "seed": 82,
+      "slot": 64,
+      "job": "48-4",
+      "mood": 0,
+      "accept": -21317.1,
+      "decline": -21317.1
+    },
+    {
+      "seed": 83,
+      "slot": 90,
+      "job": "88-3",
+      "mood": 3,
+      "accept": -974.45,
+      "decline": -974.45
+    },
+    {
+      "seed": 84,
+      "slot": 36,
+      "job": "16-4",
+      "mood": 10,
+      "accept": -243.5,
+      "decline": -243.5
+    },
+    {
+      "seed": 85,
+      "slot": 16,
+      "job": "0-4",
+      "mood": 46,
+      "accept": 10939.63,
+      "decline": 11717.75
+    },
+    {
+      "seed": 85,
+      "slot": 56,
+      "job": "48-1",
+      "mood": 3,
+      "accept": -2166.67,
+      "decline": -2166.67
+    },
+    {
+      "seed": 86,
+      "slot": 78,
+      "job": "68-4",
+      "mood": 1,
+      "accept": -446.5,
+      "decline": -446.5
+    },
+    {
+      "seed": 86,
+      "slot": 100,
+      "job": "96-1",
+      "mood": 0,
+      "accept": -20446.5,
+      "decline": -20446.5
+    },
+    {
+      "seed": 87,
+      "slot": 32,
+      "job": "20-0",
+      "mood": 47,
+      "accept": 3040.4,
+      "decline": 3289.4
+    },
+    {
+      "seed": 87,
+      "slot": 101,
+      "job": "88-0",
+      "mood": 3,
+      "accept": 839.1,
+      "decline": 839.1
+    },
+    {
+      "seed": 90,
+      "slot": 24,
+      "job": "20-3",
+      "mood": 40,
+      "accept": 9843.61,
+      "decline": 8343.8
+    },
+    {
+      "seed": 90,
+      "slot": 42,
+      "job": "32-2",
+      "mood": 2,
+      "accept": -755.19,
+      "decline": -755.19
+    },
+    {
+      "seed": 91,
+      "slot": 32,
+      "job": "24-2",
+      "mood": 32,
+      "accept": 10.9,
+      "decline": -130.2
+    },
+    {
+      "seed": 92,
+      "slot": 26,
+      "job": "20-3",
+      "mood": 38,
+      "accept": 10891.9,
+      "decline": 10754.95
+    },
+    {
+      "seed": 92,
+      "slot": 42,
+      "job": "32-3",
+      "mood": 9,
+      "accept": 832.6,
+      "decline": 832.6
+    },
+    {
+      "seed": 93,
+      "slot": 18,
+      "job": "12-3",
+      "mood": 45,
+      "accept": 7310.45,
+      "decline": 8634.3
+    },
+    {
+      "seed": 93,
+      "slot": 34,
+      "job": "28-4",
+      "mood": 16,
+      "accept": -3097.45,
+      "decline": -3097.45
+    },
+    {
+      "seed": 96,
+      "slot": 50,
+      "job": "36-0",
+      "mood": 1,
+      "accept": -5052.1,
+      "decline": -5052.1
+    },
+    {
+      "seed": 97,
+      "slot": 81,
+      "job": "60-1",
+      "mood": 2,
+      "accept": -22351.35,
+      "decline": -22351.35
+    },
+    {
+      "seed": 98,
+      "slot": 56,
+      "job": "36-0",
+      "mood": 3,
+      "accept": -20011.3,
+      "decline": -20011.3
+    },
+    {
+      "seed": 99,
+      "slot": 22,
+      "job": "16-0",
+      "mood": 37,
+      "accept": 10526.7,
+      "decline": 12020.7
+    },
+    {
+      "seed": 100,
+      "slot": 56,
+      "job": "52-3",
+      "mood": 3,
+      "accept": -21151.3,
+      "decline": -21151.3
+    }
+  ]
+}
