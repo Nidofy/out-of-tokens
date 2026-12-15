@@ -1,0 +1,187 @@
+{
+  "probe": true,
+  "binding": {
+    "product": "3f9dd438aef11a2e8460ff457692a301e8172c32",
+    "registration": "dbac0ece9321ed4b7220c572a651f7e3a7de4e10",
+    "productSha256": "de7f5019f0d7716e7d2819c84b8a017e0ca2151e5063770503f4429caf9a7aec",
+    "identity": {
+      "engineVersion": "0.16.4",
+      "contentVersion": "m0.6-1",
+      "contentHash": "0c7a07d2829482d1efbd42f122946815ca551c4c00aea7da8cf96cd6a29a727d",
+      "rulesHash": "1ea392af9c8599dbb182e10ff283082353fb18ef8b162c66d8723a8ccb5689bb",
+      "strategy": 4,
+      "strategies": [
+        "value",
+        "greedy",
+        "random",
+        "no-clarify",
+        "clear-only"
+      ],
+      "pairedModes": {
+        "energy60": {
+          "overtime": "energy60"
+        },
+        "always": {
+          "overtime": "always",
+          "fork": true
+        },
+        "night": {
+          "overtime": "night"
+        },
+        "ahead": {
+          "buy": "ahead"
+        },
+        "energy-ahead": {
+          "buy": "ahead",
+          "overtime": "energy60"
+        },
+        "random-loan": {
+          "loan": "panic"
+        },
+        "skilled": {
+          "buy": "ahead",
+          "overtime": "energy60",
+          "local": "ds-qwen"
+        }
+      },
+      "instrumentedSource": "6f4d30e13e37c92865c4b5616188fd33e60f10a42108c1f6a91a53e85492266a",
+      "days": 60,
+      "parameters": {
+        "startingCash": 5000,
+        "debt": 8000,
+        "debtSlot": 56,
+        "weekly": 2300,
+        "dailyQuota": 90,
+        "upgradedQuota": 180,
+        "localCapacity": 120,
+        "loanLimit": 5000,
+        "interest": 0.05,
+        "eventChance": 0.25,
+        "rewardScale": 0.83,
+        "crisisLength": 12,
+        "bankruptcyFloor": -20000
+      }
+    },
+    "full": {
+      "version": "office-2",
+      "content": "6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116",
+      "rules": "20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067"
+    },
+    "offline": "7beb8bc1dcb558568678a2b79f352463bd5bbe07cba813177f43dca50bae83c3",
+    "toolchain": {
+      "node": "v24.16.0",
+      "pnpm": "pnpm/11.25.0 npm/? node/v24.16.0 win32 x64"
+    },
+    "source": {
+      "pnpm-lock.yaml": "8352162bf49d9dd6148c636b18c5e7ea26ccc8b6eb35ee785a01103e996fcfdf",
+      "pnpm-workspace.yaml": "ec81ca1cc84ea95a93d3cacc6221da8cbaf67bff4957819c32768fbbef1ee415",
+      "package.json": "0a61d3620dcd2ddbd7d891114549c36d929ac8e431c362c669b8e8bf27daa8d4",
+      "apps/web/vite.config.ts": "992493f977b5e5e6ea8a6c1ac5d6b5822568910a946f969ad0477a05e50d7e09",
+      "apps/dsh/build.mjs": "2f2223d0eb2e590ab7294d12b4f81c0b84d0da07194499b0dc263805edc6a739",
+      "apps/sim-cli/src/policy.ts": "081d985209ec66e06c84345f280786ab9805392e68990be3f0bbeaa64b663b0c",
+      "apps/sim-cli/src/bot.ts": "ccb44f6bc4842e0f6cfb486ca369cfe499b98bac25c219ce08cf29381f3a11a3",
+      "apps/sim-cli/src/report.ts": "c29446ab520b3df68fc0c5551941a03787ee733e1d67cc95dbce35b56616d6b0",
+      "apps/sim-cli/src/batch.ts": "f2fe370ebbc4d8d272cdd0ccc9ec1a54f171deb912d94c6b4ce9fc7d27e0827e",
+      "harness/m07/opus-lib.mjs": "471f2fa79f5ec2ebd05eba754e229817d6ee7cad8f3f499ef5819fb5ac8a6a34",
+      "harness/phase2/training.mjs": "f366573d392463c6f83e1db660dd12c2d11653d10c1c419a128099f295d9eeb2",
+      "docs/M0.7_PROTOCOL.md": "d8c4d101e85cd4e8cee7a717b6e22134b8727b56891e74da5924b65e01f19d8d",
+      "docs/M0.6_VALIDATION_PROTOCOL.md": "a9672958ecadbbd740d758de8281575d48ab81fc2081c2cbc857228244e581ab",
+      "docs/PHASE2_M6_ASTRA_PERSISTENT_PROMPT.md": "69178bc9490125826bd961849e4e7c182a38851e7c4469f322930c015154fd72",
+      "scripts/business-m07.mjs": "94c8d0469613fd7a4338bb734faffc36e96730b724a535d073acfcd97db5f0b2",
+      "harness/phase2/equivalence.mjs": "17d50eb8a35bef828807717ef9b9fc948cea4c9062ca6e3ff2b7e7d1ff1190d5",
+      "harness/phase2/manifest.mjs": "b07290de575336ae839294df8ca6a9087a9530f368896d3077bf27beab7fd316",
+      "harness/phase2/vf5-read.mjs": "5978f4e7963d799bffe402d618aee773732487cbe45a71ee1eda26a01636b003",
+      "harness/phase2/vf5-metrics.mjs": "85c6ec08eecdcdaec200a1964fed46d355aae522b8eb65f142499950516b5ac5",
+      "harness/phase2/m07-guard.mjs": "1475ed27dbc515c1ac878138af8bf882489666095df9297092a59526edca116f",
+      "harness/phase2/m07-inventory.mjs": "3ac0173256fad4db8cc1eaafcfb7797fe542d3e5695deafafa6411b41160d0a5",
+      "harness/phase2/m07-vault.mjs": "8641f09b67f0afd4533caeb010afdf4add9bc2ef1399d7d1742c9143588803f4",
+      "harness/phase2/m07-engine.mjs": "05a5bbc24c3c6c32f7b0b88110c5e6609b2f2f7aebd710bbd5dd8ec74eee9774",
+      "harness/phase2/m07-record.mjs": "1d7e1d47d38dfb8b50b14475daa7c82274b3db17a0677de4dbff145a70f9375c",
+      "harness/phase2/m07-report.mjs": "9146ad177e3296b1aa8b6e1bacde4106d85e18ea1be98a9ec710c8ab6d37723c",
+      "harness/phase2/m07-calibrate.mjs": "49c7b4975bcdb091ed15b9d630e4d555b8cd7f22127092830f9cd31ce06a3357",
+      "harness/phase2/m07-selftest.mjs": "b22f429e784b182ad7bcab8fef85c2d8395b4cc1296cfdda7c7ea8fcd462e4b9",
+      "harness/phase2/m07-audit.mjs": "f0e842eb798b8b45317a383846fa32b74bb2a2ec1dd9fe0bfba6712b5dd4bcb9"
+    },
+    "builtFiles": {
+      "packages/oot-core/dist/activity-preview.js": "faf17be7885fba37549b929ba21f41448925073033537f05b1772e244add5894",
+      "packages/oot-core/dist/campaign.js": "7f533bbc7e8e334f729f812647c98b7aa582b05da28ffdaa421c1419c21ff1fe",
+      "packages/oot-core/dist/chapter-goal.js": "2e2f6d4267ba2a72ac04c4eeb29200f527d082582cdf0184e66565194d8a30bf",
+      "packages/oot-core/dist/clock.js": "030c307abb7bfeea087ea61c29a742daf1d9758f32813bff63738d033e91b910",
+      "packages/oot-core/dist/economy.js": "e797cda3ea659c27bc7f218cb6cdfacd6a65c2adde61f5349ef3536824008136",
+      "packages/oot-core/dist/events.js": "c8ed06dbc2830b2ec4e2c937f2aa476b6a84675bc43a28e778fe7a172073c123",
+      "packages/oot-core/dist/experience-rules.js": "4c0c0e82bda1d860068b7df4b0c3c8aaf6caa0f708c2227a2ce59eea5d8d4ce9",
+      "packages/oot-core/dist/finale.js": "cba86348b9ee545efccb44325a4ccb86b8bc3d3e4105f38b3edcb7b38a9b090f",
+      "packages/oot-core/dist/index.js": "ff85aa76b2c82f83e1cb40ec6382c197c633277ed5031b6ebfd524d0b7489446",
+      "packages/oot-core/dist/jobs.js": "409123f74b0885efbf0b648e8e6cc239e7b13e04660b6fb7e04a65222368ce24",
+      "packages/oot-core/dist/model.js": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+      "packages/oot-core/dist/office.js": "de41bdcf8f15d2bbf7fa57b67cbaacbf7e1c956cdbab4137c66f9956ade63090",
+      "packages/oot-core/dist/period-preview.js": "757426d44a4903a7f2b45c9c9ddc5cf140d26030d28ccbf4e5e07245419703a1",
+      "packages/oot-core/dist/preview.js": "3ed9fe28835554e9abd59e837853739bb6368d76bc0baf6207d28e669a3fbfb1",
+      "packages/oot-core/dist/projects.js": "8649052b9b267189c0877a4a546c0941c24aea131fbc90c97ce9160539b8d19a",
+      "packages/oot-core/dist/settlement.js": "114ff7402fe8b3c5cf9b8978b1275120ad5b1c1bc26d4cd4764591a13bde4cbc",
+      "packages/oot-core/dist/simulation.js": "3ea595498d74a39d60c0e3a0157e1a1629d4e6be5f990743e0608dd97cdd4d25",
+      "packages/oot-core/dist/version.js": "4e8c283d095d2b96d331ca398a6c06720f2cbd4594a9c4a893c1f0ddbf4d45ef",
+      "packages/oot-content/dist/browser.js": "2c3a0de94c339898734e1c84106b3d6c18a2acb26a00c63717faa80caee447e8",
+      "packages/oot-content/dist/index.js": "4a539f6262e460942b77242c4e344ebd44e5c8c15cd890d534a2f37ae6da7f68",
+      "packages/oot-content/dist/presentation.js": "2d27eb0a1e34bf88b1d27204859f78ce0606d56264372a7225e97e26a265b277",
+      "packages/oot-persistence/dist/browser.js": "88284eebb14f0841bee9fb4fed0d7cf5f0a99f5f92f35048b50df5415fed315d",
+      "packages/oot-persistence/dist/index.js": "240896c6164f50ce9b8e1571ebf3a60bf6db81d14e8710eed871451ff71e1969",
+      "packages/oot-persistence/dist/shared.js": "8fe441f9b36480cef871e25aa14c2992b470345b8531483b5a4933bb3d2d8f6a"
+    },
+    "evidence": {
+      "harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/p2-3f9dd43-24ab/snapshot.json": "b7b2fbd5ec90599dddc880452ad75f16bc6a0e325a7aa4930f63f1b77f729108",
+      "harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-check/manifest.json": "3bff5a805bff69b228c635086f8f6d37d9b4beefd36fad578f4a8b4f1da76c8c",
+      "harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-integrated/training.json": "780e6c8fce3d19a77f656ac9a01da4e7983a3cb3b7b9a2a9d7214bdf894095e3",
+      "harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-check/summary.json": "434d5acdcf8f529838e2fbc36e08d93f17c2e045a036e8c31a8728003fdbb4f0",
+      "harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/calibrate-1/driver/journal.jsonl": "14fa64ad49ec176fba40632ac01eb085f4b7f02115a8bb5542c5315646ae4396",
+      "harness/m07/vf5-ed296d3d8df470052d52/protocol.json": "3a5c9073dfef0e01b19f0a71e707f1d1df688055a61d1a88bf2c8891c3eadbf5",
+      "harness/m07/vf5-ed296d3d8df470052d52/first/verdict.json": "bd1b06091601a403969ec777e3cb6ebf446437311a720ff36deea9176e2fbeb0",
+      "harness/m07/vf5-ed296d3d8df470052d52/long-current/verdict.json": "729eb902da1bfb7d6ad68a7c6d22e1a3049014cd35527e6215ece055e5e9ba1c",
+      "harness/m07/vf5-ed296d3d8df470052d52/long-c68541d/verdict.json": "038e8e5a113ceede8dde8f19b1889b1f1b9d81acc1659ace4dd001c796e82d20",
+      "harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/vf5-build-w3/current.json": "f0c2a1862785cf0ad4638fbc17d4229473b654e2bc6879a2b9cfe4b17f6ee615",
+      "harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/vf5-3f9dd43-proof/proof.log": "70b58dc901251aa5d80b8ce107ca960a72658650b585059081b1e83010dced01",
+      "harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-check/traces.json": "a04a228305195d1c7d5fad01914a437c9eaa51f3baba6c19a9c07192799a584b",
+      "harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-offline/verdict.json": "212525be4c7230787dc9e0b0bb5bd063ccf74e31ba880b56311697a12af3a1b4",
+      "harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-audio/run.log": "eaba914d6dd025b83848b8ae9c118ff36eb33ed17d91cfb7720ff636112e73fc",
+      "harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-check/planning.log": "5f9b9f3ebc94324b14d8dd39c0521ae1e413850b7cd9a44e55bd4455ba580947"
+    },
+    "webEvidence": "9467678e67652d542a3b4bb16419c201d1d973c71d0c381db616291dd61e25fc",
+    "output": "harness/m07/phase2-7001-8000",
+    "limits": {
+      "scope": "M0.7 Phase 2 only, loadContent (m0.6-1). No office-2 or M6 balance claim.",
+      "policy": 4,
+      "days": 60,
+      "range": {
+        "first": 7001,
+        "last": 8000,
+        "pairedThrough": 7200
+      },
+      "main": [
+        "value",
+        "greedy",
+        "random",
+        "no-clarify",
+        "clear-only"
+      ],
+      "coupled": "same seeds. Reuse main value and random. Seven fixed variants on first 200 only.",
+      "chapter": "after settling slot 56, before next command. cash - active advances - loan >= 0 and not bankrupt",
+      "mainGates": {
+        "chapterSurvival": "value >= 75%, leads greedy and random each by >= 30 pp",
+        "randomRisk": "60 days bankrupt 40–70% inclusive",
+        "characterCoverage": "4 value service shares each >= 3%",
+        "clarification": ">=30 closed novice each, no-clarify breach rate > 2 * value breach rate"
+      },
+      "checks": {
+        "income": "sum advance/delivery/breach at slots <56, energy60 / none - 1 <= 10%",
+        "overwork": "always income < energy60",
+        "night": "night 60-day bankruptcy > none",
+        "tip": "actual always-policy tip with team min mood <50, choose separately then 28 slots or bankrupt. Liquid minus 20000 if bankrupt. Strict decline wins >=25% of >=30 including ties."
+      },
+      "diagnostics": "days 14–21 sustained solvency, old cash, tolerance 1, mood bins, crisis, attendance and failure prefixes",
+      "p2": "rescue >0 and random-loan bankruptcy 30–70%, solo niche >=100/1000. Report separately.",
+      "failure": "One exclusive run. Flush claim before computation. Keep failures. If interrupted, commit diagnosis and journal SHA, skip every prior claim. No replacement, gaps fail. No tuning or reusing this queue."
+    }
+  },
+  "notOpened": true,
+  "destinationFree": true
+}

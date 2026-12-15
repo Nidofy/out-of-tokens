@@ -1,0 +1,108 @@
+{
+  "scope": "read-only integer recount; exit 0 means consistent, not necessarily passed",
+  "training": true,
+  "range": {
+    "first": 1,
+    "last": 100,
+    "pairedThrough": 100
+  },
+  "reportSha256": "434d5acdcf8f529838e2fbc36e08d93f17c2e045a036e8c31a8728003fdbb4f0",
+  "journalSha256": "14fa64ad49ec176fba40632ac01eb085f4b7f02115a8bb5542c5315646ae4396",
+  "passed": true,
+  "mainGates": {
+    "chapterSurvival": true,
+    "randomRisk": true,
+    "characterCoverage": true,
+    "clarification": true
+  },
+  "checks": {
+    "income": true,
+    "overwork": true,
+    "night": true,
+    "tip": true
+  },
+  "n": 100,
+  "pairs": 100,
+  "commands": 458520,
+  "branches": 19403,
+  "rows": {
+    "value": {
+      "solvent": 81,
+      "continuous": 80,
+      "bankrupt": 1,
+      "closed": 466,
+      "breached": 15
+    },
+    "greedy": {
+      "solvent": 11,
+      "continuous": 9,
+      "bankrupt": 77,
+      "closed": 60,
+      "breached": 0
+    },
+    "random": {
+      "solvent": 19,
+      "continuous": 17,
+      "bankrupt": 50,
+      "closed": 67,
+      "breached": 0
+    },
+    "no-clarify": {
+      "solvent": 63,
+      "continuous": 61,
+      "bankrupt": 11,
+      "closed": 1095,
+      "breached": 291
+    },
+    "clear-only": {
+      "solvent": 68,
+      "continuous": 68,
+      "bankrupt": 4,
+      "closed": 0,
+      "breached": 0
+    }
+  },
+  "service": {
+    "bluewhale": 7512,
+    "qwen": 6708,
+    "llama": 4740,
+    "mistral": 3037
+  },
+  "total": 21997,
+  "incomeCents": {
+    "value": 91209938,
+    "energy60": 99491812,
+    "always": 76125773,
+    "night": 7785815
+  },
+  "chapterCashCents": {
+    "value": 14709938,
+    "energy60": 22962092,
+    "always": -1230467,
+    "night": -69898545
+  },
+  "risk": {
+    "value": 1,
+    "energy60": 4,
+    "always": 96,
+    "night": 100
+  },
+  "tips": {
+    "events": 208,
+    "eligible": 173,
+    "decline": 47,
+    "accept": 22,
+    "tie": 104
+  },
+  "loan": {
+    "bankrupt": 53,
+    "rescued": [],
+    "harmed": [
+      4,
+      86,
+      92
+    ]
+  },
+  "solo": 0,
+  "paidSolo": 0
+}

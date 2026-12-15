@@ -97,3 +97,33 @@ W2 固定 [ba23fc9](../harness/reviews/phase2-w2-ba23fc9-packet.md)。两条旧�
 - [原清单报警](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-integrated/old.log.stderr.log)后逐资源核查 [A01 新增量](M6_BASELINE.md)。[生产离线](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-offline/verdict.json)全部 357 件及单块恢复通过。[声音](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-audio/run.log)真实首音鼠标键盘各 1，静音和减少动效各 0。[首轮全量](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-integrated/commands.log) 574 测试通过，训练和自然轨迹两个 JSON 与 E5 各自逐字节相同。先独立归档，再核对 VF5 资格和批次。
 
 [W3 登记包](../harness/reviews/phase2-w3-3f9dd43-packet.md)绑定 3f9dd438aef11a2e8460ff457692a301e8172c32。全量导出、独立检查、构建清单和 A01–A03 比对通过。前台资格 6/6，注册目录 harness/m07/vf5-ed296d3d8df470052d52。先 `node harness/phase2/vf5-read.mjs harness/m07/vf5-ed296d3d8df470052d52` 查看占用，有 start 禁止重新启动该步。当前卡 VF5，首次未开始时仅 T0 执行 `node harness/phase2/vf5-batch.mjs first harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/vf5-build-w3 harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/vf5-pre-w3`。
+
+## P2-W3 正式 VF5 和长驻裁决
+
+**PASS，限本机适用分支。** 产品 3f9dd438aef11a2e8460ff457692a301e8172c32，注册 dbac0ece9321ed4b7220c572a651f7e3a7de4e10。[只读重算](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/vf5-3f9dd43-proof/proof.log)全等，协议签名一致、6 场景 × 8 个负例均被拒、每次独立预检有效、页面和窗口已关闭。生产和探针哈希见 [W3 包](../harness/reviews/phase2-w3-3f9dd43-packet.md)。操作系统 reduce，游戏 full，当前实际 full，两旧版实际 still。不能推断系统 no-preference、真机触控、200% 字号、其他硬件、整体 Visual Freeze 或原生 DSH。
+
+[首批原件](../harness/m07/vf5-ed296d3d8df470052d52/first/verdict.json) 36/36，6,480 计量帧与 432 次真实输入。单样本就绪最大 462.4 ms，最长观察帧 20.7 ms，无缺样、可见性变化、≥250 ms 帧。下表每列均按就绪中位数 / 合帧 p95 / 合输入 p95 列毫秒。12 个对比的最大回退为 +5.814%，≤10%。首批 1/1，唯一确认 0/1，首批通过无权启用。
+
+|人数|1745653|c68541d|3f9dd43|
+|---|---|---|---|
+|4|316.70 / 8.6 / 14.3|268.40 / 8.6 / 14.8|252.85 / 8.8 / 14.4|
+|12|419.55 / 8.7 / 15.3|404.80 / 8.6 / 15.1|323.70 / 9.1 / 14.6|
+
+十二人各 1/1，≥600 秒，60 个十秒窗全部 2 次真实输入，分别 120 次。零 >50 ms 帧、长任务、可见性变化和异常。下列堆为 JS 观察值，含探针记录，非泄漏排除证明。
+
+|长驻原件|秒 / 帧|首十窗 / 末十窗 p95|输入 p95 / 最长帧 ms|堆首 / 末 / 峰值 B|61 点回落|
+|---|---|---|---|---|---|
+|[3f9dd43](../harness/m07/vf5-ed296d3d8df470052d52/long-current/verdict.json)|605.0003 / 72,598|8.7 / 8.6|13.9 / 19.1|18,577,416 / 32,311,547 / 32,914,839|28|
+|[c68541d](../harness/m07/vf5-ed296d3d8df470052d52/long-c68541d/verdict.json)|605.0004 / 72,597|8.5 / 8.6|13.5 / 16.8|16,245,490 / 26,427,344 / 30,732,932|45|
+
+两端均无单调堆增长，末十窗 ≤ 首十窗 ×1.10。两轮 605 秒期间只等待进程，未并行构建、训练或复核。禁止追加性能批。下一项为 P2-V3，先复查登记与冻结驱动，单次运行前不得用正式样本作训练。
+
+## P2-V3 M05-03 单次执行约束
+
+按[用户授权](PHASE2_M6_ASTRA_PERSISTENT_PROMPT.md)第二节、[M0.7](M0.7_PROTOCOL.md)和[M0.6 主门](M0.6_VALIDATION_PROTOCOL.md)。产品 3f9dd438aef11a2e8460ff457692a301e8172c32，经济 m0.6-1 / 0.16.4，策略 v4。完整 office-2 只签构建、程序和轨迹。所有阶段使用 [W3 归档](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/p2-3f9dd43-24ab/snapshot.json)和本地已构建目录逐输入比对。未改引擎或统计公式。
+
+- [首轮种子核对](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-seed-audit-1/inventory.json)检查 Git 全部引用与 reflog 内 harness 可达数据、当前及已忽略测试输出。显式 seed、范围字段、数列、CSV 表头与 gzip。3,386 份历史、3,493 份工作区、47 份已忽略证据无命中。两批 5,000 局逐策略核验 1001–2000、3001–4000。1–100 仅训练。历史另见 4001–4020、5001–5200、8101–8120、8201–8400、9101–9300、9501–9505、9601–9700。范围仅本机可见证据，不声称外部未见。启动前分别重新检查，存档目录排除。
+- [固定门槛](../harness/phase2/m07-guard.mjs)依据原协议。仅一次 7001–8000，每种子五策略 60 天。7001–7200 是主批子集，value 和 random 各复用一次，外加 7 个变体。小费在真实 always 分支 <50 处，接与拒同源 choose 结槽再各 28 槽或至破产。平局计入，净现金减未结预付、贷款和破产 20000。贷款和角色 P2 另列，不能反调。原始逐命令、分叉、首次危机、日结、出勤、哈希等仅写 `harness/m07/phase2-7001-8000`，每颗种子 gzip 一个文件。
+- [演练](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-guards-1/guard.json) 21 个负例和 5 格式检测。仅用训练日志截断、乱序、重复、已消耗、缺字段及门槛异常。中断和失败都跳过已认领。独立[整数分复算](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-audit-training-1/audit.json)不导入游戏、策略或原报表，核对四个主门与四个专项及 P2。退出 0 仅指一致，业务看 passed。
+- T0 唯一入口 `pnpm exec tsx harness/phase2/m07-vault.mjs` 后加动作。probe 无副作用。冻结后先核 seal.json 与 Git 固定包，open 单独写 0 消耗记录，再提交。仅当记录匹配且目标不存在，方能 launch。先排他创建目录和 attempt，再在每次第一条命令之前同步刷盘 claim，写入并解压校验才记 complete。任何输出失败都不可换目录或重启同一步。正常结束后只可读 `m07-report.mjs` 和 `m07-audit.mjs`。
+- 进程中断须先停止同一写进程，保留原目录、日志、未完成文件，核实 journal 整行、连续前缀和每个完成件哈希。将实际故障 reason、journalSha256 和 preserveEveryClaim 为 true 的 recovery.json 写在本轮 m07-freeze/，连同中断原件本地提交。仅在输入未变且仍有未认领后缀时 T0 可执行一次 resume。跳过每个 claim，包括孤立和失败。末行不完整、无可核对前缀、二次故障或缺样一律不签，已认领不可替补。失效只另立新协议。未使用任何 M6 样本。

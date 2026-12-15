@@ -1,3 +1,7 @@
+2026-12-15 **P2-V3 驱动待冻结**　产品 3f9dd43，[执行约束](PHASE2_LEDGER.md)与[只读预检](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-v3-check/commands.log)合格。7001–8000 消耗 0。仅 T0 在没有已建 seal、open 和正式目录时执行 `pnpm exec tsx harness/phase2/m07-vault.mjs freeze`。G0 HOLD。
+
+2026-12-15 **VF5 和双侧长驻 PASS**　产品 3f9dd438aef11a2e8460ff457692a301e8172c32，适用分支及原件见 [W3 结果](PHASE2_LEDGER.md)。禁止追加。当前卡 P2-V3，正式经营尚未启封，允许 harness/phase2、harness/m07、记录与规划。第一步核对 `node harness/phase2/m07-inventory.mjs`。G0 HOLD。
+
 2026-12-15 [W3 固定包](../harness/reviews/phase2-w3-3f9dd43-packet.md)　产品 3f9dd438aef11a2e8460ff457692a301e8172c32，独立全量、资格与登记通过。按 [W3 台账](PHASE2_LEDGER.md)和 [注册协议](../harness/m07/vf5-ed296d3d8df470052d52/protocol.json)核 start 后执行余下步骤。G0 HOLD。
 
 2026-12-15 **W3 诊断和程序回归完成，待固定**　[D060](DECISIONS.md)仅调整 Web 绘制、标签和气泡更新。当前卡 P2-W3，先在新产品归档复查 [A01 和轨迹](PHASE2_LEDGER.md)，再按原协议预检。前两产品均封账。7001–8000 未启封，G0 HOLD。

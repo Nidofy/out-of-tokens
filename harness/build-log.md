@@ -1,3 +1,7 @@
+2026-12-15　[P2-V3 冻结前检查](./m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-v3-check/commands.log)完成。产品 3f9dd43，Web 六组短测及两端长驻重算通过。训练报告等价、独立整数分核算、21 个拒绝用例、临时目录及历史种子核查通过。未生成正式样本。
+
+2026-12-15　[W3 重算](./m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/vf5-3f9dd43-proof/proof.log)通过，3f9dd438aef11a2e8460ff457692a301e8172c32 正式首批 36，确认未启用，长驻各 605 秒。下一项为 M05-03 冻结。[首轮种子核对](./m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/m07-seed-audit-1/inventory.json)未见 7001–8000 明确用种。
+
 2026-12-15　[W3 快照与注册](../harness/reviews/phase2-w3-3f9dd43-packet.md)。3f9dd438aef11a2e8460ff457692a301e8172c32 归档摘要 3a88017377979c396cdaf6f39c651c5f2bd7db70696bca6e8888847b8fe07b91。冻结依赖离线安装和 574 测试成功。已核双基线生产与插桩哈希相同，当前产物不同，六场景预检通过。正式状态看对应 start 与 verdict。
 
 2026-12-15　P2-W3 [最终检查](./m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-check/commands.log)，62 文件 574 测试、A01、命令轨迹与校准重算通过。两次清单 JSON SHA-256 同为 3bff5a805bff69b228c635086f8f6d37d9b4beefd36fad578f4a8b4f1da76c8c。保留 [W2 失败、W3 限定诊断和整帧差异](../docs/PHASE2_LEDGER.md)。下一项为新 SHA 独立归档复验。

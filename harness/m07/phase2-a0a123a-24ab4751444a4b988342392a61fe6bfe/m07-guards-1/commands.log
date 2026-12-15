@@ -1,0 +1,2 @@
+$ node harness/phase2/m07-selftest.mjs => guard.json exit=0
+$ pnpm exec tsx harness/phase2/m07-vault.mjs probe => probe.json exit=0
