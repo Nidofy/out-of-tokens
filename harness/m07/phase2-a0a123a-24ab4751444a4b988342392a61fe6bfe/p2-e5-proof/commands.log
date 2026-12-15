@@ -1,0 +1,1 @@
+$ node harness/phase2/equivalence.mjs "$run/p2-a0810db-24ab/snapshot.json" "$run/e5-recheck/manifest.json" "$run/p2-a0810db-24ab-local-store/manifest.json" "$run/e5/traces.json" "$run/p2-a0810db-24ab-local-store/traces.json" => equal.json exit=0

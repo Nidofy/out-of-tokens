@@ -1,3 +1,5 @@
+2026-12-15 [固定 a0810db](reviews/phase2-e5-a0810db-packet.md)。归档离线安装和全量检查、清单与 A01–A03 复算成功。主树与归档的产品文件差异只含 CRLF 到 LF，构建、离线资源与原始轨迹一致。
+
 2026-12-15 [Phase 2 E0–E5](../docs/PHASE2_LEDGER.md)，入场 a0a123a，执行 [D058](../docs/DECISIONS.md)。[运行目录](harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/commands.log) 下 e1–e5 逐步保留 100 种子两套输出、红测、失败与诊断。E5 训练四主门四专项通过。旧 fixtures 原件不变，保留旧哈希投影断言并加新全量断言。沙箱回环 EACCES 后在获准环境重跑 DSH 9 项和全量 562 项成功。A01 在原比较失败后验证完整清单与版本投影，三段 12/21/14 行、算例 44 行通过。A02/A03 两版全量跟踪均留存。未消耗 7001–8000、M6 队列或 VF5 正式批。
 
 2026-12-15 [Phase 2 交接](../docs/PHASE2_M6_ASTRA_PERSISTENT_PROMPT.md) 和 D057。入场 44bd30d，产品相对 2f86516 零差异。前后两次 `pnpm check` 均退出 0，各 59 文件 541 测试，Web/DSH 构建通过。PowerShell 7.7 解析两段指令无误，`node harness/phase2/verify-planning.mjs` 复算 10 页、161 个链接及 Prompt 的 24 个链接、18 卡、29 例、63 决策、32+13 审查编号、7 个现场来源指纹，基线 12/21/14 行及平衡 44 行一致。第 0–1 章外部盲测延期、非阻塞，P01/P02 保留。

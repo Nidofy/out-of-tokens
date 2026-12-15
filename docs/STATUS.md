@@ -1,3 +1,5 @@
+2026-12-15 [Phase 2 候选固定包](../harness/reviews/phase2-e5-a0810db-packet.md)　产品 a0810db7a0d8dd19bb12639dfc816d195880634f，规划参照 d4c49e9。独立归档检查、构建与 A01–A03 重现。下一步按 P2-V 验证驱动与前台资格，尚未启封。
+
 2026-12-15 **Phase 2 经营训练已过，正式未启封**　0.16.4，office-2 完整战役与 m0.6-1 经济切片分列。见 [E0–E5 运行台账](PHASE2_LEDGER.md)。60 文件 562 测试通过，A01 差异已核，A02/A03 已取证。当前卡 P2-V，按[正式指令](PHASE2_M6_ASTRA_PERSISTENT_PROMPT.md)进行独立归档、驱动等价验证和 Web 预检。正式经营、当前产品 VF5 和长驻已用 0。R00/R01 未冻结，G0 HOLD，R10 禁止开工。下文各项依日期保留。
 
 2026-12-15 **当前入口**　直接执行 [Phase 2 收口与 M6 开发准备 Prompt](PHASE2_M6_ASTRA_PERSISTENT_PROMPT.md)。[D057](DECISIONS.md) 确认第 0–1 章 5–10 人外部盲测延期、非阻塞、未执行。下方旧条目及历史审查包不再据此阻塞任何阶段。M6 中后期测试另排。
