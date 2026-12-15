@@ -1,3 +1,5 @@
+2026-12-15 [W2 固定包](../harness/reviews/phase2-w2-ba23fc9-packet.md)　产品 ba23fc9baa82a284e3eefaff51f3eda7c1072a2a，点验、离线、声音及新窗口资格通过。当前卡 VF5，仅允许运行 [W2 登记](../harness/m07/vf5-fd322063950467ad6687/protocol.json)尚未执行的步骤。G0 HOLD。
+
 2026-12-15 **P2-W2 首次输入修复待重新固定**　[a0810db 两批 VF5](PHASE2_LEDGER.md)均输入超线，FAIL，禁止第三批，未做长驻。D059 提前无声准备音频上下文并处理异步恢复，生产包离线、音频实测及 570 项程序回归通过。下一步只在新产品快照复验。7001–8000 未启封，G0 HOLD。
 
 2026-12-15 **P2-V 预检通过，尚无正式批**　产品 a0810db，见[预登记](../harness/m07/vf5-203b08367655dc9e47cb/protocol.json)与[运行台账](PHASE2_LEDGER.md)。原策略训练校准完成，贷款和角色 P2 开放。先原样执行 VF5 唯一首批。7001–8000 和 M6 继续封存。G0 HOLD。

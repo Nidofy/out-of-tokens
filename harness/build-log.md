@@ -1,3 +1,5 @@
+2026-12-15 [固定 ba23fc9](reviews/phase2-w2-ba23fc9-packet.md)。完整归档复验 570 项，三端与双基线物料已核。24 次额外诊断与 6 个可见窗口资格检查通过。新协议只绑定 ba23fc9 物料，a0810db 原失败封存。
+
 2026-12-15 [P2-W1/W2](../docs/PHASE2_LEDGER.md)。a0810db 两批 72 个合法样本相对输入 FAIL。24 次归因观察、5 + 1 + 2 个音效先红测试，保留失败和实际浏览器复核。D059 修订后 pnpm check 61 文件 570 项。原 A01 与变化的入口哈希不符，新清单核对后通过。E5 数值与轨迹输出逐字节复现。旧产品性能封账，正式经营未启用。
 
 2026-12-15 P2-V。a0810db [驱动校准](harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/calibration-verify/summary.json)成功，六个无头场景初轮关闭按钮识别失败，修复后全通过。[前台预检](harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/vf5-pre-1/run.log)通过。[三版预登记](harness/m07/vf5-203b08367655dc9e47cb/protocol.json)，[48 个反例](harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/vf5-bounds/bounds.log)均拒绝。pnpm check 60 文件 562 项、git diff --check 和 A01 通过。未启封经营样本或运行正式性能批。
