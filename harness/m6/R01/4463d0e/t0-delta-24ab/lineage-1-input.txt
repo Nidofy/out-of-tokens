@@ -1,0 +1,34 @@
+// Source-repository-only evidence, no writes. Read committed Git blobs and original compressed bytes.
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import {createHash} from 'node:crypto'
+import {gunzipSync} from 'node:zlib'
+const rev2='d4c49e96878dcac5994a985854d982f255b84a22',first='bdaeda08211c9824ef90437bd0f8ee0a6cb74625'
+const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024})
+const sha=x=>createHash('sha256').update(x).digest('hex'),source=(id,p)=>git('show',id+':'+p).replaceAll('\r','')
+const blocks=s=>Array.from(s.matchAll(/^\x60{3}js\n([\s\S]*?)^\x60{3}\n[\s\S]*?^\x60{3}text\n([\s\S]*?)^\x60{3}/gm),m=>({input:m[1],output:m[2]}))
+const previous=blocks(source(first,'docs/M6_BALANCE_PROTOCOL.md'))[0]
+const raw=gunzipSync(fs.readFileSync('harness/m6/R01/b43179d/contract-24ab/bdaeda0-input.txt.raw.gz'))
+assert(raw.equals(Buffer.from(previous.input)))
+const probes={}
+for(const name of ['BASELINE','BALANCE_PROTOCOL']){
+ const path='docs/M6_'+name+'.md',base=blocks(source(rev2,path))
+ assert.equal(base.length,name==='BASELINE'?3:1)
+ assert.deepEqual(blocks(fs.readFileSync(path,'utf8').replaceAll('\r','')),base)
+ probes[path]=base.map(x=>({input:sha(x.input),expected:sha(x.output),expectedLines:x.output.trimEnd().split('\n').length}))
+}
+const product='3f9dd438aef11a2e8460ff457692a301e8172c32',phase2='572bb80db6e57b6904eaee4c59d71a627ad6adec',r00='b43179dac0bfc1e19d14231c4815e04d916065d4',r01='4463d0e46f59c02bbc554ee6a14280dc2c57a044',record='ec64054ed4795b228f2cdbe2aad0946f318b120a'
+const entries=commit=>git('ls-tree','-r','-z',commit).split('\0').filter(Boolean)
+const rows=commit=>entries(commit).filter(row=>{const p=row.split('\t')[1];return /^(apps|packages|content|art|scripts)\//.test(p)||!p.includes('/')&&!['README.md','AGENTS.md'].includes(p)})
+const reference=rows(product)
+const productChecks=[]
+for(const commit of [product,'47487e0b7bad504988712b861b4ea8103f86b586',phase2,r00,r01,record]){
+ const current=rows(commit)
+ assert.deepEqual(current,reference)
+ productChecks.push({commit,productBlobs:current.length,treeRowsSHA256:sha(current.join('\n')+'\n')})
+}
+const paid=entries(phase2).filter(s=>s.includes('\tharness/m07/phase2-7001-8000/'))
+assert.equal(paid.length,1003)
+for(const commit of [r00,r01,record])assert.deepEqual(entries(commit).filter(s=>s.includes('\tharness/m07/phase2-7001-8000/')),paid)
+console.log(JSON.stringify({first,sourceBytes:raw.length,sourceHash:sha(raw),equalBdaeda0BlobInput:true,rev2,probes,paid:paid.length,productChecks},null,2))

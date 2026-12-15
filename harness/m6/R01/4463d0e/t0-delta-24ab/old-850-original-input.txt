@@ -1,0 +1,37 @@
+// Reproduce the historical counterexample without touching the four canonical probes.
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {spawnSync} from 'node:child_process'
+import {createHash} from 'node:crypto'
+import {gunzipSync} from 'node:zlib'
+const root='harness/m6/R01/b43179d/contract-24ab/'
+const archive=fs.readFileSync(root+'bdaeda0-input.txt.raw.gz')
+const original=gunzipSync(archive)
+const display=fs.readFileSync(root+'bdaeda0-input.txt')
+assert(original.equals(Buffer.concat([display,Buffer.from([10])])))
+const source=original.toString('utf8')
+const digest=s=>createHash('sha256').update(s).digest('hex')
+assert.equal(digest(source),'2c49718649d06684bf235fc54abc43e28734647aee5c0cf117166d3493f20066')
+assert.equal(digest(archive),JSON.parse(fs.readFileSync(root+'manifest.json','utf8')).files['bdaeda0-input.txt.raw.gz'])
+assert.equal(digest(display),'054fb6e3ef83b7252ec9ad85992558f8d23d2061598ec31f6256851048640034')
+assert.equal(digest(fs.readFileSync(root+'old-850-input.txt')),'0624b7554765d43caa572cb6565f91e79736942fb11e541de8bd31ab1b37e935')
+const against=source.replace("['low',900]","['low',850]").replace('[0,900,1000,1100,1000]','[0,850,1000,1100,1000]')
+ .replace('-20*+(r.L>=100)','-20*+(r.L>=100)-15*+(price<900)')
+ .replace('    for(const n of [2,4]){', "    console.log('compare',key,id,win(best,90,2),win(best,90,4))\n    for(const n of [2,4]){")
+const run=input=>{
+  const p=spawnSync(process.execPath,['--input-type=module'],{cwd:'apps/sim-cli',input,encoding:'utf8'})
+  return {sha:digest(input),exit:p.status,stdout:p.stdout.split('\n'),stderr:p.stderr.split('\n')}
+}
+const historical=run(source),negative=run(against)
+console.log(JSON.stringify({scope:'bdaeda0 reviewed design fixture and adverse 850 variant. Both original assertions retained.',historical,negative},null,2))
+assert.equal(historical.exit,0)
+assert(historical.stdout.includes('grid 4 0.3148/0.0016/0.0018'))
+assert.equal(negative.exit,1)
+assert(negative.stderr.join(' ').includes('AssertionError'))
+assert(negative.stdout.includes('compare tea qwen.2.5 1 1'))
+
+const previous=JSON.parse(fs.readFileSync(root+'old-850/result.json','utf8'))
+for(const key of ['historical','negative']){
+  const current=key==='historical'?historical:negative
+  assert.deepEqual([current.exit,current.sha,current.stdout],[previous[key].exit,previous[key].sha,previous[key].stdout])
+}

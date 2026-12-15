@@ -1,0 +1,5 @@
+$ pnpm check => check.log exit=0
+$ git diff --check => diff.log exit=0
+$ node harness/phase2/verify-planning.mjs => planning.log exit=0
+$ git status -sb => status.log exit=0
+$ git log -6 --oneline => latest.log exit=0

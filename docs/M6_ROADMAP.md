@@ -13,7 +13,7 @@
 
 按 [D057](DECISIONS.md)，第 0–1 章 5–10 人外部盲测延期、非阻塞，未执行。任何阶段都不等待这批玩家。后续 P01 内部切片与 P02 中后期形成性测试保留各自用途。本表只约束 M6。[Phase 2 执行 Prompt](PHASE2_M6_ASTRA_PERSISTENT_PROMPT.md) 单列平衡和性能工作。真机字号、完整动态与真实 DSH 分项留证，不作为 Web 规划前置。
 
-**T4 当前对象**　[4463d0e 定点包](../harness/reviews/m6-r01-4463d0e-packet.md)，双份独立完整归档，各自逐文件核过。T0 的全检不能签 R01，T4 回报后处理 P0/P1 与逐项风险。
+**R01 首评 FAIL**　[4463d0e 定点包](../harness/reviews/m6-r01-4463d0e-packet.md)与[独立报告](../harness/reviews/m6-r01-4463d0e-t4.md)。1 项 P1 阻断 R10，另 3 项 P2、1 项 P3。[D063](DECISIONS.md) 与[分项处置](M6_DECISIONS.md)登记更正和责任，含[原始字节入口及复算](../harness/m6/R01/4463d0e/t0-delta-24ab/summary.md)。在新目标复审前不解除 G0 HOLD。
 
 **R01 送审入口**　上游目标 [b43179d](../harness/reviews/m6-r00-b43179d-packet.md)，记录提交 ab61779。A02 原轨迹、A03 原证据及预期、当前公开边界、合同精度和旧版园区见 [T0 证据](../harness/m6/R01/b43179d/contract-24ab/summary.md)。七份输入和两轮 ID [按行列出](../harness/m6/R01/b43179d/contract-24ab/sources-1/result.json)。现版引用与游标缺口由 T1 R10 首测，历史 850‰ 反例及角色集中风险由 R30/R50 复验。D062 送审不代签。R10 草案在任务卡内，须以新目标的独立结论和 G0 裁决补齐依赖。
 

@@ -18,6 +18,8 @@
 
 ## R01 · A02/A03 锁定输入与映射预期
 
+**历史价格探针的复现**　[首评](../harness/reviews/m6-r01-4463d0e-t4.md)发现 4463d0e 包中展示用文本比原件少一个末尾 LF，直接读展示版会在外层源哈希处失败。改用[原始字节入口](../harness/m6/R01/4463d0e/t0-delta-24ab/old-850-original-input.txt)校验并解压留档，命令及断言见[复验表](../harness/m6/R01/4463d0e/t0-delta-24ab/summary.md)。外层退出 0、历史子程序退出 0、850‰ 全局替换子程序触发原断言退出 1 才是已复现。
+
 [原引擎轨迹](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/traces-entry.json)、[0.16.4 全量命令及状态](../harness/m6/R01/b43179d/contract-24ab/before/traces.json)、[复核输入](../harness/m6/R01/b43179d/contract-24ab/historic-1-input.txt)和[逐前缀索引](../harness/m6/R01/b43179d/contract-24ab/historic-1/result.json)均使用 office-2。序号计执行完成的命令数，0 为初态。每行含原命令文本、哈希、事件、原状态与投影哈希、board/event/quality/clarify 游标、两类流水哈希。下表为定位入口。按 ID 比对时先核 commandsHash，再从首个分歧的前一状态缩小。严禁按版本字段之外的变化重新生成期望。
 
 | 测例 | 输入与长度 | 固定检查点 | 0.16.4 终态 SHA-256 |

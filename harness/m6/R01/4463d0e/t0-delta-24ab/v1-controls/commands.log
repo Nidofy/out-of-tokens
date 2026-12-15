@@ -1,0 +1,1 @@
+$ pnpm exec vitest run apps/sim-cli/experience-activity.test.ts apps/sim-cli/persistence-migration.test.ts apps/sim-cli/experience-checkpoint.test.ts apps/sim-cli/experience-ui.test.ts --reporter=verbose => vitest.log exit=0

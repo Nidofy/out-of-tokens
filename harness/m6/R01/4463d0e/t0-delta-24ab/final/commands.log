@@ -1,0 +1,17 @@
+$ pnpm check => check.log exit=0
+$ git diff --check => diff.log exit=0
+$ node harness/phase2/verify-planning.mjs => planning.log exit=0
+$ git diff --exit-code 3f9dd438aef11a2e8460ff457692a301e8172c32 -- apps packages content art scripts package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json eslint.config.js => product.log exit=0
+$ node harness/phase2/traces.mjs "$run/traces-entry.json" => traces.json exit=0
+$ pnpm exec tsx harness/phase2/manifest.mjs => manifest-build.json exit=0
+$ Get-Content -LiteralPath "harness/m6/R01/b43179d/contract-24ab/sources-1-input.txt" -Encoding utf8 -Raw | node --input-type=module => sources-1.json exit=0
+$ Get-Content -LiteralPath "harness/m6/R01/b43179d/contract-24ab/historic-1-input.txt" -Encoding utf8 -Raw | node --input-type=module => historic-1.json exit=0
+$ Get-Content -LiteralPath "harness/m6/R01/b43179d/contract-24ab/boundaries-1-input.txt" -Encoding utf8 -Raw | node --input-type=module => boundaries-1.json exit=0
+$ Get-Content -LiteralPath "harness/m6/R01/b43179d/contract-24ab/projection-1-input.txt" -Encoding utf8 -Raw | node --input-type=module => projection-1.json exit=0
+$ Get-Content -LiteralPath "harness/m6/R01/b43179d/contract-24ab/terms-1-input.txt" -Encoding utf8 -Raw | node --input-type=module => terms-1.json exit=0
+$ Get-Content -LiteralPath "harness/m6/R01/b43179d/contract-24ab/arithmetic-1-input.txt" -Encoding utf8 -Raw | node --input-type=module => arithmetic-1.json exit=0
+$ Get-Content -LiteralPath "harness/m6/R01/4463d0e/t0-delta-24ab/inventory-1-input.txt" -Encoding utf8 -Raw | node --input-type=module => inventory-1.json exit=0
+$ Get-Content -LiteralPath "harness/m6/R01/4463d0e/t0-delta-24ab/old-850-original-input.txt" -Encoding utf8 -Raw | node --input-type=module => old-850-original.json exit=0
+$ Get-Content -LiteralPath "harness/m6/R01/4463d0e/t0-delta-24ab/recount-1-input.txt" -Encoding utf8 -Raw | node --input-type=module => recount-1.json exit=0
+$ Get-Content -LiteralPath "harness/m6/R01/4463d0e/t0-delta-24ab/lineage-1-input.txt" -Encoding utf8 -Raw | node --input-type=module => lineage-1.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/R01/4463d0e/t0-delta-24ab/agreement-final-input.txt" | node --input-type=module => agreement.json exit=0

@@ -1,0 +1,25 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '054fb6e3ef83b7252ec9ad85992558f8d23d2061598ec31f6256851048640034'
+- '2c49718649d06684bf235fc54abc43e28734647aee5c0cf117166d3493f20066'
+
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/[eval1]:8:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async node:internal/modules/esm/loader:230:26
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:227:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '054fb6e3ef83b7252ec9ad85992558f8d23d2061598ec31f6256851048640034',
+  expected: '2c49718649d06684bf235fc54abc43e28734647aee5c0cf117166d3493f20066',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.16.0

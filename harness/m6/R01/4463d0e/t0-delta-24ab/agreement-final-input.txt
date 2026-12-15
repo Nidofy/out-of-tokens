@@ -1,0 +1,22 @@
+// Compare the retained and newly evaluated records. Change of stack path is not a scoring difference.
+import fs from 'node:fs'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+const r='harness/m6/R01/b43179d/contract-24ab',d='harness/m6/R01/4463d0e/t0-delta-24ab'
+const obj=p=>JSON.parse(fs.readFileSync(p,'utf8'))
+const h=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex')
+const summary=[]
+for(const f of ['sources-1','historic-1','boundaries-1','projection-1','terms-1','arithmetic-1','inventory-1','old-850-original','recount-1','lineage-1']){
+ const earlier=['inventory-1','old-850-original','recount-1','lineage-1'].includes(f)?d:r
+ const a=obj(earlier+'/'+f+'/result.json'),b=obj(d+'/final/'+f+'.json')
+ assert.deepEqual(a,b,f)
+ summary.push({f,hash:h(a)})
+}
+for(const [baseline,now] of [['traces','traces'],['build','manifest-build']]){
+ const a=obj(r+'/final/'+baseline+'.json'),b=obj(d+'/final/'+now+'.json')
+ assert.deepEqual(a,b,baseline)
+ summary.push({f:baseline,hash:h(a)})
+}
+const x=obj(r+'/old-850/result.json'),y=obj(d+'/old-850-original/result.json')
+for(const k of ['historical','negative'])for(const f of ['stdout','exit','sha'])assert.deepEqual(x[k][f],y[k][f])
+console.log(JSON.stringify({summary,oldFixture:y.historical.exit,negative:y.negative.exit,retainedNegative:true},null,2))

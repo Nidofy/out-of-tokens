@@ -1,0 +1,488 @@
+{
+  "scope": "R01 design vectors. Actual draw runs only on disposable one-number copies. No M6 implementation or validation seeds.",
+  "tests": [
+    {
+      "id": "qwen.2.5",
+      "weight": [
+        5,
+        15,
+        5,
+        30,
+        40,
+        5
+      ],
+      "m": 540,
+      "speed": 110,
+      "am": 120,
+      "pm": 100,
+      "morning": 713,
+      "afternoon": 594,
+      "energy59": 606,
+      "ref": 653,
+      "tenths": 653
+    },
+    {
+      "id": "qwen.2.5",
+      "weight": [
+        25,
+        5,
+        30,
+        0,
+        0,
+        40
+      ],
+      "m": 630,
+      "speed": 110,
+      "am": 120,
+      "pm": 100,
+      "morning": 832,
+      "afternoon": 693,
+      "energy59": 707,
+      "ref": 762,
+      "tenths": 762
+    },
+    {
+      "id": "kimi.1.5",
+      "weight": [
+        25,
+        5,
+        30,
+        0,
+        0,
+        40
+      ],
+      "m": 725,
+      "speed": 100,
+      "am": 80,
+      "pm": 100,
+      "morning": 580,
+      "afternoon": 725,
+      "energy59": 493,
+      "ref": 653,
+      "tenths": 653
+    },
+    {
+      "id": "kimi.k2",
+      "weight": [
+        25,
+        5,
+        30,
+        0,
+        0,
+        40
+      ],
+      "m": 880,
+      "speed": 85,
+      "am": 80,
+      "pm": 100,
+      "morning": 598,
+      "afternoon": 748,
+      "energy59": 509,
+      "ref": 673,
+      "tenths": 713
+    },
+    {
+      "id": "gemini.flash",
+      "weight": [
+        5,
+        15,
+        5,
+        30,
+        40,
+        5
+      ],
+      "m": 770,
+      "speed": 130,
+      "am": 100,
+      "pm": 120,
+      "morning": 1001,
+      "afternoon": 1201,
+      "energy59": 851,
+      "ref": 1101,
+      "tenths": 1101
+    },
+    {
+      "id": "bluewhale.v3",
+      "weight": [
+        5,
+        15,
+        5,
+        30,
+        40,
+        5
+      ],
+      "m": 415,
+      "speed": 100,
+      "am": 100,
+      "pm": 80,
+      "morning": 415,
+      "afternoon": 332,
+      "energy59": 353,
+      "ref": 374,
+      "tenths": 374
+    }
+  ],
+  "contributions": [
+    332,
+    268
+  ],
+  "loads": [
+    {
+      "units": 99000,
+      "denied": false,
+      "penalty": 0,
+      "rawPercent": 99,
+      "feature": 99
+    },
+    {
+      "units": 100000,
+      "denied": false,
+      "penalty": 0,
+      "rawPercent": 100,
+      "feature": 100
+    },
+    {
+      "units": 101000,
+      "denied": false,
+      "penalty": 0,
+      "rawPercent": 101,
+      "feature": 100
+    },
+    {
+      "units": 101490,
+      "denied": false,
+      "penalty": 0,
+      "rawPercent": 101.49,
+      "feature": 100
+    },
+    {
+      "units": 101500,
+      "denied": false,
+      "penalty": 1,
+      "rawPercent": 101.5,
+      "feature": 100
+    },
+    {
+      "units": 115000,
+      "denied": false,
+      "penalty": 5,
+      "rawPercent": 115,
+      "feature": 100
+    },
+    {
+      "units": 130000,
+      "denied": false,
+      "penalty": 10,
+      "rawPercent": 130,
+      "feature": 100
+    },
+    {
+      "units": 130001,
+      "denied": true,
+      "penalty": null,
+      "rawPercent": 130.001,
+      "feature": 100
+    },
+    {
+      "units": 131000,
+      "denied": true,
+      "penalty": null,
+      "rawPercent": 131,
+      "feature": 100
+    }
+  ],
+  "phased": [
+    {
+      "n": 2,
+      "demand": 40,
+      "slotsPerPhase": 6,
+      "wpPerSlot": 5,
+      "peak": 0.6666666666666666,
+      "peakSecondOccupied": 1.3333333333333333,
+      "incorrectAggregate": 1.3333333333333333
+    },
+    {
+      "n": 3,
+      "demand": 60,
+      "slotsPerPhase": 6,
+      "wpPerSlot": 5,
+      "peak": 0.6666666666666666,
+      "peakSecondOccupied": 1.3333333333333333,
+      "incorrectAggregate": 2
+    }
+  ],
+  "gross": [
+    {
+      "income": 10000,
+      "cost": 7600,
+      "g": 24,
+      "floorApplies": true
+    },
+    {
+      "income": 10000,
+      "cost": 7551,
+      "g": 24,
+      "floorApplies": true
+    },
+    {
+      "income": 10000,
+      "cost": 7550,
+      "g": 25,
+      "floorApplies": false
+    },
+    {
+      "income": 10000,
+      "cost": 7500,
+      "g": 25,
+      "floorApplies": false
+    }
+  ],
+  "buckets": [
+    {
+      "target": 0,
+      "lo": 0,
+      "hi": 4608334,
+      "action": 0
+    },
+    {
+      "target": 675,
+      "lo": 3110625456,
+      "hi": 3115233789,
+      "action": 0
+    },
+    {
+      "target": 676,
+      "lo": 3115233790,
+      "hi": 3119842123,
+      "action": 1
+    },
+    {
+      "target": 931,
+      "lo": 4290358962,
+      "hi": 4294967295,
+      "action": 1
+    }
+  ],
+  "prices": [
+    {
+      "upper": 1050,
+      "ideal": 900,
+      "min": 800,
+      "max": 1100,
+      "low": 900,
+      "legal": true,
+      "weightedDeltaVs900": 0
+    },
+    {
+      "upper": 850,
+      "ideal": 850,
+      "min": 800,
+      "max": 1100,
+      "low": 850,
+      "legal": true,
+      "weightedDeltaVs900": 2.6
+    },
+    {
+      "upper": 850,
+      "ideal": 800,
+      "min": 800,
+      "max": 1100,
+      "low": 850,
+      "legal": true,
+      "weightedDeltaVs900": 2.4
+    },
+    {
+      "upper": 850,
+      "ideal": 825,
+      "min": 900,
+      "max": 1100,
+      "low": 900,
+      "legal": true,
+      "weightedDeltaVs900": 0
+    },
+    {
+      "upper": 850,
+      "ideal": 850,
+      "min": 800,
+      "max": 840,
+      "low": 900,
+      "legal": false,
+      "weightedDeltaVs900": null
+    },
+    {
+      "upper": 851,
+      "ideal": 850,
+      "min": 800,
+      "max": 1100,
+      "low": 900,
+      "legal": true,
+      "weightedDeltaVs900": 0
+    }
+  ],
+  "u32": [
+    {
+      "seed": 0,
+      "vector": [
+        {
+          "salt": 1295384577,
+          "initial": 2654780749,
+          "first": 993405287,
+          "second": 1028422442
+        },
+        {
+          "salt": 1295384578,
+          "initial": 791269212,
+          "first": 3465200541,
+          "second": 1239168193
+        },
+        {
+          "salt": 1295384579,
+          "initial": 1651878691,
+          "first": 891663819,
+          "second": 4027454629
+        },
+        {
+          "salt": 1295384580,
+          "initial": 700291291,
+          "first": 3463447688,
+          "second": 315432184
+        },
+        {
+          "salt": 1295384581,
+          "initial": 1619373063,
+          "first": 1973548581,
+          "second": 667615607
+        },
+        {
+          "salt": 1295384582,
+          "initial": 3984276829,
+          "first": 3503021717,
+          "second": 3359393849
+        }
+      ]
+    },
+    {
+      "seed": 41,
+      "vector": [
+        {
+          "salt": 1295384577,
+          "initial": 125026141,
+          "first": 1671218481,
+          "second": 2624163116
+        },
+        {
+          "salt": 1295384578,
+          "initial": 4006182752,
+          "first": 3850822066,
+          "second": 262606890
+        },
+        {
+          "salt": 1295384579,
+          "initial": 1120054131,
+          "first": 3795112965,
+          "second": 1849508799
+        },
+        {
+          "salt": 1295384580,
+          "initial": 2064429805,
+          "first": 1199434981,
+          "second": 2798060341
+        },
+        {
+          "salt": 1295384581,
+          "initial": 1567939776,
+          "first": 461064566,
+          "second": 954448860
+        },
+        {
+          "salt": 1295384582,
+          "initial": 2864005820,
+          "first": 1589295725,
+          "second": 924109910
+        }
+      ]
+    },
+    {
+      "seed": 1295384577,
+      "vector": [
+        {
+          "salt": 1295384577,
+          "initial": 1,
+          "first": 270369,
+          "second": 67634689
+        },
+        {
+          "salt": 1295384578,
+          "initial": 3983417082,
+          "first": 4170743266,
+          "second": 330074224
+        },
+        {
+          "salt": 1295384579,
+          "initial": 229111015,
+          "first": 2488713786,
+          "second": 3458540146
+        },
+        {
+          "salt": 1295384580,
+          "initial": 2793899052,
+          "first": 2521287309,
+          "second": 2380135878
+        },
+        {
+          "salt": 1295384581,
+          "initial": 2393575859,
+          "first": 2134767709,
+          "second": 3337695366
+        },
+        {
+          "salt": 1295384582,
+          "initial": 3950080511,
+          "first": 1821415512,
+          "second": 2364495157
+        }
+      ]
+    },
+    {
+      "seed": 4294967295,
+      "vector": [
+        {
+          "salt": 1295384577,
+          "initial": 448334142,
+          "first": 1212435153,
+          "second": 3806282142
+        },
+        {
+          "salt": 1295384578,
+          "initial": 3322720307,
+          "first": 1364590326,
+          "second": 1071808467
+        },
+        {
+          "salt": 1295384579,
+          "initial": 515079149,
+          "first": 1209172554,
+          "second": 320995975
+        },
+        {
+          "salt": 1295384580,
+          "initial": 1218265893,
+          "first": 4291557497,
+          "second": 2555878267
+        },
+        {
+          "salt": 1295384581,
+          "initial": 2523835828,
+          "first": 953780056,
+          "second": 241363809
+        },
+        {
+          "salt": 1295384582,
+          "initial": 256434747,
+          "first": 1929313340,
+          "second": 39615104
+        }
+      ]
+    }
+  ]
+}

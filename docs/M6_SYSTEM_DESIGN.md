@@ -45,7 +45,7 @@ Web 运行时调用顺序保持 `host → GameSession.send → dispatchCommand �
 1. 现有 parse、破产、结局、版本、pending 检查先行。已抽到事件的 advance 只保存 pending，不结算城市。choose 成功才进 resolve。普通指令、反复读档、打开界面、预览、领奖均不走市场 tick。
 2. 在槽 s 开始按原顺序恢复 waiting、处理既有 working，包括已签城市 Job。再按 ID 处理未完成 Demo，使用同一局部剩余算力、quota、purchased、worked。先完成正式合同是玩家可见的优先级。事件只影响原目标 Job。
 3. 沿用原加班、夜间清理、饥饿、日周结、旧债和超期。以槽首占用及本槽实际出勤判定恢复，再推进一次时钟。外派和现场出席令 actor.busyUntil=s+1，沿用已有忙碌互斥。提前答完也保留当槽 owner，不造零额 resources、XP 或负载。只在 s+1 释放本次占用，不能清掉别的锁。
-4. 在新边界 n=s+1，先处理正式履约终态，再收外派回报、Demo 完成、释放过期锁。按 tenderId 截标和处理答辩、签约超时。再推进已有对手项目，结算到期结果。刚授予的项目下一槽才开工。按 orgId 更新客户压力，周界先兑现上周预告，再排本周业务与下周预告。仅在公告到期槽发布本轮公开标。清失效报告、归档并写 lastResolvedSlot=n。该步骤只允许从 resolve 成功路径调用一次。
+4. 在新边界 n=s+1，先处理正式履约终态，再收外派回报、Demo 完成、释放过期锁。按 tenderId 截标和处理答辩、签约超时。再推进已有对手项目，结算到期结果。刚授予的项目下一槽才开工。按 orgId 更新客户压力，周界先兑现上周预告，再排本周业务与下周预告。仅在应发公告的槽发布本轮公开标。清失效报告、归档并写 lastResolvedSlot=n。该步骤只允许从 resolve 成功路径调用一次。
 5. 非结槽的 deliver、拒签、撤标及即时答辩结果走同一终态处理函数，在对应命令内完成。按旧→新状态边沿发事件，禁止每条命令扫描重复发奖。保留 SLA、tickCampaign、reserveOffice、crisis 尾部校验。任何失败丢弃整个候选，包括抽样、临时占位和事件。
 6. 若进入破产，城市未决事项随本局冻结，重开走现行 restart，仅继承原有项目允许的图鉴与创始人经验。结局冻结期间无法借城市操作推进，显式 endless 后恢复并逐槽检查 challengeAllows。
 
@@ -153,7 +153,7 @@ estimateResources、forecastAssignment、previewPeriod、activityEffects、getVi
 
 ### 第 3 章保底窗口反例
 
-**观察点**　从初入第 3 章的槽 a 开始，随每个合法命令提交最终状态后检查普通板中本章 posted、非城市、非项目专用、非保底且至少两期的 multi / retainer。只在此状态可合法接该自然单时置位，排除未解除的澄清、危机限额、pending、终局及全局锁。不调用实际 accept，不占位、不试扣、不抽数。澄清、偿债、交付或恢复至可接均要观察。锁存后接单、拒绝、过期不倒清，进入下一窗才清。已有合格普通单、已接保底或可满足该项的已签 major，在 accepted / working / review / waiting 且未超自动违约边界时阻止重复邀请。尚未签约的 offered 不阻止。可预先完成的第四项与其余三项单独判断。
+**观察点**　从初入第 3 章的槽 a 开始，随每个合法命令提交最终状态后检查普通板中本章 posted、非城市、非项目专用、非保底且至少两期的 multi / retainer。只在此状态可合法接该自然单时置位，排除未解除的澄清、危机限额、pending、终局及全局锁。不调用实际 accept，不占位、不试扣、不抽数。澄清、偿债、交付或恢复至可接均要观察。锁存后接单、拒绝、过期不倒清，进入下一窗才清。已有合格普通单、已接保底或可满足该项的已签 major，在 accepted / working / review / waiting 且未超自动违约边界时阻止重复邀请。普通单须 posted ≥ chapterStarted 且满足多期类型和期数，章前旧单不能挡本章保底。尚未签约的 offered 不阻止。可预先完成的第四项与其余三项单独判断。
 
 | 输入 | 应有结果 |
 |---|---|
@@ -224,7 +224,7 @@ interface CityExperience {
 
 ### R10 的最小边界
 
-在当前 [GameSession](../packages/oot-platform/src/session.ts) 中，`view` 是 getter，调用 [getViewModel](../packages/oot-core/src/simulation.ts)，`getExperienceView()` 另取体验投影。沿用这两个入口。R10 先声明 CityExperience，未开放时 getCityView() 为 null，合法预览返回带原身份的不可操作原因 CITY_LOCKED，不显示可用能力或创建空城。已识别的新动作严格核字段后才依原顺序检查破产、结局、版本与 pending。保底动作走 parseCampaign 单独校验且只收 type/action/id。能力开启后，未匹配的原始 ID 与过期版本均拒绝，不能把草稿身份写入领域 RNG 或日志。旧命令及无城市内容保持原有合法行为。
+在当前 [GameSession](../packages/oot-platform/src/session.ts) 中，`view` 是 getter，调用 [getViewModel](../packages/oot-core/src/simulation.ts)，`getExperienceView()` 另取体验投影。沿用这两个入口。R10 先声明 CityExperience。cityContract=1 仅标明能解读增量消息，不等于本局已解锁。宿主同时检查标记和非空 getCityView() 才可显示城市入口。规则关闭或未解锁时 getCityView() 为 null，合法形状的预览以输入 ID、版本、draftKey 和当前 RevisionIdentity 返回 legal=false、CITY_LOCKED，不创建空城、不假造标的。动作启用后，成功预览才可把已校验的标的版本作为有效依据。已识别的新动作严格核字段后才依原顺序检查破产、结局、版本与 pending。保底动作走 parseCampaign 单独校验且只收 type/action/id。能力开启后，未匹配的原始 ID 与过期版本均拒绝，不能把草稿身份写入领域 RNG 或日志。旧命令及无城市内容保持原有合法行为。
 
 **分清传输和展示**　[体验契约](../packages/oot-platform/src/experience-contract.ts)现有 workerSnapshot() 返回含 state 的可信内部输入。保持原有建议、保存、回放通路，展示层只得选取公开接口的窄类型与逐字段复制值。不能把整个会话、原始内容、快照、命令附带对象、未公开条款或原始错误透传给城市组件、风味文本和公开日志。原命令记录、存档及内部核查轨迹按原协议保护。先检索全部消费者，现有 checkpoint-contract 的 v1 身份只扩展到城市 DTO，不偷改版本常量。确需破坏 v1 公共承诺时停在 T0 追加裁决，补齐同步路径后再写。
 
@@ -264,7 +264,9 @@ interface CityExperience {
 - **执行前核验**　R13 优先把每行所需代码与旧数据封为单个自足的同源 Worker 文件，不允许现场解析包名、加载外部脚本或动态引入未列依赖。当前核心只持有小型注册表、隔离适配与错误 UI。选择来源后按目标发行清单取对应版本资源的实际字节，核长度、指纹和映射身份后用同一份已验字节在专用 Worker 中执行，禁止先执行后比较或校验一份再按地址取第二份。可用受目标环境支持的本地 Blob Worker，结束、超时或取消后释放对象 URL，不放宽站点加载限制。若宿主不支持此实现，在该宿主记不可用，不得回退到主线程或新版回放。当前 Web 必须有可用路径才过 G1。
 - **旧缓存不可信**　[现 SW](../apps/web/vite.config.ts)安装核心，激活清旧并在 clients.claim 后逐个尝试预热，fetch 还可能命中其他缓存。控制器存在、激活完成、版本号相同或某一资源返回 200 均非就绪证据。只在本次发行版、该行闭包逐件验证后显示可离线验证。错误字节绝不运行。断网缺件保留原档，联网后按相同发行版清单重取并验，必要时只修复本版同路径的迁移件，禁止主动清用户缓存、存档或跨版拼接。错缓存命中可用一次性请求标识获取新响应，验过后写回本版规范 URL 并复查，移除本次临时响应。不得依靠未关闭的旧标签。冷开需新页面、新 Worker、禁网络，不能沿用内存实例。
 - **版本切换**　校验开始、响应、确认写入三处核当前构建和目标版本。controllerchange、会话替换、revision 或来源文本变化、取消或超时同时使预览与请求 ID 失效，终止 Worker，保留用户当前进度。等待中的 SW 未接管时不能借其新包服务旧页。另一标签激活后明确提示刷新再重试。控制器改变与写事务竞合时，提交前发现失效就中止，已成功提交后只读对账，禁止重试第二次扣费或替换当前会话。
-- **独立目标**　只写用户选定的空手动槽。没有空槽时提供导出转换文件、导出原件与返回，不能写 auto、backup-*、boundary-head 或原槽。文件输入绑定实际字节。IDB 输入须在 [slots](../packages/oot-platform/src/storage.ts) 同一 readwrite 事务内重读来源和目标，逐项比对原槽标识、revision、lineage、原文本和目标仍空，再执行一次目标 CAS。备份轮换后即使 revision 恰相同也不可认作原记录。不得先在 UI 校验源再只调用现有单目标 write。超时、配额不足、写入结果未知时先只读核对，目标不匹配须报告冲突。成功后也不自动切档、不安排自动保存、不转动备份。另经用户明确载入才走普通切档协议。验证和导出从不写源，手动槽、自动档、边界头、五备份、在玩谱系和草稿逐一比哈希。
+- **独立目标**　只写用户选定的空手动槽。没有空槽时提供导出转换文件、导出原件与返回，不能写 auto、backup-*、boundary-head 或原槽。文件输入绑定实际字节。IDB 输入须在 [slots](../packages/oot-platform/src/storage.ts) 同一 readwrite 事务内重读来源和目标，逐项比对原槽标识、revision、meta.lineageId 的存在性与值、原文本和目标仍空，再执行一次目标 CAS。备份轮换后即使 revision 恰相同也不可认作原记录。不得先在 UI 校验源再只调用现有单目标 write。超时、配额不足、写入结果未知时先只读核对，目标不匹配须报告冲突。成功后也不自动切档、不安排自动保存、不转动备份。另经用户明确载入才走普通切档协议。验证和导出从不写源，手动槽、自动档、边界头、五备份、在玩谱系和草稿逐一比哈希。
+
+**旧入口排除**　[现版切换](../packages/oot-platform/src/session-switch.ts)在 `migrate:true` 时可能调用 prepareMigrationImport，接着提交会话并释放原协调器。[Web hook](../apps/web/src/use-game.ts)读槽后会写入谱系并排队 load，文件路径会排队 import。两者都不能用于 v2 转换。新规则中旧捷径必须拒绝跨版载入，不能在原宿主尚未更新时退回旧摘要。R15 的槽和文件入口只调用独立验证、差异预览和写空手动槽事务，完成后只读刷新槽位，既有协调器、在玩状态和自动档均不动。此后明确加载已生成的本版新槽才允许进入原同版切换逻辑。
 
 ### v2 规范化顺序
 

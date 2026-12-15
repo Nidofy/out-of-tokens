@@ -1,0 +1,69 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ✓ apps/sim-cli/experience-checkpoint.test.ts > 50 command checkpoints preserve boundary backups and their original lineage 11ms
+ ✓ apps/sim-cli/experience-checkpoint.test.ts > snapshot encoding matches canonical export and is detached from subsequent commands 23ms
+ ✓ apps/sim-cli/experience-checkpoint.test.ts > import failure preserves lineage; explicit slot lineage and file-import lineage are distinct 12ms
+ ✓ apps/sim-cli/experience-checkpoint.test.ts > encoder is deferred; one active plus one latest pending; old completion never reports newest saved 21ms
+ ✓ apps/sim-cli/experience-checkpoint.test.ts > CAS conflict pauses without overwriting external data; confirmed abandon allows disposal 11ms
+ ✓ apps/sim-cli/persistence-migration.test.ts > Persistence rulesHash decoupling & cross-version snapshot inheritance > loads saves seamlessly when narrative/localization copy changes without altering simulation rules 94ms
+ ✓ apps/sim-cli/experience-checkpoint.test.ts > external pause while encoding prevents write and abandonment waits for encoding 32ms
+ ✓ apps/sim-cli/experience-checkpoint.test.ts > unavailable storage keeps session exportable, retry never repeats a domain command 31ms
+ ✓ apps/sim-cli/experience-checkpoint.test.ts > normal switch locks new commands, drains, and failed import preserves current identity 7ms
+ ✓ apps/sim-cli/experience-checkpoint.test.ts > abandon waits for already submitted I/O and does not cancel its commit 22ms
+ ✓ apps/sim-cli/experience-checkpoint.test.ts > multiple boundary prefixes survive fast commands with only the latest pending snapshot 23ms
+ ✓ apps/sim-cli/experience-checkpoint.test.ts > development fixture is absent from production root exports; Worker encoding uses canonical bytes 9ms
+ ✓ apps/sim-cli/experience-checkpoint.test.ts > invalid import preserves pending progress before abnormal switch abandonment 7ms
+ ✓ apps/sim-cli/persistence-migration.test.ts > Persistence rulesHash decoupling & cross-version snapshot inheritance > rejects malformed non-hex contentHash tampering even when rulesHash is present 37ms
+ ✓ apps/sim-cli/persistence-migration.test.ts > Persistence rulesHash decoupling & cross-version snapshot inheritance > migrates studio progression across engine/rule versions via verified snapshot and supports subsequent commands & restart 108ms
+ ✓ apps/sim-cli/experience-checkpoint.test.ts > confirmed unavailable-storage import succeeds but is explicitly not saved 12ms
+ ✓ apps/sim-cli/experience-checkpoint.test.ts > normal import drains old lineage, preserves backup identity, and unlocks commands 13ms
+ ✓ apps/sim-cli/experience-checkpoint.test.ts > prefix encoding matches canonical earlier save and rejects invalid prefixes 7ms
+ ✓ apps/sim-cli/experience-checkpoint.test.ts > Host presentation identity is scoped to slot/CAS/content and unknown records reset safely 1ms
+ ✓ apps/sim-cli/experience-checkpoint.test.ts > manual auto-load after drain remains unsaved until a fresh load boundary commits 38ms
+ ✓ apps/sim-cli/experience-ui.test.ts > oot-ui:<lineageId>:* isolates metadata per lineage and evicts LRU beyond 8 namespaces without touching non-oot-ui keys 3ms
+ ✓ apps/sim-cli/experience-ui.test.ts > EXP-05: group chat separates read vs replied without dispatching commands or losing later reply reward 59ms
+ ✓ apps/sim-cli/experience-ui.test.ts > A-W1-6: live first-order forecast fit explains pass line and picks editable sample team dynamically without hardcoded ranges 61ms
+ ✓ apps/sim-cli/experience-ui.test.ts > reason copy maps known codes and deterministically falls back on unknown codes; backup copy reflects boundary policy 0ms
+ ✓ apps/sim-cli/experience-ui.test.ts > save status & two-state switch confirmation guard trigger strictly on paused/error/storage-unavailable 0ms
+ ✓ apps/sim-cli/experience-ui.test.ts > filterValidLastTeamMembers revalidates busy actors and mode compatibility against current view 25ms
+ ✓ apps/sim-cli/experience-ui.test.ts > H2: LabSaves preserves boundary backups across 50 checkpoint writes and honors hosted honest copy 1ms
+ ✓ apps/sim-cli/experience-ui.test.ts > H2: Worker save-encoder protocol matches defaultSaveEncoder byte-for-byte including throughCommand prefix 46ms
+ ✓ apps/sim-cli/experience-ui.test.ts > H2: CheckpointCoordinator and switchImportedSession enforce drain on normal switch and confirmed abandonPending on paused switch 63ms
+ ✓ apps/sim-cli/experience-ui.test.ts > H3: previewNextPeriod and previewActivity adapters consume core previews across C0 fixtures and 7 learning nodes 50ms
+ ✓ apps/sim-cli/experience-ui.test.ts > H4: Candidate Worker protocol matches GameSession.suggestAssignments and rejects stale revision, lineage, and draftKey 45ms
+ ✓ apps/sim-cli/experience-activity.test.ts > nine development scenarios are detached, explicit and typed 6ms
+ ✓ apps/sim-cli/experience-activity.test.ts > activity chat compares occupancy and cost without modifying input 6ms
+ ✓ apps/sim-cli/experience-activity.test.ts > activity gift compares occupancy and cost without modifying input 2ms
+ ✓ apps/sim-cli/experience-activity.test.ts > activity meal compares occupancy and cost without modifying input 2ms
+ ✓ apps/sim-cli/experience-activity.test.ts > activity study compares occupancy and cost without modifying input 2ms
+ ✓ apps/sim-cli/experience-activity.test.ts > activity recall compares occupancy and cost without modifying input 2ms
+ ✓ apps/sim-cli/experience-activity.test.ts > activity train compares occupancy and cost without modifying input 2ms
+ ✓ apps/sim-cli/experience-activity.test.ts > activity align compares occupancy and cost without modifying input 2ms
+ ✓ apps/sim-cli/experience-activity.test.ts > activity story compares occupancy and cost without modifying input 3ms
+ ✓ apps/sim-cli/experience-activity.test.ts > activity tea compares occupancy and cost without modifying input 3ms
+ ✓ apps/sim-cli/experience-activity.test.ts > activity duo compares occupancy and cost without modifying input 2ms
+ ✓ apps/sim-cli/experience-activity.test.ts > activity chat-reply compares occupancy and cost without modifying input 2ms
+ ✓ apps/sim-cli/experience-activity.test.ts > activity expedition compares occupancy and cost without modifying input 3ms
+ ✓ apps/sim-cli/experience-activity.test.ts > overtime, clarification and invalid guards compare to execution 8ms
+ ✓ apps/sim-cli/experience-activity.test.ts > session preview preserves save bytes; random settlement commands are explicitly unsupported 20ms
+ ✓ apps/sim-cli/experience-activity.test.ts > original build-2 trajectory retains every state while deterministic activity previews run 1183ms
+ ✓ apps/sim-cli/experience-ui.test.ts > H4: SaveEncoder Worker protocol matches defaultSaveEncoder across opening, build-2, guide-1, and 962-command stress trajectory 688ms
+ ✓ apps/sim-cli/experience-ui.test.ts > I2 regression: explicit manual auto load drains dirty queue into backup-1 and stays dirty until load boundary commits 100ms
+ ✓ apps/sim-cli/experience-ui.test.ts > I3 regression: post-commit auto read failure keeps switched session rendered, unblocked, exportable, and safe from unknown-CAS writes 49ms
+ ✓ apps/sim-cli/experience-ui.test.ts > W3: artSlotForJobTemplate, receiptKey, DeliveryFeedback payload order, contributor truthfulness, and duo 3-stage chains 100ms
+ ✓ apps/sim-cli/experience-activity.test.ts > original guide-1 trajectory retains every state while deterministic activity previews run 724ms
+ ✓ apps/sim-cli/experience-activity.test.ts > successful duo and incident response keep exact zero-slot versus one-slot semantics 4ms
+ ✓ apps/sim-cli/experience-activity.test.ts > all current command variants are reviewed; recall and free chat have successful reverse-delta coverage 3ms
+ ✓ apps/sim-cli/experience-ui.test.ts > I4 regression: multi-phase deliver and rework payloads consume pre-reset receipt.assessment and stay neutral when assessment is missing 357ms
+ ✓ apps/sim-cli/experience-ui.test.ts > PM-01 regression: BrowserSaves and LabSaves retain boundary-A and lineage A across 50 checkpoints into boundary-B 4ms
+ ✓ apps/sim-cli/experience-ui.test.ts > PM-01 regression: LabSaves five-backup rotation, cross-lineage metadata, CAS conflict safety, and close() memory reset 1ms
+ ✓ apps/sim-cli/experience-ui.test.ts > UI quickfix: save error copy, dismissible banner incident grouping, and scene onboarding close/sync 17ms
+ ✓ apps/sim-cli/experience-ui.test.ts > VC-R4: resolveRetryModuleUrl extracts Rollup chunk URL under subpaths, appends vcr4Retry, and rejects cross-origin targets 0ms
+ ✓ apps/sim-cli/experience-ui.test.ts > VC-R4: createSecondaryLoader avoids poisoning retries, prevents auto-retry loops, deduplicates in-flight calls, and busts failed ESM cache 1ms
+ ✓ apps/sim-cli/experience-ui.test.ts > VC-R4: guardNonDismissibleDialog re-opens non-dismissible modal forced closed by CloseWatcher without reopening unmounted or dismissible dialogs 0ms
+
+ Test Files  4 passed (4)
+      Tests  61 passed (61)
+   Start at  14:47:32
+   Duration  2.95s (transform 1.11s, setup 0ms, import 2.49s, tests 4.18s, environment 0ms)

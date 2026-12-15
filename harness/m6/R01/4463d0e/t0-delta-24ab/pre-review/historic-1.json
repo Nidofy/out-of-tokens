@@ -1,0 +1,1855 @@
+{
+  "scope": "A02/A03 v1 evidence. expectedNetCents and expectedMigrationOnly are design arithmetic. No v2 implementation.",
+  "trajectories": {
+    "build-2": {
+      "seed": 2,
+      "commandsHash": "25a91c4ea2ba6b2e0a3a8b6d603f3985b3511419e0ba3723e7cdb899b0e04796",
+      "n": 529,
+      "oldFinal": "5331752b7622761a346ac6b941b863e416537a3815111e663267d693687e324a",
+      "newFinal": "e4c857f5740f8a286e53939bbdb1d0989cbabc651e9a54587782947314a9ac04",
+      "versionDifferences": 530,
+      "otherDifferences": 0,
+      "hits": {
+        "office": 1,
+        "OfficeArranged": 1,
+        "clarify": 108,
+        "ClarificationMiss": 49,
+        "CommandApplied": 196,
+        "accept": 28,
+        "assign": 28,
+        "Clarified": 59,
+        "advance": 126,
+        "PendingChoice": 20,
+        "choose": 20,
+        "ResourceSpent": 174,
+        "SlotResolved": 126,
+        "campaign": 186,
+        "DayEnd": 31,
+        "Ready": 32,
+        "deliver": 27,
+        "WeekEnd": 4,
+        "rework": 5
+      },
+      "marks": {
+        "initial": {
+          "prefix": 0,
+          "slot": 0,
+          "command": null,
+          "pending": null,
+          "chapter": 0,
+          "before": "1bfad92cb439ee8dba636793a4ab05b1c4f5631b09a797b6717de28b04ed415e",
+          "after": "02df400bf6fa907eaae6cc93aa0551cb6594a2c2799e379796132c2f48440097",
+          "projection": "b507259362979bf23c71343c08b57db3ad09230b6ec1581875af132529dadb38",
+          "ledger": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 3609530084,
+            "event": 3557334472,
+            "quality": 2763731742,
+            "clarify": 2551893300
+          }
+        },
+        "office": {
+          "prefix": 1,
+          "slot": 0,
+          "command": {
+            "type": "office",
+            "revision": 0,
+            "items": [
+              {
+                "id": "f1",
+                "kind": "basic",
+                "slot": "work-1"
+              },
+              {
+                "id": "f2",
+                "kind": "basic",
+                "slot": "work-2"
+              },
+              {
+                "id": "f3",
+                "kind": "basic",
+                "slot": "work-3"
+              },
+              {
+                "id": "f4",
+                "kind": "whiteboard",
+                "slot": "meeting-1"
+              },
+              {
+                "id": "f5",
+                "kind": "coffee",
+                "slot": "lounge-1"
+              },
+              {
+                "id": "new:1",
+                "kind": "basic",
+                "slot": "work-4"
+              },
+              {
+                "id": "new:2",
+                "kind": "whiteboard",
+                "slot": "meeting-2"
+              }
+            ]
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "6eb75f21d336034b5b4690cde5e4861a6ce02164dc2fafac5c7d707bcf146d84",
+          "after": "91b9d62f6e234979c4f619dffa39f7cb3ae91330efd042dcc03c54f3487db8a0",
+          "projection": "25d366a680c9347670739251ff0eb6a2999e16720e8a1e7e3f440b8841169bd7",
+          "ledger": "6f807752a8cf00b96c83247135dc09a40e07c043f278f25e5954d5e188e47c42",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 3609530084,
+            "event": 3557334472,
+            "quality": 2763731742,
+            "clarify": 2551893300
+          }
+        },
+        "OfficeArranged": {
+          "prefix": 1,
+          "slot": 0,
+          "command": {
+            "type": "office",
+            "revision": 0,
+            "items": [
+              {
+                "id": "f1",
+                "kind": "basic",
+                "slot": "work-1"
+              },
+              {
+                "id": "f2",
+                "kind": "basic",
+                "slot": "work-2"
+              },
+              {
+                "id": "f3",
+                "kind": "basic",
+                "slot": "work-3"
+              },
+              {
+                "id": "f4",
+                "kind": "whiteboard",
+                "slot": "meeting-1"
+              },
+              {
+                "id": "f5",
+                "kind": "coffee",
+                "slot": "lounge-1"
+              },
+              {
+                "id": "new:1",
+                "kind": "basic",
+                "slot": "work-4"
+              },
+              {
+                "id": "new:2",
+                "kind": "whiteboard",
+                "slot": "meeting-2"
+              }
+            ]
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "6eb75f21d336034b5b4690cde5e4861a6ce02164dc2fafac5c7d707bcf146d84",
+          "after": "91b9d62f6e234979c4f619dffa39f7cb3ae91330efd042dcc03c54f3487db8a0",
+          "projection": "25d366a680c9347670739251ff0eb6a2999e16720e8a1e7e3f440b8841169bd7",
+          "ledger": "6f807752a8cf00b96c83247135dc09a40e07c043f278f25e5954d5e188e47c42",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 3609530084,
+            "event": 3557334472,
+            "quality": 2763731742,
+            "clarify": 2551893300
+          }
+        },
+        "clarify": {
+          "prefix": 2,
+          "slot": 0,
+          "command": {
+            "type": "clarify",
+            "job": "0-1",
+            "character": "bluewhale"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "7c7b74b2bcc0496f1090ebc4d63bff4e07d33d13039d23311cca6381737dd847",
+          "after": "9e337d50573986ad8a55dba77c0e32ff8a3135a57326f5f27ccd61d272606444",
+          "projection": "ad7cb4731cd4a3aa4df487fa19fe5f2ff32af326f4a4e5b7397420734abb7370",
+          "ledger": "6f807752a8cf00b96c83247135dc09a40e07c043f278f25e5954d5e188e47c42",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 3609530084,
+            "event": 3557334472,
+            "quality": 2763731742,
+            "clarify": 4130967722
+          }
+        },
+        "ClarificationMiss": {
+          "prefix": 2,
+          "slot": 0,
+          "command": {
+            "type": "clarify",
+            "job": "0-1",
+            "character": "bluewhale"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "7c7b74b2bcc0496f1090ebc4d63bff4e07d33d13039d23311cca6381737dd847",
+          "after": "9e337d50573986ad8a55dba77c0e32ff8a3135a57326f5f27ccd61d272606444",
+          "projection": "ad7cb4731cd4a3aa4df487fa19fe5f2ff32af326f4a4e5b7397420734abb7370",
+          "ledger": "6f807752a8cf00b96c83247135dc09a40e07c043f278f25e5954d5e188e47c42",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 3609530084,
+            "event": 3557334472,
+            "quality": 2763731742,
+            "clarify": 4130967722
+          }
+        },
+        "CommandApplied": {
+          "prefix": 2,
+          "slot": 0,
+          "command": {
+            "type": "clarify",
+            "job": "0-1",
+            "character": "bluewhale"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "7c7b74b2bcc0496f1090ebc4d63bff4e07d33d13039d23311cca6381737dd847",
+          "after": "9e337d50573986ad8a55dba77c0e32ff8a3135a57326f5f27ccd61d272606444",
+          "projection": "ad7cb4731cd4a3aa4df487fa19fe5f2ff32af326f4a4e5b7397420734abb7370",
+          "ledger": "6f807752a8cf00b96c83247135dc09a40e07c043f278f25e5954d5e188e47c42",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 3609530084,
+            "event": 3557334472,
+            "quality": 2763731742,
+            "clarify": 4130967722
+          }
+        },
+        "accept": {
+          "prefix": 3,
+          "slot": 0,
+          "command": {
+            "type": "accept",
+            "job": "0-0"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "13600a44a045d1379229d2f944f867362f17db194b6d44cb480243d4099c9748",
+          "after": "d358bd6213f2ca963481def65ea02d1d4120fa34826dfe65137fdbdf9c36387b",
+          "projection": "b3eeb0a679244d378e416fc77319e6476d3dd4397bb87a6cbad35fd1a3e1bb2b",
+          "ledger": "2053375f84442a43bb7c640665a94095d2c1c98303431342c3953a6227881de2",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 3609530084,
+            "event": 3557334472,
+            "quality": 2763731742,
+            "clarify": 4130967722
+          }
+        },
+        "assign": {
+          "prefix": 4,
+          "slot": 0,
+          "command": {
+            "type": "assign",
+            "job": "0-0",
+            "team": [
+              {
+                "character": "qwen",
+                "role": "worker",
+                "mode": "local"
+              }
+            ]
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "73c3a4a2516cb2e5033d4ed9adf0d0834ca4ccb29d08fb23d9792b07e2a914e7",
+          "after": "06aaa185984420c7598b691fdcb5ea010341018e41e9aeb6d30a16bde44c11c7",
+          "projection": "66f64625107837d41d201676ea899807a51c928ffbd890deed2cdbf07bcaff74",
+          "ledger": "2053375f84442a43bb7c640665a94095d2c1c98303431342c3953a6227881de2",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 3609530084,
+            "event": 3557334472,
+            "quality": 2763731742,
+            "clarify": 4130967722
+          }
+        },
+        "Clarified": {
+          "prefix": 5,
+          "slot": 0,
+          "command": {
+            "type": "clarify",
+            "job": "0-2",
+            "character": "llama"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "c680df055beb4e569fdeb25482f9c6948e972a7879218dfc85044bfa8ccb331f",
+          "after": "a87b1c78d9bb8b737c560e644f220b804385d53da2fe34ee7efa64f3dec86cc7",
+          "projection": "1e8180190765e5bb7f8ceb17073a4787b9297c2eaa2a31bca7c8f76a4b704a1b",
+          "ledger": "2053375f84442a43bb7c640665a94095d2c1c98303431342c3953a6227881de2",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 3609530084,
+            "event": 3557334472,
+            "quality": 2763731742,
+            "clarify": 1102767420
+          }
+        },
+        "advance": {
+          "prefix": 7,
+          "slot": 0,
+          "command": {
+            "type": "advance"
+          },
+          "pending": "format",
+          "chapter": 0,
+          "before": "f400baeecb8514ed96cb64f874a9b7f5f841a2e2ee1f7f8ca0cd41ea8127558a",
+          "after": "ca0364f4a86d73d596ba333aa1ea68f988a56caed2dfb819949cf4d9d0418114",
+          "projection": "9c51b22a8f74f3d99a00ccbce1a703f35da139a540892260d999486cc09bcefb",
+          "ledger": "2053375f84442a43bb7c640665a94095d2c1c98303431342c3953a6227881de2",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 3609530084,
+            "event": 3304635753,
+            "quality": 2763731742,
+            "clarify": 3199213042
+          }
+        },
+        "PendingChoice": {
+          "prefix": 7,
+          "slot": 0,
+          "command": {
+            "type": "advance"
+          },
+          "pending": "format",
+          "chapter": 0,
+          "before": "f400baeecb8514ed96cb64f874a9b7f5f841a2e2ee1f7f8ca0cd41ea8127558a",
+          "after": "ca0364f4a86d73d596ba333aa1ea68f988a56caed2dfb819949cf4d9d0418114",
+          "projection": "9c51b22a8f74f3d99a00ccbce1a703f35da139a540892260d999486cc09bcefb",
+          "ledger": "2053375f84442a43bb7c640665a94095d2c1c98303431342c3953a6227881de2",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 3609530084,
+            "event": 3304635753,
+            "quality": 2763731742,
+            "clarify": 3199213042
+          }
+        },
+        "choose": {
+          "prefix": 8,
+          "slot": 1,
+          "command": {
+            "type": "choose",
+            "index": 1
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "23752acc8a0709db54ec9854a1cd8821973d9e73bde20f1f76b55d2119f4bd7f",
+          "after": "b581df6595624b94db54aef9fa24d7b60e530a4bde17978594e3ae7687135be9",
+          "projection": "467f4e14553da87e2b1248f2945e5333b49caaebf421a25476d8dfec415d70b7",
+          "ledger": "99f433906b69ab0c62daf725062dc98f38ef6cd1bc8602c60ff362549d7ffee7",
+          "resources": "f99581de8390a65d68ccbb45363b018aee6da1b54abe8c8851338a365d7ae8d6",
+          "rng": {
+            "board": 3609530084,
+            "event": 3304635753,
+            "quality": 2580208690,
+            "clarify": 3199213042
+          }
+        },
+        "ResourceSpent": {
+          "prefix": 8,
+          "slot": 1,
+          "command": {
+            "type": "choose",
+            "index": 1
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "23752acc8a0709db54ec9854a1cd8821973d9e73bde20f1f76b55d2119f4bd7f",
+          "after": "b581df6595624b94db54aef9fa24d7b60e530a4bde17978594e3ae7687135be9",
+          "projection": "467f4e14553da87e2b1248f2945e5333b49caaebf421a25476d8dfec415d70b7",
+          "ledger": "99f433906b69ab0c62daf725062dc98f38ef6cd1bc8602c60ff362549d7ffee7",
+          "resources": "f99581de8390a65d68ccbb45363b018aee6da1b54abe8c8851338a365d7ae8d6",
+          "rng": {
+            "board": 3609530084,
+            "event": 3304635753,
+            "quality": 2580208690,
+            "clarify": 3199213042
+          }
+        },
+        "SlotResolved": {
+          "prefix": 8,
+          "slot": 1,
+          "command": {
+            "type": "choose",
+            "index": 1
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "23752acc8a0709db54ec9854a1cd8821973d9e73bde20f1f76b55d2119f4bd7f",
+          "after": "b581df6595624b94db54aef9fa24d7b60e530a4bde17978594e3ae7687135be9",
+          "projection": "467f4e14553da87e2b1248f2945e5333b49caaebf421a25476d8dfec415d70b7",
+          "ledger": "99f433906b69ab0c62daf725062dc98f38ef6cd1bc8602c60ff362549d7ffee7",
+          "resources": "f99581de8390a65d68ccbb45363b018aee6da1b54abe8c8851338a365d7ae8d6",
+          "rng": {
+            "board": 3609530084,
+            "event": 3304635753,
+            "quality": 2580208690,
+            "clarify": 3199213042
+          }
+        },
+        "visit": {
+          "prefix": 13,
+          "slot": 2,
+          "command": {
+            "type": "campaign",
+            "action": "visit",
+            "id": "library"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "de8260811ea96651ad3f925145ca28f0b6ca7748ef1fbd8d3141fd6b0aec671f",
+          "after": "9952419630afa0b116d92ae26a2da411f466a0867604c907d7b4895081b7de96",
+          "projection": "cda653fd21c1652535ebecbf2861efbb4eb508fd99659f8e1bbf6c87e69bbf75",
+          "ledger": "99f433906b69ab0c62daf725062dc98f38ef6cd1bc8602c60ff362549d7ffee7",
+          "resources": "7241232f6d9f6312cfb06d7fc6002cc8fef6f363ca746aa7e9ae1f843f95ef84",
+          "rng": {
+            "board": 3609530084,
+            "event": 3119213731,
+            "quality": 2345885588,
+            "clarify": 549677335
+          }
+        },
+        "meal": {
+          "prefix": 14,
+          "slot": 2,
+          "command": {
+            "type": "campaign",
+            "action": "meal",
+            "id": "qwen"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "3d0059d484ccb41e3c211b13af1c856fa54585041ba004a8b1936cd852fb5429",
+          "after": "e427c4f8b15d8e2d18d430e60feeee9f9ea74a66c1cc45348d4b0538cadbd611",
+          "projection": "30488c02ceb178ab2ca293be5b7d0d4304389d77be497c5a29777ea4a968cd4f",
+          "ledger": "0ec5af57b07687a7dd93395fb4e8f80c3e13cf3fcb1b451dcdbd6af04a92740b",
+          "resources": "7241232f6d9f6312cfb06d7fc6002cc8fef6f363ca746aa7e9ae1f843f95ef84",
+          "rng": {
+            "board": 3609530084,
+            "event": 3119213731,
+            "quality": 2345885588,
+            "clarify": 549677335
+          }
+        },
+        "DayEnd": {
+          "prefix": 16,
+          "slot": 4,
+          "command": {
+            "type": "advance"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "30c2896a4ddcfb3d0313388a1b6345d81eebc07efdaf11d6ea761655349d7b70",
+          "after": "b8d9885914d4563df609442c6ca1dfbeb5c380059c93b6e4c177157952ef64d8",
+          "projection": "f3102c8760e9182abb32685332f5e516216369b5e4a54f3f16ae8f63bc8f6437",
+          "ledger": "0ec5af57b07687a7dd93395fb4e8f80c3e13cf3fcb1b451dcdbd6af04a92740b",
+          "resources": "7241232f6d9f6312cfb06d7fc6002cc8fef6f363ca746aa7e9ae1f843f95ef84",
+          "rng": {
+            "board": 2636757634,
+            "event": 3119213731,
+            "quality": 2345885588,
+            "clarify": 549677335
+          }
+        },
+        "board": {
+          "prefix": 16,
+          "slot": 4,
+          "command": {
+            "type": "advance"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "30c2896a4ddcfb3d0313388a1b6345d81eebc07efdaf11d6ea761655349d7b70",
+          "after": "b8d9885914d4563df609442c6ca1dfbeb5c380059c93b6e4c177157952ef64d8",
+          "projection": "f3102c8760e9182abb32685332f5e516216369b5e4a54f3f16ae8f63bc8f6437",
+          "ledger": "0ec5af57b07687a7dd93395fb4e8f80c3e13cf3fcb1b451dcdbd6af04a92740b",
+          "resources": "7241232f6d9f6312cfb06d7fc6002cc8fef6f363ca746aa7e9ae1f843f95ef84",
+          "rng": {
+            "board": 2636757634,
+            "event": 3119213731,
+            "quality": 2345885588,
+            "clarify": 549677335
+          }
+        },
+        "Ready": {
+          "prefix": 35,
+          "slot": 9,
+          "command": {
+            "type": "choose",
+            "index": 1
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "342eba8156294979918abb5c72b5ed884b0e87e4566ec8a9b314836c760f6e4b",
+          "after": "e224ecc318a47871492ecaefe7f81396eab6de11abab7dd08685770982d60f56",
+          "projection": "f568fdc8e26ca1e2cdb10ae82f7df14de903d872d9193b9d213a9da7f65a7e1c",
+          "ledger": "633ecc0ed05bcad1fb38281bd31f3667d86dadf7dca462cb59a97b46819aad0b",
+          "resources": "64f1ac177c8adb74934b84ecb3606573b334bc743ce77727d4f2f99a22ad1003",
+          "rng": {
+            "board": 274546079,
+            "event": 1742272031,
+            "quality": 3765426083,
+            "clarify": 2979979817
+          }
+        },
+        "deliver": {
+          "prefix": 36,
+          "slot": 9,
+          "command": {
+            "type": "deliver",
+            "job": "0-0"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "4a99002d32714595a08b6ead710109c3af69e8185369ac5df822146caed6b766",
+          "after": "1887480a05feeb99626d16a4ec503230736fefd3969fe54953dca88f70704cbd",
+          "projection": "37fe0fcb69398192ebbd89a4c7883c763dfd2db5fb852c6f0c7285fe4eba1372",
+          "ledger": "51f85782735de6555ee22fecf41d96d482d2da549072618efdc21c33de0ae970",
+          "resources": "64f1ac177c8adb74934b84ecb3606573b334bc743ce77727d4f2f99a22ad1003",
+          "rng": {
+            "board": 274546079,
+            "event": 1742272031,
+            "quality": 1240262446,
+            "clarify": 2979979817
+          }
+        },
+        "WeekEnd": {
+          "prefix": 112,
+          "slot": 28,
+          "command": {
+            "type": "advance"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "29b1e50f56d43b691bd27133bf8f232c01cd4d90c00415f5dabedccdfac84307",
+          "after": "cc92177e7255d2050ead5722971c683402b0d68b70cf49a355b2a8b83e90c456",
+          "projection": "10a8a5e57d73a2152be7d136b0a73840f3da4ddf96f7c3934587b94310cb128c",
+          "ledger": "632b12371020173280fca3daa60650842972d365584d57c448013be548475051",
+          "resources": "c631b6ce73d1352111b2922c4d2d4f1b93024d40931af672c5dc81678376e816",
+          "rng": {
+            "board": 3811330841,
+            "event": 1679584022,
+            "quality": 1767193399,
+            "clarify": 2114574857
+          }
+        },
+        "rework": {
+          "prefix": 171,
+          "slot": 42,
+          "command": {
+            "type": "rework",
+            "job": "36-2"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "59fae67545cff861925436aea6d5faefdc6d2cc50234ea70dfc05f712e6d062c",
+          "after": "d0f257002751b619520c4b9d600a17d3133ba00632d7ad649bb3d400adf0ee12",
+          "projection": "d6bc3ca79cb865d6dfac95bcc918b402672f4c21a121ab1935ca883c3af69308",
+          "ledger": "dfcb8d1e668896649aa9e12e4525c78fbb15693a7ed75bc61be9cedb8d25711c",
+          "resources": "ab3019f9780d492c603a33fef20029a5bedb4225bc7cb03d5c513906be2834f7",
+          "rng": {
+            "board": 2431340833,
+            "event": 2670139290,
+            "quality": 3864295169,
+            "clarify": 1320080881
+          }
+        },
+        "chapter": {
+          "prefix": 235,
+          "slot": 56,
+          "command": {
+            "type": "campaign",
+            "action": "chapter",
+            "id": "next"
+          },
+          "pending": null,
+          "chapter": 1,
+          "before": "ba10ab9ff1c7cc49789549a837121f9b63bb3c79c5242472d38b382b9e40c17f",
+          "after": "ffff33d5a8b01967db194db0a2f0a27cfcf34fb47740c2166533d2ac6ae7960f",
+          "projection": "acdee3898a9e8a1384069b46bf63c7e42988bacaac7900147fe42053d5c33d75",
+          "ledger": "f6862ca5f6867b44d0ec33dbf0a5a0f806d4f0f615b413db74d7a6df90bcf5b6",
+          "resources": "c0eec33b854d4878d001624b29614c4b3a5f1b67cacde234dd1e9db50330202b",
+          "rng": {
+            "board": 3782064963,
+            "event": 2700709569,
+            "quality": 416650060,
+            "clarify": 3860189387
+          }
+        },
+        "project-start": {
+          "prefix": 236,
+          "slot": 56,
+          "command": {
+            "type": "campaign",
+            "action": "project-start",
+            "id": "incubator",
+            "target": "build"
+          },
+          "pending": null,
+          "chapter": 1,
+          "before": "0446732d09083ceb69a0529cf9e0d096113c0dc508c95d566b81e0a7b88c796b",
+          "after": "9d7ef7ddd9070b25351a6cf0d2dbfd555b37967df0431c78f5bbfa928becd091",
+          "projection": "67ebbc762ab232eccea6497e19cf627454a5cbf626fe6956a413ca934836f08b",
+          "ledger": "f6862ca5f6867b44d0ec33dbf0a5a0f806d4f0f615b413db74d7a6df90bcf5b6",
+          "resources": "c0eec33b854d4878d001624b29614c4b3a5f1b67cacde234dd1e9db50330202b",
+          "rng": {
+            "board": 3782064963,
+            "event": 2700709569,
+            "quality": 416650060,
+            "clarify": 3860189387
+          }
+        },
+        "recruit": {
+          "prefix": 244,
+          "slot": 58,
+          "command": {
+            "type": "campaign",
+            "action": "recruit",
+            "id": "kimi"
+          },
+          "pending": null,
+          "chapter": 1,
+          "before": "e6fbc09501ac2196f739368caa0f6204a1756869184c0e9cf3afa1c4407cec50",
+          "after": "b4bbab7ce0ce673526a2c8f5cc654b4fd6e95d360c0fc6c8fe18abf93fc775e9",
+          "projection": "e9c08e1e4a75f5ab3b89598d9ca2e39ae4ab934b26131bb78b70bf15e76564e4",
+          "ledger": "7590fc9a4822ede444cf1e8b2d4faeb9c5a8a3f624c573453b7363ebe1d08254",
+          "resources": "c47df1d2d6152f87c96ac8b260557aed9e27215520450a2b4267bee33543a49c",
+          "rng": {
+            "board": 3782064963,
+            "event": 2385966448,
+            "quality": 757765362,
+            "clarify": 2603435860
+          }
+        },
+        "project-next": {
+          "prefix": 278,
+          "slot": 66,
+          "command": {
+            "type": "campaign",
+            "action": "project-next",
+            "id": "incubator"
+          },
+          "pending": null,
+          "chapter": 1,
+          "before": "f796b36c39d714045b38ba758fc09f1ef7c0bf96c1f907c981b679831213b5fc",
+          "after": "b129eca835c6b2456ba3d113c914df253e474b28b7063ba5e01ca42c4353a486",
+          "projection": "0fdae85dc1c9c8b6a1b0f4f0d479b20f888a5fc4fbd815efddeb027e818cd869",
+          "ledger": "1857858e173d123466b6d24eb010502a6f76e5d7482a2e8c685519391a5b67e9",
+          "resources": "5c95c16fde52be5c88a7700ddfad79949d5ee9cd3b68450ae85381c442d09e09",
+          "rng": {
+            "board": 1331051864,
+            "event": 3785959050,
+            "quality": 445910577,
+            "clarify": 1501671980
+          }
+        },
+        "end": {
+          "prefix": 529,
+          "slot": 126,
+          "command": {
+            "type": "campaign",
+            "action": "chapter",
+            "id": "next"
+          },
+          "pending": null,
+          "chapter": 2,
+          "before": "5331752b7622761a346ac6b941b863e416537a3815111e663267d693687e324a",
+          "after": "e4c857f5740f8a286e53939bbdb1d0989cbabc651e9a54587782947314a9ac04",
+          "projection": "fd2e683f5d3b085b81a775d53bb32344442b868fada98123024486a8c31f2c00",
+          "ledger": "ec176e4ab91d9c9e61cfe168275484493560c05ec4aadfd02513f07c3e194bac",
+          "resources": "95d4d11071436f408a0ebbd8974ee0e7a9d48105599cbaee58aa0a50b9d75cd8",
+          "rng": {
+            "board": 4014755206,
+            "event": 1205860043,
+            "quality": 3848099473,
+            "clarify": 2406409208
+          }
+        }
+      }
+    },
+    "guide-1": {
+      "seed": 1,
+      "commandsHash": "16948a99b05fef990767eddbdba76566c999821c5f332ed6fd4bd058e9028acd",
+      "n": 419,
+      "oldFinal": "cc8c2fa317317772221e6f53499fafee92da5b05a6d337eb365a4c29a1718607",
+      "newFinal": "8a0f2eb01f94a2f413558657aed15c50e218e5cecaf590232bf376c2e9099c02",
+      "versionDifferences": 420,
+      "otherDifferences": 0,
+      "hits": {
+        "office": 1,
+        "OfficeArranged": 1,
+        "clarify": 68,
+        "Clarified": 43,
+        "CommandApplied": 146,
+        "accept": 26,
+        "assign": 26,
+        "advance": 98,
+        "PendingChoice": 10,
+        "choose": 10,
+        "ResourceSpent": 142,
+        "SlotResolved": 98,
+        "ClarificationMiss": 25,
+        "campaign": 162,
+        "DayEnd": 24,
+        "Ready": 26,
+        "deliver": 25,
+        "WeekEnd": 3,
+        "rework": 1,
+        "buy": 2
+      },
+      "marks": {
+        "initial": {
+          "prefix": 0,
+          "slot": 0,
+          "command": null,
+          "pending": null,
+          "chapter": 0,
+          "before": "ce3135c023ddd4561c5b5a866226bd80b9905489159746fac8ed4f578d88d0e9",
+          "after": "23c64e638632ede8db94cdef28b45e6285842f30fef2b5afa4f18641ffac25b8",
+          "projection": "87b7f2f44a3ede1d938fcdaa98c9c31bf09254cbdbee8054769766d48a22e2d7",
+          "ledger": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 1390145746,
+            "event": 781201745,
+            "quality": 4275750748,
+            "clarify": 3709019992
+          }
+        },
+        "office": {
+          "prefix": 1,
+          "slot": 0,
+          "command": {
+            "type": "office",
+            "revision": 0,
+            "items": [
+              {
+                "id": "f1",
+                "kind": "basic",
+                "slot": "work-1"
+              },
+              {
+                "id": "f2",
+                "kind": "basic",
+                "slot": "work-2"
+              },
+              {
+                "id": "f3",
+                "kind": "basic",
+                "slot": "work-3"
+              },
+              {
+                "id": "f4",
+                "kind": "whiteboard",
+                "slot": "meeting-1"
+              },
+              {
+                "id": "f5",
+                "kind": "coffee",
+                "slot": "lounge-1"
+              },
+              {
+                "id": "new:1",
+                "kind": "basic",
+                "slot": "work-4"
+              },
+              {
+                "id": "new:2",
+                "kind": "whiteboard",
+                "slot": "meeting-2"
+              }
+            ]
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "1b98c03201d0e722c07daf11528b522085cf54249229bb0ffa7bdf8b481057aa",
+          "after": "ea0b9201145a9bc54bb4ad9ed6d86442b9b942346eb0742c6d2bcae9e93b92bb",
+          "projection": "b01d347446cb8c54f26ba5c26c0fcce47a6401c31e3139519cf839d523fb0191",
+          "ledger": "6f807752a8cf00b96c83247135dc09a40e07c043f278f25e5954d5e188e47c42",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 1390145746,
+            "event": 781201745,
+            "quality": 4275750748,
+            "clarify": 3709019992
+          }
+        },
+        "OfficeArranged": {
+          "prefix": 1,
+          "slot": 0,
+          "command": {
+            "type": "office",
+            "revision": 0,
+            "items": [
+              {
+                "id": "f1",
+                "kind": "basic",
+                "slot": "work-1"
+              },
+              {
+                "id": "f2",
+                "kind": "basic",
+                "slot": "work-2"
+              },
+              {
+                "id": "f3",
+                "kind": "basic",
+                "slot": "work-3"
+              },
+              {
+                "id": "f4",
+                "kind": "whiteboard",
+                "slot": "meeting-1"
+              },
+              {
+                "id": "f5",
+                "kind": "coffee",
+                "slot": "lounge-1"
+              },
+              {
+                "id": "new:1",
+                "kind": "basic",
+                "slot": "work-4"
+              },
+              {
+                "id": "new:2",
+                "kind": "whiteboard",
+                "slot": "meeting-2"
+              }
+            ]
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "1b98c03201d0e722c07daf11528b522085cf54249229bb0ffa7bdf8b481057aa",
+          "after": "ea0b9201145a9bc54bb4ad9ed6d86442b9b942346eb0742c6d2bcae9e93b92bb",
+          "projection": "b01d347446cb8c54f26ba5c26c0fcce47a6401c31e3139519cf839d523fb0191",
+          "ledger": "6f807752a8cf00b96c83247135dc09a40e07c043f278f25e5954d5e188e47c42",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 1390145746,
+            "event": 781201745,
+            "quality": 4275750748,
+            "clarify": 3709019992
+          }
+        },
+        "clarify": {
+          "prefix": 2,
+          "slot": 0,
+          "command": {
+            "type": "clarify",
+            "job": "0-1",
+            "character": "bluewhale"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "bf1348e1ab8d4ef061a26ab6aa82bc54650cb778639ca29f3db1bc864126b28f",
+          "after": "1eb7d3aac9ea374d999e8292d367d9aa3a7033d4c4fad3c8fa10db0cdd8fb554",
+          "projection": "27cc5d5123849c08ef0f892a92c65c54b75713ab80102dd0e8df119da246f6e2",
+          "ledger": "6f807752a8cf00b96c83247135dc09a40e07c043f278f25e5954d5e188e47c42",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 1390145746,
+            "event": 781201745,
+            "quality": 4275750748,
+            "clarify": 2264338212
+          }
+        },
+        "Clarified": {
+          "prefix": 2,
+          "slot": 0,
+          "command": {
+            "type": "clarify",
+            "job": "0-1",
+            "character": "bluewhale"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "bf1348e1ab8d4ef061a26ab6aa82bc54650cb778639ca29f3db1bc864126b28f",
+          "after": "1eb7d3aac9ea374d999e8292d367d9aa3a7033d4c4fad3c8fa10db0cdd8fb554",
+          "projection": "27cc5d5123849c08ef0f892a92c65c54b75713ab80102dd0e8df119da246f6e2",
+          "ledger": "6f807752a8cf00b96c83247135dc09a40e07c043f278f25e5954d5e188e47c42",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 1390145746,
+            "event": 781201745,
+            "quality": 4275750748,
+            "clarify": 2264338212
+          }
+        },
+        "CommandApplied": {
+          "prefix": 2,
+          "slot": 0,
+          "command": {
+            "type": "clarify",
+            "job": "0-1",
+            "character": "bluewhale"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "bf1348e1ab8d4ef061a26ab6aa82bc54650cb778639ca29f3db1bc864126b28f",
+          "after": "1eb7d3aac9ea374d999e8292d367d9aa3a7033d4c4fad3c8fa10db0cdd8fb554",
+          "projection": "27cc5d5123849c08ef0f892a92c65c54b75713ab80102dd0e8df119da246f6e2",
+          "ledger": "6f807752a8cf00b96c83247135dc09a40e07c043f278f25e5954d5e188e47c42",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 1390145746,
+            "event": 781201745,
+            "quality": 4275750748,
+            "clarify": 2264338212
+          }
+        },
+        "accept": {
+          "prefix": 3,
+          "slot": 0,
+          "command": {
+            "type": "accept",
+            "job": "0-0"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "4d884f5a75e0aefcbf585bcab9174416488c5f71fd24d091fa113e98ab2ec7aa",
+          "after": "f45dfcc144fb178282ed5352498e0991d84164109717321c7fb7a0752707e33f",
+          "projection": "a12eb73239a91ac071e780600481f395ba4c714eabca1b188071ed6298eee30a",
+          "ledger": "2053375f84442a43bb7c640665a94095d2c1c98303431342c3953a6227881de2",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 1390145746,
+            "event": 781201745,
+            "quality": 4275750748,
+            "clarify": 2264338212
+          }
+        },
+        "assign": {
+          "prefix": 4,
+          "slot": 0,
+          "command": {
+            "type": "assign",
+            "job": "0-0",
+            "team": [
+              {
+                "character": "qwen",
+                "role": "worker",
+                "mode": "local"
+              }
+            ]
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "161b0c5acc691d87f7109d0169573416e10bb4313c37beb50b5b42d3fd01e4bd",
+          "after": "dbb6d3297be2a05529b802023659a7cda487aef23e7129a038e423cad6c421a6",
+          "projection": "1ead962e5c1087abec9c29787d8a9adebbe4d561d47093e5f24a1a4f09859a90",
+          "ledger": "2053375f84442a43bb7c640665a94095d2c1c98303431342c3953a6227881de2",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 1390145746,
+            "event": 781201745,
+            "quality": 4275750748,
+            "clarify": 2264338212
+          }
+        },
+        "advance": {
+          "prefix": 7,
+          "slot": 0,
+          "command": {
+            "type": "advance"
+          },
+          "pending": "hallucination",
+          "chapter": 0,
+          "before": "3478ef7f42ba5b8eb5527a537fb2919f1e399fb05cf9bb83d7607ffb0ed27958",
+          "after": "a7023d188a76b7a46d0cb6757ceaee9bbe08856e8ebd8bdecb7f3d0c0bb21433",
+          "projection": "ffee209b7d328e78d6299b22b3e042ba29a6b8d2aacdf3f456616dbd511858cb",
+          "ledger": "2053375f84442a43bb7c640665a94095d2c1c98303431342c3953a6227881de2",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 1390145746,
+            "event": 965396988,
+            "quality": 4275750748,
+            "clarify": 150252751
+          }
+        },
+        "PendingChoice": {
+          "prefix": 7,
+          "slot": 0,
+          "command": {
+            "type": "advance"
+          },
+          "pending": "hallucination",
+          "chapter": 0,
+          "before": "3478ef7f42ba5b8eb5527a537fb2919f1e399fb05cf9bb83d7607ffb0ed27958",
+          "after": "a7023d188a76b7a46d0cb6757ceaee9bbe08856e8ebd8bdecb7f3d0c0bb21433",
+          "projection": "ffee209b7d328e78d6299b22b3e042ba29a6b8d2aacdf3f456616dbd511858cb",
+          "ledger": "2053375f84442a43bb7c640665a94095d2c1c98303431342c3953a6227881de2",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 1390145746,
+            "event": 965396988,
+            "quality": 4275750748,
+            "clarify": 150252751
+          }
+        },
+        "choose": {
+          "prefix": 8,
+          "slot": 1,
+          "command": {
+            "type": "choose",
+            "index": 0
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "d25e219a89aa49d4f63b1162d99953fbe31cf82afa90602e3130ddb64cc9e0ca",
+          "after": "44682f5d16541ec8ca51a2a8c4df19a0b209e3a42f6e82343ad3b80dd2f052ab",
+          "projection": "c30624005df9b1095171030f64ecbeb68962f6d5d52f22bbb4b787e53fe68504",
+          "ledger": "2197e89dace4f6136fc034505b87f33ea1647fd517bba0457a338e790468fbbb",
+          "resources": "ba0aab074dd9880bcf7f4137dc25ca2148bf9bb6903614736553d9f4558aba91",
+          "rng": {
+            "board": 1390145746,
+            "event": 965396988,
+            "quality": 1611898052,
+            "clarify": 150252751
+          }
+        },
+        "ResourceSpent": {
+          "prefix": 8,
+          "slot": 1,
+          "command": {
+            "type": "choose",
+            "index": 0
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "d25e219a89aa49d4f63b1162d99953fbe31cf82afa90602e3130ddb64cc9e0ca",
+          "after": "44682f5d16541ec8ca51a2a8c4df19a0b209e3a42f6e82343ad3b80dd2f052ab",
+          "projection": "c30624005df9b1095171030f64ecbeb68962f6d5d52f22bbb4b787e53fe68504",
+          "ledger": "2197e89dace4f6136fc034505b87f33ea1647fd517bba0457a338e790468fbbb",
+          "resources": "ba0aab074dd9880bcf7f4137dc25ca2148bf9bb6903614736553d9f4558aba91",
+          "rng": {
+            "board": 1390145746,
+            "event": 965396988,
+            "quality": 1611898052,
+            "clarify": 150252751
+          }
+        },
+        "SlotResolved": {
+          "prefix": 8,
+          "slot": 1,
+          "command": {
+            "type": "choose",
+            "index": 0
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "d25e219a89aa49d4f63b1162d99953fbe31cf82afa90602e3130ddb64cc9e0ca",
+          "after": "44682f5d16541ec8ca51a2a8c4df19a0b209e3a42f6e82343ad3b80dd2f052ab",
+          "projection": "c30624005df9b1095171030f64ecbeb68962f6d5d52f22bbb4b787e53fe68504",
+          "ledger": "2197e89dace4f6136fc034505b87f33ea1647fd517bba0457a338e790468fbbb",
+          "resources": "ba0aab074dd9880bcf7f4137dc25ca2148bf9bb6903614736553d9f4558aba91",
+          "rng": {
+            "board": 1390145746,
+            "event": 965396988,
+            "quality": 1611898052,
+            "clarify": 150252751
+          }
+        },
+        "ClarificationMiss": {
+          "prefix": 10,
+          "slot": 1,
+          "command": {
+            "type": "clarify",
+            "job": "0-2",
+            "character": "llama"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "300ef10cd5c1b1a20e540c1559cf0e290980fad1f96a0eefcd07abff77ae0496",
+          "after": "e02617ba0722d132ed69fb9440778dd40cdbc05c3892ca7ce81846f1c78fa8c1",
+          "projection": "47d1e3820e415e970374732b52f33748b27be2b75dcd0f63b311dc907ab949d9",
+          "ledger": "2197e89dace4f6136fc034505b87f33ea1647fd517bba0457a338e790468fbbb",
+          "resources": "ba0aab074dd9880bcf7f4137dc25ca2148bf9bb6903614736553d9f4558aba91",
+          "rng": {
+            "board": 1390145746,
+            "event": 965396988,
+            "quality": 1611898052,
+            "clarify": 3047300266
+          }
+        },
+        "visit": {
+          "prefix": 12,
+          "slot": 2,
+          "command": {
+            "type": "campaign",
+            "action": "visit",
+            "id": "library"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "8a920e2369eb0246db7a81d97af576719a69f24cb2dfba2c3d049842db207e2a",
+          "after": "3c4fd6df07ce7b5b2a402363f785394242af28323e0a6c253315e8470391b867",
+          "projection": "361bf6b05b13ef0a3f60aeb56d77b7c4e9a5f7fec1888eb7b9f1fca6590c07d1",
+          "ledger": "2197e89dace4f6136fc034505b87f33ea1647fd517bba0457a338e790468fbbb",
+          "resources": "475ea2499804323fffcb2352d13f300451efe105d581a1ac62cbc6b2c7375b2f",
+          "rng": {
+            "board": 1390145746,
+            "event": 1981435238,
+            "quality": 1659483425,
+            "clarify": 3047300266
+          }
+        },
+        "meal": {
+          "prefix": 13,
+          "slot": 2,
+          "command": {
+            "type": "campaign",
+            "action": "meal",
+            "id": "qwen"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "6c71b2e79787c2d01b5260c479da7f52e86c85d7f04c877db0e5b50f73dc18ca",
+          "after": "623bd37c953120fd5c7cb0c0ffc405b5d29f6f6a4c1d5da6d0ae3dc30449f5e6",
+          "projection": "45b7cfd9bd2062a22c23cac6a03a6abfe8df5553f123237b9bc21ec867090caa",
+          "ledger": "d68de255b204f67d3ac6a82ea44efe4bd443cab90e88c9cc75e345566fc212d0",
+          "resources": "475ea2499804323fffcb2352d13f300451efe105d581a1ac62cbc6b2c7375b2f",
+          "rng": {
+            "board": 1390145746,
+            "event": 1981435238,
+            "quality": 1659483425,
+            "clarify": 3047300266
+          }
+        },
+        "DayEnd": {
+          "prefix": 15,
+          "slot": 4,
+          "command": {
+            "type": "advance"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "1eb882d49a30767d4979fbd04dcc457108061d08606f818468f9d893ac2d5a45",
+          "after": "385ed50a139d4d7e52c28c682f95f4e86329d8be9bf0fe711f7482662eb5c122",
+          "projection": "6c25e30fe87d6a24a2437b18f400a8ad93635bd3ff98041241133c433b3455c0",
+          "ledger": "d68de255b204f67d3ac6a82ea44efe4bd443cab90e88c9cc75e345566fc212d0",
+          "resources": "475ea2499804323fffcb2352d13f300451efe105d581a1ac62cbc6b2c7375b2f",
+          "rng": {
+            "board": 19813785,
+            "event": 1981435238,
+            "quality": 1659483425,
+            "clarify": 3047300266
+          }
+        },
+        "board": {
+          "prefix": 15,
+          "slot": 4,
+          "command": {
+            "type": "advance"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "1eb882d49a30767d4979fbd04dcc457108061d08606f818468f9d893ac2d5a45",
+          "after": "385ed50a139d4d7e52c28c682f95f4e86329d8be9bf0fe711f7482662eb5c122",
+          "projection": "6c25e30fe87d6a24a2437b18f400a8ad93635bd3ff98041241133c433b3455c0",
+          "ledger": "d68de255b204f67d3ac6a82ea44efe4bd443cab90e88c9cc75e345566fc212d0",
+          "resources": "475ea2499804323fffcb2352d13f300451efe105d581a1ac62cbc6b2c7375b2f",
+          "rng": {
+            "board": 19813785,
+            "event": 1981435238,
+            "quality": 1659483425,
+            "clarify": 3047300266
+          }
+        },
+        "Ready": {
+          "prefix": 31,
+          "slot": 9,
+          "command": {
+            "type": "advance"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "7380e93f72502b34273e5298b49867f20295ecd294c699f38a1810c063e52461",
+          "after": "ff601fcac4826ed3235375e9da8e972e7e343d7d19603c2cd56e7307f6a3ec75",
+          "projection": "e27e06824477c401fd7a74a3780c16414007881e4694e321b686903373ce8635",
+          "ledger": "964935365e64e1274eaa0365356374ff751e85d8b89c3c8cafbb9f02901e8771",
+          "resources": "b9fe49ea4b60c4bed44d91810281493ee0f011007c19dd0fdb178b09d06972e6",
+          "rng": {
+            "board": 3780238904,
+            "event": 1514428618,
+            "quality": 2927885137,
+            "clarify": 3625181134
+          }
+        },
+        "deliver": {
+          "prefix": 32,
+          "slot": 9,
+          "command": {
+            "type": "deliver",
+            "job": "0-0"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "893404fce38277268a5c0ece477ee14e3f6d631103ab5e314ba2bb4603a05c93",
+          "after": "41f2a3c1248911d0d713a57a1e95a738cda160765c8caf38f871b932a7caec42",
+          "projection": "39ab20b9fd77b91f499d45a3679dbfea6c0aff9fd3e380b3a58121213b3fcfbe",
+          "ledger": "785f07b060eff775da42851f7c51b53a510ec87f94f50f471277a62f020ad4da",
+          "resources": "b9fe49ea4b60c4bed44d91810281493ee0f011007c19dd0fdb178b09d06972e6",
+          "rng": {
+            "board": 3780238904,
+            "event": 1514428618,
+            "quality": 3974088453,
+            "clarify": 3625181134
+          }
+        },
+        "WeekEnd": {
+          "prefix": 109,
+          "slot": 28,
+          "command": {
+            "type": "advance"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "c022dd4c7098d62bd6c76f26f222d71c9f41b57a0d15fbbd3d427d1def29a1b2",
+          "after": "92a341c2b70a771daac7da181422a2e3b46e998af23cf4ca08b86908c3ad4257",
+          "projection": "1835b5aa82a1a843323db8d34888e121f98e9c2541a02b6cc1f57edd1ef3ae22",
+          "ledger": "766f9f39a643345607c5e131044675919d0bb46deb5bdb07b61a9686100cded8",
+          "resources": "d9f800a4d1899122adb541119fff28dd6ef9c7c3dcbdd0236128c90464cc44ba",
+          "rng": {
+            "board": 3198590204,
+            "event": 2081498476,
+            "quality": 2137054175,
+            "clarify": 1591022546
+          }
+        },
+        "rework": {
+          "prefix": 198,
+          "slot": 49,
+          "command": {
+            "type": "rework",
+            "job": "40-3"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "0dc138944d79adbca0bd44b0a1fa3cd6527f258c4a507a39988df8f4e34430b3",
+          "after": "1343a719273c8ad29a07d440fb4acd4a4a767aee5954bcfd70b4d3589826b96c",
+          "projection": "7e94a9dea631d7f95ab355295c58d84a0ad9e79eea5752918dca10fd2b4082f1",
+          "ledger": "b39f6fb60550f0b843e8667937a4aa894b7429b4b2033919932b5e3a02aaae7c",
+          "resources": "459117188cb329daf696d7c330d6c8c0bc0b9ef3d9b388d8c3e8102668acbae6",
+          "rng": {
+            "board": 1288589877,
+            "event": 1953740059,
+            "quality": 2459035128,
+            "clarify": 3943968325
+          }
+        },
+        "chapter": {
+          "prefix": 226,
+          "slot": 56,
+          "command": {
+            "type": "campaign",
+            "action": "chapter",
+            "id": "next"
+          },
+          "pending": null,
+          "chapter": 1,
+          "before": "b9e1902f375451e7b4b813c0098c82b701487960d7679f045e37310d75986cee",
+          "after": "6eb1243e37f3abcc7e2c9c617fc17874a27c1a796203568f4198e889c9073134",
+          "projection": "a425d9c70f30241df0273195b24a29c4cd7a3665d148c933c8d53d2a781a02ad",
+          "ledger": "8a574bbef81ef0936ae415c4e463b1c8bc368bc970facd62864897b5dfc0d540",
+          "resources": "f67563959c0058cb002ee45397d7dc19c6191a9e6eda26333a7461661b52924c",
+          "rng": {
+            "board": 2539922670,
+            "event": 3736559747,
+            "quality": 4025575715,
+            "clarify": 2111598331
+          }
+        },
+        "recruit": {
+          "prefix": 227,
+          "slot": 56,
+          "command": {
+            "type": "campaign",
+            "action": "recruit",
+            "id": "kimi"
+          },
+          "pending": null,
+          "chapter": 1,
+          "before": "2c15749a3d2115fd80e9a02afcc27e21bb4fe70a1cb9823085bc19126fdac625",
+          "after": "e1fd7178a21c2f14dffc0d9f26574ea5721c1a18da73302c38a1c911ba0988b0",
+          "projection": "30a1956f4afb4787c17cc45cb348556a1a7a986fe03966d4183fb62ecc24640c",
+          "ledger": "30584f5b74f64c76fe5fba5e3ac2a55d5616af8ef247399fc2d17ff834c0898b",
+          "resources": "f67563959c0058cb002ee45397d7dc19c6191a9e6eda26333a7461661b52924c",
+          "rng": {
+            "board": 2539922670,
+            "event": 3736559747,
+            "quality": 4025575715,
+            "clarify": 2111598331
+          }
+        },
+        "project-start": {
+          "prefix": 229,
+          "slot": 56,
+          "command": {
+            "type": "campaign",
+            "action": "project-start",
+            "id": "incubator",
+            "target": "guide"
+          },
+          "pending": null,
+          "chapter": 1,
+          "before": "791ca2bcbd80b8e4683896a4f71862f859e923f642f147a2dacef4c1d1e0211e",
+          "after": "c6dfcc65d2668a667ae5849ec91cf3625580fad1a752f14d13fba1ff79197fd5",
+          "projection": "6ff88ad0a438fcc7d7863ba55d2533f27adde0d5ded0ed781f3a5f8f5ec27426",
+          "ledger": "d701d5243bc390cf718d7dd36398599becb6d477a9dbdf15e8a6e2696de566e7",
+          "resources": "f67563959c0058cb002ee45397d7dc19c6191a9e6eda26333a7461661b52924c",
+          "rng": {
+            "board": 2539922670,
+            "event": 3736559747,
+            "quality": 4025575715,
+            "clarify": 2111598331
+          }
+        },
+        "project-next": {
+          "prefix": 286,
+          "slot": 74,
+          "command": {
+            "type": "campaign",
+            "action": "project-next",
+            "id": "incubator"
+          },
+          "pending": null,
+          "chapter": 1,
+          "before": "a255cf42143e2a0b4627c4ef6a7691d16a17c8a0a30ca59bc2e890f10284c65e",
+          "after": "3e342a08505170e3ac648426225b006b68076869fd154c935b1c904663cba3fc",
+          "projection": "34bc039d76106de13b4eee3c4b7c10ef869cc6228c0d9d9b98d6423b9f029e7c",
+          "ledger": "1608bf500bec7c0fb7c08812e843bea37d3491c33ad4ea92590f4bb7dee9db1a",
+          "resources": "cf2f4434906dd970f1c257e0cbb2719d38f845cf9cd064520c0f19ceec7f4b88",
+          "rng": {
+            "board": 140632038,
+            "event": 4024332936,
+            "quality": 2094933980,
+            "clarify": 1938175946
+          }
+        },
+        "buy": {
+          "prefix": 329,
+          "slot": 81,
+          "command": {
+            "type": "buy",
+            "amount": 45
+          },
+          "pending": null,
+          "chapter": 1,
+          "before": "0cb52dc072f8c11fcb64979d8be954ef21acbe4194d34d48679668deaddc5319",
+          "after": "a2e6661305b04fd5c6a1adda9e99ec7e8907bdc80d238fec49dcb0e41736f53d",
+          "projection": "c0aa93c88c79c79fbbc6b4961c6a1de259159ffe9e2fb78a32fe45408352060e",
+          "ledger": "2704432151ed24cabb4dfe0f53f664d9ce6d68cbfc5216b7340692d6cefe4ec5",
+          "resources": "7249f7d52d30d9a34468e275409410fb086bee9486afb1150583d7192aab6141",
+          "rng": {
+            "board": 2305810285,
+            "event": 953571078,
+            "quality": 373342954,
+            "clarify": 2843727085
+          }
+        },
+        "end": {
+          "prefix": 419,
+          "slot": 98,
+          "command": {
+            "type": "campaign",
+            "action": "chapter",
+            "id": "next"
+          },
+          "pending": null,
+          "chapter": 2,
+          "before": "cc8c2fa317317772221e6f53499fafee92da5b05a6d337eb365a4c29a1718607",
+          "after": "8a0f2eb01f94a2f413558657aed15c50e218e5cecaf590232bf376c2e9099c02",
+          "projection": "21f3207d98ec5e7bf4720a721fa6b05ac74c477c87c6b0c9f31a00fd7e9067d9",
+          "ledger": "2ef69d53baa9ad5f5d6f48d65918f61669d19933a760aff9e85685d4f8c47c21",
+          "resources": "a7394aed4de1ee2459dc949a2c2222f229a05458fee5248da2a754812464988e",
+          "rng": {
+            "board": 1685758646,
+            "event": 3563600889,
+            "quality": 2826243810,
+            "clarify": 2067737584
+          }
+        }
+      }
+    },
+    "restart": {
+      "seed": 3,
+      "commandsHash": "7169a28a60da620ad9c7ca5c35301c522d5321baf0855697dc42d92910d343bd",
+      "n": 82,
+      "oldFinal": "2bb2b3a492281c96e594b6a23da76ef622419239b40371794176d7dfe0e101af",
+      "newFinal": "1a86dbf82c04685383f3d5047fabb8196a4c5fcfda081e045e4cc58c778cf1bb",
+      "versionDifferences": 83,
+      "otherDifferences": 0,
+      "hits": {
+        "advance": 81,
+        "SlotResolved": 81,
+        "DayEnd": 20,
+        "WeekEnd": 2,
+        "restart": 1,
+        "Restarted": 1
+      },
+      "marks": {
+        "initial": {
+          "prefix": 0,
+          "slot": 0,
+          "command": null,
+          "pending": null,
+          "chapter": 0,
+          "before": "a89514e44cd11fdc099a459b046e1a917c2b45cd33436ce5b8b725eabb1d5f82",
+          "after": "e48477c1c1b6e8ee5bb60992c1fca631e13d36a4446f37d02afe34d68d7c62b2",
+          "projection": "f873f4a19051c44e39f649957e3b5720c0345af15f4f7014cc5c4b3d64079cc0",
+          "ledger": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 3953572862,
+            "event": 1329023457,
+            "quality": 2065038772,
+            "clarify": 1281225488
+          }
+        },
+        "advance": {
+          "prefix": 1,
+          "slot": 1,
+          "command": {
+            "type": "advance"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "035839cf96c2614e91a22fd2d9c48de62e45f0a5a313fe3898afa2c3666ad289",
+          "after": "a4764e1ce941191d006d85a8585f7af79dcc494207f05394a37c756c412388f0",
+          "projection": "f1920a976718c081b48c21c5d30ba1d5e7ba7dc34d106617ab37db939ca2d36a",
+          "ledger": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 3953572862,
+            "event": 1329023457,
+            "quality": 2065038772,
+            "clarify": 1281225488
+          }
+        },
+        "SlotResolved": {
+          "prefix": 1,
+          "slot": 1,
+          "command": {
+            "type": "advance"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "035839cf96c2614e91a22fd2d9c48de62e45f0a5a313fe3898afa2c3666ad289",
+          "after": "a4764e1ce941191d006d85a8585f7af79dcc494207f05394a37c756c412388f0",
+          "projection": "f1920a976718c081b48c21c5d30ba1d5e7ba7dc34d106617ab37db939ca2d36a",
+          "ledger": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 3953572862,
+            "event": 1329023457,
+            "quality": 2065038772,
+            "clarify": 1281225488
+          }
+        },
+        "DayEnd": {
+          "prefix": 4,
+          "slot": 4,
+          "command": {
+            "type": "advance"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "5a6aa68d6f73fd9fa4a84221cfa3cef3b4dc3659bc492897e391d59c9a170137",
+          "after": "55ae18e0e8e040fd2b8462e4dc857f92a9af3f8ee340bb1f45bfbfa30044c29e",
+          "projection": "c82e5787f93f98cfe1a733f17e309d414de02c35514c31434a26b393b48d702f",
+          "ledger": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 2462355769,
+            "event": 1329023457,
+            "quality": 2065038772,
+            "clarify": 1281225488
+          }
+        },
+        "board": {
+          "prefix": 4,
+          "slot": 4,
+          "command": {
+            "type": "advance"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "5a6aa68d6f73fd9fa4a84221cfa3cef3b4dc3659bc492897e391d59c9a170137",
+          "after": "55ae18e0e8e040fd2b8462e4dc857f92a9af3f8ee340bb1f45bfbfa30044c29e",
+          "projection": "c82e5787f93f98cfe1a733f17e309d414de02c35514c31434a26b393b48d702f",
+          "ledger": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 2462355769,
+            "event": 1329023457,
+            "quality": 2065038772,
+            "clarify": 1281225488
+          }
+        },
+        "WeekEnd": {
+          "prefix": 28,
+          "slot": 28,
+          "command": {
+            "type": "advance"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "f78b719167a762867cd7e574264cbcb44413e179c67167fc281bdd89ea033e49",
+          "after": "313809da7a23ce430b42ce6e7ab0aeaea9de67efefe5cdb620c9d0fc8b415f96",
+          "projection": "17fab5851a51867b3946fa0cf74e5085738105d21c046cb61e9360a9cfe65c37",
+          "ledger": "84493d1fef2c29e307b73a1d4db4b476b2831256116caa1df8837dfa819adb1a",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 2434439358,
+            "event": 1329023457,
+            "quality": 2065038772,
+            "clarify": 1281225488
+          }
+        },
+        "restart": {
+          "prefix": 81,
+          "slot": 0,
+          "command": {
+            "type": "restart"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "ac8a163204c52dd7e613f9cb368629f9da5c821aceb41e7ecdf9758be6b33ba5",
+          "after": "77f581a8c5d56a87eac2ff5b072e25b502aaa0f3daa3cf2fe2d7ec9bd708d3b9",
+          "projection": "838aff018a51069b32955f9b8ff979f4d73cf50fa573a90fe1c0f7837f43b97c",
+          "ledger": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 3953572862,
+            "event": 1329023457,
+            "quality": 2065038772,
+            "clarify": 1281225488
+          }
+        },
+        "Restarted": {
+          "prefix": 81,
+          "slot": 0,
+          "command": {
+            "type": "restart"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "ac8a163204c52dd7e613f9cb368629f9da5c821aceb41e7ecdf9758be6b33ba5",
+          "after": "77f581a8c5d56a87eac2ff5b072e25b502aaa0f3daa3cf2fe2d7ec9bd708d3b9",
+          "projection": "838aff018a51069b32955f9b8ff979f4d73cf50fa573a90fe1c0f7837f43b97c",
+          "ledger": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 3953572862,
+            "event": 1329023457,
+            "quality": 2065038772,
+            "clarify": 1281225488
+          }
+        },
+        "end": {
+          "prefix": 82,
+          "slot": 1,
+          "command": {
+            "type": "advance"
+          },
+          "pending": null,
+          "chapter": 0,
+          "before": "2bb2b3a492281c96e594b6a23da76ef622419239b40371794176d7dfe0e101af",
+          "after": "1a86dbf82c04685383f3d5047fabb8196a4c5fcfda081e045e4cc58c778cf1bb",
+          "projection": "ab16c5d8e79c3a17620e41752ae5f8a7bb6c1f8c36f1c283854ba34f938907e7",
+          "ledger": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "resources": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rng": {
+            "board": 3953572862,
+            "event": 1329023457,
+            "quality": 2065038772,
+            "clarify": 1281225488
+          }
+        }
+      }
+    }
+  },
+  "sources": {
+    "win": {
+      "prefix": 531,
+      "hash": "fa5f514d6c60a9cc1761032fd5a58ebf4b5af955d39828e9dd932c0421bc5134",
+      "absoluteSlot": 126,
+      "cash": 658883,
+      "loan": 0,
+      "unearned": 107834,
+      "liquid": 551049,
+      "electricity": 6997,
+      "expectedNetCents": 544052,
+      "quota": 16.92,
+      "purchased": 0,
+      "open": [
+        [
+          "112-2",
+          "working",
+          260.45
+        ],
+        [
+          "120-1",
+          "working",
+          314.24
+        ],
+        [
+          "124-0",
+          "working",
+          236.55
+        ],
+        [
+          "124-2",
+          "accepted",
+          267.1
+        ]
+      ],
+      "bids": [
+        {
+          "job": "124-2",
+          "rival": "budget",
+          "won": true
+        }
+      ],
+      "project": {
+        "route": "build",
+        "step": 2,
+        "job": "project:incubator:3",
+        "attempts": 1,
+        "history": [
+          "project:incubator:0",
+          "project:incubator:1",
+          "project:incubator:2",
+          "project:incubator:3"
+        ],
+        "completed": true
+      },
+      "office": {
+        "items": [
+          {
+            "id": "f1",
+            "kind": "basic",
+            "slot": "work-1"
+          },
+          {
+            "id": "f2",
+            "kind": "basic",
+            "slot": "work-2"
+          },
+          {
+            "id": "f3",
+            "kind": "basic",
+            "slot": "work-3"
+          },
+          {
+            "id": "f4",
+            "kind": "whiteboard",
+            "slot": "meeting-1"
+          },
+          {
+            "id": "f5",
+            "kind": "coffee",
+            "slot": "lounge-1"
+          },
+          {
+            "id": "f6",
+            "kind": "basic",
+            "slot": "work-4"
+          },
+          {
+            "id": "f7",
+            "kind": "whiteboard",
+            "slot": "meeting-2"
+          }
+        ],
+        "revision": 1,
+        "nextId": 8
+      },
+      "v1": {
+        "snapshotHash": "723ab3c36f91e07c87f8a5dd2705ee820483dd5afe5cd617b1ce055c7db5b4b5",
+        "baseStateHash": "ba4e1d4026c510f397c41068119bba7d774f8d6650ea785568becf36f53f357c",
+        "liquidCents": 658883,
+        "bids": [],
+        "projects": {},
+        "slot": 0,
+        "office": 5
+      },
+      "strict": true,
+      "exposesClarifyRng": true
+    },
+    "loss": {
+      "prefix": 530,
+      "hash": "6c37dab29565a15f6286a7c66256d897d15c7d24f0eca6a816bce6e9bc3bf8f4",
+      "absoluteSlot": 126,
+      "cash": 632173,
+      "loan": 0,
+      "unearned": 81124,
+      "liquid": 551049,
+      "electricity": 6997,
+      "expectedNetCents": 544052,
+      "quota": 16.92,
+      "purchased": 0,
+      "open": [
+        [
+          "112-2",
+          "working",
+          260.45
+        ],
+        [
+          "120-1",
+          "working",
+          314.24
+        ],
+        [
+          "124-0",
+          "working",
+          236.55
+        ]
+      ],
+      "bids": [
+        {
+          "job": "124-1",
+          "rival": "budget",
+          "won": false
+        }
+      ],
+      "project": {
+        "route": "build",
+        "step": 2,
+        "job": "project:incubator:3",
+        "attempts": 1,
+        "history": [
+          "project:incubator:0",
+          "project:incubator:1",
+          "project:incubator:2",
+          "project:incubator:3"
+        ],
+        "completed": true
+      },
+      "office": {
+        "items": [
+          {
+            "id": "f1",
+            "kind": "basic",
+            "slot": "work-1"
+          },
+          {
+            "id": "f2",
+            "kind": "basic",
+            "slot": "work-2"
+          },
+          {
+            "id": "f3",
+            "kind": "basic",
+            "slot": "work-3"
+          },
+          {
+            "id": "f4",
+            "kind": "whiteboard",
+            "slot": "meeting-1"
+          },
+          {
+            "id": "f5",
+            "kind": "coffee",
+            "slot": "lounge-1"
+          },
+          {
+            "id": "f6",
+            "kind": "basic",
+            "slot": "work-4"
+          },
+          {
+            "id": "f7",
+            "kind": "whiteboard",
+            "slot": "meeting-2"
+          }
+        ],
+        "revision": 1,
+        "nextId": 8
+      },
+      "v1": {
+        "snapshotHash": "d53b7919b58db992f7c8fc032c9440dad2b11dd4faa8818ab0062c759e77ec03",
+        "baseStateHash": "3c7cd4df67a5e4a40e96748388296b8325aa585c2de0d1664b98146d1d720bfb",
+        "liquidCents": 632173,
+        "bids": [],
+        "projects": {},
+        "slot": 0,
+        "office": 5
+      },
+      "strict": true,
+      "exposesClarifyRng": true
+    }
+  },
+  "boundaries": [
+    {
+      "slot": 27,
+      "oldHash": "0fcf25f90e55601c2cfefe12c8218e8d1105ef90772860a625c8c2f04eb6ed30",
+      "strictCharges": [
+        {
+          "slot": 28,
+          "reason": "weekly",
+          "amount": -2300
+        },
+        {
+          "slot": 28,
+          "reason": "loan-interest",
+          "amount": -50
+        }
+      ],
+      "actualCash": 6000,
+      "loan": 1000,
+      "unpaid": 0,
+      "expectedMigrationOnly": {
+        "netCents": 500000,
+        "nextIfUnchanged": 270000
+      }
+    },
+    {
+      "slot": 55,
+      "oldHash": "e6170743407173e54eb5b87f68a77aded52fd12386c7d0e039ff6ee988421ec3",
+      "strictCharges": [
+        {
+          "slot": 56,
+          "reason": "weekly",
+          "amount": -2300
+        },
+        {
+          "slot": 56,
+          "reason": "loan-interest",
+          "amount": -50
+        },
+        {
+          "slot": 56,
+          "reason": "inherited-debt",
+          "amount": -8000
+        }
+      ],
+      "actualCash": 3700,
+      "loan": 1000,
+      "unpaid": 0,
+      "expectedMigrationOnly": {
+        "netCents": 270000,
+        "nextIfUnchanged": -760000
+      }
+    }
+  ]
+}

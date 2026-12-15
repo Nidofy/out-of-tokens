@@ -1,0 +1,109 @@
+// T0 independent aggregation of recorded bytes. No game, browser, sampler or simulation imports.
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+const dir='harness/m07/vf5-ed296d3d8df470052d52',root='harness/m07/phase2-7001-8000',paid='harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe'
+const read=p=>fs.readFileSync(p),obj=p=>JSON.parse(read(p)),sha=b=>createHash('sha256').update(b).digest('hex')
+const byName=p=>obj(dir+'/'+p+'.json')
+const product='3f9dd438aef11a2e8460ff457692a301e8172c32',expected='de7f5019f0d7716e7d2819c84b8a017e0ca2151e5063770503f4429caf9a7aec'
+const p=byName('protocol').frozen,build=obj('harness/m6/R01/4463d0e/record-24ab/verify/build.json')
+assert.equal(p.inputs.current.sha,product)
+assert.equal(p.inputs.current.productSha256,expected)
+assert.equal(build.offline.key,p.inputs.current.key)
+const seal=obj(root+'/run.json')
+assert(!seal.training)
+assert.deepEqual(seal.range,{first:7001,last:8000,pairedThrough:7200})
+assert.equal(seal.identity.engineVersion,build.engineVersion)
+assert.equal(seal.identity.contentHash,build.economic.content)
+assert.equal(seal.identity.rulesHash,build.economic.rules)
+const journal=read(root+'/journal.jsonl'),log=journal.toString().trimEnd().split('\n').map(s=>JSON.parse(s))
+assert.equal(log.length,2000)
+const inventory=createHash('sha256')
+for(let i=0;i<1000;i++){
+ const [start,finish]=log.slice(2*i,2*i+2),n=7001+i
+ assert.deepEqual([start.seed,start.event,finish.seed,finish.event,start.attempt,finish.attempt],[n,'claim',n,'complete',1,1])
+ const bytes=read(root+'/records/'+n+'.json.gz')
+ assert.equal(bytes.length,finish.bytes)
+ assert.equal(sha(bytes),finish.sha256)
+ inventory.update(n+' '+finish.sha256+'\n')
+}
+const old=obj(paid+'/m07-formal-1/audit.json')
+assert.equal(old.journalSha256,sha(journal))
+const {rows:r,tips:t,incomeCents:f,service,risk}=old
+const diff=['greedy','random'].map(k=>r.value.solvent-r[k].solvent)
+const test={
+ value:r.value.solvent>=750&&diff.every(n=>n>=300),
+ random:r.random.bankrupt>=400&&r.random.bankrupt<=700,
+ participation:Object.keys(service).length===4&&Object.values(service).every(x=>100*x>=3*old.total),
+ clarify:Math.min(r['no-clarify'].closed,r.value.closed)>=30&&r['no-clarify'].breached*r.value.closed>2*r.value.breached*r['no-clarify'].closed,
+ income:f.value>0&&10*f.energy60<=11*f.value,always:f.always<f.energy60,night:risk.night>risk.value,
+ tips:t.decline+t.accept+t.tie===t.eligible&&t.eligible>=30&&4*t.decline>=t.eligible
+}
+assert.equal(old.n,1000)
+assert.equal(old.pairs,200)
+assert(Object.values(test).every(Boolean))
+const economics={consumed:old.n,subgroup:old.pairs,inventory:inventory.digest('hex'),journal:sha(journal),test,diff,minimum:Math.min(...Object.values(service))/old.total,uplift:f.energy60/f.value-1,strict:t.decline/t.eligible,retainedP2:{loan:old.loan,solo:old.solo}}
+const nearest=a=>a.toSorted((x,y)=>x-y)[Math.ceil(95*a.length/100)-1]
+const observations=[],all=new Set(),control=byName('first/verdict')
+function observed(a,num){
+ const x=a.raw
+ assert(!all.has(a.id))
+ all.add(a.id)
+ assert(!a.env.headless&&!a.errors.length&&!a.external.length&&!a.failed.length&&!x.errors.length&&!a.non200.length)
+ assert(!x.visibility.length&&!x.preferences.length&&!x.focus.some(e=>e[1]==='blur'))
+ for(const status of [x.opening,x.final]){
+  assert(status.visibility==='visible'&&status.focus)
+  assert(status.lang.startsWith('zh')&&status.theme==='light'&&status.systemReduce&&status.motion==='full')
+  assert.equal(status.effectiveStill,a.version!=='current')
+  assert(status.width===1280&&status.height===720&&Math.abs(status.dpr-1)<0.02)
+ }
+ assert.equal(x.sceneAtReady.count,a.scenario==='twelve'?12:4)
+ assert(x.assetsReady>0&&x.assetsReady<1500&&x.frames.length>=180)
+ assert(x.frames.every(r=>r[1]>0&&r[1]<250))
+ assert.equal(x.inputs.length,num)
+ assert.equal(x.clicks.length,num)
+ assert(x.inputs.every((p,i)=>p.trusted&&p.correct&&x.clicks[i].trusted&&Math.abs(p.latency-p.end+p.start)<0.00001))
+ return x
+}
+for(let i=0;i<36;i++){
+ const item=byName('first/'+(i+1)),j=(Math.floor(i/6)%2===1?5-i%6:i%6)
+ assert.equal(item.version,['current','1745653','c68541d'][j%3])
+ assert.equal(item.scenario,j<3?'standard':'twelve')
+ observations.push({v:item.version,s:item.scenario,x:observed(item,12)})
+}
+const groups={},deltas=[]
+for(const scene of ['standard','twelve']){
+ const g=groups[scene]={}
+ for(const v of ['current','1745653','c68541d']){
+  const rows=observations.filter(a=>a.v===v&&a.s===scene).map(a=>a.x)
+  const ready=rows.map(x=>x.assetsReady).sort((a,b)=>a-b)
+  const frame=rows.flatMap(x=>x.frames.slice(0,180).map(e=>e[1])),input=rows.flatMap(x=>x.inputs.map(z=>z.latency))
+  assert.deepEqual([rows.length,frame.length,input.length],[6,1080,72])
+  g[v]={ready:(ready[2]+ready[3])/2,frame95:nearest(frame),input95:nearest(input)}
+  assert.deepEqual(g[v],control.groups[scene][v])
+  if(v!=='current')for(const k of Object.keys(g[v])){
+   const result=g.current[k]/g[v][k]-1
+   assert(result<=0.10)
+   deltas.push({scene,reference:v,metric:k,result})
+  }
+ }
+}
+assert(!fs.existsSync(dir+'/confirm'))
+const stays={}
+for(const v of ['current','c68541d']){
+ const file='long-'+v,a=byName(file+'/1'),control=byName(file+'/verdict'),x=observed(a,120)
+ assert.equal(a.version,v)
+ const splits=Array.from({length:60},()=>({frames:[],inputs:[]}))
+ const bin=t=>Math.floor((t-x.start)/10000)
+ for(const [at,dt] of x.frames)splits[bin(at)]?.frames.push(dt)
+ for(const hit of x.inputs)splits[bin(hit.start)]?.inputs.push(hit.latency)
+ assert(splits.every((w,i)=>w.inputs.length===2&&w.frames.length>0&&w.frames.length===control.windows[i].frames&&nearest(w.inputs)===control.windows[i].input95&&nearest(w.frames)===control.windows[i].frame95))
+ const first=nearest(splits.slice(0,10).flatMap(w=>w.frames)),last=nearest(splits.slice(-10).flatMap(w=>w.frames))
+ assert.equal(first,control.first95)
+ assert.equal(last,control.last95)
+ const duration=x.frames.at(-1)[0]-x.start
+ const drops=x.heap.filter((p,i)=>i>0&&p[1]<x.heap[i-1][1]).length
+ assert(duration>=600000&&drops>0&&last<=first*1.1)
+ stays[v]={duration,windows:splits.length,inputs:x.inputs.length,frames:x.frames.length,first,last,drops,over50:x.frames.filter(w=>w[1]>50).length,heapFirst:x.heap[0][1],heapLast:x.heap.at(-1)[1]}
+}
+console.log(JSON.stringify({scope:'Static journal, integer audit totals and independent calculation from archived frames with all tails checked. No new observations.',product,economics,groups,highest:deltas.toSorted((a,b)=>b.result-a.result)[0],short:observations.length,inputs:observations.length*12,frames:observations.length*180,stays},null,2))

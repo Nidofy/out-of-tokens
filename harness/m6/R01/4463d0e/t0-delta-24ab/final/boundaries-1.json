@@ -1,0 +1,241 @@
+{
+  "scope": "office-2 controlled cases, no new engine or content",
+  "rows": [
+    {
+      "id": "backup",
+      "work": 25,
+      "terms": 27,
+      "phases": 2,
+      "total": 54,
+      "result": "CRISIS_SMALL_ONLY"
+    },
+    {
+      "id": "weekly-script",
+      "work": 25,
+      "terms": 25,
+      "phases": 3,
+      "total": 75,
+      "result": "CRISIS_SMALL_ONLY"
+    },
+    {
+      "id": "newsletter",
+      "work": 32,
+      "terms": 34,
+      "phases": 3,
+      "total": 102,
+      "result": "CRISIS_SMALL_ONLY"
+    },
+    {
+      "id": "guide",
+      "work": 20,
+      "terms": 22,
+      "phases": 2,
+      "total": 44,
+      "result": "CRISIS_SMALL_ONLY"
+    },
+    {
+      "id": "ui-kit",
+      "work": 20,
+      "terms": 20,
+      "phases": 2,
+      "total": 40,
+      "result": "accepted"
+    },
+    {
+      "id": "storyboard",
+      "work": 20,
+      "terms": 22,
+      "phases": 2,
+      "total": 44,
+      "result": "CRISIS_SMALL_ONLY"
+    },
+    {
+      "id": "alpha-1",
+      "work": 18,
+      "terms": 18,
+      "phases": 3,
+      "total": 54,
+      "result": "CRISIS_SMALL_ONLY"
+    },
+    {
+      "id": "alpha-6",
+      "work": 18,
+      "terms": 20,
+      "phases": 2,
+      "total": 40,
+      "result": "accepted"
+    },
+    {
+      "id": "alpha-8",
+      "work": 26,
+      "terms": 28,
+      "phases": 3,
+      "total": 84,
+      "result": "CRISIS_SMALL_ONLY"
+    },
+    {
+      "id": "alpha-11",
+      "work": 18,
+      "terms": 23,
+      "phases": 2,
+      "total": 46,
+      "result": "CRISIS_SMALL_ONLY"
+    },
+    {
+      "id": "alpha-15",
+      "work": 34,
+      "terms": 39,
+      "phases": 3,
+      "total": 117,
+      "result": "CRISIS_SMALL_ONLY"
+    },
+    {
+      "id": "alpha-16",
+      "work": 18,
+      "terms": 20,
+      "phases": 2,
+      "total": 40,
+      "result": "accepted"
+    },
+    {
+      "id": "alpha-21",
+      "work": 18,
+      "terms": 18,
+      "phases": 2,
+      "total": 36,
+      "result": "accepted"
+    },
+    {
+      "id": "alpha-22",
+      "work": 22,
+      "terms": 24,
+      "phases": 3,
+      "total": 72,
+      "result": "CRISIS_SMALL_ONLY"
+    },
+    {
+      "id": "alpha-26",
+      "work": 18,
+      "terms": 20,
+      "phases": 2,
+      "total": 40,
+      "result": "accepted"
+    },
+    {
+      "id": "alpha-29",
+      "work": 30,
+      "terms": 30,
+      "phases": 3,
+      "total": 90,
+      "result": "CRISIS_SMALL_ONLY"
+    },
+    {
+      "id": "alpha-31",
+      "work": 18,
+      "terms": 23,
+      "phases": 2,
+      "total": 46,
+      "result": "CRISIS_SMALL_ONLY"
+    },
+    {
+      "id": "alpha-36",
+      "work": 18,
+      "terms": 20,
+      "phases": 3,
+      "total": 60,
+      "result": "CRISIS_SMALL_ONLY"
+    },
+    {
+      "id": "alpha-41",
+      "work": 18,
+      "terms": 18,
+      "phases": 2,
+      "total": 36,
+      "result": "accepted"
+    },
+    {
+      "id": "alpha-43",
+      "work": 26,
+      "terms": 31,
+      "phases": 3,
+      "total": 93,
+      "result": "CRISIS_SMALL_ONLY"
+    },
+    {
+      "id": "alpha-46",
+      "work": 18,
+      "terms": 20,
+      "phases": 2,
+      "total": 40,
+      "result": "accepted"
+    },
+    {
+      "id": "alpha-50",
+      "work": 34,
+      "terms": 36,
+      "phases": 3,
+      "total": 108,
+      "result": "CRISIS_SMALL_ONLY"
+    },
+    {
+      "id": "alpha-51",
+      "work": 18,
+      "terms": 23,
+      "phases": 2,
+      "total": 46,
+      "result": "CRISIS_SMALL_ONLY"
+    },
+    {
+      "id": "alpha-56",
+      "work": 18,
+      "terms": 20,
+      "phases": 2,
+      "total": 40,
+      "result": "accepted"
+    },
+    {
+      "id": "alpha-57",
+      "work": 22,
+      "terms": 22,
+      "phases": 3,
+      "total": 66,
+      "result": "CRISIS_SMALL_ONLY"
+    },
+    {
+      "id": "alpha-61",
+      "work": 18,
+      "terms": 18,
+      "phases": 2,
+      "total": 36,
+      "result": "accepted"
+    },
+    {
+      "id": "alpha-64",
+      "work": 30,
+      "terms": 32,
+      "phases": 3,
+      "total": 96,
+      "result": "CRISIS_SMALL_ONLY"
+    },
+    {
+      "id": "alpha-66",
+      "work": 18,
+      "terms": 20,
+      "phases": 2,
+      "total": 40,
+      "result": "accepted"
+    }
+  ],
+  "pass": 10,
+  "testDebt": 100,
+  "leak": {
+    "productionLedgerReference": true,
+    "productionClarifyRng": true,
+    "hypotheticalCityShared": true,
+    "hypotheticalCatalogShared": true,
+    "hypotheticalFallbackShared": true,
+    "hypotheticalJobShared": true,
+    "hypotheticalNextSharesTerms": true
+  },
+  "cityError": "UNSUPPORTED_COMMAND"
+}

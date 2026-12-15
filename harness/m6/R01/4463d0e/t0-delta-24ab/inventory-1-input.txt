@@ -1,0 +1,51 @@
+// Inspect the frozen 0.16.4 command inventory and build boundaries. No city types are compiled.
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import ts from 'typescript'
+import {commandCoverage,campaignCoverage} from './apps/sim-cli/dist/experience-command-coverage.js'
+const read=p=>fs.readFileSync(p,'utf8').replaceAll('\r','')
+const sha=s=>createHash('sha256').update(s).digest('hex')
+const cmdp='apps/sim-cli/src/experience-command-coverage.ts',test='apps/sim-cli/experience-activity.test.ts'
+const model='packages/oot-core/src/model.ts',version='packages/oot-core/src/version.ts'
+const paths=[cmdp,test,model,version,'apps/sim-cli/fixtures/assert-natural.ts','vitest.config.ts','apps/sim-cli/tsconfig.json','packages/oot-core/src/campaign.ts','packages/oot-core/src/simulation.ts']
+const parsed=ts.createSourceFile(model,read(model),ts.ScriptTarget.Latest,true,ts.ScriptKind.TS)
+const command=parsed.statements.find(n=>ts.isTypeAliasDeclaration(n)&&n.name.text==='Command').type
+const list=node=>ts.isUnionTypeNode(node)?node.types.flatMap(list):[node.literal.text]
+const items=command.types.filter(ts.isTypeLiteralNode).map(t=>Object.fromEntries(t.members.filter(m=>['type','action'].includes(m.name.getText())).map(m=>[m.name.getText(),list(m.type)])))
+const root=items.flatMap(t=>t.type)
+assert.equal(command.types.length,items.length+1)
+assert.match(command.types.find(ts.isImportTypeNode).getText(),/OfficeCommand/)
+assert.equal(root.includes('office'),false)
+assert.match(read('packages/oot-core/src/office.ts'),/type:\s*'office'/)
+root.push('office')
+const actions=items.find(t=>t.type.includes('campaign')).action
+assert.deepEqual(root.sort(),Object.keys(commandCoverage).sort())
+assert.deepEqual(actions.sort(),Object.keys(campaignCoverage).sort())
+const fixed=read(test).split('\n').findIndex(s=>s.includes('Object.keys(commandCoverage)'))
+const counts=[...read(test).split('\n')[fixed].matchAll(/toHaveLength\((\d+)\)/g)].map(m=>Number(m[1]))
+assert.deepEqual(counts,[17,26])
+assert.deepEqual(counts,[root.length,actions.length])
+const doc=read('docs/M6_SYSTEM_DESIGN.md')
+const cards=[...doc.matchAll(/^\| ([a-z-]+)\(/gm)].map(m=>m[1])
+assert.equal(new Set(cards).size,9)
+assert(doc.includes("action:'respond-lead'"))
+const spec=['accept-fallback','decline-fallback']
+assert(spec.every(s=>doc.includes(s)&&!actions.includes(s)))
+const references=[]
+for(const base of ['apps','packages']){
+ const visit=dir=>{for(const p of fs.readdirSync(dir,{withFileTypes:true})){
+   const file=dir+'/'+p.name
+   if(p.isDirectory()&&!['dist','node_modules','target','types','build','.cache'].includes(p.name))visit(file)
+   if(!p.isFile()||!(/\.tsx?$/.test(file)))continue
+   const src=read(file)
+   for(const [line,s] of src.split('\n').entries())for(const term of ['0.16.4','assertNatural(','clarifyRng','Object.keys(commandCoverage)','Object.keys(campaignCoverage)','workerSnapshot()'])if(s.includes(term))references.push({file,line:line+1,term})
+ }}
+ visit(base)
+}
+const guards=references.filter(r=>r.term==='0.16.4').map(r=>r.file).sort()
+assert.deepEqual(guards,['apps/sim-cli/fixtures/assert-natural.ts',version])
+assert(!references.some(r=>r.term==='clarifyRng'&&r.file.startsWith('apps/web/src/')))
+const oldCounts=counts,futureCounts=[root.length+1,actions.length+spec.length]
+assert.notDeepEqual(oldCounts,futureCounts)
+console.log(JSON.stringify({scope:'read-only syntax, static consumers and membership checks, no candidate compiled or switched on',files:Object.fromEntries(paths.map(p=>[p,sha(read(p))])),typescript:ts.version,commandCoverage,campaignCoverage,constant:{test,line:fixed+1,oldCounts,futureCounts},documented:{cards,exception:'respond-lead',inactiveUntil:'R40',campaign:spec},references},null,2))

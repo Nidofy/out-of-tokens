@@ -1,0 +1,1 @@
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/R01/b43179d/contract-24ab/old-850-input.txt" | node --input-type=module => stdout.log exit=1

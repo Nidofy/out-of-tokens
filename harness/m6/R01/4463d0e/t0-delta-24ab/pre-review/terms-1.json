@@ -1,0 +1,271 @@
+{
+  "scope": "design amounts in cents, work stored in hundredths, actual existing deadline helper",
+  "amounts": [
+    {
+      "R": 200000,
+      "T": 200000,
+      "W": 4000,
+      "w": 4000,
+      "p": 1000,
+      "factor": 1,
+      "penaltyBase": 166000,
+      "fee": 166000,
+      "advance": 49800,
+      "tail": 116200,
+      "fine": 49800,
+      "breach": -99600,
+      "advance50": 83000,
+      "workWP": 40,
+      "afterRework": 48,
+      "late1": 99600,
+      "late1GoodRetainerCrm": 156372
+    },
+    {
+      "R": 200000,
+      "T": 200000,
+      "W": 4000,
+      "w": 400,
+      "p": 1000,
+      "factor": 0.1,
+      "penaltyBase": 16600,
+      "fee": 16600,
+      "advance": 4980,
+      "tail": 11620,
+      "fine": 4980,
+      "breach": -9960,
+      "advance50": 8300,
+      "workWP": 4,
+      "afterRework": 4.8,
+      "late1": 9960,
+      "late1GoodRetainerCrm": 15637
+    },
+    {
+      "R": 200000,
+      "T": 200000,
+      "W": 4000,
+      "w": 1000,
+      "p": 1150,
+      "factor": 0.2875,
+      "penaltyBase": 41500,
+      "fee": 47725,
+      "advance": 14318,
+      "tail": 33407,
+      "fine": 12450,
+      "breach": -26768,
+      "advance50": 23863,
+      "workWP": 10,
+      "afterRework": 12,
+      "late1": 28635,
+      "late1GoodRetainerCrm": 44956
+    },
+    {
+      "R": 200000,
+      "T": 50000,
+      "W": 8000,
+      "w": 1000,
+      "p": 1150,
+      "factor": 0.575,
+      "penaltyBase": 20750,
+      "fee": 23863,
+      "advance": 7159,
+      "tail": 16704,
+      "fine": 6225,
+      "breach": -13384,
+      "advance50": 11932,
+      "workWP": 10,
+      "afterRework": 12,
+      "late1": 14318,
+      "late1GoodRetainerCrm": 22479
+    },
+    {
+      "R": 350000,
+      "T": 120000,
+      "W": 8000,
+      "w": 1000,
+      "p": 1350,
+      "factor": 0.4921875,
+      "penaltyBase": 36313,
+      "fee": 49022,
+      "advance": 14707,
+      "tail": 34315,
+      "fine": 10894,
+      "breach": -25601,
+      "advance50": 24511,
+      "workWP": 10,
+      "afterRework": 12,
+      "late1": 29413,
+      "late1GoodRetainerCrm": 46178
+    }
+  ],
+  "windows": [
+    {
+      "tag": "am",
+      "start": 0,
+      "slots": [
+        0,
+        1,
+        4,
+        5,
+        8,
+        9
+      ],
+      "due": 10,
+      "duration": 12,
+      "breachFirst": 17
+    },
+    {
+      "tag": "pm",
+      "start": 1,
+      "slots": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12
+      ],
+      "due": 13,
+      "duration": 12,
+      "breachFirst": 20
+    },
+    {
+      "tag": "night",
+      "start": 3,
+      "slots": [
+        4,
+        5,
+        8,
+        9,
+        12,
+        13
+      ],
+      "due": 14,
+      "duration": 12,
+      "breachFirst": 21
+    },
+    {
+      "tag": "phase1",
+      "start": 1,
+      "slots": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        16
+      ],
+      "due": 17,
+      "duration": 16,
+      "breachFirst": 26
+    },
+    {
+      "tag": "phase2-ci",
+      "start": 14,
+      "slots": [
+        16,
+        17,
+        20,
+        21,
+        24,
+        25
+      ],
+      "due": 26,
+      "duration": 12,
+      "breachFirst": 33
+    },
+    {
+      "tag": "phase2-no-ci",
+      "start": 15,
+      "slots": [
+        16,
+        17,
+        20,
+        21,
+        24,
+        25
+      ],
+      "due": 26,
+      "duration": 12,
+      "breachFirst": 33
+    },
+    {
+      "tag": "phase2-retainer",
+      "start": 29,
+      "slots": [
+        29,
+        32,
+        33,
+        36,
+        37,
+        40
+      ],
+      "due": 41,
+      "duration": 12,
+      "breachFirst": 48
+    },
+    {
+      "tag": "late-sign",
+      "start": 19,
+      "slots": [
+        20,
+        21,
+        24,
+        25,
+        28,
+        29
+      ],
+      "due": 30,
+      "duration": 12,
+      "breachFirst": 37
+    },
+    {
+      "tag": "book",
+      "start": 12,
+      "slots": [
+        12,
+        13,
+        16,
+        17,
+        20,
+        21,
+        24,
+        25
+      ],
+      "due": 26,
+      "duration": 16,
+      "breachFirst": 35
+    },
+    {
+      "tag": "book-phase2",
+      "start": 28,
+      "slots": [
+        28,
+        29,
+        32,
+        33,
+        36,
+        37,
+        40,
+        41
+      ],
+      "due": 42,
+      "duration": 16,
+      "breachFirst": 51
+    }
+  ],
+  "wrong": {
+    "cents": 7,
+    "direct": 2,
+    "double": 1
+  },
+  "canAccept": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+  ]
+}

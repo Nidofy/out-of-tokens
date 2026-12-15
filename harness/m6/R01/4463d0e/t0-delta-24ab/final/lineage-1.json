@@ -1,0 +1,66 @@
+{
+  "first": "bdaeda08211c9824ef90437bd0f8ee0a6cb74625",
+  "sourceBytes": 4527,
+  "sourceHash": "2c49718649d06684bf235fc54abc43e28734647aee5c0cf117166d3493f20066",
+  "equalBdaeda0BlobInput": true,
+  "rev2": "d4c49e96878dcac5994a985854d982f255b84a22",
+  "probes": {
+    "docs/M6_BASELINE.md": [
+      {
+        "input": "d4d7595b3b9b71669a101ac618cff39327d3f97aa2a5bc2d0a4d4330e01489b5",
+        "expected": "cb513da9afc10c66b2f71a366fcce2b2589b8f8cdbbdb7abf7ba052c7d7dc3f4",
+        "expectedLines": 12
+      },
+      {
+        "input": "00f0f71e8aa74101fd8f61679c880341dbead8b93044ffed6f34bf2cf09a2808",
+        "expected": "558eb604d36ff9a45cf3b316375e7e0f57413e725632f7bdfd154b93abe34f8c",
+        "expectedLines": 21
+      },
+      {
+        "input": "5f4c5b47f2eecfcbe82b45de2e4d4abd619f7d1103d38ef9d9f08027a8931737",
+        "expected": "25a159c94e120f779ef63533a9e609a5a0633ca34fbcb6edf962a7f642112564",
+        "expectedLines": 14
+      }
+    ],
+    "docs/M6_BALANCE_PROTOCOL.md": [
+      {
+        "input": "0c3d1ad7264257245ed6e72e1195550b523f86d9053651658d23d281cf12ceb8",
+        "expected": "755b9878b38b8500ec25ddc2b52ce2d7325f4272cd1f29b34adaab1338d84b55",
+        "expectedLines": 44
+      }
+    ]
+  },
+  "paid": 1003,
+  "productChecks": [
+    {
+      "commit": "3f9dd438aef11a2e8460ff457692a301e8172c32",
+      "productBlobs": 1427,
+      "treeRowsSHA256": "08a1d846e2637f4099afa9809bb49ecdc970d6dcde4b0fb4bc276a115b54eba9"
+    },
+    {
+      "commit": "47487e0b7bad504988712b861b4ea8103f86b586",
+      "productBlobs": 1427,
+      "treeRowsSHA256": "08a1d846e2637f4099afa9809bb49ecdc970d6dcde4b0fb4bc276a115b54eba9"
+    },
+    {
+      "commit": "572bb80db6e57b6904eaee4c59d71a627ad6adec",
+      "productBlobs": 1427,
+      "treeRowsSHA256": "08a1d846e2637f4099afa9809bb49ecdc970d6dcde4b0fb4bc276a115b54eba9"
+    },
+    {
+      "commit": "b43179dac0bfc1e19d14231c4815e04d916065d4",
+      "productBlobs": 1427,
+      "treeRowsSHA256": "08a1d846e2637f4099afa9809bb49ecdc970d6dcde4b0fb4bc276a115b54eba9"
+    },
+    {
+      "commit": "4463d0e46f59c02bbc554ee6a14280dc2c57a044",
+      "productBlobs": 1427,
+      "treeRowsSHA256": "08a1d846e2637f4099afa9809bb49ecdc970d6dcde4b0fb4bc276a115b54eba9"
+    },
+    {
+      "commit": "ec64054ed4795b228f2cdbe2aad0946f318b120a",
+      "productBlobs": 1427,
+      "treeRowsSHA256": "08a1d846e2637f4099afa9809bb49ecdc970d6dcde4b0fb4bc276a115b54eba9"
+    }
+  ]
+}

@@ -48,7 +48,7 @@
 ### R10　T1，建立类型、确定性及公开边界
 
 - **目标与依赖**　G0 后先让城市可选且可隔离，固定新引擎开发版本，T0 协调内容版本。
-- **修改与禁止**　Core/model、index、version、simulation、campaign、city/model、city/rng、city/clone、city/preview，Platform/experience-contract、experience-projection、session、index，CLI/experience-command-coverage。T2 只同步旧 VM 字段的类型消费者与测试。禁止变更经济常量、引入依赖和导出私有字段。
+- **修改与禁止**　Core/model、index、version、simulation、campaign、city/model、city/rng、city/clone、city/preview，Platform/experience-contract、experience-projection、session、index，CLI/experience-command-coverage。两处旧测试例外仅按下文 T1 的 experience-activity.test.ts 清单与 T0 的 fixtures/assert-natural.ts 版本断言处理。T2 只同步旧 VM 字段的类型消费者与测试。禁止变更经济常量、引入依赖和导出私有字段。
 - **接口与验收**　CampaignState.fallback、fallbackOffer、campaign 命令覆盖、CityState、OrganizationDef、CityCommand、CityIdentity、独立流和无 city 回退。campaign、catalog、jobs 白名单去除 clarifyRng 和原始 city，验证失败原对象深哈希及新旧状态无可变别名。A01/A02/A04/A09。未实现动作明确拒绝。
 - **并行与失败**　协议文件由 T1 独占。T3 在 R10 通过后依 R12 准备不接线的 JSON。旧轨迹发生非版本差异先回到最小克隆或解析改动。
 - **检查点**　K 加公开导出清单、未激活旧轨迹、分流向量和深复制测试。
@@ -63,7 +63,21 @@
 | Phase 2 与 R00 | [签收](../harness/reviews/phase2-close-572bb80-packet.md) `572bb80db6e57b6904eaee4c59d71a627ad6adec`，[R00](../harness/reviews/m6-r00-b43179d-packet.md) `b43179dac0bfc1e19d14231c4815e04d916065d4` |
 | R01 与 G0 | 以 T0 后续登记的 R01 最终受审 SHA、T4 报告和 G0 固定包为准。三项缺一即停 |
 
-**路径边界**　T1 只写本卡“修改”列所列的 9 个 Core、4 个 Platform 和 1 个 CLI 模块。测试限同域自动发现的 city-*.test.ts（含 apps/sim-cli/ 下集成测试）。[assert-natural.ts](../apps/sim-cli/fixtures/assert-natural.ts) 是原测试的版本断言，限 T0 串行补新版本一组完整哈希并保留两版原断言，原始 JSON、模拟输出、探针与旧哈希不改。T2 默认零改动，如 typecheck 明确报错，仅由 T2 修旧 VM 消费者的类型引用及测试，先列精确文件和错误给 T0，禁止 UI 改版。T0 负责版本登记、台账、证据和检查点。禁止写 Persistence、Content、生产配置、Web 功能、DSH、经济、出单、继承、资产、SW、脚本及包依赖。本轮不启动 R11/R12。T3 无需并行写文件。
+**路径边界**　T1 只写下列 14 个模块及指定测试。无扩展名为 .ts。除新增 city-*.test.ts 外，原有 CLI 测试的写入权限只有表中的两处。各人串行交 T0 集成。
+
+| 责任与目录 | 文件 | 修改限度 |
+|---|---|---|
+| T1 · packages/oot-core/src | model、index、version、simulation、campaign、city/model、city/rng、city/clone、city/preview | 旧版回退、类型、受限解析、隔离、纯函数与白名单投影。版本由 T0 统一登记 |
+| T1 · packages/oot-platform/src | experience-contract、experience-projection、session、index | 公开身份与禁用能力、无副作用查询，不动保存协议 |
+| T1 · apps/sim-cli/src | experience-command-coverage | 顶层、campaign、CityAction 三表穷举，不能预接产品命令入口 |
+| T1 · 同域新增测试 | packages/oot-core、packages/oot-platform、apps/sim-cli 下的 city-*.test.ts | 放在 src 之外，须由 [Vitest](../vitest.config.ts) 发现，不能进生产包 |
+| T1 · 旧测试 | [apps/sim-cli/experience-activity.test.ts](../apps/sim-cli/experience-activity.test.ts) 第 100 行 | 只扩展命令清单断言，保留召回、群聊和原行为断言 |
+| T0 · 旧版本核验 | [apps/sim-cli/fixtures/assert-natural.ts](../apps/sim-cli/fixtures/assert-natural.ts) | 串行补开发版预计算完整哈希，再把同一状态仅还原 engineVersion 分别核 0.16.4、0.16.0 的原始全量哈希。未知版本仍须失败。原始 JSON、模拟输出、探针与旧哈希不改 |
+| T2 · 默认无改动 | 仅限 typecheck 报错所指的原 Web VM 类型消费者及对应测试 | 列出实际报错和准确路径，由 T0 核实后只修类型引用。无报错不动 Web |
+
+T0 另维护台账、证据及检查点。禁止改 Persistence、Content、生产配置、Web 功能、DSH、经济、出单、继承、资产、SW、脚本及包依赖。本卡不启动 R11/R12，T3 不并行写入。
+
+**清单增量**　[当前静态枚举核对](../harness/m6/R01/4463d0e/t0-delta-24ab/inventory-1/result.json)在 experience-activity.test.ts 第 100 行发现写死的 17 与 26。先原样保存这两份键名及分类，新增顶层 city 和 campaign 下 accept-fallback / decline-fallback 后分别精确断言 18 与 28。逐键检查旧 17、26 项未改类，禁止仅将数量改为下限或同表自比。按系统 §4 的 scout、start-demo、abandon-demo、submit-bid、revise-bid、withdraw-bid、defend-round、confirm-contract、decline-contract 与 §7 的独立 respond-lead 作 10 项精确穷举，须能捕获删、重、替换、拼错或误开。所有新动作整卡关闭。R40 才接线 respond-lead。新命令须保留旧 campaign 对 target 的类型兼容，保底分支不得接收 target。
 
 **先留红灯与对照**　固定输入见[自然轨迹](../harness/m6/R01/b43179d/contract-24ab/before/traces.json)、[原版边界](../harness/m6/R01/b43179d/contract-24ab/boundaries-1/result.json)、[引用及版本投影](../harness/m6/R01/b43179d/contract-24ab/projection-1/result.json)、[六流算例](../harness/m6/R01/b43179d/contract-24ab/arithmetic-1/result.json)。正常旧轨迹是对照。以下新增用例应能抓住对应反例，保留首个失败。未实现接口时报类型缺失应另列，不能代替行为失败。
 
@@ -75,6 +89,8 @@
 | A09 投影与隔离 | 先断言今天的 campaign.clarifyRng、catalog.openingJobs/starterJobs 引用会破坏公开边界。以测试哨兵替换私有字段和深层数组。逐键验 GameSession.view、体验投影、预览、错误、事件与日志，改哨兵、语言、草稿、预览次数后公开结果不泄漏，旧状态、内容与下一次视图不随写入变化。getCityView() 和 fallbackOffer 无可用数据时返回 null，不挂原始记录。可信快照仍可严格回放。R13 再验真实同行决策封存及 UI 消费 |
 
 **实施次序**　类型和解析 → 互斥的开关检查 → 深复制与公开投影 → 独立流单测 → 版本及三端核对。只交类型、纯函数、关闭的接口和覆盖表，不接发单时钟。未开能力不给可用标记。保底归 campaign，响应只有 type/action/id，不借城市版本。新规则启用、规则哈希增量、真实来单、签约与迁移归后卡。六流按系统 §6 顺序，seed=41 首次 uint32 应为 `1671218481 3850822066 3795112965 1199434981 461064566 1589295725`，seed=0x4d360001 的 market 初值为 1。核第二抽和计数，单动某一流不影响其他五流或旧四流。只在单测显式构造，不往旧局写游标。
+
+**A01 版本差异**　[历史校验器](../harness/phase2/a01-delta.mjs)只在 0.16.4 基线树运行，保存其通过输出。候选重跑基线页原始输入与平衡算例，另列差异。首段逐项说明新版引擎标识、版本派生哈希和实际包增量。第二段历史 aliases 为 true/true/true，R10 必须消除三项泄漏。对合法嵌套测试局三个比较必须为 false。旧哨兵仅含 sentinel，若新形状校验拒绝也须记录错误码、无写入与公开字段缺失，并用合法形状另交三项反证，不能靠拒绝全部动作过关。其余 20 行旧机制、第三段 14 行与平衡 44 行保留原对照。R10 不整改 v1 迁移，R13 单独验 v2。
 
 **交付与回退**　`pnpm typecheck`、`pnpm build`、`pnpm exec vitest run apps/sim-cli`、受影响同域测试、`pnpm check`、`git diff --check` 和 K 全部通过。使用 `node harness/phase2/traces.mjs harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-check/traces.json` 和 `pnpm exec tsx harness/phase2/manifest.mjs` 保存新输出。历史 A01 首探针锁 0.16.4 与原包字节，别覆盖基准。对新版另按三段、平衡夹具和模块图逐项核版本及字节差异，所有未声明变化先停。给 T0 提交红绿日志、逐命令哈希、首差、证明无串流的向量、公开面清单、实际差异、未测项与候选 SHA。任一越界、泄漏、回放异值、原档误读、清单失配或额外开关均禁止合流。保存失败前缀，仅撤本卡未通过的子改动，回到最后通过的固定包再修。禁止改预期消差、复用正式样本、重开性能批或自行放行下一卡。
 
@@ -97,10 +113,12 @@
 ### R13　T1，交易、存档和平台贯通
 
 - **目标与依赖**　R11 与 R12 合格后，按“领域交易 → 存档 → 平台 → 统一启用”串行交付。
-- **修改与禁止**　城市交易、平台接线、继承接线、内容接线、包与离线组（仅迁移部分）。T1 另写 Core/chapter-goal、finale、projects、clock、city/market、client-state、rival-policy、rival-economy、intelligence、scheduler、availability、clone。T0 协调版本。禁止读取真实存档、绕过严格恢复或另建计费器。
+- **修改与禁止**　城市交易、平台接线、继承接线、内容接线、包与离线组（仅迁移部分）。T1 另写 Core/chapter-goal、finale、projects、clock、city/market、client-state、rival-policy、rival-economy、intelligence、scheduler、availability、clone。T1 另准串行更新 [CLI 迁移用例](../apps/sim-cli/persistence-migration.test.ts) 中跨版本的来源、严格拒绝、v2 目标与切档断言，保留其余测试。T0 协调版本。禁止读取真实存档、绕过严格恢复或另建计费器。
 - **接口与验收**　只开 public / tech-dd / standard、一问、非城市保底与旧 bid 关闭。复核外派/答辩在模拟、预览、学习投影的恢复判定，接入已冻结的 ContractTerms、首期激活、Job.work 与逐期 deadline、fallback 字段、尽调时窗、危机预览、同行信息隔离、v2 映射和原版验证导出、规则指纹与 checkpoint。A03–A12、E02 两同行、E04 一问与 E06 保底。各子提交保持关闭，三端核对后统一启用。
 - **并行与失败**　上述共享接点串行，不与其他 Core 写入重叠。任一缺失令新内容保持未激活。重复签约、泄露、损坏继承为阻断。
-- **检查点**　K 另留三个可单独回退的提交。第一步验证交易、保底、时钟和首期激活。第二步交两版验证 Worker、v2、旧债剩余期限、缓存归属和 Node 对照，Platform/storage 增加单事务验源并仅写独立空手动槽的入口。第三步交平台公开视图、回放、内容一致及开关证据。Web 升级实操由 R15 补齐，任何子项缺失继续关闭。
+- **检查点**　K 另留三个可单独回退的提交。第一步验证交易、保底、时钟和首期激活。第二步交两版验证 Worker、v2、旧债剩余期限、缓存归属和 Node 对照，Platform/storage 增加单事务验源并仅写独立空手动槽的入口。第三步交平台公开视图、回放、内容一致及开关证据。v2 开启前截断旧的 migrate:true 自动切档通路，不能让未接入新宿主的浏览器继续沿用 v1 摘要恢复，严格同版路径照常。Web 升级实操由 R15 补齐，任何子项缺失继续关闭。
+
+**R13 测试切换点**　[现版 v1 回归](../harness/m6/R01/4463d0e/t0-delta-24ab/v1-controls/vitest.log)中的虚构 0.15.0-legacy / m5-0-legacy 用于说明历史行为。R10–R12 仍须通过旧测试。仅在 R13 切到已登记的 v2 来源时，将这个样例在 Node 与 Browser 均改为明确拒绝，保留严格恢复原拒绝与原始对照。另用两份固定真实格式的测试档接续旧测试中的进度、摘要损坏、命令、checkpoint、重开与重存检查。转换只生成新槽，明确载入该槽后，才验正常自动保存与旧行为的后半段。不得删测试、跳过旧来源对照、把伪版本注册为正式来源或关闭哈希校验。
 
 ### R14　T3，完整战役命令行
 
@@ -113,8 +131,8 @@
 ### R15　T2，最小 Web 闭环
 
 - **目标与依赖**　R13 后让玩家在真实中期会话里读公告、调查或跳过、投标、答辩、签约、派人和查回信。
-- **修改与禁止**　Web/main.tsx、alpha-app.tsx、stage-hub.tsx、legacy-export-host、ui2.css、finale-panel.tsx、journal-hub.tsx、secondary-loader、experience-adapter、advance-preview-ui.tsx、工作台与存档面板、城市组件、样式、双语文案及包与离线组。禁止自行算分、派发隐式命令、改美术或读取内部 Worker 快照。
-- **接口与验收**　按 [城镇视图](M6_UX_FLOW.md) 交 S4 名册、S5 单双人筹备、S6 一问、S7 回执与签约，含原工作台保底入口、demo 流水、人槽、停工、可签性、尽调后剩余槽、首载 503。接入两版原槽及文件验证、原档导出与重试。核同源 SW 清旧、缺件、完整预热后全新离线页、另一标签激活、原槽与备份不变、确认事务失败。G1 范围 U01–U03、A04/A09/A11/A12、X04 首次抽检。
+- **修改与禁止**　Web/main.tsx、alpha-app.tsx、stage-hub.tsx、use-game.ts（仅旧槽及文件的验证、取消、导出、空槽确认与只读刷新）、legacy-export-host、ui2.css、finale-panel.tsx、journal-hub.tsx、secondary-loader、experience-adapter、advance-preview-ui.tsx、工作台与存档面板、城市组件、样式、双语文案及包与离线组。禁止自行算分、派发隐式命令、改美术或读取内部 Worker 快照。
+- **接口与验收**　按 [城镇视图](M6_UX_FLOW.md) 交 S4 名册、S5 单双人筹备、S6 一问、S7 回执与签约，含原工作台保底入口、demo 流水、人槽、停工、可签性、尽调后剩余槽、首载 503。接入两版原槽及文件验证、原档导出与重试。核同源 SW 清旧、缺件、完整预热后全新离线页、另一标签激活、原槽与备份不变、确认事务失败。在 [use-game.ts](../apps/web/src/use-game.ts) 内隔离 requestMigrateSlot / requestMigrateFile，不能回调旧 load/importFile 的迁移分支或 enqueue('load'/'import')。G1 范围 U01–U03、A04/A09/A11/A12、X04 首次抽检。
 - **并行与失败**　可与 R14 并行。若无法解释状态，提契约缺口。先回文字列表或无图版本，不以假数据代替真实链路。
 - **检查点**　K 加中英手机和桌面录像或操作证据、命令日志、控制台与键盘记录。
 
