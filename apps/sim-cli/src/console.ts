@@ -5,6 +5,12 @@ clarify JOB ACTOR | assign JOB ACTOR:worker:cloud ACTOR:reviewer:local
 choose INDEX（从0开始）| buy T | loan 金额 | repay 金额 | overtime ACTOR | restart | save | load | quit
 查看委托及权重→澄清或拒绝→接受→派遣→advance→选择事件→交付/返工。
 澄清占角色一个时段。上午/下午工作，晚间/深夜休息；期限使用绝对时段。
+单局日板每天换五单，已澄清的单也要在次日刷新前接下。
+The daily board replaces all five offers each morning. Accept clarified jobs before the refresh.
+睡眠恢复 3 点心情。晚间不加班且心情低于 40，睡眠最多恢复 10 点，额外恢复只到 40。通宵不恢复。
+Sleep restores 3 mood. Skip evening overtime to recover up to 10 below 40. Extra recovery stops at 40. Working overnight skips sleep.
+加班确认即扣心情，晚间 10、深夜 20。次晨节律变为 ×0.8。
+Overtime costs mood on confirmation, 10 in the evening or 20 at night. Next morning's rhythm is ×0.8.
 云额度每天刷新，临时购额保留；本地算力每槽重置、按用量周结电费。`;
 export function parseLine(line: string): unknown {
     if (line.trim().startsWith('{'))

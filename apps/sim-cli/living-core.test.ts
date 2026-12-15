@@ -1,3 +1,4 @@
+import { assertNatural } from './fixtures/assert-natural.js';
 import {readFileSync} from 'node:fs';
 import {describe,it,expect} from 'vitest';
 import {loadFullContent,loadAlphaContent,loadContent,validateContent} from 'oot-content';
@@ -43,7 +44,7 @@ describe('Living Studio content and legacy compatibility',()=>{
     it.each(['build-2','guide-1'])('replays original stateHash with living content: %s',name=>{
         const t=JSON.parse(readFileSync(new URL(`./fixtures/commission-natural-${name}.json`,import.meta.url),'utf8'));
         let s=createInitialState(c,t.seed);for(const cmd of t.commands)s=apply(s,cmd);
-        expect(hash(s)).toBe(t.stateHash);expect(hash(restore(c,save(c,t.seed,t.commands,s)).state)).toBe(t.stateHash);
+        assertNatural(name, s, t.stateHash);assertNatural(name, restore(c,save(c,t.seed,t.commands,s)).state, t.stateHash);
     });
     it('keeps the frozen persistence content-hash boundary explicit',()=>{
         const old=JSON.parse(JSON.stringify(c)) as Content;delete old.campaign!.living;

@@ -1,5 +1,5 @@
 import type { Content, State, Job, Version } from './model.js';
-import { balance, round, moodFactor, fatigueFactor } from './economy.js';
+import { balance, round, moodFactor, shiftRhythm } from './economy.js';
 import { effectiveVersion, activeJobDuos, duoEfficiency, owns, needsFactor } from './campaign.js';
 import { stationEffects } from './office.js';
 import { estimateResources } from './preview.js';
@@ -57,7 +57,7 @@ export function previewPeriod(s:State,c:Content):PeriodFacts {
                 const teamCost = 1 - (owns(s, 'management') ? 0 : .05) * Math.max(0, j.team.filter(m => m.role === 'worker').length - 2);
                 if (m.role === 'reviewer' && j.progress === progressBefore && j.defects === 0)
                     continue;
-                let units = round((owns(s, 'prompt') && progressBefore === 0 ? 1 + .2 * (toolReady ? 2 : 1) : 1) * 10 * matching * v.speed * (1 + (s.campaign?.hardware.office ?? 0) * .1) * (1+station.efficiency) * duoEfficiency(duos,a.id) * energy * moodFactor(a.mood) * needsFactor(s,a.id) * fatigueFactor(a, s.absoluteSlot) * (v.rhythm[s.absoluteSlot % 4] ?? 1) * (overloaded ? 0.7 : 1) *  (m.role === 'worker' ? bonus * teamCost : m.role === 'planner' || m.role === 'tool' ? 0.5 : 0.3));
+                let units = round((owns(s, 'prompt') && progressBefore === 0 ? 1 + .2 * (toolReady ? 2 : 1) : 1) * 10 * matching * v.speed * (1 + (s.campaign?.hardware.office ?? 0) * .1) * (1+station.efficiency) * duoEfficiency(duos,a.id) * energy * moodFactor(a.mood) * needsFactor(s,a.id) * shiftRhythm(a, v, s.absoluteSlot) * (overloaded ? 0.7 : 1) *  (m.role === 'worker' ? bonus * teamCost : m.role === 'planner' || m.role === 'tool' ? 0.5 : 0.3));
                 if (m.role === 'worker' || m.role === 'planner' || m.role === 'tool')
                     units = Math.min(units, round(j.work - j.progress));
                 if (units <= 0)
@@ -71,7 +71,7 @@ export function previewPeriod(s:State,c:Content):PeriodFacts {
                         if(!challengeAllows(s,c,wa.version,w.mode))return false;
                         if (wa.energy < 10 || wa.busyUntil > s.absoluteSlot || (s.absoluteSlot % 4 >= 2 && !s.overtime.includes(wa.id)))
                             return false;
-                        const wp = Math.min(Math.max(0, round(j.work - j.progress - units)), round((owns(s, 'prompt') && progressBefore === 0 ? 1.2 : 1) * (1 + (s.campaign?.hardware.office ?? 0) * .1) * (1+stationEffects(s,c,wa.id,j.id,w.role).efficiency) * duoEfficiency(duos,wa.id) * 10 * match(c, j, wv) * wv.speed * (wv.rhythm[s.absoluteSlot % 4] ?? 1) * (wa.energy >= 60 ? 1 : wa.energy >= 30 ? .85 : .6) * moodFactor(wa.mood) * needsFactor(s,wa.id) * fatigueFactor(wa, s.absoluteSlot) * (wa.load > wv.context ? .7 : 1) *  (m.role === 'planner' ? 1 + v.skills.reason * .015 : bonus) * teamCost));
+                        const wp = Math.min(Math.max(0, round(j.work - j.progress - units)), round((owns(s, 'prompt') && progressBefore === 0 ? 1.2 : 1) * (1 + (s.campaign?.hardware.office ?? 0) * .1) * (1+stationEffects(s,c,wa.id,j.id,w.role).efficiency) * duoEfficiency(duos,wa.id) * 10 * match(c, j, wv) * wv.speed * shiftRhythm(wa, wv, s.absoluteSlot) * (wa.energy >= 60 ? 1 : wa.energy >= 30 ? .85 : .6) * moodFactor(wa.mood) * needsFactor(s,wa.id) * (wa.load > wv.context ? .7 : 1) *  (m.role === 'planner' ? 1 + v.skills.reason * .015 : bonus) * teamCost));
                         const pool = (w.mode === 'cloud' ? quota + purchased : local) - (w.mode === m.mode ? cost : 0);
                         return round(pool) >= round(wp * wv.price);
                     });

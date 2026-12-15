@@ -1,0 +1,5 @@
+$ pnpm build:core => core.log exit=0
+$ pnpm exec vitest run apps/sim-cli/phase2-economy.test.ts apps/sim-cli/review-1108.test.ts apps/sim-cli/review-m06.test.ts => regression.log exit=1
+$ pnpm exec tsx harness/phase2/training.mjs => training.json exit=0
+$ pnpm exec tsx apps/sim-cli/src/batch.ts 100 60 1 "$stage/main" --enforce => main.log exit=0
+$ node harness/phase2/traces.mjs "$run/traces-entry.json" => traces.json exit=0

@@ -2,7 +2,7 @@ import {stationEffects,workEnergyCost} from './office.js';
 import {challengeAllows} from './finale.js';
 import { effectiveVersion, owns, needsFactor, activeJobDuos, duoEfficiency, duoValue, duoEnergyCost } from './campaign.js';
 import type { Content, State, Job } from './model.js';
-import { moodFactor, fatigueFactor } from './economy.js';
+import { moodFactor, shiftRhythm } from './economy.js';
 // A conservative per-slot estimate: final partial work, events and outages can lower actual spend.
 export function estimateResources(s: State, c: Content, j: Job, partial = false) {
     const duos=activeJobDuos(s,c,j);
@@ -22,7 +22,7 @@ export function estimateResources(s: State, c: Content, j: Job, partial = false)
         const match = Object.entries(t.weights).reduce((sum, [k, w]) => sum + w * v.skills[k as keyof typeof v.skills] / 10, 0);
         const role = m.role === 'worker' ? (1 + (pv?.skills.reason ?? 0) * .015) * (1 - (owns(s,'management')?0:.05) * Math.max(0, j.team.filter(m => m.role === 'worker').length - 2)) : m.role === 'planner' || m.role === 'tool' ? .5 : .3;
         const station=stationEffects(s,c,a.id,j.id,m.role);
-        const units = (owns(s, 'prompt') && j.progress === 0 ? ((m.role==='worker'||m.role==='reviewer')&&j.team.some(m=>m.role==='tool'&&allowed(m))?1.4:1.2) : 1) * 10 * match * v.speed * (1 + (s.campaign?.hardware.office ?? 0) * .1) * (1+station.efficiency) * duoEfficiency(duos,a.id) * role * moodFactor(a.mood) * needsFactor(s,a.id) * fatigueFactor(a, s.absoluteSlot) * (a.energy >= 60 ? 1 : a.energy >= 30 ? .85 : .6) * (v.rhythm[s.absoluteSlot % 4] ?? 1) * (a.load > v.context ? .7 : 1);
+        const units = (owns(s, 'prompt') && j.progress === 0 ? ((m.role==='worker'||m.role==='reviewer')&&j.team.some(m=>m.role==='tool'&&allowed(m))?1.4:1.2) : 1) * 10 * match * v.speed * (1 + (s.campaign?.hardware.office ?? 0) * .1) * (1+station.efficiency) * duoEfficiency(duos,a.id) * role * moodFactor(a.mood) * needsFactor(s,a.id) * (a.energy >= 60 ? 1 : a.energy >= 30 ? .85 : .6) * shiftRhythm(a, v, s.absoluteSlot) * (a.load > v.context ? .7 : 1);
         if (partial && m.role === 'reviewer' && progress === j.progress && j.defects === 0) continue;
         const output = partial && m.role !== 'reviewer' ? Math.min(Math.round(units * 100) / 100, Math.max(0, Math.round((j.work - progress) * 100) / 100)) : Math.round(units * 100) / 100;
         if (partial && (m.role === 'worker' || m.role === 'planner')) { progress = Math.round((progress + output) * 100) / 100; weighted += output * match; }
@@ -44,9 +44,12 @@ export function forecastAssignment(s: State, c: Content, job: Job) {
     let cloud = 0, local = 0, workSlots = 0, completion: number | null = null;
     let capacityRisk = false;
     const firstSlot = estimateResources(s, c, j, true);
+    // Personal stats stay frozen, but an already scheduled shift is known.
+    const projectedActors = s.overtime.length ? s.actors.map(a =>
+        s.overtime.includes(a.id) ? {...a, lastOvertimeSlot: s.absoluteSlot} : a) : s.actors;
     for (let offset = 0; offset < horizon; offset++) {
         const slot = s.absoluteSlot + offset;
-        const frame = {...s, absoluteSlot: slot, overtime: offset === 0 ? s.overtime : []};
+        const frame = {...s, actors: projectedActors, absoluteSlot: slot, overtime: offset === 0 ? s.overtime : []};
         const step = estimateResources(frame, c, j, true);
         const required = step;
         cloud += step.cloud; local += step.local;

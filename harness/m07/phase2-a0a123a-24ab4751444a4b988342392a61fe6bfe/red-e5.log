@@ -1,0 +1,13 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ apps/sim-cli/phase2-economy.test.ts (21 tests | 4 failed) 95ms
+   × shift 2 books mood once at commitment, including duplicate and replay boundaries 5ms
+   × shift 3 books mood once at commitment, including duplicate and replay boundaries 2ms
+   × the mood used for the work quote is the one actually paid for evening attendance 1ms
+   × a pending tip keeps the paid shift and applies the chosen breather after clamping 2ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 17 passed (21)
+   Start at  11:50:13
+   Duration  647ms (transform 172ms, setup 0ms, import 323ms, tests 95ms, environment 0ms)

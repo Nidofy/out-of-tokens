@@ -1,0 +1,16 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ apps/sim-cli/phase2-economy.test.ts (12 tests | 7 failed) 72ms
+   × the one-day board refreshes all five offers after clarification in slot 0 14ms
+   × the one-day board refreshes all five offers after clarification in slot 1 2ms
+   × sleep recovery at mood 0, evening shift false -> 10 4ms
+   × sleep recovery at mood 0, evening shift true -> 5 3ms
+   × sleep recovery at mood 31, evening shift false -> 40 2ms
+   × sleep recovery at mood 34, evening shift true -> 39 1ms
+   × deep-night activity, crisis and unmet needs stay separate from sleep benefits 10ms
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 5 passed (12)
+   Start at  11:38:41
+   Duration  723ms (transform 189ms, setup 0ms, import 359ms, tests 72ms, environment 0ms)

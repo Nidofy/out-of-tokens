@@ -1,0 +1,10 @@
+node harness/phase2/history.mjs => history.json exit=0
+C:\Users\enxi1\AppData\Local\node\corepack='C:\Users\enxi1\AppData\Local\node\corepack'; pnpm exec tsx harness/phase2/manifest.mjs => build-entry.json exit=1
+C:\Users\enxi1\AppData\Local\node\corepack='C:\Users\enxi1\AppData\Local\node\corepack'; pnpm exec tsx harness/phase2/manifest.mjs => build-entry-2.json exit=0
+node harness/phase2/traces.mjs => traces-entry.json exit=0
+C:\Users\enxi1\AppData\Local\node\corepack='C:\Users\enxi1\AppData\Local\node\corepack'; pnpm exec vitest run apps/sim-cli/phase2-economy.test.ts => red.log exit=1
+node harness/phase2/sleep-audit.mjs => e2/sleep.json exit=0
+C:\Users\enxi1\AppData\Local\node\corepack='C:\Users\enxi1\AppData\Local\node\corepack'; pnpm exec vitest run apps/sim-cli/phase2-economy.test.ts => red-e3.log exit=1
+C:\Users\enxi1\AppData\Local\node\corepack='C:\Users\enxi1\AppData\Local\node\corepack'; pnpm exec vitest run apps/sim-cli/phase2-economy.test.ts => red-e4.log exit=1
+node harness/phase2/attendance.mjs => e4/attendance.json exit=0
+C:\Users\enxi1\AppData\Local\node\corepack='C:\Users\enxi1\AppData\Local\node\corepack'; pnpm exec vitest run apps/sim-cli/phase2-economy.test.ts => red-e5.log exit=1

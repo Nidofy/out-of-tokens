@@ -1,0 +1,59 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/sim-cli/phase2-economy.test.ts > the morning after overtime is a trough even with a base rhythm of 1.2
+AssertionError: expected 7.39 to be 6.16 // Object.is equality
+
+- Expected
++ Received
+
+- 6.16
++ 7.39
+
+ ❯ apps/sim-cli/phase2-economy.test.ts:122:41
+    120|     const before = hash(s);
+    121|     const expected = forecastAssignment(s,c,s.jobs[0]!);
+    122|     expect(expected.firstSlot.progress).toBe(6.16);
+       |                                         ^
+    123|     expect(getViewModel(s,c).jobs[0]!.resourceEstimate.cloud).toBe(43.…
+    124|     expect(previewPeriod(s,c).stops).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  apps/sim-cli/phase2-economy.test.ts > the morning after overtime is a trough even with a base rhythm of 0.8
+AssertionError: expected 4.93 to be 6.16 // Object.is equality
+
+- Expected
++ Received
+
+- 6.16
++ 4.93
+
+ ❯ apps/sim-cli/phase2-economy.test.ts:122:41
+    120|     const before = hash(s);
+    121|     const expected = forecastAssignment(s,c,s.jobs[0]!);
+    122|     expect(expected.firstSlot.progress).toBe(6.16);
+       |                                         ^
+    123|     expect(getViewModel(s,c).jobs[0]!.resourceEstimate.cloud).toBe(43.…
+    124|     expect(previewPeriod(s,c).stops).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  apps/sim-cli/phase2-economy.test.ts > a scheduled evening shift projects the next trough before the shift is settled
+AssertionError: expected 5 to be 6 // Object.is equality
+
+- Expected
++ Received
+
+- 6
++ 5
+
+ ❯ apps/sim-cli/phase2-economy.test.ts:141:75
+    139|     const scheduled = apply(s,{type:'overtime',character:'qwen'},c);
+    140|     // 7.7 this evening + 6.16 next morning needs the afternoon as wel…
+    141|     expect(forecastAssignment(scheduled,c,scheduled.jobs[0]!).completi…
+       |                                                                           ^
+    142|     let after = scheduled;
+    143|     while (after.absoluteSlot<6) after = apply(after,{type:'advance'},…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯

@@ -1,0 +1,88 @@
+PowerShell 7.7.0
+PS> git -c core.quotepath=false status -sb
+## codex/m1-foundation...origin/codex/m1-foundation [ahead 9]
+?? "docs/《Out of Tokens》M6 扩展项目计划书-初步版.md"
+?? "docs/《Out of Tokens》M6 扩展项目计划书.docx"
+?? harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/
+exit=0
+PS> git rev-parse --show-toplevel
+D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+exit=0
+PS> git rev-parse HEAD
+a0a123ab2ddf85ee385afa20b5f24cc1d47e7a99
+exit=0
+PS> git log -6 --oneline
+a0a123a docs(review): pin Phase 2 training diagnostics and D057 readiness at e1eec9e
+e1eec9e chore(phase2): hand off M6 readiness, defer the early playtest and recheck training gates
+44bd30d docs(review): pin second-round M6 decisions and recheck instructions at d4c49e9
+d4c49e9 docs(m6): resolve second-round planning gaps and specify the town UI and development gate
+101c80e docs(review): pin the R01 revision and reproducible checks at bdaeda0
+bdaeda0 docs(m6): revise R01 contracts and balance fixtures after two independent reviews
+exit=0
+PS> git log -4 --oneline -- harness/reviews
+a0a123a docs(review): pin Phase 2 training diagnostics and D057 readiness at e1eec9e
+44bd30d docs(review): pin second-round M6 decisions and recheck instructions at d4c49e9
+101c80e docs(review): pin the R01 revision and reproducible checks at bdaeda0
+ba911c8 docs(review): pin M6 revision 2 planning evidence at 0835896
+exit=0
+PS> git diff --name-status 2f86516..HEAD
+M	README.md
+M	docs/DECISIONS.md
+A	docs/M6_ACCEPTANCE.md
+A	docs/M6_BALANCE_PROTOCOL.md
+A	docs/M6_BASELINE.md
+A	docs/M6_CODEX_IMPLEMENTATION_TASKS.md
+A	docs/M6_DECISIONS.md
+A	docs/M6_GAMEPLAY_AND_CONTENT.md
+A	docs/M6_PRODUCT_SPEC.md
+A	docs/M6_ROADMAP.md
+A	docs/M6_SYSTEM_DESIGN.md
+A	docs/M6_UX_FLOW.md
+A	docs/PHASE2_M6_ASTRA_PERSISTENT_PROMPT.md
+M	docs/ROADMAP.md
+M	docs/STATUS.md
+M	harness/build-log.md
+A	harness/m07/phase2-2f86516-training.json
+A	harness/phase2/training.mjs
+A	harness/phase2/verify-planning.mjs
+A	harness/reviews/m6-r2-0835896-packet.md
+A	harness/reviews/m6-r2-bdaeda0-packet.md
+A	harness/reviews/m6-r2-d4c49e9-packet.md
+A	harness/reviews/m6-r2-e1eec9e-packet.md
+exit=0
+PS> git diff --name-status d4c49e9..HEAD
+M	README.md
+M	docs/DECISIONS.md
+M	docs/M6_ACCEPTANCE.md
+M	docs/M6_BALANCE_PROTOCOL.md
+M	docs/M6_BASELINE.md
+M	docs/M6_CODEX_IMPLEMENTATION_TASKS.md
+M	docs/M6_ROADMAP.md
+A	docs/PHASE2_M6_ASTRA_PERSISTENT_PROMPT.md
+M	docs/ROADMAP.md
+M	docs/STATUS.md
+M	harness/build-log.md
+A	harness/m07/phase2-2f86516-training.json
+A	harness/phase2/training.mjs
+A	harness/phase2/verify-planning.mjs
+A	harness/reviews/m6-r2-d4c49e9-packet.md
+A	harness/reviews/m6-r2-e1eec9e-packet.md
+exit=0
+PS> node --version
+v24.16.0
+exit=0
+PS> pnpm --version
+11.25.0
+exit=0
+
+Algorithm : SHA256
+Hash      : 11198ED285438DB64E885C68BFB31FE2BEE9C640BF544AF7547A5C5669F308B6
+Path      : D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\docs\《Out of Tokens》M6 扩展项目计划书-初步版.md
+
+Algorithm : SHA256
+Hash      : AC4ECF6CFAC86D9E6CD6C3ED950BBE742D16B2726AC2AAF67EA5312FA079A0C9
+Path      : D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\docs\《Out of Tokens》M6 扩展项目计划书.docx
+
+pnpm check exit=0
+git diff --check exit=0
+node harness/phase2/verify-planning.mjs exit=0

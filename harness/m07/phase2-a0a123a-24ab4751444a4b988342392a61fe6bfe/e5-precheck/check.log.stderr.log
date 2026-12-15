@@ -1,0 +1,147 @@
+$ pnpm typecheck && pnpm lint && pnpm test && pnpm build
+$ tsc -b --pretty false
+$ eslint packages apps
+$ pnpm build && vitest run
+$ pnpm build:core && pnpm --filter oot-web build && pnpm --filter oot-dsh build
+$ tsc -b
+$ vite build
+$ node build.mjs
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/dsh/host.test.ts > Authenticated route contract serves game and CAS while foreign namespaces fall through
+ FAIL  apps/dsh/host.test.ts > Host refuses foreign origin, malformed JSON and unsupported methods
+ FAIL  apps/dsh/host.test.ts > Host unload cancels incomplete request bodies and leaves neighboring routes usable
+TypeError: fetch failed
+Caused by: Error: connect EACCES 127.0.0.1:64183
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -4092, code: 'EACCES', syscall: 'connect', address: '127.0.0.1', port: 64183 }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  apps/sim-cli/commission-natural.test.ts > natural chapter and three-step project replay: build-2
+AssertionError: expected 'e4c857f5740f8a286e53939bbdb1d0989cbab…' to be '5331752b7622761a346ac6b941b863e416537…' // Object.is equality
+
+Expected: "5331752b7622761a346ac6b941b863e416537a3815111e663267d693687e324a"
+Received: "e4c857f5740f8a286e53939bbdb1d0989cbabc651e9a54587782947314a9ac04"
+
+ ❯ apps/sim-cli/commission-natural.test.ts:61:19
+     59|   expect(s.campaign!.chapter).toBe(2); expect(s.bankrupt).toBe(false);
+     60|   expect(retries).toBe(name==='build-2'?1:0);
+     61|   expect(hash(s)).toBe(trace.stateHash); expect(hash(c)).toBe(contentH…
+       |                   ^
+     62| });
+     63|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  apps/sim-cli/commission-natural.test.ts > natural chapter and three-step project replay: guide-1
+AssertionError: expected '8a0f2eb01f94a2f413558657aed15c50e218e…' to be 'cc8c2fa317317772221e6f53499fafee92da5…' // Object.is equality
+
+Expected: "cc8c2fa317317772221e6f53499fafee92da5b05a6d337eb365a4c29a1718607"
+Received: "8a0f2eb01f94a2f413558657aed15c50e218e5cecaf590232bf376c2e9099c02"
+
+ ❯ apps/sim-cli/commission-natural.test.ts:61:19
+     59|   expect(s.campaign!.chapter).toBe(2); expect(s.bankrupt).toBe(false);
+     60|   expect(retries).toBe(name==='build-2'?1:0);
+     61|   expect(hash(s)).toBe(trace.stateHash); expect(hash(c)).toBe(contentH…
+       |                   ^
+     62| });
+     63|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  apps/sim-cli/experience-activity.test.ts > original build-2 trajectory retains every state while deterministic activity previews run
+AssertionError: expected 'e4c857f5740f8a286e53939bbdb1d0989cbab…' to be '5331752b7622761a346ac6b941b863e416537…' // Object.is equality
+
+Expected: "5331752b7622761a346ac6b941b863e416537a3815111e663267d693687e324a"
+Received: "e4c857f5740f8a286e53939bbdb1d0989cbabc651e9a54587782947314a9ac04"
+
+ ❯ apps/sim-cli/experience-activity.test.ts:83:25
+     81|         const result=dispatchCommand(state,command,c);expect(result.er…
+     82|     }
+     83|     expect(hash(state)).toBe(trace.stateHash);
+       |                         ^
+     84| });
+     85|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  apps/sim-cli/experience-activity.test.ts > original guide-1 trajectory retains every state while deterministic activity previews run
+AssertionError: expected '8a0f2eb01f94a2f413558657aed15c50e218e…' to be 'cc8c2fa317317772221e6f53499fafee92da5…' // Object.is equality
+
+Expected: "cc8c2fa317317772221e6f53499fafee92da5b05a6d337eb365a4c29a1718607"
+Received: "8a0f2eb01f94a2f413558657aed15c50e218e5cecaf590232bf376c2e9099c02"
+
+ ❯ apps/sim-cli/experience-activity.test.ts:83:25
+     81|         const result=dispatchCommand(state,command,c);expect(result.er…
+     82|     }
+     83|     expect(hash(state)).toBe(trace.stateHash);
+       |                         ^
+     84| });
+     85|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  apps/sim-cli/experience-period.test.ts > preview every state on unchanged build-2 trajectory
+AssertionError: expected 'e4c857f5740f8a286e53939bbdb1d0989cbab…' to be '5331752b7622761a346ac6b941b863e416537…' // Object.is equality
+
+Expected: "5331752b7622761a346ac6b941b863e416537a3815111e663267d693687e324a"
+Received: "e4c857f5740f8a286e53939bbdb1d0989cbabc651e9a54587782947314a9ac04"
+
+ ❯ apps/sim-cli/experience-period.test.ts:47:18
+     45|   const r=dispatchCommand(s,cmd,content);expect(r.error).toBeNull();s=…
+     46|  }
+     47|  expect(hash(s)).toBe(trace.stateHash);
+       |                  ^
+     48|  expect(counts.certain).toBeGreaterThan(0);expect(counts.conditional).…
+     49|  console.log(name,JSON.stringify(counts));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  apps/sim-cli/experience-period.test.ts > preview every state on unchanged guide-1 trajectory
+AssertionError: expected '8a0f2eb01f94a2f413558657aed15c50e218e…' to be 'cc8c2fa317317772221e6f53499fafee92da5…' // Object.is equality
+
+Expected: "cc8c2fa317317772221e6f53499fafee92da5b05a6d337eb365a4c29a1718607"
+Received: "8a0f2eb01f94a2f413558657aed15c50e218e5cecaf590232bf376c2e9099c02"
+
+ ❯ apps/sim-cli/experience-period.test.ts:47:18
+     45|   const r=dispatchCommand(s,cmd,content);expect(r.error).toBeNull();s=…
+     46|  }
+     47|  expect(hash(s)).toBe(trace.stateHash);
+       |                  ^
+     48|  expect(counts.certain).toBeGreaterThan(0);expect(counts.conditional).…
+     49|  console.log(name,JSON.stringify(counts));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  apps/sim-cli/living-core.test.ts > Living Studio content and legacy compatibility > replays original stateHash with living content: build-2
+AssertionError: expected 'e4c857f5740f8a286e53939bbdb1d0989cbab…' to be '5331752b7622761a346ac6b941b863e416537…' // Object.is equality
+
+Expected: "5331752b7622761a346ac6b941b863e416537a3815111e663267d693687e324a"
+Received: "e4c857f5740f8a286e53939bbdb1d0989cbabc651e9a54587782947314a9ac04"
+
+ ❯ apps/sim-cli/living-core.test.ts:46:25
+     44|         const t=JSON.parse(readFileSync(new URL(`./fixtures/commission…
+     45|         let s=createInitialState(c,t.seed);for(const cmd of t.commands…
+     46|         expect(hash(s)).toBe(t.stateHash);expect(hash(restore(c,save(c…
+       |                         ^
+     47|     });
+     48|     it('keeps the frozen persistence content-hash boundary explicit',(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  apps/sim-cli/living-core.test.ts > Living Studio content and legacy compatibility > replays original stateHash with living content: guide-1
+AssertionError: expected '8a0f2eb01f94a2f413558657aed15c50e218e…' to be 'cc8c2fa317317772221e6f53499fafee92da5…' // Object.is equality
+
+Expected: "cc8c2fa317317772221e6f53499fafee92da5b05a6d337eb365a4c29a1718607"
+Received: "8a0f2eb01f94a2f413558657aed15c50e218e5cecaf590232bf376c2e9099c02"
+
+ ❯ apps/sim-cli/living-core.test.ts:46:25
+     44|         const t=JSON.parse(readFileSync(new URL(`./fixtures/commission…
+     45|         let s=createInitialState(c,t.seed);for(const cmd of t.commands…
+     46|         expect(hash(s)).toBe(t.stateHash);expect(hash(restore(c,save(c…
+       |                         ^
+     47|     });
+     48|     it('keeps the frozen persistence content-hash boundary explicit',(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯

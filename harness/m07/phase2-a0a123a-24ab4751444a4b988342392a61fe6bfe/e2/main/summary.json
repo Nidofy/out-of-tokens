@@ -1,0 +1,315 @@
+{
+  "engineVersion": "0.16.1",
+  "contentVersion": "m0.6-1",
+  "contentHash": "0c7a07d2829482d1efbd42f122946815ca551c4c00aea7da8cf96cd6a29a727d",
+  "policyVersion": 4,
+  "runs": 100,
+  "days": 60,
+  "seedStart": 1,
+  "seedEnd": 100,
+  "parameters": {
+    "startingCash": 5000,
+    "debt": 8000,
+    "debtSlot": 56,
+    "weekly": 2300,
+    "dailyQuota": 90,
+    "upgradedQuota": 180,
+    "localCapacity": 120,
+    "loanLimit": 5000,
+    "interest": 0.05,
+    "eventChance": 0.25,
+    "rewardScale": 0.83,
+    "crisisLength": 12,
+    "bankruptcyFloor": -20000
+  },
+  "seconds": 8.6175189,
+  "secondsPer1000": 17.2350378,
+  "summary": [
+    {
+      "strategy": "value",
+      "runs": 100,
+      "days": 60,
+      "bankruptcy": 0.01,
+      "chapterBankruptcy": 0,
+      "chapterSolvent": 0.81,
+      "sustainedSolvent": 0.8,
+      "chapterLiquid": 1159.8683,
+      "chapterCash": 1470.9937999999995,
+      "netCash": 13102.020299999998,
+      "deliveryRate": 0.8982052720134605,
+      "breachRate": 0.04991587212563096,
+      "active": 185,
+      "noviceClosed": 466,
+      "noviceBreached": 15,
+      "noviceBreachRate": 0.032188841201716736,
+      "tokens": 6939.129599999998,
+      "localCompute": 0,
+      "outOfTokens": 1164,
+      "tokenPurchases": 204,
+      "participation": {
+        "bluewhale": 7512,
+        "qwen": 6708,
+        "llama": 4740,
+        "mistral": 3037
+      },
+      "participationRate": {
+        "bluewhale": 0.3415011137882438,
+        "qwen": 0.30495067509205803,
+        "llama": 0.2154839296267673,
+        "mistral": 0.13806428149293085
+      },
+      "grades": {
+        "failed": 160,
+        "pass": 3322,
+        "good": 735,
+        "great": 23
+      },
+      "operatingMargin": 0.784644245109342
+    },
+    {
+      "strategy": "greedy",
+      "runs": 100,
+      "days": 60,
+      "bankruptcy": 0.77,
+      "chapterBankruptcy": 0,
+      "chapterSolvent": 0.11,
+      "sustainedSolvent": 0.09,
+      "chapterLiquid": -1899.4441000000004,
+      "chapterCash": -1779.7996000000007,
+      "netCash": -3780.339499999999,
+      "deliveryRate": 0.8218905472636816,
+      "breachRate": 0.020895522388059702,
+      "active": 158,
+      "noviceClosed": 60,
+      "noviceBreached": 0,
+      "noviceBreachRate": 0,
+      "tokens": 2679.8398000000016,
+      "localCompute": 0,
+      "outOfTokens": 256,
+      "tokenPurchases": 93,
+      "participation": {
+        "bluewhale": 3696,
+        "qwen": 3525,
+        "llama": 2133,
+        "mistral": 1739
+      },
+      "participationRate": {
+        "bluewhale": 0.3331830884341477,
+        "qwen": 0.31776796177769767,
+        "llama": 0.19228342197782386,
+        "mistral": 0.15676552781033085
+      },
+      "grades": {
+        "failed": 2,
+        "pass": 652,
+        "good": 565,
+        "great": 79
+      },
+      "operatingMargin": 0.6930102825477543
+    },
+    {
+      "strategy": "random",
+      "runs": 100,
+      "days": 60,
+      "bankruptcy": 0.5,
+      "chapterBankruptcy": 0,
+      "chapterSolvent": 0.19,
+      "sustainedSolvent": 0.17,
+      "chapterLiquid": -1536.7704000000003,
+      "chapterCash": -1349.0244000000002,
+      "netCash": -929.3407000000003,
+      "deliveryRate": 0.8608695652173913,
+      "breachRate": 0.04521739130434783,
+      "active": 162,
+      "noviceClosed": 67,
+      "noviceBreached": 0,
+      "noviceBreachRate": 0,
+      "tokens": 3952.6818999999996,
+      "localCompute": 0,
+      "outOfTokens": 506,
+      "tokenPurchases": 82,
+      "participation": {
+        "bluewhale": 4430,
+        "qwen": 4394,
+        "llama": 3971,
+        "mistral": 3130
+      },
+      "participationRate": {
+        "bluewhale": 0.2781789638932496,
+        "qwen": 0.27591836734693875,
+        "llama": 0.2493563579277865,
+        "mistral": 0.19654631083202512
+      },
+      "grades": {
+        "failed": 52,
+        "pass": 1536,
+        "good": 468,
+        "great": 58
+      },
+      "operatingMargin": 0.690615312913596
+    },
+    {
+      "strategy": "no-clarify",
+      "runs": 100,
+      "days": 60,
+      "bankruptcy": 0.11,
+      "chapterBankruptcy": 0,
+      "chapterSolvent": 0.63,
+      "sustainedSolvent": 0.61,
+      "chapterLiquid": 630.7561000000001,
+      "chapterCash": 1079.0806000000002,
+      "netCash": 9665.582400000003,
+      "deliveryRate": 0.7718881856540084,
+      "breachRate": 0.16561181434599156,
+      "active": 237,
+      "noviceClosed": 1095,
+      "noviceBreached": 291,
+      "noviceBreachRate": 0.26575342465753427,
+      "tokens": 8397.213000000003,
+      "localCompute": 0,
+      "outOfTokens": 2226,
+      "tokenPurchases": 431,
+      "participation": {
+        "bluewhale": 8826,
+        "qwen": 8841,
+        "llama": 4289,
+        "mistral": 2844
+      },
+      "participationRate": {
+        "bluewhale": 0.35588709677419356,
+        "qwen": 0.356491935483871,
+        "llama": 0.17294354838709677,
+        "mistral": 0.1146774193548387
+      },
+      "grades": {
+        "failed": 597,
+        "pass": 3173,
+        "good": 658,
+        "great": 15
+      },
+      "operatingMargin": 0.7114653959424758
+    },
+    {
+      "strategy": "clear-only",
+      "runs": 100,
+      "days": 60,
+      "bankruptcy": 0.04,
+      "chapterBankruptcy": 0,
+      "chapterSolvent": 0.68,
+      "sustainedSolvent": 0.68,
+      "chapterLiquid": 716.3061,
+      "chapterCash": 967.4225999999996,
+      "netCash": 10052.670900000003,
+      "deliveryRate": 0.8993641139065524,
+      "breachRate": 0.05197677633397844,
+      "active": 176,
+      "noviceClosed": 0,
+      "noviceBreached": 0,
+      "noviceBreachRate": 0,
+      "tokens": 6812.4833000000035,
+      "localCompute": 0,
+      "outOfTokens": 1090,
+      "tokenPurchases": 188,
+      "participation": {
+        "bluewhale": 6832,
+        "qwen": 6791,
+        "llama": 6159,
+        "mistral": 4827
+      },
+      "participationRate": {
+        "bluewhale": 0.27762200820837907,
+        "qwen": 0.27595595107481,
+        "llama": 0.25027428989394124,
+        "mistral": 0.19614775082286967
+      },
+      "grades": {
+        "failed": 158,
+        "pass": 3271,
+        "good": 615,
+        "great": 99
+      },
+      "operatingMargin": 0.7655459337374678
+    }
+  ],
+  "gates": {
+    "chapterSurvival": true,
+    "randomRisk": true,
+    "characterCoverage": true,
+    "clarification": true
+  },
+  "passed": true,
+  "diagnostics": [
+    {
+      "strategy": "value",
+      "seed": 1,
+      "replay": "value-replay.json",
+      "stateHash": "9b13a10360b99904dbea8842b191a8e6c6c5e74c9fa655a3b541569f1090839f"
+    },
+    {
+      "strategy": "value",
+      "seed": 63,
+      "replay": "value-63-replay.json",
+      "stateHash": "28620c809f8f6e343f5c1423b897e8fe273c2dfe045499e122d9b68948e7263f"
+    },
+    {
+      "strategy": "greedy",
+      "seed": 1,
+      "replay": "greedy-replay.json",
+      "stateHash": "43ef9fb2f467570161e536109203a8ec4c404757fe6edfc0648ce18f40f31dc1"
+    },
+    {
+      "strategy": "greedy",
+      "seed": 89,
+      "replay": "greedy-89-replay.json",
+      "stateHash": "c8d7b5c527255c8c8d75d1d8d4cb750705091db9702802bcfac4b99c43d89c48"
+    },
+    {
+      "strategy": "random",
+      "seed": 1,
+      "replay": "random-replay.json",
+      "stateHash": "875e6706dfe97d3c3cc8207839cf8cd0e179f2561b203fcdfb15d5f1e82f7da2"
+    },
+    {
+      "strategy": "random",
+      "seed": 28,
+      "replay": "random-28-replay.json",
+      "stateHash": "b0039d76a62391e37e10677e6ed3fc48f7c9ad00aee359c77143d179a26216bc"
+    },
+    {
+      "strategy": "no-clarify",
+      "seed": 1,
+      "replay": "no-clarify-replay.json",
+      "stateHash": "418a6c2198f8b24eda78cb58267c909736cdacc36e3ed98f1ab5a7695b7f5445"
+    },
+    {
+      "strategy": "no-clarify",
+      "seed": 59,
+      "replay": "no-clarify-59-replay.json",
+      "stateHash": "cc3e36d6f07035ae5deaa3d0de6b8ff5e93010d5ec39abe97e07cbfcf36b35b8"
+    },
+    {
+      "strategy": "no-clarify",
+      "seed": 12,
+      "replay": "no-clarify-12-replay.json",
+      "stateHash": "c3d6ea8dc6d788b367ede98b583fd163d1da0aba7547778d3001f9bead1574a5"
+    },
+    {
+      "strategy": "clear-only",
+      "seed": 1,
+      "replay": "clear-only-replay.json",
+      "stateHash": "733a201962da05e1b0456af546edba3784e0a22377b1399dcc0fc7a3f8787e8b"
+    },
+    {
+      "strategy": "clear-only",
+      "seed": 13,
+      "replay": "clear-only-13-replay.json",
+      "stateHash": "68302b47ff3760ba298f3bb7fb51e6431f92d0b7fd535e97f0306f14ce57e712"
+    },
+    {
+      "strategy": "clear-only",
+      "seed": 9,
+      "replay": "clear-only-9-replay.json",
+      "stateHash": "54974820f767a6509c14e19ab8fe81b87e1bc2c4b567163e2340779dbd53342a"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/sim-cli/phase2-economy.test.ts > sleep recovery at mood 0, evening shift true -> 3
+AssertionError: expected { id: 'bluewhale', …(6) } to match object { mood: 3, energy: 50, load: +0 }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "energy": 50,
+    "load": 0,
+-   "mood": 3,
++   "mood": 5,
+  }
+
+ ❯ apps/sim-cli/phase2-economy.test.ts:69:28
+     67|     const before = hash(s);
+     68|     const next = apply(s, {type:'advance'}, c);
+     69|     expect(next.actors[0]).toMatchObject({mood:expected, energy:overti…
+       |                            ^
+     70|     expect(liquidCash(next)).toBe(liquidCash(s));
+     71|     expect(hash(s)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  apps/sim-cli/phase2-economy.test.ts > sleep recovery at mood 34, evening shift true -> 37
+AssertionError: expected { id: 'bluewhale', …(6) } to match object { mood: 37, energy: 50, load: +0 }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "energy": 50,
+    "load": 0,
+-   "mood": 37,
++   "mood": 39,
+  }
+
+ ❯ apps/sim-cli/phase2-economy.test.ts:69:28
+     67|     const before = hash(s);
+     68|     const next = apply(s, {type:'advance'}, c);
+     69|     expect(next.actors[0]).toMatchObject({mood:expected, energy:overti…
+       |                            ^
+     70|     expect(liquidCash(next)).toBe(liquidCash(s));
+     71|     expect(hash(s)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  apps/sim-cli/phase2-economy.test.ts > attending an evening shift without enough quota still precludes the rest bonus
+AssertionError: expected 10 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 10
+
+ ❯ apps/sim-cli/phase2-economy.test.ts:98:57
+     96|     expect(evening.actors.find(a=>a.id==='qwen')!.mood).toBe(5);
+     97|     const morning = apply(evening, {type:'advance'}, c);
+     98|     expect(morning.actors.find(a=>a.id==='qwen')!.mood).toBe(8);
+       |                                                         ^
+     99| });
+    100|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯

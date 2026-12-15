@@ -1,3 +1,4 @@
+import { assertNatural } from './fixtures/assert-natural.js';
 import {commandCoverage,campaignCoverage} from './src/experience-command-coverage.js';
 import { test, expect } from 'vitest';
 import { loadFullContent } from 'oot-content';
@@ -80,7 +81,7 @@ test.each(['build-2','guide-1'])('original %s trajectory retains every state whi
         if(!['advance','choose','deliver','restart'].includes(command.type))compare(state,command);
         const result=dispatchCommand(state,command,c);expect(result.error).toBeNull();state=result.state;
     }
-    expect(hash(state)).toBe(trace.stateHash);
+    assertNatural(name, state, trace.stateHash);
 });
 
 test('successful duo and incident response keep exact zero-slot versus one-slot semantics',()=>{

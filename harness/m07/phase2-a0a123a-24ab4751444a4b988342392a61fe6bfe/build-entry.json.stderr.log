@@ -1,0 +1,44 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   '/PAPER-DOLL-LICENSE.txt',
++   '/icon-192.png',
++   '/icon-512.png',
++   '/icon-maskable-512.png',
++   '/icon.svg',
++   '/index.html',
++   '/manifest.webmanifest',
++   '/offline-assets.json',
++   '/sw.js'
+-   'offline-assets.json',
+-   'sw.js'
+  ]
+
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/phase2/manifest.mjs:36:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:633:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    '/PAPER-DOLL-LICENSE.txt',
+    '/icon-192.png',
+    '/icon-512.png',
+    '/icon-maskable-512.png',
+    '/icon.svg',
+    '/index.html',
+    '/manifest.webmanifest',
+    '/offline-assets.json',
+    '/sw.js'
+  ],
+  expected: [ 'offline-assets.json', 'sw.js' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.16.0

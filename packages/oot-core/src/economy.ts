@@ -1,10 +1,22 @@
-import type { Actor, Balance, Content, State } from './model.js';
+import type { Actor, Balance, Content, State, Version } from './model.js';
 export const defaults: Balance = { startingCash: 5000, debt: 8000, debtSlot: 56, weekly: 2300, dailyQuota: 300, upgradedQuota: 600, localCapacity: 120, loanLimit: 5000, interest: 0.05, eventChance: 0.25, rewardScale: 1, crisisLength: 12, bankruptcyFloor: -20000 };
 export const balance = (c: Content) => c.balance ?? defaults;
 export const round = (n: number) => Math.round(n * 100) / 100;
 export const liquidCash = (s: State) => round(s.cash - s.loan - s.jobs.filter(j => ['accepted', 'working', 'review', 'waiting'].includes(j.status)).reduce((n, j) => n + j.advance, 0));
 export const moodFactor = (mood: number) => Math.min(1, .1 + .9 * Math.max(0, mood) / 40);
+// A free evening followed by sleep can restore one shift's mood cost up to
+// normal productivity. Evening attendance leaves only the usual sleep gain.
+export function moodAfterSleep(mood: number, eveningWorked: boolean): number {
+    const basic = Math.min(100, mood + 3);
+    return eveningWorked ? basic : Math.max(basic, Math.min(40, mood + 10));
+}
 export const fatigueFactor = (a: Actor, slot: number) => slot % 4 === 0 && a.lastOvertimeSlot !== undefined && slot - a.lastOvertimeSlot <= 2 ? .8 : 1;
+// A tired morning replaces the personal rhythm. Multiplying both would create
+// unintended 0.96 and 0.64 tiers for peak and trough characters respectively.
+export function shiftRhythm(a: Actor, v: Version, slot: number): number {
+    const fatigue = fatigueFactor(a, slot);
+    return fatigue < 1 ? fatigue : v.rhythm[slot % 4] ?? 1;
+}
 export function crisis(s: State, c: Content) {
     const b = balance(c);
     s.crises = s.crises.filter(n => s.absoluteSlot - n < 112);

@@ -1,0 +1,148 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/sim-cli/phase2-economy.test.ts > the one-day board refreshes all five offers after clarification in slot 0
+ FAIL  apps/sim-cli/phase2-economy.test.ts > the one-day board refreshes all five offers after clarification in slot 1
+AssertionError: expected [ '0-1', '4-0', '4-1', '4-2', …(2) ] to deeply equal [ '4-0', '4-1', '4-2', '4-3', '4-4' ]
+
+- Expected
++ Received
+
+@@ -1,6 +1,7 @@
+  [
++   "0-1",
+    "4-0",
+    "4-1",
+    "4-2",
+    "4-3",
+    "4-4",
+
+ ❯ apps/sim-cli/phase2-economy.test.ts:25:70
+     23|     expect(dispatchCommand(s, {type: 'accept', job: job.id}, c).error)…
+     24|     while (s.absoluteSlot < 4) send({type: 'advance'});
+     25|     expect(s.jobs.filter(j => j.status === 'posted').map(j => j.id)).t…
+       |                                                                      ^
+     26|     const saved = save(c, seed, commands, s);
+     27|     expect(hash(restore(c, saved).state)).toBe(hash(s));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  apps/sim-cli/phase2-economy.test.ts > sleep recovery at mood 0, evening shift false -> 10
+AssertionError: expected { id: 'bluewhale', …(5) } to match object { mood: 10, energy: 80, load: +0 }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "energy": 80,
+    "load": 0,
+-   "mood": 10,
++   "mood": 3,
+  }
+
+ ❯ apps/sim-cli/phase2-economy.test.ts:69:28
+     67|     const before = hash(s);
+     68|     const next = apply(s, {type:'advance'}, c);
+     69|     expect(next.actors[0]).toMatchObject({mood:expected, energy:overti…
+       |                            ^
+     70|     expect(liquidCash(next)).toBe(liquidCash(s));
+     71|     expect(hash(s)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  apps/sim-cli/phase2-economy.test.ts > sleep recovery at mood 0, evening shift true -> 5
+AssertionError: expected { id: 'bluewhale', …(6) } to match object { mood: 5, energy: 50, load: +0 }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "energy": 50,
+    "load": 0,
+-   "mood": 5,
++   "mood": 3,
+  }
+
+ ❯ apps/sim-cli/phase2-economy.test.ts:69:28
+     67|     const before = hash(s);
+     68|     const next = apply(s, {type:'advance'}, c);
+     69|     expect(next.actors[0]).toMatchObject({mood:expected, energy:overti…
+       |                            ^
+     70|     expect(liquidCash(next)).toBe(liquidCash(s));
+     71|     expect(hash(s)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  apps/sim-cli/phase2-economy.test.ts > sleep recovery at mood 31, evening shift false -> 40
+AssertionError: expected { id: 'bluewhale', …(5) } to match object { mood: 40, energy: 80, load: +0 }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "energy": 80,
+    "load": 0,
+-   "mood": 40,
++   "mood": 34,
+  }
+
+ ❯ apps/sim-cli/phase2-economy.test.ts:69:28
+     67|     const before = hash(s);
+     68|     const next = apply(s, {type:'advance'}, c);
+     69|     expect(next.actors[0]).toMatchObject({mood:expected, energy:overti…
+       |                            ^
+     70|     expect(liquidCash(next)).toBe(liquidCash(s));
+     71|     expect(hash(s)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  apps/sim-cli/phase2-economy.test.ts > sleep recovery at mood 34, evening shift true -> 39
+AssertionError: expected { id: 'bluewhale', …(6) } to match object { mood: 39, energy: 50, load: +0 }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "energy": 50,
+    "load": 0,
+-   "mood": 39,
++   "mood": 37,
+  }
+
+ ❯ apps/sim-cli/phase2-economy.test.ts:69:28
+     67|     const before = hash(s);
+     68|     const next = apply(s, {type:'advance'}, c);
+     69|     expect(next.actors[0]).toMatchObject({mood:expected, energy:overti…
+       |                            ^
+     70|     expect(liquidCash(next)).toBe(liquidCash(s));
+     71|     expect(hash(s)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  apps/sim-cli/phase2-economy.test.ts > deep-night activity, crisis and unmet needs stay separate from sleep benefits
+AssertionError: expected [ 15, 13, 18 ] to deeply equal [ 15, 20, 25 ]
+
+- Expected
++ Received
+
+  [
+    15,
+-   20,
+-   25,
++   13,
++   18,
+  ]
+
+ ❯ apps/sim-cli/phase2-economy.test.ts:82:53
+     80|     s.campaign!.relations[s.actors[1]!.id]!.hunger = 80;
+     81|     const next = apply(s, {type:'advance'}, c);
+     82|     expect(next.actors.slice(0,3).map(a => a.mood)).toEqual([15,20,25]…
+       |                                                     ^
+     83|     expect(next.crisisSince).toBe(4);
+     84| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯

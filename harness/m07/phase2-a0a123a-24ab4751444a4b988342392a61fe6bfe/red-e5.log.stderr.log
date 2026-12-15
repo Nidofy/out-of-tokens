@@ -1,0 +1,88 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/sim-cli/phase2-economy.test.ts > shift 2 books mood once at commitment, including duplicate and replay boundaries
+AssertionError: expected { actorId: 'qwen', …(8) } to match object { Object (joinsOvertime, mood, ...) }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "energy": 0,
+    "joinsOvertime": true,
+-   "mood": -10,
++   "mood": 0,
+  }
+
+ ❯ apps/sim-cli/phase2-economy.test.ts:158:48
+    156|     const mood = () => s.actors.find(a=>a.id==='qwen')!.mood;
+    157|     const before = hash(s), charge=slot===2?10:20, expected=mood()-cha…
+    158|     expect(activityEffects(s,c,cmd).actors[0]).toMatchObject({joinsOve…
+       |                                                ^
+    159|     expect(hash(s)).toBe(before);
+    160|     send(cmd);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  apps/sim-cli/phase2-economy.test.ts > shift 3 books mood once at commitment, including duplicate and replay boundaries
+AssertionError: expected { actorId: 'qwen', …(8) } to match object { Object (joinsOvertime, mood, ...) }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "energy": 0,
+    "joinsOvertime": true,
+-   "mood": -20,
++   "mood": 0,
+  }
+
+ ❯ apps/sim-cli/phase2-economy.test.ts:158:48
+    156|     const mood = () => s.actors.find(a=>a.id==='qwen')!.mood;
+    157|     const before = hash(s), charge=slot===2?10:20, expected=mood()-cha…
+    158|     expect(activityEffects(s,c,cmd).actors[0]).toMatchObject({joinsOve…
+       |                                                ^
+    159|     expect(hash(s)).toBe(before);
+    160|     send(cmd);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  apps/sim-cli/phase2-economy.test.ts > the mood used for the work quote is the one actually paid for evening attendance
+AssertionError: expected 7.7 to be 5.97 // Object.is equality
+
+- Expected
++ Received
+
+- 5.97
++ 7.7
+
+ ❯ apps/sim-cli/phase2-economy.test.ts:180:41
+    178|     const scheduled = apply(s,{type:'overtime',character:'qwen'},c);
+    179|     const forecast=forecastAssignment(scheduled,c,scheduled.jobs[0]!);
+    180|     expect(forecast.firstSlot.progress).toBe(5.97);
+       |                                         ^
+    181|     expect(apply(scheduled,{type:'advance'},c).jobs[0]!.progress).toBe…
+    182| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  apps/sim-cli/phase2-economy.test.ts > a pending tip keeps the paid shift and applies the chosen breather after clamping
+AssertionError: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ apps/sim-cli/phase2-economy.test.ts:192:57
+    190|     const pending = apply(apply(s,{type:'overtime',character:'qwen'},c…
+    191|     expect(pending.pending?.card).toBe('tip');
+    192|     expect(pending.actors.find(a=>a.id==='qwen')!.mood).toBe(0);
+       |                                                         ^
+    193|     const hashBefore=hash(pending);
+    194|     const decline=apply(pending,{type:'choose',index:1},c);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯

@@ -1,0 +1,12 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ apps/sim-cli/phase2-economy.test.ts (17 tests | 3 failed) 89ms
+   × the morning after overtime is a trough even with a base rhythm of 1.2 5ms
+   × the morning after overtime is a trough even with a base rhythm of 0.8 2ms
+   × a scheduled evening shift projects the next trough before the shift is settled 1ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 14 passed (17)
+   Start at  11:45:19
+   Duration  722ms (transform 201ms, setup 0ms, import 394ms, tests 89ms, environment 0ms)

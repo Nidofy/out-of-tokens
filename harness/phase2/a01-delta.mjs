@@ -1,0 +1,44 @@
+// Keep the three 2f86516 probes unchanged. Check the two build manifests and
+// reproduce the original state by projecting only the engine identifier.
+import {readFileSync,statSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+import {loadFullContent} from '../../packages/oot-content/dist/index.js'
+import {engineVersion,createInitialState,dispatchCommand} from '../../packages/oot-core/dist/index.js'
+import {hash,hashRules} from '../../packages/oot-persistence/dist/index.js'
+
+export function firstProbe(expected) {
+  assert.equal(engineVersion,'0.16.4')
+  const root='harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/'
+  const read=p=>JSON.parse(readFileSync(root+p+'.json','utf8'))
+  const before=read('build-entry-2'), after=read('e5-recheck/manifest')
+  assert.deepEqual(after.full,before.full)
+  assert.deepEqual(after.economic,before.economic)
+  assert.deepEqual(after.offline.deferred,before.offline.deferred)
+  assert.equal(after.offline.core.count,before.offline.core.count)
+  assert.equal(hash(before.offline.items),'aeb7c1c920a8e18169c7f29356be230faf11ea5288c2a212705dcd923855c005')
+  assert.equal(hash(after.offline.items),'8992959a22112133201d586f47d3e2dde4efddb218f93990322304eddda44b91')
+  const dir='apps/web/dist/', manifest=JSON.parse(readFileSync(dir+'offline-assets.json','utf8'))
+  assert.equal(manifest.key,after.offline.key)
+  assert.deepEqual(new Set(manifest.assets),new Set(Object.keys(after.offline.items)))
+  for(const [p,data] of Object.entries(after.offline.items)){
+    assert.equal(statSync(dir+p).size,data.bytes)
+    assert.equal(createHash('sha256').update(readFileSync(dir+p)).digest('hex'),data.sha256,p)
+    assert.equal(manifest.coreAssets.includes(p),data.group==='core',p)
+    if(data.group==='deferred')assert.deepEqual(data,before.offline.items[p])
+  }
+  const c=loadFullContent()
+  assert.equal(hash(c),before.full.content)
+  assert.equal(hashRules(c),before.full.rules)
+  const state=dispatchCommand(createInitialState(c,41),{type:'advance'},c).state
+  const oldHash=hash({...state,engineVersion:before.engineVersion})
+  assert.equal(oldHash,'689d0027887df54db07d537b474251236b9f9e0d601181add3f4615702095a26')
+  assert.equal(hash(state),'5d9e6be131034ed1e48e171e366bc54c24bc2298917cbe51079ec83015c7196d')
+  const delta=after.offline.core.bytes-before.offline.core.bytes
+  assert.equal(delta,879)
+  assert.equal(after.offline.total.bytes-before.offline.total.bytes,delta)
+  console.log('A01 delta',JSON.stringify({delta,previous:before.engineVersion,engineVersion,oldHash,actual:hash(state)}))
+  return expected.replace('coreAssets 181 5940350','coreAssets 181 '+after.offline.core.bytes)
+    .replace('assets 357 16806492','assets 357 '+after.offline.total.bytes)
+    .replace('0.16.0 office-2',engineVersion+' office-2').replace(oldHash,hash(state))
+}

@@ -4,6 +4,7 @@ import {readFileSync,readdirSync,existsSync,statSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {spawnSync} from 'node:child_process'
 import assert from 'node:assert/strict'
+import {firstProbe} from './a01-delta.mjs'
 const dir='docs/'
 const files=readdirSync(dir).filter(f=>/^M6_.*\.md$/.test(f))
 const doc=k=>readFileSync(dir+'M6_'+k+'.md','utf8').replaceAll('\r','')
@@ -74,7 +75,9 @@ for(const [k,n] of [['BASELINE',3],['BALANCE_PROTOCOL',1]]){
     const expected=src.slice(m.index+m[0].length).match(/^\x60{3}text\n([\s\S]*?)^\x60{3}/m)[1]
     const r=spawnSync(process.execPath,['--input-type=module'],{cwd:'apps/sim-cli',input:m[1],encoding:'utf8'})
     assert.equal(r.status,0,r.stderr)
-    assert.equal(r.stdout.replaceAll('\r',''),expected)
+    const target=k==='BASELINE' && m===js[0] ? firstProbe(expected) : expected
+    console.log(k,'actual\n'+r.stdout.replaceAll('\r',''))
+    assert.equal(r.stdout.replaceAll('\r',''),target)
     console.log(k,'matched lines',expected.trimEnd().split('\n').length)
   }
 }

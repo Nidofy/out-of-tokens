@@ -156,7 +156,7 @@ const stageBMap:Readonly<Record<string,string>>={bluewhale:'bluewhale.r1',qwen:'
         )}
         <div class="ui2-vitals-grid">
          <div class="ui2-vital-card" data-warn={actor.energy<35}><small>{tr('精力','Energy')}</small><b>{actor.energy}</b><div class="ui2-meter"><i style={{width:`${actor.energy}%`}}/></div><span>{actor.energy<35?tr('精力偏低，建议休息或用餐','Low energy: rest or eat'):tr('状态良好','Steady')}</span></div>
-         <div class="ui2-vital-card"><small>{tr('心情','Mood')}</small><b>{actor.mood}</b><div class="ui2-meter"><i style={{width:`${actor.mood}%`}}/></div><span>{actor.mood<45?tr('可通过聊天/送礼提升','Boost with chat or gift'):tr('心态平稳','Positive')}</span></div>
+         <div class="ui2-vital-card"><small>{tr('心情','Mood')}</small><b>{actor.mood}</b><div class="ui2-meter"><i style={{width:`${actor.mood}%`}}/></div><span>{actor.mood<40?tr('心情低，产出下降。睡眠最多 +10，晚加班后 +3','Low mood slows work. Sleep gives up to +10, or +3 after evening work'):actor.mood<45?tr('可通过聊天/送礼提升','Boost with chat or gift'):tr('心态平稳','Positive')}</span></div>
          <div class="ui2-vital-card" data-warn={capacity?.overloaded??false}>{(()=>{const effCtx=capacity?.context??v.context,overloaded=capacity?.overloaded??actor.load>effCtx;return <><small>{tr('负载','Load')}</small><b>{actor.load} / {effCtx}</b><div class="ui2-meter"><i style={{width:`${Math.min(100,Math.round(actor.load/Math.max(1,effCtx)*100))}%`}}/></div><span>{overloaded?tr('上下文已过载，产出降低且易出缺陷','Context overloaded: lower output & higher defect risk'):tr(`压力 ${rel.stress} · 饥饿 ${rel.hunger}`,`Stress ${rel.stress} · Hunger ${rel.hunger}`)}</span></>;})()}</div>
          <div class="ui2-vital-card"><small>{tr('好感','Affinity')}</small><b>{rel.affinity}</b><div class="ui2-meter"><i style={{width:`${rel.affinity}%`}}/></div><span>{tr(`当前场景：${scene(actor.location)}`,`Scene: ${scene(actor.location)}`)}</span></div>
         </div>
@@ -181,7 +181,7 @@ const stageBMap:Readonly<Record<string,string>>={bluewhale:'bluewhale.r1',qwen:'
            <button class="ui2-action-card" disabled={locked||lifeBusy||!sameScene||!['canteen','library'].includes(p.scene)||view.cash<30} onClick={()=>{void life('meal',actor.id).then(ok=>{if(ok)onTriggerBark({id:Date.now(),actorId:actor.id,emote:'rice',label:tr('聚餐 / 外卖','Meal / takeaway'),text:pickSocialBark(livingCatalog,actor.id,'meal',rel.affinity,english),deltas:[tr('精力 +25','Energy +25'),tr('心情 +8','Mood +8'),tr('饥饿 -50','Hunger -50'),tr('压力 -8','Stress -8')]});});}}><b>{tr('聚餐 / 外卖 ¥30','Meal / takeaway ¥30')}</b><small>{tr('精力 +25 · 饥饿 -50 · 食堂/图书馆可用','Energy +25 · Hunger -50 · Canteen/library')}</small>{mealP?.legal&&<small class="ui2-act-preview" data-skip={mealP.skipsNightRecovery?'true':'false'}>{mealP.compactText}</small>}</button>
            <button class="ui2-action-card" disabled={locked||lifeBusy||!sameScene||p.scene!=='library'||actor.energy<10} onClick={()=>{void life('study',actor.id).then(ok=>{if(ok)onTriggerBark({id:Date.now(),actorId:actor.id,emote:'idea',label:tr('共同学习','Study together'),text:pickSocialBark(livingCatalog,actor.id,'study',rel.affinity,english),deltas:[tr('研发 +2 RP','+2 RP'),tr('精力 -10','Energy -10')]});});}}><b>{tr('共同学习 +2 RP','Study together +2 RP')}</b><small>{tr('消耗 10 精力 · 仅限图书馆场景','Costs 10 energy · Library only')}</small>{studyP?.legal&&<small class="ui2-act-preview" data-skip={studyP.skipsNightRecovery?'true':'false'}>{studyP.compactText}</small>}</button>
            <button class="ui2-action-card" disabled={!canRecall} onClick={()=>void life('recall',actor.id)}><b>{tr('请回工作室','Recall to workshop')}</b><small>{p.software.includes('remote')?tr('已部署远程协作，可跨场景呼叫','Remote software active'):tr('需位于同一非工作室场景','Same non-workshop scene required')}</small>{recallP?.legal&&<small class="ui2-act-preview">{recallP.compactText}</small>}</button>
-           <button class="ui2-action-card" disabled={locked||view.absoluteSlot%4<2||onExpedition||view.overtime.includes(actor.id)||actor.energy<10||actor.busyUntil>view.absoluteSlot||!activeJobs.some(j=>j.status==='working')} onClick={()=>void send({type:'overtime',character:actor.id})}><b>{tr('安排本槽加班','Overtime this slot')}</b><small>{tr('仅晚间/深夜且需在岗与精力 >=10','Evening/night, assigned, energy >=10')}</small>{otP?.legal&&<small class="ui2-act-preview" data-skip={otP.skipsNightRecovery?'true':'false'}>{otP.compactText}</small>}</button>
+           <button class="ui2-action-card" disabled={locked||view.absoluteSlot%4<2||onExpedition||view.overtime.includes(actor.id)||actor.energy<10||actor.busyUntil>view.absoluteSlot||!activeJobs.some(j=>j.status==='working')} onClick={()=>void send({type:'overtime',character:actor.id})}><b>{tr('安排本槽加班','Overtime this slot')}</b><small>{tr('在岗且精力 ≥10。确认即扣心情，晚间 10、深夜 20。次晨节律 ×0.8','Assigned, energy ≥10. Costs 10 mood in the evening or 20 at night on confirmation. Next morning ×0.8')}</small>{otP?.legal&&<small class="ui2-act-preview" data-skip={otP.skipsNightRecovery?'true':'false'}>{otP.compactText}</small>}</button>
           </div>
          );
         })()}
@@ -287,7 +287,8 @@ const stageBMap:Readonly<Record<string,string>>={bluewhale:'bluewhale.r1',qwen:'
            </div>;
           })}
          </div>
-         <RhythmChart rhythm={v.rhythm} english={english}/>
+         <RhythmChart rhythm={actor?.morningTrough?[0.8,...v.rhythm.slice(1)]:v.rhythm} english={english}/>
+         {actor?.morningTrough&&<small>{tr('昨晚加班，今早处于低谷','Overtime last night puts this morning at a trough')}</small>}
         </div>
 
         {actor?(

@@ -1,0 +1,36 @@
+tar: Archive entry has empty or unreadable filename ... skipping
+tar: Error exit delayed from previous errors
+node:internal/errors:985
+  const err = new Error(message);
+              ^
+
+Error: Command failed: tar -xf D:\Documents\FeiyangChen\devApps\ai-game\artifacts\p2-c68541d-24ab\c68541da920b346b02c11b8e27540024c8ea30a5.tar -C D:\Documents\FeiyangChen\devApps\ai-game\artifacts\p2-c68541d-24ab\tree
+tar: Archive entry has empty or unreadable filename ... skipping
+
+tar: Error exit delayed from previous errors
+
+
+    at genericNodeError (node:internal/errors:985:15)
+    at wrappedFn (node:internal/errors:539:14)
+    at checkExecSyncError (node:child_process:925:11)
+    at execFileSync (node:child_process:961:15)
+    at run (file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/phase2/snapshot.mjs:11:30)
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/phase2/snapshot.mjs:18:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:633:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    '',
+    'tar: Archive entry has empty or unreadable filename ... skipping\r\n' +
+      'tar: Error exit delayed from previous errors\r\n'
+  ],
+  pid: 32920,
+  stdout: '',
+  stderr: 'tar: Archive entry has empty or unreadable filename ... skipping\r\n' +
+    'tar: Error exit delayed from previous errors\r\n'
+}
+
+Node.js v24.16.0

@@ -1,5 +1,7 @@
 # M6 Revision 2 基线核查与复现
 
+**2026-12-15 Phase 2 候选差异**　下文 2f86516 的三段探针与输出完整保留。0.16.4 的[原比较失败](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/e5-precheck/verify.log.stderr.log)、[新输出](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/e5-a01/verify.log)和[构建清单](../harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/e5-recheck/manifest.json)按 [D058](DECISIONS.md) 分列。首段仅第 1、3、4、7 行不同。核心 181 件 5,941,229 B，延迟 176 件 10,866,142 B，全量 357 件 16,807,371 B。入口与三个 Worker 或面板的净增量为 251 + 159 + 35 + 434 = 879 B。其他变名分块大小不变，全部延迟文件逐字节相同。余量 2,447,379 B（8 MiB）和 58,771 B（6 MB 观察线）。第 41 种子首步哈希为 5d9e6be131034ed1e48e171e366bc54c24bc2298917cbe51079ec83015c7196d，仅替换 engineVersion 可还原旧哈希。完整内容与规则指纹未变，说明校验投影只涵盖数据，不能证明结算实现相同。其余两段和定价算例无差异。[复算工具](../harness/phase2/a01-delta.mjs)对两份清单、所有资源及新旧状态强断言。最新裁决看 [Phase 2 台账](PHASE2_LEDGER.md)。
+
 [返回产品规格](M6_PRODUCT_SPEC.md)　[查看兼容方案](M6_SYSTEM_DESIGN.md)　[查看放行条件](M6_ACCEPTANCE.md)
 
 2026-12-14 在本地分支 `codex/m1-foundation` 核查，产品 SHA 为 `2f865162d9c7c657378afb3b7ce6739c87f127a2`。本页只陈述这个快照及标明日期的历史证据。规划文档不改变引擎、内容、历史存档或封存种子。

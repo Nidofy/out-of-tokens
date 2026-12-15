@@ -1,0 +1,59 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'coreAssets 181 5941229\n' +
+- 'coreAssets 181 5940350\n' +
+    'deferredAssets 176 10866142\n' +
++   'assets 357 16807371\n' +
++   '0.16.4 office-2 m0.6-1 false\n' +
+-   'assets 357 16806492\n' +
+-   '0.16.0 office-2 m0.6-1 false\n' +
+    '6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116 20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067 true\n' +
+    "12 20 114 64 60 21 12 20 6 [ 'incubator' ]\n" +
++   '5d9e6be131034ed1e48e171e366bc54c24bc2298917cbe51079ec83015c7196d true\n' +
+-   '689d0027887df54db07d537b474251236b9f9e0d601181add3f4615702095a26 true\n' +
+    'copy false true\n' +
+    'reward false\n' +
+    '4940 1 true\n' +
+    '4940 0 false\n' +
+    'capacity 200 180\n'
+
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/phase2/verify-planning.mjs:77:12
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:633:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'coreAssets 181 5941229\n' +
+    'deferredAssets 176 10866142\n' +
+    'assets 357 16807371\n' +
+    '0.16.4 office-2 m0.6-1 false\n' +
+    '6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116 20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067 true\n' +
+    "12 20 114 64 60 21 12 20 6 [ 'incubator' ]\n" +
+    '5d9e6be131034ed1e48e171e366bc54c24bc2298917cbe51079ec83015c7196d true\n' +
+    'copy false true\n' +
+    'reward false\n' +
+    '4940 1 true\n' +
+    '4940 0 false\n' +
+    'capacity 200 180\n',
+  expected: 'coreAssets 181 5940350\n' +
+    'deferredAssets 176 10866142\n' +
+    'assets 357 16806492\n' +
+    '0.16.0 office-2 m0.6-1 false\n' +
+    '6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116 20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067 true\n' +
+    "12 20 114 64 60 21 12 20 6 [ 'incubator' ]\n" +
+    '689d0027887df54db07d537b474251236b9f9e0d601181add3f4615702095a26 true\n' +
+    'copy false true\n' +
+    'reward false\n' +
+    '4940 1 true\n' +
+    '4940 0 false\n' +
+    'capacity 200 180\n',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.16.0

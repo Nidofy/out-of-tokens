@@ -1,0 +1,14 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ apps/sim-cli/phase2-economy.test.ts (12 tests | 5 failed) 86ms
+   × sleep recovery at mood 0, evening shift false -> 10 7ms
+   × sleep recovery at mood 0, evening shift true -> 5 3ms
+   × sleep recovery at mood 31, evening shift false -> 40 2ms
+   × sleep recovery at mood 34, evening shift true -> 39 2ms
+   × deep-night activity, crisis and unmet needs stay separate from sleep benefits 12ms
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  5 failed | 24 passed (29)
+   Start at  11:39:16
+   Duration  750ms (transform 400ms, setup 0ms, import 988ms, tests 264ms, environment 0ms)

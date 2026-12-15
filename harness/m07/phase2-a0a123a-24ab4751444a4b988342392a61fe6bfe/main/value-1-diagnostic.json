@@ -1,0 +1,1129 @@
+{
+  "metrics": {
+    "seed": 1,
+    "strategy": "value",
+    "days": 60,
+    "slots": 240,
+    "netCash": 13447.259999999998,
+    "bankrupt": false,
+    "chapterCash": -637.96,
+    "chapterLiquid": -637.96,
+    "sustainedSolvent": false,
+    "chapterBankrupt": false,
+    "outOfTokens": 10,
+    "tokenPurchases": 1,
+    "chapterSolvent": false,
+    "accepted": 30,
+    "delivered": 27,
+    "breached": 1,
+    "deliveryRate": 0.9,
+    "breachRate": 0.03333333333333333,
+    "tokens": 6882.349999999997,
+    "localCompute": 0,
+    "participation": {
+      "bluewhale": 67,
+      "qwen": 75,
+      "llama": 37,
+      "mistral": 24
+    },
+    "participationRate": {
+      "bluewhale": 0.33004926108374383,
+      "qwen": 0.3694581280788177,
+      "llama": 0.18226600985221675,
+      "mistral": 0.11822660098522167
+    },
+    "operatingMargin": 0.7975304803938342,
+    "projectProfit": 31422.110754961577,
+    "noviceAccepted": 13,
+    "noviceClosed": 11,
+    "noviceBreached": 0,
+    "grades": {
+      "failed": 1,
+      "pass": 28,
+      "good": 9,
+      "great": 1
+    },
+    "active": 2
+  },
+  "projects": [
+    {
+      "id": "0-0",
+      "template": "weekly-script",
+      "status": "delivered",
+      "cash": 3012.9,
+      "directCost": 0,
+      "allocatedSubscription": 530.335171828596,
+      "profit": 2482.564828171404,
+      "novice": false
+    },
+    {
+      "id": "0-3",
+      "template": "review",
+      "status": "delivered",
+      "cash": 873.99,
+      "directCost": 0,
+      "allocatedSubscription": 287.86593126856184,
+      "profit": 586.1240687314382,
+      "novice": false
+    },
+    {
+      "id": "16-0",
+      "template": "metrics",
+      "status": "delivered",
+      "cash": 1079,
+      "directCost": 0,
+      "allocatedSubscription": 296.9876962240137,
+      "profit": 782.0123037759863,
+      "novice": false
+    },
+    {
+      "id": "28-0",
+      "template": "story",
+      "status": "delivered",
+      "cash": 1162,
+      "directCost": 0,
+      "allocatedSubscription": 247.48974685334474,
+      "profit": 914.5102531466553,
+      "novice": true
+    },
+    {
+      "id": "32-2",
+      "template": "poster",
+      "status": "breached",
+      "cash": -273.9,
+      "directCost": 0,
+      "allocatedSubscription": 94.28180832508372,
+      "profit": -368.1818083250837,
+      "novice": false
+    },
+    {
+      "id": "40-2",
+      "template": "chart",
+      "status": "delivered",
+      "cash": 1245,
+      "directCost": 0,
+      "allocatedSubscription": 247.48974685334474,
+      "profit": 997.5102531466553,
+      "novice": true
+    },
+    {
+      "id": "48-3",
+      "template": "newsletter",
+      "status": "delivered",
+      "cash": 2739,
+      "directCost": 0,
+      "allocatedSubscription": 419.601187950785,
+      "profit": 2319.398812049215,
+      "novice": false
+    },
+    {
+      "id": "56-2",
+      "template": "story",
+      "status": "delivered",
+      "cash": 1162,
+      "directCost": 0,
+      "allocatedSubscription": 247.48974685334474,
+      "profit": 914.5102531466553,
+      "novice": true
+    },
+    {
+      "id": "64-1",
+      "template": "chart",
+      "status": "delivered",
+      "cash": 1431.75,
+      "directCost": 0,
+      "allocatedSubscription": 212.13406873143836,
+      "profit": 1219.6159312685616,
+      "novice": true
+    },
+    {
+      "id": "68-3",
+      "template": "poster",
+      "status": "delivered",
+      "cash": 913,
+      "directCost": 0,
+      "allocatedSubscription": 164.9931645688965,
+      "profit": 748.0068354311035,
+      "novice": false
+    },
+    {
+      "id": "80-0",
+      "template": "poster",
+      "status": "delivered",
+      "cash": 913,
+      "directCost": 17.205,
+      "allocatedSubscription": 124.44020176306987,
+      "profit": 771.35479823693,
+      "novice": false
+    },
+    {
+      "id": "84-0",
+      "template": "backup",
+      "status": "delivered",
+      "cash": 1469.92,
+      "directCost": 0,
+      "allocatedSubscription": 388.9124593409703,
+      "profit": 1081.0075406590297,
+      "novice": false
+    },
+    {
+      "id": "84-1",
+      "template": "backup",
+      "status": "delivered",
+      "cash": 1962.95,
+      "directCost": 8.295,
+      "allocatedSubscription": 392.931221420827,
+      "profit": 1561.723778579173,
+      "novice": false
+    },
+    {
+      "id": "100-3",
+      "template": "forecast",
+      "status": "delivered",
+      "cash": 1411,
+      "directCost": 0,
+      "allocatedSubscription": 247.48974685334474,
+      "profit": 1163.5102531466553,
+      "novice": true
+    },
+    {
+      "id": "108-0",
+      "template": "story",
+      "status": "delivered",
+      "cash": 1162,
+      "directCost": 4.535,
+      "allocatedSubscription": 236.8005468344884,
+      "profit": 920.6644531655115,
+      "novice": true
+    },
+    {
+      "id": "120-1",
+      "template": "guide",
+      "status": "delivered",
+      "cash": 1784.5,
+      "directCost": 0,
+      "allocatedSubscription": 346.4856455946825,
+      "profit": 1438.0143544053176,
+      "novice": false
+    },
+    {
+      "id": "120-4",
+      "template": "review",
+      "status": "delivered",
+      "cash": 1079,
+      "directCost": 2.31,
+      "allocatedSubscription": 285.0021213406874,
+      "profit": 791.6878786593127,
+      "novice": false
+    },
+    {
+      "id": "132-1",
+      "template": "chart",
+      "status": "delivered",
+      "cash": 1431.75,
+      "directCost": 0,
+      "allocatedSubscription": 296.98769622401375,
+      "profit": 1134.7623037759863,
+      "novice": true
+    },
+    {
+      "id": "140-2",
+      "template": "weekly-script",
+      "status": "delivered",
+      "cash": 2739,
+      "directCost": 1.215,
+      "allocatedSubscription": 527.4713619007215,
+      "profit": 2210.3136380992783,
+      "novice": false
+    },
+    {
+      "id": "140-3",
+      "template": "poster",
+      "status": "delivered",
+      "cash": 639.0999999999999,
+      "directCost": 11.52,
+      "allocatedSubscription": 85.98500919247637,
+      "profit": 541.5949908075236,
+      "novice": false
+    },
+    {
+      "id": "148-0",
+      "template": "newsletter",
+      "status": "delivered",
+      "cash": 2739,
+      "directCost": 0,
+      "allocatedSubscription": 390.32668646584665,
+      "profit": 2348.6733135341533,
+      "novice": false
+    },
+    {
+      "id": "148-3",
+      "template": "chart",
+      "status": "delivered",
+      "cash": 1245,
+      "directCost": 0,
+      "allocatedSubscription": 247.4897468533447,
+      "profit": 997.5102531466553,
+      "novice": true
+    },
+    {
+      "id": "164-1",
+      "template": "forecast",
+      "status": "delivered",
+      "cash": 1411,
+      "directCost": 2.015,
+      "allocatedSubscription": 283.9885919011928,
+      "profit": 1124.996408098807,
+      "novice": true
+    },
+    {
+      "id": "188-3",
+      "template": "forecast",
+      "status": "delivered",
+      "cash": 1411,
+      "directCost": 0,
+      "allocatedSubscription": 288.7380379955689,
+      "profit": 1122.261962004431,
+      "novice": true
+    },
+    {
+      "id": "208-3",
+      "template": "signup",
+      "status": "delivered",
+      "cash": 1145.4,
+      "directCost": 0,
+      "allocatedSubscription": 247.48974685334474,
+      "profit": 897.9102531466554,
+      "novice": false
+    },
+    {
+      "id": "212-2",
+      "template": "forecast",
+      "status": "delivered",
+      "cash": 1411,
+      "directCost": 0,
+      "allocatedSubscription": 247.48974685334474,
+      "profit": 1163.5102531466553,
+      "novice": true
+    },
+    {
+      "id": "220-3",
+      "template": "menu",
+      "status": "delivered",
+      "cash": 913,
+      "directCost": 0,
+      "allocatedSubscription": 175.17559986800555,
+      "profit": 737.8244001319945,
+      "novice": false
+    },
+    {
+      "id": "228-3",
+      "template": "forecast",
+      "status": "working",
+      "cash": 423.3,
+      "directCost": 0,
+      "allocatedSubscription": 197.9917974826758,
+      "profit": 225.30820251732422,
+      "novice": true
+    },
+    {
+      "id": "228-4",
+      "template": "story",
+      "status": "working",
+      "cash": 348.6,
+      "directCost": 0,
+      "allocatedSubscription": 145.8539574789045,
+      "profit": 202.74604252109552,
+      "novice": true
+    },
+    {
+      "id": "232-1",
+      "template": "poster",
+      "status": "delivered",
+      "cash": 913,
+      "directCost": 0,
+      "allocatedSubscription": 94.28180832508372,
+      "profit": 818.7181916749163,
+      "novice": false
+    }
+  ],
+  "daily": [
+    {
+      "slot": 4,
+      "cash": 5597.6,
+      "liquidCash": 5000,
+      "quota": 90,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 8,
+      "cash": 5597.6,
+      "liquidCash": 5000,
+      "quota": 180,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 12,
+      "cash": 6236.7,
+      "liquidCash": 5913,
+      "quota": 180,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 16,
+      "cash": 6786.99,
+      "liquidCash": 6786.99,
+      "quota": 180,
+      "purchased": 0,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 20,
+      "cash": 7110.69,
+      "liquidCash": 6786.99,
+      "quota": 180,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 24,
+      "cash": 7110.69,
+      "liquidCash": 6786.99,
+      "quota": 180,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 28,
+      "cash": 5565.99,
+      "liquidCash": 5565.99,
+      "quota": 180,
+      "purchased": 0,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 32,
+      "cash": 5914.59,
+      "liquidCash": 5565.99,
+      "quota": 180,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 36,
+      "cash": 6188.49,
+      "liquidCash": 5565.99,
+      "quota": 180,
+      "purchased": 0,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 40,
+      "cash": 8051.84,
+      "liquidCash": 7777.94,
+      "quota": 180,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 44,
+      "cash": 7504.04,
+      "liquidCash": 7504.04,
+      "quota": 180,
+      "purchased": 0,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 48,
+      "cash": 7877.54,
+      "liquidCash": 7504.04,
+      "quota": 180,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 52,
+      "cash": 9022.94,
+      "liquidCash": 8749.04,
+      "quota": 180,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 56,
+      "cash": -637.96,
+      "liquidCash": -637.96,
+      "quota": 180,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 60,
+      "cash": -637.96,
+      "liquidCash": -637.96,
+      "quota": 180,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 64,
+      "cash": -289.36,
+      "liquidCash": -637.96,
+      "quota": 180,
+      "purchased": 0,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 68,
+      "cash": 760.59,
+      "liquidCash": 411.99,
+      "quota": 180,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 72,
+      "cash": 1847.89,
+      "liquidCash": 1573.99,
+      "quota": 180,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 76,
+      "cash": 2221.39,
+      "liquidCash": 1573.99,
+      "quota": 180,
+      "purchased": 0,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 80,
+      "cash": 2860.49,
+      "liquidCash": 2486.99,
+      "quota": 180,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 84,
+      "cash": 2755.64,
+      "liquidCash": 2481.74,
+      "quota": 180,
+      "purchased": 65.59,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 88,
+      "cash": 3668.64,
+      "liquidCash": 3394.74,
+      "quota": 180,
+      "purchased": 65.59,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 92,
+      "cash": 3942.54,
+      "liquidCash": 3394.74,
+      "quota": 180,
+      "purchased": 56.52,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 96,
+      "cash": 4581.64,
+      "liquidCash": 4307.74,
+      "quota": 180,
+      "purchased": 49,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 100,
+      "cash": 5042.7,
+      "liquidCash": 5042.7,
+      "quota": 180,
+      "purchased": 49,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 104,
+      "cash": 6092.65,
+      "liquidCash": 6092.65,
+      "quota": 180,
+      "purchased": 49,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 108,
+      "cash": 6092.65,
+      "liquidCash": 6092.65,
+      "quota": 180,
+      "purchased": 49,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 112,
+      "cash": 5863.91,
+      "liquidCash": 5440.61,
+      "quota": 180,
+      "purchased": 49,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 116,
+      "cash": 6212.51,
+      "liquidCash": 5440.61,
+      "quota": 180,
+      "purchased": 39.93,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 120,
+      "cash": 7025.91,
+      "liquidCash": 6602.61,
+      "quota": 180,
+      "purchased": 39.93,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 124,
+      "cash": 8337.31,
+      "liquidCash": 8013.61,
+      "quota": 180,
+      "purchased": 39.93,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 128,
+      "cash": 8586.31,
+      "liquidCash": 8013.61,
+      "quota": 180,
+      "purchased": 35.31,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 132,
+      "cash": 9922.61,
+      "liquidCash": 9922.61,
+      "quota": 180,
+      "purchased": 35.31,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 136,
+      "cash": 9922.61,
+      "liquidCash": 9922.61,
+      "quota": 180,
+      "purchased": 35.31,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 140,
+      "cash": 8950.61,
+      "liquidCash": 8577.11,
+      "quota": 180,
+      "purchased": 35.31,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 144,
+      "cash": 9498.41,
+      "liquidCash": 8577.11,
+      "quota": 180,
+      "purchased": 9.84,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 148,
+      "cash": 11195.76,
+      "liquidCash": 10921.86,
+      "quota": 180,
+      "purchased": 9.84,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 152,
+      "cash": 11560.96,
+      "liquidCash": 11560.96,
+      "quota": 180,
+      "purchased": 9.84,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 156,
+      "cash": 12847.46,
+      "liquidCash": 12473.96,
+      "quota": 180,
+      "purchased": 9.84,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 160,
+      "cash": 12847.46,
+      "liquidCash": 12473.96,
+      "quota": 180,
+      "purchased": 9.84,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 164,
+      "cash": 13718.96,
+      "liquidCash": 13718.96,
+      "quota": 180,
+      "purchased": 9.84,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 168,
+      "cash": 11418.96,
+      "liquidCash": 11418.96,
+      "quota": 180,
+      "purchased": 9.84,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 172,
+      "cash": 11418.96,
+      "liquidCash": 11418.96,
+      "quota": 180,
+      "purchased": 9.84,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 176,
+      "cash": 11842.26,
+      "liquidCash": 11418.96,
+      "quota": 180,
+      "purchased": 5.81,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 180,
+      "cash": 12755.26,
+      "liquidCash": 12331.96,
+      "quota": 180,
+      "purchased": 5.81,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 184,
+      "cash": 14655.96,
+      "liquidCash": 14655.96,
+      "quota": 180,
+      "purchased": 5.81,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 188,
+      "cash": 14655.96,
+      "liquidCash": 14655.96,
+      "quota": 180,
+      "purchased": 5.81,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 192,
+      "cash": 14655.96,
+      "liquidCash": 14655.96,
+      "quota": 180,
+      "purchased": 5.81,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 196,
+      "cash": 12355.96,
+      "liquidCash": 12355.96,
+      "quota": 180,
+      "purchased": 5.81,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 200,
+      "cash": 12779.26,
+      "liquidCash": 12355.96,
+      "quota": 180,
+      "purchased": 5.81,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 204,
+      "cash": 12779.26,
+      "liquidCash": 12355.96,
+      "quota": 180,
+      "purchased": 5.81,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 208,
+      "cash": 14679.96,
+      "liquidCash": 14679.96,
+      "quota": 180,
+      "purchased": 5.81,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 212,
+      "cash": 15891.76,
+      "liquidCash": 15592.96,
+      "quota": 180,
+      "purchased": 5.81,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 216,
+      "cash": 15891.76,
+      "liquidCash": 15592.96,
+      "quota": 180,
+      "purchased": 5.81,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 220,
+      "cash": 17161.66,
+      "liquidCash": 16738.36,
+      "quota": 180,
+      "purchased": 5.81,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 224,
+      "cash": 15135.56,
+      "liquidCash": 14438.36,
+      "quota": 180,
+      "purchased": 5.81,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 228,
+      "cash": 16762.36,
+      "liquidCash": 16762.36,
+      "quota": 180,
+      "purchased": 5.81,
+      "active": 0,
+      "bankrupt": false
+    },
+    {
+      "slot": 232,
+      "cash": 17185.66,
+      "liquidCash": 16762.36,
+      "quota": 180,
+      "purchased": 5.81,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 236,
+      "cash": 17808.16,
+      "liquidCash": 16762.36,
+      "quota": 180,
+      "purchased": 5.81,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 240,
+      "cash": 18447.26,
+      "liquidCash": 17675.36,
+      "quota": 180,
+      "purchased": 5.81,
+      "active": 2,
+      "bankrupt": false
+    }
+  ],
+  "deliveries": [
+    {
+      "job": "0-0",
+      "quality": 68.42,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "0-3",
+      "quality": 80.24,
+      "grade": "great",
+      "role": "reviewed"
+    },
+    {
+      "job": "16-0",
+      "quality": 67.88,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "0-0",
+      "quality": 71.19,
+      "grade": "good",
+      "role": "workers"
+    },
+    {
+      "job": "28-0",
+      "quality": 63.25,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "32-2",
+      "quality": 43.86,
+      "grade": "failed",
+      "role": "workers"
+    },
+    {
+      "job": "40-2",
+      "quality": 68.08,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "48-3",
+      "quality": 52.86,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "0-0",
+      "quality": 72.69,
+      "grade": "good",
+      "role": "workers"
+    },
+    {
+      "job": "56-2",
+      "quality": 63.43,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "68-3",
+      "quality": 58.89,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "48-3",
+      "quality": 55.7,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "64-1",
+      "quality": 69.31,
+      "grade": "good",
+      "role": "workers"
+    },
+    {
+      "job": "80-0",
+      "quality": 50.4,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "84-1",
+      "quality": 65.65,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "84-0",
+      "quality": 69.22,
+      "grade": "good",
+      "role": "workers"
+    },
+    {
+      "job": "84-1",
+      "quality": 70.74,
+      "grade": "good",
+      "role": "workers"
+    },
+    {
+      "job": "48-3",
+      "quality": 56.21,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "84-0",
+      "quality": 74.35,
+      "grade": "good",
+      "role": "workers"
+    },
+    {
+      "job": "108-0",
+      "quality": 60.88,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "100-3",
+      "quality": 63.68,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "120-1",
+      "quality": 66.57,
+      "grade": "pass",
+      "role": "reviewed"
+    },
+    {
+      "job": "120-4",
+      "quality": 65.97,
+      "grade": "pass",
+      "role": "reviewed"
+    },
+    {
+      "job": "120-1",
+      "quality": 77.29,
+      "grade": "good",
+      "role": "reviewed"
+    },
+    {
+      "job": "132-1",
+      "quality": 73.24,
+      "grade": "good",
+      "role": "workers"
+    },
+    {
+      "job": "140-2",
+      "quality": 65.82,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "140-3",
+      "quality": 49.85,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "148-0",
+      "quality": 61.48,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "148-3",
+      "quality": 61.3,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "140-2",
+      "quality": 66.81,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "164-1",
+      "quality": 60.34,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "148-0",
+      "quality": 61.58,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "140-2",
+      "quality": 66.45,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "188-3",
+      "quality": 62.87,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "148-0",
+      "quality": 51.38,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "208-3",
+      "quality": 69.52,
+      "grade": "good",
+      "role": "workers"
+    },
+    {
+      "job": "220-3",
+      "quality": 63.37,
+      "grade": "pass",
+      "role": "reviewed"
+    },
+    {
+      "job": "212-2",
+      "quality": 60.76,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "232-1",
+      "quality": 45.38,
+      "grade": "pass",
+      "role": "workers"
+    }
+  ],
+  "stateHash": "b84f2ca183119b27a6903fab354bef58b64751e3aaecca45a3ff3ed443afdc43"
+}

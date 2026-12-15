@@ -1,0 +1,443 @@
+{
+  "metrics": {
+    "seed": 12,
+    "strategy": "no-clarify",
+    "days": 60,
+    "slots": 80,
+    "netCash": -5614.93,
+    "bankrupt": true,
+    "chapterCash": -4582.33,
+    "chapterLiquid": -5279.53,
+    "sustainedSolvent": false,
+    "chapterBankrupt": false,
+    "outOfTokens": 8,
+    "tokenPurchases": 1,
+    "chapterSolvent": false,
+    "accepted": 13,
+    "delivered": 5,
+    "breached": 5,
+    "deliveryRate": 0.38461538461538464,
+    "breachRate": 0.38461538461538464,
+    "tokens": 2901.6700000000014,
+    "localCompute": 0,
+    "participation": {
+      "bluewhale": 28,
+      "qwen": 34,
+      "llama": 10,
+      "mistral": 4
+    },
+    "participationRate": {
+      "bluewhale": 0.3684210526315789,
+      "qwen": 0.4473684210526316,
+      "llama": 0.13157894736842105,
+      "mistral": 0.05263157894736842
+    },
+    "operatingMargin": 0.4012621045244093,
+    "projectProfit": 2323.3356735436464,
+    "noviceAccepted": 7,
+    "noviceClosed": 6,
+    "noviceBreached": 2,
+    "grades": {
+      "failed": 5,
+      "pass": 6,
+      "good": 2,
+      "great": 0
+    },
+    "active": 3
+  },
+  "projects": [
+    {
+      "id": "0-1",
+      "template": "inventory",
+      "status": "breached",
+      "cash": -398.4,
+      "directCost": 0,
+      "allocatedSubscription": 107.65327515261775,
+      "profit": -506.05327515261774,
+      "novice": false
+    },
+    {
+      "id": "8-0",
+      "template": "story",
+      "status": "delivered",
+      "cash": 1162,
+      "directCost": 0,
+      "allocatedSubscription": 179.09047622431785,
+      "profit": 982.9095237756821,
+      "novice": true
+    },
+    {
+      "id": "8-2",
+      "template": "chart",
+      "status": "delivered",
+      "cash": 1002.22,
+      "directCost": 0,
+      "allocatedSubscription": 153.50612247798674,
+      "profit": 848.7138775220133,
+      "novice": true
+    },
+    {
+      "id": "12-2",
+      "template": "poster",
+      "status": "breached",
+      "cash": -273.9,
+      "directCost": 0,
+      "allocatedSubscription": 56.854119436291384,
+      "profit": -330.7541194362914,
+      "novice": false
+    },
+    {
+      "id": "16-1",
+      "template": "forecast",
+      "status": "breached",
+      "cash": -423.3,
+      "directCost": 0,
+      "allocatedSubscription": 208.93888892837083,
+      "profit": -632.2388889283709,
+      "novice": true
+    },
+    {
+      "id": "20-0",
+      "template": "forecast",
+      "status": "breached",
+      "cash": -423.3,
+      "directCost": 0,
+      "allocatedSubscription": 149.24206352026488,
+      "profit": -572.542063520265,
+      "novice": true
+    },
+    {
+      "id": "32-1",
+      "template": "forecast",
+      "status": "delivered",
+      "cash": 1135.85,
+      "directCost": 0.31,
+      "allocatedSubscription": 208.49826950273956,
+      "profit": 927.0417304972605,
+      "novice": true
+    },
+    {
+      "id": "36-2",
+      "template": "bugs",
+      "status": "breached",
+      "cash": -323.7,
+      "directCost": 16.8,
+      "allocatedSubscription": 125.36333335702248,
+      "profit": -465.8633333570225,
+      "novice": false
+    },
+    {
+      "id": "40-0",
+      "template": "newsletter",
+      "status": "waiting",
+      "cash": 1826,
+      "directCost": 24.6,
+      "allocatedSubscription": 141.14035150059337,
+      "profit": 1660.2596484994067,
+      "novice": false
+    },
+    {
+      "id": "48-2",
+      "template": "forecast",
+      "status": "delivered",
+      "cash": 1411,
+      "directCost": 0,
+      "allocatedSubscription": 208.93888892837083,
+      "profit": 1202.061111071629,
+      "novice": true
+    },
+    {
+      "id": "52-2",
+      "template": "weekly-script",
+      "status": "working",
+      "cash": 913,
+      "directCost": 2.015,
+      "allocatedSubscription": 103.73744767644317,
+      "profit": 807.2475523235569,
+      "novice": false
+    },
+    {
+      "id": "60-1",
+      "template": "bugs",
+      "status": "delivered",
+      "cash": 1079,
+      "directCost": 0,
+      "allocatedSubscription": 208.93888892837083,
+      "profit": 870.0611110716292,
+      "novice": false
+    },
+    {
+      "id": "72-0",
+      "template": "story",
+      "status": "working",
+      "cash": 348.6,
+      "directCost": 0,
+      "allocatedSubscription": 148.09787436660955,
+      "profit": 200.50212563339048,
+      "novice": true
+    }
+  ],
+  "daily": [
+    {
+      "slot": 4,
+      "cash": 5398.4,
+      "liquidCash": 5000,
+      "quota": 90,
+      "purchased": 0,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 8,
+      "cash": 4601.6,
+      "liquidCash": 4601.6,
+      "quota": 180,
+      "purchased": 0,
+      "active": 0,
+      "bankrupt": false
+    },
+    {
+      "slot": 12,
+      "cash": 5323.7,
+      "liquidCash": 4601.6,
+      "quota": 180,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 16,
+      "cash": 5597.6,
+      "liquidCash": 4601.6,
+      "quota": 180,
+      "purchased": 0,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 20,
+      "cash": 6834.3,
+      "liquidCash": 5763.6,
+      "quota": 180,
+      "purchased": 0,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 24,
+      "cash": 7338.52,
+      "liquidCash": 6491.92,
+      "quota": 180,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 28,
+      "cash": 5038.52,
+      "liquidCash": 4191.92,
+      "quota": 180,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 32,
+      "cash": 4191.92,
+      "liquidCash": 3768.62,
+      "quota": 180,
+      "purchased": 0,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 36,
+      "cash": 4615.22,
+      "liquidCash": 3768.62,
+      "quota": 180,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 40,
+      "cash": 4092.32,
+      "liquidCash": 3345.32,
+      "quota": 180,
+      "purchased": 0,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 44,
+      "cash": 4316.22,
+      "liquidCash": 3295.32,
+      "quota": 180,
+      "purchased": 16.58,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 48,
+      "cash": 5667.87,
+      "liquidCash": 5344.17,
+      "quota": 180,
+      "purchased": 16.58,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 52,
+      "cash": 5443.77,
+      "liquidCash": 5020.47,
+      "quota": 180,
+      "purchased": 16.58,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 56,
+      "cash": -4582.33,
+      "liquidCash": -5279.53,
+      "quota": 180,
+      "purchased": 12.55,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 60,
+      "cash": -2955.53,
+      "liquidCash": -2955.53,
+      "quota": 180,
+      "purchased": 12.55,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 64,
+      "cash": -2631.83,
+      "liquidCash": -2955.53,
+      "quota": 180,
+      "purchased": 12.55,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 68,
+      "cash": -2631.83,
+      "liquidCash": -2955.53,
+      "quota": 180,
+      "purchased": 12.55,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 72,
+      "cash": -1876.53,
+      "liquidCash": -1876.53,
+      "quota": 180,
+      "purchased": 12.55,
+      "active": 2,
+      "bankrupt": false
+    },
+    {
+      "slot": 76,
+      "cash": -614.93,
+      "liquidCash": -963.53,
+      "quota": 180,
+      "purchased": 12.55,
+      "active": 3,
+      "bankrupt": false
+    },
+    {
+      "slot": 80,
+      "cash": -614.93,
+      "liquidCash": -963.53,
+      "quota": 180,
+      "purchased": 12.55,
+      "active": 3,
+      "bankrupt": true
+    }
+  ],
+  "deliveries": [
+    {
+      "job": "0-1",
+      "quality": 59.01,
+      "grade": "failed",
+      "role": "workers"
+    },
+    {
+      "job": "8-0",
+      "quality": 65.8,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "8-2",
+      "quality": 73.64,
+      "grade": "good",
+      "role": "workers"
+    },
+    {
+      "job": "12-2",
+      "quality": 38.02,
+      "grade": "failed",
+      "role": "workers"
+    },
+    {
+      "job": "16-1",
+      "quality": 59.63,
+      "grade": "failed",
+      "role": "workers"
+    },
+    {
+      "job": "20-0",
+      "quality": 32.3,
+      "grade": "failed",
+      "role": "workers"
+    },
+    {
+      "job": "32-1",
+      "quality": 71.6,
+      "grade": "good",
+      "role": "workers"
+    },
+    {
+      "job": "40-0",
+      "quality": 63.01,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "36-2",
+      "quality": 50.69,
+      "grade": "failed",
+      "role": "workers"
+    },
+    {
+      "job": "48-2",
+      "quality": 67.21,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "52-2",
+      "quality": 65.93,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "60-1",
+      "quality": 62.78,
+      "grade": "pass",
+      "role": "workers"
+    },
+    {
+      "job": "40-0",
+      "quality": 56.24,
+      "grade": "pass",
+      "role": "workers"
+    }
+  ],
+  "stateHash": "c3d6ea8dc6d788b367ede98b583fd163d1da0aba7547778d3001f9bead1574a5"
+}

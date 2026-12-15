@@ -1,0 +1,273 @@
+{
+  "metrics": {
+    "seed": 89,
+    "strategy": "greedy",
+    "days": 60,
+    "slots": 80,
+    "netCash": -9281.45,
+    "bankrupt": true,
+    "chapterCash": -5550.1,
+    "chapterLiquid": -5550.1,
+    "sustainedSolvent": false,
+    "chapterBankrupt": false,
+    "outOfTokens": 1,
+    "tokenPurchases": 1,
+    "chapterSolvent": false,
+    "accepted": 2,
+    "delivered": 1,
+    "breached": 0,
+    "deliveryRate": 0.5,
+    "breachRate": 0,
+    "tokens": 985.71,
+    "localCompute": 0,
+    "participation": {
+      "bluewhale": 14,
+      "qwen": 14,
+      "llama": 11,
+      "mistral": 0
+    },
+    "participationRate": {
+      "bluewhale": 0.358974358974359,
+      "qwen": 0.358974358974359,
+      "llama": 0.28205128205128205,
+      "mistral": 0
+    },
+    "operatingMargin": 0.4764074574845963,
+    "projectProfit": 1450.5892469219727,
+    "noviceAccepted": 0,
+    "noviceClosed": 0,
+    "noviceBreached": 0,
+    "grades": {
+      "failed": 0,
+      "pass": 0,
+      "good": 3,
+      "great": 0
+    },
+    "active": 1
+  },
+  "projects": [
+    {
+      "id": "0-3",
+      "template": "newsletter",
+      "status": "delivered",
+      "cash": 3044.8499999999995,
+      "directCost": 29.49,
+      "allocatedSubscription": 1564.770753078027,
+      "profit": 1450.5892469219727,
+      "novice": false
+    },
+    {
+      "id": "68-0",
+      "template": "metrics",
+      "status": "working",
+      "cash": 323.7,
+      "directCost": 0,
+      "allocatedSubscription": 435.2292469219731,
+      "profit": -111.52924692197308,
+      "novice": false
+    }
+  ],
+  "daily": [
+    {
+      "slot": 4,
+      "cash": 5273.9,
+      "liquidCash": 5000,
+      "quota": 90,
+      "purchased": 0,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 8,
+      "cash": 5999.95,
+      "liquidCash": 5999.95,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 12,
+      "cash": 5999.95,
+      "liquidCash": 5999.95,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 16,
+      "cash": 5999.95,
+      "liquidCash": 5999.95,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 20,
+      "cash": 5999.95,
+      "liquidCash": 5999.95,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 24,
+      "cash": 5999.95,
+      "liquidCash": 5999.95,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 28,
+      "cash": 3699.95,
+      "liquidCash": 3699.95,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 32,
+      "cash": 3699.95,
+      "liquidCash": 3699.95,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 36,
+      "cash": 3699.95,
+      "liquidCash": 3699.95,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 40,
+      "cash": 4749.9,
+      "liquidCash": 4749.9,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 44,
+      "cash": 4749.9,
+      "liquidCash": 4749.9,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 48,
+      "cash": 4749.9,
+      "liquidCash": 4749.9,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 52,
+      "cash": 4749.9,
+      "liquidCash": 4749.9,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 56,
+      "cash": -5550.1,
+      "liquidCash": -5550.1,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 60,
+      "cash": -5550.1,
+      "liquidCash": -5550.1,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 64,
+      "cash": -5550.1,
+      "liquidCash": -5550.1,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 68,
+      "cash": -4605.15,
+      "liquidCash": -4605.15,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 0,
+      "bankrupt": false
+    },
+    {
+      "slot": 72,
+      "cash": -4281.45,
+      "liquidCash": -4605.15,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 76,
+      "cash": -4281.45,
+      "liquidCash": -4605.15,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 1,
+      "bankrupt": false
+    },
+    {
+      "slot": 80,
+      "cash": -4281.45,
+      "liquidCash": -4605.15,
+      "quota": 180,
+      "purchased": 41.02,
+      "active": 1,
+      "bankrupt": true
+    }
+  ],
+  "deliveries": [
+    {
+      "job": "0-3",
+      "quality": 67.92,
+      "grade": "good",
+      "role": "reviewed"
+    },
+    {
+      "job": "0-3",
+      "quality": 75.17,
+      "grade": "good",
+      "role": "reviewed"
+    },
+    {
+      "job": "0-3",
+      "quality": 71.49,
+      "grade": "good",
+      "role": "reviewed"
+    }
+  ],
+  "stateHash": "6b250db9b6386177a481dcc09611cfce86beebed1f5df6dbba3c531270dcad76"
+}

@@ -72,8 +72,8 @@ const NODE_META:Record<LearningNodeId,NodeCopy>={
  rest:{
   labelZh:'休整',
   labelEn:'Rest',
-  textZh:'晚上不默认工作，深夜完整睡眠可大幅回升精力并清零负载；若安排深夜活动或加班会跳过今晚恢复。',
-  textEn:'Evenings pause commissions by default. Full night sleep restores energy and clears load unless occupied.',
+  textZh:'晚上默认休息。深夜睡眠恢复精力、清空负载，心情 +3。晚间不加班且心情低于 40，睡眠最多恢复 10 点，额外恢复只到 40。深夜活动或通宵会错过睡眠。',
+  textEn:'Sleep restores energy, clears load and adds 3 mood. Skip evening overtime to recover up to 10 below 40. Extra recovery stops at 40. Night activities skip sleep.',
   ctaZh:'看伙伴精力与作息',
   ctaEn:'Check teammate rest',
   panel:'actors'

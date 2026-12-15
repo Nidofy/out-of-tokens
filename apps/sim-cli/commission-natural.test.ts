@@ -1,3 +1,4 @@
+import { assertNatural } from './fixtures/assert-natural.js';
 import {readFileSync} from 'node:fs';
 import {test, expect} from 'vitest';
 import {loadFullContent} from 'oot-content';
@@ -58,5 +59,5 @@ test.each(['build-2', 'guide-1'])('natural chapter and three-step project replay
   expect(s.campaign!.projects!.incubator!.completed).toBe(true);
   expect(s.campaign!.chapter).toBe(2); expect(s.bankrupt).toBe(false);
   expect(retries).toBe(name==='build-2'?1:0);
-  expect(hash(s)).toBe(trace.stateHash); expect(hash(c)).toBe(contentHash);
+  assertNatural(name, s, trace.stateHash); expect(hash(c)).toBe(contentHash);
 });

@@ -1,3 +1,4 @@
+import { assertNatural } from './fixtures/assert-natural.js';
 import {test,expect} from 'vitest';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {loadFullContent} from 'oot-content';
@@ -44,7 +45,7 @@ test.each(['build-2','guide-1'])('preview every state on unchanged %s trajectory
   }
   const r=dispatchCommand(s,cmd,content);expect(r.error).toBeNull();s=r.state;
  }
- expect(hash(s)).toBe(trace.stateHash);
+ assertNatural(name, s, trace.stateHash);
  expect(counts.certain).toBeGreaterThan(0);expect(counts.conditional).toBeGreaterThan(0);
  console.log(name,JSON.stringify(counts));
  if(process.env.EXPERIENCE_EVIDENCE)writeFileSync(`${process.env.EXPERIENCE_EVIDENCE}/preview-${name}.json`,JSON.stringify({counts,hashes,finalHash:hash(s)},null,2));
