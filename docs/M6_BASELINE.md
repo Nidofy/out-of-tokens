@@ -4,7 +4,7 @@
 
 2026-12-14 在本地分支 `codex/m1-foundation` 核查，产品 SHA 为 `2f865162d9c7c657378afb3b7ce6739c87f127a2`。本页只陈述这个快照及标明日期的历史证据。规划文档不改变引擎、内容、历史存档或封存种子。
 
-**2026-12-15 复核**　两份审查都针对 0835896。产品仍是上述基线，现有测试未覆盖跨规则继承的等价性。下方第二组探针补齐算力、资产、经济与引用边界。R00 外部证据仍缺，R01 返修待独立复审。
+**2026-12-15 复核**　首轮审查针对 0835896，二轮复审针对 bdaeda0。产品仍是上述基线。下文三段独立探针依次核验原版重放、继承损失与展示资源。R00 外部证据仍缺，R01 有条件通过后的补丁需定点复核。
 
 ## 输入和取证顺序
 
@@ -109,7 +109,7 @@ capacity 200 180
 
 ## 复审补证 · 0.16.0 的继承与引用
 
-2026-12-15 重跑，目录与执行方式同上，两段 JS **各用一个进程**。首行起六列数依次为等级、vllm 开关、实时与重建容量、实时与重建电费。购桌用真实命令，章节、软件开关、大额测试资金、已完成标记、群聊及未知字段为内存夹具。此处直接调用 extract/apply，绕过文件外壳，验证转换的损失范围。资金组从自然新局借款再接首单。没有改真实存档。
+2026-12-15 重跑，目录与执行方式同上，各段 JS **各用一个进程**。首行起六列数依次为等级、vllm 开关、实时与重建容量、实时与重建电费。购桌用真实命令，章节、软件开关、大额测试资金、已完成标记、群聊及未知字段为内存夹具。此处直接调用 extract/apply，绕过文件外壳，验证转换的损失范围。资金组从自然新局借款再接首单。没有改真实存档。
 
 ```js
 import {loadFullContent} from 'oot-content'
@@ -198,3 +198,64 @@ aliases true true true
 | 美术与长驻 | 视觉负责人交当前美术基线适用分支的正式 VF5、双端对照各 ≥600 秒及未覆盖范围 | G0 HOLD，旧 reduced-still 不继承 |
 | 真机、系统字号和完整动态 | T2 分设备记录 U02、X01、X03，T0 单独裁决 | G5 对应范围 HOLD |
 | 真实 DSH | 宿主负责人提供 0.2.1-rc.5 兼容环境或正式版本裁决并补齐实机证据 | X05 实机 HOLD，0.2.2-rc.1 冲突不阻断 Web 规划 |
+
+## 城镇设计的基准核算
+
+从 2f86516 产品代码构建，复核 [城镇 UI 规范](M6_UX_FLOW.md) 中的资源分层与实色对比。构建后在 apps/sim-cli 独立执行。颜色行分别是浅色和深色，数值按表内前景顺序排列。后七行是资源组、缓存层、文件数、字节数。只统计 story 目录的客户章，不重复统计 living。地图已核原图和原四锚，新增入口热区、文字放大、半透明叠色、实机与离线交互仍未测。
+
+```js
+import {readFileSync,statSync} from 'node:fs'
+import assert from 'node:assert/strict'
+function light(s){
+  return s.match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=0.04045?x/12.92:((x+.055)/1.055)**2.4)
+    .reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0)
+}
+function ratio(a,b){
+  const x=light(a),y=light(b)
+  return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)
+}
+for(const [name,lightSet,darkSet] of [
+  ['required','F8E5DF 8F2D19','47241D FFB49A'],
+  ['notice','EAE3D2 4E3E2F','3C352F E8DAC5'],
+  ['verified','E2EFE6 245738','1F3B2B 95D5AA'],
+  ['expired','EFECE6 75685A','332E2A A89B8C'],
+  ['load','FCF6EB 43684D 9A6318 A83C25','282320 8BC29A E8B85A FFAB8D'],
+  ['contract','FCF6EB 8A6220 A83C25','282320 E5C17B FF9E80'],
+  ['district','FCF6EB 8C5832 2B6B8F 7A6328','282320 E4B684 6CBCE6 DFB978']
+]){
+  const check=pair=>{const [bg,...fg]=pair.split(' ')
+    return fg.map(s=>{const r=ratio(bg,s);assert(r>=4.5,name+' '+s+' '+r);return r.toFixed(2)}).join('/')}
+  console.log(name,check(lightSet),check(darkSet))
+}
+const dir='../web/dist/', off=JSON.parse(readFileSync(dir+'offline-assets.json'))
+for(const [name,key,re,count] of [
+  ['clients','coreAssets',/^art\/story\/client-/,6],
+  ['avatars','coreAssets',/^art\/portraits\/avatars\//,12],
+  ['desk','coreAssets',/\/empty-desk\.webp$/,1],
+  ['rivals','deferredAssets',/\/rival-/,3],
+  ['faces','deferredAssets',/^art\/portraits\/expressions\//,36],
+  ['map','deferredAssets',/\/world-town-map\.webp$/,1],
+  ['seal','deferredAssets',/\/stamp-seal-crest\.webp$/,1]
+]){
+  const group=off[key].filter(f=>re.test(f))
+  assert.equal(group.length,count)
+  console.log(name,key,group.length,group.reduce((n,f)=>n+statSync(dir+f).size,0))
+}
+```
+
+```text
+required 6.75 7.96
+notice 7.99 8.76
+verified 7.10 7.20
+expired 4.59 4.94
+load 5.87/4.68/5.85 7.61/8.46/8.48
+contract 5.07/5.85 9.06/7.74
+district 5.49/5.42/5.36 8.38/7.38/8.40
+clients coreAssets 6 101304
+avatars coreAssets 12 262364
+desk coreAssets 1 14342
+rivals deferredAssets 3 65644
+faces deferredAssets 36 771058
+map deferredAssets 1 175756
+seal deferredAssets 1 10346
+```

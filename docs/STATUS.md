@@ -1,3 +1,5 @@
+2026-12-15 [M6 R01 二轮复审后修订](M6_PRODUCT_SPEC.md)。bdaeda0 的两份复审均为有条件通过，新稿已处理[13 个编号与城镇设计](M6_DECISIONS.md)。可采用 6.3 Astra Persistent 做 R00 证据核查和 R01 准备，**G0 HOLD，暂不进入 M6 产品开发**。先复核新 SHA 的 Web 旧档验证、实际合同工作量、保底状态及包预算。Phase 2 通过 SHA、早期盲测、M05-03 正式裁决、当前美术 VF5 与双侧长驻仍缺。详见[阶段台账](M6_ROADMAP.md)。产品仍为 0.16.0 / office-2。
+
 2026-12-15 [M6 R01 返修候选](M6_PRODUCT_SPEC.md)已按 0835896 两份独立审查修订。[32 项意见与处理](M6_DECISIONS.md)、[基线反例](M6_BASELINE.md)、[计价与竞标演算](M6_BALANCE_PROTOCOL.md)均已归档。**G0 HOLD**，R00 缺 Phase 2 固定通过 SHA、早期盲测、M05-03 和当前美术 VF5 及长驻证据。R01 须对新规划 SHA 独立复审。R10+ 尚未开放，真实 DSH、真机和系统字号等范围单列。产品仍为 0.16.0 / office-2。
 
 2026-12-14 已交付 [M6 Revision 2 规划候选](M6_PRODUCT_SPEC.md)，核查产品 SHA `2f865162d9c7c657378afb3b7ce6739c87f127a2`，仍为 0.16.0 / office-2。只读探针复现旧快照缺竞标记录及一级算力 200 → 180 的继承差异，见[基线证据](M6_BASELINE.md)。未实施城市、未动真实档与封存种子。当前产品优先级仍是下文 Phase 2。M6 可做 [R00/R01 复核](M6_ROADMAP.md)，G0 尚未冻结，不能以本次文档或基线自检代替人测、M05-03、VF5、整体视觉或 DSH 放行。

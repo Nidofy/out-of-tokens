@@ -1,3 +1,5 @@
+2026-12-15 M6 采用[二轮复审后的阶段台账](M6_ROADMAP.md)。6.3 Astra Persistent 可做持续准备。R01 需定点复核 R13/R15 浏览器旧档路径、合同执行和保底状态。G0 继续 HOLD，仍优先 Phase 2。城镇以[名册和 S4–S7](M6_UX_FLOW.md)验证闭环，三街区与可选新图分期。
+
 2026-12-15 [M6 阶段台账](M6_ROADMAP.md)更新为 R01 返修待复审。两份独立报告均未签放行。R00 先核 Phase 2，R01 可独立复核新契约，G0 HOLD。后续按[任务卡](M6_CODEX_IMPLEMENTATION_TASKS.md)执行。
 
 2026-12-14 新增 [M6 Revision 2 规划与依赖台账](M6_ROADMAP.md)。保持 Phase 2 的第 0–1 章外部盲测、原协议经营封板和当前美术 VF5 复验顺序，M6 产品实施接到 Phase 3。首个切片只做两客户、两同行、三种样机定位、一次可选尽调、简答、真实 Web 与 CLI 履约闭环。G0–G5 均待验，完整计划从[产品规格](M6_PRODUCT_SPEC.md)进入。

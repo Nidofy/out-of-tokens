@@ -32,12 +32,14 @@
 | F_bid 需求匹配 | 50 起，定位命中本单第一偏好 +25，第二偏好 +10，实际证明一项软要求 +15。主次互斥 | 仅客户评标用锁定偏好。同行选动作只读 F_policy。报告本身不给分 |
 | P 报价合理度 | `100 − round(abs(报价‰ − 理想价‰)/4)`，理想价位于公告给出的软区间内 | 低价与高价都可能扣分，预览只算公开区间两端及可行内部极值 |
 | T 信任 | 取公告时客户对该工作室的信任。同行无历史先用初值 | 不能靠反复拜访刷信任 |
-| C 履约可信 | 100 起，预计首期工作槽余量 <1 扣 20，报价 <900‰ 扣 15，近两笔已终结正式合同中有违约扣 20，合格人数低于 minTeamSize 扣 20。每类最多一次 | 提交时冻结人数、历史、参考产量与可用槽。改价只重算价格项，谈判按增量重算余量。缺履历不扣分 |
+| C 履约可信 | 100 起，预计首期工作槽余量 <1 扣 20，报价低于公告低价参考档 扣 15，近两笔已终结正式合同中有违约扣 20，合格人数低于 minTeamSize 扣 20。每类最多一次 | 提交时冻结人数、历史、参考产量与可用槽。改价只重算价格项，谈判按增量重算余量。缺履历不扣分 |
 | D 答辩影响 | 每轮选项的公开分值之和，最终限制在 −6 至 +6。书面维持原约定增量 0 | 用真实证据解锁，缺陷、工期、合同条件另列。不能用辩辞修复缺陷 |
 
-minTeamSize 是模板声明的正式履约参考人数，正整数，切片两单各为 1。它影响 C，不强制样机凑双人，也不改变普通派工限制。玩家在提交时按已招募、当前装备版本支持公告模式、符合挑战、没有其他锁且可用的不同成员计数。完成后已释放的样机成员可计入。同行按自身余量与合格名额。槽余量 = 公告首期工作槽 + 延期 − ceil(首期 committedWP / ref)。以百分之一 WP 正整数同单位相除，ref 必须大于零。同行 ref 是承诺窗口内扣除已排项目后的可用 WP 总量除以工作槽数，向下取到百分之一，零余量按槽余量不足处理。
+minTeamSize 是模板声明的正式履约参考人数，正整数，切片两单各为 1。它影响 C，不强制样机凑双人，也不改变普通派工限制。玩家在提交时按已招募、当前装备版本支持公告模式、符合挑战、没有其他锁且可用的不同成员计数。完成后已释放的样机成员可计入。同行只从机构人数中扣除该期已被其他项目占用的不同成员名额，不因新单恰好占满产能将人数清零。槽余量 = 公告首期工作槽 + 延期 − ceil(首期 committedWP / ref)。以百分之一 WP 正整数同单位相除，ref 必须大于零。同行 ref 是承诺窗口内扣除已排项目后的可用 WP 总量除以工作槽数，向下取到百分之一，零余量按槽余量不足处理。
 
-玩家 ref 取最后一个有正产出且未完工的工作槽合计，跳过零产出槽。若首次有产出即完工，则取完成槽实际贡献者的截断前可行产出。执行内核保留扣资源前的输入和原始 units，按原顺序在只读副本中去掉目标截断，按剩余额度或本地容量限制可负担的百分之一 WP，不给没出勤者记功，不二次扣费、计质量或抽数。例 [0,8] 的潜在可负担量 12 则 ref=12，容量只够 8 则 ref=8。[5,0,2.9,0.1] 取 2.9。40 WP、5 槽用 12 估算余 1 槽，用 8 则余 0，分别不扣和扣 20。下列分项夹具另验，预估不承诺实际工期。
+**参考产能与实际排程分别算。** 选取最后一个有正产出且未收尾的工作槽。若首次正产出就完工，选该收尾槽。跳过零产出和未实际贡献的成员。沿用真实版本、模式、技能、速度、工位及稳定协作加成，按工作日上午、下午节律平均值计算，精力系数取 1。去掉一次性的首槽加成、目标截断和临时事件影响。使用未舍入的基础输入重算，不能将实际 WP 反除。保持该槽已知的其他状态，以正式单之后的同一剩余资源在只读副本按原顺序限制可负担量。逐人半入至百分之一 WP 后求和，保存依据，绝不再次扣费、抽样或重新计质量。无可用 ref 时按余量不足显示原因，不除以零。
+
+实际排程仍用当槽节律、精力和全部真实限制。例 [0,8] 的标准化可负担产量若为 12，ref=12，容量只够 8 则取 8。[5,0,2.9,0.1] 选第 3 槽，按该槽贡献者重算，不能直接拿 2.9 当作所有情形的速度。Qwen 短片上午 7.13、下午 5.94，统一参考 6.53。Kimi 书目上午精力从 60 降到 59，实际 5.80 降至 4.93，参考仍 6.53。尽调会占用时间并可能让队伍错过截止，不再因抽中下午节律额外扣分。
 
 ### 算例与自动对账
 
@@ -59,7 +61,7 @@ minTeamSize 是模板声明的正式履约参考人数，正整数，切片两�
 
 ## 3. Utility AI 与经营后果
 
-每家依 pass、low、experience、technical、local 排序。M6.1–2 的 low 为 900‰，M6.3 起为 850‰，后三项依次为 1000/1100/1000‰。low 沿用机构专长定位，budget 用公告主标签对应定位。local 定位必须本地，其他定位依硬线选模式。没有本地能力不能接全本地单。相同报价、定位和模式只保留前项。先过滤资格、价格、现金与排程。pass 总是合法。
+每家依 pass、low、experience、technical、local 排序。M6.1–2 低价参考档 publicLowPermille=900。M6.3 中性公告保持 900，仅当公开软区间上界 ≤850‰ 且 850 合法时取 850。该档同时作为双方 C 的低价警戒值，不能用客户私有理想价推断。low 报参考档，后三项依次为 1000/1100/1000‰。各价仍须先过硬线。low 沿用机构专长定位，budget 用公告主标签。local 必须本地，其他定位服从硬线。相同报价、定位和模式只保留前项。pass 恒合法。
 
 公告时以对手**自己的**现金和已锁成本得到可动用余额。单期预计收入为按分半入的原价 × rewardScale × 候选报价，成本为 WP × 单价，模式附加为 0。不假定评级、CRM 或加范围。多期累加，按所有可能授予时点中最紧张排程校验，候选只预留最终选中动作的成本和产能。余款不足或排入后负载超过 130% 直接剔除。未获选释放，获选转一次支出。后发标看剩余额度，预览不改变排程。
 
@@ -67,15 +69,17 @@ minTeamSize 是模板声明的正式履约参考人数，正整数，切片两�
 |---|---|
 | G、P_hist、R | G = 100 × (预计收入 − 成本) / 预计收入，收入须正。P_hist = 100 × (胜 + 1)/(已评 + 2)，按本家、客户类型与动作分组，空历史 50。R 普通/重点/重大为 30/60/90 |
 | F_policy | 50 起，命中本家专长定位 +25（budget 仅 low），命中公告主标签对应定位 +10，可提供该公开类别的样例 +15。只依据公告与自身能力，不查询私有偏好、精确理想价或玩家报告 |
-| L、K | L_raw = 100 × (窗口内已排工作量 + 新增量)/(工作槽 × 每槽产能)，按最紧窗口取值。K = 100 × 新增成本/可动用余额。先用未钳制的 L_raw 检查 130%，再取 L。零可动用且有成本、零产能时只能 pass |
+| L、K | 对每个可能授予时点拆出各期窗口，L_raw 取所有窗口中 100 × (窗口内已排 WP + 本期新增 WP)/(本期工作槽 × 每槽产能) 的最大值。K 为全部新增成本占可动用余额百分比。用未舍入的精确比值判断 >130% 拒绝，零可动用且有成本或零产能只可 pass |
 | pressure | 同一窗口的既有负载率和已预留成本占当前余额比例各限 0–100 后取均值。空载且无预留为 0。比例分母为零且有占用时记 100 |
+
+**多期排程。** 按正式单的等待和续约规则从授予时点依次排出 [phaseStart_i, phaseDeadline_i)，用 deadlineAfterWorkSlots 确定期末。对每个授予候选在排程副本里按到期、sourceId 逐槽分配已接项目与已封存预留。同一已有工作量仅在实际分配的槽计入，逾期未完量顺延一次。候选各期各自计算负载，不能拿累计 WP 除首期容量。取全部时点中的峰值校验，平峰取最早。例三期各 20 WP、各 6 工作槽、产能 5、无在手业务，每期约 66.67%，峰值亦约 66.67%，整单成本累计 60 WP。若第二期另占 20 WP，峰值 133.33%，剔除。取值先比较整数交叉乘积，再作展示舍入。
 
 1. 特征均取整数，半数向上，钳到 0–100。效用按 [同行表](M6_GAMEPLAY_AND_CONTENT.md) 权重计算 `U = round((wG·G + wP·P_hist + wR·R + wF·F_policy − wL·L − wK·K)/10) + bias`，负数按绝对值舍入还原符号。budget 的 low 有 +12，其他默认 0。近 3 次同类公开成交至少 2 次低价（≤900‰）才给**下一标** low 另加 4，最多一次。
 2. pass 默认 10 + round(pressure/5)。精品所有可行投标的最高 G <25 时，pass 至少为最高投标效用 +13。即使另外四项并列，676/(676+4×169) 仍达 50%。若无可行投标，直接放弃。禁止在评标时按人格再加分。
 3. 令 m 为最大合法效用，差距超过 25 的动作权重为 0，其他动作 `(26−(m−U))²`。只有一个正权重则直选，否则按固定顺序累积，以 `floor(uint32×权重和/2^32)` 落入第一个严格大于抽样值的前缀。最多 5×676 权重，乘积小于 2^53，不用带符号位运算乘总权。权重非负且至少一项为正。例 U=40/30/10 对应 676/256/0，总 932，抽样值 675 与 676 落在不同项。
 4. 胜出时按项目登记一次成本和剩余 WP。工作槽按到期、来源 ID 分配容量，不超发。按时完成才入对手回款，声望 +2。到期有缺口则记录延迟与缺口，声望 −4，执行分包或救火择一，不再复制原单。未承接的缺口到期关单，已支付成本留存。当私有队列有未结工作时，先完成已付成本的工作。若现金不足，进入休整并在下一周通过标明来源的小额维护收入恢复，不注入玩家货币。所有成本、负载变化、公开历史和抽样点可从调试轨迹追溯。
 
-**选择后才评分。** 非 pass 在同一 rival 流下一抽取 `floor(uint32×13/2^32)−6`，一次封存。Q 为本家基础值加该偏移、专长定位 +5（budget 无加分），若 L_raw ≥100% 再减 10，限 0–100。样例资格看能力表，与定位分开。D=0，F_bid、价格 P、T、C 按客户统一函数。已签负载改变下一标，不能重掷已锁的 Q。E02 比较向量及抽取次数，另验报价前后与隐藏偏好变化。
+**选择后才评分。** 非 pass 在同一 rival 流下一抽取 `floor(uint32×13/2^32)−6`，一次封存。Q 为本家基础值加该偏移、专长定位 +5（budget 无加分），再减 min(10, round(max(0, L_raw−100)/3))，限 0–100。样例资格看能力表，与定位分开。D=0，F_bid、价格 P、T、C 按客户统一函数。已签负载改变下一标，不能重掷已锁的 Q。满载时仍保留现有履约余量约束。空载 wrapper 接 30 WP、6 槽、产能 5，负载恰为 100%，Q 无额外扣减，1 个名额仍在，C 只因余量不足从 100 降至 80。
 
 ## 4. 跑批隔离和统计
 
@@ -134,10 +138,13 @@ pnpm sim:city replay --profile full --file harness/m6/train/r01/replays/260001-c
 | Qwen 2.5，书目 2 家 | 技术、理想价 77 分，胜出分支权重 27.03%。改本地 70 分，0%。只报高价 73 分，3.16% | 初始成员有可赢路径。双人分工与实际质量另验 |
 | Qwen 2.5，短片 2 家 | 体验、理想价 78 分，35.15%。改技术 67 分，5.66%。只报高价 68 分，5.66% | 用可验证脚本替代强制招媒体成员 |
 | 强专长，2 家 | Kimi 书目主定位 94.51%，改次定位 24.22%。Gemini 短片主定位 100%，改高价 21.12% | 固定有利切面仍可能全胜，不能据此声称专长已经平衡 |
+| 短片 4 家，Qwen 主定位 | 新参数 19.25%，旧版 31.48%。同一新规则下改报高价 0.18% | 修正 wrapper 满载三重扣分后，强对手恢复竞争力。初始阵容仍有机会，不能直接外推实战 |
 
-**算法边界**　以真实版本基础技能、模板权重算单人 Q，假定已完工、无缺陷、无波动、无搭档、无升级，玩家 C=100，双方 T=50、D=0。比较主定位理想价、次定位理想价、主定位 1100‰。按同行动作权重与 13 档等权质量做独立笛卡尔积，在每家先求玩家胜出权重再相乘。明确忽略 uint32 分桶尾差和伪随机流相关性。平手最终按 player 与机构 ID 排序。只使用 900‰ 低价的 M6.1/2 条款。该对照不含 AI 后续经营和玩家操作分布。E02 约束是动作分布，B01 另报实战结果。
+**为什么不让所有 M6.3 低价都降至 850‰。** 在上版夹具中同时修改动作报价、价格分和可信度，卷王仍有 676/933 的权重选择低价，但 Qwen 短片固定条件的两家、四家胜出分支覆盖均升至 100%。理想价 900 时，旧 850 相对 900 的 P、C 加权贡献合计少 3.35 分。现在只对公开低预算单下探。E02 比较选取权重和成交竞争力，固定同一资格、证据与质量，检验新 low 的价格与可信度贡献不低于同样合法的 900 档。另查各家实际赢标、弃标和亏损表现。
 
-构建后在 apps/sim-cli 单独用 `node --input-type=module` 执行。exp、tech 分别缩写体验、技术。每行同行先列五项效用、权重与总和，短横为非法。cents 依次列 WP、合同分、预付分、尾款分、罚金分、违约变化分、返工百分之一 WP。角色行列 Q 和三种选择的得分，grid 列同行数与三种选择的加权覆盖。
+**算法边界**　以真实版本基础技能、模板权重算单人 Q，假定已完工、无缺陷、无波动、无搭档、无升级，资源充足，玩家 C 按参考产能算出，合格人数足且无违约，双方 T=50、D=0。比较主定位理想价、次定位理想价、主定位 1100‰。按同行动作权重与 13 档等权质量做独立笛卡尔积，在每家先求玩家胜出权重再相乘。明确忽略 uint32 分桶尾差和伪随机流相关性。平手最终按 player 与机构 ID 排序。主表为 M6.1–2 及 M6.3 中性 900‰ 条款，低预算另作边界比较。该对照不含 AI 后续经营和玩家操作分布。E02 约束是动作分布，B01 另报实战结果。 对 Qwen 在两张中性单、两家和四家组合的主定位分支权重设 15%–85% 的夹具检查带，并要求相对高价至少有 10 个百分点差异。仅用于发现公式回退，不用于判断玩家实际胜率。
+
+构建后在 apps/sim-cli 单独用 `node --input-type=module` 执行。exp、tech 分别缩写体验、技术。每行同行先列五项效用、权重与总和，短横为非法。cents 依次列 WP、合同分、预付分、尾款分、罚金分、违约变化分、返工百分之一 WP。角色行列 Q 和三种选择的得分，grid 列同行数与三种选择的加权覆盖。 ref 列上午、下午、精力 59 的上午实际潜力、标准化参考值（均为百分之一 WP）与 C。load 列超载质量扣分，phases 对照正确分窗和错误累算。partial 列承接 WP、倍率、罚金基数、合同、预付、尾款、罚金、当次违约（金额单位分）。team-pm 为双人下午未截断产量及参考合计。
 
 ```js
 import assert from 'node:assert/strict'
@@ -157,7 +164,7 @@ function policy([id,w,cash,cap,unit,spec],[key,R,wp,slots,rep,tag]){
   const actions=[['low',900],['exp',1000],['tech',1100],['local',1000]]
   const u=[10],margin=[]
   for(const [a,p] of actions){
-    if((id==='wrapper'&&(key==='book'||a==='local'))||cost>cash||L>130){u.push(null);continue}
+    if((id==='wrapper'&&(key==='book'||a==='local'))||cost>cash||100*wp>130*slots*cap){u.push(null);continue}
     const style=a==='low'?(spec==='low'?tag:spec):a
     const proof=key==='book'?['tech','local'].includes(spec):(spec==='exp'||(id==='budget'&&style==='exp'))
     const F=50+25*+(spec==='low'?a==='low':spec===style)+10*+(tag===style)+15*+proof
@@ -186,6 +193,14 @@ for(const [wp,p] of [[40,1000],[4,1000],[10,1150]]){
   const fee=half(raw*p,div*1000),adv=half(fee*300,1000),fine=half(half(raw,div)*300,1000)
   console.log('cents',wp,fee,adv,fee-adv,fine,-adv-fine,wp*20)
 }
+// 单人、无资源瓶颈、满基础状态。以百分之一 WP 为单位。
+function rate(v,w,period='ref',energy=100){
+  const a=['code','write','reason','create','media','recall'].map(k=>v.skills[k])
+  const match10=w.reduce((n,x,i)=>n+x*a[i],0)
+  const rhythm=period==='ref'?Math.round(5*(v.rhythm[0]+v.rhythm[1])):Math.round(10*v.rhythm[period])
+  const e=period==='ref'||energy>=60?100:energy>=30?85:60
+  return half(match10*Math.round(v.speed*10)*rhythm*e,10000)
+}
 const cases=[
   ['book',[25,5,30,0,0,40],8,['qwen.2.5','kimi.1.5'],[35,25,15,15,10]],
   ['tea',[5,15,5,30,40,5],6,['qwen.2.5','gemini.flash'],[30,35,20,10,5]]
@@ -200,8 +215,11 @@ for(const [key,w,goal,ids,weights] of cases){
     const strong=key==='book'?s.recall>=7:Math.max(s.create,s.media)>=8
     const alt=key==='book'?s.reason>=6&&s.recall>=6:s.write>=7&&s.create>=6
     assert(strong||alt)
-    const best=score(Q,90,100),other=score(Q,strong?75:60,100)
-    const high=score(Q,90,key==='book'?75:50)
+    const ref=rate(v,w),[, ,wp,slots]=key==='book'?book:tea
+    const playerC=100-20*+(slots-Math.ceil(wp*100/ref)<1)
+    console.log('ref',id,rate(v,w,0),rate(v,w,1),rate(v,w,0,59),ref,playerC)
+    const best=score(Q,90,100,playerC),other=score(Q,strong?75:60,100,playerC)
+    const high=score(Q,90,key==='book'?75:50,playerC)
     console.log(key,id,Q,best,other,high)
     assert(best>other&&best>high)
     const win=(value,F,n)=>records.filter(r=>r.key===key).slice(0,n).reduce((prod,r)=>{
@@ -214,10 +232,10 @@ for(const [key,w,goal,ids,weights] of cases){
           style===(key==='book'?'local':'tech')?10:0)+15*+proof
         const price=[0,900,1000,1100,1000][j]
         const P=100-half(Math.abs(price-(key==='book'?1000:900)),4)
-        const C=100-20*+(r.slots-Math.ceil(r.wp/r.cap)<1)-20*+(r.L>=100)
+        const C=100-20*+(r.slots-Math.ceil(r.wp/r.cap)<1)
         for(let d=-6;d<=6;d++){
-          const q=r.base+d+5*+(style===r.spec)-10*+(r.L>=100)
-          const cmp=value-score(q,f,P,C)||F-f||100-C||Q-q||(r.id>'player'?1:-1)
+          const q=r.base+d+5*+(style===r.spec)-half(Math.max(0,r.L-100),3)
+          const cmp=value-score(q,f,P,C)||F-f||playerC-C||Q-q||(r.id>'player'?1:-1)
           if(cmp>0)pass+=r.weights[j]
         }
       }
@@ -230,7 +248,32 @@ for(const [key,w,goal,ids,weights] of cases){
     }
   }
 }
-
+// 同一短片方案对照，价格的两项变化以客户价格分和可信度贡献计。
+const priceScore=(p,ideal,ref)=>20*(100-half(Math.abs(p-ideal),4))+5*(100-15*+(p<ref))
+for(const [upper,ideal] of [[1050,900],[850,850],[850,800]]){
+  const low=upper<=850?850:900
+  const delta=priceScore(low,ideal,low)-priceScore(900,ideal,low)
+  assert(delta>=0)
+  console.log('price',upper,ideal,low,delta/100)
+}
+console.log('old-price-delta',(priceScore(850,900,900)-priceScore(900,900,900))/100)
+for(const pct of [99,100,101,115,130,131]){
+  const loss=half(Math.max(0,pct-100),3)
+  console.log('load',pct,pct>130?'skip':loss)
+}
+for(const [phases,cap] of [[2,5],[3,5],[3,6]]){
+  const demand=Array(phases).fill(20)
+  console.log('phases',phases,cap,Math.max(...demand.map(x=>half(100*x,6*cap))),half(100*phases*20,6*cap))
+}
+for(const [R,T,p] of [[200000,50000,1150],[350000,120000,1350]]){
+  const w=1000,W=8000
+  const raw=R*w*830,div=W*1000,fee=half(raw*p,div*1000)
+  const base=half(raw,div),fine=half(base*300,1000),adv=half(fee*300,1000)
+  console.log('partial',w/100,R*w*p/(T*W*1000),base,fee,adv,fee-adv,fine,-adv-fine)
+}
+const blue=c.versions.find(v=>v.id==='bluewhale.v3'),qwen=c.versions.find(v=>v.id==='qwen.2.5')
+const team=[blue,qwen],w=cases[1][1]
+console.log('team-pm',team.map(v=>rate(v,w,1)).join('+'),team.reduce((s,v)=>s+rate(v,w),0))
 ```
 
 ```text
@@ -246,16 +289,36 @@ book boutique 56/37/29/43/33 676/49/0/169/9 903
 cents 40 166000 49800 116200 49800 -99600 800
 cents 4 16600 4980 11620 4980 -9960 80
 cents 10 47725 14318 33407 12450 -26768 200
+ref qwen.2.5 832 693 707 762 100
 book qwen.2.5 63 77 70 73
 grid 2 0.2703/0.0000/0.0316
 grid 4 0.2201/0.0000/0.0096
+ref kimi.1.5 580 725 493 653 100
 book kimi.1.5 73 81 77 77
 grid 2 0.9451/0.2422/0.2703
 grid 4 0.9451/0.1802/0.2201
+ref qwen.2.5 713 594 606 653 100
 tea qwen.2.5 54 78 67 68
 grid 2 0.3515/0.0566/0.0566
-grid 4 0.3148/0.0016/0.0018
+grid 4 0.1925/0.0015/0.0018
+ref gemini.flash 1001 1201 851 1101 100
 tea gemini.flash 77 85 79 75
 grid 2 1.0000/0.5283/0.2112
-grid 4 1.0000/0.4732/0.1157
+grid 4 1.0000/0.2894/0.0362
+price 1050 900 900 0
+price 850 850 850 2.6
+price 850 800 850 2.4
+old-price-delta -3.35
+load 99 0
+load 100 0
+load 101 0
+load 115 5
+load 130 10
+load 131 skip
+phases 2 5 67 133
+phases 3 5 67 200
+phases 3 6 56 167
+partial 10 0.575 20750 23863 7159 16704 6225 -13384
+partial 10 0.4921875 36313 49022 14707 34315 10894 -25601
+team-pm 332+594 1027
 ```

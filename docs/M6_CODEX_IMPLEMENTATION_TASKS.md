@@ -2,7 +2,9 @@
 
 [总入口](M6_PRODUCT_SPEC.md)　[任务顺序](M6_ROADMAP.md)　[接口](M6_SYSTEM_DESIGN.md)　[验收编号](M6_ACCEPTANCE.md)
 
-**2026-12-15 由 R00 补证，R01 返修待新 SHA 独立复审。** 两份 0835896 审查的采纳理由和追踪编号见 [决策记录](M6_DECISIONS.md)。没有 G0 固定放行记录时只做取证、文档与契约核对，不修改产品。四份 Prompt 均在当前环境执行。
+**裁决 · 2026-12-15**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。当前允许范围为 R00 证据核查、R01 定点修订和开发准备。G0 HOLD，暂不写 M6 产品代码。R10 以后的卡片只在上游固定 SHA 与门禁真实通过后生效。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
+
+**持续执行交接**　每次恢复先读 AGENTS、STATUS、最新固定包和最近的门禁记录，再对照 git status/log。保留当前卡、输入 SHA、可改路径、最后一条成功命令、失败轨迹、剩余阻塞与下一步。单次只推进依赖已满足的卡，不以会话持续时间、旧版结论或模型名称替代签审。通过 G0 后第一张产品卡为 R10。不能将同一实施会话自测登记为 T4。
 
 ## 通用执行合同
 
@@ -13,10 +15,10 @@
 | 组 | 可修改的文件 |
 |---|---|
 | 平台接线 | Platform/index、session、experience-contract、experience-projection、suggestions、checkpoint-contract、checkpoint、worker、session-switch、host-storage、storage |
-| 继承接线 | Persistence/shared、index、browser，新增 migration-v2、legacy-export。仅 R13 另准由 T1 维护独立的 tools/m6-legacy-export/ 构建适配并绑定原版公开入口及哈希，禁止改旧 SHA 或把旧引擎混入当前核心 |
+| 继承接线 | T1 的 Persistence/shared、index、browser，新增 migration-v2、legacy-export，tools/m6-legacy-export/ 固定旧规则与公开入口。R13 由 T2 接 Web/legacy-export-worker、legacy-export-host 的加载和取消，T0 仅接必要构建脚本。禁止修改旧 SHA、静态引用进当前模拟或让旧引擎运行当前存档 |
 | 内容接线 | T3 的 content/campaign/city-v1.json、commissions-city-v1.json、city-i18n-v1.json、Content/browser、index。T2 仅 Web/content.ts。T1 仅 CLI/experience-command-coverage.ts。内容变化由 T0 协调规则版本 |
 | 城市交易 | Core/city/model、tender、contract、preview、invariants、defense 与 Core/model、index、simulation、jobs、settlement、economy、campaign、preview、period-preview、activity-preview、experience-rules、office。每次只改相应规则、类型、导出、投影和命令接点 |
-| 包与离线 | T2 的 Web/vite.config.ts 仅 isCoreAsset 与对应清单分类，Web/package-verification.test.ts 只加断言。先测增量，只有可缺失的展示模块可移至 deferred。禁止放宽预算、隐藏必要 JS、改变 SW 生命周期或动旧美术清单 |
+| 包与离线 | T2 的 Web/vite.config.ts 仅限迁移独立构建入口、版本/哈希清单与 isCoreAsset 分类，Web/package-verification.test.ts 只加断言。除可缺失展示外，唯一额外允许延后的是隔离的旧版验证 Worker 及独占依赖，R13 即可接入。正常读写、现版规则、签约和无图路径不得延后。禁止放宽预算、改变 SW 生命周期或动原美术清单 |
 - T0 单点集成，只有 T0 维护公共脚本、版本发行表、状态和合流记录。多人写入需独立 worktree 和互斥范围，否则串行。卡内箭头代表先交上游再接下游，互斥包的作者各自只改授权部分。当前环境只采用 Codex + Astra。T4 只交报告，不复用实现者自测充当独立结论。
 - 依赖项须有固定 SHA、可复现输入和合格结论。每张卡都按检查点 K 执行。核查 git status/log、各级 AGENTS 和 STATUS，记基线，先补失败反例，再最小实现，运行受影响测试、pnpm check、git diff --check。可运行阶段更新 STATUS、任务台账和 harness/build-log，完成本地检查点提交，再由 T0 在后续记录提交写目标 SHA 与 harness/reviews/<phase>-<shortsha>-packet.md。只读卡只交证据，不写主工作树。禁止 push、部署、真实安装、付费 API 或重置他人改动。
 - 每卡“验收”引用 [验收矩阵](M6_ACCEPTANCE.md) 的实际输入和预期。“检查点”是在 K 之外必留的特定材料。失败保留日志与最小复现，修复必须换 SHA 再验。不删样本，不降低口径。P0 当即停止危险路径，P1 拦相关集成，P2/P3 记责任和复验条件。
@@ -35,7 +37,7 @@
 
 - **目标与依赖**　复核产品、状态机、兼容、任务边界。起草用 R00 当前证据，最终冻结依赖 R00 通过。
 - **修改与禁止**　T0 仅改 docs/M6_* 和决策记录。T4 只读。禁止创建空包、修改引擎版本或提前导出模型。
-- **接口与验收**　核验两版审查共 32 个编号的落点，重跑基线两段与平衡夹具。逐项复审公开字段、评分与低价、精确分币、忙闲、保底、迁移 v2、接线与包预算。A02/A03 固化旧轨迹与预期，A04–A11、E02–E04、U02、X04 先审契约与反例。R00 未过只能出修订候选。
+- **接口与验收**　核首轮 32 项及复审 13 项。复跑三段基线与平衡算例。对照系统 §5/§8 检查实际目标、保底归属、浏览器 Worker 和缓存隔离。审查 E01/E02/E04、U01–U03、A07/A10/A11 与 X04 的反例，补 A02/A03 旧轨迹。证据缺失不得自行放行。
 - **并行与失败**　T1/T2/T3 可分别给只读评语。由 T0 处理冲突。有字段歧义或无可行替代路线就退回修订。
 - **检查点**　K 加已签契约、证据版本、未决风险与 G0 裁决，独立评审缺席不得自签。
 
@@ -45,7 +47,7 @@
 
 - **目标与依赖**　G0 后先让城市可选且可隔离，固定新引擎开发版本，T0 协调内容版本。
 - **修改与禁止**　Core/model、index、version、simulation、campaign、city/model、city/rng、city/clone、city/preview，Platform/experience-contract、experience-projection、session、index，CLI/experience-command-coverage。T2 只同步旧 VM 字段的类型消费者与测试。禁止变更经济常量、引入依赖和导出私有字段。
-- **接口与验收**　CityState、OrganizationDef、CityCommand、CityIdentity、独立流和无 city 回退。campaign、catalog、jobs 白名单去除 clarifyRng 和原始 city，验证失败原对象深哈希及新旧状态无可变别名。A01/A02/A04/A09。未实现动作明确拒绝。
+- **接口与验收**　CampaignState.fallback、fallbackOffer、campaign 命令覆盖、CityState、OrganizationDef、CityCommand、CityIdentity、独立流和无 city 回退。campaign、catalog、jobs 白名单去除 clarifyRng 和原始 city，验证失败原对象深哈希及新旧状态无可变别名。A01/A02/A04/A09。未实现动作明确拒绝。
 - **并行与失败**　协议文件由 T1 独占。T3 可准备不接线的 JSON。旧轨迹发生非版本差异先回到最小克隆或解析改动。
 - **检查点**　K 加公开导出清单、未激活旧轨迹、分流向量和深复制测试。
 
@@ -53,7 +55,7 @@
 
 - **目标与依赖**　依赖 R10。在原执行结果不变的前提下，统一检查角色、席位与算力。
 - **修改与禁止**　Core/model、index、economy、simulation、campaign、finale、office、events、preview、period-preview、activity-preview、experience-rules、city/model、city/scheduler、city/availability，Platform/experience-projection、experience-contract、suggestions。禁止改旧资源顺序、结算费率、茶会受益范围和画面。
-- **接口与验收**　availability、restEligible、work item、同池资源、reserveOffice、possibleStops 与结槽。A02、A04–A07，覆盖外派/答辩零用量不恢复、茶会、样机停工、首个正产出槽的可负担潜力和三个恢复入口一致。
+- **接口与验收**　availability、restEligible、work item、同池资源、reserveOffice、possibleStops 与结槽。A02、A04–A07，覆盖外派/答辩零用量不恢复、茶会、样机停工、标准化参考产能与实际节律、精力分离和三个恢复入口一致。
 - **并行与失败**　可与 R12 分离。先提交纯提取再加 owner，出现双扣或恢复异常则暂停后者，保留第一条不同的资源流水。
 - **检查点**　K 加纯提取前后差异、矩阵和最低容量命令日志。
 
@@ -61,17 +63,17 @@
 
 - **目标与依赖**　依赖 R10。将两客户、两对手、三定位、两张模板、一次尽调及一问题库做成可校验输入。
 - **修改与禁止**　T3 写内容接线中本方文件和测试，含非城市保底专用模板，T2 仅写 Web 测试样例和双语展示文本。禁止改核心类型、旧值、普通池或从生产导入夹具。
-- **接口与验收**　按 [内容手册](M6_GAMEPLAY_AND_CONTENT.md) 校验 minTeamSize、公告标签、证明条件、角色、报价、人设、基础 Q 与两期 20+20 WP 保底。E01/E02 数据向量、A01/A02。独立数据先验，R13 统一激活。
+- **接口与验收**　按 [内容手册](M6_GAMEPLAY_AND_CONTENT.md) 校验 minTeamSize、公告标签、证明条件、角色、报价、人设、基础 Q、公开低价参考档、满载边界 与两期 20+20 WP 保底。E01/E02 数据向量、A01/A02。独立数据先验，补 S4–S7 双语、无图与已验证/预计证明展示样例，R13 统一激活。
 - **并行与失败**　分路径与 R11 并行，T2 只用冻结公开 DTO。若模拟与展示不符，以接口差异单退回 T1，不给 UI 增加猜测公式。
 - **检查点**　K 加数据清单、坏引用样本、两张卡的双语预期及内容哈希。
 
 ### R13　T1，交易、存档和平台贯通
 
 - **目标与依赖**　R11 与 R12 合格后，按“领域交易 → 存档 → 平台 → 统一启用”串行交付。
-- **修改与禁止**　城市交易、平台接线、继承接线、内容接线。T1 另写 Core/chapter-goal、finale、projects、clock、city/market、client-state、rival-policy、rival-economy、intelligence、scheduler、availability、clone。T0 协调版本。禁止读取真实存档、绕过严格恢复或另建计费器。
-- **接口与验收**　只开 public / tech-dd / standard、一问、非城市保底与旧 bid 关闭。复核外派/答辩在模拟、预览、学习投影的恢复判定，接入已冻结的 ContractTerms、首期激活、危机预览、同行信息隔离、v2 映射和原版验证导出、规则指纹与 checkpoint。A03–A12、E02 两同行、E04 一问与 E06 保底。各子提交保持关闭，三端核对后统一启用。
+- **修改与禁止**　城市交易、平台接线、继承接线、内容接线、包与离线组（仅迁移部分）。T1 另写 Core/chapter-goal、finale、projects、clock、city/market、client-state、rival-policy、rival-economy、intelligence、scheduler、availability、clone。T0 协调版本。禁止读取真实存档、绕过严格恢复或另建计费器。
+- **接口与验收**　只开 public / tech-dd / standard、一问、非城市保底与旧 bid 关闭。复核外派/答辩在模拟、预览、学习投影的恢复判定，接入已冻结的 ContractTerms、首期激活、Job.work 与逐期 deadline、fallback 字段、尽调时窗、危机预览、同行信息隔离、v2 映射和原版验证导出、规则指纹与 checkpoint。A03–A12、E02 两同行、E04 一问与 E06 保底。各子提交保持关闭，三端核对后统一启用。
 - **并行与失败**　上述共享接点串行，不与其他 Core 写入重叠。任一缺失令新内容保持未激活。重复签约、泄露、损坏继承为阻断。
-- **检查点**　K 加三次子检查点、规则变异样例、输赢/过期/拒签回放、迁移前后字段表与内容一致性结果。
+- **检查点**　K 另留三个可单独回退的提交。第一步验证交易、保底、时钟和首期激活。第二步交原版验证 Worker、v2、旧债剩余期限、缓存归属和 Node 对照。第三步交平台公开视图、回放、内容一致及开关证据。Web 升级实操由 R15 补齐，任何子项缺失继续关闭。
 
 ### R14　T3，完整战役命令行
 
@@ -84,8 +86,8 @@
 ### R15　T2，最小 Web 闭环
 
 - **目标与依赖**　R13 后让玩家在真实中期会话里读公告、调查或跳过、投标、答辩、签约、派人和查回信。
-- **修改与禁止**　Web/main.tsx、finale-panel.tsx、journal-hub.tsx、secondary-loader、experience-adapter、advance-preview-ui.tsx、工作台与存档面板、城市组件、样式、双语文案及包与离线组。禁止自行算分、派发隐式命令、改美术或读取内部 Worker 快照。
-- **接口与验收**　getCityView、CityPreview、send、Job 与 VF-07。验 demo 流水标题、人槽、停工、可签性、免费书面、保底入口、继承差异确认及首载 503。U01–U03 按 G1 范围、A04/A09/A12、X04 清单与冷启动抽检。
+- **修改与禁止**　Web/main.tsx、alpha-app.tsx、stage-hub.tsx、legacy-export-host、ui2.css、finale-panel.tsx、journal-hub.tsx、secondary-loader、experience-adapter、advance-preview-ui.tsx、工作台与存档面板、城市组件、样式、双语文案及包与离线组。禁止自行算分、派发隐式命令、改美术或读取内部 Worker 快照。
+- **接口与验收**　按 [城镇视图](M6_UX_FLOW.md) 交 S4 名册、S5 单双人筹备、S6 一问、S7 回执与签约，含原工作台保底入口、demo 流水、人槽、停工、可签性、尽调后剩余槽、首载 503。接入本地原槽及文件验证、原档导出与重试。G1 范围 U01–U03、A04/A09/A11/A12、X04 首次抽检。
 - **并行与失败**　可与 R14 并行。若无法解释状态，提契约缺口。先回文字列表或无图版本，不以假数据代替真实链路。
 - **检查点**　K 加中英手机和桌面录像或操作证据、命令日志、控制台与键盘记录。
 
@@ -93,7 +95,7 @@
 
 - **目标与依赖**　R14、R15 固定后，证明切片值得扩展。
 - **修改与禁止**　T0 仅更新 harness/m6 的集成及匿名试玩记录和台账。禁止在取样途中改参数、把脚本冒充玩家或让 T4 修改目标。
-- **接口与验收**　同局 CLI/Web、P01、G1 全套及独立结论。两单分别提供初始四人可选阵容与专长阵容的真实获选路径，固定相同阵容仅改一项决策的输赢对照，另留双人稀释或未出勤、落标后下一步的记录。
+- **接口与验收**　同局 CLI/Web、P01、G1 全套（含 E01 和 X04 抽检）及独立结论。两单分别提供初始四人可选阵容与专长阵容的真实获选路径，固定相同阵容仅改一项决策的输赢对照，另留双人稀释或未出勤、落标后下一步的记录。
 - **并行与失败**　验收和审查可分别只读。若玩家被迫调查、结果不明或闭环不可重复，回 R12/R13/R15 对应修复。
 - **检查点**　K 加最短失败路径、原话、未通过项及 G1 裁决。
 
@@ -103,15 +105,15 @@
 
 - **目标与依赖**　G1 后扩至 6+4、趋势预告、压力、信任、直签、分包来单与救火。
 - **修改与禁止**　城市交易、平台接线、继承接线、内容接线。T1 另写 Core/city/market、client-state、rival-policy、rival-economy、intelligence、scheduler、availability、clone 及 Core/chapter-goal、finale 的履约接点。T3 接 CLI 的 city 入口、replay 与城市场景。禁止更改普通单抽池、从私有偏好决策、增加训练依赖。
-- **接口与验收**　从 R13 显式扩至 6+4，开放 coffee-chat、market-research 及 direct/rescue/subcontract 固定 offered，接 sourceId、部分 WP 与金额、能力标志、回执、存档与指纹。E01–E03、A03–A11，逐笔跑 4/40 与 10/40，覆盖无救火及同行退出。
+- **接口与验收**　从 R13 显式扩至 6+4，开放 coffee-chat、market-research 及 direct/rescue/subcontract 固定 offered，接 sourceId、部分 WP 与金额、能力标志、回执、存档与指纹。E01–E03、A03–A11，逐笔跑 4/40 与 10/40，再跑异价 80→10、实际 Job.work、返工和公开同模板倍率，覆盖无救火及同行退出。
 - **并行与失败**　内容与只读场景可并行，接线按包串行。无源发单或策略泄露先停联调，回放锁标前缀。
 - **检查点**　K 加 112 槽市场记录、四家决策向量、公开/私有差异和故障链。
 
 ### R21　T2，城市地图与故事回执
 
 - **目标与依赖**　R20 稳定后把关系、趋势、同行负载和驻点显示在地图与等价列表中。
-- **修改与禁止**　Web 城市组件、机会与签约面板、资源选择器、地图入口、周报、journal-hub.tsx、故障回退与包与离线组。禁止改母版、四地标语义、SW 预算或领域规则。
-- **接口与验收**　CityPublicView、storyClientArt、worldTownMapArt、既有表情和事件键。U01–U03、E03、X04 清单抽检。
+- **修改与禁止**　Web/alpha-app.tsx、stage-hub.tsx、ui2.css、art/story-expansion-resolver、城市组件、机会与签约面板、资源选择器、地图、周报、journal-hub.tsx、故障回退与包与离线组。禁止改变母版、四地标原义、SW 预算或领域规则。可选新图不在本卡授权内。
+- **接口与验收**　同一 CityPublicView 支撑三街区、待办和名册。复用原四锚、六章、三徽章和表情，开源先用文字。实测路牌矩形、键盘与 619/620 边界，缺图或重叠回退名册。U01–U03、E03、X04 清单。
 - **并行与失败**　可在 R20 契约稳定后用公开样例准备。素材超预算先撤新增展示，列表与真实经营继续可用。
 - **检查点**　K 加可点击位置、双语无图路径、包变化、T4 的 G2 结论。
 
@@ -119,7 +121,7 @@
 
 - **目标与依赖**　G2 后完成三档投入、报价、情境题、履约承诺和多阶段结算。
 - **修改与禁止**　城市交易、平台接线、继承接线、内容接线。T1 另接 Core/clock、city/scheduler、city/rival-policy、city/rival-economy，T3 接专用模板、题库及 CLI 城市场景。禁止改普通项目质量线、用口才消缺或二次支付。
-- **接口与验收**　DefenseState、ContractTerms、签约可行性与分期回执，A03–A12、E04。复算三笔金额、软件锁定、加范围的危机与余量、换期归零和未清预付。
+- **接口与验收**　DefenseState、ContractTerms、签约可行性与分期回执，A03–A12、E04。复算三笔金额、软件锁定、加范围的危机与余量、换期归零和未清预付。E02/E04 加 2/3 期独立窗口、重叠负载和公开价格参考档的低价竞争力。
 - **并行与失败**　先冻效果白名单，数据与内核分路径。预付、罚金、范围任一不一致时冻结合流，按资金流水定位。
 - **检查点**　K 加报价边界、谈判选择树、违约与尾款逐笔账、规则哈希变更。
 
@@ -127,7 +129,7 @@
 
 - **目标与依赖**　R30 后能解释每项增减、期限与落标原因。
 - **修改与禁止**　Web 城市样机、听证、合同、回执、历史和交互测试。禁止复制评分或隐式派人，不引入现实计时器。
-- **接口与验收**　previewDefense、previewContract、回执 occurrence、草稿身份。U01–U03、E04、A12，核验范围增量、人槽与可比 WP、危机禁选、临签条件变化、重新验人及过期应答。
+- **接口与验收**　previewDefense、previewContract、回执 occurrence、草稿身份。U01–U03、E04、A12，按 S6/S7 核验接力来源和金额、获选与签约反馈、范围增量、人槽与可比 WP、危机禁选、临签条件变化、重新验人及过期应答。
 - **并行与失败**　可并行写中英展示稿。历史事实不足回中性文案，实质条款缺失则禁止确认并报 R30。
 - **检查点**　K 加 1/3 问、缺人书面、拒签、切档和手机交互证据、G3 评审。
 
@@ -135,7 +137,7 @@
 
 - **目标与依赖**　G3 后实现一条自主商机、搭档补充、两类复用和五种可混合方向。
 - **修改与禁止**　T3 写新增故事、证据、内容接线及 CLI 城市场景，T1 接城市交易、Core/city/leads、assets、clone、scheduler、平台接线、继承接线与命令覆盖。T2 接 Web/content.ts、信使、周报、证据入口。禁止改变茶会解锁、全局倍率、结局和普通单必经步骤。
-- **接口与验收**　respond-lead、assetId、实际贡献记录、现有软件与 duo。E05–E06、A02/A04/A09–A12、P01。对照忽略、耗尽、跨档、零公开投标路线。
+- **接口与验收**　respond-lead、assetId、实际贡献记录、现有软件与 duo。E05–E06、A02/A04/A09–A12、P01。复核三个表情分支、回退和周报事件的真实性。对照忽略、耗尽、跨档、零公开投标路线。
 - **并行与失败**　只允许分路径准备，按箭头接入。若被迫出勤、刷资产或出现章节死路，停止扩写，先复现和修正规则。
 - **检查点**　K 加来源去重表、休息与工作对照、三路过章及 G4 评审。
 
@@ -179,7 +181,7 @@
 
 ```text
 你在当前 Codex + Astra 环境承担《Out of Tokens》M6 的 T1。先读根及受影响包的 AGENTS.md、docs/STATUS.md、ROADMAP.md、M6_BASELINE.md、M6_SYSTEM_DESIGN.md、M6_BALANCE_PROTOCOL.md、M6_ACCEPTANCE.md 和 M6_CODEX_IMPLEMENTATION_TASKS.md。核对 git status、git log、pnpm check 和 G0 目标 SHA。若尚未放行，运行基线页的只读探针，给 R01 返回旧胜标、算力映射、时钟、角色冲突和公开投影的反例，不写产品。
-已放行时按台账选择最早未完成且依赖齐备的 T1 卡，首张 R10。先写原轨迹、非法命令、预览和隐藏信息反例，再按任务白名单最小实现。只拥有 core、platform、persistence 及命令覆盖表，T3 和 T2 的接线由 T0 依次集成。模拟零依赖，只用绝对槽、隔离 RNG 与公共工作内核。严格恢复和显式继承分测，绝不双计费或篡改封存数据。
+已放行时按台账选择最早未完成且依赖齐备的 T1 卡，首张 R10。先写原轨迹、非法命令、预览和隐藏信息反例，再按任务白名单最小实现。只拥有 core、platform、persistence、命令覆盖表及 R13 明确授权的 tools/m6-legacy-export 构建适配，T3 和 T2 的接线由 T0 依次集成。模拟零依赖，只用绝对槽、隔离 RNG 与公共工作内核。严格恢复和显式继承分测，绝不双计费或篡改封存数据。
 运行对应 A/E 测试和通用 K，交付基线/目标 SHA、变动路径、最小重放、状态与账本差异、失败修复和未测项。只做本地检查点，不推送，不自行签下道门。
 ```
 
@@ -187,7 +189,7 @@
 
 ```text
 你在当前 Codex + Astra 环境承担 M6 的 T2。先读 AGENTS.md、docs/STATUS.md、ROADMAP.md、VISUAL_FREEZE_1.md、experience31/contract.md、M6_UX_FLOW.md、M6_SYSTEM_DESIGN.md、M6_ACCEPTANCE.md 和 M6_CODEX_IMPLEMENTATION_TASKS.md。核对 HEAD、工作区、当前放行范围与依赖 SHA。未过 G0 时只对 R01 做入口、焦点、只读字段、降级和预缓存差异审阅，返回缺口。
-已过 G0 时先按 R12 准备 Web 展示样例，R13 只按已冻结内容接加载器，R15 用真实 GameSession 打通最小链路。后续按台账最早可执行的 T2 卡工作。只改 Web 授权路径。界面只消费公开事实并发命令，禁止自行打分、读内部快照、改规则或改美术基线。普通单路径不增步骤，支持可跳过调查、草稿过期、免费书面、拒签、失败重试、键盘、双语与保存警告。
+已过 G0 时先按 R12 准备 Web 展示样例，R13 按冻结接口接内容、迁移 Worker 和缓存分类，R15 用真实 GameSession 打通 S4–S7 名册路径和旧档升级、重试、原档导出。后续按台账最早可执行的 T2 卡工作。只改 Web 授权路径。界面只消费公开事实并发命令，禁止自行打分、读内部快照、改规则或改美术基线。普通单路径不增步骤，支持可跳过调查、草稿过期、免费书面、拒签、失败重试、键盘、双语与保存警告。
 用隔离档验证 U01–U03、A04/A09/A12 和通用 K，返回命令日志、视口矩阵、操作证据、包增量与未测范围。未经受控窗口不启动正式 VF5，不宣称真机或 DSH 验收，不推送。
 ```
 
@@ -195,7 +197,7 @@
 
 ```text
 你在当前 Codex + Astra 环境承担 M6 的 T3。先读根和内容包 AGENTS.md、docs/STATUS.md、M0.7_PROTOCOL.md、M5_RULES.md、M6_GAMEPLAY_AND_CONTENT.md、M6_BALANCE_PROTOCOL.md、M6_ACCEPTANCE.md、M6_CODEX_IMPLEMENTATION_TASKS.md。核对 HEAD、真实角色版本、模式、软件、模板、loadFullContent 与现有 CLI 的差异。未过 G0 时只复算 R01 的评分、费用、种子隔离和可玩场景，报告矛盾，不动配置或启动正式批次。
-依赖满足后按最早可执行的 T3 卡推进，先 R12 的两客户两对手双语数据与坏样本，再 R14 的完整战役 CLI。仅改授权 content、oot-content、sim-cli 与新证据目录，版本和公共脚本交 T0。策略只读公开信息，禁止修改 core、Web、旧五策略门槛或消费 7001–8000。全部数值注明待校准。R50 必须训练、冻结、未见验证分离，保留负例、破产、零参与和失败轨迹。
+依赖满足后按最早可执行的 T3 卡推进，先 R12 的两客户两对手双语数据与坏样本，R13 接完整内容，再 R14 的完整战役 CLI。仅改授权 content、oot-content、sim-cli 与新证据目录，版本和公共脚本交 T0。策略只读公开信息，禁止修改 core、Web、旧五策略门槛或消费 7001–8000。全部数值注明待校准。R50 必须训练、冻结、未见验证分离，保留负例、破产、零参与和失败轨迹。
 执行 E01 及本卡验收、通用 K，交付配置哈希、样本账、回放、配对结果与不确定性。缺少真实跑批就明确未跑，不以演示数当验收，不推送。
 ```
 
@@ -203,6 +205,6 @@
 
 ```text
 你在当前 Codex + Astra 环境做 M6 独立只读评审。先读 AGENTS.md、docs/REVIEW_PROTOCOL.md、STATUS.md、M6_PRODUCT_SPEC.md 及其索引的整套文档，找 harness/reviews 中最新 M6 固定 SHA 审查包，核对基线与目标。无包时只列缺失输入和可审的文档风险，不给通过结论。按包在独立 worktree 或 git archive 快照复验，禁止在主工作树取代固定快照或改任何产品文件。
-规划复审请在完整树根目录复现，核对 0835896 的两份审查与决策表 32 个编号。运行基线页两段及平衡页夹具，检查同版导出与 v2 财务、别名、私有偏好隔离、低价与 pass、组队贡献、C、半分、部分范围、休息、保底、白名单、包预算和 Phase 2 范围。代码包另验真实失败轨迹、pending 双推进、重复签约、U02 分层和 VF5。不得读取真实档、消费封存队列或复跑已用尽确认批的性能样本。
+规划复审须在独立的完整树根目录复现，先核对 bdaeda0 两份复审的 13 项与三份输入指纹。重跑三段基线与平衡夹具。重点检查旧缓存被清后的浏览器验证、Job.work 与阶段重置、保底状态、旧债期限、报价与负载、S4–S7 可见性及 G1 证据。检查历史 32 项无回退。代码包另验失败轨迹、pending 只推进一次、重复签约、U02 分层和 VF5。不读取真实档、消费封存队列或复跑已用尽确认批的性能样本。
 按 ID、P0/P1/P2/P3、SHA、file:line、最小复现、证据、影响、最小修复、阻塞依赖输出。逐门给 PASS/FAIL/HOLD/未测和适用范围。只交报告给 T0，不合并、不签未验证范围、不推送。
 ```
