@@ -1,0 +1,1508 @@
+{
+  "scope": "Chapter 0 present Web, observed pins and hypothetical footprint only. No new map controls or city test.",
+  "passed": true,
+  "key": "oot-alpha-97dc09de0703",
+  "url": "http://127.0.0.1:52772/app/pins/",
+  "env": {
+    "time": "2026-12-15T06:17:20.655Z",
+    "node": "v24.16.0",
+    "windows": "10.0.26200",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285H",
+    "threads": 16,
+    "ram": 33820106752,
+    "free": 9910816768,
+    "playwright": "1.62.1",
+    "original": {
+      "width": 1356,
+      "height": 771,
+      "dpr": 1,
+      "lang": "zh-CN",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "reduce": true,
+      "screen": [
+        800,
+        600
+      ]
+    },
+    "headless": true,
+    "browser": "158.0.8127.109"
+  },
+  "rows": [
+    {
+      "lang": "zh",
+      "legacy": false,
+      "viewport": [
+        390,
+        844
+      ],
+      "pins": [
+        {
+          "name": "工作室",
+          "id": "workshop",
+          "position": "static",
+          "x": 45,
+          "y": 419.609375,
+          "w": 300,
+          "h": 90.75
+        },
+        {
+          "name": "食堂",
+          "id": "canteen",
+          "position": "static",
+          "x": 45,
+          "y": 518.359375,
+          "w": 300,
+          "h": 47.34375
+        },
+        {
+          "name": "图书馆",
+          "id": "library",
+          "position": "static",
+          "x": 45,
+          "y": 573.703125,
+          "w": 300,
+          "h": 47.34375
+        },
+        {
+          "name": "异世界光门",
+          "id": null,
+          "locked": "true",
+          "position": "static",
+          "x": 45,
+          "y": 629.046875,
+          "w": 300,
+          "h": 47.34375
+        }
+      ],
+      "horizontalScroll": 0,
+      "bg": {
+        "x": 35,
+        "y": 259.609375,
+        "w": 320,
+        "h": 150
+      },
+      "natural": [
+        1280,
+        720
+      ],
+      "fit": "cover",
+      "x": 89.4,
+      "y": 291.409375,
+      "boxes": [
+        {
+          "width": 44,
+          "overlaps": [],
+          "clipped": false
+        },
+        {
+          "width": 132,
+          "overlaps": [],
+          "clipped": true
+        }
+      ]
+    },
+    {
+      "lang": "zh",
+      "legacy": false,
+      "viewport": [
+        560,
+        800
+      ],
+      "pins": [
+        {
+          "name": "工作室",
+          "id": "workshop",
+          "position": "static",
+          "x": 49,
+          "y": 399.609375,
+          "w": 462,
+          "h": 90.75
+        },
+        {
+          "name": "食堂",
+          "id": "canteen",
+          "position": "static",
+          "x": 49,
+          "y": 498.359375,
+          "w": 462,
+          "h": 47.34375
+        },
+        {
+          "name": "图书馆",
+          "id": "library",
+          "position": "static",
+          "x": 49,
+          "y": 553.703125,
+          "w": 462,
+          "h": 47.34375
+        },
+        {
+          "name": "异世界光门",
+          "id": null,
+          "locked": "true",
+          "position": "static",
+          "x": 49,
+          "y": 609.046875,
+          "w": 462,
+          "h": 47.34375
+        }
+      ],
+      "horizontalScroll": 0,
+      "bg": {
+        "x": 39,
+        "y": 239.609375,
+        "w": 482,
+        "h": 150
+      },
+      "natural": [
+        1280,
+        720
+      ],
+      "fit": "cover",
+      "x": 120.94,
+      "y": 249.539375,
+      "boxes": [
+        {
+          "width": 44,
+          "overlaps": [],
+          "clipped": true
+        },
+        {
+          "width": 132,
+          "overlaps": [],
+          "clipped": true
+        }
+      ]
+    },
+    {
+      "lang": "zh",
+      "legacy": false,
+      "viewport": [
+        619,
+        800
+      ],
+      "pins": [
+        {
+          "name": "工作室",
+          "id": "workshop",
+          "position": "static",
+          "x": 49,
+          "y": 399.609375,
+          "w": 521,
+          "h": 90.75
+        },
+        {
+          "name": "食堂",
+          "id": "canteen",
+          "position": "static",
+          "x": 49,
+          "y": 498.359375,
+          "w": 521,
+          "h": 47.34375
+        },
+        {
+          "name": "图书馆",
+          "id": "library",
+          "position": "static",
+          "x": 49,
+          "y": 553.703125,
+          "w": 521,
+          "h": 47.34375
+        },
+        {
+          "name": "异世界光门",
+          "id": null,
+          "locked": "true",
+          "position": "static",
+          "x": 49,
+          "y": 609.046875,
+          "w": 521,
+          "h": 47.34375
+        }
+      ],
+      "horizontalScroll": 0,
+      "bg": {
+        "x": 39,
+        "y": 239.609375,
+        "w": 541,
+        "h": 150
+      },
+      "natural": [
+        1280,
+        720
+      ],
+      "fit": "cover",
+      "x": 130.97,
+      "y": 241.574375,
+      "boxes": [
+        {
+          "width": 44,
+          "overlaps": [],
+          "clipped": true
+        },
+        {
+          "width": 132,
+          "overlaps": [],
+          "clipped": true
+        }
+      ]
+    },
+    {
+      "lang": "zh",
+      "legacy": false,
+      "viewport": [
+        620,
+        800
+      ],
+      "pins": [
+        {
+          "name": "工作室",
+          "id": "workshop",
+          "position": "absolute",
+          "x": 133.90625,
+          "y": 465.046875,
+          "w": 132,
+          "h": 90.75
+        },
+        {
+          "name": "食堂",
+          "id": "canteen",
+          "position": "absolute",
+          "x": 210.125,
+          "y": 371.046875,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "图书馆",
+          "id": "library",
+          "position": "absolute",
+          "x": 405.34375,
+          "y": 359.21875,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "异世界光门",
+          "id": null,
+          "locked": "true",
+          "position": "absolute",
+          "x": 398.140625,
+          "y": 478.296875,
+          "w": 132,
+          "h": 47.34375
+        }
+      ],
+      "horizontalScroll": 0,
+      "bg": {
+        "x": 39,
+        "y": 301,
+        "w": 542,
+        "h": 304
+      },
+      "natural": [
+        1280,
+        720
+      ],
+      "fit": "cover",
+      "x": 131.14,
+      "y": 379.83,
+      "boxes": [
+        {
+          "width": 44,
+          "overlaps": [],
+          "clipped": false
+        },
+        {
+          "width": 132,
+          "overlaps": [],
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "lang": "zh",
+      "legacy": false,
+      "viewport": [
+        680,
+        900
+      ],
+      "pins": [
+        {
+          "name": "工作室",
+          "id": "workshop",
+          "position": "absolute",
+          "x": 151.71875,
+          "y": 521.421875,
+          "w": 132,
+          "h": 90.75
+        },
+        {
+          "name": "食堂",
+          "id": "canteen",
+          "position": "absolute",
+          "x": 236.375,
+          "y": 414.578125,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "图书馆",
+          "id": "library",
+          "position": "absolute",
+          "x": 453.203125,
+          "y": 401.4375,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "异世界光门",
+          "id": null,
+          "locked": "true",
+          "position": "absolute",
+          "x": 445.203125,
+          "y": 533.734375,
+          "w": 132,
+          "h": 47.34375
+        }
+      ],
+      "horizontalScroll": 0,
+      "bg": {
+        "x": 39,
+        "y": 334.125,
+        "w": 602,
+        "h": 337.75
+      },
+      "natural": [
+        1280,
+        720
+      ],
+      "fit": "cover",
+      "x": 141.34,
+      "y": 421.73,
+      "boxes": [
+        {
+          "width": 44,
+          "overlaps": [],
+          "clipped": false
+        },
+        {
+          "width": 132,
+          "overlaps": [],
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "lang": "zh",
+      "legacy": false,
+      "viewport": [
+        844,
+        390
+      ],
+      "pins": [
+        {
+          "name": "工作室",
+          "id": "workshop",
+          "position": "absolute",
+          "x": 213.015625,
+          "y": 342.8125,
+          "w": 132,
+          "h": 90.75
+        },
+        {
+          "name": "食堂",
+          "id": "canteen",
+          "position": "absolute",
+          "x": 312,
+          "y": 214.140625,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "图书馆",
+          "id": "library",
+          "position": "absolute",
+          "x": 565.578125,
+          "y": 198.765625,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "异世界光门",
+          "id": null,
+          "locked": "true",
+          "position": "absolute",
+          "x": 556.203125,
+          "y": 353.53125,
+          "w": 132,
+          "h": 47.34375
+        }
+      ],
+      "horizontalScroll": 0,
+      "bg": {
+        "x": 70,
+        "y": 116,
+        "w": 704,
+        "h": 395.125
+      },
+      "natural": [
+        1280,
+        720
+      ],
+      "fit": "cover",
+      "x": 189.68,
+      "y": 218.5225,
+      "boxes": [
+        {
+          "width": 44,
+          "overlaps": [],
+          "clipped": false
+        },
+        {
+          "width": 132,
+          "overlaps": [],
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "lang": "zh",
+      "legacy": false,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pins": [
+        {
+          "name": "工作室",
+          "id": "workshop",
+          "position": "absolute",
+          "x": 432.640625,
+          "y": 441.40625,
+          "w": 132,
+          "h": 90.75
+        },
+        {
+          "name": "食堂",
+          "id": "canteen",
+          "position": "absolute",
+          "x": 530.5,
+          "y": 314.4375,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "图书馆",
+          "id": "library",
+          "position": "absolute",
+          "x": 781.1875,
+          "y": 299.25,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "异世界光门",
+          "id": null,
+          "locked": "true",
+          "position": "absolute",
+          "x": 771.9375,
+          "y": 452.25,
+          "w": 132,
+          "h": 47.34375
+        }
+      ],
+      "horizontalScroll": 0,
+      "bg": {
+        "x": 292,
+        "y": 217.6875,
+        "w": 696,
+        "h": 390.625
+      },
+      "natural": [
+        1280,
+        720
+      ],
+      "fit": "cover",
+      "x": 410.32000000000005,
+      "y": 319.04,
+      "boxes": [
+        {
+          "width": 44,
+          "overlaps": [],
+          "clipped": false
+        },
+        {
+          "width": 132,
+          "overlaps": [],
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "lang": "zh",
+      "legacy": false,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "pins": [
+        {
+          "name": "工作室",
+          "id": "workshop",
+          "position": "absolute",
+          "x": 752.640625,
+          "y": 621.40625,
+          "w": 132,
+          "h": 90.75
+        },
+        {
+          "name": "食堂",
+          "id": "canteen",
+          "position": "absolute",
+          "x": 850.5,
+          "y": 494.4375,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "图书馆",
+          "id": "library",
+          "position": "absolute",
+          "x": 1101.1875,
+          "y": 479.25,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "异世界光门",
+          "id": null,
+          "locked": "true",
+          "position": "absolute",
+          "x": 1091.9375,
+          "y": 632.25,
+          "w": 132,
+          "h": 47.34375
+        }
+      ],
+      "horizontalScroll": 0,
+      "bg": {
+        "x": 612,
+        "y": 397.6875,
+        "w": 696,
+        "h": 390.625
+      },
+      "natural": [
+        1280,
+        720
+      ],
+      "fit": "cover",
+      "x": 730.32,
+      "y": 499.04,
+      "boxes": [
+        {
+          "width": 44,
+          "overlaps": [],
+          "clipped": false
+        },
+        {
+          "width": 132,
+          "overlaps": [],
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "lang": "zh",
+      "legacy": false,
+      "viewport": [
+        2560,
+        1080
+      ],
+      "pins": [
+        {
+          "name": "工作室",
+          "id": "workshop",
+          "position": "absolute",
+          "x": 1072.640625,
+          "y": 621.40625,
+          "w": 132,
+          "h": 90.75
+        },
+        {
+          "name": "食堂",
+          "id": "canteen",
+          "position": "absolute",
+          "x": 1170.5,
+          "y": 494.4375,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "图书馆",
+          "id": "library",
+          "position": "absolute",
+          "x": 1421.1875,
+          "y": 479.25,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "异世界光门",
+          "id": null,
+          "locked": "true",
+          "position": "absolute",
+          "x": 1411.9375,
+          "y": 632.25,
+          "w": 132,
+          "h": 47.34375
+        }
+      ],
+      "horizontalScroll": 0,
+      "bg": {
+        "x": 932,
+        "y": 397.6875,
+        "w": 696,
+        "h": 390.625
+      },
+      "natural": [
+        1280,
+        720
+      ],
+      "fit": "cover",
+      "x": 1050.32,
+      "y": 499.04,
+      "boxes": [
+        {
+          "width": 44,
+          "overlaps": [],
+          "clipped": false
+        },
+        {
+          "width": 132,
+          "overlaps": [],
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "lang": "zh",
+      "legacy": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "pins": [
+        {
+          "name": "工作室",
+          "id": null,
+          "position": "static",
+          "x": 51,
+          "y": 270,
+          "w": 139,
+          "h": 197.09375
+        },
+        {
+          "name": "食堂",
+          "id": null,
+          "position": "static",
+          "x": 200,
+          "y": 304.21875,
+          "w": 139,
+          "h": 152.0625
+        },
+        {
+          "name": "图书馆",
+          "id": null,
+          "position": "static",
+          "x": 200,
+          "y": 523.9375,
+          "w": 139,
+          "h": 152.0625
+        }
+      ],
+      "horizontalScroll": 0
+    },
+    {
+      "lang": "zh",
+      "legacy": true,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pins": [
+        {
+          "name": "工作室",
+          "id": null,
+          "position": "static",
+          "x": 320,
+          "y": 247,
+          "w": 202.65625,
+          "h": 232.921875
+        },
+        {
+          "name": "食堂",
+          "id": null,
+          "position": "static",
+          "x": 538.65625,
+          "y": 328.0625,
+          "w": 202.671875,
+          "h": 169.875
+        },
+        {
+          "name": "图书馆",
+          "id": null,
+          "position": "static",
+          "x": 757.328125,
+          "y": 409.125,
+          "w": 202.671875,
+          "h": 169.875
+        }
+      ],
+      "horizontalScroll": 0
+    },
+    {
+      "lang": "en",
+      "legacy": false,
+      "viewport": [
+        390,
+        844
+      ],
+      "pins": [
+        {
+          "name": "Workshop",
+          "id": "workshop",
+          "position": "static",
+          "x": 45,
+          "y": 430.109375,
+          "w": 300,
+          "h": 90.75
+        },
+        {
+          "name": "Canteen",
+          "id": "canteen",
+          "position": "static",
+          "x": 45,
+          "y": 528.859375,
+          "w": 300,
+          "h": 47.34375
+        },
+        {
+          "name": "Library",
+          "id": "library",
+          "position": "static",
+          "x": 45,
+          "y": 584.203125,
+          "w": 300,
+          "h": 47.34375
+        },
+        {
+          "name": "Expedition gate",
+          "id": null,
+          "locked": "true",
+          "position": "static",
+          "x": 45,
+          "y": 639.546875,
+          "w": 300,
+          "h": 47.34375
+        }
+      ],
+      "horizontalScroll": 0,
+      "bg": {
+        "x": 35,
+        "y": 270.109375,
+        "w": 320,
+        "h": 150
+      },
+      "natural": [
+        1280,
+        720
+      ],
+      "fit": "cover",
+      "x": 89.4,
+      "y": 301.909375,
+      "boxes": [
+        {
+          "width": 44,
+          "overlaps": [],
+          "clipped": false
+        },
+        {
+          "width": 132,
+          "overlaps": [],
+          "clipped": true
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "legacy": false,
+      "viewport": [
+        560,
+        800
+      ],
+      "pins": [
+        {
+          "name": "Workshop",
+          "id": "workshop",
+          "position": "static",
+          "x": 49,
+          "y": 410.109375,
+          "w": 462,
+          "h": 90.75
+        },
+        {
+          "name": "Canteen",
+          "id": "canteen",
+          "position": "static",
+          "x": 49,
+          "y": 508.859375,
+          "w": 462,
+          "h": 47.34375
+        },
+        {
+          "name": "Library",
+          "id": "library",
+          "position": "static",
+          "x": 49,
+          "y": 564.203125,
+          "w": 462,
+          "h": 47.34375
+        },
+        {
+          "name": "Expedition gate",
+          "id": null,
+          "locked": "true",
+          "position": "static",
+          "x": 49,
+          "y": 619.546875,
+          "w": 462,
+          "h": 47.34375
+        }
+      ],
+      "horizontalScroll": 0,
+      "bg": {
+        "x": 39,
+        "y": 250.109375,
+        "w": 482,
+        "h": 150
+      },
+      "natural": [
+        1280,
+        720
+      ],
+      "fit": "cover",
+      "x": 120.94,
+      "y": 260.039375,
+      "boxes": [
+        {
+          "width": 44,
+          "overlaps": [],
+          "clipped": true
+        },
+        {
+          "width": 132,
+          "overlaps": [],
+          "clipped": true
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "legacy": false,
+      "viewport": [
+        619,
+        800
+      ],
+      "pins": [
+        {
+          "name": "Workshop",
+          "id": "workshop",
+          "position": "static",
+          "x": 49,
+          "y": 399.609375,
+          "w": 521,
+          "h": 90.75
+        },
+        {
+          "name": "Canteen",
+          "id": "canteen",
+          "position": "static",
+          "x": 49,
+          "y": 498.359375,
+          "w": 521,
+          "h": 47.34375
+        },
+        {
+          "name": "Library",
+          "id": "library",
+          "position": "static",
+          "x": 49,
+          "y": 553.703125,
+          "w": 521,
+          "h": 47.34375
+        },
+        {
+          "name": "Expedition gate",
+          "id": null,
+          "locked": "true",
+          "position": "static",
+          "x": 49,
+          "y": 609.046875,
+          "w": 521,
+          "h": 47.34375
+        }
+      ],
+      "horizontalScroll": 0,
+      "bg": {
+        "x": 39,
+        "y": 239.609375,
+        "w": 541,
+        "h": 150
+      },
+      "natural": [
+        1280,
+        720
+      ],
+      "fit": "cover",
+      "x": 130.97,
+      "y": 241.574375,
+      "boxes": [
+        {
+          "width": 44,
+          "overlaps": [],
+          "clipped": true
+        },
+        {
+          "width": 132,
+          "overlaps": [],
+          "clipped": true
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "legacy": false,
+      "viewport": [
+        620,
+        800
+      ],
+      "pins": [
+        {
+          "name": "Workshop",
+          "id": "workshop",
+          "position": "absolute",
+          "x": 120.7578125,
+          "y": 465.046875,
+          "w": 158.296875,
+          "h": 90.75
+        },
+        {
+          "name": "Canteen",
+          "id": "canteen",
+          "position": "absolute",
+          "x": 210.125,
+          "y": 371.046875,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "Library",
+          "id": "library",
+          "position": "absolute",
+          "x": 405.34375,
+          "y": 359.21875,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "Expedition gate",
+          "id": null,
+          "locked": "true",
+          "position": "absolute",
+          "x": 398.140625,
+          "y": 470.5,
+          "w": 132,
+          "h": 62.9375
+        }
+      ],
+      "horizontalScroll": 0,
+      "bg": {
+        "x": 39,
+        "y": 301,
+        "w": 542,
+        "h": 304
+      },
+      "natural": [
+        1280,
+        720
+      ],
+      "fit": "cover",
+      "x": 131.14,
+      "y": 379.83,
+      "boxes": [
+        {
+          "width": 44,
+          "overlaps": [],
+          "clipped": false
+        },
+        {
+          "width": 132,
+          "overlaps": [],
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "legacy": false,
+      "viewport": [
+        680,
+        900
+      ],
+      "pins": [
+        {
+          "name": "Workshop",
+          "id": "workshop",
+          "position": "absolute",
+          "x": 138.5703125,
+          "y": 521.421875,
+          "w": 158.296875,
+          "h": 90.75
+        },
+        {
+          "name": "Canteen",
+          "id": "canteen",
+          "position": "absolute",
+          "x": 236.375,
+          "y": 414.578125,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "Library",
+          "id": "library",
+          "position": "absolute",
+          "x": 453.203125,
+          "y": 401.4375,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "Expedition gate",
+          "id": null,
+          "locked": "true",
+          "position": "absolute",
+          "x": 445.203125,
+          "y": 525.9375,
+          "w": 132,
+          "h": 62.9375
+        }
+      ],
+      "horizontalScroll": 0,
+      "bg": {
+        "x": 39,
+        "y": 334.125,
+        "w": 602,
+        "h": 337.75
+      },
+      "natural": [
+        1280,
+        720
+      ],
+      "fit": "cover",
+      "x": 141.34,
+      "y": 421.73,
+      "boxes": [
+        {
+          "width": 44,
+          "overlaps": [],
+          "clipped": false
+        },
+        {
+          "width": 132,
+          "overlaps": [],
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "legacy": false,
+      "viewport": [
+        844,
+        390
+      ],
+      "pins": [
+        {
+          "name": "Workshop",
+          "id": "workshop",
+          "position": "absolute",
+          "x": 199.8671875,
+          "y": 342.8125,
+          "w": 158.296875,
+          "h": 90.75
+        },
+        {
+          "name": "Canteen",
+          "id": "canteen",
+          "position": "absolute",
+          "x": 312,
+          "y": 214.140625,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "Library",
+          "id": "library",
+          "position": "absolute",
+          "x": 565.578125,
+          "y": 198.765625,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "Expedition gate",
+          "id": null,
+          "locked": "true",
+          "position": "absolute",
+          "x": 550.2734375,
+          "y": 353.53125,
+          "w": 143.859375,
+          "h": 47.34375
+        }
+      ],
+      "horizontalScroll": 0,
+      "bg": {
+        "x": 70,
+        "y": 116,
+        "w": 704,
+        "h": 395.125
+      },
+      "natural": [
+        1280,
+        720
+      ],
+      "fit": "cover",
+      "x": 189.68,
+      "y": 218.5225,
+      "boxes": [
+        {
+          "width": 44,
+          "overlaps": [],
+          "clipped": false
+        },
+        {
+          "width": 132,
+          "overlaps": [],
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "legacy": false,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pins": [
+        {
+          "name": "Workshop",
+          "id": "workshop",
+          "position": "absolute",
+          "x": 419.4921875,
+          "y": 441.40625,
+          "w": 158.296875,
+          "h": 90.75
+        },
+        {
+          "name": "Canteen",
+          "id": "canteen",
+          "position": "absolute",
+          "x": 530.5,
+          "y": 314.4375,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "Library",
+          "id": "library",
+          "position": "absolute",
+          "x": 781.1875,
+          "y": 299.25,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "Expedition gate",
+          "id": null,
+          "locked": "true",
+          "position": "absolute",
+          "x": 766.0078125,
+          "y": 452.25,
+          "w": 143.859375,
+          "h": 47.34375
+        }
+      ],
+      "horizontalScroll": 0,
+      "bg": {
+        "x": 292,
+        "y": 217.6875,
+        "w": 696,
+        "h": 390.625
+      },
+      "natural": [
+        1280,
+        720
+      ],
+      "fit": "cover",
+      "x": 410.32000000000005,
+      "y": 319.04,
+      "boxes": [
+        {
+          "width": 44,
+          "overlaps": [],
+          "clipped": false
+        },
+        {
+          "width": 132,
+          "overlaps": [],
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "legacy": false,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "pins": [
+        {
+          "name": "Workshop",
+          "id": "workshop",
+          "position": "absolute",
+          "x": 739.4921875,
+          "y": 621.40625,
+          "w": 158.296875,
+          "h": 90.75
+        },
+        {
+          "name": "Canteen",
+          "id": "canteen",
+          "position": "absolute",
+          "x": 850.5,
+          "y": 494.4375,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "Library",
+          "id": "library",
+          "position": "absolute",
+          "x": 1101.1875,
+          "y": 479.25,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "Expedition gate",
+          "id": null,
+          "locked": "true",
+          "position": "absolute",
+          "x": 1086.0078125,
+          "y": 632.25,
+          "w": 143.859375,
+          "h": 47.34375
+        }
+      ],
+      "horizontalScroll": 0,
+      "bg": {
+        "x": 612,
+        "y": 397.6875,
+        "w": 696,
+        "h": 390.625
+      },
+      "natural": [
+        1280,
+        720
+      ],
+      "fit": "cover",
+      "x": 730.32,
+      "y": 499.04,
+      "boxes": [
+        {
+          "width": 44,
+          "overlaps": [],
+          "clipped": false
+        },
+        {
+          "width": 132,
+          "overlaps": [],
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "legacy": false,
+      "viewport": [
+        2560,
+        1080
+      ],
+      "pins": [
+        {
+          "name": "Workshop",
+          "id": "workshop",
+          "position": "absolute",
+          "x": 1059.4921875,
+          "y": 621.40625,
+          "w": 158.296875,
+          "h": 90.75
+        },
+        {
+          "name": "Canteen",
+          "id": "canteen",
+          "position": "absolute",
+          "x": 1170.5,
+          "y": 494.4375,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "Library",
+          "id": "library",
+          "position": "absolute",
+          "x": 1421.1875,
+          "y": 479.25,
+          "w": 132,
+          "h": 47.34375
+        },
+        {
+          "name": "Expedition gate",
+          "id": null,
+          "locked": "true",
+          "position": "absolute",
+          "x": 1406.0078125,
+          "y": 632.25,
+          "w": 143.859375,
+          "h": 47.34375
+        }
+      ],
+      "horizontalScroll": 0,
+      "bg": {
+        "x": 932,
+        "y": 397.6875,
+        "w": 696,
+        "h": 390.625
+      },
+      "natural": [
+        1280,
+        720
+      ],
+      "fit": "cover",
+      "x": 1050.32,
+      "y": 499.04,
+      "boxes": [
+        {
+          "width": 44,
+          "overlaps": [],
+          "clipped": false
+        },
+        {
+          "width": 132,
+          "overlaps": [],
+          "clipped": false
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "legacy": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "pins": [
+        {
+          "name": "Workshop",
+          "id": null,
+          "position": "static",
+          "x": 51,
+          "y": 280.5,
+          "w": 139,
+          "h": 215.09375
+        },
+        {
+          "name": "Canteen",
+          "id": null,
+          "position": "static",
+          "x": 200,
+          "y": 319.21875,
+          "w": 139,
+          "h": 152.0625
+        },
+        {
+          "name": "Library",
+          "id": null,
+          "position": "static",
+          "x": 200,
+          "y": 534.4375,
+          "w": 139,
+          "h": 152.0625
+        }
+      ],
+      "horizontalScroll": 0
+    },
+    {
+      "lang": "en",
+      "legacy": true,
+      "viewport": [
+        1280,
+        720
+      ],
+      "pins": [
+        {
+          "name": "Workshop",
+          "id": null,
+          "position": "static",
+          "x": 320,
+          "y": 247,
+          "w": 202.65625,
+          "h": 232.921875
+        },
+        {
+          "name": "Canteen",
+          "id": null,
+          "position": "static",
+          "x": 538.65625,
+          "y": 328.0625,
+          "w": 202.671875,
+          "h": 169.875
+        },
+        {
+          "name": "Library",
+          "id": null,
+          "position": "static",
+          "x": 757.328125,
+          "y": 409.125,
+          "w": 202.671875,
+          "h": 169.875
+        }
+      ],
+      "horizontalScroll": 0
+    }
+  ],
+  "errors": [],
+  "clean": {
+    "restored": [
+      1356,
+      771
+    ],
+    "pageClosed": true,
+    "browserClosed": true
+  },
+  "closedPort": 52772
+}

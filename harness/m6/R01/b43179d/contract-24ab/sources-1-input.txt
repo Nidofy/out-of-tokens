@@ -1,0 +1,39 @@
+// Run at the reviewed repository root, with external originals read only.
+// Optional M6_USER_INPUTS = path to the two originals. M6_REVIEW_INPUTS = five external memos.
+import fs from 'node:fs'
+import path from 'node:path'
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+const sha=val=>createHash('sha256').update(val).digest('hex')
+const read=p=>fs.readFileSync(p,'utf8').replaceAll('\r','')
+const d=read('docs/M6_DECISIONS.md'),b=read('docs/M6_BASELINE.md'),r=d.slice(d.indexOf('## 7. R01'))
+const owner=process.env.M6_USER_INPUTS??'docs',memos=process.env.M6_REVIEW_INPUTS??'../docs'
+const ids=Array.from(r.matchAll(/^\| ((?:(?:T4|OPUS-R2|BDA)-)?\d{2}) \| (.+?) \| (.+?) \|$/gm),m=>m[1])
+assert.equal(ids.length,45)
+assert.equal(new Set(ids).size,45)
+const results=[],files={}
+for(const name of ['《Out of Tokens》M6 扩展项目计划书-初步版.md','《Out of Tokens》M6 扩展项目计划书.docx','M6_SILICON_METRO_UI_ART_PRELIMINARY_DESIGN.md']){
+ const digest=sha(fs.readFileSync(path.join(name.startsWith('M6')?memos:owner,name)))
+ assert((name.startsWith('M6')?d:b).includes(digest))
+ files[name]=digest
+}
+for(const [name,prefix,total] of [
+ ['M6_R2_0835896_T4_INDEPENDENT_REVIEW.md','T4-',8],['M6_R2_0835896_OPUS55_T4_REVIEW.md','',24],
+ ['M6_R2_BDAEDA0_T4_REREVIEW.md','BDA-',3],['M6_R2_BDAEDA0_OPUS55_T4_REREVIEW.md','OPUS-R2-',10]]){
+ const source=path.join(memos,name),bytes=fs.readFileSync(source)
+ files[name]=sha(bytes)
+ assert(d.includes(files[name]))
+ const lines=read(source).split('\n')
+ for(let i=1;i<=total;i++){
+  const tag=prefix+String(i).padStart(2,'0'),id='M6R2-'+tag
+  const n=lines.findIndex(line=>line.replaceAll('*','').replaceAll(String.fromCharCode(96),'').match(new RegExp('(?:^\\| |- )'+id+'(?: \\| |（)P[0-3]')))
+  assert(n>=0,id+' in '+name)
+  const sev=lines[n].match(/P[0-3]/)[0]
+  assert.equal(d.split(id+' '+sev).length,2,id)
+  const at=d.split('\n').findIndex(s=>s.startsWith('| '+tag+' | '))
+  assert(ids.includes(tag)&&at>0,id)
+  results.push({id,sev,name,line:n+1,reviewed:d.split('\n')[at].split('|').at(-2).trim(),responseLine:at+1})
+ }
+}
+assert.deepEqual(ids,results.map(x=>x.id.slice(5)))
+console.log(JSON.stringify({files,count:results.length,bySeverity:Object.fromEntries(Object.entries(Object.groupBy(results,r=>r.sev)).map(([k,v])=>[k,v.length])),results},null,2))

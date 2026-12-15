@@ -1,0 +1,77 @@
+// Paper arithmetic against the frozen examples, no stateful market or campaign.
+import assert from 'node:assert/strict'
+import {loadFullContent} from './packages/oot-content/dist/index.js'
+import {draw} from './packages/oot-core/dist/index.js'
+const c=loadFullContent(), h=(a,b)=>Math.floor((a*2+b)/(b*2))
+const tests=[]
+for(const [id,weight] of [['qwen.2.5',[5,15,5,30,40,5]],['qwen.2.5',[25,5,30,0,0,40]],
+  ['kimi.1.5',[25,5,30,0,0,40]],['kimi.k2',[25,5,30,0,0,40]],['gemini.flash',[5,15,5,30,40,5]],
+  ['bluewhale.v3',[5,15,5,30,40,5]]]){
+  const v=c.versions.find(x=>x.id===id)
+  const m=['code','write','reason','create','media','recall'].reduce((n,k,i)=>n+v.skills[k]*weight[i],0)
+  const [am,pm]=v.rhythm.map(x=>Math.round(100*x))
+  const speed=Math.round(100*v.speed)
+  const morning=h(m*speed*am,10000),afternoon=h(m*speed*pm,10000)
+  const energy59=h(m*speed*am*85,1000000),ref=h(m*speed*(am+pm),20000)
+  const tenths=h(m*Math.round(10*v.speed)*Math.round(5*(v.rhythm[0]+v.rhythm[1])),100)
+  tests.push({id,weight,m,speed,am,pm,morning,afternoon,energy59,ref,tenths})
+}
+assert.deepEqual([tests[0].morning,tests[0].afternoon,tests[0].ref],[713,594,653])
+assert.deepEqual([tests[2].energy59,tests[2].morning,tests[2].ref],[493,580,653])
+assert.notEqual(tests[3].ref,tests[3].tenths)
+for(const i of [0,1,2,4,5])assert.equal(tests[i].ref,tests[i].tenths)
+assert.equal(tests[0].ref+tests[5].ref,1027)
+const contributions=[tests[5].afternoon,600-tests[5].afternoon]
+assert.deepEqual(contributions,[332,268])
+// One hundred thousand units = 1000 WP, so +1 is 0.001 percentage point.
+const loads=[]
+for(const units of [99000,100000,101000,101490,101500,115000,130000,130001,131000]){
+  const denied=100*units>130*100000
+  const penalty=denied?null:Math.min(10,h(Math.max(0,units-100000),3000))
+  loads.push({units,denied,penalty,rawPercent:units/1000,feature:Math.min(100,h(units,1000))})
+}
+assert.deepEqual(loads.map(r=>r.penalty),[0,0,0,0,1,5,10,null,null])
+const phased=[2,3].map(n=>({n,demand:20*n,slotsPerPhase:6,wpPerSlot:5,
+  peak:20/30,peakSecondOccupied:40/30,incorrectAggregate:n*20/30}))
+const gross=[]
+for(const cost of [7600,7551,7550,7500]){
+  const g=h(100*(10000-cost),10000)
+  gross.push({income:10000,cost,g,floorApplies:g<25})
+}
+assert.deepEqual(gross.map(x=>x.g),[24,24,25,25])
+const buckets=[]
+for(const target of [0,675,676,931]){
+  const lo=Math.ceil(target*2**32/932),hi=Math.ceil((target+1)*2**32/932)-1
+  for(const u of [lo,hi])assert.equal(Math.floor(u*932/2**32),target)
+  buckets.push({target,lo,hi,action:target<676?0:1})
+}
+assert.equal(buckets[1].hi+1,buckets[2].lo)
+assert.equal(676/(676+4*169),.5)
+const prices=[]
+for(const [upper,ideal,allowed,min,max] of [[1050,900,true,800,1100],[850,850,true,800,1100],[850,800,true,800,1100],
+  [850,825,false,900,1100],[850,850,true,800,840],[851,850,true,800,1100]]){
+  const low=upper<=850&&allowed&&min<=850&&max>=850?850:900
+  const legal=low>=min&&low<=max
+  const P=100-h(Math.abs(low-ideal),4),P900=100-h(Math.abs(900-ideal),4)
+  prices.push({upper,ideal,min,max,low,legal,weightedDeltaVs900:legal&&min<=900&&max>=900?20*(P-P900)/100:null})
+}
+assert.deepEqual(prices.map(x=>x.low),[900,850,850,900,900,900])
+assert.deepEqual(prices.map(x=>x.weightedDeltaVs900),[0,2.6,2.4,0,null,0])
+const u32=[0,41,0x4d360001,0xffffffff].map(seed=>{
+  const vector=[]
+  for(let salt=0x4d360001;salt<=0x4d360006;salt++){
+    let n=(seed^salt)>>>0
+    n=Math.imul(n^(n>>>16),0x21f0aaad)
+    n=Math.imul(n^(n>>>15),0x735a2d97)
+    const initial=(n^(n>>>15))>>>0||1
+    const copy={rng:{board:initial}}
+    const first=draw(copy,'board')*2**32, second=draw(copy,'board')*2**32
+    assert.equal(second,copy.rng.board)
+    vector.push({salt,initial,first,second})
+  }
+  assert.equal(new Set(vector.map(v=>v.initial)).size,6)
+  return {seed,vector}
+})
+assert.equal(u32[2].vector[0].initial,1)
+console.log(JSON.stringify({scope:'R01 design vectors. Actual draw runs only on disposable one-number copies. No M6 implementation or validation seeds.',
+  tests,contributions,loads,phased,gross,buckets,prices,u32},null,2))

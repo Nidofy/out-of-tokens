@@ -1,0 +1,48 @@
+// Read-only R01 arithmetic from the two historical examples, not game logic.
+import assert from 'node:assert/strict'
+import {deadlineAfterWorkSlots as deadline} from './packages/oot-core/dist/index.js'
+const half=(n,d)=>Number((2n*BigInt(n)+BigInt(d))/(2n*BigInt(d)))
+const amounts=[]
+for(const [R,T,W,w,p,expected] of [
+  [200000,200000,4000,4000,1000,[166000,166000,49800,116200,49800,-99600,800]],
+  [200000,200000,4000,400,1000,[16600,16600,4980,11620,4980,-9960,80]],
+  [200000,200000,4000,1000,1150,[41500,47725,14318,33407,12450,-26768,200]],
+  [200000,50000,8000,1000,1150,[20750,23863,7159,16704,6225,-13384,200]],
+  [350000,120000,8000,1000,1350,[36313,49022,14707,34315,10894,-25601,200]]
+]){
+  const n=BigInt(R)*830n*BigInt(w),d=1000n*BigInt(W)
+  const penaltyBase=half(n,d),fee=half(n*BigInt(p),d*1000n)
+  const advance=half(fee*300,1000),fine=half(penaltyBase*300,1000),tail=fee-advance,breach=-advance-fine
+  const extra=half(20*w,100)
+  assert.deepEqual([penaltyBase,fee,advance,tail,fine,breach,extra],expected)
+  assert.equal(advance+tail,fee)
+  assert.equal(advance+breach,-fine)
+  assert.equal(w+extra,Math.round(w*1.2))
+  amounts.push({R,T,W,w,p,factor:R*w*p/(T*W*1000),penaltyBase,fee,advance,tail,fine,breach,
+    advance50:half(fee*500,1000),workWP:w/100,afterRework:(w+extra)/100,late1:half(fee*9,10)-advance,
+    late1GoodRetainerCrm:half(BigInt(fee)*9n*115n*12n,10n*100n*10n)-advance})
+}
+const windows=[]
+for(const [tag,s,k,ext] of [
+  ['am',0,6,0],['pm',1,6,0],['night',3,6,0],['phase1',1,6,2],
+  ['phase2-ci',14,6,0],['phase2-no-ci',15,6,0],['phase2-retainer',29,6,0],['late-sign',19,6,0],
+  ['book',12,8,0],['book-phase2',28,8,0]
+]){
+  const due=deadline(s,k+ext),slots=Array.from({length:due-s},(_,i)=>s+i).filter(t=>t%4<2)
+  assert.equal(slots.length,k+ext)
+  assert.equal(slots.at(-1)+1,due)
+  windows.push({tag,start:s,slots,due,duration:2*(k+ext),breachFirst:due+k+ext+1})
+}
+const partial=amounts[2]
+// Rounding separately is not equivalent. Find a small positive witness.
+let wrong
+for(let cents=1;cents<5000;cents++){
+  const n=cents*830*10,d=1000*40
+  const direct=half(n*1150,d*1000),double=half(half(n,d)*1150,1000)
+  if(direct!==double){wrong={cents,direct,double};break}
+}
+assert(wrong)
+const canAccept=[[4000],[4001],[2000,2000],[2000,2001],[1000],[4000+1000]].map(a=>a.reduce((n,x)=>n+x,0)<=4000)
+assert.deepEqual(canAccept,[true,false,true,false,true,false])
+assert.equal(partial.advance,14318)
+console.log(JSON.stringify({scope:'design amounts in cents, work stored in hundredths, actual existing deadline helper',amounts,windows,wrong,canAccept},null,2))

@@ -1,0 +1,59 @@
+// Only existing production commands and public entry points, on disposable in-memory states.
+import assert from 'node:assert/strict'
+import {createInitialState,dispatchCommand,liquidCash,getViewModel} from './packages/oot-core/dist/index.js'
+import {loadFullContent} from './packages/oot-content/dist/index.js'
+import {hash} from './packages/oot-persistence/dist/index.js'
+const c=loadFullContent()
+const ordinary=c.commissions.filter(t=>!t.offerOnly&&['multi','retainer'].includes(t.delivery)&&(t.minChapter??0)<=3)
+const rows=[]
+for(const t of ordinary){
+  const s=createInitialState(c,41)
+  // Controlled boundary, reuse a posted shell and replace only test setup fields.
+  Object.assign(s.campaign,{chapter:3,chapterStarted:112,completed:[0,1,2],chapterZero:'passed'})
+  Object.assign(s,{cash:-1,absoluteSlot:112,debtPaid:true,crisisSince:112})
+  const j=s.jobs[0]
+  Object.assign(j,{template:t.id,id:'112-0',posted:112,work:t.workload,hidden:t.requirements?.length??0})
+  const terms=t.workload+(t.requirements??[]).reduce((sum,r)=>sum+r.work,0)
+  const all=terms*t.phases
+  const start=hash(s),r=dispatchCommand(s,{type:'accept',job:j.id},c)
+  assert.equal(r.error,all<=40?null:'CRISIS_SMALL_ONLY')
+  assert.equal(start,hash(s))
+  if(r.error){assert.equal(r.state,s);assert.deepEqual(r.events,[])}
+  else{
+    assert.equal(r.state.jobs[0].work,terms)
+    assert.equal(liquidCash(s),liquidCash(r.state))
+    assert.equal(s.rng.board,r.state.rng.board)
+  }
+  rows.push({id:t.id,work:t.workload,terms,phases:t.phases,total:all,result:r.error??'accepted'})
+}
+const a=createInitialState(c,41)
+const b=dispatchCommand(a,{type:'loan',amount:100},c).state
+const h=hash(b)
+const legal=dispatchCommand(b,{type:'advance'},c)
+assert.equal(legal.error,null)
+assert.equal(h,hash(b))
+const alias=legal.state.ledger[0]===b.ledger[0]
+const synth=structuredClone(b),mutable={events:[{id:'private-probe'}]}
+synth.campaign.city=structuredClone(mutable)
+synth.campaign.fallback=structuredClone(mutable)
+synth.jobs[0].cityTerms=structuredClone(mutable)
+const cc=structuredClone(c)
+cc.campaign.city=structuredClone(mutable)
+const vm=getViewModel(synth,cc),future=dispatchCommand(synth,{type:'advance'},cc)
+const leak={
+  productionLedgerReference:alias,
+  productionClarifyRng:Object.hasOwn(getViewModel(b,c).campaign,'clarifyRng'),
+  hypotheticalCityShared:synth.campaign.city===vm.campaign.city,
+  hypotheticalCatalogShared:cc.campaign.city===vm.catalog.city,
+  hypotheticalFallbackShared:synth.campaign.fallback===vm.campaign.fallback,
+  hypotheticalJobShared:synth.jobs[0].cityTerms===vm.jobs[0].cityTerms,
+  hypotheticalNextSharesTerms:synth.jobs[0].cityTerms===future.state.jobs[0].cityTerms
+}
+assert(Object.values(leak).every(Boolean))
+const denied=dispatchCommand(b,{type:'city',action:'confirm-contract',tenderId:'none',expectedVersion:0},c)
+assert.equal(denied.error,'UNSUPPORTED_COMMAND')
+assert.equal(denied.state,b)
+assert.deepEqual(denied.events,[])
+assert.equal(hash(b),h)
+console.log(JSON.stringify({scope:'office-2 controlled cases, no new engine or content',rows,pass:rows.filter(x=>x.result==='accepted').length,
+  testDebt:100,leak,cityError:denied.error},null,2))

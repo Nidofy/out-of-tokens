@@ -1,0 +1,29 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+const dir='harness/m6/R01/b43179d/contract-24ab',read=p=>JSON.parse(fs.readFileSync(p,'utf8'))
+const checksum=o=>createHash('sha256').update(JSON.stringify(o)).digest('hex')
+const builds=['harness/m6/R00/3f9dd43/20261215-24ab/final/build.json',dir+'/before/build.json',dir+'/final/build.json'].map(read)
+const logs=['harness/m6/R00/3f9dd43/20261215-24ab/before/traces.json',dir+'/before/traces.json',dir+'/final/traces.json'].map(read)
+assert.deepEqual(builds[0],builds[1])
+assert.deepEqual(builds[0],builds[2])
+assert.deepEqual(logs[0],logs[1])
+assert.deepEqual(logs[0],logs[2])
+assert.deepEqual(read(dir+'/sources-1/result.json'),read(dir+'/final/sources.json'))
+const old=read(dir+'/old-850/result.json')
+assert.equal(old.historical.exit,0)
+assert.equal(old.negative.exit,1)
+const v=read(dir+'/map-1/result.json')
+assert(v.passed&&v.rows.length===22&&v.clean.pageClosed&&v.clean.browserClosed&&!v.errors.length)
+const doc=n=>fs.readFileSync('docs/M6_'+n+'.md','utf8').replaceAll('\r','')
+const h=s=>s.split('\n').filter(x=>/^## \d+\. /.test(x)).map(x=>Number(x.split('.')[0].slice(3)))
+for(const name of ['BALANCE_PROTOCOL','DECISIONS','SYSTEM_DESIGN','ACCEPTANCE']){
+ const a=h(doc(name))
+ assert.deepEqual(a,Array.from({length:a.length},(_,i)=>i+1))
+}
+const before=read(dir+'/before/build.json'),risks=read(dir+'/projection-1/result.json')
+assert.equal(risks.statePaths.length,3)
+assert.equal(risks.contentPaths.length,2)
+const total=Object.values(logs[0].traces).reduce((sum,t)=>sum+t.steps.length,0)
+assert.equal(total,1033)
+console.log(JSON.stringify({engineVersion:before.engineVersion,sources:read(dir+'/sources-1/result.json').count,builds:builds.map(checksum),logs:logs.map(checksum),total,map:v.rows.length,retainedNegative:old.negative.exit,consumed:0},null,2))

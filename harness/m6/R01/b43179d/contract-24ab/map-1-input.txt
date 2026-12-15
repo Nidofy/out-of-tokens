@@ -1,0 +1,81 @@
+// Existing production Web only. Observe current map rectangles. No additional UI, CSS, screenshots or performance batches.
+import assert from 'node:assert/strict'
+import {readFileSync,writeFileSync} from 'node:fs'
+import {join,resolve} from 'node:path'
+import {serve,openWindow,json,sha} from './harness/phase2/vf5-local.mjs'
+const {offline}=json('harness/m6/R00/3f9dd43/20261215-24ab/final/build.json')
+const dir=resolve('apps/web/dist'),files={...offline.items,...offline.extra}
+for(const [f,a] of Object.entries(files))assert.equal(sha(readFileSync(join(dir,f))),a.sha256)
+const server=await serve({app:{dir,files}}),url=server.url('app','pins')
+const rows=[],errors=[]
+let win,clean,last,passed=false
+try{
+  win=await openWindow(true)
+  const {page}=win
+  page.on('pageerror',e=>errors.push(String(e)))
+  await page.goto(url+'offline-assets.json')
+  for(const lang of ['zh','en']){
+    await page.evaluate(x=>localStorage.setItem('oot-display-locale',x==='en'?'1':'0'),lang)
+    for(const legacy of [false,true]){
+      await page.setViewportSize({width:1280,height:720})
+      await page.goto(url+(legacy?'?story=legacy':''),{waitUntil:'domcontentloaded'})
+      await page.waitForSelector('.studio-dock button',{timeout:10000})
+      await page.waitForSelector('canvas',{timeout:10000})
+      await page.keyboard.press('m')
+      await page.waitForSelector(legacy?'.map-dialog .world-map button':'.map-dialog .ui2-map-pin',{timeout:7000})
+      if(!legacy)await page.locator('.ui2-town-map-bg').evaluate(el=>el.decode())
+      await page.evaluate(()=>document.fonts.ready.then(()=>true))
+      const dims=legacy?[[390,844],[1280,720]]:[[390,844],[560,800],[619,800],[620,800],[680,900],[844,390],[1280,720],[1920,1080],[2560,1080]]
+      for(const [width,height] of dims){
+        await page.setViewportSize({width,height})
+        const result=await page.evaluate(async()=>{
+          await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))
+          const dialog=document.querySelector('.map-dialog')
+          const img=dialog.querySelector('.ui2-town-map-bg')
+          const buttons=[...dialog.querySelectorAll('.ui2-map-pin,.world-map button')]
+          const box=el=>{
+            const {x,y,width:w,height:h}=el.getBoundingClientRect()
+            return {x,y,w,h}
+          }
+          const pins=buttons.map(q=>({name:q.querySelector('b')?.textContent,id:q.dataset.scene??null,
+            locked:q.dataset.locked,position:getComputedStyle(q).position,...box(q)}))
+          const result={viewport:[innerWidth,innerHeight],pins,horizontalScroll:dialog.scrollWidth-dialog.clientWidth}
+          if(!img)return result
+          const bg=box(img),[iw,ih]=[img.naturalWidth,img.naturalHeight]
+          const factor=Math.max(bg.w/iw,bg.h/ih)
+          const x=bg.x+bg.w/2+(.17-.5)*iw*factor,y=bg.y+bg.h/2+(.26-.5)*ih*factor
+          // Hypothetical minimum 44 x 44 target, then a larger text label, both with 4 px focus clearance.
+          const boxes=[44,132].map(w=>{
+            const dx=w/2+4,dy=26
+            const overlaps=pins.flatMap((p,i)=>(x+dx>p.x&&x-dx<p.x+p.w&&y+dy>p.y&&y-dy<p.y+p.h)?[i]:[])
+            return {width:w,overlaps,clipped:x-dx<bg.x||x+dx>bg.x+bg.w||y-dy<bg.y||y+dy>bg.y+bg.h}
+          })
+          return {...result,bg,natural:[iw,ih],fit:getComputedStyle(img).objectFit,x,y,boxes}
+        })
+        rows.push({lang,legacy,...result})
+        assert.deepEqual(result.viewport,[width,height])
+        assert.equal(result.pins.length,legacy?3:4)
+        if(!legacy){
+          assert.equal(result.fit,'cover')
+          assert.deepEqual(result.natural,[1280,720])
+          assert.equal(result.pins[0].position,width<=619?'static':'absolute')
+          assert.equal(result.pins[3].locked,'true')
+        }
+      }
+      await page.keyboard.press('Escape')
+      await page.waitForSelector('.map-dialog',{state:'hidden',timeout:3500})
+    }
+  }
+  assert.deepEqual(errors,[])
+  assert.notEqual(rows[0].pins[0].name,rows.at(-1).pins[0].name)
+  passed=true
+}catch(e){
+  last=await win?.page.locator('body').innerText({timeout:500}).then(x=>x.slice(0,250)).catch(()=>null)
+  throw e
+}finally{
+  try{if(win)clean=await win.close()}finally{
+    await server.close()
+    console.log(JSON.stringify({scope:'Chapter 0 present Web, observed pins and hypothetical footprint only. No new map controls or city test.',passed,
+      key:offline.key,url,env:win?.env,rows,last,errors,clean,closedPort:server.port},null,2))
+  }
+}

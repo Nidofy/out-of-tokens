@@ -1,0 +1,46 @@
+// Version-only hash arithmetic on the unmodified 0.16.4 build. No target engine or data.
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {loadFullContent} from './packages/oot-content/dist/index.js'
+import {engineVersion,createInitialState,dispatchCommand,getViewModel} from './packages/oot-core/dist/index.js'
+import {hash} from './packages/oot-persistence/dist/index.js'
+assert.equal(engineVersion,'0.16.4')
+const c=loadFullContent()
+const source='harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-check/traces.json'
+const {traces}=JSON.parse(fs.readFileSync(source,'utf8'))
+const label='0.17.0-dev.r10'
+function owners(v,p='',map=new Map()){
+  if(v&&typeof v==='object'&&!map.has(v)){
+    map.set(v,p.replace(/\[\d+\]/g,'[]'))
+    for(const key of Object.keys(v))owners(v[key],Array.isArray(v)?p+'['+key+']':p+'.'+key,map)
+  }
+  return map
+}
+function intersection(a,b,set){
+  for(const [item,path] of a)if(b.has(item))set.add(path+' -> '+b.get(item))
+}
+const statePaths=new Set(),viewPaths=new Set(),contentPaths=new Set(),known=owners(c)
+const expected={}
+for(const [name,t] of Object.entries(traces)){
+  let s=createInitialState(c,t.seed)
+  const expectedHashes=[]
+  for(const [n,step] of t.steps.entries()){
+    if(n){
+      const before=owners(s),r=dispatchCommand(s,t.commands[n-1],c)
+      assert.equal(r.error,null)
+      assert.equal(hash(s),t.steps[n-1].state)
+      s=r.state
+      intersection(before,owners(s),statePaths)
+    }
+    assert.equal(hash(s),step.state)
+    expectedHashes.push(hash({...s,engineVersion:label}))
+    if(n===t.steps.length-1||n%30===0||s.pending){
+      const vm=owners(getViewModel(s,c))
+      intersection(owners(s),vm,viewPaths)
+      intersection(known,vm,contentPaths)
+    }
+  }
+  expected[name]={actual:hash(s),expectedHashes,last:expectedHashes.at(-1),count:expectedHashes.length,listHash:hash(expectedHashes)}
+}
+assert.equal(Object.values(expected).reduce((n,t)=>n+t.count,0),1033)
+console.log(JSON.stringify({source,engineVersion,label,note:'Version substitution only. No M6 executed. State reference discovery on every transition. VM references sampled on initial, every 30th, pending and last frames.',statePaths:[...statePaths].sort(),viewPaths:[...viewPaths].sort(),contentPaths:[...contentPaths].sort(),expected},null,2))

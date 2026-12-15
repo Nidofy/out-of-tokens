@@ -1,0 +1,1 @@
+$ Get-Content -LiteralPath "harness/m6/R01/b43179d/contract-24ab/boundaries-1-input.txt" -Raw -Encoding utf8 | node --input-type=module => result.json exit=0

@@ -1,0 +1,100 @@
+// R01 evidence. Run only on the reviewed baseline. No production changes.
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {loadFullContent} from './packages/oot-content/dist/index.js'
+import {engineVersion,createInitialState,dispatchCommand,liquidCash,getViewModel} from './packages/oot-core/dist/index.js'
+import {replay,save,restore,hash,extractMigrationSnapshot,applyMigrationSnapshot} from './packages/oot-persistence/dist/index.js'
+const c=loadFullContent(),base='harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/'
+const read=p=>JSON.parse(fs.readFileSync(base+p+'.json','utf8'))
+const [prior,final]=['traces-entry','w3-check/traces'].map(read)
+assert.equal(engineVersion,'0.16.4')
+const trajectories={}
+for(const [name,t] of Object.entries(final.traces)){
+  const old=prior.traces[name]
+  assert.equal(hash(t.commands),old.commandsHash)
+  let s=createInitialState(c,t.seed)
+  const marks={},differences=[]
+  const observe=(n,events,scope)=>{
+    const {engineVersion:e,contentVersion:cv,...other}=s
+    const original=old.steps[n], step=t.steps[n]
+    assert.equal(hash(s),step.state)
+    assert.equal(hash({...s,engineVersion:'0.16.0',contentVersion:'office-2'}),original.state)
+    assert.equal(hash(other),original.projection)
+    assert.equal(hash(other),step.projection)
+    assert.equal(hash(events),original.events)
+    assert.deepEqual({...s.rng,clarify:s.campaign.clarifyRng},original.rng)
+    assert.equal(hash(s.ledger),original.ledger)
+    assert.equal(hash(s.resources),original.resources)
+    if(n)assert(!s.campaign.city)
+    if(step.state!==original.state)differences.push(n)
+    for(const key of scope)if(!Object.hasOwn(marks,key))marks[key]={prefix:n,slot:s.absoluteSlot,command:t.commands[n-1]??null,
+      pending:s.pending?.card??null,chapter:s.campaign.chapter,before:original.state,after:step.state,projection:step.projection,
+      ledger:step.ledger,resources:step.resources,rng:step.rng}
+  }
+  observe(0,[],['initial'])
+  for(const [i,cmd] of t.commands.entries()){
+    const oldSlot=s.absoluteSlot,r=dispatchCommand(s,cmd,c)
+    assert.equal(r.error,null)
+    s=r.state
+    const tags=[cmd.action??cmd.type,...r.events.map(x=>x.type)]
+    if(s.pending){
+      assert.equal(s.absoluteSlot,oldSlot)
+      assert.equal(t.commands[i+1].type,'choose')
+    }
+    if(cmd.type==='choose')assert.equal(s.absoluteSlot,oldSlot+1)
+    if(s.absoluteSlot===oldSlot+1&&!(s.absoluteSlot%4)){
+      assert.equal(s.jobs.filter(j=>j.status==='posted'&&j.posted===s.absoluteSlot).length,5)
+      tags.push('board')
+    }
+    if(i===t.commands.length-1)tags.push('end')
+    observe(i+1,r.events,tags)
+  }
+  assert.equal(differences.length,t.commands.length+1)
+  if(name!=='restart')for(const k of ['board','clarify','ClarificationMiss','Clarified','PendingChoice','choose','rework','WeekEnd','chapter'])assert(marks[k],k)
+  trajectories[name]={seed:t.seed,commandsHash:t.commandsHash,n:t.commands.length,oldFinal:old.final,newFinal:t.final,
+    versionDifferences: differences.length,otherDifferences:0,hits:t.hits,marks}
+}
+const t=final.traces['build-2'],sources={}
+for(const [k,{suffix,strict}] of Object.entries(final.A03.outcomes)){
+  const seq=[...t.commands,...suffix],s=replay(c,t.seed,seq)
+  assert.equal(hash(s),strict)
+  const text=save(c,t.seed,seq,s)
+  const oldTag=JSON.stringify({...JSON.parse(text),engineVersion:'0.16.0'})
+  assert.throws(()=>restore(c,oldTag),/INCOMPATIBLE_SAVE/)
+  assert.throws(()=>restore(c,JSON.stringify({...JSON.parse(text),stateHash:'0'.repeat(64)})),/HASH_MISMATCH/)
+  const snap=extractMigrationSnapshot(s),raw=applyMigrationSnapshot(c,snap)
+  const inherit=restore(c,save(c,t.seed,[],raw,snap))
+  assert.equal(inherit.state.campaign.finale.bids.length,0)
+  assert.equal(inherit.state.campaign.projects.incubator,undefined)
+  const cash=Math.round(s.cash*100),loan=Math.round(s.loan*100),open=s.jobs.filter(j=>['accepted','working','waiting','review'].includes(j.status))
+  const unearned=open.reduce((n,j)=>n+Math.round(j.advance*100),0)
+  const liquid=Math.round(liquidCash(s)*100),electricity=Math.round(s.electricity*100)
+  assert.equal(liquid,cash-loan-unearned)
+  assert.equal(liquid-electricity,544052)
+  const office=s.campaign.office
+  assert.equal(office.items.length,7)
+  const vm=getViewModel(s,c)
+  assert.equal(vm.campaign.clarifyRng,s.campaign.clarifyRng)
+  sources[k]={prefix:seq.length,hash:hash(s),absoluteSlot:s.absoluteSlot,cash,loan,unearned,liquid,electricity,
+    expectedNetCents:liquid-electricity,quota:s.quota,purchased:s.purchased,open:open.map(j=>[j.id,j.status,j.advance]),
+    bids:s.campaign.finale.bids,project:s.campaign.projects.incubator,office:{items:office.items,revision:office.revision,nextId:office.nextId},
+    v1:{snapshotHash:hash(snap),baseStateHash:hash(raw),liquidCents:Math.round(liquidCash(raw)*100),bids:raw.campaign.finale.bids,
+      projects:raw.campaign.projects,slot:raw.absoluteSlot,office:raw.campaign.office.items.length},
+    strict:hash(restore(c,text).state)===hash(s),exposesClarifyRng:Object.hasOwn(vm.campaign,'clarifyRng')}
+}
+const debt=final.A03.debtCase
+const boundaries=[]
+for(const n of [27,55]){
+  const seq=[...debt.commands.slice(0,n),{type:'loan',amount:1000}]
+  const source=replay(c,3,seq)
+  const saved=restore(c,save(c,3,seq,source)).state
+  const r=dispatchCommand(saved,{type:'advance'},c)
+  assert.equal(r.error,null)
+  const charges=r.state.ledger.slice(saved.ledger.length)
+  assert.deepEqual(charges.map(x=>x.amount),n===55?[-2300,-50,-8000]:[-2300,-50])
+  const expected=Math.round((liquidCash(saved)-saved.electricity)*100)
+  boundaries.push({slot:n,oldHash:hash(saved),strictCharges:charges,actualCash:saved.cash,loan:saved.loan,unpaid:saved.electricity,
+    expectedMigrationOnly:{netCents:expected,nextIfUnchanged:expected-230000-(n===55?800000:0)}})
+}
+console.log(JSON.stringify({scope:'A02/A03 v1 evidence. expectedNetCents and expectedMigrationOnly are design arithmetic. No v2 implementation.',
+  trajectories,sources,boundaries},null,2))

@@ -1,0 +1,6 @@
+$ node harness/phase2/verify-planning.mjs => planning.log exit=0
+$ git rev-parse HEAD => input.log exit=0
+$ git diff --exit-code 3f9dd438aef11a2e8460ff457692a301e8172c32 HEAD -- apps packages content art scripts package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json eslint.config.js => product.log exit=0
+$ node harness/phase2/traces.mjs "$run/traces-entry.json" => traces.json exit=0
+$ pnpm exec tsx harness/phase2/manifest.mjs => build.json exit=0
+$ Get-Content -Raw -Encoding utf8 -LiteralPath "harness/m6/R00/b43179d/record-24ab/refs-input.txt" | node --input-type=module => r00.json exit=0

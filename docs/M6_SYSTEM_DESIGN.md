@@ -45,9 +45,13 @@ Web 运行时调用顺序保持 `host → GameSession.send → dispatchCommand �
 1. 现有 parse、破产、结局、版本、pending 检查先行。已抽到事件的 advance 只保存 pending，不结算城市。choose 成功才进 resolve。普通指令、反复读档、打开界面、预览、领奖均不走市场 tick。
 2. 在槽 s 开始按原顺序恢复 waiting、处理既有 working，包括已签城市 Job。再按 ID 处理未完成 Demo，使用同一局部剩余算力、quota、purchased、worked。先完成正式合同是玩家可见的优先级。事件只影响原目标 Job。
 3. 沿用原加班、夜间清理、饥饿、日周结、旧债和超期。以槽首占用及本槽实际出勤判定恢复，再推进一次时钟。外派和现场出席令 actor.busyUntil=s+1，沿用已有忙碌互斥。提前答完也保留当槽 owner，不造零额 resources、XP 或负载。只在 s+1 释放本次占用，不能清掉别的锁。
-4. 在新边界 n=s+1，先处理正式履约终态，再收外派回报、Demo 完成、释放过期锁。按 tenderId 截标和处理答辩、签约超时。再推进已有对手项目，结算到期结果。刚授予的项目下一槽才开工。按 orgId 更新客户压力，周界先兑现上周预告再排下周机会。清失效报告、归档并写 lastResolvedSlot=n。该步骤只允许从 resolve 成功路径调用一次。
+4. 在新边界 n=s+1，先处理正式履约终态，再收外派回报、Demo 完成、释放过期锁。按 tenderId 截标和处理答辩、签约超时。再推进已有对手项目，结算到期结果。刚授予的项目下一槽才开工。按 orgId 更新客户压力，周界先兑现上周预告，再排本周业务与下周预告。仅在公告到期槽发布本轮公开标。清失效报告、归档并写 lastResolvedSlot=n。该步骤只允许从 resolve 成功路径调用一次。
 5. 非结槽的 deliver、拒签、撤标及即时答辩结果走同一终态处理函数，在对应命令内完成。按旧→新状态边沿发事件，禁止每条命令扫描重复发奖。保留 SLA、tickCampaign、reserveOffice、crisis 尾部校验。任何失败丢弃整个候选，包括抽样、临时占位和事件。
 6. 若进入破产，城市未决事项随本局冻结，重开走现行 restart，仅继承原有项目允许的图鉴与创始人经验。结局冻结期间无法借城市操作推进，显式 endless 后恢复并逐槽检查 challengeAllows。
+
+**入城和周界分开计时**　R13 起启用的存档在 u=unlockedAtSlot 发首次公告，后续公开公告到期槽固定 u+28k（k≥1）。相同入城事务内只发一次，不随日刷、开面板、切档或重放追加。城市时间沿用绝对槽。计数、压力回归、趋势和维护单使用自然周 [28w,28w+28)，入城只初始化本周，不回放过去的周结。结槽恰逢周界时，先到期结算，再兑现趋势、排当周维护和预告，最后发布此槽到期的公告及有来源的后续。与首次入城同槽只初始化一次。半周入城给中性首周和下周预告，R13 固定切片不抽趋势或维护单。存档记录已排日期与已发 ID，不能由 UI 按周重复生成。第 3 章保底使用独立 anchor，见 §5。
+
+例如 u=126，首单在 138 截标，若答辩到时才决出则签约最迟到 146 前，140 换周不改条款或增发，下一公开公告在 154。u=139 时首单 151 截，实际工作机会由绝对槽决定，不能套用周一教学表。首个机会与进入第 2 章在同一原子命令完成，任何尾部校验失败都不能消费发单流水号。
 
 ### 3.2 一个可用性服务，多种行为
 
@@ -132,6 +136,35 @@ estimateResources、forecastAssignment、previewPeriod、activityEffects、getVi
 
 第 2 章仍需本章三期 retainer 末期质量 ≥80 及两项高级版本，第 4 章沿用两类纪念物、研究 ≥30、净偿付 ≥6000。保留 requiredForChapter。完整内容启用 city 后核心拒绝新增 campaign/bid（LEGACY_BID_DISABLED），Web 同步关入口。无 city 定义的旧夹具保持旧行为。
 
+### 首期、续期与末期的反例
+
+[当前源码](../packages/oot-core/src/simulation.ts)仍按旧模板工作。以下是 R13、R20、R30 必须实现的差分，未声明可运行。金额和期限的[输入](../harness/m6/R01/b43179d/contract-24ab/terms-1-input.txt)与[结果](../harness/m6/R01/b43179d/contract-24ab/terms-1/result.json)直接调用当前 clock。对已签约的 Job，确认时校验全部期，不建裸 posted 条目供玩家另接一次。
+
+| 检查点 | 现版可能覆盖之处 | 新路径须断言 |
+|---|---|---|
+| 准入与激活 | [postedJob](../packages/oot-core/src/jobs.ts)先给模板 workload，accept 的 requirements 即使是空数组也会重写。危机旧分支读取全模板 | 准入从已校验条款读合计量，写入 work 前完成旧默认赋值，money 与事件在最后。40.00 可接、40.01 拒，80 剩 10 按 10 判。模板 work 改成 80，承接 10 时首槽实际目标仍 10，首个进度、完工判据、资源、预估和交付一致 |
+| 确认与收款 | 旧 accept 会按此刻是否有 contract 取比例 | 提交 / 固定来单已锁。按锁定的首期费率记预付一次，清空未使用的 offer 付款入口。确认后即时放弃重签、重复请求、旧 revision、另一终态和无效工位均无第二笔。签约成功但未派人时无资源流水 |
+| 交付换期 | 旧 deliver 自增 phase、重写 work、deadline 和 duration。waiting 会在结槽时再检查 | 先按旧期的冻结价和实际交付状态结账，清本期 advance 和已消耗增量，再递增 phase。还存在下一期才取下一条，两处进入 working 不再重置。多轮有 CI 在交付槽接续，无 CI 加 1。retainer 取上期 resumeAt+28，不能把晚交日当续约起点 |
+| 返工与违约 | 旧 rework 取静态 workload。旧 breach、[settlement](../packages/oot-core/src/settlement.ts)取模板报酬 | 城市单首次返工增加当前承诺量的 20%，未清预付不变，第二次拒绝。主动不合格交付、自动违约、预览及失败回执都取同一当期条款。期末后不得索引越界。已交付期、预付、信用与 SLA 逐笔可核 |
+
+例如第 1 槽签约，首期 6 个工作槽加 2 槽，最后工作槽 16，deadline=17，duration=16。17 交付不迟，18 迟一槽，超过 25 才自动违约。在第 14 槽提早交付且未返工时，多轮下一期分别从 14 或 15 起，6 个工作槽都到 26，duration=12。长期续约从 29 起到 41。另用当前期 10 WP 返工至 12，再换期承诺 20 WP，核 work=20、progress=0、reworked=false、advance=0、deadline 和 duration 重置一次。这是分期执行夹具。正式救火和分包仍限同族单期。
+
+**舍入和锁定范围**　R、T、W、w、p、工作槽、证据和预付率均锁入可复核条款或其只读来源记录，压缩历史不得丢失。普通成功期的城市实收按本期 feeCents × 交付评级（135/115/100 除 100）× max(0,10−迟交槽数)/10 × 当次长期 CRM（有则 12/10，否则 1），保留有理数至末端半入为分，再减本期未清预付。CRM 依交付时点，与锁定的 contract 预付率分开。失败只追回未清预付并扣罚，末期后在手余额和后续可追收预付均为 0，支付历史保留。罚金依已半入的 penaltyBaseCents 再乘 300‰ 半入。绝不把同一罚金再乘报价或把旧版金额写进新账。
+
+### 第 3 章保底窗口反例
+
+**观察点**　从初入第 3 章的槽 a 开始，随每个合法命令提交最终状态后检查普通板中本章 posted、非城市、非项目专用、非保底且至少两期的 multi / retainer。只在此状态可合法接该自然单时置位，排除未解除的澄清、危机限额、pending、终局及全局锁。不调用实际 accept，不占位、不试扣、不抽数。澄清、偿债、交付或恢复至可接均要观察。锁存后接单、拒绝、过期不倒清，进入下一窗才清。已有合格普通单、已接保底或可满足该项的已签 major，在 accepted / working / review / waiting 且未超自动违约边界时阻止重复邀请。尚未签约的 offered 不阻止。可预先完成的第四项与其余三项单独判断。
+
+| 输入 | 应有结果 |
+|---|---|
+| 无自然可接，a+27、+28、+32、+55 | +27 无。+28 先按旧窗判定后发第一张，ID 取 a，anchor 更新到 a+28。+32 普通五个新单仍发，旧澄清保留单另算。+55 仍可处理未关邀请。仅普通日刷推进 board，保底独立槽位 |
+| +28 边界才刷出可接普通多期 | 新出现的普通单只计第二窗。旧窗应发邀请仍发，两者不合并。若先接自然单，对当前未接邀请按在手资格暂停受理，直至过期或资格恢复。达标、离章即关闭。当天多次预览不改变标志 |
+| +56 边界 | 先关第一张。第二窗全程无资格且当前无在手或成绩才发第二张，ID 取 a+28。第二窗确有可接自然单则不发。第一张拒绝不立即补发，已接不删除 Job。旧 ID、重复 accept/decline、过期、跨会话回包均不能扣款或重建 |
+| 旧窗在手单恰在边界违约 | 先结算并检查第四项及仍在手条件，再看该窗锁存值。未达标且无在手且锁存为假才发。危机下只给 40.01 WP 单时始终不锁存，20×2 保底能接，已破产时按终局冻结 |
+| 重放与继承 | 同版严格存取逐字段保留，pending 未选不关窗。v2 在来源绝对槽重建，先映射证据，再观察新五单，旧邀请不转移。旧 ID 不可直接拿来接。接受后普通单按现有接单、结算、过章和期限规则推进。无城市规则、非第 3 章均无可写保底，离章销毁字段 |
+
+只有结槽跨窗才更新 anchor 并按新窗初始化。即时命令只能锁存、响应或关闭。保底的发放和响应在同一回滚单元中，accept-fallback 直接走内部激活，不派发第二条独立顶层命令。普通单替代资格必须是第 3 章起新发且最终交付，保底从接受时创建的非城市 Job 取得这一资格。
+
 ## 6. 随机、公开信息与报告
 
 - 城市内部独立非零 uint32 流，按 `mix(seed XOR salt)` 派生，复用原 mix 和 xorshift32 步进，salt 固定为 market 0x4d360001、rival 0x4d360002、client 0x4d360003、intel 0x4d360004、defense 0x4d360005、demo 0x4d360006。保存游标与抽取次数。不得取原 board、event、quality、clarifyRng 的下一个数做种子。
@@ -142,7 +175,7 @@ estimateResources、forecastAssignment、previewPeriod、activityEffects、getVi
 | 上下文 | 仅可传入的值 |
 |---|---|
 | self | 本家 ID、策略权重、能力与证明标签、声望、现金与已预留成本、产能、已排项目剩余量和期限、承诺人数、公开同类参评历史 |
-| notice | tenderId、客户 ID、类型、级别、可见评价标签、公开模式和硬线、允许价格、软区间、公开低价参考档 publicLowPermille、原始报酬、公开规则倍率、每期 WP、起讫与工作槽、minTeamSize、截止与授予窗口 |
+| notice | tenderId、客户 ID、类型、级别、已发布高压标签、可见评价标签、公开模式和硬线、允许价格、软区间、公开低价参考档 publicLowPermille、原始报酬、公开规则倍率、每期 WP、起讫与工作槽、minTeamSize、截止与授予窗口 |
 | market | 已公告趋势、时间、截止日前已公布的成交价档、定位与履约结果 |
 | 禁止 | State、完整模板与机构对象、第一或第二偏好、精确理想价、未公开风险、玩家资金/方案/情报、其他同行封存动作或任何 RNG 游标 |
 
@@ -183,11 +216,19 @@ interface CityExperience {
 
 - 四种 Draft 都有 tenderId、expectedVersion、draftKey，分别附对应命令的候选载荷。DemoBidDraft 支持仅选定位、团队和报价阶段，缺项返回条件和原因。公开区间限可解释的价格或分数上下界，界面标单位与前提。不得通过试报价泄露私有最优点。
 - getViewModel 的 campaign、catalog、jobs 与城市展示均逐字段新建，禁止浅展开、复用嵌套数组或只靠删键。剔除原 clarifyRng、原始 city、私有配置及全部随机游标。CityPublicView 仅导出公告、可用行动、玩家有效报告、时窗、个人投入、己方条款、新闻与公开回执。体验契约若有消费者依赖删除字段，同步升版并测试。预览只读、不抽样、不保存、不发事件、不耗 ID。NextPeriodPreview 和 ActivityPreview 使用共用占用服务与停工结果。签约可行性在答辩及合同预览必填，样机给机会成本及计算依据。
-- 普通工作台只从 getViewModel 的 fallbackOffer 读取 {id, templateId, issuedAt, offerUntil, phaseCount, totalWP, legal, reason?}。非 open 或过期即为 null。另给章节目标卡 nextFallbackCheckSlot。原始窗口标志不外露，不挂到 CityPublicView。accept-fallback / decline-fallback 计入 campaign 解析、回放和覆盖表，不经过城市 tenderVersion。
+- 普通工作台只从 getViewModel 的 fallbackOffer 读取 {id, templateId, issuedAt, offerUntil, phaseCount, totalWP, legal, reason?}。非 open 或过期即为 null。另给章节目标卡 nextFallbackCheckSlot，只有在章内规则启用且该目标未满足时返回 anchor+28，其余为 null。受理暂停的有效 open 邀请仍给出 legal=false 和具体原因。原始窗口标志不外露，不挂到 CityPublicView。accept-fallback / decline-fallback 计入 campaign 解析、回放和覆盖表，不经过城市 tenderVersion。
 - 城市地图与名册使用同一 CityPublicView，按公开的区组、机构 ID、任务时窗与来源排序。仅允许公开预告、已发布的同行负载档、自己的出勤和信任信息、评标后获准披露的赢家总分与己方分项。客户端不得读取压力值、对手密封材料或由缺省值编造新闻。
 - 身份比对包括 contract/contentVersion/revision/lineageId、cityContract/tenderId/tenderVersion/draftKey。任何一项变化即丢弃旧建议。仅 send 成功写合法日志并增加 revision。展示闭包不持有 workerSnapshot，可信建议与保存 Worker 继续按现有协议处理原始快照。
 - 沿用 DomainEvent 的 type/message，增加可选结构化公开载荷，以 eventId、tenderId、jobId、slot、reasonCodes、facts 表达。事件包括 CityOpened、OpportunityPosted、ScoutReturned、DemoReady、BidSubmitted、HearingOpened、TermsChanged、BidResolved、ContractSigned、CityDeliveryRecorded、RivalDelayed、LeadOffered。键按实体、转换版本和事件序号构造，先采集当次分项再重置。ExperienceProjection.observe 与重放生成相同公开历史。纯文案本地化不入状态与规则哈希。
 - 分包来单或直签走同一 confirm/decline。M6.4 自主线索提供 `{type:'city',action:'respond-lead',leadId,expectedVersion,choice}`（inspect / keep / rest），替代 tenderId。inspect 只展示关联机会，之后外派另行确认，keep 只标记保留到到期，rest 结束提示。不同 lead 不能重复更新同一机会。
+
+### R10 的最小边界
+
+在当前 [GameSession](../packages/oot-platform/src/session.ts) 中，`view` 是 getter，调用 [getViewModel](../packages/oot-core/src/simulation.ts)，`getExperienceView()` 另取体验投影。沿用这两个入口。R10 先声明 CityExperience，未开放时 getCityView() 为 null，合法预览返回带原身份的不可操作原因 CITY_LOCKED，不显示可用能力或创建空城。已识别的新动作严格核字段后才依原顺序检查破产、结局、版本与 pending。保底动作走 parseCampaign 单独校验且只收 type/action/id。能力开启后，未匹配的原始 ID 与过期版本均拒绝，不能把草稿身份写入领域 RNG 或日志。旧命令及无城市内容保持原有合法行为。
+
+**分清传输和展示**　[体验契约](../packages/oot-platform/src/experience-contract.ts)现有 workerSnapshot() 返回含 state 的可信内部输入。保持原有建议、保存、回放通路，展示层只得选取公开接口的窄类型与逐字段复制值。不能把整个会话、原始内容、快照、命令附带对象、未公开条款或原始错误透传给城市组件、风味文本和公开日志。原命令记录、存档及内部核查轨迹按原协议保护。先检索全部消费者，现有 checkpoint-contract 的 v1 身份只扩展到城市 DTO，不偷改版本常量。确需破坏 v1 公共承诺时停在 T0 追加裁决，补齐同步路径后再写。
+
+[版本投影输入](../harness/m6/R01/b43179d/contract-24ab/projection-1-input.txt)和[逐前缀结果](../harness/m6/R01/b43179d/contract-24ab/projection-1/result.json)覆盖原版 1,030 次成功转换。测试实测新旧对象共享 ledger、resources、eventHistory 行。抽检初态、每 30 步、pending 和终态时，catalog 与内容共享 openingJobs、starterJobs 数组，未观察到视图与状态的共享对象，但 [clarifyRng 仍暴露](../harness/m6/R01/b43179d/contract-24ab/boundaries-1/result.json)。后者另外注入四个假字段，揭示泛拷贝会保留 city、fallback、cityTerms 引用。假字段不属于现版生产功能。检查需逐层比较键和值、跨图引用交集及写后深哈希。单纯 Object.freeze、全量序列化带私有键、只改 TypeScript 声明均不够。版本投影仅把 0.16.4 的每个原状态临时换上拟用版本字符串求哈希，未构建或运行新引擎。
 
 ## 8. 存档、迁移与回放
 
@@ -195,7 +236,7 @@ interface CityExperience {
 |---|---|---|
 | 同引擎、内容版本及有效指纹 | 保持 schemaVersion=1 的严格恢复路径，使用 seed 或 baseSnapshot + 合法 commands 重演，校验 stateHash，重建投影 | 事件悬停、外派中、ready、submitted、答辩各轮、签约前后、阶段等待、违约、结局和无尽均逐步核对 |
 | 同版本纯文案变化 | simulationContent 纳入影响解锁、模板、策略、题目条件及效果、权重、顺序、硬约束、资产上限的全部结构和数值，排除名称、译文、头像与坐标。仍按版本管理约定发布内容 | 同版本只变文案则 contentHash 可变、rulesHash 不变。变规则必须变指纹。提升 contentVersion 后即使只变文案也按版本不兼容处理 |
-| 0.16.0 / office-2 原档 | 新引擎严格 restore 拒绝。由隔离的同版过渡导出器用固定旧规则、原 baseSnapshot 与合法命令严格重演并核对 stateHash，再用验证后的领域状态提取 v2，不从旧摘要猜测资产与资金。原版重演本就缺失的历史不可追认 | 拒绝错版本、错指纹、错哈希或不完整回放，保留源槽和当前会话。导出器不可静默链接到新模拟或接受外部脚本 |
+| 0.16.0 或 0.16.4 / office-2 原档 | 新引擎严格 restore 拒绝。由隔离的同版过渡导出器用固定旧规则、原 baseSnapshot 与合法命令严格重演并核对 stateHash，再用验证后的领域状态提取 v2，不从旧摘要猜测资产与资金。原版重演本就缺失的历史不可追认 | 拒绝错版本、错指纹、错哈希或不完整回放，保留源槽和当前会话。导出器不可静默链接到新模拟或接受外部脚本 |
 | 仅有 0.16 摘要 | 标记 legacyEconomy，列出能读出的章节、已完成项及缺失资产。缺少已验证的完整来源时仅供预览，不把旧 cash 变成新局可支配资金。引导选完整文件或本机原槽重试，不假设旧站仍可访问 | 不假定零负债、按贷款上限扣钱、伪造退款或以丢资产为代价自动覆盖。无法验证时报 MIGRATION_UNAVAILABLE，不进入成绩、章节或平衡样本 |
 | 旧胜标与已过章节 | 已验证领域记录中的 won 映为 legacyWin，缺失则明确“旧胜标无法证明”，允许以普通多期履约替代。不降低已证章节，不发历史奖金 | 已有 baseSnapshot 可能本来就没有 bids，成功重演也不能还原未知结果。重复导入不新增业绩 |
 | 新版显式继承 | 外层 schemaVersion=1 与迁移子版本 migrationVersion=2 分开。固定 sourceEngine、sourceContent、sourceRulesHash、映射表版本、snapshotHash 与验证后的来源状态。只处理已登记的组合 | 版本未知 INCOMPATIBLE_SAVE，摘要错误 HASH_MISMATCH，数据不足 MIGRATION_UNAVAILABLE。与严格恢复分测 |
@@ -204,10 +245,26 @@ interface CityExperience {
 
 选择随新版发布、在浏览器内按需运行的独立迁移 Worker。用户无需 Node、旧站点或已失效的缓存。当前版本的严格恢复、导出、自动保存和正常经营均不得依赖它。
 
-1. **构建**　tools/m6-legacy-export/ 从固定的 2f86516 公开入口和 office-2 规则产出独立 Worker 及数据。清单绑定 sourceEngine、sourceContent、sourceRulesHash、导出协议、各产物内容哈希和当前发布版本。禁止解析到工作区新版引擎。Node 与 Browser 用同一套原版校验向量。原代码、旧内容和回放状态均不进入当前模拟器、首屏依赖图或存档编码 Worker。
+1. **构建**　tools/m6-legacy-export/ 分别从固定的 2f86516、3f9dd43 公开入口及各自 office-2 规则产出独立 Worker 和数据。清单绑定 sourceEngine、sourceContent、sourceRulesHash、导出协议、各产物内容哈希和当前发布版本。禁止解析到工作区新版引擎。Node 与 Browser 用同一套原版校验向量。原代码、旧内容和回放状态均不进入当前模拟器、首屏依赖图或存档编码 Worker。
 2. **缓存**　Web 宿主仅在用户选择“验证旧档”时动态加载适配器并启动专用 Worker。按构建清单将其完整依赖闭包以版本化、内容寻址路径单列入 deferredAssets，仍纳入当前发行版清单与缓存键。允许现有 SW 在激活后预热字节，不能预先执行旧代码。新 SW 清除旧缓存后无需回取旧站资源。唯一例外是受隔离的迁移资源，不得用旧规则接管新局。清单版本或依赖不一致时整体失败，不能跨版本拼装。
 3. **输入与输出**　Persistence/browser 从宿主取得 IndexedDB 原槽或导入文件的只读副本。先核支持的引擎及内容，再传请求 ID、源指纹和原文给 Worker。原版严格解码、重演和核对 stateHash 后只返回可校验的 v2 进度与重置清单。主线程按来源、槽修订、请求 ID、目标版本及摘要再验，切档或迟到结果丢弃。用户确认后 CAS 写入独立目标。原槽和备份始终可导出。CLI 仅提供等价途径。
 4. **失败**　预热前断网、资源缺失、503、Worker 超时或版本漂移均不写入，终止本次 Worker，可取消、重试、导出原档或继续当前游戏。预热完整后断网冷启动必须可验证。重演不一致、来源未知和仅有摘要分别报告原有错误，不用裸现金兜底。预算及验收见 [A11 与 X04](M6_ACCEPTANCE.md)。
+
+### 两份旧引擎的边界与提交顺序
+
+此节是 R13/R15 必须满足的设计约束。实测仅限[原 API 及升级诊断](M6_BASELINE.md)。严格续玩和显式继承分两个动作，失败不自动降级。
+
+| 来源注册表（构建设计） | 独立源码和数据 | 身份判定 |
+|---|---|---|
+| schema 1，0.16.0，office-2 | `2f865162d9c7c657378afb3b7ce6739c87f127a2` | 只用该版本公开入口及锁文件解析，禁止解析到 0.16.4 或当前开发包 |
+| schema 1，0.16.4，office-2 | `3f9dd438aef11a2e8460ff457692a301e8172c32` | 使用单独闭包和清单。即使与上一行的两项内容指纹一致，仍须严格用本行重演 |
+
+- 初始两行均只登记[基线表](M6_BASELINE.md)的 office-2 contentHash 与 rulesHash，另锁 sourceSHA、导出协议、映射版本、目标引擎/内容、资源长度和 SHA-256。以原档原文为输入，不把版本字段改写到目标上。不认识的版本（含未登记的 0.16.1–3）或经济片不匹配时拒绝，禁止循环试各引擎。同版本纯文案兼容的自动放宽仅限原严格恢复。跨版本导出需要来源注册表明确列入的组合。原档缺可选 rulesHash 时必须精确命中登记的 contentHash 并由原版复算规则。任一已提供的指纹矛盾都拒绝。
+- **实际可信范围**　主仓只读构建输入与锁定的离线依赖，分别在各自独立目录解析。输出两张依赖图及无共享旧模拟代码的验证结果。原版在自己的 Worker 内核对命令和 stateHash。附带 snapshot 时核 snapshotHash 及其与重演状态重新提取的摘要一致性。若 baseSnapshot 是合法旧起点，核其结构、版本及可证的来源，缺失更早历史不据此授勋。旧 v1 自有摘要不具来源认证能力，单有摘要或无法核对起点的资金仅预览并保留原件，不能用“重演空后缀”证明此前债务已清。转换的是已核准的当前进度，无法证明的旧胜标和项目各自标未知。A03 的无 bids 例既测独立原档没有旧胜，也测缺前史的旧起点。
+- **执行前核验**　R13 优先把每行所需代码与旧数据封为单个自足的同源 Worker 文件，不允许现场解析包名、加载外部脚本或动态引入未列依赖。当前核心只持有小型注册表、隔离适配与错误 UI。选择来源后按目标发行清单取对应版本资源的实际字节，核长度、指纹和映射身份后用同一份已验字节在专用 Worker 中执行，禁止先执行后比较或校验一份再按地址取第二份。可用受目标环境支持的本地 Blob Worker，结束、超时或取消后释放对象 URL，不放宽站点加载限制。若宿主不支持此实现，在该宿主记不可用，不得回退到主线程或新版回放。当前 Web 必须有可用路径才过 G1。
+- **旧缓存不可信**　[现 SW](../apps/web/vite.config.ts)安装核心，激活清旧并在 clients.claim 后逐个尝试预热，fetch 还可能命中其他缓存。控制器存在、激活完成、版本号相同或某一资源返回 200 均非就绪证据。只在本次发行版、该行闭包逐件验证后显示可离线验证。错误字节绝不运行。断网缺件保留原档，联网后按相同发行版清单重取并验，必要时只修复本版同路径的迁移件，禁止主动清用户缓存、存档或跨版拼接。错缓存命中可用一次性请求标识获取新响应，验过后写回本版规范 URL 并复查，移除本次临时响应。不得依靠未关闭的旧标签。冷开需新页面、新 Worker、禁网络，不能沿用内存实例。
+- **版本切换**　校验开始、响应、确认写入三处核当前构建和目标版本。controllerchange、会话替换、revision 或来源文本变化、取消或超时同时使预览与请求 ID 失效，终止 Worker，保留用户当前进度。等待中的 SW 未接管时不能借其新包服务旧页。另一标签激活后明确提示刷新再重试。控制器改变与写事务竞合时，提交前发现失效就中止，已成功提交后只读对账，禁止重试第二次扣费或替换当前会话。
+- **独立目标**　只写用户选定的空手动槽。没有空槽时提供导出转换文件、导出原件与返回，不能写 auto、backup-*、boundary-head 或原槽。文件输入绑定实际字节。IDB 输入须在 [slots](../packages/oot-platform/src/storage.ts) 同一 readwrite 事务内重读来源和目标，逐项比对原槽标识、revision、lineage、原文本和目标仍空，再执行一次目标 CAS。备份轮换后即使 revision 恰相同也不可认作原记录。不得先在 UI 校验源再只调用现有单目标 write。超时、配额不足、写入结果未知时先只读核对，目标不匹配须报告冲突。成功后也不自动切档、不安排自动保存、不转动备份。另经用户明确载入才走普通切档协议。验证和导出从不写源，手动槽、自动档、边界头、五备份、在玩谱系和草稿逐一比哈希。
 
 ### v2 规范化顺序
 
@@ -217,6 +274,10 @@ interface CityExperience {
 4. completedProjectIds 只收录已验证完成的项目，按项目定义映射。chapterGoal、projectViews、project-start / next 共用完成谓词，不造虚假 route、step 或 Job，不再领研究。未完路线重新开始并列明。chatLog 按 thread ID 与回复索引校验并保留，已选回复不可再领。任何无法验证的重置项先展示。
 5. 保留来源 absoluteSlot 及日、周相位，以该槽开始新进度，chapterStarted 设为该槽。旧债未清时保留剩余期限，0.16 的第 55 槽继承后再过一槽仍在 56 扣一次旧债，周费同槽先结。已清债不重扣。已核验的过往阶段交付只用于第 0 章既有交付条件，不伪造在手单。模拟、预览、章节和 VM 共享到期边界。源与目标账期或旧债映射不兼容则拒绝未知映射。账期内已有配额余额按来源验证保留，不以继承触发额外日刷新。
 6. 先映射章节再发一次五单，保留当前槽作为 posted。仅第 0 章且时钟为 0 才允许 openingJobs。board 恰走五抽，不先发教学板。随后按章建城市，lastResolvedSlot 设为当前槽。第 3 章重新建立 fallback，anchor=当前槽，清旧邀请，按首批普通单初始化标志。严格同版恢复则逐项保留原窗和已处理状态。迁移不生成正在执行的 Job。
+
+**迁移反例**　按 [A03 逐前缀](M6_BASELINE.md)核 27→28、55→56 和胜负两分支。纯恢复不结费用。显式继承计入旧未付电费，订阅与下一周费档位保留，清本金后下一周利息为零，loanGraceUntil 清除，已占用的周宽限次数到下周才释放。保留 quota 和 purchased 的实际余额，正常日界再补，禁止继承即补满。首板生成用单独初始化路径，按章筛选后调用 board 五次，不能先 createInitialState 发教学板再丢弃。第 0 章阶段交付证据遵从当前 tickCampaign 的 `phase > 0`（含已交首期未终结），不能改成仅终态 delivered 或每次继承都重置。既有 passed 保留。未过章的来源在第 56 槽仍要同时满足结清旧债、净值非负和阶段证据。第 1/2 章已具名的已交付资格须从原章范围按原有模板、期数与末期质量核验成章内证明，连同所在章 ID 保存，换章即失效。第 3 章已满足的第四项也保留已核验证据。仅保留本章已达的对应谓词，不生成虚构在手单或跨章累计。
+
+**可重演起点**　v2 携带显式版本、来源元组和起点字段。来源状态哈希、来源原始净额输入、一次性对账结果与目标规范化起点分别记账。持久化起点含重建用 seed、绝对槽、已核验的章节证据、净额和日周余额、稳定资产及映射表版本。首次转换对原值核算一次，严格读档只从规范化起点重建并校验，不再扣原贷款、电费、抽额外板或注入新的奖励。v2 重新继承要验证完整现局再取当前净值。外层 schema=1 不能让旧解码器把未识别的 migrationVersion 当无 baseSnapshot 的新档。出错不得静默回退到 v1 继承。
 
 预览列原值、来源、保留值、净额、不可恢复项。玩家确认后才写独立目标。Node、Browser 同步更新 extract/apply、decode、migrate、restore、save 与 checkpoint 前缀。baseSnapshot 保存规范化起点，加载后手存、自动存、CLI 重存与导出均保留。规范化必须幂等，二次应用不重扣电费、重新发奖或多抽。测试 CAS、五份备份、切档、重启和损坏回退。开发版单独升规则、内容和映射版本，0.17.0 仅给最终候选。
 
