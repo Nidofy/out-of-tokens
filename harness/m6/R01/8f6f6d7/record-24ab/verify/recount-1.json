@@ -1,0 +1,114 @@
+{
+  "scope": "Static journal, integer audit totals and independent calculation from archived frames with all tails checked. No new observations.",
+  "product": "3f9dd438aef11a2e8460ff457692a301e8172c32",
+  "economics": {
+    "consumed": 1000,
+    "subgroup": 200,
+    "inventory": "b2e27a69f3e6d2c69e92901f04d2bbf95753473ad72850dcb6b406f7c0ab2a99",
+    "journal": "f4225739ba2a47c8081e39d0dd48e8dbe33954b1ef13944a6f4975c3282f1526",
+    "test": {
+      "value": true,
+      "random": true,
+      "participation": true,
+      "clarify": true,
+      "income": true,
+      "always": true,
+      "night": true,
+      "tips": true
+    },
+    "diff": [
+      646,
+      541
+    ],
+    "minimum": 0.13892048060166926,
+    "uplift": 0.05701098448336883,
+    "strict": 0.3103448275862069,
+    "retainedP2": {
+      "loan": {
+        "bankrupt": 120,
+        "rescued": [],
+        "harmed": [
+          7007,
+          7040,
+          7081,
+          7118,
+          7130,
+          7146,
+          7166
+        ]
+      },
+      "solo": 0
+    }
+  },
+  "groups": {
+    "standard": {
+      "1745653": {
+        "ready": 316.7000000476837,
+        "frame95": 8.600000143051147,
+        "input95": 14.299999952316284
+      },
+      "current": {
+        "ready": 252.84999990463257,
+        "frame95": 8.799999952316284,
+        "input95": 14.400000095367432
+      },
+      "c68541d": {
+        "ready": 268.40000009536743,
+        "frame95": 8.599999904632568,
+        "input95": 14.799999952316284
+      }
+    },
+    "twelve": {
+      "1745653": {
+        "ready": 419.5499999523163,
+        "frame95": 8.700000047683716,
+        "input95": 15.299999952316284
+      },
+      "current": {
+        "ready": 323.7000000476837,
+        "frame95": 9.100000143051147,
+        "input95": 14.599999904632568
+      },
+      "c68541d": {
+        "ready": 404.8000000715256,
+        "frame95": 8.600000143051147,
+        "input95": 15.099999904632568
+      }
+    }
+  },
+  "highest": {
+    "scene": "twelve",
+    "reference": "c68541d",
+    "metric": "frame95",
+    "result": 0.0581395339166364
+  },
+  "short": 36,
+  "inputs": 432,
+  "frames": 6480,
+  "stays": {
+    "current": {
+      "duration": 605000.2999999523,
+      "windows": 60,
+      "inputs": 120,
+      "frames": 72598,
+      "first": 8.700000047683716,
+      "last": 8.600000143051147,
+      "drops": 28,
+      "over50": 0,
+      "heapFirst": 18577416,
+      "heapLast": 32311547
+    },
+    "c68541d": {
+      "duration": 605000.399999857,
+      "windows": 60,
+      "inputs": 120,
+      "frames": 72597,
+      "first": 8.5,
+      "last": 8.599999904632568,
+      "drops": 45,
+      "over50": 0,
+      "heapFirst": 16245490,
+      "heapLast": 26427344
+    }
+  }
+}

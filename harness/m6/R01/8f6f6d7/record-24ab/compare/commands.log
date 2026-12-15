@@ -1,0 +1,1 @@
+$ Get-Content -LiteralPath "harness/m6/R01/8f6f6d7/record-24ab/compare-input.txt" -Raw -Encoding utf8 | node --input-type=module => result.json exit=0

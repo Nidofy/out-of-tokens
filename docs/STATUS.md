@@ -1,3 +1,5 @@
+2026-12-15 **R01 等待 T4 定点复审，G0 HOLD**　复审目标 `8f6f6d7df73c112dd1613ef11f1a78af546d7940`，[复审包](../harness/reviews/m6-r01-8f6f6d7-packet.md)。上游产品 3f9dd43、Phase 2 572bb80、R00 b43179d。首评 4463d0e 失败保留。修订按 D063，T0 已在[完整归档](../harness/m6/R01/8f6f6d7/record-24ab/verify/commands.log)复做全检与等价核对。仅登记包、台账、证据。下一条 `node harness/phase2/verify-planning.mjs`，由 T4 按新包复核五项。R10 仍为草案。无正式样本或性能批余额可重用。
+
 2026-12-15 **R01 首评 FAIL，T0 已修订待复审，G0 HOLD**　产品 3f9dd43，上游 572bb80 / b43179d。[4463d0e 独审](../harness/reviews/m6-r01-4463d0e-t4.md)发现授权 P1 和四项 P2/P3。[D063](DECISIONS.md) 与[修订证据](../harness/m6/R01/4463d0e/t0-delta-24ab/summary.md)保留旧失败、静态清单、价格反例与只读复算。最近一次 [pnpm check、git diff --check、规划检查](../harness/m6/R01/4463d0e/t0-delta-24ab/after-t4/commands.log)通过。仅改规划、台账、报告和证据。下一条 `node harness/phase2/verify-planning.mjs`，对新 SHA 交 T4 定点复审。正式种子和 VF5 不重开，M6 源码未动。
 
 2026-12-15 **R01 独立复核待回 · G0 HOLD**　评审目标 `4463d0e46f59c02bbc554ee6a14280dc2c57a044`，仅以[本次固定包](../harness/reviews/m6-r01-4463d0e-packet.md)指定的完整归档取证。产品 3f9dd43 不变。T0 本地和归档 [574 项](../harness/m6/R01/4463d0e/record-24ab/verify/commands.log)及清单、轨迹、输入摘要通过。下一条 `node harness/phase2/verify-planning.mjs`，T4 用专属归档，T0 只整理证据和处理结论。不重启正式批，不写产品。

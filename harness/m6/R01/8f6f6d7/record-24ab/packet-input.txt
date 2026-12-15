@@ -1,0 +1,30 @@
+import fs from 'node:fs'
+import {createHash} from 'node:crypto'
+import path from 'node:path'
+import assert from 'node:assert/strict'
+const dir='harness/m6/R01/8f6f6d7/record-24ab',file='harness/reviews/m6-r01-8f6f6d7-packet.md',read=p=>fs.readFileSync(p),sha=b=>createHash('sha256').update(b).digest('hex')
+const text=read(file).toString('utf8')
+const links=Array.from(text.matchAll(/\]\(([^)]+)\)/g),m=>m[1])
+for(const link of links)assert(fs.statSync(path.resolve(path.dirname(file),link)).isFile(),link)
+const a=JSON.parse(read(dir+'/snapshot/snapshot.json'))
+const b=JSON.parse(read(dir+'/independent/snapshot.json'))
+assert.equal(a.sha,'8f6f6d7df73c112dd1613ef11f1a78af546d7940')
+assert(text.includes(a.sha))
+assert.equal(a.indexSha256,b.indexSha256)
+assert.equal(a.archiveSha256,b.archiveSha256)
+assert.equal(a.productSha256,b.productSha256)
+assert.equal(a.productSha256,'de7f5019f0d7716e7d2819c84b8a017e0ca2151e5063770503f4429caf9a7aec')
+const summaries=[]
+for(const s of new Set([a.path,b.path])){
+ const data=read(path.join(s,'../SHA256SUMS'))
+ assert.equal(sha(data),a.indexSha256)
+ let count=0
+ for(const row of data.toString('utf8').trimEnd().split('\n')){
+  const f=row.slice(66)
+  assert.equal(sha(read(path.join(s,f))),row.slice(0,64),f)
+  count++
+ }
+ assert.equal(count,a.files)
+ summaries.push({path:s,count})
+}
+console.log(JSON.stringify({sha:a.sha,file,packetHash:sha(read(file)),links:links.length,summaries},null,2))

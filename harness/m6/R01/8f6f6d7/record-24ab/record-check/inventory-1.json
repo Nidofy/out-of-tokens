@@ -1,0 +1,360 @@
+{
+  "scope": "read-only syntax, static consumers and membership checks, no candidate compiled or switched on",
+  "files": {
+    "apps/sim-cli/src/experience-command-coverage.ts": "cfcd8103fe7855cdb6d70f576d8781e1dd2057d6cb66fe5e045323ab24cd1df3",
+    "apps/sim-cli/experience-activity.test.ts": "f10ea09d6c696d2d93d95c41e3fc457d632e6801e97b25d8cbeb5d346f69c404",
+    "packages/oot-core/src/model.ts": "01fa419991126b21aaa6d1122ecd1d9f9a34e9cab8e90614572ded0bda6087e8",
+    "packages/oot-core/src/version.ts": "4e8c283d095d2b96d331ca398a6c06720f2cbd4594a9c4a893c1f0ddbf4d45ef",
+    "apps/sim-cli/fixtures/assert-natural.ts": "9f039c723659978b744b5772fa699b32d104aa39b5ff09d1a06d7b8d1d55b4e2",
+    "vitest.config.ts": "7e45d68f344f13727e02f2aa9ee77a858866d76e5baaf090d8d5fbecd18b5ebb",
+    "apps/sim-cli/tsconfig.json": "22a9ddc010b2d4fd01feb691d8f726bbbbef74b1ac55b3c9ecdbc433fe5385bd",
+    "packages/oot-core/src/campaign.ts": "48288ab3acf7161c17fbe672c327b4e3ec6d3b019cc38bb640139a2385afa12b",
+    "packages/oot-core/src/simulation.ts": "cc24884fa9fe0b2f8e04ea6937c47f7db64d396ac2595d40c838616f1c59dd2e"
+  },
+  "typescript": "6.0.3",
+  "commandCoverage": {
+    "campaign": "activity",
+    "office": "activity",
+    "scope": "activity",
+    "overtime": "activity",
+    "loan": "activity",
+    "repay": "activity",
+    "restart": "settlement",
+    "advance": "settlement",
+    "choose": "settlement",
+    "accept": "activity",
+    "reject": "activity",
+    "deliver": "settlement",
+    "rework": "activity",
+    "clarify": "activity",
+    "respond": "activity",
+    "assign": "activity",
+    "buy": "activity"
+  },
+  "campaignCoverage": {
+    "train": "occupancy-or-location",
+    "align": "occupancy-or-location",
+    "chat": "occupancy-or-location",
+    "gift": "occupancy-or-location",
+    "meal": "occupancy-or-location",
+    "study": "occupancy-or-location",
+    "recall": "occupancy-or-location",
+    "story": "occupancy-or-location",
+    "expedition": "occupancy-or-location",
+    "tea": "gain-only",
+    "duo": "gain-only",
+    "chat-reply": "gain-only",
+    "project-start": "other",
+    "project-next": "other",
+    "visit": "other",
+    "recruit": "other",
+    "unlock": "other",
+    "switch": "other",
+    "software": "other",
+    "hardware": "other",
+    "chapter": "other",
+    "subscribe": "other",
+    "ending": "other",
+    "endless": "other",
+    "bid": "other",
+    "challenge": "other"
+  },
+  "constant": {
+    "test": "apps/sim-cli/experience-activity.test.ts",
+    "line": 100,
+    "oldCounts": [
+      17,
+      26
+    ],
+    "futureCounts": [
+      18,
+      28
+    ]
+  },
+  "documented": {
+    "cards": [
+      "scout",
+      "start-demo",
+      "abandon-demo",
+      "submit-bid",
+      "revise-bid",
+      "withdraw-bid",
+      "defend-round",
+      "confirm-contract",
+      "decline-contract"
+    ],
+    "exception": "respond-lead",
+    "inactiveUntil": "R40",
+    "campaign": [
+      "accept-fallback",
+      "decline-fallback"
+    ]
+  },
+  "references": [
+    {
+      "file": "apps/sim-cli/alpha.test.ts",
+      "line": 9,
+      "term": "clarifyRng"
+    },
+    {
+      "file": "apps/sim-cli/alpha.test.ts",
+      "line": 10,
+      "term": "clarifyRng"
+    },
+    {
+      "file": "apps/sim-cli/commission-natural.test.ts",
+      "line": 62,
+      "term": "assertNatural("
+    },
+    {
+      "file": "apps/sim-cli/experience-activity.test.ts",
+      "line": 84,
+      "term": "assertNatural("
+    },
+    {
+      "file": "apps/sim-cli/experience-activity.test.ts",
+      "line": 100,
+      "term": "Object.keys(commandCoverage)"
+    },
+    {
+      "file": "apps/sim-cli/experience-activity.test.ts",
+      "line": 100,
+      "term": "Object.keys(campaignCoverage)"
+    },
+    {
+      "file": "apps/sim-cli/experience-checkpoint.test.ts",
+      "line": 30,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/sim-cli/experience-checkpoint.test.ts",
+      "line": 32,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/sim-cli/experience-checkpoint.test.ts",
+      "line": 57,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/sim-cli/experience-checkpoint.test.ts",
+      "line": 104,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/sim-cli/experience-checkpoint.test.ts",
+      "line": 106,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/sim-cli/experience-checkpoint.test.ts",
+      "line": 168,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/sim-cli/experience-compatibility.ts",
+      "line": 30,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/sim-cli/experience-compatibility.ts",
+      "line": 31,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/sim-cli/experience-compatibility.ts",
+      "line": 35,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/sim-cli/experience-period.test.ts",
+      "line": 48,
+      "term": "assertNatural("
+    },
+    {
+      "file": "apps/sim-cli/experience-period.test.ts",
+      "line": 60,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/sim-cli/experience-projection.test.ts",
+      "line": 17,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/sim-cli/experience-projection.test.ts",
+      "line": 19,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/sim-cli/experience-search-profile.ts",
+      "line": 6,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/sim-cli/experience-suggestions.test.ts",
+      "line": 11,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/sim-cli/experience-suggestions.test.ts",
+      "line": 25,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/sim-cli/experience-ui.test.ts",
+      "line": 363,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/sim-cli/fixtures/assert-natural.ts",
+      "line": 12,
+      "term": "assertNatural("
+    },
+    {
+      "file": "apps/sim-cli/fixtures/assert-natural.ts",
+      "line": 13,
+      "term": "0.16.4"
+    },
+    {
+      "file": "apps/sim-cli/living-core.test.ts",
+      "line": 47,
+      "term": "assertNatural("
+    },
+    {
+      "file": "apps/sim-cli/living-core.test.ts",
+      "line": 59,
+      "term": "clarifyRng"
+    },
+    {
+      "file": "apps/sim-cli/office-ui-review.test.ts",
+      "line": 8,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/sim-cli/office-ui-review.test.ts",
+      "line": 10,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/sim-cli/persistence-migration.test.ts",
+      "line": 116,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/web/src/experience-diagnostics.ts",
+      "line": 313,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/web/src/experience-diagnostics.ts",
+      "line": 369,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/web/src/use-game.ts",
+      "line": 80,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/web/src/use-game.ts",
+      "line": 179,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/web/src/use-game.ts",
+      "line": 217,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/web/src/use-game.ts",
+      "line": 287,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/web/src/use-game.ts",
+      "line": 366,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/web/src/use-game.ts",
+      "line": 379,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/web/src/use-game.ts",
+      "line": 471,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/web/src/use-game.ts",
+      "line": 484,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/web/src/use-game.ts",
+      "line": 575,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/web/src/use-game.ts",
+      "line": 606,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/web/src/use-game.ts",
+      "line": 712,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "apps/web/src/use-game.ts",
+      "line": 715,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "packages/oot-core/src/campaign.ts",
+      "line": 11,
+      "term": "clarifyRng"
+    },
+    {
+      "file": "packages/oot-core/src/campaign.ts",
+      "line": 175,
+      "term": "clarifyRng"
+    },
+    {
+      "file": "packages/oot-core/src/model.ts",
+      "line": 113,
+      "term": "clarifyRng"
+    },
+    {
+      "file": "packages/oot-core/src/simulation.ts",
+      "line": 55,
+      "term": "clarifyRng"
+    },
+    {
+      "file": "packages/oot-core/src/version.ts",
+      "line": 1,
+      "term": "0.16.4"
+    },
+    {
+      "file": "packages/oot-platform/src/experience-contract.ts",
+      "line": 67,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "packages/oot-platform/src/session.ts",
+      "line": 26,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "packages/oot-platform/src/session.ts",
+      "line": 30,
+      "term": "workerSnapshot()"
+    },
+    {
+      "file": "packages/oot-platform/src/session.ts",
+      "line": 35,
+      "term": "workerSnapshot()"
+    }
+  ]
+}

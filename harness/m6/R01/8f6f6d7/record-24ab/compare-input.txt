@@ -1,0 +1,25 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {pathToFileURL} from 'node:url'
+import {resolve} from 'node:path'
+const get=f=>JSON.parse(fs.readFileSync(f)),root='harness/m6/R01/8f6f6d7/record-24ab',old='harness/m6/R01/4463d0e/t0-delta-24ab/final'
+const files=['inventory-1','old-850-original','recount-1']
+const trace=[]
+for(const f of files){
+ const a=get(root+'/verify/'+f+'.json'),b=get(old+'/'+f+'.json')
+ if(f==='old-850-original'){
+  assert.equal(a.historical.exit,0)
+  assert.equal(a.negative.exit,1)
+  assert(a.negative.stdout.includes('compare tea qwen.2.5 1 1'))
+  const to=pathToFileURL(resolve('.')).href,from=pathToFileURL(resolve('../artifacts/m6-r01-8f6f6d7-24ab/tree')).href
+  for(const [i,row] of a.negative.stderr.entries())if(row!==b.negative.stderr[i]){
+   assert(row.includes(from+'/apps/sim-cli/[eval1]:87:26'))
+   assert.equal(row.replace(from,to),b.negative.stderr[i])
+   trace.push({archive:row,original:b.negative.stderr[i]})
+   a.negative.stderr[i]=b.negative.stderr[i]
+  }
+ }
+ assert.deepEqual(a,b)
+}
+assert.deepEqual(get(root+'/verify/agreement-final.json'),get(old+'/agreement.json'))
+console.log(JSON.stringify({files,trace,allOtherFieldsEqual:true},null,2))

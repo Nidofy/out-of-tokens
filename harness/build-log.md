@@ -1,3 +1,5 @@
+2026-12-15 [R01 修订目标 8f6f6d7](reviews/m6-r01-8f6f6d7-packet.md)和首评报告固定。两份归档均含 7,785 文件，索引与 ZIP 各自完全相同。[T0 独立导出全检](m6/R01/8f6f6d7/record-24ab/verify/commands.log) 574 项、[修订清单](m6/R01/8f6f6d7/record-24ab/refs/result.json) 127 文件、20 份原始字节与 6 项引用通过。新价格入口、AST、只读正式复算均退出 0。等待 T4 独立复审。
+
 2026-12-15 [R01 4463d0e 独立审查](reviews/m6-r01-4463d0e-t4.md) FAIL。T0 [逐项修订](../docs/M6_DECISIONS.md)，[复核](m6/R01/4463d0e/t0-delta-24ab/summary.md)记录原清单 17/26、旧路径哈希错误与新路径业务反例。选测 4 文件 61 项，首次修订全检和收到报告后的[全检](m6/R01/4463d0e/t0-delta-24ab/after-t4/commands.log)均通过。正式经营与 VF5 只读，未用新额度。待新 SHA 独审，G0 HOLD。
 
 2026-12-15 T0 [R01 4463d0e 定点包](reviews/m6-r01-4463d0e-packet.md)。[T0 归档验证](m6/R01/4463d0e/record-24ab/verify/commands.log) 574 项，双导出 7,588 个 blob，1,427 个产品输入与 Phase 2 相同。T4 专属归档只预装离线依赖，等待独立签审。
