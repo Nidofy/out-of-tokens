@@ -1,0 +1,7 @@
+$ pnpm --dir "../artifacts/m6-r01-4463d0e-24ab/tree" install --offline --frozen-lockfile --store-dir "D:\.pnpm-store" => install.log exit=0
+$ pnpm --dir "../artifacts/m6-r01-4463d0e-24ab/tree" build:core => build-core.log exit=0
+$ pnpm --dir "../artifacts/m6-r01-4463d0e-24ab/tree" check => check.log exit=0
+$ pnpm --dir "../artifacts/m6-r01-4463d0e-24ab/tree" exec tsx harness/phase2/manifest.mjs => build.json exit=0
+$ pnpm --dir "../artifacts/m6-r01-4463d0e-24ab/tree" exec node harness/phase2/verify-planning.mjs => a01.log exit=0
+$ pnpm --dir "../artifacts/m6-r01-4463d0e-24ab/tree" exec node harness/phase2/traces.mjs "harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/traces-entry.json" => traces.json exit=0
+$ node harness/phase2/equivalence.mjs harness/m6/R01/4463d0e/record-24ab/snapshot/snapshot.json "$run/w3-check/manifest.json" harness/m6/R01/4463d0e/record-24ab/verify/build.json "$run/w3-check/traces.json" harness/m6/R01/4463d0e/record-24ab/verify/traces.json => equivalence.json exit=0

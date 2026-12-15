@@ -1,0 +1,1 @@
+$ Get-Content -LiteralPath "harness/m6/R01/4463d0e/record-24ab/packet-input.txt" -Raw -Encoding utf8 | node --input-type=module => result.json exit=0

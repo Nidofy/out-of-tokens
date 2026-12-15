@@ -1,3 +1,5 @@
+2026-12-15 T0 [R01 4463d0e 定点包](reviews/m6-r01-4463d0e-packet.md)。[T0 归档验证](m6/R01/4463d0e/record-24ab/verify/commands.log) 574 项，双导出 7,588 个 blob，1,427 个产品输入与 Phase 2 相同。T4 专属归档只预装离线依赖，等待独立签审。
+
 2026-12-15 T0 R01 送审。固定上游 b43179d，应用与三包之外的产品输入同样锁定在 3f9dd43。核 [1,033 个前缀与计价、危机、可见性](m6/R01/b43179d/contract-24ab/summary.md)，[两轮 ID 和指纹](m6/R01/b43179d/contract-24ab/sources-1/result.json)为 32+13 与 7 份。历史 850‰ 负例内部 exit 1，原版及反例检查器 exit 0。现版共享对象和游标暴露列 R10。[中途全检](m6/R01/b43179d/contract-24ab/mid-check-1/commands.log) 574 项通过。未使用正式额度，无 M6 产品写入。
 
 2026-12-15 [R00 b43179d 固定包](reviews/m6-r00-b43179d-packet.md)。复核全检与文件摘要，应用、包、内容、图、脚本及根配置相对 3f9dd43 零差异。

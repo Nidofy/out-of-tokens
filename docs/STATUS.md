@@ -1,3 +1,5 @@
+2026-12-15 **R01 独立复核待回 · G0 HOLD**　评审目标 `4463d0e46f59c02bbc554ee6a14280dc2c57a044`，仅以[本次固定包](../harness/reviews/m6-r01-4463d0e-packet.md)指定的完整归档取证。产品 3f9dd43 不变。T0 本地和归档 [574 项](../harness/m6/R01/4463d0e/record-24ab/verify/commands.log)及清单、轨迹、输入摘要通过。下一条 `node harness/phase2/verify-planning.mjs`，T4 用专属归档，T0 只整理证据和处理结论。不重启正式批，不写产品。
+
 2026-12-15 **R01 T0 送审候选 · G0 HOLD**　上游 [R00 b43179d](../harness/reviews/m6-r00-b43179d-packet.md)、[Phase 2 572bb80](../harness/reviews/phase2-close-572bb80-packet.md)、产品 3f9dd43，规划 d4c49e9。[A02/A03 与 R01 反例](../harness/m6/R01/b43179d/contract-24ab/summary.md)及[检查](../harness/m6/R01/b43179d/contract-24ab/mid-check-1/commands.log)。只改十份 M6 规划、决策、台账和证据。保留原价反例失败和 R10 公开边界缺口。已用正式样本与 VF5 全部关闭。下一条 `node harness/phase2/verify-planning.mjs`，以固定快照交独立 T4，未签不能开工。
 
 2026-12-15 R01 以 [R00 b43179d 固定包](../harness/reviews/m6-r00-b43179d-packet.md)进入。产品 3f9dd43，Phase 2 572bb80，G0 HOLD。先执行 `node harness/phase2/verify-planning.mjs`，继续下条 R01 工作。
