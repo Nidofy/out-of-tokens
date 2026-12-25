@@ -1,0 +1,26 @@
+{
+  "source": "harness/m6/R10/df87a9f",
+  "core": {
+    "count": 181,
+    "bytes": 5955395
+  },
+  "delta": 708,
+  "remaining6MB": 44605,
+  "remaining8MiB": 2433213,
+  "deferred": {
+    "count": 176,
+    "bytes": 10866142
+  },
+  "entries": {
+    "experience-worker": 436559,
+    "flavor-worker": 2189,
+    "index": 706805,
+    "save-encoder-worker": 59897
+  },
+  "previous": {
+    "experience-worker": 436323,
+    "flavor-worker": 2189,
+    "index": 706569,
+    "save-encoder-worker": 59661
+  }
+}

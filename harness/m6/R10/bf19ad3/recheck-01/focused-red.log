@@ -1,0 +1,86 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ packages/oot-core/city-parser.test.ts (2 tests | 2 failed) 9ms
+   × A04 city commands retain only validated own fields, detached down to each member 7ms
+   × A04 defense ignores inherited roles and rejects duplicate own roles 1ms
+ ❯ apps/sim-cli/city-isolation.test.ts (8 tests | 2 failed) 127ms
+   × A09 invalid draft identities fail all four closed previews without side effects 12ms
+   × A09 raw phase accounting and rival cash are rejected even under a public container 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/oot-core/city-parser.test.ts > A04 city commands retain only validated own fields, detached down to each member
+AssertionError: expected { type: 'city', tenderId: 't', …(5) } not to be { type: 'city', tenderId: 't', …(5) } // Object.is equality
+
+Compared values have no visual difference.
+
+ ❯ packages/oot-core/city-parser.test.ts:11:25
+      9|     const expected=structuredClone(input);
+     10|     const command=parseCity(input);
+     11|     expect(command).not.toBe(input);
+       |                         ^
+     12|     expect(command).not.toHaveProperty('assetId');
+     13|     expect(Object.getPrototypeOf(command)).toBe(Object.prototype);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  packages/oot-core/city-parser.test.ts > A04 defense ignores inherited roles and rejects duplicate own roles
+Error: INVALID_CITY_COMMAND
+ ❯ parseCity packages/oot-core/src/city/preview.ts:65:15
+     63|     if (!matches(v,required,shape.optional) ||
+     64|         (action === 'defend-round' && v.speakerId !== undefined && v.s…
+     65|         throw Error('INVALID_CITY_COMMAND');
+       |               ^
+     66|     }
+     67|     return v as CityCommand;
+ ❯ packages/oot-core/city-parser.test.ts:24:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  apps/sim-cli/city-isolation.test.ts > A09 invalid draft identities fail all four closed previews without side effects
+AssertionError: expected { error: 'INVALID_CITY_COMMAND', …(1) } to deeply equal { events: [], error: 'CITY_LOCKED' }
+
+- Expected
++ Received
+
+  {
+-   "error": "CITY_LOCKED",
++   "error": "INVALID_CITY_COMMAND",
+    "events": [],
+  }
+
+ ❯ apps/sim-cli/city-isolation.test.ts:205:33
+    203|     const input=Object.assign(Object.create({speakerId:'x',leadId:'x'}…
+    204|         {type:'city',action:'defend-round',expectedVersion:0,tenderId:…
+    205|     expect(session.send(input)).toEqual({events:[],error:'CITY_LOCKED'…
+       |                                 ^
+    206|     expect(session.checkpointSnapshot()).toEqual(before);
+    207| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  apps/sim-cli/city-isolation.test.ts > A09 raw phase accounting and rival cash are rejected even under a public container
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ apps/sim-cli/city-isolation.test.ts:211:55
+    209| test('A09 raw phase accounting and rival cash are rejected even under …
+    210|     for(const key of ['penaltyBaseCents','frozenWorkWP','extraWork','r…
+    211|         expect(()=>publicOnly({summary:[{[key]:0}]})).toThrow('private…
+       |                                                       ^
+    212|     }
+    213| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 15 passed (19)
+   Start at  10:23:55
+   Duration  2.29s (transform 825ms, setup 0ms, import 1.52s, tests 218ms, environment 0ms)

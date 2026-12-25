@@ -55,16 +55,24 @@ const actions: Record<CityAction, {required: Shape; optional?: Shape}> = {
 
 // Shape only. No access to the world, private terms, balances or random streams.
 export function parseCity(v: Fields): CityCommand {
-    const action = v.action;
+    const action: unknown = Object.getOwnPropertyDescriptor(v,'action')?.value;
     if (typeof action !== 'string' || !Object.hasOwn(actions,action)) throw Error('INVALID_CITY_COMMAND');
     const shape = actions[action as CityAction];
     const required: Shape = {type:oneOf('city'),action:oneOf(action),expectedVersion:version,...shape.required};
     if (action !== 'respond-lead') required.tenderId=id;
-    if (!matches(v,required,shape.optional) ||
-        (action === 'defend-round' && v.speakerId !== undefined && v.speakerId === v.leadId)) {
+    if (!matches(v,required,shape.optional)) throw Error('INVALID_CITY_COMMAND');
+    const command = {...v} as CityCommand;
+    if (command.action === 'defend-round' && Object.hasOwn(command,'speakerId') &&
+        Object.hasOwn(command,'leadId') && command.speakerId === command.leadId) {
         throw Error('INVALID_CITY_COMMAND');
     }
-    return v as CityCommand;
+    if (command.action === 'start-demo') {
+        // Do not retain the caller's array, iterator, prototype or member references.
+        const members: typeof command.team = [];
+        for (let i=0; i<command.team.length; i++) members.push({...command.team[i]!});
+        command.team=members;
+    }
+    return command;
 }
 
 // R10 never fabricates an invitation, a date or an active city, even for a test state.

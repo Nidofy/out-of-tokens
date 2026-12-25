@@ -8,17 +8,25 @@
 
 ## 复现
 
-固定目标的完整仓库根目录，Node 24.16.0、pnpm 11.25.0，已按锁文件安装依赖。PowerShell 下运行下列命令。用独立输出目录保存复验结果，不覆盖已签记录。
+固定目标的完整仓库根目录，Node 24.16.0、pnpm 11.25.0，已按锁文件安装依赖。PowerShell 7 或 Windows PowerShell 5.1 下（读取含中文与全角空格的脚本须指定 UTF-8 输入和管道编码）运行下列命令。用独立输出目录保存复验结果，不覆盖已签记录。
 
 ```powershell
 git rev-parse HEAD
 git diff --check df87a9f ad96776
-pnpm check
-pnpm exec vitest run apps/sim-cli
+pnpm.cmd check
+pnpm.cmd exec vitest run apps/sim-cli
 node harness/phase2/traces.mjs harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-check/traces.json
-pnpm exec tsx harness/phase2/manifest.mjs
-Get-Content -Raw harness/m6/R10/df87a9f/verify-input.txt | node --input-type=module
-Get-Content -Raw harness/m6/R10/df87a9f/scope-input.txt | node --input-type=module
+pnpm.cmd exec tsx harness/phase2/manifest.mjs
+$previous = $OutputEncoding
+try {
+    $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+    foreach ($name in 'verify-input','scope-input') {
+        Get-Content -Encoding UTF8 -Raw "harness/m6/R10/df87a9f/$name.txt" | node --input-type=module
+        if ($LASTEXITCODE -ne 0) { throw "$name failed" }
+    }
+} finally {
+    $OutputEncoding = $previous
+}
 ```
 
 先比较实时轨迹与清单输出，再核两个输入。后者读取已归档 JSON。历史 `verify-planning.mjs` 与 `harness/m6/D065/verify.mjs` 的预期固定于产品实现前，只在 df87a9f 原树执行。开发版以 §7 的真实 DTO、三个基线原始输入和一个平衡示例复核。原始输出和负例见[命令表](../m6/R10/df87a9f/commands.log)。

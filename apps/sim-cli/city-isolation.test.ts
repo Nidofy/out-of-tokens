@@ -55,7 +55,7 @@ function disjoint(source:unknown,copy:unknown) {
 function publicOnly(x:unknown) {
     expect(JSON.stringify(x)).not.toContain(hidden);
     for(const obj of references(x)) {
-        for(const key of Object.keys(obj)) if(/^(city|fallback|cityTerms|windowHadNatural|cursor|draws|pressure|pressures|sealedRivals|riskFlags|scoreReceipt|factorNum|factorDen|shareNum|shareDen)$|Rng$|^idealPrice|^preference/.test(key)) throw Error('private '+key);
+        for(const key of Object.keys(obj)) if(/^(city|fallback|cityTerms|windowHadNatural|cursor|draws|pressure|pressures|sealedRivals|riskFlags|penaltyBaseCents|frozenWorkWP|extraWork|reworkBaseWP|cashCents|scoreReceipt|factorNum|factorDen|shareNum|shareDen)$|Rng$|^idealPrice|^preference/.test(key)) throw Error('private '+key);
     }
 }
 
@@ -185,4 +185,29 @@ test('A09 hidden data is independent of copy, draft fields and preview ordering'
     expect(a.view).toEqual(original);
     expect(a.send({type:'advance'})).toEqual(b.send({type:'advance'}));
     expect(a.workerSnapshot().state).toEqual(b.workerSnapshot().state);
+});
+
+test('A09 invalid draft identities fail all four closed previews without side effects',()=>{
+    const session=new GameSession(c,41), before=session.checkpointSnapshot();
+    const valid={tenderId:'t',draftKey:'k',expectedVersion:0};
+    const invalid=[{tenderId:''},{tenderId:'　'},{draftKey:''},{draftKey:' '},
+        ...[-1,0.5,NaN,Infinity,Number.MAX_SAFE_INTEGER+1].map(expectedVersion=>({expectedVersion}))];
+    for(const fields of invalid){
+        const d={...valid,...fields};
+        for(const preview of [session.previewContract(d),session.previewDefense({...d,round:1,optionId:'written'}),
+            session.previewDemoBid({...d,style:'local'}),session.previewIntelAction({...d,actorId:'qwen',focus:'tech-dd'})]){
+            expect(preview).toMatchObject({error:'INVALID_CITY_COMMAND',legal:false,tenderId:d.tenderId,
+                draftKey:d.draftKey,tenderVersion:'expectedVersion' in fields ? -1 : 0,costs:[],constraints:[],alternatives:[]});
+        }
+    }
+    const input=Object.assign(Object.create({speakerId:'x',leadId:'x'}) as object,
+        {type:'city',action:'defend-round',expectedVersion:0,tenderId:'t',round:1,optionId:'written'} as const);
+    expect(session.send(input)).toEqual({events:[],error:'CITY_LOCKED'});
+    expect(session.checkpointSnapshot()).toEqual(before);
+});
+
+test('A09 raw phase accounting and rival cash are rejected even under a public container',()=>{
+    for(const key of ['penaltyBaseCents','frozenWorkWP','extraWork','reworkBaseWP','cashCents']){
+        expect(()=>publicOnly({summary:[{[key]:0}]})).toThrow('private '+key);
+    }
 });

@@ -2,7 +2,7 @@
 
 [总入口](M6_PRODUCT_SPEC.md)　[任务顺序](M6_ROADMAP.md)　[接口](M6_SYSTEM_DESIGN.md)　[验收编号](M6_ACCEPTANCE.md)
 
-**裁决 · 2026-12-25**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。[D064](DECISIONS.md) 已登记 R00、R01 和 G0 PASS。**R10 已按授权完成本地检查，保持新动作关闭。** [D065 补遗](M6_DECISIONS.md)及 [D066](DECISIONS.md)已执行，[本轮证据](../harness/m6/R10/df87a9f/summary.md)。R11、R12 未开工。后续各卡依实际验收逐项放行。R13 另核[第 06 项补充范围](M6_DECISIONS.md)，不得提前至 R10。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
+**裁决 · 2026-12-25**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。[D064](DECISIONS.md) 已登记 R00、R01 和 G0 PASS。**R10 已按授权完成本地检查，保持新动作关闭。** [D065 补遗](M6_DECISIONS.md)及 [D066](DECISIONS.md)已执行，[本轮证据](../harness/m6/R10/df87a9f/summary.md)。[独立来件](../harness/reviews/m6-r10-ad96776-t4.md)与 D067 已登记。R11 获授权，R12 未开工。后续各卡依实际验收逐项放行。R13 另核[第 06 项补充范围](M6_DECISIONS.md)，不得提前至 R10。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
 
 **持续执行交接**　每次恢复先读 AGENTS、STATUS、最新固定包和最近的门禁记录，再对照 git status/log。保留当前卡、输入 SHA、可改路径、最后一条成功命令、失败轨迹、剩余阻塞与下一步。单次只推进依赖已满足的卡，不以会话持续时间、旧版结论或模型名称替代签审。通过 G0 后第一张产品卡为 R10。不能将同一实施会话自测登记为 T4。
 
@@ -101,6 +101,8 @@ T0 另维护台账、证据及检查点。禁止改 Persistence、Content、生�
 **A01 版本差异**　[历史校验器](../harness/phase2/a01-delta.mjs)只在 0.16.4 基线树运行，保存其通过输出。候选重跑基线页原始输入与平衡算例，另列差异。首段逐项说明新版引擎标识、版本派生哈希和实际包增量。第二段历史 aliases 为 true/true/true，R10 必须消除三项泄漏。对合法嵌套测试局三个比较必须为 false。旧哨兵仅含 sentinel，若新形状校验拒绝也须记录错误码、无写入与公开字段缺失，并用合法形状另交三项反证，不能靠拒绝全部动作过关。其余 20 行旧机制、第三段 14 行与平衡 44 行保留原对照。R10 不整改 v1 迁移，R13 单独验 v2。
 
 **交付与回退**　`pnpm typecheck`、`pnpm build`、`pnpm exec vitest run apps/sim-cli`、受影响同域测试、`pnpm check`、`git diff --check` 和 K 全部通过。使用 `node harness/phase2/traces.mjs harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-check/traces.json` 和 `pnpm exec tsx harness/phase2/manifest.mjs` 保存新输出。历史 A01 首探针锁 0.16.4 与原包字节，别覆盖基准。对新版另按三段、平衡夹具和模块图逐项核版本及字节差异，所有未声明变化先停。给 T0 提交红绿日志、逐命令哈希、首差、证明无串流的向量、公开面清单、实际差异、未测项与候选 SHA。任一越界、泄漏、回放异值、原档误读、清单失配或额外开关均禁止合流。保存失败前缀，仅撤本卡未通过的子改动，回到最后通过的固定包再修。禁止改预期消差、复用正式样本、重开性能批或自行放行下一卡。
+
+**R10 复核修订**　P2 在复核包明示双版本 UTF-8，P3 限 Core/city/preview 与同域解析、CLI 隔离测试。[修订实测](../harness/m6/R10/bf19ad3/recheck-01/summary.md)。X04 后续逐卡列核心包总量、主入口与三 Worker 增量。
 
 ### R11　T1，提取共享执行与人员约束
 

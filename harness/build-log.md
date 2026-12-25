@@ -1,3 +1,5 @@
+2026-12-25 **D067**　bf19ad3 原树 601 项，PS 5.1 默认管道失败，UTF-8 双版本通过。解析及隔离 4 项先红，修订后定向 19、全检 605、1,033 步轨迹相同。[修订实测](m6/R10/bf19ad3/recheck-01/summary.md)。
+
 2026-12-25 **[R10 固定实现 ad96776](reviews/m6-r10-ad96776-packet.md)**　[提交后复核](m6/R10/ad96776/record-01/summary.md)再次通过 601 项，清单和轨迹一致。　`df87a9f` → `0.17.0-dev.r10`。见[台账](m6/R10/df87a9f/summary.md)和[命令](m6/R10/df87a9f/commands.log)。首批行为测试 14 项失败，新增测试的类型检查另列。CLI 回归缺少中文提示，依授权补三条。定向 46 项、CLI 515 项、最终全检 66 文件 601 项通过。1,033 个状态仅引擎版本变化。城市动作与保底关闭。
 
 2026-12-25 **[D065 固定检查点 005c0d9](reviews/m6-d065-005c0d9-packet.md)**　以 `9ab411f` 为基线，核两份来源、[七项签收](../docs/M6_DECISIONS.md)和[分阶段任务](../docs/M6_CODEX_IMPLEMENTATION_TASKS.md)。`pnpm check` 通过，62 文件 574 项，Web/DSH 构建通过。[TypeScript 6.0.3 无输出检查](m6/D065/verify.mjs)将 §7 与真实平台类型在内存合编，四个尚未实现的 Draft 仅模拟共有身份字段。S6、S7、A10-W1/W2 及正负半入复算通过。`node harness/phase2/verify-planning.mjs` 核 18 张卡、29 项验收及四段示例。未写产品、未启动 R10、未运行封存批次。
