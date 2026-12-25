@@ -37,7 +37,12 @@ export function applyTrend(c:Content,city:CityState,t:TenderState){
     if(trend==='api-cost'&&pref.primary!=='local'){
         pref.secondary=pref.primary;pref.primary='local';
     }
-    if(trend==='savings')pref.idealPricePermille=Math.max(definition(c,t).softPermille[0],pref.idealPricePermille-50);
+    if(trend==='savings'){
+        const range=rules(c).negotiation?.prices.savings;
+        if(range)t.publicRange=[...range];
+        const [low,high]=range??definition(c,t).softPermille;
+        pref.idealPricePermille=Math.min(high,Math.max(low,pref.idealPricePermille-50));
+    }
 }
 function bulletin(s:State,events:DomainEvent[],kind:string,orgId:string,sourceId:string,missingWP?:number){
     const city=s.campaign!.city!,slot=s.absoluteSlot,eventId=[sourceId,kind,slot].join(':');

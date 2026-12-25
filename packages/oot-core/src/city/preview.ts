@@ -4,10 +4,11 @@ import type {DemoStyle,DemoTier,DemoMember,TenderState} from './model.js';
 import type {WorkStop} from './scheduler.js';
 import {checkedCommand,checkCommandState,projectCrewSlot} from '../simulation.js';
 import {liquidCash} from '../economy.js';
-import {scoutWindow} from './availability.js';
+import {eligibleHeads,scoutWindow} from './availability.js';
 import {definition,rules} from './invariants.js';
-import {defenseTerms,slack} from './defense.js';
-import {totalWP} from './contract.js';
+import {slack} from './defense.js';
+import {defenseTerms,speakerDetail,publicPricing,priceScore} from './negotiation.js';
+import {pricePhase,advanceOf,penaltyOf,totalWP} from './contract.js';
 import {dispatchCity,validatePrice} from './tender.js';
 import type { CityAction, CityCommand, FallbackOffer } from './model.js';
 
@@ -111,13 +112,22 @@ function action(plan:Plan,kind:PlanKind,t:TenderState){
         ...(plan.assetId!==undefined?{assetId:plan.assetId}:{})};
 }
 
-function signability(s:State,c:Content,t:TenderState,kind:PlanKind,optionId?:string){
+function signability(s:State,c:Content,t:TenderState,kind:PlanKind,plan:Plan){
     const base=kind==='defense'&&t.status==='hearing'?t.defense?.draftTerms:
         kind==='contract'&&t.status==='offered'?t.offer?.terms:undefined;
     if(!base)return;
-    const next=kind==='defense'?defenseTerms(c,t,optionId??''):{terms:base,delta:null};
+    const next=kind==='defense'?defenseTerms(c,t,plan.optionId??''):{terms:base,delta:null};
     const crisis=liquidCash(s)<0,blocked=crisis&&totalWP(next.terms)>4000;
-    return {canSignNow:!blocked,...(blocked?{reason:'CRISIS_WP_CAP' as 'CRISIS_WP_CAP'|'OFFER_CLOSED'}:{}),
+    const speaker=kind==='defense'?speakerDetail(s,c,t,plan.optionId!,plan.speakerId,plan.leadId):undefined;
+    const advance=(v:NonNullable<typeof base>)=>advanceOf(v.phases[0]!,v.advancePermille);
+    const details:Partial<{advanceBefore:number;advanceAfter:number;advancePermille:number;
+        slotsBefore:number;slotsAfter:number;availableHeads:number;speaker:{actorId:string;key:string}}> = rules(c).negotiation?{
+        advanceBefore:advance(base),advanceAfter:advance(next.terms),advancePermille:next.terms.advancePermille,
+        slotsBefore:base.phases[0]!.workSlots+base.extraWorkSlots,slotsAfter:next.terms.phases[0]!.workSlots+next.terms.extraWorkSlots,
+        availableHeads:eligibleHeads(s,c,next.terms.localOnly?'local':'either'),
+        ...(speaker?{speaker}:{}),
+    }:{};
+    return {...details,canSignNow:!blocked,...(blocked?{reason:'CRISIS_WP_CAP' as 'CRISIS_WP_CAP'|'OFFER_CLOSED'}:{}),
         totalWPBefore:totalWP(base)/100,totalWP:totalWP(next.terms)/100,
         firstPhaseWPBefore:base.phases[0]!.committedWP/100,firstPhaseWP:next.terms.phases[0]!.committedWP/100,
         slackBefore:t.submitted?slack(t,base):null,slackAfter:t.submitted?slack(t,next.terms):null,crisisCapWP:crisis?40:null,scoreDelta:next.delta};
@@ -144,6 +154,8 @@ interface PreviewResult {
     terms?:NonNullable<ReturnType<typeof signability>>;
     energy?:{actorId:string;amount:number}[];
     priceRange?:[number,number];
+    quote?:{feeCents:number;advanceCents:number;penaltyCents:number;points:[number,number];belowLow:boolean};
+    targetWP?:number;
     missing?:string[];
 }
 function missingChoices(input:Plan,t:TenderState){
@@ -154,6 +166,16 @@ function missingChoices(input:Plan,t:TenderState){
     return [];
 }
 const reason=(e:unknown)=>e instanceof Error&&/^[A-Z_]+$/.test(e.message)?e.message:'INVALID_CITY_COMMAND';
+function previewQuote(s:State,c:Content,t:TenderState,price:number):NonNullable<PreviewResult['quote']>{
+    const {soft:[min,max],low}=publicPricing(c,t);
+    const cents=Math.round(c.commissions.find(x=>x.id===t.templateId)!.reward*100);
+    const phases=t.phaseWP.map(w=>pricePhase(cents,cents,w,w,price,rules(c).evaluation.rewardScalePermille));
+    const advance=t.submitted?.advancePermille??(s.campaign!.software.includes('contract')?500:300);
+    const first=phases[0]!;
+    return {feeCents:phases.reduce((n,p)=>n+p.feeCents,0),advanceCents:advanceOf(first,advance),penaltyCents:penaltyOf(first),
+        points:[Math.min(priceScore(price,min),priceScore(price,max)),priceScore(price,Math.max(min,Math.min(max,price)))],
+        belowLow:price<low};
+}
 export function planCity(original:State,c:Content,kind:PlanKind,input:Plan):PreviewResult {
     const result:PreviewResult={};
     try{
@@ -168,12 +190,15 @@ export function planCity(original:State,c:Content,kind:PlanKind,input:Plan):Prev
         if(t.version!==input.expectedVersion)return {error:'STALE_TENDER'};
         const def=definition(c,t);
         if(kind==='defense'||kind==='contract'){
-            const terms=signability(s,c,t,kind,input.optionId);
+            const terms=signability(s,c,t,kind,input);
             if(terms)result.terms=terms;
         }
         if(kind==='demo'){
             result.priceRange=[Math.min(...rules(c).pricesPermille),def.maxPermille];
-            if(input.pricePermille!==undefined)validatePrice(c,t,input.pricePermille);
+            if(input.pricePermille!==undefined){
+                validatePrice(c,t,input.pricePermille);
+                if(rules(c).negotiation)result.quote=previewQuote(s,c,t,input.pricePermille);
+            }
             if(missing.length)return {...result,missing,error:missing[0]==='price'?'PRICE_REQUIRED':'DEMO_INCOMPLETE'};
         }
         if(kind==='intel'){
@@ -201,6 +226,7 @@ export function planCity(original:State,c:Content,kind:PlanKind,input:Plan):Prev
                 }catch(e){result.timing.risk=reason(e)}
             }
         }else if(kind==='demo'&&t.status==='building'){
+            if(rules(c).negotiation)result.targetWP=t.demo!.targetWP/100;
             const forecast=estimate(s,c,t);
             result.actorSlots=forecast.actorSlots;
             result.shortages=forecast.shortages;

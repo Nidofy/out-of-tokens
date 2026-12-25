@@ -1,3 +1,4 @@
+import {publicPricing} from './negotiation.js';
 import {studioOutcome,updateRest} from './client-state.js';
 import type {Content,State,DomainEvent} from '../model.js';
 import type {CityState,RivalProject,TenderState} from './model.js';
@@ -52,7 +53,7 @@ export function context(c:Content,city:CityState,t:TenderState,id:string):RivalD
             workSlots:job.workSlots,scheduledWP:window.scheduledWP,minTeamSize:def.minTeamSize,
             rank:def.major?r.evaluation.rank.major:r.evaluation.rank.ordinary,rewardCents:Math.round(job.reward*100),
             scale:r.evaluation.rewardScalePermille,prices:[...r.pricesPermille],maxPrice:def.maxPermille,
-            low:r.publicLowPermille,streakBonus:r.evaluation.lowStreakBonus,loadCap:r.evaluation.loadCapPercent},
+            low:publicPricing(c,t).low,streakBonus:r.evaluation.lowStreakBonus,loadCap:r.evaluation.loadCapPercent},
         market:{prices:city.market.publicOutcomes.filter(x=>x.priceBandPermille&&city.tenders[x.tenderId]?.templateId===t.templateId)
             .map(x=>x.priceBandPermille![0])}
     };

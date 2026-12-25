@@ -1,6 +1,7 @@
 import type {Content,DomainEvent,State} from '../model.js';
 import type {CityCommand,TenderState} from './model.js';
 import {eligibleHeads,reserveAttendance,reserveDemo} from './availability.js';
+import {investmentTier} from './negotiation.js';
 import {answer,passOffer} from './defense.js';
 import {definition,rules,requireCity as check,record} from './invariants.js';
 import {sign} from './contract.js';
@@ -46,10 +47,11 @@ export function dispatchCity(s:State,c:Content,cmd:CityCommand,events:DomainEven
             record(s,events,'ScoutDispatched',t);break;
         }
         case 'start-demo':{
-            check(cmd.tier===r.demo.tier&&!cmd.assetId&&r.styles.includes(cmd.style),'CITY_LOCKED');
+            const tier=investmentTier(c,cmd.tier);
+            check(cmd.assetId===undefined&&r.styles.includes(cmd.style),'CITY_LOCKED');
             check(open&&t.status==='open','DEMO_CLOSED');
             check(!(def.localOnly||cmd.style==='local')||cmd.team.every(m=>m.mode==='local'),'HARD_CONSTRAINT');
-            const targetWP=Math.max(1,Math.ceil(t.phaseWP[0]!*r.demo.ratioPermille/100000))*100;
+            const targetWP=Math.max(1,Math.ceil(t.phaseWP[0]!*tier.ratioPermille/100000))*100;
             reserveDemo(s,c,t,{id:'demo:'+t.id,style:cmd.style,tier:cmd.tier,team:cmd.team,targetWP,
                 progress:0,weighted:0,defects:0,quality:0,evidenceIds:[],referenceSlot:-1,
                 referenceContributors:[],normalizedRefWP:0,contributors:[],actorSlots:0});
@@ -68,7 +70,7 @@ export function dispatchCity(s:State,c:Content,cmd:CityCommand,events:DomainEven
             validatePrice(c,t,cmd.pricePermille);
             if(preview)return;
             const heads=local?eligibleHeads(s,c,'local'):eligibleHeads(s,c,'either');
-            t.submitted={pricePermille:cmd.pricePermille,quality:Math.round(d.quality),evidenceIds:[...d.evidenceIds],
+            t.submitted={pricePermille:cmd.pricePermille,quality:Math.max(0,Math.min(100,Math.round(d.quality)+investmentTier(c,d.tier).quality)),evidenceIds:[...d.evidenceIds],
                 heads,ref:d.normalizedRefWP,trust:t.trustAtPost!,recentBreach:recentBreach(s),
                 advancePermille:s.campaign!.software.includes('contract')?500:300};
             t.status='submitted';record(s,events,'BidSubmitted',t);break;

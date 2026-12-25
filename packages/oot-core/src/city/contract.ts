@@ -31,9 +31,9 @@ export function pricePhase(rewardCents:number,templateCents:number,taken:number,
         penaltyBaseCents:ratio(base,units),feeCents:ratio(base*BigInt(price),units*1000n),
         factorNum:checked(num/a),factorDen:checked(den/a)};
 }
-export const advanceOf=(phase:ContractPhase,rate:number)=>ratio(BigInt(phase.feeCents)*BigInt(rate),1000n);
+export const advanceOf=(phase:Pick<ContractPhase,'feeCents'>,rate:number)=>ratio(BigInt(phase.feeCents)*BigInt(rate),1000n);
 export const reworkOf=(phase:ContractPhase)=>ratio(BigInt(phase.reworkBaseWP)*20n,100n)/100;
-export const penaltyOf=(phase:ContractPhase)=>ratio(BigInt(phase.penaltyBaseCents)*300n,1000n);
+export const penaltyOf=(phase:Pick<ContractPhase,'penaltyBaseCents'>)=>ratio(BigInt(phase.penaltyBaseCents)*300n,1000n);
 export const totalWP=(terms:ContractTerms)=>terms.phases.reduce((n,p)=>n+p.committedWP,0);
 export function publicTerms(c:Content,t:TenderState){
     const bid=t.submitted!,notice=definition(c,t);
@@ -56,7 +56,8 @@ export function effectiveTerms(j:Job,phase:number,c:Content){
     }
     const p=terms.phases[phase],t=c.commissions.find(t=>t.id===j.template);
     check(t&&p&&terms.termsVersion===1&&terms.templateId===j.template&&terms.tenderId&&
-        j.id==='job:'+terms.tenderId&&[300,500].includes(terms.advancePermille)&&
+        j.id==='job:'+terms.tenderId&&
+        (c.campaign?.city?.rules?.negotiation&&terms.sourceKind==='public'?[200,300,400,500]:[300,500]).includes(terms.advancePermille)&&
         Number.isSafeInteger(terms.extraWorkSlots)&&terms.extraWorkSlots>=0&&terms.extraWorkSlots<=56&&
         positive(p.workSlots)&&p.workSlots<=56&&p.frozenWorkWP===p.shareNum&&
         Number.isSafeInteger(p.extraWork)&&p.extraWork>=0&&(phase===0||!p.extraWork)&&

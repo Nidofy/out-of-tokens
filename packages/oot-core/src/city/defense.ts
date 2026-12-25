@@ -3,6 +3,7 @@ import type {ContractTerms,TenderState} from './model.js';
 import {liquidCash} from '../economy.js';
 import {reserveAttendance} from './availability.js';
 import {definition,record,rules,requireCity as check} from './invariants.js';
+import {defenseTerms,prompts,publicPricing,priceScore} from './negotiation.js';
 import {publicTerms,totalWP} from './contract.js';
 import {award} from './rival-economy.js';
 
@@ -10,23 +11,10 @@ export function slack(t:TenderState,terms:ContractTerms){
     const p=terms.phases[0]!,ref=t.submitted?.ref??0;
     return ref>0?p.workSlots+terms.extraWorkSlots-Math.ceil(p.committedWP/ref):-1;
 }
-export function defenseTerms(c:Content,t:TenderState,optionId:string){
-    const option=rules(c).hearing.options.find(o=>o.id===optionId);
-    check(option,'INVALID_OPTION');
-    const base=t.defense!.draftTerms;
-    const terms={...base,phases:base.phases.map(p=>({...p})),riskFlags:[...base.riskFlags]};
-    if(option.id==='accept-scope'){
-        const p=terms.phases[0]!;
-        p.extraWork=Math.ceil(p.frozenWorkWP*option.extraPermille/100000)*100;
-        p.committedWP=p.reworkBaseWP=p.frozenWorkWP+p.extraWork;
-        terms.riskFlags.push('scope');
-    }
-    return {terms,delta:option.scoreDelta};
-}
 export function startHearing(s:State,c:Content,t:TenderState,events:DomainEvent[]){
-    const r=rules(c);
+    const r=rules(c),ids=prompts(c,t);
     t.status='hearing';
-    t.defense={round:1,maxRounds:r.hearing.rounds,promptId:definition(c,t).questionId,
+    t.defense={round:1,maxRounds:ids.length,promptId:ids[0]!,...(r.negotiation?{prompts:ids}:{}),
         evidenceIds:[...t.submitted!.evidenceIds],answers:[],delta:0,
         draftTerms:publicTerms(c,t),until:s.absoluteSlot+r.cadence.hearingSlots};
     s.campaign!.city!.market.hearings++;
@@ -37,10 +25,10 @@ function score(c:Content,t:TenderState,style:string,evidence:string[],bid:number
     const def=definition(c,t),prefs=t.preferences;
     const weights=c.campaign!.city!.organizations.find(o=>o.id===t.orgId)!.weights;
     const fit=50+(style===prefs.primary?25:style===prefs.secondary?10:0)+15*Number(evidence.includes(def.proof.id));
-    const credibility=100-20*Number(buffer<1)-15*Number(bid<rules(c).publicLowPermille)
+    const credibility=100-20*Number(buffer<1)-15*Number(bid<publicPricing(c,t).low)
         -20*Number(breach)-20*Number(heads<def.minTeamSize);
     const clamp=(n:number)=>Math.max(0,Math.min(100,n));
-    const raw=[Math.round(q),fit,100-Math.round(Math.abs(bid-prefs.idealPricePermille)/4),trust,credibility].map(clamp);
+    const raw=[Math.round(q),fit,priceScore(bid,prefs.idealPricePermille),trust,credibility].map(clamp);
     return [...raw,delta,clamp(Math.round(raw.reduce((n,v,i)=>n+v*weights[i]!,0)/100)+delta)];
 }
 export function ranking(c:Content,scores:Record<string,number[]>){
@@ -92,7 +80,7 @@ export function answer(s:State,c:Content,t:TenderState,option:string,actors:stri
         if(totalWP(terms)>totalWP(d.draftTerms)&&totalWP(terms)>4000)check(liquidCash(s)>=0,'CRISIS_SMALL_ONLY');
         reserveAttendance(s,c,'defense',t.id,actors);
         d.speakerId=actors[0]!;
-        if(actors[1])d.leadId=actors[1];
+        if(actors[1])d.leadId=actors[1];else delete d.leadId;
     }
     if(preview)return;
     d.draftTerms=terms;
@@ -100,5 +88,7 @@ export function answer(s:State,c:Content,t:TenderState,option:string,actors:stri
     d.answers.push(option);
     if(option==='quote-later')t.followUp='quote-later';
     record(s,events,'DefenseAnswered',t);
-    settleBids(s,c,t,events);
+    if(option!=='written'&&d.round<d.maxRounds){
+        d.promptId=d.prompts![d.round++]!;
+    }else settleBids(s,c,t,events);
 }

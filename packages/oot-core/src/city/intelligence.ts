@@ -12,6 +12,8 @@ export function noteProof(c:Content,t:TenderState,v:Version){
 }
 export function finishProof(s:State,c:Content,t:TenderState){
     const d=t.demo!,proof=definition(c,t).proof;
+    if(c.campaign?.city?.rules?.negotiation&&d.contributors.length&&d.team.every(m=>m.mode==='local'))
+        d.evidenceIds.push('offline-run');
     const research=proof.anyOf.find(x=>x.when==='research'&&x.styles.includes(d.style));
     if(research?.when==='research')d.evidenceIds.push(research.sample);
     if(d.contributors.length&&(d.proofMatched||(research?.when==='research'&&owns(s,research.softwareId))))
@@ -29,7 +31,7 @@ export function deliverReports(s:State,c:Content,events:DomainEvent[]){
         const clear=(visit?write:research?Math.max(recall,create):Math.max(reason,recall))>=scout.verifiedAt;
         const intel:import('./model.js').IntelReport['payload']={tags:[],constraints:[...t.hardLines],riskKeys:[]};
         if(visit){
-            const [low,high]=definition(c,t).softPermille;
+            const [low,high]=t.publicRange??definition(c,t).softPermille;
             const radius=clear?30:80,ideal=t.preferences.idealPricePermille;
             const job=c.commissions.find(x=>x.id===t.templateId)!;
             const cents=(p:number)=>Math.round(job.reward*100*rules(c).evaluation.rewardScalePermille*p/1000000);

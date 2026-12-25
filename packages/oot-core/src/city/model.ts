@@ -105,7 +105,7 @@ export interface ContractPhase {
 export interface ContractTerms {
     termsVersion: 1; tenderId: string; orgId: string; templateId: string;
     sourceKind: TenderKind; sourceId?: string; major: boolean; pricePermille: number;
-    advancePermille: 300 | 500; extraWorkSlots: number; localOnly: boolean; minTeamSize: number;
+    advancePermille: 200 | 300 | 400 | 500; extraWorkSlots: number; localOnly: boolean; minTeamSize: number;
     evidenceIds: string[]; riskFlags: string[]; phases: ContractPhase[];
 }
 interface PublicOutcome {
@@ -148,6 +148,7 @@ export interface DemoState {
 export interface DefenseState {
     round: number; maxRounds: number; promptId: string; evidenceIds: string[];
     speakerId?: string; leadId?: string; answers: string[]; delta: number;
+    prompts?:string[];
     draftTerms: ContractTerms; until: number;
 }
 export interface TenderState {
@@ -155,6 +156,7 @@ export interface TenderState {
     postedAt: number; closeSlot: number; version: number;
     status: 'open' | 'building' | 'ready' | 'submitted' | 'hearing' | 'offered' | 'signed'
         | 'lost' | 'declined' | 'expired' | 'withdrawn' | 'abandoned' | 'fulfilled' | 'failed';
+    publicRange?:[number,number];
     publicTags: string[]; phaseWP: number[]; hardLines: string[];
     preferences: { primary: string; secondary: string; idealPricePermille: number };
     sealedRivals: {

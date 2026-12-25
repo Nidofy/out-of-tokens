@@ -175,7 +175,7 @@ export interface CityContractSummary {
   readonly sourceKind: CityTenderKind; readonly sourceId?: string;
   readonly status: 'offered' | 'signed' | 'fulfilled' | 'failed';
   readonly shareWP: { readonly taken: CityWP; readonly total: CityWP };   // w / W；公开与直签相等
-  readonly pricePermille: number; readonly advancePermille: 300 | 500; readonly totalFeeCents: CityCents;
+  readonly pricePermille: number; readonly advancePermille: 200 | 300 | 400 | 500; readonly totalFeeCents: CityCents;
   readonly phases: readonly CityContractPhaseView[];
   readonly localOnly: boolean; readonly minTeamSize: number; readonly extraWorkSlots: number;
   readonly offerUntil?: CitySlot; readonly deadline?: CitySlot;
