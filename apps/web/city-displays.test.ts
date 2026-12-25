@@ -40,7 +40,8 @@ test('S6 · crisis cap blocks 50 WP, follow-up only keeps 40 WP and writing is a
     expect(hold!.signability?.scoreDelta).toBe(-1);
     expect(written).toMatchObject({legal:true,costs:[],signability:{scoreDelta:0,totalWP:40}});
     const zh=displays('zh',false),en=displays('en',false);
-    expect(zh.S6[2]).toContain('首期 40 → 50 WP · 合计 40 → 50 WP · 余量 1 → -1 · D +3 · 危机上限 40 WP · 超出危机上限，不可签');
+    expect(zh.S6[2]).toContain('首期 40 → 50 WP · 合计 40 → 50 WP · 余量 1 → −1 槽 · D +3 · 危机上限 40 WP · 超出危机上限，不可签');
+    expect(en.S6[4]).toContain('D −1');
     expect(zh.S6[3]).toContain('只保留后续商业线索');
     expect(en.S6[3]).toContain('follow-up lead only');
     expect(en.S6.at(-1)).toContain('Keep terms in writing');
@@ -49,12 +50,12 @@ test('S6 · crisis cap blocks 50 WP, follow-up only keeps 40 WP and writing is a
 test('S7 · first reason, only public winner score, selected vs signed and the separate rescue offer',()=>{
     const en=displays('en',false),zh=displays('zh',false);
     expect(en.lost.slice(0,2)).toEqual(['Not selected','Less than one slot of slack']);
-    expect(en.lost.slice(3,11)).toEqual(['Your score 82','Q 28/35','F 22.5/25','P 15/15','T 7.5/15','C 8/10','D 1/6','Artisan Geek Lab 83']);
+    expect(en.lost.slice(3,11)).toEqual(['Your score 82','Q 28/35','F 22.5/25','P 15/15','T 7.5/15','C 8/10','D 1/3','Artisan Geek Lab 83']);
     expect(Object.keys(lost.winner!)).toEqual(['orgId','total']);
     expect(en.selected.at(-1)).toBe('Advance received ¥0.00');
     expect(en.signed.at(-1)).toBe('Advance received ¥498.00');
     expect(zh.signed.slice(0,2)).toEqual(['已签约','派人']);
-    expect(en.offer[3]).toContain('¥1162.00');
+    expect(en.offer[3]).toContain('¥1,162.00');
     expect(en.rescue[0]).toContain('Rescue · city:1:1 · 10/40 WP · 1150‰');
     expect(zh.rescue.slice(1,7)).toEqual(['合同总额 ¥477.25','约定预付 ¥143.18','正常尾款 ¥334.07','违约退还 ¥143.18','另罚 ¥124.50','返工 2 WP']);
     expect(en.rescue.slice(1,7)).toEqual(['Contract total ¥477.25','Advance on signing ¥143.18','Normal final payment ¥334.07',

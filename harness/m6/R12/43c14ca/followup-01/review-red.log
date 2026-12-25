@@ -1,0 +1,158 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ✓ apps/web/city-displays.test.ts > S4 · preserve the public roster order, first deadline and text when art is unavailable 3ms
+ ✓ apps/web/city-displays.test.ts > S5 · two bilingual cards and estimates, separate submission after actual proof 1ms
+ × apps/web/city-displays.test.ts > S6 · crisis cap blocks 50 WP, follow-up only keeps 40 WP and writing is always available 4ms
+   → expected '一并承诺 · 首期 40 → 50 WP · 合计 40 → 50 WP …' to contain '首期 40 → 50 WP · 合计 40 → 50 WP · 余量 1 …'
+ × apps/web/city-displays.test.ts > S7 · first reason, only public winner score, selected vs signed and the separate rescue offer 2ms
+   → expected [ 'Your score 82', 'Q 28/35', …(6) ] to deeply equal [ 'Your score 82', 'Q 28/35', …(6) ]
+ ✓ apps/web/city-displays.test.ts > A09 · no private fields or raw hundredth-WP amounts in the examples 6ms
+ ✓ apps/web/city-displays.test.ts > S5 · public reports expire, draft quotes cover both cards and three styles 0ms
+ ✓ packages/oot-content/city-vectors.test.ts > E01 · frozen chapter 2 briefs, skill weights, prices, conditions and demo work 16ms
+ ✓ packages/oot-content/city-vectors.test.ts > E01 · a single actual contributor must satisfy one complete proof branch 0ms
+ ✓ packages/oot-content/city-vectors.test.ts > E02 · the nine policy rows match the balance book including low-margin pass 1ms
+ ✓ packages/oot-content/city-vectors.test.ts > E02 · exact load, resources, seats, low streak and private preference controls 0ms
+ ✓ packages/oot-content/city-vectors.test.ts > E02 · prefix sampling, no pass quality, one sealed draw and stable tie order 0ms
+ ✓ packages/oot-content/city-vectors.test.ts > E02 · price competitiveness under neutral and published narrow bands 0ms
+ ✓ packages/oot-content/city-vectors.test.ts > A07/E01/E02 · a free non-contributor counts for delivery, never for proof or reference work 0ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · Node, Web and DSH share a validated input without connecting office-2 121ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects duplicate 25ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects reused 26ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects template 18ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects persona 19ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects portrait 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects anchor 19ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects policy 20ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects tag 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects proof 16ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects sameActor 18ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects work 20ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects nonpositive 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects overflow 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects amount 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects team 15ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects role 18ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects unknownClause 16ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects option 20ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects question 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects weights 16ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects skillSum 21ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects scale 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects earned 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects lowStyle 16ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects q 16ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects low 18ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects price 16ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects budget 16ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects pool 18ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects fallback 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects translated 19ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects missing 22ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects param 16ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects both 15ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects whitespace 16ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects extra 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rules include actions, evidence, pricing and all numeric inputs; text is separate 139ms
+ × packages/oot-content/city-slice.test.ts > E01 · public organization definitions contain exactly the declared fields and own their arrays 21ms
+   → expected [ 'anchorId', 'districtId', …(11) ] to deeply equal [ Array(11) ]
+ × packages/oot-content/city-slice.test.ts > E01 · reject unsafe partial fee numerator before dividing 18ms
+   → expected [Function] to throw an error
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/web/city-displays.test.ts > S6 · crisis cap blocks 50 WP, follow-up only keeps 40 WP and writing is always available
+AssertionError: expected '一并承诺 · 首期 40 → 50 WP · 合计 40 → 50 WP …' to contain '首期 40 → 50 WP · 合计 40 → 50 WP · 余量 1 …'
+
+Expected: "首期 40 → 50 WP · 合计 40 → 50 WP · 余量 1 → −1 槽 · D +3 · 危机上限 40 WP · 超出危机上限，不可签"
+Received: "一并承诺 · 首期 40 → 50 WP · 合计 40 → 50 WP · 余量 1 → -1 · D +3 · 危机上限 40 WP · 超出危机上限，不可签"
+
+ ❯ apps/web/city-displays.test.ts:43:22
+     41|     expect(written).toMatchObject({legal:true,costs:[],signability:{sc…
+     42|     const zh=displays('zh',false),en=displays('en',false);
+     43|     expect(zh.S6[2]).toContain('首期 40 → 50 WP · 合计 40 → 50 WP · 余量 1 →…
+       |                      ^
+     44|     expect(en.S6[4]).toContain('D −1');
+     45|     expect(zh.S6[3]).toContain('只保留后续商业线索');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  apps/web/city-displays.test.ts > S7 · first reason, only public winner score, selected vs signed and the separate rescue offer
+AssertionError: expected [ 'Your score 82', 'Q 28/35', …(6) ] to deeply equal [ 'Your score 82', 'Q 28/35', …(6) ]
+
+- Expected
++ Received
+
+@@ -3,8 +3,8 @@
+    "Q 28/35",
+    "F 22.5/25",
+    "P 15/15",
+    "T 7.5/15",
+    "C 8/10",
+-   "D 1/3",
++   "D 1/6",
+    "Artisan Geek Lab 83",
+  ]
+
+ ❯ apps/web/city-displays.test.ts:53:33
+     51|     const en=displays('en',false),zh=displays('zh',false);
+     52|     expect(en.lost.slice(0,2)).toEqual(['Not selected','Less than one …
+     53|     expect(en.lost.slice(3,11)).toEqual(['Your score 82','Q 28/35','F …
+       |                                 ^
+     54|     expect(Object.keys(lost.winner!)).toEqual(['orgId','total']);
+     55|     expect(en.selected.at(-1)).toBe('Advance received ¥0.00');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · public organization definitions contain exactly the declared fields and own their arrays
+AssertionError: expected [ 'anchorId', 'districtId', …(11) ] to deeply equal [ Array(11) ]
+
+- Expected
++ Received
+
+@@ -6,8 +6,10 @@
+    "name",
+    "nameEn",
+    "personaId",
+    "portraitId",
+    "preferences",
++   "pressure",
+    "templateIds",
++   "trust",
+    "weights",
+  ]
+
+ ❯ packages/oot-content/city-slice.test.ts:116:41
+    114|         const keys=['id','kind','name','nameEn','anchorId','portraitId…
+    115|         if(org.kind==='rival-studio')keys.push('policyId');
+    116|         expect(Object.keys(org).sort()).toEqual(keys.sort());
+       |                                         ^
+    117|         for(const field of ['templateIds','preferences','weights'] as …
+    118|             expect(org[field]).toEqual(rules.organizations[i]![field]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · reject unsafe partial fee numerator before dividing
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ packages/oot-content/city-slice.test.ts:131:58
+    129|     const raw=source();
+    130|     raw.templates[0].reward=20000;
+    131|     expect(()=>validateCitySlice(raw,loadFullContent())).toThrow('CITY…
+       |                                                          ^
+    132| });
+    133|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 49 passed (53)
+   Start at  13:39:10
+   Duration  1.39s (transform 171ms, setup 0ms, import 553ms, tests 981ms, environment 0ms)

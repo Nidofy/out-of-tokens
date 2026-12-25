@@ -1,0 +1,61 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ✓ apps/web/city-displays.test.ts > S4 · preserve the public roster order, first deadline and text when art is unavailable 13ms
+ ✓ apps/web/city-displays.test.ts > S5 · two bilingual cards and estimates, separate submission after actual proof 1ms
+ ✓ apps/web/city-displays.test.ts > S6 · crisis cap blocks 50 WP, follow-up only keeps 40 WP and writing is always available 1ms
+ ✓ apps/web/city-displays.test.ts > S7 · first reason, only public winner score, selected vs signed and the separate rescue offer 0ms
+ ✓ apps/web/city-displays.test.ts > A09 · no private fields or raw hundredth-WP amounts in the examples 6ms
+ ✓ apps/web/city-displays.test.ts > S5 · public reports expire, draft quotes cover both cards and three styles 1ms
+ ✓ packages/oot-content/city-vectors.test.ts > E01 · frozen chapter 2 briefs, skill weights, prices, conditions and demo work 17ms
+ ✓ packages/oot-content/city-vectors.test.ts > E01 · a single actual contributor must satisfy one complete proof branch 0ms
+ ✓ packages/oot-content/city-vectors.test.ts > E02 · the nine policy rows match the balance book including low-margin pass 1ms
+ ✓ packages/oot-content/city-vectors.test.ts > E02 · exact load, resources, seats, low streak and private preference controls 0ms
+ ✓ packages/oot-content/city-vectors.test.ts > E02 · prefix sampling, no pass quality, one sealed draw and stable tie order 1ms
+ ✓ packages/oot-content/city-vectors.test.ts > E02 · price competitiveness under neutral and published narrow bands 0ms
+ ✓ packages/oot-content/city-vectors.test.ts > A07/E01/E02 · a free non-contributor counts for delivery, never for proof or reference work 0ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · Node, Web and DSH share a validated input without connecting office-2 118ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects duplicate 18ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects reused 19ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects template 18ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects persona 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects portrait 18ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects anchor 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects policy 23ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects tag 20ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects proof 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects sameActor 18ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects work 21ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects nonpositive 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects overflow 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects amount 16ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects team 16ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects role 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects unknownClause 16ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects option 18ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects question 20ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects weights 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects skillSum 21ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects scale 18ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects earned 15ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects lowStyle 16ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects q 19ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects low 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects price 16ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects budget 18ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects pool 16ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects fallback 15ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects translated 19ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects missing 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects param 18ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects both 18ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects whitespace 18ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects extra 18ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rules include actions, evidence, pricing and all numeric inputs; text is separate 152ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · public organization definitions contain exactly the declared fields and own their arrays 19ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · reject unsafe partial fee numerator before dividing 19ms
+
+ Test Files  3 passed (3)
+      Tests  53 passed (53)
+   Start at  13:39:30
+   Duration  1.40s (transform 178ms, setup 0ms, import 579ms, tests 996ms, environment 0ms)

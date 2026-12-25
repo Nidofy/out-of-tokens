@@ -105,3 +105,28 @@ test('E01 · rules include actions, evidence, pricing and all numeric inputs; te
     x.texts=Object.fromEntries(Object.entries(x.texts).reverse());
     expect(await sign(x)).toEqual(expected);
 });
+
+
+test('E01 · public organization definitions contain exactly the declared fields and own their arrays',()=>{
+    const {city,rules}=loadCitySlice();
+    const before=structuredClone(rules);
+    for(const [i,org] of city.organizations.entries()){
+        const keys=['id','kind','name','nameEn','anchorId','portraitId','districtId','templateIds','personaId','preferences','weights'];
+        if(org.kind==='rival-studio')keys.push('policyId');
+        expect(Object.keys(org).sort()).toEqual(keys.sort());
+        for(const field of ['templateIds','preferences','weights'] as const){
+            expect(org[field]).toEqual(rules.organizations[i]![field]);
+            expect(org[field]).not.toBe(rules.organizations[i]![field]);
+            org[field].splice(0);
+        }
+        expect(org).not.toHaveProperty('pressure');
+        expect(org).not.toHaveProperty('trust');
+    }
+    expect(rules).toEqual(before);
+    expect(rules.organizations[0]).toMatchObject({trust:50,pressure:{budget:500}});
+});
+test('E01 · reject unsafe partial fee numerator before dividing',()=>{
+    const raw=source();
+    raw.templates[0].reward=20000;
+    expect(()=>validateCitySlice(raw,loadFullContent())).toThrow('CITY_PRODUCT');
+});

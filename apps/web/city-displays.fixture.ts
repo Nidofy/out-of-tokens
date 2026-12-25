@@ -82,7 +82,7 @@ export const answers=[
 export const lost:CityReceiptView={
     eventId:'score:1:5',tenderId:ready.tenderId,slot:13,outcome:'not-selected',headlineKey:'lost',actionableKeys:['slack','reduce'],
     own:{total:82,parts:[{key:'Q',value:28,max:35},{key:'F',value:22.5,max:25},{key:'P',value:15,max:15},
-        {key:'T',value:7.5,max:15},{key:'C',value:8,max:10},{key:'D',value:1,max:6}]},
+        {key:'T',value:7.5,max:15},{key:'C',value:8,max:10},{key:'D',value:1,max:3}]},
     winner:{orgId:'boutique',total:83},cost:{actorSlots:1,spentCents:560,quotaUsed:56,bidFeeCents:0},
     reusable:[{kind:'evidence',id:'dedup'}],advanceCents:0
 };
@@ -125,7 +125,9 @@ export function displays(language:Language,artAvailable:boolean){
         if(!pair)throw Error('Missing sample label '+key);
         return tr(...pair);
     };
-    const money=(cents:number)=>'¥'+(cents/100).toFixed(2);
+    const amount=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const money=(cents:number)=>'¥'+amount.format(cents/100);
+    const signedNumber=(n:number)=>String(n).replace('-','−');
     const actorSlots=(slots:number)=>slots+tr(' 人槽',slots===1?' actor-slot':' actor-slots');
     const screen4=(v:CityPublicView)=>{
         const due=v.todos[0]!,t=v.tenders.find(t=>t.tenderId===due.tenderId)!;
@@ -160,8 +162,8 @@ export function displays(language:Language,artAvailable:boolean){
     const compare=(p:CityPreview)=>{
         const s=p.signability!;
         return [label(p.draftKey),tr('首期 ','Phase 1 ')+s.firstPhaseWPBefore+' → '+s.firstPhaseWP+' WP',
-            tr('合计 ','Total ')+s.totalWPBefore+' → '+s.totalWP+' WP',tr('余量 ','Slack ')+s.slackBefore+' → '+s.slackAfter,
-            'D '+(s.scoreDelta!>0?'+':'')+s.scoreDelta,tr('危机上限 ','Crisis cap ')+s.crisisCapWP+' WP',
+            tr('合计 ','Total ')+s.totalWPBefore+' → '+s.totalWP+' WP',tr('余量 ','Slack ')+signedNumber(s.slackBefore)+' → '+signedNumber(s.slackAfter)+tr(' 槽',' slots'),
+            'D '+(s.scoreDelta!>0?'+':'')+signedNumber(s.scoreDelta!),tr('危机上限 ','Crisis cap ')+s.crisisCapWP+' WP',
             s.canSignNow?tr('可签','Can sign'):label(s.reason!)].join(' · ');
     };
     const receipt=(r:CityReceiptView)=>[

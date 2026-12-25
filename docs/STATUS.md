@@ -1,3 +1,5 @@
+2026-12-25 **R12 审查修订通过。** 独立来件通过 004d9b2。已修正字段隔离、计价边界与双语排版，53 项定向、701 项全检通过。下一步 R13 领域交易，生产开关关闭。 [证据](../harness/m6/R12/43c14ca/followup-01/summary.md)。以下为历史记录。
+
 2026-12-25 **R12 独立内容和展示样例本地通过。** [R12 固定实现 004d9b2](../harness/reviews/m6-r12-004d9b2-packet.md)已复验。入口[R11 固定修订 a3f3ae6](../harness/reviews/m6-r11-a3f3ae6-packet.md)。[R12 证据](../harness/m6/R12/a3f3ae6/content-01/summary.md)含 51 项定向和 699 项全检、三端内容对照、75 组执行矩阵及 1,033 个旧状态。[S4–S7 双语样例](../harness/m6/R12/a3f3ae6/content-01/cards-final.md)、[数据与哈希](../harness/m6/R12/a3f3ae6/content-01/inventory-final.json)。城市和保底仍关闭，正式产品保持 office-2 和 0.17.0-dev.r10。下一卡 R13 未启动，未判 G1。原计划书两份未跟踪文件保留。以下为历史。
 
 2026-12-25 **R11 审查修订本地通过。** [独立复核](../harness/reviews/m6-r11-d16a244-t4.md)仅覆盖 d16a244。[R11 修订](../harness/m6/R11/12fddfe/followup-01/summary.md)含 648 项全检和四组布局复验。按授权下一步 R12 独立内容与展示，城市仍关闭。以下为历史。

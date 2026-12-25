@@ -1,0 +1,8 @@
+[0] baseline.log  pnpm check
+[0] original.log  node harness/m6/R12/a3f3ae6/content-01/verify.mjs
+[1] review-red.log  node node_modules/vitest/vitest.mjs run packages/oot-content/city-slice.test.ts packages/oot-content/city-vectors.test.ts apps/web/city-displays.test.ts --reporter=verbose
+[0] types-1.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig packages/oot-content/city-slice.test.ts packages/oot-content/city-vectors.test.ts apps/web/city-displays.test.ts --resolveJsonModule
+[0] focus-1.log  node node_modules/vitest/vitest.mjs run packages/oot-content/city-slice.test.ts packages/oot-content/city-vectors.test.ts apps/web/city-displays.test.ts --reporter=verbose
+[0] check-1.log  pnpm check
+[0] manifest-1.json  pnpm exec tsx harness/phase2/manifest.mjs
+[0] verify.log  node harness/m6/R12/43c14ca/followup-01/verify.mjs

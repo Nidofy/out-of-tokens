@@ -258,7 +258,7 @@ function checkCityReferences({rules:r,templates}:SliceInput,base:Content){
     for(const t of templates){
         // Guard the numerator before a half-up division, including conversion
         // to cents, permille, and the extra factor of two for rounding.
-        safe(t.reward,100,scale,Math.max(...r.pricesPermille),2);
+        safe(t.reward,100,t.workload,100,scale,Math.max(...r.pricesPermille),2);
         safe(t.workload,100,t.phases,1000,2);
         for(const p of r.rivals){
             safe(t.workload,t.phases,p.costPerWP,100,100,2);
@@ -275,7 +275,10 @@ export function validateCitySlice(input:unknown,base:Content):CitySlice {
     checkTranslations(slice);
     const {texts,rules,templates}=slice;
     const organizations=rules.organizations.map(org=>({
-        ...org,name:texts[org.id]!.zh,nameEn:texts[org.id]!.en
+        id:org.id,kind:org.kind,name:texts[org.id]!.zh,nameEn:texts[org.id]!.en,
+        anchorId:org.anchorId,portraitId:org.portraitId,districtId:org.districtId,personaId:org.personaId,
+        ...(org.kind==='rival-studio'?{policyId:org.policyId}:{}),
+        templateIds:[...org.templateIds],preferences:[...org.preferences],weights:[...org.weights]
     }));
     const jobs=templates.map(t=>({
         ...t,title:texts[t.id]!.zh,titleEn:texts[t.id]!.en,
