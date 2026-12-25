@@ -5,12 +5,13 @@ import {definition,record,rules,ordered,requireCity as check} from './invariants
 import {seal,runStudios} from './rival-economy.js';
 import {answer,passOffer,settleBids,startHearing} from './defense.js';
 import {deliverReports} from './intelligence.js';
+import {chooseNotice,applyTrend,promote,openWeek,issueFollowUps,publishLoad} from './client-state.js';
 import {observeFallback} from '../chapter-goal.js';
 
 function post(s:State,c:Content,events:DomainEvent[]){
     const city=s.campaign!.city!,r=rules(c),slot=s.absoluteSlot;
+    const def=chooseNotice(c,city);
     const serial=city.nextSerial++,id='city:'+s.runs+':'+serial;
-    const def=r.tenders[(serial-1)%r.tenders.length]!;
     const org=c.campaign!.city!.organizations.find(o=>o.templateIds.includes(def.templateId))!;
     const j=c.commissions.find(x=>x.id===def.templateId)!;
     const t:TenderState={id,orgId:org.id,templateId:j.id,kind:'public',major:def.major,
@@ -18,6 +19,7 @@ function post(s:State,c:Content,events:DomainEvent[]){
         publicTags:[def.tag,def.sample],hardLines:[def.localOnly?'local-only':'cloud-or-local','max-'+def.maxPermille],
         phaseWP:[Math.round(j.workload*100)],trustAtPost:city.organizations[org.id]!.trust,
         preferences:{primary:org.preferences[0]!,secondary:org.preferences[1]!,idealPricePermille:def.idealPermille},sealedRivals:[]};
+    applyTrend(c,city,t);
     seal(c,city,t);
     city.tenders[id]=t;
     city.market.posted++;
@@ -32,13 +34,18 @@ export function enterCity(s:State,c:Content,events:DomainEvent[],legacyWin=false
             scheduledOpportunities:[],publicOutcomes:[],posted:0,hearings:0},
         achievements:{legacyWin:legacyWin||!!p.finale?.bids.some(b=>b.won),majorDelivered},
         organizations:{},rivals:{},tenders:{},deployments:{},intelligence:{},assets:{},history:[]};
-    for(const o of r.organizations)if(o.kind==='enterprise')
+    for(const o of r.organizations)if(o.kind!=='rival-studio')
         city.organizations[o.id]={orgId:o.id,trust:o.trust,maturity:0,priceSensitivity:0,pressures:{...o.pressure},
             familiarityByActor:{},recentOutcomes:[],nextInviteSlot:slot};
     for(const o of r.rivals)
         city.rivals[o.id]={id:o.id,cashCents:o.cash*100,capacity:o.capacityWP*100,projects:[],specialty:[o.specialty],
             reputation:o.reputation,pressure:0,relation:o.relationship,recentActions:[]};
     p.city=city;
+    if(r.market){
+        city.market.expanded=p.chapter>=3;
+        openWeek(s,c,events,true);
+        publishLoad(city,slot);
+    }
     post(s,c,events);
     observeFallback(s,c,false);
 }
@@ -55,6 +62,22 @@ export function finishDelivery(s:State,c:Content,events:DomainEvent[]){
         const before=org.trust;
         org.trust=Math.max(0,Math.min(100,before+(onTime?changes.onTime:done?changes.late:changes.breach)));
         t.trustDelta=org.trust-before;
+        if(rules(c).market){
+            if(done&&!onTime)org.pressures.deadline=Math.min(1000,org.pressures.deadline+100);
+            if(done&&t.sourceStudio){
+                const studio=city.rivals[t.sourceStudio]!;
+                studio.relation=Math.min(100,studio.relation+10);
+            }
+            if(onTime){
+                org.onTimeCount=(org.onTimeCount??0)+1;
+                if(t.kind==='public')org.lastSourceId=t.id;
+                if(!city.market.localRecognition&&job.cityTerms.localOnly){
+                    city.market.localRecognition=true;
+                    const group=city.rivals.collective!;
+                    group.relation=Math.min(100,group.relation+10);
+                }
+            }
+        }
         if(done){
             org.lastDelivery=s.absoluteSlot;
             const workers=new Set(s.resources.filter(x=>x.job===job.id&&x.units>0).map(x=>x.character));
@@ -109,14 +132,20 @@ export function resolveMarket(s:State,c:Content,events:DomainEvent[]){
             record(s,events,'DemoReady',t);
         }
     }
-    runStudios(city,slot);
+    runStudios(city,slot,{s,c,events});
     if(slot%28===0){
         city.market.week=Math.floor(slot/28);
         city.market.posted=city.market.hearings=0;
-        for(const org of rules(c).organizations)if(org.kind==='enterprise'){
+        for(const org of rules(c).organizations)if(org.kind!=='rival-studio'){
             const p=city.organizations[org.id]!.pressures;
             for(const k of Object.keys(p) as (keyof typeof p)[])p[k]+=Math.max(-50,Math.min(50,org.pressure[k]-p[k]));
         }
+        openWeek(s,c,events);
+    }
+    if(rules(c).market){
+        promote(city,s.campaign!.chapter);
+        issueFollowUps(s,c,events);
+        publishLoad(city,slot);
     }
     if((slot-city.unlockedAtSlot)%rules(c).cadence.intervalSlots===0)post(s,c,events);
     city.lastResolvedSlot=slot;

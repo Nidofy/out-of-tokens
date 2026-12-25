@@ -1,4 +1,5 @@
-import type {Content,State} from '../model.js';
+import {studioOutcome} from './client-state.js';
+import type {Content,State,DomainEvent} from '../model.js';
 import type {CityState,RivalProject,TenderState} from './model.js';
 import {deadlineAfterWorkSlots} from '../clock.js';
 import {ordered,definition,rules} from './invariants.js';
@@ -39,7 +40,9 @@ export function context(c:Content,city:CityState,t:TenderState,id:string):RivalD
         .flatMap(v=>v.sealedRivals.filter(b=>b.orgId===id).flatMap(b=>b.schedule));
     const window=peak([...studio.projects,...reserved],t.postedAt,t.closeSlot,
         t.closeSlot+r.cadence.hearingSlots+r.cadence.offerSlots,job.workSlots,studio.capacity);
-    const history=Object.fromEntries(Object.entries(studio.performance??{}).map(([a,h])=>[a,{...h}]));
+    const prefix=r.market?t.templateId+':':'';
+    const history=Object.fromEntries(Object.entries(studio.performance??{}).filter(([k])=>k.startsWith(prefix))
+        .map(([a,h])=>[a.slice(prefix.length),{...h}]));
     return {
         self:{id,weights:[...c.campaign!.city!.organizations.find(o=>o.id===id)!.weights],
             cashCents:studio.cashCents,lockedCents:reserved.reduce((n,x)=>n+x.costCents,0),
@@ -57,6 +60,7 @@ export function context(c:Content,city:CityState,t:TenderState,id:string):RivalD
 export function seal(c:Content,city:CityState,t:TenderState){
     const draw=()=>drawCity(city.rng,'rival');
     for(const id of Object.keys(city.rivals).sort()){
+        if(city.market.expanded===false&&id!=='budget'&&id!=='boutique')continue;
         const ctx=context(c,city,t,id),p=ctx.self;
         const choice=choose(evaluate(ctx),draw);
         const pass=choice.action==='pass',q=pass?0:quality(p.baseQ,p.specialty,choice,draw);
@@ -77,9 +81,11 @@ export function award(s:State,c:Content,t:TenderState,id?:string){
     for(const b of t.sealedRivals){
         if(b.action==='pass')continue;
         const studio=city.rivals[b.orgId]!;
-        const h=((studio.performance??={})[b.action]??={wins:0,assessed:0});
+        const group=rules(c).market?t.templateId+':'+b.action:b.action;
+        const h=((studio.performance??={})[group]??={wins:0,assessed:0});
         h.assessed++;if(b.orgId===id)h.wins++;
     }
+    if(rules(c).market)city.market.expanded=true;
     if(!id)return;
     t.publicWinner=id;
     const slot=s.absoluteSlot,org=city.organizations[t.orgId]!;
@@ -88,13 +94,13 @@ export function award(s:State,c:Content,t:TenderState,id?:string){
         studio.cashCents-=winner.costCents;
         studio.projects.push({...winner.schedule[0]!,phaseStart:slot,dueSlot:deadlineAfterWorkSlots(slot,job.workSlots)});
     }
-    const price=winner?.pricePermille??t.submitted!.pricePermille;
+    const price=winner?.pricePermille??t.submitted?.pricePermille??t.offer!.terms.pricePermille;
     const outcome={slot,tenderId:t.id,winnerOrgId:id,priceBandPermille:[price,price] as [number,number]};
     city.market.publicOutcomes.push(outcome);
     org.recentOutcomes.push({...outcome,priceBandPermille:[price,price]});
     if(org.recentOutcomes.length>8)org.recentOutcomes.shift();
 }
-export function runStudios(city:CityState,slot:number){
+export function runStudios(city:CityState,slot:number,frame?:{s:State;c:Content;events:DomainEvent[]}){
     for(const id of Object.keys(city.rivals).sort()){
         const studio=city.rivals[id]!;
         if((slot-1)%4<2)allocate(studio.projects.sort(priority),slot-1,studio.capacity);
@@ -102,6 +108,8 @@ export function runStudios(city:CityState,slot:number){
             if(p.remainingWork>0&&p.dueSlot>slot)return true;
             const done=p.remainingWork===0;
             if(done)studio.cashCents+=p.feeCents;
+            if(p.background)return false;
+            if(frame)studioOutcome(frame.s,frame.c,frame.events,id,p);
             studio.reputation=Math.max(0,studio.reputation+(done?2:-4));
             studio.recentActions=[...studio.recentActions.slice(-1),done?'delivered':'failed'];
             const t=city.tenders[p.sourceId]!;

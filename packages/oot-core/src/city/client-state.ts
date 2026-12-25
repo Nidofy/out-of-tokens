@@ -1,0 +1,157 @@
+import type {CityState,MarketRules,MarketOpportunity,OrganizationState,RivalProject,TenderState} from './model.js';
+import type {Content,DomainEvent,State} from '../model.js';
+import {deadlineAfterWorkSlots} from '../clock.js';
+import {rules,definition,record,ordered,requireCity as check} from './invariants.js';
+import {pricePhase} from './contract.js';
+import {drawCity} from './rng.js';
+
+const draw=(city:CityState,count:number)=>Math.floor(drawCity(city.rng,'market')*count/4294967296);
+const alphabetical=(a:string,b:string)=>a<b?-1:a>b?1:0;
+export function highPressure(org:OrganizationState,config:MarketRules){
+    return (Object.keys(org.pressures) as (keyof typeof org.pressures)[]).sort()
+        .filter(k=>org.pressures[k]>=config.pressureThreshold).map(k=>'pressure-'+k);
+}
+export function promote(city:CityState,chapter:number){
+    if(!city.market.expanded&&(chapter>=3||city.market.week>Math.floor(city.unlockedAtSlot/28)||
+        ordered(city).some(t=>t.marketResolved||t.scoreReceipt)))city.market.expanded=true;
+}
+export function chooseNotice(c:Content,city:CityState){
+    const r=rules(c),trend=city.market.currentTrend[0];
+    if(!city.market.posted&&city.nextSerial===1)return r.tenders[0]!;
+    if(!r.market)return r.tenders[(city.nextSerial-1)%r.tenders.length]!;
+    const publicCount=ordered(city).filter(t=>t.kind==='public').length;
+    if(publicCount===1)return r.tenders[1]!;
+    const entries=r.tenders.flatMap(d=>{
+        const boost=(trend==='local-wave'||trend==='api-cost'||trend==='compliance')?d.localOnly:
+            trend==='media-wave'?d.tag==='experience':trend==='startup'?d.major:
+            trend==='open-source'?d.templateId==='commons-schema':false;
+        return boost?[d,d]:[d];
+    });
+    return entries[draw(city,entries.length)]!;
+}
+export function applyTrend(c:Content,city:CityState,t:TenderState){
+    const config=rules(c).market;
+    if(!config)return;
+    const trend=city.market.currentTrend[0],org=city.organizations[t.orgId]!,pref=t.preferences;
+    t.publicTags.push(...highPressure(org,config));
+    if(trend==='api-cost'&&pref.primary!=='local'){
+        pref.secondary=pref.primary;pref.primary='local';
+    }
+    if(trend==='savings')pref.idealPricePermille=Math.max(definition(c,t).softPermille[0],pref.idealPricePermille-50);
+}
+function bulletin(s:State,events:DomainEvent[],kind:string,orgId:string,sourceId:string,missingWP?:number){
+    const city=s.campaign!.city!,slot=s.absoluteSlot,eventId=[sourceId,kind,slot].join(':');
+    city.history.push({eventId,slot,kind,orgId,sourceId,...(missingWP===undefined?{}:{missingWP})});
+    if(city.history.length>28)city.history.shift();
+    events.push({type:kind,message:eventId});
+}
+export function openWeek(s:State,c:Content,events:DomainEvent[],initial=false){
+    const city=s.campaign!.city!,r=rules(c),config=r.market;
+    if(!config)return;
+    const m=city.market,slot=s.absoluteSlot;
+    if(!initial){
+        m.currentTrend=[...m.nextTrend];
+        m.extraIssued=false;
+        for(const o of Object.values(city.organizations)){
+            const key=m.currentTrend[0]==='savings'?'budget':m.currentTrend[0]==='compliance'?'compliance':
+                m.currentTrend[0]==='startup'?'deadline':m.currentTrend[0]==='media-wave'?'scope':undefined;
+            if(key)o.pressures[key]=Math.min(1000,o.pressures[key]+100);
+        }
+    }
+    for(const id of Object.keys(city.rivals).sort()){
+        const p=r.rivals.find(x=>x.id===id)!,studio=city.rivals[id]!;
+        const sourceId='maintenance:'+m.week+':'+id;
+        const load=config.maintenancePermille[draw(city,config.maintenancePermille.length)]!;
+        const work=(rate:number)=>Math.ceil(studio.capacity*config.maintenanceSlots*rate/100000)*100;
+        const remainingWork=work(load),costCents=remainingWork*p.costPerWP;
+        const reserved=ordered(city).filter(t=>!t.marketResolved)
+            .reduce((sum,t)=>sum+(t.sealedRivals.find(b=>b.orgId===id)?.costCents??0),0);
+        const available=studio.cashCents-reserved;
+        if(load&&costCents<=available){
+            studio.cashCents-=costCents;
+            studio.projects.push({sourceId,phaseIndex:0,phaseStart:slot,dueSlot:deadlineAfterWorkSlots(slot,config.maintenanceSlots),
+                remainingWork,reservedHeads:0,costCents,feeCents:Math.round(costCents*115/100),rescueIssued:false,background:true});
+            bulletin(s,events,'MaintenanceStarted',id,sourceId);
+        }else if(!initial&&studio.resting&&studio.cashCents<work(config.maintenancePermille[1]!)*p.costPerWP){
+            studio.cashCents+=config.recoveryCents;
+            bulletin(s,events,'MaintenanceIncome',id,sourceId);
+        }
+        studio.resting=studio.cashCents<work(config.maintenancePermille[1]!)*p.costPerWP;
+    }
+    const options=config.trends.filter(x=>x!==m.currentTrend[0]);
+    m.nextTrend=[options[draw(city,options.length)]!];
+    if(!initial)for(const org of Object.values(city.organizations)){
+        if(org.trust<config.directTrust||(org.onTimeCount??0)<config.directDeliveries||
+            org.nextInviteSlot>slot||!org.lastSourceId)continue;
+        const source=city.tenders[org.lastSourceId]!;
+        if(source.status!=='fulfilled'||source.kind!=='public'||source.directIssued)continue;
+        source.directIssued=true;
+        m.scheduledOpportunities.push({slot,expires:slot+28,kind:'direct',orgId:org.orgId,
+            templateId:source.templateId,sourceId:source.id});
+    }
+}
+export function studioOutcome(s:State,c:Content,events:DomainEvent[],id:string,p:RivalProject){
+    const city=s.campaign!.city!,r=rules(c),config=r.market;
+    if(!config||p.background)return;
+    const source=city.tenders[p.sourceId]!,studio=city.rivals[id]!;
+    bulletin(s,events,p.remainingWork?'StudioDelayed':'StudioDelivered',id,p.sourceId,p.remainingWork);
+    if(!p.remainingWork||p.rescueIssued||source.relayScheduled||source.kind!=='public'||
+        source.publicWinner!==id||p.remainingWork>source.phaseWP[p.phaseIndex]!||!source.phaseWP[p.phaseIndex])return;
+    const slot=s.absoluteSlot,org=city.organizations[source.orgId]!;
+    if((org.relayAfter??0)>slot)return;
+    const sub=studio.relation>=config.subcontractRelation;
+    const [low,high]=config.rescueDelay;
+    const when=slot+(sub?0:low+draw(city,high-low+1));
+    source.relayScheduled=true;p.rescueIssued=true;
+    org.relayAfter=slot+config.cooldown;
+    city.market.scheduledOpportunities.push({orgId:source.orgId,sourceId:source.id,kind:sub?'subcontract':'rescue',
+        templateId:source.templateId,slot:when,expires:when+4,missingWP:p.remainingWork,phaseIndex:p.phaseIndex,studioId:id});
+}
+// Relays use the source phase's frozen numerator. No other phase is transferred.
+function issue(s:State,c:Content,events:DomainEvent[],o:MarketOpportunity){
+    const city=s.campaign!.city!,r=rules(c),source=city.tenders[o.sourceId!],org=city.organizations[o.orgId]!;
+    check(source&&source.orgId===o.orgId&&source.kind==='public'&&source.templateId===o.templateId&&
+        !ordered(city).some(t=>t.offer?.terms.sourceId===source.id),'INVALID_CONTRACT');
+    const d=definition(c,source),job=c.commissions.find(j=>j.id===source.templateId)!,slot=s.absoluteSlot;
+    const direct=o.kind==='direct',price=o.kind==='rescue'?r.market!.rescuePermille:1000;
+    const quantities=direct?source.phaseWP:[o.missingWP!],cents=Math.round(job.reward*100);
+    const id='city:'+s.runs+':'+city.nextSerial++,offerUntil=slot+r.cadence.offerSlots;
+    const t:TenderState={id,orgId:o.orgId,templateId:job.id,kind:o.kind,major:direct&&source.major,
+        postedAt:slot,closeSlot:offerUntil,status:'offered',version:1,publicTags:[d.tag,...highPressure(org,r.market!)],
+        hardLines:[d.localOnly?'local-only':'cloud-or-local'],phaseWP:[...quantities],trustAtPost:org.trust,
+        preferences:{...source.preferences},sealedRivals:[],...(o.studioId?{sourceStudio:o.studioId}:{}),
+        offer:{offerUntil,terms:{termsVersion:1,tenderId:id,orgId:o.orgId,templateId:job.id,sourceKind:o.kind,
+            sourceId:source.id,major:direct&&source.major,pricePermille:price,advancePermille:s.campaign!.software.includes('contract')?500:300,
+            extraWorkSlots:0,localOnly:d.localOnly,minTeamSize:d.minTeamSize,evidenceIds:[],riskFlags:[],
+            phases:quantities.map((w,i)=>({workSlots:job.workSlots,frozenWorkWP:w,committedWP:w,reworkBaseWP:w,extraWork:0,
+                ...pricePhase(cents,cents,w,source.phaseWP[o.phaseIndex??i]!,price,r.evaluation.rewardScalePermille)}))}}};
+    city.tenders[id]=t;
+    city.market.posted++;city.market.extraIssued=true;
+    if(direct)org.nextInviteSlot=slot+r.market!.cooldown;
+    record(s,events,'TenderPosted',t);
+}
+export function issueFollowUps(s:State,c:Content,events:DomainEvent[]){
+    const city=s.campaign!.city!,m=city.market,slot=s.absoluteSlot;
+    const priority={rescue:0,subcontract:1,direct:2,public:3};
+    m.scheduledOpportunities=m.scheduledOpportunities.sort((a,b)=>a.slot-b.slot||priority[a.kind]-priority[b.kind]||
+        alphabetical(a.sourceId!,b.sourceId!)).filter(o=>{
+        if(slot>=o.expires!){
+            bulletin(s,events,'OpportunityExpired',o.orgId,o.sourceId!);
+            return false;
+        }
+        if(slot<o.slot||m.extraIssued)return true;
+        if(o.kind==='direct'&&city.organizations[o.orgId]!.trust<rules(c).market!.directTrust){
+            bulletin(s,events,'DirectWithdrawn',o.orgId,o.sourceId!);return false;
+        }
+        issue(s,c,events,o);
+        return false;
+    });
+}
+export function publishLoad(city:CityState,slot:number){
+    for(const studio of Object.values(city.rivals)){
+        const remaining=studio.projects.filter(p=>p.phaseStart<=slot).reduce((n,p)=>n+p.remainingWork,0);
+        const capacity=studio.capacity*6;
+        studio.publicLoad=remaining===0?'light':remaining*2<=capacity?'steady':remaining<capacity?'busy':'full';
+        studio.pressure=Math.min(1000,Math.round(remaining*1000/capacity));
+    }
+}

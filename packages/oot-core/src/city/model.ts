@@ -104,24 +104,30 @@ interface PublicOutcome {
     slot: number; tenderId: string; winnerOrgId: string; priceBandPermille?: [number, number];
     style?: DemoStyle; delivery?: 'on-time' | 'late' | 'failed';
 }
+export interface MarketOpportunity {
+    orgId:string; slot:number; templateId:string; kind:TenderKind;
+    expires?:number; sourceId?:string; missingWP?:number; phaseIndex?:number; studioId?:string;
+}
 export interface MarketState {
+    expanded?:boolean; extraIssued?:boolean; localRecognition?:boolean;
     week: number; currentTrend: string[]; nextTrend: string[];
-    scheduledOpportunities: { orgId: string; slot: number; templateId: string; kind: TenderKind }[];
+    scheduledOpportunities: MarketOpportunity[];
     publicOutcomes: PublicOutcome[]; posted: number; hearings: number;
 }
 export interface OrganizationState {
     orgId: string; trust: number; maturity: number; priceSensitivity: number;
     pressures: Record<'scope' | 'deadline' | 'budget' | 'compliance', number>;
     familiarityByActor: Record<string, number>; lastDelivery?: number;
-    recentOutcomes: PublicOutcome[]; nextInviteSlot: number;
+    recentOutcomes: PublicOutcome[]; nextInviteSlot: number; relayAfter?:number; onTimeCount?:number; lastSourceId?:string;
 }
 export interface RivalProject {
     sourceId: string; phaseIndex: number; phaseStart: number; dueSlot: number; remainingWork: number;
-    reservedHeads: number; costCents: number; feeCents: number; rescueIssued: boolean;
+    reservedHeads: number; costCents: number; feeCents: number; rescueIssued: boolean; background?:boolean;
 }
 export interface RivalStudioState {
     id: string; cashCents: number; capacity: number; projects: RivalProject[]; specialty: string[];
     reputation: number; pressure: number; relation: number; recentActions: string[];
+    publicLoad?:'light'|'steady'|'busy'|'full'; resting?:boolean;
     performance?:Record<string,{wins:number;assessed:number}>;
 }
 // targetWP and normalizedRefWP are hundredths. progress and weighted use Job units.
@@ -148,6 +154,7 @@ export interface TenderState {
         slack?:number;trust?:number;recentBreach?:boolean;quality: number; heads: number; schedule: RivalProject[]; costCents: number; publicHistoryCutoff: number;
     }[];
     demo?: DemoState; submitted?: BidSnapshot;
+    directIssued?:boolean; relayScheduled?:boolean; sourceStudio?:string;
     marketResolved?:boolean; publicWinner?:string; followUp?:string;
     trustAtPost?:number; trustDelta?:number; signedAt?:number;
     defense?: DefenseState; scoreReceipt?: { winnerOrgId: string; scores: Record<string, number[]> };
@@ -171,7 +178,7 @@ export interface CityState {
     assets: Record<string, { templateFamily: string; evidenceIds: string[] }>;
     achievements: { legacyWin: boolean; majorDelivered: boolean };
     receiptIndex?: CityState['history'];
-    history: { eventId: string; slot: number; kind: string; tenderId?: string; jobId?: string; amount?:number }[];
+    history: { eventId: string; slot: number; kind: string; tenderId?: string; jobId?: string; amount?:number; orgId?:string; sourceId?:string; missingWP?:number }[];
 }
 
 // Only current production holds long-term seats. Serialized map order never sets priority.

@@ -7,7 +7,7 @@ import {publicTerms,totalWP} from './contract.js';
 import {award} from './rival-economy.js';
 
 export function slack(t:TenderState,terms:ContractTerms){
-    const p=terms.phases[0]!,ref=t.submitted!.ref!;
+    const p=terms.phases[0]!,ref=t.submitted?.ref??0;
     return ref>0?p.workSlots+terms.extraWorkSlots-Math.ceil(p.committedWP/ref):-1;
 }
 export function defenseTerms(c:Content,t:TenderState,optionId:string){
@@ -67,6 +67,7 @@ export function settleBids(s:State,c:Content,t:TenderState,events:DomainEvent[])
     const winner=ranking(c,scores)[0];
     t.scoreReceipt={winnerOrgId:winner??'',scores};
     if(winner==='player'){
+        if(rules(c).market)s.campaign!.city!.market.expanded=true;
         t.status='offered';
         const b=t.defense!.draftTerms;
         t.offer={terms:{...b,evidenceIds:[...b.evidenceIds],riskFlags:[...b.riskFlags],phases:b.phases.map(p=>({...p}))},
@@ -79,7 +80,7 @@ export function settleBids(s:State,c:Content,t:TenderState,events:DomainEvent[])
 }
 export function passOffer(s:State,c:Content,t:TenderState,events:DomainEvent[],expired:boolean){
     t.status=expired?'expired':'declined';
-    award(s,c,t,ranking(c,t.scoreReceipt!.scores).find(id=>id!=='player'));
+    award(s,c,t,t.scoreReceipt?ranking(c,t.scoreReceipt.scores).find(id=>id!=='player'):undefined);
     record(s,events,expired?'OfferExpired':'OfferDeclined',t);
 }
 export function answer(s:State,c:Content,t:TenderState,option:string,actors:string[],events:DomainEvent[],preview=false){

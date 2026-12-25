@@ -111,7 +111,7 @@ pnpm sim:city replay --profile full --file INPUT
 
 status 查看工作台和本章目标，view 查看完整公开战役，city 查看公告、尽调结论和回执。
 campaign ACTION ID [TARGET]   任意合法战役、办公室或城市指令也可逐行输入 JSON
-scout ID ACTOR                技术尽调，例 scout city:1:1 qwen
+scout ID ACTOR [FOCUS]        tech-dd 技术尽调 / coffee-chat 客户拜访 / market-research 同行调研
 start-demo ID STYLE ACTOR:MODE [ACTOR:MODE]   标准档，例 start-demo city:1:1 technical kimi:local
 abandon-demo ID | submit-bid ID PRICE | revise-bid ID PRICE | withdraw-bid ID
 defend-round ID OPTION [SPEAKER [LEAD]]   例 defend-round city:1:1 accept-scope qwen
@@ -172,8 +172,8 @@ export function parseFullLine(line:string,game:GameSession):unknown{
     };
     switch(verb){
         case 'scout':
-            count(1);
-            return {...base,actorId:args[0],focus:'tech-dd'};
+            count(1,2);
+            return {...base,actorId:args[0],focus:args[1]??'tech-dd'};
         case 'start-demo':
             count(2,3);
             return {...base,style:args[0],tier:'standard',team:args.slice(1).map(member=>{

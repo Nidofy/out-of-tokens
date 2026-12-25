@@ -36,7 +36,7 @@ export function dispatchCity(s:State,c:Content,cmd:CityCommand,events:DomainEven
     const open=slot<t.closeSlot;
     switch(cmd.action){
         case 'scout':{
-            check(cmd.focus===r.scout.id,'CITY_LOCKED');
+            check(cmd.focus===r.scout.id||r.market?.focuses.includes(cmd.focus),'CITY_LOCKED');
             check(t.status==='open'&&open,'BID_CLOSED');
             const id=t.id+':'+cmd.focus;
             check(!city.deployments[id],'ALREADY_SCOUTED');

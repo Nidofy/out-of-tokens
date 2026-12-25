@@ -141,6 +141,9 @@ export interface CityTenderView {
   readonly priceRangePermille: readonly [number, number]; readonly publicLowPermille?: number;
   readonly rawRewardCents: CityCents; readonly ruleFactorPermille: number; readonly evaluationKeys: readonly string[];
   readonly actions: readonly CityActionName[];
+  readonly scoutFocuses?:readonly ('tech-dd'|'coffee-chat'|'market-research')[];
+  readonly submittedPricePermille?:number;
+  readonly sourceStudio?:string;
   readonly investment?: { readonly actorSlots: number; readonly spentCents: CityCents; readonly quotaUsed: number;
                           readonly demoProgressWP?: CityWP; readonly demoTargetWP?: CityWP;
                           readonly evidence: 'none' | 'pending' | 'verified' };
@@ -204,7 +207,7 @@ export interface CityPublicView extends Readonly<RevisionIdentity> {
                                readonly constraints?: readonly string[]; readonly riskKeys?: readonly string[];
                                readonly expired: boolean }[];
   readonly news: readonly { readonly eventId: string; readonly slot: CitySlot; readonly kind: string;
-                            readonly tenderId?: string; readonly jobId?: string; readonly facts: readonly Readonly<Fact>[] }[];
+                            readonly tenderId?: string; readonly jobId?: string; readonly orgId?:string; readonly sourceId?:string; readonly facts: readonly Readonly<Fact>[] }[];
   readonly receipts: readonly CityReceiptView[]; readonly contracts: readonly CityContractSummary[];
 }
 export interface CityExperience {

@@ -24,13 +24,31 @@ export function deliverReports(s:State,c:Content,events:DomainEvent[]){
         if(trip.status!=='active'||trip.until>s.absoluteSlot)continue;
         const t=city.tenders[trip.tenderId]!;
         const actor=s.actors.find(a=>a.id===trip.actor)!;
-        const {reason,recall}=effectiveVersion(s,c,actor).skills;
-        const clear=Math.max(reason,recall)>=scout.verifiedAt;
+        const {reason,recall,write,create}=effectiveVersion(s,c,actor).skills;
+        const visit=trip.focus==='coffee-chat',research=trip.focus==='market-research';
+        const clear=(visit?write:research?Math.max(recall,create):Math.max(reason,recall))>=scout.verifiedAt;
+        const intel:import('./model.js').IntelReport['payload']={tags:[],constraints:[...t.hardLines],riskKeys:[]};
+        if(visit){
+            const [low,high]=definition(c,t).softPermille;
+            const radius=clear?30:80,ideal=t.preferences.idealPricePermille;
+            const job=c.commissions.find(x=>x.id===t.templateId)!;
+            const cents=(p:number)=>Math.round(job.reward*100*rules(c).evaluation.rewardScalePermille*p/1000000);
+            intel.budgetCents=[cents(Math.max(low,ideal-radius)),cents(Math.min(high,ideal+radius))];
+        }else if(research){
+            for(const id of Object.keys(city.rivals).sort()){
+                if(city.market.expanded===false&&id!=='budget'&&id!=='boutique')continue;
+                intel.tags.push(id,city.rivals[id]!.publicLoad??'unpublished');
+                const last=city.market.publicOutcomes.filter(x=>x.winnerOrgId===id&&x.delivery).at(-1);
+                if(clear&&last)intel.tags.push(last.delivery!);
+            }
+        }else{
+            intel.tags.push(t.preferences.primary);
+            intel.riskKeys.push(t.templateId+'.risk');
+        }
         trip.status='completed';
         city.intelligence[id]={id,orgId:t.orgId,tenderId:t.id,sourceActorId:actor.id,kind:trip.focus,
             observedAtSlot:s.absoluteSlot,expiresAtSlot:Math.min(t.closeSlot,s.absoluteSlot+scout.validSlots),
-            confidencePermille:clear?1000:600,evidenceId:definition(c,t).proof.id,
-            payload:{tags:[t.preferences.primary],constraints:[...t.hardLines],riskKeys:[t.templateId+'.risk']}};
+            confidencePermille:clear?1000:600,evidenceId:visit||research?trip.focus:definition(c,t).proof.id,payload:intel};
         t.version++;
         record(s,events,'IntelReported',t);
     }

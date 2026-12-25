@@ -218,7 +218,7 @@ export function planCity(original:State,c:Content,kind:PlanKind,input:Plan):Prev
 const compare=(a:string,b:string)=>a<b?-1:a>b?1:0;
 export function cityOrder(s:State,c:Content){
     const city=s.campaign!.city!,slot=s.absoluteSlot;
-    const orgs=c.campaign!.city!.organizations.slice().sort((a,b)=>compare(a.districtId,b.districtId)||compare(a.id,b.id));
+    const orgs=c.campaign!.city!.organizations.filter(o=>city.market.expanded!==false||['book-house','tea-chain','budget','boutique'].includes(o.id)).sort((a,b)=>compare(a.districtId,b.districtId)||compare(a.id,b.id));
     const rank=new Map(orgs.map((o,i)=>[o.id,i]));
     const tenders=Object.values(city.tenders).sort((a,b)=>rank.get(a.orgId)!-rank.get(b.orgId)!||compare(a.id,b.id));
     const todos:{tenderId:string;kind:'scout-return'|'submit'|'hearing'|'sign'|'demo-ready';dueSlot:number}[]=[];
@@ -238,7 +238,9 @@ export function cityOrder(s:State,c:Content){
             if(['open','building','ready'].includes(t.status))
                 todos.push({tenderId,kind:t.status==='ready'?'demo-ready':'submit',dueSlot:t.closeSlot});
             if(t.status==='open'){
-                if(!city.deployments[tenderId+':'+rules(c).scout.id]&&!scoutWindow(slot,t.closeSlot).tooLate)actions.push('scout');
+                const r=rules(c);
+                if((r.market?.focuses??[r.scout.id]).some(f=>!city.deployments[tenderId+':'+f])&&
+                    !scoutWindow(slot,t.closeSlot).tooLate&&!active.some(d=>d.tenderId===tenderId))actions.push('scout');
                 if(!active.some(d=>d.tenderId===tenderId))actions.push('start-demo');
             }
             if(t.status==='building'||t.status==='ready')actions.push('abandon-demo');

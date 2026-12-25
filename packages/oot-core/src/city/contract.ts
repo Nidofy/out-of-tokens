@@ -123,6 +123,15 @@ export function sign(s:State,c:Content,t:TenderState,pay:Pay,preview=false){
         terms.phases.length>0&&Number.isSafeInteger(totalWP(terms)),'INVALID_CONTRACT');
     check(!t.jobId&&!s.jobs.some(j=>j.id==='job:'+t.id||j.cityTerms?.tenderId===t.id||
         (terms.sourceId&&j.cityTerms?.sourceId===terms.sourceId)),'CONTRACT_EXISTS');
+    if(terms.sourceKind!=='public'&&c.campaign?.city?.rules?.market){
+        const source=terms.sourceId&&s.campaign!.city!.tenders[terms.sourceId];
+        check(source&&source.kind==='public'&&source.orgId===t.orgId&&source.templateId===t.templateId&&
+            (terms.sourceKind==='direct'?source.status==='fulfilled'&&source.directIssued:
+            source.relayScheduled&&source.publicWinner===t.sourceStudio&&!!t.sourceStudio)&&
+            terms.phases.length===t.phaseWP.length&&terms.phases.every((p,i)=>p.shareNum===t.phaseWP[i]&&
+                (terms.sourceKind==='direct'?source.phaseWP[i]===p.shareDen:source.phaseWP.includes(p.shareDen))),
+            'INVALID_CONTRACT');
+    }
     const j=postedJob(template,'job:'+t.id,s.absoluteSlot);
     j.cityTerms={...terms,evidenceIds:[...terms.evidenceIds],riskFlags:[...terms.riskFlags],phases:terms.phases.map(p=>({...p}))};
     if(preview){

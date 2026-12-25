@@ -170,7 +170,7 @@ function organization(city:CityState,org:OrganizationDef,receipts:readonly CityR
     return {orgId:id,role:rival?'rival':'client',districtId:org.districtId,
         ...(last&&lastOutcome&&(lastOutcome==='fulfilled'||lastOutcome==='failed'||lastOutcome==='declined'||lastOutcome==='not-selected')
             ?{lastCooperation:{slot:last.slot,tenderId:last.tenderId,outcome:lastOutcome==='not-selected'?'lost':lastOutcome}}:{}),
-        ...(rival?{publicLoad:'unpublished' as const}:{trust:{value:city.organizations[id]!.trust,
+        ...(rival?{publicLoad:city.rivals[id]?.publicLoad??'unpublished' as const}:{trust:{value:city.organizations[id]!.trust,
             changes:rows.flatMap(r=>r.trustDelta===undefined?[]:[{slot:r.slot,delta:r.trustDelta,reasonKey:r.outcome,
                 ...(r.jobId?{jobId:r.jobId}:{})}])}}),
         publicHistory:history.map(h=>({slot:h.slot,tenderId:h.tenderId,winnerOrgId:h.winnerOrgId,
@@ -200,6 +200,9 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
                 minTeamSize:d.minTeamSize,priceRangePermille:[d.softPermille[0],d.softPermille[1]],
                 publicLowPermille:r.publicLowPermille,rawRewardCents:Math.round(template.reward*100),
                 ruleFactorPermille:r.evaluation.rewardScalePermille,evaluationKeys:[...keys],actions:order.available.get(t.id)!,
+                ...(r.market?{scoutFocuses:r.market.focuses.filter(f=>!city.deployments[t.id+':'+f]),
+                    ...(t.sourceStudio?{sourceStudio:t.sourceStudio}:{}),
+                    ...(t.submitted?{submittedPricePermille:t.submitted.pricePermille}:{})}:{}),
                 ...(cost.actorSlots||demo?{investment:{actorSlots:cost.actorSlots,spentCents:cost.spentCents,quotaUsed:cost.quotaUsed,
                     evidence:demo?.evidenceIds.includes(d.proof.id)?'verified':t.status==='building'?'pending':'none',
                     ...(demo?{demoProgressWP:demo.progress,demoTargetWP:demo.targetWP/100}:{})}}:{}),
@@ -215,8 +218,10 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
                 ranges:!expired&&budget?
                     [{key:'budget',unit:'cents',low:budget[0],high:budget[1],basis:x.kind}]:[]};
         }),
-        news:city.history.map(h=>({eventId:h.eventId,slot:h.slot,kind:h.kind,...(h.tenderId?{tenderId:h.tenderId}:{}),
-            ...(h.jobId?{jobId:h.jobId}:{}),facts:h.amount===undefined?[]:
+        news:city.history.filter(h=>!h.orgId||order.orgs.includes(h.orgId)).map(h=>({eventId:h.eventId,slot:h.slot,kind:h.kind,...(h.tenderId?{tenderId:h.tenderId}:{}),
+            ...(h.orgId?{orgId:h.orgId}:{}),...(h.sourceId?{sourceId:h.sourceId}:{}),
+            ...(h.jobId?{jobId:h.jobId}:{}),facts:h.missingWP?[{reason:'unfulfilled-work',amount:h.missingWP/100,
+                unit:'work',certainty:'certain'}]:h.amount===undefined?[]:
                 [{reason:'contract-advance',amount:h.amount/100,unit:'cash',certainty:'certain'}]})),
         receipts,contracts:tenders.flatMap(t=>{const summary=contractSummary(s,c,t);return summary?[summary]:[]})};
 }
