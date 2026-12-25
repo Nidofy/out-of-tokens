@@ -111,7 +111,7 @@ T0 另维护台账、证据及检查点。禁止改 Persistence、Content、生�
 - **接口与验收**　availability、restEligible、work item、同池资源、reserveOffice、possibleStops 与结槽。A02、A04–A07，覆盖外派/答辩零用量不恢复、茶会、样机停工、标准化参考产能与实际节律、精力分离和三个恢复入口一致。
 - **并行与失败**　可与 R12 分离。先提交纯提取再加 owner，出现双扣或恢复异常则暂停后者，保留第一条不同的资源流水。
 - **检查点**　K 加纯提取前后差异、矩阵和最低容量命令日志。
-- **进度**　入口 [47c444d](../harness/reviews/m6-r10-47c444d-packet.md)。[纯提取对照](../harness/m6/R11/47c444d/extract-01/summary.md)完成，75 组无首差。[b95eed3](../harness/reviews/m6-r11-b95eed3-packet.md) 后接入人员、席位和同池执行。[R11 证据](../harness/m6/R11/b95eed3/owners-03/summary.md)含首次失败、最低容量命令和全量 643 项。
+- **进度**　入口 [47c444d](../harness/reviews/m6-r10-47c444d-packet.md)。[纯提取对照](../harness/m6/R11/47c444d/extract-01/summary.md)完成，75 组无首差。[b95eed3](../harness/reviews/m6-r11-b95eed3-packet.md) 后接入人员、席位和同池执行。[R11 证据](../harness/m6/R11/b95eed3/owners-03/summary.md)含首次失败、最低容量命令和全量 643 项。[固定实现 d16a244](../harness/reviews/m6-r11-d16a244-packet.md)复验通过。
 - **交接**　R13 在 Core/city/scheduler 的 reviewer 分支接入 D065 修缺增量。原 simulation 的执行循环已移入这里。R13 在平台 session 传递 activityEffects 停工明细，按真实命令再验状态、外派窗口、续答及关闭开关。
 
 ### R12　T3 最小内容，T2 独立展示样例
