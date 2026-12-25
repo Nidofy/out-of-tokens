@@ -63,7 +63,9 @@ test('A04/A05/A09 · 100 independent plans, late windows, no private score, RNG 
         expect(x.tenders[0]!.phaseWP).toEqual([40]);
         (x.tenders[0]!.phaseWP as number[])[0]=123;
         expect(x.receipts).toEqual([]);
-        expect(x.orgs.every(o=>o.role==='client'||o.publicLoad==='unpublished')).toBe(true);
+        expect(x.orgs.filter(o=>o.role==='rival').map(o=>[o.orgId,o.publicLoad])).toEqual([
+            ['boutique','light'],['budget','busy']
+        ]);
     }
     expect(hash(g.checkpointSnapshot())).toBe(baseline);
     const stale=g.previewDefense({...draft(),...answer,expectedVersion:0});

@@ -10,7 +10,9 @@ import {Dialog} from './dialog.js';
 import {names} from './presentation.js';
 import {defaultMemberMode} from './commission-workbench.js';
 import {resolveAvatarArt,resolveExpressionAvatarArt} from './art/portrait-resolver.js';
-import strings from '../../../content/campaign/city-i18n-v1.json';
+import initialStrings from '../../../content/campaign/city-i18n-v1.json';
+import expansionStrings from '../../../content/campaign/city-i18n-v2.json';
+const strings={...initialStrings,...expansionStrings};
 
 type Pair=[string,string];
 type Mode='local'|'cloud';

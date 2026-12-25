@@ -59,7 +59,7 @@ test('A01 · full profile is mandatory, deterministic and separate from the hist
 },30000);
 
 
-const fixture=(name:string)=>fileURLToPath(new URL('../../harness/m6/scenarios/'+name,import.meta.url));
+const fixture=(name:string)=>fileURLToPath(new URL('../../harness/m6/scenarios/metro/'+name,import.meta.url));
 const c=loadCityCandidate(),start=fixture('start.json');
 const inCity=[...full,'--file',start];
 const output=(s:string)=>JSON.parse(s.split(/\r?\n/).find(x=>x.startsWith('{"contract":'))!);

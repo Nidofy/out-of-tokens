@@ -12,7 +12,7 @@ const {loadCityCandidate}=await dependency('oot-content');
 const {dispatchCommand}=await dependency('oot-core');
 const {hash,hashRules,restore,convertLegacyNode}=await dependency('oot-persistence');
 const {build}=await import(pathToFileURL(createRequire(resolve('apps/web/package.json')).resolve('vite')));
-const read=name=>readFileSync(new URL(name+'.json',import.meta.url),'utf8');
+const read=name=>readFileSync(new URL('metro/'+name+'.json',import.meta.url),'utf8');
 const c=loadCityCandidate(),start=read('start');
 const original=JSON.parse(readFileSync('tools/m6-legacy-export/fixtures.json','utf8'))['0.16.4'].loss;
 assert.deepEqual(JSON.parse((await convertLegacyNode(c,JSON.stringify(original))).converted),JSON.parse(start));

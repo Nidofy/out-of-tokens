@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "0.17.0-dev.r10",
+  "contentVersion": "office-2-city-v3",
+  "contentHash": "7638e343f26ac7bfd05cbf06ce572cf1c0745cfedc7e5a9183378e0676c53af6",
+  "rulesHash": "182fd13d0badf261b310644525e73f76c1ac15264ff3e2ee9d5f5832d1900f00",
+  "seed": 2,
+  "migrationVersion": 2,
+  "baseSnapshotHash": "37780df0833eb06ea0e9a004b77b187412cd551a0cc17064a0de0dbfdb7c33e3",
+  "baseSnapshot": {
+    "seed": 2,
+    "cash": 5440.52,
+    "debtPaid": true,
+    "reputation": 17,
+    "peakReputation": 20,
+    "founderXP": 0,
+    "runs": 1,
+    "discovered": [
+      "format",
+      "delete",
+      "test-flake",
+      "tip",
+      "emoji",
+      "typo",
+      "rubber-duck",
+      "encoding",
+      "fake-tests",
+      "rounding",
+      "fan-noise",
+      "refusal",
+      "first-version",
+      "coffee",
+      "injection"
+    ],
+    "campaign": {
+      "chapter": 2,
+      "chapterZero": "passed",
+      "completed": [
+        0,
+        1
+      ],
+      "research": 4,
+      "software": [],
+      "hardware": {
+        "office": 0,
+        "compute": 0,
+        "storage": 0,
+        "network": 0
+      },
+      "subscription": 0,
+      "recruited": [
+        {
+          "id": "bluewhale",
+          "version": "bluewhale.v3"
+        },
+        {
+          "id": "qwen",
+          "version": "qwen.2.5"
+        },
+        {
+          "id": "llama",
+          "version": "llama.3"
+        },
+        {
+          "id": "mistral",
+          "version": "mistral.7b"
+        },
+        {
+          "id": "kimi",
+          "version": "kimi.1.5"
+        }
+      ],
+      "unlocked": [
+        "bluewhale.v3",
+        "qwen.2.5",
+        "llama.3",
+        "mistral.7b",
+        "gpt.3.5",
+        "claude.haiku",
+        "kimi.1.5",
+        "gemini.flash",
+        "grok.base",
+        "glm.base",
+        "minimax.base",
+        "seedance.base"
+      ],
+      "relations": {
+        "bluewhale": {
+          "xp": 53,
+          "affinity": 0,
+          "bonuses": {},
+          "stories": []
+        },
+        "qwen": {
+          "xp": 59,
+          "affinity": 0,
+          "bonuses": {},
+          "stories": []
+        },
+        "llama": {
+          "xp": 18,
+          "affinity": 0,
+          "bonuses": {},
+          "stories": []
+        },
+        "mistral": {
+          "xp": 13,
+          "affinity": 0,
+          "bonuses": {},
+          "stories": []
+        },
+        "kimi": {
+          "xp": 31,
+          "affinity": 0,
+          "bonuses": {},
+          "stories": []
+        }
+      },
+      "souvenirs": [],
+      "ending": null,
+      "endless": false
+    },
+    "v2": {
+      "sourceEngine": "0.16.4",
+      "sourceSHA": "3f9dd438aef11a2e8460ff457692a301e8172c32",
+      "sourceContent": "office-2",
+      "sourceContentHash": "6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116",
+      "sourceRulesHash": "20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067",
+      "protocol": 1,
+      "mapping": 2,
+      "targetEngine": "0.17.0-dev.r10",
+      "targetContent": "office-2-city-v3",
+      "migrationVersion": 2,
+      "sourceTextHash": "38f4481b23f147f4caae63a7f80002a2212c744dadf89c3c844f2bccad0af2a0",
+      "sourceStateHash": "6c37dab29565a15f6286a7c66256d897d15c7d24f0eca6a816bce6e9bc3bf8f4",
+      "sourceAbsoluteSlot": 126,
+      "debtDue": 56,
+      "cashCents": 632173,
+      "loanCents": 0,
+      "advanceCents": 81124,
+      "liquidCents": 551049,
+      "electricityCents": 6997,
+      "netCents": 544052,
+      "bankrupt": false,
+      "quota": 16.92,
+      "purchased": 0,
+      "graceWeek": null,
+      "phase": false,
+      "qualified": false,
+      "legacyWin": false,
+      "majorDelivered": false,
+      "completedProjectIds": [
+        "incubator"
+      ],
+      "chatLog": {},
+      "office": {
+        "items": [
+          {
+            "id": "f1",
+            "kind": "basic",
+            "slot": "work-1"
+          },
+          {
+            "id": "f2",
+            "kind": "basic",
+            "slot": "work-2"
+          },
+          {
+            "id": "f3",
+            "kind": "basic",
+            "slot": "work-3"
+          },
+          {
+            "id": "f4",
+            "kind": "whiteboard",
+            "slot": "meeting-1"
+          },
+          {
+            "id": "f5",
+            "kind": "coffee",
+            "slot": "lounge-1"
+          },
+          {
+            "id": "f6",
+            "kind": "basic",
+            "slot": "work-4"
+          },
+          {
+            "id": "f7",
+            "kind": "whiteboard",
+            "slot": "meeting-2"
+          }
+        ],
+        "nextId": 8
+      },
+      "resets": [
+        "jobs",
+        "pending",
+        "fallback",
+        "schedule",
+        "rng",
+        "training",
+        "deployments",
+        "unfinishedProjects",
+        "reservations",
+        "market",
+        "negotiations",
+        "loan",
+        "advances",
+        "electricity",
+        "energy",
+        "mood",
+        "incidents",
+        "history"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "city",
+      "action": "scout",
+      "tenderId": "city:1:1",
+      "expectedVersion": 1,
+      "actorId": "qwen",
+      "focus": "tech-dd"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "city",
+      "action": "start-demo",
+      "tenderId": "city:1:1",
+      "expectedVersion": 3,
+      "style": "technical",
+      "tier": "standard",
+      "team": [
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "city",
+      "action": "submit-bid",
+      "tenderId": "city:1:1",
+      "expectedVersion": 6,
+      "pricePermille": 1000
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "city",
+      "action": "defend-round",
+      "tenderId": "city:1:1",
+      "expectedVersion": 8,
+      "round": 1,
+      "optionId": "accept-scope",
+      "speakerId": "qwen"
+    },
+    {
+      "type": "city",
+      "action": "confirm-contract",
+      "tenderId": "city:1:1",
+      "expectedVersion": 9
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "assign",
+      "job": "job:city:1:1",
+      "team": [
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "job:city:1:1"
+    }
+  ],
+  "stateHash": "ac5f484e349ebf801c77f470d01a51bd65d1edc556be1ffe9b16a6bfc72d5dbd",
+  "snapshot": {
+    "seed": 2,
+    "cash": 5043.91,
+    "debtPaid": true,
+    "reputation": 18,
+    "peakReputation": 20,
+    "founderXP": 0,
+    "runs": 1,
+    "discovered": [
+      "format",
+      "delete",
+      "test-flake",
+      "tip",
+      "emoji",
+      "typo",
+      "rubber-duck",
+      "encoding",
+      "fake-tests",
+      "rounding",
+      "fan-noise",
+      "refusal",
+      "first-version",
+      "coffee",
+      "injection"
+    ],
+    "campaign": {
+      "chapter": 2,
+      "chapterZero": "passed",
+      "completed": [
+        0,
+        1
+      ],
+      "research": 4,
+      "software": [],
+      "hardware": {
+        "office": 0,
+        "compute": 0,
+        "storage": 0,
+        "network": 0
+      },
+      "subscription": 0,
+      "recruited": [
+        {
+          "id": "bluewhale",
+          "version": "bluewhale.v3"
+        },
+        {
+          "id": "qwen",
+          "version": "qwen.2.5"
+        },
+        {
+          "id": "llama",
+          "version": "llama.3"
+        },
+        {
+          "id": "mistral",
+          "version": "mistral.7b"
+        },
+        {
+          "id": "kimi",
+          "version": "kimi.1.5"
+        }
+      ],
+      "unlocked": [
+        "bluewhale.v3",
+        "qwen.2.5",
+        "llama.3",
+        "mistral.7b",
+        "gpt.3.5",
+        "claude.haiku",
+        "kimi.1.5",
+        "gemini.flash",
+        "grok.base",
+        "glm.base",
+        "minimax.base",
+        "seedance.base"
+      ],
+      "relations": {
+        "bluewhale": {
+          "xp": 53,
+          "affinity": 0,
+          "bonuses": {},
+          "stories": []
+        },
+        "qwen": {
+          "xp": 62,
+          "affinity": 0,
+          "bonuses": {},
+          "stories": []
+        },
+        "llama": {
+          "xp": 18,
+          "affinity": 0,
+          "bonuses": {},
+          "stories": []
+        },
+        "mistral": {
+          "xp": 13,
+          "affinity": 0,
+          "bonuses": {},
+          "stories": []
+        },
+        "kimi": {
+          "xp": 37,
+          "affinity": 0,
+          "bonuses": {},
+          "stories": []
+        }
+      },
+      "souvenirs": [],
+      "ending": null,
+      "endless": false
+    }
+  },
+  "snapshotHash": "34861f940dcc9f9cf9a94383d7affa811e9b5804509cca9db99cf012f7d93f00"
+}

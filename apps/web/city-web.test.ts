@@ -16,7 +16,7 @@ test('A11 · incompatible autosave retains migration, unrelated startup errors o
     for(const e of [Error('HASH_MISMATCH'),Error('STORAGE_BLOCKED'),'INCOMPATIBLE_SAVE',null])
         expect(classifyColdStartError(e)).toMatchObject({kind:'storage-unavailable',storageUnavailable:true,migratable:false});
 });
-const fixture=(name:string)=>readFileSync(new URL('../../harness/m6/scenarios/'+name+'.json',import.meta.url),'utf8');
+const fixture=(name:string)=>readFileSync(new URL('../../harness/m6/scenarios/metro/'+name+'.json',import.meta.url),'utf8');
 test('A01 · standalone browser and CLI use identical full content, original loader is isolated',async()=>{
     const c=campaignContent(),start=fixture('start');
     expect(await hashBrowser(c)).toBe(JSON.parse(start).contentHash);

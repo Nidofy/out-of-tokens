@@ -1,3 +1,14 @@
+# 算力城当前入口
+
+从仓库根执行 pnpm check 后，使用下列命令开始第 2 章或核对四条跨端轨迹。原 R14 根目录 JSON 用于旧版拒绝测试，当前版本的测试档单独存入 metro/。原始 0.16.4 输入先通过旧版 Worker 完整重演。
+
+    pnpm sim:city play --profile full --file harness/m6/scenarios/metro/start.json
+    node harness/m6/scenarios/metro/fixtures.mjs
+    node harness/m6/scenarios/browser.mjs
+    node harness/m6/scenarios/market.mjs
+
+命令行可用 scout city:1:1 qwen coffee-chat 或 scout city:1:1 qwen market-research。两种调查都只占一次白天时段。用 city 查看当前公告、合同来源与预付。未经过当前验证的开发版本不能直接载入。下方为原版记录。
+
 # R14 完整战役命令行
 
 在仓库根使用 Node 24 与工作区锁定的 pnpm。先运行 `pnpm check` 可同时生成离线复验所需的两个旧版 Worker。正常游玩和回放只用 Node 与现版内容。
