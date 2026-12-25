@@ -24,6 +24,23 @@ export const actionErrors:Record<string,[string,string]>={
  BUDGET_CAP:['报价超出客户预算。','The quote exceeds the client’s budget.'],
  BID_CLOSED:['已经截标。','Bidding has closed.'],
  TIRED:['伙伴精力不足，请先休息。','This teammate needs to rest first.'],
+ HARD_CONSTRAINT:['当前合同要求全本地部署，请将所有伙伴改为本地模式。','This contract requires local-only deployment. Switch all teammates to Local mode.'],
+ DEMO_CLOSED:['样机筹备窗口已关闭。','Demo preparation window is closed.'],
+ STALE_ROUND:['本轮答辩已结束或已刷新，请重新核对。','This hearing round has ended or changed. Review the latest state.'],
+ OFFER_EXPIRED:['签约有效期已过。','The signing offer has expired.'],
+ OFFER_CLOSED:['签约窗口已关闭。','The signing window is closed.'],
+ FALLBACK_EXPIRED:['直签邀请已过期。','The direct invitation has expired.'],
+ FALLBACK_CLOSED:['直签邀请已结束。','The direct invitation is closed.'],
+ FALLBACK_INELIGIBLE:['当前已有同类重大合作或已达成目标，暂不可接受直签。','A qualifying major partnership is already active or completed.'],
+ FALLBACK_UNAVAILABLE:['直签邀请暂不可用。','Direct invitation is currently unavailable.'],
+ UNKNOWN_FALLBACK:['未找到该直签邀请。','Direct invitation not found.'],
+ INVALID_FALLBACK:['直签邀请模板无效。','Invalid direct invitation template.'],
+ CRISIS_WP_CAP:['处于现金流危机中，总承诺工作量不能超过 40 WP。','During a cash-flow crisis, total committed work cannot exceed 40 WP.'],
+ NEGATIVE_SLACK:['修改后交付余量为负，可能无法按期完成。','Schedule slack becomes negative after this change.'],
+ PRICE_REQUIRED:['请先选择报价系数。','Select a quote factor first.'],
+ DEMO_NOT_CONFIGURED:['请先配置样机方案与执行人。','Configure the demo approach and team first.'],
+ BANKRUPT:['工作室已触发破产保护，请先重开或读档。','Studio is bankrupt. Restart or load a save first.'],
+ UNKNOWN_TENDER:['未找到该标书。','Tender not found.'],
 };
 
 const REASON_MAP:Record<string,readonly [string,string]>={
@@ -117,6 +134,10 @@ const REASON_MAP:Record<string,readonly [string,string]>={
  'accrued-electricity':['累计本地算力待结电费','Accrued local-compute electricity'],
  'unpaid-inherited-debt':['第 14 天待结遗留债务本金','Unpaid inherited debt due on Day 14']
 };
+
+export function hasReasonCopy(code:string):boolean{
+ return Object.hasOwn(REASON_MAP,code);
+}
 
 export function resolveReasonCopy(code:string,english:boolean):string{
  const known=REASON_MAP[code];

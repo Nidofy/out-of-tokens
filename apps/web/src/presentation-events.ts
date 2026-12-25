@@ -25,7 +25,7 @@ export function feedbackSurface(feedback:UiFeedback|null,open:{job?:string|undef
 
 /** Paused persistence warnings survive unrelated operations until acknowledged or recovered. */
 export function nextFeedback(previous:UiFeedback|null,next:UiFeedback,paused:boolean):UiFeedback{
- return paused&&previous?.target.surface==='global'&&previous.error&&!(next.target.surface==='global'&&next.error)?previous:next;
+ return paused&&previous?.target.surface==='global'&&previous.error&&!(next.error&&(next.target.surface==='global'||next.target.surface==='saves'))?previous:next;
 }
 
 /** A closing object discards only its own ephemeral feedback, never cross-screen receipts. */

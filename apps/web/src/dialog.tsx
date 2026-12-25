@@ -54,15 +54,16 @@ export function Dialog({english,title,close,children,dismissible=true,className=
 }
 
 /** Stable slot IDs own records; partial or reordered storage responses never relabel a save. */
-export function saveSlotRows(records:readonly (StoredSave|null)[],busy:boolean){
- return saveSlots.map(id=>{const record=records.find(r=>r?.id===id)??null,manual=manualSlots.includes(id as typeof manualSlots[number]);return {id,record,manual,canSave:manual&&!busy,canLoad:!!record&&!busy};});
+export function saveSlotRows(records:readonly (StoredSave|null)[],busy:boolean,held=false){
+ return saveSlots.map(id=>{const record=records.find(r=>r?.id===id)??null,manual=manualSlots.includes(id as typeof manualSlots[number]);return {id,record,manual,canSave:manual&&!busy,canLoad:!!record&&!busy&&(!held||manual)};});
 }
 export function SaveSlots({records,busy,english,hosted=false,save,load,held=false,verify,download}:{records:readonly (StoredSave|null)[];busy:boolean;english:boolean;hosted?:boolean;save:(id:WritableSlot,confirmed?:boolean)=>void;load:(id:SaveSlot)=>void;held?:boolean;verify?:((id:SaveSlot)=>void)|undefined;download?:(id:SaveSlot)=>void}){
  const [replace,setReplace]=useState<StoredSave|null>(null);
- const tr=(zh:string,en:string)=>english?en:zh,rows=saveSlotRows(records,busy),backupCopy=backupPolicyCopy(english,hosted);
+ const tr=(zh:string,en:string)=>english?en:zh,rows=saveSlotRows(records,busy,held),backupCopy=backupPolicyCopy(english,hosted);
+ const heldRotateHint=tr('旧版自动/备份档请先点击“验证旧档”迁移至空手动槽后再载入。','Legacy rotating saves are protected; use Verify legacy to transfer to an empty manual slot before loading.');
  const renderRows=(kind:'manual'|'auto'|'backup')=>rows.filter(r=>kind==='manual'?r.manual:kind==='auto'?r.id==='auto':r.id.startsWith('backup-')).map(row=>{
   const number=row.id.split('-')[1],label=row.manual?tr(`手动档 ${number}`,`Manual slot ${number}`):row.id==='auto'?tr('自动档','Autosave'):hosted?tr(`宿主备份 ${number}`,`Host backup ${number}`):tr(`边界备份 ${number}`,`Boundary backup ${number}`);
-  return <li class="save-row" key={row.id} data-slot={row.id}><div class="save-meta"><b>{label}</b>{row.record?<time dateTime={new Date(row.record.savedAt).toISOString()}>{new Date(row.record.savedAt).toLocaleString(english?'en':'zh-CN')}</time>:<span class="save-empty">{tr('空','Empty')}</span>}</div><div class="save-actions">{row.manual&&<button disabled={!row.canSave} aria-label={`${tr('保存','Save')} · ${label}`} onClick={()=>held&&row.record?setReplace(row.record):save(row.id as WritableSlot)}>{tr('保存','Save')}</button>}<button disabled={!row.canLoad} aria-label={`${tr('载入','Load')} · ${label}`} onClick={()=>load(row.id)}>{tr('载入','Load')}</button>
+  return <li class="save-row" key={row.id} data-slot={row.id}><div class="save-meta"><b>{label}</b>{row.record?<time dateTime={new Date(row.record.savedAt).toISOString()}>{new Date(row.record.savedAt).toLocaleString(english?'en':'zh-CN')}</time>:<span class="save-empty">{tr('空','Empty')}</span>}</div><div class="save-actions">{row.manual&&<button disabled={!row.canSave} aria-label={`${tr('保存','Save')} · ${label}`} onClick={()=>held&&row.record?setReplace(row.record):save(row.id as WritableSlot)}>{tr('保存','Save')}</button>}<button disabled={!row.canLoad} title={held&&!row.manual&&row.record?heldRotateHint:undefined} aria-label={`${tr('载入','Load')} · ${label}`} onClick={()=>load(row.id)}>{tr('载入','Load')}</button>
     {row.record&&download&&!hosted&&<button data-export-slot disabled={busy} onClick={()=>download(row.id)}>{tr('导出原文','Export original')}</button>}
     {row.record&&verify&&<button data-verify-slot disabled={busy} onClick={()=>verify(row.id)}>{tr('验证旧档','Verify legacy')}</button>}
     {row.record&&row.record===replace&&<div role="alert">{tr('覆盖原手动档？','Replace this manual save?')}
@@ -70,5 +71,5 @@ export function SaveSlots({records,busy,english,hosted=false,save,load,held=fals
       <button onClick={()=>setReplace(null)}>{tr('取消','Cancel')}</button></div>}
    </div></li>;
  });
- return <div class="save-groups"><section aria-label={tr('手动存档','Manual saves')}><h3>{tr('手动存档','Manual saves')}</h3><ul>{renderRows('manual')}</ul></section><section aria-label={tr('自动存档','Automatic save')}><h3>{tr('自动存档','Automatic save')}</h3><p class="system-caption">{tr('由游戏自动保存；有记录后可载入。','Saved by the game. Load is available when a record exists.')}</p><ul>{renderRows('auto')}</ul></section><details class="save-backups"><summary>{backupCopy.summaryTitle}</summary><p class="system-caption">{backupCopy.summaryHint}</p><ul>{renderRows('backup')}</ul></details></div>;
+ return <div class="save-groups"><section aria-label={tr('手动存档','Manual saves')}><h3>{tr('手动存档','Manual saves')}</h3><ul>{renderRows('manual')}</ul></section><section aria-label={tr('自动存档','Automatic save')}><h3>{tr('自动存档','Automatic save')}</h3><p class="system-caption">{held?heldRotateHint:tr('由游戏自动保存；有记录后可载入。','Saved by the game. Load is available when a record exists.')}</p><ul>{renderRows('auto')}</ul></section><details class="save-backups"><summary>{backupCopy.summaryTitle}</summary><p class="system-caption">{held?heldRotateHint:backupCopy.summaryHint}</p><ul>{renderRows('backup')}</ul></details></div>;
 }

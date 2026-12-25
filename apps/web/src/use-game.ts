@@ -1,6 +1,6 @@
 import {createSecondaryLoader} from './secondary-loader.js';
 import {identifyLegacy} from 'oot-persistence/browser';
-import {protectedSource,sameRecord,readLegacyFile,exportText} from './legacy-transfer.js';
+import {protectedSource,sameRecord,readLegacyFile,exportText,shouldReleaseHeldAuto} from './legacy-transfer.js';
 import type {Manual,MigrationState,Protection,Preview} from './legacy-transfer.js';
 import {visualReviewEnabled} from './visual-review.js';
 import {LabSaves,labSession} from './office-lab.js';
@@ -755,10 +755,11 @@ export function useGame(){
    if(meta&&JSON.parse(selected.text)?.baseSnapshot?.v2?.sourceTextHash!==meta.sourceHash)
     throw Error('MIGRATION_STALE');
    const source=meta?await protectedSource(meta,rows):null;
-   // Loading an unrelated same-version manual slot must not release a held legacy autosave.
+   // Loading an unrelated same-version manual slot or a migrated backup must not release a held legacy autosave.
    if(held.current&&!source&&!manualSlots.some(slot=>slot===id))throw Error('INCOMPATIBLE_SAVE');
+   const releaseHeldAuto=await shouldReleaseHeldAuto(held.current,source,auto,meta?.sourceHash);
    const execute=async(confirmed:boolean)=>{
-    const ok=await load(id,confirmed,selected,source?auto?.revision??0:undefined);
+    const ok=await load(id,confirmed,selected,releaseHeldAuto?auto?.revision??0:undefined);
     if(ok)afterSwitch?.();
     return ok;
    };

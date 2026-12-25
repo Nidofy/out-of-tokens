@@ -18,6 +18,19 @@ export async function protectedSource(meta:Origin,rows:readonly (StoredSave|null
     return null;
 }
 
+/** A held legacy autosave is released only when the protected source matches that exact autosave record. */
+export async function shouldReleaseHeldAuto(
+    held:boolean,
+    source:StoredSave|null,
+    auto:StoredSave|null|undefined,
+    sourceHash?:string
+){
+    if(!source)return false;
+    if(!held)return true;
+    if(!auto||!sourceHash)return false;
+    return await digestText(auto.text)===sourceHash;
+}
+
 export function sameRecord(a:StoredSave|null|undefined,b:StoredSave|null|undefined){
     return a?.id===b?.id&&a?.revision===b?.revision&&a?.text===b?.text&&
         a?.meta?.lineageId===b?.meta?.lineageId&&JSON.stringify(a?.meta?.migration)===JSON.stringify(b?.meta?.migration);

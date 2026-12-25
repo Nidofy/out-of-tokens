@@ -33,6 +33,7 @@ type HudBarProps={
  deltas:FloatDelta[];
  unreadThreads:number;
  teaReady:boolean;
+ cityAttention?:boolean;
  audioPrefs:AudioPrefs;
  saveStatus:UiSaveStatus;
  onDismissDelta:(id:number)=>void;
@@ -59,7 +60,7 @@ type HudBarProps={
 };
 
 export function HudBar(props:HudBarProps){
- const {view,english,dark,still,locked,hud,panel,dockHidden=false,placeLabel,chapterTitle,advance,deltas,unreadThreads,teaReady,audioPrefs,saveStatus,jobsTrigger}=props;
+ const {view,english,dark,still,locked,hud,panel,dockHidden=false,placeLabel,chapterTitle,advance,deltas,unreadThreads,teaReady,cityAttention=false,audioPrefs,saveStatus,jobsTrigger}=props;
  const dockRef=useRef<HTMLElement>(null);
  useLayoutEffect(()=>{if(dockRef.current)dockRef.current.inert=dockHidden;},[dockHidden]);
  const cbRef=useRef(props);
@@ -93,8 +94,8 @@ export function HudBar(props:HudBarProps){
      <PeriodDots slot={view.absoluteSlot}/>
      <small class="ui2-week-countdown">{tr(`周结${daysToWeekly}d`,`Bill ${daysToWeekly}d`)}</small>
     </div>
-    <button class="hud-place" title={`${chapterTitle} · ${tr('打开园区地图','Open studio map')}`} onClick={()=>cbRef.current.onOpenMap()}>
-     <Icon name="pin"/><span>{placeLabel}</span>
+    <button class="hud-place" title={`${chapterTitle} · ${cityAttention?tr('算力城有待答辩或待签约事项','Silicon Metro has a hearing or offer waiting'):tr('打开园区地图','Open studio map')}`} onClick={()=>cbRef.current.onOpenMap()}>
+     <Icon name="pin"/><span>{placeLabel}</span>{cityAttention&&<i class="hud-badge" aria-label={tr('算力城待处理','City action needed')}/>}
     </button>
     <div class="hud-resources ui2-resources">
      <button class={view.liquidCash<0?'is-crisis':''} aria-label={tr(`账面现金 ¥${view.cash.toFixed(0)}，净偿付资金 ¥${view.liquidCash.toFixed(0)}`,`Cash ¥${view.cash.toFixed(0)}, net solvency ¥${view.liquidCash.toFixed(0)}`)} title={tr(`账面现金 ¥${view.cash.toFixed(0)} · 净偿付资金 ¥${view.liquidCash.toFixed(0)}`,`Cash ¥${view.cash.toFixed(0)} · Net solvency ¥${view.liquidCash.toFixed(0)}`)} onClick={()=>cbRef.current.onOpenStudioFinance()}>
@@ -169,7 +170,7 @@ export function HudBar(props:HudBarProps){
     </section>
    )}
   </>
- ),[view,english,dark,still,locked,hud,placeLabel,chapterTitle,deltas,unreadThreads,teaReady,audioPrefs,saveStatus]);
+ ),[view,english,dark,still,locked,hud,placeLabel,chapterTitle,deltas,unreadThreads,teaReady,cityAttention,audioPrefs,saveStatus]);
 
  const advanceWrap=useMemo(()=>(
   <div class="ui2-advance-wrap">
@@ -217,11 +218,11 @@ export function HudBar(props:HudBarProps){
    {(['actors','jobs','studio','journal'] as const).map((id,i)=><button key={id} ref={id==='jobs'?jobsTrigger:null} aria-pressed={panel===id} onClick={()=>cbRef.current.onOpenPanel(id)}>
     <Icon name={['people','briefcase','home','book'][i]!}/>
     <span>{[tr('伙伴','Team'),tr('委托','Jobs'),tr('工作室','Studio'),tr('手账','Journal')][i]}</span>
-    {id==='jobs'&&reviewCount>0&&<i class="dock-dot"/>}
+    {id==='jobs'&&(reviewCount>0||cityAttention)&&<i class="dock-dot" aria-label={cityAttention?tr('算力城有待答辩或待签约事项','City hearing or signing due'):tr('有待验收委托','Review pending')}/>}
     {id==='studio'&&view.chapterGoal.ready&&<i class="dock-dot is-ready"/>}
    </button>)}
   </nav>
- ),[panel,dockHidden,english,reviewCount,view.chapterGoal.ready,jobsTrigger]);
+ ),[panel,dockHidden,english,reviewCount,cityAttention,view.chapterGoal.ready,jobsTrigger]);
 
  return (
   <>

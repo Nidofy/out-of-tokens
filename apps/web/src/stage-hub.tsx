@@ -16,6 +16,7 @@ type StageHubProps={
  backAction?:{label:string;onClick:()=>void}|null|undefined;
  notice?:ComponentChildren;
  view:GameView;
+ cityAttention?:boolean;
  advance:FormattedAdvanceInfo;
  onAdvance:()=>void;
  onOpenReview:(id:string)=>void;
@@ -27,7 +28,7 @@ type StageHubProps={
  children:ComponentChildren;
 };
 
- export function StageHubShell({open=true,hub,switchHub,title,emblem,tabs,backAction,notice,view,advance,onAdvance,onOpenReview,english,close,returnFocus,onCancel,overlay,children}:StageHubProps){
+ export function StageHubShell({open=true,hub,switchHub,title,emblem,tabs,backAction,notice,view,cityAttention=false,advance,onAdvance,onOpenReview,english,close,returnFocus,onCancel,overlay,children}:StageHubProps){
  const tr=(zh:string,en:string)=>english?en:zh;
  const p=view.campaign!;
  const dialogRef=useRef<HTMLDialogElement>(null);
@@ -100,7 +101,7 @@ type StageHubProps={
  const hasReviewJob=view.jobs.some(j=>j.status==='review');
  const systems:{id:HubPanel;icon:string;label:string;badge?:boolean}[]=[
   {id:'actors',icon:'people',label:tr('伙伴','Team')},
-  {id:'jobs',icon:'briefcase',label:tr('委托','Jobs'),badge:hasReviewJob},
+  {id:'jobs',icon:'briefcase',label:tr('委托','Jobs'),badge:hasReviewJob||cityAttention},
   {id:'studio',icon:'home',label:tr('工作室','Studio'),badge:view.chapterGoal.ready},
   {id:'journal',icon:'book',label:tr('手账','Journal')}
  ];
@@ -122,7 +123,7 @@ type StageHubProps={
     <Icon name={item.icon}/><span>{item.label}</span>{item.badge&&<i class="ui2-dot" aria-hidden="true"/>}
    </button>)}
   </nav>
- ),[hub,english,hasReviewJob,view.chapterGoal.ready]);
+ ),[hub,english,hasReviewJob,cityAttention,view.chapterGoal.ready]);
 
  const bottomNav=useMemo(()=>(
   <nav class="stage-hub-bottom-nav" aria-label={tr('主系统切换','Switch system')}>
@@ -130,7 +131,7 @@ type StageHubProps={
     <Icon name={item.icon}/><span>{item.label}</span>{item.badge&&<i class="ui2-dot" aria-hidden="true"/>}
    </button>)}
   </nav>
- ),[hub,english,hasReviewJob,view.chapterGoal.ready]);
+ ),[hub,english,hasReviewJob,cityAttention,view.chapterGoal.ready]);
 
  const headerRight=useMemo(()=>(
   <div class="stage-hub-right">

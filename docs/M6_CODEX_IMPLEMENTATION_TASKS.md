@@ -187,6 +187,8 @@ T0 另维护台账、证据及检查点。禁止改 Persistence、Content、生�
 
 2026-12-25 **R15 [2c0fc67](../harness/reviews/m6-r15-2c0fc67-packet.md) 固定提交复验。** 766 项全检、102 项定向及四条 Web→CLI 路线通过，双版本旧档保护和离线重演通过。独立 Web 核心 6,177,191 B。待独立复核，R16 未启动，G1 未判定。 [实测](../harness/m6/R15/2c0fc67/record-01/summary.md)。
 
+2026-12-25 **R15 审查 HOLD 修订与视觉止血本地通过。** 修复 `R15-T4-01`（P1 `backup-*` 迁移载入不解 `held auto`）至 `R15-T4-06` 及 4 项视觉 P1，主工作树归一化 LF，767 项全检、4 组对抗探针、10 项回归与 LF `verify.mjs` 全通过。 [证据](../harness/m6/R15/2683cf9/followup-01/summary.md)。
+
 - **目标与依赖**　R13 后让玩家在真实中期会话里读公告、调查或跳过、投标、答辩、签约、派人和查回信。
 - **修改与禁止**　Web/main.tsx、alpha-app.tsx、stage-hub.tsx、use-game.ts（仅旧槽及文件的验证、取消、导出、空槽确认、只读刷新、冷启动错误分类、旧自动档保护及显式载入前确认）、legacy-export-host、ui2.css、finale-panel.tsx、journal-hub.tsx、secondary-loader、experience-adapter、advance-preview-ui.tsx、工作台与存档面板、城市组件、样式、双语文案及包与离线组。禁止自行算分、派发隐式命令、改美术或读取内部 Worker 快照。
 - **接口与验收**　按 [城镇视图](M6_UX_FLOW.md) 交 S4 名册、S5 单双人筹备、S6 一问、S7 回执与签约，含原工作台保底入口、demo 流水、人槽、停工、可签性、尽调后剩余槽、首载 503。接入两版原槽及文件验证、原档导出与重试。核同源 SW 清旧、缺件、完整预热后全新离线页、另一标签激活、原槽与备份不变、确认事务失败。在 [use-game.ts](../apps/web/src/use-game.ts) 内隔离 requestMigrateSlot / requestMigrateFile，不能回调旧 load/importFile 的迁移分支或 enqueue('load'/'import')。G1 范围 U01–U03、A04/A09/A11/A12、X04 首次抽检。

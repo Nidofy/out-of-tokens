@@ -1,10 +1,14 @@
 import {test,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {classifyColdStartError} from './src/use-game.js';
-import {protectedSource,readLegacyFile} from './src/legacy-transfer.js';
+import {protectedSource,readLegacyFile,shouldReleaseHeldAuto} from './src/legacy-transfer.js';
+import {cityTitle,showOnTimeThanks} from './src/city-desk.js';
+import {defaultMemberMode} from './src/commission-workbench.js';
+import {saveSlotRows} from './src/dialog.js';
+import {nextFeedback} from './src/presentation-events.js';
 import {campaignContent,content} from './src/content.js';
-import {hashBrowser,restoreBrowser} from 'oot-persistence/browser';
-import type {StoredSave} from 'oot-platform';
+import {digestText,hashBrowser,restoreBrowser} from 'oot-persistence/browser';
+import type {CityPublicView,StoredSave} from 'oot-platform';
 
 test('A11 · incompatible autosave retains migration, unrelated startup errors only allow export',()=>{
     expect(classifyColdStartError(Error('INCOMPATIBLE_SAVE'))).toMatchObject({
@@ -23,7 +27,9 @@ test('A01 · standalone browser and CLI use identical full content, original loa
 });
 test('A11 · protect the exact legacy record across rotations, never just the old slot label',async()=>{
     const text=fixture('start'),v=JSON.parse(text).baseSnapshot.v2;
-    const raw=JSON.stringify(JSON.parse(readFileSync(new URL('../../tools/m6-legacy-export/fixtures.json',import.meta.url),'utf8'))['0.16.4'].loss);
+    const fixtures=JSON.parse(readFileSync(new URL('../../tools/m6-legacy-export/fixtures.json',import.meta.url),'utf8'));
+    const raw=JSON.stringify(fixtures['0.16.4'].loss);
+    const otherRaw=JSON.stringify(fixtures['0.16.0'].week);
     const original:StoredSave={id:'backup-4',text:raw,revision:9,savedAt:1};
     const meta={sourceHash:v.sourceTextHash,slot:'auto' as const,revision:9};
     const rows:StoredSave[]=[{...original,id:'auto',text:'unrelated'},original];
@@ -34,4 +40,50 @@ test('A11 · protect the exact legacy record across rotations, never just the ol
     await expect(protectedSource({...meta,sourceHash:''},rows)).rejects.toThrow('MIGRATION_STALE');
     expect(await readLegacyFile(new File([raw],'source.json'))).toBe(raw);
     await expect(readLegacyFile(new File([new Uint8Array([0xff])],'bad.json'))).rejects.toThrow();
+
+    // R15-T4-01: loading a migrated backup-1 while auto holds a different 0.16 save must keep auto held.
+    const autoLegacy:StoredSave={id:'auto',text:raw,revision:1,savedAt:1};
+    const backupLegacy:StoredSave={id:'backup-1',text:otherRaw,revision:1,savedAt:1};
+    const backupHash=await digestText(otherRaw);
+    expect(await shouldReleaseHeldAuto(true,backupLegacy,autoLegacy,backupHash)).toBe(false);
+    expect(await shouldReleaseHeldAuto(true,autoLegacy,autoLegacy,v.sourceTextHash)).toBe(true);
+    expect(await shouldReleaseHeldAuto(false,backupLegacy,autoLegacy,backupHash)).toBe(true);
+    expect(await shouldReleaseHeldAuto(true,null,autoLegacy,v.sourceTextHash)).toBe(false);
+});
+test('R15-T4-02/03/04 · on-time praise guard, localized city errors, cloud-only mode, held rotating slot guard',()=>{
+    const baseCity={
+        orgs:[{orgId:'book-house',publicHistory:[{tenderId:'city:1:1',slot:154,winnerOrgId:'player',delivery:'on-time'}]}]
+    } as unknown as CityPublicView;
+    const lateCity={
+        orgs:[{orgId:'book-house',publicHistory:[{tenderId:'city:1:1',slot:155,winnerOrgId:'player',delivery:'late'}]}]
+    } as unknown as CityPublicView;
+    const row={orgId:'book-house',tenderId:'city:1:1'};
+    expect(showOnTimeThanks(baseCity,row,{outcome:'fulfilled',slot:154},{deadline:154})).toBe(true);
+    expect(showOnTimeThanks(lateCity,row,{outcome:'fulfilled',slot:155},{deadline:154})).toBe(false);
+    expect(showOnTimeThanks(baseCity,row,{outcome:'selected',slot:150},{deadline:154})).toBe(false);
+
+    for(const code of ['NO_WORKSTATION','NO_MEETING_SEAT','HARD_CONSTRAINT','DEMO_CLOSED','STALE_ROUND','OFFER_EXPIRED','FALLBACK_INELIGIBLE']){
+        expect(cityTitle(code,false)).not.toBe(code);
+        expect(cityTitle(code,true)).not.toBe(code);
+    }
+    expect(defaultMemberMode(['cloud'],true)).toBe('cloud');
+    expect(defaultMemberMode(['local','cloud'],true)).toBe('local');
+    expect(defaultMemberMode(['local','cloud'],false)).toBe('cloud');
+    expect(defaultMemberMode(['local'],false)).toBe('local');
+
+    const recs:StoredSave[]=[
+        {id:'auto',text:'{}',revision:1,savedAt:1},
+        {id:'backup-1',text:'{}',revision:1,savedAt:1},
+        {id:'manual-1',text:'{}',revision:1,savedAt:1}
+    ];
+    const heldRows=saveSlotRows(recs,false,true);
+    expect(heldRows.find(r=>r.id==='auto')?.canLoad).toBe(false);
+    expect(heldRows.find(r=>r.id==='backup-1')?.canLoad).toBe(false);
+    expect(heldRows.find(r=>r.id==='manual-1')?.canLoad).toBe(true);
+
+    const coldErr={id:1,code:'INCOMPATIBLE_SAVE',target:{surface:'global' as const},error:true,receipt:null};
+    const savesErr={id:2,code:'INCOMPATIBLE_SAVE',target:{surface:'saves' as const},error:true,receipt:null};
+    const savesOk={id:3,code:'SAVED',target:{surface:'saves' as const},error:false,receipt:null};
+    expect(nextFeedback(coldErr,savesErr,true)).toBe(savesErr);
+    expect(nextFeedback(coldErr,savesOk,true)).toBe(coldErr);
 });

@@ -179,6 +179,7 @@ export function AlphaApp(){
  const hasActiveCity=()=>game.session.cityContract===1&&game.session.getCityView()!=null;
  const cityView=useMemo(()=>game.session.cityContract===1?game.session.getCityView():null,[game.session,view,panel]);
  const cityActive=cityView!=null;
+ const cityAttention=cityView?.todos.some(x=>x.kind==='hearing'||x.kind==='sign')??false;
  const [metro,setMetro]=useState(false);
  const metroTrigger=useRef<HTMLElement|null>(null);
  const journalTab=cityActive&&requestedJournalTab==='bids'?'chronicle':requestedJournalTab;
@@ -721,6 +722,7 @@ export function AlphaApp(){
     deltas={deltas}
     unreadThreads={unreadThreads}
     teaReady={livingView.teaReady}
+    cityAttention={cityAttention}
     audioPrefs={audioPrefs}
     saveStatus={game.saveStatus}
     onDismissDelta={id=>setDeltas(list=>list.filter(d=>d.id!==id))}
@@ -776,6 +778,7 @@ export function AlphaApp(){
      backAction={hubBack}
      notice={hubNotice}
      view={view}
+     cityAttention={cityAttention}
      advance={advanceInfo}
      onAdvance={()=>void send({type:'advance'})}
      onOpenReview={id=>setJobId(id)}
@@ -1069,7 +1072,7 @@ export function AlphaApp(){
     )}
    </Dialog>}
 
-   {saves&&<Dialog english={english} system className="saves-dialog" returnFocus={()=>savesTrigger.current??moreTrigger.current} title={tr('存档与备份','Saves and backups')} close={()=>{game.cancelMigration();setSaves(false)}} notice={feedbackChannel==='saves'&&!(game.held&&shownMessage==='INCOMPATIBLE_SAVE')?notice:null}>
+   {saves&&<Dialog english={english} system className="saves-dialog" returnFocus={()=>savesTrigger.current??moreTrigger.current} title={tr('存档与备份','Saves and backups')} close={()=>{game.cancelMigration();setSaves(false)}} notice={feedbackChannel==='saves'&&!(game.held&&shownMessage==='INCOMPATIBLE_SAVE'&&game.feedback?.target.surface!=='saves')?notice:null}>
     <SaveAlertBanner
      status={game.saveStatus}
      english={english}

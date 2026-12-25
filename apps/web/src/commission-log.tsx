@@ -4,6 +4,7 @@ import {CommissionWorkbench,filterJobs,jobMatchesGroup} from './commission-workb
 import type {WorkbenchProps,JobFilter,DraftTeam} from './commission-workbench.js';
 import {ProjectPanel} from './project-panel.js';
 import {commissionCategory,commissionGroup,trackableStatuses} from './commission-tracking.js';
+import {resolveReasonCopy} from './experience-ui-copy.js';
 
 type Props=Omit<WorkbenchProps,'job'|'locate'|'savedDraft'>&{
  openCity?:(()=>void)|undefined;
@@ -50,9 +51,9 @@ export function CommissionLog(props:Props){
     <aside class="commission-directory">
      {props.openCity&&<button class="metro-entry" data-open-city onClick={props.openCity}>{tr('算力城 · 机构名册','Silicon Metro · Directory')} ›</button>}
      {offer?<section class="metro-invite">
-      <h3>{tr('直签邀请','Direct invitation')}</h3>
+      <h3>{offer.legal?tr('直签邀请','Direct invitation'):tr(`暂不可接 · 合计 ${offer.totalWP} WP`,`Currently unavailable · ${offer.totalWP} WP total`)}</h3>
       <p>{offer.phaseCount} {tr('期','phases')} · {offer.totalWP} WP · {tr('截止槽 ','Before slot ')}{offer.offerUntil}</p>
-      {!offer.legal&&<p>{tr('请先处理已有合作或待选事件。','Resolve existing work or pending choices first.')}</p>}
+      {!offer.legal&&<p>{resolveReasonCopy(offer.reason??'FALLBACK_UNAVAILABLE',english)}</p>}
       <button data-fallback="accept" disabled={props.locked||!offer.legal} onClick={()=>void props.send({type:'campaign',action:'accept-fallback',id:offer.id}).then(ok=>{
        if(ok){setCategory('active');setSearch('');choose('job:'+offer.id)}
       })}>{tr('接受直签','Accept invitation')}</button>

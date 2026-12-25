@@ -145,6 +145,13 @@
  }
  .metro-warn, .metro .metro-warn { color: var(--metro-hard-ink); font-weight: 600; }
  .metro-terms strong.metro-warn { background: var(--metro-hard-bg); border-color: var(--metro-hard-ink); }
+ .metro-urgent-review {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  padding: 8px 12px; margin-bottom: 10px; border-radius: 10px;
+  background: var(--metro-hard-bg); border: 1px solid var(--metro-hard-ink); color: var(--metro-hard-ink);
+  font-size: 13px; font-weight: 600;
+ }
+ .metro-bar button[data-urgent="true"] { border-color: var(--metro-hard-ink); color: var(--metro-hard-ink); }
  .metro-pair label { flex: 2 1 148px; }
  .metro-pair label:nth-last-child(1):not(:only-child) { flex: 1 1 100px; }
  .metro-face {

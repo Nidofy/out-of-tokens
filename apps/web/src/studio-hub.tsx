@@ -74,6 +74,7 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
         </li>)}
        </ul>
        <p class="ui2-muted-note">{tr('第0章目标','Chapter 0 goal')}: {tr({pending:'待结算',passed:'达成',missed:'可继续经营后补达成'}[p.chapterZero],p.chapterZero)} · {tr('已完成章节','Completed')}: {p.completed.join(', ')||'—'}</p>
+       {p.chapter===3&&view.nextFallbackCheckSlot!=null&&<p class="ui2-muted-note">{tr('下次直签检查槽 ','Next direct-invitation check at slot ')}{view.nextFallbackCheckSlot}</p>}
        {view.chapterGoal.ready&&(
         <ExperienceArtSlot
          slotId="vignette-chapter-clear"

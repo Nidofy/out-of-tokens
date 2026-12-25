@@ -25,6 +25,12 @@ import type {CharacterBarkSet,LivingContent,LivingView} from './living-adapter.j
 export type JobFilter='active'|'posted'|'history';
 export type DraftTeam=Record<string,{role:'none'|Member['role'];mode:Member['mode']}>;
 
+export function defaultMemberMode(actorModes:readonly Member['mode'][],localOnly?:boolean):Member['mode']{
+ if(localOnly&&actorModes.includes('local'))return 'local';
+ if(actorModes.includes('cloud'))return 'cloud';
+ return actorModes[0]??'local';
+}
+
 export function jobMatchesGroup(status:string,filter:JobFilter){return (filter==='active'?['accepted','working','waiting','review']:filter==='posted'?['posted']:['delivered','breached']).includes(status);}
 export function filterJobs<T extends {status:string;title:string;titleEn:string}>(jobs:T[],filter:JobFilter,search:string,english:boolean){return jobs.filter(j=>jobMatchesGroup(j.status,filter)&&(english?j.titleEn:j.title).toLowerCase().includes(search.trim().toLowerCase()));}
 export function clarificationWait(job:{status:string;clarifyingUntil:number},slot:number){return job.status==='posted'&&job.clarifyingUntil>slot;}
@@ -66,7 +72,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
  const [workStep,setWorkStep]=useState(['accepted','working'].includes(job.status)?'team':'brief');
  const contract=cityContracts?.find(c=>c.jobId===job.id);
  const localOnly=contract?.localOnly;
- const [team,setTeam]=useState<DraftTeam>(()=>savedDraft??Object.fromEntries(view.actors.map(a=>{const m=job.team.find(m=>m.character===a.id);return[a.id,{role:m?.role??'none',mode:m?.mode??(localOnly?'local':'cloud')}];})));
+ const [team,setTeam]=useState<DraftTeam>(()=>savedDraft??Object.fromEntries(view.actors.map(a=>{const m=job.team.find(m=>m.character===a.id);return[a.id,{role:m?.role??'none',mode:m?.mode??defaultMemberMode(a.modes,localOnly)}];})));
  const [workBark,setWorkBark]=useState<{actorId:string;text:string}|null>(null);
  const [reuseNote,setReuseNote]=useState<string|null>(null);
  const [candidateState,setCandidateState]=useState<{status:'idle'|'loading'|'ready'|'error';result?:SuggestResult;timing?:SuggestionTimingSample;error?:string}>({status:'idle'});
@@ -452,8 +458,8 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
              {role!=='none'&&view.office&&<small>{needsComputerSupport||['worker','tool'].includes(role)?tr('电脑工位','Computer station'):tr('会议席','Meeting seat')}</small>}
             </span>
            </span>
-           <select aria-label={`${names[a.id]} ${tr('岗位','role')}`} value={team[a.id]?.role??'none'} onChange={e=>{const nextRole=e.currentTarget.value as 'none'|Member['role'];updateTeam(prev=>({...prev,[a.id]:{role:nextRole,mode:prev[a.id]?.mode??'cloud'}}));if(nextRole!=='none')emitWorkBark(a.id,roleBarkKey[nextRole]);}}>{(['none','worker','planner','reviewer','tool'] as const).map((r,i)=><option key={r} value={r}>{tr(['不参与','执行者','负责人','审查者','工具人'][i]!,['Not assigned','Worker','Planner','Reviewer','Tool'][i]!)}</option>)}</select>
-           <select aria-label={`${names[a.id]} ${tr('模式','mode')}`} value={team[a.id]?.mode??'cloud'} onChange={e=>updateTeam(prev=>({...prev,[a.id]:{role:prev[a.id]?.role??'none',mode:e.currentTarget.value as Member['mode']}}))}>{a.modes.map(mode=><option key={mode} value={mode}>{tr(mode==='cloud'?'云端':'本地',mode==='cloud'?'Cloud':'Local')}</option>)}</select>
+           <select aria-label={`${names[a.id]} ${tr('岗位','role')}`} value={team[a.id]?.role??'none'} onChange={e=>{const nextRole=e.currentTarget.value as 'none'|Member['role'];updateTeam(prev=>({...prev,[a.id]:{role:nextRole,mode:prev[a.id]?.mode??defaultMemberMode(a.modes,localOnly)}}));if(nextRole!=='none')emitWorkBark(a.id,roleBarkKey[nextRole]);}}>{(['none','worker','planner','reviewer','tool'] as const).map((r,i)=><option key={r} value={r}>{tr(['不参与','执行者','负责人','审查者','工具人'][i]!,['Not assigned','Worker','Planner','Reviewer','Tool'][i]!)}</option>)}</select>
+           <select aria-label={`${names[a.id]} ${tr('模式','mode')}`} value={team[a.id]?.mode??defaultMemberMode(a.modes,localOnly)} onChange={e=>updateTeam(prev=>({...prev,[a.id]:{role:prev[a.id]?.role??'none',mode:e.currentTarget.value as Member['mode']}}))}>{a.modes.map(mode=><option key={mode} value={mode}>{tr(mode==='cloud'?'云端':'本地',mode==='cloud'?'Cloud':'Local')}</option>)}</select>
           </label>;
          })}
         </fieldset>
