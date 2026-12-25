@@ -902,7 +902,7 @@ export function AlphaApp(){
     send={async cmd=>{const ok=await send(cmd);if(ok&&cmd.type==='city')game.dismissFeedback();return ok}}
     close={()=>setMetro(false)} assign={id=>{setMetro(false);setJobFilter('active');setJobId(id);commissionTrigger.current=metroTrigger.current}}
     toggleLanguage={()=>setEnglish(!english)} returnFocus={()=>metroTrigger.current??moreTrigger.current}
-    warning={showSaveBanner?'save':undefined} openSaves={()=>openSavesModal()}/>:
+    warning={showSaveBanner?'save':undefined} openSaves={()=>openSavesModal()} onStamp={()=>fx('stamp')}/>:
     <Dialog system english={english} title={tr('算力城','Silicon Metro')} close={()=>setMetro(false)} returnFocus={()=>metroTrigger.current??moreTrigger.current}>
      <SecondaryFallbackSurface status={secondaryState.status} english={english} onRetry={retrySecondary} onCancel={()=>setMetro(false)}/>
     </Dialog>)}

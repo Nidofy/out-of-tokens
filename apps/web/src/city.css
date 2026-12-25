@@ -49,9 +49,9 @@
   border-color: var(--brass);
  }
  .metro-dialog > .dialog-head {
-  background: var(--solid); color: var(--ink); border-bottom: 1px solid var(--brass); padding: 10px 18px;
+  background: var(--solid); color: var(--ink); border-bottom: 1px solid var(--brass); padding: 6px 14px;
  }
- .metro-dialog > .dialog-head h2 { color: var(--ink); font-family: var(--font-display); letter-spacing: .02em; }
+ .metro-dialog > .dialog-head h2 { color: var(--ink); font-family: var(--font-display); font-size: 16px; letter-spacing: .02em; }
  .metro-dialog > .dialog-head button {
   color: var(--ink); font-size: 20px; line-height: 1; background: transparent;
   border: 1px solid var(--line); border-radius: 10px;
@@ -65,20 +65,42 @@
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
  }
  .metro-bar {
-  position: sticky; top: 0; z-index: 2; flex-wrap: wrap; padding: 8px 0;
+  position: sticky; top: 0; z-index: 2; flex-wrap: wrap; padding: 6px 0; gap: 6px;
   background: var(--paper); border-bottom: 1px solid var(--line); scrollbar-gutter: stable;
  }
- .metro-bar .metro-language { margin-left: auto; }
+ .metro-bar svg, .metro-sheet h3 svg { width: 16px; height: 16px; flex: none; pointer-events: none; }
+ .metro-bar :is(button, b) { display: inline-flex; align-items: center; gap: 5px; }
+ .metro-clock { font-size: 13px; color: var(--ink); }
+ .metro-clock .metro-slot-tag { display: inline; font-weight: 500; color: var(--muted); }
+ .metro-ledger-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 999px;
+  background: var(--metro-tag-bg); color: var(--metro-tag-ink); border: 1px solid var(--line);
+  font-size: 12px; font-weight: 600;
+ }
+ .metro-ledger-pill > span { display: inline-flex; align-items: center; gap: 3px; }
+ .metro-bar .metro-language { margin-left: auto; background: transparent; border: 1px solid var(--line); color: var(--ink); font-size: 13px; padding: 0 10px; }
+ .metro-bar .metro-language:hover:not(:disabled) { background: var(--hover); border-color: var(--brass); }
  .metro-bar [data-act=advance] {
   background: var(--card); color: var(--ink); border: 1px solid var(--brass);
-  font-weight: 600; touch-action: manipulation;
+  font-weight: 600; touch-action: manipulation; padding: 0 12px;
  }
  .metro-bar [data-act=advance]:hover:not(:disabled) { background: var(--hover); }
- .metro [role=status]:not(:empty) { padding-top: 8px; color: var(--metro-copper); font-weight: 600; }
- .metro-hero { padding: 12px 4px; flex-wrap: wrap; }
+ .metro [role=status]:not(:empty) { padding-top: 6px; color: var(--metro-copper); font-weight: 600; }
+ .metro-hero { padding: 8px 2px; flex-wrap: wrap; gap: 8px; }
+ .metro-hero-lead, .metro-row-lead, .metro-org-head, .metro-stop-row, .metro-seal-row {
+  display: flex; align-items: center; gap: 10px; min-width: 0;
+ }
+ .metro-hero-meta { text-align: right; }
+ .metro-org-emblem {
+  flex: none; border-radius: 50%; object-fit: cover; pointer-events: none;
+  background: var(--card); border: 1.5px solid var(--brass);
+ }
+ .metro-org-emblem.is-sm { width: 28px; height: 28px; }
+ .metro-org-emblem.is-md { width: 40px; height: 40px; }
+ .metro-winner-line { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
  .metro-hero h2 {
-  font: 700 clamp(20px, 2.2vw, 24px)/1.25 var(--font-display);
-  margin: 2px 0; color: var(--ink); letter-spacing: .01em;
+  font: 700 clamp(18px, 2vw, 22px)/1.25 var(--font-display);
+  margin: 0; color: var(--ink); letter-spacing: .01em;
  }
  .metro-hero b, .metro-sheet h3, .metro-invite h3 { color: var(--metro-accent); }
  .metro small, .migration-flow small { display: block; line-height: 1.55; color: var(--muted); font-size: 12px; }
@@ -95,7 +117,10 @@
  .metro-invite {
   margin: 0 0 10px; border-color: var(--brass); border-left: 3px solid var(--brass);
  }
- .metro-sheet h3, .metro-invite h3 { padding-bottom: 8px; margin: 0; font-size: 16px; border-bottom: 1px solid var(--line); }
+ .metro-sheet h3, .metro-invite h3 {
+  display: flex; align-items: center; gap: 6px;
+  padding-bottom: 8px; margin: 0; font-size: 16px; border-bottom: 1px solid var(--line);
+ }
  .metro-sheet h3:not(:first-child) { margin-top: 14px; }
  .metro-sheet p, .metro-invite p { line-height: 1.55; margin: 8px 0; }
  .metro-sheet label { display: grid; gap: 5px; font-size: 13px; font-weight: 600; min-width: 0; margin-top: 8px; color: var(--ink); }
@@ -131,8 +156,8 @@
  .metro-row b { font-size: 15px; }
  .metro-row > span:last-child, .metro-orgs summary span { font-weight: 700; color: var(--metro-accent); text-align: right; }
  .metro-orgs summary { border-bottom: 1px dashed var(--line); padding: 12px 4px; border-radius: 8px; }
- .metro-orgs summary span::after { content: ' ＋'; }
- .metro-orgs details[open] summary span::after { content: ' −'; }
+ .metro-orgs summary > span:last-child::after { content: ' ＋'; }
+ .metro-orgs details[open] summary > span:last-child::after { content: ' −'; }
  .metro-orgs details[open] summary { margin-bottom: 8px; }
  .metro-terms, .metro-tags, .metro-pair { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; }
  .metro-tags > *, .metro-terms > * {
@@ -180,15 +205,32 @@
   background: var(--metro-intel-bg); color: var(--metro-sage); border-color: var(--metro-sage); font-weight: 700;
  }
  .metro-seal {
-  display: inline-block; font-size: 16px; line-height: 1.4; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 8px; font-size: 16px; line-height: 1.4; font-weight: 700;
   color: var(--metro-offered); border: 2px dashed var(--metro-offered);
   background: transparent; border-radius: 12px; padding: 6px 14px;
+ }
+ .metro-seal-crest {
+  width: 28px; height: 28px; object-fit: contain; flex: none; pointer-events: none;
+  border-radius: 50%; background: var(--metro-signed-bg);
  }
  [data-result=signed] .metro-seal, [data-result=fulfilled] .metro-seal {
   border: 3px double var(--metro-signed-ring); background: var(--metro-signed-bg);
   color: var(--metro-signed-ink); box-shadow: 0 0 0 2px var(--metro-signed-ring); border-radius: 24px;
  }
- .metro .metro-seal + small { margin-top: 10px; }
+ @keyframes metro-stamp-in {
+  from { transform: scale(1.12); opacity: .72; }
+  to { transform: scale(1); opacity: 1; }
+ }
+ @media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion=still]) :is([data-result=signed], [data-result=fulfilled]) .metro-seal {
+   animation: metro-stamp-in .18s cubic-bezier(.22, 1, .36, 1) both;
+  }
+ }
+ .metro-thanks {
+  padding: 8px 12px; border-radius: 10px; background: var(--metro-intel-bg);
+  color: var(--metro-sage); border-left: 3px solid var(--metro-sage); font-weight: 600;
+ }
+ .metro .metro-seal-row + small, .metro .metro-seal + small { margin-top: 10px; }
  .metro-score, .metro-facts > div { border-bottom: 1px dashed var(--line); padding: 6px 0; font-size: 14px; }
  .metro-facts dd { font-weight: 700; margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
  .metro-receipt details { padding-top: 8px; }
@@ -222,11 +264,14 @@
   .metro-main { order: -1; }
   .metro-bar { gap: 5px; }
   .metro-bar button { padding: 6px 9px; }
-  .metro-hero { padding: 10px 2px; }
+  .metro-ledger-pill { display: none; }
+  .metro-hero { padding: 8px 2px; }
   .metro-pair { gap: 5px; }
  }
  @media (max-height: 500px) {
-  .metro-hero { padding: 6px 2px; }
+  .metro-dialog > .dialog-head { padding: 4px 12px; }
+  .metro-hero { padding: 4px 2px; }
   .metro-bar { padding: 4px 0; }
+  .metro-ledger-pill { display: none; }
  }
 }

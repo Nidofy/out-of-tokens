@@ -9,7 +9,7 @@
  .ui2-period-dots i.is-passed{background:rgba(243,210,147,.6)}
  .ui2-period-dots i.is-active{background:#f5cf82;transform:scale(1.25)}
  .ui2-week-countdown{font-size:12px;color:#eed7aa;padding-left:4px;border-left:1px solid rgba(255,247,234,.24);white-space:nowrap}
- .studio-app .studio-hud .hud-place{gap:5px;min-height:44px}
+ .studio-app .studio-hud .hud-place{position:relative;gap:5px;min-height:44px}
  .studio-app .ui2-resources{position:relative;display:inline-flex;align-items:center;gap:2px;background:var(--hud-pill);border:1px solid rgba(216,184,128,.38);border-radius:var(--r-pill);padding:0 4px;min-height:46px}
  .studio-app .ui2-resources button{min-width:44px;min-height:44px;height:44px;padding:0 10px;background:transparent;border:0;box-shadow:none;backdrop-filter:none;font-size:13px;font-variant-numeric:tabular-nums}
  .studio-app .ui2-resources button.is-crisis{color:#ffb399}
@@ -528,9 +528,14 @@
  .ui2-map-pin-head{display:flex;align-items:center;gap:5px;width:100%}
  .ui2-map-pin-head svg{width:14px;height:14px;flex:none;color:var(--tier-1)}
  .ui2-map-pin-head b{font-size:13px;line-height:1.2}
- .ui2-map-pin small{font-size:11px;line-height:1.25;color:#624d3b}
+ .ui2-map-pin small{font-size:12px;line-height:1.25;color:#624d3b}
  .ui2-map-pin .map-people{display:flex;flex-wrap:wrap;gap:3px;margin-top:2px}
  .ui2-map-pin .map-people img{width:24px;height:24px;border-radius:50%;object-fit:contain;background:#fff8ec;border:1px solid var(--brass)}
+ :root[data-theme=dark] .ui2-town-map-bg{filter:brightness(.82) contrast(1.04)}
+ :root[data-theme=dark] .ui2-map-pin{background:rgba(48,43,38,.94);color:#f6eedf;border-color:var(--brass)}
+ :root[data-theme=dark] .ui2-map-pin[aria-pressed=true]{background:linear-gradient(180deg,#4b3d2b,#3a2f22);border-color:var(--brass)}
+ :root[data-theme=dark] .ui2-map-pin.is-expedition[data-locked=true]{background:rgba(42,38,34,.88)}
+ :root[data-theme=dark] .ui2-map-pin small{color:#d6c8b4}
  @media(max-width:619px){
   .ui2-town-map-stage{aspect-ratio:auto;display:flex;flex-direction:column}
   .ui2-town-map-bg{position:relative;height:150px}

@@ -2,7 +2,7 @@ import {test,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {classifyColdStartError} from './src/use-game.js';
 import {protectedSource,readLegacyFile,shouldReleaseHeldAuto} from './src/legacy-transfer.js';
-import {cityTitle,showOnTimeThanks} from './src/city-desk.js';
+import {cityTitle,orgEmblemArt,showOnTimeThanks} from './src/city-desk.js';
 import {defaultMemberMode} from './src/commission-workbench.js';
 import {saveSlotRows} from './src/dialog.js';
 import {nextFeedback} from './src/presentation-events.js';
@@ -86,4 +86,11 @@ test('R15-T4-02/03/04 · on-time praise guard, localized city errors, cloud-only
     const savesOk={id:3,code:'SAVED',target:{surface:'saves' as const},error:false,receipt:null};
     expect(nextFeedback(coldErr,savesErr,true)).toBe(savesErr);
     expect(nextFeedback(coldErr,savesOk,true)).toBe(coldErr);
+});
+test('R16 · zero-byte existing org emblem mapping and clean fallback',()=>{
+    expect(orgEmblemArt('book-house')).toBe('./art/story/client-book-zhou.webp');
+    expect(orgEmblemArt('tea-chain')).toBe('./art/story/client-tea-lin.webp');
+    expect(orgEmblemArt('budget')).toBe('./art/cards/rival-budget.webp');
+    expect(orgEmblemArt('boutique')).toBe('./art/cards/rival-boutique.webp');
+    expect(orgEmblemArt('unknown-org')).toBeNull();
 });

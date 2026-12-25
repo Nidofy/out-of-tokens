@@ -37,7 +37,7 @@ export function LegacyPanel({game,english}:Props){
    {state.phase==='failed'&&<div role="alert"><p>{errors[state.code]?.[+english]??tr('验证未完成，原档保持不变。','Verification incomplete. Original unchanged.')}</p><small>{state.code}</small></div>}
    {state.phase==='saved'&&<p role="status">{tr('已写入独立手动档，当前游戏未切换。返回存档列表，选择载入。','Saved separately. Your current game is unchanged. Return to the list to load the new slot.')} · {state.target}</p>}
    {s&&p&&v&&state.phase==='review'&&<>
-    <h3>{v.sourceEngine} → {v.targetContent}</h3>
+    <h3>{tr(`原版 ${v.sourceEngine} → 算力城新版`,`Original ${v.sourceEngine} → Silicon Metro Edition`)} <small>({v.targetContent})</small></h3>
     <dl class="metro-facts">
      <div><dt>{tr('原现金','Original cash')}</dt><dd>{cash(v.cashCents)}</dd></div>
      <div><dt>{tr('偿还贷款','Loan repaid')}</dt><dd>−{cash(v.loanCents)}</dd></div>
