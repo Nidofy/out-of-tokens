@@ -1,3 +1,4 @@
+import {MetroSign,CampusSwitch} from './metro-map.js';
 import {LegacyPanel,ProtectOriginal} from './legacy-panel.js';
 import {officeErrors,actionErrors} from './experience-ui-copy.js';
 import {furnitureJobId} from './scene-layout.js';
@@ -900,14 +901,14 @@ export function AlphaApp(){
 
    {metro&&cityView&&(secondary?<secondary.CityDesk key={game.lineageId} api={game.session} city={cityView} view={view} english={english} busy={locked} next={nextPeriod}
     send={async cmd=>{const ok=await send(cmd);if(ok&&cmd.type==='city')game.dismissFeedback();return ok}}
-    close={()=>setMetro(false)} assign={id=>{setMetro(false);setJobFilter('active');setJobId(id);commissionTrigger.current=metroTrigger.current}}
+    campus={()=>{mapTrigger.current=metroTrigger.current;setMetro(false);setMapOpen(true)}} close={()=>setMetro(false)} assign={id=>{setMetro(false);setJobFilter('active');setJobId(id);commissionTrigger.current=metroTrigger.current}}
     toggleLanguage={()=>setEnglish(!english)} returnFocus={()=>metroTrigger.current??moreTrigger.current}
     warning={showSaveBanner?'save':undefined} openSaves={()=>openSavesModal()} onStamp={()=>fx('stamp')}/>:
     <Dialog system english={english} title={tr('算力城','Silicon Metro')} close={()=>setMetro(false)} returnFocus={()=>metroTrigger.current??moreTrigger.current}>
      <SecondaryFallbackSurface status={secondaryState.status} english={english} onRetry={retrySecondary} onCancel={()=>setMetro(false)}/>
     </Dialog>)}
    {mapOpen&&<Dialog english={english} system className="map-dialog" returnFocus={()=>mapTrigger.current??moreTrigger.current} title={tr('去哪里坐坐？','Where shall we go?')} close={()=>setMapOpen(false)}>
-    {cityActive&&<button class="metro-entry" data-open-city onClick={openMetro}>{tr('算力城 · 机构名册','Silicon Metro · Directory')} ›</button>}
+    {cityActive&&<CampusSwitch english={english} open={openMetro}/>}
     {secondary?(
      <>
       <p>{tr('切换场景不推进时段。伙伴按自己的日程活动。','Changing scenes does not advance time. Teammates follow their own schedules.')}</p>
@@ -919,6 +920,7 @@ export function AlphaApp(){
         <div class="ui2-town-map-stage">
          <img class="ui2-town-map-bg" src={townMapSrc} alt="" decoding="async"/>
          <div class="ui2-town-map-pins">
+          {cityActive&&<MetroSign english={english} open={openMetro}/>}
           {(Object.keys(sceneText) as (keyof typeof sceneText)[]).map(id=>{
            const pin=TOWN_MAP_PINS[id];
            const hint=id==='workshop'?(night?tr('加班筹备 · 委托进度','Overtime · Jobs'):tr('接单 · 派遣 · 布置','Jobs · Layout')):id==='canteen'?(night?tr('夜间聚餐 · 聊天','Evening meal · Chat'):tr('吃饭 ¥30 · 聊天','Meals ¥30 · Chat')):(night?tr('晚间共学 +2RP · 微调','Study +2RP · Train'):tr('学习 +2RP · 微调','Study +2RP · Train'));

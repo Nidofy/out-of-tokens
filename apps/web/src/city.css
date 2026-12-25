@@ -174,6 +174,7 @@
  .metro-row > span:last-child, .metro-orgs summary span { font-weight: 700; color: var(--metro-accent); text-align: right; }
  .metro-orgs summary { border-bottom: 1px dashed var(--line); padding: 12px 4px; border-radius: 8px; }
  .metro-orgs summary > span:last-child::after { content: ' ＋'; }
+ .metro-orgs details:not([open]) > :not(summary) { display: none; }
  .metro-orgs details[open] summary > span:last-child::after { content: ' −'; }
  .metro-orgs details[open] summary { margin-bottom: 8px; }
  .metro-terms, .metro-tags, .metro-pair { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; }
@@ -298,4 +299,47 @@
   .metro-bar { padding: 4px 0; }
   .metro-ledger-pill { display: none; }
  }
+}
+
+@layer ui2-modules {
+ .studio-app .metro-switch, .metro .metro-modes {
+  display:flex; align-items:stretch; gap:4px; background:var(--metro-tag-bg); padding:4px;
+  border-radius:14px; border:1px solid var(--line); color:var(--metro-tag-ink);
+ }
+ .metro .metro-switch { margin-top:12px; }
+ .studio-app .metro-switch > *, .metro .metro-modes button {
+  flex:1; display:flex; align-items:center; justify-content:center; min-width:0; min-height:44px;
+  font-weight:700; margin:0; padding:4px 5px; border-radius:10px; border:1px solid transparent;
+  font-size:14px; line-height:1.25; color:inherit; background:transparent; box-shadow:none;
+ }
+ .studio-app .metro-switch > b, .metro .metro-modes button[aria-pressed=true] {
+  background:var(--solid); box-shadow:0 2px 5px #38240f1a; border-color:var(--brass); color:var(--green);
+ }
+ .studio-app .metro-switch button:hover, .metro .metro-modes button:hover { background:var(--hover); color:var(--ink); }
+ .metro-sign-anchor { display:contents; }
+ .studio-app .metro-sign {
+  position:absolute; transform:translate(-50%,-50%); display:flex; align-items:center; justify-content:center;
+  gap:4px; width:108px; height:46px; padding:4px; margin:0; font-size:13px; font-weight:700;
+  color:#fff4d6; background:#533820; border:2px solid #edc88b; border-radius:9px;
+  box-shadow:0 3px 0 #302115,0 5px 10px #35220c55; white-space:nowrap;
+ }
+ .studio-app .metro-sign:hover:not(:disabled) { color:#fff4d6; background:#674624; }
+ .metro-atlas [data-district] { --district:#8c5832; }
+ .metro-atlas [data-district=cloud-valley] { --district:#2b6b8f; }
+ .metro-atlas [data-district=workshop-row] { --district:#7a6328; }
+ :root[data-theme=dark] .metro-atlas [data-district] { --district:#e4b684; }
+ :root[data-theme=dark] .metro-atlas [data-district=cloud-valley] { --district:#6cbce6; }
+ :root[data-theme=dark] .metro-atlas [data-district=workshop-row] { --district:#dfb978; }
+ .metro-atlas.is-districts section {
+  margin-top:12px; padding:8px 10px; border:1px solid var(--line); border-top:3px solid var(--district);
+  background:var(--card); border-radius:12px;
+ }
+ .metro-atlas h4 { color:var(--district); margin:2px 0 4px; font-size:14px; font-weight:750; }
+ .metro-atlas summary { min-height:44px; padding-block:8px; }
+ .metro-atlas summary > span:last-child { flex:none; font-size:13px; }
+ .metro-atlas .metro-org-head { min-width:0; text-align:left; }
+ .metro .metro-atlas .metro-org-head b { text-align:left; }
+ .metro-news { padding-top:12px; margin-top:14px; border-top:1px dashed var(--brass); }
+ .metro-news p { font-size:13px; }
+ .metro-news small { color:var(--metro-copper); margin-right:6px; }
 }

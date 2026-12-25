@@ -92,6 +92,14 @@ test('R16 · zero-byte existing org emblem mapping, portrait fallback chain, pre
     expect(orgEmblemArt('tea-chain')).toBe('./art/story/client-tea-lin.webp');
     expect(orgEmblemArt('budget')).toBe('./art/cards/rival-budget.webp');
     expect(orgEmblemArt('boutique')).toBe('./art/cards/rival-boutique.webp');
+    for(const [id,asset] of [['museum','curator-su'],['infra','tech-yan'],['commons','oss-zhe'],['launch','vc-lu']] as const){
+        expect(orgEmblemArt(id)).toBe('./art/story/client-'+asset+'.webp');
+        expect(cityTitle(id,true)).not.toBe(id);
+        expect(cityTitle(id,false)).not.toBe(cityTitle(id,true));
+    }
+    expect(orgEmblemArt('wrapper')).toBe('./art/cards/rival-wrapper.webp');
+    expect(orgEmblemArt('collective')).toBeNull();
+    expect(orgEmblemArt('constructor')).toBeNull();
     expect(orgEmblemArt('unknown-org')).toBeNull();
 
     // R16-T4-02: expression (deferred) falls back to default avatar (core)
