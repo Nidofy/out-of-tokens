@@ -1,3 +1,4 @@
+import {incidentalWorkDelta} from './city/contract.js';
 import {canAttend} from './city/availability.js';
 import type { Card, Content, Job, State, Effect } from './model.js';
 import {challengeAllows} from './finale.js';
@@ -32,7 +33,7 @@ export function applyEffects(s: State, j: Job, effects: Effect[]): number {
     let rate = 1;
     for (const e of effects) {
         if (e.kind === 'work')
-            j.work = round(Math.max(j.progress, j.work + e.value));
+            j.work = round(Math.max(j.progress, j.work + incidentalWorkDelta(j,e.value)));
         if (e.kind === 'quality')
             j.qualityBonus = round(Math.max(-100, Math.min(100, j.qualityBonus + e.value)));
         if (e.kind === 'defects')

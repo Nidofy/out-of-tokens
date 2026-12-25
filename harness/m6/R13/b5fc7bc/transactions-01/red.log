@@ -1,0 +1,57 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ × packages/oot-content/city-transactions.test.ts > A05 · entry posts once and a natural week does not move the next issue 76ms
+   → {"type":"campaign","action":"chapter","id":"1"}: expected 'CHAPTER_LOCKED' to be null // Object.is equality
+ × packages/oot-content/city-transactions.test.ts > A04,A07,A08 · atomic scout, one-person proof, revision, withdrawal and no extra cost 42ms
+   → {"type":"campaign","action":"chapter","id":"1"}: expected 'CHAPTER_LOCKED' to be null // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/oot-content/city-transactions.test.ts > A05 · entry posts once and a natural week does not move the next issue
+AssertionError: {"type":"campaign","action":"chapter","id":"1"}: expected 'CHAPTER_LOCKED' to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+"CHAPTER_LOCKED"
+
+ ❯ send packages/oot-content/city-transactions.test.ts:22:47
+     20|         const before=JSON.stringify(s);
+     21|         const out=dispatchCommand(s,cmd,c);
+     22|         expect(out.error,JSON.stringify(cmd)).toBe(error??null);
+       |                                               ^
+     23|         expect(JSON.stringify(s)).toBe(before);
+     24|         if(error){expect(out.state).toBe(s);expect(out.events).toEqual…
+ ❯ game packages/oot-content/city-transactions.test.ts:28:5
+ ❯ packages/oot-content/city-transactions.test.ts:39:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/oot-content/city-transactions.test.ts > A04,A07,A08 · atomic scout, one-person proof, revision, withdrawal and no extra cost
+AssertionError: {"type":"campaign","action":"chapter","id":"1"}: expected 'CHAPTER_LOCKED' to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+"CHAPTER_LOCKED"
+
+ ❯ send packages/oot-content/city-transactions.test.ts:22:47
+     20|         const before=JSON.stringify(s);
+     21|         const out=dispatchCommand(s,cmd,c);
+     22|         expect(out.error,JSON.stringify(cmd)).toBe(error??null);
+       |                                               ^
+     23|         expect(JSON.stringify(s)).toBe(before);
+     24|         if(error){expect(out.state).toBe(s);expect(out.events).toEqual…
+ ❯ game packages/oot-content/city-transactions.test.ts:28:5
+ ❯ packages/oot-content/city-transactions.test.ts:51:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  13:42:26
+   Duration  761ms (transform 223ms, setup 0ms, import 394ms, tests 119ms, environment 0ms)

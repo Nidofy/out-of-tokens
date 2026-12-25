@@ -1,3 +1,4 @@
+import {checkDeployment} from './city/contract.js';
 import type { Content, State, Job } from './model.js';
 import { activeJobDuos, duoValue, effectiveVersion, needsFactor } from './campaign.js';
 import { estimateResources, scheduleWork } from './city/scheduler.js';
@@ -5,6 +6,7 @@ import { estimateResources, scheduleWork } from './city/scheduler.js';
 // Scenario projection only: freeze personal condition, assume resources are supplied,
 // no events/new defects/rework. Never read or advance RNG. Only this phase is planned.
 export function forecastAssignment(s: State, c: Content, job: Job) {
+    checkDeployment(job,job.team);
     const j = {...job}, horizon = 112;
     let cloud = 0, local = 0, workSlots = 0, completion: number | null = null;
     let capacityRisk = false;

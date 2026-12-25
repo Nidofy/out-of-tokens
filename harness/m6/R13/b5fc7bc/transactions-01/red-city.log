@@ -1,0 +1,42 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ × packages/oot-content/city-transactions.test.ts > A05 · entry posts once and a natural week does not move the next issue 73ms
+   → Cannot read properties of undefined (reading 'tenders')
+ × packages/oot-content/city-transactions.test.ts > A04,A07,A08 · atomic scout, one-person proof, revision, withdrawal and no extra cost 41ms
+   → Cannot read properties of undefined (reading 'tenders')
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/oot-content/city-transactions.test.ts > A05 · entry posts once and a natural week does not move the next issue
+TypeError: Cannot read properties of undefined (reading 'tenders')
+ ❯ Object.tender packages/oot-content/city-transactions.test.ts:33:28
+     31|     send({type:'campaign',action:'chapter',id:'1'});
+     32|     const city=()=>s.campaign!.city!;
+     33|     const tender=()=>city().tenders['city:1:1']!;
+       |                            ^
+     34|     const cmd=(action:string,extra:object={},error?:string)=>send({typ…
+     35|         expectedVersion:tender().version,action,...extra},error);
+ ❯ packages/oot-content/city-transactions.test.ts:43:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/oot-content/city-transactions.test.ts > A04,A07,A08 · atomic scout, one-person proof, revision, withdrawal and no extra cost
+TypeError: Cannot read properties of undefined (reading 'tenders')
+ ❯ tender packages/oot-content/city-transactions.test.ts:33:28
+     31|     send({type:'campaign',action:'chapter',id:'1'});
+     32|     const city=()=>s.campaign!.city!;
+     33|     const tender=()=>city().tenders['city:1:1']!;
+       |                            ^
+     34|     const cmd=(action:string,extra:object={},error?:string)=>send({typ…
+     35|         expectedVersion:tender().version,action,...extra},error);
+ ❯ Object.cmd packages/oot-content/city-transactions.test.ts:34:89
+ ❯ packages/oot-content/city-transactions.test.ts:55:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  13:42:52
+   Duration  766ms (transform 233ms, setup 0ms, import 412ms, tests 115ms, environment 0ms)

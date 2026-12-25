@@ -30,9 +30,45 @@ export interface OrganizationDef {
     templateIds: string[]; personaId: string; policyId?: string;
     preferences: string[]; weights: number[];
 }
+export interface TenderDefinition {
+    templateId:string; major:boolean; minTeamSize:number; localOnly:boolean; maxPermille:number;
+    tag:DemoStyle; sample:string; softPermille:[number,number]; idealPermille:number;
+    questionId:string; followUp:string;
+    proof:{id:string;anyOf:({
+        when:'contributor';style?:DemoStyle;skills:Partial<Record<import('../model.js').Skill,number>>;
+    }|{when:'research';softwareId:string;sample:string;styles:DemoStyle[]})[]};
+}
+export interface RivalDefinition {
+    id:string; specialty:'low'|DemoStyle; baseQ:number; canLocal:boolean; heads:number;
+    cash:number; capacityWP:number; costPerWP:number; reputation:number; relationship:number; trust:number;
+    proof:string; proofStyle:DemoStyle|'any'; lowBonus:number;
+}
+export interface CityRules {
+    version:string; kinds:TenderKind[]; styles:DemoStyle[]; actions:CityAction[];
+    pricesPermille:number[]; publicLowPermille:number; fallbackTemplateId:string;
+    cadence:{chapter:number;intervalSlots:number;noticeSlots:number;hearingSlots:number;offerSlots:number};
+    organizations:({kind:'enterprise';id:string;trust:number;pressure:OrganizationState['pressures']}|
+        {kind:'rival-studio';id:string})[];
+    tenders:TenderDefinition[]; rivals:RivalDefinition[];
+    demo:{tier:DemoTier;ratioPermille:number;minMembers:number;maxMembers:number};
+    scout:{id:CityFocus;energy:number;verifiedAt:number;validSlots:number};
+    hearing:{rounds:number;energyPerAttendee:number;options:(
+        {id:'accept-scope';scoreDelta:number;extraPermille:number;scopePressure:number}|
+        {id:'hold-scope';scoreDelta:number;fulfilledPressure:number}|
+        {id:'quote-later'|'written';scoreDelta:number})[]};
+    evaluation:{rewardScalePermille:number;rank:{ordinary:number;priority:number;major:number};
+        rivalDefense:number;loadCapPercent:number;lowStreakBonus:number;cutoff:number;
+        trustDelta:{onTime:number;late:number;breach:number}};
+}
 export interface CityContent {
     organizations: OrganizationDef[];
+    rules?: CityRules;
 }
+export interface BidSnapshot {
+    pricePermille:number;quality:number;evidenceIds:string[];
+    heads?:number;ref?:number;trust?:number;recentBreach?:boolean;advancePermille?:300|500;
+}
+
 export interface CampaignFallback {
     anchor: number; windowHadNatural: boolean;
     offer?: {
@@ -48,7 +84,7 @@ export interface FallbackOffer {
 // Contract quantities use hundredths of WP. Job.work and public views use natural WP.
 export interface ContractPhase {
     workSlots: number; frozenWorkWP: number; extraWork: number; committedWP: number; reworkBaseWP: number;
-    penaltyBaseCents: number; feeCents: number; factorNum: number; factorDen: number;
+    originalRewardCents?:number; penaltyBaseCents: number; feeCents: number; factorNum: number; factorDen: number;
     shareNum: number; shareDen: number;
 }
 export interface ContractTerms {
@@ -79,13 +115,14 @@ export interface RivalProject {
 export interface RivalStudioState {
     id: string; cashCents: number; capacity: number; projects: RivalProject[]; specialty: string[];
     reputation: number; pressure: number; relation: number; recentActions: string[];
+    performance?:Record<string,{wins:number;assessed:number}>;
 }
 // targetWP and normalizedRefWP are hundredths. progress and weighted use Job units.
 export interface DemoState {
     id: string; style: DemoStyle; tier: DemoTier; team: DemoMember[]; targetWP: number;
     progress: number; weighted: number; defects: number; quality: number;
     evidenceIds: string[]; assetId?: string; referenceSlot: number; referenceContributors: string[];
-    normalizedRefWP: number; contributors: string[]; actorSlots: number;
+    normalizedRefWP: number; contributors: string[]; actorSlots: number; proofMatched?:boolean;
 }
 export interface DefenseState {
     round: number; maxRounds: number; promptId: string; evidenceIds: string[];
@@ -101,9 +138,11 @@ export interface TenderState {
     preferences: { primary: string; secondary: string; idealPricePermille: number };
     sealedRivals: {
         orgId: string; action: string; pricePermille: number; style: DemoStyle; evidenceIds: string[];
-        quality: number; heads: number; schedule: RivalProject[]; costCents: number; publicHistoryCutoff: number;
+        slack?:number;trust?:number;recentBreach?:boolean;quality: number; heads: number; schedule: RivalProject[]; costCents: number; publicHistoryCutoff: number;
     }[];
-    demo?: DemoState; submitted?: { pricePermille: number; quality: number; evidenceIds: string[] };
+    demo?: DemoState; submitted?: BidSnapshot;
+    marketResolved?:boolean; publicWinner?:string; followUp?:string;
+    trustAtPost?:number; trustDelta?:number; signedAt?:number;
     defense?: DefenseState; scoreReceipt?: { winnerOrgId: string; scores: Record<string, number[]> };
     offer?: { terms: ContractTerms; offerUntil: number }; jobId?: string;
 }
@@ -124,7 +163,7 @@ export interface CityState {
     deployments: Record<string, CityDeployment>; intelligence: Record<string, IntelReport>;
     assets: Record<string, { templateFamily: string; evidenceIds: string[] }>;
     achievements: { legacyWin: boolean; majorDelivered: boolean };
-    history: { eventId: string; slot: number; kind: string; tenderId?: string; jobId?: string }[];
+    history: { eventId: string; slot: number; kind: string; tenderId?: string; jobId?: string; amount?:number }[];
 }
 
 // Only current production holds long-term seats. Serialized map order never sets priority.

@@ -1,7 +1,11 @@
+import {activate,effectiveTerms,penaltyOf,applyPhaseTerms,checkDeployment} from './city/contract.js';
+import {dispatchCity} from './city/tender.js';
+import {enterCity,resolveMarket,finishDelivery} from './city/market.js';
+import {observeFallback,respondFallback,chapterOffers} from './chapter-goal.js';
 import { demoTitles } from './period-preview.js';
 import { mix, xorshift32 } from './city/rng.js';
 import { cloneJob, publicCampaign, publicCatalog, publicJob, publicSkills } from './city/clone.js';
-import { parseCity, closedChapterOffers } from './city/preview.js';
+import { parseCity } from './city/preview.js';
 import {parseOffice,applyOffice,reserveOffice,reserveClarification,officeView} from './office.js';
 import { initialCampaign, cloneCampaign, effectiveVersion, parseCampaign, applyCampaign, tickCampaign, actorScene, owns, clarifyChance, clarifyRoll, livingView } from './campaign.js';
 import { deadlineAfterWorkSlots } from './clock.js';
@@ -58,7 +62,7 @@ export function createInitialState(c: Content, seed = 1): State {
 }
 const active = (j: Job) => j.status === 'working' || j.status === 'accepted' || j.status === 'review' || j.status === 'waiting';
 function version(c: Content, a: Actor, s?: State, mode?: Member['mode']): Version { return s ? effectiveVersion(s, c, a, mode) : c.versions.find(v => v.id === a.version)!; }
-function breach(s: State, c: Content, j: Job) { money(s, -j.advance - c.commissions.find(t => t.id === j.template)!.reward * balance(c).rewardScale * 0.3, `breach:${j.id}`); j.status = 'breached'; s.reputation = Math.max(0, s.reputation - 8); }
+function breach(s: State, c: Content, j: Job) { const p=effectiveTerms(j,j.phase,c); money(s, -j.advance - (p?penaltyOf(p)/100:c.commissions.find(t => t.id === j.template)!.reward * balance(c).rewardScale * 0.3), `breach:${j.id}`); j.status = 'breached'; s.reputation = Math.max(0, s.reputation - 8); }
 function resolve(s: State, c: Content, events: DomainEvent[], multiplier = 1, target?: string, eventJob?: string, tokenRate = 1) {
     for (const j of s.jobs)
         if (j.status === 'waiting' && s.absoluteSlot >= j.resumeAt)
@@ -112,6 +116,7 @@ function resolve(s: State, c: Content, events: DomainEvent[], multiplier = 1, ta
         money(s, -balance(c).debt, 'inherited-debt');
         s.debtPaid = true;
     }
+    resolveMarket(s,c,events);
     events.push({ type: 'SlotResolved', message: `进入时段 ${s.absoluteSlot}` });
 }
 function parse(input: unknown): Command {
@@ -176,9 +181,6 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
         requireRule(!original.campaign?.finale?.ending || original.campaign.finale.endless || (cmd.type==='campaign' && ['endless','visit'].includes(cmd.action)), 'ENDING_FINISHED');
         requireRule(original.engineVersion === engineVersion && original.contentVersion === c.version, 'VERSION_MISMATCH');
         requireRule(!original.pending || cmd.type === 'choose', 'PENDING_CHOICE');
-        // R10: no city transactions or fallback activation. Preserve all global lock priorities.
-        if (cmd.type === 'city' || (cmd.type === 'campaign' &&
-            (cmd.action === 'accept-fallback' || cmd.action === 'decline-fallback'))) throw Error('CITY_LOCKED');
         if (cmd.type === 'restart') {
             requireRule(original.bankrupt, 'NOT_BANKRUPT');
             const fresh = createInitialState(c, original.seed);
@@ -197,7 +199,13 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
             eventHistory:original.eventHistory.map(row=>({...row})),
         };
         if (cmd.type === 'office') {applyOffice(s,c,cmd);events.push({type:'OfficeArranged',message:'Office layout saved'});}
-        else if (cmd.type === 'campaign') applyCampaign(s, c, cmd);
+        else if(cmd.type==='city')dispatchCity(s,c,cmd,events,money);
+        else if(cmd.type==='campaign'){
+            if(cmd.action==='accept-fallback'||cmd.action==='decline-fallback')
+                respondFallback(s,c,cmd.id,cmd.action==='accept-fallback',money);
+            else applyCampaign(s,c,cmd);
+            if(cmd.action==='chapter')enterCity(s,c,events);
+        }
         else if (cmd.type === 'advance') {
             const cards = c.events.map(source => source.trigger === 'bluewhale-cloud' && s.campaign ? {...source,weight:(source.weight ?? 1) * .9 ** s.campaign.hardware.network} : source).map(card => ({ card, jobs: s.jobs.filter(j => eligible(s, c, card, j)) })).filter(x => x.jobs.length);
             if (cards.length && (s.absoluteSlot % 4 < 2 || s.overtime.length) && draw(s, 'event') < balance(c).eventChance) {
@@ -278,16 +286,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
                 events.push({type:'ScopeAgreed',message:offer.label});
             }
             else if (cmd.type === 'accept') {
-                requireRule(j.status === 'posted', 'NOT_POSTED');
-                requireRule(j.clarifyingUntil <= s.absoluteSlot, 'STILL_CLARIFYING');
-                requireRule(liquidCash(s) >= 0 || (t.workload + (t.requirements ?? []).reduce((n,r)=>n+r.work,0)) * (t.phases ?? 1) <= 40, 'CRISIS_SMALL_ONLY');
-                j.status = 'accepted';
-                if(t.requirements)j.work=t.workload+t.requirements.reduce((n,r)=>n+r.work,0);
-                j.deadline = deadlineAfterWorkSlots(s.absoluteSlot, t.workSlots);
-                j.duration = t.workSlots * 2;
-                j.resumeAt = s.absoluteSlot;
-                j.advance = round(t.reward * (j.rewardFactor??1) * balance(c).rewardScale * (owns(s,'contract') ? .5 : .3));
-                money(s, j.advance, `advance:${j.id}`);
+                activate(s,c,j,t,money);
             }
             else if (cmd.type === 'reject') {
                 requireRule(j.status === 'posted', 'NOT_POSTED');
@@ -304,6 +303,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
             }
             else if (cmd.type === 'assign') {
                 requireRule(j.status === 'accepted' || j.status === 'working', 'NOT_ASSIGNABLE');
+                checkDeployment(j,cmd.team);
                 requireRule(cmd.team.length <= (owns(s,'multiagent') ? 6 : 4), 'INVALID_TEAM');
                 requireRule(new Set(cmd.team.map(m => m.character)).size === cmd.team.length, 'DUPLICATE_ACTOR');
                 requireRule(cmd.team.some(m => m.role === 'worker') && cmd.team.filter(m => m.role === 'reviewer').length <= 1 && cmd.team.filter(m => m.role === 'planner').length <= 1, 'INVALID_ROLES');
@@ -331,7 +331,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
                     s.reputation += outcome.reputation;
                     if((c.campaign?.maxChapter??0)>=2 && s.campaign && draw(s,'quality') < Math.min(.9,j.defects*.3+(t.delivery==='retainer'?.2:0))){const at=s.absoluteSlot+28+(draw(s,'quality')<.5?0:28);s.campaign.incidents.push({job:j.id,at,deadline:at+2,resolved:false});}
                     j.phase++;
-                    if (j.phase < (t.phases ?? 1)) {
+                    if (j.phase < (j.cityTerms?.phases.length ?? t.phases ?? 1)) {
                         j.status = t.delivery === 'retainer' || (s.campaign && !owns(s,'ci')) ? 'waiting' : 'working';
                         j.resumeAt = t.delivery === 'retainer' ? j.resumeAt + 28 : s.absoluteSlot + (s.campaign && !owns(s,'ci') ? 1 : 0);
                         j.progress = 0;
@@ -346,6 +346,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
                         j.advance = 0;
                         j.deadline = deadlineAfterWorkSlots(j.resumeAt, t.workSlots);
                         j.duration = t.workSlots * 2;
+                        if(j.cityTerms)applyPhaseTerms(j,c,j.resumeAt);
                     }
                     else
                         j.status = 'delivered';
@@ -356,14 +357,17 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
                 j.reworked = true;
                 j.hidden = 0;
                 j.defects = 0;
-                j.work = round(j.work + t.workload * 0.2);
+                const p=effectiveTerms(j,j.phase,c);
+                j.work = round(j.work + (p?Math.round(p.reworkBaseWP*20/100)/100:t.workload*0.2));
                 j.status = 'working';
             }
         }
         if(s.campaign)for(const incident of s.campaign.incidents){if(!incident.resolved && s.absoluteSlot>incident.deadline){incident.resolved=true;money(s,-150,'sla-penalty:'+incident.job);s.reputation=Math.max(0,s.reputation-3);}}
+        if(cmd.type==='deliver')finishDelivery(s,c,events);
         tickCampaign(s);
         reserveOffice(s,c);
         crisis(s, c);
+        observeFallback(s,c,s.absoluteSlot!==original.absoluteSlot);
         if ('job' in cmd)
             events.push({ type: 'CommandApplied', message: `${cmd.type}: ${cmd.job}` });
         return { state: s, events, error: null };
@@ -381,15 +385,18 @@ export function getViewModel(s: State, c: Content) {
     else for(const j of s.jobs.filter(j=>j.status==='working'))for(const m of estimateResources(s,c,j).members){if(m.mode==='cloud'){if(cloudBudget<m.cost)possibleStops.push(m.character);else cloudBudget-=m.cost;}else{if(localBudget<m.cost)possibleStops.push(m.character);else localBudget-=m.cost;}}
     const card = s.pending ? c.events.find(e => e.id === s.pending!.card) : null;
     return {
-        ...closedChapterOffers(),
+        ...chapterOffers(s,c),
         living:livingView(s,c), office:officeView(s,c), projects:projectViews(s,c), chapterGoal:chapterGoal(s,c), possibleStops,
         campaign:s.campaign ? publicCampaign(s.campaign) : null,
         catalog:c.campaign ? publicCatalog(c.campaign,c.versions) : null,
         liquidCash: liquidCash(s), overtime: [...s.overtime], loanGraceUntil: s.loanGraceUntil ?? 0, crisisLength: balance(c).crisisLength, absoluteSlot: s.absoluteSlot, day: Math.floor(s.absoluteSlot / 4) + 1, slot: ['上午', '下午', '晚上', '深夜'][s.absoluteSlot % 4], cash: s.cash, quota: s.quota, purchased: s.purchased, localCapacity: s.localCapacity, electricity: s.electricity, loan: s.loan, crises: s.crises.length, reputation: s.reputation, founderXP: s.founderXP, nextWeeklyBill: balance(c).weekly + [0,120,420][s.campaign?.subscription ?? 0]! + s.electricity + round(s.loan * balance(c).interest), debtDue: s.debtPaid ? 0 : balance(c).debt, debtSlot: balance(c).debtSlot, bankrupt: s.bankrupt, crisisSince: s.crisisSince,
         actors: s.actors.map(a => ({ ...a, morningTrough: fatigueFactor(a, s.absoluteSlot) < 1, clarifyChance: (c.campaign?.maxChapter??0)>=2 ? clarifyChance(s,c,a) : 1, location: actorScene(s, a), busy: !availability(s,c,a,'assign').legal, skills: publicSkills(version(c, a, s).skills), price: version(c, a, s).price, modes: [...version(c, a, s).modes] })),
-        jobs: s.jobs.filter(j => !['expired', 'rejected'].includes(j.status)).map(j => { const t = c.commissions.find(t => t.id === j.template)!; return { ...publicJob(j),
+        jobs: s.jobs.filter(j => !['expired', 'rejected'].includes(j.status)).map(source => {
+            // An unaccepted ordinary board post has no private agreement in a legacy campaign.
+            const j:Job=source.status==='posted'&&!c.campaign?.city?.rules&&!source.id.startsWith('job:')?publicJob(source):source;
+            const t = c.commissions.find(t => t.id === j.template)!; return { ...publicJob(j),
             proposals:(t.proposals??[]).map(p=>{const target=c.commissions.find(x=>x.id===p.template)!;return {id:p.id, label:p.label, labelEn:p.labelEn, template:p.template, work:target.workload,phases:target.phases??1,reward:round(target.reward*balance(c).rewardScale),workSlots:target.workSlots};}), title: t.title, titleEn: t.titleEn ?? t.title, description: t.description, descriptionEn: t.descriptionEn ?? t.description,
-            revealedRequirements: (t.requirements ?? []).slice(0,j.revealed ?? 0).map(({label,labelEn,work})=>({label,labelEn,work})), weights: publicSkills(t.weights), reward: round(t.reward * (j.rewardFactor??1) * balance(c).rewardScale), delivery: t.delivery, phases: t.phases ?? 1, workSlots: t.workSlots, clarity: t.clarity, passQuality: t.qualityLines?.[0] ?? 60, qualityLines: [...(t.qualityLines ?? [60, 75, 90])], resourceEstimate: estimateResources(s,c,j,false,plan), settlement: settlement(s,c,j), qualityBreakdown: { base: round(100 * j.weighted / Math.max(1, j.progress)), review: j.review, event: j.qualityBonus, hiddenPenalty: 8 * j.hidden, defectPenalty: 6 * j.defects }, overdue: active(j) && s.absoluteSlot > j.deadline,
+            revealedRequirements: (t.requirements ?? []).slice(0,j.revealed ?? 0).map(({label,labelEn,work})=>({label,labelEn,work})), weights: publicSkills(t.weights), reward: j.cityTerms ? effectiveTerms(j,j.status==='delivered'?j.phase-1:j.phase,c)!.feeCents/100 : round(t.reward * (j.rewardFactor??1) * balance(c).rewardScale), delivery: t.delivery, phases: j.cityTerms?.phases.length ?? t.phases ?? 1, workSlots: j.cityTerms ? j.duration/2 : t.workSlots, clarity: t.clarity, passQuality: t.qualityLines?.[0] ?? 60, qualityLines: [...(t.qualityLines ?? [60, 75, 90])], resourceEstimate: estimateResources(s,c,j,false,plan), settlement: settlement(s,c,j), qualityBreakdown: { base: round(100 * j.weighted / Math.max(1, j.progress)), review: j.review, event: j.qualityBonus, hiddenPenalty: 8 * j.hidden, defectPenalty: 6 * j.defects }, overdue: active(j) && s.absoluteSlot > j.deadline,
         }; }),
         pending: card ? { ...card, actors:s.jobs.find(j=>j.id===s.pending?.job)?.team.map(m=>m.character)??[], choices: card.choices.map(x => ({ ...x, ...(x.effects ? { effects: x.effects.map(e => ({ ...e })) } : {}) })) } : null,
         ledger: s.ledger.slice(-10).map(x => ({ ...x })),

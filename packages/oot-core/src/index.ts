@@ -16,3 +16,5 @@ export { explainCapacity, explainDuos, explainMoney } from './experience-rules.j
 export type * from './city/model.js';
 export { availability, eligibleHeads, restEligible } from './city/availability.js';
 export type { WorkStop } from './city/scheduler.js';
+
+export {enterCity} from './city/market.js';

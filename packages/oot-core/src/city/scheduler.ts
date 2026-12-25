@@ -1,3 +1,5 @@
+import {effectiveTerms,incidentalWorkDelta,checkDeployment} from './contract.js';
+import {finishProof,noteProof} from './intelligence.js';
 import type { Content, DomainEvent, Job, Member, ResourceEntry, State, Version } from '../model.js';
 import { round, moodFactor, shiftRhythm } from '../economy.js';
 import { stationEffects, workEnergyCost } from '../office.js';
@@ -8,7 +10,7 @@ import { drawCity } from './rng.js';
 import { effectiveVersion, owns, needsFactor, activeJobDuos, duoEfficiency, duoValue, duoEnergyCost } from '../campaign.js';
 
 const clamp = (n:number) => Math.max(0, Math.min(100, round(n)));
-type WorkItem = Pick<Job,'deadline'|'id'|'template'|'team'|'work'|'progress'|'weighted'|'defects'|'reviewCoverage'>;
+type WorkItem = Pick<Job,'deadline'|'id'|'template'|'team'|'work'|'progress'|'weighted'|'defects'|'reviewCoverage'> & Partial<Pick<Job,'phase'|'cityTerms'>>;
 interface Execution {
     events:DomainEvent[];
     quality:()=>number;
@@ -162,6 +164,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
             const stable=duos.filter(d=>d.id!=='mistral-seedance');
             const wp=demoOutput(c,j,v,[...factors,duoEfficiency(stable,a.id)],[v.rhythm[0]??1,v.rhythm[1]??1]);
             recordReference(demo,m,v,wp,s.absoluteSlot);
+            noteProof(c,demo.tender,v);
         }
         const entry=spend(pool,s.absoluteSlot,j.id,m,cost);
         if(s.campaign?.city)entry.role=m.role;
@@ -193,7 +196,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
             for (let n = 0; n < defects; n++)
                 if (execution.quality() < Math.min(1, 0.4 + 0.05 * v.skills.reason + (owns(s, 'autotest') ? .15 : 0))) {
                     j.defects--;
-                    j.work += 5;
+                    j.work=j.cityTerms?round(j.work+incidentalWorkDelta({phase:j.phase!,cityTerms:j.cityTerms},5)):j.work+5;
                 }
         }
     }
@@ -209,6 +212,10 @@ export function scheduleWork(s:State,c:Content,execution?:Execution):WorkFrame {
     if(s.absoluteSlot%4>=2 && !s.overtime.length)return frame;
     for(const j of s.jobs) {
         if(j.status!=='working' && !(j.status==='waiting' && j.resumeAt<=s.absoluteSlot))continue;
+        if(j.cityTerms||j.id.startsWith('job:city:')){
+            effectiveTerms(j,j.phase,c);
+            checkDeployment(j,j.team);
+        }
         frame.available?.set(j.id,{cloud:round(remaining(frame.pool,'cloud')),local:frame.pool.local});
         const duos=runItem(s,c,execution?j:{...j},frame,execution);
         if(!execution)continue;
@@ -288,6 +295,7 @@ function runDemos(s:State,c:Content,frame:WorkFrame,execution?:Execution) {
             d.referenceContributors=run.contributors;
             d.referenceSlot=s.absoluteSlot;
         }
+        if(c.campaign?.city?.rules)t.version++;
         d.actorSlots+=run.contributors.length;
         for(const actor of run.contributors)if(!d.contributors.includes(actor))d.contributors.push(actor);
         d.progress=work.progress;
@@ -296,6 +304,7 @@ function runDemos(s:State,c:Content,frame:WorkFrame,execution?:Execution) {
         if(complete){
             d.quality=clamp(100*d.weighted/d.progress+duoValue(duos,'quality')-6*d.defects+commit.quality()*10-5);
             d.evidenceIds.push('poc:'+t.id);
+            if(c.campaign?.city?.rules&&s.absoluteSlot+1<t.closeSlot)finishProof(s,c,t);
             t.status='ready';
         }
     }

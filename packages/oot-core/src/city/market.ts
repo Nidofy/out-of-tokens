@@ -1,0 +1,123 @@
+import type {State,Content,DomainEvent} from '../model.js';
+import type {CityState,TenderState} from './model.js';
+import {createCityRng} from './rng.js';
+import {definition,record,rules,ordered,requireCity as check} from './invariants.js';
+import {seal,runStudios} from './rival-economy.js';
+import {answer,passOffer,settleBids,startHearing} from './defense.js';
+import {deliverReports} from './intelligence.js';
+import {observeFallback} from '../chapter-goal.js';
+
+function post(s:State,c:Content,events:DomainEvent[]){
+    const city=s.campaign!.city!,r=rules(c),slot=s.absoluteSlot;
+    const serial=city.nextSerial++,id='city:'+s.runs+':'+serial;
+    const def=r.tenders[(serial-1)%r.tenders.length]!;
+    const org=c.campaign!.city!.organizations.find(o=>o.templateIds.includes(def.templateId))!;
+    const j=c.commissions.find(x=>x.id===def.templateId)!;
+    const t:TenderState={id,orgId:org.id,templateId:j.id,kind:'public',major:def.major,
+        postedAt:slot,closeSlot:slot+r.cadence.noticeSlots,status:'open',version:1,
+        publicTags:[def.tag,def.sample],hardLines:[def.localOnly?'local-only':'cloud-or-local','max-'+def.maxPermille],
+        phaseWP:[Math.round(j.workload*100)],trustAtPost:city.organizations[org.id]!.trust,
+        preferences:{primary:org.preferences[0]!,secondary:org.preferences[1]!,idealPricePermille:def.idealPermille},sealedRivals:[]};
+    seal(c,city,t);
+    city.tenders[id]=t;
+    city.market.posted++;
+    record(s,events,'TenderPosted',t);
+}
+export function enterCity(s:State,c:Content,events:DomainEvent[],legacyWin=false,majorDelivered=false){
+    const p=s.campaign,r=c.campaign?.city?.rules;
+    if(!p||!r||p.city||p.chapter<r.cadence.chapter)return;
+    const slot=s.absoluteSlot;
+    const city:CityState={schemaVersion:1,unlockedAtSlot:slot,lastResolvedSlot:slot,nextSerial:1,
+        rng:createCityRng(s.seed),market:{week:Math.floor(slot/28),currentTrend:['neutral'],nextTrend:['neutral'],
+            scheduledOpportunities:[],publicOutcomes:[],posted:0,hearings:0},
+        achievements:{legacyWin:legacyWin||!!p.finale?.bids.some(b=>b.won),majorDelivered},
+        organizations:{},rivals:{},tenders:{},deployments:{},intelligence:{},assets:{},history:[]};
+    for(const o of r.organizations)if(o.kind==='enterprise')
+        city.organizations[o.id]={orgId:o.id,trust:o.trust,maturity:0,priceSensitivity:0,pressures:{...o.pressure},
+            familiarityByActor:{},recentOutcomes:[],nextInviteSlot:slot};
+    for(const o of r.rivals)
+        city.rivals[o.id]={id:o.id,cashCents:o.cash*100,capacity:o.capacityWP*100,projects:[],specialty:[o.specialty],
+            reputation:o.reputation,pressure:0,relation:o.relationship,recentActions:[]};
+    p.city=city;
+    post(s,c,events);
+    observeFallback(s,c,false);
+}
+export function finishDelivery(s:State,c:Content,events:DomainEvent[]){
+    const city=s.campaign?.city;
+    if(!city||!c.campaign?.city?.rules)return;
+    for(const t of ordered(city)){
+        if(t.status!=='signed')continue;
+        const job=s.jobs.find(j=>j.id===t.jobId);
+        check(job?.cityTerms?.tenderId===t.id,'INVALID_CONTRACT');
+        if(job.status!=='delivered'&&job.status!=='breached')continue;
+        const done=job.status==='delivered',onTime=done&&s.absoluteSlot<=job.deadline;
+        const org=city.organizations[t.orgId]!,changes=rules(c).evaluation.trustDelta;
+        const before=org.trust;
+        org.trust=Math.max(0,Math.min(100,before+(onTime?changes.onTime:done?changes.late:changes.breach)));
+        t.trustDelta=org.trust-before;
+        if(done){
+            org.lastDelivery=s.absoluteSlot;
+            const workers=new Set(s.resources.filter(x=>x.job===job.id&&x.units>0).map(x=>x.character));
+            for(const id of workers)org.familiarityByActor[id]=Math.min(100,(org.familiarityByActor[id]??0)+1);
+            if(t.major)city.achievements.majorDelivered=true;
+            if(onTime){
+                org.maturity=Math.min(100,org.maturity+5);
+                t.followUp=definition(c,t).followUp;
+                for(const b of t.sealedRivals)if(b.action!=='pass'){
+                    const studio=city.rivals[b.orgId]!;
+                    studio.relation=Math.min(100,studio.relation+5);
+                }
+            }
+        }
+        if(done&&t.defense?.answers.includes('hold-scope')){
+            const boundary=rules(c).hearing.options.find(o=>o.id==='hold-scope')!;
+            org.pressures.scope=Math.max(0,org.pressures.scope+boundary.fulfilledPressure);
+        }
+        for(const arr of [org.recentOutcomes,city.market.publicOutcomes]){
+            const result=arr.find(x=>x.tenderId===t.id);
+            if(result){
+                result.delivery=onTime?'on-time':done?'late':'failed';
+                if(t.demo&&done)result.style=t.demo.style;
+            }
+        }
+        t.status=done?'fulfilled':'failed';t.version++;
+        record(s,events,'CityDeliveryRecorded',t);
+    }
+}
+export function resolveMarket(s:State,c:Content,events:DomainEvent[]){
+    const city=s.campaign?.city;
+    if(!city||!c.campaign?.city?.rules)return;
+    const slot=s.absoluteSlot;
+    check(city.lastResolvedSlot===slot-1,'INVALID_CITY_CLOCK');
+    finishDelivery(s,c,events);
+    deliverReports(s,c,events);
+    for(const t of ordered(city)){
+        if(t.status==='signed'||t.marketResolved)continue;
+        if(t.status==='hearing'){
+            if(t.defense!.until<=slot){answer(s,c,t,'written',[],events);t.version++}
+        }else if(t.status==='offered'){
+            if(t.offer!.offerUntil<=slot){passOffer(s,c,t,events,true);t.version++}
+        }else if(slot>=t.closeSlot){
+            if(t.status==='submitted')startHearing(s,c,t,events);
+            else{
+                if(t.status==='open'||t.status==='building'||t.status==='ready')t.status='expired';
+                settleBids(s,c,t,events);
+            }
+            t.version++;
+        }else if(t.status==='ready'&&t.demo?.referenceSlot!==undefined&&
+            s.resources.some(x=>x.slot===slot-1&&x.job===t.demo!.id)){
+            record(s,events,'DemoReady',t);
+        }
+    }
+    runStudios(city,slot);
+    if(slot%28===0){
+        city.market.week=Math.floor(slot/28);
+        city.market.posted=city.market.hearings=0;
+        for(const org of rules(c).organizations)if(org.kind==='enterprise'){
+            const p=city.organizations[org.id]!.pressures;
+            for(const k of Object.keys(p) as (keyof typeof p)[])p[k]+=Math.max(-50,Math.min(50,org.pressure[k]-p[k]));
+        }
+    }
+    if((slot-city.unlockedAtSlot)%rules(c).cadence.intervalSlots===0)post(s,c,events);
+    city.lastResolvedSlot=slot;
+}

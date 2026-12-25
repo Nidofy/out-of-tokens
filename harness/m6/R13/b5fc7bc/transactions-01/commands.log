@@ -1,0 +1,16 @@
+[1] red.log  node node_modules/vitest/vitest.mjs run packages/oot-content/city-transactions.test.ts packages/oot-core/city-contract.test.ts --reporter=verbose
+[1] red-city.log  node node_modules/vitest/vitest.mjs run packages/oot-content/city-transactions.test.ts packages/oot-core/city-contract.test.ts --reporter=verbose
+[0] build-1.log  node node_modules/typescript/bin/tsc -b --pretty false
+[0] test-1.log  node node_modules/vitest/vitest.mjs run packages/oot-content/city-transactions.test.ts packages/oot-core/city-contract.test.ts --reporter=verbose
+[1] test-2.log  node node_modules/vitest/vitest.mjs run packages/oot-content/city-transactions.test.ts packages/oot-core/city-contract.test.ts --reporter=verbose
+[0] build-3.log  node node_modules/typescript/bin/tsc -b --pretty false
+[0] types-3.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig packages/oot-content/city-transactions.test.ts packages/oot-core/city-contract.test.ts --resolveJsonModule
+[0] test-3.log  node node_modules/vitest/vitest.mjs run packages/oot-content/city-transactions.test.ts packages/oot-core/city-contract.test.ts --reporter=verbose
+[1] check-3.log  pnpm check
+[2] build-4.log  node node_modules/typescript/bin/tsc -b --pretty false
+[0] build-5.log  node node_modules/typescript/bin/tsc -b --pretty false
+[0] types-5.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig packages/oot-content/city-transactions.test.ts packages/oot-core/city-contract.test.ts --resolveJsonModule
+[0] test-5.log  node node_modules/vitest/vitest.mjs run packages/oot-content/city-transactions.test.ts packages/oot-core/city-contract.test.ts --reporter=verbose
+[0] check-5.log  pnpm check
+[0] manifest.json  node --import tsx harness/phase2/manifest.mjs
+[0] verify.log  node harness/m6/R13/b5fc7bc/transactions-01/verify.mjs

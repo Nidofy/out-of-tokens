@@ -117,3 +117,5 @@ D070（2026-12-25）依用户对[独立复核](../harness/reviews/m6-r11-d16a244
 D071（2026-12-25）依用户要求从[R11 固定修订 a3f3ae6](../harness/reviews/m6-r11-a3f3ae6-packet.md)推进 R12。以 city-v1 独立版本交付，规则及文字分开计算 SHA-256。通过公开校验入口对照 Node、Web、DSH。[数据与哈希](../harness/m6/R12/a3f3ae6/content-01/inventory-final.json)。旧人物与委托类型分别取值，book-zhou 仍为 normal，书目委托为 expert。两客户四项初始压力以 500 为中性起点，保底模板参照普通 guide 每期 20 WP、5 工作槽、基础报酬 1000，去除额外需求，不改变旧模板。S6 另列只保留商业线索。[R12 证据](../harness/m6/R12/a3f3ae6/content-01/summary.md)覆盖 36 组坏输入、9 行同行向量、人数与负载、51 项定向及 699 项全检。当前正式内容、规则和引擎版本不变。R13 统一接线时复验合成规则哈希、实际抽样与确认。
 
 D072（2026-12-25）机构定义只复制白名单和各自数组。信任和压力基准仅供客户初始化。校验含承接比例分子的乘积，运行时按精确比值末端半入。单轮 D.max 取可达到的 +3，多轮最高为 +6。R20 再扩为通用引用表。[证据](../harness/m6/R12/43c14ca/followup-01/summary.md)。
+
+D073（2026-12-25）初次入城和显式映射可发首公告。旧邀请 ID 为 UNKNOWN_FALLBACK，过期 FALLBACK_EXPIRED，已处理 FALLBACK_CLOSED，资格不再满足 FALLBACK_INELIGIBLE。仅未开启规则或尚未入城报告 CITY_LOCKED。R13 领域能力限显式传入切片的测试。[证据](../harness/m6/R13/b5fc7bc/transactions-01/summary.md)。

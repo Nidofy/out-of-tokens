@@ -1,0 +1,108 @@
+$ pnpm typecheck && pnpm lint && pnpm test && pnpm build
+$ tsc -b --pretty false
+$ eslint packages apps
+$ pnpm build && vitest run
+$ pnpm build:core && pnpm --filter oot-web build && pnpm --filter oot-dsh build
+$ tsc -b
+$ vite build
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 962 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/experience-module-graph.json            0.50 kB │ gzip:   0.18 kB
+dist/index.html                                     0.73 kB │ gzip:   0.50 kB
+dist/assets/flavor-worker-B9ka-iR8.js               2.18 kB
+dist/assets/save-encoder-worker-D7f_Ns4R.js        91.84 kB
+dist/assets/experience-worker-Dr_C-6Xk.js         468.61 kB
+dist/assets/index-B2PWmTsv.css                    153.98 kB │ gzip:  28.18 kB
+dist/assets/webworkerAll-mfhlYe1P.js                0.06 kB │ gzip:   0.07 kB
+dist/assets/getTextureBatchBindGroup-BcW_6oHb.js    0.34 kB │ gzip:   0.26 kB
+dist/assets/getPo2TextureFromSource-OjcUkfC8.js     0.50 kB │ gzip:   0.33 kB
+dist/assets/rolldown-runtime-XKyaHtl9.js            0.72 kB │ gzip:   0.42 kB
+dist/assets/Cache-BLvqy-61.js                       1.10 kB │ gzip:   0.55 kB
+dist/assets/canvasUtils-DMxTMT1Q.js                 6.01 kB │ gzip:   2.04 kB
+dist/assets/getTexelRangeRects-DLtXlbwG.js         11.35 kB │ gzip:   2.99 kB
+dist/assets/init-yBP7qhj9.js                       14.86 kB │ gzip:   4.60 kB
+dist/assets/GCManagedHash-DgMCJ7Lg.js              19.32 kB │ gzip:   6.27 kB
+dist/assets/Filter-Bie18jwJ.js                     41.95 kB │ gzip:  12.01 kB
+dist/assets/browserAll-BsKRNlMC.js                 43.50 kB │ gzip:  11.25 kB
+dist/assets/RenderTargetSystem-BMmWpi6z.js         58.80 kB │ gzip:  16.47 kB
+dist/assets/GraphicsContext-CWBm0H6G.js            61.67 kB │ gzip:  20.62 kB
+dist/assets/CanvasPool-D7opOFUa.js                 70.51 kB │ gzip:  23.05 kB
+dist/assets/scene-B5D1NezL.js                      73.61 kB │ gzip:  24.93 kB
+dist/assets/secondary-panels-wem-PDvC.js          109.52 kB │ gzip:  39.36 kB
+dist/assets/furniture-rig-BbRj1K8m.js             245.32 kB │ gzip:  71.95 kB
+dist/assets/index-7ZwCQ6eT.js                     740.01 kB │ gzip: 253.11 kB
+
+✓ built in 594ms
+$ node build.mjs
+vite v8.3.6 building ssr environment for production...
+transforming...
+✓ 146 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.js  356.52 kB │ gzip: 90.97 kB
+
+✓ built in 99ms
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 2 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client.js  3.44 kB │ gzip: 1.64 kB
+
+✓ built in 14ms
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ apps/sim-cli/review-m05.test.ts (12 tests | 1 failed) 166ms
+   × NS-01..03 all domain errors have Chinese guidance; unknown JSON type is atomic 9ms
+ ❯ apps/sim-cli/city-isolation.test.ts (8 tests | 1 failed) 214ms
+   × A09 campaign, catalog and jobs expose only public data, even with private configuration 30ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/sim-cli/city-isolation.test.ts > A09 campaign, catalog and jobs expose only public data, even with private configuration
+Error: INVALID_CONTRACT
+ ❯ requireCity packages/oot-core/dist/city/invariants.js:3:15
+      1| export function requireCity(value, message) {
+      2|     if (!value)
+      3|         throw Error(message);
+       |               ^
+      4| }
+      5| export function rules(c) {
+ ❯ effectiveTerms packages/oot-core/dist/city/contract.js:50:5
+ ❯ packages/oot-core/dist/simulation.js:470:207
+ ❯ getViewModel packages/oot-core/dist/simulation.js:466:79
+ ❯ apps/sim-cli/city-isolation.test.ts:67:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  apps/sim-cli/review-m05.test.ts > NS-01..03 all domain errors have Chinese guidance; unknown JSON type is atomic
+AssertionError: HARD_CONSTRAINT: expected 'HARD_CONSTRAINT' to match /[\u4e00-\u9fff]/
+
+- Expected:
+/[\u4e00-\u9fff]/
+
++ Received:
+"HARD_CONSTRAINT"
+
+ ❯ apps/sim-cli/review-m05.test.ts:163:37
+
+    161|     const codes = [...new Set([...source.matchAll(/'([A-Z][A-Z_]+)'/g)…
+    162|     for (const code of codes)
+    163|         expect(explain(code), code).toMatch(/[\u4e00-\u9fff]/);
+       |                                     ^
+    164|     const c = loadContent(), s = createInitialState(c);
+    165|     const before = hash(s);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  2 failed | 74 passed (76)
+      Tests  2 failed | 711 passed (713)
+   Start at  13:51:15
+   Duration  21.09s (transform 12.80s, setup 0ms, import 42.91s, tests 66.97s, environment 6ms)
+
+[ELIFECYCLE] Test failed. See above for more details.
+[ELIFECYCLE] Command failed with exit code 1.

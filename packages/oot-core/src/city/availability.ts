@@ -43,9 +43,9 @@ export function availability(s:State,c:Content,a:Actor,intent:Intent,exceptOwner
 }
 
 // Eligibility to fulfil a contract is independent of who produced the demo.
-export function eligibleHeads(s:State,c:Content,mode:Member['mode']):number {
+export function eligibleHeads(s:State,c:Content,mode:Member['mode']|'either'):number {
     return s.actors.filter(a=>availability(s,c,a,'team').legal &&
-        c.versions.find(v=>v.id===a.version)?.modes.includes(mode) && challengeAllows(s,c,a.version,mode)).length;
+        c.versions.find(v=>v.id===a.version)?.modes.some(m=>(mode==='either'||m===mode)&&challengeAllows(s,c,a.version,m))).length;
 }
 
 export function canAttend(s:State,id:string):boolean {
