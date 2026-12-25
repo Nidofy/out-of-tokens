@@ -124,7 +124,7 @@ T0 另维护台账、证据及检查点。禁止改 Persistence、Content、生�
 - **并行与失败**　分路径与 R11 并行，T2 只用冻结公开 DTO。若模拟与展示不符，以接口差异单退回 T1，不给 UI 增加猜测公式。
 - **检查点**　K 加数据清单、坏引用样本、两张卡的双语预期及内容哈希。
 
-- **进度 D071**　从[R11 固定修订 a3f3ae6](../harness/reviews/m6-r11-a3f3ae6-packet.md)进入 R12。[数据与哈希](../harness/m6/R12/a3f3ae6/content-01/inventory-final.json)、[S4–S7 双语样例](../harness/m6/R12/a3f3ae6/content-01/cards-final.md)、[R12 证据](../harness/m6/R12/a3f3ae6/content-01/summary.md)已登记。51 项定向和 699 项全检通过。活动产品不载入三份独立数据，正式入口、保底邀请和真实交易在 R13 另验。
+- **进度 D071**　从[R11 固定修订 a3f3ae6](../harness/reviews/m6-r11-a3f3ae6-packet.md)进入 R12。[数据与哈希](../harness/m6/R12/a3f3ae6/content-01/inventory-final.json)、[S4–S7 双语样例](../harness/m6/R12/a3f3ae6/content-01/cards-final.md)、[R12 证据](../harness/m6/R12/a3f3ae6/content-01/summary.md)已登记。51 项定向和 699 项全检通过。[R12 固定实现 004d9b2](../harness/reviews/m6-r12-004d9b2-packet.md)复算一致。活动产品不载入三份独立数据，正式入口、保底邀请和真实交易在 R13 另验。
 
 ### R13　T1 主责，T2、T3 按步骤串行接入
 

@@ -379,3 +379,5 @@ VF4-A固定实现 d3e0c87d96bf4fe3baa77ab745163d8baa9ca052；实现提交前stag
 2026-12-25 · M6 [R11 修订](../harness/m6/R11/12fddfe/followup-01/summary.md)，从 12fddfe 复现原实现并修订。定向 43、全检 648、四组布局通过。旧矩阵与回放无差异，core 5,968,855 B。
 
 2026-12-25 · M6 [R11 固定修订 a3f3ae6](../harness/reviews/m6-r11-a3f3ae6-packet.md) → [R12 证据](../harness/m6/R12/a3f3ae6/content-01/summary.md)。独立加载、51 项定向、699 项全检和三端输入通过。活动内容与离线资源未变，core 5,968,855 B，剩余 31,145 B 至观察线。[S4–S7 双语样例](../harness/m6/R12/a3f3ae6/content-01/cards-final.md)。R13 未启动。
+
+2026-12-25 · M6 [固定 R12 004d9b2](reviews/m6-r12-004d9b2-packet.md) 的 [本地复验](m6/R12/004d9b2/record-01/verify.log)通过。pnpm check 699 项，追加严格类型检查通过。三端及回放、清单、四段探针和提交前一致。
