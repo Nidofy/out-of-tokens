@@ -1,0 +1,42 @@
+{
+  "base": "70dd31e4d81836745e58e6c346ae4d4b307bbd4b",
+  "target": "b34593e52dc42a9ac22a5bcedd97faafc11f74ae",
+  "stage": "G2",
+  "node": "v24.16.0",
+  "files": [
+    "apps/web/src/city-desk.tsx",
+    "apps/web/src/city.css",
+    "docs/DECISIONS.md",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/R20fix/91ab3f4/t4-01/8d38153-u154.json",
+    "harness/m6/R20fix/91ab3f4/t4-01/cross2.mjs",
+    "harness/m6/R20fix/91ab3f4/t4-01/cross2.txt",
+    "harness/m6/R20fix/91ab3f4/t4-01/direct.mjs",
+    "harness/m6/R20fix/91ab3f4/t4-01/direct.txt",
+    "harness/m6/R20fix/91ab3f4/t4-01/extra.mjs",
+    "harness/m6/R20fix/91ab3f4/t4-01/extra.txt",
+    "harness/m6/R20fix/91ab3f4/t4-01/issues2.mjs",
+    "harness/m6/R20fix/91ab3f4/t4-01/issues2.txt",
+    "harness/m6/R21/491684f/t4-01/bounds.mjs",
+    "harness/m6/R21/491684f/t4-01/bounds.txt",
+    "harness/m6/R21/491684f/t4-01/metro.mjs",
+    "harness/m6/R21/491684f/t4-01/metro.txt",
+    "harness/m6/R21/491684f/t4-01/second.mjs",
+    "harness/m6/R21/491684f/t4-01/second.txt",
+    "harness/m6/scenarios/metro/browser.mjs",
+    "harness/m6/scenarios/metro/directory.mjs",
+    "harness/reviews/m6-r20fix-91ab3f4-t4.md",
+    "harness/reviews/m6-r21-491684f-t4.md"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/scenarios/metro/directory.mjs",
+    "node harness/m6/scenarios/metro/layout.mjs",
+    "node harness/m6/scenarios/metro/browser.mjs",
+    "node harness/m6/R15/4d521b0/web-01/graph.mjs"
+  ]
+}
