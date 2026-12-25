@@ -170,6 +170,8 @@
  .metro .metro-row:not(:focus-visible) { box-shadow: none; }
  .metro .metro-row > span { min-width: 0; }
  .metro .metro-row:hover, .metro-orgs summary:hover { background: var(--hover); }
+ .metro-due { display: block; }
+ .metro-due + .metro-due { padding-top: 7px; }
  .metro-row b { font-size: 15px; }
  .metro-row > span:last-child, .metro-orgs summary span { font-weight: 700; color: var(--metro-accent); text-align: right; }
  .metro-orgs summary { border-bottom: 1px dashed var(--line); padding: 12px 4px; border-radius: 8px; }

@@ -1,0 +1,121 @@
+source 140 city:1:1 book-offline true
+relay 141 city:1:2 false 400 {
+  terms: {
+    canSignNow: true,
+    totalWPBefore: 4,
+    totalWP: 4,
+    firstPhaseWPBefore: 4,
+    firstPhaseWP: 4,
+    slackBefore: null,
+    slackAfter: null,
+    crisisCapWP: null,
+    scoreDelta: null
+  },
+  energy: []
+}
+job 142 65.58 157
+delivered 142 fulfilled {
+  orgId: 'book-house',
+  trust: 58,
+  maturity: 5,
+  priceSensitivity: 0,
+  pressures: { budget: 500, deadline: 500, scope: 500, compliance: 500 },
+  familiarityByActor: { qwen: 1, bluewhale: 1 },
+  recentOutcomes: [
+    {
+      slot: 141,
+      tenderId: 'city:1:2',
+      winnerOrgId: 'player',
+      priceBandPermille: [Array],
+      delivery: 'on-time'
+    }
+  ],
+  nextInviteSlot: 140,
+  relayAfter: 169,
+  onTimeCount: 1,
+  lastSourceId: 'city:1:2',
+  lastDelivery: 142
+}
+source 196 city:1:4 book-offline true
+relay 197 city:1:5 false 400 {
+  terms: {
+    canSignNow: true,
+    totalWPBefore: 4,
+    totalWP: 4,
+    firstPhaseWPBefore: 4,
+    firstPhaseWP: 4,
+    slackBefore: null,
+    slackAfter: null,
+    crisisCapWP: null,
+    scoreDelta: null
+  },
+  energy: []
+}
+job 198 69.96 213
+delivered 198 fulfilled {
+  orgId: 'book-house',
+  trust: 66,
+  maturity: 10,
+  priceSensitivity: 0,
+  pressures: { budget: 550, deadline: 500, scope: 500, compliance: 600 },
+  familiarityByActor: { qwen: 2, bluewhale: 2 },
+  recentOutcomes: [
+    {
+      slot: 141,
+      tenderId: 'city:1:2',
+      winnerOrgId: 'player',
+      priceBandPermille: [Array],
+      delivery: 'on-time'
+    },
+    {
+      slot: 197,
+      tenderId: 'city:1:5',
+      winnerOrgId: 'player',
+      priceBandPermille: [Array],
+      delivery: 'on-time'
+    }
+  ],
+  nextInviteSlot: 140,
+  relayAfter: 225,
+  onTimeCount: 2,
+  lastSourceId: 'city:1:5',
+  lastDelivery: 198
+}
+week after eligible 224 [ 'city:1:6' ] {
+  orgId: 'book-house',
+  trust: 66,
+  maturity: 10,
+  priceSensitivity: 0,
+  pressures: { budget: 500, deadline: 500, scope: 500, compliance: 550 },
+  familiarityByActor: { qwen: 2, bluewhale: 2 },
+  recentOutcomes: [
+    {
+      slot: 141,
+      tenderId: 'city:1:2',
+      winnerOrgId: 'player',
+      priceBandPermille: [Array],
+      delivery: 'on-time'
+    },
+    {
+      slot: 197,
+      tenderId: 'city:1:5',
+      winnerOrgId: 'player',
+      priceBandPermille: [Array],
+      delivery: 'on-time'
+    }
+  ],
+  nextInviteSlot: 252,
+  relayAfter: 225,
+  onTimeCount: 2,
+  lastSourceId: 'city:1:5',
+  lastDelivery: 198
+}
+actions [
+  [ 'city:1:1', 'public', 'book-offline', 'expired', undefined ],
+  [ 'city:1:2', 'subcontract', 'book-offline', 'fulfilled', 8 ],
+  [ 'city:1:3', 'public', 'tea-window', 'expired', undefined ],
+  [ 'city:1:4', 'public', 'book-offline', 'expired', undefined ],
+  [ 'city:1:5', 'subcontract', 'book-offline', 'fulfilled', 8 ],
+  [ 'city:1:6', 'direct', 'book-offline', 'offered', undefined ],
+  [ 'city:1:7', 'public', 'infra-index', 'open', undefined ]
+]

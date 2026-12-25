@@ -72,6 +72,30 @@ async function map(english,art){
 await run(async()=>{
     assert.notEqual(old.contentHash,start.contentHash);
     await map(false,true);await map(true,false);
+    await fresh('restore-focus',[entry('auto',start)]);
+    await enter();
+    const org='.metro-orgs [data-org=book-house]',item=org+' [data-tender]';
+    const press=async sel=>{await page.locator(sel).first().focus();await key('Enter')};
+    await press(org+' summary');await show(item);await press(item);
+    await field('first','kimi');await key('Escape');
+    await show(item+':focus');
+    await press('[data-show-campus]');await show('[data-cancel]:focus');
+    await key('Escape');await show('[data-show-campus]:focus');
+    await show(item);await press(item);assert.equal(await page.inputValue('[data-field=first]'),'kimi');
+    await advance(2);await field('focus','coffee-chat');await act('scout');await act('directory');
+    await show('.metro-tasks');
+    assert.equal(await page.locator('.metro-tasks [data-tender]').count(),1);
+    assert.equal(await page.locator('.metro-tasks .metro-due').count(),2);
+    const active=await page.locator('.metro-tasks').innerText();
+    assert.match(active,/拜访客户/);assert.doesNotMatch(active,/尽调返回|来信与历史/);
+    await replay('one active tender, two deadlines');
+    await fresh('tea',[entry('auto',json(root+'success.json'))]);
+    await enter();await advance(5);await click('[data-tender="city:1:2"]');
+    assert.match(await page.locator('.metro-detail').innerText(),/云端或本地/);
+    await click('.metro-language');
+    const englishTea=await page.locator('.metro-detail').innerText();
+    assert.match(englishTea,/Cloud or local/);assert.match(englishTea,/Min\. 1 person/);
+    assert.doesNotMatch(englishTea,/cloud-or-local/);await replay('bilingual tea');
     await fresh('research',[entry('auto',start)]);
     await enter();await click('[data-tender="city:1:1"]');await advance(2);
     for(const focus of ['coffee-chat','market-research']){

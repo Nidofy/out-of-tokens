@@ -33,7 +33,8 @@ const labels:Record<string,Pair>={
     StudioDelayed:['未按期完成','Missed deadline'],StudioDelivered:['按时交付','Delivered on time'],
     OpportunityExpired:['后续机会逾期','Follow-up expired'],DirectWithdrawn:['直签撤回','Invite withdrawn'],
     neutral:['市场平稳','Steady demand'],unpublished:['负载未公布','Workload unpublished'],
-    'local-only':['要求全本地','Local only'],open:['招标中','Open'],building:['制作中','Building'],
+    'local-only':['要求全本地','Local only'],'cloud-or-local':['云端或本地','Cloud or local'],
+    open:['招标中','Open'],building:['制作中','Building'],
     ready:['待投标','Ready to submit'],submitted:['已投标','Submitted'],hearing:['答辩中','Hearing'],
     offered:['获选，待签约','Selected, awaiting signature'],selected:['获选，待签约','Selected, awaiting signature'],
     signed:['已签约','Signed'],fulfilled:['履约完成','Delivered'],failed:['履约失败','Contract failed'],
@@ -175,15 +176,37 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
     const reviewPendingIds=new Set(next.waiting.filter(w=>w.reason==='review-pending'&&w.jobId).map(w=>w.jobId!));
     const dueNowIds=new Set(next.deadlines.filter(d=>d.reason==='due-this-slot'&&d.jobId).map(d=>d.jobId!));
     const urgentReviewId=view.jobs.find(j=>reviewPendingIds.has(j.id)&&(dueNowIds.has(j.id)||j.deadline<=next.slot))?.id;
-    const choose=(id:string|null)=>{ask(null);setChangedBid(null);setJustSignedId(null);setSelected(id);fail('')};
+    const expanded=useRef<string[]>([]),fromOrg=useRef(false),restoreConfirm=useRef<typeof confirm>(null);
+    const rememberDirectory=()=>{
+        if(region.current&&!selected)expanded.current=Array.from(region.current.querySelectorAll<HTMLDetailsElement>('[data-org][open]'),el=>el.dataset.org!);
+    };
+    const choose=(id:string|null,origin?:HTMLElement)=>{
+        if(id){
+            last.current=id;
+            fromOrg.current=!!origin?.closest('.metro-orgs');
+            rememberDirectory();
+        }
+        ask(null);setChangedBid(null);setJustSignedId(null);setSelected(id);fail('');
+    };
+    const cancel=()=>{restoreConfirm.current=confirm;ask(null)};
+    const request=(action:NonNullable<typeof confirm>)=>{rememberDirectory();ask(action)};
     useLayoutEffect(()=>{
         const root=region.current;
         if(!root)return;
         root.closest('.system-body')?.scrollTo(0,0);
-        const back=!selected&&Array.from(root.querySelectorAll<HTMLElement>('[data-tender]')).find(x=>x.dataset.tender===last.current);
-        if(back)back.scrollIntoView({block:"nearest"});
-        (back||root.querySelector<HTMLElement>(confirm?'[data-cancel]':'[data-heading]'))?.focus({preventScroll:true});
-        if(selected)last.current=selected;
+        const previous=restoreConfirm.current;
+        restoreConfirm.current=null;
+        if(!selected&&!confirm)for(const el of root.querySelectorAll<HTMLDetailsElement>('details[data-org]')){
+            if(expanded.current.includes(el.dataset.org!))el.open=true;
+        }
+        const target=previous==='close'?root.closest('dialog')?.querySelector<HTMLElement>('.dialog-head button'):
+            previous==='campus'?root.querySelector<HTMLElement>('[data-show-campus]'):
+            previous?root.querySelector<HTMLElement>('[data-request="'+previous+'"]'):
+            !selected&&!confirm?Array.from(root.querySelectorAll<HTMLElement>(fromOrg.current?'.metro-orgs [data-tender]':'.metro-tasks [data-tender]'))
+                .find(x=>x.dataset.tender===last.current):null;
+        const back=target&&!target.matches(':disabled')&&target.getClientRects().length?target:null;
+        if(back)back.scrollIntoView({block:'center'});
+        (back??root.querySelector<HTMLElement>(confirm?'[data-cancel]':'[data-heading]'))?.focus({preventScroll:true});
     },[selected,t?.status,confirm]);
     const run=async(cmd:Command)=>{
         if(posting.current||locked)return;
@@ -200,17 +223,19 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
             else if(cmd.type==='city'&&cmd.action==='confirm-contract'){setJustSignedId(cmd.tenderId);onStamp?.();}
         }finally{posting.current=false}
     };
-    const goBack=()=>{if(confirm)ask(null);else if(selected)choose(null);else if(Object.keys(drafts).length)ask('close');else close()};
-    const hasAction=(row:CityTenderView)=>row.actions.length>0||row.status==='signed';
+    const goBack=()=>{if(confirm)cancel();else if(selected)choose(null);else if(Object.keys(drafts).length)request('close');else close()};
+    const hasAction=(row:CityTenderView)=>['open','building','ready','submitted','hearing','offered','signed'].includes(row.status);
+    const deadlines=new Map<string,typeof city.todos>();
+    for(const todo of city.todos)deadlines.set(todo.tenderId,[...(deadlines.get(todo.tenderId)??[]),todo]);
     const openRows=city.tenders.filter(hasAction),archive=city.tenders.filter(x=>!hasAction(x));
-    const rowButton=(row:CityTenderView)=><button key={row.tenderId} class="metro-row" data-tender={row.tenderId} onClick={()=>choose(row.tenderId)}>
+    const rowButton=(row:CityTenderView)=><button key={row.tenderId} class="metro-row" data-tender={row.tenderId} onClick={e=>choose(row.tenderId,e.currentTarget)}>
         <span class="metro-row-lead"><OrgEmblem id={row.orgId}/><span><small>{L(row.orgId)}</small><b>{L(row.templateId)}</b></span></span><span>{L(row.status)} ›</span>
     </button>;
     const clients=city.orgs.filter(x=>x.role==='client').length;
     const districts=[...new Set(city.orgs.map(o=>o.districtId))];
     const news=city.news.filter(x=>x.orgId&&x.slot>=city.week.start).slice(-5).reverse();
     const directory=<>
-        <CampusSwitch english={english} metro open={()=>Object.keys(drafts).length?ask('campus'):campus()}/>
+        <CampusSwitch english={english} metro open={()=>Object.keys(drafts).length?request('campus'):campus()}/>
         <header class="metro-hero">
             <div class="metro-hero-title"><h2 data-heading tabIndex={-1}>{tr('机构名册','Directory')}</h2><small>{clients}{tr(' 家客户 · ',' clients · ')}{city.orgs.length-clients}{tr(' 家同行',' rival studios')}</small></div>
             <div class="metro-hero-meta"><b>{tr('本周','This week')} · {city.week.trendKeys.map(L).join(' · ')||'—'}</b>
@@ -219,16 +244,19 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
         <div class="metro-grid">
             <section class="metro-sheet metro-tasks">
                 <h3><Icon name="briefcase"/><span>{tr('最近截止','Due next')}</span></h3>
-                {city.todos.map(todo=>{
-                    const row=city.tenders.find(x=>x.tenderId===todo.tenderId)!;
-                    return <button key={todo.kind+todo.tenderId+todo.dueSlot} class="metro-row" data-tender={row.tenderId} onClick={()=>choose(row.tenderId)}>
-                        <span class="metro-row-lead"><OrgEmblem id={row.orgId}/><span><small>{L(row.orgId)} · {L(todo.kind)}</small><b>{L(row.templateId)}</b></span></span>
-                        <span>{slot}{todo.dueSlot}<small>{tr('剩余 ','')}{todo.dueSlot-city.slot}{tr(' 槽',' slots left')} ›</small></span>
+                {Array.from(deadlines,([id,items])=>{
+                    const row=city.tenders.find(x=>x.tenderId===id)!;
+                    const trip=city.deployments.find(d=>d.tenderId===id);
+                    return <button key={id} class="metro-row" data-tender={id} onClick={e=>choose(id,e.currentTarget)}>
+                        <span class="metro-row-lead"><OrgEmblem id={row.orgId}/><span><small>{L(row.orgId)}</small><b>{L(row.templateId)}</b></span></span>
+                        <span>{items.map(todo=><span key={todo.kind} class="metro-due">
+                            {todo.kind==='scout-return'&&trip?person(trip.actorId)+' · '+L(trip.focus)+tr('返回',' returns'):L(todo.kind)}
+                            {' · '}{slot}{todo.dueSlot}<small>{tr('剩余 ','')}{todo.dueSlot-city.slot}{tr(' 槽',' slots left')} ›</small>
+                        </span>)}</span>
                     </button>;
                 })}
-                {!city.todos.length&&<p>{tr('目前没有即将截止的事项。','No upcoming deadlines.')}</p>}
-                {city.deployments.map(d=><p key={d.id}>{person(d.actorId)} · {L(d.focus)} · {slot}{d.until}</p>)}
-                {openRows.filter(r=>!city.todos.some(x=>x.tenderId===r.tenderId)).map(rowButton)}
+                {!deadlines.size&&<p>{tr('目前没有即将截止的事项。','No upcoming deadlines.')}</p>}
+                {openRows.filter(r=>!deadlines.has(r.tenderId)).map(rowButton)}
                 {news.length>0&&<div class="metro-news"><h3>{tr('街区动态','This week in town')}</h3>
                     {news.map(n=><p key={n.eventId}><small>{slot}{n.slot}</small> {L(n.orgId!)} · {L(n.kind)}
                         {n.facts.map(f=>f.unit==='work'&&<strong key={f.reason}> · {f.amount} WP</strong>)}</p>)}
@@ -362,7 +390,7 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                     <p>{L(row.deliverableKey)}</p>
                     <div class="metro-tags">{row.hardLines.map(k=><strong key={k}>{L(k)}</strong>)}{row.publicTags.map(k=><span key={k}>{L(k)}</span>)}</div>
                     <p>{tr('原价','Base')} {money(row.rawRewardCents)} · {tr('规则系数','Rate')} {row.ruleFactorPermille}‰</p>
-                    <p>{tr('意向区间','Preferred range')} {row.priceRangePermille.join('–')}‰ · {tr('至少 ','Min. ')}{row.minTeamSize}{tr(' 人',' people')}</p>
+                    <p>{tr('意向区间','Preferred range')} {row.priceRangePermille.join('–')}‰ · {tr('至少 ','Min. ')}{row.minTeamSize}{tr(' 人',row.minTeamSize===1?' person':' people')}</p>
                     {intel&&<div class="metro-sub">
                         <h3><Icon name="view"/><span>{tr('可选尽调','Optional research')}</span></h3>
                         <label>{tr('调查方向','Research focus')}
@@ -378,7 +406,7 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                         {timing&&intel.legal&&<p>{tr('报告返回槽 ','Report at slot ')}{timing.reportAt} · {tr('剩余工作槽 ','Work slots left ')}{timing.remainingWorkSlots}
                             {timing.earliestReadySlot!==null&&<small>{tr('按当前安排，预计最早完成槽 ','Earliest expected completion at slot ')}{timing.earliestReadySlot}</small>}</p>}
                         {preview(intel)}
-                        <button data-act="scout" disabled={locked||!intel.legal} onClick={()=>void run({...cmd,action:'scout',...scoutArgs})}>{tr('派出尽调','Send for review')}</button>
+                        <button data-act="scout" disabled={locked||!intel.legal} onClick={()=>void run({...cmd,action:'scout',...scoutArgs})}>{focus==='tech-dd'?tr('派出尽调','Send for review'):tr('安排','Schedule ')+L(focus)}</button>
                         <small>{tr('也可跳过尽调，直接制作样机。','Or skip research and build the demo directly.')}</small>
                     </div>}
                     {city.deployments.filter(x=>x.tenderId===id).map(x=><p key={x.id}>{person(x.actorId)} · {L(x.focus)} · {tr('返回槽 ','Returns at ')}{x.until}</p>)}
@@ -429,8 +457,8 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                         {row.submittedPricePermille!==undefined&&<p data-current-price>{tr('已投报价','Submitted quote')} · {row.submittedPricePermille}‰ · {money(quoteCents(row.rawRewardCents,row.ruleFactorPermille,row.submittedPricePermille))}</p>}
                         {quote}{preview(quotePlan)}
                         <button class="primary" data-act={bid} disabled={locked||!quotePlan.legal||row.submittedPricePermille===draft.price} onClick={()=>void run({...cmd,action:bid,pricePermille:draft.price})}>{bid==='submit-bid'?tr('提交投标','Submit bid'):tr('确认改价','Revise bid')}</button></>}
-                    {row.actions.includes('abandon-demo')&&<button disabled={locked} onClick={()=>ask('abandon-demo')}>{tr('放弃样机','Abandon demo')}</button>}
-                    {row.actions.includes('withdraw-bid')&&<button disabled={locked} onClick={()=>ask('withdraw-bid')}>{tr('撤回报价','Withdraw bid')}</button>}
+                    {row.actions.includes('abandon-demo')&&<button disabled={locked} data-request="abandon-demo" onClick={()=>request('abandon-demo')}>{tr('放弃样机','Abandon demo')}</button>}
+                    {row.actions.includes('withdraw-bid')&&<button disabled={locked} data-request="withdraw-bid" onClick={()=>request('withdraw-bid')}>{tr('撤回报价','Withdraw bid')}</button>}
                 </section>}
                 {hearing&&<section class="metro-sheet metro-main">
                     <h3 class="metro-question">{seal&&<SafeImg src={seal} className="metro-face"/>}<span>{L(row.orgId)} · {tr('第 ','Round ')}{hearing.round} / {hearing.maxRounds}</span></h3>
@@ -483,7 +511,7 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                     </dl>)}
                     {signPlan&&<>{terms(signPlan)}
                         <button class="primary" data-act="confirm-contract" disabled={locked||!signPlan.legal||!signPlan.signability?.canSignNow} onClick={()=>void run({...cmd,action:'confirm-contract'})}>{tr('确认签约','Sign contract')}</button>
-                        <button disabled={locked} onClick={()=>ask('decline-contract')}>{tr('拒签','Decline contract')}</button></>}
+                        <button disabled={locked} data-request="decline-contract" onClick={()=>request('decline-contract')}>{tr('拒签','Decline contract')}</button></>}
                     {contract.jobId&&contract.status==='signed'&&<button class="primary" data-act="assign" onClick={()=>assign(contract.jobId!)}>{tr('派人 · 前往工作台','Assign team · Workbench')}</button>}
                 </section>}
             </div>
@@ -495,7 +523,7 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                 <h3>{(confirm==='close'||confirm==='campus')?tr('关闭将清空未提交的选择。','Closing clears your unsent selections.'):
                     tr('确认放弃这次机会？已消耗的时间与费用不会退还。','Give up this opportunity? Time and costs already spent are not refunded.')}</h3>
                 {confirm!=='close'&&t?.investment&&<p>{tr('已消耗','Spent')} · {t.investment.actorSlots}{tr(' 人槽',' person-slots')} · {money(t.investment.spentCents)} · {t.investment.quotaUsed} T</p>}
-                <button data-cancel onClick={()=>ask(null)}>{tr('返回','Go back')}</button>
+                <button data-cancel onClick={cancel}>{tr('返回','Go back')}</button>
                 <button disabled={busy} data-confirm={confirm} onClick={()=>{
                     if(confirm==='close')close();
                     else if(confirm==='campus')campus();

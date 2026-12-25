@@ -1,0 +1,151 @@
+159.0.8154.113
+links [
+  [ true, '老街书社 · 提交前\n断网书目台\n槽 138\n剩余 12 槽 ›' ],
+  [ true, '老街书社\n断网书目台\n招标中 ›' ]
+]
+from book-house entry [
+  'metro-sheet metro-tasks',
+  '<button class="metro-row" data-tender="city:1:1"><span class="metro-row-lead"><img class="metro-org-emble',
+  314.546875
+]
+book open null
+confirm [
+  'metro-dialog system-dialog',
+  '<button data-cancel="true">返回</button>',
+  375
+]
+return from cancelled campus [
+  'metro-sheet metro-tasks',
+  '<button class="metro-row" data-tender="city:1:1"><span class="metro-row-lead"><img class="metro-org-emble',
+  314.546875
+]
+draft kimi
+during scout 最近截止
+老街书社 · 尽调返回
+断网书目台
+槽 129
+剩余 1 槽 ›
+老街书社 · 提交前
+断网书目台
+槽 138
+剩余 10 槽 ›
+
+DeepSeek · 拜访客户 · 槽 129
+
+街区动态
+
+槽 126
+卷王外包厂 · 承接外区维护
+
+来信与历史
+老街书社
+断网书目台
+招标中 ›
+report 拜访客户 · DeepSeek
+槽 129 – 133 · 置信度 600‰
+
+预算区间 · ¥1527.20 – ¥1792.80
+
+要求全本地 · 上限 1100‰
+during scout 最近截止
+老街书社 · 尽调返回
+断网书目台
+槽 130
+剩余 1 槽 ›
+老街书社 · 提交前
+断网书目台
+槽 138
+剩余 9 槽 ›
+
+DeepSeek · 调研同行 · 槽 130
+
+街区动态
+
+槽 126
+卷王外包厂 · 承接外区维护
+
+来信与历史
+老街书社
+断网书目台
+招标中 ›
+report 调研同行 · DeepSeek
+槽 130 – 134 · 置信度 600‰
+精品极客实验室 · 空闲 · 卷王外包厂 · 繁忙
+
+要求全本地 · 上限 1100‰
+expired [
+  '拜访客户 · DeepSeek\n槽 129 – 133 · 置信度 600‰\n\n已归档，不计入本轮。',
+  '调研同行 · DeepSeek\n槽 130 – 134 · 置信度 600‰\n\n已归档，不计入本轮。'
+]
+2 reports 10 commands 134 CLI b089016cb7bb233c4b83bbb74317ff157ff78aed1edf2f3ffa09701e73d0944d
+legacy Where shall we go?
+×
+Campus
+Silicon Metro
+Loading interface module…
+
+Preparing panel content. You can cancel back to the studio anytime.
+
+Loading…
+Close 0
+post Clients and studios
+Districts
+List
+Cloud-Valley Park
+Open Platform
+Trust 50
+
+Every week brings another layer of notes to the community version board.
+
+No published results yet
+Edge Engineering
+Trust 50
+
+A page by the server room reads “Start here if the network goes down.”
+
+No published results yet
+Venture Studio
+Trust 50
+
+The projector in the pitch room always puts slide one on the ceiling.
+
+No published results yet
+Old-Street Quarter
+Old Street Books
+Trust 58
+
+Zhou marked every duplicate number with a slip. He needs to find those books offline.
+
+Slot 149 · Delivered
+
+Slot 149 · Delivered +8
+
+Slot 140 · Our studio · On time
+
+Riverside Museum
+Trust 50
+
+The pocket watch chimes once a day. The guide always lets it speak first.
+
+No published results yet
+Lin’s Tea
+Trust 50
+
+Lin tapes storyboards to the window to see which frame makes people stop.
+
+No published results yet
+Rival Workshop Row
+Artisan Geek Lab
+Steady
+No published results yet
+Rush Order Works
+Light
+No published results yet
+Wild Open Collective
+Light
+No published results yet
+Slidecraft Studio
+Light
+No published results yet
+same 31 commands 149 CLI ac5f484e349ebf801c77f470d01a51bd65d1edc556be1ffe9b16a6bfc72d5dbd
+Uncaught page errors 0

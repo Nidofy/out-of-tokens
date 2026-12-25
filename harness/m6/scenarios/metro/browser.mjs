@@ -54,7 +54,7 @@ const play=async(name,{english=false,sw=false}={})=>{
    await shot('sign');
    if(name==='decline'){
     await click('.metro-contract button:not(.primary)');
-    await click('[data-cancel]');
+    await click('[data-cancel]');await show('[data-request=decline-contract]:focus');
     await click('.metro-contract button:not(.primary)');
     await click('[data-confirm=decline-contract]');await show('[data-result=declined]');
    }else{

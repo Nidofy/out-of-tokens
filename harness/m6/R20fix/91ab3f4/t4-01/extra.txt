@@ -1,0 +1,252 @@
+source 140 city:1:1 book-offline true
+relay 141 city:1:2 false 400 {
+  terms: {
+    canSignNow: true,
+    totalWPBefore: 4,
+    totalWP: 4,
+    firstPhaseWPBefore: 4,
+    firstPhaseWP: 4,
+    slackBefore: null,
+    slackAfter: null,
+    crisisCapWP: null,
+    scoreDelta: null
+  },
+  energy: []
+}
+job 142 65.58 157
+delivered 142 fulfilled {
+  orgId: 'book-house',
+  trust: 58,
+  maturity: 5,
+  priceSensitivity: 0,
+  pressures: { budget: 500, deadline: 500, scope: 500, compliance: 500 },
+  familiarityByActor: { qwen: 1, bluewhale: 1 },
+  recentOutcomes: [
+    {
+      slot: 141,
+      tenderId: 'city:1:2',
+      winnerOrgId: 'player',
+      priceBandPermille: [Array],
+      delivery: 'on-time'
+    }
+  ],
+  nextInviteSlot: 140,
+  relayAfter: 169,
+  onTimeCount: 1,
+  lastSourceId: 'city:1:2',
+  lastDelivery: 142
+}
+source 196 city:1:4 book-offline true
+relay 197 city:1:5 false 400 {
+  terms: {
+    canSignNow: true,
+    totalWPBefore: 4,
+    totalWP: 4,
+    firstPhaseWPBefore: 4,
+    firstPhaseWP: 4,
+    slackBefore: null,
+    slackAfter: null,
+    crisisCapWP: null,
+    scoreDelta: null
+  },
+  energy: []
+}
+job 198 69.96 213
+delivered 198 fulfilled {
+  orgId: 'book-house',
+  trust: 66,
+  maturity: 10,
+  priceSensitivity: 0,
+  pressures: { budget: 550, deadline: 500, scope: 500, compliance: 600 },
+  familiarityByActor: { qwen: 2, bluewhale: 2 },
+  recentOutcomes: [
+    {
+      slot: 141,
+      tenderId: 'city:1:2',
+      winnerOrgId: 'player',
+      priceBandPermille: [Array],
+      delivery: 'on-time'
+    },
+    {
+      slot: 197,
+      tenderId: 'city:1:5',
+      winnerOrgId: 'player',
+      priceBandPermille: [Array],
+      delivery: 'on-time'
+    }
+  ],
+  nextInviteSlot: 140,
+  relayAfter: 225,
+  onTimeCount: 2,
+  lastSourceId: 'city:1:5',
+  lastDelivery: 198
+}
+week after eligible 224 [ 'city:1:6' ] {
+  orgId: 'book-house',
+  trust: 66,
+  maturity: 10,
+  priceSensitivity: 0,
+  pressures: { budget: 500, deadline: 500, scope: 500, compliance: 550 },
+  familiarityByActor: { qwen: 2, bluewhale: 2 },
+  recentOutcomes: [
+    {
+      slot: 141,
+      tenderId: 'city:1:2',
+      winnerOrgId: 'player',
+      priceBandPermille: [Array],
+      delivery: 'on-time'
+    },
+    {
+      slot: 197,
+      tenderId: 'city:1:5',
+      winnerOrgId: 'player',
+      priceBandPermille: [Array],
+      delivery: 'on-time'
+    }
+  ],
+  nextInviteSlot: 252,
+  relayAfter: 225,
+  onTimeCount: 2,
+  lastSourceId: 'city:1:5',
+  lastDelivery: 198
+}
+actions [
+  [ 'city:1:1', 'public', 'book-offline', 'expired', undefined ],
+  [ 'city:1:2', 'subcontract', 'book-offline', 'fulfilled', 8 ],
+  [ 'city:1:3', 'public', 'tea-window', 'expired', undefined ],
+  [ 'city:1:4', 'public', 'book-offline', 'expired', undefined ],
+  [ 'city:1:5', 'subcontract', 'book-offline', 'fulfilled', 8 ],
+  [ 'city:1:6', 'direct', 'book-offline', 'offered', undefined ],
+  [ 'city:1:7', 'public', 'infra-index', 'open', undefined ]
+]
+directTerms {
+  termsVersion: 1,
+  tenderId: 'city:1:6',
+  orgId: 'book-house',
+  templateId: 'book-offline',
+  sourceKind: 'direct',
+  sourceId: 'city:1:5',
+  major: true,
+  pricePermille: 1000,
+  advancePermille: 300,
+  extraWorkSlots: 0,
+  localOnly: true,
+  minTeamSize: 1,
+  evidenceIds: [],
+  riskFlags: [],
+  phases: [
+    {
+      workSlots: 8,
+      frozenWorkWP: 4000,
+      committedWP: 4000,
+      reworkBaseWP: 4000,
+      extraWork: 0,
+      originalRewardCents: 200000,
+      shareNum: 4000,
+      shareDen: 4000,
+      penaltyBaseCents: 166000,
+      feeCents: 166000,
+      factorNum: 1,
+      factorDen: 1
+    }
+  ]
+} {
+  contract: 1,
+  contentVersion: 'office-2-city-v3',
+  lineageId: 'probe',
+  revision: 0,
+  cityContract: 1,
+  tenderId: 'city:1:6',
+  draftKey: 'probe',
+  tenderVersion: 1,
+  legal: true,
+  constraints: [],
+  alternatives: [],
+  costs: [],
+  signability: {
+    canSignNow: true,
+    totalWPBefore: 40,
+    totalWP: 40,
+    firstPhaseWPBefore: 40,
+    firstPhaseWP: 40,
+    slackBefore: null,
+    slackAfter: null,
+    crisisCapWP: null,
+    scoreDelta: null
+  }
+}
+invalid INVALID_CONTRACT true
+signed 498 STALE_TENDER
+worked 237 review 67.88 238
+delivered 237 fulfilled {
+  orgId: 'book-house',
+  trust: 74,
+  maturity: 15,
+  priceSensitivity: 0,
+  pressures: { budget: 500, deadline: 500, scope: 500, compliance: 550 },
+  familiarityByActor: { qwen: 3, bluewhale: 3 },
+  recentOutcomes: [
+    {
+      slot: 141,
+      tenderId: 'city:1:2',
+      winnerOrgId: 'player',
+      priceBandPermille: [Array],
+      delivery: 'on-time'
+    },
+    {
+      slot: 197,
+      tenderId: 'city:1:5',
+      winnerOrgId: 'player',
+      priceBandPermille: [Array],
+      delivery: 'on-time'
+    },
+    {
+      slot: 224,
+      tenderId: 'city:1:6',
+      winnerOrgId: 'player',
+      priceBandPermille: [Array],
+      delivery: 'on-time'
+    }
+  ],
+  nextInviteSlot: 252,
+  relayAfter: 225,
+  onTimeCount: 3,
+  lastSourceId: 'city:1:5',
+  lastDelivery: 237
+}
+week10 280 [ [ 'city:1:6', 'fulfilled' ] ] {
+  orgId: 'book-house',
+  trust: 74,
+  maturity: 15,
+  priceSensitivity: 0,
+  pressures: { budget: 600, deadline: 500, scope: 550, compliance: 500 },
+  familiarityByActor: { qwen: 3, bluewhale: 3 },
+  recentOutcomes: [
+    {
+      slot: 141,
+      tenderId: 'city:1:2',
+      winnerOrgId: 'player',
+      priceBandPermille: [Array],
+      delivery: 'on-time'
+    },
+    {
+      slot: 197,
+      tenderId: 'city:1:5',
+      winnerOrgId: 'player',
+      priceBandPermille: [Array],
+      delivery: 'on-time'
+    },
+    {
+      slot: 224,
+      tenderId: 'city:1:6',
+      winnerOrgId: 'player',
+      priceBandPermille: [Array],
+      delivery: 'on-time'
+    }
+  ],
+  nextInviteSlot: 252,
+  relayAfter: 225,
+  onTimeCount: 3,
+  lastSourceId: 'city:1:5',
+  lastDelivery: 237
+}
