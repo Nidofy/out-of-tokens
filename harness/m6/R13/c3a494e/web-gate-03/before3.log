@@ -1,0 +1,20 @@
+original zh key 4 1 bid dispatched 0
+original en key 4 1 bid dispatched 0
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 6000ms exceeded.
+Call log:
+  - waiting for locator('.ui2-bids-pane') to be detached
+    16 × locator resolved to visible <div class="ui2-bids-pane">…</div>
+
+    at D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\harness\m6\R13\c3a494e\web-gate-03\journal.mjs:90:46 {
+  log: [
+    "  - waiting for locator('.ui2-bids-pane') to be detached",
+    '    16 × locator resolved to visible <div class="ui2-bids-pane">…</div>'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.16.0

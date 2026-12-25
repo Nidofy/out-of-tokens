@@ -10,6 +10,8 @@
 
 2026-12-25 **R13 第三步平台候选通过本地检查。** 候选前缀 1,031 项逐步相等，入城首公告独立对照。731 项通过。下一步串行复核 T4-R01-06，Web 入口单独提交。生产关闭。 [证据](../harness/m6/R13/443fd8f/platform-03/summary.md)。[入口 443fd8f](../harness/reviews/m6-r13-443fd8f-packet.md)。
 
+2026-12-25 **R13 第三步 Web 旧竞标入口独立回退点。** 六组中英文 Chrome 验收与 731 项全检通过。下一步串行核 CLI，未启用生产。 [证据](../harness/m6/R13/c3a494e/web-gate-03/summary.md)。[入口 c3a494e](../harness/reviews/m6-r13-c3a494e-packet.md)。
+
 [规划入口](M6_PRODUCT_SPEC.md)　[详细任务和启动 Prompt](M6_CODEX_IMPLEMENTATION_TASKS.md)　[验收矩阵](M6_ACCEPTANCE.md)
 
 历史交接（2026-12-15）。**Phase 2、R00、R01、G0 PASS。R10 READY，未开工。** 产品 `3f9dd438aef11a2e8460ff457692a301e8172c32`，[Phase 2 固定签收](../harness/reviews/phase2-close-572bb80-packet.md)，原规划 d4c49e9。[R00 基线](M6_BASELINE.md)、[两轮处理记录](M6_DECISIONS.md)、[验收矩阵](M6_ACCEPTANCE.md)。本轮按 D064 交[开工单](M6_CODEX_IMPLEMENTATION_TASKS.md)即止，未写 M6 产品。

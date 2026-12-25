@@ -174,7 +174,11 @@ export function AlphaApp(){
  const lastHubRef=useRef<HubPanel>('actors');
  if(panel)lastHubRef.current=panel;
  const [studioTab,setStudioTab]=useState<StudioTab>('overview');
- const [journalTab,setJournalTab]=useState<JournalTab>('chronicle');
+ const [requestedJournalTab,setJournalTab]=useState<JournalTab>('chronicle');
+ const hasActiveCity=()=>game.session.cityContract===1&&game.session.getCityView()!=null;
+ const cityActive=useMemo(hasActiveCity,[game.session,view,panel]);
+ const journalTab=cityActive&&requestedJournalTab==='bids'?'chronicle':requestedJournalTab;
+ useEffect(()=>{if(cityActive&&requestedJournalTab==='bids')setJournalTab('chronicle')},[cityActive,requestedJournalTab]);
  const [preferredProfileTab,setPreferredProfileTab]=useState<ProfileTab>('vitals');
  const [actorEntry,setActorEntry]=useState<'gallery'|'direct'>('gallery');
  const [actorFilter,setActorFilter]=useState<'all'|'recruited'|'available'>('all');
@@ -599,9 +603,9 @@ export function AlphaApp(){
   </div>
  ):activeHub==='journal'?(
   <div role="tablist" aria-label={tr('手账栏目','Journal sections')}>
-   {([['chronicle',tr('事务所履历','Chronicle')],['ledger',tr('收支与算力','Ledger & usage')],['bids',tr('对手竞标','Rival bids')],['expedition',tr('远征与终局','Expeditions & endings')]] as const).map(([id,label])=><button key={id} role="tab" aria-selected={journalTab===id} onClick={()=>setJournalTab(id)}>{label}</button>)}
+   {([['chronicle',tr('事务所履历','Chronicle')],['ledger',tr('收支与算力','Ledger & usage')],['bids',tr('对手竞标','Rival bids')],['expedition',tr('远征与终局','Expeditions & endings')]] as const).filter(([id])=>id!=='bids'||!cityActive).map(([id,label])=><button key={id} role="tab" aria-selected={journalTab===id} onClick={()=>setJournalTab(id)}>{label}</button>)}
   </div>
- ):null,[activeHub,actorId,actorFilter,studioTab,journalTab,english,view.actors.length]);
+ ):null,[activeHub,actorId,actorFilter,studioTab,journalTab,cityActive,english,view.actors.length]);
 
  const appCbRef=useRef({openOffice,openDirectActor,openSavesModal,openMapModal,setJobId,setHud,setLocationsOpen,setOffscreen,cameraDispatch,closeLocations,stepZoom,resetCamera,setTrackedJobId,setPanel,setJobFilter,setStudioTab,handleReplyChat,dismissBark,updatePanel,setMapOpen,setSaves,fx,unlockAudio,send,readThreadIds,uiStore,game,clearTransientState,markThreadRead});
  appCbRef.current={openOffice,openDirectActor,openSavesModal,openMapModal,setJobId,setHud,setLocationsOpen,setOffscreen,cameraDispatch,closeLocations,stepZoom,resetCamera,setTrackedJobId,setPanel,setJobFilter,setStudioTab,handleReplyChat,dismissBark,updatePanel,setMapOpen,setSaves,fx,unlockAudio,send,readThreadIds,uiStore,game,clearTransientState,markThreadRead};
@@ -871,7 +875,9 @@ export function AlphaApp(){
        finance={financeExplanation??game.session.explainFinance()}
       />:<SecondaryFallbackSurface status={secondaryState.status} english={english} onRetry={retrySecondary} onCancel={closeHub} cancelLabel={tr('关闭面板','Close panel')}/>
      ):(
-      secondary?<secondary.JournalHub view={view} english={english} locked={locked} tab={journalTab} setTab={setJournalTab} send={send} hideTabs previewActivity={previewAct} finance={financeExplanation??game.session.explainFinance()} experienceView={experienceView} suppressVignettes={urgentPriorityActive}/>:<SecondaryFallbackSurface status={secondaryState.status} english={english} onRetry={retrySecondary} onCancel={closeHub} cancelLabel={tr('关闭面板','Close panel')}/>
+      secondary?<secondary.JournalHub cityActive={cityActive} view={view} english={english} locked={locked} tab={journalTab} setTab={setJournalTab}
+       send={cmd=>cmd.type==='campaign'&&cmd.action==='bid'&&hasActiveCity()?Promise.resolve(false):send(cmd)}
+       hideTabs previewActivity={previewAct} finance={financeExplanation??game.session.explainFinance()} experienceView={experienceView} suppressVignettes={urgentPriorityActive}/>:<SecondaryFallbackSurface status={secondaryState.status} english={english} onRetry={retrySecondary} onCancel={closeHub} cancelLabel={tr('关闭面板','Close panel')}/>
      )}
     </StageHubShell>
    )}

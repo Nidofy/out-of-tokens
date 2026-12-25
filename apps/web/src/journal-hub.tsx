@@ -27,6 +27,7 @@ type JournalHubProps={
  english:boolean;
  locked:boolean;
  tab:JournalTab;
+ cityActive?:boolean;
  setTab:(next:JournalTab)=>void;
  send:(cmd:Command)=>Promise<boolean>;
  hideTabs?:boolean;
@@ -36,11 +37,15 @@ type JournalHubProps={
  suppressVignettes?:boolean|undefined;
 };
 
-export function JournalHub({view,english,locked,tab,setTab,send,hideTabs,previewActivity,finance,experienceView,suppressVignettes}:JournalHubProps){
+export function JournalHub({view,english,locked,tab:requested,cityActive=false,setTab,send,hideTabs,previewActivity,finance,experienceView,suppressVignettes}:JournalHubProps){
  const tr=(zh:string,en:string)=>english?en:zh;
+ const tab=cityActive&&requested==='bids'?'chronicle':requested;
  const p=view.campaign!,f=p.finale!;
  const chapterTitles=[tr('开源车库联盟','Open-source garage'),tr('第一笔大订单','The first large order'),tr('模型更新之夜','Model release night'),tr('429危机','The 429 crisis'),tr('最后一个Token','The last token')];
- const act=(action:'expedition'|'ending'|'endless'|'bid'|'challenge',id:string,target?:string)=>void send({type:'campaign',action,id,...(target?{target}:{})});
+ const act=(action:'expedition'|'ending'|'endless'|'bid'|'challenge',id:string,target?:string)=>{
+  if(cityActive&&action==='bid')return;
+  void send({type:'campaign',action,id,...(target?{target}:{})});
+ };
  const ledgerSummary=finance.recentLedgerSummary;
  const deliveredCount=view.jobs.filter(j=>j.status==='delivered').length;
 
@@ -48,7 +53,7 @@ export function JournalHub({view,english,locked,tab,setTab,send,hideTabs,preview
   <div class="ui2-hub-content">
    {!hideTabs&&(
     <div class="ui2-hub-inner-tabs" role="tablist" aria-label={tr('手账栏目','Journal sections')}>
-     {([['chronicle',tr('事务所履历','Chronicle')],['ledger',tr('收支与算力','Ledger & usage')],['bids',tr('对手竞标','Rival bids')],['expedition',tr('远征与终局','Expeditions & endings')]] as const).map(([id,label])=>(
+     {([['chronicle',tr('事务所履历','Chronicle')],['ledger',tr('收支与算力','Ledger & usage')],['bids',tr('对手竞标','Rival bids')],['expedition',tr('远征与终局','Expeditions & endings')]] as const).filter(([id])=>!cityActive||id!=='bids').map(([id,label])=>(
       <button key={id} role="tab" aria-selected={tab===id} onClick={()=>setTab(id)}>{label}</button>
      ))}
     </div>
@@ -190,7 +195,7 @@ export function JournalHub({view,english,locked,tab,setTab,send,hideTabs,preview
     </div>
    )}
 
-   {tab==='bids'&&(
+   {!cityActive&&tab==='bids'&&(
     <div class="ui2-bids-pane">
      {p.chapter<2?(
       <section class="ui2-card ui2-lock-preview">

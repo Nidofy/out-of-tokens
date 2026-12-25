@@ -136,6 +136,8 @@ T0 另维护台账、证据及检查点。禁止改 Persistence、Content、生�
 
 2026-12-25 **R13 第三步平台候选通过本地检查。** 候选前缀 1,031 项逐步相等，入城首公告独立对照。731 项通过。下一步串行复核 T4-R01-06，Web 入口单独提交。生产关闭。 [证据](../harness/m6/R13/443fd8f/platform-03/summary.md)。[入口 443fd8f](../harness/reviews/m6-r13-443fd8f-packet.md)。
 
+2026-12-25 **R13 第三步 Web 旧竞标入口独立回退点。** 六组中英文 Chrome 验收与 731 项全检通过。下一步串行核 CLI，未启用生产。 [证据](../harness/m6/R13/c3a494e/web-gate-03/summary.md)。[入口 c3a494e](../harness/reviews/m6-r13-c3a494e-packet.md)。
+
 - **目标与依赖**　R11 与 R12 合格后，按“领域交易 → 存档 → 平台 → 统一启用”串行交付。
 - **修改与禁止**　城市交易、平台接线、继承接线、内容接线、包与离线组（仅迁移部分，第二步 Web 构建与包测试归 T2）。T1 另写 Core/chapter-goal、finale、projects、clock、events（仅 `applyEffects` 的 work 分支接入 §5 偶发增量，不改卡面、触发与抽数）、city/market、client-state、rival-policy、rival-economy、intelligence、scheduler、availability、clone。T1 另准串行更新 [CLI 迁移用例](../apps/sim-cli/persistence-migration.test.ts) 中跨版本的来源、严格拒绝、v2 目标与切档断言，保留其余测试。
   - **T2（T4-R01-06，仅第三步统一启用时、独立可回退提交）**写 Web/alpha-app.tsx（旧竞标外层入口）、Web/journal-hub.tsx（后备页签收费动作）及其对应测试：同时满足公开能力 `cityContract:1` 与非空 `getCityView()` 时关闭旧 bid 收费动作，残留选中态安全返回或只读历史，键盘 `4`、重载、双语旧提示均不得再派旧 bid；未入生产图的 finale-panel.tsx 不动，若重新入图则同验。

@@ -1,0 +1,20 @@
+original zh key 4 1 bid dispatched 0
+original en key 4 1 bid dispatched 0
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 0
+
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/m6/R13/c3a494e/web-gate-03/journal.mjs:94:16 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.16.0
