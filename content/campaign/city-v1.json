@@ -1,0 +1,344 @@
+{
+  "version": "city-v1",
+  "kinds": [
+    "public"
+  ],
+  "styles": [
+    "experience",
+    "technical",
+    "local"
+  ],
+  "pricesPermille": [
+    900,
+    1000,
+    1100
+  ],
+  "publicLowPermille": 900,
+  "cadence": {
+    "chapter": 2,
+    "intervalSlots": 28,
+    "noticeSlots": 12,
+    "hearingSlots": 4,
+    "offerSlots": 4
+  },
+  "actions": [
+    "scout",
+    "start-demo",
+    "abandon-demo",
+    "submit-bid",
+    "revise-bid",
+    "withdraw-bid",
+    "defend-round",
+    "confirm-contract",
+    "decline-contract"
+  ],
+  "scout": {
+    "id": "tech-dd",
+    "dayOnly": true,
+    "slots": 1,
+    "energy": 10,
+    "skills": [
+      "reason",
+      "recall"
+    ],
+    "verifiedAt": 8,
+    "validSlots": 4,
+    "reveals": [
+      "first-preference",
+      "risk",
+      "sample"
+    ]
+  },
+  "demo": {
+    "tier": "standard",
+    "ratioPermille": 180,
+    "role": "worker",
+    "minMembers": 1,
+    "maxMembers": 2
+  },
+  "organizations": [
+    {
+      "id": "book-house",
+      "kind": "enterprise",
+      "anchorId": "library",
+      "districtId": "old-street",
+      "portraitId": "client-book-zhou",
+      "personaId": "book-zhou",
+      "templateIds": [
+        "book-offline"
+      ],
+      "preferences": [
+        "technical",
+        "local"
+      ],
+      "weights": [
+        35,
+        25,
+        15,
+        15,
+        10
+      ],
+      "trust": 50,
+      "pressure": {
+        "budget": 500,
+        "deadline": 500,
+        "scope": 500,
+        "compliance": 500
+      }
+    },
+    {
+      "id": "tea-chain",
+      "kind": "enterprise",
+      "anchorId": "canteen",
+      "districtId": "old-street",
+      "portraitId": "client-tea-lin",
+      "personaId": "tea-lin",
+      "templateIds": [
+        "tea-window"
+      ],
+      "preferences": [
+        "experience",
+        "technical"
+      ],
+      "weights": [
+        30,
+        35,
+        20,
+        10,
+        5
+      ],
+      "trust": 50,
+      "pressure": {
+        "budget": 500,
+        "deadline": 500,
+        "scope": 500,
+        "compliance": 500
+      }
+    },
+    {
+      "id": "budget",
+      "kind": "rival-studio",
+      "anchorId": "workshop",
+      "districtId": "workshop-row",
+      "portraitId": "rival-budget",
+      "personaId": "budget",
+      "policyId": "budget",
+      "templateIds": [],
+      "preferences": [
+        "low"
+      ],
+      "weights": [
+        3,
+        5,
+        1,
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "boutique",
+      "kind": "rival-studio",
+      "anchorId": "workshop",
+      "districtId": "workshop-row",
+      "portraitId": "rival-boutique",
+      "personaId": "boutique",
+      "policyId": "boutique",
+      "templateIds": [],
+      "preferences": [
+        "technical"
+      ],
+      "weights": [
+        5,
+        2,
+        4,
+        4,
+        4,
+        3
+      ]
+    }
+  ],
+  "rivals": [
+    {
+      "id": "budget",
+      "cash": 2200,
+      "capacityWP": 8,
+      "costPerWP": 20,
+      "baseQ": 58,
+      "specialty": "low",
+      "canLocal": true,
+      "heads": 2,
+      "trust": 50,
+      "reputation": 10,
+      "relationship": 50,
+      "proof": "storyboard",
+      "proofStyle": "experience",
+      "lowBonus": 12
+    },
+    {
+      "id": "boutique",
+      "cash": 3200,
+      "capacityWP": 6,
+      "costPerWP": 32,
+      "baseQ": 73,
+      "specialty": "technical",
+      "canLocal": true,
+      "heads": 2,
+      "trust": 50,
+      "reputation": 10,
+      "relationship": 50,
+      "proof": "dedup",
+      "proofStyle": "any",
+      "lowBonus": 0
+    }
+  ],
+  "tenders": [
+    {
+      "templateId": "book-offline",
+      "major": true,
+      "minTeamSize": 1,
+      "localOnly": true,
+      "maxPermille": 1100,
+      "tag": "local",
+      "sample": "catalog-check",
+      "softPermille": [
+        900,
+        1100
+      ],
+      "idealPermille": 1000,
+      "proof": {
+        "id": "dedup",
+        "completed": true,
+        "positiveWP": true,
+        "resourceEntry": true,
+        "version": "effectiveVersion",
+        "maxAwards": 1,
+        "anyOf": [
+          {
+            "when": "contributor",
+            "skills": {
+              "recall": 7
+            }
+          },
+          {
+            "when": "contributor",
+            "style": "technical",
+            "skills": {
+              "reason": 6,
+              "recall": 6
+            }
+          },
+          {
+            "when": "research",
+            "softwareId": "search",
+            "sample": "retrieval",
+            "styles": [
+              "technical",
+              "local"
+            ]
+          }
+        ]
+      },
+      "questionId": "scope-import",
+      "followUp": "newspaper-index"
+    },
+    {
+      "templateId": "tea-window",
+      "major": false,
+      "minTeamSize": 1,
+      "localOnly": false,
+      "maxPermille": 1100,
+      "tag": "experience",
+      "sample": "storyboard",
+      "softPermille": [
+        850,
+        1050
+      ],
+      "idealPermille": 900,
+      "proof": {
+        "id": "storyboard",
+        "completed": true,
+        "positiveWP": true,
+        "resourceEntry": true,
+        "version": "effectiveVersion",
+        "maxAwards": 1,
+        "anyOf": [
+          {
+            "when": "contributor",
+            "skills": {
+              "create": 8
+            }
+          },
+          {
+            "when": "contributor",
+            "skills": {
+              "media": 8
+            }
+          },
+          {
+            "when": "contributor",
+            "style": "experience",
+            "skills": {
+              "write": 7,
+              "create": 6
+            }
+          }
+        ]
+      },
+      "questionId": "scope-voice",
+      "followUp": "seasonal-drink"
+    }
+  ],
+  "hearing": {
+    "rounds": 1,
+    "energyPerAttendee": 5,
+    "prompts": [
+      "scope-import",
+      "scope-voice"
+    ],
+    "options": [
+      {
+        "id": "accept-scope",
+        "scoreDelta": 3,
+        "extraPermille": 250,
+        "rounding": "ceil",
+        "scopePressure": 100
+      },
+      {
+        "id": "quote-later",
+        "scoreDelta": 1,
+        "leadOnly": true
+      },
+      {
+        "id": "hold-scope",
+        "scoreDelta": -1,
+        "fulfilledPressure": -100
+      },
+      {
+        "id": "written",
+        "scoreDelta": 0,
+        "energy": 0,
+        "endsHearing": true
+      }
+    ]
+  },
+  "fallbackTemplateId": "fallback-archive",
+  "evaluation": {
+    "rewardScalePermille": 830,
+    "rank": {
+      "ordinary": 30,
+      "priority": 60,
+      "major": 90
+    },
+    "rivalDefense": 0,
+    "lowStyle": "specialty-or-public-tag",
+    "loadCapPercent": 130,
+    "lowStreakBonus": 4,
+    "cutoff": 55,
+    "trustDelta": {
+      "onTime": 8,
+      "late": 2,
+      "breach": -12
+    }
+  }
+}

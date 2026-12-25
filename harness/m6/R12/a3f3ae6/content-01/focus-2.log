@@ -1,0 +1,73 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ✓ apps/web/city-displays.test.ts > S4 · preserve the public roster order, first deadline and text when art is unavailable 3ms
+ ✓ apps/web/city-displays.test.ts > S5 · two bilingual cards and estimates, separate submission after actual proof 1ms
+ ✓ apps/web/city-displays.test.ts > S6 · crisis cap blocks 50 WP, follow-up only keeps 40 WP and writing is always available 1ms
+ ✓ apps/web/city-displays.test.ts > S7 · first reason, only public winner score, selected vs signed and the separate rescue offer 0ms
+ × apps/web/city-displays.test.ts > A09 · no private fields or raw hundredth-WP amounts in the examples 9ms
+   → expected 'extraWorkSlots' not to match /pressure|sealedRivals|preference|ide…/i
+ ✓ packages/oot-content/city-vectors.test.ts > E01 · frozen chapter 2 briefs, skill weights, prices, conditions and demo work 2ms
+ ✓ packages/oot-content/city-vectors.test.ts > E01 · a single actual contributor must satisfy one complete proof branch 0ms
+ ✓ packages/oot-content/city-vectors.test.ts > E02 · the nine policy rows match the balance book including low-margin pass 1ms
+ ✓ packages/oot-content/city-vectors.test.ts > E02 · exact load, resources, seats, low streak and private preference controls 0ms
+ ✓ packages/oot-content/city-vectors.test.ts > E02 · prefix sampling, no pass quality, one sealed draw and stable tie order 0ms
+ ✓ packages/oot-content/city-vectors.test.ts > E02 · price competitiveness under neutral and published narrow bands 0ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · Node, Web and DSH share a validated input without connecting office-2 110ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects duplicate 18ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects reused 24ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects template 13ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects persona 12ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects portrait 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects anchor 13ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects policy 14ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects tag 15ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects proof 13ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects sameActor 12ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects work 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects nonpositive 14ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects overflow 12ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects amount 15ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects team 12ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects role 12ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects unknownClause 15ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects option 13ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects question 15ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects weights 13ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects skillSum 15ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects q 17ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects low 12ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects price 13ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects budget 12ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects pool 12ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects fallback 11ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects translated 14ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects missing 13ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects param 12ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects both 14ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects whitespace 12ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rejects extra 13ms
+ ✓ packages/oot-content/city-slice.test.ts > E01 · rules include actions, evidence, pricing and all numeric inputs; text is separate 113ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/web/city-displays.test.ts > A09 · no private fields or raw hundredth-WP amounts in the examples
+AssertionError: expected 'extraWorkSlots' not to match /pressure|sealedRivals|preference|ide…/i
+
+- Expected:
+/pressure|sealedRivals|preference|idealPrice|rng|cursor|draws|cashCents|capacity|projects|scoreReceipt|riskFlags|factorNum|factorDen|shareNum|shareDen|penaltyBaseCents|frozenWorkWP|extraWork|cityTerms|fallback|windowHadNatural/i
+
++ Received:
+"extraWorkSlots"
+
+ ❯ Object.<anonymous> apps/web/city-displays.test.ts:66:23
+
+ ❯ apps/web/city-displays.test.ts:65:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 45 passed (46)
+   Start at  11:37:28
+   Duration  1.23s (transform 198ms, setup 0ms, import 659ms, tests 706ms, environment 0ms)

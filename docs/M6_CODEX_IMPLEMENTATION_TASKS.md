@@ -2,7 +2,7 @@
 
 [总入口](M6_PRODUCT_SPEC.md)　[任务顺序](M6_ROADMAP.md)　[接口](M6_SYSTEM_DESIGN.md)　[验收编号](M6_ACCEPTANCE.md)
 
-**裁决 · 2026-12-25**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。[D064](DECISIONS.md) 已登记 R00、R01 和 G0 PASS。**R10 已按授权完成本地检查，保持新动作关闭。** [D065 补遗](M6_DECISIONS.md)及 [D066](DECISIONS.md)已执行，[本轮证据](../harness/m6/R10/df87a9f/summary.md)。[独立来件](../harness/reviews/m6-r10-ad96776-t4.md)与 D067 已登记。R11 已按授权通过本地验证，R12 未开工。后续各卡依实际验收逐项放行。R13 另核[第 06 项补充范围](M6_DECISIONS.md)，不得提前至 R10。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
+**裁决 · 2026-12-25**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。[D064](DECISIONS.md) 已登记 R00、R01 和 G0 PASS。**R10 已按授权完成本地检查，保持新动作关闭。** [D065 补遗](M6_DECISIONS.md)及 [D066](DECISIONS.md)已执行，[本轮证据](../harness/m6/R10/df87a9f/summary.md)。[独立来件](../harness/reviews/m6-r10-ad96776-t4.md)与 D067 已登记。R11 复核修订与 R12 独立内容已通过本地验证。城市保持关闭。后续各卡依实际验收逐项放行。R13 另核[第 06 项补充范围](M6_DECISIONS.md)，不得提前至 R10。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
 
 **持续执行交接**　每次恢复先读 AGENTS、STATUS、最新固定包和最近的门禁记录，再对照 git status/log。保留当前卡、输入 SHA、可改路径、最后一条成功命令、失败轨迹、剩余阻塞与下一步。单次只推进依赖已满足的卡，不以会话持续时间、旧版结论或模型名称替代签审。通过 G0 后第一张产品卡为 R10。不能将同一实施会话自测登记为 T4。
 
@@ -123,6 +123,8 @@ T0 另维护台账、证据及检查点。禁止改 Persistence、Content、生�
 - **接口与验收**　按 [内容手册](M6_GAMEPLAY_AND_CONTENT.md) 校验 minTeamSize、公告标签、证明条件、角色、报价、人设、基础 Q、公开低价参考档、满载边界 与两期 20+20 WP 保底。E01/E02 数据向量、A01/A02。独立数据先验，补 S4–S7 双语、无图与已验证/预计证明展示样例，R13 统一激活。
 - **并行与失败**　分路径与 R11 并行，T2 只用冻结公开 DTO。若模拟与展示不符，以接口差异单退回 T1，不给 UI 增加猜测公式。
 - **检查点**　K 加数据清单、坏引用样本、两张卡的双语预期及内容哈希。
+
+- **进度 D071**　从[R11 固定修订 a3f3ae6](../harness/reviews/m6-r11-a3f3ae6-packet.md)进入 R12。[数据与哈希](../harness/m6/R12/a3f3ae6/content-01/inventory-final.json)、[S4–S7 双语样例](../harness/m6/R12/a3f3ae6/content-01/cards-final.md)、[R12 证据](../harness/m6/R12/a3f3ae6/content-01/summary.md)已登记。51 项定向和 699 项全检通过。活动产品不载入三份独立数据，正式入口、保底邀请和真实交易在 R13 另验。
 
 ### R13　T1 主责，T2、T3 按步骤串行接入
 

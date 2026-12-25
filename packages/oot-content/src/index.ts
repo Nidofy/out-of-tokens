@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { Content } from 'oot-core';
-import { validateContent, contentVersion } from './browser.js';
-export { validateContent } from './browser.js';
+import { validateContent, contentVersion, validateCitySlice } from './browser.js';
+export { validateContent, validateCitySlice, cityFingerprints, type CitySlice } from './browser.js';
 export function loadContent(): Content {
     const read = (path: string): unknown => JSON.parse(readFileSync(new URL(`../../../content/${path}`, import.meta.url), 'utf8'));
     return validateContent({ version: contentVersion, versions: read('versions/initial.json'), commissions: read('commissions/initial.json'), events: read('events/initial.json'), balance: read('balance/standard.json') });
@@ -21,4 +21,13 @@ export function loadFullContent(): Content {
  const campaign=JSON.parse(readFileSync(new URL('../../../content/campaign/m5.json',import.meta.url),'utf8'));
  const read=(name:string)=>JSON.parse(readFileSync(new URL('../../../content/campaign/'+name,import.meta.url),'utf8'));
  return validateContent({...loadAlphaContent(),version:'office-2',campaign:{...campaign,living:read('living-m6.json'),office:read('office-o4a.json'),projects:read('projects-b1.json')},commissions:[...read('commissions-m5.json'),...read('commissions-b1.json')],events:read('events-m5.json')});
+}
+
+
+// Separate from loadFullContent until the R13 activation checkpoint.
+export function loadCitySlice(){
+    const read=(name:string):unknown=>JSON.parse(readFileSync(
+        new URL('../../../content/campaign/'+name+'-v1.json',import.meta.url),'utf8'
+    ));
+    return validateCitySlice({rules:read('city'),templates:read('commissions-city'),texts:read('city-i18n')},loadFullContent());
 }

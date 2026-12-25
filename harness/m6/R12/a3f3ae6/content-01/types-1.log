@@ -1,0 +1,2 @@
+packages/oot-content/city-vectors.test.ts(60,25): error TS2352: Conversion of type '{ weights: number[]; id: "budget" | "boutique"; cash: number; capacityWP: number; costPerWP: number; baseQ: number; specialty: "technical" | "low"; canLocal: true; heads: number; trust: number; ... 4 more ...; lowBonus: number; }[]' to type '[Actor, Actor]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Target requires 2 element(s) but source may have fewer.

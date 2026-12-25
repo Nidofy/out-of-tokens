@@ -96,3 +96,204 @@ export function validateContent(input: unknown): Content {
     return JSON.parse(JSON.stringify(c)) as Content;
 }
 export const contentVersion = 'm0.6-1';
+
+
+// R12 is a separate, versioned input. Keep its schema lazy so ordinary campaign
+// loading neither reads these files nor instantiates a second campaign schema.
+function citySliceSchema(){
+    const int=z.number().int().positive(), percent=z.number().int().min(0).max(100);
+    const permille=z.number().int().min(0).max(1000);
+    const style=z.enum(['technical','local','experience']);
+    const skill=int.max(10);
+    const text=z.string().refine(v=>v.trim().length>0,'empty text');
+    const client=z.strictObject({
+        id:z.enum(['book-house','tea-chain']),kind:z.literal('enterprise'),
+        anchorId:z.enum(['library','canteen']),districtId:z.literal('old-street'),portraitId:text,personaId:text,
+        templateIds:z.tuple([text]),preferences:z.tuple([style,style]).refine(([a,b])=>a!==b),
+        weights:z.array(percent).length(5).refine(w=>w.reduce((a,b)=>a+b,0)===100,'score weights'),
+        trust:percent,pressure:z.strictObject({budget:permille,deadline:permille,scope:permille,compliance:permille})
+    });
+    const rivalId=z.enum(['budget','boutique']);
+    const rival=z.strictObject({
+        id:rivalId,kind:z.literal('rival-studio'),anchorId:z.literal('workshop'),districtId:z.literal('workshop-row'),
+        portraitId:text,personaId:rivalId,policyId:rivalId,templateIds:z.tuple([]),
+        preferences:z.tuple([z.enum(['technical','low'])]),weights:z.array(int.max(10)).length(6)
+    });
+    const policy=z.strictObject({
+        id:rivalId,cash:int,capacityWP:int,costPerWP:int,baseQ:percent,specialty:z.enum(['technical','low']),
+        canLocal:z.literal(true),heads:int.max(12),trust:percent,reputation:percent,relationship:percent,
+        proof:z.enum(['dedup','storyboard']),proofStyle:z.enum(['experience','any']),lowBonus:percent
+    });
+    // Skills in one branch must be tested on one actual contributor.
+    const person=z.literal('contributor');
+    const gate={
+        completed:z.literal(true),positiveWP:z.literal(true),resourceEntry:z.literal(true),
+        version:z.literal('effectiveVersion'),maxAwards:z.literal(1)
+    };
+    const dedup=z.strictObject({...gate,id:z.literal('dedup'),anyOf:z.tuple([
+        z.strictObject({when:person,skills:z.strictObject({recall:skill})}),
+        z.strictObject({when:person,style:z.literal('technical'),skills:z.strictObject({reason:skill,recall:skill})}),
+        z.strictObject({when:z.literal('research'),softwareId:z.literal('search'),sample:z.literal('retrieval'),
+            styles:z.tuple([z.literal('technical'),z.literal('local')])})
+    ])});
+    const storyboard=z.strictObject({...gate,id:z.literal('storyboard'),anyOf:z.tuple([
+        z.strictObject({when:person,skills:z.strictObject({create:skill})}),
+        z.strictObject({when:person,skills:z.strictObject({media:skill})}),
+        z.strictObject({when:person,style:z.literal('experience'),skills:z.strictObject({write:skill,create:skill})})
+    ])});
+    const terms={
+        minTeamSize:int.max(12),maxPermille:z.literal(1100),
+        softPermille:z.tuple([int.max(1100),int.max(1100)]),idealPermille:int.max(1100)
+    };
+    const book=z.strictObject({...terms,templateId:z.literal('book-offline'),major:z.literal(true),
+        localOnly:z.literal(true),tag:z.literal('local'),sample:z.literal('catalog-check'),proof:dedup,
+        questionId:z.literal('scope-import'),followUp:z.literal('newspaper-index')});
+    const tea=z.strictObject({...terms,templateId:z.literal('tea-window'),major:z.literal(false),
+        localOnly:z.literal(false),tag:z.literal('experience'),sample:z.literal('storyboard'),proof:storyboard,
+        questionId:z.literal('scope-voice'),followUp:z.literal('seasonal-drink')});
+    const hearing=z.strictObject({
+        rounds:z.literal(1),energyPerAttendee:z.literal(5),prompts:z.tuple([z.literal('scope-import'),z.literal('scope-voice')]),
+        options:z.tuple([
+            z.strictObject({id:z.literal('accept-scope'),scoreDelta:z.literal(3),extraPermille:z.literal(250),
+                rounding:z.literal('ceil'),scopePressure:permille}),
+            z.strictObject({id:z.literal('quote-later'),scoreDelta:z.literal(1),leadOnly:z.literal(true)}),
+            z.strictObject({id:z.literal('hold-scope'),scoreDelta:z.literal(-1),fulfilledPressure:z.literal(-100)}),
+            z.strictObject({id:z.literal('written'),scoreDelta:z.literal(0),energy:z.literal(0),endsHearing:z.literal(true)})
+        ])
+    });
+    const rules=z.strictObject({
+        version:z.literal('city-v1'),kinds:z.tuple([z.literal('public')]),
+        styles:z.tuple([z.literal('experience'),z.literal('technical'),z.literal('local')]),
+        pricesPermille:z.tuple([z.literal(900),z.literal(1000),z.literal(1100)]),publicLowPermille:z.literal(900),
+        cadence:z.strictObject({chapter:z.literal(2),intervalSlots:z.literal(28),noticeSlots:z.literal(12),
+            hearingSlots:z.literal(4),offerSlots:z.literal(4)}),
+        actions:z.tuple([z.literal('scout'),z.literal('start-demo'),z.literal('abandon-demo'),z.literal('submit-bid'),
+            z.literal('revise-bid'),z.literal('withdraw-bid'),z.literal('defend-round'),z.literal('confirm-contract'),z.literal('decline-contract')]),
+        scout:z.strictObject({id:z.literal('tech-dd'),dayOnly:z.literal(true),slots:z.literal(1),energy:z.literal(10),
+            skills:z.tuple([z.literal('reason'),z.literal('recall')]),verifiedAt:skill,validSlots:int.max(12),
+            reveals:z.tuple([z.literal('first-preference'),z.literal('risk'),z.literal('sample')])}),
+        evaluation:z.strictObject({
+            rewardScalePermille:int.max(1000),rank:z.strictObject({ordinary:percent,priority:percent,major:percent}),
+            rivalDefense:z.literal(0),lowStyle:z.literal('specialty-or-public-tag'),loadCapPercent:z.literal(130),
+            lowStreakBonus:z.literal(4),cutoff:z.literal(55),
+            trustDelta:z.strictObject({onTime:z.literal(8),late:z.literal(2),breach:z.literal(-12)})
+        }),
+        demo:z.strictObject({tier:z.literal('standard'),ratioPermille:z.literal(180),role:z.literal('worker'),
+            minMembers:z.literal(1),maxMembers:z.literal(2)}),
+        organizations:z.tuple([client,client,rival,rival]),rivals:z.tuple([policy,policy]),
+        tenders:z.tuple([book,tea]),hearing,fallbackTemplateId:z.literal('fallback-archive')
+    });
+    // These are the numeric parts of ordinary Template records. Names and
+    // descriptions are joined from the lexicon, then checked by validateContent.
+    const template={
+        offerOnly:z.literal(true),requirements:z.tuple([]),reward:int,workSlots:int.max(56),
+        clarity:percent,weights:vector(z.number().min(0).max(1)),qualityLines:z.tuple([percent,percent,percent])
+    };
+    const job={...template,minChapter:z.literal(2),phases:z.literal(1),delivery:z.literal('oneshot'),workload:int};
+    const templates=z.tuple([
+        z.strictObject({...job,id:z.literal('book-offline'),category:z.literal('data'),client:z.literal('expert')}),
+        z.strictObject({...job,id:z.literal('tea-window'),category:z.literal('media'),client:z.literal('novice')}),
+        z.strictObject({...template,id:z.literal('fallback-archive'),category:z.literal('research'),client:z.literal('normal'),
+            delivery:z.literal('multi'),workload:z.literal(20),minChapter:z.literal(3),phases:z.literal(2)})
+    ]);
+    return z.strictObject({rules,templates,texts:z.record(text,z.strictObject({zh:text,en:text}))});
+}
+
+type SliceInput=z.infer<ReturnType<typeof citySliceSchema>>;
+export type CitySlice=SliceInput & {city: import('oot-core').CityContent; commissions:Content['commissions']};
+
+function checkTranslations({rules:r,templates,texts}:SliceInput){
+    const keys=new Set([
+        ...r.organizations.flatMap(o=>[o.id,o.districtId,...(o.kind==='enterprise'?[o.id+'.story']:[])]),
+        ...templates.flatMap(t=>[t.id,t.id+'.brief']),...r.styles,r.demo.tier,
+        r.scout.id,r.scout.id+'.report',r.scout.id+'.hint',r.tenders[0].proof.anyOf[2].sample,
+        ...r.tenders.flatMap(t=>[t.sample,t.proof.id,t.followUp,t.questionId,t.templateId+'.risk',t.templateId+'.thanks']),
+        ...r.hearing.options.map(o=>o.id)
+    ]);
+    if(Object.keys(texts).length!==keys.size)throw Error('CITY_TEXT_KEYS');
+    for(const key of keys){
+        const pair=texts[key];
+        if(!pair)throw Error('CITY_TEXT_MISSING '+key);
+        const parameter=key==='tech-dd.report'||key==='tech-dd.hint';
+        for(const line of [pair.zh,pair.en]){
+            const rest=parameter?line.replace('{sample}',''):line;
+            if((parameter && line===rest)||/[{}]/.test(rest))throw Error('CITY_TEXT_PARAMETER '+key);
+        }
+    }
+}
+
+function checkCityReferences({rules:r,templates}:SliceInput,base:Content){
+    const clients=base.campaign?.living?.clients;
+    if(!clients || !base.campaign?.software.some(s=>s.id===r.tenders[0].proof.anyOf[2].softwareId))
+        throw Error('CITY_SOFTWARE_OR_CLIENTS');
+    const ids=[...r.organizations,...base.commissions,...templates,...base.versions,...base.events].map(o=>o.id);
+    if(new Set(ids).size!==ids.length)throw Error('CITY_DUPLICATE');
+    const clientsByTemplate={
+        'book-offline':['book-house','book-zhou','library'],
+        'tea-window':['tea-chain','tea-lin','canteen']
+    };
+    r.tenders.forEach((t,i)=>{
+        const org=r.organizations[i]!, [id,persona,anchor]=clientsByTemplate[t.templateId];
+        if(org.kind!=='enterprise'||org.id!==id||org.personaId!==persona||org.anchorId!==anchor||
+            org.portraitId!=='client-'+persona||!clients.some(c=>c.id===persona)||org.templateIds[0]!==t.templateId||
+            templates[i]!.id!==t.templateId)throw Error('CITY_CLIENT_REFERENCE '+t.templateId);
+        if(t.softPermille[0]>t.idealPermille||t.idealPermille>t.softPermille[1]||
+            t.softPermille[1]>t.maxPermille||!r.pricesPermille.includes(r.publicLowPermille))
+            throw Error('CITY_PRICE '+t.templateId);
+    });
+    r.rivals.forEach((p,i)=>{
+        const org=r.organizations[i+2]!, budget=i===0;
+        if(org.kind!=='rival-studio'||p.id!==(budget?'budget':'boutique')||org.id!==p.id||
+            org.personaId!==p.id||org.portraitId!=='rival-'+p.id||org.policyId!==p.id||
+            org.preferences[0]!==p.specialty||p.specialty!==(budget?'low':'technical')||
+            p.proof!==(budget?'storyboard':'dedup')||p.proofStyle!==(budget?'experience':'any'))
+            throw Error('CITY_POLICY_REFERENCE '+p.id);
+    });
+    if(!base.balance)throw Error('CITY_SCALE');
+    const scale=Math.round(base.balance.rewardScale*1000);
+    if(scale!==r.evaluation.rewardScalePermille||scale/1000!==base.balance.rewardScale)throw Error('CITY_SCALE');
+    const safe=(...factors:number[])=>{
+        if(!Number.isSafeInteger(factors.reduce((x,y)=>x*y,1)))throw Error('CITY_PRODUCT');
+    };
+    for(const t of templates){
+        // Guard the numerator before a half-up division, including conversion
+        // to cents, permille, and the extra factor of two for rounding.
+        safe(t.reward,100,scale,Math.max(...r.pricesPermille),2);
+        safe(t.workload,100,t.phases,1000,2);
+        for(const p of r.rivals){
+            safe(t.workload,t.phases,p.costPerWP,100,100,2);
+            safe(t.workSlots,p.capacityWP,100,130,2);
+            safe(p.cash,100,100,2);
+        }
+    }
+}
+
+/** Independent R12 input. No activation, registration, draws, or mutation of the base campaign. */
+export function validateCitySlice(input:unknown,base:Content):CitySlice {
+    const slice=citySliceSchema().parse(input);
+    checkCityReferences(slice,base);
+    checkTranslations(slice);
+    const {texts,rules,templates}=slice;
+    const organizations=rules.organizations.map(org=>({
+        ...org,name:texts[org.id]!.zh,nameEn:texts[org.id]!.en
+    }));
+    const jobs=templates.map(t=>({
+        ...t,title:texts[t.id]!.zh,titleEn:texts[t.id]!.en,
+        description:texts[t.id+'.brief']!.zh,descriptionEn:texts[t.id+'.brief']!.en
+    }));
+    const checked=validateContent({...base,commissions:[...base.commissions,...jobs]});
+    return {...slice,city:{organizations},commissions:checked.commissions.slice(base.commissions.length)};
+}
+
+/** Independent SHA-256 digests. Objects use ASCII key order, arrays retain their declared order. */
+export async function cityFingerprints({rules,templates,texts}:CitySlice){
+    async function digest(value:unknown){
+        const canonical=JSON.stringify(value,(_,v:unknown)=>{
+            if(!v||typeof v!=='object'||Array.isArray(v))return v;
+            return Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:a>b?1:0));
+        });
+        const hash=await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(canonical));
+        return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
+    }
+    return {version:rules.version,rulesHash:await digest({rules,templates}),textHash:await digest(texts)};
+}

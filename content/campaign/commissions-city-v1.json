@@ -1,0 +1,83 @@
+[
+  {
+    "id": "book-offline",
+    "category": "data",
+    "client": "expert",
+    "offerOnly": true,
+    "minChapter": 2,
+    "delivery": "oneshot",
+    "phases": 1,
+    "requirements": [],
+    "workload": 40,
+    "workSlots": 8,
+    "reward": 2000,
+    "clarity": 85,
+    "weights": {
+      "code": 0.25,
+      "write": 0.05,
+      "reason": 0.3,
+      "create": 0,
+      "media": 0,
+      "recall": 0.4
+    },
+    "qualityLines": [
+      60,
+      69,
+      80
+    ]
+  },
+  {
+    "id": "tea-window",
+    "category": "media",
+    "client": "novice",
+    "offerOnly": true,
+    "minChapter": 2,
+    "delivery": "oneshot",
+    "phases": 1,
+    "requirements": [],
+    "workload": 30,
+    "workSlots": 6,
+    "reward": 1600,
+    "clarity": 90,
+    "weights": {
+      "code": 0.05,
+      "write": 0.15,
+      "reason": 0.05,
+      "create": 0.3,
+      "media": 0.4,
+      "recall": 0.05
+    },
+    "qualityLines": [
+      50,
+      65,
+      78
+    ]
+  },
+  {
+    "id": "fallback-archive",
+    "category": "research",
+    "client": "normal",
+    "offerOnly": true,
+    "minChapter": 3,
+    "delivery": "multi",
+    "phases": 2,
+    "requirements": [],
+    "workload": 20,
+    "workSlots": 5,
+    "reward": 1000,
+    "clarity": 70,
+    "weights": {
+      "code": 0,
+      "write": 0,
+      "reason": 0.5,
+      "create": 0,
+      "media": 0,
+      "recall": 0.5
+    },
+    "qualityLines": [
+      60,
+      69,
+      80
+    ]
+  }
+]

@@ -1,0 +1,119 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ packages/oot-content/city-slice.test.ts (35 tests | 35 failed) 45ms
+   × E01 · Node, Web and DSH share a validated input without connecting office-2 35ms
+   × E01 · rejects duplicate 1ms
+   × E01 · rejects reused 0ms
+   × E01 · rejects template 0ms
+   × E01 · rejects persona 0ms
+   × E01 · rejects portrait 0ms
+   × E01 · rejects anchor 0ms
+   × E01 · rejects policy 0ms
+   × E01 · rejects tag 0ms
+   × E01 · rejects proof 0ms
+   × E01 · rejects sameActor 0ms
+   × E01 · rejects work 0ms
+   × E01 · rejects nonpositive 0ms
+   × E01 · rejects overflow 0ms
+   × E01 · rejects amount 0ms
+   × E01 · rejects team 0ms
+   × E01 · rejects role 0ms
+   × E01 · rejects unknownClause 0ms
+   × E01 · rejects option 0ms
+   × E01 · rejects question 0ms
+   × E01 · rejects weights 0ms
+   × E01 · rejects skillSum 0ms
+   × E01 · rejects q 0ms
+   × E01 · rejects low 0ms
+   × E01 · rejects price 0ms
+   × E01 · rejects budget 0ms
+   × E01 · rejects pool 0ms
+   × E01 · rejects fallback 0ms
+   × E01 · rejects translated 0ms
+   × E01 · rejects missing 0ms
+   × E01 · rejects param 0ms
+   × E01 · rejects both 0ms
+   × E01 · rejects whitespace 0ms
+   × E01 · rejects extra 0ms
+   × E01 · rules include actions, evidence, pricing and all numeric inputs; text is separate 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 35 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · Node, Web and DSH share a validated input without connecting office-2
+TypeError: loadCitySlice is not a function
+ ❯ packages/oot-content/city-slice.test.ts:14:16
+     12| test('E01 · Node, Web and DSH share a validated input without connecti…
+     13|     const base=loadFullContent(), original=structuredClone(base);
+     14|     const node=loadCitySlice();
+       |                ^
+     15|     const web=validateCitySlice(source(),base);
+     16|     const dsh=validateCitySlice(JSON.parse(JSON.stringify(source())),b…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/35]⎯
+
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects duplicate
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects reused
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects template
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects persona
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects portrait
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects anchor
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects policy
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects tag
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects proof
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects sameActor
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects work
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects nonpositive
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects overflow
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects amount
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects team
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects role
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects unknownClause
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects option
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects question
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects weights
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects skillSum
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects q
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects low
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects price
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects budget
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects pool
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects fallback
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects translated
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects missing
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects param
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects both
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects whitespace
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rejects extra
+Error: ENOENT: no such file or directory, open 'D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\content\campaign\city-v1.json'
+ ❯ read packages/oot-content/city-slice.test.ts:8:42
+      6|
+      7| function source(){
+      8|     const read=(name:string)=>JSON.parse(readFileSync(new URL('../../c…
+       |                                          ^
+      9|     return {rules:read('city'),templates:read('commissions-city'),text…
+     10| }
+ ❯ source packages/oot-content/city-slice.test.ts:9:19
+ ❯ packages/oot-content/city-slice.test.ts:75:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/35]⎯
+
+ FAIL  packages/oot-content/city-slice.test.ts > E01 · rules include actions, evidence, pricing and all numeric inputs; text is separate
+Error: ENOENT: no such file or directory, open 'D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\content\campaign\city-v1.json'
+ ❯ read packages/oot-content/city-slice.test.ts:8:42
+      6|
+      7| function source(){
+      8|     const read=(name:string)=>JSON.parse(readFileSync(new URL('../../c…
+       |                                          ^
+      9|     return {rules:read('city'),templates:read('commissions-city'),text…
+     10| }
+ ❯ source packages/oot-content/city-slice.test.ts:9:19
+ ❯ packages/oot-content/city-slice.test.ts:81:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/35]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  35 failed (35)
+   Start at  11:31:05
+   Duration  660ms (transform 59ms, setup 0ms, import 203ms, tests 45ms, environment 0ms)

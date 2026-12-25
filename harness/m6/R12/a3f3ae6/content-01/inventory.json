@@ -1,0 +1,75 @@
+{
+  "version": "city-v1",
+  "rulesHash": "ec86371726a483f6fa9c53a139b119668bec55170ff4280b0e96e0e58fe635e3",
+  "textHash": "668a2e352f67e18fb279e37506938d2016ce86eeb921da4925d7ffc8ca2f6a1b",
+  "lfNormalizedSHA256": {
+    "content/campaign/city-v1.json": "dd6acebcf1868ed55fe65c1d96e5209285fa3be07ce5308445e33e6a6253b0a9",
+    "content/campaign/commissions-city-v1.json": "9963d8d8f6222cb9a966210608ea5ad2ae36524ac1981d42af946df6763c4300",
+    "content/campaign/city-i18n-v1.json": "04c9c9b56780b03ce198a9456517dd240afa096024eecdf33ed482e2cbaf8ec9"
+  },
+  "compared": [
+    "Node loadCitySlice",
+    "Web content module + validateCitySlice",
+    "DSH content.json + validateCitySlice"
+  ],
+  "active": {
+    "version": "office-2",
+    "templates": 114,
+    "stagedTemplatesActive": 0
+  },
+  "staged": {
+    "clients": [
+      "book-house",
+      "tea-chain"
+    ],
+    "rivals": [
+      "budget",
+      "boutique"
+    ],
+    "styles": [
+      "experience",
+      "technical",
+      "local"
+    ],
+    "scout": "tech-dd",
+    "questionBank": [
+      "scope-import",
+      "scope-voice"
+    ],
+    "rounds": 1,
+    "texts": 37,
+    "displayHash": "12ef909a494a34d29c1aff9c3f8ba20b739856bcffe9502397d0202b0c21a51f",
+    "templates": [
+      {
+        "id": "book-offline",
+        "title": "断网书目台",
+        "titleEn": "Offline Catalog",
+        "workload": 40,
+        "phases": 1,
+        "workSlots": 8,
+        "reward": 2000,
+        "offerOnly": true
+      },
+      {
+        "id": "tea-window",
+        "title": "橱窗里的夏天",
+        "titleEn": "Summer on Display",
+        "workload": 30,
+        "phases": 1,
+        "workSlots": 6,
+        "reward": 1600,
+        "offerOnly": true
+      },
+      {
+        "id": "fallback-archive",
+        "title": "社区档案整理",
+        "titleEn": "Community Archive",
+        "workload": 20,
+        "phases": 2,
+        "workSlots": 5,
+        "reward": 1000,
+        "offerOnly": true
+      }
+    ]
+  }
+}

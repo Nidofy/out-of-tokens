@@ -1,0 +1,27 @@
+{
+  templates: 3,
+  texts: 37,
+  rulesHash: 'ec86371726a483f6fa9c53a139b119668bec55170ff4280b0e96e0e58fe635e3',
+  textHash: '668a2e352f67e18fb279e37506938d2016ce86eeb921da4925d7ffc8ca2f6a1b'
+}
+A01 probe 1 12 a4eb676c252282df1f8895e19f1d7caa9bba88454d863e6d81dcfc852072303f
+A01 probe 2 21 42479e51a7eff57bc1ebb257261798f57b2e21e90ee3cf06e0fbf618f1287667
+A01 probe 3 14 08a0bfc6914a2b8ba24eb29da7aa370ec5b7a0c17fb100adb4014e5cc507c743
+A01 probe 4 44 cd980381c82245974cff418302ad15bb6469956383cbc8f476f38d69d76d7be4
+node:fs:1734
+  const stats = binding.stat(
+                        ^
+
+Error: ENOENT: no such file or directory, stat 'D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\harness\harness\m6\R11\12fddfe\followup-01\manifest.json'
+    at statSync (node:fs:1734:25)
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/m6/R12/a3f3ae6/content-01/verify.mjs:104:19
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:633:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: 'D:\\Documents\\FeiyangChen\\devApps\\ai-game\\out-of-tokens\\harness\\harness\\m6\\R11\\12fddfe\\followup-01\\manifest.json'
+}
+
+Node.js v24.16.0

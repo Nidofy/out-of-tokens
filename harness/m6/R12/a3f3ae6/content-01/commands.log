@@ -1,0 +1,26 @@
+[1] e01-red.log  node node_modules/vitest/vitest.mjs run packages/oot-content/city-slice.test.ts
+[2] build-1.log  node node_modules/typescript/bin/tsc -b --pretty false
+[0] e01-1.log  node node_modules/vitest/vitest.mjs run packages/oot-content/city-slice.test.ts
+[0] build-2.log  node node_modules/typescript/bin/tsc -b --pretty false
+[0] e02-1.log  node node_modules/vitest/vitest.mjs run packages/oot-content/city-slice.test.ts packages/oot-content/city-vectors.test.ts --reporter=verbose
+[2] types-1.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig packages/oot-content/city-slice.test.ts packages/oot-content/city-vectors.test.ts
+[0] types-2.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig packages/oot-content/city-slice.test.ts packages/oot-content/city-vectors.test.ts apps/web/city-displays.test.ts --resolveJsonModule
+[1] focus-2.log  node node_modules/vitest/vitest.mjs run packages/oot-content/city-slice.test.ts packages/oot-content/city-vectors.test.ts apps/web/city-displays.test.ts --reporter=verbose
+[0] types-3.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig packages/oot-content/city-slice.test.ts packages/oot-content/city-vectors.test.ts apps/web/city-displays.test.ts --resolveJsonModule
+[0] focus-3.log  node node_modules/vitest/vitest.mjs run packages/oot-content/city-slice.test.ts packages/oot-content/city-vectors.test.ts apps/web/city-displays.test.ts --reporter=verbose
+[0] check-3.log  pnpm check
+[0] manifest-3.json  pnpm exec tsx harness/phase2/manifest.mjs
+[0] types-4.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig packages/oot-content/city-slice.test.ts packages/oot-content/city-vectors.test.ts apps/web/city-displays.test.ts --resolveJsonModule
+[0] focus-4.log  node node_modules/vitest/vitest.mjs run packages/oot-content/city-slice.test.ts packages/oot-content/city-vectors.test.ts apps/web/city-displays.test.ts --reporter=verbose
+[0] check-4.log  pnpm check
+[0] manifest-4.json  pnpm exec tsx harness/phase2/manifest.mjs
+[0] inventory.json  node --import tsx harness/m6/R12/a3f3ae6/content-01/inventory.mjs
+[0] cards.md  node --import tsx harness/m6/R12/a3f3ae6/content-01/inventory.mjs --cards
+[0] types-5.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig packages/oot-content/city-slice.test.ts packages/oot-content/city-vectors.test.ts apps/web/city-displays.test.ts --resolveJsonModule
+[0] focus-5.log  node node_modules/vitest/vitest.mjs run packages/oot-content/city-slice.test.ts packages/oot-content/city-vectors.test.ts apps/web/city-displays.test.ts --reporter=verbose
+[0] check-5.log  pnpm check
+[0] manifest-5.json  pnpm exec tsx harness/phase2/manifest.mjs
+[0] inventory-final.json  node --import tsx harness/m6/R12/a3f3ae6/content-01/inventory.mjs
+[0] cards-final.md  node --import tsx harness/m6/R12/a3f3ae6/content-01/inventory.mjs --cards
+[1] verify-1.log  node harness/m6/R12/a3f3ae6/content-01/verify.mjs
+[0] verify-2.log  node harness/m6/R12/a3f3ae6/content-01/verify.mjs

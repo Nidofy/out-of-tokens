@@ -1,3 +1,5 @@
+2026-12-25 **R12 独立内容和展示样例本地通过。** 入口[R11 固定修订 a3f3ae6](../harness/reviews/m6-r11-a3f3ae6-packet.md)。[R12 证据](../harness/m6/R12/a3f3ae6/content-01/summary.md)含 51 项定向和 699 项全检、三端内容对照、75 组执行矩阵及 1,033 个旧状态。[S4–S7 双语样例](../harness/m6/R12/a3f3ae6/content-01/cards-final.md)、[数据与哈希](../harness/m6/R12/a3f3ae6/content-01/inventory-final.json)。城市和保底仍关闭，正式产品保持 office-2 和 0.17.0-dev.r10。下一卡 R13 未启动，未判 G1。原计划书两份未跟踪文件保留。以下为历史。
+
 2026-12-25 **R11 审查修订本地通过。** [独立复核](../harness/reviews/m6-r11-d16a244-t4.md)仅覆盖 d16a244。[R11 修订](../harness/m6/R11/12fddfe/followup-01/summary.md)含 648 项全检和四组布局复验。按授权下一步 R12 独立内容与展示，城市仍关闭。以下为历史。
 
 2026-12-25 **R11 本地实现与验证通过。** [固定实现 d16a244](../harness/reviews/m6-r11-d16a244-packet.md)已复跑全检及清单。下一张内容卡为 R12。由 R10 修订 47c444d 到纯提取 b95eed3，再加入人员、工位和样机同池调度。[R11 证据](../harness/m6/R11/b95eed3/owners-03/summary.md)包含 38 项定向、643 项全检、75 组执行对照和 1,033 个旧状态。城市与保底命令继续关闭，开发标识 0.17.0-dev.r10 未改。R12 未启动，不预判 G1 或独立审查。保留两个未跟踪原稿。以下为历史。

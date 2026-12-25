@@ -377,3 +377,5 @@ VF4-A固定实现 d3e0c87d96bf4fe3baa77ab745163d8baa9ca052；实现提交前stag
 2026-11-19 Art-Batch 9 从 5f5efa7 开工。斜背稿重刷 4 次，定稿与站姿在 400px 等高时上方 45% 宽度为 226/235px，脚底 y480，质心 x255.97724。十张 FX 四边净距均至少 16px。11 张 WebP 解码后可见纯黑像素为零。复跑导出，批次与 public/art/chibi 文件哈希一致。完整 pnpm check 通过 55 个文件、493 项测试。
 
 2026-12-25 · M6 [R11 修订](../harness/m6/R11/12fddfe/followup-01/summary.md)，从 12fddfe 复现原实现并修订。定向 43、全检 648、四组布局通过。旧矩阵与回放无差异，core 5,968,855 B。
+
+2026-12-25 · M6 [R11 固定修订 a3f3ae6](../harness/reviews/m6-r11-a3f3ae6-packet.md) → [R12 证据](../harness/m6/R12/a3f3ae6/content-01/summary.md)。独立加载、51 项定向、699 项全检和三端输入通过。活动内容与离线资源未变，core 5,968,855 B，剩余 31,145 B 至观察线。[S4–S7 双语样例](../harness/m6/R12/a3f3ae6/content-01/cards-final.md)。R13 未启动。
