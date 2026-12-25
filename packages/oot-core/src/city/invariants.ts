@@ -21,6 +21,9 @@ export function record(s:State,events:DomainEvent[],kind:string,t:TenderState,am
     const eventId=[t.id,t.version,kind,s.absoluteSlot].join(':');
     const item={eventId,kind,slot:s.absoluteSlot,tenderId:t.id,...(t.jobId?{jobId:t.jobId}:{}),
         ...(amount!==undefined?{amount}:{})};
+    if(['ContractSigned','OfferExpired','OfferDeclined','BidWithdrawn','CityDeliveryRecorded'].includes(kind)||
+        (kind==='BidEvaluated'&&t.scoreReceipt?.scores.player))
+        (city.receiptIndex??=[]).push({...item});
     city.history.push(item);
     if(city.history.length>28)city.history.shift();
     events.push({type:kind,message:eventId});

@@ -111,3 +111,5 @@ export function publicCatalog(p:CampaignContent, versions:Content['versions']) {
         versions:versions.map(v=>({...fields(v,'id','character','name','price','speed'),skills:publicSkills(v.skills)})),
     };
 }
+
+export const cloneForPlanning=(s:import('../model.js').State)=>copyTree(s);

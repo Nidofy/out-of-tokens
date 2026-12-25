@@ -1,0 +1,6 @@
+packages/oot-core/src/city/preview.ts(151,17): error TS2304: Cannot find name 'structuredClone'.
+packages/oot-core/src/city/preview.ts(173,41): error TS7006: Parameter 'a' implicitly has an 'any' type.
+packages/oot-core/src/city/preview.ts(173,43): error TS7006: Parameter 'i' implicitly has an 'any' type.
+packages/oot-core/src/city/preview.ts(196,53): error TS18048: 'result.energy' is possibly 'undefined'.
+packages/oot-core/src/city/preview.ts(200,60): error TS2322: Type '"OFFER_CLOSED"' is not assignable to type '"CRISIS_WP_CAP"'.
+packages/oot-core/src/simulation.ts(106,17): error TS4058: Return type of exported function has or is using name 'WorkFrame' from external module "D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/packages/oot-core/src/city/scheduler" but cannot be named.

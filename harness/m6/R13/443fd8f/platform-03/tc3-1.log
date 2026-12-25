@@ -1,0 +1,2 @@
+apps/sim-cli/city-experience.test.ts(29,84): error TS2345: Argument of type '{ type: "choose"; choice: number; } | { type: "advance"; }' is not assignable to parameter of type 'Command'.
+  Object literal may only specify known properties, and 'choice' does not exist in type '{ type: "choose"; index: number; }'.

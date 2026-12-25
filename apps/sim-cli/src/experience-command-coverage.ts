@@ -21,3 +21,16 @@ export const cityCoverage: Record<CityAction,'disabled'> = {
     'defend-round':'disabled','confirm-contract':'disabled','decline-contract':'disabled',
     'respond-lead':'disabled',
 };
+
+
+// The R10 inventory above remains the compatibility baseline for office-2.
+export function coverageFor(c:import('oot-core').Content){
+    const rules=c.campaign?.city?.rules;
+    const city:Record<CityAction,'disabled'|'attendance'|'demo'|'bid'|'contract'>={...cityCoverage};
+    for(const action of rules?.actions??[]){
+        if(action==='respond-lead')continue;
+        city[action]=action==='scout'||action==='defend-round'?'attendance':action.endsWith('-demo')?'demo':
+            action.endsWith('-bid')?'bid':'contract';
+    }
+    return {city,fallback:rules?'campaign':'disabled',legacyBid:rules?'disabled':'campaign'};
+}

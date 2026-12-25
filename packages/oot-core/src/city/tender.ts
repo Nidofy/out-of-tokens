@@ -11,7 +11,7 @@ export function validatePrice(c:Content,t:TenderState,price:number){
     check(price<=definition(c,t).maxPermille,'BUDGET_CAP');
     check(rules(c).pricesPermille.includes(price),'INVALID_PRICE');
 }
-export function dispatchCity(s:State,c:Content,cmd:CityCommand,events:DomainEvent[],pay:Pay){
+export function dispatchCity(s:State,c:Content,cmd:CityCommand,events:DomainEvent[],pay:Pay,preview=false){
     const city=s.campaign?.city,r=rules(c);
     check(city&&cmd.action!=='respond-lead'&&r.actions.includes(cmd.action),'CITY_LOCKED');
     check(Object.hasOwn(city.tenders,cmd.tenderId),'UNKNOWN_TENDER');
@@ -26,6 +26,7 @@ export function dispatchCity(s:State,c:Content,cmd:CityCommand,events:DomainEven
             const id=t.id+':'+cmd.focus;
             check(!city.deployments[id],'ALREADY_SCOUTED');
             reserveAttendance(s,c,'scout',t.id,[cmd.actorId]);
+            if(preview)return;
             city.deployments[id]={id,tenderId:t.id,actor:cmd.actorId,focus:cmd.focus,startedAt:slot,until:slot+1,status:'active'};
             record(s,events,'ScoutDispatched',t);break;
         }
@@ -37,6 +38,7 @@ export function dispatchCity(s:State,c:Content,cmd:CityCommand,events:DomainEven
             reserveDemo(s,c,t,{id:'demo:'+t.id,style:cmd.style,tier:cmd.tier,team:cmd.team,targetWP,
                 progress:0,weighted:0,defects:0,quality:0,evidenceIds:[],referenceSlot:-1,
                 referenceContributors:[],normalizedRefWP:0,contributors:[],actorSlots:0});
+            if(preview)return;
             t.status='building';
             record(s,events,'DemoStarted',t);break;
         }
@@ -49,6 +51,7 @@ export function dispatchCity(s:State,c:Content,cmd:CityCommand,events:DomainEven
             const local=def.localOnly||d.style==='local';
             check(!local||d.team.every(m=>m.mode==='local'),'HARD_CONSTRAINT');
             validatePrice(c,t,cmd.pricePermille);
+            if(preview)return;
             const heads=local?eligibleHeads(s,c,'local'):eligibleHeads(s,c,'either');
             const recent=s.ledger.filter(l=>/^(delivery|breach):/.test(l.reason)).slice(-2);
             t.submitted={pricePermille:cmd.pricePermille,quality:Math.round(d.quality),evidenceIds:[...d.evidenceIds],
@@ -59,6 +62,7 @@ export function dispatchCity(s:State,c:Content,cmd:CityCommand,events:DomainEven
         case 'revise-bid':
             check(open&&t.status==='submitted','BID_CLOSED');
             validatePrice(c,t,cmd.pricePermille);
+            if(preview)return;
             t.submitted!.pricePermille=cmd.pricePermille;record(s,events,'BidRevised',t);break;
         case 'withdraw-bid':
             check(open&&t.status==='submitted','BID_CLOSED');
@@ -66,14 +70,16 @@ export function dispatchCity(s:State,c:Content,cmd:CityCommand,events:DomainEven
         case 'defend-round':{
             check(t.status==='hearing'&&t.defense&&cmd.round===t.defense.round&&slot<t.defense.until,'STALE_ROUND');
             check(!cmd.leadId||cmd.speakerId,'SPEAKER_REQUIRED');
-            answer(s,c,t,cmd.optionId,[cmd.speakerId,cmd.leadId].filter((a):a is string=>!!a),events);
+            answer(s,c,t,cmd.optionId,[cmd.speakerId,cmd.leadId].filter((a):a is string=>!!a),events,preview);
+            if(preview)return;
             break;
         }
         case 'confirm-contract':case 'decline-contract':
             check(t.status==='offered'&&t.offer&&slot<t.offer.offerUntil,'OFFER_CLOSED');
             if(cmd.action==='decline-contract')passOffer(s,c,t,events,false);
             else{
-                const job=sign(s,c,t,pay);
+                const job=sign(s,c,t,pay,preview);
+                if(preview)return;
                 if(job.cityTerms!.riskFlags.includes('scope')){
                     const org=city.organizations[t.orgId]!;
                     const scope=r.hearing.options.find(o=>o.id==='accept-scope')!;

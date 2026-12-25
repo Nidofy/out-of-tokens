@@ -1,3 +1,6 @@
+import {cityOrder,planCity,advanceOf,penaltyOf,reworkOf,effectiveTerms} from 'oot-core';
+import type {PlanKind,CityState,OrganizationDef,TenderState} from 'oot-core';
+import type {ScoutDraft,DemoBidDraft,AnswerDraft,CityPublicView,CityContractSummary,CityOrgView,CityReceiptView} from './experience-contract.js';
 import {createInitialState,dispatchCommand,getViewModel,restEligible} from 'oot-core';
 import type {Content,State,Command,Result} from 'oot-core';
 import type { RevisionIdentity } from './checkpoint-contract.js';
@@ -68,4 +71,141 @@ export function rebuildExperience(content:Content,seed:number,commands:readonly 
     const projection=new ExperienceProjection();let state=initialState?structuredClone(initialState):createInitialState(content,seed);
     for(const command of commands){const result=dispatchCommand(state,command,content);if(result.error)throw Error('EXPERIENCE_REPLAY:'+result.error);projection.observe(state,result,command as Command,content);state=result.state;}
     return projection;
+}
+
+
+type CityDraft=ScoutDraft|DemoBidDraft|AnswerDraft|ContractDraft;
+
+export function previewCity(s:State,c:Content,identity:RevisionIdentity,kind:PlanKind,input:CityDraft):CityPreview{
+    const closed=closedCityPreview(identity,input);
+    if(closed.error==='INVALID_CITY_COMMAND'||!s.campaign?.city||!c.campaign?.city?.rules)return closed;
+    const p=planCity(s,c,kind,input);
+    const constraints:Fact[]=[],alternatives:Fact[]=[];
+    if(p.error)constraints.push({certainty:'certain',reason:p.error});
+    const risk=p.timing?.risk??p.risk;
+    if(risk){
+        constraints.push({certainty:'conditional',conditions:['no-event-interference','personal-condition-unchanged'],reason:risk});
+        alternatives.push({certainty:'certain',reason:risk==='DEMO_NOT_CONFIGURED'?'choose-team':'skip-or-change-team'});
+    }
+    for(const stop of p.shortages??[])constraints.push({reason:stop.mode==='cloud'?'cloud-quota':'local-capacity',
+        certainty:'conditional',conditions:['no-event-interference'],jobId:stop.job,actorId:stop.character,
+        unit:stop.mode==='cloud'?'quota':'capacity',amount:stop.shortage,...(stop.until===null?{}:{until:stop.until})});
+    if(p.terms?.slackAfter!==undefined&&p.terms.slackAfter<0)constraints.push({certainty:'certain',reason:'NEGATIVE_SLACK'});
+    return {contract:identity.contract,contentVersion:identity.contentVersion,lineageId:identity.lineageId,revision:identity.revision,
+        cityContract:1,tenderId:closed.tenderId,draftKey:closed.draftKey,tenderVersion:closed.tenderVersion,
+        legal:!p.error,...(p.error?{error:p.error}:{}),constraints,alternatives,
+        costs:(p.energy??[]).map(x=>({certainty:'certain',reason:kind==='intel'?'scout-energy':'defense-energy',
+            actorId:x.actorId,amount:x.amount,unit:'energy'})),
+        ...(p.actorSlots===undefined?{}:{opportunity:{actorSlots:p.actorSlots,
+            basis:kind==='demo'?'formal-first-until-close-no-events':'attendance-this-slot'}}),
+        ...(p.priceRange?{publicRange:[p.priceRange[0],p.priceRange[1]]}:{}),
+        ...(p.timing?{scoutTiming:p.timing}:{}),...(p.terms?{signability:p.terms}:{})};
+}
+
+function contractSummary(s:State,c:Content,t:TenderState):CityContractSummary|null{
+    if(t.status!=='offered'&&t.status!=='signed'&&t.status!=='fulfilled'&&t.status!=='failed')return null;
+    const job=t.jobId?s.jobs.find(j=>j.id===t.jobId):undefined;
+    const terms=t.status==='offered'?t.offer?.terms:job?.cityTerms;
+    if(!terms)return null;
+    const first=terms.phases[0]!;
+    return {tenderId:t.id,tenderVersion:t.version,orgId:t.orgId,templateId:t.templateId,major:t.major,
+        ...(job?{jobId:job.id,deadline:job.deadline}:{offerUntil:t.offer!.offerUntil}),status:t.status,
+        sourceKind:terms.sourceKind,...(terms.sourceId?{sourceId:terms.sourceId}:{}),
+        shareWP:{taken:first.shareNum/100,total:first.shareDen/100},pricePermille:terms.pricePermille,
+        advancePermille:terms.advancePermille,totalFeeCents:terms.phases.reduce((a,p)=>a+p.feeCents,0),
+        localOnly:terms.localOnly,minTeamSize:terms.minTeamSize,extraWorkSlots:terms.extraWorkSlots,
+        phases:terms.phases.map((phase,index)=>{
+            const p=job?effectiveTerms(job,index,c)!:phase;
+            const advanceCents=index===0?advanceOf(p,terms.advancePermille):0;
+            return {index,workSlots:p.workSlots,committedWP:p.committedWP/100,feeCents:p.feeCents,advanceCents,
+                normalFinalCents:p.feeCents-advanceCents,breachRefundCents:advanceCents,
+                breachPenaltyCents:penaltyOf(p),reworkWP:reworkOf(p),
+                status:!job||job.phase<index?'pending':job.phase>index?'delivered':job.status==='breached'?'failed':'active'};
+        })};
+}
+function investment(s:State,t:TenderState){
+    const rows=t.demo?s.resources.filter(x=>x.job===t.demo!.id):[];
+    const people=Object.values(s.campaign!.city!.deployments).filter(d=>d.tenderId===t.id).length+
+        Number(!!t.defense?.speakerId)+Number(!!t.defense?.leadId);
+    return {actorSlots:people+(t.demo?.actorSlots??0),spentCents:rows.reduce((n,r)=>n+Math.round(100*r.electricity),0),
+        quotaUsed:Math.round(rows.reduce((n,r)=>n+r.quota+r.purchased,0)*100)/100,bidFeeCents:0};
+}
+
+const keys=['Q','F','P','T','C','D'] as const;
+type HistoryRow=CityState['history'][number];
+function receipt(s:State,c:Content,t:TenderState,e:HistoryRow):CityReceiptView{
+    const score=t.scoreReceipt,own=score?.scores.player,id=score?.winnerOrgId;
+    const outcome=e.kind==='ContractSigned'?'signed':e.kind==='BidWithdrawn'?'withdrawn':
+        e.kind==='OfferExpired'?'expired':e.kind==='OfferDeclined'?'declined':
+        e.kind==='CityDeliveryRecorded'?(t.status==='fulfilled'?'fulfilled':'failed'):
+        id==='player'?'selected':'not-selected';
+    const rules=c.campaign!.city!.rules!;
+    const maxD=rules.hearing.rounds===1?Math.max(...rules.hearing.options.map(o=>o.scoreDelta)):6;
+    const parts=keys.map((key,i)=>({key,value:own?.[i]??0,max:i===5?maxD:100}));
+    const weights=c.campaign!.city!.organizations.find(o=>o.id===t.orgId)!.weights;
+    const actions=own?parts.map(({key,value,max},i)=>({key,gap:(max-value)*(weights[i]??100)}))
+        .filter(x=>x.gap>0).sort((a,b)=>b.gap-a.gap).map(x=>'improve-'+x.key):[];
+    const proof=rules.tenders.find(x=>x.templateId===t.templateId)!.proof.id;
+    return {eventId:e.eventId,tenderId:t.id,slot:e.slot,...(e.jobId?{jobId:e.jobId}:{}),outcome,
+        headlineKey:outcome,actionableKeys:actions,cost:investment(s,t),
+        ...(own?{own:{total:own[6]!,parts}}:{}),
+        ...(own&&id&&score?.scores[id]?{winner:{orgId:id,total:score.scores[id]![6]!}}:{}),
+        reusable:t.demo?.evidenceIds.includes(proof)?[{kind:'evidence',id:proof}]:[],
+        advanceCents:outcome==='signed'?e.amount??0:0,
+        ...(e.kind==='CityDeliveryRecorded'&&t.trustDelta!==undefined?{trustDelta:t.trustDelta}:{})};
+}
+
+function organization(city:CityState,org:OrganizationDef,receipts:readonly CityReceiptView[]):CityOrgView{
+    const id=org.id,rival=org.kind==='rival-studio';
+    const rows=receipts.filter(x=>city.tenders[x.tenderId]?.orgId===id);
+    const last=rows.filter(r=>['fulfilled','failed','not-selected','declined'].includes(r.outcome)).at(-1);
+    const lastOutcome=last?.outcome;
+    const history=rival?city.market.publicOutcomes.filter(h=>h.winnerOrgId===id):city.organizations[id]!.recentOutcomes;
+    return {orgId:id,role:rival?'rival':'client',districtId:org.districtId,
+        ...(last&&lastOutcome&&(lastOutcome==='fulfilled'||lastOutcome==='failed'||lastOutcome==='declined'||lastOutcome==='not-selected')
+            ?{lastCooperation:{slot:last.slot,tenderId:last.tenderId,outcome:lastOutcome==='not-selected'?'lost':lastOutcome}}:{}),
+        ...(rival?{publicLoad:'unpublished' as const}:{trust:{value:city.organizations[id]!.trust,
+            changes:rows.flatMap(r=>r.trustDelta===undefined?[]:[{slot:r.slot,delta:r.trustDelta,reasonKey:r.outcome,
+                ...(r.jobId?{jobId:r.jobId}:{})}])}}),
+        publicHistory:history.map(h=>({slot:h.slot,tenderId:h.tenderId,winnerOrgId:h.winnerOrgId,
+            ...(h.priceBandPermille?{priceBandPermille:[h.priceBandPermille[0],h.priceBandPermille[1]]}:{}),
+            ...(h.delivery?{delivery:h.delivery}:{})}))};
+}
+
+export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPublicView|null{
+    const city=s.campaign?.city,spec=c.campaign?.city,r=spec?.rules;
+    if(!city||!spec||!r)return null;
+    const order=cityOrder(s,c),slot=s.absoluteSlot;
+    const receipts=(city.receiptIndex??[]).map(e=>receipt(s,c,city.tenders[e.tenderId!]!,e));
+    const tenders=order.tenders.map(id=>city.tenders[id]!);
+    const trips=Object.values(city.deployments).filter(x=>x.status==='active');
+    return {contract:identity.contract,contentVersion:identity.contentVersion,lineageId:identity.lineageId,
+        revision:identity.revision,cityContract:1,slot,
+        week:{start:city.market.week*28,trendKeys:[...city.market.currentTrend],nextWeekKeys:[...city.market.nextTrend]},
+        todos:order.todos,orgs:order.orgs.map(id=>organization(city,spec.organizations.find(x=>x.id===id)!,receipts)),
+        tenders:tenders.map(t=>{
+            const d=r.tenders.find(x=>x.templateId===t.templateId)!,template=c.commissions.find(x=>x.id===t.templateId)!;
+            const demo=t.demo,cost=investment(s,t),hearing=t.status==='hearing'?t.defense:undefined;
+            return {tenderId:t.id,tenderVersion:t.version,orgId:t.orgId,kind:t.kind,templateId:t.templateId,
+                major:t.major,status:t.status,postedAt:t.postedAt,closeSlot:t.closeSlot,lastSubmitSlot:t.closeSlot-1,
+                deliverableKey:d.sample,phaseWP:t.phaseWP.map(n=>n/100),publicTags:[...t.publicTags],hardLines:[...t.hardLines],
+                minTeamSize:d.minTeamSize,priceRangePermille:[d.softPermille[0],d.softPermille[1]],
+                publicLowPermille:r.publicLowPermille,rawRewardCents:Math.round(template.reward*100),
+                ruleFactorPermille:r.evaluation.rewardScalePermille,evaluationKeys:[...keys],actions:order.available.get(t.id)!,
+                ...(cost.actorSlots||demo?{investment:{actorSlots:cost.actorSlots,spentCents:cost.spentCents,quotaUsed:cost.quotaUsed,
+                    evidence:demo?.evidenceIds.includes(d.proof.id)?'verified':t.status==='building'?'pending':'none',
+                    ...(demo?{demoProgressWP:demo.progress,demoTargetWP:demo.targetWP/100}:{})}}:{}),
+                ...(hearing?{hearing:{round:hearing.round,maxRounds:hearing.maxRounds,promptId:hearing.promptId,autoWrittenAt:hearing.until}}:{})};
+        }),
+        deployments:trips.map(x=>({id:x.id,actorId:x.actor,tenderId:x.tenderId,focus:x.focus,until:x.until})),
+        reports:Object.values(city.intelligence).map(x=>{
+            const expired=slot>=x.expiresAtSlot,budget=x.payload.budgetCents;
+            return {id:x.id,orgId:x.orgId,tenderId:x.tenderId,kind:x.kind,observedAtSlot:x.observedAtSlot,expiresAtSlot:x.expiresAtSlot,
+                confidencePermille:x.confidencePermille,expired,ranges:!expired&&budget?
+                    [{key:'budget',unit:'cents',low:budget[0],high:budget[1],basis:x.kind}]:[]};
+        }),
+        news:city.history.map(h=>({eventId:h.eventId,slot:h.slot,kind:h.kind,...(h.tenderId?{tenderId:h.tenderId}:{}),
+            ...(h.jobId?{jobId:h.jobId}:{}),facts:h.amount===undefined?[]:
+                [{reason:'contract-advance',amount:h.amount/100,unit:'cash',certainty:'certain'}]})),
+        receipts,contracts:tenders.flatMap(t=>{const summary=contractSummary(s,c,t);return summary?[summary]:[]})};
 }

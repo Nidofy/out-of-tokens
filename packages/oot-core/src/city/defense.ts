@@ -82,7 +82,7 @@ export function passOffer(s:State,c:Content,t:TenderState,events:DomainEvent[],e
     award(s,c,t,ranking(c,t.scoreReceipt!.scores).find(id=>id!=='player'));
     record(s,events,expired?'OfferExpired':'OfferDeclined',t);
 }
-export function answer(s:State,c:Content,t:TenderState,option:string,actors:string[],events:DomainEvent[]){
+export function answer(s:State,c:Content,t:TenderState,option:string,actors:string[],events:DomainEvent[],preview=false){
     const d=t.defense!;
     const {terms,delta}=defenseTerms(c,t,option);
     if(option==='written')check(!actors.length,'INVALID_TEAM');
@@ -93,6 +93,7 @@ export function answer(s:State,c:Content,t:TenderState,option:string,actors:stri
         d.speakerId=actors[0]!;
         if(actors[1])d.leadId=actors[1];
     }
+    if(preview)return;
     d.draftTerms=terms;
     d.delta=Math.max(-6,Math.min(6,d.delta+delta));
     d.answers.push(option);

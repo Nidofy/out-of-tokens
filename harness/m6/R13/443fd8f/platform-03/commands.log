@@ -1,0 +1,10 @@
+[2] ts-1.log  node node_modules/typescript/bin/tsc -b --pretty false
+[0] ts-2.log  node node_modules/typescript/bin/tsc -b --pretty false
+[1] tf3-1.log  node node_modules/vitest/vitest.mjs run apps/sim-cli/city-experience.test.ts packages/oot-content/city-transactions.test.ts packages/oot-platform/city-attendance.test.ts --reporter=verbose
+[2] tc3-1.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig apps/sim-cli/city-experience.test.ts --resolveJsonModule --lib ES2022,DOM
+[0] tc3-2.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig apps/sim-cli/city-experience.test.ts --resolveJsonModule --lib ES2022,DOM
+[0] tf3-2.log  node node_modules/vitest/vitest.mjs run apps/sim-cli/city-experience.test.ts packages/oot-content/city-transactions.test.ts packages/oot-platform/city-attendance.test.ts --reporter=verbose
+[0] activation-1.log  node harness/m6/R13/443fd8f/platform-03/activation.mjs
+[0] check-1.log  pnpm check
+[0] manifest.json  node --import tsx harness/phase2/manifest.mjs
+[0] verify.log  node harness/m6/R13/443fd8f/platform-03/verify.mjs

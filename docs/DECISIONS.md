@@ -121,3 +121,5 @@ D072（2026-12-25）机构定义只复制白名单和各自数组。信任和压
 D073（2026-12-25）初次入城和显式映射可发首公告。旧邀请 ID 为 UNKNOWN_FALLBACK，过期 FALLBACK_EXPIRED，已处理 FALLBACK_CLOSED，资格不再满足 FALLBACK_INELIGIBLE。仅未开启规则或尚未入城报告 CITY_LOCKED。R13 领域能力限显式传入切片的测试。[证据](../harness/m6/R13/b5fc7bc/transactions-01/summary.md)。
 
 D074（2026-12-25）仅候选 office-2-city-v1 接受已登记的完整原始来源。旧 v1 起点无前史时只提供预览。确认前不占槽，确认只向空手动槽写一次，不触发加载。两份旧版闭包固定原 Git 对象和锁定依赖，使用项目构建的可信发行清单。生产仍为 office-2，R15 负责迁移界面、载入保护和冷启动。[证据](../harness/m6/R13/5c2a8e3/migration-02/summary.md)。
+
+D075（2026-12-25）城市协议继续使用 v1。Core 排序和试算，平台只投影公开字段，芯片和预览以 revision、lineageId、tenderVersion、draftKey 关联。正式单优先的条件估算不抽样，不运行评标。新闻与回执索引分开。D 按一问上限 3，获选预付为零，签约取实际分。[证据](../harness/m6/R13/443fd8f/platform-03/summary.md)。

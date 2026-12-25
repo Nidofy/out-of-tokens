@@ -13,6 +13,7 @@ const clamp = (n:number) => Math.max(0, Math.min(100, round(n)));
 type WorkItem = Pick<Job,'deadline'|'id'|'template'|'team'|'work'|'progress'|'weighted'|'defects'|'reviewCoverage'> & Partial<Pick<Job,'phase'|'cityTerms'>>;
 interface Execution {
     events:DomainEvent[];
+    projection?:boolean;
     quality:()=>number;
     multiplier:number;
     target:string|undefined;
@@ -157,10 +158,10 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
         if (available < cost) {
             stops.push({job:j.id,character:a.id,mode:m.mode,shortage:round(cost-available),
                 until:demo?lastProductionSlot(demo.tender.closeSlot):j.deadline});
-            execution?.events.push({ type: 'OutOfTokens', message: a.id+' 资源不足，停工' });
+            if(!execution?.projection)execution?.events.push({ type: 'OutOfTokens', message: a.id+' 资源不足，停工' });
             continue;
         }
-        if(demo && factors && execution){
+        if(demo && factors && execution && !execution.projection){
             const stable=duos.filter(d=>d.id!=='mistral-seedance');
             const wp=demoOutput(c,j,v,[...factors,duoEfficiency(stable,a.id)],[v.rhythm[0]??1,v.rhythm[1]??1]);
             recordReference(demo,m,v,wp,s.absoluteSlot);
@@ -172,8 +173,8 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
         spent.push(entry);
         worked.add(a.id);
         if (execution) {
-            s.resources.push(entry);
-            execution.events.push({ type: 'ResourceSpent', message: `${a.id}: ${cost} ${m.mode === 'cloud' ? 'T' : '本地算力'}，${demo?'样机':'委托'} ${j.id}` });
+            if(!execution.projection)s.resources.push(entry);
+            if(!execution.projection)execution.events.push({ type: 'ResourceSpent', message: `${a.id}: ${cost} ${m.mode === 'cloud' ? 'T' : '本地算力'}，${demo?'样机':'委托'} ${j.id}` });
             s.tokensUsed = round(s.tokensUsed + cost);
             if (s.campaign) {s.campaign.relations[a.id]!.xp++;if((c.campaign?.maxChapter??0)>=2)s.campaign.relations[a.id]!.stress=clamp(s.campaign.relations[a.id]!.stress+4);}
             a.energy = clamp(a.energy - duoEnergyCost(workEnergyCost(s.absoluteSlot,station.energyCost),duos,a.id));
@@ -187,10 +188,10 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
             const delivered = Math.min(units, Math.max(0, j.work - j.progress));
             j.progress = round(j.progress + delivered);
             j.weighted = round(j.weighted + delivered * matching);
-            if (execution && m.role === 'worker' && execution.quality() < 0.25 * (owns(s, 'rag') ? 1 - .25 * (toolReady ? 2 : 1) : 1) * (owns(s, 'search') && tRecall(c, j) ? 1 - .2 * (toolReady ? 2 : 1) : 1) * (1 - v.stability / 10) * (energy === 0.6 ? 1.5 : 1) * (overloaded ? 1.5 : 1))
+            if (execution && !execution.projection && m.role === 'worker' && execution.quality() < 0.25 * (owns(s, 'rag') ? 1 - .25 * (toolReady ? 2 : 1) : 1) * (owns(s, 'search') && tRecall(c, j) ? 1 - .2 * (toolReady ? 2 : 1) : 1) * (1 - v.stability / 10) * (energy === 0.6 ? 1.5 : 1) * (overloaded ? 1.5 : 1))
                 { if(defectGuard>0)defectGuard--;else j.defects++; }
         }
-        if (execution && m.role === 'reviewer') {
+        if (execution && !execution.projection && m.role === 'reviewer') {
             j.reviewCoverage = round(j.reviewCoverage + (j.progress - progressBefore) * matching * 10);
             const defects = j.defects;
             for (let n = 0; n < defects; n++)
@@ -222,6 +223,7 @@ export function scheduleWork(s:State,c:Content,execution?:Execution):WorkFrame {
         j.review = round(j.reviewCoverage / Math.max(1, j.progress));
         if (j.progress >= j.work) {
             j.status = 'review';
+            if(execution.projection)continue;
             j.quality = clamp(100 * j.weighted / Math.max(1, j.progress) + j.review + j.qualityBonus + duoValue(duos,'quality') - 8 * j.hidden - 6 * j.defects + (execution.quality() * 10 - 5));
             execution.events.push({ type: 'Ready', message: `${j.id} 待交付，质量 ${j.quality}` });
         }
@@ -285,9 +287,14 @@ function runDemos(s:State,c:Content,frame:WorkFrame,execution?:Execution) {
             progress:d.progress,weighted:d.weighted,defects:d.defects,reviewCoverage:0};
         const run:DemoRun={tender:t,referencePool:{...frame.pool},contributors:[],normalizedRefWP:0};
         // Formal event effects and quality draws must not cross this boundary.
-        const commit=execution?{events:execution.events,quality:()=>drawCity(city.rng,'demo')/4294967296,
+        const commit=execution?.projection?execution:execution?{events:execution.events,quality:()=>drawCity(city.rng,'demo')/4294967296,
             multiplier:1,tokenRate:1,eventJob:undefined,target:undefined}:undefined;
         const duos=runItem(s,c,work,frame,commit,run);
+        if(execution?.projection){
+            d.progress=work.progress;
+            if(work.progress>=work.work)t.status='ready';
+            continue;
+        }
         if(!commit || !run.contributors.length)continue;
         const complete=work.progress>=work.work;
         if(!complete || d.actorSlots===0){

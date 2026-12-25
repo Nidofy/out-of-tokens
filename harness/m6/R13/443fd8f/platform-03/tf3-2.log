@@ -1,0 +1,27 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ✓ packages/oot-platform/city-attendance.test.ts > A06 preview, resolve, learning and replay use pre-slot attendance, quota 0 6ms
+ ✓ packages/oot-platform/city-attendance.test.ts > A06 preview, resolve, learning and replay use pre-slot attendance, quota 50 1ms
+ ✓ packages/oot-platform/city-attendance.test.ts > A06 team suggestions do not reassign a demo owner or a live representative 1ms
+ ✓ packages/oot-platform/city-attendance.test.ts > A07 suggestions and forecast price the actual shortfall after earlier work 2ms
+ ✓ packages/oot-content/city-transactions.test.ts > A05 · entry posts once and a natural week does not move the next issue 84ms
+ ✓ packages/oot-content/city-transactions.test.ts > A04,A07,A08 · atomic scout, one-person proof, revision, withdrawal and no extra cost 47ms
+ ✓ packages/oot-content/city-transactions.test.ts > A03,A04,A10 · selected is unpaid, scope cap, stable advance, delivery and no repeated trust 47ms
+ ✓ packages/oot-content/city-transactions.test.ts > A08 · abandoned and expired bids still settle once, even if all rivals pass 37ms
+ ✓ packages/oot-content/city-transactions.test.ts > A04,A08 · free written answer, lost bid, decline and automatic succession 109ms
+ ✓ packages/oot-content/city-transactions.test.ts > A10 · confirmation rechecks liquidity, scope growth, no double penalty on timeout 42ms
+ ✓ packages/oot-content/city-transactions.test.ts > A09 · private preference and budget mutations cannot change a sealed rival or its cursor 31ms
+ ✓ packages/oot-content/city-transactions.test.ts > E06 · no natural offer, decline, next window and single 20+20 emergency job 45ms
+ ✓ packages/oot-content/city-transactions.test.ts > A05 · pending advance is not a boundary, only successful choose closes the tender 34ms
+ ✓ packages/oot-content/city-transactions.test.ts > E06 · natural eligibility latches even after rejection, later empty windows can issue again 39ms
+ ✓ packages/oot-content/city-transactions.test.ts > A08 · close-slot completion expires and cannot be submitted retrospectively 43ms
+ ✓ packages/oot-content/city-transactions.test.ts > T4-R01-06 · city opt-in disables a paid legacy bid atomically 33ms
+ ✓ apps/sim-cli/city-experience.test.ts > A04/A05/A09 · 100 independent plans, late windows, no private score, RNG or write through 267ms
+ ✓ apps/sim-cli/city-experience.test.ts > A07–A11 · qwen, natural offer, proof, hearing, contract and prefix identity 330ms
+ ✓ apps/sim-cli/city-experience.test.ts > A07–A11 · kimi, natural offer, proof, hearing, contract and prefix identity 426ms
+
+ Test Files  3 passed (3)
+      Tests  19 passed (19)
+   Start at  14:19:47
+   Duration  2.01s (transform 966ms, setup 0ms, import 1.59s, tests 1.63s, environment 0ms)

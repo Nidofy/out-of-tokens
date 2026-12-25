@@ -1,3 +1,14 @@
+import {cloneForPlanning} from './clone.js';
+import type {State,Content} from '../model.js';
+import type {DemoStyle,DemoTier,DemoMember,TenderState} from './model.js';
+import type {WorkStop} from './scheduler.js';
+import {checkedCommand,projectCrewSlot} from '../simulation.js';
+import {liquidCash} from '../economy.js';
+import {scoutWindow} from './availability.js';
+import {definition,rules} from './invariants.js';
+import {defenseTerms,slack} from './defense.js';
+import {totalWP} from './contract.js';
+import {dispatchCity,validatePrice} from './tender.js';
 import type { CityAction, CityCommand, FallbackOffer } from './model.js';
 
 // Inspect the original payload: structuredClone and JSON can silently drop keys.
@@ -78,4 +89,153 @@ export function parseCity(v: Fields): CityCommand {
 // R10 never fabricates an invitation, a date or an active city, even for a test state.
 export function closedChapterOffers(): { fallbackOffer: FallbackOffer | null; nextFallbackCheckSlot: number | null } {
     return {fallbackOffer:null,nextFallbackCheckSlot:null};
+}
+
+
+export type PlanKind='intel'|'demo'|'defense'|'contract';
+interface DemoPlan {style?:DemoStyle;tier?:DemoTier;team?:readonly Readonly<DemoMember>[];assetId?:string}
+interface Plan extends DemoPlan {
+    tenderId:string;expectedVersion:number;actorId?:string;focus?:string;pricePermille?:number;
+    round?:number;optionId?:string;speakerId?:string;leadId?:string;
+}
+
+function action(plan:Plan,kind:PlanKind,t:TenderState){
+    const common={type:'city',tenderId:plan.tenderId,expectedVersion:plan.expectedVersion};
+    if(kind==='intel')return {...common,action:'scout',actorId:plan.actorId,focus:plan.focus};
+    if(kind==='contract')return {...common,action:'confirm-contract'};
+    if(kind==='defense')return {...common,action:'defend-round',round:plan.round,optionId:plan.optionId,
+        ...(plan.speakerId!==undefined?{speakerId:plan.speakerId}:{}),...(plan.leadId!==undefined?{leadId:plan.leadId}:{})};
+    if(t.status==='ready'||t.status==='submitted')return {...common,
+        action:t.status==='ready'?'submit-bid':'revise-bid',pricePermille:plan.pricePermille};
+    return {...common,action:'start-demo',style:plan.style,tier:plan.tier,team:plan.team,
+        ...(plan.assetId!==undefined?{assetId:plan.assetId}:{})};
+}
+
+function signability(s:State,c:Content,t:TenderState,kind:PlanKind,optionId?:string){
+    const base=kind==='defense'&&t.status==='hearing'?t.defense?.draftTerms:
+        kind==='contract'&&t.status==='offered'?t.offer?.terms:undefined;
+    if(!base)return;
+    const next=kind==='defense'?defenseTerms(c,t,optionId??''):{terms:base,delta:null};
+    const crisis=liquidCash(s)<0,blocked=crisis&&totalWP(next.terms)>4000;
+    return {canSignNow:!blocked,...(blocked?{reason:'CRISIS_WP_CAP' as 'CRISIS_WP_CAP'|'OFFER_CLOSED'}:{}),
+        totalWPBefore:totalWP(base)/100,totalWP:totalWP(next.terms)/100,
+        firstPhaseWPBefore:base.phases[0]!.committedWP/100,firstPhaseWP:next.terms.phases[0]!.committedWP/100,
+        slackBefore:slack(t,base),slackAfter:slack(t,next.terms),crisisCapWP:crisis?40:null,scoreDelta:next.delta};
+}
+function trial(s:State,c:Content,raw:unknown){
+    const cmd=checkedCommand(s,raw,c);
+    if(cmd.type!=='city')throw Error('INVALID_CITY_COMMAND');
+    dispatchCity(s,c,cmd,[],()=>{throw Error('Unexpected preview payment')},true);
+}
+function estimate(s:State,c:Content,t:TenderState){
+    let actorSlots=0;
+    const shortages:WorkStop[]=[];
+    while(s.absoluteSlot+1<t.closeSlot){
+        const frame=projectCrewSlot(s,c);
+        actorSlots+=frame.spent.filter(r=>r.job===t.demo!.id).length;
+        shortages.push(...frame.stops.filter(stop=>stop.job===t.demo!.id));
+        if(t.demo!.progress>=t.demo!.targetWP/100)return {actorSlots,shortages,ready:s.absoluteSlot};
+    }
+    return {actorSlots,shortages,ready:null};
+}
+interface PreviewResult {
+    error?:string;actorSlots?:number;shortages?:WorkStop[];risk?:string;
+    timing?:{reportAt:number;lastSubmitSlot:number;remainingWorkSlots:number;earliestReadySlot:number|null;risk?:string};
+    terms?:NonNullable<ReturnType<typeof signability>>;
+    energy?:{actorId:string;amount:number}[];
+    priceRange?:[number,number];
+}
+const reason=(e:unknown)=>e instanceof Error&&/^[A-Z_]+$/.test(e.message)?e.message:'INVALID_CITY_COMMAND';
+export function planCity(original:State,c:Content,kind:PlanKind,input:Plan):PreviewResult {
+    const result:PreviewResult={};
+    try{
+        const s=cloneForPlanning(original),city=s.campaign?.city;
+        if(!city||!c.campaign?.city?.rules)return {error:'CITY_LOCKED'};
+        if(!Object.hasOwn(city.tenders,input.tenderId))return {error:'UNKNOWN_TENDER'};
+        const t=city.tenders[input.tenderId]!;
+        const cmd=action(input,kind,t);
+        checkedCommand(s,cmd,c);
+        if(t.version!==input.expectedVersion)return {error:'STALE_TENDER'};
+        const def=definition(c,t);
+        if(kind==='defense'||kind==='contract'){
+            const terms=signability(s,c,t,kind,input.optionId);
+            if(terms)result.terms=terms;
+        }
+        if(kind==='demo'){
+            result.priceRange=[Math.min(...rules(c).pricesPermille),def.maxPermille];
+            if(input.pricePermille!==undefined)validatePrice(c,t,input.pricePermille);
+        }
+        if(kind==='intel'){
+            const w=scoutWindow(s.absoluteSlot,t.closeSlot);
+            result.timing={reportAt:w.reportAt,lastSubmitSlot:t.closeSlot-1,remainingWorkSlots:w.remainingWorkSlots,
+                earliestReadySlot:null,...(w.tooLate?{risk:'INTEL_TOO_LATE'}:{})};
+        }
+        trial(s,c,cmd);
+        result.energy=s.actors.flatMap((a,i)=>{
+            const amount=original.actors[i]!.energy-a.energy;
+            return amount>0?[{actorId:a.id,amount}]:[];
+        });
+        if(kind==='intel'&&result.timing){
+            result.actorSlots=1;
+            if(!result.timing.remainingWorkSlots)result.timing.risk='NO_SUBMIT_WINDOW';
+            else if(!input.team||!input.style||!input.tier)result.timing.risk='DEMO_NOT_CONFIGURED';
+            else {
+                projectCrewSlot(s,c);
+                try{
+                    trial(s,c,action(input,'demo',t));
+                    const forecast=estimate(s,c,t);
+                    result.timing.earliestReadySlot=forecast.ready;
+                    result.shortages=forecast.shortages;
+                    if(forecast.ready===null)result.timing.risk='DEMO_TOO_LATE';
+                }catch(e){result.timing.risk=reason(e)}
+            }
+        }else if(kind==='demo'&&t.status==='building'){
+            const forecast=estimate(s,c,t);
+            result.actorSlots=forecast.actorSlots;
+            result.shortages=forecast.shortages;
+            if(forecast.ready===null)result.risk='DEMO_TOO_LATE';
+        }else if(kind==='defense')result.actorSlots=result.energy.length;
+    }catch(e){
+        result.error=reason(e);
+        if(result.terms&&kind==='contract'&&result.terms.canSignNow)
+            result.terms={...result.terms,canSignNow:false,reason:'OFFER_CLOSED'};
+    }
+    return result;
+}
+
+
+const compare=(a:string,b:string)=>a<b?-1:a>b?1:0;
+export function cityOrder(s:State,c:Content){
+    const city=s.campaign!.city!,slot=s.absoluteSlot;
+    const orgs=c.campaign!.city!.organizations.slice().sort((a,b)=>compare(a.districtId,b.districtId)||compare(a.id,b.id));
+    const rank=new Map(orgs.map((o,i)=>[o.id,i]));
+    const tenders=Object.values(city.tenders).sort((a,b)=>rank.get(a.orgId)!-rank.get(b.orgId)!||compare(a.id,b.id));
+    const todos:{tenderId:string;kind:'scout-return'|'submit'|'hearing'|'sign'|'demo-ready';dueSlot:number}[]=[];
+    const active=Object.values(city.deployments).filter(x=>x.status==='active').sort((a,b)=>compare(a.id,b.id));
+    for(const d of active)todos.push({tenderId:d.tenderId,kind:'scout-return',dueSlot:d.until});
+    const open=!s.bankrupt&&!s.pending&&(!s.campaign?.finale?.ending||s.campaign.finale.endless);
+    const available=new Map<string,CityAction[]>();
+    for(const t of tenders){
+        const tenderId=t.id,actions:CityAction[]=[];
+        if(t.status==='hearing'){
+            todos.push({tenderId,kind:'hearing',dueSlot:t.defense!.until});
+            if(slot<t.defense!.until)actions.push('defend-round');
+        }else if(t.status==='offered'){
+            todos.push({tenderId,kind:'sign',dueSlot:t.offer!.offerUntil});
+            if(slot<t.offer!.offerUntil)actions.push('confirm-contract','decline-contract');
+        }else if(slot<t.closeSlot){
+            if(['open','building','ready'].includes(t.status))
+                todos.push({tenderId,kind:t.status==='ready'?'demo-ready':'submit',dueSlot:t.closeSlot});
+            if(t.status==='open'){
+                if(!city.deployments[tenderId+':'+rules(c).scout.id]&&!scoutWindow(slot,t.closeSlot).tooLate)actions.push('scout');
+                if(!active.some(d=>d.tenderId===tenderId))actions.push('start-demo');
+            }
+            if(t.status==='building'||t.status==='ready')actions.push('abandon-demo');
+            if(t.status==='ready')actions.push('submit-bid');
+            if(t.status==='submitted')actions.push('revise-bid','withdraw-bid');
+        }
+        available.set(tenderId,open?actions.filter(a=>rules(c).actions.includes(a)):[]);
+    }
+    todos.sort((a,b)=>a.dueSlot-b.dueSlot||compare(a.tenderId,b.tenderId));
+    return {orgs:orgs.map(o=>o.id),tenders:tenders.map(t=>t.id),todos,available};
 }

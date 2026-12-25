@@ -163,6 +163,7 @@ export interface CityState {
     deployments: Record<string, CityDeployment>; intelligence: Record<string, IntelReport>;
     assets: Record<string, { templateFamily: string; evidenceIds: string[] }>;
     achievements: { legacyWin: boolean; majorDelivered: boolean };
+    receiptIndex?: CityState['history'];
     history: { eventId: string; slot: number; kind: string; tenderId?: string; jobId?: string; amount?:number }[];
 }
 

@@ -1,5 +1,5 @@
 import { suggestAssignmentsFromSnapshot } from './suggestions.js';
-import { closedCityPreview, ExperienceProjection, rebuildExperience } from './experience-projection.js';
+import { projectCity, previewCity, ExperienceProjection, rebuildExperience } from './experience-projection.js';
 import { createInitialState, dispatchCommand, getViewModel, forecastAssignment, activityEffects, previewPeriod, explainCapacity, explainDuos, explainMoney } from 'oot-core';
 import type { Command, Content, DomainEvent, State, Member } from 'oot-core';
 import { saveBrowser, restoreBrowser, migrateSaveBrowser, applyMigrationSnapshot } from 'oot-persistence/browser';
@@ -34,11 +34,11 @@ export class GameSession implements ExperienceSession, CityExperience {
     private identity() { return {contract:EXPERIENCE_CONTRACT,contentVersion:this.content.version,revision:this.revision,lineageId:this.lineage}; }
     // Protocol support only. UI access also requires a non-null city view.
     get cityContract(): 1 { return 1; }
-    getCityView(): CityPublicView | null { return null; }
-    previewIntelAction(input: ScoutDraft) { return closedCityPreview(this.identity(),input); }
-    previewDemoBid(input: DemoBidDraft) { return closedCityPreview(this.identity(),input); }
-    previewDefense(input: AnswerDraft) { return closedCityPreview(this.identity(),input); }
-    previewContract(input: ContractDraft) { return closedCityPreview(this.identity(),input); }
+    getCityView(): CityPublicView | null { return projectCity(this.state,this.content,this.identity()); }
+    previewIntelAction(input: ScoutDraft) { return previewCity(this.state,this.content,this.identity(),'intel',input); }
+    previewDemoBid(input: DemoBidDraft) { return previewCity(this.state,this.content,this.identity(),'demo',input); }
+    previewDefense(input: AnswerDraft) { return previewCity(this.state,this.content,this.identity(),'defense',input); }
+    previewContract(input: ContractDraft) { return previewCity(this.state,this.content,this.identity(),'contract',input); }
     suggestAssignments(jobId:string,draft:Draft):SuggestResult { return suggestAssignmentsFromSnapshot(this.content,this.workerSnapshot(),jobId,draft); }
     explainActorCapacity(actorId:string):CapacityExplanation { return {...this.identity(),...explainCapacity(this.state,this.content,actorId)}; }
     explainTeamDuos(jobId:string,draft:Draft):DuoExplanation { return {...this.identity(),jobId,draftKey:draft.draftKey,duos:explainDuos(this.state,this.content,jobId,draft.team)}; }

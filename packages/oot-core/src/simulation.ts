@@ -1,4 +1,4 @@
-import {activate,effectiveTerms,penaltyOf,applyPhaseTerms,checkDeployment} from './city/contract.js';
+import {activate,effectiveTerms,reworkOf,penaltyOf,applyPhaseTerms,checkDeployment} from './city/contract.js';
 import {dispatchCity} from './city/tender.js';
 import {enterCity,resolveMarket,finishDelivery} from './city/market.js';
 import {observeFallback,respondFallback,chapterOffers} from './chapter-goal.js';
@@ -72,11 +72,7 @@ export function createStateBase(c: Content, seed: number): State {
 const active = (j: Job) => j.status === 'working' || j.status === 'accepted' || j.status === 'review' || j.status === 'waiting';
 function version(c: Content, a: Actor, s?: State, mode?: Member['mode']): Version { return s ? effectiveVersion(s, c, a, mode) : c.versions.find(v => v.id === a.version)!; }
 function breach(s: State, c: Content, j: Job) { const p=effectiveTerms(j,j.phase,c); money(s, -j.advance - (p?penaltyOf(p)/100:c.commissions.find(t => t.id === j.template)!.reward * balance(c).rewardScale * 0.3), `breach:${j.id}`); j.status = 'breached'; s.reputation = Math.max(0, s.reputation - 8); }
-function resolve(s: State, c: Content, events: DomainEvent[], multiplier = 1, target?: string, eventJob?: string, tokenRate = 1) {
-    for (const j of s.jobs)
-        if (j.status === 'waiting' && s.absoluteSlot >= j.resumeAt)
-            j.status = 'working';
-    const {worked}=scheduleWork(s,c,{events,quality:()=>draw(s,'quality'),multiplier,target,eventJob,tokenRate});
+function finishCrewSlot(s:State,c:Content,worked:Set<string>){
     for (const id of s.overtime) {
         const a = s.actors.find(a => a.id === id)!;
         a.lastOvertimeSlot = s.absoluteSlot;
@@ -102,11 +98,30 @@ function resolve(s: State, c: Content, events: DomainEvent[], multiplier = 1, ta
             j.status = 'working';
     s.overtime = [];
     s.pending = null;
+}
+function refreshQuota(s:State,c:Content){
+        s.quota = (s.absoluteSlot >= 8 ? balance(c).upgradedQuota : balance(c).dailyQuota) + (owns(s,'tokenbank') ? Math.floor(s.quota*.2) : 0) + [0,120,300][s.campaign?.subscription ?? 0]!;
+}
+/** For a detached planning copy only. No quality, event, board, or market draws. */
+export function projectCrewSlot(s:State,c:Content){
+    const frame=scheduleWork(s,c,{projection:true,events:[],quality:()=>{throw Error('Unexpected forecast draw')},
+        multiplier:1,target:undefined,eventJob:undefined,tokenRate:1});
+    finishCrewSlot(s,c,frame.worked);
+    if(s.absoluteSlot%4===0)refreshQuota(s,c);
+    reserveOffice(s,c);
+    return {stops:frame.stops,spent:frame.spent};
+}
+function resolve(s: State, c: Content, events: DomainEvent[], multiplier = 1, target?: string, eventJob?: string, tokenRate = 1) {
+    for (const j of s.jobs)
+        if (j.status === 'waiting' && s.absoluteSlot >= j.resumeAt)
+            j.status = 'working';
+    const {worked}=scheduleWork(s,c,{events,quality:()=>draw(s,'quality'),multiplier,target,eventJob,tokenRate});
+    finishCrewSlot(s,c,worked);
     for (const j of s.jobs)
         if (active(j) && s.absoluteSlot > j.deadline + Math.floor(j.duration / 2))
             breach(s, c, j);
     if (s.absoluteSlot % 4 === 0) {
-        s.quota = (s.absoluteSlot >= 8 ? balance(c).upgradedQuota : balance(c).dailyQuota) + (owns(s,'tokenbank') ? Math.floor(s.quota*.2) : 0) + [0,120,300][s.campaign?.subscription ?? 0]!;
+        refreshQuota(s,c);
         if (liquidCash(s) < 0)
             for (const a of s.actors)
                 a.mood = clamp(a.mood - 5);
@@ -182,14 +197,18 @@ export function prepareClarification(s: State, c: Content, cmd: Extract<Command,
     a.energy -= 15;
     return a;
 }
+export function checkedCommand(original:State,input:unknown,c:Content){
+    const cmd = parse(input);
+    requireRule(!original.bankrupt || cmd.type === 'restart', 'BANKRUPT');
+    requireRule(!original.campaign?.finale?.ending || original.campaign.finale.endless || (cmd.type==='campaign' && ['endless','visit'].includes(cmd.action)), 'ENDING_FINISHED');
+    requireRule(original.engineVersion === engineVersion && original.contentVersion === c.version, 'VERSION_MISMATCH');
+    requireRule(!original.pending || cmd.type === 'choose', 'PENDING_CHOICE');
+    return cmd;
+}
 export function dispatchCommand(original: State, input: unknown, c: Content): Result {
     const events: DomainEvent[] = [];
     try {
-        const cmd = parse(input);
-        requireRule(!original.bankrupt || cmd.type === 'restart', 'BANKRUPT');
-        requireRule(!original.campaign?.finale?.ending || original.campaign.finale.endless || (cmd.type==='campaign' && ['endless','visit'].includes(cmd.action)), 'ENDING_FINISHED');
-        requireRule(original.engineVersion === engineVersion && original.contentVersion === c.version, 'VERSION_MISMATCH');
-        requireRule(!original.pending || cmd.type === 'choose', 'PENDING_CHOICE');
+        const cmd = checkedCommand(original,input,c);
         if (cmd.type === 'restart') {
             requireRule(original.bankrupt, 'NOT_BANKRUPT');
             const fresh = createInitialState(c, original.seed);
@@ -367,7 +386,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
                 j.hidden = 0;
                 j.defects = 0;
                 const p=effectiveTerms(j,j.phase,c);
-                j.work = round(j.work + (p?Math.round(p.reworkBaseWP*20/100)/100:t.workload*0.2));
+                j.work = round(j.work + (p?reworkOf(p):t.workload*0.2));
                 j.status = 'working';
             }
         }

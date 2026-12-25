@@ -27,6 +27,7 @@ export function pricePhase(rewardCents:number,templateCents:number,taken:number,
         factorNum:checked(num/a),factorDen:checked(den/a)};
 }
 export const advanceOf=(phase:ContractPhase,rate:number)=>ratio(BigInt(phase.feeCents)*BigInt(rate),1000n);
+export const reworkOf=(phase:ContractPhase)=>ratio(BigInt(phase.reworkBaseWP)*20n,100n)/100;
 export const penaltyOf=(phase:ContractPhase)=>ratio(BigInt(phase.penaltyBaseCents)*300n,1000n);
 export const totalWP=(terms:ContractTerms)=>terms.phases.reduce((n,p)=>n+p.committedWP,0);
 export function publicTerms(c:Content,t:TenderState){
@@ -111,7 +112,7 @@ export function activate(s:State,c:Content,j:Job,t:Template,pay:Pay){
     }
     pay(s,j.advance,'advance:'+j.id);
 }
-export function sign(s:State,c:Content,t:TenderState,pay:Pay){
+export function sign(s:State,c:Content,t:TenderState,pay:Pay,preview=false){
     const terms=t.offer!.terms,template=c.commissions.find(item=>item.id===t.templateId);
     check(template&&terms.tenderId===t.id&&terms.orgId===t.orgId&&terms.sourceKind===t.kind&&
         terms.phases.length>0&&Number.isSafeInteger(totalWP(terms)),'INVALID_CONTRACT');
@@ -119,6 +120,12 @@ export function sign(s:State,c:Content,t:TenderState,pay:Pay){
         (terms.sourceId&&j.cityTerms?.sourceId===terms.sourceId)),'CONTRACT_EXISTS');
     const j=postedJob(template,'job:'+t.id,s.absoluteSlot);
     j.cityTerms={...terms,evidenceIds:[...terms.evidenceIds],riskFlags:[...terms.riskFlags],phases:terms.phases.map(p=>({...p}))};
+    if(preview){
+        const error=canAccept(s,j,template);
+        if(error)throw Error(error);
+        for(let i=0;i<terms.phases.length;i++)effectiveTerms(j,i,c);
+        return j;
+    }
     activate(s,c,j,template,pay);
     s.jobs.push(j);
     t.jobId=j.id;
