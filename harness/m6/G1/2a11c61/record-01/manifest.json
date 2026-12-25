@@ -1,0 +1,22 @@
+{
+  "base": "04748e11a746e3f818912776523521e9f3eba378",
+  "target": "2a11c61683de2dc333190b8176a3ed1570d4aa0c",
+  "stage": "G1",
+  "node": "v24.16.0",
+  "files": [
+    "docs/DECISIONS.md",
+    "docs/M6_ACCEPTANCE.md",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/G1/5692ff4/recheck-01/browser.log",
+    "harness/m6/G1/5692ff4/recheck-01/layout.log",
+    "harness/m6/G1/5692ff4/recheck-01/summary.md"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/R16/7b2199c/followup-01/verify.mjs"
+  ]
+}
