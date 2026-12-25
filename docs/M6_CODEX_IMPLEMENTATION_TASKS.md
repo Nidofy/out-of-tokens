@@ -199,7 +199,7 @@ T0 另维护台账、证据及检查点。禁止改 Persistence、Content、生�
 
 ### R16　T0 集成，T2 零字节美术与体验收口，T4 审查首玩
 
-2026-12-26 **R16 独立审查修订本地通过（已归档 [T4 报告](../harness/reviews/m6-r16-7b2199c-t4.md)，G1 仍待真人 P01 与新 SHA 独审）。** 针对 `7b2199c` 的 `CONDITIONAL PASS` 审查来件闭环全部 3 项 P2 与 2 项 P3（`R16-T4-01`~`05`）：主工作树 114 份 `w/mixed` 跟踪文件归一化纯 LF、受控 `SafeImg`/`CrewPortrait` 延后表情 404 回退核心默认头像且杜绝 `.hidden` 节点污染、S5 复用 `defaultMemberMode` 同步纯云端模式并补单槽双人 0 产出预警、S6/S7 接入 `happy` 表情/实际履约伙伴/`50 WP` 动态页头/单次落印动效、实装 S5 方案定位与报价分段按钮并同步升级 `surface.mjs` 选择器、`390×844` 顶栏收敛单行 `57px`。79 文件 768 项全检、两组严格 `tsc`、R16/R15 对抗探针、108 格布局、10 张实拍与全套回归全绿，新增美术 0 B。 [修订证据](../harness/m6/R16/7b2199c/followup-01/summary.md)。
+2026-12-26 **R16 独立审查修订固定为 [5692ff4](../harness/reviews/m6-r16-5692ff4-packet.md)（已归档 [T4 报告](../harness/reviews/m6-r16-7b2199c-t4.md)，G1 仍待真人 P01 与 `5692ff4` 独审）。** 针对 `7b2199c` 的 `CONDITIONAL PASS` 审查来件闭环全部 3 项 P2 与 2 项 P3（`R16-T4-01`~`05`）：主工作树 114 份 `w/mixed` 跟踪文件归一化纯 LF（并在 `5692ff4` 独立分离工作树复验 `verify.mjs` PASS）、受控 `SafeImg`/`CrewPortrait` 延后表情 404 回退核心默认头像且杜绝 `.hidden` 节点污染、S5 复用 `defaultMemberMode` 同步纯云端模式并补单槽双人 0 产出预警、S6/S7 接入 `happy` 表情/实际履约伙伴/`50 WP` 动态页头/单次落印动效、实装 S5 方案定位与报价分段按钮并同步升级 `surface.mjs` 选择器、`390×844` 顶栏收敛单行 `57px`。79 文件 768 项全检、两组严格 `tsc`、R16/R15 对抗探针、108 格布局、10 张实拍与全套回归全绿，新增美术 0 B。 [修订证据](../harness/m6/R16/7b2199c/followup-01/summary.md)。
 
 2026-12-25 **R16 工程集成、零字节美术收口与 P01 工程对照本地通过（G1 待真人 P01 与 T4 独审）。** 基于 `36069f2` 完成既有美术零字节接入与紧凑顶栏收口、两单初始四人/专长路径与单决策翻转、Kimi/双人对照、9 条 CLI 重放与 16 张跨端实拍；768 项全检、108 格布局、全套回归与 LF `verify.mjs` 全绿，新增美术 0 B。 [R16 证据](../harness/m6/R16/36069f2/integration-01/summary.md)。
 
