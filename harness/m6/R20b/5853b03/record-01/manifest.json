@@ -1,0 +1,32 @@
+{
+  "base": "34e44130f750288043cb57089641e4975240f095",
+  "target": "5853b030cf2ea6b2c141405ffaf6753652eccdc4",
+  "stage": "R20b",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/src/console.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/scenarios/market.mjs",
+    "packages/oot-content/city-market.test.ts",
+    "packages/oot-core/src/city/client-state.ts",
+    "packages/oot-core/src/city/contract.ts",
+    "packages/oot-core/src/city/defense.ts",
+    "packages/oot-core/src/city/intelligence.ts",
+    "packages/oot-core/src/city/market.ts",
+    "packages/oot-core/src/city/model.ts",
+    "packages/oot-core/src/city/preview.ts",
+    "packages/oot-core/src/city/rival-economy.ts",
+    "packages/oot-core/src/city/tender.ts",
+    "packages/oot-platform/src/experience-contract.ts",
+    "packages/oot-platform/src/experience-projection.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/scenarios/market.mjs",
+    "pnpm exec vitest run packages/oot-content/city-market.test.ts"
+  ]
+}
