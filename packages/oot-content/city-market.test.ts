@@ -180,3 +180,68 @@ test('A09 · the same public announcement seals identically under private differ
     if(org.kind!=='rival-studio')org.pressure.scope=650;
     expect(posted(old).t.publicTags).toContain('pressure-scope');
 });
+
+test('R20-T4-01 · two subcontract deliveries unlock a full direct contract without any public bid',()=>{
+    const g=game(140,3),all=()=>Object.values(g.city().tenders);
+    const sources=[];
+    for(const offset of [140,196]){
+        g.until(offset);
+        const source=all().find(t=>t.postedAt===offset&&t.kind==='public')!;
+        expect(source.templateId).toBe('book-offline');
+        source.marketResolved=true;source.status='expired';source.publicWinner='budget';
+        const studio=g.city().rivals.budget!;
+        studio.relation=60;
+        studio.projects=[{sourceId:source.id,phaseStart:offset,dueSlot:offset+1,phaseIndex:0,remainingWork:1200,
+            costCents:1200,feeCents:100000,reservedHeads:1,rescueIssued:false}];
+        g.until(offset+1);
+        const t=all().find(t=>t.postedAt===offset+1&&t.kind==='subcontract')!;
+        sources.push(t.id);
+        g.send({type:'city',action:'confirm-contract',tenderId:t.id,expectedVersion:t.version});
+        const job='job:'+t.id;
+        g.send({type:'assign',job,team:[{character:'qwen',role:'worker',mode:'local'},
+            {character:'bluewhale',role:'reviewer',mode:'local'}]});
+        g.until(offset+2);
+        g.send({type:'deliver',job});
+        expect(g.city().tenders[t.id]!.status).toBe('fulfilled');
+    }
+    expect(g.city().organizations['book-house']).toMatchObject({trust:66,onTimeCount:2});
+    g.until(224);
+    expect(all().some(t=>t.submitted)).toBe(false);
+    const invites=all().filter(t=>t.kind==='direct');
+    expect(invites).toHaveLength(1);
+    const t=invites[0]!;
+    expect(t.offer?.terms).toMatchObject({sourceId:sources[1],major:true,
+        phases:[{shareNum:4000,shareDen:4000,feeCents:166000}]});
+    const cmd={type:'city',action:'confirm-contract',tenderId:t.id,expectedVersion:t.version};
+    expect(planCity(g.state(),c,'contract',cmd)).toMatchObject({terms:{slackBefore:null,slackAfter:null}});
+    g.send(cmd);
+    expect(g.state().jobs.find(j=>j.id==='job:'+t.id)).toMatchObject({work:40,advance:498});
+    g.send(cmd,'STALE_TENDER');
+});
+
+test('R20-T4-03 · a completed studio order changes that client’s next sealed trust only',()=>{
+    const g=game(140,3);
+    g.until(196);
+    const first=g.city().tenders['city:1:1']!;
+    expect(first.publicWinner).toBe('boutique');
+    const tenders=Object.values(g.city().tenders).filter(t=>t.kind==='public');
+    expect(tenders[2]!.orgId).toBe(first.orgId);
+    expect(tenders.map(t=>t.sealedRivals.find(r=>r.orgId==='boutique')?.trust)).toEqual([50,50,58]);
+});
+test('R20-T4-04 · a cash-exhausting award starts recovery before the next natural week',()=>{
+    const g=game();
+    g.until(137);
+    g.city().rivals.boutique!.cashCents=g.city().tenders['city:1:1']!.sealedRivals.find(r=>r.orgId==='boutique')!.costCents;
+    g.until(138);
+    expect(g.city().rivals.boutique).toMatchObject({cashCents:0,resting:true});
+    g.until(140);
+    expect(g.city().rivals.boutique!.cashCents).toBe(30000);
+    expect(g.city().history.filter(e=>e.orgId==='boutique'&&e.kind==='MaintenanceIncome')).toHaveLength(1);
+});
+test('R20-T4-05 · hidden studio names are absent from public domain events',()=>{
+    const s=createInitialState(c,41);
+    s.absoluteSlot=126;s.campaign!.chapter=2;
+    const events:import('oot-core').DomainEvent[]=[];
+    enterCity(s,c,events);
+    expect(JSON.stringify(events)).not.toMatch(/wrapper|collective/);
+});

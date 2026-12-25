@@ -119,7 +119,7 @@ export interface CitySignability {
   readonly reason?: CitySignReason;
   readonly totalWPBefore: CityWP;      readonly totalWP: CityWP;       // 本合同全期 committedWP 合计（危机门基数）
   readonly firstPhaseWPBefore: CityWP; readonly firstPhaseWP: CityWP;  // S6 “首期 40 → 50 WP”
-  readonly slackBefore: number;        readonly slackAfter: number;    // 槽，可为负
+  readonly slackBefore: number|null;   readonly slackAfter: number|null;    // 槽，可为负
   readonly crisisCapWP: CityWP | null;                                 // 危机中为 40，否则 null
   readonly scoreDelta: number | null;                                  // previewDefense 必填整数；previewContract 恒 null
 }

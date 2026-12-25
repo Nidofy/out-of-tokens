@@ -91,7 +91,7 @@ export function previewCity(s:State,c:Content,identity:RevisionIdentity,kind:Pla
     for(const stop of p.shortages??[])constraints.push({reason:stop.mode==='cloud'?'cloud-quota':'local-capacity',
         certainty:'conditional',conditions:['no-event-interference'],jobId:stop.job,actorId:stop.character,
         unit:stop.mode==='cloud'?'quota':'capacity',amount:stop.shortage,...(stop.until===null?{}:{until:stop.until})});
-    if(p.terms?.slackAfter!==undefined&&p.terms.slackAfter<0)constraints.push({certainty:'certain',reason:'NEGATIVE_SLACK'});
+    if((p.terms?.slackAfter??0)<0)constraints.push({certainty:'certain',reason:'NEGATIVE_SLACK'});
     return {contract:identity.contract,contentVersion:identity.contentVersion,lineageId:identity.lineageId,revision:identity.revision,
         cityContract:1,tenderId:closed.tenderId,draftKey:closed.draftKey,tenderVersion:closed.tenderVersion,
         legal:!p.error,...(p.error?{error:p.error}:{}),constraints,alternatives,

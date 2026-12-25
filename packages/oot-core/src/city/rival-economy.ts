@@ -1,4 +1,4 @@
-import {studioOutcome} from './client-state.js';
+import {studioOutcome,updateRest} from './client-state.js';
 import type {Content,State,DomainEvent} from '../model.js';
 import type {CityState,RivalProject,TenderState} from './model.js';
 import {deadlineAfterWorkSlots} from '../clock.js';
@@ -69,7 +69,7 @@ export function seal(c:Content,city:CityState,t:TenderState){
             reservedHeads:Math.min(p.heads,ctx.notice.minTeamSize),costCents:choice.costCents,feeCents:choice.feeCents,rescueIssued:false}];
         t.sealedRivals.push({orgId:id,action:choice.action,pricePermille:choice.price,style:choice.style,
             evidenceIds:choice.proof?[definition(c,t).proof.id]:[],quality:q,heads:p.heads,schedule,
-            slack:choice.slack,trust:rules(c).rivals.find(v=>v.id===id)!.trust,costCents:choice.costCents,
+            slack:choice.slack,trust:city.rivals[id]!.trustByClient?.[t.orgId]??rules(c).rivals.find(v=>v.id===id)!.trust,costCents:choice.costCents,
             recentBreach:city.rivals[id]!.recentActions.slice(-2).includes('failed'),publicHistoryCutoff:t.postedAt});
     }
 }
@@ -92,6 +92,7 @@ export function award(s:State,c:Content,t:TenderState,id?:string){
     if(winner){
         const studio=city.rivals[id]!,job=c.commissions.find(v=>v.id===t.templateId)!;
         studio.cashCents-=winner.costCents;
+        updateRest(c,city,id);
         studio.projects.push({...winner.schedule[0]!,phaseStart:slot,dueSlot:deadlineAfterWorkSlots(slot,job.workSlots)});
     }
     const price=winner?.pricePermille??t.submitted?.pricePermille??t.offer!.terms.pricePermille;
@@ -108,6 +109,7 @@ export function runStudios(city:CityState,slot:number,frame?:{s:State;c:Content;
             if(p.remainingWork>0&&p.dueSlot>slot)return true;
             const done=p.remainingWork===0;
             if(done)studio.cashCents+=p.feeCents;
+            if(frame)updateRest(frame.c,city,id);
             if(p.background)return false;
             if(frame)studioOutcome(frame.s,frame.c,frame.events,id,p);
             studio.reputation=Math.max(0,studio.reputation+(done?2:-4));

@@ -125,11 +125,11 @@ export function sign(s:State,c:Content,t:TenderState,pay:Pay,preview=false){
         (terms.sourceId&&j.cityTerms?.sourceId===terms.sourceId)),'CONTRACT_EXISTS');
     if(terms.sourceKind!=='public'&&c.campaign?.city?.rules?.market){
         const source=terms.sourceId&&s.campaign!.city!.tenders[terms.sourceId];
-        check(source&&source.kind==='public'&&source.orgId===t.orgId&&source.templateId===t.templateId&&
-            (terms.sourceKind==='direct'?source.status==='fulfilled'&&source.directIssued:
-            source.relayScheduled&&source.publicWinner===t.sourceStudio&&!!t.sourceStudio)&&
+        check(source&&source.orgId===t.orgId&&source.templateId===t.templateId&&
+            (terms.sourceKind==='direct'?source.kind!=='direct'&&source.status==='fulfilled'&&source.directIssued&&
+            terms.phases.length===(template.phases??1):source.kind==='public'&&source.relayScheduled&&source.publicWinner===t.sourceStudio&&!!t.sourceStudio)&&
             terms.phases.length===t.phaseWP.length&&terms.phases.every((p,i)=>p.shareNum===t.phaseWP[i]&&
-                (terms.sourceKind==='direct'?source.phaseWP[i]===p.shareDen:source.phaseWP.includes(p.shareDen))),
+                (terms.sourceKind==='direct'?Math.round(template.workload*100)===p.shareDen:source.phaseWP.includes(p.shareDen))),
             'INVALID_CONTRACT');
     }
     const j=postedJob(template,'job:'+t.id,s.absoluteSlot);

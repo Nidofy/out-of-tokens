@@ -127,7 +127,7 @@ export interface RivalProject {
 export interface RivalStudioState {
     id: string; cashCents: number; capacity: number; projects: RivalProject[]; specialty: string[];
     reputation: number; pressure: number; relation: number; recentActions: string[];
-    publicLoad?:'light'|'steady'|'busy'|'full'; resting?:boolean;
+    publicLoad?:'light'|'steady'|'busy'|'full'; resting?:boolean; trustByClient?:Record<string,number>;
     performance?:Record<string,{wins:number;assessed:number}>;
 }
 // targetWP and normalizedRefWP are hundredths. progress and weighted use Job units.

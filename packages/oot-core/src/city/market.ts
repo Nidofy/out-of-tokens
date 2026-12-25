@@ -70,7 +70,7 @@ export function finishDelivery(s:State,c:Content,events:DomainEvent[]){
             }
             if(onTime){
                 org.onTimeCount=(org.onTimeCount??0)+1;
-                if(t.kind==='public')org.lastSourceId=t.id;
+                if(t.kind!=='direct')org.lastSourceId=t.id;
                 if(!city.market.localRecognition&&job.cityTerms.localOnly){
                     city.market.localRecognition=true;
                     const group=city.rivals.collective!;

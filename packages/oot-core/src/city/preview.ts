@@ -120,7 +120,7 @@ function signability(s:State,c:Content,t:TenderState,kind:PlanKind,optionId?:str
     return {canSignNow:!blocked,...(blocked?{reason:'CRISIS_WP_CAP' as 'CRISIS_WP_CAP'|'OFFER_CLOSED'}:{}),
         totalWPBefore:totalWP(base)/100,totalWP:totalWP(next.terms)/100,
         firstPhaseWPBefore:base.phases[0]!.committedWP/100,firstPhaseWP:next.terms.phases[0]!.committedWP/100,
-        slackBefore:slack(t,base),slackAfter:slack(t,next.terms),crisisCapWP:crisis?40:null,scoreDelta:next.delta};
+        slackBefore:t.submitted?slack(t,base):null,slackAfter:t.submitted?slack(t,next.terms):null,crisisCapWP:crisis?40:null,scoreDelta:next.delta};
 }
 function trial(s:State,c:Content,raw:unknown){
     const cmd=checkedCommand(s,raw,c);

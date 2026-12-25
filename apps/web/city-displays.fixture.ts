@@ -162,7 +162,7 @@ export function displays(language:Language,artAvailable:boolean){
     const compare=(p:CityPreview)=>{
         const s=p.signability!;
         return [label(p.draftKey),tr('首期 ','Phase 1 ')+s.firstPhaseWPBefore+' → '+s.firstPhaseWP+' WP',
-            tr('合计 ','Total ')+s.totalWPBefore+' → '+s.totalWP+' WP',tr('余量 ','Slack ')+signedNumber(s.slackBefore)+' → '+signedNumber(s.slackAfter)+tr(' 槽',' slots'),
+            tr('合计 ','Total ')+s.totalWPBefore+' → '+s.totalWP+' WP',tr('余量 ','Slack ')+(s.slackBefore===null?'—':signedNumber(s.slackBefore))+' → '+(s.slackAfter===null?'—':signedNumber(s.slackAfter))+tr(' 槽',' slots'),
             'D '+(s.scoreDelta!>0?'+':'')+signedNumber(s.scoreDelta!),tr('危机上限 ','Crisis cap ')+s.crisisCapWP+' WP',
             s.canSignNow?tr('可签','Can sign'):label(s.reason!)].join(' · ');
     };

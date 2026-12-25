@@ -43,7 +43,15 @@ function bulletin(s:State,events:DomainEvent[],kind:string,orgId:string,sourceId
     const city=s.campaign!.city!,slot=s.absoluteSlot,eventId=[sourceId,kind,slot].join(':');
     city.history.push({eventId,slot,kind,orgId,sourceId,...(missingWP===undefined?{}:{missingWP})});
     if(city.history.length>28)city.history.shift();
-    events.push({type:kind,message:eventId});
+    if(city.market.expanded!==false||!city.rivals[orgId]||orgId==='budget'||orgId==='boutique')
+        events.push({type:kind,message:eventId});
+}
+export function updateRest(c:Content,city:CityState,id:string){
+    const r=rules(c),config=r.market;
+    if(!config)return;
+    const studio=city.rivals[id]!,p=r.rivals.find(x=>x.id===id)!;
+    const light=Math.ceil(studio.capacity*config.maintenanceSlots*config.maintenancePermille[1]!/100000)*100;
+    studio.resting=studio.cashCents<light*p.costPerWP;
 }
 export function openWeek(s:State,c:Content,events:DomainEvent[],initial=false){
     const city=s.campaign!.city!,r=rules(c),config=r.market;
@@ -76,7 +84,7 @@ export function openWeek(s:State,c:Content,events:DomainEvent[],initial=false){
             studio.cashCents+=config.recoveryCents;
             bulletin(s,events,'MaintenanceIncome',id,sourceId);
         }
-        studio.resting=studio.cashCents<work(config.maintenancePermille[1]!)*p.costPerWP;
+        updateRest(c,city,id);
     }
     const options=config.trends.filter(x=>x!==m.currentTrend[0]);
     m.nextTrend=[options[draw(city,options.length)]!];
@@ -84,7 +92,7 @@ export function openWeek(s:State,c:Content,events:DomainEvent[],initial=false){
         if(org.trust<config.directTrust||(org.onTimeCount??0)<config.directDeliveries||
             org.nextInviteSlot>slot||!org.lastSourceId)continue;
         const source=city.tenders[org.lastSourceId]!;
-        if(source.status!=='fulfilled'||source.kind!=='public'||source.directIssued)continue;
+        if(source.status!=='fulfilled'||source.kind==='direct'||source.directIssued)continue;
         source.directIssued=true;
         m.scheduledOpportunities.push({slot,expires:slot+28,kind:'direct',orgId:org.orgId,
             templateId:source.templateId,sourceId:source.id});
@@ -94,6 +102,10 @@ export function studioOutcome(s:State,c:Content,events:DomainEvent[],id:string,p
     const city=s.campaign!.city!,r=rules(c),config=r.market;
     if(!config||p.background)return;
     const source=city.tenders[p.sourceId]!,studio=city.rivals[id]!;
+    const baseline=r.rivals.find(x=>x.id===id)!.trust;
+    const trust=studio.trustByClient??={};
+    const delta=p.remainingWork?r.evaluation.trustDelta.breach:r.evaluation.trustDelta.onTime;
+    trust[source.orgId]=Math.max(0,Math.min(100,(trust[source.orgId]??baseline)+delta));
     bulletin(s,events,p.remainingWork?'StudioDelayed':'StudioDelivered',id,p.sourceId,p.remainingWork);
     if(!p.remainingWork||p.rescueIssued||source.relayScheduled||source.kind!=='public'||
         source.publicWinner!==id||p.remainingWork>source.phaseWP[p.phaseIndex]!||!source.phaseWP[p.phaseIndex])return;
@@ -110,21 +122,22 @@ export function studioOutcome(s:State,c:Content,events:DomainEvent[],id:string,p
 // Relays use the source phase's frozen numerator. No other phase is transferred.
 function issue(s:State,c:Content,events:DomainEvent[],o:MarketOpportunity){
     const city=s.campaign!.city!,r=rules(c),source=city.tenders[o.sourceId!],org=city.organizations[o.orgId]!;
-    check(source&&source.orgId===o.orgId&&source.kind==='public'&&source.templateId===o.templateId&&
+    check(source&&source.orgId===o.orgId&&source.templateId===o.templateId&&
+        (o.kind==='direct'?source.kind!=='direct'&&source.status==='fulfilled'&&source.directIssued:source.kind==='public')&&
         !ordered(city).some(t=>t.offer?.terms.sourceId===source.id),'INVALID_CONTRACT');
     const d=definition(c,source),job=c.commissions.find(j=>j.id===source.templateId)!,slot=s.absoluteSlot;
     const direct=o.kind==='direct',price=o.kind==='rescue'?r.market!.rescuePermille:1000;
-    const quantities=direct?source.phaseWP:[o.missingWP!],cents=Math.round(job.reward*100);
+    const quantities=direct?Array<number>(job.phases??1).fill(Math.round(job.workload*100)):[o.missingWP!],cents=Math.round(job.reward*100);
     const id='city:'+s.runs+':'+city.nextSerial++,offerUntil=slot+r.cadence.offerSlots;
-    const t:TenderState={id,orgId:o.orgId,templateId:job.id,kind:o.kind,major:direct&&source.major,
+    const t:TenderState={id,orgId:o.orgId,templateId:job.id,kind:o.kind,major:direct&&d.major,
         postedAt:slot,closeSlot:offerUntil,status:'offered',version:1,publicTags:[d.tag,...highPressure(org,r.market!)],
         hardLines:[d.localOnly?'local-only':'cloud-or-local'],phaseWP:[...quantities],trustAtPost:org.trust,
         preferences:{...source.preferences},sealedRivals:[],...(o.studioId?{sourceStudio:o.studioId}:{}),
         offer:{offerUntil,terms:{termsVersion:1,tenderId:id,orgId:o.orgId,templateId:job.id,sourceKind:o.kind,
-            sourceId:source.id,major:direct&&source.major,pricePermille:price,advancePermille:s.campaign!.software.includes('contract')?500:300,
+            sourceId:source.id,major:direct&&d.major,pricePermille:price,advancePermille:s.campaign!.software.includes('contract')?500:300,
             extraWorkSlots:0,localOnly:d.localOnly,minTeamSize:d.minTeamSize,evidenceIds:[],riskFlags:[],
             phases:quantities.map((w,i)=>({workSlots:job.workSlots,frozenWorkWP:w,committedWP:w,reworkBaseWP:w,extraWork:0,
-                ...pricePhase(cents,cents,w,source.phaseWP[o.phaseIndex??i]!,price,r.evaluation.rewardScalePermille)}))}}};
+                ...pricePhase(cents,cents,w,direct?w:source.phaseWP[o.phaseIndex??i]!,price,r.evaluation.rewardScalePermille)}))}}};
     city.tenders[id]=t;
     city.market.posted++;city.market.extraIssued=true;
     if(direct)org.nextInviteSlot=slot+r.market!.cooldown;
