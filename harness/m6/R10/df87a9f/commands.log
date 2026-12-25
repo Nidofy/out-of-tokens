@@ -1,0 +1,22 @@
+[0] base-check.log  pnpm check
+[0] base-planning.log  node harness/phase2/verify-planning.mjs
+[0] base-D065.log  node harness/m6/D065/verify.mjs
+[1] red.log  node node_modules/vitest/vitest.mjs run apps/sim-cli/city-commands.test.ts apps/sim-cli/city-isolation.test.ts apps/sim-cli/city-trajectory.test.ts apps/sim-cli/experience-activity.test.ts
+[2] red-types.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax apps/sim-cli/city-commands.test.ts apps/sim-cli/city-trajectory.test.ts apps/sim-cli/city-isolation.test.ts --ignoreConfig
+[2] new-tests-types-1.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax apps/sim-cli/city-commands.test.ts apps/sim-cli/city-trajectory.test.ts apps/sim-cli/city-isolation.test.ts --ignoreConfig packages/oot-core/city-rng.test.ts
+[0] typecheck-1.log  pnpm typecheck
+[0] focused-1.log  node node_modules/vitest/vitest.mjs run apps/sim-cli/city-commands.test.ts apps/sim-cli/city-isolation.test.ts apps/sim-cli/city-trajectory.test.ts apps/sim-cli/experience-activity.test.ts packages/oot-core/city-rng.test.ts
+[0] build-1.log  pnpm build
+[1] cli-1.log  pnpm exec vitest run apps/sim-cli
+[0] traces.json  node harness/phase2/traces.mjs harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-check/traces.json
+[0] manifest.json  pnpm exec tsx harness/phase2/manifest.mjs
+[1] red-guidance.log  node node_modules/vitest/vitest.mjs run apps/sim-cli/city-commands.test.ts -t "Chinese guidance"
+[0] new-tests-types-2.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax apps/sim-cli/city-commands.test.ts apps/sim-cli/city-trajectory.test.ts apps/sim-cli/city-isolation.test.ts --ignoreConfig packages/oot-core/city-rng.test.ts
+[0] check-1.log  pnpm check
+[1] verify-1.log  Get-Content -Raw harness/m6/R10/df87a9f/verify-input.txt | node --input-type=module
+[0] verify-2.log  Get-Content -Raw harness/m6/R10/df87a9f/verify-input.txt | node --input-type=module
+[0] new-tests-types-final.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax apps/sim-cli/city-commands.test.ts apps/sim-cli/city-trajectory.test.ts apps/sim-cli/city-isolation.test.ts --ignoreConfig packages/oot-core/city-rng.test.ts
+[0] focused-final.log  node node_modules/vitest/vitest.mjs run apps/sim-cli/city-commands.test.ts apps/sim-cli/city-isolation.test.ts apps/sim-cli/city-trajectory.test.ts apps/sim-cli/experience-activity.test.ts packages/oot-core/city-rng.test.ts
+[0] cli-final.log  pnpm exec vitest run apps/sim-cli
+[0] check-final.log  pnpm check
+[0] scope-1.log  Get-Content -Raw harness/m6/R10/df87a9f/scope-input.txt | node --input-type=module

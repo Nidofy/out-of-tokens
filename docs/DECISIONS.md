@@ -99,3 +99,7 @@ D063（2026-12-15）采纳 [T4 首评](../harness/reviews/m6-r01-4463d0e-t4.md)�
 D064（2026-12-15）T0 正式裁决 **R01 PASS、G0 PASS，交付 R10 READY，未开工**。同一产品 `3f9dd438aef11a2e8460ff457692a301e8172c32` 先由 [Phase 2](../harness/reviews/phase2-close-572bb80-packet.md) 固定经营和适用 Web，再由 [R00](../harness/reviews/m6-r00-b43179d-packet.md) 核 A01。首评 4463d0e 的 FAIL 保留。[新目标](../harness/reviews/m6-r01-8f6f6d7-packet.md) `8f6f6d7df73c112dd1613ef11f1a78af546d7940` 经[独立复审](../harness/reviews/m6-r01-8f6f6d7-t4.md)核 A02/A03、原件和五项处置，未遗留相关 P0/P1。[新 P2](M6_DECISIONS.md)登记到 R13 统一启用前，R10 不扩大权限。按[证据表](../harness/m6/G0/8f6f6d7/evidence-24ab/summary.md)只签开发前提，G1–G5 未测，真实 DSH 与整体视觉仍 HOLD。本轮不写 M6 源码、生产数据、新图或发布包。后续若产品、规则、契约或证据不再等价，暂停受影响集成，在新 SHA 复核。禁止重用已消耗的正式样本和性能批次。
 
 D065（2026-12-25）按用户授权，T0 正式采纳[契约补遗七项](M6_DECISIONS.md)。S6“另列二期”只保留后续商业线索，不计入本合同总量。冻结 R10 命令与隔离边界、R12 公开 DTO、R13 偶发工作量与启用顺序、R13/R15 构建及迁移保护。范围和复验条件见[任务卡](M6_CODEX_IMPLEMENTATION_TASKS.md)和[验收矩阵](M6_ACCEPTANCE.md)。D064 的 G0 原判保留，产品 3f9dd43 未改。本次仅签规划，不启动 R10 或重开正式批次。
+
+D066（2026-12-25）用户授权启动 R10，执行 D065。[本轮证据](../harness/m6/R10/df87a9f/summary.md)。当前新动作只验形状与全局锁。命令报价按平衡协议的完整范围 800–1400‰、步幅 10‰ 校验，答辩轮次按 1–3 计，切片报价、公告硬上限与当前轮匹配留给后续规则。闭锁预览只回传本次身份及失败，不创建标的。平台在结构化克隆前交 Core 校验新命令的原始自有键。能力标记仅说明协议可读，getCityView() 仍为空。
+
+CLI 首测发现 NS-01..03 缺失中文解释，用户另行限定授权 [console.ts](../apps/sim-cli/src/console.ts) 仅补 CITY_LOCKED、INVALID_CITY_COMMAND 和 INVALID_CAMPAIGN_COMMAND 的中文提示。新增对应回归，未修改原 NS 测试。未启用交易、存档迁移、UI 或下一阶段。开发版本不替代原 Phase 2 签收版，原签审不外推。

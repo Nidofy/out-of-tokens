@@ -69,6 +69,7 @@ export interface ProjectDefinition {
 }
 export interface ProjectState {route: string; step: number; job: string; attempts: number; history: string[]; completed: boolean}
 export interface CampaignContent {
+    city?: import('./city/model.js').CityContent;
     living?: LivingContent;
     office?: import('./office.js').OfficeDefinition;
     projects?: ProjectDefinition[];
@@ -93,6 +94,8 @@ export interface Relation {
     hunger: number;
 }
 export interface CampaignState {
+    city?: import('./city/model.js').CityState;
+    fallback?: import('./city/model.js').CampaignFallback;
     gifted?: Record<string, string[]>;
     lastTeaDay?: number;
     duos?: string[];
@@ -129,6 +132,7 @@ export interface Actor {
     lastOvertimeSlot?: number;
 }
 export interface Job {
+    cityTerms?: import('./city/model.js').ContractTerms;
     rewardFactor?: number;
     challengeWeek?: number;
     id: string;
@@ -200,9 +204,9 @@ export interface State {
     loanGraceWeek?: number;
     campaign?: CampaignState;
 }
-export type Command = import('./office.js').OfficeCommand | {type:'scope';job:string;option:string} | {
+export type Command = import('./city/model.js').CityCommand | import('./office.js').OfficeCommand | {type:'scope';job:string;option:string} | {
     type: 'campaign';
-    action: 'tea' | 'duo' | 'chat-reply' | 'project-start' | 'project-next' | 'visit' | 'chat' | 'gift' | 'meal' | 'study' | 'recall' | 'recruit' | 'unlock' | 'switch' | 'train' | 'align' | 'software' | 'hardware' | 'chapter' | 'story' | 'subscribe' | 'expedition' | 'ending' | 'endless' | 'bid' | 'challenge';
+    action: 'tea' | 'duo' | 'chat-reply' | 'project-start' | 'project-next' | 'visit' | 'chat' | 'gift' | 'meal' | 'study' | 'recall' | 'recruit' | 'unlock' | 'switch' | 'train' | 'align' | 'software' | 'hardware' | 'chapter' | 'story' | 'subscribe' | 'expedition' | 'ending' | 'endless' | 'bid' | 'challenge' | 'accept-fallback' | 'decline-fallback';
     id: string;
     target?: string;
 } | {

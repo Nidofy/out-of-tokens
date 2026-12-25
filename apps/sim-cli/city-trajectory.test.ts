@@ -1,0 +1,52 @@
+import { readFileSync } from 'node:fs';
+import { expect, test } from 'vitest';
+import { createInitialState, dispatchCommand, engineVersion } from 'oot-core';
+import type { State } from 'oot-core';
+import { loadFullContent } from 'oot-content';
+import { hash, hashRules, save, restore } from 'oot-persistence';
+
+const c=loadFullContent();
+const old=JSON.parse(readFileSync(new URL('../../harness/m6/R01/b43179d/contract-24ab/before/traces.json',import.meta.url),'utf8'));
+const expected=JSON.parse(readFileSync(new URL('../../harness/m6/R10/df87a9f/precomputed.json',import.meta.url),'utf8'));
+
+test('A02 same-version save roundtrip, reject both previous engines',()=>{
+    const s=createInitialState(c,41), text=save(c,41,[],s);
+    expect(restore(c,text).state).toEqual(s);
+    for(const engineVersion of ['0.16.0','0.16.4']) {
+        const legacy=JSON.stringify({...JSON.parse(text),engineVersion});
+        expect(()=>restore(c,legacy)).toThrow('INCOMPATIBLE_SAVE');
+    }
+    expect(engineVersion).toBe('0.17.0-dev.r10');
+});
+
+test('A01 unchanged complete campaign and rule fingerprints',()=>{
+    expect(hash(c)).toBe(old.contentHash);
+    expect(hashRules(c)).toBe(old.rulesHash);
+    expect(hash({...c,version:'wrong'})).not.toBe(old.contentHash);
+    expect(c.campaign).not.toHaveProperty('city');
+});
+
+for(const id of ['build-2','guide-1','restart']) {
+    test('A02 exact version-only projection, first divergent prefix: '+id,()=>{
+        const trace=old.traces[id], actual:string[]=[];
+        const verify=(s:State,i:number)=>{
+            if(hash({...s,engineVersion:old.engineVersion})!==trace.steps[i].state) throw Error(id+' prefix '+i);
+        };
+        let s=createInitialState(c,trace.seed);
+        for(let i=0;i<trace.steps.length;i++){
+            if(i){
+                const result=dispatchCommand(s,trace.commands[i-1],c);
+                if(result.error) throw Error(id+' prefix '+i+': '+result.error);
+                s=result.state;
+            }
+            verify(s,i);
+            if(i===1) {
+                const drift=structuredClone(s);
+                drift.rng.board++;
+                expect(()=>verify(drift,i)).toThrow(id+' prefix 1');
+            }
+            actual.push(hash(s));
+        }
+        expect({length:actual.length,digest:hash(actual),final:actual.at(-1)}).toEqual(expected.projected[id]);
+    },30000);
+}

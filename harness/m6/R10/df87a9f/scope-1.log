@@ -1,0 +1,28 @@
+{
+  cards: 18,
+  tests: 29,
+  links: 374,
+  paths: [
+    'apps/sim-cli/city-commands.test.ts',
+    'apps/sim-cli/city-isolation.test.ts',
+    'apps/sim-cli/city-trajectory.test.ts',
+    'apps/sim-cli/experience-activity.test.ts',
+    'apps/sim-cli/fixtures/assert-natural.ts',
+    'apps/sim-cli/src/console.ts',
+    'apps/sim-cli/src/experience-command-coverage.ts',
+    'packages/oot-core/city-rng.test.ts',
+    'packages/oot-core/src/campaign.ts',
+    'packages/oot-core/src/city/clone.ts',
+    'packages/oot-core/src/city/model.ts',
+    'packages/oot-core/src/city/preview.ts',
+    'packages/oot-core/src/city/rng.ts',
+    'packages/oot-core/src/index.ts',
+    'packages/oot-core/src/model.ts',
+    'packages/oot-core/src/simulation.ts',
+    'packages/oot-core/src/version.ts',
+    'packages/oot-platform/src/experience-contract.ts',
+    'packages/oot-platform/src/experience-projection.ts',
+    'packages/oot-platform/src/session.ts'
+  ]
+}
+PASS

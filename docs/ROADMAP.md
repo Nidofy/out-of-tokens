@@ -1,3 +1,5 @@
+2026-12-25 **R10 已完成本地实现与验证，城市功能保持关闭。** 开发引擎 `0.17.0-dev.r10`，完整战役 `office-2`。按 [D066](DECISIONS.md) 和[任务卡](M6_CODEX_IMPLEMENTATION_TASKS.md)交接。R11、R12 未启动，G1–G5 未测。
+
 2026-12-15 **Phase 2、R00、R01、G0 已通过，R10 READY，未开工。** [D064](DECISIONS.md)与[验收范围](M6_ACCEPTANCE.md)为准。[8f6f6d7 独立复审](../harness/reviews/m6-r01-8f6f6d7-t4.md)已关闭首评阻断。后续实施从 [R10 开工单](M6_CODEX_IMPLEMENTATION_TASKS.md)开始。R13 前另核手账旧竞标入口和 CLI 夹具分流。G1–G5、真实 DSH 及整体视觉未获放行。下列历史状态按当时目标保留。
 
 2026-12-15 [Phase 2 已收口](PHASE2_LEDGER.md)，D061。3f9dd43 的 M05-03 正式门、当前美术适用 Web 及双方长驻通过。正式种子已用完，性能批关闭。贷款及角色 P2 跟踪，早期盲测按 D057。转 [R00/R01](M6_ROADMAP.md) 与 G0 复核。

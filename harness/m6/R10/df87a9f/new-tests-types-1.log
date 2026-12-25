@@ -1,0 +1,6 @@
+apps/sim-cli/city-commands.test.ts(79,49): error TS2322: Type 'string | number | null | undefined' is not assignable to type 'number'.
+  Type 'undefined' is not assignable to type 'number'.
+apps/sim-cli/city-commands.test.ts(80,30): error TS2322: Type 'string | number | null | undefined' is not assignable to type 'number'.
+  Type 'undefined' is not assignable to type 'number'.
+apps/sim-cli/city-commands.test.ts(83,26): error TS2345: Argument of type '{ extra: number; type: "city"; tenderId: string; expectedVersion: number; action: "scout"; actorId: string; focus: CityFocus; } | { extra: number; type: "city"; tenderId: string; expectedVersion: number; ... 4 more ...; assetId?: string; } | ... 5 more ... | { ...; }' is not assignable to parameter of type '{ team: any[]; action: "start-demo"; style: "technical"; tier: "standard"; type: "city"; tenderId: "city:1:0"; expectedVersion: 0; } | { action: string; type: "city"; tenderId: "city:1:0"; expectedVersion: 0; } | ... 69 more ... | { ...; }'.
+  Object literal may only specify known properties, and 'extra' does not exist in type '{ actorId: string; } | { focus: string; } | { focus: string; type: "city"; tenderId: string; expectedVersion: number; action: "scout"; actorId: string; } | { leadId: string; } | { leadId: string; type: "city"; ... 4 more ...; focus: CityFocus; } | ... 8 more ... | { ...; }'.

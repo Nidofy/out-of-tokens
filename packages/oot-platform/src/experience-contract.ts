@@ -1,4 +1,4 @@
-import type { Command, Member, Scene, forecastAssignment, getViewModel } from 'oot-core';
+import type { CityFocus, DemoMember, DemoStyle, DemoTier, Command, Member, Scene, forecastAssignment, getViewModel } from 'oot-core';
 import type { RevisionIdentity, WorkerSnapshot } from './checkpoint-contract.js';
 
 /** Shared contract v1. GameSession implements every method; Worker uses the same pure services. */
@@ -65,4 +65,149 @@ export interface ExperienceSession {
     suggestAssignments(jobId: string, draft: Draft): SuggestResult;
     getExperienceView(): ExperienceView;
     workerSnapshot(): WorkerSnapshot;
+}
+
+// City capability v1 is additive. Old ExperienceSession implementations stay valid.
+interface TenderDraft {
+    readonly tenderId: string;
+    readonly expectedVersion: number;
+    readonly draftKey: string;
+}
+interface DemoChoices {
+    readonly style?: DemoStyle;
+    readonly tier?: DemoTier;
+    readonly team?: readonly Readonly<DemoMember>[];
+}
+export interface ScoutDraft extends TenderDraft, DemoChoices {
+    readonly actorId: string;
+    readonly focus: CityFocus;
+}
+export interface DemoBidDraft extends TenderDraft, DemoChoices {
+    readonly pricePermille?: number;
+    readonly assetId?: string;
+}
+export interface AnswerDraft extends TenderDraft {
+    readonly round: number;
+    readonly optionId: string;
+    readonly speakerId?: string;
+    readonly leadId?: string;
+}
+export type ContractDraft = TenderDraft;
+
+/** 绝对槽；金额一律整数分；WP 一律自然 WP（内存百分之一计量 ÷100，两位小数）。 */
+export type CitySlot = number;
+export type CityCents = number;
+export type CityWP = number;
+export type CityTenderKind = 'public' | 'direct' | 'rescue' | 'subcontract';
+export type CityPublicStatus = 'open' | 'building' | 'ready' | 'submitted' | 'hearing' | 'offered' | 'signed'
+  | 'lost' | 'declined' | 'expired' | 'withdrawn' | 'abandoned' | 'fulfilled' | 'failed';
+export type CityLoadBand = 'unpublished' | 'light' | 'steady' | 'busy' | 'full';   // 文字档，禁止暴露 650 阈值
+export type CityActionName = 'scout' | 'start-demo' | 'abandon-demo' | 'submit-bid' | 'revise-bid' | 'withdraw-bid'
+  | 'defend-round' | 'confirm-contract' | 'decline-contract' | 'respond-lead';
+export type CityTodoKind = 'submit' | 'hearing' | 'sign' | 'scout-return' | 'demo-ready';
+export type CityScoreKey = 'Q' | 'F' | 'P' | 'T' | 'C' | 'D';
+export type CitySignReason = 'CRISIS_WP_CAP' | 'NEGATIVE_SLACK' | 'CASH_RECHECK' | 'HARD_LINE' | 'OFFER_CLOSED' | 'CITY_LOCKED';
+export interface CityRange {
+  readonly key: string; readonly unit: 'cents' | 'permille' | 'score' | 'wp' | 'slots';
+  readonly low: number; readonly high: number; readonly basis: string;
+}
+export type CityIdentity = Readonly<RevisionIdentity> & {
+  readonly cityContract: 1; readonly tenderId: string; readonly tenderVersion: number; readonly draftKey: string;
+};
+export interface CitySignability {
+  readonly canSignNow: boolean;
+  readonly reason?: CitySignReason;
+  readonly totalWPBefore: CityWP;      readonly totalWP: CityWP;       // 本合同全期 committedWP 合计（危机门基数）
+  readonly firstPhaseWPBefore: CityWP; readonly firstPhaseWP: CityWP;  // S6 “首期 40 → 50 WP”
+  readonly slackBefore: number;        readonly slackAfter: number;    // 槽，可为负
+  readonly crisisCapWP: CityWP | null;                                 // 危机中为 40，否则 null
+  readonly scoreDelta: number | null;                                  // previewDefense 必填整数；previewContract 恒 null
+}
+export type CityPreview = CityIdentity & {
+  readonly legal: boolean; readonly error?: string;
+  readonly costs: readonly Readonly<Fact>[]; readonly constraints: readonly Readonly<Fact>[]; readonly alternatives: readonly Readonly<Fact>[];
+  readonly publicRange?: readonly [number, number];
+  readonly signability?: CitySignability;          // 答辩与签约有可计算条款时必填
+  readonly opportunity?: { readonly actorSlots: number; readonly displacedWP?: CityWP; readonly basis: string };
+  readonly scoutTiming?: { readonly reportAt: CitySlot; readonly lastSubmitSlot: CitySlot; readonly remainingWorkSlots: number;
+                           readonly earliestReadySlot: CitySlot | null; readonly risk?: string };
+};
+export interface CityTenderView {
+  readonly tenderId: string; readonly tenderVersion: number; readonly orgId: string; readonly kind: CityTenderKind;
+  readonly templateId: string; readonly major: boolean; readonly status: CityPublicStatus;
+  readonly postedAt: CitySlot; readonly closeSlot: CitySlot; readonly lastSubmitSlot: CitySlot;
+  readonly deliverableKey: string; readonly phaseWP: readonly CityWP[];
+  readonly publicTags: readonly string[]; readonly hardLines: readonly string[]; readonly minTeamSize: number;
+  readonly priceRangePermille: readonly [number, number]; readonly publicLowPermille?: number;
+  readonly rawRewardCents: CityCents; readonly ruleFactorPermille: number; readonly evaluationKeys: readonly string[];
+  readonly actions: readonly CityActionName[];
+  readonly investment?: { readonly actorSlots: number; readonly spentCents: CityCents; readonly quotaUsed: number;
+                          readonly demoProgressWP?: CityWP; readonly demoTargetWP?: CityWP;
+                          readonly evidence: 'none' | 'pending' | 'verified' };
+  readonly hearing?: { readonly round: number; readonly maxRounds: number; readonly promptId: string;
+                       readonly autoWrittenAt: CitySlot };        // DefenseState.until，S6 自动书面应答时点
+}
+export interface CityOrgView {
+  readonly orgId: string; readonly role: 'client' | 'rival'; readonly districtId: string;
+  readonly lastCooperation?: { readonly slot: CitySlot; readonly tenderId: string;
+                               readonly outcome: 'fulfilled' | 'failed' | 'lost' | 'declined' };
+  readonly trust?: { readonly value: number;
+                     readonly changes: readonly { readonly slot: CitySlot; readonly delta: number;
+                                                  readonly reasonKey: string; readonly jobId?: string }[] };
+  readonly publicLoad?: CityLoadBand;                               // 仅 rival；未发布即 'unpublished'
+  readonly publicHistory: readonly { readonly slot: CitySlot; readonly tenderId: string; readonly winnerOrgId: string;
+                                     readonly priceBandPermille?: readonly [number, number];
+                                     readonly delivery?: 'on-time' | 'late' | 'failed' }[];
+}
+export interface CityContractPhaseView {
+  readonly index: number; readonly workSlots: number; readonly committedWP: CityWP;
+  readonly feeCents: CityCents; readonly advanceCents: CityCents;    // 仅 index 0 非零
+  readonly normalFinalCents: CityCents;                              // feeCents − advanceCents，不含评级/资源
+  readonly breachRefundCents: CityCents; readonly breachPenaltyCents: CityCents;
+  readonly reworkWP: CityWP; readonly status: 'pending' | 'active' | 'delivered' | 'failed';
+}
+export interface CityContractSummary {
+  readonly tenderId: string; readonly tenderVersion: number; readonly jobId?: string;
+  readonly orgId: string; readonly templateId: string; readonly major: boolean;
+  readonly sourceKind: CityTenderKind; readonly sourceId?: string;
+  readonly status: 'offered' | 'signed' | 'fulfilled' | 'failed';
+  readonly shareWP: { readonly taken: CityWP; readonly total: CityWP };   // w / W；公开与直签相等
+  readonly pricePermille: number; readonly advancePermille: 300 | 500; readonly totalFeeCents: CityCents;
+  readonly phases: readonly CityContractPhaseView[];
+  readonly localOnly: boolean; readonly minTeamSize: number; readonly extraWorkSlots: number;
+  readonly offerUntil?: CitySlot; readonly deadline?: CitySlot;
+}
+export interface CityReceiptView {
+  readonly eventId: string; readonly tenderId: string; readonly slot: CitySlot; readonly jobId?: string;
+  readonly outcome: 'selected' | 'not-selected' | 'signed' | 'declined' | 'expired' | 'withdrawn' | 'fulfilled' | 'failed';
+  readonly headlineKey: string; readonly actionableKeys: readonly string[];   // 最大可行动原因优先
+  readonly own?: { readonly total: number;
+                   readonly parts: readonly { readonly key: CityScoreKey; readonly value: number; readonly max: number }[] };
+  readonly winner?: { readonly orgId: string; readonly total: number };       // 仅评标后获准披露
+  readonly cost: { readonly actorSlots: number; readonly spentCents: CityCents; readonly quotaUsed: number;
+                   readonly bidFeeCents: CityCents };
+  readonly reusable: readonly { readonly kind: 'evidence' | 'asset'; readonly id: string }[];
+  readonly advanceCents: CityCents;                                           // selected 恒 0；signed 为实付
+  readonly trustDelta?: number;                                               // 仅 fulfilled / failed
+}
+export interface CityPublicView extends Readonly<RevisionIdentity> {
+  readonly cityContract: 1; readonly slot: CitySlot;
+  readonly week: { readonly start: CitySlot; readonly trendKeys: readonly string[]; readonly nextWeekKeys: readonly string[] };
+  readonly todos: readonly { readonly tenderId: string; readonly kind: CityTodoKind; readonly dueSlot: CitySlot }[];
+  readonly tenders: readonly CityTenderView[]; readonly orgs: readonly CityOrgView[];
+  readonly deployments: readonly { readonly id: string; readonly actorId: string; readonly tenderId: string;
+                                   readonly focus: string; readonly until: CitySlot }[];
+  readonly reports: readonly { readonly id: string; readonly orgId: string; readonly tenderId: string; readonly kind: string;
+                               readonly observedAtSlot: CitySlot; readonly expiresAtSlot: CitySlot;
+                               readonly confidencePermille: number; readonly ranges: readonly CityRange[];
+                               readonly expired: boolean }[];
+  readonly news: readonly { readonly eventId: string; readonly slot: CitySlot; readonly kind: string;
+                            readonly tenderId?: string; readonly jobId?: string; readonly facts: readonly Readonly<Fact>[] }[];
+  readonly receipts: readonly CityReceiptView[]; readonly contracts: readonly CityContractSummary[];
+}
+export interface CityExperience {
+  readonly cityContract: 1;
+  getCityView(): CityPublicView | null;
+  previewIntelAction(input: ScoutDraft): CityPreview;   previewDemoBid(input: DemoBidDraft): CityPreview;
+  previewDefense(input: AnswerDraft): CityPreview;      previewContract(input: ContractDraft): CityPreview;
 }

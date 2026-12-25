@@ -1,13 +1,13 @@
 import { suggestAssignmentsFromSnapshot } from './suggestions.js';
-import { ExperienceProjection, rebuildExperience } from './experience-projection.js';
+import { closedCityPreview, ExperienceProjection, rebuildExperience } from './experience-projection.js';
 import { createInitialState, dispatchCommand, getViewModel, forecastAssignment, activityEffects, previewPeriod, explainCapacity, explainDuos, explainMoney } from 'oot-core';
 import type { Command, Content, DomainEvent, State, Member } from 'oot-core';
 import { saveBrowser, restoreBrowser, migrateSaveBrowser, applyMigrationSnapshot } from 'oot-persistence/browser';
 import type { MigrationSnapshot } from 'oot-persistence/browser';
 import { EXPERIENCE_CONTRACT } from './checkpoint-contract.js';
-import type { ActivityPreview, NextPeriodPreview, ExperienceView, ExperienceSession, Fact, Draft, SuggestResult, CapacityExplanation, DuoExplanation, FinanceExplanation } from './experience-contract.js';
+import type { CityExperience, CityPublicView, ScoutDraft, DemoBidDraft, AnswerDraft, ContractDraft, ActivityPreview, NextPeriodPreview, ExperienceView, ExperienceSession, Fact, Draft, SuggestResult, CapacityExplanation, DuoExplanation, FinanceExplanation } from './experience-contract.js';
 import type { WorkerSnapshot, CheckpointSnapshot } from './checkpoint-contract.js';
-export class GameSession implements ExperienceSession {
+export class GameSession implements ExperienceSession, CityExperience {
     private state: State;
     private commands: unknown[] = [];
     private baseSnapshot: MigrationSnapshot | undefined = undefined;
@@ -32,6 +32,13 @@ export class GameSession implements ExperienceSession {
     }
     get view() { return getViewModel(this.state, this.content); }
     private identity() { return {contract:EXPERIENCE_CONTRACT,contentVersion:this.content.version,revision:this.revision,lineageId:this.lineage}; }
+    // Protocol support only. UI access also requires a non-null city view.
+    get cityContract(): 1 { return 1; }
+    getCityView(): CityPublicView | null { return null; }
+    previewIntelAction(input: ScoutDraft) { return closedCityPreview(this.identity(),input); }
+    previewDemoBid(input: DemoBidDraft) { return closedCityPreview(this.identity(),input); }
+    previewDefense(input: AnswerDraft) { return closedCityPreview(this.identity(),input); }
+    previewContract(input: ContractDraft) { return closedCityPreview(this.identity(),input); }
     suggestAssignments(jobId:string,draft:Draft):SuggestResult { return suggestAssignmentsFromSnapshot(this.content,this.workerSnapshot(),jobId,draft); }
     explainActorCapacity(actorId:string):CapacityExplanation { return {...this.identity(),...explainCapacity(this.state,this.content,actorId)}; }
     explainTeamDuos(jobId:string,draft:Draft):DuoExplanation { return {...this.identity(),jobId,draftKey:draft.draftKey,duos:explainDuos(this.state,this.content,jobId,draft.team)}; }
@@ -67,8 +74,13 @@ export class GameSession implements ExperienceSession {
         events: DomainEvent[];
     } {
         if (this.commandsLocked) return { error: 'SESSION_SWITCHING', events: [] };
-        const captured = structuredClone(command), result = dispatchCommand(this.state, captured, this.content);
+        // Inspect all own keys before structuredClone can erase symbols or hidden fields.
+        const strict = command?.type === 'city' || (command?.type === 'campaign' &&
+            (command.action === 'accept-fallback' || command.action === 'decline-fallback'));
+        const input = strict ? command : structuredClone(command);
+        const result = dispatchCommand(this.state, input, this.content);
         if (!result.error) {
+            const captured = strict ? structuredClone(input) : input;
             this.experience.observe(this.state,result,captured,this.content);
             this.state = result.state;
             if (result.events.some(e => e.type === 'Restarted')) this.lineage = globalThis.crypto.randomUUID();

@@ -1,4 +1,5 @@
-import {initialOffice,cloneOffice} from './office.js';
+import { cloneCity, cloneFallback, publicCampaign } from './city/clone.js';
+import {initialOffice} from './office.js';
 import type { Actor, CampaignState, Command, Content, Relation, Scene, Skill, State, Version, DuoDef, Job, ChatThreadDef, LivingView } from './model.js';
 import {applyFinale,tickFinale} from './finale.js';
 import {applyProject} from './projects.js';
@@ -11,13 +12,12 @@ export function initialCampaign(c: Content): CampaignState {
     return { ...(c.campaign?.office?{office:initialOffice()}:{}), ...(c.campaign?.projects?{projects:{}}:{}), ...((c.campaign?.maxChapter??0)>=4?{finale:{ending:null,endless:false,endlessAt:0,expeditions:[],souvenirs:[],bids:[],challengeWeek:0,challengeWins:[]}}:{}), chapterStarted: 0, clarifyRng: 1, subscription: 0, incidents: [], chapter: 0, chapterZero: 'pending', completed: [], scene: 'workshop', research: 0, software: [], hardware: { office: 0, compute: 0, storage: 0, network: 0 }, unlocked: c.versions.filter((v, i, all) => all.findIndex(x => x.character === v.character) === i).map(v => v.id), relations: Object.fromEntries(c.campaign!.initial.map(id => [id, newRelation()])) };
 }
 export function cloneCampaign(p: CampaignState): CampaignState {
-    const living = {
-        ...(p.gifted !== undefined ? {gifted:Object.fromEntries(Object.entries(p.gifted).map(([id,gifts])=>[id,[...gifts]]))}:{}),
-        ...(p.duos !== undefined ? {duos:[...p.duos]}:{}),
-        ...(p.chatLog !== undefined ? {chatLog:{...p.chatLog}}:{})
+    return {
+        ...publicCampaign(p),
+        clarifyRng:p.clarifyRng,
+        ...(p.city ? {city:cloneCity(p.city)} : {}),
+        ...(p.fallback ? {fallback:cloneFallback(p.fallback)} : {}),
     };
-    p = {...p,...living};
-    return { ...p, ...(p.office?{office:cloneOffice(p.office)}:{}), ...(p.projects?{projects:Object.fromEntries(Object.entries(p.projects).map(([id,value])=>[id,{...value,history:[...value.history]}]))}:{}), ...(p.finale?{finale:{...p.finale,expeditions:p.finale.expeditions.map(x=>({...x})),souvenirs:[...p.finale.souvenirs],bids:p.finale.bids.map(x=>({...x})),challengeWins:[...p.finale.challengeWins]}}:{}), incidents:p.incidents.map(x=>({...x})), completed: [...p.completed], software: [...p.software], hardware: { ...p.hardware }, unlocked: [...p.unlocked], relations: Object.fromEntries(Object.entries(p.relations).map(([id, r]) => [id, { ...r, stories: [...r.stories], training: r.training ? { ...r.training } : null, bonuses: Object.fromEntries(Object.entries(r.bonuses).map(([v, skills]) => [v, { ...skills }])) }])) };
 }
 export const owns = (s: State, id: string) => s.campaign?.software.includes(id) ?? false;
 export function actorScene(s: State, a: Actor): Scene | 'expedition' {
@@ -45,8 +45,16 @@ export function tickCampaign(s: State) {
     }
     if (s.absoluteSlot >= 56 && p.chapterZero !== 'passed') p.chapterZero = s.debtPaid && liquidCash(s) >= 0 && s.jobs.some(j => j.phase > 0) ? 'passed' : 'missed';
 }
-const actions = ['tea', 'duo', 'chat-reply', 'project-start', 'project-next', 'visit', 'chat', 'gift', 'meal', 'study', 'recall', 'recruit', 'unlock', 'switch', 'train', 'align', 'software', 'hardware', 'chapter', 'story', 'subscribe', 'expedition', 'ending', 'endless', 'bid', 'challenge'];
+const actions = ['tea', 'duo', 'chat-reply', 'project-start', 'project-next', 'visit', 'chat', 'gift', 'meal', 'study', 'recall', 'recruit', 'unlock', 'switch', 'train', 'align', 'software', 'hardware', 'chapter', 'story', 'subscribe', 'expedition', 'ending', 'endless', 'bid', 'challenge', 'accept-fallback', 'decline-fallback'];
 export function parseCampaign(v: Record<string, unknown>): Extract<Command, { type: 'campaign' }> {
+    if (v.action === 'accept-fallback' || v.action === 'decline-fallback') {
+        const valid = Reflect.ownKeys(v).length === 3 && ['type','action','id'].every(key => {
+            const prop = Object.getOwnPropertyDescriptor(v,key);
+            return prop?.enumerable && 'value' in prop;
+        });
+        if (!valid || typeof v.id !== 'string' || !v.id.trim()) throw Error('INVALID_CAMPAIGN_COMMAND');
+        return {type:'campaign',action:v.action,id:v.id};
+    }
     check(typeof v.action === 'string' && actions.includes(v.action) && typeof v.id === 'string' && (v.target === undefined || typeof v.target === 'string'), 'INVALID_CAMPAIGN_COMMAND');
     return { type: 'campaign', action: v.action as Extract<Command, { type: 'campaign' }>['action'], id: v.id as string, ...(v.target === undefined ? {} : { target: v.target as string }) };
 }

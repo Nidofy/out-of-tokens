@@ -1,6 +1,6 @@
 # M6 Revision 2 验收矩阵
 
-**2026-12-25 · [D065 契约补遗](M6_DECISIONS.md)已签收。** R10 READY，未开工。S6“另列二期”只保留后续商业线索，不增加本合同承诺量。按[任务卡](M6_CODEX_IMPLEMENTATION_TASKS.md)分阶段复验。
+**2026-12-25 · [D065 契约补遗](M6_DECISIONS.md)已签收。** R10 已完成本地验证，[本轮证据](../harness/m6/R10/df87a9f/summary.md)。S6“另列二期”只保留后续商业线索，不增加本合同承诺量。按[任务卡](M6_CODEX_IMPLEMENTATION_TASKS.md)分阶段复验。
 
 [产品](M6_PRODUCT_SPEC.md)　[阶段台账](M6_ROADMAP.md)　[平衡协议](M6_BALANCE_PROTOCOL.md)　[任务与审查](M6_CODEX_IMPLEMENTATION_TASKS.md)
 

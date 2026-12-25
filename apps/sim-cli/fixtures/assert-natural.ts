@@ -3,14 +3,21 @@ import type { State } from 'oot-core';
 import { hash } from 'oot-persistence';
 
 // The 0.16.0 fixtures and their recorded hashes stay immutable. These traces
-// don't issue overtime or earn extra rest. Check both complete states.
+// don't issue overtime or earn extra rest. Check all three complete states.
 const current = new Map([
     ['build-2', 'e4c857f5740f8a286e53939bbdb1d0989cbabc651e9a54587782947314a9ac04'],
     ['guide-1', '8a0f2eb01f94a2f413558657aed15c50e218e5cecaf590232bf376c2e9099c02'],
 ]);
 
+// Precomputed on unchanged 0.16.4 by replacing only engineVersion (R10 evidence).
+const r10 = new Map([
+    ['build-2', '92e1ab75790e5bfa3a8e7d1d877c339c56f178b535372f334851246876be3ba8'],
+    ['guide-1', 'bc0cc7d38fd881ac338951682a626ab842f939d94c7c2d2e3d82bcc9c072f658'],
+]);
+
 export function assertNatural(name: string, state: State, original: string) {
-    expect(state.engineVersion).toBe('0.16.4');
+    expect(state.engineVersion).toBe('0.17.0-dev.r10');
     expect(hash({ ...state, engineVersion: '0.16.0' })).toBe(original);
-    expect(hash(state)).toBe(current.get(name));
+    expect(hash({ ...state, engineVersion: '0.16.4' })).toBe(current.get(name));
+    expect(hash(state)).toBe(r10.get(name));
 }

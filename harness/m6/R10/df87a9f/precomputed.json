@@ -1,0 +1,69 @@
+{
+  "inventory": {
+    "campaignCoverage": {
+      "train": "occupancy-or-location",
+      "align": "occupancy-or-location",
+      "chat": "occupancy-or-location",
+      "gift": "occupancy-or-location",
+      "meal": "occupancy-or-location",
+      "study": "occupancy-or-location",
+      "recall": "occupancy-or-location",
+      "story": "occupancy-or-location",
+      "expedition": "occupancy-or-location",
+      "tea": "gain-only",
+      "duo": "gain-only",
+      "chat-reply": "gain-only",
+      "project-start": "other",
+      "project-next": "other",
+      "visit": "other",
+      "recruit": "other",
+      "unlock": "other",
+      "switch": "other",
+      "software": "other",
+      "hardware": "other",
+      "chapter": "other",
+      "subscribe": "other",
+      "ending": "other",
+      "endless": "other",
+      "bid": "other",
+      "challenge": "other"
+    },
+    "commandCoverage": {
+      "campaign": "activity",
+      "office": "activity",
+      "scope": "activity",
+      "overtime": "activity",
+      "loan": "activity",
+      "repay": "activity",
+      "restart": "settlement",
+      "advance": "settlement",
+      "choose": "settlement",
+      "accept": "activity",
+      "reject": "activity",
+      "deliver": "settlement",
+      "rework": "activity",
+      "clarify": "activity",
+      "respond": "activity",
+      "assign": "activity",
+      "buy": "activity"
+    }
+  },
+  "projected": {
+    "build-2": {
+      "length": 530,
+      "digest": "5b1512813001f77d2c622f3feced80da01cbb9cc5ee46ca2dd2208a6ecf2b4d7",
+      "final": "92e1ab75790e5bfa3a8e7d1d877c339c56f178b535372f334851246876be3ba8"
+    },
+    "guide-1": {
+      "length": 420,
+      "digest": "8532e8ec93358bfd6c8cc9250bc92e43c26266606fe12856fefba464a1bcf32d",
+      "final": "bc0cc7d38fd881ac338951682a626ab842f939d94c7c2d2e3d82bcc9c072f658"
+    },
+    "restart": {
+      "length": 83,
+      "digest": "4cab6d67dbdebdca5fc26c1b35ac85165e32fb08187028b91b7256622ae31eb0",
+      "final": "2bb6d0eda3ff138ff02ede1528398188da7fdcb4c8c53a2589c0738c5a3177df"
+    }
+  },
+  "probe": "65328a6945cb9f3aa6dfb47e3c553993f8ac85198fd55f74584d71986f1e30e9"
+}

@@ -1,0 +1,147 @@
+// Run as an ES module on stdin, repository root, after pnpm check and manifest/traces.
+import {readFileSync,readdirSync} from 'node:fs'
+import {dirname,resolve,relative} from 'node:path'
+import {spawnSync} from 'node:child_process'
+import assert from 'node:assert/strict'
+import ts from 'typescript'
+import {createHash} from 'node:crypto'
+import * as core from './packages/oot-core/dist/index.js'
+import * as platform from './packages/oot-platform/dist/index.js'
+import {loadFullContent} from './packages/oot-content/dist/index.js'
+import {hash} from './packages/oot-persistence/dist/index.js'
+import {createCityRng,drawCity} from './packages/oot-core/dist/city/rng.js'
+import {commandCoverage,campaignCoverage,cityCoverage} from './apps/sim-cli/dist/experience-command-coverage.js'
+const dir='harness/m6/R10/df87a9f/'
+const read=p=>readFileSync(p,'utf8').replaceAll('\r','')
+const json=p=>JSON.parse(read(p))
+const baseline=json('harness/m6/R00/3f9dd43/20261215-24ab/final/build.json')
+const built=json(dir+'manifest.json'), pre=json(dir+'precomputed.json')
+assert.equal(core.engineVersion,'0.17.0-dev.r10')
+assert.equal(built.engineVersion,core.engineVersion)
+for(const key of ['full','economic','sources','verifiedAgainst'])assert.deepEqual(built[key],baseline[key],key)
+for(const [k,v] of Object.entries(baseline.sourceGroups)){
+  if(!['packages/oot-platform/src/','packages/oot-core/src/'].includes(k))assert.equal(built.sourceGroups[k],v,k)
+}
+const a=baseline.offline,b=built.offline
+assert.deepEqual(b.graph,a.graph)
+assert.equal(b.graph.fixtureReachable,false)
+assert.equal(b.core.count,a.core.count)
+assert.deepEqual(b.deferred,a.deferred)
+for(const [f,item] of Object.entries(a.items)){
+  if(f==='index.html'){
+    const entry=m=>Object.keys(m.items).find(k=>k.startsWith('assets/index-')&&k.endsWith('.js'))
+    const html=readFileSync('apps/web/dist/index.html','utf8')
+    const sha=text=>createHash('sha256').update(text).digest('hex')
+    assert.equal(sha(html),b.items[f].sha256)
+    assert.equal(sha(html.replace(entry(b),entry(a))),item.sha256)
+    console.log('HTML: only the hashed JS entry changed',entry(a),entry(b))
+  }else if(!f.startsWith('assets/')||item.group==='deferred')assert.deepEqual(b.items[f],item,f)
+}
+const delta=b.core.bytes-a.core.bytes
+assert.equal(b.total.bytes-a.total.bytes,delta)
+assert.equal(b.key,json('apps/web/dist/offline-assets.json').key)
+console.log('A01',built.full,built.economic,built.verifiedAgainst)
+console.log('bundle',b.core,b.deferred,{delta,remaining6MB:b.remaining6MB,remaining8MiB:b.remaining8MiB,fixture:b.graph.fixtureReachable})
+const chunks=manifest=>Object.fromEntries(Object.entries(manifest.items).filter(([k])=>k.startsWith('assets/')).map(([k,x])=>[k.replace(/-[a-zA-Z0-9_-]{8}\.(js|css)$/,'.$1'),x.bytes]))
+const before=chunks(a),after=chunks(b)
+assert.deepEqual(Object.keys(before).sort(),Object.keys(after).sort())
+console.log('chunk bytes delta',Object.fromEntries(Object.keys(after).filter(k=>after[k]!==before[k]).map(k=>[k,after[k]-before[k]])))
+const source=read('docs/M6_SYSTEM_DESIGN.md')
+const dto=source.split('```ts\n')[1].split('```')[0].split('/** 绝对槽')[1]
+assert(read('packages/oot-platform/src/experience-contract.ts').includes(dto.trimEnd()))
+const config=ts.parseJsonConfigFileContent(json('tsconfig.base.json'),ts.sys,process.cwd())
+const roots=['packages/oot-core/src/index.ts','packages/oot-platform/src/index.ts']
+const program=ts.createProgram(roots,{...config.options,noEmit:true,composite:false,lib:['lib.es2022.d.ts','lib.dom.d.ts']})
+const errors=ts.getPreEmitDiagnostics(program)
+assert(!errors.length,ts.formatDiagnostics(errors,ts.createCompilerHost(config.options)))
+const checker=program.getTypeChecker()
+for(const [i,mod] of [core,platform].entries()){
+  const sf=program.getSourceFile(roots[i])
+  const symbols=checker.getExportsOfModule(checker.getSymbolAtLocation(sf))
+  const exports=symbols.map(x=>x.name).sort(), runtime=Object.keys(mod).sort()
+  for(const name of i ? ['CityIdentity','CityExperience','CityReceiptView','CityPublicView','ScoutDraft','DemoBidDraft','AnswerDraft','ContractDraft'] :
+    ['CityCommand','CityAction','CityState','ContractTerms','OrganizationDef','CampaignFallback','FallbackOffer'])assert(exports.includes(name),name)
+  for(const name of ['parseCity','cloneCity','createCityRng','drawCity','closedCityPreview','publicCampaign'])assert(!runtime.includes(name))
+  console.log(roots[i],'type-only',exports.filter(k=>!runtime.includes(k)).join(','),'runtime',runtime.join(','))
+}
+const pkg=json('packages/oot-core/package.json')
+assert.deepEqual(pkg.dependencies??{},{})
+const checkCore=(path,src)=>{
+  for(const {fileName} of ts.preProcessFile(src).importedFiles){
+    const rel=relative(resolve('packages/oot-core/src'),resolve(dirname(path),fileName))
+    assert(fileName.startsWith('.')&&!rel.startsWith('..')&&!/fixture|legacy|training/i.test(rel),'core import '+fileName)
+  }
+}
+const coreDir='packages/oot-core/src/'
+for(const f of readdirSync(coreDir,{recursive:true}).filter(x=>x.endsWith('.ts'))) checkCore(coreDir+f,read(coreDir+f))
+for(const f of ['../../oot-content/src/index.js','zod','node:fs','./legacy.js','./fixture.js'])assert.throws(()=>checkCore(roots[0],"import '"+f+"'"),/core import/)
+const sorted=arr=>[...arr].sort()
+function inventory(table,original,added){
+  assert.deepEqual(table,{...original,...Object.fromEntries(added.map(key=>[key,'disabled']))})
+}
+const frozen=pre.inventory, all=['scout','start-demo','abandon-demo','submit-bid','revise-bid','withdraw-bid','defend-round','confirm-contract','decline-contract','respond-lead']
+inventory(commandCoverage,frozen.commandCoverage,['city'])
+inventory(campaignCoverage,frozen.campaignCoverage,['accept-fallback','decline-fallback'])
+inventory(cityCoverage,{},all)
+const parserActions=JSON.parse(read(coreDir+'campaign.ts').match(/const actions = (\[.*?\]);/)[1].replaceAll("'",'"'))
+assert.deepEqual(sorted(parserActions),sorted(Object.keys(campaignCoverage)))
+for(const change of [x=>delete x.scout,x=>x.scout='active',x=>x.new='disabled',x=>{x.scotu=x.scout;delete x.scout}]){
+  const bad={...cityCoverage};change(bad);assert.throws(()=>inventory(bad,{},all))
+}
+const c=loadFullContent(), checkContent=x=>assert.equal(hash(x),built.full.content)
+checkContent(c)
+assert.throws(()=>checkContent({...c,version:'other'}))
+const test=core.createInitialState(c,41)
+const fields=vm=>{assert(!('city' in vm.catalog));assert(!('clarifyRng' in vm.campaign))}
+const view=core.getViewModel(test,c)
+fields(view)
+assert.throws(()=>fields({...view,catalog:{...view.catalog,city:{private:true}}}))
+console.log('A01 old classes and parser keys preserved; coverage 18 / 28 / 10. Import, fixture, private, content and coverage negatives detected.')
+const first=core.advanceSlot(test,c).state
+assert.equal(hash(first),pre.probe)
+const baseLines=read(dir+'base-planning.log').split(/(?:BASELINE|BALANCE_PROTOCOL) actual\n/).slice(1).map(x=>x.split('\n\n')[0])
+const probes=['BASELINE','BALANCE_PROTOCOL'].flatMap(k=>Array.from(read('docs/M6_'+k+'.md').matchAll(/^```js\n([\s\S]*?)^```/gm),m=>m[1]))
+assert.equal(probes.length,4)
+for(const [i,input] of probes.entries()){
+  const r=spawnSync(process.execPath,['--input-type=module'],{cwd:'apps/sim-cli',input,encoding:'utf8'})
+  assert.equal(r.status,0,r.stderr)
+  const actual=r.stdout.replaceAll('\r','').trimEnd()
+  let expected=baseLines[i].trimEnd()
+  if(i===0)expected=expected.replace('181 '+a.core.bytes,'181 '+b.core.bytes).replace('357 '+a.total.bytes,'357 '+b.total.bytes)
+    .replace('0.16.4 office-2',core.engineVersion+' office-2')
+    .replace('5d9e6be131034ed1e48e171e366bc54c24bc2298917cbe51079ec83015c7196d',pre.probe)
+  if(i===1)expected=expected.replace('aliases true true true','aliases false false false')
+  console.log('PROBE',i+1,actual.split('\n').length,actual)
+  assert.equal(actual,expected)
+}
+const prior=json('harness/m6/R01/b43179d/contract-24ab/before/traces.json'), candidate=json(dir+'traces.json')
+assert.deepEqual(candidate.differences,[])
+let states=0
+for(const [name,t] of Object.entries(candidate.traces)){
+  const old=prior.traces[name], digest=hash(t.steps.map(x=>x.state))
+  assert.equal(t.commandsHash,old.commandsHash)
+  assert.equal(digest,pre.projected[name].digest)
+  assert.equal(t.steps.length,old.steps.length)
+  assert.equal(t.changedStates,t.steps.length)
+  const diff=(actual,expected)=>{
+    for(const [i,{state,...a}] of actual.entries()){
+      const {state:oldHash,...b}=expected[i]
+      if(hash(a)!==hash(b))return i
+    }
+    return null
+  }
+  assert.equal(diff(t.steps,old.steps),null)
+  const mutated=structuredClone(t.steps)
+  mutated[1].rng.board++
+  assert.equal(diff(mutated,old.steps),1)
+  console.log('A02',name,{states:t.steps.length,changedVersion:t.changedStates,firstDifference:null,negativeBoardPrefix:1,digest})
+  states+=t.steps.length
+}
+assert.equal(states,1033)
+const rng=createCityRng(41)
+for(const [stream,{cursor}] of Object.entries(rng)){
+  const first=drawCity(rng,stream),second=drawCity(rng,stream)
+  console.log('stream',stream,{initial:cursor,first,second,draws:rng[stream].draws})
+}
+assert.equal(createCityRng(0x4d360001).market.cursor,1)
+console.log('PASS')

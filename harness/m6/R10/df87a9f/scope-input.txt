@@ -1,0 +1,36 @@
+import {readFileSync,readdirSync,statSync} from 'node:fs'
+import {dirname,resolve} from 'node:path'
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+const files=readdirSync('docs').filter(f=>/^M6_.*\.md$/.test(f)).map(f=>'docs/'+f)
+assert.equal(files.length,10)
+const read=f=>readFileSync(f,'utf8').replaceAll('\r','')
+const cmd=read('docs/M6_CODEX_IMPLEMENTATION_TASKS.md'),accept=read('docs/M6_ACCEPTANCE.md')
+const cards=Array.from(cmd.matchAll(/^### (R\d\d)[　 ]/gm),m=>m[1])
+assert.equal(new Set(cards).size,18)
+assert.equal(cards.length,18)
+assert.deepEqual(new Set(cards),new Set(read('docs/M6_ROADMAP.md').match(/R\d\d/g)))
+const tests=Array.from(accept.matchAll(/^(?:\| |\*\*)([AEUXPB]\d\d) /gm),m=>m[1])
+assert.equal(tests.length,29)
+assert.equal(new Set(tests).size,29)
+let links=0
+const docs=[...files,'harness/m6/R10/df87a9f/summary.md']
+for(const f of docs){
+ const s=read(f)
+ assert.equal((s.match(/^`{3}/gm)||[]).length%2,0,f)
+ let width=0
+ for(const line of s.split('\n')){
+   if(line.startsWith('|')){width||=line.split('|').length;assert.equal(line.split('|').length,width,line)}
+   else width=0
+ }
+ for(const [,link] of s.matchAll(/\]\(([^)]+)\)/g)){
+   assert(statSync(resolve(dirname(f),link)).isFile(),link)
+   links++
+ }
+}
+const expected=["apps/sim-cli/city-commands.test.ts","apps/sim-cli/city-isolation.test.ts","apps/sim-cli/city-trajectory.test.ts","apps/sim-cli/experience-activity.test.ts","apps/sim-cli/fixtures/assert-natural.ts","apps/sim-cli/src/console.ts","apps/sim-cli/src/experience-command-coverage.ts","packages/oot-core/city-rng.test.ts","packages/oot-core/src/campaign.ts","packages/oot-core/src/city/clone.ts","packages/oot-core/src/city/model.ts","packages/oot-core/src/city/preview.ts","packages/oot-core/src/city/rng.ts","packages/oot-core/src/index.ts","packages/oot-core/src/model.ts","packages/oot-core/src/simulation.ts","packages/oot-core/src/version.ts","packages/oot-platform/src/experience-contract.ts","packages/oot-platform/src/experience-projection.ts","packages/oot-platform/src/session.ts"]
+const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim().split(/\r?\n/).filter(Boolean)
+const diff=git('diff','--name-only','df87a9f','--','apps','packages','scripts','art','content','package.json','pnpm-lock.yaml').sort()
+assert.deepEqual(diff,expected)
+console.log({cards:cards.length,tests:tests.length,links,paths:diff})
+console.log('PASS')

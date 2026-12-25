@@ -1,3 +1,5 @@
+2026-12-25 **R10 本地实现与验证**　`df87a9f` → `0.17.0-dev.r10`。见[台账](m6/R10/df87a9f/summary.md)和[命令](m6/R10/df87a9f/commands.log)。首批行为测试 14 项失败，新增测试的类型检查另列。CLI 回归缺少中文提示，依授权补三条。定向 46 项、CLI 515 项、最终全检 66 文件 601 项通过。1,033 个状态仅引擎版本变化。城市动作与保底关闭。
+
 2026-12-25 **[D065 固定检查点 005c0d9](reviews/m6-d065-005c0d9-packet.md)**　以 `9ab411f` 为基线，核两份来源、[七项签收](../docs/M6_DECISIONS.md)和[分阶段任务](../docs/M6_CODEX_IMPLEMENTATION_TASKS.md)。`pnpm check` 通过，62 文件 574 项，Web/DSH 构建通过。[TypeScript 6.0.3 无输出检查](m6/D065/verify.mjs)将 §7 与真实平台类型在内存合编，四个尚未实现的 Draft 仅模拟共有身份字段。S6、S7、A10-W1/W2 及正负半入复算通过。`node harness/phase2/verify-planning.mjs` 核 18 张卡、29 项验收及四段示例。未写产品、未启动 R10、未运行封存批次。
 
 2026-12-15 **[G0 c9075f7](reviews/m6-g0-c9075f7-packet.md) 固定交接。** 完整归档 7,997 文件，产品 1,427 文件与 3f9dd43 相同。预提交与[归档全检](m6/G0/c9075f7/record-24ab/verify/commands.log)各 62 文件 574 项。[清单](m6/G0/c9075f7/record-24ab/verify/full-refs.json) 118 文件、22 份原件、14 引用通过。比较 572bb80 的完整证据目录退出 1，[74 项](m6/G0/c9075f7/record-24ab/history-1/result.json)全部为后置记录新加，原件不变。登记 R10 READY，未开工。

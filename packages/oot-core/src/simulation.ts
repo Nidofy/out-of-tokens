@@ -1,3 +1,6 @@
+import { mix, xorshift32 } from './city/rng.js';
+import { cloneJob, publicCampaign, publicCatalog, publicJob, publicSkills } from './city/clone.js';
+import { parseCity, closedChapterOffers } from './city/preview.js';
 import {parseOffice,applyOffice,reserveOffice,reserveClarification,officeView,stationEffects,workEnergyCost} from './office.js';
 import { initialCampaign, cloneCampaign, effectiveVersion, parseCampaign, applyCampaign, tickCampaign, actorScene, owns, clarifyChance, clarifyRoll, needsFactor, activeJobDuos, duoEfficiency, duoValue, duoEnergyCost, livingView } from './campaign.js';
 import { deadlineAfterWorkSlots } from './clock.js';
@@ -13,14 +16,9 @@ import {chapterGoal} from './chapter-goal.js';
 import type { Actor, Command, Content, DomainEvent, Job, Member, Result, State, Version } from './model.js';
 const round = (n: number) => Math.round(n * 100) / 100;
 const clamp = (n: number) => Math.max(0, Math.min(100, round(n)));
-function mix(n: number): number { n = Math.imul(n ^ (n >>> 16), 0x21f0aaad); n = Math.imul(n ^ (n >>> 15), 0x735a2d97); return (n ^ (n >>> 15)) >>> 0 || 1; }
 export function draw(state: State, stream: keyof State['rng']): number {
-    let x = state.rng[stream];
-    x ^= x << 13;
-    x ^= x >>> 17;
-    x ^= x << 5;
-    state.rng[stream] = x >>> 0;
-    return (x >>> 0) / 4294967296;
+    state.rng[stream] = xorshift32(state.rng[stream]);
+    return state.rng[stream] / 4294967296;
 }
 function requireRule(ok: unknown, message: string): asserts ok {
     if (!ok)
@@ -225,6 +223,7 @@ function parse(input: unknown): Command {
     requireRule(typeof input === 'object' && input !== null && !Array.isArray(input), 'INVALID_COMMAND');
     const v = input as Record<string, unknown>;
     const t = v.type;
+    if (t === 'city') return parseCity(v);
     requireRule(typeof t === 'string' && ['office', 'scope', 'campaign', 'overtime', 'restart', 'loan', 'repay', 'advance', 'choose', 'buy', 'accept', 'reject', 'deliver', 'rework', 'clarify', 'respond', 'assign'].includes(t), 'UNSUPPORTED_COMMAND');
     if (t === 'campaign') return parseCampaign(v);
     if (t === 'office') return parseOffice(v);
@@ -282,6 +281,9 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
         requireRule(!original.campaign?.finale?.ending || original.campaign.finale.endless || (cmd.type==='campaign' && ['endless','visit'].includes(cmd.action)), 'ENDING_FINISHED');
         requireRule(original.engineVersion === engineVersion && original.contentVersion === c.version, 'VERSION_MISMATCH');
         requireRule(!original.pending || cmd.type === 'choose', 'PENDING_CHOICE');
+        // R10: no city transactions or fallback activation. Preserve all global lock priorities.
+        if (cmd.type === 'city' || (cmd.type === 'campaign' &&
+            (cmd.action === 'accept-fallback' || cmd.action === 'decline-fallback'))) throw Error('CITY_LOCKED');
         if (cmd.type === 'restart') {
             requireRule(original.bankrupt, 'NOT_BANKRUPT');
             const fresh = createInitialState(c, original.seed);
@@ -291,7 +293,14 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
             if (fresh.campaign) fresh.campaign.research = fresh.founderXP;
             return { state: fresh, events: [{ type: 'Restarted', message: '保留图鉴和创始人经验，工作室重新开张' }], error: null };
         }
-        const s: State = { ...original, ...(original.campaign ? { campaign: cloneCampaign(original.campaign) } : {}), overtime: [...original.overtime], rng: { ...original.rng }, actors: original.actors.map(a => ({ ...a })), jobs: original.jobs.map(j => ({ ...j, team: j.team.map(m => ({ ...m })) })), pending: original.pending ? { ...original.pending } : null, ledger: [...original.ledger], resources: [...original.resources], crises: [...original.crises], discovered: [...original.discovered], eventLast: { ...original.eventLast }, eventHistory: [...original.eventHistory] };
+        const s: State = {
+            ...original, ...(original.campaign ? { campaign: cloneCampaign(original.campaign) } : {}),
+            overtime:[...original.overtime], rng:{...original.rng}, actors:original.actors.map(a=>({...a})),
+            jobs:original.jobs.map(cloneJob), pending:original.pending ? {...original.pending} : null,
+            ledger:original.ledger.map(row=>({...row})), resources:original.resources.map(row=>({...row})),
+            crises:[...original.crises], discovered:[...original.discovered], eventLast:{...original.eventLast},
+            eventHistory:original.eventHistory.map(row=>({...row})),
+        };
         if (cmd.type === 'office') {applyOffice(s,c,cmd);events.push({type:'OfficeArranged',message:'Office layout saved'});}
         else if (cmd.type === 'campaign') applyCampaign(s, c, cmd);
         else if (cmd.type === 'advance') {
@@ -474,5 +483,18 @@ export function getViewModel(s: State, c: Content) {
     const possibleStops:string[]=[];
     for(const j of s.jobs.filter(j=>j.status==='working'))for(const m of estimateResources(s,c,j).members){if(m.mode==='cloud'){if(cloudBudget<m.cost)possibleStops.push(m.character);else cloudBudget-=m.cost;}else{if(localBudget<m.cost)possibleStops.push(m.character);else localBudget-=m.cost;}}
     const card = s.pending ? c.events.find(e => e.id === s.pending!.card) : null;
-    return { living:livingView(s,c), office:officeView(s,c), projects:projectViews(s,c), chapterGoal:chapterGoal(s,c), possibleStops, campaign: s.campaign ? cloneCampaign(s.campaign) : null, catalog: c.campaign ? { ...c.campaign, living:c.campaign.living?JSON.parse(JSON.stringify(c.campaign.living)) as NonNullable<Content['campaign']>['living']:undefined, office:c.campaign.office?{...c.campaign.office,catalog:c.campaign.office.catalog.map(d=>({...d})),computerVersions:[...c.campaign.office.computerVersions],computerTemplates:[...c.campaign.office.computerTemplates]}:undefined, projects: c.campaign.projects?.map(d=>({...d,routes:d.routes.map(r=>({...r,steps:r.steps.map(step=>({...step}))}))})), stories: c.campaign.stories?.map(x=>({...x,choices:x.choices.map(o=>({...o}))})) ?? [], initial: [...c.campaign.initial], recruits: c.campaign.recruits.map(x => ({...x})), software: c.campaign.software.map(x => ({...x, requires: [...x.requires]})), versions: c.versions.map(v => ({ id: v.id, character: v.character, name: v.name, skills: {...v.skills}, price: v.price, speed: v.speed })) } : null, liquidCash: liquidCash(s), overtime: [...s.overtime], loanGraceUntil: s.loanGraceUntil ?? 0, crisisLength: balance(c).crisisLength, absoluteSlot: s.absoluteSlot, day: Math.floor(s.absoluteSlot / 4) + 1, slot: ['上午', '下午', '晚上', '深夜'][s.absoluteSlot % 4], cash: s.cash, quota: s.quota, purchased: s.purchased, localCapacity: s.localCapacity, electricity: s.electricity, loan: s.loan, crises: s.crises.length, reputation: s.reputation, founderXP: s.founderXP, nextWeeklyBill: balance(c).weekly + [0,120,420][s.campaign?.subscription ?? 0]! + s.electricity + round(s.loan * balance(c).interest), debtDue: s.debtPaid ? 0 : balance(c).debt, debtSlot: balance(c).debtSlot, bankrupt: s.bankrupt, crisisSince: s.crisisSince, actors: s.actors.map(a => ({ ...a, morningTrough: fatigueFactor(a, s.absoluteSlot) < 1, clarifyChance: (c.campaign?.maxChapter??0)>=2 ? clarifyChance(s,c,a) : 1, location: actorScene(s, a), busy: occupied(s, a.id), skills: { ...version(c, a, s).skills }, price: version(c, a, s).price, modes: [...version(c, a, s).modes] })), jobs: s.jobs.filter(j => !['expired', 'rejected'].includes(j.status)).map(j => { const t = c.commissions.find(t => t.id === j.template)!; return { ...j, proposals:(t.proposals??[]).map(p=>{const target=c.commissions.find(x=>x.id===p.template)!;return {...p,work:target.workload,phases:target.phases??1,reward:round(target.reward*balance(c).rewardScale),workSlots:target.workSlots};}), title: t.title, titleEn: t.titleEn ?? t.title, description: t.description, descriptionEn: t.descriptionEn ?? t.description, revealedRequirements: (t.requirements ?? []).slice(0,j.revealed ?? 0).map(r=>({...r})), weights: { ...t.weights }, reward: round(t.reward * (j.rewardFactor??1) * balance(c).rewardScale), delivery: t.delivery, phases: t.phases ?? 1, workSlots: t.workSlots, clarity: t.clarity, passQuality: t.qualityLines?.[0] ?? 60, qualityLines: [...(t.qualityLines ?? [60, 75, 90])], resourceEstimate: estimateResources(s, c, j), settlement: settlement(s,c,j), qualityBreakdown: { base: round(100 * j.weighted / Math.max(1, j.progress)), review: j.review, event: j.qualityBonus, hiddenPenalty: 8 * j.hidden, defectPenalty: 6 * j.defects }, overdue: active(j) && s.absoluteSlot > j.deadline, team: j.team.map(m => ({ ...m })) }; }), pending: card ? { ...card, actors:s.jobs.find(j=>j.id===s.pending?.job)?.team.map(m=>m.character)??[], choices: card.choices.map(x => ({ ...x, ...(x.effects ? { effects: x.effects.map(e => ({ ...e })) } : {}) })) } : null, ledger: s.ledger.slice(-10).map(x => ({ ...x })), resources: s.resources.slice(-10).map(x => ({ ...x })) };
+    return {
+        ...closedChapterOffers(),
+        living:livingView(s,c), office:officeView(s,c), projects:projectViews(s,c), chapterGoal:chapterGoal(s,c), possibleStops,
+        campaign:s.campaign ? publicCampaign(s.campaign) : null,
+        catalog:c.campaign ? publicCatalog(c.campaign,c.versions) : null,
+        liquidCash: liquidCash(s), overtime: [...s.overtime], loanGraceUntil: s.loanGraceUntil ?? 0, crisisLength: balance(c).crisisLength, absoluteSlot: s.absoluteSlot, day: Math.floor(s.absoluteSlot / 4) + 1, slot: ['上午', '下午', '晚上', '深夜'][s.absoluteSlot % 4], cash: s.cash, quota: s.quota, purchased: s.purchased, localCapacity: s.localCapacity, electricity: s.electricity, loan: s.loan, crises: s.crises.length, reputation: s.reputation, founderXP: s.founderXP, nextWeeklyBill: balance(c).weekly + [0,120,420][s.campaign?.subscription ?? 0]! + s.electricity + round(s.loan * balance(c).interest), debtDue: s.debtPaid ? 0 : balance(c).debt, debtSlot: balance(c).debtSlot, bankrupt: s.bankrupt, crisisSince: s.crisisSince,
+        actors: s.actors.map(a => ({ ...a, morningTrough: fatigueFactor(a, s.absoluteSlot) < 1, clarifyChance: (c.campaign?.maxChapter??0)>=2 ? clarifyChance(s,c,a) : 1, location: actorScene(s, a), busy: occupied(s, a.id), skills: publicSkills(version(c, a, s).skills), price: version(c, a, s).price, modes: [...version(c, a, s).modes] })),
+        jobs: s.jobs.filter(j => !['expired', 'rejected'].includes(j.status)).map(j => { const t = c.commissions.find(t => t.id === j.template)!; return { ...publicJob(j),
+            proposals:(t.proposals??[]).map(p=>{const target=c.commissions.find(x=>x.id===p.template)!;return {id:p.id, label:p.label, labelEn:p.labelEn, template:p.template, work:target.workload,phases:target.phases??1,reward:round(target.reward*balance(c).rewardScale),workSlots:target.workSlots};}), title: t.title, titleEn: t.titleEn ?? t.title, description: t.description, descriptionEn: t.descriptionEn ?? t.description,
+            revealedRequirements: (t.requirements ?? []).slice(0,j.revealed ?? 0).map(({label,labelEn,work})=>({label,labelEn,work})), weights: publicSkills(t.weights), reward: round(t.reward * (j.rewardFactor??1) * balance(c).rewardScale), delivery: t.delivery, phases: t.phases ?? 1, workSlots: t.workSlots, clarity: t.clarity, passQuality: t.qualityLines?.[0] ?? 60, qualityLines: [...(t.qualityLines ?? [60, 75, 90])], resourceEstimate: estimateResources(s, c, j), settlement: settlement(s,c,j), qualityBreakdown: { base: round(100 * j.weighted / Math.max(1, j.progress)), review: j.review, event: j.qualityBonus, hiddenPenalty: 8 * j.hidden, defectPenalty: 6 * j.defects }, overdue: active(j) && s.absoluteSlot > j.deadline,
+        }; }),
+        pending: card ? { ...card, actors:s.jobs.find(j=>j.id===s.pending?.job)?.team.map(m=>m.character)??[], choices: card.choices.map(x => ({ ...x, ...(x.effects ? { effects: x.effects.map(e => ({ ...e })) } : {}) })) } : null,
+        ledger: s.ledger.slice(-10).map(x => ({ ...x })),
+        resources: s.resources.slice(-10).map(x => ({ ...x })) };
 }

@@ -2,7 +2,7 @@
 
 [总入口](M6_PRODUCT_SPEC.md)　[任务顺序](M6_ROADMAP.md)　[接口](M6_SYSTEM_DESIGN.md)　[验收编号](M6_ACCEPTANCE.md)
 
-**裁决 · 2026-12-25**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。[D064](DECISIONS.md) 已登记 R00、R01 和 G0 PASS。**R10 READY，本次准备轮到此停止，未开工。** [D065 补遗](M6_DECISIONS.md)已生效。仅在另获开工授权后由 T1 按下方 R10 开工单执行。后续各卡依实际验收逐项放行。R13 另核[第 06 项补充范围](M6_DECISIONS.md)，不得提前至 R10。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
+**裁决 · 2026-12-25**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。[D064](DECISIONS.md) 已登记 R00、R01 和 G0 PASS。**R10 已按授权完成本地检查，保持新动作关闭。** [D065 补遗](M6_DECISIONS.md)及 [D066](DECISIONS.md)已执行，[本轮证据](../harness/m6/R10/df87a9f/summary.md)。R11、R12 未开工。后续各卡依实际验收逐项放行。R13 另核[第 06 项补充范围](M6_DECISIONS.md)，不得提前至 R10。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
 
 **持续执行交接**　每次恢复先读 AGENTS、STATUS、最新固定包和最近的门禁记录，再对照 git status/log。保留当前卡、输入 SHA、可改路径、最后一条成功命令、失败轨迹、剩余阻塞与下一步。单次只推进依赖已满足的卡，不以会话持续时间、旧版结论或模型名称替代签审。通过 G0 后第一张产品卡为 R10。不能将同一实施会话自测登记为 T4。
 
@@ -48,14 +48,14 @@
 ### R10　T1，建立类型、确定性及公开边界
 
 - **目标与依赖**　G0 后先让城市可选且可隔离，固定新引擎开发版本，T0 协调内容版本。
-- **修改与禁止**　Core/model、index、version、simulation、campaign、city/model、city/rng、city/clone、city/preview，Platform/experience-contract、experience-projection、session、index，CLI/experience-command-coverage。两处旧测试例外仅按下文 T1 的 experience-activity.test.ts 清单与 T0 的 fixtures/assert-natural.ts 版本断言处理。T2 只同步旧 VM 字段的类型消费者与测试。禁止变更经济常量、引入依赖和导出私有字段。
+- **修改与禁止**　Core/model、index、version、simulation、campaign、city/model、city/rng、city/clone、city/preview，Platform/experience-contract、experience-projection、session、index，CLI/experience-command-coverage 及下表 CLI/console 仅三条提示。两处旧测试例外仅按下文 T1 的 experience-activity.test.ts 清单与 T0 的 fixtures/assert-natural.ts 版本断言处理。T2 只同步旧 VM 字段的类型消费者与测试。禁止变更经济常量、引入依赖和导出私有字段。
 - **接口与验收**　CampaignState.fallback、fallbackOffer、campaign 命令覆盖、CityState、OrganizationDef、CityCommand、CityIdentity、独立流和无 city 回退。campaign、catalog、jobs 白名单去除 clarifyRng 和原始 city，验证失败原对象深哈希及新旧状态无可变别名。A01/A02/A04/A09。未实现动作明确拒绝。
 - **并行与失败**　协议文件由 T1 独占。T3 在 R10 通过后依 R12 准备不接线的 JSON。旧轨迹发生非版本差异先回到最小克隆或解析改动。
 - **检查点**　K 加公开导出清单、未激活旧轨迹、分流向量和深复制测试。
 
-#### T1 开工单 · R10 READY，未开工
+#### T1 开工单 · R10 已执行，保留复验依据
 
-**执行条件**　T0 已据独立复审登记 G0 PASS。仅在后续获准的实施轮启动 R10，先核下表固定包。此单不启动 R11 或 R12。下一实施轮在仓库根核对 AGENTS、STATUS、这张卡、[验收矩阵](M6_ACCEPTANCE.md)、[系统 §2/4/6/7](M6_SYSTEM_DESIGN.md)和最新固定包。用 `git status -sb`、`git log -6 --oneline`、`git rev-parse HEAD` 验证来源。逐路径比较下列依赖，未核变动交 T0 先重审。不得从旧规划 SHA 另起产品基线。
+**执行条件**　T0 已据独立复审登记 G0 PASS。本轮已获用户授权，入口基线为 df87a9f，先核下表固定包。此单不启动 R11 或 R12。复验时在仓库根核对 AGENTS、STATUS、这张卡、[验收矩阵](M6_ACCEPTANCE.md)、[系统 §2/4/6/7](M6_SYSTEM_DESIGN.md)和最新固定包。用 `git status -sb`、`git log -6 --oneline`、`git rev-parse HEAD` 验证来源。逐路径比较下列依赖，未核变动交 T0 先重审。不得从旧规划 SHA 另起产品基线。
 
 | 依赖 | 固定输入 |
 |---|---|
@@ -66,13 +66,14 @@
 | D065 | [补遗及源文件指纹](M6_DECISIONS.md)、[系统 §5/7/8](M6_SYSTEM_DESIGN.md)与[验收增补](M6_ACCEPTANCE.md)同时适用。原 G0 归档保持不变，核最新补遗检查点再动工 |
 | 起步对照 | [命令及退出码](../harness/m6/G0/8f6f6d7/evidence-24ab/t1-start/commands.log)、[同版零差异](../harness/m6/G0/8f6f6d7/evidence-24ab/old-bid-1/result.json)和[只读证据核验](../harness/m6/G0/8f6f6d7/evidence-24ab/portable-2-input.txt)。在最后一个未改产品的完整树先运行 `pnpm check` 及 `node harness/phase2/verify-planning.mjs`，保留 0.16.4 对照。下一步先写下方四组失败测试，不运行任何经营或性能批 |
 
-**路径边界**　T1 只写下列 14 个模块及指定测试。无扩展名为 .ts。除新增 city-*.test.ts 外，原有 CLI 测试的写入权限只有表中的两处。各人串行交 T0 集成。
+**路径边界**　T1 只写原 14 个模块、下列单文件提示例外及指定测试。无扩展名为 .ts。除新增 city-*.test.ts 外，原有 CLI 测试的写入权限只有表中的两处。各人串行交 T0 集成。
 
 | 责任与目录 | 文件 | 修改限度 |
 |---|---|---|
 | T1 · packages/oot-core/src | model、index、version、simulation、campaign、city/model、city/rng、city/clone、city/preview | 旧版回退、类型、受限解析、隔离、纯函数与白名单投影。版本由 T0 统一登记 |
 | T1 · packages/oot-platform/src | experience-contract、experience-projection、session、index | 公开身份与禁用能力、无副作用查询，不动保存协议 |
 | T1 · apps/sim-cli/src | experience-command-coverage | 顶层、campaign、CityAction 三表穷举，不能预接产品命令入口 |
+| T1 · 2026-12-25 用户授权的唯一 CLI 文案例外 | [apps/sim-cli/src/console.ts](../apps/sim-cli/src/console.ts) | CLI 首测 NS-01..03 失败后，仅在 explain 增加 CITY_LOCKED、INVALID_CITY_COMMAND、INVALID_CAMPAIGN_COMMAND 三条中文提示。禁止改旧测试、命令入口、解析和启用状态 |
 | T1 · 同域新增测试 | packages/oot-core、packages/oot-platform、apps/sim-cli 下的 city-*.test.ts | 放在 src 之外，须由 [Vitest](../vitest.config.ts) 发现，不能进生产包 |
 | T1 · 旧测试 | [apps/sim-cli/experience-activity.test.ts](../apps/sim-cli/experience-activity.test.ts) 第 100 行 | 只扩展命令清单断言，保留召回、群聊和原行为断言 |
 | T0 · 旧版本核验 | [apps/sim-cli/fixtures/assert-natural.ts](../apps/sim-cli/fixtures/assert-natural.ts) | 串行补开发版预计算完整哈希，再把同一状态仅还原 engineVersion 分别核 0.16.4、0.16.0 的原始全量哈希。未知版本仍须失败。原始 JSON、模拟输出、探针与旧哈希不改 |

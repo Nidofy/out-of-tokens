@@ -1,0 +1,27 @@
+// From the unchanged 0.16.4 root: node --input-type=module < this file
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+import {loadFullContent} from './packages/oot-content/dist/index.js'
+import {createInitialState,dispatchCommand,engineVersion} from './packages/oot-core/dist/index.js'
+import {hash} from './packages/oot-persistence/dist/index.js'
+import * as inventory from './apps/sim-cli/dist/experience-command-coverage.js'
+assert.equal(engineVersion,'0.16.4')
+const c=loadFullContent(), projected={}
+const prior=JSON.parse(readFileSync('harness/m6/R01/b43179d/contract-24ab/before/traces.json'))
+for(const [id,{commands,seed,steps}] of Object.entries(prior.traces)){
+  let s=createInitialState(c,seed)
+  const hashes=[]
+  for (const [i,expected] of steps.entries()){
+    if(i) {
+      const r=dispatchCommand(s,commands[i-1],c)
+      assert.equal(r.error,null)
+      s=r.state
+    }
+    assert.equal(hash(s),expected.state)
+    hashes.push(hash({...s,engineVersion:'0.17.0-dev.r10'}))
+  }
+  projected[id]={length:hashes.length,digest:hash(hashes),final:hashes.at(-1)}
+}
+const s=createInitialState(c,41)
+const advance=dispatchCommand(s,{type:'advance'},c).state
+console.log(JSON.stringify({inventory,projected,probe:hash({...advance,engineVersion:'0.17.0-dev.r10'})},null,2))

@@ -97,7 +97,7 @@ test('successful duo and incident response keep exact zero-slot versus one-slot 
 });
 
 test('all current command variants are reviewed; recall and free chat have successful reverse-delta coverage',()=>{
-    expect(Object.keys(commandCoverage)).toHaveLength(17);expect(Object.keys(campaignCoverage)).toHaveLength(26);
+    expect(Object.keys(commandCoverage)).toHaveLength(18);expect(Object.keys(campaignCoverage)).toHaveLength(28);
     const s=createInitialState(c,1);s.absoluteSlot=3;s.campaign!.scene='library';
     expect(compare(s,{type:'campaign',action:'recall',id:'qwen'})).toMatchObject({error:null,actors:[{actorId:'qwen',occupiedSlots:0,relocatesTo:'workshop'}]});
     const thread=c.campaign!.living!.threads.find(t=>t.trigger.kind==='day'&&Number(t.trigger.value)===1)!;

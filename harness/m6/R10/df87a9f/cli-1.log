@@ -1,0 +1,32 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ apps/sim-cli/review-m05.test.ts (12 tests | 1 failed) 161ms
+   × NS-01..03 all domain errors have Chinese guidance; unknown JSON type is atomic 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/sim-cli/review-m05.test.ts > NS-01..03 all domain errors have Chinese guidance; unknown JSON type is atomic
+AssertionError: CITY_LOCKED: expected 'CITY_LOCKED' to match /[\u4e00-\u9fff]/
+
+- Expected:
+/[\u4e00-\u9fff]/
+
++ Received:
+"CITY_LOCKED"
+
+ ❯ apps/sim-cli/review-m05.test.ts:163:37
+    161|     const codes = [...new Set([...source.matchAll(/'([A-Z][A-Z_]+)'/g)…
+    162|     for (const code of codes)
+    163|         expect(explain(code), code).toMatch(/[\u4e00-\u9fff]/);
+       |                                     ^
+    164|     const c = loadContent(), s = createInitialState(c);
+    165|     const before = hash(s);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 49 passed (50)
+      Tests  1 failed | 509 passed (510)
+   Start at  09:57:07
+   Duration  6.86s (transform 5.34s, setup 0ms, import 25.42s, tests 38.85s, environment 5ms)

@@ -1,0 +1,37 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: index.html
++ actual - expected
+
+  {
+    bytes: 732,
+    group: 'core',
++   sha256: 'badc7117d049a4ad9130e45a5790a3ebe025272afb25f1a852ce61b6c48bcf97'
+-   sha256: '3451900d6a894618f7fb1b3f040f4d90be7a32a4704a87549770ba86207aeb47'
+  }
+
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/[eval1]:30:63
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async node:internal/modules/esm/loader:230:26
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:227:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: {
+    bytes: 732,
+    sha256: 'badc7117d049a4ad9130e45a5790a3ebe025272afb25f1a852ce61b6c48bcf97',
+    group: 'core'
+  },
+  expected: {
+    bytes: 732,
+    sha256: '3451900d6a894618f7fb1b3f040f4d90be7a32a4704a87549770ba86207aeb47',
+    group: 'core'
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.16.0

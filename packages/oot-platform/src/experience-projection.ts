@@ -1,6 +1,20 @@
 import {createInitialState,dispatchCommand,getViewModel} from 'oot-core';
 import type {Content,State,Command,Result} from 'oot-core';
-import type {ExperienceView,Fact} from './experience-contract.js';
+import type { RevisionIdentity } from './checkpoint-contract.js';
+import type {CityPreview, ContractDraft, ExperienceView,Fact} from './experience-contract.js';
+// Whitelist the correlation fields. A disabled preview never projects the draft
+// itself, consults a tender, or allocates a revision / command / domain ID.
+export function closedCityPreview(identity: RevisionIdentity, input: ContractDraft): CityPreview {
+    const {contract, contentVersion, lineageId, revision}=identity;
+    const tenderId=typeof input?.tenderId==='string' ? input.tenderId : '';
+    const draftKey=typeof input?.draftKey==='string' ? input.draftKey : '';
+    const tenderVersion=Number.isSafeInteger(input?.expectedVersion) && input.expectedVersion>=0 ? input.expectedVersion : -1;
+    return {
+        contract, contentVersion, lineageId, revision, cityContract:1, tenderId, draftKey, tenderVersion,
+        legal:false, error:tenderId.trim() && draftKey.trim() && tenderVersion>=0 ? 'CITY_LOCKED' : 'INVALID_CITY_COMMAND',
+        costs:[], constraints:[], alternatives:[],
+    };
+}
 const nodes=['accept','assign','advance','deliver','clarify','rest','bill'] as const;
 type Node=typeof nodes[number];
 export class ExperienceProjection {

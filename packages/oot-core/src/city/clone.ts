@@ -1,0 +1,113 @@
+import type { CampaignContent, CampaignState, Content, Job, LivingContent, Member, Skill } from '../model.js';
+import type { CampaignFallback, CityState, ContractTerms } from './model.js';
+
+// Private state is an acyclic data tree. Copy every branch, including archived
+// reports and optional terms. This copier must never decide public visibility.
+function copyTree<T>(value: T): T {
+    if (value === null || typeof value !== 'object') return value;
+    if (Array.isArray(value)) return value.map(copyTree) as T;
+    return Object.fromEntries(Object.entries(value).map(([key,child])=>[key,copyTree(child)])) as T;
+}
+export const cloneCity = (city: CityState) => copyTree(city);
+export const cloneFallback = (fallback: CampaignFallback) => copyTree(fallback);
+export function cloneJob(job: Job): Job {
+    return {
+        ...job, team:job.team.map(member=>({...member})),
+        ...(job.cityTerms ? { cityTerms:copyTree<ContractTerms>(job.cityTerms) } : {}),
+    };
+}
+
+// Explicit scalar lists keep future private fields out and preserve absent optionals.
+type ScalarKey<T> = {[K in keyof T]-?: T[K] extends string | boolean | number | null | undefined ? K : never}[keyof T];
+function fields<T extends object, K extends ScalarKey<T>>(from:T, ...keys:K[]): Pick<T,K> {
+    const out={} as Pick<T,K>;
+    for(const key of keys) if(Object.hasOwn(from,key)) out[key]=from[key];
+    return out;
+}
+function record<T,U>(source:Record<string,T>, copy:(v:T)=>U): Record<string,U> {
+    return Object.fromEntries(Object.entries(source).map(([key,value])=>[key,copy(value)]));
+}
+
+export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng'|'city'|'fallback'> {
+    const f=p.finale, office=p.office;
+    return {
+        ...fields(p,'chapter','chapterZero','scene','research','chapterStarted','subscription','lastTeaDay'),
+        completed:[...p.completed], software:[...p.software], unlocked:[...p.unlocked],
+        hardware:fields(p.hardware,'office','compute','storage','network'),
+        incidents:p.incidents.map(x=>fields(x,'job','at','deadline','resolved')),
+        relations:record(p.relations,r=>({
+            ...fields(r,'xp','affinity','location','locationUntil','stress','hunger'),
+            stories:[...r.stories],
+            training:r.training ? fields(r.training,'until','version','skill') : null,
+            bonuses:record(r.bonuses,b=>fields(b,'code','write','reason','create','media','recall','alignment')),
+        })),
+        ...(p.gifted ? {gifted:record(p.gifted,a=>[...a])} : {}),
+        ...(p.duos ? {duos:[...p.duos]} : {}),
+        ...(p.chatLog ? {chatLog:{...p.chatLog}} : {}),
+        ...(office ? {office:{
+            revision:office.revision, nextId:office.nextId,
+            items:office.items.map(x=>fields(x,'id','kind','slot')),
+            reservations:record(office.reservations,r=>fields(r,'item','seat','job','zone','until')),
+        }} : {}),
+        ...(p.projects ? {projects:record(p.projects,v=>({
+            ...fields(v,'route','step','job','attempts','completed'),history:[...v.history],
+        }))} : {}),
+        ...(f ? {finale:{
+            ...fields(f,'ending','endless','endlessAt','challengeWeek'),
+            expeditions:f.expeditions.map(x=>fields(x,'actor','world','until','claimed')),
+            souvenirs:[...f.souvenirs], bids:f.bids.map(x=>fields(x,'job','rival','won')),
+            challengeWins:[...f.challengeWins],
+        }} : {}),
+    };
+}
+
+export function publicJob(j: Job): Omit<Job,'cityTerms'> {
+    return {
+        ...fields(j,'rewardFactor','challengeWeek','id','template','status','posted','deadline','duration',
+            'hidden','work','progress','weighted','review','defects','reworked','advance','quality','phase',
+            'resumeAt','qualityBonus','clarifyingUntil','reviewCoverage','revealed'),
+        team:j.team.map((m:Member)=>fields(m,'character','role','mode')),
+    };
+}
+export const publicSkills=(s:Record<Skill,number>)=>fields(s,'code','write','reason','create','media','recall');
+
+function publicLiving(l: LivingContent): LivingContent {
+    return {
+        gifts:l.gifts.map(g=>({...fields(g,'id','name','nameEn','cost','desc','descEn'),
+            lovedBy:[...g.lovedBy],likedBy:[...g.likedBy]})),
+        duos:l.duos.map(d=>({...fields(d,'id','title','titleEn','minDeliveries','desc','descEn'),
+            actors:[...d.actors],bonus:fields(d.bonus,'kind','value','mode','category'),
+            banter:d.banter.map(b=>fields(b,'speaker','zh','en'))})),
+        threads:l.threads.map(t=>({...fields(t,'id','title','titleEn'),trigger:fields(t.trigger,'kind','value'),
+            messages:t.messages.map(m=>fields(m,'speaker','zh','en')),
+            replies:t.replies.map(r=>fields(r,'label','labelEn','targetActor','responseZh','responseEn'))})),
+        clients:l.clients.map(x=>({...fields(x,'id','name','nameEn','role','roleEn','style'),quotes:copyTree(x.quotes)})),
+        barks:record(l.barks,b=>({stage:copyTree(b.stage),social:copyTree(b.social),work:copyTree(b.work)})),
+        eventQuotes:record(l.eventQuotes,q=>({default:[...q.default],...(q.byActor?{byActor:copyTree(q.byActor)}:{})})),
+        slotBeats:copyTree(l.slotBeats),
+    };
+}
+
+export function publicCatalog(p:CampaignContent, versions:Content['versions']) {
+    return {
+        ...fields(p,'maxHardware','maxChapter'),
+        ...(p.openingJobs ? {openingJobs:[...p.openingJobs]} : {}),
+        ...(p.starterJobs ? {starterJobs:[...p.starterJobs]} : {}),
+        living:p.living ? publicLiving(p.living) : undefined,
+        office:p.office ? {
+            catalog:p.office.catalog.map(d=>fields(d,'id','name','nameEn','zone','price','seats','upgradeFrom','efficiency','energyCost')),
+            computerVersions:[...p.office.computerVersions],computerTemplates:[...p.office.computerTemplates],
+        } : undefined,
+        projects:p.projects?.map(d=>({
+            ...fields(d,'id','chapter','title','titleEn','brief','briefEn','requiredForChapter','retryCost','research'),
+            routes:d.routes.map(r=>({...fields(r,'id','label','labelEn','description','descriptionEn'),
+                steps:r.steps.map(step=>fields(step,'template','quality','feedback','feedbackEn'))})),
+        })),
+        stories:p.stories?.map(x=>({...fields(x,'id','character','affinity','text','textEn'),
+            choices:x.choices.map(o=>fields(o,'label','labelEn','affinity','mood','research'))})) ?? [],
+        initial:[...p.initial],
+        recruits:p.recruits.map(x=>fields(x,'character','cost','reputation','minChapter')),
+        software:p.software.map(x=>({...fields(x,'id','name','nameEn','cost','research'),requires:[...x.requires]})),
+        versions:versions.map(v=>({...fields(v,'id','character','name','price','speed'),skills:publicSkills(v.skills)})),
+    };
+}

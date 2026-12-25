@@ -1,0 +1,28 @@
+d4c49e96878dcac5994a985854d982f255b84a22 docs(m6): resolve second-round planning gaps and specify the town UI and development gate
+3f9dd438aef11a2e8460ff457692a301e8172c32 perf(web): clip at canvas bounds and isolate chatter and label work from app renders
+572bb80db6e57b6904eaee4c59d71a627ad6adec test(phase2): close M05-03 and Web for 3f9dd43 with the one sealed run and independent recount
+b43179dac0bfc1e19d14231c4815e04d916065d4 docs(m6): freeze R00 evidence against the signed 3f9dd43 product
+8f6f6d7df73c112dd1613ef11f1a78af546d7940 docs(m6): close R10 coverage permissions and correct the fixed R01 reproduction path
+2bcf0d860c63a66bab3b0be99972ae13ad46979e docs(review): pin 8f6f6d7 and supply the independent R01 recheck with verified raw inputs
+c9075f7df644222d39292dabd894723f03facf58 docs(m6): accept the independently reviewed R01, pass G0 and hand off R10 without starting it
+9ab411f6dce3a1f71bf569154d09710a0a1e97ee docs(review): pin G0 c9075f7, attach the R10 handoff and verify its complete archive
+005c0d9193594124104aeaf8218bfbd30fac1a25 docs(m6): adopt D065 contract addendum and verify S6 follow-up scope before R10
+df87a9f6bf240a6148ddd4f0b696d1ecd309ebfc docs(review): pin D065 checkpoint 005c0d9 and record verification scope
+M	docs/DECISIONS.md
+M	docs/M6_ACCEPTANCE.md
+M	docs/M6_BALANCE_PROTOCOL.md
+M	docs/M6_CODEX_IMPLEMENTATION_TASKS.md
+M	docs/M6_DECISIONS.md
+M	docs/M6_GAMEPLAY_AND_CONTENT.md
+M	docs/M6_PRODUCT_SPEC.md
+M	docs/M6_ROADMAP.md
+M	docs/M6_SYSTEM_DESIGN.md
+M	docs/M6_UX_FLOW.md
+M	docs/STATUS.md
+M	harness/build-log.md
+A	harness/m6/D065/verify.mjs
+A	harness/reviews/m6-d065-005c0d9-packet.md
+683F9E6EB100E9BEABB9AE87B3DEE6219743EA85989FFCBC673B3DA3D9C2B1C7
+AE2B82DB62E011A890B5A1447EEBD047169FB65837FFDE4E8670B0473A758C6C
+197473194240606B67568370923D5CDF0AD496A6F396729674A5E84967929CBD
+v24.16.0

@@ -1,0 +1,72 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ apps/sim-cli/city-commands.test.ts (9 tests | 3 failed | 6 skipped) 5ms
+   × A01 Chinese guidance also retains the original code for CITY_LOCKED 4ms
+   × A01 Chinese guidance also retains the original code for INVALID_CITY_COMMAND 0ms
+   × A01 Chinese guidance also retains the original code for INVALID_CAMPAIGN_COMMAND 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/sim-cli/city-commands.test.ts > A01 Chinese guidance also retains the original code for CITY_LOCKED
+AssertionError: expected 'CITY_LOCKED' to match /[一-龥]/
+
+- Expected:
+/[一-龥]/
+
++ Received:
+"CITY_LOCKED"
+
+ ❯ apps/sim-cli/city-commands.test.ts:131:31
+    129| test.each(['CITY_LOCKED','INVALID_CITY_COMMAND','INVALID_CAMPAIGN_COMM…
+    130|     'A01 Chinese guidance also retains the original code for %s',code=…
+    131|         expect(explain(code)).toMatch(/[一-龥]/);
+       |                               ^
+    132|         expect(explain(code)).toContain('['+code+']');
+    133|     },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  apps/sim-cli/city-commands.test.ts > A01 Chinese guidance also retains the original code for INVALID_CITY_COMMAND
+AssertionError: expected 'INVALID_CITY_COMMAND' to match /[一-龥]/
+
+- Expected:
+/[一-龥]/
+
++ Received:
+"INVALID_CITY_COMMAND"
+
+ ❯ apps/sim-cli/city-commands.test.ts:131:31
+    129| test.each(['CITY_LOCKED','INVALID_CITY_COMMAND','INVALID_CAMPAIGN_COMM…
+    130|     'A01 Chinese guidance also retains the original code for %s',code=…
+    131|         expect(explain(code)).toMatch(/[一-龥]/);
+       |                               ^
+    132|         expect(explain(code)).toContain('['+code+']');
+    133|     },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  apps/sim-cli/city-commands.test.ts > A01 Chinese guidance also retains the original code for INVALID_CAMPAIGN_COMMAND
+AssertionError: expected 'INVALID_CAMPAIGN_COMMAND' to match /[一-龥]/
+
+- Expected:
+/[一-龥]/
+
++ Received:
+"INVALID_CAMPAIGN_COMMAND"
+
+ ❯ apps/sim-cli/city-commands.test.ts:131:31
+    129| test.each(['CITY_LOCKED','INVALID_CITY_COMMAND','INVALID_CAMPAIGN_COMM…
+    130|     'A01 Chinese guidance also retains the original code for %s',code=…
+    131|         expect(explain(code)).toMatch(/[一-龥]/);
+       |                               ^
+    132|         expect(explain(code)).toContain('['+code+']');
+    133|     },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 6 skipped (9)
+   Start at  09:58:31
+   Duration  823ms (transform 312ms, setup 0ms, import 552ms, tests 5ms, environment 0ms)
