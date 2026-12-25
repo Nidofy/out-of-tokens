@@ -43,11 +43,18 @@ export interface RivalDefinition {
     cash:number; capacityWP:number; costPerWP:number; reputation:number; relationship:number; trust:number;
     proof:string; proofStyle:DemoStyle|'any'; lowBonus:number;
 }
+export interface MarketRules {
+    trends:string[]; focuses:CityFocus[]; directTrust:number; directDeliveries:number;
+    subcontractRelation:number; pressureThreshold:number; maintenanceSlots:number;
+    maintenancePermille:number[]; rescuePermille:number; rescueDelay:[number,number];
+    cooldown:number; recoveryCents:number;
+}
 export interface CityRules {
+    market?:MarketRules;
     version:string; kinds:TenderKind[]; styles:DemoStyle[]; actions:CityAction[];
     pricesPermille:number[]; publicLowPermille:number; fallbackTemplateId:string;
     cadence:{chapter:number;intervalSlots:number;noticeSlots:number;hearingSlots:number;offerSlots:number};
-    organizations:({kind:'enterprise';id:string;trust:number;pressure:OrganizationState['pressures']}|
+    organizations:({kind:'enterprise'|'bigtech-bu';id:string;trust:number;pressure:OrganizationState['pressures']}|
         {kind:'rival-studio';id:string})[];
     tenders:TenderDefinition[]; rivals:RivalDefinition[];
     demo:{tier:DemoTier;ratioPermille:number;minMembers:number;maxMembers:number};

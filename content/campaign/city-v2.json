@@ -1,0 +1,368 @@
+{
+  "version": "city-v2",
+  "market": {
+    "trends": [
+      "local-wave",
+      "savings",
+      "media-wave",
+      "api-cost",
+      "compliance",
+      "startup",
+      "open-source"
+    ],
+    "focuses": [
+      "tech-dd",
+      "coffee-chat",
+      "market-research"
+    ],
+    "directTrust": 65,
+    "directDeliveries": 2,
+    "subcontractRelation": 60,
+    "pressureThreshold": 650,
+    "maintenanceSlots": 6,
+    "maintenancePermille": [
+      0,
+      400,
+      900
+    ],
+    "rescuePermille": 1150,
+    "rescueDelay": [
+      8,
+      12
+    ],
+    "cooldown": 28,
+    "recoveryCents": 30000
+  },
+  "clients": [
+    {
+      "id": "museum",
+      "personaId": "curator-su",
+      "portraitId": "client-curator-su",
+      "kind": "enterprise",
+      "anchorId": "library",
+      "districtId": "old-street",
+      "weights": [
+        30,
+        30,
+        10,
+        20,
+        10
+      ],
+      "preferences": [
+        "experience",
+        "technical"
+      ],
+      "trust": 50,
+      "pressure": {
+        "budget": 450,
+        "deadline": 500,
+        "scope": 500,
+        "compliance": 500
+      },
+      "tender": {
+        "templateId": "museum-silent",
+        "tag": "experience",
+        "major": false,
+        "minTeamSize": 1,
+        "localOnly": false,
+        "maxPermille": 1100,
+        "softPermille": [
+          850,
+          1100
+        ],
+        "idealPermille": 1000,
+        "proofId": "storyboard",
+        "sample": "storyboard",
+        "questionId": "scope-museum",
+        "followUp": "next-museum"
+      },
+      "job": {
+        "id": "museum-silent",
+        "category": "media",
+        "client": "normal",
+        "minChapter": 2,
+        "delivery": "oneshot",
+        "phases": 1,
+        "offerOnly": true,
+        "requirements": [],
+        "workload": 28,
+        "workSlots": 6,
+        "reward": 1570,
+        "clarity": 85,
+        "weights": {
+          "code": 0.05,
+          "write": 0.25,
+          "reason": 0.1,
+          "create": 0.25,
+          "media": 0.3,
+          "recall": 0.05
+        },
+        "qualityLines": [
+          55,
+          68,
+          80
+        ]
+      }
+    },
+    {
+      "id": "infra",
+      "personaId": "tech-yan",
+      "portraitId": "client-tech-yan",
+      "kind": "bigtech-bu",
+      "anchorId": "workshop",
+      "districtId": "cloud-valley",
+      "weights": [
+        35,
+        20,
+        10,
+        10,
+        25
+      ],
+      "preferences": [
+        "local",
+        "technical"
+      ],
+      "trust": 50,
+      "pressure": {
+        "budget": 500,
+        "deadline": 650,
+        "scope": 500,
+        "compliance": 600
+      },
+      "tender": {
+        "templateId": "infra-index",
+        "tag": "local",
+        "major": true,
+        "minTeamSize": 2,
+        "localOnly": true,
+        "maxPermille": 1100,
+        "softPermille": [
+          850,
+          1100
+        ],
+        "idealPermille": 1000,
+        "proofId": "dedup",
+        "sample": "catalog-check",
+        "questionId": "scope-infra",
+        "followUp": "next-infra"
+      },
+      "job": {
+        "id": "infra-index",
+        "category": "data",
+        "client": "expert",
+        "minChapter": 2,
+        "delivery": "oneshot",
+        "phases": 1,
+        "offerOnly": true,
+        "requirements": [],
+        "workload": 44,
+        "workSlots": 8,
+        "reward": 2550,
+        "clarity": 85,
+        "weights": {
+          "code": 0.25,
+          "write": 0.05,
+          "reason": 0.3,
+          "create": 0,
+          "media": 0,
+          "recall": 0.4
+        },
+        "qualityLines": [
+          55,
+          68,
+          80
+        ]
+      }
+    },
+    {
+      "id": "commons",
+      "personaId": "oss-zhe",
+      "portraitId": "client-oss-zhe",
+      "kind": "bigtech-bu",
+      "anchorId": "workshop",
+      "districtId": "cloud-valley",
+      "weights": [
+        30,
+        25,
+        15,
+        20,
+        10
+      ],
+      "preferences": [
+        "technical",
+        "local"
+      ],
+      "trust": 50,
+      "pressure": {
+        "budget": 550,
+        "deadline": 500,
+        "scope": 500,
+        "compliance": 600
+      },
+      "tender": {
+        "templateId": "commons-schema",
+        "tag": "local",
+        "major": false,
+        "minTeamSize": 1,
+        "localOnly": true,
+        "maxPermille": 1100,
+        "softPermille": [
+          850,
+          1100
+        ],
+        "idealPermille": 1000,
+        "proofId": "dedup",
+        "sample": "catalog-check",
+        "questionId": "scope-commons",
+        "followUp": "next-commons"
+      },
+      "job": {
+        "id": "commons-schema",
+        "category": "code",
+        "client": "expert",
+        "minChapter": 2,
+        "delivery": "oneshot",
+        "phases": 1,
+        "offerOnly": true,
+        "requirements": [],
+        "workload": 32,
+        "workSlots": 6,
+        "reward": 1750,
+        "clarity": 85,
+        "weights": {
+          "code": 0.35,
+          "write": 0.05,
+          "reason": 0.25,
+          "create": 0.05,
+          "media": 0,
+          "recall": 0.3
+        },
+        "qualityLines": [
+          55,
+          68,
+          80
+        ]
+      }
+    },
+    {
+      "id": "launch",
+      "personaId": "vc-lu",
+      "portraitId": "client-vc-lu",
+      "kind": "bigtech-bu",
+      "anchorId": "workshop",
+      "districtId": "cloud-valley",
+      "weights": [
+        25,
+        20,
+        25,
+        10,
+        20
+      ],
+      "preferences": [
+        "experience",
+        "technical"
+      ],
+      "trust": 50,
+      "pressure": {
+        "budget": 650,
+        "deadline": 600,
+        "scope": 500,
+        "compliance": 500
+      },
+      "tender": {
+        "templateId": "launch-brief",
+        "tag": "experience",
+        "major": true,
+        "minTeamSize": 2,
+        "localOnly": false,
+        "maxPermille": 1100,
+        "softPermille": [
+          850,
+          1100
+        ],
+        "idealPermille": 900,
+        "proofId": "storyboard",
+        "sample": "storyboard",
+        "questionId": "scope-launch",
+        "followUp": "next-launch"
+      },
+      "job": {
+        "id": "launch-brief",
+        "category": "design",
+        "client": "rush",
+        "minChapter": 2,
+        "delivery": "oneshot",
+        "phases": 1,
+        "offerOnly": true,
+        "requirements": [],
+        "workload": 36,
+        "workSlots": 6,
+        "reward": 2080,
+        "clarity": 85,
+        "weights": {
+          "code": 0.15,
+          "write": 0.1,
+          "reason": 0.05,
+          "create": 0.35,
+          "media": 0.3,
+          "recall": 0.05
+        },
+        "qualityLines": [
+          55,
+          68,
+          80
+        ]
+      }
+    }
+  ],
+  "rivals": [
+    {
+      "id": "wrapper",
+      "weights": [
+        3,
+        4,
+        2,
+        5,
+        1,
+        3
+      ],
+      "cash": 1800,
+      "capacityWP": 5,
+      "costPerWP": 18,
+      "baseQ": 65,
+      "specialty": "experience",
+      "canLocal": false,
+      "heads": 1,
+      "proof": "storyboard",
+      "trust": 50,
+      "reputation": 10,
+      "relationship": 50,
+      "proofStyle": "any",
+      "lowBonus": 0
+    },
+    {
+      "id": "collective",
+      "weights": [
+        2,
+        2,
+        4,
+        5,
+        3,
+        4
+      ],
+      "cash": 1600,
+      "capacityWP": 7,
+      "costPerWP": 21,
+      "baseQ": 68,
+      "specialty": "local",
+      "canLocal": true,
+      "heads": 2,
+      "proof": "dedup",
+      "trust": 50,
+      "reputation": 10,
+      "relationship": 50,
+      "proofStyle": "any",
+      "lowBonus": 0
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "museum": {
+    "zh": "沿河展馆",
+    "en": "Riverside Museum"
+  },
+  "museum.story": {
+    "zh": "展柜里那只旧怀表每天只响一次，讲解时得让它先说。",
+    "en": "The pocket watch chimes once a day. The guide always lets it speak first."
+  },
+  "museum-silent": {
+    "zh": "静音展厅",
+    "en": "The silent gallery"
+  },
+  "museum-silent.brief": {
+    "zh": "把展品故事做成无声导览，交双语字幕和分镜。",
+    "en": "Build a silent tour with bilingual captions and storyboards."
+  },
+  "museum-silent.risk": {
+    "zh": "开场要让听不到钟声的人也能看出时间。",
+    "en": "Make the opening signal the hour without sound."
+  },
+  "scope-museum": {
+    "zh": "要不要给闭馆前的最后一场也配一版字幕？",
+    "en": "Can we add a caption track for the final tour?"
+  },
+  "museum-silent.thanks": {
+    "zh": "孩子们跟着字幕找到了怀表。谢谢你们留出的那一秒。",
+    "en": "Children found the watch by following the captions. Thank you for that pause."
+  },
+  "museum-silent.failed": {
+    "zh": "展厅先沿用纸质说明，下次请提早寄一份样张。",
+    "en": "We kept the printed guide. Please send a sample earlier next time."
+  },
+  "infra": {
+    "zh": "端侧工程部",
+    "en": "Edge Engineering"
+  },
+  "infra.story": {
+    "zh": "机房门口有份纸质文档，第一行写着“断网时请查这里”。",
+    "en": "A page by the server room reads “Start here if the network goes down.”"
+  },
+  "infra-index": {
+    "zh": "离线维修手册",
+    "en": "Field repair index"
+  },
+  "infra-index.brief": {
+    "zh": "在内网部署检索台，断网复测重号工单。",
+    "en": "Deploy a local index and retest duplicate tickets offline."
+  },
+  "infra-index.risk": {
+    "zh": "同一批号有两次维修，检索结果要能区分。",
+    "en": "Separate two repairs that share the same batch ID."
+  },
+  "scope-infra": {
+    "zh": "能把旧机房的故障单也收进来吗？",
+    "en": "Could you index tickets from the old server room too?"
+  },
+  "infra-index.thanks": {
+    "zh": "拔掉网线也查得到上一班的记录了。",
+    "en": "The night shift can find every record with the cable unplugged."
+  },
+  "infra-index.failed": {
+    "zh": "值班组改回查纸本，下次请给断网复测多留些时间。",
+    "en": "Back to paper on this shift. Allow more time for offline testing next time."
+  },
+  "commons": {
+    "zh": "开放平台组",
+    "en": "Open Platform"
+  },
+  "commons.story": {
+    "zh": "社区的版本墙每周都会多一层便利贴。",
+    "en": "Every week brings another layer of notes to the community version board."
+  },
+  "commons-schema": {
+    "zh": "同名不同包",
+    "en": "One name, two packages"
+  },
+  "commons-schema.brief": {
+    "zh": "清理同名模块，交可在本地复验的接口适配表。",
+    "en": "Deduplicate packages and deliver a locally testable API compatibility table."
+  },
+  "commons-schema.risk": {
+    "zh": "同名模块的作者不同，合并前要核对来源。",
+    "en": "Check the publisher before merging namesakes."
+  },
+  "scope-commons": {
+    "zh": "这次也能兼容上个季度的接口吗？",
+    "en": "Can you also cover last quarter’s API?"
+  },
+  "commons-schema.thanks": {
+    "zh": "社区把适配表贴到了新成员指南首页。",
+    "en": "Your table now opens the contributor guide."
+  },
+  "commons-schema.failed": {
+    "zh": "合并暂停，社区准备重新确认模块来源。",
+    "en": "The merge is on hold while maintainers recheck the packages."
+  },
+  "launch": {
+    "zh": "新业务孵化组",
+    "en": "Venture Studio"
+  },
+  "launch.story": {
+    "zh": "路演室的投影仪总爱把第一页投到天花板上。",
+    "en": "The projector in the pitch room always puts slide one on the ceiling."
+  },
+  "launch-brief": {
+    "zh": "周五的小试映",
+    "en": "Friday screening"
+  },
+  "launch-brief.brief": {
+    "zh": "为试用版做分镜与可交互样片，交代核心操作。",
+    "en": "Storyboard an interactive product demo around the first user action."
+  },
+  "launch-brief.risk": {
+    "zh": "试用者只有十秒钟看懂开场。",
+    "en": "Testers have ten seconds to understand the opening."
+  },
+  "scope-launch": {
+    "zh": "试映后可以再剪一版竖屏吗？",
+    "en": "Can we add a vertical cut after the screening?"
+  },
+  "launch-brief.thanks": {
+    "zh": "第一排的观众主动上来试了样机。",
+    "en": "A viewer in the front row stepped up to try the demo."
+  },
+  "launch-brief.failed": {
+    "zh": "本轮试映空出了一个位置。下次先交一个小样吧。",
+    "en": "We had an empty slot at the screening. Start with a small sample next time."
+  },
+  "wrapper": {
+    "zh": "套壳 PPT 工坊",
+    "en": "Slidecraft Studio"
+  },
+  "collective": {
+    "zh": "野生开源游击队",
+    "en": "Wild Open Collective"
+  },
+  "cloud-valley": {
+    "zh": "云谷研发园",
+    "en": "Cloud-Valley Park"
+  },
+  "next-museum": {
+    "zh": "夜场导览",
+    "en": "Night tours"
+  },
+  "next-infra": {
+    "zh": "旧机房图纸",
+    "en": "Server room plans"
+  },
+  "next-commons": {
+    "zh": "社区手册",
+    "en": "Contributor handbook"
+  },
+  "next-launch": {
+    "zh": "小范围公测",
+    "en": "Closed beta"
+  },
+  "book-offline.failed": {
+    "zh": "店员先用手写卡片登记，等下次再核对重号。",
+    "en": "We are using index cards until the next duplicate check."
+  },
+  "tea-window.failed": {
+    "zh": "橱窗先贴回了上季的海报。",
+    "en": "Last season’s poster is back in the window."
+  },
+  "coffee-chat": {
+    "zh": "拜访客户",
+    "en": "Client visit"
+  },
+  "market-research": {
+    "zh": "调研同行",
+    "en": "Market research"
+  },
+  "local-wave": {
+    "zh": "国产算力采购潮",
+    "en": "Local compute orders"
+  },
+  "savings": {
+    "zh": "年底降本",
+    "en": "Budget cuts"
+  },
+  "media-wave": {
+    "zh": "多模态热",
+    "en": "Multimodal boom"
+  },
+  "api-cost": {
+    "zh": "接口涨价",
+    "en": "API price rise"
+  },
+  "compliance": {
+    "zh": "合规整顿",
+    "en": "Compliance drive"
+  },
+  "startup": {
+    "zh": "智能体创业热",
+    "en": "Agent startups"
+  },
+  "open-source": {
+    "zh": "开源更新",
+    "en": "Open-source updates"
+  }
+}
