@@ -1,3 +1,4 @@
+import type {CityContractSummary} from 'oot-platform';
 import {useState,useEffect,useRef,useLayoutEffect} from 'preact/hooks';
 import type {ComponentChildren} from 'preact';
 import type {Command,Member} from 'oot-core';
@@ -29,6 +30,7 @@ export function filterJobs<T extends {status:string;title:string;titleEn:string}
 export function clarificationWait(job:{status:string;clarifyingUntil:number},slot:number){return job.status==='posted'&&job.clarifyingUntil>slot;}
 
 export type WorkbenchProps={
+ cityContracts?:readonly CityContractSummary[]|undefined;
  trackControl?:ComponentChildren;
  onAccepted?:()=>void;
  onRejected?:()=>void;
@@ -59,10 +61,12 @@ export type WorkbenchProps={
  experienceView?:ExperienceView|undefined;
 };
 
-export function CommissionWorkbench({view,job,english,locked,send,previewAssignment,close,closePanel,messages,notice,locate,trackControl,onAccepted,onRejected,savedDraft,lastTeam,onSaveDraft,onJumpToOffice,onJumpToFinance,onJumpToActor,onOpenMap,livingView,livingCatalog,onWorkBark,previewActivity,explainTeamDuos,requestSuggestions,experienceView}:WorkbenchProps){
+export function CommissionWorkbench({view,job,cityContracts,english,locked,send,previewAssignment,close,closePanel,messages,notice,locate,trackControl,onAccepted,onRejected,savedDraft,lastTeam,onSaveDraft,onJumpToOffice,onJumpToFinance,onJumpToActor,onOpenMap,livingView,livingCatalog,onWorkBark,previewActivity,explainTeamDuos,requestSuggestions,experienceView}:WorkbenchProps){
  const tr=(zh:string,en:string)=>english?en:zh,p=view.campaign!,skill=(id:keyof typeof skillText)=>skillText[id][english?1:0];
  const [workStep,setWorkStep]=useState(['accepted','working'].includes(job.status)?'team':'brief');
- const [team,setTeam]=useState<DraftTeam>(()=>savedDraft??Object.fromEntries(view.actors.map(a=>{const m=job.team.find(m=>m.character===a.id);return[a.id,{role:m?.role??'none',mode:m?.mode??'cloud'}];})));
+ const contract=cityContracts?.find(c=>c.jobId===job.id);
+ const localOnly=contract?.localOnly;
+ const [team,setTeam]=useState<DraftTeam>(()=>savedDraft??Object.fromEntries(view.actors.map(a=>{const m=job.team.find(m=>m.character===a.id);return[a.id,{role:m?.role??'none',mode:m?.mode??(localOnly?'local':'cloud')}];})));
  const [workBark,setWorkBark]=useState<{actorId:string;text:string}|null>(null);
  const [reuseNote,setReuseNote]=useState<string|null>(null);
  const [candidateState,setCandidateState]=useState<{status:'idle'|'loading'|'ready'|'error';result?:SuggestResult;timing?:SuggestionTimingSample;error?:string}>({status:'idle'});
@@ -84,6 +88,10 @@ export function CommissionWorkbench({view,job,english,locked,send,previewAssignm
  const updateTeam=(updater:(prev:DraftTeam)=>DraftTeam)=>{
   setTeam(prev=>{
    const next=updater(prev);
+   // Keep a city's manually selected workers in dispatch order across preview, save and replay.
+   if(contract)for(const [id,row] of Object.entries(next)){
+    if(prev[id]?.role==='none'&&row.role!=='none'){delete next[id];next[id]=row}
+   }
    onSaveDraft?.(job.id,next);
    return next;
   });
@@ -229,6 +237,7 @@ export function CommissionWorkbench({view,job,english,locked,send,previewAssignm
         <div>
          <small>{tr('做什么','Scope')}</small>
          <b>{english?job.descriptionEn:job.description}</b>
+         {contract&&<small>{contract.localOnly&&tr('要求全本地 · ','Local only · ')}{tr('至少 ','Minimum ')}{contract.minTeamSize}{tr(' 人',' people')}</small>}
         </div>
         <div>
          <small>{tr('何时交','Window')}</small>

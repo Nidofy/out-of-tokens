@@ -1,7 +1,7 @@
 import {matchesRevision} from 'oot-platform';
 import type {Draft,RevisionIdentity,SuggestResult,WorkerSnapshot} from 'oot-platform';
 import {suggestAssignmentsFromSnapshot} from 'oot-platform/worker';
-import {content} from './content.js';
+import {assignmentContent} from './content.js';
 import type {CandidateWorkerRequest,CandidateWorkerResponse} from './experience-worker.js';
 
 export interface SuggestionTimingSample {
@@ -50,7 +50,7 @@ export function suggestViaWorkerProtocol(
 ):{result:SuggestResult;workerComputeMs:number}{
  const req:CandidateWorkerRequest={id:1,snapshot,jobId,draft};
  const t0=performance.now();
- const result=suggestAssignmentsFromSnapshot(content,req.snapshot,req.jobId,req.draft);
+ const result=suggestAssignmentsFromSnapshot(assignmentContent(req.snapshot.contentVersion),req.snapshot,req.jobId,req.draft);
  const res:CandidateWorkerResponse={id:req.id,result,workerComputeMs:performance.now()-t0};
  if(typeof res.error==='string'||!res.result)throw Error(res.error??'SUGGEST_WORKER_ERROR');
  return {result:res.result,workerComputeMs:res.workerComputeMs??0};

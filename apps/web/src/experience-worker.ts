@@ -1,6 +1,6 @@
 import type {Draft,SuggestResult,WorkerSnapshot} from 'oot-platform';
 import {suggestAssignmentsFromSnapshot} from 'oot-platform/worker';
-import {content} from './content.js';
+import {assignmentContent} from './content.js';
 
 export interface CandidateWorkerRequest {
  id:number;
@@ -29,7 +29,7 @@ scope.onmessage=e=>{
  const {id,snapshot,jobId,draft}=e.data;
  const t0=performance.now();
  try{
-  const result=suggestAssignmentsFromSnapshot(content,snapshot,jobId,draft);
+  const result=suggestAssignmentsFromSnapshot(assignmentContent(snapshot.contentVersion),snapshot,jobId,draft);
   const workerComputeMs=performance.now()-t0;
   scope.postMessage({id,result,workerComputeMs});
  }catch(err){

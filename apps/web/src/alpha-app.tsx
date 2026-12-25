@@ -1,3 +1,4 @@
+import {LegacyPanel,ProtectOriginal} from './legacy-panel.js';
 import {officeErrors,actionErrors} from './experience-ui-copy.js';
 import {furnitureJobId} from './scene-layout.js';
 import {chapterBannerArt,eventArt,ritualBackdropArt} from './generated-art.js';
@@ -125,7 +126,7 @@ function Scene({view,english,select,furniture,camera,zone,zoom,pan,onCamera,pres
  return <div class="workshop" ref={host} aria-label={english?'Current scene; use the navigation below':'当前场景；可通过下方导航操作'}>{failed&&<p class="scene-fallback">{english?'Scene unavailable. All controls below still work.':'场景暂不可用，下方操作仍可使用。'}</p>}</div>;
 }
 
-const messages:Record<string,[string,string]>={DONE:['安排好了。','Done.'],SAVED:['进度已保存。','Progress saved.'],LOADED:['存档已载入。','Save loaded.'],MIGRATED:['已继承跨版本工作室进度。','Migrated legacy studio progression.'],EXPORTED:['已导出进度。','Save exported.'],BAD_JSON:['JSON格式损坏，当前进度不变。','Invalid JSON. Current progress is unchanged.'],EXTERNAL_CHANGE:['另一窗口更新了存档，自动保存已暂停。请先载入最新档。','Another tab updated saves. Autosave paused; load the latest save.'],AUTO_PAUSED:['自动存档暂停，请先载入最新档。','Autosave paused. Load the latest save.'],SAVE_CONFLICT:['存档已被更新，请载入后再保存。','Save changed elsewhere. Load it before saving.'],STORAGE_UNAVAILABLE:['存储不可用，可继续玩并导出进度。','Storage unavailable. Continue playing and export your progress.'],IMPORTED_NO_STORAGE:['文件已载入，后续请用导出保存。','Imported. Use export to save further progress.'],INCOMPATIBLE_SAVE:['版本不兼容，可使用跨版本继承导入或用原版本打开。','Incompatible save. Use legacy migration import or open with its original version.'],MIGRATION_UNAVAILABLE:['该旧版存档不含快照，无法跨版本继承。','This legacy save has no snapshot for cross-version migration.'],HASH_MISMATCH:['存档校验失败，当前进度保持不变。','Save integrity check failed. Current progress is unchanged.'],ACTOR_BUSY:['伙伴正在忙碌，请推进时段或换人。','This character is busy. Advance time or choose someone else.'],ACTOR_ELSEWHERE:['先去同一场景找伙伴。','Visit the character in their current scene.'],WRONG_SCENE:['这项活动需要去食堂或图书馆。','Visit the appropriate scene for this activity.'],INSUFFICIENT_RESOURCES:['现金或研发点不足。','Not enough cash or research points.'],INSUFFICIENT_CASH:['现金不足。','Not enough cash.'],STORY_LOCKED:['剧情好感、位置或时段条件未满足。','Story requirements, location or availability are not met.'],CHAPTER_LOCKED:['本章经营目标尚未完成。','This chapter business goal is not complete.'],CRISIS_SMALL_ONLY:['危机期仅能接总量≤40WP的合同。','During a crisis, only contracts up to 40 total WP are allowed.'],VERSION_LOCKED:['请先研发该版本。','Research that version first.'],UPGRADE_LOCKED:['请完成前置研发；已安装升级不能重复购买。','Complete prerequisites; installed upgrades cannot be bought twice.'],TRAINING_LIMIT:['已达该版本训练上限。','This version has reached its training limit.'],TRAINING_LOCKED:['只有空闲开源角色能训练。','Only idle open-source characters can train.'],RECRUIT_LOCKED:['招募需要达到章节、声望和资金条件，且不能重复招募。','Recruitment requires the chapter, reputation and cash; each teammate joins once.'],INVALID_ROLES:['至少一位执行者，负责人和审查者各最多一位。','Use at least one worker and at most one planner and reviewer.'],PENDING_CHOICE:['先处理当前事件。','Resolve the pending event first.'],Clarified:['揭示了新的需求，请查看委托。','A requirement was revealed. Check the commission.'],ClarificationMiss:['这次未揭示新要求，仍消耗个人时段。','No new requirement was revealed; the personal slot was used.'],DayEnd:['新的一天，配额已刷新。','A new day; quota refreshed.'],SlotResolved:['时段已推进。','Time advanced.'],CommandApplied:['委托操作已完成。','Commission updated.'],PendingChoice:['发生了一件事。','An event needs your decision.']};
+const messages:Record<string,[string,string]>={MIGRATION_STALE:['来源信息已变化，请刷新后重新验证。','Source changed. Reload and verify again.'],DONE:['安排好了。','Done.'],SAVED:['进度已保存。','Progress saved.'],LOADED:['存档已载入。','Save loaded.'],MIGRATED:['已继承跨版本工作室进度。','Migrated legacy studio progression.'],EXPORTED:['已导出进度。','Save exported.'],BAD_JSON:['JSON格式损坏，当前进度不变。','Invalid JSON. Current progress is unchanged.'],EXTERNAL_CHANGE:['另一窗口更新了存档，自动保存已暂停。请先载入最新档。','Another tab updated saves. Autosave paused; load the latest save.'],AUTO_PAUSED:['自动存档暂停，请先载入最新档。','Autosave paused. Load the latest save.'],SAVE_CONFLICT:['存档已被更新，请载入后再保存。','Save changed elsewhere. Load it before saving.'],STORAGE_UNAVAILABLE:['存储不可用，可继续玩并导出进度。','Storage unavailable. Continue playing and export your progress.'],IMPORTED_NO_STORAGE:['文件已载入，后续请用导出保存。','Imported. Use export to save further progress.'],INCOMPATIBLE_SAVE:['版本不兼容，可使用跨版本继承导入或用原版本打开。','Incompatible save. Use legacy migration import or open with its original version.'],MIGRATION_UNAVAILABLE:['该旧版存档不含快照，无法跨版本继承。','This legacy save has no snapshot for cross-version migration.'],HASH_MISMATCH:['存档校验失败，当前进度保持不变。','Save integrity check failed. Current progress is unchanged.'],ACTOR_BUSY:['伙伴正在忙碌，请推进时段或换人。','This character is busy. Advance time or choose someone else.'],ACTOR_ELSEWHERE:['先去同一场景找伙伴。','Visit the character in their current scene.'],WRONG_SCENE:['这项活动需要去食堂或图书馆。','Visit the appropriate scene for this activity.'],INSUFFICIENT_RESOURCES:['现金或研发点不足。','Not enough cash or research points.'],INSUFFICIENT_CASH:['现金不足。','Not enough cash.'],STORY_LOCKED:['剧情好感、位置或时段条件未满足。','Story requirements, location or availability are not met.'],CHAPTER_LOCKED:['本章经营目标尚未完成。','This chapter business goal is not complete.'],CRISIS_SMALL_ONLY:['危机期仅能接总量≤40WP的合同。','During a crisis, only contracts up to 40 total WP are allowed.'],VERSION_LOCKED:['请先研发该版本。','Research that version first.'],UPGRADE_LOCKED:['请完成前置研发；已安装升级不能重复购买。','Complete prerequisites; installed upgrades cannot be bought twice.'],TRAINING_LIMIT:['已达该版本训练上限。','This version has reached its training limit.'],TRAINING_LOCKED:['只有空闲开源角色能训练。','Only idle open-source characters can train.'],RECRUIT_LOCKED:['招募需要达到章节、声望和资金条件，且不能重复招募。','Recruitment requires the chapter, reputation and cash; each teammate joins once.'],INVALID_ROLES:['至少一位执行者，负责人和审查者各最多一位。','Use at least one worker and at most one planner and reviewer.'],PENDING_CHOICE:['先处理当前事件。','Resolve the pending event first.'],Clarified:['揭示了新的需求，请查看委托。','A requirement was revealed. Check the commission.'],ClarificationMiss:['这次未揭示新要求，仍消耗个人时段。','No new requirement was revealed; the personal slot was used.'],DayEnd:['新的一天，配额已刷新。','A new day; quota refreshed.'],SlotResolved:['时段已推进。','Time advanced.'],CommandApplied:['委托操作已完成。','Commission updated.'],PendingChoice:['发生了一件事。','An event needs your decision.']};
 Object.assign(messages,officeErrors,actionErrors,{
  PROJECT_LOCKED:['当前章节尚未开放该项目，或项目还未开始。','This project is unavailable in this chapter or has not started.'],
  PROJECT_ACTIVE:['路线已经确定，请继续当前项目。','A route is already selected. Continue the current project.'],
@@ -176,7 +177,10 @@ export function AlphaApp(){
  const [studioTab,setStudioTab]=useState<StudioTab>('overview');
  const [requestedJournalTab,setJournalTab]=useState<JournalTab>('chronicle');
  const hasActiveCity=()=>game.session.cityContract===1&&game.session.getCityView()!=null;
- const cityActive=useMemo(hasActiveCity,[game.session,view,panel]);
+ const cityView=useMemo(()=>game.session.cityContract===1?game.session.getCityView():null,[game.session,view,panel]);
+ const cityActive=cityView!=null;
+ const [metro,setMetro]=useState(false);
+ const metroTrigger=useRef<HTMLElement|null>(null);
  const journalTab=cityActive&&requestedJournalTab==='bids'?'chronicle':requestedJournalTab;
  useEffect(()=>{if(cityActive&&requestedJournalTab==='bids')setJournalTab('chronicle')},[cityActive,requestedJournalTab]);
  const [preferredProfileTab,setPreferredProfileTab]=useState<ProfileTab>('vitals');
@@ -225,7 +229,7 @@ export function AlphaApp(){
  const commissionTrigger=useRef<HTMLElement|null>(null),officeTrigger=useRef<HTMLElement|null>(null),officeDockIndex=useRef(-1),managementTrigger=useRef<HTMLElement|null>(null),savesTrigger=useRef<HTMLElement|null>(null),mapTrigger=useRef<HTMLElement|null>(null);
  const prevSnap=useRef<{cash:number;quota:number;rp:number;actors:string[];chapter:number;versions:Record<string,string>;awakened:string[]}|null>(null);
  const seenRituals=useRef<Set<string>>(new Set());
- const hydrated=useRef(false);
+ const hydrated=useRef(false),loadedLineage=useRef(game.lineageId);
  const deltaSeq=useRef(0);
  const lastSlotRef=useRef<number|null>(null);
  const barkSeqRef=useRef(0);
@@ -236,7 +240,7 @@ export function AlphaApp(){
  const tracking=trackingState(view,trackedJobId),tracked=tracking.id;
  useEffect(()=>{if(trackedJobId&&!tracking.pinned)setTrackedJobId(null);},[tracking.pinned,trackedJobId]);
 
- const clearTransientState=()=>{prevSnap.current=null;seenRituals.current.clear();lastSlotRef.current=null;setTrackedJobId(null);setDraftTeams({});setReturnTo(null);setActiveBark(null);setPeriodBeat(null);setDeliveryFeedback(null);setDismissedSaveKey(null);};
+ const clearTransientState=()=>{setMetro(false);setSaves(false);setRitual(null);setDeltas([]);prevSnap.current=null;seenRituals.current.clear();lastSlotRef.current=null;setTrackedJobId(null);setDraftTeams({});setReturnTo(null);setActiveBark(null);setPeriodBeat(null);setDeliveryFeedback(null);setDismissedSaveKey(null);};
  const commissionReturnFocus=()=>[commissionTrigger.current,jobsTrigger.current,boardTrigger.current].find(e=>e?.isConnected&&!e.closest('dialog,.studio-drawer,.priority-rail'))??boardTrigger.current;
  const selectCommission=(id:string|null)=>{if(jobId!==id&&jobId)game.dismissLocalFeedback({surface:'job',id:jobId});updateJobId(id);setJobInDetail(!!id);};
  const setJobId=(id:string|null)=>{if(id){if(panel!=='jobs')commissionTrigger.current=document.activeElement as HTMLElement;setHud(null);setActorId(null);updatePanel('jobs');}selectCommission(id);};
@@ -269,6 +273,11 @@ export function AlphaApp(){
  const openSavesModal=(fallback:HTMLElement|null=moreTrigger.current)=>{
   savesTrigger.current=captureReturnTrigger(fallback);
   setActiveBark(null);setHud(null);setSaves(true);void game.refresh();
+ };
+ const openMetro=()=>{
+  if(!hasActiveCity())return;
+  metroTrigger.current=mapOpen?mapTrigger.current:commissionTrigger.current;
+  setMapOpen(false);setActiveBark(null);setHud(null);setChatOpen(false);updatePanel(null);setMetro(true);
  };
  const openMapModal=(fallback:HTMLElement|null=moreTrigger.current)=>{
   mapTrigger.current=captureReturnTrigger(fallback);
@@ -307,7 +316,7 @@ export function AlphaApp(){
   cameraDispatch({type:'zoom',zoom:next.zoom,pan:next.pan});
  };
 
- const modalOpen=!!(panel||mapOpen||saves||settings||arranging||chatOpen||view.pending||view.bankrupt||ritual||deliveryFeedback||game.pendingSwitch);
+ const modalOpen=!!(metro||panel||mapOpen||saves||settings||arranging||chatOpen||view.pending||view.bankrupt||ritual||deliveryFeedback||game.pendingSwitch);
  const closeLocations=(reason:'escape'|'close'|'modal')=>{const next=dismissPresence(locationsOpen,reason,modalOpen);setLocationsOpen(next.open);if(next.restoreFocus)locationsTrigger.current?.focus({preventScroll:true});};
  useEffect(()=>{if(modalOpen)closeLocations('modal');},[modalOpen]);
  useEffect(()=>{resetCamera();setLocationsOpen(false);},[p.scene]);
@@ -317,8 +326,9 @@ export function AlphaApp(){
   const curVersions=Object.fromEntries(view.actors.map(a=>[a.id,a.version]));
   const curAwakened=(['grok','glm','minimax','seedance'] as const).filter(id=>view.actors.some(a=>a.id===id)&&isFlagshipUnlocked(view,id,null));
   const snap={cash:view.cash,quota:curQuota,rp:curRp,actors:curActors,chapter:p.chapter,versions:curVersions,awakened:curAwakened};
-  if(!hydrated.current){
+  if(!hydrated.current||loadedLineage.current!==game.lineageId){
    if(busy)return;
+   loadedLineage.current=game.lineageId;
    hydrated.current=true;
    prevSnap.current=snap;
    return;
@@ -361,7 +371,7 @@ export function AlphaApp(){
    }
   }
   prevSnap.current=snap;
- },[view,busy,still]);
+ },[view,busy,still,game.lineageId]);
 
  useEffect(()=>{
   if(!ritual){setRitualReady(false);return;}
@@ -372,6 +382,7 @@ export function AlphaApp(){
 
  useEffect(()=>{
   const onKey=(e:KeyboardEvent)=>{
+   if(metro)return;
    const el=e.target as HTMLElement|null;
    const cmd=resolveGlobalShortcut({key:e.key,ctrlKey:e.ctrlKey,metaKey:e.metaKey,altKey:e.altKey,isComposing:e.isComposing,repeat:e.repeat,targetTag:el?.tagName,targetEditable:el?.isContentEditable},{blockedModal:!!(view.pending||view.bankrupt||arranging||saves||settings||mapOpen||ritual||deliveryFeedback||game.pendingSwitch),actorOpen:panel==='actors'&&!!actorId});
    if(!cmd)return;
@@ -387,11 +398,11 @@ export function AlphaApp(){
   };
   window.addEventListener('keydown',onKey);
   return()=>window.removeEventListener('keydown',onKey);
- },[view.pending,view.bankrupt,arranging,saves,settings,mapOpen,ritual,game.pendingSwitch,panel,actorId]);
+ },[metro,view.pending,view.bankrupt,arranging,saves,settings,mapOpen,ritual,deliveryFeedback,game.pendingSwitch,panel,actorId]);
 
  const code=game.feedback?.code??'',shownMessage=code.startsWith('REPLAY_')?'HASH_MISMATCH':code;
  const message=shownMessage.startsWith('DELIVERED:')?tr('本阶段已结算，现金变动 ¥','Phase settled. Cash change ¥')+shownMessage.slice(10):shownMessage?(messages[shownMessage]?.[english?1:0]??tr('操作提示：','Action: ')+code):tr('读一张委托，再安排合适的伙伴。','Read a commission, then choose the right team.');
- const feedbackChannel=feedbackSurface(game.feedback,{job:job?.id,actor:actorId??undefined,saves,modal:!!(panel||chatOpen||view.pending||view.bankrupt||saves||settings||mapOpen||arranging||ritual||game.pendingSwitch)});
+ const feedbackChannel=feedbackSurface(game.feedback,{job:job?.id,actor:actorId??undefined,saves,modal:!!(metro||panel||chatOpen||view.pending||view.bankrupt||saves||settings||mapOpen||arranging||ritual||game.pendingSwitch)});
  const hideGenericDone=!!activeBark&&shownMessage==='DONE';
  const notice=useMemo(()=><FeedbackNotice feedback={game.feedback} message={message} english={english} dismiss={game.dismissFeedback}/>,[game.feedback,message,english,game.dismissFeedback]);
  const life=(action:Extract<Command,{type:'campaign'}>['action'],id:string,target?:string)=>void send({type:'campaign',action,id,...(target?{target}:{})});
@@ -424,7 +435,7 @@ export function AlphaApp(){
  const showPortraits=portraitsWarm||hubOpen;
  useEffect(()=>{if(hubOpen&&!portraitsWarm)setPortraitsWarm(true);},[hubOpen,portraitsWarm]);
  useEffect(()=>secondaryLoader.subscribe(setSecondaryState),[]);
- const needSecondary=!!(arranging||chatOpen||saves||settings||mapOpen||view.pending||view.bankrupt||ritual||deliveryFeedback||(hubOpen&&(activeHub!=='actors'||!!actorId)));
+ const needSecondary=!!(metro||arranging||chatOpen||saves||settings||mapOpen||view.pending||view.bankrupt||ritual||deliveryFeedback||(hubOpen&&(activeHub!=='actors'||!!actorId)));
  useEffect(()=>{if(needSecondary&&secondaryState.status==='idle')void secondaryLoader.ensure();},[needSecondary,secondaryState.status]);
  useEffect(()=>{
   if(!secondary)return;
@@ -687,7 +698,7 @@ export function AlphaApp(){
   />
  ),[game.pendingSwitch,english,busy,game.exportedInSwitchModal,game.cancelPendingSwitch]);
 
- const dialogOpen=!!(hubOpen||mapOpen||saves||settings||chatOpen||(arranging&&!secondary)||view.pending||view.bankrupt||ritual||deliveryFeedback||game.pendingSwitch);
+ const dialogOpen=!!(metro||hubOpen||mapOpen||saves||settings||chatOpen||(arranging&&!secondary)||view.pending||view.bankrupt||ritual||deliveryFeedback||game.pendingSwitch);
  return (
   <div class="studio-app" onKeyDown={e=>{if(e.key==='Escape'&&!modalOpen){if(locationsOpen){closeLocations('escape');e.preventDefault();e.stopPropagation();}else if(hud){setHud(null);e.stopPropagation();}}}} data-panel={panel??'closed'} data-modal={dialogOpen?'open':'closed'} data-view-open={hud==='view'} data-overlay={hud??'closed'} data-mode={arranging&&!!secondary?'layout':'office'}>
    {game.lab&&<div class="office-lab-badge">LAB · {game.lab} · isolated memory saves</div>}
@@ -812,6 +823,8 @@ export function AlphaApp(){
       actorsGallery
      ):activeHub==='jobs'?(
       secondary?<secondary.CommissionLog
+       openCity={cityActive&&hubOpen?openMetro:undefined}
+       cityContracts={cityView?.contracts}
        selected={jobId}
        select={selectCommission}
        clearLocal={()=>{if(jobId)game.dismissLocalFeedback({surface:'job',id:jobId});}}
@@ -882,7 +895,16 @@ export function AlphaApp(){
     </StageHubShell>
    )}
 
+   {metro&&cityView&&(secondary?<secondary.CityDesk key={game.lineageId} api={game.session} city={cityView} view={view} english={english} busy={locked} next={nextPeriod}
+    send={async cmd=>{const ok=await send(cmd);if(ok&&cmd.type==='city')game.dismissFeedback();return ok}}
+    close={()=>setMetro(false)} assign={id=>{setMetro(false);setJobFilter('active');setJobId(id);commissionTrigger.current=metroTrigger.current}}
+    toggleLanguage={()=>setEnglish(!english)} returnFocus={()=>metroTrigger.current??moreTrigger.current}
+    warning={showSaveBanner?'save':undefined} openSaves={()=>openSavesModal()}/>:
+    <Dialog system english={english} title={tr('算力城','Silicon Metro')} close={()=>setMetro(false)} returnFocus={()=>metroTrigger.current??moreTrigger.current}>
+     <SecondaryFallbackSurface status={secondaryState.status} english={english} onRetry={retrySecondary} onCancel={()=>setMetro(false)}/>
+    </Dialog>)}
    {mapOpen&&<Dialog english={english} system className="map-dialog" returnFocus={()=>mapTrigger.current??moreTrigger.current} title={tr('去哪里坐坐？','Where shall we go?')} close={()=>setMapOpen(false)}>
+    {cityActive&&<button class="metro-entry" data-open-city onClick={openMetro}>{tr('算力城 · 机构名册','Silicon Metro · Directory')} ›</button>}
     {secondary?(
      <>
       <p>{tr('切换场景不推进时段。伙伴按自己的日程活动。','Changing scenes does not advance time. Teammates follow their own schedules.')}</p>
@@ -1047,7 +1069,7 @@ export function AlphaApp(){
     )}
    </Dialog>}
 
-   {saves&&<Dialog english={english} system className="saves-dialog" returnFocus={()=>savesTrigger.current??moreTrigger.current} title={tr('存档与备份','Saves and backups')} close={()=>setSaves(false)} notice={feedbackChannel==='saves'?notice:null}>
+   {saves&&<Dialog english={english} system className="saves-dialog" returnFocus={()=>savesTrigger.current??moreTrigger.current} title={tr('存档与备份','Saves and backups')} close={()=>{game.cancelMigration();setSaves(false)}} notice={feedbackChannel==='saves'&&!(game.held&&shownMessage==='INCOMPATIBLE_SAVE')?notice:null}>
     <SaveAlertBanner
      status={game.saveStatus}
      english={english}
@@ -1059,10 +1081,13 @@ export function AlphaApp(){
      <>
       {(update||reloadReady)&&<p class="system-update"><button onClick={()=>update?activateUpdate(update,navigator.serviceWorker,()=>location.reload()):location.reload()}>{tr('已保存或导出进度，刷新到新版本','Progress saved or exported — refresh to new version')}</button></p>}
       {game.hosted&&<button disabled={busy} onClick={()=>void game.reconcile()}>{tr('只读核对自动档（保留当前进度）','Reconcile autosave without replacing current progress')}</button>}
-      {game.saveStatus.kind==='error'&&game.saveStatus.code==='INCOMPATIBLE_SAVE'&&<p class="system-update"><button disabled={busy} onClick={()=>game.requestMigrateSlot('auto',clearTransientState)}>{tr('继承旧版自动档进度（保留资金、声望、章节与伙伴）','Migrate legacy autosave progression')}</button></p>}
+      {game.held&&<section class="migration-held"><b>{tr('旧自动档','Legacy autosave')}</b>
+       <button disabled={busy} onClick={()=>void game.exportSlot('auto')}>{tr('导出原档','Export original')}</button>
+       <button disabled={busy} onClick={()=>void game.requestFresh(clearTransientState)}>{tr('放弃旧自动档并新开','Start a new game')}</button>
+      </section>}
       <p class="system-intro">{secondary.backupPolicyCopy(english,game.hosted).dialogIntro}</p>
-      <secondary.SaveSlots records={game.records} busy={busy} english={english} hosted={game.hosted} save={id=>void game.save(id)} load={id=>game.requestLoad(id,clearTransientState)}/>
-      <section class="save-transfer" aria-label={tr('文件备份','File backups')}><h3>{tr('文件备份','File backups')}</h3><button disabled={busy} onClick={()=>void game.exportFile()}>{tr('导出当前进度','Export current progress')}</button><label>{tr('导入文件','Import file')}<input type="file" accept="application/json,.json" disabled={busy} onChange={e=>{e.currentTarget.closest('dialog')?.focus({preventScroll:true});const file=e.currentTarget.files?.[0];if(file)game.requestImportFile(file,clearTransientState);e.currentTarget.value='';}}/></label><label>{tr('跨版本继承导入','Migrate legacy file')}<input type="file" accept="application/json,.json" disabled={busy} onChange={e=>{e.currentTarget.closest('dialog')?.focus({preventScroll:true});const file=e.currentTarget.files?.[0];if(file)game.requestMigrateFile(file,clearTransientState);e.currentTarget.value='';}}/></label></section>
+      <secondary.SaveSlots records={game.records} busy={busy||!!game.saveStatus.storageUnavailable} english={english} hosted={game.hosted} held={game.held} save={(id,confirmed)=>void game.save(id,confirmed)} load={id=>void game.requestLoad(id,clearTransientState)} verify={game.canMigrate?game.requestMigrateSlot:undefined} download={id=>void game.exportSlot(id)}/>
+      <section class="save-transfer" aria-label={tr('文件备份','File backups')}><h3>{tr('文件备份','File backups')}</h3><button disabled={busy} onClick={()=>void game.exportFile()}>{tr('导出当前进度','Export current progress')}</button><label>{tr('导入文件','Import file')}<input type="file" accept="application/json,.json" disabled={busy||game.held||!!game.saveStatus.storageUnavailable} onChange={e=>{e.currentTarget.closest('dialog')?.focus({preventScroll:true});const file=e.currentTarget.files?.[0];if(file)game.requestImportFile(file,clearTransientState);e.currentTarget.value='';}}/></label><label hidden={!game.canMigrate}>{tr('跨版本继承导入','Migrate legacy file')}<input type="file" accept="application/json,.json" disabled={busy} onChange={e=>{e.currentTarget.closest('dialog')?.focus({preventScroll:true});const file=e.currentTarget.files?.[0];if(file)game.requestMigrateFile(file);e.currentTarget.value='';}}/></label></section>
      </>
     ):(
      <SecondaryFallbackSurface
@@ -1075,6 +1100,8 @@ export function AlphaApp(){
     )}
    </Dialog>}
 
+   {saves&&game.migration&&<LegacyPanel game={game} english={english}/>}
+   {game.protection&&<ProtectOriginal protection={game.protection} english={english}/>}
    {switchConfirmLayer}
 
    {arranging&&view.office&&(secondary?(

@@ -6,6 +6,7 @@ import {ProjectPanel} from './project-panel.js';
 import {commissionCategory,commissionGroup,trackableStatuses} from './commission-tracking.js';
 
 type Props=Omit<WorkbenchProps,'job'|'locate'|'savedDraft'>&{
+ openCity?:(()=>void)|undefined;
  selected:string|null;
  select:(id:string|null)=>void;
  initialGroup:JobFilter;
@@ -20,6 +21,7 @@ type Props=Omit<WorkbenchProps,'job'|'locate'|'savedDraft'>&{
 
 export function CommissionLog(props:Props){
  const {view,english,selected,select,tracked,track,drafts}=props,tr=(zh:string,en:string)=>english?en:zh;
+ const offer=view.fallbackOffer;
  const [category,setCategory]=useState<JobFilter|'projects'>(commissionCategory(view,selected,props.initialGroup)),[search,setSearch]=useState(''),[detail,setDetail]=useState(!!selected);
  const jobs=category==='projects'?[]:filterJobs(view.jobs,category,search,english),job=view.jobs.find(j=>j.id===selected&&category!=='projects'),project=view.projects.find(p=>`project:${p.id}`===selected);
  const labels:Record<string,string>={review:tr('待验收结算','Ready for review'),accepted:tr('待派遣团队','Needs a team'),working:tr('执行与推进中','In progress'),ready:tr('可直接接取','Ready to accept'),unclear:tr('待澄清或待定范围','Clarify or scope'),delivered:tr('已交付','Delivered'),breached:tr('已违约','Breached')};
@@ -46,6 +48,16 @@ export function CommissionLog(props:Props){
 
    <div class="commission-columns" data-detail={detail}>
     <aside class="commission-directory">
+     {props.openCity&&<button class="metro-entry" data-open-city onClick={props.openCity}>{tr('算力城 · 机构名册','Silicon Metro · Directory')} ›</button>}
+     {offer?<section class="metro-invite">
+      <h3>{tr('直签邀请','Direct invitation')}</h3>
+      <p>{offer.phaseCount} {tr('期','phases')} · {offer.totalWP} WP · {tr('截止槽 ','Before slot ')}{offer.offerUntil}</p>
+      {!offer.legal&&<p>{tr('请先处理已有合作或待选事件。','Resolve existing work or pending choices first.')}</p>}
+      <button data-fallback="accept" disabled={props.locked||!offer.legal} onClick={()=>void props.send({type:'campaign',action:'accept-fallback',id:offer.id}).then(ok=>{
+       if(ok){setCategory('active');setSearch('');choose('job:'+offer.id)}
+      })}>{tr('接受直签','Accept invitation')}</button>
+      <button data-fallback="decline" disabled={props.locked||!offer.legal} onClick={()=>void props.send({type:'campaign',action:'decline-fallback',id:offer.id})}>{tr('婉拒','Decline')}</button>
+     </section>:view.nextFallbackCheckSlot!=null&&<small>{tr('下次直签检查槽 ','Next invitation check at slot ')}{view.nextFallbackCheckSlot}</small>}
      {(category!=='projects'||view.projects.length>2)&&<label>{tr('搜索委托','Search commissions')}<input type="search" value={search} onInput={e=>setSearch(e.currentTarget.value)}/></label>}
      {category==='projects'?view.projects.filter(p=>tr(p.title,p.titleEn).toLowerCase().includes(search.toLowerCase())).map(p=>(
       <button key={p.id} class="commission-card" data-selected={selected===`project:${p.id}`} aria-current={selected===`project:${p.id}`} data-tone={p.completed?'delivered':'review'} onClick={()=>choose(`project:${p.id}`,true)}>

@@ -1,3 +1,5 @@
+2026-12-25 **R15 独立 Web 城市闭环本地验证通过。** 第 2 章起通过园区或原委托工作台进入名册。已核尽调与跳过、投标、听证、签约派人、交付回信、落标和拒签。两版旧档受保护。766 项全检、102 项定向通过，离线成功路线与 CLI 逐命令一致。R16 未启动，G1 未判定。 [证据](../harness/m6/R15/4d521b0/web-01/summary.md)。[入口 01fef42](../harness/reviews/m6-r14-01fef42-packet.md)。以下为历史记录。
+
 2026-12-25 **R10 已完成本地实现与验证，城市功能保持关闭。** 开发引擎 `0.17.0-dev.r10`，完整战役 `office-2`。按 [D066](DECISIONS.md) 和[任务卡](M6_CODEX_IMPLEMENTATION_TASKS.md)交接。R11、R12 未启动，G1–G5 未测。
 
 2026-12-15 **Phase 2、R00、R01、G0 已通过，R10 READY，未开工。** [D064](DECISIONS.md)与[验收范围](M6_ACCEPTANCE.md)为准。[8f6f6d7 独立复审](../harness/reviews/m6-r01-8f6f6d7-t4.md)已关闭首评阻断。后续实施从 [R10 开工单](M6_CODEX_IMPLEMENTATION_TASKS.md)开始。R13 前另核手账旧竞标入口和 CLI 夹具分流。G1–G5、真实 DSH 及整体视觉未获放行。下列历史状态按当时目标保留。

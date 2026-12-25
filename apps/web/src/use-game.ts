@@ -1,3 +1,7 @@
+import {createSecondaryLoader} from './secondary-loader.js';
+import {identifyLegacy} from 'oot-persistence/browser';
+import {protectedSource,sameRecord,readLegacyFile,exportText} from './legacy-transfer.js';
+import type {Manual,MigrationState,Protection,Preview} from './legacy-transfer.js';
 import {visualReviewEnabled} from './visual-review.js';
 import {LabSaves,labSession} from './office-lab.js';
 import {presentationEvent,commandFeedbackTarget,nextFeedback,clearLocalFeedback} from './presentation-events.js';
@@ -20,7 +24,7 @@ import {
 } from 'oot-platform';
 import type {Draft,LineageMapStorage,SaveSlot,SaveStatus,SaveStorage,StoredSave,SuggestResult,WritableSlot} from 'oot-platform';
 import type {Command} from 'oot-core';
-import {content} from './content.js';
+import {content,campaignContent,loadLegacyExporter} from './content.js';
 
 class StorageFeedbackError extends Error {
  constructor(error:unknown){super(error instanceof Error?error.message:String(error));}
@@ -29,7 +33,9 @@ class StorageFeedbackError extends Error {
 export interface ManualSlotLoadParams {
  id:SaveSlot;
  confirmed:boolean;
- migrate?:boolean;
+ expected?:StoredSave;
+ keepHeld?:boolean;
+ protectedAutoRev?:number;
  storageUnavailable:boolean;
  session:GameSession;
  coordinator:CheckpointCoordinator;
@@ -51,13 +57,13 @@ export interface ManualSlotLoadResult {
 /**
  * Executes an explicit manual slot load safely:
  * - Reads post-drain 'auto' CAS revision after switchImportedSession commits (preventing auto drain races).
- * - Always binds a fresh coordinator and enqueues a 'load' boundary (including for 'auto') instead of pre-marking saved.
+ * - A held unrelated original keeps the new coordinator paused. Otherwise enqueue the load boundary.
  * - On post-commit 'auto' read failure, binds a safe non-writing coordinator and flags storageUnavailable/imported-unsaved.
  */
 export async function executeManualSlotLoad({
  id,
  confirmed,
- migrate,
+ expected,protectedAutoRev,keepHeld,
  storageUnavailable,
  session,
  coordinator,
@@ -69,15 +75,17 @@ export async function executeManualSlotLoad({
  if(storageUnavailable&&!confirmed)throw Error('SWITCH_REQUIRES_CONFIRMATION');
  const row=await storage.read(id);
  if(!row)throw Error('NO_SAVE');
+ if(expected&&!sameRecord(row,expected))throw Error('SAVE_CONFLICT');
  const nextLineage=row.meta?.lineageId??readSlotLineage(id)??undefined;
  const switched=await switchImportedSession(session,coordinator,row.text,{
   ...(nextLineage?{lineageId:nextLineage}:{}),
   ...(confirmed?{confirmed:true as const}:{}),
-  ...(migrate?{migrate:true}:{})
  });
  let autoRev=0,available=true;
  try{autoRev=(await storage.read('auto'))?.revision??0;}catch{available=false;}
  const snap=session.workerSnapshot();
+ // Do not adopt an unrelated writer's revision during a protected switch.
+ if(protectedAutoRev!==undefined)autoRev=protectedAutoRev;
  const nextCoord=bindCoordinator(autoRev);
  if(!available){
   return {
@@ -96,6 +104,12 @@ export async function executeManualSlotLoad({
     storageUnavailable:true
    }
   };
+ }
+ if(keepHeld){
+  nextCoord.pause();
+  return {nextCoordinator:nextCoord,autoRev,selectedRevision:row.revision,available:true,
+   lineageReset:!!row.lineageReset,migrated:false,status:{kind:'error',code:'INCOMPATIBLE_SAVE',
+   revision:snap.revision,lineageId:snap.lineageId,exportable:true,storageUnavailable:false}};
  }
  writeSlotLineage(id,session.lineageId);
  writeSlotLineage('auto',session.lineageId);
@@ -156,10 +170,20 @@ function createFaultyDevFactory(fault:string|null):IDBFactory{
  return globalThis.indexedDB;
 }
 
+const verifierLoader=createSecondaryLoader(loadLegacyExporter,import.meta.url);
+
+export function classifyColdStartError(e:unknown){
+ const code=e instanceof Error?e.message:'STORAGE_UNAVAILABLE';
+ return code==='INCOMPATIBLE_SAVE'
+  ?{kind:'incompatible-save' as const,code,held:true,storageUnavailable:false,migratable:true}
+  :{kind:'storage-unavailable' as const,code,held:false,storageUnavailable:true,migratable:false};
+}
+
 export function useGame(){
  const lab=visualReviewEnabled?new URLSearchParams(location.search).get('office-lab'):null;
  const hosted=!lab&&location.pathname.startsWith('/out-of-tokens/web/')&&new URLSearchParams(location.search).get('dsh')==='1';
- const [session]=useState(()=>lab?labSession(content,lab):new GameSession(content));
+ const activeContent=hosted||lab?content:campaignContent();
+ const [session]=useState(()=>lab?labSession(content,lab):new GameSession(activeContent));
  const [storage]=useState<SaveStorage>(()=>{
   if(lab)return new LabSaves();
   if(hosted){
@@ -167,11 +191,25 @@ export function useGame(){
    return new HostSaves(undefined,undefined,new HostLineageMap(safeHostLineageStorage(),key));
   }
   const fault=new URLSearchParams(location.search).get('test-fault');
+  // Use the existing DB so 0.16 autosaves and every backup remain discoverable.
   return new BrowserSaves('out-of-tokens-'+content.version,createFaultyDevFactory(fault));
  });
  const [view,setView]=useState(session.view);
  const [busy,setBusy]=useState(true);
  const [records,setRecords]=useState<(StoredSave|null)[]>([]);
+ const held=useRef(false);
+ const [protection,setProtection]=useState<Protection|null>(null);
+ const [migration,setMigration]=useState<MigrationState|null>(null);
+ const migrationId=useRef(0),abortMigration=useRef<AbortController|null>(null);
+ const migrationPreview=useRef<Preview|null>(null),migrationInput=useRef<SaveSlot|File|null>(null);
+ const invalidateMigration=()=>{
+  migrationId.current++;
+  abortMigration.current?.abort();
+  abortMigration.current=null;
+  migrationPreview.current?.dispose();
+  migrationPreview.current=null;
+ };
+ const cancelMigration=()=>{invalidateMigration();migrationInput.current=null;setMigration(null)};
  const [feedback,setFeedback]=useState<UiFeedback|null>(null),feedbackId=useRef(0);
  const [lineageId,setLineageId]=useState<string>(()=>session.lineageId);
 
@@ -267,7 +305,7 @@ export function useGame(){
   const coord=new CheckpointCoordinator(()=>session.checkpointSnapshot(),storage,expectedAutoRev,encoderRef.current);
   coordinatorRef.current=coord;
   unsubRef.current=coord.subscribe(status=>{
-   if(!mountedRef.current||coord!==coordinatorRef.current||status.lineageId!==session.lineageId)return;
+   if(held.current||!mountedRef.current||coord!==coordinatorRef.current||status.lineageId!==session.lineageId)return;
    if(status.kind==='paused'){
     paused.current=true;
     setSaveStatus(mapCoordinatorStatus(status));
@@ -372,12 +410,13 @@ export function useGame(){
     }
    }catch(e){
     paused.current=true;
-    storageUnavailableRef.current=true;
-    const code=e instanceof Error?e.message:'STORAGE_UNAVAILABLE';
+    const {code,held:protect,storageUnavailable}=classifyColdStartError(e);
     if(live){
-     bindCoordinator(0);
+     held.current=protect;
+     storageUnavailableRef.current=storageUnavailable;
+     bindCoordinator(lastKnownAutoRevRef.current).pause();
      const snap=session.workerSnapshot();
-     setSaveStatus({kind:'error',revision:snap.revision,lineageId:snap.lineageId,code,exportable:true,storageUnavailable:true});
+     setSaveStatus({kind:'error',revision:snap.revision,lineageId:snap.lineageId,code,exportable:true,storageUnavailable});
      report(code,{surface:'global'},true);
     }
    }finally{
@@ -387,6 +426,7 @@ export function useGame(){
   return()=>{
    live=false;
    mountedRef.current=false;
+   invalidateMigration();
    unsubRef.current?.();
    unsubRef.current=null;
    coordinatorRef.current?.dispose();
@@ -401,7 +441,7 @@ export function useGame(){
 
  useEffect(()=>{
   const onVis=()=>{
-   if(document.visibilityState==='hidden'&&!storageUnavailableRef.current){
+   if(document.visibilityState==='hidden'&&!storageUnavailableRef.current&&!held.current){
     void coordinatorRef.current?.drain().catch(()=>{/* Best-effort drain on backgrounding; never mark saved synthetically. */});
    }
   };
@@ -437,6 +477,8 @@ export function useGame(){
  },[hosted]);
 
  const performRestart=(confirmed=false)=>run(async()=>{
+  if(held.current)throw Error('INCOMPATIBLE_SAVE');
+  cancelMigration();
   const coord=coordinatorRef.current;
   if(!coord)throw Error('COORDINATOR_MISSING');
   const unlock=session.lockCommands();
@@ -481,6 +523,7 @@ export function useGame(){
    if(r.error)throw Error(r.error);
    setView(session.view);
    report(cmd.type==='deliver'?'DELIVERED:'+(session.view.cash-cashBefore).toFixed(2):cmd.type==='accept'?'ACCEPTED':cmd.type==='assign'?'ASSIGNED':cmd.type==='scope'?'ScopeAgreed':r.events.filter(e=>e.type!=='CommandApplied').at(-1)?.type??r.events.at(-1)?.type??'DONE',target,false,presentationEvent(cmd,feedbackId.current+1,session.view.cash-cashBefore));
+   if(held.current)return;
    const snap=session.workerSnapshot();
    if(storageUnavailableRef.current){
     setSaveStatus(importedUnsavedRef.current
@@ -492,13 +535,16 @@ export function useGame(){
   },target);
  };
 
- const load=(id:SaveSlot,confirmed=false,migrate=false)=>run(async()=>{
+ const load=(id:SaveSlot,confirmed=false,expected?:StoredSave,protectedAutoRev?:number)=>run(async()=>{
+  const keepHeld=held.current&&protectedAutoRev===undefined;
+  if(keepHeld&&(!confirmed||!manualSlots.some(slot=>slot===id)))throw Error('INCOMPATIBLE_SAVE');
+  cancelMigration();
   const coord=coordinatorRef.current;
   if(!coord)throw Error('COORDINATOR_MISSING');
   const res=await executeManualSlotLoad({
    id,
    confirmed,
-   migrate,
+   keepHeld,...(expected?{expected}:{}),...(protectedAutoRev!==undefined?{protectedAutoRev}:{}),
    storageUnavailable:storageUnavailableRef.current,
    session,
    coordinator:coord,
@@ -507,7 +553,8 @@ export function useGame(){
    writeSlotLineage:(slot,lin)=>writeSlotLineage(slot,lin,!!lab),
    bindCoordinator
   });
-  paused.current=!res.available;
+  held.current=keepHeld&&res.available;
+  paused.current=held.current||!res.available;
   storageUnavailableRef.current=!res.available;
   importedUnsavedRef.current=!res.available;
   if(res.available){
@@ -526,7 +573,9 @@ export function useGame(){
   await list().catch(()=>{/* Listing refresh after switch is non-fatal; load boundary will refresh records. */});
  },{surface:'saves'});
 
- const save=(id:WritableSlot)=>run(async()=>{
+ const save=(id:WritableSlot,confirmed=false)=>run(async()=>{
+  if(storageUnavailableRef.current)throw Error('STORAGE_UNAVAILABLE');
+  if(held.current&&(id==='auto'||(!confirmed&&revisions.current[id])))throw Error('SWITCH_REQUIRES_CONFIRMATION');
   const coord=coordinatorRef.current;
   if(!coord)throw Error('COORDINATOR_MISSING');
   if(id==='auto'){
@@ -551,7 +600,9 @@ export function useGame(){
   report('EXPORTED',{surface:'saves'});
  },{surface:'saves'});
 
- const importFile=(file:File|undefined,confirmed=false,migrate=false)=>run(async()=>{
+ const importFile=(file:File|undefined,confirmed=false)=>run(async()=>{
+  if(held.current)throw Error('INCOMPATIBLE_SAVE');
+  cancelMigration();
   if(!file)return;
   if(file.size===0||file.size>8000000)throw Error('INVALID_SAVE_SIZE');
   const coord=coordinatorRef.current;
@@ -560,7 +611,6 @@ export function useGame(){
   const text=await file.text();
   const switched=await switchImportedSession(session,coord,text,{
    ...(confirmed?{confirmed:true as const}:{}),
-   ...(migrate?{migrate:true}:{})
   });
   let autoRev=0,available=true;
   try{autoRev=(await storage.read('auto'))?.revision??0;}catch{available=false;}
@@ -612,7 +662,7 @@ export function useGame(){
 
  const retrySave=()=>run(async()=>{
   const coord=coordinatorRef.current;
-  if(!coord||storageUnavailableRef.current)return;
+  if(!coord||storageUnavailableRef.current||held.current)return;
   const st=await coord.retry();
   if(st.kind==='saved'){
    await list();
@@ -632,45 +682,126 @@ export function useGame(){
   return shouldConfirmBeforeSwitch(saveStatus)||(!!coord&&!coord.canSwitchWithoutConfirm);
  };
 
- const requestLoad=(id:SaveSlot,afterSwitch?:()=>void)=>{
-  const [zh,en]=slotLabel(id);
-  const execute=async(confirmed:boolean)=>{const ok=await load(id,confirmed,false);if(ok)afterSwitch?.();return ok;};
-  if(needsSwitchConfirmation()){
-   setExportedInSwitchModal(false);
-   setPendingSwitch({kind:'load',targetLabelZh:zh,targetLabelEn:en,reason:switchReasonFromSaveStatus(saveStatus),execute:()=>execute(true)});
-   return;
+ const exportSlot=(id:SaveSlot)=>run(async()=>{
+  const record=await storage.read(id);
+  if(!record)throw Error('NO_SAVE');
+  exportText(record.text,'out-of-tokens-'+id+'.json');
+ },{surface:'saves'});
+
+ // Verification is cancellable and never holds the gameplay gate. Only the final CAS enters run().
+ const verifyLegacy=async(input:SaveSlot|File,repair=false)=>{
+  if(!(storage instanceof BrowserSaves)||storageUnavailableRef.current||gate.current)return;
+  invalidateMigration();
+  migrationInput.current=input;
+  const label=typeof input==='string'?input:input.name;
+  const id=migrationId.current,controller=new AbortController(),lineage=session.lineageId,revision=session.getExperienceView().revision;
+  abortMigration.current=controller;
+  const current=()=>mountedRef.current&&migrationId.current===id&&!controller.signal.aborted&&session.lineageId===lineage&&session.getExperienceView().revision===revision;
+  setMigration({phase:'checking',label});
+  let source:string|undefined;
+  try{
+   const original=typeof input==='string'?await storage.read(input):await readLegacyFile(input);
+   if(!original)throw Error('NO_SAVE');
+   if(!current())return;
+   source=typeof original==='string'?original:original.text;
+   try{identifyLegacy(source)}catch(e){
+    if(e instanceof Error&&e.message==='MIGRATION_UNAVAILABLE')throw Error('LEGACY_INCOMPLETE');
+    throw e;
+   }
+   const verifier=await (verifierLoader.getState().status==='error'?verifierLoader.retry():verifierLoader.ensure());
+   if(!verifier)throw Error('VERIFIER_UNAVAILABLE');
+   const {previewLegacy}=verifier;
+   if(!current())return;
+   const preview=await previewLegacy(activeContent,original,{signal:controller.signal,saves:storage,current,repair,resourceError:'VERIFIER_UNAVAILABLE'});
+   if(!current()){preview.dispose();return}
+   migrationPreview.current=preview;
+   setMigration({phase:'review',label,preview,source});
+  }catch(e){
+   const code=e instanceof SyntaxError?'BAD_JSON':e instanceof Error?e.message:'MIGRATION_UNAVAILABLE';
+   if(current())setMigration({phase:'failed',label,code,...(source?{source}:{})});
   }
-  void execute(false);
+ };
+ const requestMigrateSlot=(id:SaveSlot)=>void verifyLegacy(id);
+ const requestMigrateFile=(file?:File)=>{if(file)void verifyLegacy(file)};
+ const retryMigration=()=>{if(migrationInput.current)void verifyLegacy(migrationInput.current,migration?.phase==='failed'&&migration.code==='LEGACY_RESOURCE_MISMATCH')};
+ const confirmMigration=(target:Manual)=>run(async()=>{
+  if(migration?.phase!=='review'||migrationPreview.current!==migration.preview||storageUnavailableRef.current)
+   throw Error('MIGRATION_STALE');
+  const {preview,label,source}=migration;
+  const current=()=>migrationPreview.current===preview&&mountedRef.current;
+  try{
+   await preview.confirm(target);
+   if(current())setMigration({phase:'saved',target,label});
+  }catch(e){
+   if(current())setMigration({phase:'failed',label,source,code:e instanceof Error?e.message:'SAVE_CONFLICT'});
+  }finally{
+   if(current()){
+    migrationPreview.current=null;
+    await list().catch(()=>report('STORAGE_UNAVAILABLE',{surface:'saves'},true));
+   }
+  }
+ },{surface:'saves'});
+
+ const requestLoad=async(id:SaveSlot,afterSwitch?:()=>void)=>{
+  if(gate.current)return;
+  cancelMigration();
+  const [zh,en]=slotLabel(id);
+  try{
+   const selected=await storage.read(id);
+   if(!selected)throw Error('NO_SAVE');
+   const meta=selected.meta?.migration;
+   const rows=meta||held.current?await storage.list():[];
+   const auto=rows.find(r=>r?.id==='auto');
+   if(meta&&JSON.parse(selected.text)?.baseSnapshot?.v2?.sourceTextHash!==meta.sourceHash)
+    throw Error('MIGRATION_STALE');
+   const source=meta?await protectedSource(meta,rows):null;
+   // Loading an unrelated same-version manual slot must not release a held legacy autosave.
+   if(held.current&&!source&&!manualSlots.some(slot=>slot===id))throw Error('INCOMPATIBLE_SAVE');
+   const execute=async(confirmed:boolean)=>{
+    const ok=await load(id,confirmed,selected,source?auto?.revision??0:undefined);
+    if(ok)afterSwitch?.();
+    return ok;
+   };
+   if(source){
+    setProtection({kind:'load',source,cancel:()=>setProtection(null),confirm:async()=>{
+     setProtection(null);
+     const fresh=await storage.list().catch(()=>null);
+     if(!fresh||!sameRecord(fresh.find(r=>r?.id===id),selected)||!sameRecord(fresh.find(r=>r?.id===source.id),source)
+        ||!sameRecord(fresh.find(r=>r?.id==='auto'),auto)){
+      report('SAVE_CONFLICT',{surface:'saves'},true);return false;
+     }
+     return execute(true);
+    }});
+   }else if(needsSwitchConfirmation()){
+    setExportedInSwitchModal(false);
+    setPendingSwitch({kind:'load',targetLabelZh:zh,targetLabelEn:en,reason:switchReasonFromSaveStatus(saveStatus),execute:()=>execute(true)});
+   }else await execute(false);
+  }catch(e){report(e instanceof Error?e.message:'STORAGE_UNAVAILABLE',{surface:'saves'},true)}
  };
 
- const requestMigrateSlot=(id:SaveSlot,afterSwitch?:()=>void)=>{
-  const [zh,en]=slotLabel(id);
-  const execute=async(confirmed:boolean)=>{const ok=await load(id,confirmed,true);if(ok)afterSwitch?.();return ok;};
-  if(needsSwitchConfirmation()){
-   setExportedInSwitchModal(false);
-   setPendingSwitch({kind:'load',targetLabelZh:`${zh}（跨版本继承）`,targetLabelEn:`${en} (migrate)`,reason:switchReasonFromSaveStatus(saveStatus),execute:()=>execute(true)});
-   return;
-  }
-  void execute(false);
- };
+ const requestFresh=(afterSwitch:()=>void)=>run(async()=>{
+  const source=await storage.read('auto');
+  if(!source||!held.current)throw Error('SAVE_CONFLICT');
+  setProtection({kind:'new',source,cancel:()=>setProtection(null),confirm:()=>run(async()=>{
+   setProtection(null);
+   const fresh=new GameSession(activeContent);
+   const commit=await session.prepareImport(await fresh.exportSave());
+   if(!held.current||!sameRecord(source,await storage.read('auto')))throw Error('SAVE_CONFLICT');
+   cancelMigration();
+   commit();
+   held.current=false;paused.current=false;importedUnsavedRef.current=false;
+   setLineageId(session.lineageId);setView(session.view);
+   bindCoordinator(source.revision).enqueue('load');
+   afterSwitch();
+  },{surface:'saves'})});
+ },{surface:'saves'});
 
  const requestImportFile=(file:File|undefined,afterSwitch?:()=>void)=>{
   if(!file)return;
-  const execute=async(confirmed:boolean)=>{const ok=await importFile(file,confirmed,false);if(ok)afterSwitch?.();return ok;};
+  const execute=async(confirmed:boolean)=>{const ok=await importFile(file,confirmed);if(ok)afterSwitch?.();return ok;};
   if(needsSwitchConfirmation()){
    setExportedInSwitchModal(false);
    setPendingSwitch({kind:'import',targetLabelZh:file.name,targetLabelEn:file.name,reason:switchReasonFromSaveStatus(saveStatus),execute:()=>execute(true)});
-   return;
-  }
-  void execute(false);
- };
-
- const requestMigrateFile=(file:File|undefined,afterSwitch?:()=>void)=>{
-  if(!file)return;
-  const execute=async(confirmed:boolean)=>{const ok=await importFile(file,confirmed,true);if(ok)afterSwitch?.();return ok;};
-  if(needsSwitchConfirmation()){
-   setExportedInSwitchModal(false);
-   setPendingSwitch({kind:'import',targetLabelZh:`${file.name}（跨版本继承）`,targetLabelEn:`${file.name} (migrate)`,reason:switchReasonFromSaveStatus(saveStatus),execute:()=>execute(true)});
    return;
   }
   void execute(false);
@@ -722,7 +853,9 @@ export function useGame(){
  return{
   lab,feedback,dismissFeedback,dismissLocalFeedback,reconcile,reconcileEmpty,hosted,session,view,busy,records,
   lineageId,saveStatus,pendingSwitch,exportedInSwitchModal,
-  send,load,save,exportFile,importFile,retrySave,requestSuggestions,
+  send,save,exportFile,retrySave,requestSuggestions,exportSlot,requestFresh,
+  held:held.current,canMigrate:storage instanceof BrowserSaves&&!storageUnavailableRef.current,
+  migration,protection,cancelMigration,retryMigration,confirmMigration,
   requestLoad,requestMigrateSlot,requestImportFile,requestMigrateFile,requestRestart,confirmPendingSwitch,cancelPendingSwitch,exportFromSwitchModal,
   refresh:()=>run(list)
  };

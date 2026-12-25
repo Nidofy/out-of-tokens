@@ -1,0 +1,5 @@
+$ pnpm typecheck && pnpm lint && pnpm test && pnpm build
+$ tsc -b --pretty false
+apps/web/src/city-desk.tsx(129,56): error TS2339: Property 'tenderId' does not exist on type '{ readonly slot: number; readonly delta: number; readonly reasonKey: string; readonly jobId?: string; }'.
+[ELIFECYCLE] Command failed with exit code 1.
+[ELIFECYCLE] Command failed with exit code 1.

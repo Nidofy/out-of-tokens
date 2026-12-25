@@ -1,6 +1,6 @@
 # M6 Revision 2 路线图与任务台账
 
-**2026-12-25 · [D065 契约补遗](M6_DECISIONS.md)已签收。** R10、[R11 固定修订 a3f3ae6](../harness/reviews/m6-r11-a3f3ae6-packet.md)、R12 审查修订与 [R13 候选 098abb6](../harness/reviews/m6-r13-098abb6-packet.md)已完成本地验证。098abb6 来件为 HOLD，D078 修订 b0fa06b 复验通过，D079 已接入 R14 显式 full 入口，Web 默认维持 office-2。[R12 证据](../harness/m6/R12/a3f3ae6/content-01/summary.md)。[R11 证据](../harness/m6/R11/b95eed3/owners-03/summary.md)。[R10 证据](../harness/m6/R10/df87a9f/summary.md)。S6“另列二期”只保留后续商业线索，不增加本合同承诺量。按[任务卡](M6_CODEX_IMPLEMENTATION_TASKS.md)分阶段复验。
+**2026-12-25 · [D065 契约补遗](M6_DECISIONS.md)已签收。** R10、[R11 固定修订 a3f3ae6](../harness/reviews/m6-r11-a3f3ae6-packet.md)、R12 审查修订与 [R13 候选 098abb6](../harness/reviews/m6-r13-098abb6-packet.md)已完成本地验证。098abb6 来件为 HOLD，D078 修订 b0fa06b 复验通过，D079 已接入 R14 显式 full 入口。D080 登记两份独立 PASS 和 P3 修订。D081 在独立 Web 启用 office-2-city-v2。[R12 证据](../harness/m6/R12/a3f3ae6/content-01/summary.md)。[R11 证据](../harness/m6/R11/b95eed3/owners-03/summary.md)。[R10 证据](../harness/m6/R10/df87a9f/summary.md)。S6“另列二期”只保留后续商业线索，不增加本合同承诺量。按[任务卡](M6_CODEX_IMPLEMENTATION_TASKS.md)分阶段复验。
 
 2026-12-25 **R12 审查修订通过。** 独立来件通过 004d9b2。已修正字段隔离、计价边界与双语排版，53 项定向、701 项全检通过。下一步 R13 领域交易，生产开关关闭。 [证据](../harness/m6/R12/43c14ca/followup-01/summary.md)。
 
@@ -25,6 +25,8 @@
 2026-12-25 **R13 修订和 R14 收到独立 PASS，三项 P3 已修订。** 来件覆盖 b0fa06b 与 719efa2，无 P0–P2，原 HOLD 全部关闭。完整战役的派遣简写支持到六人，领域照常判定资格。新增输出预检和中文反馈。17 项 CLI 与 763 项全检通过。X04 留在 R15。 [证据](../harness/m6/R14/fd95b28/followup-01/summary.md)。[入口 719efa2](../harness/reviews/m6-r14-719efa2-packet.md)。
 
 2026-12-25 **R14 [01fef42](../harness/reviews/m6-r14-01fef42-packet.md) 固定提交复验。** 三项 P3 定向复验通过，完整战役仍与旧入口隔离。下一张 R15。 [实测](../harness/m6/R14/01fef42/record-01/summary.md)。
+
+2026-12-25 **R15 独立 Web 城市闭环本地验证通过。** 第 2 章起通过园区或原委托工作台进入名册。已核尽调与跳过、投标、听证、签约派人、交付回信、落标和拒签。两版旧档受保护。766 项全检、102 项定向通过，离线成功路线与 CLI 逐命令一致。R16 未启动，G1 未判定。 [证据](../harness/m6/R15/4d521b0/web-01/summary.md)。[入口 01fef42](../harness/reviews/m6-r14-01fef42-packet.md)。
 
 [规划入口](M6_PRODUCT_SPEC.md)　[详细任务和启动 Prompt](M6_CODEX_IMPLEMENTATION_TASKS.md)　[验收矩阵](M6_ACCEPTANCE.md)
 
@@ -58,7 +60,7 @@
 | 阶段 | 窗口 | 任务与责任 | 交付及出口 | 现状 |
 |---|---|---|---|---|
 | M6.0 | 准备期及第 1 周 | R00、R01，T0 + T4 | 固定产品 SHA、旧轨迹、预算、范围、最小规则与契约。G0 | R00、R01、G0 PASS |
-| M6.1 | 第 2–3 周 | R10、R11、R12、R13、R14、R15、R16 | 两客户两同行、三定位、尽调、制作、简答、签约、交付或失败。完整 CLI 与真实 Web 名册、旧档迁移 Worker、内容校验与升级离线抽检。G1 | R10–R14 本地通过，下一张为 R15，G1 未判定 |
+| M6.1 | 第 2–3 周 | R10、R11、R12、R13、R14、R15、R16 | 两客户两同行、三定位、尽调、制作、简答、签约、交付或失败。完整 CLI 与真实 Web 名册、旧档迁移 Worker、内容校验与升级离线抽检。G1 | R10–R15 本地通过，下一张为 R16，G1 未判定 |
 | M6.2 | 第 4–5 周 | R20、R21 | 完整 6+4、趋势、经营压力、直签、救火与分包来单、三街区与等价名册，默认零新图。G2 | 等 G1 |
 | M6.3 | 第 6–7 周 | R30、R31 | 三档投入、弹性报价、最多三轮与多阶段合同、分项解释、队伍预设。G3 | 等 G2 |
 | M6.4 | 第 8 周 | R40 | 自主商机、搭档故事、两类有限复用、五种经营倾向与章节回归。G4 | 等 G3 |

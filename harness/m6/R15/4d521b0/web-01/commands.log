@@ -1,0 +1,38 @@
+[1] red.log  node node_modules/vitest/vitest.mjs run apps/web/city-web.test.ts
+[1] partial.log  node node_modules/typescript/bin/tsc -b --pretty false
+[0] unit.log  node node_modules/vitest/vitest.mjs run apps/web/city-web.test.ts
+[0] storage.log  node node_modules/typescript/bin/tsc -b --pretty false
+[0] stores.log  node node_modules/vitest/vitest.mjs run apps/web/city-web.test.ts apps/sim-cli/experience-ui.test.ts apps/sim-cli/persistence-migration.test.ts apps/sim-cli/city-experience.test.ts apps/web/secondary-loader.test.ts
+[1] resume.log  pnpm check
+[0] wired.log  pnpm check
+[0] layout.log  pnpm check
+[0] switch.log  pnpm --filter oot-web build
+[0] splittsc.log  node node_modules/typescript/bin/tsc -b --pretty false
+[0] splitting.log  pnpm --filter oot-web build
+[0] coreweb.log  node node_modules/typescript/bin/tsc -b --pretty false
+[0] split.log  pnpm --filter oot-web build
+[1] journal.log  node harness/m6/R13/c3a494e/web-gate-03/journal.mjs
+[0] journal2.log  node harness/m6/R15/4d521b0/web-01/journal.mjs
+[0] check.log  pnpm check
+[0] manifest.json  node --import tsx harness/phase2/manifest.mjs
+[1] upgrade.log  node harness/m6/R15/4d521b0/web-01/upgrade.mjs
+[0] verify.log  node harness/m6/R15/4d521b0/web-01/verify.mjs
+[0] graph.log  node harness/m6/R15/4d521b0/web-01/graph.mjs
+[0] browser.log  node harness/m6/R15/4d521b0/web-01/browser.mjs
+[0] target.log  node node_modules/vitest/vitest.mjs run apps/web/city-web.test.ts apps/sim-cli/experience-ui.test.ts apps/sim-cli/persistence-migration.test.ts apps/sim-cli/city-experience.test.ts apps/web/secondary-loader.test.ts
+[0] migration.log  node harness/m6/R15/4d521b0/web-01/migration.mjs
+[0] sizes.log  node harness/m6/R15/4d521b0/web-01/sizes.mjs
+[0] upgrade2.log  node harness/m6/R15/4d521b0/web-01/upgrade.mjs
+[0] strict.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig apps/sim-cli/finale.test.ts apps/sim-cli/finale-replay.test.ts apps/sim-cli/persistence-migration.test.ts apps/sim-cli/city-experience.test.ts packages/oot-content/city-slice.test.ts packages/oot-content/city-transactions.test.ts packages/oot-content/city-vectors.test.ts packages/oot-core/city-contract.test.ts apps/web/city-displays.test.ts --resolveJsonModule --lib ES2022,DOM packages/oot-platform/city-attendance.test.ts apps/sim-cli/city-cli.test.ts apps/sim-cli/cli.test.ts
+[0] offline.log  node harness/m6/R13/5c2a8e3/migration-02/offline.mjs
+[0] layout3.log  node harness/m6/R15/4d521b0/web-01/layout.mjs
+[1] webstrict.log  pnpm --dir apps/web exec tsc --noEmit --pretty false --target ES2022 --module ESNext --moduleResolution Bundler --resolveJsonModule --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node,vite/client --jsx react-jsx --jsxImportSource preact --verbatimModuleSyntax --ignoreConfig --lib ES2022,DOM,DOM.Iterable city-web.test.ts secondary-loader.test.ts
+[0] journal3.log  node harness/m6/R15/4d521b0/web-01/journal.mjs
+[2] webstrict2.log  pnpm --dir apps/web exec tsc --noEmit --pretty false --target ES2022 --module ESNext --moduleResolution Bundler --resolveJsonModule --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types 'node,vite/client' --jsx react-jsx --jsxImportSource preact --verbatimModuleSyntax --ignoreConfig --lib 'ES2022,DOM,DOM.Iterable' city-web.test.ts secondary-loader.test.ts
+[0] webstrict3.log  pnpm --dir apps/web exec tsc --noEmit --pretty false --target ES2022 --module ESNext --moduleResolution Bundler --resolveJsonModule --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types 'node,vite/client' --jsx react-jsx --jsxImportSource preact --verbatimModuleSyntax --ignoreConfig --lib 'ES2022,DOM,DOM.Iterable' city-web.test.ts
+[0] target2.log  node node_modules/vitest/vitest.mjs run apps/web/city-web.test.ts apps/sim-cli/experience-ui.test.ts apps/sim-cli/persistence-migration.test.ts apps/sim-cli/city-experience.test.ts apps/web/package-verification.test.ts apps/web/offline-vary.test.ts packages/oot-content/city-transactions.test.ts
+[0] sizes2.log  node harness/m6/R15/4d521b0/web-01/sizes.mjs
+[0] matrix.log  $env:CITY_SHOT='1';node harness/m6/R15/4d521b0/web-01/layout.mjs
+[1] development.log  node harness/m6/R15/4d521b0/web-01/development.mjs
+[0] development2.log  node harness/m6/R15/4d521b0/web-01/development.mjs
+[0] links.log  node harness/m6/R15/4d521b0/web-01/links.mjs

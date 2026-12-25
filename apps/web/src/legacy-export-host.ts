@@ -10,16 +10,20 @@ interface Context {
     current:()=>boolean;
     signal:AbortSignal;
     timeoutMs?:number;
+    resourceError?:'VERIFIER_UNAVAILABLE';
+    repair?:boolean;
 }
 
 // The build embeds the trusted rows. No asset URL or digest comes from the save.
 export async function previewLegacy(c:Content,input:StoredSave|string,context:Context){
     const controller=navigator.serviceWorker?.controller;
+    const buildKey=()=>JSON.stringify([import.meta.url,c.version,__OOT_LEGACY__]);
+    const key=buildKey();
     const original=structuredClone(input),text=typeof original==='string'?original:original.text;
     const task=new AbortController(),{signal}=task;
     const cancel=()=>task.abort(Error('MIGRATION_STALE'));
     const timer=setTimeout(()=>task.abort(Error('MIGRATION_TIMEOUT')),context.timeoutMs??15000);
-    const current=()=>!signal.aborted&&!context.signal.aborted&&context.current()&&controller===navigator.serviceWorker?.controller;
+    const current=()=>!signal.aborted&&!context.signal.aborted&&context.current()&&controller===navigator.serviceWorker?.controller&&key===buildKey();
     const dispose=()=>{
         clearTimeout(timer);
         context.signal.removeEventListener('abort',cancel);
@@ -44,15 +48,19 @@ export async function previewLegacy(c:Content,input:StoredSave|string,context:Co
             legacyRequest(c,text,crypto.randomUUID()),hashBrowser(c),hashRulesBrowser(c)
         ]);
         const asset=__OOT_LEGACY__.find(x=>x.sourceSHA===request.source.sourceSHA);
-        if(!asset)throw Error('MIGRATION_UNAVAILABLE');
+        if(!asset)throw Error('VERIFIER_UNAVAILABLE');
         async function checkBuild(){
             if(contentHash!==await hashBrowser(c)||rulesHash!==await hashRulesBrowser(c))throw Error('MIGRATION_STALE');
             await unchanged();
         }
         check();
         const url=new URL(asset.path,document.baseURI);
-        const response=await fetch(url,{signal,mode:'same-origin',redirect:'error'});
-        if(!response.ok)throw Error('MIGRATION_UNAVAILABLE');
+        // Only an explicit retry after a bad digest bypasses the cached verifier.
+        // SRI also protects the SW's network refill. The host still checks the complete identity below.
+        const repair=context.repair?{cache:'reload' as const,
+            integrity:'sha256-'+btoa(String.fromCharCode(...asset.hash.match(/../g)!.map(h=>parseInt(h,16))))}:{};
+        const response=await fetch(url,{signal,mode:'same-origin',redirect:'error',...repair}).catch(()=>{throw Error(context.resourceError??'MIGRATION_UNAVAILABLE')});
+        if(!response.ok)throw Error(context.resourceError??'MIGRATION_UNAVAILABLE');
         const bytes=await response.arrayBuffer();
         await verifyLegacyAsset(request.source,asset,bytes);
         check();

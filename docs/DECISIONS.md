@@ -133,3 +133,5 @@ D078（2026-12-25）098abb6 收到 HOLD，采纳 1 项 P1、4 项 P2。尽调公
 D079（2026-12-25）战役 CLI 只通过显式 full 配置调用共享城市内容、公开视图与 GameSession。只记录成功命令，重存继承原始起点，文件只新建。浏览器和 Node 复核源档、逐步状态与重存。旧 CLI 原样透传 baseSnapshot。保留 office-2 默认内容，待 R15 接入 Web。[证据](../harness/m6/R14/eb1a0a4/cli-01/summary.md)。
 
 D080（2026-12-25）依据用户提供的独立报告，登记 R13 b0fa06b 与 R14 719efa2 PASS。P3 三项采纳，M0 保留四人简写，full 交由原领域判定，输出同时做 lstat 预检和独占创建，错误保留机器码。[证据](../harness/m6/R14/fd95b28/followup-01/summary.md)。
+
+D081（2026-12-25）独立 Web 与原工作台建议 Worker 统一使用 office-2-city-v2，保留旧库名及原 DSH 和实验室配置。沿用系统 §8，验证只落空手动槽。显式加载轮换链来源前默认导出并二次确认。无关手动档载入不能解除原自动档保护。X04 核心 6,177,191 B，保留 6 MB 优化跟踪与 8 MiB 硬线。[证据](../harness/m6/R15/4d521b0/web-01/summary.md)。

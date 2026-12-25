@@ -185,10 +185,11 @@ export function JournalHub({view,english,locked,tab:requested,cityActive=false,s
 
       <section class="ui2-card">
        <h4>{tr('最近 10 笔算力消耗记录','Recent 10 compute entries')}</h4>
+       {view.resources.some(r=>r.job.startsWith('demo:'))&&<p>{tr('样机消耗另标「样机」，按实际投入列账。','Demo usage is marked separately and reflects actual usage.')}</p>}
        {view.resources.length===0?(
         <p class="ui2-muted-note">{tr('还没有算力消耗记录。','No compute usage recorded yet.')}</p>
        ):(
-        <ul class="ui2-ledger-list">{[...view.resources].reverse().map((r,i)=><li key={i}><span><b>{names[r.character]??r.character} · {r.mode==='cloud'?tr('云端','Cloud'):tr('本地','Local')}</b><details><summary>{periodText(r.slot,english)} · {workLabel(view.jobs,r.job,english,r)}</summary><small>ID · {r.job}</small></details></span><b>{r.units.toFixed(1)} {r.mode==='cloud'?'T':'U'}</b></li>)}</ul>
+        <ul class="ui2-ledger-list">{[...view.resources].reverse().map((r,i)=><li key={i} data-kind={r.job.startsWith('demo:')?'demo':'job'}><span><b>{r.job.startsWith('demo:')&&tr('样机 · ','Demo · ')}{names[r.character]??r.character} · {r.mode==='cloud'?tr('云端','Cloud'):tr('本地','Local')}</b><details><summary>{periodText(r.slot,english)} · {workLabel(view.jobs,r.job,english,r)}</summary><small>ID · {r.job}</small></details></span><b>{r.units.toFixed(1)} {r.mode==='cloud'?'T':'U'}</b></li>)}</ul>
        )}
       </section>
      </div>

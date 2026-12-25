@@ -1,0 +1,24 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ apps/web/city-web.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/web/city-web.test.ts [ apps/web/city-web.test.ts ]
+Error: Cannot find module './src/city-content.js' imported from D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/apps/web/city-web.test.ts
+ ❯ apps/web/city-web.test.ts:5:1
+      3| import {classifyColdStartError} from './src/use-game.js';
+      4| import {protectedSource,readLegacyFile} from './src/legacy-export-host…
+      5| import {campaignContent} from './src/city-content.js';
+       | ^
+      6| import {content} from './src/content.js';
+      7| import {hashBrowser,restoreBrowser} from 'oot-persistence/browser';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:40:38
+   Duration  1.72s (transform 718ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)

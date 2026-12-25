@@ -1,0 +1,63 @@
+159.0.8154.113
+deferred verifier missing offline, reconnect retry OK
+invalid cached 200 rejected, explicit integrity-checked refill a9250c5f404835c1eb0748714e8c4a099ec5ca685a1c6b0fd53cef25ff1ba337
+前进度
+导入文件
+跨版本继承导入
+继承旧版进度
+×
+本机验证 · auto
+0.16.4 → office-2-city-v2
+原现金
+¥6321.73
+偿还贷款
+−¥0.00
+退还预付
+−¥811.24
+结清电费
+−¥69.97
+带入净额
+¥5440.52
+章节 / 绝对槽
+2 / 126
+声望 / 伙伴
+17 / 5
+家具 / 已摆放
+7 / 7
+算力等级 / 剩余额度
+0 / 16.92 T
+完成项目 / 聊天记录
+1 / 0
+已核实的旧胜标
+未证实
+原债务期限
+已结清
+
+保留以上进度。重新生成委托、市场与随机序列。未完成项目、排班、训练、外派、预约、待选事件、谈判及历史记录不延续，伙伴精力重置。
+
+仅写入一个空手动槽
+手动档 1手动档 2手动档 3确认写入新槽
+导出转换文件导出原档 JSON返回存档列表 [
+  '|×|关闭',
+  '|手动档 1|',
+  '|手动档 2|',
+  '|手动档 3|',
+  'primary|确认写入新槽|',
+  '|导出转换文件|',
+  '|导出原档 JSON|',
+  '|返回存档列表|'
+]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Cannot read properties of null (reading 'postMessage')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:69)
+    at async <anonymous>:337:30
+    at D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\harness\m6\R15\4d521b0\web-01\upgrade.mjs:37:14
+    at async run (D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\harness\m6\R15\4d521b0\web-01\surface.mjs:91:3)
+    at async file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/m6/R15/4d521b0/web-01/upgrade.mjs:6:1 {
+  log: []
+}
+
+Node.js v24.16.0

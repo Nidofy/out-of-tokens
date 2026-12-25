@@ -162,6 +162,10 @@ export function saveAlertBannerCopy(status:UiSaveStatus,english:boolean):{title:
    canRetry:false
   };
  }
+ if(status.kind==='error'&&status.code==='INCOMPATIBLE_SAVE'&&!status.storageUnavailable)return {
+  title:tr('自动保存暂停，旧档仍在','Autosave on hold. Original intact.'),
+  detail:tr('在存档列表验证或导出原档。可另存到空手动槽。','Verify or export the original in Saves. You can still use an empty manual slot.'),canRetry:false
+ };
  if(status.kind==='error'){
   return {
    title:tr('自动保存写入失败（业务操作未丢失）','Autosave write failed (progress intact in memory)'),
@@ -215,8 +219,8 @@ export function backupPolicyCopy(english:boolean,hosted=false){
    'Rotates only at DayEnd, Restart, Import, or Manual Load (keeps last 5 boundary nodes); regular command checkpoints update autosave only.'
   ),
   dialogIntro:tr(
-   '3 个手动档、1 个自动档、最近 5 个跨日/边界节点备份；冲突会拒绝覆盖。旧版本存档须用原版本打开。',
-   '3 manual slots, 1 autosave, and 5 recent day-end/boundary backups. Conflicts refuse overwrite. Older saves need their original version.'
+   '3 个手动档、1 个自动档、最近 5 个跨日或边界备份。冲突时保留原件。完整的 0.16.0 和 0.16.4 存档可先验证，再转入空手动档。',
+   '3 manual slots, 1 autosave, and 5 recent day-end or boundary backups. Conflicts keep the original. Verify complete 0.16.0 and 0.16.4 saves before transferring to an empty manual slot.'
   )
  };
 }

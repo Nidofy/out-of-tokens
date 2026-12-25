@@ -1,4 +1,4 @@
-import {useLayoutEffect,useRef} from 'preact/hooks';
+import {useLayoutEffect,useRef,useState} from 'preact/hooks';
 import type {ComponentChildren} from 'preact';
 import {manualSlots,saveSlots} from 'oot-platform';
 import type {SaveSlot,StoredSave,WritableSlot} from 'oot-platform';
@@ -38,18 +38,37 @@ export function Dialog({english,title,close,children,dismissible=true,className=
    if(previous?.isConnected)previous.focus({preventScroll:true});
   });};
  },[]);
- return <dialog data-layout={layout} class={`${className}${system?' system-dialog':''}`} ref={ref} tabIndex={-1} aria-label={title} onKeyDown={e=>{if(!dismissible&&e.key==='Escape'){e.preventDefault();e.stopPropagation();}}} onCancel={e=>{e.preventDefault();if(dismissible)close();else queueMicrotask(restoreMandatoryOpen);}} onClose={restoreMandatoryOpen}><div class="dialog-head"><h2>{title}</h2>{dismissible&&<button aria-label={english?'Close':'关闭'} onClick={close}>×</button>}</div>{system?<>{notice&&<div class="system-notice">{notice}</div>}<div class="system-body">{children}</div></>:children}</dialog>;
+ return <dialog data-layout={layout} class={`${className}${system?' system-dialog':''}`} ref={ref} tabIndex={-1} aria-label={title} onKeyDown={e=>{
+  if(/^(metro-|legacy-|saves-dialog)/.test(className)){
+   if(e.key==='Escape'&&dismissible){e.preventDefault();e.stopPropagation();close();return}
+   if(e.key==='Tab'){
+    const nodes=Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button:enabled,select:enabled,input:enabled,summary,a[href],[tabindex="0"]'))
+     .filter(el=>el.getClientRects().length&&!el.closest('[hidden],[inert]'));
+    const first=nodes[0],last=nodes.at(-1);
+    if(first&&last&&(e.shiftKey?e.target===first||e.target===e.currentTarget:e.target===last)){
+     e.preventDefault();(e.shiftKey?last:first).focus();
+    }
+   }
+  }
+  if(!dismissible&&e.key==='Escape'){e.preventDefault();e.stopPropagation();}}} onCancel={e=>{e.preventDefault();if(dismissible)close();else queueMicrotask(restoreMandatoryOpen);}} onClose={restoreMandatoryOpen}><div class="dialog-head"><h2>{title}</h2>{dismissible&&<button aria-label={english?'Close':'关闭'} onClick={close}>×</button>}</div>{system?<>{notice&&<div class="system-notice">{notice}</div>}<div class="system-body">{children}</div></>:children}</dialog>;
 }
 
 /** Stable slot IDs own records; partial or reordered storage responses never relabel a save. */
 export function saveSlotRows(records:readonly (StoredSave|null)[],busy:boolean){
  return saveSlots.map(id=>{const record=records.find(r=>r?.id===id)??null,manual=manualSlots.includes(id as typeof manualSlots[number]);return {id,record,manual,canSave:manual&&!busy,canLoad:!!record&&!busy};});
 }
-export function SaveSlots({records,busy,english,hosted=false,save,load}:{records:readonly (StoredSave|null)[];busy:boolean;english:boolean;hosted?:boolean;save:(id:WritableSlot)=>void;load:(id:SaveSlot)=>void}){
+export function SaveSlots({records,busy,english,hosted=false,save,load,held=false,verify,download}:{records:readonly (StoredSave|null)[];busy:boolean;english:boolean;hosted?:boolean;save:(id:WritableSlot,confirmed?:boolean)=>void;load:(id:SaveSlot)=>void;held?:boolean;verify?:((id:SaveSlot)=>void)|undefined;download?:(id:SaveSlot)=>void}){
+ const [replace,setReplace]=useState<StoredSave|null>(null);
  const tr=(zh:string,en:string)=>english?en:zh,rows=saveSlotRows(records,busy),backupCopy=backupPolicyCopy(english,hosted);
  const renderRows=(kind:'manual'|'auto'|'backup')=>rows.filter(r=>kind==='manual'?r.manual:kind==='auto'?r.id==='auto':r.id.startsWith('backup-')).map(row=>{
   const number=row.id.split('-')[1],label=row.manual?tr(`手动档 ${number}`,`Manual slot ${number}`):row.id==='auto'?tr('自动档','Autosave'):hosted?tr(`宿主备份 ${number}`,`Host backup ${number}`):tr(`边界备份 ${number}`,`Boundary backup ${number}`);
-  return <li class="save-row" key={row.id} data-slot={row.id}><div class="save-meta"><b>{label}</b>{row.record?<time dateTime={new Date(row.record.savedAt).toISOString()}>{new Date(row.record.savedAt).toLocaleString(english?'en':'zh-CN')}</time>:<span class="save-empty">{tr('空','Empty')}</span>}</div><div class="save-actions">{row.manual&&<button disabled={!row.canSave} aria-label={`${tr('保存','Save')} · ${label}`} onClick={()=>save(row.id as WritableSlot)}>{tr('保存','Save')}</button>}<button disabled={!row.canLoad} aria-label={`${tr('载入','Load')} · ${label}`} onClick={()=>load(row.id)}>{tr('载入','Load')}</button></div></li>;
+  return <li class="save-row" key={row.id} data-slot={row.id}><div class="save-meta"><b>{label}</b>{row.record?<time dateTime={new Date(row.record.savedAt).toISOString()}>{new Date(row.record.savedAt).toLocaleString(english?'en':'zh-CN')}</time>:<span class="save-empty">{tr('空','Empty')}</span>}</div><div class="save-actions">{row.manual&&<button disabled={!row.canSave} aria-label={`${tr('保存','Save')} · ${label}`} onClick={()=>held&&row.record?setReplace(row.record):save(row.id as WritableSlot)}>{tr('保存','Save')}</button>}<button disabled={!row.canLoad} aria-label={`${tr('载入','Load')} · ${label}`} onClick={()=>load(row.id)}>{tr('载入','Load')}</button>
+    {row.record&&download&&!hosted&&<button data-export-slot disabled={busy} onClick={()=>download(row.id)}>{tr('导出原文','Export original')}</button>}
+    {row.record&&verify&&<button data-verify-slot disabled={busy} onClick={()=>verify(row.id)}>{tr('验证旧档','Verify legacy')}</button>}
+    {row.record&&row.record===replace&&<div role="alert">{tr('覆盖原手动档？','Replace this manual save?')}
+      <button disabled={busy} onClick={()=>{setReplace(null);save(row.id as WritableSlot,true)}}>{tr('确认覆盖','Confirm overwrite')}</button>
+      <button onClick={()=>setReplace(null)}>{tr('取消','Cancel')}</button></div>}
+   </div></li>;
  });
  return <div class="save-groups"><section aria-label={tr('手动存档','Manual saves')}><h3>{tr('手动存档','Manual saves')}</h3><ul>{renderRows('manual')}</ul></section><section aria-label={tr('自动存档','Automatic save')}><h3>{tr('自动存档','Automatic save')}</h3><p class="system-caption">{tr('由游戏自动保存；有记录后可载入。','Saved by the game. Load is available when a record exists.')}</p><ul>{renderRows('auto')}</ul></section><details class="save-backups"><summary>{backupCopy.summaryTitle}</summary><p class="system-caption">{backupCopy.summaryHint}</p><ul>{renderRows('backup')}</ul></details></div>;
 }
