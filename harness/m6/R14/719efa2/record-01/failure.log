@@ -1,0 +1,3 @@
+$ pnpm build:core && node apps/sim-cli/dist/city.js "replay" "--profile" "full" "--file" "harness/m6/scenarios/failure.json"
+$ tsc -b
+REPLAY_OK 7e36dcd8b9481b356d7e8fe7315495261f4518a4f92c7e67a33554ed2ee58ec0 slot=140 profile=full content=office-2-city-v2 seed=2 commands=18 migration=2

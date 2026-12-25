@@ -166,6 +166,8 @@ T0 另维护台账、证据及检查点。禁止改 Persistence、Content、生�
 
 2026-12-25 **R14 完整战役命令行通过本地检查。** 在 b0fa06b 复验后以 `sim:city play/replay --profile full` 启用 office-2-city-v2。旧入口保留加载前缀。四条轨迹、110 条命令在 Node 与隔离 Chrome 对齐，58 项定向、760 项全检通过。[试玩与重放](../harness/m6/scenarios/README.md)。Web 默认、DSH、五策略与历史门禁不变。未启动 R15。 [证据](../harness/m6/R14/eb1a0a4/cli-01/summary.md)。[入口 b0fa06b](../harness/reviews/m6-r13-b0fa06b-packet.md)。
 
+2026-12-25 **R14 [719efa2](../harness/reviews/m6-r14-719efa2-packet.md) 固定提交复验。** 760 项全检、58 项定向、四条 CLI 轨迹的 110 条命令在 Node 与 Chrome 逐步比对通过。两版来源均保留原始前缀。[试玩与回放入口](../harness/m6/scenarios/README.md)。本地检查点完成，下一张为 R15，尚未启动。生产 Web 仍用 office-2，G1 未判定。 [实测](../harness/m6/R14/719efa2/record-01/summary.md)。
+
 - **目标与依赖**　R13 后提供不依赖浏览器的完整命令日志、保存、恢复与核对能力。
 - **修改与禁止**　CLI/src 的 city 入口、console、main.ts、replay 与测试，harness/m6/scenarios。明确允许修复既有 main.ts 加载后重存遗漏 baseSnapshot，仅透传来源前缀。T0 接 package.json 新脚本。禁止改五策略、默认内容或历史门禁。
 - **接口与验收**　新增 sim:city play/replay --profile full，严格保留迁移 baseSnapshot 和合法命令。A01/A03/A05/A08/A10/A11。同一日志由 Node 与 Browser 重放，加载错内容明确拒绝。

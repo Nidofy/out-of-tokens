@@ -1,0 +1,13 @@
+[0] check.log  pnpm check
+[0] types.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig apps/sim-cli/finale.test.ts apps/sim-cli/finale-replay.test.ts apps/sim-cli/persistence-migration.test.ts apps/sim-cli/city-experience.test.ts packages/oot-content/city-slice.test.ts packages/oot-content/city-transactions.test.ts packages/oot-content/city-vectors.test.ts packages/oot-core/city-contract.test.ts apps/web/city-displays.test.ts --resolveJsonModule --lib ES2022,DOM packages/oot-platform/city-attendance.test.ts apps/sim-cli/city-cli.test.ts apps/sim-cli/cli.test.ts
+[0] target.log  node node_modules/vitest/vitest.mjs run apps/sim-cli/city-cli.test.ts apps/sim-cli/cli.test.ts apps/sim-cli/city-experience.test.ts apps/sim-cli/persistence-migration.test.ts packages/oot-content/city-transactions.test.ts packages/oot-core/city-contract.test.ts
+[0] browser.log  node harness/m6/scenarios/browser.mjs
+[0] verify.log  node harness/m6/R14/eb1a0a4/cli-01/verify.mjs
+[0] docs.log  node harness/m6/R14/eb1a0a4/cli-01/links.mjs
+[0] help.log  pnpm sim:city --help
+[0] success.log  pnpm sim:city replay --profile full --file harness/m6/scenarios/success.json
+[0] failure.log  pnpm sim:city replay --profile full --file harness/m6/scenarios/failure.json
+[0] decline.log  pnpm sim:city replay --profile full --file harness/m6/scenarios/decline.json
+[0] breach.log  pnpm sim:city replay --profile full --file harness/m6/scenarios/breach.json
+[0] play.log  Get-Content -LiteralPath harness/m6/scenarios/success.txt | pnpm sim:city play --profile full --file harness/m6/scenarios/start.json
+[0] links.log  node harness/m6/R14/eb1a0a4/cli-01/links.mjs
