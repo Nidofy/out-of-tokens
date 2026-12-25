@@ -63,6 +63,7 @@ const labels:Record<string,Pair>={
     NOT_ENOUGH_ENERGY:['精力不足，请换人。','Low energy. Choose someone else.']
 };
 const money=(cents:number)=>'¥'+(cents/100).toFixed(2);
+const quoteCents=(rawCents:number,factorPermille:number,pricePermille:number)=>Number((2n*BigInt(rawCents)*BigInt(factorPermille)*BigInt(pricePermille)+1_000_000n)/2_000_000n);
 const signed=(n:number)=>n>0?'+'+n:String(n);
 const person=(id:string)=>names[id]??id;
 const title=(key:string,en:boolean)=>{
@@ -190,7 +191,7 @@ export function CityDesk({api,city,view,english,busy,send,next,close,assign,togg
         };
         const quote=<label>{tr('报价系数','Quote')}
             <select disabled={locked} data-field="price" value={draft.price} onChange={e=>change({price:Number(e.currentTarget.value)})}>
-                {[900,1000,1100].map(value=><option value={value} key={value}>{value}‰</option>)}
+                {[900,1000,1100].map(value=><option value={value} key={value}>{value}‰{row.kind==='public'?' · '+money(quoteCents(row.rawRewardCents,row.ruleFactorPermille,value)):''}</option>)}
             </select></label>;
         const report=city.reports.find(r=>r.tenderId===id);
         const creating=row.actions.includes('start-demo');

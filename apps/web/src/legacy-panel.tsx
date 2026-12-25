@@ -75,10 +75,10 @@ export function ProtectOriginal({protection:q,english}:{protection:Protection;en
  return <Dialog system className="legacy-protection" title={tr('先保留原自动档','Protect your original save')} english={english} close={q.cancel}>
   <div class="migration-flow">
    <p>{tr('原档仍在自动档或五份轮换备份中。继续后可能被覆盖，请先下载原文。','The original is in autosave or a rotating backup. Continuing can overwrite it. Download the original first.')}</p>
-   <button ref={first} data-export-original onClick={()=>exportText(q.source.text,'out-of-tokens-0.16-original.json')}>{tr('导出 0.16 原档 JSON','Export original 0.16 JSON')}</button>
-   {!again?<button data-protect-next onClick={()=>setAgain(true)}>{fresh?tr('放弃旧自动档并新开','Give up old autosave and start over'):tr('我已导出或放弃原自动档，继续载入','I exported or waive the original. Continue loading')}</button>:
+   <button ref={first} class="primary" data-export-original onClick={()=>exportText(q.source.text,'out-of-tokens-0.16-original.json')}>{tr('导出 0.16 原档 JSON','Export original 0.16 JSON')}</button>
+   {!again?<button class="metro-danger-btn" data-protect-next onClick={()=>setAgain(true)}>{fresh?tr('放弃旧自动档并新开','Give up old autosave and start over'):tr('我已导出或放弃原自动档，继续载入','I exported or waive the original. Continue loading')}</button>:
     <div role="alert"><p>{tr('再次确认。当前未保存的进度也将丢失。','Confirm once more. Unsaved progress will also be lost.')}</p>
-     <button ref={last} data-protect-confirm onClick={()=>void q.confirm()}>{fresh?tr('确认新开','Confirm new game'):tr('确认载入新槽','Confirm load')}</button></div>}
+     <button ref={last} class="metro-danger-btn" data-protect-confirm onClick={()=>void q.confirm()}>{fresh?tr('确认新开','Confirm new game'):tr('确认载入新槽','Confirm load')}</button></div>}
    <button data-protect-cancel onClick={q.cancel}>{tr('取消','Cancel')}</button>
   </div>
  </Dialog>;
