@@ -1,5 +1,7 @@
 # M6 Revision 2 Codex + Astra 实施任务与启动 Prompt
 
+> D082（2026-12-26）用户明确豁免本轮真人 P01、P02 等试玩，授权独立子代理只读复核固定提交。仅修订 G1、G4、G5 的真人参与条件。P01 工程对照、版本隔离、设备和性能证据、T4 审查保留。R52 记为豁免未执行，参与人数为零，不填原话或复玩率，不能据此宣称已验证玩家理解与体验。
+
 [总入口](M6_PRODUCT_SPEC.md)　[任务顺序](M6_ROADMAP.md)　[接口](M6_SYSTEM_DESIGN.md)　[验收编号](M6_ACCEPTANCE.md)
 
 **裁决 · 2026-12-25**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。[D064](DECISIONS.md) 已登记 R00、R01 和 G0 PASS。**R10 已按授权完成本地检查，保持新动作关闭。** [D065 补遗](M6_DECISIONS.md)及 [D066](DECISIONS.md)已执行，[本轮证据](../harness/m6/R10/df87a9f/summary.md)。[独立来件](../harness/reviews/m6-r10-ad96776-t4.md)与 D067 已登记。R11、R12 审查修订和 [R13 候选 098abb6](../harness/reviews/m6-r13-098abb6-packet.md)已通过本地验证。[第 06 项补充范围](M6_DECISIONS.md)已串行核对。098abb6 的独立复核为 HOLD。D078 修订已通过本地固定复验。R14 的 CLI 使用显式 full。R15 独立 Web 使用完整战役，自第 2 章开放名册。旧宿主与实验室沿用原内容。G1 待评。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。

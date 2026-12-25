@@ -1,5 +1,7 @@
 # M6 Revision 2 路线图与任务台账
 
+> D082（2026-12-26）用户明确豁免本轮真人 P01、P02 等试玩，授权独立子代理只读复核固定提交。仅修订 G1、G4、G5 的真人参与条件。P01 工程对照、版本隔离、设备和性能证据、T4 审查保留。R52 记为豁免未执行，参与人数为零，不填原话或复玩率，不能据此宣称已验证玩家理解与体验。
+
 **2026-12-25 · [D065 契约补遗](M6_DECISIONS.md)已签收。** R10、[R11 固定修订 a3f3ae6](../harness/reviews/m6-r11-a3f3ae6-packet.md)、R12 审查修订与 [R13 候选 098abb6](../harness/reviews/m6-r13-098abb6-packet.md)已完成本地验证。098abb6 来件为 HOLD，D078 修订 b0fa06b 复验通过，D079 已接入 R14 显式 full 入口。D080 登记两份独立 PASS 和 P3 修订。D081 在独立 Web 启用 office-2-city-v2。[R12 证据](../harness/m6/R12/a3f3ae6/content-01/summary.md)。[R11 证据](../harness/m6/R11/b95eed3/owners-03/summary.md)。[R10 证据](../harness/m6/R10/df87a9f/summary.md)。S6“另列二期”只保留后续商业线索，不增加本合同承诺量。按[任务卡](M6_CODEX_IMPLEMENTATION_TASKS.md)分阶段复验。
 
 2026-12-25 **R12 审查修订通过。** 独立来件通过 004d9b2。已修正字段隔离、计价边界与双语排版，53 项定向、701 项全检通过。下一步 R13 领域交易，生产开关关闭。 [证据](../harness/m6/R12/43c14ca/followup-01/summary.md)。

@@ -421,3 +421,5 @@ VF4-A固定实现 d3e0c87d96bf4fe3baa77ab745163d8baa9ca052；实现提交前stag
 2026-12-25 **R15 [2c0fc67](../harness/reviews/m6-r15-2c0fc67-packet.md) 固定提交复验。** 766 项全检、102 项定向及四条 Web→CLI 路线通过，双版本旧档保护和离线重演通过。独立 Web 核心 6,177,191 B。待独立复核，R16 未启动，G1 未判定。 [实测](../harness/m6/R15/2c0fc67/record-01/summary.md)。
 
 2026-12-25 **R15 视觉风格止血修补与 R16 视觉范围登记。** 仅修 Web 表现层（`city.css` 全量迁入 `@layer ui2-modules` / `ui2-responsive`、修复 `.metro-invite` 浅色白底白字 1.11∶1 → 13.18∶1、统一暖胡桃/米纸/黄铜顶栏与入口、恢复 VF2 无衬线标题与 VF-05 双环焦点、补齐公开报价人民币换算与 `ProtectOriginal` 主/危险按钮层级），零规则与美术字节改动；同时将零字节既有美术复用与紧凑双层顶栏收口纳入 R16。`pnpm check`（79 文件 766 项）、`links.mjs`（600 条链接）、`layout.mjs`（108 格）、`sizes.mjs`（36 格+E06）、`browser.mjs`、`migration.mjs`、`journal.mjs` 与 `graph.mjs`（core 6,180,439 B，旧引擎核心 0 B）全部通过。
+
+2026-12-26 **G1 工程复验**。按 [D082](../docs/DECISIONS.md) 豁免真人试玩。04748e1 对应产品 5692ff4，768 项全检、75 组历史矩阵、四组浏览器对抗、四条 Web→CLI 路径、108 格布局通过。旧规则闭包 933,056 B 全部延后。独立审查单列。
