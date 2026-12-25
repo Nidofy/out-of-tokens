@@ -182,7 +182,10 @@ T0 另维护台账、证据及检查点。禁止改 Persistence、Content、生�
 
 - **本轮接线**　D081 统一 Web 内容与原工作台建议 Worker 的版本。内容入口 content.ts、city-content.ts，工作台 commission-log、commission-workbench、experience-worker 与其 host，二级面板 secondary-panels，城市组件 city-desk 与 city.css。旧档流程含 legacy-panel、legacy-transfer、legacy-export-host、dialog、experience-ui-copy、use-game。构建及离线组含 vite.config.ts。新增 city-web.test.ts 与 R15 本地脚本。无规则、美术和旧版引擎改动。
 - **X04 跟踪**　R13 核心超过 6 MB 观察线。R15 实测主包、experience-worker 与 save-encoder-worker，评估共享代码与编码依赖裁剪。继续要求旧版闭包对核心贡献 0 B、离线对照通过且低于 8 MiB。
+
 2026-12-25 **R15 独立 Web 城市闭环本地验证通过。** 第 2 章起通过园区或原委托工作台进入名册。已核尽调与跳过、投标、听证、签约派人、交付回信、落标和拒签。两版旧档受保护。766 项全检、102 项定向通过，离线成功路线与 CLI 逐命令一致。R16 未启动，G1 未判定。 [证据](../harness/m6/R15/4d521b0/web-01/summary.md)。[入口 01fef42](../harness/reviews/m6-r14-01fef42-packet.md)。
+
+2026-12-25 **R15 [2c0fc67](../harness/reviews/m6-r15-2c0fc67-packet.md) 固定提交复验。** 766 项全检、102 项定向及四条 Web→CLI 路线通过，双版本旧档保护和离线重演通过。独立 Web 核心 6,177,191 B。待独立复核，R16 未启动，G1 未判定。 [实测](../harness/m6/R15/2c0fc67/record-01/summary.md)。
 
 - **目标与依赖**　R13 后让玩家在真实中期会话里读公告、调查或跳过、投标、答辩、签约、派人和查回信。
 - **修改与禁止**　Web/main.tsx、alpha-app.tsx、stage-hub.tsx、use-game.ts（仅旧槽及文件的验证、取消、导出、空槽确认、只读刷新、冷启动错误分类、旧自动档保护及显式载入前确认）、legacy-export-host、ui2.css、finale-panel.tsx、journal-hub.tsx、secondary-loader、experience-adapter、advance-preview-ui.tsx、工作台与存档面板、城市组件、样式、双语文案及包与离线组。禁止自行算分、派发隐式命令、改美术或读取内部 Worker 快照。

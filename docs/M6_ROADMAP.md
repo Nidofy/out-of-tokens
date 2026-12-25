@@ -28,6 +28,8 @@
 
 2026-12-25 **R15 独立 Web 城市闭环本地验证通过。** 第 2 章起通过园区或原委托工作台进入名册。已核尽调与跳过、投标、听证、签约派人、交付回信、落标和拒签。两版旧档受保护。766 项全检、102 项定向通过，离线成功路线与 CLI 逐命令一致。R16 未启动，G1 未判定。 [证据](../harness/m6/R15/4d521b0/web-01/summary.md)。[入口 01fef42](../harness/reviews/m6-r14-01fef42-packet.md)。
 
+2026-12-25 **R15 [2c0fc67](../harness/reviews/m6-r15-2c0fc67-packet.md) 固定提交复验。** 766 项全检、102 项定向及四条 Web→CLI 路线通过，双版本旧档保护和离线重演通过。独立 Web 核心 6,177,191 B。待独立复核，R16 未启动，G1 未判定。 [实测](../harness/m6/R15/2c0fc67/record-01/summary.md)。
+
 [规划入口](M6_PRODUCT_SPEC.md)　[详细任务和启动 Prompt](M6_CODEX_IMPLEMENTATION_TASKS.md)　[验收矩阵](M6_ACCEPTANCE.md)
 
 历史交接（2026-12-15）。**Phase 2、R00、R01、G0 PASS。R10 READY，未开工。** 产品 `3f9dd438aef11a2e8460ff457692a301e8172c32`，[Phase 2 固定签收](../harness/reviews/phase2-close-572bb80-packet.md)，原规划 d4c49e9。[R00 基线](M6_BASELINE.md)、[两轮处理记录](M6_DECISIONS.md)、[验收矩阵](M6_ACCEPTANCE.md)。本轮按 D064 交[开工单](M6_CODEX_IMPLEMENTATION_TASKS.md)即止，未写 M6 产品。
@@ -42,6 +44,7 @@
 | R12 本地通过 | [R12 固定实现 004d9b2](../harness/reviews/m6-r12-004d9b2-packet.md)，独立内容 city-v1，2 客户、2 同行、3 定位、两张公告和非城市保底。[S4–S7 双语样例](../harness/m6/R12/a3f3ae6/content-01/cards-final.md) | [R12 证据](../harness/m6/R12/a3f3ae6/content-01/summary.md)。[审查修订 b5fc7bc](../harness/reviews/m6-r12-b5fc7bc-packet.md) 已本地通过，通用引用校验按 R20 处理 |
 | R13 修订独立通过 | [原候选 098abb6](../harness/reviews/m6-r13-098abb6-packet.md) 收到 HOLD。[修订 b0fa06b](../harness/reviews/m6-r13-b0fa06b-packet.md) 完成交易、保底、双版验证、v2 与平台投影复验 | 748 项全检通过，生产核心 6,090,443 B，旧引擎对核心贡献 0 B。X04 体积观察交 R15 |
 | R14 独立通过 | [固定提交 719efa2](../harness/reviews/m6-r14-719efa2-packet.md)，显式 full 使用 office-2-city-v2。默认内容与五策略不变 | 760 项全检，58 项定向。两版来源各 8 个阶段、四条轨迹和 110 步双端比对通过。独立审查 PASS，三项 P3 见 D080。 |
+| R15 本地通过 | [固定提交 2c0fc67](../harness/reviews/m6-r15-2c0fc67-packet.md)，独立 Web 第 2 章启用城市名册，双版验证写空槽，保护原自动档 | 766 项全检，102 项定向。四条 Web 操作由 CLI 重演，108 格布局和 36 格组件抽检。X04 继续跟踪 6 MB。G1 尚未判定。 |
 
 按 [D057](DECISIONS.md)，第 0–1 章 5–10 人外部盲测延期、非阻塞，未执行。任何阶段都不等待这批玩家。后续 P01 内部切片与 P02 中后期形成性测试保留各自用途。本表只约束 M6。[Phase 2 执行 Prompt](PHASE2_M6_ASTRA_PERSISTENT_PROMPT.md) 单列平衡和性能工作。真机字号、完整动态与真实 DSH 分项留证，不作为 Web 规划前置。
 

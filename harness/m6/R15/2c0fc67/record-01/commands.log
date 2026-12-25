@@ -1,0 +1,17 @@
+[0] diff.log  git diff --check 2c0fc67f590c3b1635e8c5063a5f1d66744504ec^ 2c0fc67f590c3b1635e8c5063a5f1d66744504ec
+[0] strict.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig apps/sim-cli/finale.test.ts apps/sim-cli/finale-replay.test.ts apps/sim-cli/persistence-migration.test.ts apps/sim-cli/city-experience.test.ts packages/oot-content/city-slice.test.ts packages/oot-content/city-transactions.test.ts packages/oot-content/city-vectors.test.ts packages/oot-core/city-contract.test.ts apps/web/city-displays.test.ts --resolveJsonModule --lib ES2022,DOM packages/oot-platform/city-attendance.test.ts apps/sim-cli/city-cli.test.ts apps/sim-cli/cli.test.ts
+[0] webstrict.log  pnpm --dir apps/web exec tsc --noEmit --pretty false --target ES2022 --module ESNext --moduleResolution Bundler --resolveJsonModule --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types 'node,vite/client' --jsx react-jsx --jsxImportSource preact --verbatimModuleSyntax --ignoreConfig --lib 'ES2022,DOM,DOM.Iterable' city-web.test.ts
+[0] links.log  node harness/m6/R15/4d521b0/web-01/links.mjs
+[0] check.log  pnpm check
+[0] verify.log  node harness/m6/R15/4d521b0/web-01/verify.mjs
+[0] upgrade.log  node harness/m6/R15/4d521b0/web-01/upgrade.mjs
+[0] graph.log  node harness/m6/R15/4d521b0/web-01/graph.mjs
+[0] browser.log  node harness/m6/R15/4d521b0/web-01/browser.mjs
+[0] layout.log  node harness/m6/R15/4d521b0/web-01/layout.mjs
+[0] migration.log  node harness/m6/R15/4d521b0/web-01/migration.mjs
+[0] sizes.log  node harness/m6/R15/4d521b0/web-01/sizes.mjs
+[0] target.log  node node_modules/vitest/vitest.mjs run apps/web/city-web.test.ts apps/sim-cli/experience-ui.test.ts apps/sim-cli/persistence-migration.test.ts apps/sim-cli/city-experience.test.ts apps/web/package-verification.test.ts apps/web/offline-vary.test.ts packages/oot-content/city-transactions.test.ts
+[0] journal.log  node harness/m6/R15/4d521b0/web-01/journal.mjs
+[0] offline.log  node harness/m6/R13/5c2a8e3/migration-02/offline.mjs
+[0] development.log  node harness/m6/R15/4d521b0/web-01/development.mjs
+[0] links-final.log  node harness/m6/R15/4d521b0/web-01/links.mjs
