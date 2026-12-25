@@ -170,6 +170,8 @@ T0 另维护台账、证据及检查点。禁止改 Persistence、Content、生�
 
 2026-12-25 **R13 修订和 R14 收到独立 PASS，三项 P3 已修订。** 来件覆盖 b0fa06b 与 719efa2，无 P0–P2，原 HOLD 全部关闭。完整战役的派遣简写支持到六人，领域照常判定资格。新增输出预检和中文反馈。17 项 CLI 与 763 项全检通过。X04 留在 R15。 [证据](../harness/m6/R14/fd95b28/followup-01/summary.md)。[入口 719efa2](../harness/reviews/m6-r14-719efa2-packet.md)。
 
+2026-12-25 **R14 [01fef42](../harness/reviews/m6-r14-01fef42-packet.md) 固定提交复验。** 三项 P3 定向复验通过，完整战役仍与旧入口隔离。下一张 R15。 [实测](../harness/m6/R14/01fef42/record-01/summary.md)。
+
 - **目标与依赖**　R13 后提供不依赖浏览器的完整命令日志、保存、恢复与核对能力。
 - **修改与禁止**　CLI/src 的 city 入口、console、main.ts、replay 与测试，harness/m6/scenarios。明确允许修复既有 main.ts 加载后重存遗漏 baseSnapshot，仅透传来源前缀。T0 接 package.json 新脚本。禁止改五策略、默认内容或历史门禁。
 - **接口与验收**　新增 sim:city play/replay --profile full，严格保留迁移 baseSnapshot 和合法命令。A01/A03/A05/A08/A10/A11。同一日志由 Node 与 Browser 重放，加载错内容明确拒绝。
