@@ -2,7 +2,7 @@
 
 [总入口](M6_PRODUCT_SPEC.md)　[任务顺序](M6_ROADMAP.md)　[接口](M6_SYSTEM_DESIGN.md)　[验收编号](M6_ACCEPTANCE.md)
 
-**裁决 · 2026-12-25**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。[D064](DECISIONS.md) 已登记 R00、R01 和 G0 PASS。**R10 已按授权完成本地检查，保持新动作关闭。** [D065 补遗](M6_DECISIONS.md)及 [D066](DECISIONS.md)已执行，[本轮证据](../harness/m6/R10/df87a9f/summary.md)。[独立来件](../harness/reviews/m6-r10-ad96776-t4.md)与 D067 已登记。R11 复核修订与 R12 独立内容已通过本地验证。城市保持关闭。后续各卡依实际验收逐项放行。R13 另核[第 06 项补充范围](M6_DECISIONS.md)，不得提前至 R10。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
+**裁决 · 2026-12-25**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。[D064](DECISIONS.md) 已登记 R00、R01 和 G0 PASS。**R10 已按授权完成本地检查，保持新动作关闭。** [D065 补遗](M6_DECISIONS.md)及 [D066](DECISIONS.md)已执行，[本轮证据](../harness/m6/R10/df87a9f/summary.md)。[独立来件](../harness/reviews/m6-r10-ad96776-t4.md)与 D067 已登记。R11、R12 审查修订和 [R13 候选 098abb6](../harness/reviews/m6-r13-098abb6-packet.md)已通过本地验证。[第 06 项补充范围](M6_DECISIONS.md)已串行核对。城市总开关继续关闭，待独立复核。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
 
 **持续执行交接**　每次恢复先读 AGENTS、STATUS、最新固定包和最近的门禁记录，再对照 git status/log。保留当前卡、输入 SHA、可改路径、最后一条成功命令、失败轨迹、剩余阻塞与下一步。单次只推进依赖已满足的卡，不以会话持续时间、旧版结论或模型名称替代签审。通过 G0 后第一张产品卡为 R10。不能将同一实施会话自测登记为 T4。
 
@@ -127,6 +127,10 @@ T0 另维护台账、证据及检查点。禁止改 Persistence、Content、生�
 - **进度 D071**　从[R11 固定修订 a3f3ae6](../harness/reviews/m6-r11-a3f3ae6-packet.md)进入 R12。[数据与哈希](../harness/m6/R12/a3f3ae6/content-01/inventory-final.json)、[S4–S7 双语样例](../harness/m6/R12/a3f3ae6/content-01/cards-final.md)、[R12 证据](../harness/m6/R12/a3f3ae6/content-01/summary.md)已登记。51 项定向和 699 项全检通过。[R12 固定实现 004d9b2](../harness/reviews/m6-r12-004d9b2-packet.md)复算一致。活动产品不载入三份独立数据，正式入口、保底邀请和真实交易在 R13 另验。
 
 ### R13　T1 主责，T2、T3 按步骤串行接入
+
+2026-12-25 **R13 候选 [098abb6](../harness/reviews/m6-r13-098abb6-packet.md)已完成三步本地验证，等待 T4 独立复核。** R12 来件已按 [b5fc7bc](../harness/reviews/m6-r12-b5fc7bc-packet.md) 修订。固定候选全检 735 项，三条旧轨迹、两版旧档离线重演和中英文旧竞标关闭检查通过。生产保持 office-2。X04 核心 6,088,010 B，候选内存构建 6,103,774 B，旧版闭包计入核心 0 B。两者均超过 6 MB 观察线且低于 8 MiB 硬线。未启动 R14。
+
+以下按实施顺序列出各步检查点。
 
 2026-12-25 **R12 审查修订通过。** 独立来件通过 004d9b2。已修正字段隔离、计价边界与双语排版，53 项定向、701 项全检通过。下一步 R13 领域交易，生产开关关闭。 [证据](../harness/m6/R12/43c14ca/followup-01/summary.md)。
 
