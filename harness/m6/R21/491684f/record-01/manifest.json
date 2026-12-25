@@ -1,0 +1,30 @@
+{
+  "base": "8168be995eb3f3413d592fc5aca69e1b87263320",
+  "target": "491684f620dec130b60ce62520ec7fd9fac1bbdd",
+  "stage": "R21",
+  "node": "v24.16.0",
+  "files": [
+    "apps/web/city-web.test.ts",
+    "apps/web/src/alpha-app.tsx",
+    "apps/web/src/city-desk.tsx",
+    "apps/web/src/city.css",
+    "apps/web/src/metro-map.tsx",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/scenarios/metro/browser.mjs",
+    "harness/m6/scenarios/metro/directory.mjs",
+    "harness/m6/scenarios/metro/layout.mjs",
+    "harness/m6/scenarios/metro/sizes.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/scenarios/metro/directory.mjs",
+    "node harness/m6/scenarios/metro/layout.mjs",
+    "node harness/m6/scenarios/metro/sizes.mjs",
+    "node harness/m6/scenarios/metro/browser.mjs",
+    "node harness/m6/R15/4d521b0/web-01/graph.mjs"
+  ]
+}
