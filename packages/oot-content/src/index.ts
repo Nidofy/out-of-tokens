@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import type { Content } from 'oot-core';
-import { validateContent, contentVersion, withMetro, validateCitySlice } from './browser.js';
+import { validateContent, contentVersion, withMetro, withNegotiations, validateCitySlice } from './browser.js';
 export { validateContent, validateCitySlice, cityFingerprints, type CitySlice } from './browser.js';
 export function loadContent(): Content {
     const read = (path: string): unknown => JSON.parse(readFileSync(new URL(`../../../content/${path}`, import.meta.url), 'utf8'));
@@ -39,4 +39,11 @@ export function loadMetroContent(){
         new URL('../../../content/campaign/'+name+'-v2.json',import.meta.url),'utf8'
     ));
     return withMetro(loadFullContent(),loadCitySlice(),{data:read('city'),texts:read('city-i18n')});
+}
+
+export function loadNegotiationContent(){
+    const read=(name:string):unknown=>JSON.parse(readFileSync(
+        new URL('../../../content/campaign/'+name+'-v3.json',import.meta.url),'utf8'
+    ));
+    return withNegotiations(loadMetroContent(),{data:read('city'),texts:read('city-i18n')});
 }

@@ -1,0 +1,74 @@
+{
+  "concept": {
+    "zh": "概念样机",
+    "en": "Concept"
+  },
+  "deep": {
+    "zh": "深度验证",
+    "en": "Deep verification"
+  },
+  "proof-offline": {
+    "zh": "断了外网，刚才的结果还能重现吗？",
+    "en": "Can you reproduce that result with the network unplugged?"
+  },
+  "proof-source": {
+    "zh": "这个结论从哪里来？请帮我们核查来源。",
+    "en": "Where did that result come from? Walk us through its source."
+  },
+  "show-proof": {
+    "zh": "展示样机的验证记录",
+    "en": "Show the demo record"
+  },
+  "retest": {
+    "zh": "安排一次交付前复测",
+    "en": "Add a retest before delivery"
+  },
+  "state-limits": {
+    "zh": "说明还没验证的部分",
+    "en": "Explain what remains unverified"
+  },
+  "terms-window": {
+    "zh": "排期和现金都紧张。首笔款和交付日怎么定？",
+    "en": "Time and cash are tight. Can we adjust the deposit or delivery date?"
+  },
+  "raise-advance": {
+    "zh": "提高预付，保持原定交期",
+    "en": "Raise the deposit and keep the deadline"
+  },
+  "trade-buffer": {
+    "zh": "少收预付，给首期多留一槽",
+    "en": "Trade part of the deposit for one more work slot"
+  },
+  "keep-terms": {
+    "zh": "保留原来的付款和排期",
+    "en": "Keep the agreed payment and schedule"
+  },
+  "infra-module": {
+    "zh": "维修手册接力",
+    "en": "Repair index handoff"
+  },
+  "infra-module.brief": {
+    "zh": "接手这一期未完成的索引，核对余下工单。",
+    "en": "Finish the outstanding records from this index update."
+  },
+  "launch-module": {
+    "zh": "试映短片接力",
+    "en": "Screening handoff"
+  },
+  "launch-module.brief": {
+    "zh": "接手这一期没剪完的片段，补齐试映版。",
+    "en": "Finish the remaining clips for this screening."
+  },
+  "visit-later": {
+    "zh": "分期报价，约好回访",
+    "en": "Quote separately and book a follow-up"
+  },
+  "explain-retest": {
+    "zh": "解释复测步骤和代价",
+    "en": "Walk through the retest and its cost"
+  },
+  "show-frames": {
+    "zh": "逐镜说明素材出处",
+    "en": "Trace the sources frame by frame"
+  }
+}

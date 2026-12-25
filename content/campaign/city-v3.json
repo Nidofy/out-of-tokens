@@ -1,0 +1,135 @@
+{
+  "version": "city-v3",
+  "prices": {
+    "min": 800,
+    "max": 1400,
+    "step": 10,
+    "savings": [
+      800,
+      850
+    ],
+    "low": 850
+  },
+  "tiers": [
+    {
+      "id": "concept",
+      "ratioPermille": 80,
+      "quality": -8
+    },
+    {
+      "id": "standard",
+      "ratioPermille": 180,
+      "quality": 0
+    },
+    {
+      "id": "deep",
+      "ratioPermille": 300,
+      "quality": 5
+    }
+  ],
+  "phases": [
+    {
+      "id": "infra-index",
+      "delivery": "retainer",
+      "count": 3,
+      "workload": 20,
+      "workSlots": 6,
+      "reward": 1280,
+      "relay": "infra-module"
+    },
+    {
+      "id": "launch-brief",
+      "delivery": "multi",
+      "count": 2,
+      "workload": 20,
+      "workSlots": 6,
+      "reward": 1220,
+      "relay": "launch-module"
+    }
+  ],
+  "questions": [
+    {
+      "id": "proof-offline",
+      "options": [
+        "show-proof",
+        "retest",
+        "state-limits",
+        "written"
+      ]
+    },
+    {
+      "id": "proof-source",
+      "options": [
+        "show-proof",
+        "retest",
+        "state-limits",
+        "written"
+      ]
+    },
+    {
+      "id": "terms-window",
+      "options": [
+        "raise-advance",
+        "trade-buffer",
+        "keep-terms",
+        "written"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "show-proof",
+      "delta": 2
+    },
+    {
+      "id": "retest",
+      "delta": 1,
+      "wp": 3
+    },
+    {
+      "id": "state-limits",
+      "delta": 0
+    },
+    {
+      "id": "raise-advance",
+      "delta": -2,
+      "advance": 100
+    },
+    {
+      "id": "trade-buffer",
+      "delta": 0,
+      "advance": -100,
+      "slots": 1
+    },
+    {
+      "id": "keep-terms",
+      "delta": 0
+    }
+  ],
+  "ceilings": [
+    {
+      "id": "book-offline",
+      "max": 1100
+    },
+    {
+      "id": "tea-window",
+      "max": 1100
+    },
+    {
+      "id": "museum-silent",
+      "max": 1200
+    },
+    {
+      "id": "infra-index",
+      "max": 1400
+    },
+    {
+      "id": "commons-schema",
+      "max": 1100
+    },
+    {
+      "id": "launch-brief",
+      "max": 1400
+    }
+  ]
+}

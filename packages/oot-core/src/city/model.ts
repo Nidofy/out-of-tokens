@@ -49,7 +49,15 @@ export interface MarketRules {
     maintenancePermille:number[]; rescuePermille:number; rescueDelay:[number,number];
     cooldown:number; recoveryCents:number;
 }
+export interface NegotiationRules {
+    tiers:{id:DemoTier;ratioPermille:number;quality:number}[];
+    phases:{id:string;delivery:'multi'|'retainer';count:number;workload:number;workSlots:number;reward:number;relay:string}[];
+    prices:{min:number;max:number;step:number;savings:[number,number];low:number};
+    questions:{id:'proof-offline'|'proof-source'|'terms-window';options:string[]}[];
+    effects:{id:string;delta:number;wp?:number;advance?:number;slots?:number}[];
+}
 export interface CityRules {
+    negotiation?:NegotiationRules;
     market?:MarketRules;
     version:string; kinds:TenderKind[]; styles:DemoStyle[]; actions:CityAction[];
     pricesPermille:number[]; publicLowPermille:number; fallbackTemplateId:string;

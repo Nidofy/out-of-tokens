@@ -412,3 +412,5 @@ export function withMetro(base:Content,slice:CitySlice,input:unknown):Content{
     if(base.version!=='office-2'||!checked.campaign)throw Error('INVALID_CITY_BASE');
     return {...checked,version:'office-2-city-v3',campaign:{...checked.campaign,city:{...spec,rules:r}}};
 }
+
+export {withNegotiations} from './negotiation.js';
