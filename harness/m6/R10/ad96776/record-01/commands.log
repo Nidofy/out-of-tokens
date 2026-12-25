@@ -1,0 +1,5 @@
+[0] fixed-check.log  pnpm check
+[0] manifest-match.log  pnpm exec tsx harness/phase2/manifest.mjs  (compare with harness/m6/R10/df87a9f/manifest.json)
+[0] traces-match.log  node harness/phase2/traces.mjs harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-check/traces.json  (compare with harness/m6/R10/df87a9f/traces.json)
+[0] fixed-verify.log  Get-Content -Raw harness/m6/R10/df87a9f/verify-input.txt | node --input-type=module
+[0] fixed-scope.log  Get-Content -Raw harness/m6/R10/df87a9f/scope-input.txt | node --input-type=module
