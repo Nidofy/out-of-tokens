@@ -1,3 +1,4 @@
+import type { CityPublicView, GameSession } from 'oot-platform';
 import { getViewModel } from 'oot-core';
 import type { Content, State } from 'oot-core';
 export const help = `status | advance | accept/reject/deliver/rework JOB
@@ -44,7 +45,9 @@ export function parseLine(line: string): unknown {
     return type === 'clarify' ? { type, job: args[0], character: args[1] } : { type, job: args[0] };
 }
 export function render(s: State, c: Content): string {
-    const v = getViewModel(s, c);
+    return renderView(getViewModel(s,c));
+}
+function renderView(v: ReturnType<typeof getViewModel>) {
     const lines = [`第${v.day}天 ${v.slot} / 绝对时段${v.absoluteSlot} | 资金¥${v.cash} | 云${v.quota}T + 购额${v.purchased}T | 本地${v.localCapacity}/槽`,
         `下次周结预计¥${v.nextWeeklyBill} | 贷款本金¥${v.loan} | 危机${v.crises}次 | 声望${v.reputation} | 旧债¥${v.debtDue}（时段${v.debtSlot}到期）${v.bankrupt ? ' | 已破产，可restart继承重开' : v.crisisSince !== null ? ' | 现金流危机' : ''}`];
     for (const a of v.actors)
@@ -69,6 +72,12 @@ export function explain(error: string): string {
     if (/JSON|Unexpected token|Unexpected end/.test(error))
         return 'JSON 数据损坏或格式无效，请检查输入或存档文件';
     const added: Record<string, string> = {
+        STALE_TENDER: '公告已更新，输入 city 核对编号和版本',
+        UNKNOWN_TENDER: '未找到这个标的，请核对公告编号',
+        BUDGET_CAP: '报价超出客户预算上限',
+        DEMO_INCOMPLETE: '样机尚未就绪或缺少所需证明',
+        LEGACY_BID_DISABLED: '已进入城市，请改用公告投标',
+        HASH_MISMATCH: '存档校验失败，请核对迁移起点和命令序列',
         CITY_LOCKED: '城市业务和保底邀请尚未开放，请继续处理工作台委托',
         INVALID_CITY_COMMAND: '城市指令格式有误，请检查动作、编号、版本和参数',
         INVALID_CAMPAIGN_COMMAND: '战役指令格式有误，请检查动作、编号和附加字段',
@@ -82,4 +91,115 @@ export function explain(error: string): string {
         return `${extra[error]} [${error}]`;
     const labels: Record<string, string> = { ACTOR_BUSY: '角色正在执行委托或澄清，请推进时段或换人', PENDING_CHOICE: '请先 choose 事件选项', NOT_READY: '委托尚未完成执行', REWORK_AVAILABLE: '质量不足，请使用 rework 返工一次', NO_REWORK: '无法返工：需低于该模板及格线、尚未返工且未过截止', NOT_POSTED: '委托已不在可接受/拒绝状态', INSUFFICIENT_CASH: '资金不足', UNKNOWN_JOB: '找不到该委托编号', BANKRUPT: '工作室已破产，仍可存档或读取存档', NOT_ASSIGNABLE: '先接受委托，完成验收的委托不可重新派遣', DUPLICATE_ACTOR: '同一角色不能兼岗', INVALID_ROLES: '至少一位执行者，最多一位负责人和一位审查者', NOT_CLARIFIABLE: '只能澄清待接委托中尚未揭示的需求', NO_PENDING_CHOICE: '当前没有待选事件', INCOMPATIBLE_SAVE: '存档版本或内容不兼容，请使用对应检查点打开' };
     return labels[error] ? `${labels[error]} [${error}]` : error;
+}
+
+
+// Short forms only construct commands. Validation and costs remain in GameSession.send.
+export const fullHelp = `pnpm sim:city play --profile full [--seed N | --file INPUT] [--out NEW]
+pnpm sim:city replay --profile full --file INPUT
+
+status 查看工作台和本章目标，view 查看完整公开战役，city 查看公告、尽调结论和回执。
+campaign ACTION ID [TARGET]   任意合法战役、办公室或城市指令也可逐行输入 JSON
+scout ID ACTOR                技术尽调，例 scout city:1:1 qwen
+start-demo ID STYLE ACTOR:MODE [ACTOR:MODE]   标准档，例 start-demo city:1:1 technical kimi:local
+abandon-demo ID | submit-bid ID PRICE | revise-bid ID PRICE | withdraw-bid ID
+defend-round ID OPTION [SPEAKER [LEAD]]   例 defend-round city:1:1 accept-scope qwen
+confirm-contract ID | decline-contract ID
+accept-fallback ID | decline-fallback ID
+preview intel|demo|defense|contract ID [JSON]   例 preview demo city:1:1 {"style":"technical"}
+ID 是标的编号，可加 @版本锁定旧报价。报价单位为千分比，答辩使用当前轮次。
+save [NEW] 写入新文件，默认 saves/city-manual.json。load [INPUT] 读取指定或最近的文件。
+--file 只读起点。--out 在无错结束时写新文件，已有文件受保护。预览和被拒命令不入档。
+` + help;
+
+function tenderKey(value:string,city:CityPublicView|null){
+    if(!city)throw Error('CITY_LOCKED');
+    const [tenderId,revision,...extra]=value.split('@');
+    if(extra.length||revision!==undefined&&!/^\d+$/.test(revision))throw Error('INVALID_CITY_COMMAND');
+    const tender=city.tenders.find(t=>t.tenderId===tenderId);
+    if(!tender)throw Error('UNKNOWN_TENDER');
+    return {tenderId:tender.tenderId,expectedVersion:revision===undefined?tender.tenderVersion:Number(revision)};
+}
+
+export function previewLine(line:string,game:GameSession){
+    const match=/^preview\s+(intel|demo|defense|contract)\s+(\S+)(?:\s+(.+))?$/.exec(line);
+    if(!match)throw Error('用法为 preview 类型 标的编号 [JSON]');
+    const [,kind,id,body]=match;
+    const values=JSON.parse(body??'{}');
+    if(!values||Array.isArray(values)||typeof values!=='object')throw Error('INVALID_CITY_COMMAND');
+    const draft={...values,...tenderKey(id!,game.getCityView()),draftKey:'cli'};
+    switch(kind){
+        case 'intel':return game.previewIntelAction(draft);
+        case 'demo':return game.previewDemoBid(draft);
+        case 'defense':return game.previewDefense(draft);
+        default:return game.previewContract(draft);
+    }
+}
+
+const tenderActions=['scout','start-demo','abandon-demo','submit-bid','revise-bid','withdraw-bid',
+    'defend-round','confirm-contract','decline-contract'];
+
+export function parseFullLine(line:string,game:GameSession):unknown{
+    const [verb,...words]=line.trim().split(/\s+/);
+    if(verb==='campaign'){
+        if(words.length<2||words.length>3)throw Error('INVALID_CAMPAIGN_COMMAND');
+        const [action,id,target]=words;
+        return {type:'campaign',action,id,...(target===undefined?{}:{target})};
+    }
+    if(verb==='accept-fallback'||verb==='decline-fallback'){
+        if(words.length!==1)throw Error('INVALID_CAMPAIGN_COMMAND');
+        return {type:'campaign',action:verb,id:words[0]};
+    }
+    if(!verb||!tenderActions.includes(verb))return parseLine(line);
+    const [id,...args]=words;
+    if(!id)throw Error('INVALID_CITY_COMMAND');
+    const city=game.getCityView();
+    const base={type:'city',action:verb,...tenderKey(id,city)};
+    const count=(min:number,max=min)=>{
+        if(args.length<min||args.length>max)throw Error('INVALID_CITY_COMMAND');
+    };
+    switch(verb){
+        case 'scout':
+            count(1);
+            return {...base,actorId:args[0],focus:'tech-dd'};
+        case 'start-demo':
+            count(2,3);
+            return {...base,style:args[0],tier:'standard',team:args.slice(1).map(member=>{
+                const [character,mode,...extra]=member.split(':');
+                if(extra.length)throw Error('INVALID_CITY_COMMAND');
+                return {character,role:'worker',mode};
+            })};
+        case 'submit-bid':
+        case 'revise-bid':
+            count(1);
+            if(!/^\d+$/.test(args[0]!))throw Error('INVALID_CITY_COMMAND');
+            return {...base,pricePermille:Number(args[0])};
+        case 'defend-round':{
+            count(1,3);
+            const round=city!.tenders.find(t=>t.tenderId===base.tenderId)!.hearing?.round;
+            return {...base,round:round??1,optionId:args[0],...(args[1]?{speakerId:args[1]}:{}),...(args[2]?{leadId:args[2]}:{})};
+        }
+        default:
+            count(0);
+            return base;
+    }
+}
+
+export function fullStatus(game:GameSession){
+    const v=game.view,city=game.getCityView();
+    const lines=[renderView(v),'章节 '+v.campaign?.chapter+'  '+v.chapterGoal.requirements.map(
+        r=>r.label+' '+r.current+'/'+r.target).join('  ')];
+    if(v.fallbackOffer)lines.push('保底邀请 '+JSON.stringify(v.fallbackOffer));
+    if(v.nextFallbackCheckSlot!==null)lines.push('下次保底检查 '+v.nextFallbackCheckSlot);
+    if(!city)lines.push('城市尚未解锁。输入 view 查看战役、伙伴和项目。');
+    else{
+        for(const t of city.tenders.filter(t=>t.actions.length||t.closeSlot>city.slot)){
+            lines.push(t.tenderId+'@'+t.tenderVersion+' '+t.deliverableKey+' '+t.status+
+                ' 最后投标槽 '+t.lastSubmitSlot+'  '+t.actions.join(' '));
+        }
+        for(const r of city.reports.filter(r=>!r.expired))lines.push('尽调 '+JSON.stringify(r));
+        const receipt=city.receipts.at(-1);
+        if(receipt)lines.push('最新回执 '+receipt.tenderId+' '+receipt.outcome+'，输入 city 查看详情。');
+    }
+    return lines.join('\n');
 }

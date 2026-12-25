@@ -1,0 +1,127 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ apps/sim-cli/city-cli.test.ts (2 tests | 2 failed) 1464ms
+   × A11 · the original CLI forwards the exact loaded base when continuing a migrated game 428ms
+   × A01 · full profile is mandatory, deterministic and separate from the historical loaders 1036ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/sim-cli/city-cli.test.ts > A11 · the original CLI forwards the exact loaded base when continuing a migrated game
+AssertionError: expected 'Out of Tokens — 输入 help 查看命令；游戏内Token…' not to contain 'STATE_LOG_MISMATCH'
+
+- Expected
++ Received
+
+- STATE_LOG_MISMATCH
++ Out of Tokens — 输入 help 查看命令；游戏内Token不消耗真实API额度。
++ 第1天 上午 / 绝对时段0 | 资金¥5000 | 云90T + 购额0T | 本地120/槽
++ 下次周结预计¥2300 | 贷款本金¥0 | 危机0次 | 声望0 | 旧债¥8000（时段56到期）
++ bluewhale 空闲 精力100 心情70 上下文0 单价6T/WP 能力{"code":7,"write":6,"reason":7,"create":5,"media":2,"recall":5}
++ qwen 空闲 精力100 心情70 上下文0 单价7T/WP 能力{"code":7,"write":7,"reason":6,"create":6,"media":4,"recall":6}
++ llama 空闲 精力100 心情70 上下文0 单价4T/WP 能力{"code":5,"write":6,"reason":5,"create":6,"media":2,"recall":5}
++ mistral 空闲 精力100 心情70 上下文0 单价3T/WP 能力{"code":5,"write":6,"reason":5,"create":5,"media":1,"recall":4}
++ [0-0] 每周生成公司周报 (posted) 0/25WP，报酬¥913，质量0/及格60
++   需求与验收标准明确，可按能力权重安排团队。 权重{"code":0.7,"write":0,"reason":0.3,"create":0,"media":0,"recall":0}；隐藏0条；接单后6工作时段；团队未派遣
++ [0-1] 今晚要库存核对 (posted) 0/25WP，报酬¥1328，质量0/及格60
++   交期很紧，请先检查团队速度和空闲时段。 权重{"code":0.4,"write":0,"reason":0.6,"create":0,"media":0,"recall":0}；隐藏1条；接单后3工作时段；团队未派遣
++ [0-2] 今晚要库存核对 (posted) 0/25WP，报酬¥1328，质量0/及格60
++   交期很紧，请先检查团队速度和空闲时段。 权重{"code":0.4,"write":0,"reason":0.6,"create":0,"media":0,"recall":0}；隐藏1条；接单后3工作时段；团队未派遣
++ [0-3] 论文引用核查 (posted) 0/30WP，报酬¥1079，质量0/及格60
++   需求与验收标准明确，可按能力权重安排团队。 权重{"code":0,"write":0,"reason":0.5,"create":0,"media":0,"recall":0.5}；隐藏0条；接单后6工作时段；团队未派遣
++ [0-4] 社区通讯每周更新 (posted) 0/32WP，报酬¥913，质量0/及格50
++   按固定术语和格式批量整理文案，重点是交付速度与成本；验收不要求创意发挥。 权重{"code":0,"write":1,"reason":0,"create":0,"media":0,"recall":0}；隐藏1条；接单后4工作时段；团队未派遣
++ 下槽资源上限估计：云 0.00T / 本地 0.00；短尾、事件与岗位跳过会降低实耗。
++ 输入 help 查看操作。
++ 第1天 下午 / 绝对时段1 | 资金¥3210.12 | 云90T + 购额0T | 本地120/槽
++ 下次周结预计¥2300 | 贷款本金¥0 | 危机0次 | 声望0 | 旧债¥8000（时段56到期）
++ bluewhale 空闲 精力100 心情70 上下文0 单价6T/WP 能力{"code":7,"write":6,"reason":7,"create":5,"media":2,"recall":5}
++ qwen 空闲 精力100 心情70 上下文0 单价7T/WP 能力{"code":7,"write":7,"reason":6,"create":6,"media":4,"recall":6}
++ llama 空闲 精力100 心情70 上下文0 单价4T/WP 能力{"code":5,"write":6,"reason":5,"create":6,"media":2,"recall":5}
++ mistral 空闲 精力100 心情70 上下文0 单价3T/WP 能力{"code":5,"write":6,"reason":5,"create":5,"media":1,"recall":4}
++ [0-0] 用户访谈总结 (posted) 0/30WP，报酬¥996，质量0/及格60
++   需求基本明确，仍有细节需要澄清。 权重{"code":0,"write":0,"reason":0.5,"create":0,"media":0,"recall":0.5}；隐藏2条；接单后6工作时段；团队未派遣
++ [0-1] 活动视频字幕时间轴 (posted) 0/20WP，报酬¥996，质量0/及格45
++   交期很紧，请先检查团队速度和空闲时段。本阶段交付文字方案与时间轴，不要求生成成片。 权重{"code":0,"write":0,"reason":0,"create":0.3,"media":0.7,"recall":0}；隐藏1条；接单后3工作时段；团队未派遣
++ [0-2] 先调研再写迁移指南 (posted) 0/20WP，报酬¥830，质量0/及格60
++   需求基本明确，仍有细节需要澄清。 权重{"code":0,"write":0,"reason":0.5,"create":0,"media":0,"recall":0.5}；隐藏1条；接单后5工作时段；团队未派遣
++ [0-3] 论文引用核查 (posted) 0/30WP，报酬¥1079，质量0/及格60
++   需求与验收标准明确，可按能力权重安排团队。 权重{"code":0,"write":0,"reason":0.5,"create":0,"media":0,"recall":0.5}；隐藏0条；接单后6工作时段；团队未派遣
++ [0-4] 要温暖又震撼的小故事 (posted) 0/30WP，报酬¥1162，质量0/及格60
++   甲方描述含糊；先澄清范围，隐藏要求会影响验收。 权重{"code":0,"write":0.7,"reason":0,"create":0,"media":0,"recall":0.3}；隐藏3条；接单后5工作时段；团队未派遣
++ 下槽资源上限估计：云 0.00T / 本地 0.00；短尾、事件与岗位跳过会降低实耗。
++ 输入 help 查看操作。
++ 进入时段 2
++ 第1天 晚上 / 绝对时段2 | 资金¥3210.12 | 云90T + 购额0T | 本地120/槽
++ 下次周结预计¥2300 | 贷款本金¥0 | 危机0次 | 声望0 | 旧债¥8000（时段56到期）
++ bluewhale 空闲 精力100 心情70 上下文0 单价6T/WP 能力{"code":7,"write":6,"reason":7,"create":5,"media":2,"recall":5}
++ qwen 空闲 精力100 心情70 上下文0 单价7T/WP 能力{"code":7,"write":7,"reason":6,"create":6,"media":4,"recall":6}
++ llama 空闲 精力100 心情70 上下文0 单价4T/WP 能力{"code":5,"write":6,"reason":5,"create":6,"media":2,"recall":5}
++ mistral 空闲 精力100 心情70 上下文0 单价3T/WP 能力{"code":5,"write":6,"reason":5,"create":5,"media":1,"recall":4}
++ [0-0] 用户访谈总结 (posted) 0/30WP，报酬¥996，质量0/及格60
++   需求基本明确，仍有细节需要澄清。 权重{"code":0,"write":0,"reason":0.5,"create":0,"media":0,"recall":0.5}；隐藏2条；接单后6工作时段；团队未派遣
++ [0-1] 活动视频字幕时间轴 (posted) 0/20WP，报酬¥996，质量0/及格45
++   交期很紧，请先检查团队速度和空闲时段。本阶段交付文字方案与时间轴，不要求生成成片。 权重{"code":0,"write":0,"reason":0,"create":0.3,"media":0.7,"recall":0}；隐藏1条；接单后3工作时段；团队未派遣
++ [0-2] 先调研再写迁移指南 (posted) 0/20WP，报酬¥830，质量0/及格60
++   需求基本明确，仍有细节需要澄清。 权重{"code":0,"write":0,"reason":0.5,"create":0,"media":0,"recall":0.5}；隐藏1条；接单后5工作时段；团队未派遣
++ [0-3] 论文引用核查 (posted) 0/30WP，报酬¥1079，质量0/及格60
++   需求与验收标准明确，可按能力权重安排团队。 权重{"code":0,"write":0,"reason":0.5,"create":0,"media":0,"recall":0.5}；隐藏0条；接单后6工作时段；团队未派遣
++ [0-4] 要温暖又震撼的小故事 (posted) 0/30WP，报酬¥1162，质量0/及格60
++   甲方描述含糊；先澄清范围，隐藏要求会影响验收。 权重{"code":0,"write":0.7,"reason":0,"create":0,"media":0,"recall":0.3}；隐藏3条；接单后5工作时段；团队未派遣
++ 下槽资源上限估计：云 0.00T / 本地 0.00；短尾、事件与岗位跳过会降低实耗。
++ 输入 help 查看操作。
++ 操作失败: STATE_LOG_MISMATCH
++
+
+ ❯ apps/sim-cli/city-cli.test.ts:32:26
+     30|     const r=run(cwd,[],'load\nadvance\nsave\nquit\n','main');
+     31|     expect(r.status,r.stderr).toBe(0);
+     32|     expect(r.stdout).not.toContain('STATE_LOG_MISMATCH');
+       |                          ^
+     33|     expect(restore(c,read(path))).toEqual({state:dispatchCommand(next,…
+     34| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  apps/sim-cli/city-cli.test.ts > A01 · full profile is mandatory, deterministic and separate from the historical loaders
+AssertionError: node:internal/modules/cjs/loader:1503
+  throw err;
+  ^
+
+Error: Cannot find module 'D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\apps\sim-cli\dist\city.js'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)
+    at Module._load (node:internal/modules/cjs/loader:1285:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.16.0
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ apps/sim-cli/city-cli.test.ts:42:41
+     40|     }
+     41|     const result=run(cwd,[...full,'--seed','41','--out','new.json'],'h…
+     42|     expect(result.status,result.stderr).toBe(0);
+       |                                         ^
+     43|     expect(result.stdout).toContain('start-demo');
+     44|     const text=read(join(cwd,'new.json')),c=loadCityCandidate(),node=r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 2 passed (4)
+   Start at  15:08:54
+   Duration  2.61s (transform 716ms, setup 0ms, import 1.38s, tests 2.79s, environment 0ms)

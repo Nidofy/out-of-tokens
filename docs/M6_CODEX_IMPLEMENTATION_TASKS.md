@@ -2,7 +2,7 @@
 
 [总入口](M6_PRODUCT_SPEC.md)　[任务顺序](M6_ROADMAP.md)　[接口](M6_SYSTEM_DESIGN.md)　[验收编号](M6_ACCEPTANCE.md)
 
-**裁决 · 2026-12-25**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。[D064](DECISIONS.md) 已登记 R00、R01 和 G0 PASS。**R10 已按授权完成本地检查，保持新动作关闭。** [D065 补遗](M6_DECISIONS.md)及 [D066](DECISIONS.md)已执行，[本轮证据](../harness/m6/R10/df87a9f/summary.md)。[独立来件](../harness/reviews/m6-r10-ad96776-t4.md)与 D067 已登记。R11、R12 审查修订和 [R13 候选 098abb6](../harness/reviews/m6-r13-098abb6-packet.md)已通过本地验证。[第 06 项补充范围](M6_DECISIONS.md)已串行核对。098abb6 的独立复核为 HOLD。D078 修订已通过本地固定复验。R14 采用 full 显式入口，Web 默认保持关闭。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
+**裁决 · 2026-12-25**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。[D064](DECISIONS.md) 已登记 R00、R01 和 G0 PASS。**R10 已按授权完成本地检查，保持新动作关闭。** [D065 补遗](M6_DECISIONS.md)及 [D066](DECISIONS.md)已执行，[本轮证据](../harness/m6/R10/df87a9f/summary.md)。[独立来件](../harness/reviews/m6-r10-ad96776-t4.md)与 D067 已登记。R11、R12 审查修订和 [R13 候选 098abb6](../harness/reviews/m6-r13-098abb6-packet.md)已通过本地验证。[第 06 项补充范围](M6_DECISIONS.md)已串行核对。098abb6 的独立复核为 HOLD。D078 修订已通过本地固定复验。R14 通过显式 full 入口启用，Web 城市默认保持关闭。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
 
 **持续执行交接**　每次恢复先读 AGENTS、STATUS、最新固定包和最近的门禁记录，再对照 git status/log。保留当前卡、输入 SHA、可改路径、最后一条成功命令、失败轨迹、剩余阻塞与下一步。单次只推进依赖已满足的卡，不以会话持续时间、旧版结论或模型名称替代签审。通过 G0 后第一张产品卡为 R10。不能将同一实施会话自测登记为 T4。
 
@@ -164,11 +164,13 @@ T0 另维护台账、证据及检查点。禁止改 Persistence、Content、生�
 
 ### R14　T3，完整战役命令行
 
+2026-12-25 **R14 完整战役命令行通过本地检查。** 在 b0fa06b 复验后以 `sim:city play/replay --profile full` 启用 office-2-city-v2。旧入口保留加载前缀。四条轨迹、110 条命令在 Node 与隔离 Chrome 对齐，58 项定向、760 项全检通过。[试玩与重放](../harness/m6/scenarios/README.md)。Web 默认、DSH、五策略与历史门禁不变。未启动 R15。 [证据](../harness/m6/R14/eb1a0a4/cli-01/summary.md)。[入口 b0fa06b](../harness/reviews/m6-r13-b0fa06b-packet.md)。
+
 - **目标与依赖**　R13 后提供不依赖浏览器的完整命令日志、保存、恢复与核对能力。
 - **修改与禁止**　CLI/src 的 city 入口、console、main.ts、replay 与测试，harness/m6/scenarios。明确允许修复既有 main.ts 加载后重存遗漏 baseSnapshot，仅透传来源前缀。T0 接 package.json 新脚本。禁止改五策略、默认内容或历史门禁。
 - **接口与验收**　新增 sim:city play/replay --profile full，严格保留迁移 baseSnapshot 和合法命令。A01/A03/A05/A08/A10/A11。同一日志由 Node 与 Browser 重放，加载错内容明确拒绝。
 - **并行与失败**　与 R15 并行。首处哈希不合时核对版本、模板、前缀和 baseSnapshot，不重写期望值。
-- **检查点**　K 加可重演成功、失败、拒签三条轨迹及指令帮助。
+- **检查点**　K 加可重演成功、失败、拒签三条轨迹及指令帮助。[输入与回放说明](../harness/m6/scenarios/README.md)另含签后自动违约。
 
 ### R15　T2，最小 Web 闭环
 

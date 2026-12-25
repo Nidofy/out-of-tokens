@@ -83,7 +83,13 @@ minTeamSize 是模板声明的正式履约参考人数，正整数，切片两�
 
 ## 4. 跑批隔离和统计
 
-现有 `pnpm sim:batch` 不接受城市配置，旧五策略、--enforce、历史报告全部保留。以下 `sim:city` 为 T3 **待实现** CLI 契约，不能当作本轮已运行命令。示例从仓库根执行。
+现有 `pnpm sim:batch` 不接受城市配置，旧五策略、--enforce、历史报告全部保留。R14 已接入显式 full 配置的 [play 和 replay](../harness/m6/scenarios/README.md)。可从仓库根重放签约交付样例。
+
+```text
+pnpm sim:city replay --profile full --file harness/m6/scenarios/success.json
+```
+
+以下 batch 与训练输出路径属于后续批量模拟计划，未执行。
 
 ```text
 pnpm sim:city batch --profile full --scenario chapter2 --seeds 260001..260300 --days 60 --policies all --out harness/m6/train/r01

@@ -1,3 +1,5 @@
+2026-12-25 **R14 完整战役命令行通过本地检查。** 在 b0fa06b 复验后以 `sim:city play/replay --profile full` 启用 office-2-city-v2。旧入口保留加载前缀。四条轨迹、110 条命令在 Node 与隔离 Chrome 对齐，58 项定向、760 项全检通过。[试玩与重放](../harness/m6/scenarios/README.md)。Web 默认、DSH、五策略与历史门禁不变。未启动 R15。 [证据](../harness/m6/R14/eb1a0a4/cli-01/summary.md)。[入口 b0fa06b](../harness/reviews/m6-r13-b0fa06b-packet.md)。以下为历史记录。
+
 2026-12-25 **R13 [b0fa06b](../harness/reviews/m6-r13-b0fa06b-packet.md) 固定提交复验。** 748 项全检、36 项定向、两版离线迁移、三端兼容和旧入口隔离通过。按来件与用户指令进入 R14，在显式 full 配置使用新版城市规则。Web 默认仍为 office-2。 [实测](../harness/m6/R13/b0fa06b/record-01/summary.md)。
 
 2026-12-25 **R13 审查修订。** 098abb6 收到 HOLD。1 项 P1 与 4 项 P2 有反例和修订，P3 已校正文档、分步预览与排序，体积跟踪归 R15。36 项定向、748 项全检通过。下一步在新提交复验后接 R14 显式 full 入口，Web 默认保持 office-2。 [证据](../harness/m6/R13/21f3193/followup-01/summary.md)。[入口 098abb6](../harness/reviews/m6-r13-098abb6-packet.md)。以下为历史记录。

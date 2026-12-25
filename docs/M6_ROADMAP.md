@@ -1,6 +1,6 @@
 # M6 Revision 2 路线图与任务台账
 
-**2026-12-25 · [D065 契约补遗](M6_DECISIONS.md)已签收。** R10、[R11 固定修订 a3f3ae6](../harness/reviews/m6-r11-a3f3ae6-packet.md)、R12 审查修订与 [R13 候选 098abb6](../harness/reviews/m6-r13-098abb6-packet.md)已完成本地验证。098abb6 来件为 HOLD，D078 修订 b0fa06b 本地复验通过，继续 R14。[R12 证据](../harness/m6/R12/a3f3ae6/content-01/summary.md)。[R11 证据](../harness/m6/R11/b95eed3/owners-03/summary.md)。[R10 证据](../harness/m6/R10/df87a9f/summary.md)。S6“另列二期”只保留后续商业线索，不增加本合同承诺量。按[任务卡](M6_CODEX_IMPLEMENTATION_TASKS.md)分阶段复验。
+**2026-12-25 · [D065 契约补遗](M6_DECISIONS.md)已签收。** R10、[R11 固定修订 a3f3ae6](../harness/reviews/m6-r11-a3f3ae6-packet.md)、R12 审查修订与 [R13 候选 098abb6](../harness/reviews/m6-r13-098abb6-packet.md)已完成本地验证。098abb6 来件为 HOLD，D078 修订 b0fa06b 复验通过，D079 已接入 R14 显式 full 入口，Web 默认维持 office-2。[R12 证据](../harness/m6/R12/a3f3ae6/content-01/summary.md)。[R11 证据](../harness/m6/R11/b95eed3/owners-03/summary.md)。[R10 证据](../harness/m6/R10/df87a9f/summary.md)。S6“另列二期”只保留后续商业线索，不增加本合同承诺量。按[任务卡](M6_CODEX_IMPLEMENTATION_TASKS.md)分阶段复验。
 
 2026-12-25 **R12 审查修订通过。** 独立来件通过 004d9b2。已修正字段隔离、计价边界与双语排版，53 项定向、701 项全检通过。下一步 R13 领域交易，生产开关关闭。 [证据](../harness/m6/R12/43c14ca/followup-01/summary.md)。
 
@@ -17,6 +17,8 @@
 2026-12-25 **R13 审查修订。** 098abb6 收到 HOLD。1 项 P1 与 4 项 P2 有反例和修订，P3 已校正文档、分步预览与排序，体积跟踪归 R15。36 项定向、748 项全检通过。下一步在新提交复验后接 R14 显式 full 入口，Web 默认保持 office-2。 [证据](../harness/m6/R13/21f3193/followup-01/summary.md)。[入口 098abb6](../harness/reviews/m6-r13-098abb6-packet.md)。
 
 2026-12-25 **R13 [b0fa06b](../harness/reviews/m6-r13-b0fa06b-packet.md) 固定提交复验。** 748 项全检、36 项定向、两版离线迁移、三端兼容和旧入口隔离通过。按来件与用户指令进入 R14，在显式 full 配置使用新版城市规则。Web 默认仍为 office-2。 [实测](../harness/m6/R13/b0fa06b/record-01/summary.md)。
+
+2026-12-25 **R14 完整战役命令行通过本地检查。** 在 b0fa06b 复验后以 `sim:city play/replay --profile full` 启用 office-2-city-v2。旧入口保留加载前缀。四条轨迹、110 条命令在 Node 与隔离 Chrome 对齐，58 项定向、760 项全检通过。[试玩与重放](../harness/m6/scenarios/README.md)。Web 默认、DSH、五策略与历史门禁不变。未启动 R15。 [证据](../harness/m6/R14/eb1a0a4/cli-01/summary.md)。[入口 b0fa06b](../harness/reviews/m6-r13-b0fa06b-packet.md)。
 
 [规划入口](M6_PRODUCT_SPEC.md)　[详细任务和启动 Prompt](M6_CODEX_IMPLEMENTATION_TASKS.md)　[验收矩阵](M6_ACCEPTANCE.md)
 

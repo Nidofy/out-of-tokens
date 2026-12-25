@@ -1,0 +1,29 @@
+$ pnpm build:core && node apps/sim-cli/dist/city.js "--help"
+$ tsc -b
+pnpm sim:city play --profile full [--seed N | --file INPUT] [--out NEW]
+pnpm sim:city replay --profile full --file INPUT
+
+status 查看工作台和本章目标，view 查看完整公开战役，city 查看公告、尽调结论和回执。
+campaign ACTION ID [TARGET]   任意合法战役、办公室或城市指令也可逐行输入 JSON
+scout ID ACTOR                技术尽调，例 scout city:1:1 qwen
+start-demo ID STYLE ACTOR:MODE [ACTOR:MODE]   标准档，例 start-demo city:1:1 technical kimi:local
+abandon-demo ID | submit-bid ID PRICE | revise-bid ID PRICE | withdraw-bid ID
+defend-round ID OPTION [SPEAKER [LEAD]]   例 defend-round city:1:1 accept-scope qwen
+confirm-contract ID | decline-contract ID
+accept-fallback ID | decline-fallback ID
+preview intel|demo|defense|contract ID [JSON]   例 preview demo city:1:1 {"style":"technical"}
+ID 是标的编号，可加 @版本锁定旧报价。报价单位为千分比，答辩使用当前轮次。
+save [NEW] 写入新文件，默认 saves/city-manual.json。load [INPUT] 读取指定或最近的文件。
+--file 只读起点。--out 在无错结束时写新文件，已有文件受保护。预览和被拒命令不入档。
+status | advance | accept/reject/deliver/rework JOB
+clarify JOB ACTOR | assign JOB ACTOR:worker:cloud ACTOR:reviewer:local
+choose INDEX（从0开始）| buy T | loan 金额 | repay 金额 | overtime ACTOR | restart | save | load | quit
+查看委托及权重→澄清或拒绝→接受→派遣→advance→选择事件→交付/返工。
+澄清占角色一个时段。上午/下午工作，晚间/深夜休息；期限使用绝对时段。
+单局日板每天换五单，已澄清的单也要在次日刷新前接下。
+The daily board replaces all five offers each morning. Accept clarified jobs before the refresh.
+睡眠恢复 3 点心情。晚间不加班且心情低于 40，睡眠最多恢复 10 点，额外恢复只到 40。通宵不恢复。
+Sleep restores 3 mood. Skip evening overtime to recover up to 10 below 40. Extra recovery stops at 40. Working overnight skips sleep.
+加班确认即扣心情，晚间 10、深夜 20。次晨节律变为 ×0.8。
+Overtime costs mood on confirmation, 10 in the evening or 20 at night. Next morning's rhythm is ×0.8.
+云额度每天刷新，临时购额保留；本地算力每槽重置、按用量周结电费。

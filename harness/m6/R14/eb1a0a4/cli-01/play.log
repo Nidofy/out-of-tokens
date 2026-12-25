@@ -1,0 +1,78 @@
+$ pnpm build:core && node apps/sim-cli/dist/city.js "play" "--profile" "full" "--file" "harness/m6/scenarios/start.json"
+$ tsc -b
+LOADED harness/m6/scenarios/start.json
+Out of Tokens  full  office-2-city-v2  输入 help 查看命令
+第32天 晚上 / 绝对时段126 | 资金¥5440.52 | 云16.92T + 购额0T | 本地120/槽
+下次周结预计¥2300 | 贷款本金¥0 | 危机0次 | 声望17 | 旧债¥0（时段56到期）
+bluewhale 空闲 精力100 心情70 上下文0 单价6T/WP 能力{"code":7,"write":6,"reason":7,"create":5,"media":2,"recall":5}
+qwen 空闲 精力100 心情70 上下文0 单价7T/WP 能力{"code":7,"write":7,"reason":6,"create":6,"media":4,"recall":6}
+llama 空闲 精力100 心情70 上下文0 单价4T/WP 能力{"code":5,"write":6,"reason":5,"create":6,"media":2,"recall":5}
+mistral 空闲 精力100 心情70 上下文0 单价3T/WP 能力{"code":5,"write":6,"reason":5,"create":5,"media":1,"recall":4}
+kimi 空闲 精力100 心情70 上下文0 单价7T/WP 能力{"code":6,"write":7,"reason":6,"create":5,"media":3,"recall":9}
+[126-0] 旧城地图年代核查 (posted) 0/34WP，报酬¥1047.46，质量0/及格55
+  旧城地图年代核查：按约定格式提交，保留可核查的原稿。 权重{"code":0,"write":0,"reason":0.4,"create":0,"media":0,"recall":0.6}；隐藏1条；接单后8工作时段；团队未派遣
+[126-1] 无障碍坡道案例 (posted) 0/18WP，报酬¥808.42，质量0/及格55
+  无障碍坡道案例：按约定格式提交，保留可核查的原稿。 权重{"code":0,"write":0,"reason":0.4,"create":0,"media":0,"recall":0.6}；隐藏1条；接单后7工作时段；团队未派遣
+[126-2] 社团报名去重 (posted) 0/34WP，报酬¥1047.46，质量0/及格55
+  社团报名去重：按约定格式提交，保留可核查的原稿。 权重{"code":0.7,"write":0,"reason":0.3,"create":0,"media":0,"recall":0}；隐藏1条；接单后6工作时段；团队未派遣
+[126-3] 五彩斑斓的黑色标志 (posted) 0/30WP，报酬¥1328，质量0/及格55
+  甲方描述含糊；先澄清范围，隐藏要求会影响验收。 权重{"code":0,"write":0,"reason":0,"create":0.7,"media":0.3,"recall":0}；隐藏2条；接单后6工作时段；团队未派遣
+[126-4] 地方戏采访剪辑 (posted) 0/34WP，报酬¥1196.86，质量0/及格55
+  地方戏采访剪辑：客户想法还不完整，请澄清格式和对象。 权重{"code":0,"write":0,"reason":0.1,"create":0.2,"media":0.7,"recall":0}；隐藏2条；接单后6工作时段；团队未派遣
+下槽资源上限估计：云 0.00T / 本地 0.00；短尾、事件与岗位跳过会降低实耗。
+输入 help 查看操作。
+章节 2  本章三期长期合同末期质量≥80 0/1  高级版本研发数 0/2
+city:1:1@1 book-offline.brief open 最后投标槽 137  scout start-demo
+SlotResolved 进入时段 127
+DayEnd 日结：配额刷新
+SlotResolved 进入时段 128
+ScoutDispatched city:1:1:1:ScoutDispatched:128
+IntelReported city:1:1:3:IntelReported:129
+SlotResolved 进入时段 129
+DemoStarted city:1:1:3:DemoStarted:129
+ResourceSpent kimi: 50.75 本地算力，样机 demo:city:1:1
+SlotResolved 进入时段 130
+SlotResolved 进入时段 131
+DayEnd 日结：配额刷新
+SlotResolved 进入时段 132
+ResourceSpent kimi: 5.25 本地算力，样机 demo:city:1:1
+DemoReady city:1:1:6:DemoReady:133
+SlotResolved 进入时段 133
+SlotResolved 进入时段 134
+BidSubmitted city:1:1:6:BidSubmitted:134
+SlotResolved 进入时段 135
+DayEnd 日结：配额刷新
+SlotResolved 进入时段 136
+SlotResolved 进入时段 137
+HearingOpened city:1:1:7:HearingOpened:138
+SlotResolved 进入时段 138
+SlotResolved 进入时段 139
+DayEnd 日结：配额刷新
+WeekEnd 周结：房租、订阅、电费
+SlotResolved 进入时段 140
+DefenseAnswered city:1:1:8:DefenseAnswered:140
+BidEvaluated city:1:1:8:BidEvaluated:140
+ContractSigned city:1:1:9:ContractSigned:140
+SlotResolved 进入时段 141
+CommandApplied assign: job:city:1:1
+PendingChoice 给你200刀小费
+ResourceSpent kimi: 60.9 本地算力，委托 job:city:1:1
+ResourceSpent qwen: 58.24 本地算力，委托 job:city:1:1
+SlotResolved 进入时段 142
+SlotResolved 进入时段 143
+DayEnd 日结：配额刷新
+SlotResolved 进入时段 144
+ResourceSpent kimi: 40.6 本地算力，委托 job:city:1:1
+ResourceSpent qwen: 58.24 本地算力，委托 job:city:1:1
+SlotResolved 进入时段 145
+ResourceSpent kimi: 50.75 本地算力，委托 job:city:1:1
+ResourceSpent qwen: 48.51 本地算力，委托 job:city:1:1
+SlotResolved 进入时段 146
+SlotResolved 进入时段 147
+DayEnd 日结：配额刷新
+SlotResolved 进入时段 148
+ResourceSpent kimi: 32.76 本地算力，委托 job:city:1:1
+Ready job:city:1:1 待交付，质量 71.81
+SlotResolved 进入时段 149
+CityDeliveryRecorded city:1:1:11:CityDeliveryRecorded:149
+CommandApplied deliver: job:city:1:1

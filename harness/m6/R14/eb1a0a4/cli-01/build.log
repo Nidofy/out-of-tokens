@@ -1,0 +1,5 @@
+packages/oot-platform/src/storage.ts(16,34): error TS2304: Cannot find name 'IDBDatabase'.
+packages/oot-platform/src/storage.ts(17,31): error TS2749: 'BroadcastChannel' refers to a value, but is being used as a type here. Did you mean 'typeof BroadcastChannel'?
+packages/oot-platform/src/storage.ts(19,53): error TS2304: Cannot find name 'IDBFactory'.
+packages/oot-platform/src/storage.ts(19,77): error TS7017: Element implicitly has an 'any' type because type 'typeof globalThis' has no index signature.
+packages/oot-platform/src/storage.ts(20,31): error TS2304: Cannot find name 'window'.
