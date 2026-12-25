@@ -1,3 +1,4 @@
+import { activeDemos } from './city/model.js';
 import type {Content,Member,State} from './model.js';
 export type OfficeZone='work'|'meeting'|'lounge'|'server';
 export interface FurnitureDefinition {id:string;name:string;nameEn:string;zone:OfficeZone;price:number;seats:number;upgradeFrom?:string;efficiency?:number;energyCost?:number;}
@@ -15,17 +16,25 @@ export function cloneOffice(o:OfficeState):OfficeState{return {...o,items:o.item
 export function requiredFacility(c:Content,version:string,role:Member['role'],template:string):OfficeZone{
  return role==='worker'||role==='tool'||c.campaign?.office?.computerVersions.includes(version)||c.campaign?.office?.computerTemplates.includes(template)?'work':'meeting';
 }
-export function reserveOffice(s:State,c:Content){
- const o=s.campaign?.office,d=c.campaign?.office;if(!o||!d)return;
- const wanted:{actor:string;job:string;zone:OfficeZone;until?:number}[]=[];
+type Request={actor:string;job:string;zone:OfficeZone;until?:number};
+export function planOffice(s:State,c:Content,additional:Request[]=[]):OfficeState['reservations'] {
+ const o=s.campaign?.office,d=c.campaign?.office;if(!o||!d)throw Error('NO_OFFICE');
+ const wanted:Request[]=[];
  for(const j of s.jobs.filter(j=>['accepted','working','waiting','review'].includes(j.status)))for(const m of j.team){const a=s.actors.find(a=>a.id===m.character)!;wanted.push({actor:m.character,job:j.id,zone:requiredFacility(c,a.version,m.role,j.template)});}
+ for(const {demo} of activeDemos(s))for(const m of demo.team)wanted.push({actor:m.character,job:demo.id,zone:'work'});
+ wanted.push(...additional);
+ check(new Set(wanted.map(w=>w.actor)).size===wanted.length,'ACTOR_BUSY');
  for(const [actor,r] of Object.entries(o.reservations))if(r.until!==undefined&&r.until>s.absoluteSlot&&!wanted.some(w=>w.actor===actor))wanted.push({actor,job:r.job,zone:r.zone,until:r.until});
  const seats=o.items.filter(i=>i.slot!==null).flatMap(i=>{const def=d.catalog.find(x=>x.id===i.kind)!;return Array.from({length:def.seats},(_,seat)=>({item:i.id,seat,zone:def.zone}));});
  const next:OfficeState['reservations']={},used=new Set<string>();
  const claim=(w:typeof wanted[number],seat:typeof seats[number])=>{next[w.actor]={...seat,job:w.job,...(w.until===undefined?{}:{until:w.until})};used.add(`${seat.item}:${seat.seat}`);};
  for(const w of wanted){const old=o.reservations[w.actor],seat=seats.find(x=>x.item===old?.item&&x.seat===old?.seat&&x.zone===w.zone);if(seat&&!used.has(`${seat.item}:${seat.seat}`))claim(w,seat);}
  for(const w of wanted.filter(w=>!next[w.actor])){const seat=seats.find(x=>x.zone===w.zone&&!used.has(`${x.item}:${x.seat}`));check(seat,w.zone==='work'?'NO_WORKSTATION':'NO_MEETING_SEAT');claim(w,seat!);}
- o.reservations=next;
+ return next;
+}
+export function reserveOffice(s:State,c:Content){
+ const o=s.campaign?.office;
+ if(o && c.campaign?.office)o.reservations=planOffice(s,c);
 }
 export function reserveClarification(s:State,c:Content,actor:string,job:string){
  const o=s.campaign?.office;if(!o)return;

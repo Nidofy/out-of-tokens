@@ -1,0 +1,53 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+stdout | packages/oot-core/city-scheduler.test.ts > A07 formal first, cloud exact minimum and one cent short
+{"mode":"cloud","enough":false,"stops":[{"certainty":"certain","actorId":"qwen","jobId":"demo:t","title":"tea","amount":0.01,"until":9,"unit":"quota","reason":"cloud-quota"}],"resources":[{"slot":0,"job":"0-0","character":"bluewhale","mode":"cloud","units":6,"quota":6,"purchased":0,"electricity":0}],"energy":75,"electricity":0}
+{"mode":"cloud","enough":true,"stops":[],"resources":[{"slot":0,"job":"0-0","character":"bluewhale","mode":"cloud","units":6,"quota":6,"purchased":0,"electricity":0},{"slot":0,"job":"demo:t","character":"qwen","mode":"cloud","units":7,"quota":0,"purchased":7,"electricity":0,"role":"worker"}],"energy":43,"electricity":0}
+
+stdout | packages/oot-core/city-scheduler.test.ts > A07 formal first, local exact minimum and one cent short
+{"mode":"local","enough":false,"stops":[{"certainty":"certain","actorId":"qwen","jobId":"demo:t","title":"tea","amount":0.01,"until":9,"unit":"capacity","reason":"local-capacity"}],"resources":[{"slot":0,"job":"0-0","character":"bluewhale","mode":"local","units":6,"quota":0,"purchased":0,"electricity":0.6}],"energy":75,"electricity":0.6}
+{"mode":"local","enough":true,"stops":[],"resources":[{"slot":0,"job":"0-0","character":"bluewhale","mode":"local","units":6,"quota":0,"purchased":0,"electricity":0.6},{"slot":0,"job":"demo:t","character":"qwen","mode":"local","units":7,"quota":0,"purchased":0,"electricity":0.7,"role":"worker"}],"energy":43,"electricity":1.3}
+
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 qwen qwen.2.5 tea slot 0 energy 60 actual 7.13 and ref 653 7ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 qwen qwen.2.5 tea slot 1 energy 60 actual 5.94 and ref 653 1ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 kimi kimi.1.5 book slot 0 energy 59 actual 4.93 and ref 653 1ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 kimi kimi.1.5 book slot 0 energy 60 actual 5.8 and ref 653 1ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 kimi kimi.k2 book slot 0 energy 60 actual 5.98 and ref 673 1ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 qwen qwen.2.5 book slot 0 energy 100 actual 8 and ref 762 1ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 formal first, cloud exact minimum and one cent short 6ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 formal first, local exact minimum and one cent short 2ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 [0,8] first positive completion, reference capped by the shadow pool 1ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 [5,0,2.9,0.1] retains the third working slot and recalculates from its inputs 1ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 only actual contributors become evidence, distinct from eligible delivery heads 1ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 stable ID order, no overtime for a demo and no duplicate weekly electricity 1ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A04/A05 pending, invalid choice and late failure preserve allocation and both quality streams 2ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 two positive balances at the exact 0.07 minimum do not create a zero-shortage stop 1ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 declared decimal speed and skill use one final positive half-up round 0ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 prompt and low energy affect attendance only, actual expense and station remain authoritative 0ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A05 weekly return, deadline and rolling the day are single transitions 0ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 scout excludes formal work, SLA, clarification, training, version, travel, story, life and duo 11ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 defense excludes formal work, SLA, clarification, training, version, travel, story, life and duo 5ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 demo excludes formal work, SLA, clarification, training, version, travel, story, life and duo 4ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 accepted reserves workers even without output 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 working reserves workers even without output 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 review reserves workers even without output 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 waiting reserves workers even without output 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 personal locks also block the opposite dispatch order 4ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 scout debits energy once, never creates work, and releases only at s+1 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 defense debits energy once, never creates work, and releases only at s+1 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 scout cannot host tea alone, but benefits when someone else hosts 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 defense cannot host tea alone, but benefits when someone else hosts 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 demo cannot host tea alone, but benefits when someone else hosts 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 meeting and work seats are exclusive and a late failure is atomic 2ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 day-only attendance, written fallback, challenge, energy and mode constraints 2ms
+ ✓ packages/oot-core/city-owners.test.ts > A05 daylight windows separate a late report from insufficient production time 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 a demo is a day lock, an off-duty story neither assigns overtime nor takes sleep 0ms
+ ✓ packages/oot-platform/city-attendance.test.ts > A06 preview, resolve, learning and replay use pre-slot attendance, quota 0 5ms
+ ✓ packages/oot-platform/city-attendance.test.ts > A06 preview, resolve, learning and replay use pre-slot attendance, quota 50 1ms
+ ✓ packages/oot-platform/city-attendance.test.ts > A06 team suggestions do not reassign a demo owner or a live representative 1ms
+
+ Test Files  3 passed (3)
+      Tests  37 passed (37)
+   Start at  10:41:21
+   Duration  576ms (transform 739ms, setup 0ms, import 958ms, tests 74ms, environment 0ms)

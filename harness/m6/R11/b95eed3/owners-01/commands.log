@@ -1,0 +1,20 @@
+[1] owners-red.log  node node_modules/vitest/vitest.mjs run packages/oot-core/city-owners.test.ts
+[1] scheduler-red.log  node node_modules/vitest/vitest.mjs run packages/oot-core/city-scheduler.test.ts
+[0] owners-t1.log  node node_modules/vitest/vitest.mjs run packages/oot-core/city-owners.test.ts
+[0] types-t1.log  node node_modules/typescript/bin/tsc -b --pretty false
+[1] scheduler-t1.log  node node_modules/vitest/vitest.mjs run packages/oot-core/city-scheduler.test.ts
+[0] strict-t2.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig packages/oot-core/city-scheduler.test.ts packages/oot-core/city-owners.test.ts
+[2] types-t2.log  node node_modules/typescript/bin/tsc -b --pretty false
+[0] scheduler-t2.log  node node_modules/vitest/vitest.mjs run packages/oot-core/city-scheduler.test.ts
+[0] types-t3.log  node node_modules/typescript/bin/tsc -b --pretty false
+[0] full-focus-t1.log  node node_modules/vitest/vitest.mjs run packages/oot-core/city-owners.test.ts packages/oot-core/city-scheduler.test.ts packages/oot-platform/city-attendance.test.ts --reporter=verbose
+[0] strict-t3.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig packages/oot-core/city-scheduler.test.ts packages/oot-core/city-owners.test.ts packages/oot-platform/city-attendance.test.ts
+[0] after.log  node harness/m6/R11/47c444d/extract-01/compare.mjs
+[0] traces-match.log  node harness/phase2/traces.mjs harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-check/traces.json  (compare with harness/m6/R10/df87a9f/traces.json)
+[0] check-t1.log  pnpm check
+[0] manifest-t1.json  pnpm exec tsx harness/phase2/manifest.mjs
+[1] boundary-red.log  node node_modules/vitest/vitest.mjs run packages/oot-core/city-owners.test.ts packages/oot-core/city-scheduler.test.ts packages/oot-platform/city-attendance.test.ts --reporter=verbose
+[0] types-t4.log  node node_modules/typescript/bin/tsc -b --pretty false
+[0] strict-t4.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig packages/oot-core/city-scheduler.test.ts packages/oot-core/city-owners.test.ts packages/oot-platform/city-attendance.test.ts
+[0] full-focus-t2.log  node node_modules/vitest/vitest.mjs run packages/oot-core/city-owners.test.ts packages/oot-core/city-scheduler.test.ts packages/oot-platform/city-attendance.test.ts --reporter=verbose
+[1] suggestions-red.log  node node_modules/vitest/vitest.mjs run packages/oot-platform/city-attendance.test.ts

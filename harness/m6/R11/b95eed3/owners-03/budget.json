@@ -1,0 +1,26 @@
+{
+  "source": "harness/m6/R10/bf19ad3/recheck-01",
+  "core": {
+    "count": 181,
+    "bytes": 5966747
+  },
+  "delta": 11352,
+  "remaining6MB": 33253,
+  "remaining8MiB": 2421861,
+  "deferred": {
+    "count": 176,
+    "bytes": 10866142
+  },
+  "entries": {
+    "experience-worker": 440970,
+    "flavor-worker": 2189,
+    "index": 709425,
+    "save-encoder-worker": 64218
+  },
+  "previous": {
+    "experience-worker": 436559,
+    "flavor-worker": 2189,
+    "index": 706805,
+    "save-encoder-worker": 59897
+  }
+}

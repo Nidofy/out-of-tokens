@@ -5,12 +5,12 @@ import type { RevisionIdentity, WorkerSnapshot } from './checkpoint-contract.js'
 export type Condition = 'no-event-interference' | 'resources-available' | 'no-new-defects' | 'personal-condition-unchanged';
 export type Certainty = { certainty: 'certain' } | { certainty: 'conditional'; conditions: readonly [Condition, ...Condition[]] };
 export type Fact<R extends string = string> = Certainty & {
-    reason: R; actorId?: string; jobId?: string; amount?: number;
+    reason: R; actorId?: string; jobId?: string; amount?: number; until?: number; title?: string;
     unit?: 'cash' | 'quota' | 'capacity' | 'slots' | 'energy' | 'mood' | 'affinity' | 'research' | 'work';
 };
 export interface NextPeriodPreview extends RevisionIdentity {
     slot: number; nextSlot: number;
-    working: Fact<'contract-work' | 'overtime'>[];
+    working: Fact<'contract-work' | 'demo-work' | 'overtime'>[];
     resting: Fact<'idle-recover' | 'night-sleep'>[];
     recoverySkipped: Fact<'sleep-skipped-by-activity'>[];
     waiting: Fact<'next-work-slot' | 'clarify-pending' | 'review-pending'>[];

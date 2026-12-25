@@ -1,0 +1,204 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ packages/oot-core/city-scheduler.test.ts (13 tests | 13 failed) 20ms
+   × A07 qwen qwen.2.5 tea slot 0 energy 60 actual 7.13 and ref 653 7ms
+   × A07 qwen qwen.2.5 tea slot 1 energy 60 actual 5.94 and ref 653 1ms
+   × A07 kimi kimi.1.5 book slot 0 energy 59 actual 4.93 and ref 653 1ms
+   × A07 kimi kimi.1.5 book slot 0 energy 60 actual 5.8 and ref 653 0ms
+   × A07 kimi kimi.k2 book slot 0 energy 60 actual 5.98 and ref 673 0ms
+   × A07 qwen qwen.2.5 book slot 0 energy 100 actual 8 and ref 762 0ms
+   × A07 formal first, cloud exact minimum and one cent short 4ms
+   × A07 formal first, local exact minimum and one cent short 1ms
+   × A07 [0,8] first positive completion, reference capped by the shadow pool 2ms
+   × A07 [5,0,2.9,0.1] retains the third working slot and recalculates from its inputs 1ms
+   × A07 only actual contributors become evidence, distinct from eligible delivery heads 1ms
+   × A07 stable ID order, no overtime for a demo and no duplicate weekly electricity 1ms
+   × A04/A05 pending, invalid choice and late failure preserve allocation and both quality streams 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/oot-core/city-scheduler.test.ts > A07 qwen qwen.2.5 tea slot 0 energy 60 actual 7.13 and ref 653
+ FAIL  packages/oot-core/city-scheduler.test.ts > A07 qwen qwen.2.5 tea slot 1 energy 60 actual 5.94 and ref 653
+ FAIL  packages/oot-core/city-scheduler.test.ts > A07 qwen qwen.2.5 book slot 0 energy 100 actual 8 and ref 762
+AssertionError: expected undefined to match object { actorId: 'qwen', jobId: 'demo:t' }
+
+- Expected:
+{
+  "actorId": "qwen",
+  "jobId": "demo:t",
+}
+
++ Received:
+undefined
+
+ ❯ packages/oot-core/city-scheduler.test.ts:29:43
+     27|     tender.templateId=template;
+     28|     const before=structuredClone(s);
+     29|     expect(previewPeriod(s,c).working[0]).toMatchObject({actorId:id,jo…
+       |                                           ^
+     30|     expect(explainCapacity(s,c,id).stations[0]?.jobId).toBe('demo:t');
+     31|     const r=advanceSlot(s,c);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  packages/oot-core/city-scheduler.test.ts > A07 kimi kimi.1.5 book slot 0 energy 59 actual 4.93 and ref 653
+ FAIL  packages/oot-core/city-scheduler.test.ts > A07 kimi kimi.1.5 book slot 0 energy 60 actual 5.8 and ref 653
+ FAIL  packages/oot-core/city-scheduler.test.ts > A07 kimi kimi.k2 book slot 0 energy 60 actual 5.98 and ref 673
+AssertionError: expected undefined to match object { actorId: 'kimi', jobId: 'demo:t' }
+
+- Expected:
+{
+  "actorId": "kimi",
+  "jobId": "demo:t",
+}
+
++ Received:
+undefined
+
+ ❯ packages/oot-core/city-scheduler.test.ts:29:43
+     27|     tender.templateId=template;
+     28|     const before=structuredClone(s);
+     29|     expect(previewPeriod(s,c).working[0]).toMatchObject({actorId:id,jo…
+       |                                           ^
+     30|     expect(explainCapacity(s,c,id).stations[0]?.jobId).toBe('demo:t');
+     31|     const r=advanceSlot(s,c);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  packages/oot-core/city-scheduler.test.ts > A07 formal first, cloud exact minimum and one cent short
+ FAIL  packages/oot-core/city-scheduler.test.ts > A07 formal first, local exact minimum and one cent short
+AssertionError: expected [ 'bluewhale' ] to deeply equal [ 'qwen' ]
+
+- Expected
++ Received
+
+  [
+-   "qwen",
++   "bluewhale",
+  ]
+
+ ❯ packages/oot-core/city-scheduler.test.ts:56:34
+     54|         const before=structuredClone(s);
+     55|         const vm=getViewModel(s,c),period=previewPeriod(s,c);
+     56|         expect(vm.possibleStops).toEqual(enough?[]:['qwen']);
+       |                                  ^
+     57|         expect(period.resting.some(x=>x.actorId==='qwen')).toBe(!enoug…
+     58|         if(!enough){
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  packages/oot-core/city-scheduler.test.ts > A07 [0,8] first positive completion, reference capped by the shadow pool
+AssertionError: expected { id: 'demo:t', …(14) } to match object { progress: 8, …(2) }
+(12 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "normalizedRefWP": 800,
+-   "progress": 8,
+-   "referenceSlot": 1,
++   "normalizedRefWP": 0,
++   "progress": 0,
++   "referenceSlot": -1,
+  }
+
+ ❯ packages/oot-core/city-scheduler.test.ts:90:36
+     88|         stalled.localCapacity=capacity;
+     89|         const done=advanceSlot(stalled,c).state;
+     90|         expect(current(done).demo).toMatchObject({progress:8,normalize…
+       |                                    ^
+     91|         expect(done.tokensUsed).toBe(48);
+     92|         expect(done.electricity).toBe(4.8);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  packages/oot-core/city-scheduler.test.ts > A07 [5,0,2.9,0.1] retains the third working slot and recalculates from its inputs
+AssertionError: expected +0 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ 0
+
+ ❯ packages/oot-core/city-scheduler.test.ts:111:47
+    109|         if(slot===4){v.rhythm=[1,1.2,1,1];}
+    110|         state=advanceSlot(state,c).state;
+    111|         expect(current(state).demo!.progress).toBe(expected);
+       |                                               ^
+    112|     }
+    113|     expect(current(state).demo).toMatchObject({referenceSlot:4,normali…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  packages/oot-core/city-scheduler.test.ts > A07 only actual contributors become evidence, distinct from eligible delivery heads
+AssertionError: expected [] to deeply equal [ 'bluewhale', 'qwen' ]
+
+- Expected
++ Received
+
+- [
+-   "bluewhale",
+-   "qwen",
+- ]
++ []
+
+ ❯ packages/oot-core/city-scheduler.test.ts:120:49
+    118|         const {s,c}=prepared(1,[worker(),worker('bluewhale')],target);
+    119|         const r=advanceSlot(s,c),n=r.state;
+    120|         expect(n.resources.map(x=>x.character)).toEqual(target===600?[…
+       |                                                 ^
+    121|         expect(current(n).demo!.normalizedRefWP).toBe(target===600?102…
+    122|         expect(current(n).demo!.contributors).toEqual(n.resources.map(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  packages/oot-core/city-scheduler.test.ts > A07 stable ID order, no overtime for a demo and no duplicate weekly electricity
+AssertionError: expected [] to deeply equal [ 'demo:a' ]
+
+- Expected
++ Received
+
+- [
+-   "demo:a",
+- ]
++ []
+
+ ❯ packages/oot-core/city-scheduler.test.ts:133:45
+    131|     s.localCapacity=6;
+    132|     const r=advanceSlot(s,c);
+    133|     expect(r.state.resources.map(x=>x.job)).toEqual(['demo:a']);
+       |                                             ^
+    134|     expect(getViewModel(s,c).possibleStops).toEqual(['qwen']);
+    135|     expect(dispatchCommand(r.state,{type:'overtime',character:actor().…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  packages/oot-core/city-scheduler.test.ts > A04/A05 pending, invalid choice and late failure preserve allocation and both quality streams
+AssertionError: expected [] to deeply equal [ 'demo:t' ]
+
+- Expected
++ Received
+
+- [
+-   "demo:t",
+- ]
++ []
+
+ ❯ packages/oot-core/city-scheduler.test.ts:165:45
+    163|     expect(r.state.absoluteSlot).toBe(2);
+    164|     expect(r.state.eventHistory).toHaveLength(1);
+    165|     expect(r.state.resources.map(x=>x.job)).toEqual(['demo:t']);
+       |                                             ^
+    166|     expect(r.state.rng.quality).toBe(s.rng.quality);
+    167|     expect(current(r.state).status).toBe('expired');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed (13)
+   Start at  10:33:47
+   Duration  947ms (transform 241ms, setup 0ms, import 303ms, tests 20ms, environment 0ms)

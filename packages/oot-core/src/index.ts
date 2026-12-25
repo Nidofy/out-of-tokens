@@ -14,4 +14,5 @@ export { previewPeriod } from './period-preview.js';
 export type { PeriodFacts } from './period-preview.js';
 export { explainCapacity, explainDuos, explainMoney } from './experience-rules.js';
 export type * from './city/model.js';
-export { restEligible } from './city/availability.js';
+export { availability, eligibleHeads, restEligible } from './city/availability.js';
+export type { WorkStop } from './city/scheduler.js';

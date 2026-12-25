@@ -1,11 +1,14 @@
 import type { Content, DomainEvent, Job, Member, ResourceEntry, State, Version } from '../model.js';
 import { round, moodFactor, shiftRhythm } from '../economy.js';
 import { stationEffects, workEnergyCost } from '../office.js';
-import { challengeAllows } from '../finale.js';
+import { challengeAllows, canAttend, lastProductionSlot } from './availability.js';
+import { activeDemos } from './model.js';
+import type { TenderState } from './model.js';
+import { drawCity } from './rng.js';
 import { effectiveVersion, owns, needsFactor, activeJobDuos, duoEfficiency, duoValue, duoEnergyCost } from '../campaign.js';
 
 const clamp = (n:number) => Math.max(0, Math.min(100, round(n)));
-type WorkItem = Pick<Job,'id'|'template'|'team'|'work'|'progress'|'weighted'|'defects'|'reviewCoverage'>;
+type WorkItem = Pick<Job,'deadline'|'id'|'template'|'team'|'work'|'progress'|'weighted'|'defects'|'reviewCoverage'>;
 interface Execution {
     events:DomainEvent[];
     quality:()=>number;
@@ -15,11 +18,19 @@ interface Execution {
     tokenRate:number;
 }
 interface ResourcePool {quota:number; purchased:number; local:number; electricity:number}
+export interface WorkStop {
+    character:string;
+    job:string;
+    mode:Member['mode'];
+    shortage:number;
+    until:number;
+}
 interface WorkFrame {
     pool:ResourcePool;
     spent:ResourceEntry[];
+    available?:Map<string,{cloud:number;local:number}>;
     worked:Set<string>;
-    stops:{character:string; job:string; mode:Member['mode']; shortage:number}[];
+    stops:WorkStop[];
 }
 const order = { planner: 0, worker: 2, tool: 1, reviewer: 3 };
 function ordered(team:Member[]) {
@@ -43,12 +54,12 @@ function matchingScore(c: Content, j: WorkItem, v: Version): number { const w = 
 function tRecall(c: Content, j: WorkItem) { return c.commissions.find(t => t.id === j.template)!.weights.recall > 0; }
 
 // A conservative per-slot estimate: final partial work, events and outages can lower actual spend.
-export function estimateResources(s: State, c: Content, j: WorkItem, partial = false) {
+export function estimateResources(s: State, c: Content, j: WorkItem, partial = false, plan?:WorkFrame) {
     const duos=activeJobDuos(s,c,j);
     let cloud = 0, local = 0;
     let progress = j.progress, weighted = 0, coverage = 0;
     const members: {character:string;mode:string;cost:number;energyCost:number;efficiency:number;station:string|null}[]=[];
-    const attending = (id: string) => s.actors.find(a => a.id === id)!.busyUntil <= s.absoluteSlot && s.actors.find(a => a.id === id)!.energy >= 10 && (s.absoluteSlot % 4 < 2 || s.overtime.includes(id));
+    const attending = (id:string)=>canAttend(s,id);
     const allowed = (m: Job['team'][number]) => attending(m.character) && challengeAllows(s,c,s.actors.find(a=>a.id===m.character)!.version,m.mode);
     const planner = j.team.find(m => m.role === 'planner' && allowed(m));
     const pv = planner ? effectiveVersion(s, c, s.actors.find(a => a.id === planner.character)!, planner.mode) : undefined;
@@ -72,12 +83,14 @@ export function estimateResources(s: State, c: Content, j: WorkItem, partial = f
         else
             local += cost;
     }
-    return { members, cloud: Math.round(cloud * 100) / 100, local: Math.round(local * 100) / 100, progress, weighted, coverage };
+    const available=plan?.available?.get(j.id);
+    return { ...(plan?{stops:plan.stops.filter(r=>r.job===j.id).map(r=>({...r}))}:{}),
+        ...(available?{available}:{}), members, cloud: Math.round(cloud * 100) / 100, local: Math.round(local * 100) / 100, progress, weighted, coverage };
 }
 
 // A projection mutates only the temporary pool and the scalar copy of each item.
 // Execution receives the transaction's detached state and an explicit quality sampler.
-function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Execution) {
+function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Execution,demo?:DemoRun) {
     const {pool,worked,stops,spent}=frame;
     const {multiplier=1,target,eventJob,tokenRate=1}=execution??{};
     const progressBefore = j.progress;
@@ -85,17 +98,14 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
     let defectGuard=duoValue(duos,'defectGuard');
     let bonus = 1, toolReady = false;
     // Reserve the support budget once, before any member spends resources.
-    const budget = estimateResources(s, c, j, true);
-    const supportBudgetReady = !j.team.some(m => m.role === 'tool') || (budget.cloud <= pool.quota + pool.purchased && budget.local <= pool.local);
+    const budget = j.team.some(m=>m.role==='tool') ? estimateResources(s,c,j,true) : null;
+    const supportBudgetReady = !budget || (budget.cloud <= pool.quota + pool.purchased && budget.local <= pool.local);
     for (const m of ordered(j.team)) {
         const a = s.actors.find(a => a.id === m.character)!;
         if(!challengeAllows(s,c,a.version,m.mode))continue;
         const v = effectiveVersion(s,c,a,m.mode);
         const matching = matchingScore(c, j, v);
-        if (s.absoluteSlot % 4 >= 2 && !s.overtime.includes(a.id))
-            continue;
-        if (a.energy < 10 || a.busyUntil > s.absoluteSlot)
-            continue;
+        if (!canAttend(s,a.id)) continue;
         if (m.role === 'worker' && j.progress >= j.work)
             continue;
         const station=stationEffects(s,c,a.id,j.id,m.role);
@@ -106,7 +116,17 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
         const teamCost = 1 - (owns(s, 'management') ? 0 : .05) * Math.max(0, j.team.filter(m => m.role === 'worker').length - 2);
         if (m.role === 'reviewer' && j.progress === progressBefore && j.defects === 0)
             continue;
-        let units = round((owns(s, 'prompt') && progressBefore === 0 ? 1 + .2 * (toolReady ? 2 : 1) : 1) * 10 * matching * v.speed * (1 + (s.campaign?.hardware.office ?? 0) * .1) * (1+station.efficiency) * duoEfficiency(duos,a.id) * energy * moodFactor(a.mood) * needsFactor(s,a.id) * shiftRhythm(a, v, s.absoluteSlot) * (overloaded ? 0.7 : 1) * effect * (m.role === 'worker' ? bonus * teamCost : m.role === 'planner' || m.role === 'tool' ? 0.5 : 0.3));
+        const prompt=owns(s,'prompt') && progressBefore===0 ? 1+.2*(toolReady?2:1) : 1;
+        const office=1+(s.campaign?.hardware.office??0)*.1;
+        const efficiency=duoEfficiency(duos,a.id);
+        const mood=moodFactor(a.mood), needs=needsFactor(s,a.id), rhythm=shiftRhythm(a,v,s.absoluteSlot);
+        const role=m.role==='worker'?bonus*teamCost:m.role==='reviewer'?.3:.5;
+        // Preserve the original floating point operation order for formal jobs.
+        const factors=demo?[v.speed,office,1+station.efficiency,mood,needs,overloaded?.7:1]:null;
+        let units=factors
+            ? demoOutput(c,j,v,[...factors,prompt,efficiency,energy],[rhythm])/100
+            : round(prompt*10*matching*v.speed*office*(1+station.efficiency)*efficiency*energy*
+                mood*needs*rhythm*(overloaded?.7:1)*effect*role);
         if (m.role === 'worker' || m.role === 'planner' || m.role === 'tool')
             units = Math.min(units, round(j.work - j.progress));
         if (units <= 0)
@@ -118,7 +138,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
                 const wa = s.actors.find(a => a.id === w.character)!;
                 const wv = effectiveVersion(s,c,wa,w.mode);
                 if(!challengeAllows(s,c,wa.version,w.mode))return false;
-                if (wa.energy < 10 || wa.busyUntil > s.absoluteSlot || (s.absoluteSlot % 4 >= 2 && !s.overtime.includes(wa.id)))
+                if (!canAttend(s,wa.id))
                     return false;
                 const workerAffected = (!eventJob || eventJob === j.id) && (!target || (w.character === target && w.mode === 'cloud'));
                 const wf = workerAffected ? multiplier : 1;
@@ -131,18 +151,25 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
             if (!ready)
                 continue;
         }
-        const available=remaining(pool,m.mode);
+        const available=demo?round(remaining(pool,m.mode)):remaining(pool,m.mode);
         if (available < cost) {
-            stops.push({job:j.id,character:a.id,mode:m.mode,shortage:round(cost-available)});
+            stops.push({job:j.id,character:a.id,mode:m.mode,shortage:round(cost-available),
+                until:demo?lastProductionSlot(demo.tender.closeSlot):j.deadline});
             execution?.events.push({ type: 'OutOfTokens', message: a.id+' 资源不足，停工' });
             continue;
         }
+        if(demo && factors && execution){
+            const stable=duos.filter(d=>d.id!=='mistral-seedance');
+            const wp=demoOutput(c,j,v,[...factors,duoEfficiency(stable,a.id)],[v.rhythm[0]??1,v.rhythm[1]??1]);
+            recordReference(demo,m,v,wp,s.absoluteSlot);
+        }
         const entry=spend(pool,s.absoluteSlot,j.id,m,cost);
+        if(s.campaign?.city)entry.role=m.role;
         spent.push(entry);
         worked.add(a.id);
         if (execution) {
             s.resources.push(entry);
-            execution.events.push({ type: 'ResourceSpent', message: `${a.id}: ${cost} ${m.mode === 'cloud' ? 'T' : '本地算力'}，委托 ${j.id}` });
+            execution.events.push({ type: 'ResourceSpent', message: `${a.id}: ${cost} ${m.mode === 'cloud' ? 'T' : '本地算力'}，${demo?'样机':'委托'} ${j.id}` });
             s.tokensUsed = round(s.tokensUsed + cost);
             if (s.campaign) {s.campaign.relations[a.id]!.xp++;if((c.campaign?.maxChapter??0)>=2)s.campaign.relations[a.id]!.stress=clamp(s.campaign.relations[a.id]!.stress+4);}
             a.energy = clamp(a.energy - duoEnergyCost(workEnergyCost(s.absoluteSlot,station.energyCost),duos,a.id));
@@ -176,10 +203,12 @@ export function scheduleWork(s:State,c:Content,execution?:Execution):WorkFrame {
     const frame:WorkFrame={
         pool:{quota:s.quota,purchased:s.purchased,local:s.localCapacity,electricity:s.electricity},
         spent:[],worked:new Set(),stops:[],
+        ...(!execution && s.campaign?.city?{available:new Map()}:{}),
     };
     if(s.absoluteSlot%4>=2 && !s.overtime.length)return frame;
     for(const j of s.jobs) {
         if(j.status!=='working' && !(j.status==='waiting' && j.resumeAt<=s.absoluteSlot))continue;
+        frame.available?.set(j.id,{cloud:round(remaining(frame.pool,'cloud')),local:frame.pool.local});
         const duos=runItem(s,c,execution?j:{...j},frame,execution);
         if(!execution)continue;
         j.review = round(j.reviewCoverage / Math.max(1, j.progress));
@@ -189,10 +218,95 @@ export function scheduleWork(s:State,c:Content,execution?:Execution):WorkFrame {
             execution.events.push({ type: 'Ready', message: `${j.id} 待交付，质量 ${j.quality}` });
         }
     }
+    runDemos(s,c,frame,execution);
     if(execution){
         s.quota=frame.pool.quota;
         s.purchased=frame.pool.purchased;
         s.electricity=frame.pool.electricity;
     }
     return frame;
+}
+
+// Decimal content factors must survive ties (7 × .945 = 6.615). Keep the
+// ratio local to the calculation. Neither the state nor the replay contains bigint.
+type Ratio={n:bigint;d:bigint};
+function ratio(value:number):Ratio {
+    const [mantissa,exponent='0']=String(value).split('e');
+    const [whole,fraction='']=mantissa!.split('.');
+    const scale=fraction.length-Number(exponent);
+    return {n:BigInt(whole!+fraction)*10n**BigInt(Math.max(0,-scale)),d:10n**BigInt(Math.max(0,scale))};
+}
+const times=(a:Ratio,b:Ratio):Ratio=>({n:a.n*b.n,d:a.d*b.d});
+const plus=(a:Ratio,b:Ratio):Ratio=>({n:a.n*b.d+b.n*a.d,d:a.d*b.d});
+function demoOutput(c:Content,j:WorkItem,v:Version,factors:number[],rhythm:number[]):number {
+    const weights=c.commissions.find(t=>t.id===j.template)!.weights;
+    let score=ratio(0);
+    for(const [key,w] of Object.entries(weights)){
+        score=plus(score,times(ratio(w),ratio(v.skills[key as keyof Version['skills']])));
+    }
+    const total=rhythm.reduce((sum,r)=>plus(sum,ratio(r)),ratio(0));
+    const average={n:total.n,d:total.d*BigInt(rhythm.length)};
+    let exact=times(score,average);
+    for(const factor of factors)exact=times(exact,ratio(factor));
+    return Number((200n*exact.n+exact.d)/(2n*exact.d));
+}
+
+interface DemoRun {
+    tender:TenderState;
+    referencePool:ResourcePool;
+    contributors:string[];
+    normalizedRefWP:number;
+}
+
+// Recompute from pre-attendance inputs. Only actual contributors consume this
+// temporary budget. Do not invert rounded output or use the final target cap.
+function recordReference(run:DemoRun,m:Member,v:Version,wp:number,slot:number) {
+    const affordable=v.price>0 ? Math.floor(Math.round(remaining(run.referencePool,m.mode)*100)/v.price) : wp;
+    const counted=Math.min(wp,affordable);
+    spend(run.referencePool,slot,run.tender.id,m,round(counted*v.price/100));
+    run.normalizedRefWP+=counted;
+    run.contributors.push(m.character);
+}
+
+function runDemos(s:State,c:Content,frame:WorkFrame,execution?:Execution) {
+    if(!s.campaign?.city || s.absoluteSlot%4>=2)return;
+    const city=s.campaign.city;
+    for(const t of activeDemos(s)){
+        const d=t.demo;
+        const work:WorkItem={id:d.id,deadline:t.closeSlot,template:t.templateId,team:d.team,work:d.targetWP/100,
+            progress:d.progress,weighted:d.weighted,defects:d.defects,reviewCoverage:0};
+        const run:DemoRun={tender:t,referencePool:{...frame.pool},contributors:[],normalizedRefWP:0};
+        // Formal event effects and quality draws must not cross this boundary.
+        const commit=execution?{events:execution.events,quality:()=>drawCity(city.rng,'demo')/4294967296,
+            multiplier:1,tokenRate:1,eventJob:undefined,target:undefined}:undefined;
+        const duos=runItem(s,c,work,frame,commit,run);
+        if(!commit || !run.contributors.length)continue;
+        const complete=work.progress>=work.work;
+        if(!complete || d.actorSlots===0){
+            d.normalizedRefWP=run.normalizedRefWP;
+            d.referenceContributors=run.contributors;
+            d.referenceSlot=s.absoluteSlot;
+        }
+        d.actorSlots+=run.contributors.length;
+        for(const actor of run.contributors)if(!d.contributors.includes(actor))d.contributors.push(actor);
+        d.progress=work.progress;
+        d.weighted=work.weighted;
+        d.defects=work.defects;
+        if(complete){
+            d.quality=clamp(100*d.weighted/d.progress+duoValue(duos,'quality')-6*d.defects+commit.quality()*10-5);
+            d.evidenceIds.push('poc:'+t.id);
+            t.status='ready';
+        }
+    }
+}
+
+/** Close after attendance. Production finishing on the deadline cannot be submitted. */
+export function releaseSlot(s:State) {
+    const city=s.campaign?.city;
+    if(!city)return;
+    const locks=city.attendance;
+    if(locks)for(const [id,lock] of Object.entries(locks))if(lock.until<=s.absoluteSlot)delete locks[id];
+    for(const t of Object.values(city.tenders??{})){
+        if(t.demo && (t.status==='building'||t.status==='ready') && t.closeSlot<=s.absoluteSlot)t.status='expired';
+    }
 }

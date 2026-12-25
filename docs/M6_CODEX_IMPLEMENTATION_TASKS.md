@@ -2,7 +2,7 @@
 
 [总入口](M6_PRODUCT_SPEC.md)　[任务顺序](M6_ROADMAP.md)　[接口](M6_SYSTEM_DESIGN.md)　[验收编号](M6_ACCEPTANCE.md)
 
-**裁决 · 2026-12-25**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。[D064](DECISIONS.md) 已登记 R00、R01 和 G0 PASS。**R10 已按授权完成本地检查，保持新动作关闭。** [D065 补遗](M6_DECISIONS.md)及 [D066](DECISIONS.md)已执行，[本轮证据](../harness/m6/R10/df87a9f/summary.md)。[独立来件](../harness/reviews/m6-r10-ad96776-t4.md)与 D067 已登记。R11 获授权，R12 未开工。后续各卡依实际验收逐项放行。R13 另核[第 06 项补充范围](M6_DECISIONS.md)，不得提前至 R10。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
+**裁决 · 2026-12-25**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。[D064](DECISIONS.md) 已登记 R00、R01 和 G0 PASS。**R10 已按授权完成本地检查，保持新动作关闭。** [D065 补遗](M6_DECISIONS.md)及 [D066](DECISIONS.md)已执行，[本轮证据](../harness/m6/R10/df87a9f/summary.md)。[独立来件](../harness/reviews/m6-r10-ad96776-t4.md)与 D067 已登记。R11 已按授权通过本地验证，R12 未开工。后续各卡依实际验收逐项放行。R13 另核[第 06 项补充范围](M6_DECISIONS.md)，不得提前至 R10。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
 
 **持续执行交接**　每次恢复先读 AGENTS、STATUS、最新固定包和最近的门禁记录，再对照 git status/log。保留当前卡、输入 SHA、可改路径、最后一条成功命令、失败轨迹、剩余阻塞与下一步。单次只推进依赖已满足的卡，不以会话持续时间、旧版结论或模型名称替代签审。通过 G0 后第一张产品卡为 R10。不能将同一实施会话自测登记为 T4。
 
@@ -111,7 +111,8 @@ T0 另维护台账、证据及检查点。禁止改 Persistence、Content、生�
 - **接口与验收**　availability、restEligible、work item、同池资源、reserveOffice、possibleStops 与结槽。A02、A04–A07，覆盖外派/答辩零用量不恢复、茶会、样机停工、标准化参考产能与实际节律、精力分离和三个恢复入口一致。
 - **并行与失败**　可与 R12 分离。先提交纯提取再加 owner，出现双扣或恢复异常则暂停后者，保留第一条不同的资源流水。
 - **检查点**　K 加纯提取前后差异、矩阵和最低容量命令日志。
-- **进度**　入口 [47c444d](../harness/reviews/m6-r10-47c444d-packet.md)。[纯提取对照](../harness/m6/R11/47c444d/extract-01/summary.md)完成，75 组无首差，下一步接入 owner。
+- **进度**　入口 [47c444d](../harness/reviews/m6-r10-47c444d-packet.md)。[纯提取对照](../harness/m6/R11/47c444d/extract-01/summary.md)完成，75 组无首差。[b95eed3](../harness/reviews/m6-r11-b95eed3-packet.md) 后接入人员、席位和同池执行。[R11 证据](../harness/m6/R11/b95eed3/owners-03/summary.md)含首次失败、最低容量命令和全量 643 项。
+- **交接**　R13 在 Core/city/scheduler 的 reviewer 分支接入 D065 修缺增量。原 simulation 的执行循环已移入这里。R13 在平台 session 传递 activityEffects 停工明细，按真实命令再验状态、外派窗口、续答及关闭开关。
 
 ### R12　T3 最小内容，T2 独立展示样例
 

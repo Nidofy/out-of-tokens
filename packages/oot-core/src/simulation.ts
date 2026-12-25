@@ -7,8 +7,8 @@ import { deadlineAfterWorkSlots } from './clock.js';
 import { balance, crisis, liquidCash, moodAfterSleep, fatigueFactor } from './economy.js';
 import { eligible, applyEffects } from './events.js';
 import { engineVersion } from './version.js';
-import { estimateResources, scheduleWork } from './city/scheduler.js';
-import { restEligible } from './city/availability.js';
+import { estimateResources, scheduleWork, releaseSlot } from './city/scheduler.js';
+import { availability, restEligible } from './city/availability.js';
 import { settlement } from './settlement.js';
 import {challengeAllows} from './finale.js';
 import {postedJob} from './jobs.js';
@@ -56,7 +56,6 @@ export function createInitialState(c: Content, seed = 1): State {
     return state;
 }
 const active = (j: Job) => j.status === 'working' || j.status === 'accepted' || j.status === 'review' || j.status === 'waiting';
-function occupied(s: State, id: string, except = '') { return s.actors.find(a => a.id === id)!.busyUntil > s.absoluteSlot || s.jobs.some(j => j.id !== except && active(j) && j.team.some(m => m.character === id)); }
 function version(c: Content, a: Actor, s?: State, mode?: Member['mode']): Version { return s ? effectiveVersion(s, c, a, mode) : c.versions.find(v => v.id === a.version)!; }
 function breach(s: State, c: Content, j: Job) { money(s, -j.advance - c.commissions.find(t => t.id === j.template)!.reward * balance(c).rewardScale * 0.3, `breach:${j.id}`); j.status = 'breached'; s.reputation = Math.max(0, s.reputation - 8); }
 function resolve(s: State, c: Content, events: DomainEvent[], multiplier = 1, target?: string, eventJob?: string, tokenRate = 1) {
@@ -83,6 +82,7 @@ function resolve(s: State, c: Content, events: DomainEvent[], multiplier = 1, ta
         }
     if ((c.campaign?.maxChapter??0)>=2 && s.campaign) for(const a of s.actors){if(actorScene(s,a)==='expedition')continue;const r=s.campaign.relations[a.id]!;r.hunger=clamp(r.hunger+3);if(!worked.has(a.id)&&s.absoluteSlot%4===3)r.stress=clamp(r.stress-8);if(s.absoluteSlot%4===3&&(r.hunger>=80||r.stress>=80))a.mood=clamp(a.mood-5);}
     s.absoluteSlot++;
+    releaseSlot(s);
     for (const j of s.jobs)
         if (j.status === 'waiting' && s.absoluteSlot >= j.resumeAt)
             j.status = 'working';
@@ -161,7 +161,7 @@ export function prepareClarification(s: State, c: Content, cmd: Extract<Command,
     requireRule(j.status === 'posted' && j.hidden > 0, 'NOT_CLARIFIABLE');
     const a = s.actors.find(a => a.id === cmd.character);
     requireRule(a, 'UNKNOWN_ACTOR');
-    requireRule(!occupied(s, a.id) && a.energy >= 15, 'ACTOR_BUSY');
+    requireRule(availability(s,c,a,'team').legal && a.energy >= 15, 'ACTOR_BUSY');
     reserveClarification(s,c,a.id,j.id);
     a.busyUntil = s.absoluteSlot + 1;
     a.energy -= 15;
@@ -236,7 +236,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
         else if (cmd.type === 'overtime') {
             requireRule(s.absoluteSlot % 4 >= 2, 'NOT_LIFE_SLOT');
             const actor = s.actors.find(a => a.id === cmd.character);
-            requireRule(actor && actor.energy >= 10 && actor.busyUntil <= s.absoluteSlot && s.jobs.some(j => j.status === 'working' && j.team.some(m => m.character === cmd.character)), 'NO_ACTIVE_ACTOR');
+            requireRule(actor && actor.energy >= 10 && availability(s,c,actor,'overtime').legal, 'NO_ACTIVE_ACTOR');
             requireRule(!s.overtime.includes(cmd.character), 'ALREADY_OVERTIME');
             // Attendance is committed here, even if the shift later stalls. Both
             // the activity preview and the pending event now see its mood cost.
@@ -299,7 +299,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
             }
             else if (cmd.type === 'respond') {
                 const a=s.actors.find(a=>a.id===cmd.character),incident=s.campaign?.incidents.find(x=>x.job===j.id&&!x.resolved&&x.at<=s.absoluteSlot&&x.deadline>=s.absoluteSlot);
-                requireRule(a&&incident,'NO_INCIDENT');requireRule(!occupied(s,a.id)&&a.energy>=15,'ACTOR_BUSY');a.energy-=15;a.busyUntil=s.absoluteSlot+1;incident.resolved=true;
+                requireRule(a&&incident,'NO_INCIDENT');requireRule(availability(s,c,a,'team').legal&&a.energy>=15,'ACTOR_BUSY');a.energy-=15;a.busyUntil=s.absoluteSlot+1;incident.resolved=true;
             }
             else if (cmd.type === 'assign') {
                 requireRule(j.status === 'accepted' || j.status === 'working', 'NOT_ASSIGNABLE');
@@ -309,7 +309,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
                 for (const m of cmd.team) {
                     const a = s.actors.find(a => a.id === m.character);
                     requireRule(a, 'UNKNOWN_ACTOR');
-                    requireRule(!occupied(s, a.id, j.id), 'ACTOR_BUSY');
+                    requireRule(availability(s,c,a,'assign',j.id).legal, 'ACTOR_BUSY');
                     requireRule(version(c, a, s).modes.includes(m.mode), 'UNSUPPORTED_DEPLOYMENT');
                     requireRule(challengeAllows(s,c,a.version,m.mode),'CHALLENGE_TEAM');
                 }
@@ -375,7 +375,9 @@ export const advanceSlot = (s: State, c: Content) => dispatchCommand(s, { type: 
 export function getViewModel(s: State, c: Content) {
     let cloudBudget=s.quota+s.purchased,localBudget=s.localCapacity;
     const possibleStops:string[]=[];
-    for(const j of s.jobs.filter(j=>j.status==='working'))for(const m of estimateResources(s,c,j).members){if(m.mode==='cloud'){if(cloudBudget<m.cost)possibleStops.push(m.character);else cloudBudget-=m.cost;}else{if(localBudget<m.cost)possibleStops.push(m.character);else localBudget-=m.cost;}}
+    const plan=s.campaign?.city?scheduleWork(s,c):undefined;
+    if(plan)possibleStops.push(...plan.stops.map(r=>r.character));
+    else for(const j of s.jobs.filter(j=>j.status==='working'))for(const m of estimateResources(s,c,j).members){if(m.mode==='cloud'){if(cloudBudget<m.cost)possibleStops.push(m.character);else cloudBudget-=m.cost;}else{if(localBudget<m.cost)possibleStops.push(m.character);else localBudget-=m.cost;}}
     const card = s.pending ? c.events.find(e => e.id === s.pending!.card) : null;
     return {
         ...closedChapterOffers(),
@@ -383,10 +385,10 @@ export function getViewModel(s: State, c: Content) {
         campaign:s.campaign ? publicCampaign(s.campaign) : null,
         catalog:c.campaign ? publicCatalog(c.campaign,c.versions) : null,
         liquidCash: liquidCash(s), overtime: [...s.overtime], loanGraceUntil: s.loanGraceUntil ?? 0, crisisLength: balance(c).crisisLength, absoluteSlot: s.absoluteSlot, day: Math.floor(s.absoluteSlot / 4) + 1, slot: ['上午', '下午', '晚上', '深夜'][s.absoluteSlot % 4], cash: s.cash, quota: s.quota, purchased: s.purchased, localCapacity: s.localCapacity, electricity: s.electricity, loan: s.loan, crises: s.crises.length, reputation: s.reputation, founderXP: s.founderXP, nextWeeklyBill: balance(c).weekly + [0,120,420][s.campaign?.subscription ?? 0]! + s.electricity + round(s.loan * balance(c).interest), debtDue: s.debtPaid ? 0 : balance(c).debt, debtSlot: balance(c).debtSlot, bankrupt: s.bankrupt, crisisSince: s.crisisSince,
-        actors: s.actors.map(a => ({ ...a, morningTrough: fatigueFactor(a, s.absoluteSlot) < 1, clarifyChance: (c.campaign?.maxChapter??0)>=2 ? clarifyChance(s,c,a) : 1, location: actorScene(s, a), busy: occupied(s, a.id), skills: publicSkills(version(c, a, s).skills), price: version(c, a, s).price, modes: [...version(c, a, s).modes] })),
+        actors: s.actors.map(a => ({ ...a, morningTrough: fatigueFactor(a, s.absoluteSlot) < 1, clarifyChance: (c.campaign?.maxChapter??0)>=2 ? clarifyChance(s,c,a) : 1, location: actorScene(s, a), busy: !availability(s,c,a,'assign').legal, skills: publicSkills(version(c, a, s).skills), price: version(c, a, s).price, modes: [...version(c, a, s).modes] })),
         jobs: s.jobs.filter(j => !['expired', 'rejected'].includes(j.status)).map(j => { const t = c.commissions.find(t => t.id === j.template)!; return { ...publicJob(j),
             proposals:(t.proposals??[]).map(p=>{const target=c.commissions.find(x=>x.id===p.template)!;return {id:p.id, label:p.label, labelEn:p.labelEn, template:p.template, work:target.workload,phases:target.phases??1,reward:round(target.reward*balance(c).rewardScale),workSlots:target.workSlots};}), title: t.title, titleEn: t.titleEn ?? t.title, description: t.description, descriptionEn: t.descriptionEn ?? t.description,
-            revealedRequirements: (t.requirements ?? []).slice(0,j.revealed ?? 0).map(({label,labelEn,work})=>({label,labelEn,work})), weights: publicSkills(t.weights), reward: round(t.reward * (j.rewardFactor??1) * balance(c).rewardScale), delivery: t.delivery, phases: t.phases ?? 1, workSlots: t.workSlots, clarity: t.clarity, passQuality: t.qualityLines?.[0] ?? 60, qualityLines: [...(t.qualityLines ?? [60, 75, 90])], resourceEstimate: estimateResources(s, c, j), settlement: settlement(s,c,j), qualityBreakdown: { base: round(100 * j.weighted / Math.max(1, j.progress)), review: j.review, event: j.qualityBonus, hiddenPenalty: 8 * j.hidden, defectPenalty: 6 * j.defects }, overdue: active(j) && s.absoluteSlot > j.deadline,
+            revealedRequirements: (t.requirements ?? []).slice(0,j.revealed ?? 0).map(({label,labelEn,work})=>({label,labelEn,work})), weights: publicSkills(t.weights), reward: round(t.reward * (j.rewardFactor??1) * balance(c).rewardScale), delivery: t.delivery, phases: t.phases ?? 1, workSlots: t.workSlots, clarity: t.clarity, passQuality: t.qualityLines?.[0] ?? 60, qualityLines: [...(t.qualityLines ?? [60, 75, 90])], resourceEstimate: estimateResources(s,c,j,false,plan), settlement: settlement(s,c,j), qualityBreakdown: { base: round(100 * j.weighted / Math.max(1, j.progress)), review: j.review, event: j.qualityBonus, hiddenPenalty: 8 * j.hidden, defectPenalty: 6 * j.defects }, overdue: active(j) && s.absoluteSlot > j.deadline,
         }; }),
         pending: card ? { ...card, actors:s.jobs.find(j=>j.id===s.pending?.job)?.team.map(m=>m.character)??[], choices: card.choices.map(x => ({ ...x, ...(x.effects ? { effects: x.effects.map(e => ({ ...e })) } : {}) })) } : null,
         ledger: s.ledger.slice(-10).map(x => ({ ...x })),

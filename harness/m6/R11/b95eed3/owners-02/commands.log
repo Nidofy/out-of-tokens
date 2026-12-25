@@ -1,0 +1,3 @@
+[0] build-types.log  node node_modules/typescript/bin/tsc -b --pretty false
+[0] strict.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig packages/oot-core/city-scheduler.test.ts packages/oot-core/city-owners.test.ts packages/oot-platform/city-attendance.test.ts
+[1] matrix.log  node node_modules/vitest/vitest.mjs run packages/oot-core/city-owners.test.ts packages/oot-core/city-scheduler.test.ts packages/oot-platform/city-attendance.test.ts --reporter=verbose

@@ -1,0 +1,32 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ packages/oot-platform/city-attendance.test.ts (4 tests | 1 failed) 11ms
+   × A07 suggestions and forecast price the actual shortfall after earlier work 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/oot-platform/city-attendance.test.ts > A07 suggestions and forecast price the actual shortfall after earlier work
+AssertionError: expected 0.5 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0.5
+
+ ❯ packages/oot-platform/city-attendance.test.ts:77:81
+     75|     const suggestion=options.suggestions[0]!;
+     76|     expect(suggestion.forecast.stops).toMatchObject([{job:second.id,ch…
+     77|     expect(suggestion.costs.find(f=>f.reason==='immediate-quota-cash')…
+       |                                                                                 ^
+     78|     expect(s.quota).toBe(10);
+     79| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  10:42:35
+   Duration  530ms (transform 222ms, setup 0ms, import 282ms, tests 11ms, environment 0ms)

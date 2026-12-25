@@ -1,0 +1,138 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ packages/oot-core/city-owners.test.ts (15 tests | 14 failed) 22ms
+   × A06 scout excludes formal work, SLA, clarification, training, version, travel, story, life and duo 3ms
+   × A06 defense excludes formal work, SLA, clarification, training, version, travel, story, life and duo 0ms
+   × A06 demo excludes formal work, SLA, clarification, training, version, travel, story, life and duo 1ms
+   × A06 accepted reserves workers even without output 3ms
+   × A06 working reserves workers even without output 1ms
+   × A06 review reserves workers even without output 1ms
+   × A06 waiting reserves workers even without output 1ms
+   × A06 scout debits energy once, never creates work, and releases only at s+1 0ms
+   × A06 defense debits energy once, never creates work, and releases only at s+1 0ms
+   × A06 scout cannot host tea alone, but benefits when someone else hosts 0ms
+   × A06 defense cannot host tea alone, but benefits when someone else hosts 0ms
+   × A06 demo cannot host tea alone, but benefits when someone else hosts 0ms
+   × A06 meeting and work seats are exclusive and a late failure is atomic 0ms
+   × A06 day-only attendance, written fallback, challenge, energy and mode constraints 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/oot-core/city-owners.test.ts > A06 scout excludes formal work, SLA, clarification, training, version, travel, story, life and duo
+ FAIL  packages/oot-core/city-owners.test.ts > A06 defense excludes formal work, SLA, clarification, training, version, travel, story, life and duo
+TypeError: reserveAttendance is not a function
+ ❯ take packages/oot-core/city-owners.test.ts:23:10
+     21| function take(f:Fixture,kind:typeof owners[number]){
+     22|     if(kind==='demo')start(f);
+     23|     else reserveAttendance(f.s,f.c,kind,'t',['qwen']);
+       |          ^
+     24| }
+     25| function rejectOwners(f:Fixture){
+ ❯ packages/oot-core/city-owners.test.ts:39:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  packages/oot-core/city-owners.test.ts > A06 demo excludes formal work, SLA, clarification, training, version, travel, story, life and duo
+TypeError: reserveDemo is not a function
+ ❯ start packages/oot-core/city-fixture.ts:60:5
+     58| }
+     59| export function start(f:ReturnType<typeof fixture>,team=[worker()],tar…
+     60|     reserveDemo(f.s,f.c,f.tender,demo(team,targetWP));
+       |     ^
+     61| }
+     62| export function formal(s:State,c:Content,team=[worker('bluewhale')],wo…
+ ❯ take packages/oot-core/city-owners.test.ts:22:22
+ ❯ packages/oot-core/city-owners.test.ts:39:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  packages/oot-core/city-owners.test.ts > A06 accepted reserves workers even without output
+ FAIL  packages/oot-core/city-owners.test.ts > A06 working reserves workers even without output
+ FAIL  packages/oot-core/city-owners.test.ts > A06 review reserves workers even without output
+ FAIL  packages/oot-core/city-owners.test.ts > A06 waiting reserves workers even without output
+TypeError: availability is not a function
+ ❯ packages/oot-core/city-owners.test.ts:58:12
+     56|     j.status=status;
+     57|     rejectOwners(f);
+     58|     expect(availability(s,c,actor(),'assign',j.id).legal).toBe(['worki…
+       |            ^
+     59|     expect(availability(s,c,actor(),'scout',j.id).legal).toBe(false);
+     60| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  packages/oot-core/city-owners.test.ts > A06 scout debits energy once, never creates work, and releases only at s+1
+ FAIL  packages/oot-core/city-owners.test.ts > A06 defense debits energy once, never creates work, and releases only at s+1
+TypeError: reserveAttendance is not a function
+ ❯ packages/oot-core/city-owners.test.ts:77:5
+     75|     actor().energy=60;
+     76|     const ids=kind==='defense'?['qwen','kimi']:['qwen'];
+     77|     reserveAttendance(s,c,kind,'t',ids);
+       |     ^
+     78|     const after=structuredClone(s);
+     79|     if(kind==='defense'){
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  packages/oot-core/city-owners.test.ts > A06 scout cannot host tea alone, but benefits when someone else hosts
+ FAIL  packages/oot-core/city-owners.test.ts > A06 defense cannot host tea alone, but benefits when someone else hosts
+TypeError: reserveAttendance is not a function
+ ❯ take packages/oot-core/city-owners.test.ts:23:10
+     21| function take(f:Fixture,kind:typeof owners[number]){
+     22|     if(kind==='demo')start(f);
+     23|     else reserveAttendance(f.s,f.c,kind,'t',['qwen']);
+       |          ^
+     24| }
+     25| function rejectOwners(f:Fixture){
+ ❯ packages/oot-core/city-owners.test.ts:109:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  packages/oot-core/city-owners.test.ts > A06 demo cannot host tea alone, but benefits when someone else hosts
+TypeError: reserveDemo is not a function
+ ❯ start packages/oot-core/city-fixture.ts:60:5
+     58| }
+     59| export function start(f:ReturnType<typeof fixture>,team=[worker()],tar…
+     60|     reserveDemo(f.s,f.c,f.tender,demo(team,targetWP));
+       |     ^
+     61| }
+     62| export function formal(s:State,c:Content,team=[worker('bluewhale')],wo…
+ ❯ take packages/oot-core/city-owners.test.ts:22:22
+ ❯ packages/oot-core/city-owners.test.ts:109:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  packages/oot-core/city-owners.test.ts > A06 meeting and work seats are exclusive and a late failure is atomic
+TypeError: reserveAttendance is not a function
+ ❯ packages/oot-core/city-owners.test.ts:126:5
+    124| test('A06 meeting and work seats are exclusive and a late failure is a…
+    125|     const f=fixture(),{s,c,p,actor,tender}=f;
+    126|     reserveAttendance(s,c,'defense','t',['qwen','kimi']);
+       |     ^
+    127|     expect(()=>reserveAttendance(s,c,'defense','other',['bluewhale']))…
+    128|     expect(actor('bluewhale').energy).toBe(100);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  packages/oot-core/city-owners.test.ts > A06 day-only attendance, written fallback, challenge, energy and mode constraints
+AssertionError: expected [Function] to throw error including 'NOT_WORK_SLOT' but got '(0 , __vite_ssr_import_2__.reserveAtt…'
+
+Expected: "NOT_WORK_SLOT"
+Received: "(0 , __vite_ssr_import_2__.reserveAttendance) is not a function"
+
+ ❯ packages/oot-core/city-owners.test.ts:151:77
+    149| test('A06 day-only attendance, written fallback, challenge, energy and…
+    150|     const f=fixture(2);
+    151|     for(const kind of ['scout','defense'] as const)expect(()=>take(f,k…
+       |                                                                             ^
+    152|     const before=structuredClone(f.s);
+    153|     reserveAttendance(f.s,f.c,'defense','t',[]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  14 failed | 1 passed (15)
+   Start at  10:32:33
+   Duration  582ms (transform 210ms, setup 0ms, import 265ms, tests 22ms, environment 0ms)

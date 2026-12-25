@@ -1,3 +1,5 @@
+import { availability } from './city/availability.js';
+export { challengeAllows } from './city/availability.js';
 import type {Command, Content, State} from './model.js';
 import {liquidCash,round} from './economy.js';
 export type Ending = 'independent' | 'acquired' | 'open-source' | 'warm-shop' | 'paperclip';
@@ -35,11 +37,6 @@ export function tickFinale(s:State){
  for(const trip of f.expeditions){if(trip.claimed||trip.until>s.absoluteSlot)continue;trip.claimed=true;const world=worlds.find(w=>w.id===trip.world)!;p.research+=world.research;if(!f.souvenirs.includes(world.id))f.souvenirs.push(world.id);}
  f.challengeWeek=Math.floor(s.absoluteSlot/28);
 }
-export function challengeAllows(s:State,c:Content,version:string,mode:string):boolean{
- if(!s.campaign?.finale?.endless)return true;
- const challenge=Math.floor(s.absoluteSlot/28)%3,v=c.versions.find(v=>v.id===version)!;
- return challenge===0?v.price<=8:challenge===1?mode==='local':v.context<=6;
-}
 export function applyFinale(s:State,c:Content,cmd:Extract<Command,{type:'campaign'}>):boolean{
  if(!['expedition','ending','endless','bid','challenge'].includes(cmd.action))return false;
  const p=s.campaign!,f=p.finale;check(f&&(c.campaign?.maxChapter??0)>=4,'FINALE_LOCKED');
@@ -48,7 +45,7 @@ export function applyFinale(s:State,c:Content,cmd:Extract<Command,{type:'campaig
  check(!f!.ending||f!.endless,'ENDING_FINISHED');
  if(cmd.action==='expedition'){
   const w=worlds.find(w=>w.id===cmd.target),a=s.actors.find(a=>a.id===cmd.id);check(p.chapter>=3&&w&&a,'EXPEDITION_LOCKED');
-  check(a!.busyUntil<=s.absoluteSlot&&!s.overtime.includes(a!.id)&&!s.jobs.some(j=>['accepted','working','review','waiting'].includes(j.status)&&j.team.some(m=>m.character===a!.id)),'ACTOR_BUSY');
+  check(availability(s,c,a!,'team').legal,'ACTOR_BUSY');
   check(s.cash>=w!.cost&&a!.energy>=30,'INSUFFICIENT_RESOURCES');
   s.cash=round(s.cash-w!.cost);s.ledger.push({slot:s.absoluteSlot,reason:'expedition:'+w!.id,amount:-w!.cost});a!.energy-=20;a!.busyUntil=s.absoluteSlot+w!.slots;
   f!.expeditions.push({actor:a!.id,world:w!.id,until:a!.busyUntil,claimed:false});return true;

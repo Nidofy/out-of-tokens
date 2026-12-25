@@ -1,0 +1,42 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ packages/oot-core/city-scheduler.test.ts (13 tests | 2 failed) 26ms
+   × A07 formal first, cloud exact minimum and one cent short 7ms
+   × A07 formal first, local exact minimum and one cent short 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/oot-core/city-scheduler.test.ts > A07 formal first, cloud exact minimum and one cent short
+ FAIL  packages/oot-core/city-scheduler.test.ts > A07 formal first, local exact minimum and one cent short
+AssertionError: expected [ { certainty: 'certain', …(7) } ] to match object [ { actorId: 'qwen', …(3) } ]
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  [
+    {
+      "actorId": "qwen",
+      "amount": 0.01,
+      "jobId": "demo:t",
+-     "until": 11,
++     "until": 9,
+    },
+  ]
+
+ ❯ packages/oot-core/city-scheduler.test.ts:59:34
+     57|         expect(period.resting.some(x=>x.actorId==='qwen')).toBe(!enoug…
+     58|         if(!enough){
+     59|             expect(period.stops).toMatchObject([{actorId:'qwen',jobId:…
+       |                                  ^
+     60|             expect(forecastAssignment(s,c,j).stops).toMatchObject([{ch…
+     61|             expect(activityEffects(s,c,{type:'loan',amount:1}).stops).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+   Start at  10:36:49
+   Duration  577ms (transform 248ms, setup 0ms, import 309ms, tests 26ms, environment 0ms)

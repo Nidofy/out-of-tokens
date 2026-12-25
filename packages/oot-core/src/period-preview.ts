@@ -5,10 +5,10 @@ import { restEligible } from './city/availability.js';
 import { eligible } from './events.js';
 
 type Certainty = {certainty:'certain'} | {certainty:'conditional';conditions:readonly ['no-event-interference']};
-type Fact<R extends string> = Certainty & {reason:R;actorId?:string;jobId?:string;amount?:number;unit?:'energy'|'cash'};
+type Fact<R extends string> = Certainty & {reason:R;actorId?:string;jobId?:string;amount?:number;until?:number;title?:string;unit?:'energy'|'cash'|'quota'|'capacity'};
 export interface PeriodFacts {
     slot:number;nextSlot:number;
-    working:Fact<'contract-work'|'overtime'>[];
+    working:Fact<'contract-work'|'demo-work'|'overtime'>[];
     resting:Fact<'idle-recover'|'night-sleep'>[];
     recoverySkipped:Fact<'sleep-skipped-by-activity'>[];
     waiting:Fact<'next-work-slot'|'clarify-pending'|'review-pending'>[];
@@ -26,8 +26,15 @@ export function previewPeriod(s:State,c:Content):PeriodFacts {
     const certainty:Certainty=possibleEvent?{certainty:'conditional',conditions:['no-event-interference']}:{certainty:'certain'};
     const {working,resting,stops,waiting,deadlines,bills,recoverySkipped}=result;
     const {worked,spent,stops:blocked,pool:{electricity}}=scheduleWork(s,c);
-    for(const r of spent)working.push({...certainty,reason:'contract-work',actorId:r.character,jobId:r.job});
-    for(const r of blocked)stops.push({...certainty,actorId:r.character,jobId:r.job,reason:r.mode==='cloud'?'cloud-quota':'local-capacity'});
+    const title=(job:string)=>{
+        const t=job.startsWith('demo:')?s.campaign?.city?.tenders?.[job.slice(5)]:undefined;
+        return t?{title:c.commissions.find(x=>x.id===t.templateId)?.title??job}:{};
+    };
+    for(const r of spent)working.push({...certainty,reason:r.job.startsWith('demo:')?'demo-work':'contract-work',
+        actorId:r.character,jobId:r.job,...title(r.job)});
+    for(const r of blocked)stops.push({...certainty,actorId:r.character,jobId:r.job,...title(r.job),
+        ...(s.campaign?.city?{amount:r.shortage,until:r.until,unit:r.mode==='cloud'?'quota' as const:'capacity' as const}:{}),
+        reason:r.mode==='cloud'?'cloud-quota':'local-capacity'});
     for(const id of s.overtime){if(!worked.has(id))working.push({...certainty,reason:'overtime',actorId:id});worked.add(id);}
     for(const a of s.actors) {
         if(a.busyUntil>s.absoluteSlot){if(s.absoluteSlot%4===3)recoverySkipped.push({...certainty,reason:'sleep-skipped-by-activity',actorId:a.id});continue;}

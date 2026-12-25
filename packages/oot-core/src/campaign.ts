@@ -1,3 +1,4 @@
+import { availability } from './city/availability.js';
 import { cloneCity, cloneFallback, publicCampaign } from './city/clone.js';
 import {initialOffice} from './office.js';
 import type { Actor, CampaignState, Command, Content, Relation, Scene, Skill, State, Version, DuoDef, Job, ChatThreadDef, LivingView } from './model.js';
@@ -69,7 +70,7 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
         check(p.lastTeaDay !== day, 'TEA_COOLDOWN');
         check(p.scene === 'workshop', 'WRONG_SCENE');
         const participants = s.actors.filter(a => actorScene(s,a) !== 'expedition');
-        check(participants.some(a => teaAvailable(s,a)), 'ACTOR_BUSY');
+        check(participants.some(a => teaAvailable(s,c,a)), 'ACTOR_BUSY');
         pay(80); p.lastTeaDay = day;
         for (const a of participants) { a.energy=cap(a.energy+12); a.mood=cap(a.mood+8); const r=p.relations[a.id]!; r.stress=cap(r.stress-8); }
         return;
@@ -78,7 +79,7 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
         const duo = spec.living?.duos.find(d => d.id === cmd.id);
         check(duo && !p.duos?.includes(cmd.id) && duo.actors.every(id => s.actors.some(a=>a.id===id)) && sharedDeliveries(s,duo)>=duo.minDeliveries, 'DUO_LOCKED');
         check(duoPresent(s,duo!), 'ACTOR_ELSEWHERE');
-        check(duo!.actors.every(id=>!livingOccupied(s,s.actors.find(a=>a.id===id)!)), 'ACTOR_BUSY');
+        check(duo!.actors.every(id=>!livingOccupied(s,c,s.actors.find(a=>a.id===id)!)), 'ACTOR_BUSY');
         (p.duos ??= []).push(duo!.id); p.research+=2;
         for (const id of duo!.actors) {const a=s.actors.find(a=>a.id===id)!,r=p.relations[id]!;a.mood=cap(a.mood+6);r.affinity=cap(r.affinity+3);}
         return;
@@ -130,9 +131,11 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
     if(cmd.action === 'story') {
         const story=spec.stories?.find(t=>t.id===cmd.id);check(story,'UNKNOWN_STORY');
         const r=p.relations[story!.character],a=s.actors.find(a=>a.id===story!.character);
-        check(r && a && r.affinity>=story!.affinity && !r.stories.includes(cmd.id) && actorScene(s,a)===p.scene && a.busyUntil<=s.absoluteSlot,'STORY_LOCKED');
+        check(r && a && r.affinity>=story!.affinity && !r.stories.includes(cmd.id) && actorScene(s,a)===p.scene && availability(s,c,a,'story').legal,'STORY_LOCKED');
         check(cmd.target==='0'||cmd.target==='1','INVALID_CHOICE');const choice=story!.choices[Number(cmd.target)]!;
-        r!.affinity=cap(r!.affinity+choice.affinity);a!.mood=cap(a!.mood+choice.mood);p.research+=choice.research;r!.stories.push(cmd.id);a!.busyUntil=s.absoluteSlot+1;return;
+        r!.affinity=cap(r!.affinity+choice.affinity);a!.mood=cap(a!.mood+choice.mood);p.research+=choice.research;r!.stories.push(cmd.id);
+        if(!p.city || s.absoluteSlot%4<2)a!.busyUntil=s.absoluteSlot+1;
+        return;
     }
     if (cmd.action === 'unlock') {
         const v = c.versions.find(v => v.id === cmd.id);
@@ -141,7 +144,7 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
     }
     const a = s.actors.find(a => a.id === cmd.id); check(a, 'UNKNOWN_ACTOR');
     const r = p.relations[a!.id]!;
-    const assigned = s.jobs.some(j => ['accepted', 'working', 'review', 'waiting'].includes(j.status) && j.team.some(m => m.character === a!.id));
+    const assigned = livingOccupied(s,c,a!);
     check(a!.busyUntil <= s.absoluteSlot && !s.overtime.includes(a!.id), 'ACTOR_BUSY');
     if (cmd.action === 'switch') {
         check(!assigned, 'ACTOR_BUSY'); const v = c.versions.find(v => v.id === cmd.target && v.character === a!.id);
@@ -155,7 +158,7 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
         check(skill === 'alignment' ? !b.alignment : Object.entries(b).filter(([k]) => k !== 'alignment').reduce((n, [, x]) => n + (x ?? 0), 0) < 2, 'TRAINING_LIMIT');
         pay(300, 5); a!.busyUntil = s.absoluteSlot + (skill === 'alignment' ? 4 : 8); r.training = { until: a!.busyUntil, version: a!.version, skill }; r.location = 'library'; r.locationUntil = a!.busyUntil; return;
     }
-    check(!assigned || s.absoluteSlot % 4 >= 2, 'ACTOR_BUSY');
+    check(availability(s,c,a!,'life').legal, 'ACTOR_BUSY');
     check(actorScene(s, a!) === p.scene || (cmd.action === 'recall' && owns(s,'remote')), 'ACTOR_ELSEWHERE');
     if (cmd.action === 'recall') { check(actorScene(s,a!) !== 'workshop', 'ALREADY_HERE');if(owns(s,'remote') && actorScene(s,a!) !== p.scene) a!.mood=cap(a!.mood-5); r.location = 'workshop'; r.locationUntil = s.absoluteSlot + 1; r.affinity = cap(r.affinity + 1); return; }
     if (cmd.action === 'meal') { check(p.scene === 'canteen' || p.scene === 'library', 'WRONG_SCENE'); pay(30); r.hunger=cap(r.hunger-50);r.stress=cap(r.stress-8); a!.energy = cap(a!.energy + 25); a!.mood = cap(a!.mood + 8); }
@@ -183,12 +186,11 @@ export const clarifyChance=(s:State,c:Content,a:Actor)=>{
 export function clarifyRoll(s:State):number {let x=s.campaign!.clarifyRng;x^=x<<13;x^=x>>>17;x^=x<<5;s.campaign!.clarifyRng=x>>>0;return(x>>>0)/4294967296;}
 export const needsFactor=(s:State,id:string)=>{const r=s.campaign?.relations[id];return r&&s.campaign&&r.hunger>=70?.85:1;};
 
-// Shared by action guards and the derived UI: reserving any active job counts as busy.
-export function livingOccupied(s:State,a:Actor):boolean {
-    return a.busyUntil>s.absoluteSlot || s.overtime.includes(a.id) || s.jobs.some(j=>['accepted','working','review','waiting'].includes(j.status)&&j.team.some(m=>m.character===a.id));
+function livingOccupied(s:State,c:Content,a:Actor):boolean {
+    return !availability(s,c,a,'team').legal;
 }
-function teaAvailable(s:State,a:Actor):boolean {
-    return a.busyUntil<=s.absoluteSlot&&!s.overtime.includes(a.id)&&(s.absoluteSlot%4>=2||!livingOccupied(s,a));
+function teaAvailable(s:State,c:Content,a:Actor):boolean {
+    return availability(s,c,a,'life').legal;
 }
 export function sharedDeliveries(s:State,d:DuoDef):number {
     return s.jobs.filter(j=>j.status==='delivered'&&d.actors.every(id=>j.team.some(m=>m.character===id))).length;
@@ -213,9 +215,9 @@ export function isThreadUnlocked(s:State,t:ChatThreadDef):boolean {
 export function livingView(s:State,c:Content):LivingView {
     const p=s.campaign,defs=c.campaign?.living;
     const threads=(defs?.threads??[]).filter(t=>isThreadUnlocked(s,t)).map(t=>({id:t.id,title:t.title,titleEn:t.titleEn,messages:t.messages.map(m=>({...m})),replies:t.replies.map(r=>({...r})),chosenReply:p?.chatLog?.[t.id]??null}));
-    return {teaReady:!!p&&(p.lastTeaDay??0)<Math.floor(s.absoluteSlot/4)+1&&s.cash>=80&&p.scene==='workshop'&&s.actors.some(a=>actorScene(s,a)!=='expedition'&&teaAvailable(s,a)),
+    return {teaReady:!!p&&(p.lastTeaDay??0)<Math.floor(s.absoluteSlot/4)+1&&s.cash>=80&&p.scene==='workshop'&&s.actors.some(a=>actorScene(s,a)!=='expedition'&&teaAvailable(s,c,a)),
         gifted:Object.fromEntries(Object.entries(p?.gifted??{}).map(([id,gifts])=>[id,[...gifts]])),
-        duos:(defs?.duos??[]).map(d=>{const shared=sharedDeliveries(s,d),unlocked=p?.duos?.includes(d.id)??false;return {id:d.id,actors:[...d.actors] as [string,string],title:d.title,titleEn:d.titleEn,desc:d.desc,descEn:d.descEn,sharedDeliveries:shared,unlocked,canUnlock:!unlocked&&shared>=d.minDeliveries&&duoPresent(s,d)&&d.actors.every(id=>{const a=s.actors.find(a=>a.id===id);return a&&!livingOccupied(s,a);})};}),
+        duos:(defs?.duos??[]).map(d=>{const shared=sharedDeliveries(s,d),unlocked=p?.duos?.includes(d.id)??false;return {id:d.id,actors:[...d.actors] as [string,string],title:d.title,titleEn:d.titleEn,desc:d.desc,descEn:d.descEn,sharedDeliveries:shared,unlocked,canUnlock:!unlocked&&shared>=d.minDeliveries&&duoPresent(s,d)&&d.actors.every(id=>{const a=s.actors.find(a=>a.id===id);return a&&!livingOccupied(s,c,a);})};}),
         threads,unreadThreads:threads.filter(t=>t.chosenReply===null).length};
 }
 // Shared resolution/preview predicates; no allocation or RNG work for legacy sessions.

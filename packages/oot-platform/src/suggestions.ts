@@ -1,4 +1,4 @@
-import {dispatchCommand,forecastAssignment} from 'oot-core';
+import {availability,dispatchCommand,forecastAssignment} from 'oot-core';
 import type {Content,Member,State} from 'oot-core';
 import type {WorkerSnapshot} from './checkpoint-contract.js';
 import {EXPERIENCE_CONTRACT} from './checkpoint-contract.js';
@@ -13,7 +13,7 @@ export function suggestAssignmentsFromSnapshot(c:Content,snapshot:WorkerSnapshot
  const acceptance=job.status==='posted'?dispatchCommand(source,{type:'accept',job:jobId},c):null;
  if(acceptance?.error)return empty(acceptance.error);
  const state:State=acceptance?.state??source;
- const members:Member[]=state.actors.filter(a=>a.busyUntil<=state.absoluteSlot&&!state.jobs.some(j=>j.id!==jobId&&['accepted','working','review','waiting'].includes(j.status)&&j.team.some(m=>m.character===a.id)))
+ const members:Member[]=state.actors.filter(a=>availability(state,c,a,'assign',jobId).legal)
   .sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0).flatMap(a=>c.versions.find(v=>v.id===a.version)!.modes.slice().sort().map(mode=>({character:a.id,role:'worker' as const,mode})));
  const seen=new Set<string>(),valid:{id:string;team:Member[];forecast:ReturnType<typeof forecastAssignment>;cash:number}[]=[];
  let evaluated=0,truncated=false;
@@ -23,7 +23,9 @@ export function suggestAssignmentsFromSnapshot(c:Content,snapshot:WorkerSnapshot
   const r=dispatchCommand(state,{type:'assign',job:jobId,team},c);if(r.error)return true;
   const assigned=r.state.jobs.find(j=>j.id===jobId)!;const forecast=forecastAssignment(r.state,c,assigned);
   // Token purchases are half a cash unit each, and only current-slot shortfall is immediate cash demand.
-  const cash=Math.ceil(Math.max(0,forecast.firstSlot.cloud-state.quota-state.purchased))*.5;
+  const {cloud,available}=forecast.firstSlot;
+  const shortage=available?Math.round((cloud-available.cloud)*100)/100:cloud-state.quota-state.purchased;
+  const cash=Math.ceil(Math.max(0,shortage))*.5;
   valid.push({id,team:team.map(m=>({...m})),forecast,cash});return true;
  }
  if(draft.team.length)evaluate(draft.team);

@@ -1,4 +1,4 @@
-import type { Member } from '../model.js';
+import type { Member, State } from '../model.js';
 
 export type CityStream = 'market' | 'rival' | 'client' | 'intel' | 'defense' | 'demo';
 export type CityRng = Record<CityStream, { cursor: number; draws: number }>;
@@ -80,6 +80,7 @@ export interface RivalStudioState {
     id: string; cashCents: number; capacity: number; projects: RivalProject[]; specialty: string[];
     reputation: number; pressure: number; relation: number; recentActions: string[];
 }
+// targetWP and normalizedRefWP are hundredths. progress and weighted use Job units.
 export interface DemoState {
     id: string; style: DemoStyle; tier: DemoTier; team: DemoMember[]; targetWP: number;
     progress: number; weighted: number; defects: number; quality: number;
@@ -116,6 +117,7 @@ export interface IntelReport {
     payload: { budgetCents?: [number, number]; tags: string[]; constraints: string[]; riskKeys: string[]; intentBand?: string };
 }
 export interface CityState {
+    attendance?: Record<string,{owner:string;position:number;until:number;energyBefore:number;energyAfter:number}>;
     schemaVersion: 1; unlockedAtSlot: number; lastResolvedSlot: number; nextSerial: number;
     rng: CityRng; market: MarketState; organizations: Record<string, OrganizationState>;
     rivals: Record<string, RivalStudioState>; tenders: Record<string, TenderState>;
@@ -123,4 +125,13 @@ export interface CityState {
     assets: Record<string, { templateFamily: string; evidenceIds: string[] }>;
     achievements: { legacyWin: boolean; majorDelivered: boolean };
     history: { eventId: string; slot: number; kind: string; tenderId?: string; jobId?: string }[];
+}
+
+// Only current production holds long-term seats. Serialized map order never sets priority.
+export function activeDemos(s:State) {
+    const tenders=s.campaign?.city?.tenders;
+    if(!tenders)return [];
+    return Object.values(tenders).filter((t):t is TenderState & {demo:DemoState}=>
+        t.status==='building' && !!t.demo && s.absoluteSlot<t.closeSlot && t.demo.progress<t.demo.targetWP/100)
+        .sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
 }

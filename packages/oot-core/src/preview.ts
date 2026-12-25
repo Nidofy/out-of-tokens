@@ -1,6 +1,6 @@
 import type { Content, State, Job } from './model.js';
 import { activeJobDuos, duoValue, effectiveVersion, needsFactor } from './campaign.js';
-import { estimateResources } from './city/scheduler.js';
+import { estimateResources, scheduleWork } from './city/scheduler.js';
 
 // Scenario projection only: freeze personal condition, assume resources are supplied,
 // no events/new defects/rework. Never read or advance RNG. Only this phase is planned.
@@ -8,7 +8,10 @@ export function forecastAssignment(s: State, c: Content, job: Job) {
     const j = {...job}, horizon = 112;
     let cloud = 0, local = 0, workSlots = 0, completion: number | null = null;
     let capacityRisk = false;
-    const firstSlot = estimateResources(s, c, j, true);
+    const plan=s.campaign?.city?scheduleWork({...s,jobs:s.jobs.map(item=>item.id===job.id?job:item)},c):undefined;
+    const firstSlot = estimateResources(s,c,j,true,plan);
+    const supply=firstSlot.available;
+    if(supply)capacityRisk=firstSlot.local>supply.local;
     // Personal stats stay frozen, but an already scheduled shift is known.
     const projectedActors = s.overtime.length ? s.actors.map(a =>
         s.overtime.includes(a.id) ? {...a, lastOvertimeSlot: s.absoluteSlot} : a) : s.actors;
@@ -30,7 +33,7 @@ export function forecastAssignment(s: State, c: Content, job: Job) {
         const v = effectiveVersion(s,c,a,m.mode);
         return {character:a.id,energy:a.energy,mood:a.mood,overloaded:a.load>v.context,needs:needsFactor(s,a.id)<1};
     });
-    return {firstSlot, completion, workSlots, horizon, cloud:Math.round(cloud*100)/100,local:Math.round(local*100)/100,electricity:Math.round(local*10)/100,
+    return {...(plan?{stops:plan.stops}:{}),firstSlot, completion, workSlots, horizon, cloud:Math.round(cloud*100)/100,local:Math.round(local*100)/100,electricity:Math.round(local*10)/100,
         quality:completion===null?null:[cap(base-5),cap(base+5)],
-        risks:{noProgress:completion===null,late:completion!==null&&completion>job.deadline,capacity:capacityRisk,cloud:firstSlot.cloud>s.quota+s.purchased,hidden:job.hidden>0,condition:conditions.some(a=>a.energy<60||a.mood<50||a.overloaded||a.needs)},conditions};
+        risks:{noProgress:completion===null,late:completion!==null&&completion>job.deadline,capacity:capacityRisk,cloud:firstSlot.cloud>(supply?.cloud??s.quota+s.purchased),hidden:job.hidden>0,condition:conditions.some(a=>a.energy<60||a.mood<50||a.overloaded||a.needs)},conditions};
 }

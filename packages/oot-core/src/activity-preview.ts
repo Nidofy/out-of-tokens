@@ -1,3 +1,4 @@
+import { scheduleWork } from './city/scheduler.js';
 import type { Command, Content, State } from './model.js';
 import { actorScene } from './campaign.js';
 import { dispatchCommand, prepareClarification } from './simulation.js';
@@ -33,5 +34,6 @@ export function activityEffects(s: State, c: Content, command: Command) {
             skipsNightRecovery:s.absoluteSlot%4===3&&(occupied||joinsOvertime),
             relocatesTo:relocated?actorScene(next,after):null, energy,mood,affinity}];
     });
-    return { error, cash:s.cash-next.cash, research:(s.campaign?.research??0)-(next.campaign?.research??0), actors };
+    const plan=next.campaign?.city&&!error?scheduleWork(next,c):undefined;
+    return { ...(plan?{stops:plan.stops}:{}),error, cash:s.cash-next.cash, research:(s.campaign?.research??0)-(next.campaign?.research??0), actors };
 }

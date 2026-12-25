@@ -250,6 +250,7 @@ export interface Result {
     error: string | null;
 }
 export interface ResourceEntry {
+    role?: Member['role'];
     slot: number;
     job: string;
     character: string;
