@@ -2,7 +2,7 @@
 
 [总入口](M6_PRODUCT_SPEC.md)　[任务顺序](M6_ROADMAP.md)　[接口](M6_SYSTEM_DESIGN.md)　[验收编号](M6_ACCEPTANCE.md)
 
-**裁决 · 2026-12-25**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。[D064](DECISIONS.md) 已登记 R00、R01 和 G0 PASS。**R10 已按授权完成本地检查，保持新动作关闭。** [D065 补遗](M6_DECISIONS.md)及 [D066](DECISIONS.md)已执行，[本轮证据](../harness/m6/R10/df87a9f/summary.md)。[独立来件](../harness/reviews/m6-r10-ad96776-t4.md)与 D067 已登记。R11、R12 审查修订和 [R13 候选 098abb6](../harness/reviews/m6-r13-098abb6-packet.md)已通过本地验证。[第 06 项补充范围](M6_DECISIONS.md)已串行核对。098abb6 的独立复核为 HOLD。D078 已修订，固定提交复验前保持关闭。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
+**裁决 · 2026-12-25**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。[D064](DECISIONS.md) 已登记 R00、R01 和 G0 PASS。**R10 已按授权完成本地检查，保持新动作关闭。** [D065 补遗](M6_DECISIONS.md)及 [D066](DECISIONS.md)已执行，[本轮证据](../harness/m6/R10/df87a9f/summary.md)。[独立来件](../harness/reviews/m6-r10-ad96776-t4.md)与 D067 已登记。R11、R12 审查修订和 [R13 候选 098abb6](../harness/reviews/m6-r13-098abb6-packet.md)已通过本地验证。[第 06 项补充范围](M6_DECISIONS.md)已串行核对。098abb6 的独立复核为 HOLD。D078 修订已通过本地固定复验。R14 采用 full 显式入口，Web 默认保持关闭。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
 
 **持续执行交接**　每次恢复先读 AGENTS、STATUS、最新固定包和最近的门禁记录，再对照 git status/log。保留当前卡、输入 SHA、可改路径、最后一条成功命令、失败轨迹、剩余阻塞与下一步。单次只推进依赖已满足的卡，不以会话持续时间、旧版结论或模型名称替代签审。通过 G0 后第一张产品卡为 R10。不能将同一实施会话自测登记为 T4。
 
@@ -145,6 +145,8 @@ T0 另维护台账、证据及检查点。禁止改 Persistence、Content、生�
 2026-12-25 **R13 第三步 CLI 分流与候选集成本地通过。** T4-R01-06 已在 Core、Web 与 CLI 分流。735 项全检和三端包清单通过。下一步固定候选供独立审查。 [证据](../harness/m6/R13/5c3c7ba/cli-gate-03/summary.md)。[入口 5c3c7ba](../harness/reviews/m6-r13-5c3c7ba-packet.md)。
 
 2026-12-25 **R13 审查修订。** 098abb6 收到 HOLD。1 项 P1 与 4 项 P2 有反例和修订，P3 已校正文档、分步预览与排序，体积跟踪归 R15。36 项定向、748 项全检通过。下一步在新提交复验后接 R14 显式 full 入口，Web 默认保持 office-2。 [证据](../harness/m6/R13/21f3193/followup-01/summary.md)。[入口 098abb6](../harness/reviews/m6-r13-098abb6-packet.md)。
+
+2026-12-25 **R13 [b0fa06b](../harness/reviews/m6-r13-b0fa06b-packet.md) 固定提交复验。** 748 项全检、36 项定向、两版离线迁移、三端兼容和旧入口隔离通过。按来件与用户指令进入 R14，在显式 full 配置使用新版城市规则。Web 默认仍为 office-2。 [实测](../harness/m6/R13/b0fa06b/record-01/summary.md)。
 
 - **目标与依赖**　R11 与 R12 合格后，按“领域交易 → 存档 → 平台 → 统一启用”串行交付。
 - **修改与禁止**　城市交易、平台接线、继承接线、内容接线、包与离线组（仅迁移部分，第二步 Web 构建与包测试归 T2）。T1 另写 Core/chapter-goal、finale、projects、clock、events（仅 `applyEffects` 的 work 分支接入 §5 偶发增量，不改卡面、触发与抽数）、city/market、client-state、rival-policy、rival-economy、intelligence、scheduler、availability、clone。T1 另准串行更新 [CLI 迁移用例](../apps/sim-cli/persistence-migration.test.ts) 中跨版本的来源、严格拒绝、v2 目标与切档断言，保留其余测试。
