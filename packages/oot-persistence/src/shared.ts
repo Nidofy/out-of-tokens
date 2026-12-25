@@ -1,3 +1,5 @@
+import {applyV2} from './migration-v2.js';
+import type {MigrationV2} from './legacy-export.js';
 import { createInitialState, dispatchCommand, engineVersion } from 'oot-core';
 import type { Content, Skill, State } from 'oot-core';
 
@@ -27,6 +29,7 @@ export interface MigrationCampaignSnapshot {
 }
 
 export interface MigrationSnapshot {
+    v2?: MigrationV2;
     seed: number;
     cash: number;
     debtPaid: boolean;
@@ -95,6 +98,13 @@ export function simulationContent(c: Content): unknown {
         })),
         balance: c.balance,
         campaign: c.campaign ? {
+            ...(c.campaign.city?.rules ? {city:{
+                rules:c.campaign.city.rules,
+                organizations:c.campaign.city.organizations.map(o=>({
+                    id:o.id,kind:o.kind,districtId:o.districtId,policyId:o.policyId,templateIds:o.templateIds,
+                    preferences:o.preferences,weights:o.weights
+                }))
+            }} : {}),
             initial: c.campaign.initial,
             maxHardware: c.campaign.maxHardware,
             maxChapter: c.campaign.maxChapter,
@@ -209,6 +219,8 @@ const clampNum = (v: unknown, min: number, max: number, fallback: number): numbe
     typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : fallback;
 
 export function applyMigrationSnapshot(c: Content, snap: MigrationSnapshot): State {
+    if ('v2' in snap) return applyV2(c,snap);
+    if (c.campaign?.city?.rules || 'migrationVersion' in snap) throw Error('MIGRATION_UNAVAILABLE');
     const seed = Number.isSafeInteger(snap.seed) ? snap.seed : 1;
     const base = createInitialState(c, seed);
     base.cash = Math.round(clampNum(snap.cash, 0, 1e9, base.cash) * 100) / 100;
@@ -318,6 +330,7 @@ export function applyMigrationSnapshot(c: Content, snap: MigrationSnapshot): Sta
 }
 
 export function replay(c: Content, seed: number, commands: unknown[], baseSnapshot?: MigrationSnapshot): State {
+    if(baseSnapshot?.v2&&baseSnapshot.seed!==seed)throw Error('HASH_MISMATCH');
     let state = baseSnapshot ? applyMigrationSnapshot(c, baseSnapshot) : createInitialState(c, seed);
     for (const command of commands) {
         const r = dispatchCommand(state, command, c);
@@ -329,6 +342,7 @@ export function replay(c: Content, seed: number, commands: unknown[], baseSnapsh
 }
 
 export interface EncodeExtras {
+    baseSnapshotHash?: string;
     rulesHash?: string;
     snapshot?: MigrationSnapshot;
     snapshotHash?: string;
@@ -350,6 +364,7 @@ export function encode(
         contentHash,
         ...(extras?.rulesHash ? { rulesHash: extras.rulesHash } : {}),
         seed,
+        ...(extras?.baseSnapshot?.v2 ? {migrationVersion:2,baseSnapshotHash:extras.baseSnapshotHash}:{}),
         ...(extras?.baseSnapshot ? { baseSnapshot: extras.baseSnapshot } : {}),
         commands,
         stateHash,
@@ -368,6 +383,7 @@ export function decode(
     seed: number;
     commands: unknown[];
     stateHash: unknown;
+    baseSnapshotHash?: string;
     baseSnapshot?: MigrationSnapshot;
 } {
     const data: unknown = JSON.parse(text);
@@ -378,9 +394,15 @@ export function decode(
         || (rulesHash !== undefined && isSha256Hex(v.contentHash) && isSha256Hex(v.rulesHash) && v.rulesHash === rulesHash);
     if (v.schemaVersion !== 1 || v.engineVersion !== engineVersion || v.contentVersion !== c.version || !contentCompatible)
         throw Error('INCOMPATIBLE_SAVE');
+    if (c.campaign?.city?.rules&&'rulesHash' in v&&v.rulesHash!==rulesHash)throw Error('INCOMPATIBLE_SAVE');
     if (typeof v.seed !== 'number' || !Array.isArray(v.commands) || v.commands.length > 100000)
         throw Error('INVALID_SAVE');
     const baseSnapshot = v.baseSnapshot && typeof v.baseSnapshot === 'object' ? v.baseSnapshot as MigrationSnapshot : undefined;
+    if ('migrationVersion' in v || baseSnapshot?.v2 || 'baseSnapshotHash' in v || (c.campaign?.city?.rules && 'baseSnapshot' in v)) {
+        if (v.migrationVersion!==2 || !baseSnapshot?.v2 || baseSnapshot.v2.migrationVersion!==2 ||
+            !isSha256Hex(v.baseSnapshotHash)) throw Error('INCOMPATIBLE_SAVE');
+        return {seed:v.seed,commands:v.commands,stateHash:v.stateHash,baseSnapshot,baseSnapshotHash:v.baseSnapshotHash};
+    }
     return { seed: v.seed, commands: v.commands, stateHash: v.stateHash, ...(baseSnapshot ? { baseSnapshot } : {}) };
 }
 

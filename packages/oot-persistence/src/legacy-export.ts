@@ -1,0 +1,71 @@
+import type {Content, State, Furniture} from 'oot-core';
+import type {MigrationSnapshot} from './shared.js';
+
+export const legacySources = [
+    {sourceEngine:'0.16.0',sourceSHA:'2f865162d9c7c657378afb3b7ce6739c87f127a2'},
+    {sourceEngine:'0.16.4',sourceSHA:'3f9dd438aef11a2e8460ff457692a301e8172c32'}
+].map(source=>({...source,sourceContent:'office-2',
+    sourceContentHash:'6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116',
+    sourceRulesHash:'20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067',
+    protocol:1,mapping:2,targetEngine:'0.17.0-dev.r10',targetContent:'office-2-city-v1'}));
+
+export type LegacySource=typeof legacySources[number];
+export type LegacyAsset=LegacySource & {path:string;hash:string;bytes:number};
+export interface LegacyRequest {requestId:string;text:string;sourceTextHash:string;source:LegacySource}
+export const migrationResets=['jobs','pending','fallback','schedule','rng','training','deployments','unfinishedProjects',
+    'reservations','market','negotiations','loan','advances','electricity','energy','mood','incidents','history'] as const;
+export interface MigrationV2 extends LegacySource {
+    migrationVersion:2;sourceTextHash:string;sourceStateHash:string;sourceAbsoluteSlot:number;debtDue:56;
+    cashCents:number;loanCents:number;advanceCents:number;liquidCents:number;electricityCents:number;netCents:number;
+    bankrupt:boolean;quota:number;purchased:number;graceWeek:number|null;
+    phase:boolean;qualified:boolean;legacyWin:boolean;majorDelivered:boolean;
+    completedProjectIds:string[];chatLog:Record<string,number>;office:{items:Furniture[];nextId:number};
+    resets:readonly string[];
+}
+export interface LegacyResponse {
+    requestId:string; snapshot:MigrationSnapshot & {v2:MigrationV2};snapshotHash:string;
+}
+export function identifyLegacy(text:string):LegacySource {
+    const v=JSON.parse(text);
+    const row=legacySources.find(r=>v?.schemaVersion===1&&v.engineVersion===r.sourceEngine&&v.contentVersion===r.sourceContent&&
+        v.contentHash===r.sourceContentHash&&(!('rulesHash' in v)||v.rulesHash===r.sourceRulesHash));
+    if(!row)throw Error('INCOMPATIBLE_SAVE');
+    if(!Array.isArray(v.commands)||!v.stateHash||'baseSnapshot' in v||'migrationVersion' in v)
+        throw Error('MIGRATION_UNAVAILABLE');
+    return {...row};
+}
+export function legacyPreview(text:string) {
+    const v=JSON.parse(text),p=v?.snapshot?.campaign;
+    return {legacyEconomy:true,chapter:Number.isSafeInteger(p?.chapter)?Number(p.chapter):null,
+        completed:Array.isArray(p?.completed)?(p.completed as unknown[]).filter(Number.isSafeInteger):[],
+        missing:['verifiedBalance','office','projects','clock','history']};
+}
+export async function digestBytes(data:ArrayBuffer){
+    const digest=await globalThis.crypto.subtle.digest('SHA-256',data);
+    return Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+}
+export const digestText=(text:string)=>digestBytes(new TextEncoder().encode(text).buffer);
+
+// Bundled as a data adapter inside each old engine. No runtime imports from today's engine.
+export function progressOf(s:State,c:Content,source:LegacySource,sourceTextHash:string,sourceStateHash:string,liquid:number):MigrationV2 {
+    const p=s.campaign!,office=p.office!,chapter=p.chapter,slot=s.absoluteSlot;
+    const cents=(v:number)=>Math.round(v*100);
+    const delivered=s.jobs.filter(j=>j.posted>=p.chapterStarted&&j.status==='delivered');
+    const final=delivered.map(job=>({job,t:c.commissions.find(t=>t.id===job.template)!}));
+    const advanceCents=s.jobs.filter(j=>['working','accepted','waiting','review'].includes(j.status))
+        .reduce((n,j)=>n+cents(j.advance),0);
+    const liquidCents=cents(liquid),electricityCents=cents(s.electricity);
+    return {...source,migrationVersion:2,sourceTextHash,sourceStateHash,sourceAbsoluteSlot:slot,debtDue:56,
+        cashCents:cents(s.cash),loanCents:cents(s.loan),advanceCents,liquidCents,electricityCents,
+        netCents:liquidCents-electricityCents,bankrupt:s.bankrupt,quota:s.quota,purchased:s.purchased,
+        graceWeek:s.loanGraceWeek===Math.floor(slot/28)?s.loanGraceWeek:null,
+        phase:chapter===0&&s.jobs.some(j=>j.phase>0),
+        qualified:final.some(({job,t})=>chapter===1&&t.delivery==='multi'&&job.phase>=2&&job.quality>=75||
+            chapter===2&&t.delivery==='retainer'&&job.phase>=3&&job.quality>=80),
+        legacyWin:p.finale!.bids.some(b=>b.won),
+        majorDelivered:chapter===3&&final.some(({t})=>!t.offerOnly&&(t.phases??1)>=2&&
+            (t.delivery==='multi'||t.delivery==='retainer')),
+        completedProjectIds:Object.entries(p.projects!).filter(([,v])=>v.completed).map(([id])=>id),
+        chatLog:{...p.chatLog},office:{items:office.items.map(({id,kind,slot})=>({id,kind,slot})),nextId:office.nextId},
+        resets:[...migrationResets]};
+}

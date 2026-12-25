@@ -119,3 +119,5 @@ D071（2026-12-25）依用户要求从[R11 固定修订 a3f3ae6](../harness/revi
 D072（2026-12-25）机构定义只复制白名单和各自数组。信任和压力基准仅供客户初始化。校验含承接比例分子的乘积，运行时按精确比值末端半入。单轮 D.max 取可达到的 +3，多轮最高为 +6。R20 再扩为通用引用表。[证据](../harness/m6/R12/43c14ca/followup-01/summary.md)。
 
 D073（2026-12-25）初次入城和显式映射可发首公告。旧邀请 ID 为 UNKNOWN_FALLBACK，过期 FALLBACK_EXPIRED，已处理 FALLBACK_CLOSED，资格不再满足 FALLBACK_INELIGIBLE。仅未开启规则或尚未入城报告 CITY_LOCKED。R13 领域能力限显式传入切片的测试。[证据](../harness/m6/R13/b5fc7bc/transactions-01/summary.md)。
+
+D074（2026-12-25）仅候选 office-2-city-v1 接受已登记的完整原始来源。旧 v1 起点无前史时只提供预览。确认前不占槽，确认只向空手动槽写一次，不触发加载。两份旧版闭包固定原 Git 对象和锁定依赖，使用项目构建的可信发行清单。生产仍为 office-2，R15 负责迁移界面、载入保护和冷启动。[证据](../harness/m6/R13/5c2a8e3/migration-02/summary.md)。

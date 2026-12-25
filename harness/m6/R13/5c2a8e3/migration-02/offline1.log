@@ -1,0 +1,18 @@
+503 MIGRATION_UNAVAILABLE
+bad LEGACY_RESOURCE_MISMATCH
+cancel MIGRATION_STALE
+timeout MIGRATION_TIMEOUT
+controller MIGRATION_STALE
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Failed to fetch
+    at Zp (<anonymous>:55:299169)
+    at async eval (eval at evaluate (:311:30), <anonymous>:7:27)
+    at async <anonymous>:337:30
+    at D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\harness\m6\R13\5c2a8e3\migration-02\offline.mjs:76:29 {
+  log: []
+}
+
+Node.js v24.16.0

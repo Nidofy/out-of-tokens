@@ -3,7 +3,7 @@ export type WritableSlot = typeof manualSlots[number] | 'auto';
 export const saveSlots = [...manualSlots, 'auto', 'backup-1', 'backup-2', 'backup-3', 'backup-4', 'backup-5'] as const;
 export type SaveSlot = typeof saveSlots[number];
 export type WritePolicy = 'checkpoint' | 'boundary';
-export interface SaveMeta { lineageId: string }
+export interface SaveMeta { lineageId: string; migration?: {sourceHash:string;slot:SaveSlot|'file';revision:number} }
 export interface StoredSave {
     id: SaveSlot;
     text: string;
@@ -96,6 +96,60 @@ export class BrowserSaves {
         });
         this.channel?.postMessage({ id, revision });
         return revision;
+    }
+    /** Confirmation only. Never rotates the boundary head or replaces the current session. */
+    async writeMigration(target:typeof manualSlots[number], text:string, lineageId:string, source:StoredSave|string,
+                         current:()=>boolean, signal:AbortSignal, timeoutMs=10000):Promise<number> {
+        if(!manualSlots.includes(target)||!lineageId.trim()||!text||text.length>8000000)throw Error('INVALID_SLOT');
+        const original=typeof source==='string'?null:structuredClone(source);
+        if(original&&(!saveSlots.includes(original.id)||original.id===target))throw Error('INVALID_SLOT');
+        const raw=typeof source==='string'?source:source.text;
+        const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw));
+        const sourceHash=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+        const envelope=JSON.parse(text);
+        if(envelope.migrationVersion!==2||envelope.baseSnapshot?.v2?.sourceTextHash!==sourceHash)
+            throw Error('HASH_MISMATCH');
+        const meta:SaveMeta={lineageId,migration:{sourceHash,slot:original?.id??'file',revision:original?.revision??0}};
+        const record:StoredSave={id:target,text,meta,revision:1,savedAt:Date.now()};
+        const db=await this.db;
+        if(signal.aborted||!current())throw Error('MIGRATION_STALE');
+        try {
+            await new Promise<void>((resolve,reject)=>{
+                const tx=db.transaction('slots','readwrite'),store=tx.objectStore('slots');
+                let failure:Error|undefined;
+                function abort(reason:string){
+                    failure=Error(reason);
+                    try{tx.abort()}catch{ /* transaction may already be committing */ }
+                }
+                const cancel=()=>abort('MIGRATION_STALE');
+                signal.addEventListener('abort',cancel,{once:true});
+                const timer=setTimeout(()=>abort('STORAGE_TIMEOUT'),timeoutMs);
+                const cleanup=()=>{clearTimeout(timer);signal.removeEventListener('abort',cancel)};
+                tx.onabort=()=>{cleanup();reject(failure??tx.error??Error('STORAGE_WRITE_FAILED'))};
+                tx.oncomplete=()=>{cleanup();resolve()};
+                const before=original?store.get(original.id):null;
+                const destination=store.get(target);
+                destination.onsuccess=()=>{
+                    try{
+                        if(signal.aborted||!current())return cancel();
+                        const live=before?.result as StoredSave|undefined;
+                        if(destination.result!==undefined||original&&(!live||live.id!==original.id||
+                            live.revision!==original.revision||live.text!==original.text||
+                            Object.hasOwn(live.meta??{},'lineageId')!==Object.hasOwn(original.meta??{},'lineageId')||
+                            live.meta?.lineageId!==original.meta?.lineageId))return abort('SAVE_CONFLICT');
+                        store.add(record).onsuccess=()=>{if(signal.aborted||!current())cancel()};
+                    }catch{cancel()}
+                };
+            });
+        }catch(error){
+            const after=await this.read(target);
+            if(!after)throw error;
+            if(after.text!==text||after.meta?.lineageId!==lineageId||after.savedAt!==record.savedAt||
+                after.meta?.migration?.sourceHash!==sourceHash||after.revision!==1||
+                error instanceof Error&&error.message==='SAVE_CONFLICT')throw Error('SAVE_CONFLICT');
+        }
+        this.channel?.postMessage({id:target,revision:1});
+        return 1;
     }
     async close() { this.channel?.close(); (await this.db).close(); }
 }

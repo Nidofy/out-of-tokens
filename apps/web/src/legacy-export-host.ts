@@ -1,0 +1,78 @@
+import {legacyRequest,verifyLegacyAsset,finishLegacy,hashBrowser,hashRulesBrowser} from 'oot-persistence/browser';
+import type {LegacyAsset} from 'oot-persistence/browser';
+import type {BrowserSaves,StoredSave,manualSlots} from 'oot-platform';
+import type {Content} from 'oot-core';
+import {runIsolated} from './legacy-export-worker.js';
+
+declare const __OOT_LEGACY__:LegacyAsset[];
+interface Context {
+    saves:BrowserSaves;
+    current:()=>boolean;
+    signal:AbortSignal;
+    timeoutMs?:number;
+}
+
+// The build embeds the trusted rows. No asset URL or digest comes from the save.
+export async function previewLegacy(c:Content,input:StoredSave|string,context:Context){
+    const controller=navigator.serviceWorker?.controller;
+    const original=structuredClone(input),text=typeof original==='string'?original:original.text;
+    const task=new AbortController(),{signal}=task;
+    const cancel=()=>task.abort(Error('MIGRATION_STALE'));
+    const timer=setTimeout(()=>task.abort(Error('MIGRATION_TIMEOUT')),context.timeoutMs??15000);
+    const current=()=>!signal.aborted&&!context.signal.aborted&&context.current()&&controller===navigator.serviceWorker?.controller;
+    const dispose=()=>{
+        clearTimeout(timer);
+        context.signal.removeEventListener('abort',cancel);
+        navigator.serviceWorker?.removeEventListener('controllerchange',cancel);
+        cancel();
+    };
+    const check=()=>{signal.throwIfAborted();if(!current())throw Error('MIGRATION_STALE')};
+    const unchanged=async ()=>{
+        if(typeof original!=='string'){
+            const live=await context.saves.read(original.id);
+            if(!live||live.revision!==original.revision||live.text!==original.text||
+                live.meta?.lineageId!==original.meta?.lineageId||
+                Object.hasOwn(live.meta??{},'lineageId')!==Object.hasOwn(original.meta??{},'lineageId'))throw Error('SAVE_CONFLICT');
+        }
+        check();
+    };
+    context.signal.addEventListener('abort',cancel,{once:true});
+    navigator.serviceWorker?.addEventListener('controllerchange',cancel,{once:true});
+    try{
+        await unchanged();
+        const [request,contentHash,rulesHash]=await Promise.all([
+            legacyRequest(c,text,crypto.randomUUID()),hashBrowser(c),hashRulesBrowser(c)
+        ]);
+        const asset=__OOT_LEGACY__.find(x=>x.sourceSHA===request.source.sourceSHA);
+        if(!asset)throw Error('MIGRATION_UNAVAILABLE');
+        async function checkBuild(){
+            if(contentHash!==await hashBrowser(c)||rulesHash!==await hashRulesBrowser(c))throw Error('MIGRATION_STALE');
+            await unchanged();
+        }
+        check();
+        const url=new URL(asset.path,document.baseURI);
+        const response=await fetch(url,{signal,mode:'same-origin',redirect:'error'});
+        if(!response.ok)throw Error('MIGRATION_UNAVAILABLE');
+        const bytes=await response.arrayBuffer();
+        await verifyLegacyAsset(request.source,asset,bytes);
+        check();
+        const reply=await runIsolated(bytes,request,signal);
+        await checkBuild();
+        const {baseSnapshot,converted,snapshotHash}=await finishLegacy(c,request,reply);
+        await checkBuild();
+        clearTimeout(timer);
+        let claimed=false;
+        return {baseSnapshot,snapshotHash,converted,dispose,requestId:request.requestId,
+            async confirm(target:typeof manualSlots[number]){
+                if(claimed)throw Error('MIGRATION_STALE');
+                claimed=true;
+                try{
+                    await checkBuild();
+                    return await context.saves.writeMigration(target,converted,crypto.randomUUID(),original,current,signal);
+                }finally{dispose()}
+            }};
+    }catch(error){
+        const reason=signal.aborted?signal.reason:error;
+        dispose();throw reason;
+    }
+}

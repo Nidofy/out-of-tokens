@@ -9,12 +9,19 @@ import { liquidCash, round } from './economy.js';
 const check = (ok: unknown, error: string) => { if (!ok) throw Error(error); };
 const cap = (n: number) => Math.max(0, Math.min(100, n));
 export const newRelation = (): Relation => ({ xp: 0, affinity: 0, location: null, locationUntil: 0, training: null, bonuses: {}, stories: [], stress: 0, hunger: 0 });
+export function capacityForCompute(c: Content, level: number): number {
+    const value = [c.balance?.localCapacity ?? 120, 200, 800, 3000, 10000, 24000][level];
+    if (value === undefined) throw Error('INVALID_COMPUTE_LEVEL');
+    return value;
+}
 export function initialCampaign(c: Content): CampaignState {
     return { ...(c.campaign?.office?{office:initialOffice()}:{}), ...(c.campaign?.projects?{projects:{}}:{}), ...((c.campaign?.maxChapter??0)>=4?{finale:{ending:null,endless:false,endlessAt:0,expeditions:[],souvenirs:[],bids:[],challengeWeek:0,challengeWins:[]}}:{}), chapterStarted: 0, clarifyRng: 1, subscription: 0, incidents: [], chapter: 0, chapterZero: 'pending', completed: [], scene: 'workshop', research: 0, software: [], hardware: { office: 0, compute: 0, storage: 0, network: 0 }, unlocked: c.versions.filter((v, i, all) => all.findIndex(x => x.character === v.character) === i).map(v => v.id), relations: Object.fromEntries(c.campaign!.initial.map(id => [id, newRelation()])) };
 }
 export function cloneCampaign(p: CampaignState): CampaignState {
     return {
         ...publicCampaign(p),
+        ...(p.completedProjectIds ? {completedProjectIds:[...p.completedProjectIds]} : {}),
+        ...(p.inheritedDelivery ? {inheritedDelivery:{...p.inheritedDelivery}} : {}),
         clarifyRng:p.clarifyRng,
         ...(p.city ? {city:cloneCity(p.city)} : {}),
         ...(p.fallback ? {fallback:cloneFallback(p.fallback)} : {}),
@@ -44,7 +51,7 @@ export function tickCampaign(s: State) {
         b[t.skill] = (b[t.skill] ?? 0) + 1;
         r.training = null;
     }
-    if (s.absoluteSlot >= 56 && p.chapterZero !== 'passed') p.chapterZero = s.debtPaid && liquidCash(s) >= 0 && s.jobs.some(j => j.phase > 0) ? 'passed' : 'missed';
+    if (s.absoluteSlot >= 56 && p.chapterZero !== 'passed') p.chapterZero = s.debtPaid && liquidCash(s) >= 0 && (s.jobs.some(j => j.phase > 0) || p.inheritedDelivery?.phase) ? 'passed' : 'missed';
 }
 const actions = ['tea', 'duo', 'chat-reply', 'project-start', 'project-next', 'visit', 'chat', 'gift', 'meal', 'study', 'recall', 'recruit', 'unlock', 'switch', 'train', 'align', 'software', 'hardware', 'chapter', 'story', 'subscribe', 'expedition', 'ending', 'endless', 'bid', 'challenge', 'accept-fallback', 'decline-fallback'];
 export function parseCampaign(v: Record<string, unknown>): Extract<Command, { type: 'campaign' }> {
@@ -112,14 +119,14 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
         const key = cmd.id as keyof typeof p.hardware, level = p.hardware[key];
         check(key!=='office'||!p.office,'USE_OFFICE_LAYOUT');
         check(level < spec.maxHardware, 'MAX_LEVEL'); pay([600, 1800, 4500, 10000, 24000][level]!); p.hardware[key]++;
-        if (key === 'compute') s.localCapacity = [120, 200, 800, 3000, 10000, 24000][p.hardware.compute]!;
+        if (key === 'compute') s.localCapacity = capacityForCompute(c, p.hardware.compute);
         return;
     }
     if (cmd.action === 'chapter') {
         const ready = chapterGoal(s,c).ready;
         check(!p.completed.includes(p.chapter) && ready, 'CHAPTER_LOCKED');
         p.completed.push(p.chapter);
-        if(p.chapter < (spec.maxChapter ?? 0)) {p.chapter++;p.chapterStarted=s.absoluteSlot;}
+        if(p.chapter < (spec.maxChapter ?? 0)) {p.chapter++;p.chapterStarted=s.absoluteSlot;delete p.inheritedDelivery;}
         return;
     }
     if (cmd.action === 'subscribe') {

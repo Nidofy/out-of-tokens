@@ -18,3 +18,6 @@ export { availability, eligibleHeads, restEligible } from './city/availability.j
 export type { WorkStop } from './city/scheduler.js';
 
 export {enterCity} from './city/market.js';
+
+export {capacityForCompute} from './campaign.js';
+export {observeFallback} from './chapter-goal.js';

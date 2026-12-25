@@ -1,0 +1,15 @@
+[0] ts1.log  node node_modules/typescript/bin/tsc -b --pretty false
+[0] vectors1.log  node tools/m6-legacy-export/generate.mjs --write
+[0] type-build.log  pnpm build
+[0] tc2-01.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig apps/sim-cli/persistence-migration.test.ts --resolveJsonModule --lib ES2022,DOM
+[0] f2-01.log  node node_modules/vitest/vitest.mjs run apps/sim-cli/persistence-migration.test.ts apps/web/package-verification.test.ts --reporter=verbose
+[1] check-01.log  pnpm check
+[1] offline1.log  node harness/m6/R13/5c2a8e3/migration-02/offline.mjs
+[1] offline2.log  node harness/m6/R13/5c2a8e3/migration-02/offline.mjs
+[0] offline3.log  node harness/m6/R13/5c2a8e3/migration-02/offline.mjs
+[0] type2.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig apps/sim-cli/persistence-migration.test.ts --resolveJsonModule --lib ES2022,DOM
+[0] legacy-graph.log  node tools/m6-legacy-export/generate.mjs
+[0] check-02.log  pnpm check
+[0] manifest.json  node --import tsx harness/phase2/manifest.mjs
+[0] verify.log  node harness/m6/R13/5c2a8e3/migration-02/verify.mjs
+[0] offline-final.log  node harness/m6/R13/5c2a8e3/migration-02/offline.mjs

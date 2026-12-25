@@ -1,3 +1,6 @@
+import {readFileSync} from 'node:fs';
+import {loadCityCandidate} from 'oot-content';
+import {convertLegacyNode,applyMigrationSnapshot} from 'oot-persistence';
 import { describe, expect, it } from 'vitest';
 import { IDBFactory } from 'fake-indexeddb';
 import { loadFullContent } from 'oot-content';
@@ -76,6 +79,9 @@ describe('Persistence rulesHash decoupling & cross-version snapshot inheritance'
         // Strict restore still explicitly refuses cross-engine replay
         expect(() => restore(nextContent, legacyText)).toThrow('INCOMPATIBLE_SAVE');
 
+        expect(()=>restore(candidate,legacyText)).toThrow('INCOMPATIBLE_SAVE');
+        expect(()=>migrateSave(candidate,legacyText)).toThrow('INCOMPATIBLE_SAVE');
+        await expect(migrateSaveBrowser(candidate,legacyText)).rejects.toThrow('INCOMPATIBLE_SAVE');
         // Explicit snapshot migration verifies snapshotHash and carries over durable progression
         const migratedNode = migrateSave(nextContent, legacyText);
         const migratedWeb = await migrateSaveBrowser(nextContent, legacyText);
@@ -118,4 +124,148 @@ describe('Persistence rulesHash decoupling & cross-version snapshot inheritance'
         nextCoord.dispose();
         await storage.close();
     });
+});
+
+const originals=JSON.parse(readFileSync(new URL('../../tools/m6-legacy-export/fixtures.json',import.meta.url),'utf8'));
+const candidate=loadCityCandidate();
+
+describe.each(['0.16.0','0.16.4'])('original %s, isolated export',version=>{
+    const input=(name:string)=>JSON.stringify(originals[version][name]);
+    it('normalizes both historic branches once and keeps project proof without route or jobs',async()=>{
+        for(const name of ['win','loss']){
+            const text=input(name);
+            expect(()=>restore(candidate,text)).toThrow('INCOMPATIBLE_SAVE');
+            await expect(restoreBrowser(candidate,text)).rejects.toThrow('INCOMPATIBLE_SAVE');
+            const {state,baseSnapshot,converted}=await convertLegacyNode(candidate,text);
+            const p=state.campaign!;
+            expect(state).toMatchObject({absoluteSlot:126,cash:5440.52,loan:0,electricity:0,quota:16.92});
+            expect(p.office).toMatchObject({nextId:8,reservations:{},revision:0});
+            expect(p.office!.items).toHaveLength(7);
+            expect(p.office!.items.filter(i=>i.slot?.startsWith('work-'))).toHaveLength(4);
+            expect(p.completedProjectIds).toContain('incubator');
+            expect(p.projects).toEqual({});
+            expect(p.city!.achievements.legacyWin).toBe(name==='win');
+            expect(p.city!.lastResolvedSlot).toBe(126);
+            expect(Object.keys(p.city!.tenders)).toEqual(['city:1:1']);
+            expect(state.jobs).toHaveLength(5);
+            expect(state.jobs.every(j=>j.posted===126&&j.status==='posted')).toBe(true);
+            expect(state.rng.board).toBe(createInitialState(candidate,state.seed).rng.board);
+            expect(hash(restore(candidate,converted).state)).toBe(hash(state));
+            expect(hash((await restoreBrowser(candidate,converted)).state)).toBe(hash(state));
+            const session=new GameSession(candidate,42);
+            await session.importSave(converted);
+            expect(session.view.projects.find(x=>x.id==='incubator')).toMatchObject({completed:true,route:null,job:null});
+            for(const action of ['project-start','project-next']){
+                const r=dispatchCommand(state,{type:'campaign',action,id:'incubator',target:'build'},candidate);
+                expect(r.error).toBeTruthy();expect(r.state).toBe(state);
+            }
+            expect(session.send({type:'advance'}).error).toBeNull();
+            expect(hash(restore(candidate,await session.exportSave()).state)).toBe(hash(session.workerSnapshot().state));
+            expect(baseSnapshot.v2.sourceEngine).toBe(version);
+            const wrong=JSON.parse(converted);
+            wrong.baseSnapshot.v2.phase=true;
+            expect(()=>restore(candidate,JSON.stringify(wrong))).toThrow('HASH_MISMATCH');
+            wrong.migrationVersion=3;
+            await expect(restoreBrowser(candidate,JSON.stringify(wrong))).rejects.toThrow('INCOMPATIBLE_SAVE');
+        }
+    });
+    it('settles principal, holds balances, bills week before inherited debt, and replays without a second charge',async()=>{
+        for(const [name,slot,cash] of [['week',27,2700],['debt',55,-7600]] as const){
+            const {state,baseSnapshot}=await convertLegacyNode(candidate,input(name));
+            expect(state.absoluteSlot).toBe(slot);
+            const command={type:'advance'},r=dispatchCommand(state,command,candidate);
+            expect(r.error).toBeNull();
+            expect(r.state.cash).toBe(cash);
+            expect(r.state.ledger.map(e=>e.reason)).toEqual(slot===55?['weekly','inherited-debt']:['weekly']);
+            const stored=save(candidate,state.seed,[command],r.state,baseSnapshot);
+            expect(hash((await restoreBrowser(candidate,stored)).state)).toBe(hash(r.state));
+        }
+        const {state,baseSnapshot}=await convertLegacyNode(candidate,input('advance'));
+        expect(state.cash).toBe(5000);
+        expect(baseSnapshot.v2).toMatchObject({cashCents:1027390,loanCents:500000,advanceCents:27390,netCents:500000});
+    });
+    it('rejects fake, inconsistent, unverifiable and summary-only inputs',async()=>{
+        const raw=JSON.parse(input('advance'));
+        const trial=(patch:object)=>convertLegacyNode(candidate,JSON.stringify({...raw,...patch}));
+        for(const p of [{engineVersion:'0.16.1'},{rulesHash:'0'.repeat(64)},{contentVersion:'m0.6-1'},{contentHash:'0'.repeat(64)}])
+            await expect(trial(p)).rejects.toThrow('INCOMPATIBLE_SAVE');
+        for(const p of [{baseSnapshot:raw.snapshot},{commands:null},{stateHash:undefined}])
+            await expect(trial(p)).rejects.toThrow('MIGRATION_UNAVAILABLE');
+        const forged={...raw.snapshot,cash:1e7};
+        for(const p of [{engineVersion:version==='0.16.0'?'0.16.4':'0.16.0'},{snapshot:forged,snapshotHash:hash(forged)},
+            {commands:[]},{snapshotHash:'0'.repeat(64)},{stateHash:'0'.repeat(64)}])
+            await expect(trial(p)).rejects.toThrow('HASH_MISMATCH');
+        expect((await trial({rulesHash:undefined,snapshot:undefined,snapshotHash:undefined})).state.cash).toBe(5000);
+    },15000);
+    it('commits only the confirmed empty manual slot with source and destination CAS',async()=>{
+        const db=new BrowserSaves('migration-cas',new IDBFactory()),signal=new AbortController();
+        try{
+            const text=input('advance'),{converted}=await convertLegacyNode(candidate,text);
+            for(let i=0;i<7;i++)await db.write('auto',text,i,'boundary',{lineageId:'old-'+i});
+            const before=await db.list(),source=(await db.read('backup-1'))!;
+            const commit=(s:typeof source|string,id='new')=>db.writeMigration('manual-1',converted,id,s,()=>true,signal.signal);
+            await expect(commit({...source,revision:source.revision+1})).rejects.toThrow('SAVE_CONFLICT');
+            await expect(commit({...source,meta:{lineageId:'changed'}})).rejects.toThrow('SAVE_CONFLICT');
+            await expect(commit(text+' ')).rejects.toThrow('HASH_MISMATCH');
+            expect(await db.list()).toEqual(before);
+            const results=await Promise.allSettled([commit(source),commit(source,'race')]);
+            expect(results.filter(r=>r.status==='fulfilled')).toHaveLength(1);
+            expect((await db.list()).slice(1)).toEqual(before.slice(1));
+            expect((await db.read('manual-1'))!.meta!.migration!.slot).toBe('backup-1');
+            await expect(commit(source)).rejects.toThrow('SAVE_CONFLICT');
+            await db.write('auto',input('win'),7);
+            await expect(db.writeMigration('manual-2',converted,'new',source,()=>true,signal.signal)).rejects.toThrow('SAVE_CONFLICT');
+            signal.abort();
+            await expect(db.writeMigration('manual-2',converted,'new',text,()=>true,signal.signal)).rejects.toThrow('MIGRATION_STALE');
+            expect(await db.read('manual-2')).toBeNull();
+        }finally{await db.close()}
+    });
+});
+
+
+it('checks all compute levels, unpaid power, inventory, credentials, clock, and next chapter window',async()=>{
+    const {baseSnapshot}=await convertLegacyNode(candidate,JSON.stringify(originals['0.16.4'].advance));
+    for(const [compute,capacity] of [120,200,800,3000,10000,24000].entries())for(const enabled of [true,false]){
+        const snap=structuredClone(baseSnapshot);
+        snap.campaign!.hardware.compute=compute;
+        if(enabled)snap.campaign!.software.push('vllm');
+        snap.v2.electricityCents=321;snap.v2.netCents-=321;snap.cash=4996.79;
+        snap.v2.graceWeek=0;
+        snap.v2.office.items.push({id:'f6',kind:'basic',slot:null});
+        snap.v2.office.nextId++;
+        const s=applyMigrationSnapshot(candidate,snap);
+        expect(s).toMatchObject({cash:4996.79,loanGraceWeek:0,electricity:0,localCapacity:capacity});
+        expect(s.campaign!.office!.items[5]!.slot).toBeNull();
+        expect(s.loanGraceUntil).toBeUndefined();
+        expect(hash(restore(candidate,save(candidate,s.seed,[],s,snap)).state)).toBe(hash(s));
+    }
+    for(const patch of [{nextId:5},{items:[{id:'f1',kind:'basic',slot:'server-1'}]},
+        {items:[{id:'f1',kind:'basic',slot:null},{id:'f1',kind:'basic',slot:null}]}]){
+        const snap=structuredClone(baseSnapshot);Object.assign(snap.v2.office,patch);
+        expect(()=>applyMigrationSnapshot(candidate,snap)).toThrow('MIGRATION_UNAVAILABLE');
+    }
+    for(const patch of [{sourceAbsoluteSlot:56},{bankrupt:true},{debtDue:57},{chatLog:{missing:1}},{advanceCents:0}]){
+        const snap=structuredClone(baseSnapshot);Object.assign(snap.v2,patch);
+        expect(()=>applyMigrationSnapshot(candidate,snap)).toThrow('MIGRATION_UNAVAILABLE');
+    }
+    const current=await convertLegacyNode(candidate,JSON.stringify(originals['0.16.0'].loss));
+    const third=structuredClone(current.baseSnapshot);
+    third.campaign!.chapter=3;third.v2.qualified=false;
+    const s=applyMigrationSnapshot(candidate,third);
+    expect(s.campaign!.fallback!.anchor).toBe(126);
+    expect(s.campaign!.city!.lastResolvedSlot).toBe(126);
+    expect(s.jobs).toHaveLength(5);
+    expect(s.rng.board).toBe(createInitialState(candidate,s.seed).rng.board);
+});
+
+it('keeps city prose outside rules and seals rules, content versions and actual parameters',async()=>{
+    const edited=structuredClone(candidate);
+    edited.campaign!.city!.organizations[0]!.name+=' revised';
+    expect(hashRules(edited)).toBe(hashRules(candidate));
+    const text=await saveBrowser(candidate,9,[],createInitialState(candidate,9));
+    expect(restore(edited,text).state.seed).toBe(9);
+    edited.campaign!.city!.rules!.hearing.energyPerAttendee++;
+    expect(hashRules(edited)).not.toBe(hashRules(candidate));
+    expect(()=>restore(edited,text)).toThrow('INCOMPATIBLE_SAVE');
+    await expect(restoreBrowser(candidate,JSON.stringify({...JSON.parse(text),rulesHash:'0'.repeat(64)}))).rejects.toThrow('INCOMPATIBLE_SAVE');
 });

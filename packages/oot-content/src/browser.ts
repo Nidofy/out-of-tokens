@@ -300,3 +300,12 @@ export async function cityFingerprints({rules,templates,texts}:CitySlice){
     }
     return {version:rules.version,rulesHash:await digest({rules,templates}),textHash:await digest(texts)};
 }
+
+
+/** Explicit integration candidate. Keep the default campaign unchanged pending T4. */
+export function withCity(base:Content, slice:CitySlice):Content {
+    if(!base.campaign || base.version!=='office-2' || base.campaign.city)throw Error('INVALID_CITY_BASE');
+    return structuredClone({...base, version:'office-2-city-v1',
+        campaign:{...base.campaign,city:{...slice.city,rules:slice.rules}},
+        commissions:[...base.commissions,...slice.commissions]});
+}

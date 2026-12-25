@@ -44,12 +44,22 @@ function refill(s: State, c: Content) {
         const starters=c.campaign?.starterJobs;
         const pool=c.commissions.filter(t=>!t.offerOnly&&(t.minChapter??0)<=(s.campaign?.chapter??0)&&(!(starters&&(s.campaign?.chapter??0)===0)||starters.includes(t.id)));
         const roll=draw(s,'board');
-        const opening=s.absoluteSlot===0?c.campaign?.openingJobs?.[n]:undefined;
+        const opening=s.absoluteSlot===0&&(s.campaign?.chapter??0)===0?c.campaign?.openingJobs?.[n]:undefined;
         const t = opening?c.commissions.find(t=>t.id===opening)!:pool[Math.floor(roll * pool.length)]!;
         s.jobs.push(postedJob(t,`${s.absoluteSlot}-${n}`,s.absoluteSlot));
     }
 }
 export function createInitialState(c: Content, seed = 1): State {
+    const s = createStateBase(c, seed);
+    dealInitialBoard(s, c);
+    return s;
+}
+
+/** A migration restores the clock and chapter before spending the five opening draws. */
+export function dealInitialBoard(s: State, c: Content) {
+    if (s.jobs.length === 0) refill(s, c);
+}
+export function createStateBase(c: Content, seed: number): State {
     requireRule(Number.isSafeInteger(seed) && seed >= 0 && seed <= 0xffffffff, 'INVALID_SEED');
     requireRule(c.versions.length > 0 && c.commissions.length > 0, 'EMPTY_CONTENT');
     const b = balance(c);
@@ -57,7 +67,6 @@ export function createInitialState(c: Content, seed = 1): State {
     for (const stream of ['board', 'event', 'quality'] as const)
         state.rng[stream] = mix(state.rng[stream]);
     if (c.campaign) {state.campaign = initialCampaign(c);state.campaign.clarifyRng=mix(seed ^ 0x49feab21);}
-    refill(state, c);
     return state;
 }
 const active = (j: Job) => j.status === 'working' || j.status === 'accepted' || j.status === 'review' || j.status === 'waiting';

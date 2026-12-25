@@ -1,3 +1,8 @@
+import {engineVersion} from 'oot-core';
+import {digestBytes,digestText} from './legacy-export.js';
+import type {LegacyRequest,LegacyAsset,LegacyResponse,LegacySource} from './legacy-export.js';
+import {sameOrigin} from './migration-v2.js';
+import {identifyLegacy} from './legacy-export.js';
 import type { Content, State } from 'oot-core';
 import {
     stable,
@@ -45,6 +50,7 @@ export async function saveBrowser(
     return encode(c, seed, log, contentHash, stateHash, {
         rulesHash,
         snapshot: migSnapshot,
+        ...(base?.v2?{baseSnapshotHash:await hashBrowser(base)} : {}),
         snapshotHash,
         ...(base ? { baseSnapshot: base } : {}),
     });
@@ -57,6 +63,7 @@ export async function restoreBrowser(c: Content, text: string): Promise<{
 }> {
     const [contentHash, rulesHash] = await Promise.all([hashBrowser(c), hashRulesBrowser(c)]);
     const data = decode(c, text, contentHash, rulesHash);
+    if(data.baseSnapshot?.v2&&await hashBrowser(data.baseSnapshot)!==data.baseSnapshotHash) throw Error('HASH_MISMATCH');
     const state = replay(c, data.seed, data.commands, data.baseSnapshot);
     if (await hashBrowser(state) !== data.stateHash)
         throw Error('HASH_MISMATCH');
@@ -69,7 +76,12 @@ export async function migrateSaveBrowser(c: Content, text: string): Promise<{
     fromEngineVersion: string;
     fromContentVersion: string;
 }> {
+    if(c.campaign?.city?.rules){
+        identifyLegacy(text);
+        throw Error('MIGRATION_UNAVAILABLE');
+    }
     const decoded = decodeSnapshotForMigration(text);
+    if(decoded.snapshot.v2)throw Error('MIGRATION_UNAVAILABLE');
     if (await hashBrowser(decoded.snapshot) !== decoded.snapshotHash)
         throw Error('HASH_MISMATCH');
     const state = applyMigrationSnapshot(c, decoded.snapshot);
@@ -80,4 +92,34 @@ export async function migrateSaveBrowser(c: Content, text: string): Promise<{
         fromEngineVersion: decoded.fromEngineVersion,
         fromContentVersion: decoded.fromContentVersion,
     };
+}
+
+export {legacySources,identifyLegacy,legacyPreview,digestBytes,digestText} from './legacy-export.js';
+export type {LegacySource,LegacyRequest,LegacyResponse,LegacyAsset,MigrationV2} from './legacy-export.js';
+
+
+export async function legacyRequest(c:Content,text:string,requestId:string):Promise<LegacyRequest>{
+    const source=identifyLegacy(text);
+    if(!requestId||!c.campaign?.city?.rules||source.targetEngine!==engineVersion||source.targetContent!==c.version)
+        throw Error('INCOMPATIBLE_SAVE');
+    return {text,requestId,sourceTextHash:await digestText(text),source};
+}
+export async function verifyLegacyAsset(source:LegacySource,asset:LegacyAsset,bytes:ArrayBuffer){
+    if(!sameOrigin(asset,source)||asset.path!=='assets/legacy/'+source.sourceSHA.slice(0,12)+'/'+asset.hash+'.js'||
+        bytes.byteLength!==asset.bytes||await digestBytes(bytes)!==asset.hash)throw Error('LEGACY_RESOURCE_MISMATCH');
+}
+export async function finishLegacy(c:Content,request:LegacyRequest,reply:LegacyResponse|{requestId:string;error:string}){
+    const {text,requestId,sourceTextHash}=request;
+    const row=identifyLegacy(text);
+    if(reply.requestId!==requestId||!sameOrigin(request.source,row)||await digestText(text)!==sourceTextHash)
+        throw Error('MIGRATION_STALE');
+    if('error' in reply)throw Error(reply.error);
+    const baseSnapshot=structuredClone(reply.snapshot),v=baseSnapshot.v2;
+    const original=JSON.parse(text);
+    if(!v||!sameOrigin(v,row)||v.sourceTextHash!==sourceTextHash||v.sourceStateHash!==original.stateHash||
+        baseSnapshot.seed!==original.seed||await hashBrowser(baseSnapshot)!==reply.snapshotHash)throw Error('HASH_MISMATCH');
+    if(v.netCents<0||v.bankrupt)throw Object.assign(Error('MIGRATION_UNAVAILABLE'),{netCents:v.netCents,bankrupt:v.bankrupt});
+    const state=applyMigrationSnapshot(c,baseSnapshot);
+    const converted=await saveBrowser(c,state.seed,[],state,baseSnapshot);
+    return {state,baseSnapshot,converted,snapshotHash:reply.snapshotHash};
 }

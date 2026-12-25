@@ -1,0 +1,32 @@
+503 MIGRATION_UNAVAILABLE
+bad LEGACY_RESOURCE_MISMATCH
+cancel MIGRATION_STALE
+timeout MIGRATION_TIMEOUT
+controller MIGRATION_STALE
+legacy requests [
+  [
+    '/test/m6/assets/legacy/2f865162d9c7/be9383b8f1d626b442cda215849ec68379eca0b500c76f8da54323a891b3db1a.js',
+    200
+  ],
+  [
+    '/test/m6/assets/legacy/2f865162d9c7/be9383b8f1d626b442cda215849ec68379eca0b500c76f8da54323a891b3db1a.js',
+    200
+  ],
+  [
+    '/test/m6/assets/legacy/3f9dd438aef1/9b92aefb0a783cd3fb39c138e015ab0b54c81d6b4c936d411feb198f3a63f462.js',
+    200
+  ]
+]
+[
+  'http://127.0.0.1:59894/test/m6/probe.html',
+  'http://127.0.0.1:59894/test/m6/probe.html',
+  'http://127.0.0.1:59894/test/m6/sw.js',
+  [ 'oot-alpha-d508a639ca91' ],
+  200,
+  200
+]
+offline 0.16.0 win bf07d99918418a920dd9c6f16fb5203df33f6bba5565fd06e485067353d56adf a742a39e54f13ab4b808c283c5cc5f7c26dddb6de63c8358b4686b9cce0431d7
+offline 0.16.0 loss cd34b02031b5d624e73abf2ec2507e2faae3ef5315e2509535fae7d7646edd2d 65e8e333e57957beb3b03627c58ecdd5fe505cf5e922a357ab7eab55afed477b
+offline 0.16.4 win 65c3df504a210f9f5d22da0a2c4712f8355f996de9281dc1190038e46cb2051e a742a39e54f13ab4b808c283c5cc5f7c26dddb6de63c8358b4686b9cce0431d7
+offline 0.16.4 loss 5608a850b4c5091eb9da2e9f33e42793a054cd7403d6a6d8d1b48973246d4ccd 65e8e333e57957beb3b03627c58ecdd5fe505cf5e922a357ab7eab55afed477b
+PASS 159.0.8154.113 oot-alpha-d508a639ca91

@@ -1187,3 +1187,39 @@ it('preserves the crown, bat ribbons, wolf ears, tassels, beret, piano bag, stra
  ].join('\n'), 'apps/web/dist/art/portraits', JSON.stringify(regions), JSON.stringify(portraitEmotions)], {encoding: 'utf8'});
  expect(check.status, check.error?.message ?? check.stderr).toBe(0);
 });
+
+it('isolates both closed legacy graphs in deferred assets and binds every byte to the SW key',()=>{
+ const dist=resolve('apps/web/dist');
+ const offline=JSON.parse(readFileSync(join(dist,'offline-assets.json'),'utf8')) as {
+    key:string;assets:string[];coreAssets:string[];deferredAssets:string[];
+    legacy:import('oot-persistence/browser').LegacyAsset[];
+    legacyGraphs:{lock:string;modules:Record<string,string>}[]
+ };
+ const sha=(b:Buffer|string)=>createHash('sha256').update(b).digest('hex');
+ const files=readdirSync(join(dist,'assets/legacy'),{recursive:true,withFileTypes:true}).filter(e=>e.isFile())
+    .map(e=>join(e.parentPath,e.name).slice(dist.length+1).replaceAll('\\','/')).sort();
+ expect(files).toHaveLength(2);
+ expect(offline.legacy.map(a=>a.path).sort()).toEqual(files);
+ expect(new Set(offline.assets).size).toBe(offline.assets.length);
+ expect(offline.coreAssets.filter(f=>f.startsWith('assets/legacy/'))).toEqual([]);
+ expect(offline.deferredAssets.filter(f=>f.startsWith('assets/legacy/')).sort()).toEqual(files);
+ expect(offline.legacy.map(a=>a.sourceEngine)).toEqual(['0.16.0','0.16.4']);
+ expect(offline.legacyGraphs).toHaveLength(2);
+ for(const [index,a] of offline.legacy.entries()){
+    const file=readFileSync(join(dist,a.path)),graph=offline.legacyGraphs[index]!;
+    expect(a.path).toBe('assets/legacy/'+a.sourceSHA.slice(0,12)+'/'+sha(file)+'.js');
+    expect(a.hash).toBe(sha(file));expect(a.bytes).toBe(file.length);
+    expect(file.toString()).not.toMatch(/importScripts\(|\bimport\s*\(/);
+    const pinned=(name:string)=>{
+        const r=spawnSync('git',['show',a.sourceSHA+':'+name]);
+        expect(r.status).toBe(0);
+        return sha(r.stdout);
+    };
+    expect(graph.lock).toBe(pinned('pnpm-lock.yaml'));
+    for(const path of ['packages/oot-core/src/index.ts','packages/oot-core/src/simulation.ts','packages/oot-persistence/src/browser.ts',
+        'packages/oot-content/src/browser.ts','apps/web/src/content.ts','content/campaign/m5.json'])
+        expect(graph.modules[path]).toBe(pinned(path));
+    expect(Object.keys(graph.modules).some(x=>x.includes('city/')||x.includes('vectors'))).toBe(false);
+ }
+ expect(offline.key).toBe('oot-alpha-'+sha(offline.assets.map(p=>p+sha(readFileSync(join(dist,p)))).join('|')).slice(0,12));
+},20000);

@@ -1,0 +1,117 @@
+import {capacityForCompute,createStateBase,dealInitialBoard,enterCity,officeSlots,slotZone} from 'oot-core';
+import type {Content,State} from 'oot-core';
+import {legacySources,migrationResets} from './legacy-export.js';
+import type {LegacySource,MigrationV2} from './legacy-export.js';
+import type {MigrationSnapshot} from './shared.js';
+
+function need(test:unknown):asserts test {
+    if(!test)throw Error('MIGRATION_UNAVAILABLE');
+}
+const natural=(n:number)=>Number.isSafeInteger(n)&&n>=0;
+const positive=(n:number)=>Number.isFinite(n)&&n>=0;
+const unique=(ids:unknown[])=>Array.isArray(ids)&&new Set(ids).size===ids.length;
+
+export function sameOrigin(data:LegacySource,row:LegacySource){
+    return (Object.keys(row) as (keyof LegacySource)[]).every(k=>data[k]===row[k]);
+}
+function validateOrigin(s:State,snap:MigrationSnapshot,v:MigrationV2){
+    const row=legacySources.find(r=>sameOrigin(v,r));
+    if(!row||v.migrationVersion!==2||row.targetEngine!==s.engineVersion||row.targetContent!==s.contentVersion)
+        throw Error('INCOMPATIBLE_SAVE');
+    need([v.sourceTextHash,v.sourceStateHash].every(x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x)));
+    need(JSON.stringify(v.resets)===JSON.stringify(migrationResets));
+    need(natural(v.sourceAbsoluteSlot)&&v.debtDue===56&&(snap.debtPaid||v.sourceAbsoluteSlot<v.debtDue));
+    need(v.graceWeek===null||v.graceWeek===Math.floor(v.sourceAbsoluteSlot/28));
+    need([v.loanCents,v.electricityCents,v.advanceCents].every(natural)&&
+        [v.cashCents,v.liquidCents,v.netCents].every(Number.isSafeInteger));
+    need(v.liquidCents===v.cashCents-v.loanCents-v.advanceCents&&v.netCents===v.liquidCents-v.electricityCents);
+    need(snap.cash===v.netCents/100&&!v.bankrupt&&v.netCents>=0);
+    need([snap.debtPaid,v.phase,v.qualified,v.legacyWin,v.majorDelivered,v.bankrupt].every(x=>typeof x==='boolean'));
+    need([v.quota,v.purchased,snap.founderXP,snap.reputation,snap.peakReputation].every(positive));
+    need(snap.peakReputation>=snap.reputation&&natural(snap.runs)&&snap.runs>0);
+}
+
+function restoreOffice(c:Content,chapter:number,{items,nextId}:MigrationV2['office']){
+    need(Array.isArray(items)&&items.length<=64&&natural(nextId)&&nextId>0);
+    const slots=officeSlots(chapter),used=new Set<string>(),seen=new Set<string>();
+    const catalog=c.campaign!.office!.catalog;
+    return {nextId,revision:0,reservations:{},items:items.map(({id,kind,slot})=>{
+        const def=catalog.find(d=>d.id===kind);
+        need(def&&/^f[1-9]\d*$/.test(id)&&Number(id.slice(1))<nextId&&!seen.has(id));
+        seen.add(id);
+        if(slot!==null){
+            need(slots.includes(slot)&&!used.has(slot)&&slotZone(slot)===def.zone);
+            used.add(slot);
+        }
+        return {id,kind,slot};
+    })};
+}
+
+export function applyV2(c:Content,snap:MigrationSnapshot):State {
+    const v=snap.v2,sp=snap.campaign,d=c.campaign;
+    need(v&&sp&&d?.office&&d.city?.rules);
+    need(c.balance?.debtSlot===56&&c.balance.debt===8000&&c.balance.weekly===2300&&c.balance.localCapacity===120);
+    const s=createStateBase(c,snap.seed),p=s.campaign!;
+    validateOrigin(s,snap,v);
+    s.cash=snap.cash;s.debtPaid=snap.debtPaid;s.founderXP=snap.founderXP;s.runs=snap.runs;
+    s.reputation=snap.reputation;s.peakReputation=snap.peakReputation;
+    need(unique(snap.discovered)&&snap.discovered.every(id=>c.events.some(e=>e.id===id)));
+    s.discovered=[...snap.discovered];s.quota=v.quota;s.purchased=v.purchased;
+    if(v.graceWeek!==null)s.loanGraceWeek=v.graceWeek;
+    s.absoluteSlot=p.chapterStarted=v.sourceAbsoluteSlot;
+    need(natural(sp.chapter)&&sp.chapter<=(d.maxChapter??4)&&['pending','passed','missed'].includes(sp.chapterZero));
+    need(unique(sp.completed)&&sp.completed.every(n=>natural(n)&&n<=sp.chapter));
+    need(!v.phase||sp.chapter===0);
+    need(!v.qualified||sp.chapter===1||sp.chapter===2);
+    p.chapter=sp.chapter;p.chapterZero=sp.chapterZero;p.completed=[...sp.completed];
+    p.inheritedDelivery={chapter:sp.chapter,phase:v.phase,qualified:v.qualified};
+    need(positive(sp.research)&&[0,1,2].includes(sp.subscription));
+    p.research=sp.research;p.subscription=sp.subscription;
+    for(const k of ['compute','office','storage','network'] as const){
+        need(natural(sp.hardware[k])&&sp.hardware[k]<=d.maxHardware);
+        p.hardware[k]=sp.hardware[k];
+    }
+    s.localCapacity=capacityForCompute(c,p.hardware.compute);
+    p.office=restoreOffice(c,p.chapter,v.office);
+    need(unique(sp.software)&&sp.software.every(id=>d.software.some(x=>x.id===id)));
+    need(unique(sp.unlocked)&&sp.unlocked.every(id=>c.versions.some(x=>x.id===id)));
+    p.software=[...sp.software];p.unlocked=[...sp.unlocked];
+    need(unique(sp.recruited.map(x=>x.id))&&d.initial.every(id=>sp.recruited.some(a=>a.id===id)));
+    need(Object.keys(sp.relations).length===sp.recruited.length);
+    s.actors=sp.recruited.map(({id,version})=>{
+        need(sp.unlocked.includes(version)&&c.versions.some(x=>x.id===version&&x.character===id));
+        const r=sp.relations[id];
+        need(r&&positive(r.xp)&&positive(r.affinity)&&r.affinity<=100&&unique(r.stories));
+        need(r.stories.every(story=>d.stories?.some(x=>x.id===story&&x.character===id)));
+        for(const [ver,bonus] of Object.entries(r.bonuses)){
+            need(c.versions.some(x=>x.id===ver&&x.character===id));
+            need(Object.entries(bonus).every(([k,n])=>['code','write','reason','create','media','recall','alignment'].includes(k)&&natural(n)));
+        }
+        p.relations[id]={xp:r.xp,affinity:r.affinity,stories:[...r.stories],bonuses:structuredClone(r.bonuses),
+            location:null,locationUntil:0,training:null,stress:0,hunger:0};
+        return {id,version,energy:100,mood:70,load:0,busyUntil:0};
+    });
+    if(sp.duos){
+        need(unique(sp.duos)&&sp.duos.every(id=>d.living?.duos.some(x=>x.id===id)));
+        p.duos=[...sp.duos];
+    }
+    if(sp.gifted){
+        for(const [actor,ids] of Object.entries(sp.gifted))
+            need(Object.hasOwn(p.relations,actor)&&unique(ids)&&ids.every(id=>d.living?.gifts.some(x=>x.id===id)));
+        p.gifted=structuredClone(sp.gifted);
+    }
+    for(const [id,reply] of Object.entries(v.chatLog)){
+        const thread=d.living?.threads.find(t=>t.id===id);
+        need(thread&&natural(reply)&&reply<thread.replies.length);
+    }
+    p.chatLog={...v.chatLog};
+    need(unique(v.completedProjectIds)&&v.completedProjectIds.every(id=>d.projects?.some(x=>x.id===id&&x.chapter<=p.chapter)));
+    p.completedProjectIds=[...v.completedProjectIds];
+    const f=p.finale!;
+    need(sp.souvenirs&&unique(sp.souvenirs)&&sp.souvenirs.every(id=>['slime','castle','paper'].includes(id)));
+    need(typeof sp.endless==='boolean'&&(sp.ending===null||['independent','acquired','open-source','warm-shop','paperclip'].includes(sp.ending!)));
+    f.souvenirs=[...sp.souvenirs];f.ending=sp.ending as typeof f.ending;f.endless=sp.endless;
+    dealInitialBoard(s,c);
+    enterCity(s,c,[],v.legacyWin,v.majorDelivered);
+    return s;
+}

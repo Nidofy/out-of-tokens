@@ -13,10 +13,15 @@ function issue(s:State,c:Content,d:ProjectDefinition,p:ProjectState){
  p.job=`project:${d.id}:${p.history.length}`;p.attempts++;p.history.push(p.job);
  s.jobs.push(postedJob(t,p.job,s.absoluteSlot));
 }
+export function projectCompleted(s:State,id:string) {
+ const p=s.campaign;
+ return !!(p?.projects?.[id]?.completed||p?.completedProjectIds?.includes(id));
+}
 export function applyProject(s:State,c:Content,cmd:Extract<Command,{type:'campaign'}>):boolean {
  if(cmd.action!=='project-start'&&cmd.action!=='project-next')return false;
  const d=c.campaign?.projects?.find(d=>d.id===cmd.id),campaign=s.campaign!;
  check(d&&campaign.chapter===d.chapter,'PROJECT_LOCKED');
+ if(campaign.completedProjectIds)check(!projectCompleted(s,cmd.id),'PROJECT_COMPLETE');
  const states=campaign.projects??={},p=states[cmd.id];
  if(cmd.action==='project-start'){
   check(!p,'PROJECT_ACTIVE');check(d!.routes.some(r=>r.id===cmd.target),'PROJECT_ROUTE');
@@ -41,7 +46,7 @@ export function projectViews(s:State,c:Content){
   const receipts=s.ledger.filter(l=>['advance:','delivery:','breach:'].some(prefix=>l.reason.startsWith(prefix)&&ids.has(l.reason.slice(prefix.length))));
   return {id:d.id,chapter:d.chapter,title:d.title,titleEn:d.titleEn,brief:d.brief,briefEn:d.briefEn,research:d.research,retryCost:d.retryCost,
    routes:d.routes.map(r=>({id:r.id,label:r.label,labelEn:r.labelEn,description:r.description,descriptionEn:r.descriptionEn,steps:r.steps.map(step=>{const t=c.commissions.find(t=>t.id===step.template)!;return {title:t.title,titleEn:t.titleEn??t.title,quality:step.quality,phases:t.phases??1};})})),
-   route:p?.route??null,step:p?.step??0,attempts:p?.attempts??0,completed:p?.completed??false,job:p?.job??null,
+   route:p?.route??null,step:p?.step??0,attempts:p?.attempts??0,completed:projectCompleted(s,d.id),job:p?.job??null,
    status:next?.job.status??null,quality:next?.job.quality??null,target:next?.step.quality??null,
    canAdvance:!!next?.successful&&!p?.completed,canRetry:!!next?.retry&&!p?.completed,
    feedback:next?.successful?next.step.feedback:null,feedbackEn:next?.successful?next.step.feedbackEn:null,

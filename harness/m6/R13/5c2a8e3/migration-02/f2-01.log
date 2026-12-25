@@ -1,0 +1,58 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ✓ apps/web/package-verification.test.ts > ships all nineteen Living assets, original masters and whitelist paths with verified provenance 70ms
+ ✓ apps/web/package-verification.test.ts > maps chapter, project, finance and ritual art to shipped offline assets 578ms
+ ✓ apps/web/package-verification.test.ts > rejects a hash-valid package declaring desktop without its executable and stale web build metadata 204ms
+ ✓ apps/sim-cli/persistence-migration.test.ts > Persistence rulesHash decoupling & cross-version snapshot inheritance > loads saves seamlessly when narrative/localization copy changes without altering simulation rules 92ms
+ ✓ apps/sim-cli/persistence-migration.test.ts > Persistence rulesHash decoupling & cross-version snapshot inheritance > rejects malformed non-hex contentHash tampering even when rulesHash is present 30ms
+ ✓ apps/sim-cli/persistence-migration.test.ts > Persistence rulesHash decoupling & cross-version snapshot inheritance > migrates studio progression across engine/rule versions via verified snapshot and supports subsequent commands & restart 100ms
+ ✓ apps/sim-cli/persistence-migration.test.ts > original 0.16.0, isolated export > normalizes both historic branches once and keeps project proof without route or jobs 386ms
+ ✓ apps/web/package-verification.test.ts > includes generated PWA icons in tiered precache and excludes archived Stage B / PaperDoll bloat from dist 584ms
+ ✓ apps/sim-cli/persistence-migration.test.ts > original 0.16.0, isolated export > settles principal, holds balances, bills week before inherited debt, and replays without a second charge 306ms
+ ✓ apps/sim-cli/persistence-migration.test.ts > original 0.16.0, isolated export > rejects fake, inconsistent, unverifiable and summary-only inputs 506ms
+ ✓ apps/sim-cli/persistence-migration.test.ts > original 0.16.0, isolated export > commits only the confirmed empty manual slot with source and destination CAS 95ms
+ ✓ apps/sim-cli/persistence-migration.test.ts > original 0.16.4, isolated export > normalizes both historic branches once and keeps project proof without route or jobs 360ms
+ ✓ apps/sim-cli/persistence-migration.test.ts > original 0.16.4, isolated export > settles principal, holds balances, bills week before inherited debt, and replays without a second charge 358ms
+ ✓ apps/sim-cli/persistence-migration.test.ts > original 0.16.4, isolated export > rejects fake, inconsistent, unverifiable and summary-only inputs 629ms
+ ✓ apps/sim-cli/persistence-migration.test.ts > original 0.16.4, isolated export > commits only the confirmed empty manual slot with source and destination CAS 115ms
+ ✓ apps/web/package-verification.test.ts > verifies each generated runtime asset and its offline copy against provenance 3262ms
+ ✓ apps/web/package-verification.test.ts > verifies all eight Batch 7 assets, provenance, whitelist, dimensions and offline bytes 1005ms
+ ✓ apps/web/package-verification.test.ts > limits chibi paths to all twelve studio partners and eighteen shipped stickers 1ms
+ ✓ apps/web/package-verification.test.ts > checks Art-Batch 8 PNGs, decoded WebP geometry, rig, catalog and offline copies 520ms
+ ✓ apps/web/package-verification.test.ts > checks Art-Batch 9 PNGs, decoded WebP geometry, rig, catalog and offline copies 458ms
+ ✓ apps/web/package-verification.test.ts > verifies Art-Batch '10A' masters, rig, decoded poses and offline copies for 'qwen' 332ms
+ ✓ apps/web/package-verification.test.ts > verifies Art-Batch '10A' masters, rig, decoded poses and offline copies for 'llama' 651ms
+ ✓ apps/web/package-verification.test.ts > verifies Art-Batch '10A' masters, rig, decoded poses and offline copies for 'mistral' 334ms
+ ✓ apps/web/package-verification.test.ts > verifies Art-Batch '10A' masters, rig, decoded poses and offline copies for 'gpt' 567ms
+ ✓ apps/web/package-verification.test.ts > verifies Art-Batch '10A' masters, rig, decoded poses and offline copies for 'claude' 330ms
+ ✓ apps/web/package-verification.test.ts > verifies Art-Batch '10B' masters, rig, decoded poses and offline copies for 'kimi' 350ms
+ ✓ apps/web/package-verification.test.ts > verifies Art-Batch '10B' masters, rig, decoded poses and offline copies for 'gemini' 343ms
+ ✓ apps/web/package-verification.test.ts > verifies Art-Batch '10B' masters, rig, decoded poses and offline copies for 'grok' 342ms
+ ✓ apps/web/package-verification.test.ts > verifies Art-Batch '10B' masters, rig, decoded poses and offline copies for 'glm' 472ms
+ ✓ apps/web/package-verification.test.ts > verifies Art-Batch '10B' masters, rig, decoded poses and offline copies for 'minimax' 347ms
+ ✓ apps/web/package-verification.test.ts > verifies Art-Batch '10B' masters, rig, decoded poses and offline copies for 'seedance' 331ms
+ ✓ apps/web/package-verification.test.ts > limits Art-Batch 11 paths to shipped layers, previews and decor 1ms
+ ✓ apps/web/package-verification.test.ts > verifies Art-Batch 11 PNGs, decoded WebPs, composite sources, catalog and offline copies 751ms
+ ✓ apps/web/package-verification.test.ts > checks Art-Batch 11 layer registration, desk opacity, catalog anchors and editor composition 573ms
+ ✓ apps/web/package-verification.test.ts > resolves each shipped portrait tier and rejects unknown or path-like character IDs 1ms
+ ✓ apps/web/package-verification.test.ts > decodes all 36 partner portraits and verifies both art batches, the catalog and both offline packages 969ms
+ ✓ apps/web/package-verification.test.ts > keeps Gemini’s pink iris on the viewer’s left and gold iris on the right in all three decoded portraits 166ms
+ ✓ apps/web/package-verification.test.ts > preserves the five lines of Kimi K2’s music staff in the decoded WebP 132ms
+ ✓ apps/web/package-verification.test.ts > resolves exactly sixteen story paths and rejects IDs from outside their category 1ms
+ ✓ apps/web/package-verification.test.ts > verifies the twenty Batch 13 masters and WebPs, both catalogs and both offline copies 98ms
+ ✓ apps/web/package-verification.test.ts > decodes Batch 13 scene budgets, clear sprite edges and four floor anchors 277ms
+ ✓ apps/web/package-verification.test.ts > checks the expansion whitelist, eighteen decoded assets, map pins and both offline inventories 980ms
+ ✓ apps/web/package-verification.test.ts > re-exports Batch 14 twice from the masters including the catalog and proof sheets 18ms
+ ✓ apps/web/package-verification.test.ts > verifies every expression, its identity reference, geometry, whitelist and both offline copies 1490ms
+ ✓ apps/web/package-verification.test.ts > repeats the '15a' expression export and compares the historical catalog and review hashes 13ms
+ ✓ apps/web/package-verification.test.ts > repeats the '15b' expression export and compares the historical catalog and review hashes 14ms
+ ✓ apps/web/package-verification.test.ts > decodes Gemini’s pink and gold irises from both packaged flustered avatars 252ms
+ ✓ apps/web/package-verification.test.ts > decodes Gemini’s pink and gold irises from both packaged focused avatars 243ms
+ ✓ apps/web/package-verification.test.ts > preserves the crown, bat ribbons, wolf ears, tassels, beret, piano bag, strap and glowing hair ring 531ms
+ ✓ apps/web/package-verification.test.ts > isolates both closed legacy graphs in deferred assets and binds every byte to the SW key 3307ms
+
+ Test Files  2 passed (2)
+      Tests  50 passed (50)
+   Start at  14:06:34
+   Duration  21.32s (transform 620ms, setup 0ms, import 1.07s, tests 23.88s, environment 0ms)

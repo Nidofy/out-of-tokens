@@ -1,3 +1,6 @@
+import {legacyRequest,verifyLegacyAsset,finishLegacy} from './browser.js';
+import type {LegacyAsset,LegacyResponse} from './legacy-export.js';
+import {identifyLegacy} from './legacy-export.js';
 import { createHash } from 'node:crypto';
 import type { Content, State } from 'oot-core';
 import {
@@ -25,6 +28,7 @@ export function save(c: Content, seed: number, commands: unknown[], state: State
     return encode(c, seed, commands, hash(c), hash(state), {
         rulesHash: hashRules(c),
         snapshot,
+        ...(baseSnapshot?.v2?{baseSnapshotHash:hash(baseSnapshot)} : {}),
         snapshotHash: hash(snapshot),
         ...(baseSnapshot ? { baseSnapshot } : {}),
     });
@@ -36,6 +40,7 @@ export function restore(c: Content, text: string): {
     baseSnapshot?: MigrationSnapshot;
 } {
     const data = decode(c, text, hash(c), hashRules(c));
+    if(data.baseSnapshot?.v2&&hash(data.baseSnapshot)!==data.baseSnapshotHash) throw Error('HASH_MISMATCH');
     const state = replay(c, data.seed, data.commands, data.baseSnapshot);
     if (hash(state) !== data.stateHash)
         throw Error('HASH_MISMATCH');
@@ -48,7 +53,12 @@ export function migrateSave(c: Content, text: string): {
     fromEngineVersion: string;
     fromContentVersion: string;
 } {
+    if(c.campaign?.city?.rules){
+        identifyLegacy(text);
+        throw Error('MIGRATION_UNAVAILABLE');
+    }
     const decoded = decodeSnapshotForMigration(text);
+    if(decoded.snapshot.v2)throw Error('MIGRATION_UNAVAILABLE');
     if (hash(decoded.snapshot) !== decoded.snapshotHash)
         throw Error('HASH_MISMATCH');
     const state = applyMigrationSnapshot(c, decoded.snapshot);
@@ -59,4 +69,34 @@ export function migrateSave(c: Content, text: string): {
         fromEngineVersion: decoded.fromEngineVersion,
         fromContentVersion: decoded.fromContentVersion,
     };
+}
+
+export {legacySources,identifyLegacy,legacyPreview,digestBytes,digestText} from './legacy-export.js';
+export type {LegacySource,LegacyRequest,LegacyResponse,LegacyAsset,MigrationV2} from './legacy-export.js';
+
+
+// Node uses the same closed browser bundle, in a fresh worker with no current-game imports.
+// The local build manifest is a trusted release input, never a field in the save.
+export async function convertLegacyNode(c:Content,text:string,timeoutMs=15000) {
+    const {readFile}=await import('node:fs/promises');
+    const {Worker}=await import('node:worker_threads');
+    const request=await legacyRequest(c,text,crypto.randomUUID());
+    const root=new URL('../../../apps/web/dist/',import.meta.url);
+    const manifest=JSON.parse(await readFile(new URL('offline-assets.json',root),'utf8'));
+    const asset=manifest.legacy.find((x:LegacyAsset)=>x.sourceSHA===request.source.sourceSHA) as LegacyAsset|undefined;
+    if(!asset||!/^assets\/legacy\/[a-f0-9]{12}\/[a-f0-9]{64}\.js$/.test(asset.path))throw Error('MIGRATION_UNAVAILABLE');
+    const bytes=Uint8Array.from(await readFile(new URL(asset.path,root))).buffer;
+    await verifyLegacyAsset(request.source,asset,bytes);
+    const bootstrap="const {parentPort}=require('node:worker_threads');globalThis.self=globalThis;"+
+        "self.postMessage=x=>parentPort.postMessage(x);parentPort.on('message',data=>self.onmessage({data}));\n";
+    const worker=new Worker(bootstrap+new TextDecoder().decode(bytes),{eval:true,execArgv:[]});
+    try{
+        const reply=await new Promise<LegacyResponse>((resolve,reject)=>{
+            const timer=setTimeout(()=>reject(Error('MIGRATION_TIMEOUT')),timeoutMs);
+            worker.once('message',r=>{clearTimeout(timer);resolve(r)});
+            worker.once('error',()=>{clearTimeout(timer);reject(Error('MIGRATION_UNAVAILABLE'))});
+            worker.postMessage(request);
+        });
+        return await finishLegacy(c,request,reply);
+    }finally{await worker.terminate()}
 }

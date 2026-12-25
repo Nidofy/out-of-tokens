@@ -102,6 +102,8 @@ export interface CampaignState {
     chatLog?: Record<string, number>;
     office?: import('./office.js').OfficeState;
     projects?: Record<string, ProjectState>;
+    completedProjectIds?: string[];
+    inheritedDelivery?: {chapter: number; phase: boolean; qualified: boolean};
     finale?: import('./finale.js').FinaleState;
     chapter: number;
     chapterZero: 'pending' | 'passed' | 'missed';
