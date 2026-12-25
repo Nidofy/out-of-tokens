@@ -1,9 +1,10 @@
 import type { CityPublicView, GameSession } from 'oot-platform';
 import { getViewModel } from 'oot-core';
 import type { Content, State } from 'oot-core';
-export const help = `status | advance | accept/reject/deliver/rework JOB
+const commands = `status | advance | accept/reject/deliver/rework JOB
 clarify JOB ACTOR | assign JOB ACTOR:worker:cloud ACTOR:reviewer:local
-choose INDEX（从0开始）| buy T | loan 金额 | repay 金额 | overtime ACTOR | restart | save | load | quit
+choose INDEX（从0开始）| buy T | loan 金额 | repay 金额 | overtime ACTOR | restart | save | load | quit`;
+export const help = commands + `
 查看委托及权重→澄清或拒绝→接受→派遣→advance→选择事件→交付/返工。
 澄清占角色一个时段。上午/下午工作，晚间/深夜休息；期限使用绝对时段。
 单局日板每天换五单，已澄清的单也要在次日刷新前接下。
@@ -13,13 +14,13 @@ Sleep restores 3 mood. Skip evening overtime to recover up to 10 below 40. Extra
 加班确认即扣心情，晚间 10、深夜 20。次晨节律变为 ×0.8。
 Overtime costs mood on confirmation, 10 in the evening or 20 at night. Next morning's rhythm is ×0.8.
 云额度每天刷新，临时购额保留；本地算力每槽重置、按用量周结电费。`;
-export function parseLine(line: string): unknown {
+export function parseLine(line: string, teamLimit:4|6=4): unknown {
     if (line.trim().startsWith('{'))
         return JSON.parse(line);
     const [type, ...args] = line.trim().split(/\s+/);
     const arity: Record<string, number> = { restart: 0, overtime: 1, loan: 1, repay: 1, advance: 0, accept: 1, reject: 1, deliver: 1, rework: 1, clarify: 2, choose: 1, buy: 1 };
     if (type === 'assign') {
-        if (args.length < 2 || args.length > 5)
+        if (args.length < 2 || args.length > teamLimit+1)
             throw Error('用法：assign JOB ACTOR:ROLE:MODE ...');
         return { type, job: args[0], team: args.slice(1).map(x => {
                 const parts = x.split(':');
@@ -67,11 +68,21 @@ function renderView(v: ReturnType<typeof getViewModel>) {
     return lines.join('\n');
 }
 export function explain(error: string): string {
+    if (error.startsWith('REPLAY_COMMAND:'))return '回放中的命令被拒绝 ['+error+']';
+    if (error==='EEXIST'||error.startsWith('EEXIST:'))return '输出路径已存在，请另选新文件 [EEXIST]';
     if (error === 'VERSION_MISMATCH')
         return '引擎或内容版本不兼容，请用对应检查点打开';
     if (/JSON|Unexpected token|Unexpected end/.test(error))
         return 'JSON 数据损坏或格式无效，请检查输入或存档文件';
     const added: Record<string, string> = {
+        OFFER_CLOSED:'签约期已结束或已有处理结果，请查看回执',
+        BID_CLOSED:'当前无法提交或修改报价，请查看标的状态和截止时段',
+        DEMO_CLOSED:'当前不能制作或放弃样机，请核对标的阶段',
+        UNKNOWN_FALLBACK:'没有找到该保底邀请，请核对最新编号',
+        FALLBACK_INELIGIBLE:'暂不符合保底条件，请检查重大合作目标和在手合同',
+        FALLBACK_EXPIRED:'保底邀请已过期，请等待下一次检查',
+        FALLBACK_CLOSED:'这份保底邀请已经处理',
+        INVALID_FALLBACK:'保底邀请的模板无效，请核对战役版本',
         STALE_TENDER: '公告已更新，输入 city 核对编号和版本',
         UNKNOWN_TENDER: '未找到这个标的，请核对公告编号',
         BUDGET_CAP: '报价超出客户预算上限',
@@ -81,7 +92,7 @@ export function explain(error: string): string {
         CITY_LOCKED: '城市业务和保底邀请尚未开放，请继续处理工作台委托',
         INVALID_CITY_COMMAND: '城市指令格式有误，请检查动作、编号、版本和参数',
         INVALID_CAMPAIGN_COMMAND: '战役指令格式有误，请检查动作、编号和附加字段',
-        NOT_LIFE_SLOT: '只能在晚上或深夜加班', NO_ACTIVE_ACTOR: '该角色未在执行中的团队内', ALREADY_OVERTIME: '该角色本时段已在加班', INVALID_TEAM: '团队须包含1至4位角色', CRISIS_SMALL_ONLY: '危机中只能接合同总工作量不超过40WP的小单', UNSUPPORTED_COMMAND: '不支持该命令类型', INVALID_JOB: '委托编号须为字符串', INVALID_ACTOR: '角色编号须为字符串', INVALID_COMMAND: '命令必须为对象', STALE_CHOICE: '事件时段已失效', UNSUPPORTED_DEPLOYMENT: '角色不支持该部署方式', INVALID_SEED: '种子须为32位非负整数', EMPTY_CONTENT: '内容缺少角色或委托' };
+        NOT_LIFE_SLOT: '只能在晚上或深夜加班', NO_ACTIVE_ACTOR: '该角色未在执行中的团队内', ALREADY_OVERTIME: '该角色本时段已在加班', INVALID_TEAM: '团队须包含1至4位角色，战役研发 multiagent 后上限为6位', CRISIS_SMALL_ONLY: '危机中只能接合同总工作量不超过40WP的小单', UNSUPPORTED_COMMAND: '不支持该命令类型', INVALID_JOB: '委托编号须为字符串', INVALID_ACTOR: '角色编号须为字符串', INVALID_COMMAND: '命令必须为对象', STALE_CHOICE: '事件时段已失效', UNSUPPORTED_DEPLOYMENT: '角色不支持该部署方式', INVALID_SEED: '种子须为32位非负整数', EMPTY_CONTENT: '内容缺少角色或委托' };
     if (added[error])
         return `${added[error]} [${error}]`;
     if (error.includes('ENOENT'))
@@ -110,7 +121,8 @@ preview intel|demo|defense|contract ID [JSON]   例 preview demo city:1:1 {"styl
 ID 是标的编号，可加 @版本锁定旧报价。报价单位为千分比，答辩使用当前轮次。
 save [NEW] 写入新文件，默认 saves/city-manual.json。load [INPUT] 读取指定或最近的文件。
 --file 只读起点。--out 在无错结束时写新文件，已有文件受保护。预览和被拒命令不入档。
-` + help;
+战役默认至多四人，研发 multiagent 后可派五至六人。assign 使用 角色:岗位:部署方式。
+` + commands;
 
 function tenderKey(value:string,city:CityPublicView|null){
     if(!city)throw Error('CITY_LOCKED');
@@ -150,7 +162,7 @@ export function parseFullLine(line:string,game:GameSession):unknown{
         if(words.length!==1)throw Error('INVALID_CAMPAIGN_COMMAND');
         return {type:'campaign',action:verb,id:words[0]};
     }
-    if(!verb||!tenderActions.includes(verb))return parseLine(line);
+    if(!verb||!tenderActions.includes(verb))return parseLine(line,6);
     const [id,...args]=words;
     if(!id)throw Error('INVALID_CITY_COMMAND');
     const city=game.getCityView();

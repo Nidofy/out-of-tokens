@@ -1,3 +1,5 @@
+import {GameSession} from 'oot-platform';
+import {parseLine,parseFullLine,explain,fullHelp} from './src/console.js';
 import {spawnSync} from 'node:child_process';
 import {existsSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -194,3 +196,36 @@ test('A08 · abandon, withdrawal, written defense and expiry reproduce as distin
     expect(tender('written').defense!.answers).toEqual(['written']);
     expect(tender('expired').status).toBe('expired');
 },20000);
+
+
+test('P3 · full assignment shorthand reaches the domain for five and six, M0 stays at four',()=>{
+    const g=new GameSession(c),line=(n:number)=>'assign job '+Array.from({length:n},(_,i)=>'a'+i).join(' ');
+    for(const n of [5,6]){
+        expect(()=>parseLine(line(n))).toThrow();
+        expect(parseFullLine(line(n),g)).toEqual({type:'assign',job:'job',
+            team:Array.from({length:n},(_,i)=>({character:'a'+i,role:'worker',mode:'cloud'}))});
+    }
+    expect(()=>parseFullLine(line(7),g)).toThrow();
+    expect(fullHelp).toContain('multiagent');
+    expect(fullHelp).not.toContain('单局日板');
+});
+test('P3 · output collision fails before any game input, even with a missing input file',()=>{
+    const cwd=temp(),path=join(cwd,'existing.json');
+    writeFileSync(path,'keep');
+    const rejected=run(cwd,[...full,'--file','absent','--out',path],'advance\n');
+    expect(rejected.status).toBe(1);
+    expect(rejected.stderr).toContain('EEXIST');
+    expect(rejected.stdout).toBe('');
+    const race=run(cwd,[...full,'--out','new.json'],'save new.json\nadvance\n');
+    expect(race.status).toBe(1);
+    expect(race.stderr).toContain('EEXIST');
+    expect(restore(c,read(join(cwd,'new.json'))).commands).toEqual([]);
+    expect(read(path)).toBe('keep');
+},15000);
+test('P3 · full errors retain machine-readable codes and add context in Chinese',()=>{
+    for(const error of ['OFFER_CLOSED','BID_CLOSED','DEMO_CLOSED','UNKNOWN_FALLBACK','FALLBACK_INELIGIBLE',
+        'FALLBACK_CLOSED','FALLBACK_EXPIRED','INVALID_FALLBACK','EEXIST','REPLAY_COMMAND:NO_PENDING_CHOICE']){
+        expect(explain(error)).toContain(error);
+        expect(explain(error)).toMatch(/[\u4e00-\u9fff]/);
+    }
+});

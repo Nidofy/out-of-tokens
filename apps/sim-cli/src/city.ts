@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 // The shared platform barrel also declares browser storage. This CLI instantiates only GameSession.
 import {createInterface} from 'node:readline';
-import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {lstat,mkdir,readFile,writeFile} from 'node:fs/promises';
 import {dirname} from 'node:path';
 import {parseArgs} from 'node:util';
 import type {Command,Content} from 'oot-core';
@@ -31,6 +31,14 @@ function options(){
 const report=(e:unknown)=>console.error('操作失败 '+explain(e instanceof Error?e.message:String(e)));
 
 async function play(c:Content,seed:number,file:string|undefined,out:string|undefined){
+    // A later writer can still win the race, so save() also uses exclusive creation.
+    if(out){
+        const exists=await lstat(out).then(()=>true,(e:NodeJS.ErrnoException)=>{
+            if(e.code==='ENOENT')return false;
+            throw e;
+        });
+        if(exists)throw Error('EEXIST');
+    }
     const game=new GameSession(c,seed);
     const manual='saves/city-manual.json';
     let last=file??manual;
