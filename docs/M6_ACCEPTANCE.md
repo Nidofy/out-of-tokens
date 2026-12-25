@@ -1,5 +1,7 @@
 # M6 Revision 2 验收矩阵
 
+**2026-12-25 · [D065 契约补遗](M6_DECISIONS.md)已签收。** R10 READY，未开工。S6“另列二期”只保留后续商业线索，不增加本合同承诺量。按[任务卡](M6_CODEX_IMPLEMENTATION_TASKS.md)分阶段复验。
+
 [产品](M6_PRODUCT_SPEC.md)　[阶段台账](M6_ROADMAP.md)　[平衡协议](M6_BALANCE_PROTOCOL.md)　[任务与审查](M6_CODEX_IMPLEMENTATION_TASKS.md)
 
 2026-12-15，**G0 PASS，G1–G4 未测，G5 Web 未测，真机、完整动态、系统字号及真实 DSH 未获放行。** [当前独审](../harness/reviews/m6-r01-8f6f6d7-t4.md)以 8f6f6d7 确认规划充分。T0 已登记[D064](DECISIONS.md)及[证据边界](../harness/m6/G0/8f6f6d7/evidence-24ab/summary.md)。R13 启用前另处理第 06 项旧竞标分流。[R00 和 A02/A03](M6_BASELINE.md)覆盖新旧两个引擎，设计演算不能替代产品验收。
@@ -55,6 +57,27 @@
 
 - 用 [原迁移用例](../apps/sim-cli/persistence-migration.test.ts) 中 0.15.0-legacy / m5-0-legacy 伪来源作反例。R13 目标严格恢复和显式继承均须 INCOMPATIBLE_SAVE。另测登记来源的摘要损坏、重演冲突、只有摘要、完整真格式成功四种输入，保留原始断言覆盖。R15 以本机槽、文件各测一次空槽转换，确认前后无会话切换、auto 写入、备份轮换或载入回调。随后用户显式载入新槽才允许正常 load 流程。
 - A11/A12 特别验同规则异引擎、错哈希的 200 响应、503、缓存混版与另一标签提前激活。错误字节不执行。成功前取消和迟到二次响应无副作用。备份轮换使 revision 相同但原文改变时必须冲突。目标已占或满槽时只导出或返回。事务中断、源或目标在确认前变化、配额不足，均不得切换在玩会话。独立证据列出来源、三个手动槽、auto、boundary-head 和五份备份的写前写后摘要，成功只多一份空手动槽的新记录。严格恢复、手动导出和当前游戏离线推进不取旧引擎。
+
+### D065 补充断言（沿用原编号）
+
+以下均为未来卡的验收要求。文档类型检查和算例复算不计产品通过。
+
+- **A01 / A04（R10）**　18/28/10 三份清单与独立预期逐键等价。两种保底动作分别测合法 ID `fallback:0:84`、空串和数字 ID、额外字段、不可枚举键、Symbol、`target` 为字符串、空串、null 或显式 undefined。直接传内存对象，不先 JSON 往返。形状错误一律 INVALID_CAMPAIGN_COMMAND。混合错误按类型、形状、BANKRUPT、ENDING_FINISHED、VERSION_MISMATCH、PENDING_CHOICE、CITY_LOCKED 顺序验证。R13 再验已启用时拒绝旧 ID、非 open、过期和重复响应，不能返回 CITY_LOCKED。失败均核原对象、深哈希、零事件、账本、日志、ID、revision 和随机流。
+
+- **A09 / U01（R10–R15）**　按[系统 §7](M6_SYSTEM_DESIGN.md)逐键和哨兵双扫私有数据，检查深复制、只读 DTO、投影顺序、S4–S7 全部字段与单位。关闭态不造标的。S6 危机样例首期与总量均从 40 起。另列二期只留后续商业线索，首期与总量仍为 40，余量 1，答辩 +1，无新增期次、承诺、预付或收入。立即加到首期则为 50，余量 −1，答辩 +3，禁选并拒绝直接派发。另签入同合同第二期 10 也超限。书面维持 +0。签约重验，scoreDelta 为 null。S7 核 10/40 收据各分值与 eventId 去重。
+
+- **A02 / A10（R13）**　以下两组先留失败再修复。只用定向夹具，不提前启用 R20。对照 0.16.4 的 1,033 步旧轨迹及质量抽样顺序。显式检验正负半入对称、换期清零和旧规则修缺 +5。
+
+| 组 | 构造 | 必须成立 | 抓到的错误实现 |
+|---|---|---|---|
+| **A10-W1** 4/40 分包 · 审阅修缺 | `p=1000`，`shareNum=400, shareDen=4000`，`committedWP=400`；本槽 worker 交 4.00、`defects=1`，reviewer 修缺命中 | `j.work=4.50`、`progress=4.00` → 仍 `working`；`committedWP=400`、`reworkBaseWP=400`、`feeCents`/`deadline` 不变；随后首次返工 `+0.80`（非 0.90）；同种子公开 40/40 对照恰 `+5.00`；非城市单状态哈希 = 0.16.4 轨迹 | 绝对 `+5`（得 9.00）；按模板量缩放；把增量写进 `committedWP=450`；返工读在用 4.50 |
+| **A10-W2** 10/40 救火 1150‰ · 危机中事件 | `shareNum=1000, shareDen=4000`，`committedWP=1000`，危机进行；事件 `work +4`；另一事件 `work −8` 发生于 `progress=9.60` | `+4` → `Δ=+1.00`，`j.work 10→11`；`−8` → `Δ=−2.00`，`j.work=max(9.60, 9.00)=9.60`；返工 `+2.00`；`feeCents=47725`、预付 14318、罚金 12450 不变；`Δ` 与 `p` 无关；同期另一 40.00 城市报价 `signability.totalWP=40`、`canSignNow=true`（40.01 仍拒），在用 11 不入任何预览 | 未缩放（+4/−8）；跌破 progress；危机门读在用 `j.work`；按 1150‰ 放大增量 |
+
+- **A03 / A04 / E06 / U01（R13，R15 复查）**　首次入城与合格迁移只初始化并发首公告一次，周界同槽不重发、不推进对手，重放同轨迹。按[任务卡第三步](M6_CODEX_IMPLEMENTATION_TASKS.md)同步查 Core 拒绝、Web 外层及后备页签（键盘 4、重载、双语、残留选择）与 CLI 两套 finale 回归，缺项不开开关。
+
+- **A11（R15）**　分别注入 Error(INCOMPATIBLE_SAVE)、其他 Error、非 Error，核 held 与 storageUnavailable 互斥及迁移入口。伪 IDB 放旧 auto，连续六次边界、隐藏页面、手存及重试均不覆盖或轮换。对 auto、backup-*、手动槽、文件逐项验证来源。覆盖备份移位、重启、取消和二次确认，导出原文摘要相同，未确认不得调用 load，成功载入后再验六次边界正常轮换。取消、迟到、激活竞合均不得误切档。
+
+- **X04（R13、R15）**　用嵌套的 dist/assets 实构建，不能出现 EISDIR。对两份旧验证闭包分别按依赖图逐文件核清单、缓存键与 deferredAssets，无重复、无遗漏。相对 9ab411f，assets/legacy/ 对 coreAssets 贡献 0 B。超过 6 MB 记录差距与优化决定，保留无图文本回退及 faces/rivals 延后。8 MiB 硬线不变。
 
 ## 3. 玩家与界面
 

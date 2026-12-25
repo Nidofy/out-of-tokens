@@ -1,3 +1,7 @@
+**2026-12-25 · [D065 契约补遗](M6_DECISIONS.md)已签收。** R10 READY，未开工。S6“另列二期”只保留后续商业线索，不增加本合同承诺量。按[任务卡](M6_CODEX_IMPLEMENTATION_TASKS.md)分阶段复验。
+
+仅更新规划、任务与验收证据，产品 0.16.4 / office-2 仍为 `3f9dd43`。G0 按 D064 的固定结论保留，D065 新增条款未作独立 T4 签审。G1–G5 未测。下一实施轮须另获授权，先核补遗及原交接包。两份用户原稿不纳入提交，正式经营与性能批保持关闭。以下为历史记录。
+
 2026-12-15 **本轮完成 · Phase 2 / R00 / R01 / G0 PASS · R10 READY，未开工。** [G0 固定包](../harness/reviews/m6-g0-c9075f7-packet.md)对应 `c9075f7df644222d39292dabd894723f03facf58`，含本包的后置记录为交接点。产品 `3f9dd438aef11a2e8460ff457692a301e8172c32`，签收 572bb80，R00 b43179d，[R01 8f6f6d7 独立复审](../harness/reviews/m6-r01-8f6f6d7-t4.md)，规划原参照 d4c49e9。[归档全检](../harness/m6/G0/c9075f7/record-24ab/verify/commands.log) 574 项通过，[9 份核对结果](../harness/m6/G0/c9075f7/record-24ab/archive-match/result.json)相同。两份用户原稿保留未跟踪。
 
 下一实施轮先运行 `git status -sb`，核最近记录及 [R10 开工单](M6_CODEX_IMPLEMENTATION_TASKS.md)，只在获准开始后按该卡白名单先留红测。本轮没有 R10 源码、数据、美术或发布。G1–G5 未测，R13 前核 T4-R01-06。贷款、单人、整体视觉与真实 DSH 见[保留项](../harness/reviews/m6-g0-c9075f7-packet.md)。7001–8000 和子集为同一批且已用完，正式性能批均关闭。D057 早期外测延期、非阻塞、未执行。后文是历史过程，门禁以此条及 D064 为准。

@@ -1,5 +1,7 @@
 # 《Out of Tokens》M6 Revision 2 产品规格与阅读入口
 
+**2026-12-25 · [D065 契约补遗](M6_DECISIONS.md)已签收。** R10 READY，未开工。S6“另列二期”只保留后续商业线索，不增加本合同承诺量。按[任务卡](M6_CODEX_IMPLEMENTATION_TASKS.md)分阶段复验。
+
 **算力城 · Silicon Metro**　2026-12-15，Revision 2，R01 已冻结。当前产品 `3f9dd43`（0.16.4 / office-2），目标为 Web 优先的 0.17.0。[原产品 2f86516 和本次 R00](M6_BASELINE.md)各自作为旧档来源。**Phase 2、R00、R01、G0 PASS。[R10 开工单](M6_CODEX_IMPLEMENTATION_TASKS.md) READY，尚未开始 M6 产品实现。** [独立复审](../harness/reviews/m6-r01-8f6f6d7-t4.md)与[T0 裁决](../harness/m6/G0/8f6f6d7/evidence-24ab/summary.md)只覆盖开发准备。
 
 **玩家要做的决定**　这周只有一张空桌。让 Qwen 继续赚稳定的小单，还是腾出来帮老客户做一份断网也能跑的样机？如果对手出价更低，愿不愿为拿下订单多承诺一项验收工作？这两次选择应当改变下周的客户来信、团队状态与可用技术。

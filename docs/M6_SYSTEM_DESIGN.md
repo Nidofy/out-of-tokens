@@ -33,7 +33,7 @@ Web 运行时调用顺序保持 `host → GameSession.send → dispatchCommand �
 | CityDeployment | id、tenderId、actor、focus、startedAt、until、status。外派地点是派生展示。完成、撤回或终止后只释放同一 owner 的锁 |
 | IntelReport | id、orgId、tenderId、kind、sourceActorId、observedAtSlot、expiresAtSlot、confidencePermille、evidenceId、payload。预算为分币区间，偏好为标签，约束为枚举，技术风险为风险键，同行意向为公开倾向档 |
 | DefenseState | round、maxRounds、promptId、evidenceIds、speakerId?、leadId?、answers、delta、draftTerms、until。问题和选项顺序可重放，不能在读面板时生成 |
-| ContractTerms | termsVersion=1、tenderId、orgId、templateId、sourceKind、sourceId?、major、pricePermille、advancePermille、extraWorkSlots、localOnly、minTeamSize、evidenceIds、riskFlags、phases[]。每期存 workSlots、frozenWorkWP、extraWork、committedWP、reworkBaseWP、penaltyBaseCents、feeCents、factorNum/Den。签前只在 offer，生效后以 Job.cityTerms 为准 |
+| ContractTerms | termsVersion=1、tenderId、orgId、templateId、sourceKind、sourceId?、major、pricePermille、advancePermille、extraWorkSlots、localOnly、minTeamSize、evidenceIds、riskFlags、phases[]。每期存 workSlots、frozenWorkWP、extraWork、committedWP、reworkBaseWP、penaltyBaseCents、feeCents、factorNum/Den、shareNum/shareDen。签前只在 offer，生效后以 Job.cityTerms 为准 |
 | 成长及历史 | achievements 存 legacyWin、majorDelivered 等跨章证据。assets 按模板族和证据去重。history 只保留有界公开摘要与关联 ID，历史解释由合法日志投影重建，不能用当前角色或偏好代替当时事实 |
 
 **生命周期与体积**　新局无 city。启用城市内容且 chapter 首次到达 2 时在该命令内原子创建，迁移时在 applyMigrationSnapshot 完成进度映射后创建。初始 lastResolvedSlot 等于当前槽。ID 按 `city:<runs>:<serial>` 单调递增，序号入档。签约用 `job:<tenderId>`，命令不可传入 Job 或金额结果。结束机会可在周切换后压缩，保留关联活跃 Job、未结对手项目、未到期报告和收据索引。近 28 条新闻、每机构近 8 次结果为待校准留存上限。不得裁掉命令日志、正式账本或仍被引用的状态。cloneCampaign 必须深复制所有可变分支，Job.cityTerms 的数组也要断开引用。
@@ -46,6 +46,8 @@ Web 运行时调用顺序保持 `host → GameSession.send → dispatchCommand �
 2. 在槽 s 开始按原顺序恢复 waiting、处理既有 working，包括已签城市 Job。再按 ID 处理未完成 Demo，使用同一局部剩余算力、quota、purchased、worked。先完成正式合同是玩家可见的优先级。事件只影响原目标 Job。
 3. 沿用原加班、夜间清理、饥饿、日周结、旧债和超期。以槽首占用及本槽实际出勤判定恢复，再推进一次时钟。外派和现场出席令 actor.busyUntil=s+1，沿用已有忙碌互斥。提前答完也保留当槽 owner，不造零额 resources、XP 或负载。只在 s+1 释放本次占用，不能清掉别的锁。
 4. 在新边界 n=s+1，先处理正式履约终态，再收外派回报、Demo 完成、释放过期锁。按 tenderId 截标和处理答辩、签约超时。再推进已有对手项目，结算到期结果。刚授予的项目下一槽才开工。按 orgId 更新客户压力，周界先兑现上周预告，再排本周业务与下周预告。仅在应发公告的槽发布本轮公开标。清失效报告、归档并写 lastResolvedSlot=n。该步骤只允许从 resolve 成功路径调用一次。
+
+**首公告例外（D-10）**　仅首次入城、迁移映射后满足入城条件且新建 city 的同一事务，可复用公告发布函数。初始化本周和 lastResolvedSlot，按 u 只发一次。不得调用整段结槽、补算周结、结算项目、推进对手或更新压力。读档、预览和打开面板不触发发布。重放同一命令按原顺序再现该转换，不额外发布。
 5. 非结槽的 deliver、拒签、撤标及即时答辩结果走同一终态处理函数，在对应命令内完成。按旧→新状态边沿发事件，禁止每条命令扫描重复发奖。保留 SLA、tickCampaign、reserveOffice、crisis 尾部校验。任何失败丢弃整个候选，包括抽样、临时占位和事件。
 6. 若进入破产，城市未决事项随本局冻结，重开走现行 restart，仅继承原有项目允许的图鉴与创始人经验。结局冻结期间无法借城市操作推进，显式 endless 后恢复并逐槽检查 challengeAllows。
 
@@ -113,9 +115,15 @@ estimateResources、forecastAssignment、previewPeriod、activityEffects、getVi
 
 **唯一取值入口**　由 Core 的 effectiveTerms(job,phase,content) 同时服务确认、工作台、危机、返工、事故、自动违约、主动交付、settlement、阶段重置和预览。无 cityTerms 的普通单逐字保留既有公式。城市单若字段缺失、版本不识别、来源重复或金额矛盾则拒绝，禁止回落到静态整单模板。金额为分，工作量为百分之一 WP 的整数计量，乘除检查安全范围，正数半入。
 
-**让执行内核真正按承接量开工**　postedJob 只负责创建临时对象，模板的 work 和 accept 分支的 requirements 赋值都不是城市最终值。首次激活和换期共用 applyPhaseTerms，置于所有通用默认赋值之后、发布事件和账本之前。按零基 j.phase 取对应期，phaseStart 取首签当前槽或后续期实际 resumeAt。令 `j.work = round2(phase.committedWP / 100)`、progress=0、`j.deadline = deadlineAfterWorkSlots(phaseStart, phase.workSlots + extension)`，duration 按有效工作槽 ×2，extension 仅首期取约定延期。保持 waiting 与续约时钟。不得重复加 requirements。工作过程中仅限明确的返工和规则事件修改当前目标，不在每次 resolve 重置。返工把 `round(reworkBaseWP × 20 / 100) / 100` WP 加一次。交付换期重置后不沿用旧增量，末期完成不越界读取 phases。失败不发布临时 Job。
+**让执行内核真正按承接量开工**　postedJob 只负责创建临时对象，模板的 work 和 accept 分支的 requirements 赋值都不是城市最终值。首次激活和换期共用 applyPhaseTerms，置于所有通用默认赋值之后、发布事件和账本之前。按零基 j.phase 取对应期，phaseStart 取首签当前槽或后续期实际 resumeAt。令 `j.work = round2(phase.committedWP / 100)`、progress=0、`j.deadline = deadlineAfterWorkSlots(phaseStart, phase.workSlots + extension)`，duration 按有效工作槽 ×2，extension 仅首期取约定延期。保持 waiting 与续约时钟。不得重复加 requirements。工作过程中仅限明确的返工、审阅修缺和规则事件修改当前目标，不在每次 resolve 重置。返工把 `Math.round(reworkBaseWP × 20 / 100) / 100` WP 加一次。交付换期重置后不沿用旧增量，末期完成不越界读取 phases。失败不发布临时 Job。
 
-**分期范围**　普通城市合同每期 frozenWorkWP 取该期公告基础工作及已列明的 requirements，逐项只算一次。extraWork 是谈判新增量，只加到首期。committedWP = frozenWorkWP + extraWork，reworkBaseWP = committedWP。返工一次加该期 reworkBaseWP 的 20%，不滚入下一期。危机时所有期 committedWP 之和须 ≤4000 个百分之一 WP（40 WP）。答辩前后 previewDefense 返回 canSignNow、reason、totalWP、slackBefore/After 与成本差。外部标为 WP 的视图字段转换为自然 WP，不能直接显示内存计量值。当前危机下把 40 加至 50 的选项置灰，直接派发同样拒绝，仍可书面维持或拆期。日后财务变化须在确认时复检，允许拒签。
+**分期范围**　普通城市合同每期 frozenWorkWP 取该期公告基础工作及已列明的 requirements，逐项只算一次。extraWork 是谈判新增量，只加到首期。committedWP = frozenWorkWP + extraWork，reworkBaseWP = committedWP。返工一次加该期 reworkBaseWP 的 20%，不滚入下一期。危机时所有期 committedWP 之和须 ≤4000 个百分之一 WP（40 WP）。答辩前后 previewDefense 返回 canSignNow、reason、totalWP、slackBefore/After 与成本差。外部标为 WP 的视图字段转换为自然 WP，不能直接显示内存计量值。当前危机下把 40 加至 50 的选项置灰，直接派发同样拒绝，仍可书面维持或只保留后续线索。日后财务变化须在确认时复检，允许拒签。
+
+**S6 另列二期（D065）**　只保留后续商业线索，不生成本合同第二期、额外承诺、预付或自动签约。示例首期与合计仍为 40 WP，余量仍为 1 槽，答辩 +1。若立即承诺 10 WP，无论放在首期还是另一期，合计 50 WP，危机拒绝。预览 reason 为 `CRISIS_WP_CAP`，确认命令维持 §4 的 `CRISIS_SMALL_ONLY`。余量风险本身不新增硬门槛。真正的多期合同仍逐期求和。
+
+**偶发增量**　`simulation.ts` 审阅修缺（每修 1 个缺陷 `+5 WP`）与 `events.ts` 事件 `work` 效果统称偶发增量，只改当期在用 `j.work`，**不改** `frozenWorkWP / extraWork / committedWP / reworkBaseWP / feeCents / penaltyBaseCents / advance / deadline / duration`。非城市单（含第 3 章保底）逐字保留原公式。城市单按已锁定的承接比例 `w/W` 缩放：`Δ = sign(base) × round(|base| × 100 × w / W) / 100`（此处 round 为取整，百分之一 WP 末端半入，正负对称）；公开与直签 `w=W`，故与普通单逐位相同（仍 `+5`）。事件仍取 `j.work = round2(max(j.progress, j.work + Δ))`。返工恒按 `Math.round(reworkBaseWP × 20 / 100) / 100` 只加一次，**不读在用 `j.work`**。危机 40 WP 门只读本合同全期 `committedWP` 合计，在预览与确认时判定；偶发增量不计入、不回溯撤销已签合同、不出现在 `signability`。换期由 `applyPhaseTerms` 重置，增量不跨期。`w/W` 落为 `ContractTerms.phases[i].shareNum / shareDen`（百分之一 WP 整数），属 §5“R、T、W、w、p 锁入可复核条款”的具体化。
+
+与 effectiveTerms 同模块提供唯一 `incidentalWorkDelta(j, baseWP)`。取零基 j.phase 当前期的承接量和原量，校验 0 < shareNum ≤ shareDen，以整数比例对绝对值半入后恢复符号。不得代入报价倍率或已谈附加量。城市单修缺用 round2(j.work + Δ)，事件保留 progress 下限。非城市修缺仍直接 +5。质量抽样次数与顺序不变。见[验收 A10-W1/W2](M6_ACCEPTANCE.md)。
 
 **来源与计价**　每期取原始未折价报酬 R（分）、规则倍率 S（0.83 写作 830/1000）、原定总工作量 W、承接量 w，且 0<w≤W。公开和直签 w=W。救火与分包只转移一笔已冻结的未完成范围 w，签单方不再执行这一段。救援模板限定同族单阶段、无隐含追加项，frozenWorkWP=w、extraWork=0。来源若跨期，首版只转出有确切 R、W、w 的单一期，无法拆明则不发。sourceId 唯一且不递归。
 
@@ -185,39 +193,154 @@ estimateResources、forecastAssignment、previewPeriod、activityEffects、getVi
 
 保留 EXPERIENCE_CONTRACT=1 原成员，增量接口设能力标记 `cityContract:1`。旧生产者没有标记时关闭入口并显示版本说明，不回退到旧投标。若需破坏既有字段语义，另升契约、同步全部生产者和消费者。新增公开形状如下，类型名指本节约定。
 
+**D065 公开契约**　R10 声明类型和关闭态，R12 按此提供展示样例，R13 接真实投影。复用平台既有类型，禁止重复导入。
+
 ```ts
-type CityIdentity = RevisionIdentity & {
-  cityContract: 1
-  tenderId: string
-  tenderVersion: number
-  draftKey: string
+// 在 experience-contract.ts 复用已有 RevisionIdentity 导入和 Fact。四种 Draft 由 R10 声明。
+
+/** 绝对槽；金额一律整数分；WP 一律自然 WP（内存百分之一计量 ÷100，两位小数）。 */
+export type CitySlot = number;
+export type CityCents = number;
+export type CityWP = number;
+export type CityTenderKind = 'public' | 'direct' | 'rescue' | 'subcontract';
+export type CityPublicStatus = 'open' | 'building' | 'ready' | 'submitted' | 'hearing' | 'offered' | 'signed'
+  | 'lost' | 'declined' | 'expired' | 'withdrawn' | 'abandoned' | 'fulfilled' | 'failed';
+export type CityLoadBand = 'unpublished' | 'light' | 'steady' | 'busy' | 'full';   // 文字档，禁止暴露 650 阈值
+export type CityActionName = 'scout' | 'start-demo' | 'abandon-demo' | 'submit-bid' | 'revise-bid' | 'withdraw-bid'
+  | 'defend-round' | 'confirm-contract' | 'decline-contract' | 'respond-lead';
+export type CityTodoKind = 'submit' | 'hearing' | 'sign' | 'scout-return' | 'demo-ready';
+export type CityScoreKey = 'Q' | 'F' | 'P' | 'T' | 'C' | 'D';
+export type CitySignReason = 'CRISIS_WP_CAP' | 'NEGATIVE_SLACK' | 'CASH_RECHECK' | 'HARD_LINE' | 'OFFER_CLOSED' | 'CITY_LOCKED';
+export interface CityRange {
+  readonly key: string; readonly unit: 'cents' | 'permille' | 'score' | 'wp' | 'slots';
+  readonly low: number; readonly high: number; readonly basis: string;
 }
-type CityPreview = CityIdentity & {
-  legal: boolean
-  error?: string
-  costs: readonly Fact[]
-  constraints: readonly Fact[]
-  alternatives: readonly Fact[]
-  publicRange?: readonly [number, number]
-  signability?: { canSignNow: boolean, reason?: string, totalWP: number,
-                  slackBefore: number, slackAfter: number }
-  opportunity?: { actorSlots: number, displacedWP?: number, basis: string }
-  scoutTiming?: { reportAt: number, lastSubmitSlot: number, remainingWorkSlots: number,
-                  earliestReadySlot: number | null, risk?: string }
+export type CityIdentity = Readonly<RevisionIdentity> & {
+  readonly cityContract: 1; readonly tenderId: string; readonly tenderVersion: number; readonly draftKey: string;
+};
+export interface CitySignability {
+  readonly canSignNow: boolean;
+  readonly reason?: CitySignReason;
+  readonly totalWPBefore: CityWP;      readonly totalWP: CityWP;       // 本合同全期 committedWP 合计（危机门基数）
+  readonly firstPhaseWPBefore: CityWP; readonly firstPhaseWP: CityWP;  // S6 “首期 40 → 50 WP”
+  readonly slackBefore: number;        readonly slackAfter: number;    // 槽，可为负
+  readonly crisisCapWP: CityWP | null;                                 // 危机中为 40，否则 null
+  readonly scoreDelta: number | null;                                  // previewDefense 必填整数；previewContract 恒 null
 }
-interface CityExperience {
-  getCityView(): CityPublicView | null
-  previewIntelAction(input: ScoutDraft): CityPreview
-  previewDemoBid(input: DemoBidDraft): CityPreview
-  previewDefense(input: AnswerDraft): CityPreview
-  previewContract(input: ContractDraft): CityPreview
+export type CityPreview = CityIdentity & {
+  readonly legal: boolean; readonly error?: string;
+  readonly costs: readonly Readonly<Fact>[]; readonly constraints: readonly Readonly<Fact>[]; readonly alternatives: readonly Readonly<Fact>[];
+  readonly publicRange?: readonly [number, number];
+  readonly signability?: CitySignability;          // 答辩与签约有可计算条款时必填
+  readonly opportunity?: { readonly actorSlots: number; readonly displacedWP?: CityWP; readonly basis: string };
+  readonly scoutTiming?: { readonly reportAt: CitySlot; readonly lastSubmitSlot: CitySlot; readonly remainingWorkSlots: number;
+                           readonly earliestReadySlot: CitySlot | null; readonly risk?: string };
+};
+export interface CityTenderView {
+  readonly tenderId: string; readonly tenderVersion: number; readonly orgId: string; readonly kind: CityTenderKind;
+  readonly templateId: string; readonly major: boolean; readonly status: CityPublicStatus;
+  readonly postedAt: CitySlot; readonly closeSlot: CitySlot; readonly lastSubmitSlot: CitySlot;
+  readonly deliverableKey: string; readonly phaseWP: readonly CityWP[];
+  readonly publicTags: readonly string[]; readonly hardLines: readonly string[]; readonly minTeamSize: number;
+  readonly priceRangePermille: readonly [number, number]; readonly publicLowPermille?: number;
+  readonly rawRewardCents: CityCents; readonly ruleFactorPermille: number; readonly evaluationKeys: readonly string[];
+  readonly actions: readonly CityActionName[];
+  readonly investment?: { readonly actorSlots: number; readonly spentCents: CityCents; readonly quotaUsed: number;
+                          readonly demoProgressWP?: CityWP; readonly demoTargetWP?: CityWP;
+                          readonly evidence: 'none' | 'pending' | 'verified' };
+  readonly hearing?: { readonly round: number; readonly maxRounds: number; readonly promptId: string;
+                       readonly autoWrittenAt: CitySlot };        // DefenseState.until，S6 自动书面应答时点
+}
+export interface CityOrgView {
+  readonly orgId: string; readonly role: 'client' | 'rival'; readonly districtId: string;
+  readonly lastCooperation?: { readonly slot: CitySlot; readonly tenderId: string;
+                               readonly outcome: 'fulfilled' | 'failed' | 'lost' | 'declined' };
+  readonly trust?: { readonly value: number;
+                     readonly changes: readonly { readonly slot: CitySlot; readonly delta: number;
+                                                  readonly reasonKey: string; readonly jobId?: string }[] };
+  readonly publicLoad?: CityLoadBand;                               // 仅 rival；未发布即 'unpublished'
+  readonly publicHistory: readonly { readonly slot: CitySlot; readonly tenderId: string; readonly winnerOrgId: string;
+                                     readonly priceBandPermille?: readonly [number, number];
+                                     readonly delivery?: 'on-time' | 'late' | 'failed' }[];
+}
+export interface CityContractPhaseView {
+  readonly index: number; readonly workSlots: number; readonly committedWP: CityWP;
+  readonly feeCents: CityCents; readonly advanceCents: CityCents;    // 仅 index 0 非零
+  readonly normalFinalCents: CityCents;                              // feeCents − advanceCents，不含评级/资源
+  readonly breachRefundCents: CityCents; readonly breachPenaltyCents: CityCents;
+  readonly reworkWP: CityWP; readonly status: 'pending' | 'active' | 'delivered' | 'failed';
+}
+export interface CityContractSummary {
+  readonly tenderId: string; readonly tenderVersion: number; readonly jobId?: string;
+  readonly orgId: string; readonly templateId: string; readonly major: boolean;
+  readonly sourceKind: CityTenderKind; readonly sourceId?: string;
+  readonly status: 'offered' | 'signed' | 'fulfilled' | 'failed';
+  readonly shareWP: { readonly taken: CityWP; readonly total: CityWP };   // w / W；公开与直签相等
+  readonly pricePermille: number; readonly advancePermille: 300 | 500; readonly totalFeeCents: CityCents;
+  readonly phases: readonly CityContractPhaseView[];
+  readonly localOnly: boolean; readonly minTeamSize: number; readonly extraWorkSlots: number;
+  readonly offerUntil?: CitySlot; readonly deadline?: CitySlot;
+}
+export interface CityReceiptView {
+  readonly eventId: string; readonly tenderId: string; readonly slot: CitySlot; readonly jobId?: string;
+  readonly outcome: 'selected' | 'not-selected' | 'signed' | 'declined' | 'expired' | 'withdrawn' | 'fulfilled' | 'failed';
+  readonly headlineKey: string; readonly actionableKeys: readonly string[];   // 最大可行动原因优先
+  readonly own?: { readonly total: number;
+                   readonly parts: readonly { readonly key: CityScoreKey; readonly value: number; readonly max: number }[] };
+  readonly winner?: { readonly orgId: string; readonly total: number };       // 仅评标后获准披露
+  readonly cost: { readonly actorSlots: number; readonly spentCents: CityCents; readonly quotaUsed: number;
+                   readonly bidFeeCents: CityCents };
+  readonly reusable: readonly { readonly kind: 'evidence' | 'asset'; readonly id: string }[];
+  readonly advanceCents: CityCents;                                           // selected 恒 0；signed 为实付
+  readonly trustDelta?: number;                                               // 仅 fulfilled / failed
+}
+export interface CityPublicView extends Readonly<RevisionIdentity> {
+  readonly cityContract: 1; readonly slot: CitySlot;
+  readonly week: { readonly start: CitySlot; readonly trendKeys: readonly string[]; readonly nextWeekKeys: readonly string[] };
+  readonly todos: readonly { readonly tenderId: string; readonly kind: CityTodoKind; readonly dueSlot: CitySlot }[];
+  readonly tenders: readonly CityTenderView[]; readonly orgs: readonly CityOrgView[];
+  readonly deployments: readonly { readonly id: string; readonly actorId: string; readonly tenderId: string;
+                                   readonly focus: string; readonly until: CitySlot }[];
+  readonly reports: readonly { readonly id: string; readonly orgId: string; readonly tenderId: string; readonly kind: string;
+                               readonly observedAtSlot: CitySlot; readonly expiresAtSlot: CitySlot;
+                               readonly confidencePermille: number; readonly ranges: readonly CityRange[];
+                               readonly expired: boolean }[];
+  readonly news: readonly { readonly eventId: string; readonly slot: CitySlot; readonly kind: string;
+                            readonly tenderId?: string; readonly jobId?: string; readonly facts: readonly Readonly<Fact>[] }[];
+  readonly receipts: readonly CityReceiptView[]; readonly contracts: readonly CityContractSummary[];
+}
+export interface CityExperience {
+  readonly cityContract: 1;
+  getCityView(): CityPublicView | null;
+  previewIntelAction(input: ScoutDraft): CityPreview;   previewDemoBid(input: DemoBidDraft): CityPreview;
+  previewDefense(input: AnswerDraft): CityPreview;      previewContract(input: ContractDraft): CityPreview;
 }
 ```
 
+- **排序由 Core 完成**：`todos` 按 `(dueSlot, tenderId)`，`orgs` 按 `(districtId, orgId)`，`tenders` 由 orgId 关联街区后按 `(districtId, orgId, tenderId)`；UI 不得重排或补算。
+- **泄漏禁列（A09 键名 + 哨兵双扫，任一命中即红）**：`pressure`、`sealedRivals`、`preference*`、`idealPrice*`、`*Rng`/`cursor`/`draws`、`clarifyRng`、对手 `cashCents`/`capacity`/`projects`、`scoreReceipt` 原件、他方分项、`riskFlags`、`factorNum`、`factorDen`、`shareNum`、`shareDen`、`penaltyBaseCents`、`frozenWorkWP`/`extraWork`/`committedWP` 的百分之一原值、`cityTerms`、`fallback` 原记录、`windowHadNatural`。
+- **单位**：所有 `*WP` 已 ÷100；所有 `*Cents` 为整数分；不得把内存计量值直出。
+
+**[S4–S7 画面与字段对照](M6_UX_FLOW.md)**
+
+| 画面 | UX 承诺 | DTO 字段 |
+|---|---|---|
+| S4 | 本周趋势 / 下周预告 / 最近截止 / 驻点伙伴 / 文本负载档 | `week.trendKeys/nextWeekKeys`、`todos[0]`、`deployments`、`orgs[].publicLoad` |
+| S4 | 上次合作、信任变化原因、公开履约 | `orgs[].lastCooperation`、`trust.changes[].reasonKey`、`publicHistory` |
+| S5 | 硬条件、软区间、报告、人槽/算力、预计/已验证证明 | `hardLines`、`priceRangePermille`、`reports[].ranges`、`investment`、`investment.evidence` |
+| S6 | 首期 40→50、余量 1→−1、答辩 +3、危机上限、可签性、自动书面时点 | `firstPhaseWPBefore/firstPhaseWP`、`slackBefore/After`、`scoreDelta`、`crisisCapWP`、`canSignNow+reason`、`hearing.autoWrittenAt` |
+| S7 | 结论+最大原因、己方 Q/F/P/T/C+D、赢家总分、已耗成本 | `outcome`、`headlineKey/actionableKeys`、`own.parts`、`winner.total`、`cost` |
+| S7 | 来源、w/W、总价、预付、尾款、退还、罚金、返工、签约截止 | `sourceKind/sourceId`、`shareWP`、`totalFeeCents`、`phases[0].advanceCents`、`normalFinalCents`、`breachRefundCents`、`breachPenaltyCents`、`reworkWP`、`offerUntil` |
+| S7 | 获选空心章预付 0；ContractSigned 后实心章、重放不重播 | `outcome:'selected'`+`advanceCents:0` → `'signed'`；按 `eventId` 去重 |
+
+- **[金额样例](M6_UX_FLOW.md)**：10/40 救火 1150‰ → `totalFeeCents=47725`、`advanceCents=14318`、`normalFinalCents=33407`、`breachRefundCents=14318`、`breachPenaltyCents=12450`；整单 → `advanceCents=49800`、`normalFinalCents=116200`。
+
 - 四种 Draft 都有 tenderId、expectedVersion、draftKey，分别附对应命令的候选载荷。DemoBidDraft 支持仅选定位、团队和报价阶段，缺项返回条件和原因。公开区间限可解释的价格或分数上下界，界面标单位与前提。不得通过试报价泄露私有最优点。
-- getViewModel 的 campaign、catalog、jobs 与城市展示均逐字段新建，禁止浅展开、复用嵌套数组或只靠删键。剔除原 clarifyRng、原始 city、私有配置及全部随机游标。CityPublicView 仅导出公告、可用行动、玩家有效报告、时窗、个人投入、己方条款、新闻与公开回执。体验契约若有消费者依赖删除字段，同步升版并测试。预览只读、不抽样、不保存、不发事件、不耗 ID。NextPeriodPreview 和 ActivityPreview 使用共用占用服务与停工结果。签约可行性在答辩及合同预览必填，样机给机会成本及计算依据。
+
+- `scoreDelta` 在答辩可计算时为整数，签约预览为 null。保留失效原因，不披露密封信息。`Readonly<Fact>` 与 `Readonly<RevisionIdentity>` 只用于新增投影。旧版接口不变。
+- getViewModel 的 campaign、catalog、jobs 与城市展示均逐字段新建，禁止浅展开、复用嵌套数组或只靠删键。剔除原 clarifyRng、原始 city、私有配置及全部随机游标。CityPublicView 仅导出公告、可用行动、玩家有效报告、时窗、个人投入、己方条款、新闻与公开回执。体验契约若有消费者依赖删除字段，同步升版并测试。预览只读、不抽样、不保存、不发事件、不耗 ID。NextPeriodPreview 和 ActivityPreview 使用共用占用服务与停工结果。签约可行性在有有效条款的答辩及合同预览必填（含危机拒签），关闭态、无标的或失效版本只报错误，不伪造数值，样机给机会成本及计算依据。
 - 普通工作台只从 getViewModel 的 fallbackOffer 读取 {id, templateId, issuedAt, offerUntil, phaseCount, totalWP, legal, reason?}。非 open 或过期即为 null。另给章节目标卡 nextFallbackCheckSlot，只有在章内规则启用且该目标未满足时返回 anchor+28，其余为 null。受理暂停的有效 open 邀请仍给出 legal=false 和具体原因。原始窗口标志不外露，不挂到 CityPublicView。accept-fallback / decline-fallback 计入 campaign 解析、回放和覆盖表，不经过城市 tenderVersion。
-- 城市地图与名册使用同一 CityPublicView，按公开的区组、机构 ID、任务时窗与来源排序。仅允许公开预告、已发布的同行负载档、自己的出勤和信任信息、评标后获准披露的赢家总分与己方分项。客户端不得读取压力值、对手密封材料或由缺省值编造新闻。
+- 城市地图与名册使用同一 CityPublicView，按上表的机构、标的与待办排序规则展示。仅允许公开预告、已发布的同行负载档、自己的出勤和信任信息、评标后获准披露的赢家总分与己方分项。客户端不得读取压力值、对手密封材料或由缺省值编造新闻。
 - 身份比对包括 contract/contentVersion/revision/lineageId、cityContract/tenderId/tenderVersion/draftKey。任何一项变化即丢弃旧建议。仅 send 成功写合法日志并增加 revision。展示闭包不持有 workerSnapshot，可信建议与保存 Worker 继续按现有协议处理原始快照。
 - 沿用 DomainEvent 的 type/message，增加可选结构化公开载荷，以 eventId、tenderId、jobId、slot、reasonCodes、facts 表达。事件包括 CityOpened、OpportunityPosted、ScoutReturned、DemoReady、BidSubmitted、HearingOpened、TermsChanged、BidResolved、ContractSigned、CityDeliveryRecorded、RivalDelayed、LeadOffered。键按实体、转换版本和事件序号构造，先采集当次分项再重置。ExperienceProjection.observe 与重放生成相同公开历史。纯文案本地化不入状态与规则哈希。
 - 分包来单或直签走同一 confirm/decline。M6.4 自主线索提供 `{type:'city',action:'respond-lead',leadId,expectedVersion,choice}`（inspect / keep / rest），替代 tenderId。inspect 只展示关联机会，之后外派另行确认，keep 只标记保留到到期，rest 结束提示。不同 lead 不能重复更新同一机会。
@@ -225,6 +348,10 @@ interface CityExperience {
 ### R10 的最小边界
 
 在当前 [GameSession](../packages/oot-platform/src/session.ts) 中，`view` 是 getter，调用 [getViewModel](../packages/oot-core/src/simulation.ts)，`getExperienceView()` 另取体验投影。沿用这两个入口。R10 先声明 CityExperience。cityContract=1 仅标明能解读增量消息，不等于本局已解锁。宿主同时检查标记和非空 getCityView() 才可显示城市入口。规则关闭或未解锁时 getCityView() 为 null，合法形状的预览以输入 ID、版本、draftKey 和当前 RevisionIdentity 返回 legal=false、CITY_LOCKED，不创建空城、不假造标的。动作启用后，成功预览才可把已校验的标的版本作为有效依据。已识别的新动作严格核字段后才依原顺序检查破产、结局、版本与 pending。保底动作走 parseCampaign 单独校验且只收 type/action/id。能力开启后，未匹配的原始 ID 与过期版本均拒绝，不能把草稿身份写入领域 RNG 或日志。旧命令及无城市内容保持原有合法行为。
+
+**D065 · R10-1 至 R10-3**　按[开工单](M6_CODEX_IMPLEMENTATION_TASKS.md)使用单一 campaign 成员 V3。保底仅允许 type、action、id 三个自有可枚举字段，拒绝包括不可枚举 target 在内的一切额外自有键。旧 VM、State 及共享类型保持原声明，只以逐字段深复制隔离。
+
+**T0 裁决 R10-3**　判定顺序固定为：① 顶层类型未知 → `UNSUPPORTED_COMMAND`；② 保底动作形状非法 → `INVALID_CAMPAIGN_COMMAND`；③ 原顺序全局锁：破产 → 结局 → 版本 → pending，沿用各自原错误码；④ 新章节规则关闭、无 city 内容或本局未解锁时，**形状合法的 `accept-fallback` / `decline-fallback` 统一报 `CITY_LOCKED`**，与形状合法的 `{type:'city',…}` 同码。失败返回 `result.state === original`、深哈希不变、无事件、无日志、revision 不增、不耗 ID/RNG。`CITY_LOCKED` 只表达“M6 规则集未启用/未解锁”；R13 启用后对旧 ID、非 open、过期、重复响应的错误码由 R13 T0 另行登记，**不得复用 `CITY_LOCKED`**。
 
 **分清传输和展示**　[体验契约](../packages/oot-platform/src/experience-contract.ts)现有 workerSnapshot() 返回含 state 的可信内部输入。保持原有建议、保存、回放通路，展示层只得选取公开接口的窄类型与逐字段复制值。不能把整个会话、原始内容、快照、命令附带对象、未公开条款或原始错误透传给城市组件、风味文本和公开日志。原命令记录、存档及内部核查轨迹按原协议保护。先检索全部消费者，现有 checkpoint-contract 的 v1 身份只扩展到城市 DTO，不偷改版本常量。确需破坏 v1 公共承诺时停在 T0 追加裁决，补齐同步路径后再写。
 
@@ -247,6 +374,9 @@ interface CityExperience {
 
 1. **构建**　tools/m6-legacy-export/ 分别从固定的 2f86516、3f9dd43 公开入口及各自 office-2 规则产出独立 Worker 和数据。清单绑定 sourceEngine、sourceContent、sourceRulesHash、导出协议、各产物内容哈希和当前发布版本。禁止解析到工作区新版引擎。Node 与 Browser 用同一套原版校验向量。原代码、旧内容和回放状态均不进入当前模拟器、首屏依赖图或存档编码 Worker。
 2. **缓存**　Web 宿主仅在用户选择“验证旧档”时动态加载适配器并启动专用 Worker。按构建清单将其完整依赖闭包以版本化、内容寻址路径单列入 deferredAssets，仍纳入当前发行版清单与缓存键。允许现有 SW 在激活后预热字节，不能预先执行旧代码。新 SW 清除旧缓存后无需回取旧站资源。唯一例外是受隔离的迁移资源，不得用旧规则接管新局。清单版本或依赖不一致时整体失败，不能跨版本拼装。
+
+   **R13 构建（X04）**　T2 在 Web/vite.config.ts 对 dist/art 和 dist/assets 递归枚举 Dirent，只收 isFile()，统一相对路径及正斜杠，重复路径报 OFFLINE_ASSET_DUPLICATE。两份旧版闭包输出至 `dist/assets/legacy/<来源 SHA 前12位>/<内容哈希>.<扩展名>`。先排除 `assets/legacy/` 再应用既有核心分类，其余规则不动。旧闭包均计入清单与缓存键，只进入 deferredAssets。以独立依赖图核对实际文件与归属，遗漏、错放或重复均失败。
+
 3. **输入与输出**　Persistence/browser 从宿主取得 IndexedDB 原槽或导入文件的只读副本。先核支持的引擎及内容，再传请求 ID、源指纹和原文给 Worker。原版严格解码、重演和核对 stateHash 后只返回可校验的 v2 进度与重置清单。主线程按来源、槽修订、请求 ID、目标版本及摘要再验，切档或迟到结果丢弃。用户确认后 CAS 写入独立目标。原槽和备份始终可导出。CLI 仅提供等价途径。
 4. **失败**　预热前断网、资源缺失、503、Worker 超时或版本漂移均不写入，终止本次 Worker，可取消、重试、导出原档或继续当前游戏。预热完整后断网冷启动必须可验证。重演不一致、来源未知和仅有摘要分别报告原有错误，不用裸现金兜底。预算及验收见 [A11 与 X04](M6_ACCEPTANCE.md)。
 
@@ -265,6 +395,19 @@ interface CityExperience {
 - **旧缓存不可信**　[现 SW](../apps/web/vite.config.ts)安装核心，激活清旧并在 clients.claim 后逐个尝试预热，fetch 还可能命中其他缓存。控制器存在、激活完成、版本号相同或某一资源返回 200 均非就绪证据。只在本次发行版、该行闭包逐件验证后显示可离线验证。错误字节绝不运行。断网缺件保留原档，联网后按相同发行版清单重取并验，必要时只修复本版同路径的迁移件，禁止主动清用户缓存、存档或跨版拼接。错缓存命中可用一次性请求标识获取新响应，验过后写回本版规范 URL 并复查，移除本次临时响应。不得依靠未关闭的旧标签。冷开需新页面、新 Worker、禁网络，不能沿用内存实例。
 - **版本切换**　校验开始、响应、确认写入三处核当前构建和目标版本。controllerchange、会话替换、revision 或来源文本变化、取消或超时同时使预览与请求 ID 失效，终止 Worker，保留用户当前进度。等待中的 SW 未接管时不能借其新包服务旧页。另一标签激活后明确提示刷新再重试。控制器改变与写事务竞合时，提交前发现失效就中止，已成功提交后只读对账，禁止重试第二次扣费或替换当前会话。
 - **独立目标**　只写用户选定的空手动槽。没有空槽时提供导出转换文件、导出原件与返回，不能写 auto、backup-*、boundary-head 或原槽。文件输入绑定实际字节。IDB 输入须在 [slots](../packages/oot-platform/src/storage.ts) 同一 readwrite 事务内重读来源和目标，逐项比对原槽标识、revision、meta.lineageId 的存在性与值、原文本和目标仍空，再执行一次目标 CAS。备份轮换后即使 revision 恰相同也不可认作原记录。不得先在 UI 校验源再只调用现有单目标 write。超时、配额不足、写入结果未知时先只读核对，目标不匹配须报告冲突。成功后也不自动切档、不安排自动保存、不转动备份。另经用户明确载入才走普通切档协议。验证和导出从不写源，手动槽、自动档、边界头、五备份、在玩谱系和草稿逐一比哈希。
+
+**旧自动档保护**　若迁移来源为 `auto` 或 `backup-*`，且该来源原记录（槽标识、revision、原文本 SHA-256）在载入时仍位于 `auto/backup-1..5` 轮换链中，宿主在用户显式载入该迁移新槽之前必须弹出强制前置面板：默认焦点“导出 0.16 原档 JSON”（逐字节原文，导出后核 SHA-256 与来源一致）；“我已导出 / 放弃原自动档，继续载入”须二次确认；“取消”直接返回。未作选择前不得调用 `enqueue('load')` 或普通切档。来源为手动槽或文件输入时不弹（原件不在轮换链）。确认结果仅属本次操作，不写入存档、不进入规则哈希；面板支持键盘与无图模式。A11 增补：载入后连续 6 个边界写，“未导出且未确认”路径不可达；已确认路径按原协议轮换；导出文件哈希与源文本一致。
+
+跨重启保留来源识别所需的最小宿主元数据。备份移动时按原文摘要复查轮换链，不能只比槽名或 revision。来源不明或在提示期间改变时停止并重新核对，不静默跳过。
+
+**R15 冷启动（AUDIT-9AB-08）**　Web/use-game.ts 的纯函数 `classifyColdStartError(e: unknown)` 按 Error.message 分类，非 Error 使用 STORAGE_UNAVAILABLE。两态均暂停自动保存，不写 auto。
+
+| 状态 | 允许 | 禁止 | 离开条件 |
+|---|---|---|---|
+| `INCOMPATIBLE_SAVE` → `incompatible-save`（held，storageUnavailable=false，migratable=true） | `list()`、导出原 `auto` 原文、迁移入口（写空手动槽事务）、手存至空手动槽（非空槽须二次确认） | 写 `auto`/`backup-*`、轮换、自动迁移、置 `storageUnavailable` | (a) 经上文确认面板后载入 v2 新槽；或 (b) 导出提示后用户显式确认“放弃旧自动档并新开”→ `paused=false` |
+| 其他异常 → `storage-unavailable`（storageUnavailable=true，migratable=false） | 沿用现行仅导出行为 | 迁移入口 | 原有恢复路径不变 |
+
+旧档 held 标志独立于 paused。边界、页面隐藏、重试、切档和手存成功不得绕过保护。仅明确确认并成功切换或新开后解除。验证不长期占用 run()，仅最终提交入闸。开始、响应、提交都复核请求 ID、构建 key 和 service worker controller。
 
 **旧入口排除**　[现版切换](../packages/oot-platform/src/session-switch.ts)在 `migrate:true` 时可能调用 prepareMigrationImport，接着提交会话并释放原协调器。[Web hook](../apps/web/src/use-game.ts)读槽后会写入谱系并排队 load，文件路径会排队 import。两者都不能用于 v2 转换。新规则中旧捷径必须拒绝跨版载入，不能在原宿主尚未更新时退回旧摘要。R15 的槽和文件入口只调用独立验证、差异预览和写空手动槽事务，完成后只读刷新槽位，既有协调器、在玩状态和自动档均不动。此后明确加载已生成的本版新槽才允许进入原同版切换逻辑。
 
