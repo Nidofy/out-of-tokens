@@ -391,3 +391,5 @@ VF4-A固定实现 d3e0c87d96bf4fe3baa77ab745163d8baa9ca052；实现提交前stag
 2026-12-25 **R13 第三步平台候选通过本地检查。** 候选前缀 1,031 项逐步相等，入城首公告独立对照。731 项通过。下一步串行复核 T4-R01-06，Web 入口单独提交。生产关闭。 [证据](../harness/m6/R13/443fd8f/platform-03/summary.md)。[入口 443fd8f](../harness/reviews/m6-r13-443fd8f-packet.md)。
 
 2026-12-25 **R13 第三步 Web 旧竞标入口独立回退点。** 六组中英文 Chrome 验收与 731 项全检通过。下一步串行核 CLI，未启用生产。 [证据](../harness/m6/R13/c3a494e/web-gate-03/summary.md)。[入口 c3a494e](../harness/reviews/m6-r13-c3a494e-packet.md)。
+
+2026-12-25 **R13 第三步 CLI 分流与候选集成本地通过。** T4-R01-06 已在 Core、Web 与 CLI 分流。735 项全检和三端包清单通过。下一步固定候选供独立审查。 [证据](../harness/m6/R13/5c3c7ba/cli-gate-03/summary.md)。[入口 5c3c7ba](../harness/reviews/m6-r13-5c3c7ba-packet.md)。

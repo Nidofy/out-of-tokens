@@ -1,6 +1,6 @@
 import {test,expect} from 'vitest';
-import {loadFullContent,loadAlphaContent} from 'oot-content';
-import {createInitialState,dispatchCommand,endingReady,worlds} from 'oot-core';
+import {loadFullContent,loadCityCandidate,loadAlphaContent} from 'oot-content';
+import {createInitialState,dispatchCommand,endingReady,worlds,enterCity} from 'oot-core';
 import type {State,Content} from 'oot-core';
 import {hash,save,restore} from 'oot-persistence';
 const act=(s:State,c:Content,action:string,id:string,target?:string)=>dispatchCommand(s,{type:'campaign',action,id,target},c);
@@ -21,13 +21,18 @@ test('expeditions occupy a character and award each return once',()=>{
  s=dispatchCommand(s,{type:'advance'},c).state;expect(s.campaign!.research).toBe(3);
  expect(worlds).toHaveLength(3);
 });
-test('rival bids charge once, disclose win/loss and affect advance amount',()=>{
+test('office-2 without city · rival bids charge once, disclose win/loss and affect advance amount',()=>{
  const c=loadFullContent(),s=createInitialState(c,1);s.campaign!.chapter=2;s.reputation=10;s.jobs[0]!.hidden=0;
+ expect(c.campaign!.city).toBeUndefined();
  const r=act(s,c,'bid',s.jobs[0]!.id,'budget');expect(r.error).toBeNull();expect(r.state.cash).toBe(s.cash-60);expect(r.state.jobs[0]!.rewardFactor).toBe(.85);
+ expect(r.state.ledger.filter(x=>x.reason==='bid:'+s.jobs[0]!.id).map(x=>x.amount)).toEqual([-60]);
+ expect(r.state.campaign!.finale!.bids[0]!.won).toBe(true);
  expect(act(r.state,c,'bid',s.jobs[0]!.id,'budget').error).toBe('BID_LOCKED');
  const accepted=dispatchCommand(r.state,{type:'accept',job:s.jobs[0]!.id},c);const t=c.commissions.find(t=>t.id===s.jobs[0]!.template)!;
  expect(accepted.state.jobs[0]!.advance).toBe(Math.round(t.reward*.85*c.balance!.rewardScale*.3*100)/100);
  const lost=createInitialState(c,1);lost.campaign!.chapter=2;const loss=act(lost,c,'bid',lost.jobs[0]!.id,'boutique');expect(loss.error).toBeNull();expect(loss.state.jobs[0]!.status).toBe('rejected');
+ expect(loss.state.cash).toBe(lost.cash-60);expect(loss.state.campaign!.finale!.bids[0]!.won).toBe(false);
+ expect(act(loss.state,c,'bid',lost.jobs[0]!.id,'boutique').error).toBe('BID_LOCKED');
 });
 test('five ending predicates, ending freeze and explicit endless continuation',()=>{
  const c=loadFullContent();let s=createInitialState(c,1);s.campaign!.completed=[0,1,2,3,4];s.campaign!.chapter=4;
@@ -63,4 +68,19 @@ test('M5 editorial draft has 60 distinct bilingual scenes without Chinese in Eng
  expect(new Set(stories.map(s=>s.text)).size).toBe(60);
  expect(new Set(stories.map(s=>JSON.stringify(s.choices))).size).toBe(60);
  for(const s of stories)expect(s.textEn).not.toMatch(/[\u4e00-\u9fff]/);
+});
+
+test.each(['budget','boutique','wrapper'])('T4-R01-06 · city rejects the valid old %s bid before any charge',rival=>{
+ const c=loadCityCandidate(),s=createInitialState(c,1);
+ s.campaign!.chapter=2;s.reputation=10;s.jobs[0]!.hidden=0;
+ enterCity(s,c,[]);
+ const before=structuredClone(s),digest=hash(s);
+ expect(before.campaign!.city).toBeDefined();
+ const result=act(s,c,'bid',s.jobs[0]!.id,rival);
+ expect(result.error).toBe('LEGACY_BID_DISABLED');
+ expect(result.events).toEqual([]);expect(result.state).toBe(s);expect(hash(s)).toBe(digest);
+ expect(s.cash).toBe(before.cash);expect(s.ledger).toEqual(before.ledger);
+ expect(s.rng).toEqual(before.rng);expect(s.campaign!.city!.rng).toEqual(before.campaign!.city!.rng);
+ expect(s.campaign!.city!.history).toEqual(before.campaign!.city!.history);
+ expect(s.campaign!.finale!.bids).toEqual([]);
 });

@@ -1,0 +1,33 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ✓ apps/sim-cli/finale.test.ts > M5 chapter gates reject shortcuts and existing Alpha remains chapter 2 49ms
+ ✓ apps/sim-cli/finale.test.ts > expeditions occupy a character and award each return once 19ms
+ ✓ apps/sim-cli/finale.test.ts > office-2 without city · rival bids charge once, disclose win/loss and affect advance amount 18ms
+ ✓ apps/sim-cli/finale.test.ts > five ending predicates, ending freeze and explicit endless continuation 17ms
+ ✓ apps/sim-cli/finale-replay.test.ts > synthetic campaign reaches chapters 0–4, expedition, ending and endless via replayable commands 114ms
+ ✓ apps/sim-cli/finale.test.ts > weekly challenge assignment guard cannot be bypassed with old teams 18ms
+ ✓ apps/sim-cli/finale.test.ts > full campaign state and ordinary life replay; old engine and content rejected 36ms
+ ✓ apps/sim-cli/finale.test.ts > every ending has a reachable explicit predicate and cannot be claimed twice 16ms
+ ✓ apps/sim-cli/finale.test.ts > M5 editorial draft has 60 distinct bilingual scenes without Chinese in English text 15ms
+ ✓ apps/sim-cli/finale.test.ts > T4-R01-06 · city rejects the valid old budget bid before any charge 49ms
+ ✓ apps/sim-cli/city-commands.test.ts > A01 all original activities and settlements retain their exact classifications 2ms
+ ✓ apps/sim-cli/city-commands.test.ts > A04 closed actions are recognized, including optional fields and future tiers 16ms
+ ✓ apps/sim-cli/city-commands.test.ts > A04 strict payloads reject unknown keys, IDs, modes, teams and unsafe integers 30ms
+ ✓ apps/sim-cli/city-commands.test.ts > A04 V3 rejects target even when undefined or invisible to structuredClone 8ms
+ ✓ apps/sim-cli/city-commands.test.ts > A04 type, shape, global locks, then closed capability 11ms
+ ✓ apps/sim-cli/city-commands.test.ts > A04 no shared ledger row after loan and advance 2ms
+ ✓ apps/sim-cli/city-commands.test.ts > A01 Chinese guidance also retains the original code for CITY_LOCKED 0ms
+ ✓ apps/sim-cli/city-commands.test.ts > A01 Chinese guidance also retains the original code for INVALID_CITY_COMMAND 0ms
+ ✓ apps/sim-cli/city-commands.test.ts > A01 Chinese guidance also retains the original code for INVALID_CAMPAIGN_COMMAND 0ms
+ ✓ apps/sim-cli/finale.test.ts > T4-R01-06 · city rejects the valid old boutique bid before any charge 44ms
+ ✓ apps/sim-cli/finale.test.ts > T4-R01-06 · city rejects the valid old wrapper bid before any charge 48ms
+ ✓ apps/sim-cli/city-experience.test.ts > A04/A05/A09 · 100 independent plans, late windows, no private score, RNG or write through 286ms
+ ✓ apps/sim-cli/finale-replay.test.ts > T4-R01-06 · both historical alternatives replay, only the city-free log accepts the paid command 696ms
+ ✓ apps/sim-cli/city-experience.test.ts > A07–A11 · qwen, natural offer, proof, hearing, contract and prefix identity 335ms
+ ✓ apps/sim-cli/city-experience.test.ts > A07–A11 · kimi, natural offer, proof, hearing, contract and prefix identity 429ms
+
+ Test Files  4 passed (4)
+      Tests  25 passed (25)
+   Start at  14:28:33
+   Duration  2.54s (transform 1.14s, setup 0ms, import 2.30s, tests 2.26s, environment 0ms)
