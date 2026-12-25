@@ -200,6 +200,8 @@ export interface CityPublicView extends Readonly<RevisionIdentity> {
   readonly reports: readonly { readonly id: string; readonly orgId: string; readonly tenderId: string; readonly kind: string;
                                readonly observedAtSlot: CitySlot; readonly expiresAtSlot: CitySlot;
                                readonly confidencePermille: number; readonly ranges: readonly CityRange[];
+                               readonly sourceActorId?: string; readonly evidenceId?: string; readonly tags?: readonly string[];
+                               readonly constraints?: readonly string[]; readonly riskKeys?: readonly string[];
                                readonly expired: boolean }[];
   readonly news: readonly { readonly eventId: string; readonly slot: CitySlot; readonly kind: string;
                             readonly tenderId?: string; readonly jobId?: string; readonly facts: readonly Readonly<Fact>[] }[];

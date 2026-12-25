@@ -65,3 +65,26 @@ test('E02 · production weights use unsigned prefix draws and the unrounded over
     expect([99000,100000,101000,101490,101500,115000,130000,130001,131000].map(n=>loadPenalty(n,100000)))
         .toEqual([0,0,0,0,1,5,10,null,null]);
 });
+
+
+test.each([[60,7,14318],[60,9,4773],[75,6,21954],[90,6,25772]] as const)(
+    'T4 · rescue 47725 cents at quality %i, late %i rounds once to %i cents',(quality,late,cents)=>{
+        const {s,c,j}=partial(1000,1150);
+        j.quality=quality;
+        s.absoluteSlot=j.deadline+late;
+        expect(settlement(s,c,j)).toMatchObject({gross:cents/100,net:(cents-14318)/100});
+    });
+
+
+test('T4 · all late and quality boundaries, including the retainer bonus, round only once',()=>{
+    for(const crm of [false,true]){
+        const {s,c,j}=partial(1000,1150);
+        c.commissions.find(t=>t.id===j.template)!.delivery='retainer';
+        if(crm)s.campaign!.software.push('crm');
+        for(const [q,rate] of [[60,100],[75,115],[90,135]] as const)for(let late=0;late<=11;late++){
+            s.absoluteSlot=j.deadline+late;j.quality=q;
+            const gross=Math.round(47725*rate*Math.max(0,10-late)*(crm?12:10)/10000);
+            expect(settlement(s,c,j).gross).toBe(gross/100);
+        }
+    }
+});

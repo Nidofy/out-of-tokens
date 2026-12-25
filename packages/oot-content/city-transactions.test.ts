@@ -263,3 +263,30 @@ test('T4-R01-06 · city opt-in disables a paid legacy bid atomically',()=>{
     const g=game();
     g.send({type:'campaign',action:'bid',id:g.s().jobs.at(-1)!.id,target:'budget'},'LEGACY_BID_DISABLED');
 });
+
+
+test('T4 · hide expired fallback at the boundary and suppress both fields once qualified',()=>{
+    const g=chapter3();
+    g.until(28);
+    const s=g.s(),offer=s.campaign!.fallback!.offer!;
+    expect(getViewModel(s,g.c).fallbackOffer?.id).toBe(offer.id);
+    s.campaign!.city!.achievements.legacyWin=true;
+    expect(getViewModel(s,g.c)).toMatchObject({fallbackOffer:null,nextFallbackCheckSlot:null});
+    s.campaign!.city!.achievements.legacyWin=false;
+    s.absoluteSlot=offer.offerUntil;
+    expect(getViewModel(s,g.c)).toMatchObject({fallbackOffer:null,nextFallbackCheckSlot:56});
+});
+test.each(['waiting','delivered','two-finals'] as const)('T4 · count only distinct terminal jobs in ledger order (%s)',step=>{
+    const g=game();
+    g.cmd('start-demo',demo);g.until(1);
+    const s=g.s(),example=s.jobs[0]!;
+    s.jobs.push({...example,id:'job:C',status:'delivered'},
+        {...example,id:'job:B',phase:step==='waiting'?2:3,status:step==='waiting'?'waiting':'delivered'},
+        {...example,id:'job:A',status:'breached'});
+    const rows=['breach:job:A','delivery:job:B','delivery:job:B','delivery:unknown'];
+    if(step!=='waiting')rows.push('delivery:job:B');
+    if(step==='two-finals')rows.push('delivery:job:C');
+    for(const reason of rows)s.ledger.push({slot:1,reason,amount:0});
+    g.cmd('submit-bid',{pricePermille:1000});
+    expect(g.tender().submitted!.recentBreach).toBe(step!=='two-finals');
+});

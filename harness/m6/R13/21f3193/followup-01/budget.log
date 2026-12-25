@@ -1,0 +1,14 @@
+control { runtime: 2254740, core: 6090443, inputs: [] }
+candidate {
+  runtime: 2270504,
+  core: 6106207,
+  inputs: [ 'city-v1.json', 'commissions-city-v1.json', 'city-i18n-v1.json' ]
+}
+{
+  current: 6090443,
+  candidate: 6106207,
+  delta: 15764,
+  over6MB: 106207,
+  remaining8MiB: 2282401,
+  legacyCore: 0
+}

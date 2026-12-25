@@ -304,6 +304,8 @@ export interface CityPublicView extends Readonly<RevisionIdentity> {
   readonly reports: readonly { readonly id: string; readonly orgId: string; readonly tenderId: string; readonly kind: string;
                                readonly observedAtSlot: CitySlot; readonly expiresAtSlot: CitySlot;
                                readonly confidencePermille: number; readonly ranges: readonly CityRange[];
+                               readonly sourceActorId?: string; readonly evidenceId?: string; readonly tags?: readonly string[];
+                               readonly constraints?: readonly string[]; readonly riskKeys?: readonly string[];
                                readonly expired: boolean }[];
   readonly news: readonly { readonly eventId: string; readonly slot: CitySlot; readonly kind: string;
                             readonly tenderId?: string; readonly jobId?: string; readonly facts: readonly Readonly<Fact>[] }[];
@@ -327,7 +329,7 @@ export interface CityExperience {
 |---|---|---|
 | S4 | 本周趋势 / 下周预告 / 最近截止 / 驻点伙伴 / 文本负载档 | `week.trendKeys/nextWeekKeys`、`todos[0]`、`deployments`、`orgs[].publicLoad` |
 | S4 | 上次合作、信任变化原因、公开履约 | `orgs[].lastCooperation`、`trust.changes[].reasonKey`、`publicHistory` |
-| S5 | 硬条件、软区间、报告、人槽/算力、预计/已验证证明 | `hardLines`、`priceRangePermille`、`reports[].ranges`、`investment`、`investment.evidence` |
+| S5 | 硬条件、软区间、报告、人槽/算力、预计/已验证证明 | `hardLines`、`priceRangePermille`、`reports[].tags / constraints / riskKeys / evidenceId / sourceActorId / ranges`、`investment`、`investment.evidence` |
 | S6 | 首期 40→50、余量 1→−1、答辩 +3、危机上限、可签性、自动书面时点 | `firstPhaseWPBefore/firstPhaseWP`、`slackBefore/After`、`scoreDelta`、`crisisCapWP`、`canSignNow+reason`、`hearing.autoWrittenAt` |
 | S7 | 结论+最大原因、己方 Q/F/P/T/C+D、赢家总分、已耗成本 | `outcome`、`headlineKey/actionableKeys`、`own.parts`、`winner.total`、`cost` |
 | S7 | 来源、w/W、总价、预付、尾款、退还、罚金、返工、签约截止 | `sourceKind/sourceId`、`shareWP`、`totalFeeCents`、`phases[0].advanceCents`、`normalFinalCents`、`breachRefundCents`、`breachPenaltyCents`、`reworkWP`、`offerUntil` |
@@ -335,14 +337,15 @@ export interface CityExperience {
 
 - **[金额样例](M6_UX_FLOW.md)**：10/40 救火 1150‰ → `totalFeeCents=47725`、`advanceCents=14318`、`normalFinalCents=33407`、`breachRefundCents=14318`、`breachPenaltyCents=12450`；整单 → `advanceCents=49800`、`normalFinalCents=116200`。
 
-- 四种 Draft 都有 tenderId、expectedVersion、draftKey，分别附对应命令的候选载荷。DemoBidDraft 支持仅选定位、团队和报价阶段，缺项返回条件和原因。公开区间限可解释的价格或分数上下界，界面标单位与前提。不得通过试报价泄露私有最优点。
+- 四种 Draft 都有 tenderId、expectedVersion、draftKey，分别附对应命令的候选载荷。DemoBidDraft 支持分步填写。开放时缺 style、tier 或 team 返回 DEMO_INCOMPLETE，待提交或改价时缺价格返回 PRICE_REQUIRED。legal 为 false，保留公开报价范围，constraints.conditions 列缺项，alternatives 列 choose-字段名。不创建命令。公开区间限可解释的价格或分数上下界，界面标单位与前提。不得通过试报价泄露私有最优点。
 
 - `scoreDelta` 在答辩可计算时为整数，签约预览为 null。保留失效原因，不披露密封信息。`Readonly<Fact>` 与 `Readonly<RevisionIdentity>` 只用于新增投影。旧版接口不变。
 - getViewModel 的 campaign、catalog、jobs 与城市展示均逐字段新建，禁止浅展开、复用嵌套数组或只靠删键。剔除原 clarifyRng、原始 city、私有配置及全部随机游标。CityPublicView 仅导出公告、可用行动、玩家有效报告、时窗、个人投入、己方条款、新闻与公开回执。体验契约若有消费者依赖删除字段，同步升版并测试。预览只读、不抽样、不保存、不发事件、不耗 ID。NextPeriodPreview 和 ActivityPreview 使用共用占用服务与停工结果。签约可行性在有有效条款的答辩及合同预览必填（含危机拒签），关闭态、无标的或失效版本只报错误，不伪造数值，样机给机会成本及计算依据。
 - 普通工作台只从 getViewModel 的 fallbackOffer 读取 {id, templateId, issuedAt, offerUntil, phaseCount, totalWP, legal, reason?}。非 open 或过期即为 null。另给章节目标卡 nextFallbackCheckSlot，只有在章内规则启用且该目标未满足时返回 anchor+28，其余为 null。受理暂停的有效 open 邀请仍给出 legal=false 和具体原因。原始窗口标志不外露，不挂到 CityPublicView。accept-fallback / decline-fallback 计入 campaign 解析、回放和覆盖表，不经过城市 tenderVersion。
 - 城市地图与名册使用同一 CityPublicView，按上表的机构、标的与待办排序规则展示。仅允许公开预告、已发布的同行负载档、自己的出勤和信任信息、评标后获准披露的赢家总分与己方分项。客户端不得读取压力值、对手密封材料或由缺省值编造新闻。
 - 身份比对包括 contract/contentVersion/revision/lineageId、cityContract/tenderId/tenderVersion/draftKey。任何一项变化即丢弃旧建议。仅 send 成功写合法日志并增加 revision。展示闭包不持有 workerSnapshot，可信建议与保存 Worker 继续按现有协议处理原始快照。
-- 沿用 DomainEvent 的 type/message，增加可选结构化公开载荷，以 eventId、tenderId、jobId、slot、reasonCodes、facts 表达。事件包括 CityOpened、OpportunityPosted、ScoutReturned、DemoReady、BidSubmitted、HearingOpened、TermsChanged、BidResolved、ContractSigned、CityDeliveryRecorded、RivalDelayed、LeadOffered。键按实体、转换版本和事件序号构造，先采集当次分项再重置。ExperienceProjection.observe 与重放生成相同公开历史。纯文案本地化不入状态与规则哈希。
+- 外派与报告分别按 id 升序。报告仅复制已归档结论，过期保留来源与时效，收起结论、证据和区间。deliverableKey 为 templateId 加 .brief。回执 Q/F/P/T/C 显示原分乘客户权重除以 100 的贡献和对应权重上限，D 单列，total 取领域总分。
+- 沿用 DomainEvent 的 type/message，增加可选结构化公开载荷，以 eventId、tenderId、jobId、slot、reasonCodes、facts 表达。M6.1 实际事件名为 TenderPosted、ScoutDispatched、IntelReported、DemoStarted、DemoReady、DemoAbandoned、BidSubmitted、BidRevised、BidWithdrawn、HearingOpened、DefenseAnswered、BidEvaluated、OfferExpired、OfferDeclined、ContractSigned、CityDeliveryRecorded。首次入城以公开视图从空转为可用和首条 TenderPosted 为准，迁移从历史读取。无独立入城事件。type 表示上述名称，message 为 eventId，结构化事实查公开 news 与 receipts。城市事件键由标的、版本、事件名和绝对槽构造，先采集当次分项再重置。ExperienceProjection.observe 与重放生成相同公开历史。纯文案本地化不入状态与规则哈希。
 - 分包来单或直签走同一 confirm/decline。M6.4 自主线索提供 `{type:'city',action:'respond-lead',leadId,expectedVersion,choice}`（inspect / keep / rest），替代 tenderId。inspect 只展示关联机会，之后外派另行确认，keep 只标记保留到到期，rest 结束提示。不同 lead 不能重复更新同一机会。
 
 ### R10 的最小边界

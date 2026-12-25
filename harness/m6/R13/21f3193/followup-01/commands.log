@@ -1,0 +1,17 @@
+[0] baseline.log  pnpm check
+[1] red.log  node node_modules/vitest/vitest.mjs run apps/sim-cli/city-experience.test.ts packages/oot-content/city-transactions.test.ts packages/oot-core/city-contract.test.ts
+[0] build.log  node node_modules/typescript/bin/tsc -b --pretty false
+[1] green.log  node node_modules/vitest/vitest.mjs run apps/sim-cli/city-experience.test.ts packages/oot-content/city-transactions.test.ts packages/oot-core/city-contract.test.ts
+[0] strict.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig apps/sim-cli/finale.test.ts apps/sim-cli/finale-replay.test.ts apps/sim-cli/persistence-migration.test.ts apps/sim-cli/city-experience.test.ts packages/oot-content/city-slice.test.ts packages/oot-content/city-transactions.test.ts packages/oot-content/city-vectors.test.ts packages/oot-core/city-contract.test.ts apps/web/city-displays.test.ts --resolveJsonModule --lib ES2022,DOM
+[0] activation.log  node harness/m6/R13/443fd8f/platform-03/activation.mjs
+[1] legacy.log  node tools/m6-legacy-export/generate.mjs
+[0] refresh.log  pnpm --filter oot-web build
+[0] retest.log  node node_modules/vitest/vitest.mjs run apps/sim-cli/city-experience.test.ts packages/oot-content/city-transactions.test.ts packages/oot-core/city-contract.test.ts
+[0] vectors.log  node tools/m6-legacy-export/generate.mjs
+[0] check.log  pnpm check
+[0] types.log  node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig apps/sim-cli/finale.test.ts apps/sim-cli/finale-replay.test.ts apps/sim-cli/persistence-migration.test.ts apps/sim-cli/city-experience.test.ts packages/oot-content/city-slice.test.ts packages/oot-content/city-transactions.test.ts packages/oot-content/city-vectors.test.ts packages/oot-core/city-contract.test.ts apps/web/city-displays.test.ts --resolveJsonModule --lib ES2022,DOM packages/oot-platform/city-attendance.test.ts
+[0] target.log  node node_modules/vitest/vitest.mjs run apps/sim-cli/city-experience.test.ts packages/oot-content/city-transactions.test.ts packages/oot-core/city-contract.test.ts packages/oot-platform/city-attendance.test.ts
+[0] manifest.json  node --import tsx harness/phase2/manifest.mjs
+[0] verify.log  node harness/m6/R13/21f3193/followup-01/verify.mjs
+[0] budget.log  node harness/m6/R13/098abb6/record-01/budget.mjs
+[0] links.log  node harness/m6/R13/098abb6/record-01/links.mjs

@@ -85,9 +85,9 @@ export function respondFallback(s:State,c:Content,id:string,accept:boolean,pay:P
 export function chapterOffers(s:State,c:Content):{fallbackOffer:FallbackOffer|null;nextFallbackCheckSlot:number|null}{
  const w=s.campaign?.fallback,o=w?.offer;
  const empty={fallbackOffer:null,nextFallbackCheckSlot:null};
- if(!w||!c.campaign?.city?.rules||s.campaign?.chapter!==3)return empty;
+ if(!w||!c.campaign?.city?.rules||s.campaign?.chapter!==3||hasMajorCooperation(s,c))return empty;
  const nextFallbackCheckSlot=w.anchor+28;
- if(o?.status!=='open')return {...empty,nextFallbackCheckSlot};
+ if(o?.status!=='open'||s.absoluteSlot<o.issuedAt||s.absoluteSlot>=o.offerUntil)return {...empty,nextFallbackCheckSlot};
  const t=c.commissions.find(t=>t.id===o.templateId)!;
  const reason=fallbackError(s,c,o.id)??(s.pending?'PENDING_CHOICE':s.bankrupt?'BANKRUPT':null);
  return {nextFallbackCheckSlot,fallbackOffer:{id:o.id,templateId:t.id,issuedAt:o.issuedAt,offerUntil:o.offerUntil,

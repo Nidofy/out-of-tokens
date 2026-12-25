@@ -1,0 +1,257 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ packages/oot-core/city-contract.test.ts (8 tests | 4 failed) 14ms
+   × T4 · rescue 47725 cents at quality 60, late 7 rounds once to 14318 cents 5ms
+   × T4 · rescue 47725 cents at quality 60, late 9 rounds once to 4773 cents 1ms
+   × T4 · rescue 47725 cents at quality 75, late 6 rounds once to 21954 cents 1ms
+   × T4 · rescue 47725 cents at quality 90, late 6 rounds once to 25772 cents 0ms
+ ❯ packages/oot-content/city-transactions.test.ts (16 tests | 3 failed) 745ms
+   × T4 · hide expired fallback at the boundary and suppress both fields once qualified 40ms
+   × T4 · count only distinct terminal jobs in ledger order (waiting) 38ms
+   × T4 · count only distinct terminal jobs in ledger order (delivered) 32ms
+ ❯ apps/sim-cli/city-experience.test.ts (6 tests | 3 failed) 1470ms
+   × T4 · tech-dd only discloses the archived findings while valid and never shares arrays 143ms
+   × T4 · public brief and weighted contributions retain the original total and defense bonus 143ms
+   × T4 · partial demo drafts suggest missing choices without spending or submitting 139ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/oot-content/city-transactions.test.ts > T4 · hide expired fallback at the boundary and suppress both fields once qualified
+AssertionError: expected { nextFallbackCheckSlot: 56, …(34) } to match object { fallbackOffer: null, …(1) }
+(76 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "fallbackOffer": null,
+-   "nextFallbackCheckSlot": null,
++   "fallbackOffer": {
++     "id": "fallback:1:0",
++     "issuedAt": 28,
++     "legal": false,
++     "offerUntil": 56,
++     "phaseCount": 2,
++     "reason": "FALLBACK_INELIGIBLE",
++     "templateId": "fallback-archive",
++     "totalWP": 40,
++   },
++   "nextFallbackCheckSlot": 56,
+  }
+
+ ❯ packages/oot-content/city-transactions.test.ts:274:33
+    272|     expect(getViewModel(s,g.c).fallbackOffer?.id).toBe(offer.id);
+    273|     s.campaign!.city!.achievements.legacyWin=true;
+    274|     expect(getViewModel(s,g.c)).toMatchObject({fallbackOffer:null,next…
+       |                                 ^
+    275|     s.campaign!.city!.achievements.legacyWin=false;
+    276|     s.absoluteSlot=offer.offerUntil;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  packages/oot-content/city-transactions.test.ts > T4 · count only distinct terminal jobs in ledger order (waiting)
+ FAIL  packages/oot-content/city-transactions.test.ts > T4 · count only distinct terminal jobs in ledger order (delivered)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/oot-content/city-transactions.test.ts:291:48
+    289|     for(const reason of rows)s.ledger.push({slot:1,reason,amount:0});
+    290|     g.cmd('submit-bid',{pricePermille:1000});
+    291|     expect(g.tender().submitted!.recentBreach).toBe(step!=='two-finals…
+       |                                                ^
+    292| });
+    293|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  apps/sim-cli/city-experience.test.ts > T4 · tech-dd only discloses the archived findings while valid and never shares arrays
+AssertionError: expected { id: 'city:1:1:tech-dd', …(8) } to strictly equal { id: 'city:1:1:tech-dd', …(13) }
+
+- Expected
++ Received
+
+  {
+    "confidencePermille": 600,
+-   "constraints": [
+-     "local-only",
+-     "max-1100",
+-   ],
+-   "evidenceId": "dedup",
+    "expired": false,
+    "expiresAtSlot": 133,
+    "id": "city:1:1:tech-dd",
+    "kind": "tech-dd",
+    "observedAtSlot": 129,
+    "orgId": "book-house",
+    "ranges": [],
+-   "riskKeys": [
+-     "book-offline.risk",
+-   ],
+-   "sourceActorId": "qwen",
+-   "tags": [
+-     "technical",
+-   ],
+    "tenderId": "city:1:1",
+  }
+
+ ❯ apps/sim-cli/city-experience.test.ts:161:17
+    159|         observedAtSlot:129,expiresAtSlot:133,confidencePermille:600,ex…
+    160|     const row=view().reports[0]!;
+    161|     expect(row).toStrictEqual(report);
+       |                 ^
+    162|     const before=hash(g.checkpointSnapshot());
+    163|     for(const key of ['tags','constraints','riskKeys'] as const)(row[k…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  apps/sim-cli/city-experience.test.ts > T4 · public brief and weighted contributions retain the original total and defense bonus
+AssertionError: expected 'catalog-check' to be 'book-offline.brief' // Object.is equality
+
+Expected: "book-offline.brief"
+Received: "catalog-check"
+
+ ❯ apps/sim-cli/city-experience.test.ts:174:32
+    172| test('T4 · public brief and weighted contributions retain the original…
+    173|     const {t,city,view,until}=await setup();
+    174|     expect(t().deliverableKey).toBe('book-offline.brief');
+       |                                ^
+    175|     until(128);city('scout',scout);
+    176|     until(129);city('start-demo',team('qwen'));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  apps/sim-cli/city-experience.test.ts > T4 · partial demo drafts suggest missing choices without spending or submitting
+AssertionError: expected { contract: 1, …(12) } to match object { legal: false, …(3) }
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "costs": [],
+-   "error": "DEMO_INCOMPLETE",
++   "error": "INVALID_CITY_COMMAND",
+    "legal": false,
+-   "publicRange": [
+-     900,
+-     1100,
+-   ],
+  }
+
+ ❯ apps/sim-cli/city-experience.test.ts:190:18
+    188|     const before=hash(g.checkpointSnapshot()),input={...draft(),style:…
+    189|     const plan=g.previewDemoBid(input);
+    190|     expect(plan).toMatchObject({legal:false,publicRange:[900,1100],err…
+       |                  ^
+    191|     expect(plan.alternatives.map(x=>x.reason)).toEqual(['choose-tier',…
+    192|     expect(g.previewDemoBid({...input,expectedVersion:0}).error).toBe(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  packages/oot-core/city-contract.test.ts > T4 · rescue 47725 cents at quality 60, late 7 rounds once to 14318 cents
+AssertionError: expected { tier: 'pass', multiplier: 1, …(10) } to match object { gross: 143.18, net: +0 }
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "gross": 143.18,
+-   "net": 0,
++   "gross": 143.17,
++   "net": -0.01,
+  }
+
+ ❯ packages/oot-core/city-contract.test.ts:75:35
+     73|         j.quality=quality;
+     74|         s.absoluteSlot=j.deadline+late;
+     75|         expect(settlement(s,c,j)).toMatchObject({gross:cents/100,net:(…
+       |                                   ^
+     76|     });
+     77|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  packages/oot-core/city-contract.test.ts > T4 · rescue 47725 cents at quality 60, late 9 rounds once to 4773 cents
+AssertionError: expected { tier: 'pass', multiplier: 1, …(10) } to match object { gross: 47.73, net: -95.45 }
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "gross": 47.73,
+-   "net": -95.45,
++   "gross": 47.72,
++   "net": -95.46,
+  }
+
+ ❯ packages/oot-core/city-contract.test.ts:75:35
+     73|         j.quality=quality;
+     74|         s.absoluteSlot=j.deadline+late;
+     75|         expect(settlement(s,c,j)).toMatchObject({gross:cents/100,net:(…
+       |                                   ^
+     76|     });
+     77|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  packages/oot-core/city-contract.test.ts > T4 · rescue 47725 cents at quality 75, late 6 rounds once to 21954 cents
+AssertionError: expected { tier: 'good', …(11) } to match object { gross: 219.54, net: 76.36 }
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "gross": 219.54,
+-   "net": 76.36,
++   "gross": 219.53,
++   "net": 76.35,
+  }
+
+ ❯ packages/oot-core/city-contract.test.ts:75:35
+     73|         j.quality=quality;
+     74|         s.absoluteSlot=j.deadline+late;
+     75|         expect(settlement(s,c,j)).toMatchObject({gross:cents/100,net:(…
+       |                                   ^
+     76|     });
+     77|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  packages/oot-core/city-contract.test.ts > T4 · rescue 47725 cents at quality 90, late 6 rounds once to 25772 cents
+AssertionError: expected { tier: 'excellent', …(11) } to match object { gross: 257.72, net: 114.54 }
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "gross": 257.72,
+-   "net": 114.54,
++   "gross": 257.71,
++   "net": 114.53,
+  }
+
+ ❯ packages/oot-core/city-contract.test.ts:75:35
+     73|         j.quality=quality;
+     74|         s.absoluteSlot=j.deadline+late;
+     75|         expect(settlement(s,c,j)).toMatchObject({gross:cents/100,net:(…
+       |                                   ^
+     76|     });
+     77|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  10 failed | 20 passed (30)
+   Start at  14:59:40
+   Duration  2.54s (transform 1.17s, setup 0ms, import 1.79s, tests 2.23s, environment 0ms)

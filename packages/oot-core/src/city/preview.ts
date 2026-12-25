@@ -2,7 +2,7 @@ import {cloneForPlanning} from './clone.js';
 import type {State,Content} from '../model.js';
 import type {DemoStyle,DemoTier,DemoMember,TenderState} from './model.js';
 import type {WorkStop} from './scheduler.js';
-import {checkedCommand,projectCrewSlot} from '../simulation.js';
+import {checkedCommand,checkCommandState,projectCrewSlot} from '../simulation.js';
 import {liquidCash} from '../economy.js';
 import {scoutWindow} from './availability.js';
 import {definition,rules} from './invariants.js';
@@ -144,6 +144,14 @@ interface PreviewResult {
     terms?:NonNullable<ReturnType<typeof signability>>;
     energy?:{actorId:string;amount:number}[];
     priceRange?:[number,number];
+    missing?:string[];
+}
+function missingChoices(input:Plan,t:TenderState){
+    if(!matches(input as unknown as Fields,{tenderId:id,expectedVersion:version},{draftKey:id,style,tier,team,assetId:id,pricePermille:price}))
+        throw Error('INVALID_CITY_COMMAND');
+    if(t.status==='open')return (['style','tier','team'] as const).filter(k=>input[k]===undefined);
+    if((t.status==='ready'||t.status==='submitted')&&input.pricePermille===undefined)return ['price'];
+    return [];
 }
 const reason=(e:unknown)=>e instanceof Error&&/^[A-Z_]+$/.test(e.message)?e.message:'INVALID_CITY_COMMAND';
 export function planCity(original:State,c:Content,kind:PlanKind,input:Plan):PreviewResult {
@@ -154,7 +162,9 @@ export function planCity(original:State,c:Content,kind:PlanKind,input:Plan):Prev
         if(!Object.hasOwn(city.tenders,input.tenderId))return {error:'UNKNOWN_TENDER'};
         const t=city.tenders[input.tenderId]!;
         const cmd=action(input,kind,t);
-        checkedCommand(s,cmd,c);
+        const missing=kind==='demo'?missingChoices(input,t):[];
+        if(missing.length)checkCommandState(s,{type:'city'},c);
+        else checkedCommand(s,cmd,c);
         if(t.version!==input.expectedVersion)return {error:'STALE_TENDER'};
         const def=definition(c,t);
         if(kind==='defense'||kind==='contract'){
@@ -164,6 +174,7 @@ export function planCity(original:State,c:Content,kind:PlanKind,input:Plan):Prev
         if(kind==='demo'){
             result.priceRange=[Math.min(...rules(c).pricesPermille),def.maxPermille];
             if(input.pricePermille!==undefined)validatePrice(c,t,input.pricePermille);
+            if(missing.length)return {...result,missing,error:missing[0]==='price'?'PRICE_REQUIRED':'DEMO_INCOMPLETE'};
         }
         if(kind==='intel'){
             const w=scoutWindow(s.absoluteSlot,t.closeSlot);

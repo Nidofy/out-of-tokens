@@ -146,3 +146,54 @@ test.each(['qwen','kimi'])('A07–A11 · %s, natural offer, proof, hearing, cont
     expect(view().contracts[0]!.status).toBe('failed');
     await roundTrip();
 },20000);
+
+
+test('T4 · tech-dd only discloses the archived findings while valid and never shares arrays',async()=>{
+    const {g,view,t,city,until}=await setup();
+    until(128);
+    city('scout',scout);
+    expect(view().reports).toEqual([]);
+    until(129);
+    const report={id:'city:1:1:tech-dd',orgId:'book-house',tenderId:'city:1:1',kind:'tech-dd',sourceActorId:'qwen',
+        evidenceId:'dedup',tags:['technical'],constraints:['local-only','max-1100'],riskKeys:['book-offline.risk'],
+        observedAtSlot:129,expiresAtSlot:133,confidencePermille:600,expired:false,ranges:[]};
+    const row=view().reports[0]!;
+    expect(row).toStrictEqual(report);
+    const before=hash(g.checkpointSnapshot());
+    for(const key of ['tags','constraints','riskKeys'] as const)(row[key] as string[]).push('tamper');
+    expect(view().reports).toStrictEqual([report]);
+    expect(hash(g.checkpointSnapshot())).toBe(before);
+    until(133);
+    expect(t().status).toBe('open');
+    const expired=view().reports[0]!;
+    expect(expired).toMatchObject({expired:true,ranges:[]});
+    for(const key of ['tags','constraints','riskKeys','evidenceId'])expect(expired).not.toHaveProperty(key);
+});
+test('T4 · public brief and weighted contributions retain the original total and defense bonus',async()=>{
+    const {t,city,view,until}=await setup();
+    expect(t().deliverableKey).toBe('book-offline.brief');
+    until(128);city('scout',scout);
+    until(129);city('start-demo',team('qwen'));
+    until(134);city('submit-bid',{pricePermille:1000});
+    until(140);city('defend-round',answer);
+    const r=view().receipts[0]!;
+    expect(r.own).toEqual({total:78,parts:[
+        {key:'Q',value:20.3,max:35},{key:'F',value:22.5,max:25},{key:'P',value:15,max:15},
+        {key:'T',value:7.5,max:15},{key:'C',value:10,max:10},{key:'D',value:3,max:3}]});
+    expect(r.actionableKeys).toEqual(['improve-Q','improve-T','improve-F']);
+});
+test('T4 · partial demo drafts suggest missing choices without spending or submitting',async()=>{
+    const {g,city,draft,until}=await setup();
+    until(128);
+    const before=hash(g.checkpointSnapshot()),input={...draft(),style:'technical',pricePermille:1000} as const;
+    const plan=g.previewDemoBid(input);
+    expect(plan).toMatchObject({legal:false,publicRange:[900,1100],error:'DEMO_INCOMPLETE',costs:[]});
+    expect(plan.alternatives.map(x=>x.reason)).toEqual(['choose-tier','choose-team']);
+    expect(g.previewDemoBid({...input,expectedVersion:0}).error).toBe('STALE_TENDER');
+    expect(g.previewDemoBid({...input,team:[]}).error).toBe('INVALID_CITY_COMMAND');
+    expect(g.previewDemoBid({...input,pricePermille:1200}).error).toBe('BUDGET_CAP');
+    expect(hash(g.checkpointSnapshot())).toBe(before);
+    city('start-demo',team('qwen'));
+    until(134);
+    expect(g.previewDemoBid(draft())).toMatchObject({legal:false,error:'PRICE_REQUIRED',publicRange:[900,1100]});
+});

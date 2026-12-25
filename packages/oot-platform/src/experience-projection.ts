@@ -81,7 +81,8 @@ export function previewCity(s:State,c:Content,identity:RevisionIdentity,kind:Pla
     if(closed.error==='INVALID_CITY_COMMAND'||!s.campaign?.city||!c.campaign?.city?.rules)return closed;
     const p=planCity(s,c,kind,input);
     const constraints:Fact[]=[],alternatives:Fact[]=[];
-    if(p.error)constraints.push({certainty:'certain',reason:p.error});
+    if(p.error)constraints.push({certainty:'certain',reason:p.error,...(p.missing?{conditions:[...p.missing]}:{})});
+    for(const field of p.missing??[])alternatives.push({certainty:'certain',reason:'choose-'+field});
     const risk=p.timing?.risk??p.risk;
     if(risk){
         constraints.push({certainty:'conditional',conditions:['no-event-interference','personal-condition-unchanged'],reason:risk});
@@ -141,9 +142,14 @@ function receipt(s:State,c:Content,t:TenderState,e:HistoryRow):CityReceiptView{
         id==='player'?'selected':'not-selected';
     const rules=c.campaign!.city!.rules!;
     const maxD=rules.hearing.rounds===1?Math.max(...rules.hearing.options.map(o=>o.scoreDelta)):6;
-    const parts=keys.map((key,i)=>({key,value:own?.[i]??0,max:i===5?maxD:100}));
     const weights=c.campaign!.city!.organizations.find(o=>o.id===t.orgId)!.weights;
-    const actions=own?parts.map(({key,value,max},i)=>({key,gap:(max-value)*(weights[i]??100)}))
+    const parts=keys.map((key,i)=>{
+        const raw=own?.[i]??0;
+        if(key==='D')return {key,value:raw,max:maxD};
+        const max=weights[i]!;
+        return {key,value:Math.round(raw*max)/100,max};
+    });
+    const actions=own?parts.map(({key,value,max})=>({key,gap:max-value}))
         .filter(x=>x.gap>0).sort((a,b)=>b.gap-a.gap).map(x=>'improve-'+x.key):[];
     const proof=rules.tenders.find(x=>x.templateId===t.templateId)!.proof.id;
     return {eventId:e.eventId,tenderId:t.id,slot:e.slot,...(e.jobId?{jobId:e.jobId}:{}),outcome,
@@ -172,13 +178,15 @@ function organization(city:CityState,org:OrganizationDef,receipts:readonly CityR
             ...(h.delivery?{delivery:h.delivery}:{})}))};
 }
 
+const byId=(a:{id:string},b:{id:string})=>a.id<b.id?-1:a.id>b.id?1:0;
+
 export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPublicView|null{
     const city=s.campaign?.city,spec=c.campaign?.city,r=spec?.rules;
     if(!city||!spec||!r)return null;
     const order=cityOrder(s,c),slot=s.absoluteSlot;
     const receipts=(city.receiptIndex??[]).map(e=>receipt(s,c,city.tenders[e.tenderId!]!,e));
     const tenders=order.tenders.map(id=>city.tenders[id]!);
-    const trips=Object.values(city.deployments).filter(x=>x.status==='active');
+    const trips=Object.values(city.deployments).filter(x=>x.status==='active').sort(byId);
     return {contract:identity.contract,contentVersion:identity.contentVersion,lineageId:identity.lineageId,
         revision:identity.revision,cityContract:1,slot,
         week:{start:city.market.week*28,trendKeys:[...city.market.currentTrend],nextWeekKeys:[...city.market.nextTrend]},
@@ -188,7 +196,7 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
             const demo=t.demo,cost=investment(s,t),hearing=t.status==='hearing'?t.defense:undefined;
             return {tenderId:t.id,tenderVersion:t.version,orgId:t.orgId,kind:t.kind,templateId:t.templateId,
                 major:t.major,status:t.status,postedAt:t.postedAt,closeSlot:t.closeSlot,lastSubmitSlot:t.closeSlot-1,
-                deliverableKey:d.sample,phaseWP:t.phaseWP.map(n=>n/100),publicTags:[...t.publicTags],hardLines:[...t.hardLines],
+                deliverableKey:t.templateId+'.brief',phaseWP:t.phaseWP.map(n=>n/100),publicTags:[...t.publicTags],hardLines:[...t.hardLines],
                 minTeamSize:d.minTeamSize,priceRangePermille:[d.softPermille[0],d.softPermille[1]],
                 publicLowPermille:r.publicLowPermille,rawRewardCents:Math.round(template.reward*100),
                 ruleFactorPermille:r.evaluation.rewardScalePermille,evaluationKeys:[...keys],actions:order.available.get(t.id)!,
@@ -198,10 +206,13 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
                 ...(hearing?{hearing:{round:hearing.round,maxRounds:hearing.maxRounds,promptId:hearing.promptId,autoWrittenAt:hearing.until}}:{})};
         }),
         deployments:trips.map(x=>({id:x.id,actorId:x.actor,tenderId:x.tenderId,focus:x.focus,until:x.until})),
-        reports:Object.values(city.intelligence).map(x=>{
+        reports:Object.values(city.intelligence).sort(byId).map(x=>{
             const expired=slot>=x.expiresAtSlot,budget=x.payload.budgetCents;
             return {id:x.id,orgId:x.orgId,tenderId:x.tenderId,kind:x.kind,observedAtSlot:x.observedAtSlot,expiresAtSlot:x.expiresAtSlot,
-                confidencePermille:x.confidencePermille,expired,ranges:!expired&&budget?
+                sourceActorId:x.sourceActorId,confidencePermille:x.confidencePermille,expired,
+                ...(!expired?{evidenceId:x.evidenceId,tags:[...x.payload.tags],constraints:[...x.payload.constraints],
+                    riskKeys:[...x.payload.riskKeys]}:{}),
+                ranges:!expired&&budget?
                     [{key:'budget',unit:'cents',low:budget[0],high:budget[1],basis:x.kind}]:[]};
         }),
         news:city.history.map(h=>({eventId:h.eventId,slot:h.slot,kind:h.kind,...(h.tenderId?{tenderId:h.tenderId}:{}),

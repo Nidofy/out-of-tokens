@@ -1,0 +1,10 @@
+file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/packages/oot-persistence/dist/browser.js:74
+        throw Error('LEGACY_RESOURCE_MISMATCH');
+              ^
+
+Error: LEGACY_RESOURCE_MISMATCH
+    at verifyLegacyAsset (file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/packages/oot-persistence/dist/browser.js:74:15)
+    at convertLegacyNode (file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/packages/oot-persistence/dist/index.js:61:11)
+    at async file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/tools/m6-legacy-export/generate.mjs:27:40
+
+Node.js v24.16.0

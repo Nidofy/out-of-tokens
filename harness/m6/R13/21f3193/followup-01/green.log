@@ -1,0 +1,94 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ apps/sim-cli/city-experience.test.ts (6 tests | 6 failed) 23ms
+   × A04/A05/A09 · 100 independent plans, late windows, no private score, RNG or write through 8ms
+   × A07–A11 · qwen, natural offer, proof, hearing, contract and prefix identity 3ms
+   × A07–A11 · kimi, natural offer, proof, hearing, contract and prefix identity 3ms
+   × T4 · tech-dd only discloses the archived findings while valid and never shares arrays 3ms
+   × T4 · public brief and weighted contributions retain the original total and defense bonus 2ms
+   × T4 · partial demo drafts suggest missing choices without spending or submitting 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/sim-cli/city-experience.test.ts > A04/A05/A09 · 100 independent plans, late windows, no private score, RNG or write through
+Error: LEGACY_RESOURCE_MISMATCH
+ ❯ verifyLegacyAsset packages/oot-persistence/dist/browser.js:74:15
+     72|     if (!sameOrigin(asset, source) || asset.path !== 'assets/legacy/' …
+     73|         bytes.byteLength !== asset.bytes || await digestBytes(bytes) !…
+     74|         throw Error('LEGACY_RESOURCE_MISMATCH');
+       |               ^
+     75| }
+     76| export async function finishLegacy(c, request, reply) {
+ ❯ convertLegacyNode packages/oot-persistence/dist/index.js:61:11
+ ❯ setup apps/sim-cli/city-experience.test.ts:19:23
+ ❯ apps/sim-cli/city-experience.test.ts:48:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  apps/sim-cli/city-experience.test.ts > A07–A11 · qwen, natural offer, proof, hearing, contract and prefix identity
+ FAIL  apps/sim-cli/city-experience.test.ts > A07–A11 · kimi, natural offer, proof, hearing, contract and prefix identity
+Error: LEGACY_RESOURCE_MISMATCH
+ ❯ verifyLegacyAsset packages/oot-persistence/dist/browser.js:74:15
+     72|     if (!sameOrigin(asset, source) || asset.path !== 'assets/legacy/' …
+     73|         bytes.byteLength !== asset.bytes || await digestBytes(bytes) !…
+     74|         throw Error('LEGACY_RESOURCE_MISMATCH');
+       |               ^
+     75| }
+     76| export async function finishLegacy(c, request, reply) {
+ ❯ convertLegacyNode packages/oot-persistence/dist/index.js:61:11
+ ❯ setup apps/sim-cli/city-experience.test.ts:19:23
+ ❯ apps/sim-cli/city-experience.test.ts:78:49
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  apps/sim-cli/city-experience.test.ts > T4 · tech-dd only discloses the archived findings while valid and never shares arrays
+Error: LEGACY_RESOURCE_MISMATCH
+ ❯ verifyLegacyAsset packages/oot-persistence/dist/browser.js:74:15
+     72|     if (!sameOrigin(asset, source) || asset.path !== 'assets/legacy/' …
+     73|         bytes.byteLength !== asset.bytes || await digestBytes(bytes) !…
+     74|         throw Error('LEGACY_RESOURCE_MISMATCH');
+       |               ^
+     75| }
+     76| export async function finishLegacy(c, request, reply) {
+ ❯ convertLegacyNode packages/oot-persistence/dist/index.js:61:11
+ ❯ setup apps/sim-cli/city-experience.test.ts:19:23
+ ❯ apps/sim-cli/city-experience.test.ts:152:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  apps/sim-cli/city-experience.test.ts > T4 · public brief and weighted contributions retain the original total and defense bonus
+Error: LEGACY_RESOURCE_MISMATCH
+ ❯ verifyLegacyAsset packages/oot-persistence/dist/browser.js:74:15
+     72|     if (!sameOrigin(asset, source) || asset.path !== 'assets/legacy/' …
+     73|         bytes.byteLength !== asset.bytes || await digestBytes(bytes) !…
+     74|         throw Error('LEGACY_RESOURCE_MISMATCH');
+       |               ^
+     75| }
+     76| export async function finishLegacy(c, request, reply) {
+ ❯ convertLegacyNode packages/oot-persistence/dist/index.js:61:11
+ ❯ setup apps/sim-cli/city-experience.test.ts:19:23
+ ❯ apps/sim-cli/city-experience.test.ts:173:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  apps/sim-cli/city-experience.test.ts > T4 · partial demo drafts suggest missing choices without spending or submitting
+Error: LEGACY_RESOURCE_MISMATCH
+ ❯ verifyLegacyAsset packages/oot-persistence/dist/browser.js:74:15
+     72|     if (!sameOrigin(asset, source) || asset.path !== 'assets/legacy/' …
+     73|         bytes.byteLength !== asset.bytes || await digestBytes(bytes) !…
+     74|         throw Error('LEGACY_RESOURCE_MISMATCH');
+       |               ^
+     75| }
+     76| export async function finishLegacy(c, request, reply) {
+ ❯ convertLegacyNode packages/oot-persistence/dist/index.js:61:11
+ ❯ setup apps/sim-cli/city-experience.test.ts:19:23
+ ❯ apps/sim-cli/city-experience.test.ts:186:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  6 failed | 24 passed (30)
+   Start at  15:00:57
+   Duration  1.45s (transform 1.20s, setup 0ms, import 1.82s, tests 732ms, environment 0ms)

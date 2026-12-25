@@ -15,6 +15,11 @@ function ratio(n:bigint,d:bigint){
     check(d>0n&&n>=0n,'INVALID_CONTRACT');
     return checked((2n*n+d)/(2n*d));
 }
+// Tier, lateness and the retainer benefit share one final half-up rounding.
+export function cityGrossCents(p:ContractPhase,tier:'excellent'|'good'|'pass'|'fail',late:number,crm:boolean){
+    const percent={excellent:135n,good:115n,pass:100n,fail:0n}[tier];
+    return ratio(BigInt(p.feeCents)*percent*BigInt(Math.max(0,10-late))*(crm?12n:10n),10000n);
+}
 export function pricePhase(rewardCents:number,templateCents:number,taken:number,total:number,price:number,scale:number){
     check([rewardCents,templateCents,taken,total,price,scale].every(positive)&&taken<=total,'INVALID_CONTRACT');
     const scope=BigInt(rewardCents)*BigInt(taken),base=scope*BigInt(scale);

@@ -2,7 +2,7 @@
 
 [总入口](M6_PRODUCT_SPEC.md)　[任务顺序](M6_ROADMAP.md)　[接口](M6_SYSTEM_DESIGN.md)　[验收编号](M6_ACCEPTANCE.md)
 
-**裁决 · 2026-12-25**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。[D064](DECISIONS.md) 已登记 R00、R01 和 G0 PASS。**R10 已按授权完成本地检查，保持新动作关闭。** [D065 补遗](M6_DECISIONS.md)及 [D066](DECISIONS.md)已执行，[本轮证据](../harness/m6/R10/df87a9f/summary.md)。[独立来件](../harness/reviews/m6-r10-ad96776-t4.md)与 D067 已登记。R11、R12 审查修订和 [R13 候选 098abb6](../harness/reviews/m6-r13-098abb6-packet.md)已通过本地验证。[第 06 项补充范围](M6_DECISIONS.md)已串行核对。城市总开关继续关闭，待独立复核。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
+**裁决 · 2026-12-25**　可采用用户指定的 6.3 Astra Persistent 承接持续工作。[D064](DECISIONS.md) 已登记 R00、R01 和 G0 PASS。**R10 已按授权完成本地检查，保持新动作关闭。** [D065 补遗](M6_DECISIONS.md)及 [D066](DECISIONS.md)已执行，[本轮证据](../harness/m6/R10/df87a9f/summary.md)。[独立来件](../harness/reviews/m6-r10-ad96776-t4.md)与 D067 已登记。R11、R12 审查修订和 [R13 候选 098abb6](../harness/reviews/m6-r13-098abb6-packet.md)已通过本地验证。[第 06 项补充范围](M6_DECISIONS.md)已串行核对。098abb6 的独立复核为 HOLD。D078 已修订，固定提交复验前保持关闭。详见 [路线图](M6_ROADMAP.md) 与 [两轮取舍](M6_DECISIONS.md)。
 
 **持续执行交接**　每次恢复先读 AGENTS、STATUS、最新固定包和最近的门禁记录，再对照 git status/log。保留当前卡、输入 SHA、可改路径、最后一条成功命令、失败轨迹、剩余阻塞与下一步。单次只推进依赖已满足的卡，不以会话持续时间、旧版结论或模型名称替代签审。通过 G0 后第一张产品卡为 R10。不能将同一实施会话自测登记为 T4。
 
@@ -144,6 +144,8 @@ T0 另维护台账、证据及检查点。禁止改 Persistence、Content、生�
 
 2026-12-25 **R13 第三步 CLI 分流与候选集成本地通过。** T4-R01-06 已在 Core、Web 与 CLI 分流。735 项全检和三端包清单通过。下一步固定候选供独立审查。 [证据](../harness/m6/R13/5c3c7ba/cli-gate-03/summary.md)。[入口 5c3c7ba](../harness/reviews/m6-r13-5c3c7ba-packet.md)。
 
+2026-12-25 **R13 审查修订。** 098abb6 收到 HOLD。1 项 P1 与 4 项 P2 有反例和修订，P3 已校正文档、分步预览与排序，体积跟踪归 R15。36 项定向、748 项全检通过。下一步在新提交复验后接 R14 显式 full 入口，Web 默认保持 office-2。 [证据](../harness/m6/R13/21f3193/followup-01/summary.md)。[入口 098abb6](../harness/reviews/m6-r13-098abb6-packet.md)。
+
 - **目标与依赖**　R11 与 R12 合格后，按“领域交易 → 存档 → 平台 → 统一启用”串行交付。
 - **修改与禁止**　城市交易、平台接线、继承接线、内容接线、包与离线组（仅迁移部分，第二步 Web 构建与包测试归 T2）。T1 另写 Core/chapter-goal、finale、projects、clock、events（仅 `applyEffects` 的 work 分支接入 §5 偶发增量，不改卡面、触发与抽数）、city/market、client-state、rival-policy、rival-economy、intelligence、scheduler、availability、clone。T1 另准串行更新 [CLI 迁移用例](../apps/sim-cli/persistence-migration.test.ts) 中跨版本的来源、严格拒绝、v2 目标与切档断言，保留其余测试。
   - **T2（T4-R01-06，仅第三步统一启用时、独立可回退提交）**写 Web/alpha-app.tsx（旧竞标外层入口）、Web/journal-hub.tsx（后备页签收费动作）及其对应测试：同时满足公开能力 `cityContract:1` 与非空 `getCityView()` 时关闭旧 bid 收费动作，残留选中态安全返回或只读历史，键盘 `4`、重载、双语旧提示均不得再派旧 bid；未入生产图的 finale-panel.tsx 不动，若重新入图则同验。
@@ -168,6 +170,7 @@ T0 另维护台账、证据及检查点。禁止改 Persistence、Content、生�
 
 ### R15　T2，最小 Web 闭环
 
+- **X04 跟踪**　R13 核心超过 6 MB 观察线。R15 实测主包、experience-worker 与 save-encoder-worker，评估共享代码与编码依赖裁剪。继续要求旧版闭包对核心贡献 0 B、离线对照通过且低于 8 MiB。
 - **目标与依赖**　R13 后让玩家在真实中期会话里读公告、调查或跳过、投标、答辩、签约、派人和查回信。
 - **修改与禁止**　Web/main.tsx、alpha-app.tsx、stage-hub.tsx、use-game.ts（仅旧槽及文件的验证、取消、导出、空槽确认、只读刷新、冷启动错误分类、旧自动档保护及显式载入前确认）、legacy-export-host、ui2.css、finale-panel.tsx、journal-hub.tsx、secondary-loader、experience-adapter、advance-preview-ui.tsx、工作台与存档面板、城市组件、样式、双语文案及包与离线组。禁止自行算分、派发隐式命令、改美术或读取内部 Worker 快照。
 - **接口与验收**　按 [城镇视图](M6_UX_FLOW.md) 交 S4 名册、S5 单双人筹备、S6 一问、S7 回执与签约，含原工作台保底入口、demo 流水、人槽、停工、可签性、尽调后剩余槽、首载 503。接入两版原槽及文件验证、原档导出与重试。核同源 SW 清旧、缺件、完整预热后全新离线页、另一标签激活、原槽与备份不变、确认事务失败。在 [use-game.ts](../apps/web/src/use-game.ts) 内隔离 requestMigrateSlot / requestMigrateFile，不能回调旧 load/importFile 的迁移分支或 enqueue('load'/'import')。G1 范围 U01–U03、A04/A09/A11/A12、X04 首次抽检。

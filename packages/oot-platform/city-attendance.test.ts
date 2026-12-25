@@ -1,7 +1,7 @@
 import {expect,test} from 'vitest';
 import {advanceSlot, createInitialState, dispatchCommand, previewPeriod} from 'oot-core';
 import type {CityState,Content} from 'oot-core';
-import {ExperienceProjection, rebuildExperience} from './src/experience-projection.js';
+import {ExperienceProjection, projectCity, rebuildExperience} from './src/experience-projection.js';
 import {suggestAssignmentsFromSnapshot} from './src/suggestions.js';
 
 const skills={code:6,write:6,reason:6,create:6,media:6,recall:6};
@@ -88,4 +88,22 @@ test('A07 suggestions and forecast price the actual shortfall after earlier work
         expect(r.state.resources.some(row=>row.job===second.id)).toBe(amount===5);
     }
     expect(s.quota).toBe(10);
+});
+
+
+test('T4 · reports and active trips use ID order independently of map insertion order',()=>{
+    const s=initial(),content=structuredClone(c),city=s.campaign!.city!;
+    // Empty catalog isolates the two indexes from tender and scoring fixtures.
+    city.tenders={};
+    Object.assign(content.campaign!,{city:{organizations:[],rules:{}}});
+    for(const id of ['z','a']){
+        const base={id,tenderId:id};
+        city.deployments[id]={...base,actor:'a',focus:'tech-dd',startedAt:1,until:2,status:'active'};
+        city.intelligence[id]={...base,orgId:'x',kind:'tech-dd',sourceActorId:'a',evidenceId:'e',
+            observedAtSlot:1,expiresAtSlot:4,confidencePermille:600,payload:{tags:[],constraints:[],riskKeys:[]}};
+    }
+    const v=projectCity(s,content,{contract:1,lineageId:'test',revision:0,contentVersion:content.version})!;
+    expect(v.deployments.map(x=>x.id)).toEqual(['a','z']);
+    expect(v.reports.map(x=>x.id)).toEqual(['a','z']);
+    expect(Object.keys(city.intelligence)).toEqual(['z','a']);
 });

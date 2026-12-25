@@ -199,11 +199,15 @@ export function prepareClarification(s: State, c: Content, cmd: Extract<Command,
 }
 export function checkedCommand(original:State,input:unknown,c:Content){
     const cmd = parse(input);
+    checkCommandState(original,cmd,c);
+    return cmd;
+}
+// Incomplete drafts use the same gates without synthesizing a dispatchable command.
+export function checkCommandState(original:State,cmd:Command|{type:'city'},c:Content){
     requireRule(!original.bankrupt || cmd.type === 'restart', 'BANKRUPT');
     requireRule(!original.campaign?.finale?.ending || original.campaign.finale.endless || (cmd.type==='campaign' && ['endless','visit'].includes(cmd.action)), 'ENDING_FINISHED');
     requireRule(original.engineVersion === engineVersion && original.contentVersion === c.version, 'VERSION_MISMATCH');
     requireRule(!original.pending || cmd.type === 'choose', 'PENDING_CHOICE');
-    return cmd;
 }
 export function dispatchCommand(original: State, input: unknown, c: Content): Result {
     const events: DomainEvent[] = [];

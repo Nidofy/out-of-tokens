@@ -11,6 +11,21 @@ export function validatePrice(c:Content,t:TenderState,price:number){
     check(price<=definition(c,t).maxPermille,'BUDGET_CAP');
     check(rules(c).pricesPermille.includes(price),'INVALID_PRICE');
 }
+// A delivery can be an intermediate phase. Count only the latest terminal row per job.
+function recentBreach(s:State){
+    const jobs=new Map(s.jobs.map(j=>[j.id,j.status]));
+    const seen=new Set<string>();
+    for(let i=s.ledger.length-1;i>=0&&seen.size<2;i--){
+        const {reason}=s.ledger[i]!;
+        const breach=reason.startsWith('breach:');
+        if(!breach&&!reason.startsWith('delivery:'))continue;
+        const id=reason.slice(reason.indexOf(':')+1);
+        if(jobs.get(id)!==(breach?'breached':'delivered'))continue;
+        if(breach)return true;
+        seen.add(id);
+    }
+    return false;
+}
 export function dispatchCity(s:State,c:Content,cmd:CityCommand,events:DomainEvent[],pay:Pay,preview=false){
     const city=s.campaign?.city,r=rules(c);
     check(city&&cmd.action!=='respond-lead'&&r.actions.includes(cmd.action),'CITY_LOCKED');
@@ -53,9 +68,8 @@ export function dispatchCity(s:State,c:Content,cmd:CityCommand,events:DomainEven
             validatePrice(c,t,cmd.pricePermille);
             if(preview)return;
             const heads=local?eligibleHeads(s,c,'local'):eligibleHeads(s,c,'either');
-            const recent=s.ledger.filter(l=>/^(delivery|breach):/.test(l.reason)).slice(-2);
             t.submitted={pricePermille:cmd.pricePermille,quality:Math.round(d.quality),evidenceIds:[...d.evidenceIds],
-                heads,ref:d.normalizedRefWP,trust:t.trustAtPost!,recentBreach:recent.some(l=>l.reason.startsWith('breach:')),
+                heads,ref:d.normalizedRefWP,trust:t.trustAtPost!,recentBreach:recentBreach(s),
                 advancePermille:s.campaign!.software.includes('contract')?500:300};
             t.status='submitted';record(s,events,'BidSubmitted',t);break;
         }
