@@ -1,0 +1,28 @@
+{
+  "base": "660d685ca97a61fcf3b71ee410c970f64d6ea44e",
+  "target": "28743afbf28fa3a5f408e1dc336b26448c7d7bd9",
+  "stage": "R30b",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "packages/oot-content/city-terms.test.ts",
+    "packages/oot-core/src/city/client-state.ts",
+    "packages/oot-core/src/city/contract.ts",
+    "packages/oot-core/src/city/defense.ts",
+    "packages/oot-core/src/city/intelligence.ts",
+    "packages/oot-core/src/city/model.ts",
+    "packages/oot-core/src/city/negotiation.ts",
+    "packages/oot-core/src/city/preview.ts",
+    "packages/oot-core/src/city/rival-economy.ts",
+    "packages/oot-core/src/city/tender.ts",
+    "packages/oot-platform/src/experience-contract.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run packages/oot-content/city-terms.test.ts"
+  ]
+}
