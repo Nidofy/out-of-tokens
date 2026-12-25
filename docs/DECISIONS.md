@@ -105,3 +105,5 @@ D066（2026-12-25）用户授权启动 R10，执行 D065。[本轮证据](../har
 CLI 首测发现 NS-01..03 缺失中文解释，用户另行限定授权 [console.ts](../apps/sim-cli/src/console.ts) 仅补 CITY_LOCKED、INVALID_CITY_COMMAND 和 INVALID_CAMPAIGN_COMMAND 的中文提示。新增对应回归，未修改原 NS 测试。未启用交易、存档迁移、UI 或下一阶段。开发版本不替代原 Phase 2 签收版，原签审不外推。
 
 D067（2026-12-25）接收[用户提供的独立复核](../harness/reviews/m6-r10-ad96776-t4.md)，D065 和 R10 原目标通过。依授权修订复核命令、解析命令及成员复制、原型链和预览禁列反例。[修订实测](../harness/m6/R10/bf19ad3/recheck-01/summary.md)。R13 复验非空 DTO。X04 记录真实增量，存档编码 Worker 依赖精简留至包体测量及相应授权。未改资源分类。
+
+D068（2026-12-25）依用户授权启动 R11。[纯提取对照](../harness/m6/R11/47c444d/extract-01/summary.md)用同一个有序执行函数处理时段预览与真实扣量。质量采样只由写入事务提供。旧局保守预算、正式单顺序与恢复条件不变。仅在下一检查点接入 owner。保持开发标识，未开放新规则。

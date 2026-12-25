@@ -1,0 +1,5 @@
+[0] before.log  node harness/m6/R11/47c444d/extract-01/compare.mjs
+[0] after.log  node harness/m6/R11/47c444d/extract-01/compare.mjs
+[0] traces-match.log  node harness/phase2/traces.mjs harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-check/traces.json  (compare with harness/m6/R10/df87a9f/traces.json)
+[0] check.log  pnpm check
+[0] manifest.json  pnpm exec tsx harness/phase2/manifest.mjs

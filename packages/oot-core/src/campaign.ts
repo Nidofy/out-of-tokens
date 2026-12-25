@@ -220,7 +220,7 @@ export function livingView(s:State,c:Content):LivingView {
 }
 // Shared resolution/preview predicates; no allocation or RNG work for legacy sessions.
 const noDuos:DuoDef[]=[];
-export function activeJobDuos(s:State,c:Content,j:Job):DuoDef[] {
+export function activeJobDuos(s:State,c:Content,j:Pick<Job,'template'|'team'>):DuoDef[] {
     if(!s.campaign?.duos?.length)return noDuos;
     const template=c.commissions.find(t=>t.id===j.template)!;
     return (c.campaign?.living?.duos??[]).filter(d=>s.campaign!.duos!.includes(d.id)&&d.actors.every(id=>j.team.some(m=>m.character===id&&(!d.bonus.mode||m.mode===d.bonus.mode)))

@@ -1,4 +1,4 @@
-import {createInitialState,dispatchCommand,getViewModel} from 'oot-core';
+import {createInitialState,dispatchCommand,getViewModel,restEligible} from 'oot-core';
 import type {Content,State,Command,Result} from 'oot-core';
 import type { RevisionIdentity } from './checkpoint-contract.js';
 import type {CityPreview, ContractDraft, ExperienceView,Fact} from './experience-contract.js';
@@ -35,7 +35,7 @@ export class ExperienceProjection {
         }
         if(result.state.absoluteSlot>before.absoluteSlot){
             const worked=new Set([...resources.map(r=>r.character),...before.overtime]);
-            if(before.actors.some(a=>a.busyUntil<=before.absoluteSlot&&!worked.has(a.id)))this.learned.add('rest');
+            if(before.actors.some(a=>restEligible(before,a,worked)))this.learned.add('rest');
         }
         const ledger=result.state.ledger.slice(before.ledger.length);
         if(ledger.some(l=>['weekly','loan-interest','inherited-debt'].includes(l.reason)))this.learned.add('bill');
