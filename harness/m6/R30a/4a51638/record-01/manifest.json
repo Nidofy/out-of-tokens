@@ -1,0 +1,24 @@
+{
+  "base": "58b161fc87e01751ea7a8c17b2461598c9fa21dc",
+  "target": "4a516387ead2f9b91f6f242fbc8e75bc137eb87e",
+  "stage": "R30a",
+  "node": "v24.16.0",
+  "files": [
+    "content/campaign/city-i18n-v3.json",
+    "content/campaign/city-v3.json",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "packages/oot-content/city-negotiation.test.ts",
+    "packages/oot-content/src/browser.ts",
+    "packages/oot-content/src/index.ts",
+    "packages/oot-content/src/negotiation.ts",
+    "packages/oot-core/src/city/model.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run packages/oot-content/city-negotiation.test.ts"
+  ]
+}
