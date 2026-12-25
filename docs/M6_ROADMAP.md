@@ -110,3 +110,5 @@ G4 → R50 + R51 + R52 → R53 → G5
 2026-12-26 **G1 [2a11c61](../harness/reviews/m6-g1-2a11c61-packet.md)**。依据 [5692ff4 独审](../harness/reviews/m6-r16-5692ff4-t4.md) 与 D082，G1 工程 PASS。P0/P1 为零，新增 1 项 P2、2 项 P3，报价回显归 R31、头像重试归 R21、对比度记录已校正。进入 R20。
 
 2026-12-26 **R20a · 扩展内容表**。city-v2 以独立输入扩展原切片，校验六客户、四同行、三街区、双语回信和经营参数。20 项新反例先失败，接线后两套 E01 共 60 项通过。沙箱内 DSH 回环 EACCES 三项，授权复跑 pnpm check 全部 788 项通过。尚未切换 Web 或 CLI 默认内容。
+
+2026-12-26 **R20a [2ba3521](../harness/reviews/m6-r20a-2ba3521-packet.md)**。规则指纹 182fd13d0badf261b310644525e73f76c1ac15264ff3e2ee9d5f5832d1900f00，office-2-city-v3 独立输入。60 项 E01 与 788 项全检通过。

@@ -1,0 +1,23 @@
+{
+  "base": "5c7e4ebac3ab09ab1204712b9c22445e847abe61",
+  "target": "2ba3521668c58a245b5bec00b6a0b364a5e360d6",
+  "stage": "R20a",
+  "node": "v24.16.0",
+  "files": [
+    "content/campaign/city-i18n-v2.json",
+    "content/campaign/city-v2.json",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "packages/oot-content/city-metro.test.ts",
+    "packages/oot-content/src/browser.ts",
+    "packages/oot-content/src/index.ts",
+    "packages/oot-core/src/city/model.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "pnpm exec vitest run packages/oot-content/city-metro.test.ts packages/oot-content/city-slice.test.ts"
+  ]
+}
