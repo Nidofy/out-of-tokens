@@ -65,7 +65,7 @@
  .ui2-dot{position:absolute;top:6px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--danger)}
  .stage-hub-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
  .stage-hub-top{display:flex;align-items:center;gap:10px;flex:none;min-height:54px;padding:6px 12px;background:var(--solid);border-bottom:1px solid var(--line)}
- .stage-hub-title-row{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+ .stage-hub-title-row{display:flex;align-items:center;gap:8px;min-width:0;flex:1 0 auto}
  .stage-hub-title-row h2{display:flex;align-items:center;gap:6px;margin:0;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .stage-hub-back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:4px 10px;flex:none;white-space:nowrap}
  .stage-hub-tabs{min-width:0;flex:0 1 auto}
@@ -296,7 +296,11 @@
 
  .ui2-editor-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
  .ui2-editor-meters{display:flex;align-items:center;gap:10px;padding:4px 12px;border-radius:var(--r-pill);background:rgba(255,247,234,.1);font-size:13px;font-variant-numeric:tabular-nums}
- .ui2-editor-drawer{display:grid;gap:8px}
+ .ui2-editor-drawer{display:grid;gap:8px;grid-auto-rows:max-content}
+ .office-editor footer.ui2-editor-drawer{max-height:min(46dvh,360px);min-width:0}
+ .ui2-editor-drawer .ui2-thumb-strip{min-width:0;align-items:stretch}
+ .ui2-ledger-list summary{cursor:pointer;overflow-wrap:anywhere;color:var(--muted);font-size:13px}
+ .ui2-ledger-list details{overflow-wrap:anywhere}
  .ui2-editor-tabs{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
  .ui2-catalog-row{display:flex;align-items:center;gap:8px}
  .ui2-catalog-row>select{flex:none;width:150px}
@@ -507,8 +511,10 @@
  .ui2-act-preview[data-skip=true],.ui2-act-warn{color:#9a3412;font-weight:600}
  :root[data-theme=dark] .ui2-act-preview[data-skip=true],:root[data-theme=dark] .ui2-act-warn{color:#fdba74}
 
- .ui2-guide-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
- .ui2-guide-head .guide-toggle{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;font-size:13px;font-weight:600;text-align:left}
+ .ui2-guide-head{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+ .ui2-guide-head .ui2-guide-close{flex:none}
+ .ui2-guide-title>span{white-space:normal;overflow-wrap:anywhere}
+ .ui2-guide-head .guide-toggle{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;font-size:13px;font-weight:600;text-align:left}
  .ui2-guide-title{display:inline-flex;align-items:center;gap:7px;min-width:0}
  .ui2-guide-mascot{width:28px;height:28px;flex:none;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(40,26,16,.24))}
 

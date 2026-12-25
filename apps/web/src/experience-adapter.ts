@@ -39,11 +39,14 @@ function actorName(id:string|undefined):string{
  return names[id]??id;
 }
 
-function jobLabel(jobs:GameView['jobs'],id:string|undefined,english:boolean):string{
+export function workLabel(jobs:GameView['jobs'],id:string|undefined,english:boolean,labels?:{title?:string;titleEn?:string}):string{
  if(!id)return '';
+ if(id.startsWith('demo:')){
+  const name=english?labels?.titleEn:labels?.title;
+  return (english?'Demo':'样机')+(name?' · '+name:'');
+ }
  const job=jobs.find(j=>j.id===id);
- if(!job)return id;
- return english?job.titleEn:job.title;
+ return job?(english?job.titleEn:job.title):(english?'Commission':'委托');
 }
 
 function toFactRow(fact:Fact,text:string):AdvanceFactRow{
@@ -89,7 +92,7 @@ export function formatAdvanceDisplay(
 
  const working=preview.working.map(f=>{
   const who=actorName(f.actorId);
-  const j=f.jobId?` · ${jobLabel(jobs,f.jobId,english)}`:'';
+  const j=f.jobId?` · ${workLabel(jobs,f.jobId,english,f)}`:'';
   return toFactRow(f,`${who}${j} · ${resolveReasonCopy(f.reason,english)}`);
  });
 
@@ -104,18 +107,20 @@ export function formatAdvanceDisplay(
  );
 
  const waiting=preview.waiting.map(f=>{
-  const j=jobLabel(jobs,f.jobId,english);
+  const j=workLabel(jobs,f.jobId,english,f);
   return toFactRow(f,j?`${j} · ${resolveReasonCopy(f.reason,english)}`:resolveReasonCopy(f.reason,english));
  });
 
  const stops=preview.stops.map(f=>{
   const who=actorName(f.actorId);
-  const j=f.jobId?` (${jobLabel(jobs,f.jobId,english)})`:'';
-  return toFactRow(f,`${who}${j} · ${resolveReasonCopy(f.reason,english)}`);
+  const amount=f.amount===undefined?'':tr(' · 缺 '+f.amount,' · Short by '+f.amount)+(f.unit==='quota'?' T':' U');
+  const until=f.until===undefined?'':tr(' · 最晚槽位 '+f.until,' · Last slot '+f.until);
+  const j=f.jobId?` (${workLabel(jobs,f.jobId,english,f)})`:'';
+  return toFactRow(f,`${who}${j} · ${resolveReasonCopy(f.reason,english)}${amount}${until}`);
  });
 
  const deadlines=preview.deadlines.map(f=>
-  toFactRow(f,`${jobLabel(jobs,f.jobId,english)} · ${resolveReasonCopy(f.reason,english)}`)
+  toFactRow(f,`${workLabel(jobs,f.jobId,english,f)} · ${resolveReasonCopy(f.reason,english)}`)
  );
 
  const bills=preview.bills.map(f=>{
@@ -259,17 +264,15 @@ export function describeActivityPreview(preview:ActivityPreview,english:boolean)
   tags.push(resolveReasonCopy('sleep-skipped-by-activity',english));
  }
 
- for(const g of preview.gains){
-  if(g.unit&&g.amount!==undefined){
-   const uLabel=g.unit==='energy'?tr('精力','Energy'):g.unit==='mood'?tr('心情','Mood'):g.unit==='affinity'?tr('好感','Affinity'):g.unit;
-   tags.push(`${uLabel} +${g.amount}`);
+ for(const [effects,sign] of [[preview.gains,'+'],[preview.losses,'−']] as const){
+  const counts=new Map<string,number>();
+  for(const {amount,unit} of effects){
+   if(!unit||amount===undefined)continue;
+   const label=unit==='energy'?tr('精力','Energy'):unit==='mood'?tr('心情','Mood'):unit==='affinity'?tr('好感','Affinity'):unit;
+   const text=label+' '+sign+amount;
+   counts.set(text,(counts.get(text)??0)+1);
   }
- }
- for(const l of preview.losses){
-  if(l.unit&&l.amount!==undefined){
-   const uLabel=l.unit==='energy'?tr('精力','Energy'):l.unit==='mood'?tr('心情','Mood'):l.unit==='affinity'?tr('好感','Affinity'):l.unit;
-   tags.push(`${uLabel} −${l.amount}`);
-  }
+  for(const [text,count] of counts)tags.push(count===1?text:text+tr('（'+count+' 人）',' ('+count+' teammates)'));
  }
 
  return {

@@ -5,7 +5,7 @@ import { restEligible } from './city/availability.js';
 import { eligible } from './events.js';
 
 type Certainty = {certainty:'certain'} | {certainty:'conditional';conditions:readonly ['no-event-interference']};
-type Fact<R extends string> = Certainty & {reason:R;actorId?:string;jobId?:string;amount?:number;until?:number;title?:string;unit?:'energy'|'cash'|'quota'|'capacity'};
+type Fact<R extends string> = Certainty & {reason:R;actorId?:string;jobId?:string;amount?:number;until?:number;title?:string;titleEn?:string;templateId?:string;unit?:'energy'|'cash'|'quota'|'capacity'};
 export interface PeriodFacts {
     slot:number;nextSlot:number;
     working:Fact<'contract-work'|'demo-work'|'overtime'>[];
@@ -17,6 +17,13 @@ export interface PeriodFacts {
     bills:Fact<'weekly-bill'|'debt-due'|'electricity'>[];
     blocked:null|'pending-choice'|'bankrupt'|'ending'|'arranging';
 }
+// Keep historical demo labels usable after the tender has been archived.
+export function demoTitles(c:Content,templateId?:string):{templateId?:string;title?:string;titleEn?:string} {
+    if(!templateId)return {};
+    const template=c.commissions.find(item=>item.id===templateId);
+    return {templateId,...(template?{title:template.title}:{}),...(template?.titleEn?{titleEn:template.titleEn}:{})};
+}
+
 /** Independent scalar projection. Never dispatches advance/choose, rolls RNG, or computes quality. */
 export function previewPeriod(s:State,c:Content):PeriodFacts {
     const result:PeriodFacts={slot:s.absoluteSlot,nextSlot:s.absoluteSlot+1,working:[],resting:[],recoverySkipped:[],waiting:[],stops:[],deadlines:[],bills:[],blocked:null};
@@ -28,12 +35,12 @@ export function previewPeriod(s:State,c:Content):PeriodFacts {
     const {worked,spent,stops:blocked,pool:{electricity}}=scheduleWork(s,c);
     const title=(job:string)=>{
         const t=job.startsWith('demo:')?s.campaign?.city?.tenders?.[job.slice(5)]:undefined;
-        return t?{title:c.commissions.find(x=>x.id===t.templateId)?.title??job}:{};
+        return demoTitles(c,t?.templateId);
     };
     for(const r of spent)working.push({...certainty,reason:r.job.startsWith('demo:')?'demo-work':'contract-work',
         actorId:r.character,jobId:r.job,...title(r.job)});
     for(const r of blocked)stops.push({...certainty,actorId:r.character,jobId:r.job,...title(r.job),
-        ...(s.campaign?.city?{amount:r.shortage,until:r.until,unit:r.mode==='cloud'?'quota' as const:'capacity' as const}:{}),
+        ...(s.campaign?.city?{amount:r.shortage,...(r.until===null?{}:{until:r.until}),unit:r.mode==='cloud'?'quota' as const:'capacity' as const}:{}),
         reason:r.mode==='cloud'?'cloud-quota':'local-capacity'});
     for(const id of s.overtime){if(!worked.has(id))working.push({...certainty,reason:'overtime',actorId:id});worked.add(id);}
     for(const a of s.actors) {

@@ -12,10 +12,16 @@ export function stationLayout(width:number,height:number,count:number){
  const scale=Math.max(.1,Math.min(compact?.72:1,cellWidth/160,cellHeight/250));
  return Array.from({length:count},(_,i)=>({x:16+cellWidth*(i%cols+.5),y:top+cellHeight*(Math.floor(i/cols)+.64),scale}));
 }
+export function furnitureJobId(view:GameView,item:string) {
+ const occupants=Object.values(view.office?.reservations??{});
+ return occupants.find(r=>r.item===item && view.jobs.some(j=>j.id===r.job))?.job??null;
+}
 export function activityFor(view:GameView,id:string){
  const actor=view.actors.find(a=>a.id===id)!;
  const job=view.jobs.find(j=>j.status==='working'&&j.team.some(m=>m.character===id));
  if(job&&(view.absoluteSlot%4<2||view.overtime.includes(id)))return job.team.find(m=>m.character===id)!.role==='reviewer'?'review':'work';
+ if(view.absoluteSlot%4<2 && actor.busyUntil<=view.absoluteSlot && actor.energy>=10 &&
+    view.office?.reservations[id]?.job.startsWith('demo:') && !view.possibleStops.includes(id))return 'work';
  if(view.absoluteSlot%4===3&&actor.busyUntil<=view.absoluteSlot)return 'rest';
  if(actor.busyUntil>view.absoluteSlot)return actor.location==='canteen'?'meal':actor.location==='library'?'read':'think';
  return 'idle';

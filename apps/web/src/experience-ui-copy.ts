@@ -7,7 +7,28 @@ import {names} from './presentation.js';
 
 export type SwitchTargetKind='load'|'import'|'restart';
 
+export const officeErrors:Record<string,[string,string]>={NO_WORKSTATION:['电脑工位不足，请补购工位或减少电脑岗位。','Not enough computer stations. Buy one or reduce computer roles.'],NO_MEETING_SEAT:['会议席位不足，请放置白板或减少会议岗位。','Not enough meeting seats. Place a whiteboard or reduce meeting roles.'],FURNITURE_IN_USE:['该设施正在被任务使用，验收或结束任务后再调整。','This facility is reserved by a job. Finish the job before changing it.'],OFFICE_CONFLICT:['布局已变化，请退出后重新打开。','Layout changed. Close and reopen the editor.'],OFFICE_NO_CHANGES:['布局没有变化。','The layout is unchanged.'],INVALID_OFFICE_SLOT:['家具与槽位类型不匹配。','Furniture does not fit this slot.'],SLOT_OCCUPIED:['该槽位已占用，请交换位置或先收回家具。','This slot is occupied. Swap positions or store the item first.'],INSUFFICIENT_CASH:['现金不足，请减少采购。','Not enough cash. Reduce purchases.'],USE_OFFICE_LAYOUT:['请在布置办公室中管理工位。','Manage stations in Arrange office.'],OfficeArranged:['办公室布置已保存。','Office layout saved.']};
+export const actionErrors:Record<string,[string,string]>={
+ UNSUPPORTED_DEPLOYMENT:['当前版本不支持这种部署方式。','This version does not support that deployment mode.'],
+ LOAN_LIMIT:['已达贷款上限。','Loan limit reached.'],
+ MAX_LEVEL:['已经升到最高等级。','Already at the highest level.'],
+ NOT_WORK_SLOT:['请在上午或下午安排。','Schedule this in the morning or afternoon.'],
+ NOT_LIFE_SLOT:['请在夜间安排加班。','Schedule overtime in the evening or at night.'],
+ NO_ACTIVE_ACTOR:['请选择正在执行委托且精力足够的伙伴。','Choose a teammate with an active commission and enough energy.'],
+ ALREADY_OVERTIME:['这位伙伴本时段已经在加班。','This teammate is already working overtime.'],
+ CITY_LOCKED:['算力城尚未开放。','Silicon Metro is not open yet.'],
+ INVALID_CITY_COMMAND:['请检查城市操作的选项。','Check the options for this city action.'],
+ INVALID_CAMPAIGN_COMMAND:['请检查经营操作的选项。','Check the campaign action options.'],
+ INTEL_TOO_LATE:['报告将赶不上截标。','The report would arrive after bidding closes.'],
+ DEMO_INCOMPLETE:['请先完成样机。','Finish the demo first.'],
+ BUDGET_CAP:['报价超出客户预算。','The quote exceeds the client’s budget.'],
+ BID_CLOSED:['已经截标。','Bidding has closed.'],
+ TIRED:['伙伴精力不足，请先休息。','This teammate needs to rest first.'],
+};
+
 const REASON_MAP:Record<string,readonly [string,string]>={
+ ...actionErrors, ...officeErrors,
+ 'demo-work':['制作样机','Building demo'],
  'contract-work':['执行合同工作','Working on commission'],
  'overtime':['夜间加班推进','Night overtime work'],
  'idle-recover':['空闲常规休整（精力 +15）','Idle rest recovery (+15 energy)'],

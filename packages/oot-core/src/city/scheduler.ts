@@ -23,7 +23,7 @@ export interface WorkStop {
     job:string;
     mode:Member['mode'];
     shortage:number;
-    until:number;
+    until:number|null;
 }
 interface WorkFrame {
     pool:ResourcePool;
@@ -165,6 +165,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
         }
         const entry=spend(pool,s.absoluteSlot,j.id,m,cost);
         if(s.campaign?.city)entry.role=m.role;
+        if(demo)entry.templateId=j.template;
         spent.push(entry);
         worked.add(a.id);
         if (execution) {

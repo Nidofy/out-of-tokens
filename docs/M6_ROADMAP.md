@@ -12,7 +12,7 @@
 | R00 PASS | M05-03 原经济片主门与专项、当前美术适用范围 Web VF5 与候选/基线各 ≥600 秒长驻均通过 | 同一产品 3f9dd43，A01 与[旧轨迹](../harness/m6/R00/3f9dd43/20261215-24ab/before/traces.json)核过，[差异](../harness/m6/R00/3f9dd43/20261215-24ab/before/changes.log)和 P2 见基线。未消耗任何 M6 队列 |
 | R01 PASS | 验证新版 Web 旧档路径与包预算、Job.work 与期限、保底状态和投影，复算负载边界、角色节律及报价，核 S4–S7 范围 | T4 对 8f6f6d7 的独立复审通过。若上游改变依赖，对受影响部分重审 |
 | R10 本地通过 | A01、A02、A04、A09 关闭态与隔离验证通过。开发版本 0.17.0-dev.r10，城市与保底均未启用 | 见 [D066](DECISIONS.md)。[独立来件](../harness/reviews/m6-r10-ad96776-t4.md)无 P0/P1。D067 另验 P2、P3。用户授权 R11 |
-| R11 本地通过 | [固定实现 d16a244](../harness/reviews/m6-r11-d16a244-packet.md)，纯提取独立提交，人员互斥、样机同池、参考产能和恢复一致性通过 | [R11 证据](../harness/m6/R11/b95eed3/owners-03/summary.md)。未启用城市动作，R12 未开工 |
+| R11 本地通过 | [固定实现 d16a244](../harness/reviews/m6-r11-d16a244-packet.md)，纯提取独立提交，人员互斥、样机同池、参考产能和恢复一致性通过 | [R11 证据](../harness/m6/R11/b95eed3/owners-03/summary.md)。[R11 修订](../harness/m6/R11/12fddfe/followup-01/summary.md)通过，城市关闭，后续 R12 |
 
 按 [D057](DECISIONS.md)，第 0–1 章 5–10 人外部盲测延期、非阻塞，未执行。任何阶段都不等待这批玩家。后续 P01 内部切片与 P02 中后期形成性测试保留各自用途。本表只约束 M6。[Phase 2 执行 Prompt](PHASE2_M6_ASTRA_PERSISTENT_PROMPT.md) 单列平衡和性能工作。真机字号、完整动态与真实 DSH 分项留证，不作为 Web 规划前置。
 

@@ -1,7 +1,7 @@
 import {expect,test} from 'vitest';
 import {activityEffects,advanceSlot,dispatchCommand,getViewModel,officeCommand,previewPeriod,reserveOffice} from './src/index.js';
 import type {Command} from './src/index.js';
-import {availability, reserveDemo, reserveAttendance, eligibleHeads, scoutWindow} from './src/city/availability.js';
+import {availability, reserveDemo, reserveAttendance, eligibleHeads, scoutWindow, lastProductionSlot} from './src/city/availability.js';
 import {fixture,worker,formal,demo,start} from './city-fixture.js';
 
 type Fixture=ReturnType<typeof fixture>;
@@ -193,4 +193,11 @@ test('A06 a demo is a day lock, an off-duty story neither assigns overtime nor t
     expect(r.state.actors[1]!.busyUntil).toBe(0);
     expect(r.state.overtime).toEqual([]);
     expect(advanceSlot(r.state,f.c).state.actors[1]!.energy).toBe(90);
+});
+
+test('review: a closing time without any valid production slot has no negative deadline',()=>{
+    for(let close=0;close<=40;close++){
+        const slots=Array.from({length:close},(_,i)=>i).filter(i=>i%4<2&&i+1<close);
+        expect(lastProductionSlot(close)).toBe(slots.at(-1)??null);
+    }
 });

@@ -2,7 +2,7 @@ import type {Command} from 'oot-core';
 import {worlds} from 'oot-core';
 import type {ActivityPreview,ExperienceView,FinanceExplanation,GameView} from 'oot-platform';
 import {Icon} from './icons.js';
-import {describeActivityPreview,formatFactLine,receiptKey} from './experience-adapter.js';
+import {describeActivityPreview,formatFactLine,receiptKey,workLabel} from './experience-adapter.js';
 import {resolveCommissionOutcomeSlot,resolveEndingArt,resolveWorldArt} from './art/story-expansion-resolver.js';
 import {ExperienceArtSlot} from './experience-art-slot.js';
 import {experienceReceiptCopy} from './experience-copy.js';
@@ -183,7 +183,7 @@ export function JournalHub({view,english,locked,tab,setTab,send,hideTabs,preview
        {view.resources.length===0?(
         <p class="ui2-muted-note">{tr('还没有算力消耗记录。','No compute usage recorded yet.')}</p>
        ):(
-        <ul class="ui2-ledger-list">{[...view.resources].reverse().map((r,i)=><li key={i}><span><b>{names[r.character]??r.character} · {r.mode==='cloud'?tr('云端','Cloud'):tr('本地','Local')}</b><small>{periodText(r.slot,english)} · {r.job}</small></span><b>{r.units.toFixed(1)} {r.mode==='cloud'?'T':'U'}</b></li>)}</ul>
+        <ul class="ui2-ledger-list">{[...view.resources].reverse().map((r,i)=><li key={i}><span><b>{names[r.character]??r.character} · {r.mode==='cloud'?tr('云端','Cloud'):tr('本地','Local')}</b><details><summary>{periodText(r.slot,english)} · {workLabel(view.jobs,r.job,english,r)}</summary><small>ID · {r.job}</small></details></span><b>{r.units.toFixed(1)} {r.mode==='cloud'?'T':'U'}</b></li>)}</ul>
        )}
       </section>
      </div>

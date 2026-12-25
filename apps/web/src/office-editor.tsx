@@ -14,7 +14,7 @@ export function readableSlotLabel(slot:string,english:boolean):string{
  return `${labels[match[1]!]![english?1:0]} ${match[2]}`;
 }
 
-export const officeErrors:Record<string,[string,string]>={NO_WORKSTATION:['电脑工位不足，请补购工位或减少电脑岗位。','Not enough computer stations. Buy one or reduce computer roles.'],NO_MEETING_SEAT:['会议席位不足，请放置白板或减少会议岗位。','Not enough meeting seats. Place a whiteboard or reduce meeting roles.'],FURNITURE_IN_USE:['该设施正在被任务使用，验收或结束任务后再调整。','This facility is reserved by a job. Finish the job before changing it.'],OFFICE_CONFLICT:['布局已变化，请退出后重新打开。','Layout changed. Close and reopen the editor.'],OFFICE_NO_CHANGES:['布局没有变化。','The layout is unchanged.'],INVALID_OFFICE_SLOT:['家具与槽位类型不匹配。','Furniture does not fit this slot.'],SLOT_OCCUPIED:['该槽位已占用，请交换位置或先收回家具。','This slot is occupied. Swap positions or store the item first.'],INSUFFICIENT_CASH:['现金不足，请减少采购。','Not enough cash. Reduce purchases.'],USE_OFFICE_LAYOUT:['请在布置办公室中管理工位。','Manage stations in Arrange office.'],OfficeArranged:['办公室布置已保存。','Office layout saved.']};
+import {officeErrors} from './experience-ui-copy.js';
 
 export function OfficeEditor({view,session,english,send,onPreview,close}:{view:GameView;session:GameSession;english:boolean;send:(c:ReturnType<typeof officeCommand>)=>Promise<boolean>;onPreview:(items:Furniture[],camera:OfficeFocus)=>void;close:()=>void}){
  const original=view.office!,tr=(zh:string,en:string)=>english?en:zh;
@@ -34,8 +34,10 @@ export function OfficeEditor({view,session,english,send,onPreview,close}:{view:G
 
  const workCount=items.filter(i=>i.slot?.startsWith('work')).length,workMax=original.slots.filter(s=>s.startsWith('work')).length;
  const meetCount=items.filter(i=>i.slot?.startsWith('meeting')).length,meetMax=original.slots.filter(s=>s.startsWith('meeting')).length;
- const kindBadge=(kind:string)=>kind==='standard'?tr('✦ 标准+10%','✦ +10%'):kind==='basic'?tr('Ⅰ 基础','Ⅰ Base'):tr(({whiteboard:'会议',coffee:'休闲',sofa:'休闲',server:'机柜'} as Record<string,string>)[kind]??kind,kind);
-
+ const kindBadge=(kind:string)=>({
+  standard:tr('✦ 标准+10%','✦ +10%'), basic:tr('Ⅰ 基础','Ⅰ Base'), whiteboard:tr('会议','Meeting'),
+  coffee:tr('咖啡','Coffee'), sofa:tr('休闲','Lounge'), server:tr('机柜','Server rack'),
+ } as Record<string,string>)[kind]??tr('设施','Facility');
  return (
   <section ref={root} class="office-editor ui2-office-editor" role="dialog" aria-modal="true" aria-label={tr('布置办公室','Arrange office')} onKeyDown={e=>{if(e.key==='Escape'&&!saving)close();if(e.key==='Tab'){const nodes=Array.from(root.current!.querySelectorAll<HTMLElement>('button:not(:disabled),select,[tabindex="0"]')).filter(n=>n.getClientRects().length>0),first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}}}>
    <header class="ui2-editor-head">
@@ -69,7 +71,7 @@ export function OfficeEditor({view,session,english,send,onPreview,close}:{view:G
       return <g key={slot} role="button" {...{tabindex:0}} opacity={compatible?1:0.32} aria-label={`${readableSlotLabel(slot,english)} ${d?tr(d.name,d.nameEn):tr('空位','Empty')}`} onClick={e=>{e.currentTarget.focus();move(slot);}} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();move(slot);}}}>
        <rect x={p.x-98} y={p.y-102} width="196" height="100" rx="14" fill={active?'#f7d58e66':compatible?'#fff4dc33':'#2b211a18'} stroke={active?'#f5cf82':compatible?'#e2b96e':'#7a6854'} stroke-width={active?'3.2':'2'} stroke-dasharray={occupant?'none':'7 5'}/>
        <rect x={p.x-76} y={p.y-28} width="152" height="24" rx="12" fill="#2e231be6" stroke={active?'#f5cf82':'#b8955e'} stroke-width="1.2"/>
-       <text x={p.x} y={p.y-11} text-anchor="middle" font-size="14" font-weight="600" fill="#fff7ea">{readableSlotLabel(slot,english)}{tier}{occupant&&reserved(occupant.id)?' [锁]':''}</text>
+       <text x={p.x} y={p.y-11} text-anchor="middle" font-size="14" font-weight="600" fill="#fff7ea">{readableSlotLabel(slot,english)}{tier}{occupant&&reserved(occupant.id)?tr(' [锁]',' [Locked]'):''}</text>
       </g>;
      })}
     </svg>

@@ -11,7 +11,7 @@ export function explainCapacity(s:State,c:Content,actorId:string){
  for(const {demo} of activeDemos(s)){
   if(!demo.team.some(m=>m.character===actorId))continue;
   const effect=stationEffects(s,c,actorId,demo.id,'worker');
-  stations.push({jobId:demo.id,stationId:s.campaign?.office?.reservations[actorId]?.item??null,efficiency:effect.efficiency,energyCost:effect.energyCost});
+  stations.push({jobId:demo.id,stationId:effect.station===null?null:s.campaign?.office?.reservations[actorId]?.item??null,efficiency:effect.efficiency,energyCost:effect.energyCost});
  }
  return {actorId,context,load:actor.load,overloaded:actor.load>context,stations,activeEfficiency:Math.max(0,...stations.filter(x=>plan.working.some(f=>f.actorId===actorId&&f.jobId===x.jobId)).map(x=>x.efficiency))};
 }

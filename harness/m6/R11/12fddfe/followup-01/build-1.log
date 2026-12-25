@@ -1,0 +1,1 @@
+apps/web/src/journal-hub.tsx(186,276): error TS2559: Type '{ templateId?: string; role?: "worker" | "planner" | "reviewer" | "tool"; slot: number; job: string; character: string; mode: "cloud" | "local"; units: number; quota: number; purchased: number; electricity: number; }' has no properties in common with type '{ title?: string; titleEn?: string; }'.

@@ -161,7 +161,7 @@ export function DeliveryFeedbackModal({
  const avatarSrc=persona?resolveClientAvatarArt(persona.id):null;
 
  return (
-  <Dialog
+  <Dialog english={english}
    system
    className="ui2-delivery-dialog"
    title={english?job.titleEn:job.title}

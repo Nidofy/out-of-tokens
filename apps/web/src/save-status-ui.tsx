@@ -129,7 +129,7 @@ export function SwitchConfirmDialog({
  const targetLabel=english?request.targetLabelEn:request.targetLabelZh;
  const copy=switchConfirmCopy(request.kind,targetLabel,request.reason,english);
  return (
-  <Dialog system className="ui2-switch-confirm-dialog" title={copy.title} close={onCancel}>
+  <Dialog english={english} system className="ui2-switch-confirm-dialog" title={copy.title} close={onCancel}>
    <div class="ui2-switch-confirm-body">
     <p class="ui2-switch-warning" role="alert">
      <Icon name="warning"/>

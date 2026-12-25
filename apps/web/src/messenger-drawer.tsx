@@ -62,7 +62,7 @@ export function MessengerDrawer({open,close,threads,readIds,onMarkRead,english,s
  };
 
  return (
-  <Dialog system className="ui2-messenger-dialog" title={tr('工坊群聊 · 工作台频道','Studio Messenger')} close={close} {...(returnFocus?{returnFocus}:{})}>
+  <Dialog english={english} system className="ui2-messenger-dialog" title={tr('工坊群聊 · 工作台频道','Studio Messenger')} close={close} {...(returnFocus?{returnFocus}:{})}>
    <div class="ui2-messenger-layout">
     <div class="ui2-thread-list" role="tablist" aria-label={tr('群聊话题列表','Message threads')}>
      {threads.length===0&&<p class="ui2-muted-note">{tr('还没有收发过群聊动态。','No chat threads yet.')}</p>}

@@ -29,6 +29,7 @@
  --r-sm:10px;--r-md:16px;--r-pill:999px;
  color-scheme:light;
 }
+:root:lang(en){--font-sans:'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif}
 :root[data-theme=dark]{
  --paper:rgba(40,35,32,.96);
  --glass:rgba(44,38,35,.93);

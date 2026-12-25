@@ -125,6 +125,7 @@ export function restEligible(s:State, actor:Actor, worked:ReadonlySet<string>):b
 
 // A slot can produce a submittable demo only when its end precedes closing.
 export function lastProductionSlot(closeSlot:number) {
+    if(closeSlot<2)return null;
     const slot=closeSlot-2;
     return slot-Math.max(0,slot%4-1);
 }

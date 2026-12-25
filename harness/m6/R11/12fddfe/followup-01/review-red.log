@@ -1,0 +1,163 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ × apps/web/city-review.test.ts > bilingual work labels and shortage details do not expose raw owners 4ms
+   → expected 'Qwen · demo:city:1:0 · 状态提示（代码：demo-w…' to contain '断网书目台'
+ × apps/web/city-review.test.ts > tea effects show the recipient count and distinguish capped amounts 2ms
+   → expected [ '心情 +8', '心情 +8', '心情 +8', …(8) ] to have a length of 1 but got 11
+ × apps/web/city-review.test.ts > only real jobs open a commission, daytime working demo owners use a work pose 1ms
+   → expected 'idle' to be 'work' // Object.is equality
+stdout | packages/oot-core/city-scheduler.test.ts > A07 formal first, cloud exact minimum and one cent short
+{"mode":"cloud","enough":false,"stops":[{"certainty":"certain","actorId":"qwen","jobId":"demo:t","title":"tea","amount":0.01,"until":9,"unit":"quota","reason":"cloud-quota"}],"resources":[{"slot":0,"job":"0-0","character":"bluewhale","mode":"cloud","units":6,"quota":6,"purchased":0,"electricity":0,"role":"worker"}],"energy":75,"electricity":0}
+{"mode":"cloud","enough":true,"stops":[],"resources":[{"slot":0,"job":"0-0","character":"bluewhale","mode":"cloud","units":6,"quota":6,"purchased":0,"electricity":0,"role":"worker"},{"slot":0,"job":"demo:t","character":"qwen","mode":"cloud","units":7,"quota":0,"purchased":7,"electricity":0,"role":"worker"}],"energy":43,"electricity":0}
+
+stdout | packages/oot-core/city-scheduler.test.ts > A07 formal first, local exact minimum and one cent short
+{"mode":"local","enough":false,"stops":[{"certainty":"certain","actorId":"qwen","jobId":"demo:t","title":"tea","amount":0.01,"until":9,"unit":"capacity","reason":"local-capacity"}],"resources":[{"slot":0,"job":"0-0","character":"bluewhale","mode":"local","units":6,"quota":0,"purchased":0,"electricity":0.6,"role":"worker"}],"energy":75,"electricity":0.6}
+{"mode":"local","enough":true,"stops":[],"resources":[{"slot":0,"job":"0-0","character":"bluewhale","mode":"local","units":6,"quota":0,"purchased":0,"electricity":0.6,"role":"worker"},{"slot":0,"job":"demo:t","character":"qwen","mode":"local","units":7,"quota":0,"purchased":0,"electricity":0.7,"role":"worker"}],"energy":43,"electricity":1.3}
+
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 qwen qwen.2.5 tea slot 0 energy 60 actual 7.13 and ref 653 8ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 qwen qwen.2.5 tea slot 1 energy 60 actual 5.94 and ref 653 2ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 kimi kimi.1.5 book slot 0 energy 59 actual 4.93 and ref 653 2ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 kimi kimi.1.5 book slot 0 energy 60 actual 5.8 and ref 653 1ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 kimi kimi.k2 book slot 0 energy 60 actual 5.98 and ref 673 1ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 qwen qwen.2.5 book slot 0 energy 100 actual 8 and ref 762 1ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 formal first, cloud exact minimum and one cent short 6ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 formal first, local exact minimum and one cent short 2ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 [0,8] first positive completion, reference capped by the shadow pool 1ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 [5,0,2.9,0.1] retains the third working slot and recalculates from its inputs 1ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 only actual contributors become evidence, distinct from eligible delivery heads 1ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 stable ID order, no overtime for a demo and no duplicate weekly electricity 1ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A04/A05 pending, invalid choice and late failure preserve allocation and both quality streams 2ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 two positive balances at the exact 0.07 minimum do not create a zero-shortage stop 1ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 declared decimal speed and skill use one final positive half-up round 0ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A07 prompt and low energy affect attendance only, actual expense and station remain authoritative 0ms
+ ✓ packages/oot-core/city-scheduler.test.ts > A05 weekly return, deadline and rolling the day are single transitions 0ms
+ × packages/oot-core/city-scheduler.test.ts > review: invalid station, two-language demo work and committed history 5ms
+   → expected [ { jobId: 'demo:t', …(3) } ] to match object [ { stationId: null, efficiency: +0 } ]
+(2 matching properties omitted from actual)
+ ✓ packages/oot-core/city-owners.test.ts > A06 scout excludes formal work, SLA, clarification, training, version, travel, story, life and duo 13ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 defense excludes formal work, SLA, clarification, training, version, travel, story, life and duo 6ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 demo excludes formal work, SLA, clarification, training, version, travel, story, life and duo 5ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 accepted reserves workers even without output 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 working reserves workers even without output 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 review reserves workers even without output 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 waiting reserves workers even without output 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 personal locks also block the opposite dispatch order 4ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 scout debits energy once, never creates work, and releases only at s+1 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 defense debits energy once, never creates work, and releases only at s+1 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 scout cannot host tea alone, but benefits when someone else hosts 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 defense cannot host tea alone, but benefits when someone else hosts 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 demo cannot host tea alone, but benefits when someone else hosts 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 meeting and work seats are exclusive and a late failure is atomic 2ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 day-only attendance, written fallback, challenge, energy and mode constraints 2ms
+ ✓ packages/oot-core/city-owners.test.ts > A05 daylight windows separate a late report from insufficient production time 1ms
+ ✓ packages/oot-core/city-owners.test.ts > A06 a demo is a day lock, an off-duty story neither assigns overtime nor takes sleep 0ms
+ × packages/oot-core/city-owners.test.ts > review: a closing time without any valid production slot has no negative deadline 3ms
+   → expected -2 to be null // Object.is equality
+ ✓ packages/oot-platform/city-attendance.test.ts > A06 preview, resolve, learning and replay use pre-slot attendance, quota 0 5ms
+ ✓ packages/oot-platform/city-attendance.test.ts > A06 preview, resolve, learning and replay use pre-slot attendance, quota 50 1ms
+ ✓ packages/oot-platform/city-attendance.test.ts > A06 team suggestions do not reassign a demo owner or a live representative 1ms
+ ✓ packages/oot-platform/city-attendance.test.ts > A07 suggestions and forecast price the actual shortfall after earlier work 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/oot-core/city-owners.test.ts > review: a closing time without any valid production slot has no negative deadline
+AssertionError: expected -2 to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+-2
+
+ ❯ packages/oot-core/city-owners.test.ts:201:43
+    199|     for(let close=0;close<=40;close++){
+    200|         const slots=Array.from({length:close},(_,i)=>i).filter(i=>i%4<…
+    201|         expect(lastProductionSlot(close)).toBe(slots.at(-1)??null);
+       |                                           ^
+    202|     }
+    203| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  packages/oot-core/city-scheduler.test.ts > review: invalid station, two-language demo work and committed history
+AssertionError: expected [ { jobId: 'demo:t', …(3) } ] to match object [ { stationId: null, efficiency: +0 } ]
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  [
+    {
+      "efficiency": 0,
+-     "stationId": null,
++     "stationId": "f4",
+    },
+  ]
+
+ ❯ packages/oot-core/city-scheduler.test.ts:233:50
+    231|     const original={...station};
+    232|     Object.assign(station,{job:'defense:t',zone:'meeting',item:'f4'});
+    233|     expect(explainCapacity(s,c,'qwen').stations).toMatchObject([{stati…
+       |                                                  ^
+    234|     Object.assign(station,original);
+    235|     expect(explainCapacity(s,c,'qwen').stations[0]!.stationId).toBe(or…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  apps/web/city-review.test.ts > bilingual work labels and shortage details do not expose raw owners
+AssertionError: expected 'Qwen · demo:city:1:0 · 状态提示（代码：demo-w…' to contain '断网书目台'
+
+Expected: "断网书目台"
+Received: "Qwen · demo:city:1:0 · 状态提示（代码：demo-work）"
+
+ ❯ apps/web/city-review.test.ts:16:21
+     14|   const rows=formatAdvanceDisplay(preview,false,false,english,[]);
+     15|   for(const row of [rows.working[0]!,rows.stops[0]!]){
+     16|    expect(row.text).toContain(english?'Offline catalog':'断网书目台');
+       |                     ^
+     17|    expect(row.text).not.toMatch(/demo:|demo-work/);
+     18|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  apps/web/city-review.test.ts > tea effects show the recipient count and distinguish capped amounts
+AssertionError: expected [ '心情 +8', '心情 +8', '心情 +8', …(8) ] to have a length of 1 but got 11
+
+- Expected
++ Received
+
+- 1
++ 11
+
+ ❯ apps/web/city-review.test.ts:30:39
+     28|   gains:Array.from({length:12},(_,i)=>({reason:'activity-mood',actorId…
+     29|  const {compactText}=describeActivityPreview(preview,false);
+     30|  expect(compactText.match(/心情 \+8/g)).toHaveLength(1);
+       |                                       ^
+     31|  expect(compactText).toContain('11 人');
+     32|  expect(compactText).toContain('心情 +3');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  apps/web/city-review.test.ts > only real jobs open a commission, daytime working demo owners use a work pose
+AssertionError: expected 'idle' to be 'work' // Object.is equality
+
+Expected: "work"
+Received: "idle"
+
+ ❯ apps/web/city-review.test.ts:38:35
+     36|  const view={absoluteSlot:0,actors:[{id:'qwen',busyUntil:0}],overtime:…
+     37|   office:{reservations:{qwen:{job:fact.jobId,item:'f1'}}}} as unknown …
+     38|  expect(activityFor(view,'qwen')).toBe('work');
+       |                                   ^
+     39|  view.possibleStops.push('qwen');
+     40|  expect(activityFor(view,'qwen')).not.toBe('work');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  5 failed | 38 passed (43)
+   Start at  11:19:19
+   Duration  693ms (transform 1.00s, setup 0ms, import 1.27s, tests 100ms, environment 0ms)

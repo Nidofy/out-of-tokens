@@ -222,3 +222,23 @@ test('A05 weekly return, deadline and rolling the day are single transitions',()
     expect(next.campaign!.research).toBe(p.research+3);
     expect(advanceSlot(next,c).state.campaign!.research).toBe(next.campaign!.research);
 });
+
+test('review: invalid station, two-language demo work and committed history',()=>{
+    const f=prepared();
+    const {c,s,p}=f;
+    Object.assign(c.commissions[0]!,{title:'短片',titleEn:'Short film'});
+    const station=p.office!.reservations.qwen!;
+    const original={...station};
+    Object.assign(station,{job:'defense:t',zone:'meeting',item:'f4'});
+    expect(explainCapacity(s,c,'qwen').stations).toMatchObject([{stationId:null,efficiency:0}]);
+    Object.assign(station,original);
+    expect(explainCapacity(s,c,'qwen').stations[0]!.stationId).toBe(original.item);
+    const labels={title:'短片',titleEn:'Short film',templateId:'tea'};
+    expect(previewPeriod(s,c).working[0]).toMatchObject(labels);
+    s.quota=0;
+    expect(previewPeriod(s,c).stops[0]).toMatchObject(labels);
+    s.quota=100;
+    const n=advanceSlot(s,c).state;
+    delete n.campaign!.city!.tenders.t;
+    expect(getViewModel(n,c).resources[0]).toMatchObject(labels);
+});

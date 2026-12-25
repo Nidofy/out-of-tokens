@@ -21,7 +21,7 @@ export function guardNonDismissibleDialog(dialog:NonDismissibleDialogLike|null,m
  return true;
 }
 
-export function Dialog({title,close,children,dismissible=true,className='',layout,system=false,notice,returnFocus}:{title:string;close:()=>void;children:ComponentChildren;dismissible?:boolean;className?:string;layout?:'tri'|'single';system?:boolean;notice?:ComponentChildren;returnFocus?:()=>HTMLElement|null}){
+export function Dialog({english,title,close,children,dismissible=true,className='',layout,system=false,notice,returnFocus}:{english:boolean;title:string;close:()=>void;children:ComponentChildren;dismissible?:boolean;className?:string;layout?:'tri'|'single';system?:boolean;notice?:ComponentChildren;returnFocus?:()=>HTMLElement|null}){
  const ref=useRef<HTMLDialogElement>(null);
  const mountedRef=useRef(false);
  const dismissibleRef=useRef(dismissible);
@@ -38,7 +38,7 @@ export function Dialog({title,close,children,dismissible=true,className='',layou
    if(previous?.isConnected)previous.focus({preventScroll:true});
   });};
  },[]);
- return <dialog data-layout={layout} class={`${className}${system?' system-dialog':''}`} ref={ref} tabIndex={-1} aria-label={title} onKeyDown={e=>{if(!dismissible&&e.key==='Escape'){e.preventDefault();e.stopPropagation();}}} onCancel={e=>{e.preventDefault();if(dismissible)close();else queueMicrotask(restoreMandatoryOpen);}} onClose={restoreMandatoryOpen}><div class="dialog-head"><h2>{title}</h2>{dismissible&&<button aria-label="Close / 关闭" onClick={close}>×</button>}</div>{system?<>{notice&&<div class="system-notice">{notice}</div>}<div class="system-body">{children}</div></>:children}</dialog>;
+ return <dialog data-layout={layout} class={`${className}${system?' system-dialog':''}`} ref={ref} tabIndex={-1} aria-label={title} onKeyDown={e=>{if(!dismissible&&e.key==='Escape'){e.preventDefault();e.stopPropagation();}}} onCancel={e=>{e.preventDefault();if(dismissible)close();else queueMicrotask(restoreMandatoryOpen);}} onClose={restoreMandatoryOpen}><div class="dialog-head"><h2>{title}</h2>{dismissible&&<button aria-label={english?'Close':'关闭'} onClick={close}>×</button>}</div>{system?<>{notice&&<div class="system-notice">{notice}</div>}<div class="system-body">{children}</div></>:children}</dialog>;
 }
 
 /** Stable slot IDs own records; partial or reordered storage responses never relabel a save. */

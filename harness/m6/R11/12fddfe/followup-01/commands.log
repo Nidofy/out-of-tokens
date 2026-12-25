@@ -1,0 +1,15 @@
+[0] baseline.log  pnpm check
+[0] original.log  node harness/m6/R11/b95eed3/owners-03/verify.mjs
+[1] review-red.log  node node_modules/vitest/vitest.mjs run packages/oot-core/city-owners.test.ts packages/oot-core/city-scheduler.test.ts packages/oot-platform/city-attendance.test.ts apps/web/city-review.test.ts --reporter=verbose
+[2] build-1.log  node node_modules/typescript/bin/tsc -b --pretty false
+[0] build-2.log  node node_modules/typescript/bin/tsc -b --pretty false
+[1] review-2.log  node node_modules/vitest/vitest.mjs run packages/oot-core/city-owners.test.ts packages/oot-core/city-scheduler.test.ts packages/oot-platform/city-attendance.test.ts apps/web/city-review.test.ts --reporter=verbose
+[0] build-3.log  node node_modules/typescript/bin/tsc -b --pretty false
+[0] review-3.log  node node_modules/vitest/vitest.mjs run packages/oot-core/city-owners.test.ts packages/oot-core/city-scheduler.test.ts packages/oot-platform/city-attendance.test.ts apps/web/city-review.test.ts --reporter=verbose
+[0] check-3.log  pnpm check
+[0] manifest-3.json  pnpm exec tsx harness/phase2/manifest.mjs
+[0] ui-scan.log  node harness/m6/R11/12fddfe/followup-01/ui.mjs --inspect
+[1] ui-1.log  node harness/m6/R11/12fddfe/followup-01/ui.mjs
+[0] ui-2.log  node harness/m6/R11/12fddfe/followup-01/ui.mjs
+[0] traces-match.log  node harness/phase2/traces.mjs harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/w3-check/traces.json  (compare with harness/m6/R10/df87a9f/traces.json)
+[0] after.log  node harness/m6/R11/47c444d/extract-01/compare.mjs

@@ -1,3 +1,5 @@
+import {officeErrors,actionErrors} from './experience-ui-copy.js';
+import {furnitureJobId} from './scene-layout.js';
 import {chapterBannerArt,eventArt,ritualBackdropArt} from './generated-art.js';
 import './generated-art.css';
 import {sceneCamera,initialSceneCamera,dismissPresence} from './scene-navigation.js';
@@ -124,8 +126,7 @@ function Scene({view,english,select,furniture,camera,zone,zoom,pan,onCamera,pres
 }
 
 const messages:Record<string,[string,string]>={DONE:['安排好了。','Done.'],SAVED:['进度已保存。','Progress saved.'],LOADED:['存档已载入。','Save loaded.'],MIGRATED:['已继承跨版本工作室进度。','Migrated legacy studio progression.'],EXPORTED:['已导出进度。','Save exported.'],BAD_JSON:['JSON格式损坏，当前进度不变。','Invalid JSON. Current progress is unchanged.'],EXTERNAL_CHANGE:['另一窗口更新了存档，自动保存已暂停。请先载入最新档。','Another tab updated saves. Autosave paused; load the latest save.'],AUTO_PAUSED:['自动存档暂停，请先载入最新档。','Autosave paused. Load the latest save.'],SAVE_CONFLICT:['存档已被更新，请载入后再保存。','Save changed elsewhere. Load it before saving.'],STORAGE_UNAVAILABLE:['存储不可用，可继续玩并导出进度。','Storage unavailable. Continue playing and export your progress.'],IMPORTED_NO_STORAGE:['文件已载入，后续请用导出保存。','Imported. Use export to save further progress.'],INCOMPATIBLE_SAVE:['版本不兼容，可使用跨版本继承导入或用原版本打开。','Incompatible save. Use legacy migration import or open with its original version.'],MIGRATION_UNAVAILABLE:['该旧版存档不含快照，无法跨版本继承。','This legacy save has no snapshot for cross-version migration.'],HASH_MISMATCH:['存档校验失败，当前进度保持不变。','Save integrity check failed. Current progress is unchanged.'],ACTOR_BUSY:['伙伴正在忙碌，请推进时段或换人。','This character is busy. Advance time or choose someone else.'],ACTOR_ELSEWHERE:['先去同一场景找伙伴。','Visit the character in their current scene.'],WRONG_SCENE:['这项活动需要去食堂或图书馆。','Visit the appropriate scene for this activity.'],INSUFFICIENT_RESOURCES:['现金或研发点不足。','Not enough cash or research points.'],INSUFFICIENT_CASH:['现金不足。','Not enough cash.'],STORY_LOCKED:['剧情好感、位置或时段条件未满足。','Story requirements, location or availability are not met.'],CHAPTER_LOCKED:['本章经营目标尚未完成。','This chapter business goal is not complete.'],CRISIS_SMALL_ONLY:['危机期仅能接总量≤40WP的合同。','During a crisis, only contracts up to 40 total WP are allowed.'],VERSION_LOCKED:['请先研发该版本。','Research that version first.'],UPGRADE_LOCKED:['请完成前置研发；已安装升级不能重复购买。','Complete prerequisites; installed upgrades cannot be bought twice.'],TRAINING_LIMIT:['已达该版本训练上限。','This version has reached its training limit.'],TRAINING_LOCKED:['只有空闲开源角色能训练。','Only idle open-source characters can train.'],RECRUIT_LOCKED:['招募需要达到章节、声望和资金条件，且不能重复招募。','Recruitment requires the chapter, reputation and cash; each teammate joins once.'],INVALID_ROLES:['至少一位执行者，负责人和审查者各最多一位。','Use at least one worker and at most one planner and reviewer.'],PENDING_CHOICE:['先处理当前事件。','Resolve the pending event first.'],Clarified:['揭示了新的需求，请查看委托。','A requirement was revealed. Check the commission.'],ClarificationMiss:['这次未揭示新要求，仍消耗个人时段。','No new requirement was revealed; the personal slot was used.'],DayEnd:['新的一天，配额已刷新。','A new day; quota refreshed.'],SlotResolved:['时段已推进。','Time advanced.'],CommandApplied:['委托操作已完成。','Commission updated.'],PendingChoice:['发生了一件事。','An event needs your decision.']};
-const officeErrors:Record<string,[string,string]>={NO_WORKSTATION:['电脑工位不足，请补购工位或减少电脑岗位。','Not enough computer stations. Buy one or reduce computer roles.'],NO_MEETING_SEAT:['会议席位不足，请放置白板或减少会议岗位。','Not enough meeting seats. Place a whiteboard or reduce meeting roles.'],FURNITURE_IN_USE:['该设施正在被任务使用，验收或结束任务后再调整。','This facility is reserved by a job. Finish the job before changing it.'],OFFICE_CONFLICT:['布局已变化，请退出后重新打开。','Layout changed. Close and reopen the editor.'],OFFICE_NO_CHANGES:['布局没有变化。','The layout is unchanged.'],INVALID_OFFICE_SLOT:['家具与槽位类型不匹配。','Furniture does not fit this slot.'],SLOT_OCCUPIED:['该槽位已占用，请交换位置或先收回家具。','This slot is occupied. Swap positions or store the item first.'],INSUFFICIENT_CASH:['现金不足，请减少采购。','Not enough cash. Reduce purchases.'],USE_OFFICE_LAYOUT:['请在布置办公室中管理工位。','Manage stations in Arrange office.'],OfficeArranged:['办公室布置已保存。','Office layout saved.']};
-Object.assign(messages,officeErrors,{
+Object.assign(messages,officeErrors,actionErrors,{
  PROJECT_LOCKED:['当前章节尚未开放该项目，或项目还未开始。','This project is unavailable in this chapter or has not started.'],
  PROJECT_ACTIVE:['路线已经确定，请继续当前项目。','A route is already selected. Continue the current project.'],
  PROJECT_ROUTE:['请选择有效的交付路线。','Choose a valid delivery route.'],
@@ -563,6 +564,7 @@ export function AlphaApp(){
 
  useEffect(()=>{
   document.documentElement.lang=english?'en':'zh-CN';
+  document.title=english?'Out of Tokens · Open Source Studio':'Out of Tokens · 开源万事屋';
   if(!visualReviewEnabled||!new URLSearchParams(location.search).has('locale')){
    try{localStorage.setItem('oot-display-locale',english?'1':'0');}catch{/* Storage denied is harmless. */}
   }
@@ -606,7 +608,7 @@ export function AlphaApp(){
 
  const sceneStageLayer=useMemo(()=>(
   <div class="scene-stage" data-period={view.absoluteSlot%4}>
-   <Scene paused={modalOpen&&!arranging} camera={arranging?editorFocus:sceneFocus} zone={arranging?'overview':cameraZone} zoom={arranging?1:cameraZoom} pan={arranging?defaultCameraPan:cameraPan} capacityByActor={capacityByActor} onCamera={next=>appCbRef.current.cameraDispatch({type:'zoom',zoom:next.zoom,pan:next.pan,clearFocus:next.clearFocus})} presence={ids=>appCbRef.current.setOffscreen(ids)} anchors={anchors.publish} view={sceneView} english={english} select={id=>appCbRef.current.openDirectActor(id)} furniture={id=>{const reservation=Object.values(sceneView.office?.reservations??{}).find(r=>r.item===id);if(reservation&&!reservation.job.startsWith('clarify:'))appCbRef.current.setJobId(reservation.job);else if(sceneView.campaign?.scene==='workshop'&&!locked){appCbRef.current.openOffice();}}}/>
+   <Scene paused={modalOpen&&!arranging} camera={arranging?editorFocus:sceneFocus} zone={arranging?'overview':cameraZone} zoom={arranging?1:cameraZoom} pan={arranging?defaultCameraPan:cameraPan} capacityByActor={capacityByActor} onCamera={next=>appCbRef.current.cameraDispatch({type:'zoom',zoom:next.zoom,pan:next.pan,clearFocus:next.clearFocus})} presence={ids=>appCbRef.current.setOffscreen(ids)} anchors={anchors.publish} view={sceneView} english={english} select={id=>appCbRef.current.openDirectActor(id)} furniture={id=>{const job=furnitureJobId(sceneView,id);if(job)appCbRef.current.setJobId(job);else if(sceneView.campaign?.scene==='workshop'&&!locked){appCbRef.current.openOffice();}}}/>
    <StageChatterOverlay bubble={chatterBubble} step={banterPhase} anchors={anchors} view={sceneView} hidden={modalOpen||arranging||urgentPriorityActive} onInspectActor={id=>{appCbRef.current.unlockAudio();appCbRef.current.fx('tap',id);appCbRef.current.openDirectActor(id);}}/>
    {hud==='view'&&<nav class="office-camera" aria-label={tr('场景视角','Scene camera')}><div class="camera-zones">{(Object.keys(zoneNames) as CameraZone[]).map(id=><button key={id} aria-pressed={!sceneFocus&&cameraZone===id&&Math.abs(cameraPan.x)<1&&Math.abs(cameraPan.y)<1} onClick={()=>{appCbRef.current.cameraDispatch({type:'zone',zone:id});}}>{zoneNames[id][english?1:0]}</button>)}</div><div class="camera-zoom-row" role="group" aria-label={tr('镜头缩放','Camera zoom')}><button aria-label={tr('缩小','Zoom out')} disabled={!sceneFocus&&cameraZoom<=1} onClick={()=>appCbRef.current.stepZoom(-.1)}>−</button><output aria-label={tr('当前缩放','Current zoom')}>{Math.round((sceneFocus?1.6*cameraZoom:cameraZoom)*100)}%</output><button aria-label={tr('放大','Zoom in')} disabled={cameraZoom>=1.5} onClick={()=>appCbRef.current.stepZoom(.1)}>+</button><button disabled={!cameraMoved} onClick={()=>appCbRef.current.resetCamera()}>{tr('恢复全景','Reset view')}</button></div><small class="camera-hint">{tr('单指拖动平移 · 双指或滚轮缩放','Drag to pan · Pinch or wheel to zoom')}</small></nav>}
   </div>
@@ -663,7 +665,7 @@ export function AlphaApp(){
     returnFocus={()=>chatTrigger.current}
    />
   ):(
-   <Dialog system className="messenger-fallback-dialog" returnFocus={()=>chatTrigger.current} title={tr('工坊群聊','Studio chat')} close={()=>setChatOpen(false)}>
+   <Dialog english={english} system className="messenger-fallback-dialog" returnFocus={()=>chatTrigger.current} title={tr('工坊群聊','Studio chat')} close={()=>setChatOpen(false)}>
     <SecondaryFallbackSurface status={secondaryState.status} english={english} onRetry={retrySecondary} onCancel={()=>setChatOpen(false)}/>
    </Dialog>
   )
@@ -874,7 +876,7 @@ export function AlphaApp(){
     </StageHubShell>
    )}
 
-   {mapOpen&&<Dialog system className="map-dialog" returnFocus={()=>mapTrigger.current??moreTrigger.current} title={tr('去哪里坐坐？','Where shall we go?')} close={()=>setMapOpen(false)}>
+   {mapOpen&&<Dialog english={english} system className="map-dialog" returnFocus={()=>mapTrigger.current??moreTrigger.current} title={tr('去哪里坐坐？','Where shall we go?')} close={()=>setMapOpen(false)}>
     {secondary?(
      <>
       <p>{tr('切换场景不推进时段。伙伴按自己的日程活动。','Changing scenes does not advance time. Teammates follow their own schedules.')}</p>
@@ -949,7 +951,7 @@ export function AlphaApp(){
     )}
    </Dialog>}
 
-   {settings&&<Dialog system className="settings-dialog" returnFocus={()=>moreTrigger.current} title={tr('让这里更合心意','Make yourself at home')} close={()=>setSettings(false)}>
+   {settings&&<Dialog english={english} system className="settings-dialog" returnFocus={()=>moreTrigger.current} title={tr('让这里更合心意','Make yourself at home')} close={()=>setSettings(false)}>
     {secondary?(
      <>
       <p class="system-intro">{tr('调整界面的语言与显示方式。','Choose the language and appearance of your studio.')}</p>
@@ -975,7 +977,7 @@ export function AlphaApp(){
     const taggedId=actorIds.find(id=>view.pending!.id.includes(id));
     const evActor=pendingActor??(taggedId?view.actors.find(a=>a.id===taggedId):undefined)??view.actors.find(a=>a.location===p.scene)??view.actors[0];
     return (
-     <Dialog className="pending-choice ui2-event-dialog" system={!secondary} title={english?view.pending.titleEn??view.pending.title:view.pending.title} close={()=>{}} dismissible={false}>
+     <Dialog english={english} className="pending-choice ui2-event-dialog" system={!secondary} title={english?view.pending.titleEn??view.pending.title:view.pending.title} close={()=>{}} dismissible={false}>
       {secondary?(
        <div class="ui2-event-layout">
         <div class="ui2-event-media">
@@ -1019,7 +1021,7 @@ export function AlphaApp(){
     );
    })()}
 
-   {view.bankrupt&&!view.pending&&<Dialog system className="bankrupt-dialog" title={tr('先喘口气，再重新出发。','Take a breath. Start again.')} close={()=>{}} dismissible={false}>
+   {view.bankrupt&&!view.pending&&<Dialog english={english} system className="bankrupt-dialog" title={tr('先喘口气，再重新出发。','Take a breath. Start again.')} close={()=>{}} dismissible={false}>
     {secondary?(
      <>
       <p>{tr('工作室资金已低于破产底线。你可以保留部分创始人经验并开启新的一轮经营，或者载入更早期的手动存档调整策略。','Studio funds dropped below the bankruptcy floor. Restart with founder experience or load an earlier manual save.')}</p>
@@ -1039,7 +1041,7 @@ export function AlphaApp(){
     )}
    </Dialog>}
 
-   {saves&&<Dialog system className="saves-dialog" returnFocus={()=>savesTrigger.current??moreTrigger.current} title={tr('存档与备份','Saves and backups')} close={()=>setSaves(false)} notice={feedbackChannel==='saves'?notice:null}>
+   {saves&&<Dialog english={english} system className="saves-dialog" returnFocus={()=>savesTrigger.current??moreTrigger.current} title={tr('存档与备份','Saves and backups')} close={()=>setSaves(false)} notice={feedbackChannel==='saves'?notice:null}>
     <SaveAlertBanner
      status={game.saveStatus}
      english={english}
@@ -1072,7 +1074,7 @@ export function AlphaApp(){
    {arranging&&view.office&&(secondary?(
     <secondary.OfficeEditor view={view} session={game.session} english={english} send={send} onPreview={(items,camera)=>{setLayoutItems(items);cameraDispatch({type:'preview',focus:camera});}} close={closeOfficeEditor}/>
    ):(
-    <Dialog system className="office-fallback-dialog" returnFocus={()=>officeTrigger.current??moreTrigger.current} title={tr('布置办公室','Arrange office')} close={closeOfficeEditor}>
+    <Dialog english={english} system className="office-fallback-dialog" returnFocus={()=>officeTrigger.current??moreTrigger.current} title={tr('布置办公室','Arrange office')} close={closeOfficeEditor}>
      <SecondaryFallbackSurface status={secondaryState.status} english={english} onRetry={retrySecondary} onCancel={closeOfficeEditor}/>
     </Dialog>
    ))}
@@ -1086,12 +1088,12 @@ export function AlphaApp(){
      close={()=>setDeliveryFeedback(null)}
     />
    ):(
-    <Dialog system className="delivery-fallback-dialog" returnFocus={()=>jobsTrigger.current??moreTrigger.current} title={tr('交付结算','Delivery feedback')} close={()=>setDeliveryFeedback(null)}>
+    <Dialog english={english} system className="delivery-fallback-dialog" returnFocus={()=>jobsTrigger.current??moreTrigger.current} title={tr('交付结算','Delivery feedback')} close={()=>setDeliveryFeedback(null)}>
      <SecondaryFallbackSurface status={secondaryState.status} english={english} onRetry={retrySecondary} onCancel={()=>setDeliveryFeedback(null)}/>
     </Dialog>
    ))}
 
-   {ritual&&<Dialog className="ui2-ritual-dialog" title={ritual.badge} close={()=>{if(ritualReady)setRitual(null);}}>
+   {ritual&&<Dialog english={english} className="ui2-ritual-dialog" title={ritual.badge} close={()=>{if(ritualReady)setRitual(null);}}>
     <div class="ui2-ritual-stage" style={{'--poster-color':ritual.themeColor}} onClick={()=>{if(ritualReady)setRitual(null);}}>
      <img class="ui2-ritual-backdrop" src={ritualBackdropArt} alt="" aria-hidden="true"/>
      <div class="ui2-ritual-beam" aria-hidden="true"/>

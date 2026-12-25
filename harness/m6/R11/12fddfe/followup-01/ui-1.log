@@ -1,0 +1,94 @@
+{
+  w: 1280,
+  tag: 'en',
+  title: 'Out of Tokens · Open Source Studio',
+  buttons: [
+    'DeepSeek: Morning. The board is clean. Circle the hardest condition first.',
+    'Locations · 0 out of view',
+    'Tea shop menu\nAvailable · ¥913 · Brief clear',
+    'Cycle tracking',
+    'Paperclip · 7-step guide (0/7)\n−',
+    'Close guide',
+    'Accept',
+    'Assign',
+    'Advance',
+    'Deliver',
+    'Clarify',
+    'Rest',
+    'Bills',
+    'View briefs',
+    'Skip step',
+    'Skip all',
+    'The open-source garage',
+    'Cash ¥5000, net solvency ¥5000',
+    'Cloud quota',
+    'Local capacity per slot',
+    'Reputation 0, 0 RP',
+    'Save status: Saved · Manage saves',
+    'Team chat (C)',
+    'Work board & notices',
+    'Scene camera',
+    'Studio terminal',
+    'Team',
+    'Jobs',
+    'Studio',
+    'Journal',
+    'Preview next period',
+    'Next period\nAll idle · Ready for briefs',
+    'Team',
+    'Jobs',
+    'Studio'
+  ]
+}
+{
+  head: {
+    width: 262,
+    scrollWidth: 262,
+    height: 44,
+    scrollHeight: 44,
+    top: 211,
+    bottom: 255
+  },
+  close: {
+    width: 42,
+    scrollWidth: 42,
+    height: 42,
+    scrollHeight: 42,
+    top: 211,
+    bottom: 255
+  },
+  toggle: {
+    width: 212,
+    scrollWidth: 212,
+    height: 44,
+    scrollHeight: 44,
+    top: 211,
+    bottom: 255
+  }
+}
+journal {
+  width: 125,
+  scrollWidth: 125,
+  height: 27,
+  scrollHeight: 27,
+  top: 49.5,
+  bottom: 76.5
+}
+{ bg: 'rgb(40, 35, 32)', ink: 'rgb(247, 237, 224)', theme: 'dark' }
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Arrange office', exact: true }).first()
+
+    at click (D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\harness\m6\R11\12fddfe\followup-01\ui.mjs:29:78)
+    at D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\harness\m6\R11\12fddfe\followup-01\ui.mjs:56:9 {
+  log: [
+    "  - waiting for getByRole('button', { name: 'Arrange office', exact: true }).first()"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.16.0

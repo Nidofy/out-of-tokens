@@ -1,3 +1,4 @@
+import { demoTitles } from './period-preview.js';
 import { mix, xorshift32 } from './city/rng.js';
 import { cloneJob, publicCampaign, publicCatalog, publicJob, publicSkills } from './city/clone.js';
 import { parseCity, closedChapterOffers } from './city/preview.js';
@@ -392,5 +393,5 @@ export function getViewModel(s: State, c: Content) {
         }; }),
         pending: card ? { ...card, actors:s.jobs.find(j=>j.id===s.pending?.job)?.team.map(m=>m.character)??[], choices: card.choices.map(x => ({ ...x, ...(x.effects ? { effects: x.effects.map(e => ({ ...e })) } : {}) })) } : null,
         ledger: s.ledger.slice(-10).map(x => ({ ...x })),
-        resources: s.resources.slice(-10).map(x => ({ ...x })) };
+        resources: s.resources.slice(-10).map(x => ({ ...x, ...demoTitles(c,x.templateId) })) };
 }

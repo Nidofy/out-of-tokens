@@ -114,6 +114,8 @@ T0 另维护台账、证据及检查点。禁止改 Persistence、Content、生�
 - **进度**　入口 [47c444d](../harness/reviews/m6-r10-47c444d-packet.md)。[纯提取对照](../harness/m6/R11/47c444d/extract-01/summary.md)完成，75 组无首差。[b95eed3](../harness/reviews/m6-r11-b95eed3-packet.md) 后接入人员、席位和同池执行。[R11 证据](../harness/m6/R11/b95eed3/owners-03/summary.md)含首次失败、最低容量命令和全量 643 项。[固定实现 d16a244](../harness/reviews/m6-r11-d16a244-packet.md)复验通过。
 - **交接**　R13 在 Core/city/scheduler 的 reviewer 分支接入 D065 修缺增量。原 simulation 的执行循环已移入这里。R13 在平台 session 传递 activityEffects 停工明细，按真实命令再验状态、外派窗口、续答及关闭开关。
 
+- **审查修订 D070**　[独立复核](../harness/reviews/m6-r11-d16a244-t4.md)覆盖 d16a244。用户授权在 R12 前修复两项 P2、截止边界及现有 Web 兼容、样式和文案。[R11 修订](../harness/m6/R11/12fddfe/followup-01/summary.md)全检 648，四组布局通过。R13 复测编码 Worker 及 6 MB 余量，R15 再用真实城市验证跳转和流水。
+
 ### R12　T3 最小内容，T2 独立展示样例
 
 - **目标与依赖**　依赖 R10。将两客户、两对手、三定位、两张模板、一次尽调及一问题库做成可校验输入。
