@@ -28,7 +28,11 @@ const show=sel=>page.locator(sel).first().waitFor({state:'visible'});
 const hide=sel=>page.locator(sel).first().waitFor({state:'hidden'});
 const key=k=>page.keyboard.press(k);
 const act=k=>click('[data-act="'+k+'"]');
-const field=(k,v)=>page.selectOption('[data-field="'+k+'"]',v);
+const field=async(k,v)=>{
+ const btn=page.locator('[data-field="'+k+'"] [data-option="'+v+'"]');
+ if(await btn.count())return btn.first().click();
+ return page.selectOption('select[data-field="'+k+'"]',v);
+};
 const saved=async()=>{
  await show('.ui2-hud-save-pill[data-save-kind=saved]');
  return JSON.parse((await storage()).auto.text);

@@ -2,13 +2,13 @@ import {test,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {classifyColdStartError} from './src/use-game.js';
 import {protectedSource,readLegacyFile,shouldReleaseHeldAuto} from './src/legacy-transfer.js';
-import {cityTitle,orgEmblemArt,showOnTimeThanks} from './src/city-desk.js';
+import {cityTitle,crewPortraitChain,orgEmblemArt,pickFulfilledActor,preemptedPairMember,resolveHearingMood,showOnTimeThanks} from './src/city-desk.js';
 import {defaultMemberMode} from './src/commission-workbench.js';
 import {saveSlotRows} from './src/dialog.js';
 import {nextFeedback} from './src/presentation-events.js';
 import {campaignContent,content} from './src/content.js';
 import {digestText,hashBrowser,restoreBrowser} from 'oot-persistence/browser';
-import type {CityPublicView,StoredSave} from 'oot-platform';
+import type {CityPreview,CityPublicView,GameView,StoredSave} from 'oot-platform';
 
 test('A11 · incompatible autosave retains migration, unrelated startup errors only allow export',()=>{
     expect(classifyColdStartError(Error('INCOMPATIBLE_SAVE'))).toMatchObject({
@@ -87,10 +87,42 @@ test('R15-T4-02/03/04 · on-time praise guard, localized city errors, cloud-only
     expect(nextFeedback(coldErr,savesErr,true)).toBe(savesErr);
     expect(nextFeedback(coldErr,savesOk,true)).toBe(coldErr);
 });
-test('R16 · zero-byte existing org emblem mapping and clean fallback',()=>{
+test('R16 · zero-byte existing org emblem mapping, portrait fallback chain, preemption & S6/S7 helpers',()=>{
     expect(orgEmblemArt('book-house')).toBe('./art/story/client-book-zhou.webp');
     expect(orgEmblemArt('tea-chain')).toBe('./art/story/client-tea-lin.webp');
     expect(orgEmblemArt('budget')).toBe('./art/cards/rival-budget.webp');
     expect(orgEmblemArt('boutique')).toBe('./art/cards/rival-boutique.webp');
     expect(orgEmblemArt('unknown-org')).toBeNull();
+
+    // R16-T4-02: expression (deferred) falls back to default avatar (core)
+    expect(crewPortraitChain('bluewhale','focused')).toEqual([
+        './art/portraits/expressions/bluewhale-focused.webp',
+        './art/portraits/avatars/bluewhale.webp'
+    ]);
+
+    // R16-T4-03: detect single-slot pair preemption by lexicographic worker ID order
+    expect(preemptedPairMember('qwen','mistral',1)).toBe('qwen');
+    expect(preemptedPairMember('mistral','qwen',1)).toBe('qwen');
+    expect(preemptedPairMember('kimi','qwen',2)).toBeNull();
+    expect(preemptedPairMember('qwen','',1)).toBeNull();
+
+    // R16-T4-04: fulfilled receipt picks executing actor over actors[0]; hearing mood routes happy/flustered/focused
+    const mockView={
+        actors:[{id:'bluewhale'},{id:'kimi'},{id:'qwen'}],
+        jobs:[{id:'job:city:1:1',team:[{character:'kimi'},{character:'qwen'}]}],
+        resources:[{job:'job:city:1:1',character:'qwen'}]
+    } as unknown as Pick<GameView,'actors'|'jobs'|'resources'>;
+    expect(pickFulfilledActor(mockView,{jobId:'job:city:1:1'},[{character:'qwen'}])).toBe('kimi');
+    expect(pickFulfilledActor({...mockView,jobs:[]},{jobId:'job:city:1:1'},[])).toBe('qwen');
+    expect(pickFulfilledActor({...mockView,jobs:[],resources:[]},undefined,[{character:'qwen'}])).toBe('qwen');
+    expect(pickFulfilledActor({...mockView,jobs:[],resources:[]},undefined,[])).toBe('bluewhale');
+
+    const okPreview=[{signability:{canSignNow:true,slackAfter:0}}] as unknown as Pick<CityPreview,'signability'>[];
+    const negSlack=[{signability:{canSignNow:true,slackAfter:-1}}] as unknown as Pick<CityPreview,'signability'>[];
+    const blocked=[{signability:{canSignNow:false,slackAfter:1}}] as unknown as Pick<CityPreview,'signability'>[];
+    expect(resolveHearingMood(500,'verified',okPreview)).toBe('happy');
+    expect(resolveHearingMood(500,'none',okPreview)).toBe('focused');
+    expect(resolveHearingMood(500,'verified',negSlack)).toBe('flustered');
+    expect(resolveHearingMood(500,'verified',blocked)).toBe('flustered');
+    expect(resolveHearingMood(-10,'verified',okPreview)).toBe('flustered');
 });

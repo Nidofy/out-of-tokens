@@ -70,6 +70,7 @@
  }
  .metro-bar svg, .metro-sheet h3 svg { width: 16px; height: 16px; flex: none; pointer-events: none; }
  .metro-bar :is(button, b) { display: inline-flex; align-items: center; gap: 5px; }
+ .metro-bar button { justify-content: center; }
  .metro-clock { font-size: 13px; color: var(--ink); }
  .metro-clock .metro-slot-tag { display: inline; font-weight: 500; color: var(--muted); }
  .metro-ledger-pill {
@@ -128,6 +129,22 @@
   width: 100%; min-width: 0; border-radius: 10px; padding: 6px 28px 6px 10px;
   border: 1px solid var(--line); background-color: var(--solid); color: var(--ink); font: inherit;
  }
+ .metro-segment-group { border: 0; margin: 10px 0 0; padding: 0; min-width: 0; }
+ .metro-segment-group > legend { padding: 0; margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
+ .metro-segmented { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+ .metro-sheet .metro-segmented .metro-seg-btn {
+  margin: 0; padding: 6px 4px; border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: var(--solid); color: var(--ink); border: 1px solid var(--line);
+  font-size: 13px; font-weight: 600; line-height: 1.25; text-align: center;
+ }
+ .metro-sheet .metro-segmented .metro-seg-btn b { font-size: 13px; font-weight: 700; color: inherit; }
+ .metro-sheet .metro-segmented .metro-seg-btn small { font-size: 12px; line-height: 1.2; color: var(--muted); }
+ .metro-sheet .metro-segmented .metro-seg-btn:hover:not(:disabled) { background: var(--hover); border-color: var(--brass); }
+ .metro-sheet .metro-segmented .metro-seg-btn[aria-pressed=true] {
+  background: var(--metro-intel-bg); color: var(--metro-sage); border: 2px solid var(--metro-sage); font-weight: 700;
+ }
+ .metro-sheet .metro-segmented .metro-seg-btn[aria-pressed=true] :is(b, small) { color: var(--metro-sage); }
  .metro :is(button, select, summary), .metro-invite button, .migration-flow button {
   min-height: 44px; min-width: 44px; white-space: normal; height: auto; cursor: pointer;
  }
@@ -222,7 +239,7 @@
   to { transform: scale(1); opacity: 1; }
  }
  @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion=still]) :is([data-result=signed], [data-result=fulfilled]) .metro-seal {
+  :root:not([data-motion=still]) [data-result=signed] .metro-seal[data-just-signed=true] {
    animation: metro-stamp-in .18s cubic-bezier(.22, 1, .36, 1) both;
   }
  }
@@ -262,11 +279,18 @@
   }
   .metro-sheet { padding: 14px; }
   .metro-main { order: -1; }
-  .metro-bar { gap: 5px; }
-  .metro-bar button { padding: 6px 9px; }
+  .metro-bar { gap: 4px; }
+  .metro-bar :is(button, b) { gap: 4px; }
+  .metro-bar button { padding: 4px 8px; font-size: 12px; }
+  .metro-clock { font-size: 12px; }
+  .metro-clock .metro-slot-tag { display: none; }
   .metro-ledger-pill { display: none; }
   .metro-hero { padding: 8px 2px; }
   .metro-pair { gap: 5px; }
+ }
+ @media (max-width: 440px) {
+  .metro-clock svg, .metro-bar .metro-language svg { display: none; }
+  .metro-bar button { padding: 4px 6px; }
  }
  @media (max-height: 500px) {
   .metro-dialog > .dialog-head { padding: 4px 12px; }
