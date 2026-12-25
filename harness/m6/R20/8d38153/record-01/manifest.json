@@ -1,0 +1,37 @@
+{
+  "base": "314fc56ec40df70323f0e2412d8c683c1c12ecaa",
+  "target": "8d38153f85012e957a738e3a511cbeb2396709df",
+  "stage": "R20",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-cli.test.ts",
+    "apps/sim-cli/city-experience.test.ts",
+    "apps/web/city-web.test.ts",
+    "apps/web/src/city-content.ts",
+    "apps/web/src/city-desk.tsx",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/scenarios/README.md",
+    "harness/m6/scenarios/browser.mjs",
+    "harness/m6/scenarios/metro/breach.json",
+    "harness/m6/scenarios/metro/breach.txt",
+    "harness/m6/scenarios/metro/decline.json",
+    "harness/m6/scenarios/metro/decline.txt",
+    "harness/m6/scenarios/metro/failure.json",
+    "harness/m6/scenarios/metro/failure.txt",
+    "harness/m6/scenarios/metro/fixtures.mjs",
+    "harness/m6/scenarios/metro/start.json",
+    "harness/m6/scenarios/metro/success.json",
+    "harness/m6/scenarios/metro/success.txt",
+    "packages/oot-content/src/index.ts",
+    "packages/oot-persistence/src/legacy-export.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/scenarios/metro/fixtures.mjs",
+    "node harness/m6/scenarios/browser.mjs"
+  ]
+}
