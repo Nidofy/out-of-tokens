@@ -32,7 +32,7 @@ export function QuoteControls({english,row,price,locked,quote,onChange}:Props){
                 aria-label={tr('上调报价 ','Raise quote by ')+step+'‰'} onClick={()=>onChange(price+step)}>+</button>
         </div>
         {quote&&<div class="metro-quote" aria-live="polite">
-            <div><b data-price-output>{price}‰</b><strong>{money(quote.feeCents)}</strong></div>
+            <div><b data-price-output>{price}‰</b><strong>{tr('总额','Total')} {money(quote.feeCents)}</strong></div>
             <small>{tr('签约预付','Deposit')} {money(quote.advanceCents)} · {tr('首期罚金','Phase 1 penalty')} {money(quote.penaltyCents)}</small>
             <small>{tr('按公开区间估算价格分','Price score from the public range')} {quote.points.join('–')} / 100</small>
             {quote.belowLow&&<small class="metro-warn">{tr('低于参考档，履约可信度会降低。','Below the low line. Credibility will drop.')}</small>}

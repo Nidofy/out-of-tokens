@@ -62,6 +62,6 @@ export function withNegotiations(base:Content,input:unknown):Content{
     r.demo.ratioPermille=data.tiers[1].ratioPermille;
     r.hearing.rounds=data.questions.length;
     r.negotiation={tiers:data.tiers,phases:data.phases,prices:data.prices,questions:data.questions,effects:data.effects};
-    c.version='office-2-city-v4';
+    c.version='office-2-city-v4.1';
     return c;
 }

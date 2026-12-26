@@ -10,7 +10,7 @@ const input=()=>({
 });
 test('E01 · three tiers, six caps and two isolated relay templates',()=>{
     const c=loadNegotiationContent(),r=c.campaign!.city!.rules!;
-    expect(c.version).toBe('office-2-city-v4');
+    expect(c.version).toBe('office-2-city-v4.1');
     expect(base.version).toBe('office-2-city-v3');
     expect(r.pricesPermille).toEqual(Array.from({length:61},(_,i)=>800+i*10));
     expect(r.tenders.map(d=>d.maxPermille)).toEqual([1100,1100,1200,1400,1100,1400]);

@@ -2,15 +2,16 @@ import {expect,test} from 'vitest';
 import {createInitialState,dispatchCommand,enterCity,planCity} from 'oot-core';
 import {loadNegotiationContent} from './src/index.js';
 
-function setup(infra=true,seed=41){
+function setup(infra=true,seed=41,laterLaunch=false){
     // Isolate the chosen template at the first public slot. All bids, jobs and payments use commands.
     const c=loadNegotiationContent(),r=c.campaign!.city!.rules!;
     c.events=[];
-    r.tenders.unshift(r.tenders.splice(infra?3:5,1)[0]!);
+    if(laterLaunch)[r.tenders[3],r.tenders[5]]=[r.tenders[5]!,r.tenders[3]!];
+    else r.tenders.unshift(r.tenders.splice(infra?3:5,1)[0]!);
     let s=createInitialState(c,seed);
-    s.absoluteSlot=128;s.cash=60000;s.debtPaid=true;s.campaign!.chapter=2;
+    s.absoluteSlot=laterLaunch?139:128;s.cash=60000;s.debtPaid=true;s.campaign!.chapter=2;
     enterCity(s,c,[]);
-    const market=()=>s.campaign!.city!,t=()=>market().tenders['city:1:1']!;
+    const market=()=>s.campaign!.city!,t=()=>market().tenders[laterLaunch?'city:1:4':'city:1:1']!;
     const job=()=>s.jobs.find(j=>j.id===t().jobId)!;
     const send=(cmd:unknown,error?:string)=>{
         const previous=JSON.stringify(s),out=dispatchCommand(s,cmd,c);
@@ -112,4 +113,31 @@ test('E03 · one exact failed phase is handed off to a one-shot relay',()=>{
     expect(market().rivals[id]!.projects.filter(p=>p.sourceId===t().id)).toHaveLength(0);
     send({type:'city',tenderId:offer.id,expectedVersion:offer.version,action:'confirm-contract'});
     expect(s().jobs.at(-1)).toMatchObject({work:4,advance:63.74,template:'infra-module'});
+});
+
+test('R30-T4-01 · choosing a local bid binds all phases and reassignment even on a flexible brief',()=>{
+    const {s,t,job,send,until,city}=setup(false,41,true);
+    until(223);
+    expect(t()).toMatchObject({templateId:'launch-brief',trustAtPost:50});
+    expect(t().hardLines).toContain('cloud-or-local');
+    const crew=(mode:string)=>[{character:'qwen',role:'worker',mode}];
+    city('start-demo',{style:'local',tier:'deep',team:crew('local')});
+    until(233);city('submit-bid',{pricePermille:900});until(236);
+    expect(t().defense?.prompts).toContain('proof-offline');
+    for(const [i,optionId] of ['accept-scope','show-proof','keep-terms'].entries())
+        city('defend-round',{round:i+1,optionId,speakerId:'qwen'});
+    expect(t().offer?.terms.localOnly).toBe(true);
+    city('confirm-contract');until(237);
+    const assign=(mode:string,error?:string)=>send({type:'assign',job:job().id,team:crew(mode)},error);
+    assign('cloud','HARD_CONSTRAINT');
+    assign('local');until(238);
+    expect(job().progress).toBeGreaterThan(0);
+    assign('cloud','HARD_CONSTRAINT');
+    expect(job().team).toEqual(crew('local'));
+    expect(s().resources.filter(x=>x.job===job().id).map(x=>x.mode)).toEqual(['local']);
+    Object.assign(job(),{status:'review',progress:25,quality:100});
+    send({type:'deliver',job:job().id});
+    until(job().resumeAt);
+    expect(job().phase).toBe(1);
+    assign('cloud','HARD_CONSTRAINT');
 });

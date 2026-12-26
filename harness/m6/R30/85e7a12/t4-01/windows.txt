@@ -1,0 +1,9 @@
+cash 120000 1 1
+cash 120000 0 5
+cash 180000 60000 5
+cash 180000 60001 1
+independent windows 192 award points 1728
+relay city:1:2 58 [ 63.74, 148.74 ]
+relay city:1:5 66 [ 63.74, 180.61 ]
+direct after relay city:1:6 city:1:5 infra-index [ 2000, 2000, 2000 ] 318720
+automatic breach 241 failed [ 318.72, -637.44 ]

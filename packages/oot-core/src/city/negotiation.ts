@@ -32,10 +32,23 @@ export function defenseOptions(c:Content,t:TenderState){
     if(!q)return r.hearing.options.map(x=>x.id);
     return [...q.options];
 }
-export function proved(t:TenderState){
+export function proved(t:TenderState,promptId=t.defense!.promptId){
     const d=t.defense!;
-    return d.promptId==='proof-offline'?d.evidenceIds.includes('offline-run'):
+    return promptId==='proof-offline'?d.evidenceIds.includes('offline-run'):
         d.evidenceIds.some(id=>id==='storyboard'||id==='dedup');
+}
+// A receipt compares the answer with questions actually asked or available,
+// never with an unreachable global cap or with missing evidence.
+export function hearingCeiling(c:Content,t:TenderState){
+    const r=rules(c),n=r.negotiation,d=t.defense;
+    const scope=Math.max(...r.hearing.options.map(o=>o.scoreDelta));
+    if(!n||!d)return scope;
+    const extra=(d.prompts??[]).slice(1).reduce((sum,id)=>{
+        const ids=n.questions.find(q=>q.id===id)?.options??[];
+        return sum+Math.max(0,...n.effects.filter(e=>ids.includes(e.id)&&
+            (e.id!=='show-proof'||proved(t,id))&&(e.id!=='retest'||!proved(t,id))).map(e=>e.delta));
+    },0);
+    return Math.min(6,scope+extra);
 }
 export function speakerDetail(s:State,c:Content,t:TenderState,id:string,speaker?:string,lead?:string){
     if(!rules(c).negotiation)return;

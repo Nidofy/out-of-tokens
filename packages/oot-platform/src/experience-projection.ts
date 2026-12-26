@@ -1,4 +1,4 @@
-import {tenderDefinition,defenseOptions,publicPricing,cityOrder,planCity,advanceOf,penaltyOf,reworkOf,effectiveTerms} from 'oot-core';
+import {tenderDefinition,hearingCeiling,defenseOptions,publicPricing,cityOrder,planCity,advanceOf,penaltyOf,reworkOf,effectiveTerms} from 'oot-core';
 import type {PlanKind,CityState,OrganizationDef,TenderState} from 'oot-core';
 import type {ScoutDraft,DemoBidDraft,AnswerDraft,CityPublicView,CityContractSummary,CityOrgView,CityReceiptView} from './experience-contract.js';
 import {createInitialState,dispatchCommand,getViewModel,restEligible} from 'oot-core';
@@ -144,8 +144,7 @@ function receipt(s:State,c:Content,t:TenderState,e:HistoryRow):CityReceiptView{
         e.kind==='OfferExpired'?'expired':e.kind==='OfferDeclined'?'declined':
         e.kind==='CityDeliveryRecorded'?(t.status==='fulfilled'?'fulfilled':'failed'):
         id==='player'?'selected':'not-selected';
-    const rules=c.campaign!.city!.rules!;
-    const maxD=rules.hearing.rounds===1?Math.max(...rules.hearing.options.map(o=>o.scoreDelta)):6;
+    const maxD=hearingCeiling(c,t);
     const weights=c.campaign!.city!.organizations.find(o=>o.id===t.orgId)!.weights;
     const parts=keys.map((key,i)=>{
         const raw=own?.[i]??0;
@@ -218,6 +217,8 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
                     ...(t.submitted?{submittedPricePermille:t.submitted.pricePermille}:{})}:{}),
                 ...(cost.actorSlots||demo?{investment:{actorSlots:cost.actorSlots,spentCents:cost.spentCents,quotaUsed:cost.quotaUsed,
                     evidence:demo?.evidenceIds.includes(d.proof.id)?'verified':t.status==='building'?'pending':'none',
+                    ...(demo?.evidenceIds.includes('offline-run')?{offlineRun:true as const}:{}),
+                    ...(demo?.style==='local'?{localCommitment:true as const}:{}),
                     ...(demo?{demoProgressWP:demo.progress,demoTargetWP:demo.targetWP/100}:{})}}:{}),
                 ...(hearing?{hearing:{round:hearing.round,maxRounds:hearing.maxRounds,promptId:hearing.promptId,autoWrittenAt:hearing.until,
                     ...(r.negotiation?{options:defenseOptions(c,t),delta:hearing.delta,...(attending?{attending}:{})}:{})}}:{})};
@@ -230,7 +231,7 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
                 ...(!expired?{evidenceId:x.evidenceId,tags:[...x.payload.tags],constraints:[...x.payload.constraints],
                     riskKeys:[...x.payload.riskKeys]}:{}),
                 ranges:!expired&&budget?
-                    [{key:'budget',unit:'cents',low:budget[0],high:budget[1],basis:x.kind}]:[]};
+                    [{key:'budget',unit:'cents',perPhase:true as const,low:budget[0],high:budget[1],basis:x.kind}]:[]};
         }),
         news:city.history.filter(h=>!h.orgId||order.orgs.includes(h.orgId)).map(h=>({eventId:h.eventId,slot:h.slot,kind:h.kind,...(h.tenderId?{tenderId:h.tenderId}:{}),
             ...(h.orgId?{orgId:h.orgId}:{}),...(h.sourceId?{sourceId:h.sourceId}:{}),

@@ -422,7 +422,7 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                         <small>{slot}{report.observedAtSlot} – {report.expiresAtSlot} · {tr('置信度','Confidence')} {report.confidencePermille}‰</small>
                         {report.expired?<p>{tr('已归档，不计入本轮。','Archived. No longer valid.')}</p>:<>
                             <b>{report.tags?.map(L).join(' · ')}{report.kind==='tech-dd'&&' · '+L(report.evidenceId??'')}</b>
-                            {report.ranges.map(x=><p key={x.key}>{x.key==='budget'?tr('预算区间','Budget range'):L(x.key)} · {x.unit==='cents'?money(x.low)+' – '+money(x.high):x.low+' – '+x.high}</p>)}
+                            {report.ranges.map(x=><p key={x.key}>{x.key==='budget'?(x.perPhase&&row.phaseWP.length>1?tr('每期预算','Budget per phase'):tr('预算区间','Budget range')):L(x.key)} · {x.unit==='cents'?money(x.low)+' – '+money(x.high):x.low+' – '+x.high}</p>)}
                             <p>{report.constraints?.map(L).join(' · ')}</p>
                             {report.riskKeys?.map(k=><p key={k}>{L(k)}</p>)}
                         </>}
@@ -451,6 +451,7 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                 </section>}
                 {creating&&<section class="metro-sheet metro-estimate">
                     <h3><Icon name="spark"/><span>{tr('预计投入','Expected investment')}</span></h3>
+                    {draft.style==='local'&&<p>{tr('选择本地方案后，签约各期均须本地执行。','A local bid commits every phase to local execution.')}</p>}
                     <p>{tr('本地容量','Local capacity')} {view.localCapacity} U · {tr('云端余额','Cloud balance')} {view.quota} + {view.purchased} T</p>
                     <p>{tr('符合专长且实际产出 >0 WP 时可获能力证明（完工后核实）。','Verified evidence is awarded on completion if a matching specialist contributes >0 WP.')}</p>
                     <small>{tr('预览假设无突发事件且正式合同优先。','Estimates assume no events and prioritize signed work.')}</small>
@@ -466,7 +467,9 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                 {(cost||bid)&&<section class="metro-sheet">
                     <h3><Icon name="bolt"/><span>{tr('投入与报价','Investment and bid')}</span></h3>
                     {cost&&<>
-                        {cost.demoTargetWP!==undefined&&<p>{row.tier&&L(row.tier)+' · '}{cost.demoProgressWP} / {cost.demoTargetWP} WP · {cost.evidence==='verified'?tr('已验证','Verified'):cost.evidence==='pending'?tr('预计可取得证明','Evidence pending'):tr('未验证','Unverified')}</p>}
+                        {cost.demoTargetWP!==undefined&&<p>{row.tier&&L(row.tier)+' · '}{cost.demoProgressWP} / {cost.demoTargetWP} WP · {cost.evidence==='verified'?tr('专长已验证','Specialty verified'):cost.evidence==='pending'?tr('预计可取得证明','Evidence pending'):tr('无专长证明','No specialty proof')}</p>}
+                        {cost.offlineRun&&<p data-offline-run>{tr('离线运行记录已验证','Offline run verified')}</p>}
+                        {cost.localCommitment&&!localOnly&&<small>{tr('已承诺全程本地履约','All phases committed to local execution')}</small>}
                         <p>{cost.actorSlots}{tr(' 人槽',' person-slots')} · {money(cost.spentCents)} · {cost.quotaUsed} T</p>
                     </>}
                     <small>{tr('本地容量','Local capacity')} {view.localCapacity} U · {tr('云端余额','Cloud balance')} {view.quota} + {view.purchased} T</small>
@@ -524,6 +527,7 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                     <p>{L(contract.orgId)} · {L(contract.sourceKind)} · {contract.pricePermille}‰</p>
                     {source&&<p>{tr('源项目','Source')} · {L(source.templateId)}{contract.sourcePhase!==undefined&&' · '+tr('第 ','Phase ')+(contract.sourcePhase+1)+tr(' 期','')}</p>}
                     {row.sourceStudio&&<p>{tr('接手范围','Handoff scope')} {contract.shareWP.taken} / {contract.shareWP.total} WP</p>}
+                    <p>{contract.localOnly?tr('所有期次限本地执行，换队同样适用。','Local only for all phases and replacement teams.'):tr('履约可选云端或本地。','Use cloud or local for delivery.')}</p>
                     <p>{tr('签约预付','Deposit')} {contract.advancePermille}‰ · {tr('仅首期，签约后另行派人。','Phase 1 only. Assign a team after signing.')}</p>
                     {contract.offerUntil!==undefined&&contract.status==='offered'&&<b>{tr('签约截止槽 ','Sign before slot ')}{contract.offerUntil}</b>}
                     {contract.deadline!==undefined&&<p>{tr('交付截止槽 ','Due slot ')}{contract.deadline}</p>}

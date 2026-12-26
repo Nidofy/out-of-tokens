@@ -109,6 +109,7 @@ export type CityScoreKey = 'Q' | 'F' | 'P' | 'T' | 'C' | 'D';
 export type CitySignReason = 'CRISIS_WP_CAP' | 'NEGATIVE_SLACK' | 'CASH_RECHECK' | 'HARD_LINE' | 'OFFER_CLOSED' | 'CITY_LOCKED';
 export interface CityRange {
   readonly key: string; readonly unit: 'cents' | 'permille' | 'score' | 'wp' | 'slots';
+  readonly perPhase?:true;
   readonly low: number; readonly high: number; readonly basis: string;
 }
 export type CityIdentity = Readonly<RevisionIdentity> & {
@@ -156,6 +157,7 @@ export interface CityTenderView {
   readonly sourceStudio?:string;
   readonly investment?: { readonly actorSlots: number; readonly spentCents: CityCents; readonly quotaUsed: number;
                           readonly demoProgressWP?: CityWP; readonly demoTargetWP?: CityWP;
+                          readonly offlineRun?:true; readonly localCommitment?:true;
                           readonly evidence: 'none' | 'pending' | 'verified' };
   readonly hearing?: { readonly round: number; readonly maxRounds: number; readonly promptId: string;
                        readonly autoWrittenAt: CitySlot; readonly options?:readonly string[]; readonly delta?:number;

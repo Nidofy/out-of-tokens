@@ -93,7 +93,7 @@ test.each(['qwen','kimi'])('A07–A11 · %s, natural offer, proof, hearing, cont
     await roundTrip();
     until(arrival);
     expect(t().status).toBe('ready');
-    expect(t().investment?.evidence).toBe('verified');
+    expect(t().investment).toMatchObject({evidence:'verified',offlineRun:true});
     await roundTrip();
     until(134);
     expect(g.previewDemoBid({...draft(),pricePermille:1000}).legal).toBe(true);
@@ -123,7 +123,7 @@ test.each(['qwen','kimi'])('A07–A11 · %s, natural offer, proof, hearing, cont
     city('defend-round',{round:2,optionId:'written'});
     const r=view().receipts[0]!;
     expect(r.advanceCents).toBe(0);
-    expect(r.own!.parts.at(-1)).toEqual({key:'D',value:3,max:6});
+    expect(r.own!.parts.at(-1)).toEqual({key:'D',value:3,max:5});
     expect(Object.keys(r.winner!).sort()).toEqual(['orgId','total']);
     expect(g.view.cash).toBe(cash);
     await roundTrip();
@@ -191,8 +191,8 @@ test('T4 · public brief and weighted contributions retain the original total an
     const r=view().receipts[0]!;
     expect(r.own).toEqual({total:78,parts:[
         {key:'Q',value:20.3,max:35},{key:'F',value:22.5,max:25},{key:'P',value:15,max:15},
-        {key:'T',value:7.5,max:15},{key:'C',value:10,max:10},{key:'D',value:3,max:6}]});
-    expect(r.actionableKeys).toEqual(['improve-Q','improve-T','improve-D','improve-F']);
+        {key:'T',value:7.5,max:15},{key:'C',value:10,max:10},{key:'D',value:3,max:5}]});
+    expect(r.actionableKeys).toEqual(['improve-Q','improve-T','improve-F','improve-D']);
 });
 test('T4 · partial demo drafts suggest missing choices without spending or submitting',async()=>{
     const {g,city,draft,until}=await setup();
@@ -208,4 +208,19 @@ test('T4 · partial demo drafts suggest missing choices without spending or subm
     city('start-demo',team('qwen'));
     until(134);
     expect(g.previewDemoBid(draft())).toMatchObject({legal:false,error:'PRICE_REQUIRED',publicRange:[800,1100]});
+});
+
+test('R30-T4 · available proof and phase budget are explicit, full answers carry no improvement hint',async()=>{
+    const {t,city,view,until}=await setup();
+    until(128);city('scout',{...scout,focus:'coffee-chat'});
+    until(129);
+    expect(view().reports[0]!.ranges[0]).toMatchObject({key:'budget',perPhase:true,unit:'cents'});
+    city('start-demo',team('qwen'));
+    until(134);city('submit-bid',{pricePermille:1000});
+    until(140);city('defend-round',answer);
+    expect(t().investment?.offlineRun).toBe(true);
+    city('defend-round',{round:2,optionId:'show-proof',speakerId:'qwen'});
+    const receipt=view().receipts[0]!;
+    expect(receipt.own!.parts.at(-1)).toEqual({key:'D',value:5,max:5});
+    expect(receipt.actionableKeys).not.toContain('improve-D');
 });

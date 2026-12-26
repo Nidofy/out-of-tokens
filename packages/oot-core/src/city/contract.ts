@@ -42,7 +42,7 @@ export function publicTerms(c:Content,t:TenderState){
     const cents=Math.round(job.reward*100);
     return {termsVersion:1,tenderId:t.id,orgId:t.orgId,templateId:t.templateId,major:t.major,
         sourceKind:'public',pricePermille:bid.pricePermille,advancePermille:bid.advancePermille!,
-        localOnly:notice.localOnly,minTeamSize:notice.minTeamSize,extraWorkSlots:0,
+        localOnly:notice.localOnly||t.demo?.style==='local',minTeamSize:notice.minTeamSize,extraWorkSlots:0,
         evidenceIds:[...bid.evidenceIds],riskFlags:[],
         phases:t.phaseWP.map(wp=>({
             workSlots:job.workSlots,frozenWorkWP:wp,extraWork:0,committedWP:wp,reworkBaseWP:wp,
@@ -124,6 +124,8 @@ export function sign(s:State,c:Content,t:TenderState,pay:Pay,preview=false){
     const terms=t.offer!.terms,template=c.commissions.find(item=>item.id===t.templateId);
     check(template&&terms.tenderId===t.id&&terms.orgId===t.orgId&&terms.sourceKind===t.kind&&
         terms.phases.length>0&&Number.isSafeInteger(totalWP(terms)),'INVALID_CONTRACT');
+    if(terms.sourceKind==='public')
+        check(terms.localOnly===(definition(c,t).localOnly||t.demo?.style==='local'),'INVALID_CONTRACT');
     check(!t.jobId&&!s.jobs.some(j=>j.id==='job:'+t.id||j.cityTerms?.tenderId===t.id||
         (terms.sourceId&&j.cityTerms?.sourceId===terms.sourceId)),'CONTRACT_EXISTS');
     if(terms.sourceKind!=='public'&&c.campaign?.city?.rules?.market){
