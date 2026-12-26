@@ -1,0 +1,21 @@
+{
+  "base": "6e4199b0c62b6e962c2c64c8d624b0057ea2b545",
+  "target": "b2ef9f6230231a5ff688675aaaabcb4f43a83465",
+  "stage": "R50u",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/records-check.mjs",
+    "harness/m6/qualification/records.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/qualification/records.mjs harness/m6/R50/8d3ced4/train-01",
+    "node harness/m6/qualification/records.mjs harness/m6/R50/3b8fb33/train-02 ../artifacts/m6-017-train-r02",
+    "node harness/m6/qualification/records-check.mjs ../artifacts/m6-017-r50u-corruption"
+  ]
+}
