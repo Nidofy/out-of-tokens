@@ -1,0 +1,23 @@
+{
+  "base": "2f1e9bb4767033795b416fbe313cf9b11868a5c1",
+  "target": "4245d5701674b07645039664e0ae728ebbf8e9e8",
+  "stage": "R51d",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/core-performance.mjs",
+    "harness/m6/qualification/save-commands.json.gz",
+    "harness/m6/qualification/save-inputs.mjs",
+    "harness/m6/qualification/save-performance.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/qualification/core-performance.mjs <新目录> prepare",
+    "node harness/m6/qualification/save-inputs.mjs <输入目录>",
+    "node harness/m6/qualification/save-performance.mjs <输入目录> <输出目录> setup"
+  ]
+}
