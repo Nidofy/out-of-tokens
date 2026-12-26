@@ -1,0 +1,38 @@
+# 算力城验收工具
+
+以下脚本从仓库根目录运行。Node 24，依赖和构建跟随锁文件。已结束的样本只读复算。核对归档不需要重开正式队列。
+
+## 从仓库复核
+
+```powershell
+$folder='harness/m6/R50/3b8fb33/train-02'
+node harness/m6/qualification/records.mjs $folder
+node harness/m6/qualification/balance.mjs $folder ../artifacts/audit-training-copy
+node harness/m6/qualification/study-report.mjs $folder
+```
+
+第一条复核逐局表、压缩样例重放与报告摘要。第二条独立复算配对、统计检验和方向检查，输出目录须不存在。直接用压缩输入复算时，清单记录压缩文件自身的哈希。第三条仅适用于含 studies 的目录，验证可读报告能从数据还原。对旧资料中的调查，以有报价加已关标不报价为已知分母，未决机会单列。金额在汇总后按分四舍五入，购入 T 消耗的原始单位是百分之一 T，每单位为半分。
+
+## 有本机原始资料时
+
+```powershell
+$raw='../artifacts/m6-017-train-r02'
+node harness/m6/qualification/records.mjs $folder $raw "$raw-studies" "$raw-report"
+```
+
+只有主矩阵的批次省去后两个参数。这时还会对照每个种子压缩包、完整事件日志和所有代表回放。正式批次的单线程测量逐条对应自然组 cash 的原始命令与结算。X01 与 B01 使用相同批次，不能增加独立样本量。
+
+从已完成的本地原件创建一份新副本可按下例操作。若只建主矩阵归档，省去分支和报告目录以及最后一行。原始文件与已有归档不会覆写。
+
+```powershell
+$copy='../artifacts/receipt-copy/train-02'
+node harness/m6/qualification/balance.mjs $raw ../artifacts/receipt-audit
+node harness/m6/qualification/archive.mjs $copy $raw ../artifacts/receipt-audit "$raw-studies" "$raw-report"
+node harness/m6/qualification/study-report.mjs $copy "$copy/study.md"
+```
+
+## 候选与启封
+
+主矩阵归档按 R50、目标短 SHA、用途和轮次分目录。准备程序要求两组完整的开发结果已入库，各有一份与原始清单匹配的 inventory.json 和独立计算的 audit.json。检查归档、源树、版本、规则、策略、构建和 Git 历史后才能冻结。附加 --check 进行只读核对，不生成冻结文件。签认提交必须紧跟已测候选。对已消耗的正式队列，即使本地切回旧快照也不得再次运行。独立仓库之间没有共享锁，唯一启封由主树串行负责。
+
+经济、设备、真人和独审的判据见[验收矩阵](../../../docs/M6_ACCEPTANCE.md)。正式输入、输出路径和实际状态以每轮清单及审查包为准。
