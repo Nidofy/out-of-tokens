@@ -2,7 +2,9 @@ import {appendFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {hash,replay,save} from 'oot-persistence';
 import type {Content} from 'oot-core';
-import {cases,commandLog,keyOf,matrix} from './city-panel.js';
+import {liquidCash} from 'oot-core';
+import {cents} from './city-accounts.js';
+import {cases,commandLog,keyOf,matrix,verifyOrigins} from './city-panel.js';
 import type {Trial} from './city-panel.js';
 import type {Outcome} from './city-measures.js';
 import {average,comparisons,describe,infer} from './city-statistics.js';
@@ -82,7 +84,7 @@ function representatives(c:Content,request:BatchRequest,digests:Map<number,strin
                 continue;
             }
             const state=replay(c,seed,log),actual=hash(state);
-            if(actual!==t.endHash)throw Error('REPLAY_DIVERGENCE:'+key);
+            if(actual!==t.endHash||cents(liquidCash(state))!==t.score?.finish)throw Error('REPLAY_DIVERGENCE:'+key);
             writeFileSync(join(folder,key+'.json'),save(c,seed,log,state),{flag:'wx'});
             proofs.push({key,hash:actual,commands:log.length});
         }
@@ -98,6 +100,7 @@ export function summarize(c:Content,request:BatchRequest,progress:Progress[]){
     writeFileSync(trace,'',{flag:'wx'});
     for(const seed of seeds){
         const pack=readPack(out,seed,scenario,digests.get(seed)!);
+        verifyOrigins(c,pack);
         for(const t of pack.trials)rows.push(row(t));
         appendFileSync(trace,pack.trials.map(x=>JSON.stringify({key:keyOf(x),details:x.score?.details??null})).join('\n')+'\n');
     }

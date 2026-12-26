@@ -64,10 +64,15 @@ export function prepare(b:Board,t:Notice,policy:Policy,flags:Restrictions={}):St
     if(second&&work>=2&&(wp>first.wp*turns*.85||t.minTeamSize===2||
         policy==='risk'&&second.fit>=first.fit-12))team.push(demoMember(second.a));
     const assetId=!flags.noReuse&&t.asset?.remaining&&wp>=4?t.asset.id:undefined;
-    const choices={style,tier,team,...(assetId?{assetId}:{})};
-    const preview=b.preview('demo',{...draft(t),...choices});
-    if(!preview.legal||preview.constraints.some(x=>x.reason==='DEMO_TOO_LATE'))return;
-    return {...base(t),action:'start-demo',...choices};
+    // A small brief can round the template saving down to zero. The public
+    // preview is authoritative; retry only the undecorated draft, never dispatch.
+    for(const id of assetId?[assetId,undefined]:[undefined]){
+        const choices={style,tier,team,...(id?{assetId:id}:{})};
+        const preview=b.preview('demo',{...draft(t),...choices});
+        if(id&&preview.error==='ASSET_NO_SAVING')continue;
+        if(!preview.legal||preview.constraints.some(x=>x.reason==='DEMO_TOO_LATE'))return;
+        return {...base(t),action:'start-demo',...choices};
+    }
 }
 function scout(b:Board,t:Notice,start:Starter):CityCommand|undefined{
     const city=b.city!,v=b.view;

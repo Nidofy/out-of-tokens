@@ -1,4 +1,5 @@
-import {createInitialState} from 'oot-core';
+import {cents} from './city-accounts.js';
+import {createInitialState,dispatchCommand,liquidCash} from 'oot-core';
 import type {Command,Content} from 'oot-core';
 import {hash} from 'oot-persistence';
 import {chapterStarts,episode,root} from './city-episode.js';
@@ -6,14 +7,14 @@ import type {Start} from './city-episode.js';
 import {policyFor} from './city-market-policy.js';
 import {meters} from './city-measures.js';
 import type {Outcome} from './city-measures.js';
-import {policies} from './city-work-policy.js';
+import {decisionLimit,policies} from './city-work-policy.js';
 import type {Policy} from './city-work-policy.js';
 import type {Scenario} from './city-seeds.js';
 
 export const cases=['natural','chapter2','chapter3','chapter4','stress'] as const;
 export type Case=typeof cases[number];
 export const matrix=(scenario:Scenario):readonly Case[]=>scenario==='matrix'?cases:[scenario];
-export interface Origin {slot:number;prefix:number;hash:string;inSlot:number}
+export interface Origin {slot:number;prefix:number;hash:string;inSlot:number;begin:number}
 export interface Trial {
     scenario:Case;policy:Policy;seed:number;origin:Origin|null;
     error:string|null;reason:string;endHash:string|null;commands:Command[];score:Outcome|null;
@@ -50,7 +51,7 @@ export function simulateSeed(c:Content,seed:number,scenario:Scenario):Pack{
     for(const name of scenarios){
         const start=name==='natural'?root(initial):forks?.starts.get(chapter(name));
         const origin=start?{slot:start.state.absoluteSlot,prefix:start.prefix.length,
-            hash:hash(start.state),inSlot:start.inSlot}:null;
+            hash:hash(start.state),inSlot:start.inSlot,begin:cents(liquidCash(start.state))}:null;
         for(const policy of policies)
             trials.push(trial(c,seed,name,policy,start,origin,prefixStop,prefixError));
         if(start&&origin?.hash!==hash(start.state))throw Error('SHARED_STATE_MUTATED');
@@ -59,18 +60,61 @@ export function simulateSeed(c:Content,seed:number,scenario:Scenario):Pack{
 }
 export function verifyPack(pack:Pack,seed:number,scenario:Scenario){
     const expected=new Set(matrix(scenario).flatMap(name=>policies.map(p=>[seed,name,p].join('-'))));
-    const hashes=new Map<Case,string|null>();
+    const origins=new Map<number,string>();
     if(pack.seed!==seed)throw Error('SEED_MISMATCH');
     for(const row of pack.trials){
         if(!expected.delete(keyOf(row)))throw Error('EXTRA_RUN');
-        const origin=row.origin?.hash??null;
-        if(hashes.has(row.scenario)&&hashes.get(row.scenario)!==origin)throw Error('FORK_MISMATCH');
-        hashes.set(row.scenario,origin);
-        if(!row.origin&&(row.score||row.commands.length||row.endHash))throw Error('FABRICATED_RUN');
-        if(row.score&&(row.commands.length!==row.score.commands||!row.endHash||
-            row.score.delta!==row.score.finish-row.score.begin||row.score.from!==row.origin?.slot||
-            (row.reason==='limit'&&row.score.to-row.score.from!==(row.scenario==='stress'?480:240))))
+        const k=chapter(row.scenario),o=row.origin,x=row.score;
+        const signature=hash(o);
+        if(origins.has(k)&&origins.get(k)!==signature)throw Error('FORK_MISMATCH');
+        origins.set(k,signature);
+        if(!o){
+            if(x||row.commands.length||row.endHash||k===0||!['limit','bankrupt','illegal','timeout'].includes(pack.prefixStop)
+                ||row.reason!=='unreached-'+pack.prefixStop||row.error!==pack.prefixError)
+                throw Error('FABRICATED_RUN');
+            continue;
+        }
+        if(![o.slot,o.prefix,o.inSlot,o.begin].every(Number.isSafeInteger)||o.slot<0||
+            o.prefix<0||o.prefix>pack.prefix.length||o.inSlot<0||o.inSlot>decisionLimit||
+            !/^[a-f0-9]{64}$/.test(o.hash))throw Error('INVALID_ORIGIN');
+        if(row.reason==='exception'&&row.error&&!x&&!row.endHash)continue;
+        if(!x||!row.endHash||!/^[a-f0-9]{64}$/.test(row.endHash)||
+            !['limit','bankrupt','illegal','timeout'].includes(row.reason)||row.reason!==x.reason||
+            row.error!==x.error||!!row.error!==(row.reason==='illegal')||
+            (row.reason==='bankrupt')!==x.bankrupt||row.commands.length!==x.commands||
+            x.from!==o.slot||x.to<x.from||x.to-x.from>(row.scenario==='stress'?480:240)||
+            row.reason==='limit'&&x.to-x.from!==(row.scenario==='stress'?480:240))
             throw Error('INCOMPLETE_RUN');
+        const l=x.details.ledger;
+        if(![x.begin,x.finish,x.delta,x.earned,x.contribution*2,x.to].every(Number.isSafeInteger)||
+            x.delta!==x.finish-x.begin||x.begin!==o.begin||x.begin!==l.begin||
+            x.finish!==l.finish||x.delta!==l.delta||
+            (x.earned>0?x.margin!==x.contribution/x.earned:x.margin!==null))throw Error('INCONSISTENT_METRICS');
     }
     if(expected.size)throw Error('MISSING_RUN');
+}
+
+// Rebuild each shared starting point from the command log once per seed,
+// independently of the policy and measurements used to generate the pack.
+export function verifyOrigins(c:Content,pack:Pack){
+    const starts=new Map<number,Origin>();
+    let s=createInitialState(c,pack.seed),inSlot=0;
+    const mark=(prefix:number)=>starts.set(s.campaign!.chapter,{slot:s.absoluteSlot,
+        prefix,hash:hash(s),inSlot,begin:cents(liquidCash(s))});
+    mark(0);
+    for(const [i,cmd] of pack.prefix.entries()){
+        if(cmd.type==='city'||cmd.type==='restart'||cmd.type==='loan')throw Error('UNNATURAL_PREFIX');
+        const r=dispatchCommand(s,cmd,c);
+        if(r.error){
+            if(i===pack.prefix.length-1&&pack.prefixStop==='illegal'&&pack.prefixError===r.error)break;
+            throw Error('REPLAY_PREFIX:'+r.error);
+        }
+        const changed=r.state.campaign!.chapter!==s.campaign!.chapter;
+        inSlot=r.state.absoluteSlot===s.absoluteSlot?inSlot+1:0;
+        s=r.state;
+        if(changed)mark(i+1);
+    }
+    for(const t of pack.trials){
+        if(hash(starts.get(chapter(t.scenario))??null)!==hash(t.origin))throw Error('REPLAY_ORIGIN:'+keyOf(t));
+    }
 }

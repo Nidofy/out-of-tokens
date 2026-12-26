@@ -52,3 +52,20 @@ test('B01 · removing investigation or relationship preferences restores the bli
         expect(hash(run.state)).toBe(hash(base.state));
     }
 },15000);
+
+test('B01 · a four-WP demo with zero template saving is still proposed without spending a use',()=>{
+    let seen=0;
+    const result=episode(c,b2,96,policyFor('blind'),(_s,cmd,r,b)=>{
+        if(cmd.type!=='city'||cmd.action!=='start-demo')return;
+        const t=b.city!.tenders.find(x=>x.tenderId===cmd.tenderId)!;
+        if(t.templateId!=='infra-index'||!t.asset?.remaining)return;
+        const plan={...draft(t),team:cmd.team,tier:cmd.tier,style:cmd.style};
+        expect(b.preview('demo',{...plan,assetId:t.asset.id}).error).toBe('ASSET_NO_SAVING');
+        expect(b.preview('demo',plan)).toMatchObject({legal:true,targetWP:4});
+        expect(cmd.assetId).toBeUndefined();
+        expect(r.state.campaign!.city!.assets[t.asset.id]!.remaining).toBe(t.asset.remaining);
+        seen++;
+    });
+    expect(result.reason).toBe('limit');
+    expect(seen).toBe(1);
+},15000);
