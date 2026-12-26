@@ -6,7 +6,7 @@ import {join,resolve} from 'node:path';
 import {mkdtempSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {gunzipSync,gzipSync} from 'node:zlib';
-import {recorder} from './metrics.mjs';
+import {recorder,recordDecision} from './metrics.mjs';
 import {verifyStudy} from './replay.mjs';
 import {position} from './inputs.mjs';
 import {verifyAll} from './verify-all.mjs';
@@ -136,4 +136,24 @@ test('one-seed diagnostics require the independent cohort and the recorded seed 
     assert.throws(()=>verifyStudy(pack,reduced,dispatch),/MISSING_ROSTER_EXPECTATION/);
     const i=position(String(pack.seed),request);
     assert.throws(()=>verifyStudy(pack,reduced,dispatch,i<48),assert.AssertionError);
+});
+
+test('an interrupted arm without a decision is not an observed refusal',()=>{
+    const declined={price:null,style:'local',assessed:true,empty:false,participated:false};
+    const pending={...declined,assessed:false};
+    const bid={...declined,price:1000,participated:true};
+    const target={};
+    recordDecision(target,pending,bid,bid);
+    assert.equal(target.informed_unresolved,1);
+    assert.equal(target.participatedKnown,undefined);
+    assert.equal(target.informed_participated,undefined);
+    assert.equal(target.priceKnown,undefined);
+    assert.equal(target.styleKnown,1);
+    recordDecision(target,declined,bid,bid);
+    recordDecision(target,bid,bid,pending);
+    assert.equal(target.participatedKnown,1);
+    assert.equal(target.participatedChanged,1);
+    assert.equal(target.informed_assessed,2);
+    assert.equal(target.informed_participated,1);
+    assert.equal(target.delay_unresolved,1);
 });

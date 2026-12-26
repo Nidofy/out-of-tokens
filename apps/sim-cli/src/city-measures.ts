@@ -98,7 +98,7 @@ export function meters(c:Content,start:State){
             const timeline=events.filter(e=>e[2]===t.id);
             const at=(kind:string)=>timeline.find(e=>e[1]===kind)?.[0];
             const hearing=at('HearingOpened'),decision=at('BidEvaluated');
-            return {id:t.id,client:t.orgId,template:t.templateId,posted:t.postedAt,kind:t.kind,
+            return {id:t.id,client:t.orgId,template:t.templateId,posted:t.postedAt,closes:t.closeSlot,kind:t.kind,
                 status:t.status,width:high-low,price:bid?.pricePermille,style:t.demo?.style,tier:t.demo?.tier,
                 crew:t.demo?.contributors,assessed:t.scoreReceipt!==undefined,win:t.scoreReceipt?.winnerOrgId==='player',
                 noBids:t.scoreReceipt?Object.keys(t.scoreReceipt.scores).length===0:null,
@@ -106,7 +106,9 @@ export function meters(c:Content,start:State){
                 signed:t.signedAt,rounds:t.defense?.answers.length,skipped:t.defense?.answers.includes('written'),
                 hearingSlots:decision!==undefined&&hearing!==undefined?decision-hearing:null,
                 ...(prior?{scout:{...prior,switched:t.demo?t.demo.style!==prior.style:null,
-                    repriced:bid?bid.pricePermille!==prior.price:null,abstained:!bid&&end.absoluteSlot>=t.closeSlot}}:{}),
+                    repriced:bid?bid.pricePermille!==prior.price:null,
+                    // Absence is only observable once the submission window has closed.
+                    abstained:bid?false:end.absoluteSlot>=t.closeSlot?true:null}}:{}),
                 ...(relay?{relay:{source,missing:delay!.missingWP,slot:delay!.slot,studio:t.sourceStudio,
                     duplicates:all.filter(o=>o.offer?.terms.sourceId===source&&o.kind!=='direct').length-1}}:{})};
         });

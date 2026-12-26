@@ -18,6 +18,22 @@ const assets=x=>x<0?'negative':x<800000?'under8000':'8000plus';
 const weightKeys=['advance','net','incident','event','earned','outstanding','returned','breach','quota','purchased',
     'power','actorSlots','demoSlots','contribution'];
 
+// A bankruptcy before adjudication is a financial outcome but gives no
+// decision receipt. Keep observed prices/styles, and never infer a pass.
+export function recordDecision(target,b,a,d){
+    for(const k of ['price','style','participated']){
+        if(k==='participated'&&(!b.assessed||!d.assessed))continue;
+        if(b[k]!=null&&d[k]!=null){
+            update(target,k+'Known');update(target,k+'Changed',Number(b[k]!==d[k]));
+        }
+    }
+    for(const [label,y] of [['informed',b],['immediate',a],['delay',d]]){
+        if(!y.assessed){update(target,label+'_unresolved');continue}
+        for(const k of ['empty','won','unawarded','assessed','participated'])
+            update(target,label+'_'+k,Number(!!y[k]));
+    }
+}
+
 export function recorder(){
     const roles={},economy={},markets={},pairs={},chapterPairs={},strata={},costs={},noMember={};
     const availability={},informed={},choices={},examples={},roster={},failed={},coverage={},counterExamples={};
@@ -100,10 +116,15 @@ export function recorder(){
                     }
                 }
             }
+            if(t.price!=null){
+                if(!t.assessed)update(v,'unresolvedBids');
+                else update(v,t.win?'settledWins':'settledLosses');
+            }
             if(t.scout){
                 const a=t.scout;
                 for(const target of [v,group(informed,key+'/'+range(t.width)).totals]){
                     update(target,'reports');
+                    if(a.abstained==null)update(target,'awaitingClose');
                     for(const k of ['switched','repriced','abstained']){
                         if(a[k]==null)continue;
                         update(target,k+'Known');update(target,k,+a[k]);
@@ -248,17 +269,7 @@ export function recorder(){
                     counterExamples[id]??={seed,tender:x.id,slot:x.location.slot,client:x.client,
                         range:x.range,focus:x.focus,immediate:a,informed:b,delay:d};
                 }
-                if(i===0){
-                    for(const k of ['price','style','participated']){
-                        if(b[k]!==null&&d[k]!==null){
-                            update(target,k+'Known');update(target,k+'Changed',Number(b[k]!==d[k]));
-                        }
-                    }
-                    for(const [label,y] of [['informed',b],['immediate',a],['delay',d]]){
-                        for(const k of ['empty','won','unawarded','assessed','participated'])
-                            update(target,label+'_'+k,Number(!!y[k]));
-                    }
-                }
+                if(i===0)recordDecision(target,b,a,d);
             }
         }
         single(seed,swaps.primary);
