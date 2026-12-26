@@ -1,0 +1,18 @@
+{
+  "base": "ab6436b36f4e32e7e1f875ffbd32ddea5333f95a",
+  "target": "f5b3902ac5a867f0731b6f79d24a00f6736e74eb",
+  "stage": "R51g",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/host.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/qualification/host.mjs ../artifacts/m6-017-r51g-host-03"
+  ]
+}
