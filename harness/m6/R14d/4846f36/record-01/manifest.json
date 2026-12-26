@@ -1,0 +1,26 @@
+{
+  "base": "d20b0fc7daf8856fd2b7bd086881cb20ad933600",
+  "target": "4846f36dd76b002951ffe558ed3609c528de801e",
+  "stage": "R14d",
+  "node": "v24.16.0",
+  "files": [
+    "apps/web/host-checkpoint.test.ts",
+    "apps/web/src/alpha-app.tsx",
+    "apps/web/src/experience-ui-copy.ts",
+    "apps/web/src/use-game.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/R51i/5ab5538/t4-01/SHA256SUMS.txt",
+    "harness/m6/R51i/5ab5538/t4-01/evidence.json.gz",
+    "harness/reviews/m6-r51i-5ab5538-t4.md",
+    "packages/oot-platform/src/checkpoint.ts",
+    "packages/oot-platform/src/host-storage.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run apps/web/host-checkpoint.test.ts apps/web/host-reconcile.test.ts apps/sim-cli/city-experience.test.ts --maxWorkers=1"
+  ]
+}
