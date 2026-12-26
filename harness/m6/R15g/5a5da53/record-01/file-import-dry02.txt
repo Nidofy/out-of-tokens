@@ -1,0 +1,70 @@
+159.0.8154.113
+zh 8 MB f5407e8d7db7b58d279e5542b97963f9cab1d143e149d919fa2e16f141cb55f6
+zh 保存到本机 f5407e8d7db7b58d279e5542b97963f9cab1d143e149d919fa2e16f141cb55f6
+zh 保存到本机 f5407e8d7db7b58d279e5542b97963f9cab1d143e149d919fa2e16f141cb55f6
+节 2
+可招募 · 点击查看档案
+Silence
+GLM
+先搭框架，再落细节
+GLM 4
+STUDIO O.T.
+☑ 代码
+□ 写作
+☑ 推理
+□ 创意
+□ 多媒体
+待招募 · ¥1000 · 声望 13 · 开放章节 3
+章节未开放
+Stage
+MiniMax
+把控节奏的试演舞台
+MiniMax abab
+STUDIO O.T.
+□ 代码
+□ 写作
+□ 推理
+☑ 创意
+☑ 多媒体
+待招募 · ¥1150 · 声望 16 · 开放章节 2
+可招募 · 点击查看档案
+Storyboard
+Seedance
+每个镜头都有明确用途
+Seedance 1.0
+STUDIO O.T.
+□ 代码
+□ 写作
+□ 推理
+☑ 创意
+☑ 多媒体
+待招募 · ¥1300 · 声望 19 · 开放章节 2
+声望不足
+本槽可能停工: — [
+  'poster-card|Sister\nGPT\n贴心易懂的演示|',
+  'poster-card|Suspended\nClaude\n认|',
+  'poster-card|Symphony\nKimi\n超长记忆|',
+  'poster-card|Surprise\nGemini\n多模|',
+  'poster-card|Sweet\nGrok\n意想不到的幽默|',
+  'poster-card|Silence\nGLM\n先搭框架，再|',
+  'poster-card|Stage\nMiniMax\n把控节奏|',
+  'poster-card|Storyboard\nSeedanc|'
+]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 6500ms exceeded.
+Call log:
+  - waiting for locator('.feedback-notice[data-kind=success]').first() to be visible
+
+    at D:\Documents\FeiyangChen\devApps\ai-game\artifacts\m6-8ab4175-dry\tree\harness\m6\qualification\file-import.mjs:45:75
+    at async run (D:\Documents\FeiyangChen\devApps\ai-game\artifacts\m6-8ab4175-dry\tree\harness\m6\R15\4d521b0\web-01\surface.mjs:95:3)
+    at async file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/m6-8ab4175-dry/tree/harness/m6/qualification/file-import.mjs:16:1 {
+  log: [
+    "  - waiting for locator('.feedback-notice[data-kind=success]').first() to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.16.0

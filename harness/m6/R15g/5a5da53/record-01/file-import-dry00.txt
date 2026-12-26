@@ -1,0 +1,76 @@
+159.0.8154.113
+.T.
+□ 代码
+□ 写作
+□ 推理
+☑ 创意
+☑ 多媒体
+待招募 · ¥1300 · 声望 19 · 开放章节 2
+声望不足
+本槽可能停工: —
+存档与备份
+×
+
+操作提示：INVALID_SAVE_SIZE
+
+×
+
+3 个手动档、1 个自动档、最近 5 个跨日或边界备份。冲突时保留原件。完整的 0.16.0 和 0.16.4 存档可先验证，再转入空手动档。
+
+手动存档
+手动档 1
+2026/5/29 04:26:40
+保存
+载入
+导出原文
+验证旧档
+手动档 2
+空
+保存
+载入
+手动档 3
+空
+保存
+载入
+自动存档
+
+由游戏自动保存；有记录后可载入。
+
+自动档
+2026/5/29 04:26:40
+载入
+导出原文
+验证旧档
+备份档（最近 5 个跨日/边界节点）
+文件备份
+导出当前进度
+导入文件
+跨版本继承导入 [
+  '|保存|保存 · 手动档 2',
+  '|载入|载入 · 手动档 2',
+  '|保存|保存 · 手动档 3',
+  '|载入|载入 · 手动档 3',
+  '|载入|载入 · 自动档',
+  '|导出原文|',
+  '|验证旧档|',
+  '|导出当前进度|'
+]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 6500ms exceeded.
+Call log:
+  - waiting for locator('.saves-dialog .feedback-notice [role=alert]').filter({ hasText: '8 MB' }) to be visible
+
+    at verifyFailure (D:\Documents\FeiyangChen\devApps\ai-game\artifacts\m6-8ab4175-dry\tree\harness\m6\qualification\file-import.mjs:27:45)
+    at D:\Documents\FeiyangChen\devApps\ai-game\artifacts\m6-8ab4175-dry\tree\harness\m6\qualification\file-import.mjs:33:15
+    at async run (D:\Documents\FeiyangChen\devApps\ai-game\artifacts\m6-8ab4175-dry\tree\harness\m6\R15\4d521b0\web-01\surface.mjs:95:3)
+    at async file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/m6-8ab4175-dry/tree/harness/m6/qualification/file-import.mjs:16:1 {
+  log: [
+    "  - waiting for locator('.saves-dialog .feedback-notice [role=alert]').filter({ hasText: '8 MB' }) to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.16.0
