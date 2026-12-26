@@ -17,8 +17,11 @@
       "first": 260001,
       "last": 260300,
       "source": "08358961d8f0d52d36787d1434b80b3aada4fa47",
-      "status": "sealed",
-      "firstOpen": null
+      "status": "open",
+      "firstOpen": {
+        "candidate": "8d3ced40a6629749ef340f500c732320f6dbe968",
+        "record": "harness/m6/openings/train.json"
+      }
     },
     {
       "purpose": "validation",
