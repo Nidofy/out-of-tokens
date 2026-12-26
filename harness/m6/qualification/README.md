@@ -9,9 +9,10 @@ $folder='harness/m6/R50/3b8fb33/train-02'
 node harness/m6/qualification/records.mjs $folder
 node harness/m6/qualification/balance.mjs $folder ../artifacts/audit-training-copy
 node harness/m6/qualification/study-report.mjs $folder
+node harness/m6/qualification/summary-table.mjs $folder harness/reviews/m6-train-02-3b8fb33-packet.md
 ```
 
-第一条复核逐局表、压缩样例重放与报告摘要。第二条独立复算配对、统计检验和方向检查，输出目录须不存在。直接用压缩输入复算时，清单记录压缩文件自身的哈希。第三条仅适用于含 studies 的目录，验证可读报告能从数据还原。对旧资料中的调查，以有报价加已关标不报价为已知分母，未决机会单列。金额在汇总后按分四舍五入，购入 T 消耗的原始单位是百分之一 T，每单位为半分。
+第一条复核逐局表、压缩样例重放与报告摘要。第二条独立复算配对、统计检验和方向检查，输出目录须不存在。直接用压缩输入复算时，清单记录压缩文件自身的哈希。第三条仅适用于含 studies 的目录，验证可读报告能从数据还原。第四条按分取整再排版，检查简报的 45 组数据，省去最后一个参数可单独印出表格。对旧资料中的调查，以有报价加已关标不报价为已知分母，未决机会单列。金额在汇总后按分四舍五入，购入 T 消耗的原始单位是百分之一 T，每单位为半分。
 
 ## 有本机原始资料时
 

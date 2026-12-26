@@ -1,5 +1,6 @@
 // Render only from an offline archive. The original command packs stay in
 // their recorded directory. By default compare without modifying a report.
+import {amount} from './summary-table.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -50,14 +51,6 @@ const lines=['# '+stage+' · 经营与对照研究','',
     '[主矩阵](summary.json) · [逐局原值](runs.csv.gz) · [配对比较](pairs.csv) · [独立统计复算](audit.json) · [研究原件索引](studies/inventory.json)',''];
 const table=(heads,rows)=>lines.push('|'+heads.join('|')+'|','|'+heads.map(()=>'---').join('|')+'|',...rows.map(r=>'|'+r.join('|')+'|'),'');
 const p=(x,y)=>y>0?((x??0)*100/y).toFixed(x>0&&x*100/y<0.05?4:1)+'%':'—';
-// Integer or half-integer cents for project totals. Round half away from
-// zero once, before formatting yuan, to avoid binary 0.005 errors.
-const amount=x=>{
-    if(x==null)return '—';
-    const value=Math.round(Math.abs(x));
-    assert.ok(Number.isSafeInteger(value));
-    return (x<0&&value?'-':'')+Math.trunc(value/100)+'.'+String(value%100).padStart(2,'0');
-};
 const round=x=>Number.isFinite(x)?x.toFixed(2):'—';
 const sum=(rows,k)=>rows.reduce((s,x)=>s+(x?.[k]??0),0);
 const group=(scene,policy)=>scene+'/'+policy;
