@@ -1,0 +1,30 @@
+{
+  "base": "81e2ab98fbe60ef46182d266c3a64557175651d8",
+  "target": "35a9d656beb4aab2486df7f8e1dabd20ebe534e4",
+  "stage": "R40c",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/src/console.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "packages/oot-content/city-assets.test.ts",
+    "packages/oot-core/src/city/assets.ts",
+    "packages/oot-core/src/city/defense.ts",
+    "packages/oot-core/src/city/market.ts",
+    "packages/oot-core/src/city/model.ts",
+    "packages/oot-core/src/city/negotiation.ts",
+    "packages/oot-core/src/city/preview.ts",
+    "packages/oot-core/src/city/scheduler.ts",
+    "packages/oot-core/src/city/tender.ts",
+    "packages/oot-core/src/index.ts",
+    "packages/oot-platform/src/experience-contract.ts",
+    "packages/oot-platform/src/experience-projection.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run packages/oot-content/city-assets.test.ts"
+  ]
+}
