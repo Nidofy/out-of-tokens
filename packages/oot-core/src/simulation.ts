@@ -412,7 +412,8 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
     }
 }
 export const advanceSlot = (s: State, c: Content) => dispatchCommand(s, { type: 'advance' }, c);
-export function getViewModel(s: State, c: Content) {
+/** The active directory hides closed cards, never their effects on goals or finances. */
+export function getViewModel(s: State, c: Content, directory:'all'|'active'='all') {
     let cloudBudget=s.quota+s.purchased,localBudget=s.localCapacity;
     const possibleStops:string[]=[];
     const plan=s.campaign?.city?scheduleWork(s,c):undefined;
@@ -426,7 +427,7 @@ export function getViewModel(s: State, c: Content) {
         catalog:c.campaign ? publicCatalog(c.campaign,c.versions) : null,
         liquidCash: liquidCash(s), overtime: [...s.overtime], loanGraceUntil: s.loanGraceUntil ?? 0, crisisLength: balance(c).crisisLength, absoluteSlot: s.absoluteSlot, day: Math.floor(s.absoluteSlot / 4) + 1, slot: ['上午', '下午', '晚上', '深夜'][s.absoluteSlot % 4], cash: s.cash, quota: s.quota, purchased: s.purchased, localCapacity: s.localCapacity, electricity: s.electricity, loan: s.loan, crises: s.crises.length, reputation: s.reputation, founderXP: s.founderXP, nextWeeklyBill: balance(c).weekly + [0,120,420][s.campaign?.subscription ?? 0]! + s.electricity + round(s.loan * balance(c).interest), debtDue: s.debtPaid ? 0 : balance(c).debt, debtSlot: balance(c).debtSlot, bankrupt: s.bankrupt, crisisSince: s.crisisSince,
         actors: s.actors.map(a => ({ ...a, morningTrough: fatigueFactor(a, s.absoluteSlot) < 1, clarifyChance: (c.campaign?.maxChapter??0)>=2 ? clarifyChance(s,c,a) : 1, location: actorScene(s, a), busy: !availability(s,c,a,'assign').legal, skills: publicSkills(version(c, a, s).skills), price: version(c, a, s).price, modes: [...version(c, a, s).modes] })),
-        jobs: s.jobs.filter(j => !['expired', 'rejected'].includes(j.status)).map(source => {
+        jobs: s.jobs.filter(j => directory==='active'?j.status==='posted'||active(j):!['expired', 'rejected'].includes(j.status)).map(source => {
             // An unaccepted ordinary board post has no private agreement in a legacy campaign.
             const j:Job=source.status==='posted'&&!c.campaign?.city?.rules&&!source.id.startsWith('job:')?publicJob(source):source;
             const t = c.commissions.find(t => t.id === j.template)!; return { ...publicJob(j),

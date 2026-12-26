@@ -7,3 +7,5 @@ export type * from './experience-contract.js';
 export { switchImportedSession } from './session-switch.js';
 export { HostLineageMap } from './host-lineage.js';
 export type { LineageMapStorage } from './host-lineage.js';
+
+export { observeDecisions } from './decision-view.js';
