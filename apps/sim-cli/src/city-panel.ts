@@ -1,0 +1,76 @@
+import {createInitialState} from 'oot-core';
+import type {Command,Content} from 'oot-core';
+import {hash} from 'oot-persistence';
+import {chapterStarts,episode,root} from './city-episode.js';
+import type {Start} from './city-episode.js';
+import {policyFor} from './city-market-policy.js';
+import {meters} from './city-measures.js';
+import type {Outcome} from './city-measures.js';
+import {policies} from './city-work-policy.js';
+import type {Policy} from './city-work-policy.js';
+import type {Scenario} from './city-seeds.js';
+
+export const cases=['natural','chapter2','chapter3','chapter4','stress'] as const;
+export type Case=typeof cases[number];
+export const matrix=(scenario:Scenario):readonly Case[]=>scenario==='matrix'?cases:[scenario];
+export interface Origin {slot:number;prefix:number;hash:string;inSlot:number}
+export interface Trial {
+    scenario:Case;policy:Policy;seed:number;origin:Origin|null;
+    error:string|null;reason:string;endHash:string|null;commands:Command[];score:Outcome|null;
+}
+export interface Pack {seed:number;prefix:Command[];prefixStop:string;prefixError:string|null;trials:Trial[]}
+export const keyOf=(x:Pick<Trial,'seed'|'scenario'|'policy'>)=>[x.seed,x.scenario,x.policy].join('-');
+export const commandLog=(pack:Pack,x:Trial)=>x.origin?
+    pack.prefix.slice(0,x.origin.prefix).concat(x.commands):pack.prefix;
+export const chapter=(scenario:Case)=>scenario==='natural'?0:scenario==='chapter3'?3:scenario==='chapter4'?4:2;
+
+function trial(c:Content,seed:number,scenario:Case,policy:Policy,start:Start|undefined,
+    origin:Origin|null,stop:string,error:string|null):Trial{
+    const commands:Command[]=[];
+    const base={scenario,seed,policy,origin,commands,endHash:null,score:null};
+    if(!start)return {...base,reason:'unreached-'+stop,error};
+    try{
+        const measurement=meters(c,start.state);
+        const run=episode(c,start,scenario==='stress'?480:240,policyFor(policy),(...args)=>{
+            commands.push(args[1]);
+            measurement.audit(...args);
+        });
+        const score=measurement.finish(run);
+        return {...base,reason:run.reason,error:run.error,endHash:hash(run.state),score};
+    }catch(e){
+        return {...base,reason:'exception',error:String(e)};
+    }
+}
+export function simulateSeed(c:Content,seed:number,scenario:Scenario):Pack{
+    const initial=createInitialState(c,seed),scenarios=matrix(scenario);
+    const last=Math.max(...scenarios.map(chapter));
+    const forks=last?chapterStarts(c,initial,last):null;
+    const prefix=forks?.run.commands??[],prefixStop=forks?.run.reason??'none',prefixError=forks?.run.error??null;
+    const trials:Trial[]=[];
+    for(const name of scenarios){
+        const start=name==='natural'?root(initial):forks?.starts.get(chapter(name));
+        const origin=start?{slot:start.state.absoluteSlot,prefix:start.prefix.length,
+            hash:hash(start.state),inSlot:start.inSlot}:null;
+        for(const policy of policies)
+            trials.push(trial(c,seed,name,policy,start,origin,prefixStop,prefixError));
+        if(start&&origin?.hash!==hash(start.state))throw Error('SHARED_STATE_MUTATED');
+    }
+    return {seed,prefix,prefixStop,prefixError,trials};
+}
+export function verifyPack(pack:Pack,seed:number,scenario:Scenario){
+    const expected=new Set(matrix(scenario).flatMap(name=>policies.map(p=>[seed,name,p].join('-'))));
+    const hashes=new Map<Case,string|null>();
+    if(pack.seed!==seed)throw Error('SEED_MISMATCH');
+    for(const row of pack.trials){
+        if(!expected.delete(keyOf(row)))throw Error('EXTRA_RUN');
+        const origin=row.origin?.hash??null;
+        if(hashes.has(row.scenario)&&hashes.get(row.scenario)!==origin)throw Error('FORK_MISMATCH');
+        hashes.set(row.scenario,origin);
+        if(!row.origin&&(row.score||row.commands.length||row.endHash))throw Error('FABRICATED_RUN');
+        if(row.score&&(row.commands.length!==row.score.commands||!row.endHash||
+            row.score.delta!==row.score.finish-row.score.begin||row.score.from!==row.origin?.slot||
+            (row.reason==='limit'&&row.score.to-row.score.from!==(row.scenario==='stress'?480:240))))
+            throw Error('INCOMPLETE_RUN');
+    }
+    if(expected.size)throw Error('MISSING_RUN');
+}
