@@ -65,7 +65,13 @@ export function verifySource(m,current,finished,rows,reporting=false){
         assert.equal(list.length,files);
         assert.equal(hash(list.map(f=>[f,fingerprint(readFileSync(join(dist,f)))])),sum,base);
     }
-    if(!reporting)assert.equal(git('log','--all','-1','--format=%H','--',claim),'','FORMAL_STUDY_CONSUMED');
+    if(!reporting)requireUnclaimed();
+}
+// A merge can discard the claim while the other parent still records it.
+export function requireUnclaimed(cwd=process.cwd()){
+    const history=execFileSync('git',['log','--all','--full-history','-1','--format=%H','--',claim],
+        {cwd,encoding:'utf8'});
+    assert.equal(history.trim(),'','FORMAL_STUDY_CONSUMED');
 }
 export function claimOnce(file,meta){
     writeFileSync(file,JSON.stringify(meta,null,2)+'\n',{flag:'wx',flush:true});

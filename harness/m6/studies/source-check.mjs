@@ -2,9 +2,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
-import {mkdtempSync,readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {mkdtempSync,readFileSync,existsSync,mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {checkMatrix,claimOnce} from './source.mjs';
+import {checkMatrix,claimOnce,requireUnclaimed} from './source.mjs';
 
 test('formal input requires the exact frozen identity and one exclusive claim',()=>{
     const current={candidate:'a'.repeat(40),contentVersion:'sample',contentHash:'x',rulesHash:'y',
@@ -23,4 +24,27 @@ test('formal input requires the exact frozen identity and one exclusive claim',(
     claimOnce(file,m);
     assert.throws(()=>claimOnce(file,{...m,record:'replacement'}),/EEXIST/);
     assert.deepEqual(JSON.parse(readFileSync(file,'utf8')),m);
+});
+
+test('study reservation survives a merge that discarded its only visible copy',()=>{
+    const cwd=mkdtempSync(join(tmpdir(),'oot-study-history-'));
+    const env=Object.fromEntries(Object.entries(process.env).filter(([key])=>!/^GIT_/i.test(key)));
+    const git=(...args)=>execFileSync('git',['-c','user.name=Fixture','-c','user.email=fixture@localhost',
+        '-c','commit.gpgsign=false',...args],{cwd,env,encoding:'utf8'}).trim();
+    git('init','--quiet','--template=','-b','sealed');
+    assert.ok(existsSync(join(cwd,'.git/HEAD')));
+    git('commit','--allow-empty','--quiet','-m','fixture');
+    requireUnclaimed(cwd);
+    git('switch','--detach','--quiet');
+    const file='harness/m6/openings/formal-study.json';
+    mkdirSync(join(cwd,'harness/m6/openings'),{recursive:true});
+    claimOnce(join(cwd,file),{fixture:true});
+    git('add','--',file);
+    git('commit','--quiet','-m','synthetic claim');
+    const other=git('rev-parse','HEAD');
+    git('switch','--quiet','sealed');
+    git('merge','--quiet','--no-ff','-s','ours','-m','discard synthetic file',other);
+    assert.ok(!existsSync(join(cwd,file)));
+    assert.equal(git('log','--all','-1','--format=%H','--',file),'');
+    assert.throws(()=>requireUnclaimed(cwd),/FORMAL_STUDY_CONSUMED/);
 });
