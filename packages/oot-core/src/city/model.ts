@@ -104,7 +104,7 @@ export interface ContractPhase {
 }
 export interface ContractTerms {
     termsVersion: 1; tenderId: string; orgId: string; templateId: string;
-    sourceKind: TenderKind; sourceId?: string; major: boolean; pricePermille: number;
+    sourceKind: TenderKind; sourceId?: string; sourcePhase?:number; major: boolean; pricePermille: number;
     advancePermille: 200 | 300 | 400 | 500; extraWorkSlots: number; localOnly: boolean; minTeamSize: number;
     evidenceIds: string[]; riskFlags: string[]; phases: ContractPhase[];
 }
@@ -148,7 +148,7 @@ export interface DemoState {
 export interface DefenseState {
     round: number; maxRounds: number; promptId: string; evidenceIds: string[];
     speakerId?: string; leadId?: string; answers: string[]; delta: number;
-    prompts?:string[];
+    prompts?:string[]; attendeeSlots?:number;
     draftTerms: ContractTerms; until: number;
 }
 export interface TenderState {

@@ -17,6 +17,8 @@ export type * from './city/model.js';
 export { availability, eligibleHeads, restEligible } from './city/availability.js';
 export type { WorkStop } from './city/scheduler.js';
 
+export {definition as tenderDefinition} from './city/invariants.js';
+export {publicPricing,defenseOptions} from './city/negotiation.js';
 export {enterCity} from './city/market.js';
 
 export {capacityForCompute} from './campaign.js';

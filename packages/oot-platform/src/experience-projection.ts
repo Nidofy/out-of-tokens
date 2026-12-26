@@ -1,4 +1,4 @@
-import {cityOrder,planCity,advanceOf,penaltyOf,reworkOf,effectiveTerms} from 'oot-core';
+import {tenderDefinition,cityOrder,planCity,advanceOf,penaltyOf,reworkOf,effectiveTerms} from 'oot-core';
 import type {PlanKind,CityState,OrganizationDef,TenderState} from 'oot-core';
 import type {ScoutDraft,DemoBidDraft,AnswerDraft,CityPublicView,CityContractSummary,CityOrgView,CityReceiptView} from './experience-contract.js';
 import {createInitialState,dispatchCommand,getViewModel,restEligible} from 'oot-core';
@@ -111,7 +111,7 @@ function contractSummary(s:State,c:Content,t:TenderState):CityContractSummary|nu
     const first=terms.phases[0]!;
     return {tenderId:t.id,tenderVersion:t.version,orgId:t.orgId,templateId:t.templateId,major:t.major,
         ...(job?{jobId:job.id,deadline:job.deadline}:{offerUntil:t.offer!.offerUntil}),status:t.status,
-        sourceKind:terms.sourceKind,...(terms.sourceId?{sourceId:terms.sourceId}:{}),
+        sourceKind:terms.sourceKind,...(terms.sourcePhase!==undefined?{sourcePhase:terms.sourcePhase}:{}),...(terms.sourceId?{sourceId:terms.sourceId}:{}),
         shareWP:{taken:first.shareNum/100,total:first.shareDen/100},pricePermille:terms.pricePermille,
         advancePermille:terms.advancePermille,totalFeeCents:terms.phases.reduce((a,p)=>a+p.feeCents,0),
         localOnly:terms.localOnly,minTeamSize:terms.minTeamSize,extraWorkSlots:terms.extraWorkSlots,
@@ -127,7 +127,7 @@ function contractSummary(s:State,c:Content,t:TenderState):CityContractSummary|nu
 function investment(s:State,t:TenderState){
     const rows=t.demo?s.resources.filter(x=>x.job===t.demo!.id):[];
     const people=Object.values(s.campaign!.city!.deployments).filter(d=>d.tenderId===t.id).length+
-        Number(!!t.defense?.speakerId)+Number(!!t.defense?.leadId);
+        (t.defense?.attendeeSlots??(Number(!!t.defense?.speakerId)+Number(!!t.defense?.leadId)));
     return {actorSlots:people+(t.demo?.actorSlots??0),spentCents:rows.reduce((n,r)=>n+Math.round(100*r.electricity),0),
         quotaUsed:Math.round(rows.reduce((n,r)=>n+r.quota+r.purchased,0)*100)/100,bidFeeCents:0};
 }
@@ -151,7 +151,7 @@ function receipt(s:State,c:Content,t:TenderState,e:HistoryRow):CityReceiptView{
     });
     const actions=own?parts.map(({key,value,max})=>({key,gap:max-value}))
         .filter(x=>x.gap>0).sort((a,b)=>b.gap-a.gap).map(x=>'improve-'+x.key):[];
-    const proof=rules.tenders.find(x=>x.templateId===t.templateId)!.proof.id;
+    const proof=tenderDefinition(c,t).proof.id;
     return {eventId:e.eventId,tenderId:t.id,slot:e.slot,...(e.jobId?{jobId:e.jobId}:{}),outcome,
         headlineKey:outcome,actionableKeys:actions,cost:investment(s,t),
         ...(own?{own:{total:own[6]!,parts}}:{}),
@@ -192,7 +192,7 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
         week:{start:city.market.week*28,trendKeys:[...city.market.currentTrend],nextWeekKeys:[...city.market.nextTrend]},
         todos:order.todos,orgs:order.orgs.map(id=>organization(city,spec.organizations.find(x=>x.id===id)!,receipts)),
         tenders:tenders.map(t=>{
-            const d=r.tenders.find(x=>x.templateId===t.templateId)!,template=c.commissions.find(x=>x.id===t.templateId)!;
+            const d=tenderDefinition(c,t),template=c.commissions.find(x=>x.id===t.templateId)!;
             const demo=t.demo,cost=investment(s,t),hearing=t.status==='hearing'?t.defense:undefined;
             return {tenderId:t.id,tenderVersion:t.version,orgId:t.orgId,kind:t.kind,templateId:t.templateId,
                 major:t.major,status:t.status,postedAt:t.postedAt,closeSlot:t.closeSlot,lastSubmitSlot:t.closeSlot-1,

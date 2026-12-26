@@ -7,7 +7,7 @@ export interface RivalDecisionContext {
         cashCents:number;lockedCents:number;canLocal:boolean;heads:number;proof:string;proofStyle:DemoStyle|'any';
         baseQ:number;lowBonus:number;performance:Record<string,{assessed:number;wins:number}>};
     notice:{publicTag:DemoStyle;sample:string;localOnly:boolean;workWP:number;workSlots:number;
-        scheduledWP:number;minTeamSize:number;rank:number;rewardCents:number;scale:number;
+        scheduledWP:number;phaseCount?:number;firstScheduledWP?:number;minTeamSize:number;rank:number;rewardCents:number;scale:number;
         prices:number[];maxPrice:number;low:number;streakBonus:number;loadCap:number};
     market:{prices:number[]};
 }
@@ -24,14 +24,14 @@ export function loadPenalty(used:number,capacity:number,cap=130){
 // The scorer never receives the state, client preferences, other bids, or an RNG.
 export function evaluate({self:p,notice:t,market}:Readonly<RivalDecisionContext>):readonly ActionWeight[]{
     const cash=p.cashCents-p.lockedCents,cap=t.workSlots*p.capacityWP*100;
-    const used=t.scheduledWP+t.workWP,cost=t.workWP*p.costPerWP;
+    const used=t.scheduledWP+t.workWP,cost=t.workWP*p.costPerWP*(t.phaseCount??1);
     const pressure=half(pct(t.scheduledWP,cap)+pct(p.lockedCents,p.cashCents),2);
     const pass:ActionWeight={action:'pass',style:t.publicTag,price:0,proof:false,weight:0,utility:10+half(pressure,5),
         costCents:0,feeCents:0,slack:0,penalty:0};
     const out=[pass],penalty=loadPenalty(used,cap,t.loadCap);
     let maxMargin=-1;
     if(penalty!==null&&cash>=cost&&p.heads>0){
-        const ref=Math.floor((cap-t.scheduledWP)/t.workSlots);
+        const ref=Math.floor((cap-(t.firstScheduledWP??t.scheduledWP))/t.workSlots);
         const slack=ref>0?t.workSlots-Math.ceil(t.workWP/ref):-1;
         const prices={low:t.low,experience:1000,technical:1100,local:1000};
         for(const a of ['low','experience','technical','local'] as const){
@@ -41,7 +41,7 @@ export function evaluate({self:p,notice:t,market}:Readonly<RivalDecisionContext>
             const proof=p.proof===(t.sample==='catalog-check'?'dedup':t.sample)&&(p.proofStyle==='any'||p.proofStyle===style);
             const fit=50+25*Number(p.specialty==='low'?a==='low':p.specialty===style)+
                 10*Number(t.publicTag===style)+15*Number(proof);
-            const fee=half(t.rewardCents*t.scale*price,1000000);
+            const fee=half(t.rewardCents*t.scale*price,1000000)*(t.phaseCount??1);
             if(fee<=0)continue;
             const g=pct(fee-cost,fee),h=p.performance[a];
             const features=[g,pct((h?.wins??0)+1,(h?.assessed??0)+2),t.rank,fit,-pct(used,cap),-pct(cost,cash)];

@@ -78,7 +78,9 @@ export function answer(s:State,c:Content,t:TenderState,option:string,actors:stri
     else{
         check(actors.length,'SPEAKER_REQUIRED');
         if(totalWP(terms)>totalWP(d.draftTerms)&&totalWP(terms)>4000)check(liquidCash(s)>=0,'CRISIS_SMALL_ONLY');
+        const previous=s.campaign!.city!.attendance?.[actors[0]!];
         reserveAttendance(s,c,'defense',t.id,actors);
+        if(rules(c).negotiation&&(!previous||previous.until<=s.absoluteSlot))d.attendeeSlots=(d.attendeeSlots??0)+actors.length;
         d.speakerId=actors[0]!;
         if(actors[1])d.leadId=actors[1];else delete d.leadId;
     }

@@ -1,5 +1,6 @@
 import type {Content,Job,State,Template} from '../model.js';
 import type {ContractPhase,ContractTerms,TenderState} from './model.js';
+import {phaseWork} from './windows.js';
 import {deadlineAfterWorkSlots} from '../clock.js';
 import {balance,liquidCash,round} from '../economy.js';
 import {postedJob} from '../jobs.js';
@@ -51,7 +52,8 @@ export function publicTerms(c:Content,t:TenderState){
 export function effectiveTerms(j:Job,phase:number,c:Content){
     const terms=j.cityTerms;
     if(!terms){
-        check(!j.id.startsWith('job:city:')&&!c.campaign?.city?.rules?.tenders.some(d=>d.templateId===j.template),'MISSING_CONTRACT');
+        check(!j.id.startsWith('job:city:')&&!c.campaign?.city?.rules?.tenders.some(d=>d.templateId===j.template)&&
+            !c.campaign?.city?.rules?.negotiation?.phases.some(d=>d.relay===j.template),'MISSING_CONTRACT');
         return null;
     }
     const p=terms.phases[phase],t=c.commissions.find(t=>t.id===j.template);
@@ -126,11 +128,16 @@ export function sign(s:State,c:Content,t:TenderState,pay:Pay,preview=false){
         (terms.sourceId&&j.cityTerms?.sourceId===terms.sourceId)),'CONTRACT_EXISTS');
     if(terms.sourceKind!=='public'&&c.campaign?.city?.rules?.market){
         const source=terms.sourceId&&s.campaign!.city!.tenders[terms.sourceId];
-        check(source&&source.orgId===t.orgId&&source.templateId===t.templateId&&
+        check(source&&source.orgId===t.orgId,'INVALID_CONTRACT');
+        const family=definition(c,source).templateId;
+        const relay=rules(c).negotiation?.phases.find(p=>p.id===family)?.relay;
+        const direct=terms.sourceKind==='direct';
+        check(t.templateId===(direct?family:relay??family)&&
             (terms.sourceKind==='direct'?source.kind!=='direct'&&source.status==='fulfilled'&&source.directIssued&&
             terms.phases.length===(template.phases??1):source.kind==='public'&&source.relayScheduled&&source.publicWinner===t.sourceStudio&&!!t.sourceStudio)&&
             terms.phases.length===t.phaseWP.length&&terms.phases.every((p,i)=>p.shareNum===t.phaseWP[i]&&
-                (terms.sourceKind==='direct'?Math.round(template.workload*100)===p.shareDen:source.phaseWP.includes(p.shareDen))),
+                (direct?phaseWork(template)===p.shareDen:source.phaseWP[terms.sourcePhase??0]===p.shareDen&&
+                    (!relay||terms.sourcePhase!==undefined&&p.originalRewardCents===Math.round(c.commissions.find(x=>x.id===family)!.reward*100)))),
             'INVALID_CONTRACT');
     }
     const j=postedJob(template,'job:'+t.id,s.absoluteSlot);

@@ -172,7 +172,7 @@ export interface CityContractPhaseView {
 export interface CityContractSummary {
   readonly tenderId: string; readonly tenderVersion: number; readonly jobId?: string;
   readonly orgId: string; readonly templateId: string; readonly major: boolean;
-  readonly sourceKind: CityTenderKind; readonly sourceId?: string;
+  readonly sourceKind: CityTenderKind; readonly sourceId?: string; readonly sourcePhase?:number;
   readonly status: 'offered' | 'signed' | 'fulfilled' | 'failed';
   readonly shareWP: { readonly taken: CityWP; readonly total: CityWP };   // w / W；公开与直签相等
   readonly pricePermille: number; readonly advancePermille: 200 | 300 | 400 | 500; readonly totalFeeCents: CityCents;

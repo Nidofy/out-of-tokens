@@ -10,7 +10,8 @@ export function rules(c:Content){
     return data;
 }
 export function definition(c:Content,t:TenderState){
-    const entry=rules(c).tenders.find(x=>x.templateId===t.templateId);
+    const r=rules(c),id=r.negotiation?.phases.find(x=>x.relay===t.templateId)?.id??t.templateId;
+    const entry=r.tenders.find(x=>x.templateId===id);
     requireCity(entry,'UNKNOWN_TENDER');
     return entry;
 }

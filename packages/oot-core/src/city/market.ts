@@ -5,6 +5,7 @@ import {definition,record,rules,ordered,requireCity as check} from './invariants
 import {seal,runStudios} from './rival-economy.js';
 import {answer,passOffer,settleBids,startHearing} from './defense.js';
 import {deliverReports} from './intelligence.js';
+import {phaseWork} from './windows.js';
 import {chooseNotice,applyTrend,promote,openWeek,issueFollowUps,publishLoad} from './client-state.js';
 import {observeFallback} from '../chapter-goal.js';
 
@@ -17,7 +18,7 @@ function post(s:State,c:Content,events:DomainEvent[]){
     const t:TenderState={id,orgId:org.id,templateId:j.id,kind:'public',major:def.major,
         postedAt:slot,closeSlot:slot+r.cadence.noticeSlots,status:'open',version:1,
         publicTags:[def.tag,def.sample],hardLines:[def.localOnly?'local-only':'cloud-or-local','max-'+def.maxPermille],
-        phaseWP:[Math.round(j.workload*100)],trustAtPost:city.organizations[org.id]!.trust,
+        phaseWP:Array<number>(j.phases??1).fill(phaseWork(j)),trustAtPost:city.organizations[org.id]!.trust,
         preferences:{primary:org.preferences[0]!,secondary:org.preferences[1]!,idealPricePermille:def.idealPermille},sealedRivals:[]};
     applyTrend(c,city,t);
     seal(c,city,t);

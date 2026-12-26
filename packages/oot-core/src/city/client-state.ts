@@ -1,5 +1,6 @@
 import type {CityState,MarketRules,MarketOpportunity,OrganizationState,RivalProject,TenderState} from './model.js';
 import type {Content,DomainEvent,State} from '../model.js';
+import {phaseWork} from './windows.js';
 import {deadlineAfterWorkSlots} from '../clock.js';
 import {rules,definition,record,ordered,requireCity as check} from './invariants.js';
 import {pricePhase} from './contract.js';
@@ -130,19 +131,22 @@ function issue(s:State,c:Content,events:DomainEvent[],o:MarketOpportunity){
     check(source&&source.orgId===o.orgId&&source.templateId===o.templateId&&
         (o.kind==='direct'?source.kind!=='direct'&&source.status==='fulfilled'&&source.directIssued:source.kind==='public')&&
         !ordered(city).some(t=>t.offer?.terms.sourceId===source.id),'INVALID_CONTRACT');
-    const d=definition(c,source),job=c.commissions.find(j=>j.id===source.templateId)!,slot=s.absoluteSlot;
+    const d=definition(c,source),slot=s.absoluteSlot;
+    const parent=c.commissions.find(j=>j.id===d.templateId)!;
+    const relay=r.negotiation?.phases.find(p=>p.id===d.templateId)?.relay;
+    const job=o.kind!=='direct'&&relay?c.commissions.find(j=>j.id===relay)!:parent;
     const direct=o.kind==='direct',price=o.kind==='rescue'?r.market!.rescuePermille:1000;
-    const quantities=direct?Array<number>(job.phases??1).fill(Math.round(job.workload*100)):[o.missingWP!],cents=Math.round(job.reward*100);
+    const quantities=direct?Array<number>(job.phases??1).fill(phaseWork(job)):[o.missingWP!],cents=Math.round(job.reward*100);
     const id='city:'+s.runs+':'+city.nextSerial++,offerUntil=slot+r.cadence.offerSlots;
     const t:TenderState={id,orgId:o.orgId,templateId:job.id,kind:o.kind,major:direct&&d.major,
         postedAt:slot,closeSlot:offerUntil,status:'offered',version:1,publicTags:[d.tag,...highPressure(org,r.market!)],
         hardLines:[d.localOnly?'local-only':'cloud-or-local'],phaseWP:[...quantities],trustAtPost:org.trust,
         preferences:{...source.preferences},sealedRivals:[],...(o.studioId?{sourceStudio:o.studioId}:{}),
         offer:{offerUntil,terms:{termsVersion:1,tenderId:id,orgId:o.orgId,templateId:job.id,sourceKind:o.kind,
-            sourceId:source.id,major:direct&&d.major,pricePermille:price,advancePermille:s.campaign!.software.includes('contract')?500:300,
+            sourceId:source.id,...(!direct&&relay?{sourcePhase:o.phaseIndex!}:{}),major:direct&&d.major,pricePermille:price,advancePermille:s.campaign!.software.includes('contract')?500:300,
             extraWorkSlots:0,localOnly:d.localOnly,minTeamSize:d.minTeamSize,evidenceIds:[],riskFlags:[],
             phases:quantities.map((w,i)=>({workSlots:job.workSlots,frozenWorkWP:w,committedWP:w,reworkBaseWP:w,extraWork:0,
-                ...pricePhase(cents,cents,w,direct?w:source.phaseWP[o.phaseIndex??i]!,price,r.evaluation.rewardScalePermille)}))}}};
+                ...pricePhase(Math.round(parent.reward*100),cents,w,direct?w:source.phaseWP[o.phaseIndex??i]!,price,r.evaluation.rewardScalePermille)}))}}};
     city.tenders[id]=t;
     city.market.posted++;city.market.extraIssued=true;
     if(direct)org.nextInviteSlot=slot+r.market!.cooldown;
