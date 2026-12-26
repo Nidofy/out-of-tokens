@@ -56,7 +56,17 @@ export interface NegotiationRules {
     questions:{id:'proof-offline'|'proof-source'|'terms-window';options:string[]}[];
     effects:{id:string;delta:number;wp?:number;advance?:number;slots?:number}[];
 }
+export type AssetId='retrieval-kit'|'storyboard-kit';
+export type CityDirection='tech'|'service'|'open'|'creative'|'warm';
+export interface CityLifeRules {
+    version:'city-v4';
+    lead:{actor:'qwen';templates:string[];minEnergy:number};
+    families:{id:AssetId;software:'rag'|'prompt';proof:'dedup'|'storyboard';templates:string[]}[];
+    uses:number;preparationPermille:number;scopePermille:number;scopeDelta:number;duoDelta:number;
+    directions:CityDirection[];
+}
 export interface CityRules {
+    life?:CityLifeRules;
     negotiation?:NegotiationRules;
     market?:MarketRules;
     version:string; kinds:TenderKind[]; styles:DemoStyle[]; actions:CityAction[];

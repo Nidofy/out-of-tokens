@@ -414,3 +414,5 @@ export function withMetro(base:Content,slice:CitySlice,input:unknown):Content{
 }
 
 export {withNegotiations} from './negotiation.js';
+
+export {withCityLife} from './life.js';

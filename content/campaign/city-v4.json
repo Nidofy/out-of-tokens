@@ -1,0 +1,45 @@
+{
+  "version": "city-v4",
+  "lead": {
+    "actor": "qwen",
+    "templates": [
+      "book-offline",
+      "commons-schema"
+    ],
+    "minEnergy": 10
+  },
+  "families": [
+    {
+      "id": "retrieval-kit",
+      "software": "rag",
+      "proof": "dedup",
+      "templates": [
+        "book-offline",
+        "infra-index",
+        "commons-schema"
+      ]
+    },
+    {
+      "id": "storyboard-kit",
+      "software": "prompt",
+      "proof": "storyboard",
+      "templates": [
+        "tea-window",
+        "museum-silent",
+        "launch-brief"
+      ]
+    }
+  ],
+  "uses": 2,
+  "preparationPermille": 200,
+  "scopePermille": 50,
+  "scopeDelta": 2,
+  "duoDelta": 1,
+  "directions": [
+    "tech",
+    "service",
+    "open",
+    "creative",
+    "warm"
+  ]
+}
