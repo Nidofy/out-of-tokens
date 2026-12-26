@@ -1,3 +1,5 @@
+2026-12-26 **R30 [85e7a12](../harness/reviews/m6-r30-85e7a12-packet.md)**。848 项通过。Chrome 159 和 Node 重建 32、19、20、43 步，计 114 步，v4 指纹 05e0f910380903ebe0bc66f634fc8149ac2fedf059d83da4bace9ff79caa9d95。R20-F01 合成反例在两端明确拒绝。
+
 2026-12-26 **R30 · 条款进入独立 Web 和 CLI**。正式入口启用 office-2-city-v4。显式转换目标同步，R20-F01 旧开发快照在 Node 与 Web 均于重放前 INCOMPATIBLE_SAVE。CLI 标准简写不变，可指定 concept / deep。Web 按公开题库答题，候选版本增加独立预览。114 步逐命令同局，两版 0.16 转换及第二轮中途续档通过，全检 848 项。Web 档位、精细报价与分期解释交 R31。
 
 2026-12-26 **R30c [a2a5c82](../harness/reviews/m6-r30c-a2a5c82-packet.md)**。846 项通过。实际三期收款总计 3187.20 元，第二期返工基数 20 WP，履约加信任一次。另验两期违约与 4/20 单期分包。

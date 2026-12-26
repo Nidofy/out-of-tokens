@@ -1,0 +1,39 @@
+{
+  "base": "3152aa1eef93a4266ef6f92f6ea4973aad27e579",
+  "target": "85e7a12365c2d3640297d030761ffbb425a206f0",
+  "stage": "R30",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-cli.test.ts",
+    "apps/sim-cli/city-experience.test.ts",
+    "apps/sim-cli/src/console.ts",
+    "apps/web/city-web.test.ts",
+    "apps/web/src/city-content.ts",
+    "apps/web/src/city-desk.tsx",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/scenarios/metro/breach.json",
+    "harness/m6/scenarios/metro/breach.txt",
+    "harness/m6/scenarios/metro/browser.mjs",
+    "harness/m6/scenarios/metro/decline.json",
+    "harness/m6/scenarios/metro/decline.txt",
+    "harness/m6/scenarios/metro/failure.json",
+    "harness/m6/scenarios/metro/failure.txt",
+    "harness/m6/scenarios/metro/layout.mjs",
+    "harness/m6/scenarios/metro/start.json",
+    "harness/m6/scenarios/metro/success.json",
+    "harness/m6/scenarios/metro/success.txt",
+    "packages/oot-content/src/index.ts",
+    "packages/oot-persistence/src/legacy-export.ts",
+    "packages/oot-platform/src/experience-contract.ts",
+    "packages/oot-platform/src/experience-projection.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/scenarios/metro/fixtures.mjs",
+    "node harness/m6/scenarios/browser.mjs"
+  ]
+}
