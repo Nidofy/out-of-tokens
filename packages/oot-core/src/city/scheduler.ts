@@ -1,3 +1,5 @@
+import {archivePartners} from './partners.js';
+
 import {consumeAsset,qualifyAsset} from './assets.js';
 
 import {effectiveTerms,incidentalWorkDelta,checkDeployment} from './contract.js';
@@ -168,6 +170,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
             const wp=demoOutput(c,j,v,[...factors,duoEfficiency(stable,a.id)],[v.rhythm[0]??1,v.rhythm[1]??1]);
             recordReference(demo,m,v,wp,s.absoluteSlot);
             noteProof(c,demo.tender,v);
+            if(c.campaign?.city?.rules?.life)(demo.tender.demo!.contributorVersions??={})[m.character]??=v.id;
         }
         const entry=spend(pool,s.absoluteSlot,j.id,m,cost);
         if(s.campaign?.city)entry.role=m.role;
@@ -320,6 +323,7 @@ function runDemos(s:State,c:Content,frame:WorkFrame,execution?:Execution) {
             if(c.campaign?.city?.rules&&s.absoluteSlot+1<t.closeSlot){
                 finishProof(s,c,t);
                 qualifyAsset(s,c,t);
+                archivePartners(s,c,t);
             }
             t.status='ready';
         }

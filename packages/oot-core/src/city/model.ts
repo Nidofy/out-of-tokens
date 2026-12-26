@@ -152,12 +152,15 @@ export interface RivalStudioState {
 // targetWP and normalizedRefWP are hundredths. progress and weighted use Job units.
 export interface DemoState {
     savedWP?:number; assetUsedAt?:number; qualifiedAssetId?:AssetId;
+    contributorVersions?:Record<string,string>;
+    partners?:{id:string;key:string;actors:{actorId:string;version:string}[]};
     id: string; style: DemoStyle; tier: DemoTier; team: DemoMember[]; targetWP: number;
     progress: number; weighted: number; defects: number; quality: number;
     evidenceIds: string[]; assetId?: string; referenceSlot: number; referenceContributors: string[];
     normalizedRefWP: number; contributors: string[]; actorSlots: number; proofMatched?:boolean;
 }
 export interface DefenseState {
+    duoReply?:{actorId:string;version:string;key:string;round:number};
     round: number; maxRounds: number; promptId: string; evidenceIds: string[];
     speakerId?: string; leadId?: string; answers: string[]; delta: number;
     prompts?:string[]; attendeeSlots?:number;

@@ -76,7 +76,7 @@ export function passOffer(s:State,c:Content,t:TenderState,events:DomainEvent[],e
 }
 export function answer(s:State,c:Content,t:TenderState,option:string,actors:string[],events:DomainEvent[],preview=false){
     const d=t.defense!;
-    const {terms,delta}=defenseTerms(s,c,t,option);
+    const {terms,delta,duo}=defenseTerms(s,c,t,option,actors);
     if(option==='written')check(!actors.length,'INVALID_TEAM');
     else{
         check(actors.length,'SPEAKER_REQUIRED');
@@ -88,6 +88,10 @@ export function answer(s:State,c:Content,t:TenderState,option:string,actors:stri
         if(actors[1])d.leadId=actors[1];else delete d.leadId;
     }
     if(preview)return;
+    if(duo){
+        d.duoReply=duo;
+        record(s,events,'PartnerEvidence',t);
+    }
     d.draftTerms=terms;
     d.delta=Math.max(-6,Math.min(6,d.delta+delta));
     d.answers.push(option);

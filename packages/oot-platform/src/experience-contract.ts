@@ -115,7 +115,11 @@ export interface CityRange {
 export type CityIdentity = Readonly<RevisionIdentity> & {
   readonly cityContract: 1; readonly tenderId: string; readonly tenderVersion: number; readonly draftKey: string;
 };
+export interface PartnerReply {
+  readonly key:string;readonly actorId:string;readonly version:string;readonly round:number;
+}
 export interface CitySignability {
+  readonly duo?:PartnerReply;
   readonly scopeAssetId?:string;
   readonly canSignNow: boolean;
   readonly advanceBefore?:CityCents; readonly advanceAfter?:CityCents; readonly advancePermille?:number;
@@ -157,6 +161,8 @@ export interface CityTenderView {
   readonly tier?:'concept'|'standard'|'deep';
   readonly workSlots?:number;
   readonly sourceStudio?:string;
+  readonly partners?:{readonly id:string;readonly actors:readonly {readonly actorId:string;readonly version:string}[]};
+  readonly duoReply?:PartnerReply;
   readonly investment?: { readonly actorSlots: number; readonly spentCents: CityCents; readonly quotaUsed: number;
                           readonly demoProgressWP?: CityWP; readonly demoTargetWP?: CityWP;
                           readonly offlineRun?:true; readonly localCommitment?:true;
@@ -204,7 +210,7 @@ export interface CityReceiptView {
   readonly headlineKey: string; readonly actionableKeys: readonly string[];   // 最大可行动原因优先
   readonly own?: { readonly total: number;
                    readonly parts: readonly { readonly key: CityScoreKey; readonly value: number; readonly max: number }[] };
-  readonly successorOrgId?:string;
+  readonly successorOrgId?:string; readonly duoReply?:PartnerReply;
   readonly winner?: { readonly orgId: string; readonly total: number };       // 仅评标后获准披露
   readonly cost: { readonly actorSlots: number; readonly spentCents: CityCents; readonly quotaUsed: number;
                    readonly bidFeeCents: CityCents };

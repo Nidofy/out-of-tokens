@@ -1,3 +1,5 @@
+import {contribution} from './partners.js';
+
 import {scopeAsset,familyFor} from './assets.js';
 
 import type {Content,State} from '../model.js';
@@ -55,7 +57,7 @@ export function hearingCeiling(c:Content,t:TenderState){
         return sum+Math.max(0,...n.effects.filter(e=>ids.includes(e.id)&&
             (e.id!=='show-proof'||proved(t,id))&&(e.id!=='retest'||!proved(t,id))).map(e=>e.delta));
     },0);
-    return Math.min(6,scope+extra);
+    return Math.min(6,scope+extra+(t.demo?.partners?r.life!.duoDelta:0));
 }
 export function speakerDetail(s:State,c:Content,t:TenderState,id:string,speaker?:string,lead?:string){
     if(!rules(c).negotiation)return;
@@ -72,7 +74,7 @@ export function speakerDetail(s:State,c:Content,t:TenderState,id:string,speaker?
 }
 
 // Changing a draft is pure. The command and its preview share the exact arithmetic.
-export function defenseTerms(s:State,c:Content,t:TenderState,optionId:string){
+export function defenseTerms(s:State,c:Content,t:TenderState,optionId:string,actors:readonly string[]){
     const r=rules(c),d=t.defense!,base=d.draftTerms;
     check(defenseOptions(c,t,s).includes(optionId),'INVALID_OPTION');
     const option=r.hearing.options.find(o=>o.id===optionId);
@@ -101,8 +103,10 @@ export function defenseTerms(s:State,c:Content,t:TenderState,optionId:string){
         }
     }
     p.committedWP=p.reworkBaseWP=p.frozenWorkWP+p.extraWork;
-    const next=Math.max(-6,Math.min(6,d.delta+(option?.scoreDelta??effect?.delta??r.life!.scopeDelta)));
-    return {terms,delta:next-d.delta};
+    const duo=contribution(t,optionId,actors);
+    const baseDelta=option?.scoreDelta??effect?.delta??r.life!.scopeDelta;
+    const next=Math.max(-6,Math.min(6,d.delta+baseDelta+(duo?r.life!.duoDelta:0)));
+    return {terms,delta:next-d.delta,duo};
 }
 
 export const priceScore=(bid:number,ideal:number)=>Math.max(0,100-Math.round(Math.abs(bid-ideal)/4));

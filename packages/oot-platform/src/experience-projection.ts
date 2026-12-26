@@ -164,6 +164,7 @@ function receipt(s:State,c:Content,t:TenderState,e:HistoryRow):CityReceiptView{
     return {eventId:e.eventId,tenderId:t.id,slot:e.slot,...(e.jobId?{jobId:e.jobId}:{}),outcome,
         headlineKey:outcome,actionableKeys:actions,cost:investment(s,t),
         ...(own?{own:{total:own[6]!,parts}}:{}),
+        ...(t.defense?.duoReply?{duoReply:{...t.defense.duoReply}}:{}),
         ...((outcome==='declined'||outcome==='expired')&&t.publicWinner&&t.publicWinner!=='player'?
             {successorOrgId:t.publicWinner}:{}),
         ...(own&&id&&score?.scores[id]?{winner:{orgId:id,total:score.scores[id]![6]!}}:{}),
@@ -237,6 +238,8 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
                 ...(r.market?{scoutFocuses:r.market.focuses.filter(f=>!city.deployments[t.id+':'+f]),
                     ...(t.sourceStudio?{sourceStudio:t.sourceStudio}:{}),
                     ...(t.submitted?{submittedPricePermille:t.submitted.pricePermille}:{})}:{}),
+                ...(demo?.partners?{partners:{id:demo.partners.id,actors:demo.partners.actors.map(a=>({...a}))}}:{}),
+                ...(t.defense?.duoReply?{duoReply:{...t.defense.duoReply}}:{}),
                 ...(cost.actorSlots||demo?{investment:{actorSlots:cost.actorSlots,spentCents:cost.spentCents,quotaUsed:cost.quotaUsed,
                     evidence:demo?.evidenceIds.includes(d.proof.id)?'verified':t.status==='building'?'pending':'none',
                     ...(demo?.evidenceIds.includes('offline-run')?{offlineRun:true as const}:{}),
