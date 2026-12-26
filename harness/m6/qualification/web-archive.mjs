@@ -143,6 +143,27 @@ async function play(name){
         await openMap();
         const result={name,hash:initial.stateHash,entry:initial.commands.length,offline:!touch};
         await shot(name);
+        if(name==='chapter-4'){
+            const names=()=>page.locator('.metro-orgs [data-org]').evaluateAll(nodes=>nodes.map(n=>n.dataset.org));
+            result.orgs=await names();
+            assert.equal(result.entry,698);
+            assert.equal(await page.locator('.metro-orgs [data-district]').count(),3);
+            assert.equal(new Set(result.orgs).size,10);
+            for(const mode of ['districts','list']){
+                await click('[data-directory-mode='+mode+']');
+                assert.deepEqual(await names(),result.orgs);
+            }
+            await click('.metro-tasks [data-tender="city:1:4"]');
+            await show('.metro-brief');
+            const headline=await page.locator('.metro-hero').innerText();
+            assert.match(headline,english?/Field repair index/:/离线维修手册/);
+            assert.match(headline,/20 \+ 20 \+ 20 WP/);
+            assert.match(headline,/184/);
+            await show('[data-act=scout]:enabled');
+            await show('[data-act=start-demo]:enabled');
+            await shot('major-project');
+            await restored(page,initial);
+        }
         if(name==='first-tender'){
             await signPractice(page,shot,activate);
             const signed=await stored(page);
@@ -194,7 +215,7 @@ try{
     assert.equal((await fetch(url,{method:'POST'})).status,405);
     assert.equal((await fetch(url+'sw.js',{method:'HEAD'})).status,200);
     win=await browserWindow(input==='touch-webkit'?'webkit':'chrome');
-    for(const name of ['chapter-2','first-tender'])await play(name);
+    for(const name of ['chapter-2','chapter-4','first-tender'])await play(name);
     assert.deepEqual(errors,[]);
     dump('summary',{input,engine:win.engine,version:win.version,source:manifest.sourceCommit,files:files.length,outcomes,errors});
 }finally{

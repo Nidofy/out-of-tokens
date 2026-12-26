@@ -59,4 +59,4 @@ node harness/m6/qualification/web-archive.mjs $web ../artifacts/touch-webkit-pro
 node harness/m6/qualification/file-import.mjs
 ```
 
-前 3 项对照包内清单，分别打开两份示例档，检查签约和履约时自动档的哈希与命令，并刷新后复查。桌面 Chrome 使用真实文件路径选择和断网。触摸模式不启用 Service Worker，按钮使用 tap 并逐次核对可信的 touch 指针事件，原生 select 用选项接口。WebKit 通过驱动将示例文件的原始字节交给输入框，避开该驱动在 Windows 间歇丢失临时路径的问题。文件失效由第 4 项在生产构建上独立注入，核对中英文错误、重试与存档隔离。以上不证明真机可用。
+前 3 项对照包内清单，分别打开三份示例档，检查第 4 章的全部机构与重大项目、练习单签约和履约时自动档的哈希与命令，并刷新后复查。桌面 Chrome 使用真实文件路径选择和断网。触摸模式不启用 Service Worker，按钮使用 tap 并逐次核对可信的 touch 指针事件，原生 select 用选项接口。WebKit 通过驱动将示例文件的原始字节交给输入框，避开该驱动在 Windows 间歇丢失临时路径的问题。文件失效由第 4 项在生产构建上独立注入，核对中英文错误、重试与存档隔离。以上不证明真机可用。

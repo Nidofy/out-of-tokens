@@ -4,10 +4,11 @@ import {dirname,join,relative,resolve} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {createInitialState,engineVersion} from '../../packages/oot-core/dist/index.js';
+import {observeDecisions} from '../../packages/oot-platform/dist/index.js';
+import {createInitialState,engineVersion,getViewModel,dispatchCommand} from '../../packages/oot-core/dist/index.js';
 import {loadCityCandidate} from '../../packages/oot-content/dist/index.js';
 import {hash,hashRules,restore,save} from '../../packages/oot-persistence/dist/index.js';
-import {chapterStarts} from '../../apps/sim-cli/dist/city-episode.js';
+import {chapterStarts,cash,episode} from '../../apps/sim-cli/dist/city-episode.js';
 import {notices} from './notices.mjs';
 import {archive} from './zip.mjs';
 
@@ -65,12 +66,42 @@ const bytes=assets=>assets.reduce((n,key)=>n+entries['web/'+key].length,0);
 const coreBytes=bytes(site.coreAssets),deferredBytes=bytes(site.deferredAssets);
 assert.ok(coreBytes<=8*1024*1024);
 const first=readFileSync('harness/m6/scenarios/metro/start.json','utf8');
-const fork=chapterStarts(c,createInitialState(c,41),2).starts.get(2);
+// Both chapter saves are natural cuts of the same seed and public ordinary
+// commission route. No state editing, new seed, or city actions.
+const {starts}=chapterStarts(c,createInitialState(c,41),4);
+const fork=starts.get(2),late=starts.get(4);
 const regular=save(c,41,fork.prefix,fork.state);
-for(const [label,text] of [['chapter-2',regular],['first-tender',first]]){
+assert.deepEqual(late.prefix.slice(0,fork.prefix.length),fork.prefix);
+const market=episode(c,late,12,cash);
+assert.equal(market.reason,'limit');
+const log=[...late.prefix,...market.commands];
+assert.ok(!log.some(command=>command.type==='city'));
+// Finish both pending reviews using the next ordinary decisions so a
+// player can immediately send a researcher or start a demo.
+let ready=market.state;
+for(let i=0;i<2;i++){
+    const command=cash(observeDecisions(ready,c,log.length));
+    assert.equal(command.type,'deliver');
+    const result=dispatchCommand(ready,command,c);
+    assert.equal(result.error,null);
+    log.push(command);
+    ready=result.state;
+}
+const full=save(c,41,log,ready);
+for(const [label,text,chapter] of [['chapter-2',regular,2],['chapter-4',full,4],['first-tender',first,2]]){
     const state=restore(c,text).state;
-    assert.equal(state.campaign.chapter,2);
-    assert.ok(state.campaign.city);
+    assert.equal(state.campaign.chapter,chapter);
+    const {city}=state.campaign;
+    assert.ok(city);
+    if(chapter===4){
+        const tender=city.tenders['city:1:4'];
+        assert.equal(state.absoluteSlot,173);
+        assert.equal(getViewModel(state,c).actors.length,12);
+        assert.equal(Object.keys(city.organizations).length,6);
+        assert.equal(Object.keys(city.rivals).length,4);
+        assert.ok(!state.jobs.some(job=>['review','working','waiting','accepted'].includes(job.status)));
+        assert.deepEqual([tender.orgId,tender.status,tender.closeSlot],['infra','open',185]);
+    }
     assert.equal(hash(state),JSON.parse(text).stateHash);
     add('examples/'+label+'.json',text);
 }
