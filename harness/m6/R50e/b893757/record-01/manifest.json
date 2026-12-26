@@ -1,0 +1,20 @@
+{
+  "base": "634996c4f4bff667b3f9faba88835a38a0575f22",
+  "target": "b893757d2d450af73c39448475d3ed6aae7fab63",
+  "stage": "R50e",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-market-policy.test.ts",
+    "apps/sim-cli/src/city-market-policy.ts",
+    "apps/sim-cli/src/city-work-policy.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run apps/sim-cli/city-episode.test.ts apps/sim-cli/city-market-policy.test.ts"
+  ]
+}
