@@ -131,6 +131,11 @@
  }
  .metro-segment-group { border: 0; margin: 10px 0 0; padding: 0; min-width: 0; }
  .metro-segment-group > legend { padding: 0; margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
+ .metro:lang(en) .metro-segment-group { container-type: inline-size; }
+ @container (width < 284px) {
+  .metro:lang(en) .metro-segmented { grid-template-columns: 1fr; }
+  .metro:lang(en) .metro-sheet .metro-segmented .metro-seg-btn { flex-direction: row; gap: 10px; }
+ }
  .metro-segmented { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
  .metro-sheet .metro-segmented .metro-seg-btn {
   margin: 0; padding: 6px 4px; border-radius: 10px;
@@ -400,4 +405,12 @@
    .studio-app .metro-letter-actions button { flex: 1 1 82px; padding: 6px 8px; }
    .studio-app .metro-letter-body .metro-face { width: 44px; height: 44px; flex-basis: 44px; }
  }
+}
+
+@layer ui2-modules {
+ .studio-app .metro-reuse { display: grid; gap: 6px; padding: 10px; background: var(--metro-intel-bg); border-radius: 10px; }
+ .studio-app .metro-reuse button { min-height:44px; text-wrap: balance; white-space: normal; }
+ .studio-app .metro-reuse [aria-pressed=true] { color: var(--metro-sheet); background: var(--metro-sage); border-color: var(--metro-sage); }
+ .studio-app .metro-sheet [data-kit-grade][data-qualified=false] { color: var(--muted); }
+ .studio-app .metro-sheet [data-kit-requirements], .studio-app .metro-sheet [data-kit-grade] { display:block; color: var(--metro-sage); line-height:1.55; }
 }

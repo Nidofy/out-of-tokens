@@ -21,7 +21,7 @@ const strings={...initialStrings,...expansionStrings,...termsStrings,...lifeStri
 
 type Pair=[string,string];
 type Mode='local'|'cloud';
-type Draft={tier:DemoTier;focus?:'tech-dd'|'coffee-chat'|'market-research';style:DemoStyle;first:string;second:string;mode:Mode;otherMode:Mode;scout:string;price:number;speaker:string;lead:string};
+type Draft={useKit?:boolean;tier:DemoTier;focus?:'tech-dd'|'coffee-chat'|'market-research';style:DemoStyle;first:string;second:string;mode:Mode;otherMode:Mode;scout:string;price:number;speaker:string;lead:string};
 type Props={
     initialTenderId?:string|null;api:CityExperience;city:CityPublicView;view:GameView;english:boolean;busy:boolean;
     next:NextPeriodPreview;send:(cmd:Command)=>Promise<boolean>;close:()=>void;
@@ -37,6 +37,10 @@ const labels:Record<string,Pair>={
     StudioDelayed:['未按期完成','Missed deadline'],StudioDelivered:['按时交付','Delivered on time'],
     OpportunityExpired:['后续机会逾期','Follow-up expired'],DirectWithdrawn:['直签撤回','Invite withdrawn'],
     neutral:['市场平稳','Steady demand'],unpublished:['负载未公布','Workload unpublished'],
+    ASSET_MISMATCH:['仅可使用同类模板。','Choose a matching template.'],
+    ASSET_NO_SAVING:['这一档省不下 1 WP，取消复用或换档。','This tier saves less than 1 WP. Turn reuse off or change tiers.'],
+    ASSET_EMPTY:['模板已用完，请重新积累。','No uses left. Earn another template.'],
+    ASSET_ALREADY_USED:['筹备已用模板，本次加项不能再用。','Already used in preparation. Cannot reuse again for scope.'],
     EVIDENCE_REQUIRED:['缺少可核验的样机证据','No verified demo evidence'],
     ALREADY_VERIFIED:['已有可用证据，无需复测','Evidence already verified'],
     ADVANCE_LIMIT:['预付比例已到边界','Deposit limit reached'],
@@ -303,7 +307,9 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
         const member=(character:string,mode:Mode)=>({character,mode,role:'worker' as const});
         const team=[member(draft.first,draft.mode)];
         if(draft.second)team.push(member(draft.second,draft.otherMode));
-        const demo={style:draft.style,tier:draft.tier,team};
+        const demo={style:draft.style,tier:draft.tier,team,...(draft.useKit&&row.asset?{assetId:row.asset.id}:{})};
+        const hint=row.templateHint;
+        const software=hint?.software==='rag'?tr('RAG 知识库','RAG'):tr('提示词优化','Prompt tuning');
         const actor=(field:'scout'|'first'|'second'|'speaker'|'lead',label:string,optional=false)=><label>
             {label}<select data-field={field} value={draft[field]} disabled={locked||((field==='speaker'||field==='lead')&&!!hearing?.attending)} onChange={e=>{
                 const value=e.currentTarget.value;
@@ -326,6 +332,8 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
         const terms=(p:CityPreview)=>{
             const s=p.signability;
             return <>{s&&<div class="metro-terms">
+                {s.scopeAssetId&&<span data-scope-kit>{L(s.scopeAssetId)} · {tr('签约时扣 1 次','Uses 1 at signing')}</span>}
+                {s.duo&&p.legal&&<span data-duo-delta>{person(s.duo.actorId)} · {tr('搭档证明已计入 +1','Partner evidence includes +1')}</span>}
                 <span>{tr('首期','First phase')} {s.firstPhaseWPBefore} → {s.firstPhaseWP} WP</span>
                 <span>{tr('合计','Total')} {s.totalWPBefore} → {s.totalWP} WP</span>
                 {row.kind==='public'?<span>{tr('余量','Slack')} {s.slackBefore} → {s.slackAfter} {tr('槽','slots')}</span>:
@@ -423,6 +431,13 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
                 </section>
                 {creating&&<section class="metro-sheet">
                     <h3><Icon name="sliders"/><span>{tr('筹备样机','Prepare demo')}</span></h3>
+                    {row.asset&&<div class="metro-reuse" data-prep-kit={row.asset.id}>
+                        <button type="button" data-use-kit aria-pressed={!!draft.useKit}
+                            disabled={locked||(!row.asset.remaining&&!draft.useKit)} onClick={()=>change({useKit:!draft.useKit})}>
+                            <Icon name="book"/>{draft.useKit?tr('取消复用','Remove'):tr('复用','Use')} · {L(row.asset.id)} · {row.asset.remaining}{tr(' 次',' left')}
+                        </button>
+                        <small>{tr('首次产出时扣 1 次。同一标的不能再用模板承接加项。','Costs 1 on first output. This bid then cannot use a template for extra scope.')}</small>
+                    </div>}
                     {row.tiers&&<fieldset class="metro-segment-group" data-field="tier">
                         <legend>{tr('投入档位 · 目标比例与质量修正','Investment · scope and quality')}</legend>
                         <div class="metro-segmented" role="group" aria-label={tr('投入档位','Investment')}>
@@ -447,9 +462,13 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
                     {draft.style==='local'&&<p>{tr('选择本地方案后，签约各期均须本地执行。','A local bid commits every phase to local execution.')}</p>}
                     <p>{tr('本地容量','Local capacity')} {view.localCapacity} U · {tr('云端余额','Cloud balance')} {view.quota} + {view.purchased} T</p>
                     <p>{tr('符合专长且实际产出 >0 WP 时可获能力证明（完工后核实）。','Verified evidence is awarded on completion if a matching specialist contributes >0 WP.')}</p>
+                    {hint&&<small data-kit-requirements>{L(hint.id)} · {software} · {hint.researched?tr('已研发','Researched'):tr('待研发','Research required')}
+                        {tr('。样机完工前完成研发，取得专长证明且原始质量达到 ',' · Research by completion, verify specialty and reach raw quality ')}
+                        {hint.pass}{tr('，落标或完成履约后可留存。',' to retain after a loss or fulfillment.')}</small>}
                     <small>{tr('预览假设无突发事件且正式合同优先。','Estimates assume no events and prioritize signed work.')}</small>
                     <div class="metro-work-summary" aria-live="polite">
                         {current?.targetWP!==undefined&&<b data-demo-target>{L(draft.tier)} · {current.targetWP} WP</b>}
+                        {current?.savedWP&&<strong data-saved-wp>{tr('已减准备量 ','Preparation reduced by ')}{current.savedWP} WP</strong>}
                         <p>{tr('单人','Solo')} · {forecast(one)}</p>
                     {pair&&<p>{tr('双人','Pair')} (+{person(pair)}) · {forecast(two)}</p>}
                     </div>
@@ -461,6 +480,16 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
                     <h3><Icon name="bolt"/><span>{tr('投入与报价','Investment and bid')}</span></h3>
                     {cost&&<>
                         {cost.demoTargetWP!==undefined&&<p>{row.tier&&L(row.tier)+' · '}{cost.demoProgressWP} / {cost.demoTargetWP} WP · {cost.evidence==='verified'?tr('专长已验证','Specialty verified'):cost.evidence==='pending'?tr('预计可取得证明','Evidence pending'):tr('无专长证明','No specialty proof')}</p>}
+                        {hint?.rawQuality!==undefined&&<small data-kit-grade data-qualified={String(hint.qualified)}>{L(hint.id)} · {tr('原始质量','Raw quality')} {hint.rawQuality} / {hint.pass}
+                            {' · '}{hint.qualified?tr('符合留存条件','Eligible for retention'):tr('未满足研发、专长或质量要求','Research, proof or quality requirement unmet')}</small>}
+                        {row.asset?.savedWP&&<p data-kit-debit>{L(row.asset.id)} · −{row.asset.savedWP} WP · {row.asset.usedAt===undefined?
+                            tr('尚未扣次','Not yet used'):tr('扣次槽 ','Used at slot ')+row.asset.usedAt} · {tr('余 ','Left ')}{row.asset.remaining}</p>}
+                        {row.partners&&!row.duoReply&&<p data-partners={row.partners.id}>{row.partners.actors.map(a=>person(a.actorId)).join(' + ')}
+                            {' · '}{creating||bid||hearing||row.status==='submitted'?tr('共同制作。两人一起答辩可补充一次证明。','Co-created. Present together for a one-time evidence bonus.'):tr('共同制作','Co-created')}</p>}
+                        {row.duoReply&&<div class="metro-letter-body" data-partner-spoke>
+                            <CrewPortrait id={row.duoReply.actorId} mood="happy"/>
+                            <div><b>{person(row.duoReply.actorId)} · {tr('第 ','Round ')}{row.duoReply.round}{tr(' 问','')} · D +1</b><p>{L(row.duoReply.key)}</p></div>
+                        </div>}
                         {cost.offlineRun&&<p data-offline-run>{tr('离线运行记录已验证','Offline run verified')}</p>}
                         {cost.localCommitment&&!localOnly&&<small>{tr('已承诺全程本地履约','All phases committed to local execution')}</small>}
                         <p>{cost.actorSlots}{tr(' 人槽',' person-slots')} · {money(cost.spentCents)} · {cost.quotaUsed} T</p>
@@ -485,6 +514,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
                     {defenseRows.map(({optionId,args,p})=><article class="metro-answer" key={optionId}>
                         <b>{L(optionId)}</b>
                         {p.signability?.speaker&&<small>{person(p.signability.speaker.actorId)} · {L(p.signability.speaker.key)}</small>}
+                        {p.legal&&p.signability?.duo&&<small>{L(p.signability.duo.key)}</small>}
                         {optionId==='written'&&hearing.round<hearing.maxRounds&&<small>{tr('保留当前承诺并结束余下问答。','Keep current commitments and skip the remaining questions.')}</small>}
                         {optionId==='quote-later'&&<small>{tr('只保留后续商业线索，不增加本合同承诺或收入。','Only a future lead. No additional work or income in this contract.')}</small>}
                         {terms(p)}
@@ -503,7 +533,8 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
                     {receipt.outcome==='selected'&&<p>{tr('尚未签约，已收预付 ¥0。','No contract yet. Advance received ¥0.')}</p>}
                     {receipt.outcome==='signed'&&<p>{tr('实收预付','Advance received')} {money(receipt.advanceCents)}</p>}
                     {receipt.trustDelta!==undefined&&<p>{L('T')} {signed(receipt.trustDelta)}</p>}
-                    {receipt.reusable.map(x=><small key={x.id}>{x.kind==='evidence'?tr('已取得能力证明','Verified evidence'):tr('可复用资产','Reusable asset')}</small>)}
+                    {receipt.reusable.map(x=><small key={x.id} data-earned={x.id}>{x.kind==='evidence'?tr('已取得能力证明','Verified evidence'):
+                        tr('留存模板 · ','Template saved · ')+L(x.id)}</small>)}
                     {receipt.outcome==='failed'&&<p>{L(letter+'.failed')}</p>}
                     {onTimeThanks?<p class="metro-thanks">{L(letter+'.thanks')}</p>:receipt.outcome==='fulfilled'&&<p>{tr('合同已签收结案（逾期交付）。','Contract settled (late delivery).')}</p>}
                     {receipt.own&&<details>
@@ -524,6 +555,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
                     <p>{contract.localOnly?tr('所有期次限本地执行，换队同样适用。','Local only for all phases and replacement teams.'):tr('履约可选云端或本地。','Use cloud or local for delivery.')}</p>
                     <p>{tr('签约预付','Deposit')} {contract.advancePermille}‰ · {contract.status==='offered'?tr('仅首期，签约后另行派人。','Phase 1 only. Assign a team after signing.'):tr('仅首期。','Phase 1 only.')}</p>
                     {contract.offerUntil!==undefined&&contract.status==='offered'&&<b>{tr('签约截止槽 ','Sign before slot ')}{contract.offerUntil}</b>}
+                    {contract.scopeAssetId&&contract.status!=='offered'&&<p data-kit-signed>{L(contract.scopeAssetId)} · {tr('签约已扣 1 次','1 use spent at signing')}</p>}
                     {contract.deadline!==undefined&&<p>{tr('交付截止槽 ','Due slot ')}{contract.deadline}</p>}
                     {contract.phases.map(p=><section key={p.index} class="metro-phase" data-phase={p.index} data-status={p.status}>
                         <h4><span>{tr('第 ','Phase ')}{p.index+1}{tr(' 期','')} · {p.workSlots}{tr(' 工作槽',' work slots')}</span><b>{money(p.feeCents)}</b></h4>
@@ -552,7 +584,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
         </>;
     }
     return <Dialog system className="metro-dialog" english={english} title={tr('算力城','Silicon Metro')} close={goBack} returnFocus={returnFocus}>
-        <div class="metro" ref={region} data-stage={t?.status??'directory'}>
+        <div class="metro" lang={english?'en':'zh-CN'} ref={region} data-stage={t?.status??'directory'}>
             {confirm?<section class="metro-sheet">
                 <h3>{(confirm==='close'||confirm==='campus')?tr('关闭将清空未提交的选择。','Closing clears your unsent selections.'):
                     tr('确认放弃这次机会？已消耗的时间与费用不会退还。','Give up this opportunity? Time and costs already spent are not refunded.')}</h3>

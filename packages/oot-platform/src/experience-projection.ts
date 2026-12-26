@@ -235,6 +235,9 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
                     tiers:r.negotiation.tiers.map(v=>({...v})),workSlots:template.workSlots,
                     ...(demo?{tier:demo.tier}:{})
                 }:{}),
+                ...(family?{templateHint:{id:family.id,software:family.software,
+                    researched:!!s.campaign?.software.includes(family.software),pass:template.qualityLines![0]!,
+                    ...(demo?.completedAt!==undefined?{rawQuality:demo.quality,qualified:demo.qualifiedAssetId===family.id}:{})}}:{}),
                 ...(family&&asset?{asset:{id:family.id,remaining:asset.remaining,
                     ...(demo?.savedWP?{savedWP:demo.savedWP/100}:{}),
                     ...(demo?.assetUsedAt!==undefined?{usedAt:demo.assetUsedAt}:{})}}:{}),

@@ -156,6 +156,8 @@ export interface CityTenderView {
   readonly scoutFocuses?:readonly ('tech-dd'|'coffee-chat'|'market-research')[];
   readonly submittedPricePermille?:number;
   readonly pricing?:{readonly min:number;readonly max:number;readonly step:number};
+  readonly templateHint?:{readonly id:string;readonly software:string;readonly researched:boolean;readonly pass:number;
+                          readonly rawQuality?:number;readonly qualified?:boolean};
   readonly asset?:{readonly id:string;readonly remaining:number;readonly savedWP?:CityWP;readonly usedAt?:CitySlot};
   readonly tiers?:readonly {readonly id:'concept'|'standard'|'deep';readonly ratioPermille:number;readonly quality:number}[];
   readonly tier?:'concept'|'standard'|'deep';
