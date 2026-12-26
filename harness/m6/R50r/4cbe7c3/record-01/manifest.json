@@ -1,0 +1,34 @@
+{
+  "base": "4dc121c1ad3763fa43b0b3db0bec81f3fcbe85fa",
+  "target": "4cbe7c394dd9c7684fa0104b9bbc1ce35a08a6b7",
+  "stage": "R50r",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/R50q/e74b2fb/t4-01/SHA256SUMS.txt",
+    "harness/m6/R50q/e74b2fb/t4-01/counterexamples.json",
+    "harness/m6/R50q/e74b2fb/t4-01/early-quote.json.gz",
+    "harness/m6/R50q/e74b2fb/t4-01/evidence.json.gz",
+    "harness/m6/R50q/e74b2fb/t4-01/immediate-tier.json.gz",
+    "harness/m6/R50q/e74b2fb/t4-01/noReuse-substitution.json.gz",
+    "harness/m6/studies/check.mjs",
+    "harness/m6/studies/controls-check.mjs",
+    "harness/m6/studies/coverage.mjs",
+    "harness/m6/studies/protocol.md",
+    "harness/m6/studies/replay.mjs",
+    "harness/m6/studies/sensitivity.mjs",
+    "harness/m6/studies/shared.mjs",
+    "harness/m6/studies/triptych.mjs",
+    "harness/reviews/m6-r50q-e74b2fb-t4.md"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/studies/controls-check.mjs ../artifacts/m6-017-r50r-guards",
+    "node harness/m6/studies/development.mjs ../artifacts/m6-017-r50q-dev",
+    "node harness/m6/studies/check.mjs ../artifacts/m6-017-r50q-dev"
+  ]
+}
