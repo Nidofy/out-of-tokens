@@ -13,6 +13,7 @@ export function meters(c:Content,start:State){
     const chapters:Record<number,number>={[start.campaign!.chapter]:start.absoluteSlot};
     const scouts:Scout[]=[],lossPairs:Pair[]=[],events:[number,string,string][]=[];
     const delays=(start.campaign!.city?.history??[]).filter(x=>x.kind==='StudioDelayed');
+    const completed:{slot:number;id:string;kind:'city'|'fallback'|'project'|'ordinary'}[]=[];
     const attempts=new Map<string,number>(),ordinary:number[]=[],deliveries:number[]=[];
     let consecutive=0,stops=0,crises=0,overtime=0;
     const audit:Audit=(s,cmd,r,b)=>{
@@ -60,6 +61,9 @@ export function meters(c:Content,start:State){
         if(cmd.type==='deliver'){
             const job=next.jobs.find(j=>j.id===cmd.job)!;
             if(job.status==='delivered'){
+                const id=job.id,kind=job.cityTerms?'city':id.startsWith('job:fallback:')?'fallback':
+                    id.startsWith('project:')?'project':'ordinary';
+                completed.push({slot:u,id,kind});
                 if(job.cityTerms)deliveries.push(u);
                 else if(attempts.has(job.id))ordinary.push(u-attempts.get(job.id)!);
             }
@@ -115,7 +119,7 @@ export function meters(c:Content,start:State){
             failed:tenders.filter(t=>t.status==='failed').length,pending:tenders.filter(t=>t.status==='signed').length,
             scouts:scouts.length,rest,slots,overtime,stops,crises,earned,contribution,margin:earned>0?contribution/earned:null,
             begin:ledger.begin,finish:ledger.finish,delta:ledger.delta,
-            details:{roles,chapters,tenders,events,ledger,lossPairs,ordinary,deliveries}};
+            details:{roles,chapters,tenders,events,ledger,lossPairs,ordinary,deliveries,completed}};
     }
     return {audit,finish};
 }

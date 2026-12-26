@@ -35,7 +35,9 @@ function row(t:Trial){
     return {seed:t.seed,scenario:t.scenario,policy:t.policy,reason:t.reason,error:t.error,
         prefix:t.origin?.prefix??null,initial:t.origin?.hash??null,final:t.endHash,...scores,
         chapter1:d?.chapters[1]??null,chapter2:d?.chapters[2]??null,chapter3:d?.chapters[3]??null,
-        chapter4:d?.chapters[4]??null,first:d?.deliveries[0]??null,next:d?.deliveries[1]??null,
+        chapter4:d?.chapters[4]??null,first:d?.completed[0]?.slot??null,next:d?.completed[1]?.slot??null,
+        firstKind:d?.completed[0]?.kind??null,nextKind:d?.completed[1]?.kind??null,
+        cityFirst:d?.deliveries[0]??null,cityNext:d?.deliveries[1]??null,
         rescue:d?.tenders.filter(x=>x.kind==='rescue').length??null,
         subcontract:d?.tenders.filter(x=>x.kind==='subcontract').length??null};
 }
@@ -46,7 +48,7 @@ function aggregate(rows:Row[]){
     const stats=(k:keyof Row)=>describe(active.flatMap(r=>{
         const v=r[k];return typeof v==='number'?[v]:[];
     }));
-    const distribution=Object.fromEntries([...features,'first','next','rescue','subcontract'].
+    const distribution=Object.fromEntries([...features,'first','next','cityFirst','cityNext','rescue','subcontract'].
         filter(k=>k!=='bankrupt').map(k=>[k,stats(k as keyof Row)]));
     const ratio=(n:number)=>active.length?n/active.length:null;
     return {requested:rows.length,n:active.length,missing:rows.length-active.length,

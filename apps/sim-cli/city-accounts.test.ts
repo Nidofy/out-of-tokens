@@ -2,7 +2,7 @@ import {expect,test} from 'vitest';
 import {createInitialState,dispatchCommand} from 'oot-core';
 import {loadCityCandidate} from 'oot-content';
 import {accounts,cents} from './src/city-accounts.js';
-import {chapterStarts,episode} from './src/city-episode.js';
+import {chapterStarts,episode,root} from './src/city-episode.js';
 import {policyFor} from './src/city-market-policy.js';
 import {meters} from './src/city-measures.js';
 const c=loadCityCandidate(),initial=createInitialState(c,41);
@@ -46,3 +46,11 @@ test('B01 · the 28-entry news feed cannot truncate decisions or double charge o
     expect(d.tenders.filter(t=>t.scout)).toHaveLength(summary.scouts);
     expect(d.tenders.filter(t=>t.win)).toHaveLength(summary.wins);
 },20000);
+
+test('B01 · first two completed jobs on a fresh campaign include non-city deliveries',()=>{
+    const m=meters(c,initial);
+    const run=episode(c,root(initial),16,policyFor('cash'),m.audit);
+    const d=m.finish(run).details;
+    expect(d.completed.map(x=>[x.slot,x.kind])).toEqual([[6,'ordinary'],[14,'ordinary']]);
+    expect(d.deliveries).toHaveLength(0);
+});

@@ -78,3 +78,5 @@ pnpm sim:city replay --profile full --file saves/first-run.json
 ## 双浏览器重放
 
 运行 node harness/m6/scenarios/browser.mjs 可在本机 Chrome 中重放。附加 webkit 参数可在 Playwright 的 WebKit 中复验同一命令。PHASE2_PLAYWRIGHT 指向 Playwright 包目录，PLAYWRIGHT_BROWSERS_PATH 可指定已安装的浏览器目录。两项均为桌面引擎抽检。
+
+runs.csv 的 first、next 是从各自起点计入的前两笔终交绝对槽，来源 firstKind、nextKind 区分普通、项目、保底与城市。cityFirst、cityNext 仅计城市终交。分期合同以末期通过为终交。各笔实际到账另在账本追踪。
