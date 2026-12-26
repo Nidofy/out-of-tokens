@@ -1,0 +1,21 @@
+{
+  "base": "cdfea3abe84f36a8bf9aeb52424464f1ea959b54",
+  "target": "f81684739fd20940a700c06d48139d2e14c498f8",
+  "stage": "R51w",
+  "node": "v24.16.0",
+  "files": [
+    "apps/web/src/alpha-app.tsx",
+    "apps/web/src/office-scene.ts",
+    "apps/web/src/use-game.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/scene-redraw.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "node harness/m6/qualification/scene-redraw.mjs",
+    "git diff --check HEAD^ HEAD"
+  ]
+}
