@@ -83,6 +83,18 @@ export function createSuggestionClient():ManagedSuggestionClient{
   if(samples.length>20)samples.shift();
  };
 
+ // Only transport failures should retry. An explicit error reply from
+ // the engine must still reach the caller, even if it has the same text.
+ const unavailable=Error('SUGGEST_WORKER_ERROR');
+ const disable=(w:Worker)=>{
+  if(disposed||w!==worker)return;
+  workerDisabled=true;
+  worker=null;
+  w.terminate();
+  for(const item of pending.values())item.reject(unavailable);
+  pending.clear();
+ };
+
  const ensureWorker=():Worker|null=>{
   if(disposed||workerDisabled)return null;
   if(worker)return worker;
@@ -118,13 +130,8 @@ export function createSuggestionClient():ManagedSuggestionClient{
     recordSample(timing);
     item.resolve({result,timing});
    };
-   w.onerror=()=>{
-    workerDisabled=true;
-    worker=null;
-    const queued=[...pending.entries()];
-    pending.clear();
-    for(const [,item] of queued)item.reject(Error('SUGGEST_WORKER_ERROR'));
-   };
+   w.onerror=event=>{event.preventDefault();disable(w);};
+   w.onmessageerror=()=>disable(w);
    worker=w;
    return w;
   }catch{
@@ -137,7 +144,9 @@ export function createSuggestionClient():ManagedSuggestionClient{
   snapshot:WorkerSnapshot,
   snapshotCloneMs:number,
   jobId:string,
-  draft:Draft
+  draft:Draft,
+  postMs=0,
+  startedAt?:number
  ):Promise<{result:SuggestResult;timing:SuggestionTimingSample}>=>{
   const t0=performance.now();
   const {result,workerComputeMs}=suggestViaWorkerProtocol(snapshot,jobId,draft);
@@ -149,10 +158,10 @@ export function createSuggestionClient():ManagedSuggestionClient{
    lineageId:snapshot.lineageId,
    usedWorker:false,
    snapshotCloneMs,
-   mainThreadPostMs:0,
-   mainThreadBlockingMs:snapshotCloneMs+totalMs,
+   mainThreadPostMs:postMs,
+   mainThreadBlockingMs:snapshotCloneMs+postMs+totalMs,
    workerComputeMs,
-   roundTripMs:totalMs,
+   roundTripMs:startedAt===undefined?totalMs:performance.now()-startedAt,
    evaluated:result.evaluated,
    truncated:result.truncated,
    droppedStale:false
@@ -170,7 +179,8 @@ export function createSuggestionClient():ManagedSuggestionClient{
    if(!w)return runFallback(snapshot,snapshotCloneMs,jobId,draft);
    const id=++seq;
    const postStart=performance.now();
-   return new Promise((resolve,reject)=>{
+   let postMs=0;
+   return new Promise<{result:SuggestResult;timing:SuggestionTimingSample}>((resolve,reject)=>{
     const item={
      resolve,
      reject,
@@ -185,14 +195,16 @@ export function createSuggestionClient():ManagedSuggestionClient{
     pending.set(id,item);
     try{
      w.postMessage({id,snapshot,jobId,draft} satisfies CandidateWorkerRequest);
-     item.mainThreadPostMs=performance.now()-postStart;
     }catch{
-     pending.delete(id);
-     workerDisabled=true;
-     w.terminate();
-     worker=null;
-     void runFallback(snapshot,snapshotCloneMs,jobId,draft).then(resolve,reject);
+     disable(w);
+    }finally{
+     postMs=performance.now()-postStart;
+     item.mainThreadPostMs=postMs;
     }
+   }).catch(err=>{
+    if(err!==unavailable)throw err;
+    if(disposed)throw Error('SUGGEST_CLIENT_DISPOSED');
+    return runFallback(snapshot,snapshotCloneMs,jobId,draft,postMs,postStart);
    });
   },
   dispose(){

@@ -1,5 +1,5 @@
 import {IDBFactory} from 'fake-indexeddb';
-import {expect,test} from 'vitest';
+import {expect,test,vi} from 'vitest';
 import {existsSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {loadFullContent} from 'oot-content';
@@ -16,7 +16,7 @@ import {experienceArt} from '../web/src/experience-art.js';
 import {experienceDuoCopy,experienceReceiptCopy} from '../web/src/experience-copy.js';
 import {getLivingCatalog,getLivingView} from '../web/src/living-adapter.js';
 import {encodeViaWorkerProtocol} from '../web/src/save-encoder-host.js';
-import {acceptSuggestionResult,suggestViaWorkerProtocol} from '../web/src/experience-worker-host.js';
+import {acceptSuggestionResult,createSuggestionClient,suggestViaWorkerProtocol} from '../web/src/experience-worker-host.js';
 import {
  backupPolicyCopy,
  buildSampleTeamDraft,
@@ -940,4 +940,65 @@ test('VC-R4: guardNonDismissibleDialog re-opens non-dismissible modal forced clo
  expect(guardNonDismissibleDialog({...fakeDialog,isConnected:false},true,false)).toBe(false);
  expect(guardNonDismissibleDialog(null,true,false)).toBe(false);
  expect(showModalCount).toBe(2);
+});
+
+test.each(['error','messageerror','post'] as const)('unavailable Worker (%s) retries each in-flight suggestion exactly once',async mode=>{
+ const g=new GameSession(loadFullContent(),1,'offline');
+ const job=g.view.jobs.find(j=>j.template==='menu')!.id;
+ const snap=g.workerSnapshot();
+ let calls=0,stopped=0;
+ let failure=()=>{};
+ class Broken {
+  onerror?: (event:Event)=>void;
+  onmessageerror?: ()=>void;
+  postMessage(){
+   calls++;
+   if(mode==='post'&&calls===2)throw Error('POST_FAILED');
+   failure=()=>mode==='messageerror'?this.onmessageerror?.():this.onerror?.(new Event('error'));
+  }
+  terminate(){stopped++;}
+ }
+ vi.stubGlobal('Worker',Broken);
+ const client=createSuggestionClient();
+ const draft={team:[{character:'qwen',role:'worker' as const,mode:'cloud' as const}],draftKey:'original'};
+ const other={team:[],draftKey:'other'};
+ try{
+  const results=[draft,other].map(d=>client.suggest(snap,0,job,d));
+  failure();
+  failure();
+  const [a,b]=await Promise.all(results);
+  expect(a!.result).toEqual(g.suggestAssignments(job,draft));
+  expect(b!.result).toEqual(g.suggestAssignments(job,other));
+  expect(acceptSuggestionResult(a!.result,snap,'other')).toBe(false);
+  expect(acceptSuggestionResult(b!.result,{...snap,revision:snap.revision+1},'other')).toBe(false);
+  expect(acceptSuggestionResult(a!.result,{...snap,lineageId:'another'},'original')).toBe(false);
+  expect(client.samples.map(x=>x.usedWorker)).toEqual([false,false]);
+  expect((await client.suggest(snap,0,job,other)).timing.usedWorker).toBe(false);
+  expect([calls,stopped]).toEqual([2,1]);
+ }finally{client.dispose();vi.unstubAllGlobals();}
+});
+
+test('disposing a failed suggestion client cancels retry, domain errors stay visible',async()=>{
+ const g=new GameSession(loadFullContent(),1,'offline');
+ const job=g.view.jobs.find(j=>j.template==='menu')!.id;
+ const snap=g.workerSnapshot(),draft={team:[],draftKey:'cancel'};
+ let fail=()=>{};
+ class Failing {
+  onerror?: (event:Event)=>void;
+  onmessage?: (event:MessageEvent)=>void;
+  postMessage({id}:{id:number}){
+   if(id===1)this.onmessage?.(new MessageEvent('message',{data:{id,error:'SUGGEST_WORKER_ERROR'}}));
+   fail=()=>this.onerror?.(new Event('error'));
+  }
+  terminate(){}
+ }
+ vi.stubGlobal('Worker',Failing);
+ const client=createSuggestionClient();
+ try{
+  await expect(client.suggest(snap,0,job,draft)).rejects.toThrow('SUGGEST_WORKER_ERROR');
+  const request=client.suggest(snap,0,job,draft);
+  fail();client.dispose();
+  await expect(request).rejects.toThrow('SUGGEST_CLIENT_DISPOSED');
+  expect(client.samples).toHaveLength(0);
+ }finally{client.dispose();vi.unstubAllGlobals();}
 });

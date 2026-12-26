@@ -12,7 +12,8 @@ const {coreAssets,key}=JSON.parse(readFileSync(dir+'/offline-assets.json'));
 const files=Object.fromEntries([...coreAssets,'sw.js','offline-assets.json'].map(x=>[x,true]));
 const product={dir,files};
 const web=await serve({prod:product});
-const upgrade=process.argv[3];
+const unavailable=process.argv[3]==='--missing-advice';
+const upgrade=unavailable?null:process.argv[3];
 const errors=[];
 let win;
 try{
@@ -50,6 +51,12 @@ try{
         await page.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated',null,{timeout:90000});
         assert.ok(await page.evaluate(key=>caches.has(key),key));
         if(upgrade)finish=await cutover(upgrade,page,url);
+        if(unavailable){
+            const script=coreAssets.find(x=>x.startsWith('assets/experience-worker-')&&x.endsWith('.js'));
+            assert.ok(script);
+            assert.equal(await page.evaluate(async ({key,script})=>
+                (await caches.open(key)).delete(script),{key,script}),true);
+        }
         await context.setOffline(true);
         if(!upgrade){
             await page.reload();
@@ -71,18 +78,23 @@ try{
     await show('.commission-log');
     const used=page.locator('[data-worker-used]').first();
     await used.waitFor({state:'attached'});
-    assert.equal(await used.getAttribute('data-worker-used'),'true');
+    assert.equal(await used.getAttribute('data-worker-used'),String(!unavailable));
+    await show('.ui2-candidates-grid button');
     const rows=await page.evaluate(()=>globalThis.workerReplies);
     const lookup=name=>{
         const paths=coreAssets.filter(f=>f.startsWith('assets/'+name+'-worker-')&&f.endsWith('.js'));
         assert.equal(paths.length,1);
         const [row]=rows.filter(x=>x.file===url+paths[0]);
-        assert.ok(row&&row.module&&row.errors===0,name);
+        assert.ok(row?.module,name);
+        assert.equal(row.errors,unavailable&&name==='experience'?1:0,name);
         return {path:paths[0],hash:sha(readFileSync(dir+'/'+paths[0])),...row};
     };
     const save=lookup('save-encoder'),advice=lookup('experience');
     assert.ok(save.encoded.includes(JSON.parse(content).stateHash));
-    assert.ok(advice.jobs.some(n=>Number.isInteger(n)&&n>0));
+    if(unavailable){
+        assert.deepEqual(advice.jobs,[]);
+        console.log('Missing Worker, first draft automatically recovered',await used.innerText());
+    }else assert.ok(advice.jobs.some(n=>Number.isInteger(n)&&n>0));
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({engine:win.engine,version:win.version,offline,key,save,advice,errors},null,2));
     await finish?.();

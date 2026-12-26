@@ -76,3 +76,5 @@ node harness/m6/qualification/file-import.mjs
     node harness/m6/qualification/module-workers.mjs chrome ../artifacts/new-successor
 
 用当前生产游戏和合成后继版本测试跨代加载。后继版本运行同一份离线脚本但清单与部署文件不相交。另一标签激活更新后断网，旧页面首次导入、签约及派工，核对两个 Worker 的回复。新页面不得从前代缓存取得旧脚本，关闭旧页后旧缓存应回收。最后一个参数是新目录，省略时仍做同版冷刷新。
+
+另可加参数 --missing-advice 替代后继目录。只从隔离浏览器的临时缓存移除派工脚本，断网刷新、导入及签约后直接打开派工。要求首次草稿已有可选建议并标记本地计算，保存 Worker 仍收到有效结果。
