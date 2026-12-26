@@ -1,5 +1,6 @@
-// Run at the repository root after pnpm check. Use a temporary Chrome context and a memory-only Web build.
-import {openWindow,serve} from '../../phase2/vf5-local.mjs';
+// Run at the repository root after pnpm check. Use a temporary browser context and a memory-only Web build.
+import {browserWindow} from './runtime.mjs';
+import {serve} from '../../phase2/vf5-local.mjs';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {resolve} from 'node:path';
@@ -31,7 +32,7 @@ const compiled=await build({root:web,configFile:false,publicDir:false,logLevel:'
 const host=await serve({local:{dir:web,files:{}}});
 let win;
 try{
-    win=await openWindow(true);
+    win=await browserWindow(process.argv[2]);
     const {page}=win;
     await page.route('**/r14.html',route=>route.fulfill({contentType:'text/html',body:'<title>R14</title>'}));
     await page.goto(host.url('local','replay')+'r14.html');
@@ -43,7 +44,7 @@ try{
         return {hash:await hashBrowser(c),wrong};
     },start);
     assert.deepEqual(meta,{hash:hash(c),wrong:'INCOMPATIBLE_SAVE'});
-    console.log('Chrome',win.env.browser,c.version,meta.hash,hashRules(c),meta.wrong);
+    console.log(win.engine,win.version,c.version,meta.hash,hashRules(c),meta.wrong);
     for(const name of ['success','failure','decline','breach']){
         const text=read(name),expected=restore(c,text),initial=restore(c,start);
         assert.deepEqual(expected.baseSnapshot,initial.baseSnapshot);

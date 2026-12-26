@@ -74,3 +74,7 @@ pnpm sim:city replay --profile full --file saves/first-run.json
 - seeds/*.json.gz 内含原始种子、真实现金路线公共命令、各章前缀长度、起点槽、状态摘要、各策略命令和终局摘要。无起点的行保留原因。完整命令为 prefix 的前 origin.prefix 条后接本行 commands。
 - runs.csv 每次尝试一行。货币为分，购入 T 用百分之一 T，保留分摊产生的半分。event-trace.jsonl 含角色、城市事件、项目贡献、救火来源、FIFO、调查以及损失恢复。连续两次落标的恢复时长为随后首次已结槽净偿付资金超过两败时与零两者较大值所用槽数。
 - summary.json 保留未达、破产和零投标。pairs.csv 的差值方向为 a 减 b，缺失不填零，未入选场景保留空比较。verified.json 列出已重新执行的首例、最差和破产代表。可用 `pnpm sim:city replay --profile full --file PATH` 复查 replays 中的游戏存档。带 diagnostic 后缀的是失败命令记录，不能当作成功存档。
+
+## 双浏览器重放
+
+运行 node harness/m6/scenarios/browser.mjs 可在本机 Chrome 中重放。附加 webkit 参数可在 Playwright 的 WebKit 中复验同一命令。PHASE2_PLAYWRIGHT 指向 Playwright 包目录，PLAYWRIGHT_BROWSERS_PATH 可指定已安装的浏览器目录。两项均为桌面引擎抽检。
