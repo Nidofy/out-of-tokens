@@ -1,0 +1,21 @@
+{
+  "base": "f8f27f86d42722a11a67087c22dc0dfe0077d721",
+  "target": "17f46f7afd6e6b9db4eafa4f390efe8d8f99679c",
+  "stage": "R15d",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/await-reading.mjs",
+    "harness/m6/qualification/offline.mjs",
+    "harness/m6/qualification/three-versions.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/qualification/offline.mjs ../artifacts/p2-3f9dd43-24ab/tree/apps/web/dist",
+    "node harness/m6/qualification/three-versions.mjs"
+  ]
+}
