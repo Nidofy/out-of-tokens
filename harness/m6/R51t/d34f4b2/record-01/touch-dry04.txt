@@ -1,0 +1,92 @@
+warning Service Worker registration blocked by Playwright
+warning The resource http://127.0.0.1:4179/assets/index-BlxqXC0g.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it wasn't preloaded for nothing.
+BEFORE [
+  false,
+  '<input type="file" accept="application/json,.json">',
+  ' the original. Verify complete 0.16.0 and 0.16.4 saves before transferring to an empty manual slot.\n' +
+    '\n' +
+    'Manual saves\n' +
+    'Manual slot 1\n' +
+    'Empty\n' +
+    'Save\n' +
+    'Load\n' +
+    'Manual slot 2\n' +
+    'Empty\n' +
+    'Save\n' +
+    'Load\n' +
+    'Manual slot 3\n' +
+    'Empty\n' +
+    'Save\n' +
+    'Load\n' +
+    'Automatic save\n' +
+    '\n' +
+    'Saved by the game. Load is available when a record exists.\n' +
+    '\n' +
+    'Autosave\n' +
+    'Empty\n' +
+    'Load\n' +
+    'Backups (Last 5 boundary nodes)\n' +
+    'File backups\n' +
+    'Export current progress\n' +
+    'Import file\n' +
+    'Migrate legacy file'
+]
+error Failed to load resource
+error Failed to load resource
+log probe: file input ["chapter-2.json","application/json",29454,48,"NotFoundError: The object can not be found here."]
+log probe: file change ["chapter-2.json","application/json",29454,29454,"{\n  \"schemaVersion\": 1,\n  \"engineVersion\": \"0.17.0\",\n  \"cont"]
+modal [
+  'Saves and backups\n' +
+    '×\n' +
+    '\n' +
+    'Action: The object can not be found here.\n' +
+    '\n' +
+    '×\n' +
+    '\n' +
+    '3 manual slots, 1 autosave, and 5 recent day-end or boundary backups. Conflicts keep the original. Verify complete 0.16.0 and 0.16.4 saves before transferring to an empty manual slot.\n' +
+    '\n' +
+    'Manual saves\n' +
+    'Manual slot 1\n' +
+    'Empty\n' +
+    'Save\n' +
+    'Load\n' +
+    'Manual slot 2\n' +
+    'Empty\n' +
+    'Save\n' +
+    'Load\n' +
+    'Manual slot 3\n' +
+    'Empty\n' +
+    'Save\n' +
+    'Load\n' +
+    'Automatic save\n' +
+    '\n' +
+    'Saved by the game. Load is available when a record exists.\n' +
+    '\n' +
+    'Autosave\n' +
+    'Empty\n' +
+    'Load\n' +
+    'Backups (Last 5 boundary nodes)\n' +
+    'File backups\n' +
+    'Export current progress\n' +
+    'Import file\n' +
+    'Migrate legacy file'
+]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('.ui2-hud-save-pill[data-save-kind=saved]') to be visible
+
+    at stored (D:\Documents\FeiyangChen\devApps\ai-game\artifacts\m6-8ab4175-dry\tree\harness\m6\qualification\web-archive.mjs:41:68)
+    at restored (D:\Documents\FeiyangChen\devApps\ai-game\artifacts\m6-8ab4175-dry\tree\harness\m6\qualification\web-archive.mjs:55:22)
+    at play (D:\Documents\FeiyangChen\devApps\ai-game\artifacts\m6-8ab4175-dry\tree\harness\m6\qualification\web-archive.mjs:130:15)
+    at async file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/m6-8ab4175-dry/tree/harness/m6/qualification/web-archive.mjs:197:52 {
+  log: [
+    "  - waiting for locator('.ui2-hud-save-pill[data-save-kind=saved]') to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.16.0

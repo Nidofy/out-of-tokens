@@ -1,0 +1,94 @@
+warning Service Worker registration blocked by Playwright
+BEFORE [
+  false,
+  '<input type="file" accept="application/json,.json">',
+  ' the original. Verify complete 0.16.0 and 0.16.4 saves before transferring to an empty manual slot.\n' +
+    '\n' +
+    'Manual saves\n' +
+    'Manual slot 1\n' +
+    'Empty\n' +
+    'Save\n' +
+    'Load\n' +
+    'Manual slot 2\n' +
+    'Empty\n' +
+    'Save\n' +
+    'Load\n' +
+    'Manual slot 3\n' +
+    'Empty\n' +
+    'Save\n' +
+    'Load\n' +
+    'Automatic save\n' +
+    '\n' +
+    'Saved by the game. Load is available when a record exists.\n' +
+    '\n' +
+    'Autosave\n' +
+    'Empty\n' +
+    'Load\n' +
+    'Backups (Last 5 boundary nodes)\n' +
+    'File backups\n' +
+    'Export current progress\n' +
+    'Import file\n' +
+    'Migrate legacy file'
+]
+log probe: file input ["chapter-2.json","application/json",29454,29454,"{\n  \"schemaVersion\": 1,\n  \"engineVersion\": \"0.17.0\",\n  \"cont"]
+log probe: file change ["chapter-2.json","application/json",29454,29454,"{\n  \"schemaVersion\": 1,\n  \"engineVersion\": \"0.17.0\",\n  \"cont"]
+warning The resource http://127.0.0.1:4179/assets/index-BlxqXC0g.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it wasn't preloaded for nothing.
+warning Service Worker registration blocked by Playwright
+chapter-2 { width: 390, height: 844, overflow: 0, pointers: 0, ratio: 2 }
+modal [
+  'Silicon Metro\n' +
+    '×\n' +
+    'Day 23 · Afternoon\n' +
+    '中文\n' +
+    'Advance\n' +
+    'Campus\n' +
+    'Silicon Metro\n' +
+    'Directory\n' +
+    '2 clients · 2 rival studios\n' +
+    'This week · Steady demand\n' +
+    'Next week · Budget cuts\n' +
+    'Due next\n' +
+    'Old Street Books\n' +
+    'Offline Catalog\n' +
+    'Submit before · Slot 101\n' +
+    '12 slots left ›\n' +
+    'This week in town\n' +
+    '\n' +
+    'Slot 89\n' +
+    'Rush Order Works · Maintenance started\n' +
+    '\n' +
+    'Slot 89\n' +
+    'Artisan Geek Lab · Maintenance started\n' +
+    '\n' +
+    'Clients and studios\n' +
+    'Districts\n' +
+    'List\n' +
+    'Old Street Books\n' +
+    'Trust 50\n' +
+    'Lin’s Tea\n' +
+    'Trust 50\n' +
+    'Artisan Geek Lab\n' +
+    'Steady\n' +
+    'Rush Order Works\n' +
+    'Steady'
+]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(metrics.pointers>0)
+
+    at shot (file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/m6-8ab4175-dry/tree/harness/m6/qualification/web-archive.mjs:110:20)
+    at async play (file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/m6-8ab4175-dry/tree/harness/m6/qualification/web-archive.mjs:145:9)
+    at async file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/m6-8ab4175-dry/tree/harness/m6/qualification/web-archive.mjs:197:52 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.16.0

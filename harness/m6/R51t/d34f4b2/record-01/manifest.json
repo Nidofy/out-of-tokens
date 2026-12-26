@@ -1,0 +1,25 @@
+{
+  "base": "3dcc75e325730a592d054d213723bf8cb4b02796",
+  "target": "d34f4b24f01efc6b71048d56a462985c93ee0ef7",
+  "stage": "R51t",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/README.md",
+    "harness/m6/qualification/sign.mjs",
+    "harness/m6/qualification/web-archive.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node scripts/city/package.mjs ../artifacts/m6-017-r51t-preview preview",
+    "Expand-Archive -LiteralPath ../artifacts/m6-017-r51t-preview/Out-of-Tokens-0.17.0-web-preview.zip -DestinationPath ../artifacts/m6-017-r51t-preview/verified",
+    "node harness/m6/qualification/web-archive.mjs ../artifacts/m6-017-r51t-preview/verified/Out-of-Tokens-0.17.0-web-preview ../artifacts/check-r51t-desktop",
+    "node harness/m6/qualification/web-archive.mjs ../artifacts/m6-017-r51t-preview/verified/Out-of-Tokens-0.17.0-web-preview ../artifacts/check-r51t-touch-chrome touch-chrome",
+    "node harness/m6/qualification/web-archive.mjs ../artifacts/m6-017-r51t-preview/verified/Out-of-Tokens-0.17.0-web-preview ../artifacts/check-r51t-touch-webkit touch-webkit",
+    "node harness/m6/R51t/d34f4b2/record-01/file-probe.mjs ../artifacts/m6-017-r51t-preview/verified/Out-of-Tokens-0.17.0-web-preview/examples/chapter-2.json"
+  ]
+}
