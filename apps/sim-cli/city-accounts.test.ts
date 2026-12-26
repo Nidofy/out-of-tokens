@@ -1,0 +1,48 @@
+import {expect,test} from 'vitest';
+import {createInitialState,dispatchCommand} from 'oot-core';
+import {loadCityCandidate} from 'oot-content';
+import {accounts,cents} from './src/city-accounts.js';
+import {chapterStarts,episode} from './src/city-episode.js';
+import {policyFor} from './src/city-market-policy.js';
+import {meters} from './src/city-measures.js';
+const c=loadCityCandidate(),initial=createInitialState(c,41);
+
+test('B01 · opening balance, FIFO split across batches, residual cost and corrupted inventory',()=>{
+    const a=dispatchCommand(initial,{type:'buy',amount:7},c).state;
+    const b=dispatchCommand(a,{type:'buy',amount:11},c).state;
+    b.resources.push({slot:0,job:'ordinary',character:'qwen',mode:'cloud',units:11.01,
+        quota:1,purchased:10.01,electricity:0});
+    b.purchased=7.99;
+    const x=accounts(a,b);
+    expect([x.buys,x.paid,x.inventory]).toEqual([550,1001,799]);
+    expect(x.lots.map(l=>l.uses[0]?.amount)).toEqual([700,301]);
+    expect(()=>accounts(a,{...b,purchased:8})).toThrow('inventory');
+    expect(()=>accounts(a,{...b,cash:b.cash+1})).toThrow('cash');
+});
+
+test('B01 · the 28-entry news feed cannot truncate decisions or double charge operating costs',()=>{
+    const start=chapterStarts(c,initial,2).starts.get(2)!;
+    const m=meters(c,start.state);
+    const actual:string[]=[];
+    const run=episode(c,start,240,policyFor('intel'),(...args)=>{
+        m.audit(...args);
+        actual.push(...args[2].events.filter(e=>e.type==='BidEvaluated').map(e=>e.message));
+    });
+    const summary=m.finish(run),d=summary.details;
+    expect(run.reason).toBe('limit');
+    expect(d.events.length).toBeGreaterThan(28);
+    expect(d.events.filter(e=>e[1]==='BidEvaluated')).toHaveLength(actual.length);
+    expect(d.ledger.flow).toBe(cents(run.state.cash-start.state.cash));
+    expect(d.ledger.paid+d.ledger.inventory).toBe(cents(start.state.purchased)+d.ledger.buys*2);
+    expect(d.ledger.entries.some(e=>e.purchased>0)).toBe(true);
+    expect(d.ledger.entries.some(e=>e.power>0)).toBe(true);
+    for(const p of d.ledger.entries)
+        expect(p.contribution).toBe(p.advance+p.net+p.breach+p.incident+p.event-p.outstanding-p.purchased*.5-p.power);
+    for(const x of Object.values(d.roles)){
+        expect(x.work+x.report+x.defense+x.recovery).toBeLessThanOrEqual(x.slots);
+        expect(x.city).toBeLessThanOrEqual(x.work);
+    }
+    expect(summary.scouts).toBeGreaterThan(0);
+    expect(d.tenders.filter(t=>t.scout)).toHaveLength(summary.scouts);
+    expect(d.tenders.filter(t=>t.win)).toHaveLength(summary.wins);
+},20000);
