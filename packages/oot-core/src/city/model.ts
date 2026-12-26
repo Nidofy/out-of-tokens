@@ -189,7 +189,12 @@ export interface IntelReport {
     observedAtSlot: number; expiresAtSlot: number; confidencePermille: number; evidenceId: string;
     payload: { budgetCents?: [number, number]; tags: string[]; constraints: string[]; riskKeys: string[]; intentBand?: string };
 }
+export interface CityLead {
+    id:string;version:number;tenderId:string;actorId:string;actorVersion:string;
+    postedAt:number;expiresAt:number;status:'new'|'inspected'|'kept'|'rested';
+}
 export interface CityState {
+    lead?:CityLead;
     attendance?: Record<string,{owner:string;position:number;until:number;energyBefore:number;energyAfter:number}>;
     schemaVersion: 1; unlockedAtSlot: number; lastResolvedSlot: number; nextSerial: number;
     rng: CityRng; market: MarketState; organizations: Record<string, OrganizationState>;

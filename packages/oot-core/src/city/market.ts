@@ -1,3 +1,5 @@
+import {shareLead} from './leads.js';
+
 import type {State,Content,DomainEvent} from '../model.js';
 import type {CityState,TenderState} from './model.js';
 import {createCityRng} from './rng.js';
@@ -149,5 +151,6 @@ export function resolveMarket(s:State,c:Content,events:DomainEvent[]){
         publishLoad(city,slot);
     }
     if((slot-city.unlockedAtSlot)%rules(c).cadence.intervalSlots===0)post(s,c,events);
+    shareLead(s,c,events);
     city.lastResolvedSlot=slot;
 }

@@ -26,3 +26,5 @@ export {observeFallback} from './chapter-goal.js';
 
 export {planCity,cityOrder,type PlanKind} from './city/preview.js';
 export {advanceOf,reworkOf,penaltyOf,effectiveTerms} from './city/contract.js';
+
+export {currentLead} from './city/leads.js';

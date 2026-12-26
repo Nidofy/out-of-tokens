@@ -1,3 +1,5 @@
+import {respondLead} from './leads.js';
+
 import type {Content,DomainEvent,State} from '../model.js';
 import type {CityCommand,TenderState} from './model.js';
 import {eligibleHeads,reserveAttendance,reserveDemo} from './availability.js';
@@ -29,7 +31,11 @@ function recentBreach(s:State){
 }
 export function dispatchCity(s:State,c:Content,cmd:CityCommand,events:DomainEvent[],pay:Pay,preview=false){
     const city=s.campaign?.city,r=rules(c);
-    check(city&&cmd.action!=='respond-lead'&&r.actions.includes(cmd.action),'CITY_LOCKED');
+    check(city&&r.actions.includes(cmd.action),'CITY_LOCKED');
+    if(cmd.action==='respond-lead'){
+        check(r.life,'CITY_LOCKED');
+        return respondLead(s,cmd,events);
+    }
     check(Object.hasOwn(city.tenders,cmd.tenderId),'UNKNOWN_TENDER');
     const t=city.tenders[cmd.tenderId]!;
     check(t.version===cmd.expectedVersion,'STALE_TENDER');

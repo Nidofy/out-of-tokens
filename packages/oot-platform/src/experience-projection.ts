@@ -1,4 +1,4 @@
-import {tenderDefinition,hearingCeiling,defenseOptions,publicPricing,cityOrder,planCity,advanceOf,penaltyOf,reworkOf,effectiveTerms} from 'oot-core';
+import {tenderDefinition,currentLead,hearingCeiling,defenseOptions,publicPricing,cityOrder,planCity,advanceOf,penaltyOf,reworkOf,effectiveTerms} from 'oot-core';
 import type {PlanKind,CityState,OrganizationDef,TenderState} from 'oot-core';
 import type {ScoutDraft,DemoBidDraft,AnswerDraft,CityPublicView,CityContractSummary,CityOrgView,CityReceiptView} from './experience-contract.js';
 import {createInitialState,dispatchCommand,getViewModel,restEligible} from 'oot-core';
@@ -193,11 +193,14 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
     const city=s.campaign?.city,spec=c.campaign?.city,r=spec?.rules;
     if(!city||!spec||!r)return null;
     const order=cityOrder(s,c),slot=s.absoluteSlot;
+    const lead=currentLead(city,slot);
     const receipts=(city.receiptIndex??[]).map(e=>receipt(s,c,city.tenders[e.tenderId!]!,e));
     const tenders=order.tenders.map(id=>city.tenders[id]!);
     const trips=Object.values(city.deployments).filter(x=>x.status==='active').sort(byId);
     return {contract:identity.contract,contentVersion:identity.contentVersion,lineageId:identity.lineageId,
         revision:identity.revision,cityContract:1,slot,
+        ...(lead?{lead:{leadId:lead.id,leadVersion:lead.version,tenderId:lead.tenderId,actorId:lead.actorId,
+            actorVersion:lead.actorVersion,postedAt:lead.postedAt,expiresAt:lead.expiresAt,kept:lead.status==='kept'}}:{}),
         week:{start:city.market.week*28,trendKeys:[...city.market.currentTrend],nextWeekKeys:[...city.market.nextTrend]},
         todos:order.todos,orgs:order.orgs.map(id=>organization(city,spec.organizations.find(x=>x.id===id)!,receipts)),
         tenders:tenders.map(t=>{

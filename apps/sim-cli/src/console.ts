@@ -111,6 +111,7 @@ pnpm sim:city replay --profile full --file INPUT
 
 status 查看工作台和本章目标，view 查看完整公开战役，city 查看公告、尽调结论和回执。
 campaign ACTION ID [TARGET]   任意合法战役、办公室或城市指令也可逐行输入 JSON
+respond-lead LEAD_ID inspect|keep|rest   留言不自动派工，查看后另行决定。
 scout ID ACTOR [FOCUS]        tech-dd 技术尽调 / coffee-chat 客户拜访 / market-research 同行调研
 start-demo ID STYLE [TIER] ACTOR:MODE [ACTOR:MODE]  例 start-demo city:1:1 technical deep kimi:local
 TIER 可用 concept、standard（默认）或 deep。报价 800–1400‰，步幅 10‰，以每单公开上限为准。
@@ -163,6 +164,14 @@ export function parseFullLine(line:string,game:GameSession):unknown{
         if(words.length!==1)throw Error('INVALID_CAMPAIGN_COMMAND');
         return {type:'campaign',action:verb,id:words[0]};
     }
+    if(verb==='respond-lead'){
+        const [id,choice]=words;
+        if(!id||!choice||words.length!==2)throw Error('INVALID_CITY_COMMAND');
+        const [leadId,version,...extra]=id.split('@'),lead=game.getCityView()?.lead;
+        if(extra.length||version!==undefined&&!/^\d+$/.test(version))throw Error('INVALID_CITY_COMMAND');
+        if(!lead||lead.leadId!==leadId)throw Error('UNKNOWN_LEAD');
+        return {type:'city',action:verb,leadId,expectedVersion:version===undefined?lead.leadVersion:Number(version),choice};
+    }
     if(!verb||!tenderActions.includes(verb))return parseLine(line,6);
     const [id,...args]=words;
     if(!id)throw Error('INVALID_CITY_COMMAND');
@@ -208,6 +217,7 @@ export function fullStatus(game:GameSession){
     if(v.nextFallbackCheckSlot!==null)lines.push('下次保底检查 '+v.nextFallbackCheckSlot);
     if(!city)lines.push('城市尚未解锁。输入 view 查看战役、伙伴和项目。');
     else{
+        if(city.lead)lines.push('千问的留言 '+city.lead.leadId+' → '+city.lead.tenderId+' 截止槽 '+city.lead.expiresAt+(city.lead.kept?' 已保留':''));
         for(const t of city.tenders.filter(t=>t.actions.length||t.closeSlot>city.slot)){
             lines.push(t.tenderId+'@'+t.tenderVersion+' '+t.deliverableKey+' '+t.status+
                 (t.kind==='public'?' 最后投标槽 '+t.lastSubmitSlot:'')+'  '+t.actions.join(' '));

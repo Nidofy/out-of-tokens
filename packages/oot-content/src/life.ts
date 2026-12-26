@@ -5,7 +5,7 @@ const family=(id:'retrieval-kit'|'storyboard-kit',software:'rag'|'prompt',proof:
     z.strictObject({id:z.literal(id),software:z.literal(software),proof:z.literal(proof),templates:z.array(z.string()).length(3)});
 const life=z.strictObject({
     version:z.literal('city-v4'),
-    lead:z.strictObject({actor:z.literal('qwen'),minEnergy:z.literal(10),
+    lead:z.strictObject({actor:z.literal('qwen'),minEnergy:z.literal(30),
         templates:z.tuple([z.literal('book-offline'),z.literal('commons-schema')])}),
     families:z.tuple([family('retrieval-kit','rag','dedup'),family('storyboard-kit','prompt','storyboard')]),
     uses:z.literal(2),preparationPermille:z.literal(200),scopePermille:z.literal(50),
