@@ -1,0 +1,127 @@
+{
+  "chapter2/intel/wide": {
+    "totals": {
+      "reports": 5616,
+      "switchedKnown": 5615,
+      "switched": 1469,
+      "repricedKnown": 5608,
+      "repriced": 3863,
+      "abstainedKnown": 5616,
+      "abstained": 8,
+      "changed": 5334
+    },
+    "distributions": {}
+  },
+  "chapter3/intel/wide": {
+    "totals": {
+      "reports": 4663,
+      "switchedKnown": 4623,
+      "switched": 686,
+      "repricedKnown": 4582,
+      "repriced": 3554,
+      "abstainedKnown": 4583,
+      "abstained": 1,
+      "changed": 4241,
+      "awaitingClose": 80
+    },
+    "distributions": {}
+  },
+  "chapter4/intel/wide": {
+    "totals": {
+      "reports": 4854,
+      "switchedKnown": 4822,
+      "switched": 723,
+      "repricedKnown": 4766,
+      "repriced": 3694,
+      "abstainedKnown": 4767,
+      "abstained": 1,
+      "changed": 4418,
+      "awaitingClose": 87
+    },
+    "distributions": {}
+  },
+  "controlled/narrow": {
+    "totals": {
+      "n": 698,
+      "skipped": 0,
+      "priceKnown": 698,
+      "priceChanged": 341,
+      "styleKnown": 698,
+      "styleChanged": 0,
+      "participatedKnown": 698,
+      "participatedChanged": 0,
+      "informed_empty": 0,
+      "informed_won": 564,
+      "informed_unawarded": 0,
+      "informed_assessed": 698,
+      "informed_participated": 698,
+      "immediate_empty": 0,
+      "immediate_won": 564,
+      "immediate_unawarded": 0,
+      "immediate_assessed": 698,
+      "immediate_participated": 698,
+      "delay_empty": 0,
+      "delay_won": 564,
+      "delay_unawarded": 0,
+      "delay_assessed": 698,
+      "delay_participated": 698
+    },
+    "distributions": {}
+  },
+  "controlled/wide": {
+    "totals": {
+      "n": 997,
+      "skipped": 1,
+      "priceKnown": 988,
+      "priceChanged": 303,
+      "styleKnown": 996,
+      "styleChanged": 681,
+      "participatedKnown": 997,
+      "participatedChanged": 0,
+      "informed_empty": 0,
+      "informed_won": 892,
+      "informed_unawarded": 0,
+      "informed_assessed": 997,
+      "informed_participated": 988,
+      "immediate_empty": 0,
+      "immediate_won": 597,
+      "immediate_unawarded": 0,
+      "immediate_assessed": 997,
+      "immediate_participated": 995,
+      "delay_empty": 0,
+      "delay_won": 701,
+      "delay_unawarded": 0,
+      "delay_assessed": 997,
+      "delay_participated": 988
+    },
+    "distributions": {}
+  },
+  "natural/intel/wide": {
+    "totals": {
+      "reports": 3860,
+      "switchedKnown": 3859,
+      "switched": 1228,
+      "repricedKnown": 3814,
+      "repriced": 2435,
+      "abstainedKnown": 3822,
+      "abstained": 8,
+      "changed": 3665,
+      "awaitingClose": 38
+    },
+    "distributions": {}
+  },
+  "stress/intel/wide": {
+    "totals": {
+      "reports": 9605,
+      "switchedKnown": 9594,
+      "switched": 2075,
+      "repricedKnown": 9343,
+      "repriced": 6772,
+      "abstainedKnown": 9354,
+      "abstained": 11,
+      "changed": 8852,
+      "awaitingClose": 251
+    },
+    "distributions": {}
+  }
+}

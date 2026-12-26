@@ -1,0 +1,17 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ✓ apps/dsh/host.test.ts > Host fetch adapter preserves the browser receiver 5ms
+ ✓ apps/dsh/host.test.ts > Three separate processes contend for exactly one initial revision 634ms
+ ✓ apps/dsh/host.test.ts > Host CAS serializes independent owners and atomically rotates five backups 157ms
+ ✓ apps/dsh/host.test.ts > Invalid, incompatible and corrupted saves cannot replace a valid file 44ms
+ ✓ apps/dsh/host.test.ts > Cancellation and disposal do not reopen an owner or alter another namespace 8ms
+ ✓ apps/dsh/host.test.ts > Lost write response blocks further writes until explicit read-only reconciliation 4ms
+ ✓ apps/dsh/host.test.ts > Authenticated route contract serves game and CAS while foreign namespaces fall through 345ms
+ ✓ apps/dsh/host.test.ts > Host refuses foreign origin, malformed JSON and unsupported methods 303ms
+ ✓ apps/dsh/host.test.ts > Host unload cancels incomplete request bodies and leaves neighboring routes usable 330ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  00:49:18
+   Duration  3.04s (transform 557ms, setup 0ms, import 955ms, tests 1.83s, environment 0ms)

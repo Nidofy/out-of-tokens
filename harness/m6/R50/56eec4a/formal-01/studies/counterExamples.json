@@ -1,0 +1,1152 @@
+{
+  "wide/close/immediate": {
+    "seed": 270001,
+    "tender": "city:1:1",
+    "slot": 93,
+    "client": "book-house",
+    "range": [
+      900,
+      1100
+    ],
+    "focus": "tech-dd",
+    "immediate": {
+      "id": "city:1:1",
+      "slot": 109,
+      "liquid": 532099,
+      "bankrupt": false,
+      "status": "signed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 88,
+      "quality": 96,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 1000,
+      "until": 109,
+      "delta": 139380
+    },
+    "informed": {
+      "id": "city:1:1",
+      "slot": 109,
+      "liquid": 352862,
+      "bankrupt": false,
+      "status": "signed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 91,
+      "quality": 95,
+      "crew": [
+        "kimi"
+      ],
+      "style": "technical",
+      "price": 1000,
+      "until": 109,
+      "delta": -39857
+    },
+    "delay": {
+      "id": "city:1:1",
+      "slot": 109,
+      "liquid": 352862,
+      "bankrupt": false,
+      "status": "signed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 88,
+      "quality": 95,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 1000,
+      "until": 109,
+      "delta": -39857
+    }
+  },
+  "wide/28/immediate": {
+    "seed": 270001,
+    "tender": "city:1:1",
+    "slot": 93,
+    "client": "book-house",
+    "range": [
+      900,
+      1100
+    ],
+    "focus": "tech-dd",
+    "immediate": {
+      "id": "city:1:1",
+      "slot": 121,
+      "liquid": 585814,
+      "bankrupt": false,
+      "status": "fulfilled",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 88,
+      "quality": 96,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 1000,
+      "until": 121,
+      "delta": 193095
+    },
+    "informed": {
+      "id": "city:1:1",
+      "slot": 121,
+      "liquid": 485036,
+      "bankrupt": false,
+      "status": "fulfilled",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 91,
+      "quality": 95,
+      "crew": [
+        "kimi"
+      ],
+      "style": "technical",
+      "price": 1000,
+      "until": 121,
+      "delta": 92317
+    },
+    "delay": {
+      "id": "city:1:1",
+      "slot": 121,
+      "liquid": 485036,
+      "bankrupt": false,
+      "status": "fulfilled",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 88,
+      "quality": 95,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 1000,
+      "until": 121,
+      "delta": 92317
+    }
+  },
+  "wide/end/informed": {
+    "seed": 270001,
+    "tender": "city:1:1",
+    "slot": 93,
+    "client": "book-house",
+    "range": [
+      900,
+      1100
+    ],
+    "focus": "tech-dd",
+    "immediate": {
+      "id": "city:1:1",
+      "slot": 333,
+      "liquid": 13938185,
+      "bankrupt": false,
+      "status": "fulfilled",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 88,
+      "quality": 96,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 1000,
+      "until": 333,
+      "delta": 13545466
+    },
+    "informed": {
+      "id": "city:1:1",
+      "slot": 333,
+      "liquid": 14094722,
+      "bankrupt": false,
+      "status": "fulfilled",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 91,
+      "quality": 95,
+      "crew": [
+        "kimi"
+      ],
+      "style": "technical",
+      "price": 1000,
+      "until": 333,
+      "delta": 13702003
+    },
+    "delay": {
+      "id": "city:1:1",
+      "slot": 333,
+      "liquid": 14094722,
+      "bankrupt": false,
+      "status": "fulfilled",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 88,
+      "quality": 95,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 1000,
+      "until": 333,
+      "delta": 13702003
+    }
+  },
+  "price/worse": {
+    "seed": 270001,
+    "tender": "city:1:4",
+    "slot": 180,
+    "speaker": "claude",
+    "base": {
+      "id": "mistral",
+      "style": "local",
+      "price": 1000,
+      "cost": 800,
+      "units": 8000,
+      "slots": 1,
+      "quality": 84,
+      "won": true,
+      "score": 82
+    },
+    "other": {
+      "id": "mistral",
+      "style": "local",
+      "price": 1100,
+      "cost": 800,
+      "units": 8000,
+      "slots": 1,
+      "quality": 84,
+      "won": false,
+      "score": 78
+    },
+    "team": [
+      {
+        "character": "mistral",
+        "mode": "local",
+        "role": "worker"
+      }
+    ],
+    "option": "quote-later"
+  },
+  "narrow/close/immediate": {
+    "seed": 270002,
+    "tender": "city:1:6",
+    "slot": 313,
+    "client": "infra",
+    "range": [
+      800,
+      850
+    ],
+    "focus": "coffee-chat",
+    "immediate": {
+      "id": "city:1:6",
+      "slot": 329,
+      "liquid": 6323143,
+      "bankrupt": false,
+      "status": "signed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 92,
+      "quality": 95,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 830,
+      "until": 329,
+      "delta": 1032444
+    },
+    "informed": {
+      "id": "city:1:6",
+      "slot": 329,
+      "liquid": 6247633,
+      "bankrupt": false,
+      "status": "signed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 92,
+      "quality": 95,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 840,
+      "until": 329,
+      "delta": 956934
+    },
+    "delay": {
+      "id": "city:1:6",
+      "slot": 329,
+      "liquid": 6247633,
+      "bankrupt": false,
+      "status": "signed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 92,
+      "quality": 95,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 830,
+      "until": 329,
+      "delta": 956934
+    }
+  },
+  "narrow/28/informed": {
+    "seed": 270002,
+    "tender": "city:1:6",
+    "slot": 313,
+    "client": "infra",
+    "range": [
+      800,
+      850
+    ],
+    "focus": "coffee-chat",
+    "immediate": {
+      "id": "city:1:6",
+      "slot": 341,
+      "liquid": 6872417,
+      "bankrupt": false,
+      "status": "signed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 92,
+      "quality": 95,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 830,
+      "until": 341,
+      "delta": 1581718
+    },
+    "informed": {
+      "id": "city:1:6",
+      "slot": 341,
+      "liquid": 7091953,
+      "bankrupt": false,
+      "status": "signed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 92,
+      "quality": 95,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 840,
+      "until": 341,
+      "delta": 1801254
+    },
+    "delay": {
+      "id": "city:1:6",
+      "slot": 341,
+      "liquid": 7090486,
+      "bankrupt": false,
+      "status": "signed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 92,
+      "quality": 95,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 830,
+      "until": 341,
+      "delta": 1799787
+    }
+  },
+  "narrow/end/informed": {
+    "seed": 270002,
+    "tender": "city:1:6",
+    "slot": 313,
+    "client": "infra",
+    "range": [
+      800,
+      850
+    ],
+    "focus": "coffee-chat",
+    "immediate": {
+      "id": "city:1:6",
+      "slot": 413,
+      "liquid": 10830015,
+      "bankrupt": false,
+      "status": "fulfilled",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 92,
+      "quality": 95,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 830,
+      "until": 413,
+      "delta": 5539316
+    },
+    "informed": {
+      "id": "city:1:6",
+      "slot": 413,
+      "liquid": 12139875,
+      "bankrupt": false,
+      "status": "fulfilled",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 92,
+      "quality": 95,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 840,
+      "until": 413,
+      "delta": 6849176
+    },
+    "delay": {
+      "id": "city:1:6",
+      "slot": 413,
+      "liquid": 12135219,
+      "bankrupt": false,
+      "status": "fulfilled",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 92,
+      "quality": 95,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 830,
+      "until": 413,
+      "delta": 6844520
+    }
+  },
+  "answer/better": {
+    "seed": 270002,
+    "tender": "city:1:5",
+    "slot": 293,
+    "speaker": "gemini",
+    "base": {
+      "id": "glm",
+      "style": "local",
+      "price": 980,
+      "cost": 280,
+      "units": 2800,
+      "slots": 1,
+      "quality": 75,
+      "won": false,
+      "score": 85
+    },
+    "other": {
+      "id": "glm",
+      "style": "local",
+      "price": 980,
+      "cost": 280,
+      "units": 2800,
+      "slots": 1,
+      "quality": 75,
+      "won": true,
+      "score": 87
+    },
+    "team": [
+      {
+        "character": "glm",
+        "mode": "local",
+        "role": "worker"
+      }
+    ],
+    "option": "accept-scope"
+  },
+  "wide/close/informed": {
+    "seed": 270003,
+    "tender": "city:1:1",
+    "slot": 97,
+    "client": "book-house",
+    "range": [
+      900,
+      1100
+    ],
+    "focus": "tech-dd",
+    "immediate": {
+      "id": "city:1:1",
+      "slot": 108,
+      "liquid": 377883,
+      "bankrupt": false,
+      "status": "signed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 83,
+      "quality": 83,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 1000,
+      "until": 108,
+      "delta": -16225
+    },
+    "informed": {
+      "id": "city:1:1",
+      "slot": 108,
+      "liquid": 409757,
+      "bankrupt": false,
+      "status": "signed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 85,
+      "quality": 78,
+      "crew": [
+        "kimi"
+      ],
+      "style": "technical",
+      "price": 1000,
+      "until": 108,
+      "delta": 15649
+    },
+    "delay": {
+      "id": "city:1:1",
+      "slot": 108,
+      "liquid": 409757,
+      "bankrupt": false,
+      "status": "signed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 82,
+      "quality": 78,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 1000,
+      "until": 108,
+      "delta": 15649
+    }
+  },
+  "wide/28/informed": {
+    "seed": 270003,
+    "tender": "city:1:1",
+    "slot": 97,
+    "client": "book-house",
+    "range": [
+      900,
+      1100
+    ],
+    "focus": "tech-dd",
+    "immediate": {
+      "id": "city:1:1",
+      "slot": 125,
+      "liquid": 491707,
+      "bankrupt": false,
+      "status": "failed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 83,
+      "quality": 83,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 1000,
+      "until": 125,
+      "delta": 97599
+    },
+    "informed": {
+      "id": "city:1:1",
+      "slot": 125,
+      "liquid": 502210,
+      "bankrupt": false,
+      "status": "failed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 85,
+      "quality": 78,
+      "crew": [
+        "kimi"
+      ],
+      "style": "technical",
+      "price": 1000,
+      "until": 125,
+      "delta": 108102
+    },
+    "delay": {
+      "id": "city:1:1",
+      "slot": 125,
+      "liquid": 502210,
+      "bankrupt": false,
+      "status": "failed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 82,
+      "quality": 78,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 1000,
+      "until": 125,
+      "delta": 108102
+    }
+  },
+  "wide/end/immediate": {
+    "seed": 270003,
+    "tender": "city:1:1",
+    "slot": 97,
+    "client": "book-house",
+    "range": [
+      900,
+      1100
+    ],
+    "focus": "tech-dd",
+    "immediate": {
+      "id": "city:1:1",
+      "slot": 332,
+      "liquid": 14033897,
+      "bankrupt": false,
+      "status": "failed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 83,
+      "quality": 83,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 1000,
+      "until": 332,
+      "delta": 13639789
+    },
+    "informed": {
+      "id": "city:1:1",
+      "slot": 332,
+      "liquid": 13844865,
+      "bankrupt": false,
+      "status": "failed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 85,
+      "quality": 78,
+      "crew": [
+        "kimi"
+      ],
+      "style": "technical",
+      "price": 1000,
+      "until": 332,
+      "delta": 13450757
+    },
+    "delay": {
+      "id": "city:1:1",
+      "slot": 332,
+      "liquid": 13844865,
+      "bankrupt": false,
+      "status": "failed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 82,
+      "quality": 78,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 1000,
+      "until": 332,
+      "delta": 13450757
+    }
+  },
+  "style/worse": {
+    "seed": 270004,
+    "tender": "city:1:4",
+    "slot": 172,
+    "speaker": "claude",
+    "base": {
+      "id": "minimax",
+      "style": "experience",
+      "price": 830,
+      "cost": 0,
+      "units": 5400,
+      "slots": 1,
+      "quality": 76,
+      "won": true,
+      "score": 83
+    },
+    "other": {
+      "id": "minimax",
+      "style": "technical",
+      "price": 830,
+      "cost": 0,
+      "units": 5400,
+      "slots": 1,
+      "quality": 76,
+      "won": false,
+      "score": 77
+    },
+    "team": [
+      {
+        "character": "minimax",
+        "mode": "cloud",
+        "role": "worker"
+      }
+    ],
+    "option": "quote-later"
+  },
+  "team/worse": {
+    "seed": 270004,
+    "tender": "city:1:4",
+    "slot": 172,
+    "speaker": "claude",
+    "base": {
+      "id": "minimax",
+      "style": "experience",
+      "price": 830,
+      "cost": 0,
+      "units": 5400,
+      "slots": 1,
+      "quality": 76,
+      "won": true,
+      "score": 83
+    },
+    "other": {
+      "id": "minimax",
+      "style": "experience",
+      "price": 830,
+      "cost": 0,
+      "units": 8400,
+      "slots": 1,
+      "quality": 57,
+      "won": false,
+      "score": 77
+    },
+    "team": [
+      {
+        "character": "minimax",
+        "mode": "cloud",
+        "role": "worker"
+      },
+      {
+        "character": "claude",
+        "mode": "cloud",
+        "role": "worker"
+      }
+    ],
+    "option": "quote-later"
+  },
+  "narrow/end/immediate": {
+    "seed": 270011,
+    "tender": "city:1:8",
+    "slot": 265,
+    "client": "infra",
+    "range": [
+      800,
+      850
+    ],
+    "focus": "coffee-chat",
+    "immediate": {
+      "id": "city:1:8",
+      "slot": 337,
+      "liquid": 11348420,
+      "bankrupt": false,
+      "status": "fulfilled",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 92,
+      "quality": 96,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 830,
+      "until": 337,
+      "delta": 4260172
+    },
+    "informed": {
+      "id": "city:1:8",
+      "slot": 337,
+      "liquid": 10979017,
+      "bankrupt": false,
+      "status": "fulfilled",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 93,
+      "quality": 96,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 840,
+      "until": 337,
+      "delta": 3890769
+    },
+    "delay": {
+      "id": "city:1:8",
+      "slot": 337,
+      "liquid": 10973851,
+      "bankrupt": false,
+      "status": "fulfilled",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 92,
+      "quality": 96,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 830,
+      "until": 337,
+      "delta": 3885603
+    }
+  },
+  "narrow/close/informed": {
+    "seed": 270012,
+    "tender": "city:1:4",
+    "slot": 197,
+    "client": "commons",
+    "range": [
+      800,
+      850
+    ],
+    "focus": "coffee-chat",
+    "immediate": {
+      "id": "city:1:4",
+      "slot": 213,
+      "liquid": 3317566,
+      "bankrupt": false,
+      "status": "signed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 78,
+      "quality": 86,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 830,
+      "until": 213,
+      "delta": 959235
+    },
+    "informed": {
+      "id": "city:1:4",
+      "slot": 213,
+      "liquid": 3326381,
+      "bankrupt": false,
+      "status": "signed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 79,
+      "quality": 86,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 840,
+      "until": 213,
+      "delta": 968050
+    },
+    "delay": {
+      "id": "city:1:4",
+      "slot": 213,
+      "liquid": 3326381,
+      "bankrupt": false,
+      "status": "signed",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 78,
+      "quality": 86,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 830,
+      "until": 213,
+      "delta": 968050
+    }
+  },
+  "narrow/28/immediate": {
+    "seed": 270012,
+    "tender": "city:1:4",
+    "slot": 197,
+    "client": "commons",
+    "range": [
+      800,
+      850
+    ],
+    "focus": "coffee-chat",
+    "immediate": {
+      "id": "city:1:4",
+      "slot": 225,
+      "liquid": 4274335,
+      "bankrupt": false,
+      "status": "fulfilled",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 78,
+      "quality": 86,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 830,
+      "until": 225,
+      "delta": 1916004
+    },
+    "informed": {
+      "id": "city:1:4",
+      "slot": 225,
+      "liquid": 4261903,
+      "bankrupt": false,
+      "status": "fulfilled",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 79,
+      "quality": 86,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 840,
+      "until": 225,
+      "delta": 1903572
+    },
+    "delay": {
+      "id": "city:1:4",
+      "slot": 225,
+      "liquid": 4260233,
+      "bankrupt": false,
+      "status": "fulfilled",
+      "assessed": true,
+      "participated": true,
+      "won": true,
+      "empty": false,
+      "unawarded": false,
+      "score": 78,
+      "quality": 86,
+      "crew": [
+        "kimi"
+      ],
+      "style": "local",
+      "price": 830,
+      "until": 225,
+      "delta": 1901902
+    }
+  },
+  "style/better": {
+    "seed": 270024,
+    "tender": "city:1:5",
+    "slot": 165,
+    "speaker": "bluewhale",
+    "base": {
+      "id": "llama",
+      "style": "local",
+      "price": 830,
+      "cost": 480,
+      "units": 4800,
+      "slots": 1,
+      "quality": 75,
+      "won": false,
+      "score": 75
+    },
+    "other": {
+      "id": "llama",
+      "style": "technical",
+      "price": 830,
+      "cost": 480,
+      "units": 4800,
+      "slots": 1,
+      "quality": 75,
+      "won": true,
+      "score": 79
+    },
+    "team": [
+      {
+        "character": "llama",
+        "mode": "local",
+        "role": "worker"
+      }
+    ],
+    "option": "quote-later"
+  },
+  "answer/worse": {
+    "seed": 270236,
+    "tender": "city:1:4",
+    "slot": 172,
+    "speaker": "bluewhale",
+    "base": {
+      "id": "minimax",
+      "style": "experience",
+      "price": 980,
+      "cost": 1800,
+      "units": 3600,
+      "slots": 1,
+      "quality": 76,
+      "won": true,
+      "score": 83
+    },
+    "other": {
+      "id": "minimax",
+      "style": "experience",
+      "price": 980,
+      "cost": 1800,
+      "units": 3600,
+      "slots": 1,
+      "quality": 76,
+      "won": false,
+      "score": 81
+    },
+    "team": [
+      {
+        "character": "minimax",
+        "mode": "cloud",
+        "role": "worker"
+      }
+    ],
+    "option": "accept-scope"
+  },
+  "team/better": {
+    "seed": 270671,
+    "tender": "city:1:4",
+    "slot": 176,
+    "speaker": "bluewhale",
+    "base": {
+      "id": "qwen",
+      "style": "local",
+      "price": 980,
+      "cost": 540,
+      "units": 5400,
+      "slots": 1,
+      "quality": 69,
+      "won": false,
+      "score": 73
+    },
+    "other": {
+      "id": "qwen",
+      "style": "local",
+      "price": 980,
+      "cost": 489,
+      "units": 4892,
+      "slots": 2,
+      "quality": 70,
+      "won": true,
+      "score": 75
+    },
+    "team": [
+      {
+        "character": "qwen",
+        "mode": "local",
+        "role": "worker"
+      },
+      {
+        "character": "bluewhale",
+        "mode": "local",
+        "role": "worker"
+      }
+    ],
+    "option": "quote-later"
+  }
+}

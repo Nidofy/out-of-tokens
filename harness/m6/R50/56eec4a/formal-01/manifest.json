@@ -1,0 +1,45 @@
+{
+  "candidate": "56eec4ad704bd10ec75bc2178ae6f33e7b9e2f12",
+  "baseline": "04748e1",
+  "runtime": {
+    "engineVersion": "0.17.0",
+    "node": "v24.16.0",
+    "os": "win32 10.0.26200 x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285H",
+    "logical": 16,
+    "totalmem": 33820106752
+  },
+  "contentVersion": "office-2-city-v5.1",
+  "contentHash": "6cf6e02e6a4795d902f80c52e955e27e2c179ae9af77f46969a5f04f2e659807",
+  "rulesHash": "3190f955db57148b324e0057f4c72912d87fd310d4527d61b2fcf52f98337c10",
+  "policyHash": "592c5e5639e1f7cf085aed9a01fdd571d420b6dd0d61d86aa0ebee7126abaf02",
+  "scenarioHash": "dbbb4dc524ec65319756c1ccfbebb51eff02e652eb17128ec590fdabf3bc4d1c",
+  "request": {
+    "first": 270001,
+    "last": 271000,
+    "use": "formal",
+    "scenario": "matrix",
+    "workers": 10,
+    "out": "../artifacts/m6-017-formal"
+  },
+  "record": "2c1af1a548e85861dd5286be166af8ed6850472b",
+  "command": [
+    "pnpm",
+    "sim:city",
+    "batch",
+    "--profile",
+    "full",
+    "--scenario",
+    "matrix",
+    "--seeds",
+    "270001..271000",
+    "--days",
+    "60",
+    "--policies",
+    "all",
+    "--out",
+    "../artifacts/m6-017-formal"
+  ],
+  "started": "2026-12-26T11:32:57.187Z",
+  "data": "seeds/*.json.gz"
+}

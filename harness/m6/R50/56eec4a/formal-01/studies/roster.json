@@ -1,0 +1,144 @@
+{
+  "local/llama": {
+    "legal": 27,
+    "won": 16,
+    "comparisons": 63,
+    "higher": 39,
+    "cheaper": 27,
+    "winFlip": 10
+  },
+  "local/mistral": {
+    "legal": 18,
+    "won": 13,
+    "comparisons": 52,
+    "higher": 43,
+    "cheaper": 9,
+    "winFlip": 21
+  },
+  "local/qwen": {
+    "legal": 30,
+    "comparisons": 71,
+    "higher": 16,
+    "cheaper": 26,
+    "winFlip": 2,
+    "won": 9
+  },
+  "flexible/gemini": {
+    "legal": 15,
+    "won": 14,
+    "comparisons": 80,
+    "higher": 79,
+    "cheaper": 29,
+    "winFlip": 53
+  },
+  "flexible/grok": {
+    "legal": 42,
+    "comparisons": 199,
+    "higher": 114,
+    "cheaper": 72,
+    "winFlip": 29,
+    "won": 13
+  },
+  "flexible/llama": {
+    "legal": 27,
+    "comparisons": 132,
+    "higher": 45,
+    "cheaper": 70,
+    "winFlip": 3,
+    "won": 3
+  },
+  "flexible/minimax": {
+    "legal": 30,
+    "won": 23,
+    "comparisons": 146,
+    "higher": 128,
+    "cheaper": 70,
+    "winFlip": 76
+  },
+  "flexible/seedance": {
+    "legal": 24,
+    "won": 14,
+    "comparisons": 113,
+    "higher": 75,
+    "cheaper": 38,
+    "winFlip": 41
+  },
+  "local/glm": {
+    "legal": 28,
+    "comparisons": 64,
+    "higher": 29,
+    "cheaper": 53,
+    "winFlip": 10,
+    "won": 15
+  },
+  "flexible/glm": {
+    "legal": 26,
+    "comparisons": 128,
+    "higher": 32,
+    "cheaper": 83,
+    "winFlip": 0
+  },
+  "flexible/qwen": {
+    "legal": 36,
+    "comparisons": 179,
+    "higher": 16,
+    "cheaper": 67,
+    "winFlip": 1,
+    "won": 1
+  },
+  "flexible/claude": {
+    "legal": 18,
+    "comparisons": 93,
+    "higher": 54,
+    "cheaper": 45,
+    "winFlip": 4,
+    "won": 3
+  },
+  "flexible/mistral": {
+    "legal": 15,
+    "comparisons": 81,
+    "higher": 29,
+    "cheaper": 22,
+    "winFlip": 7,
+    "won": 4
+  },
+  "local/bluewhale": {
+    "legal": 29,
+    "comparisons": 69,
+    "higher": 0,
+    "cheaper": 37,
+    "winFlip": 0,
+    "won": 5
+  },
+  "local/kimi": {
+    "legal": 11,
+    "won": 11,
+    "comparisons": 29,
+    "higher": 29,
+    "cheaper": 0,
+    "winFlip": 15
+  },
+  "flexible/bluewhale": {
+    "legal": 23,
+    "comparisons": 111,
+    "higher": 1,
+    "cheaper": 64,
+    "winFlip": 0
+  },
+  "flexible/gpt": {
+    "legal": 8,
+    "won": 8,
+    "comparisons": 39,
+    "higher": 39,
+    "cheaper": 14,
+    "winFlip": 26
+  },
+  "flexible/kimi": {
+    "legal": 8,
+    "comparisons": 39,
+    "higher": 31,
+    "cheaper": 7,
+    "winFlip": 4,
+    "won": 2
+  }
+}

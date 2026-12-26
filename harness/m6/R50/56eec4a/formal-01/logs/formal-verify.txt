@@ -1,0 +1,77 @@
+{
+  "candidate": "56eec4ad704bd10ec75bc2178ae6f33e7b9e2f12",
+  "range": [
+    270001,
+    271000
+  ],
+  "rows": 45000,
+  "missing": 108,
+  "inventory": "3ca99f09ba4e620a6c27d18dbb41c91304467712f1e5759f1d93d053c455f179",
+  "recordedReplays": 99,
+  "archivedReplays": [
+    "270001-chapter2-intel.json.gz",
+    "270001-chapter4-warm.json.gz",
+    "270001-natural-cash.json.gz",
+    "270001-stress-risk.json.gz",
+    "270002-natural-warm.json.gz",
+    "270215-natural-blind.json.gz",
+    "270215-natural-cash.json.gz",
+    "270215-natural-intel.json.gz",
+    "270215-natural-lean.json.gz",
+    "270215-natural-open.json.gz",
+    "270215-natural-risk.json.gz",
+    "270215-natural-tech.json.gz",
+    "270215-natural-trust.json.gz",
+    "270250-natural-warm.json.gz",
+    "270293-natural-warm.json.gz",
+    "270319-natural-warm.json.gz",
+    "270390-natural-warm.json.gz",
+    "270526-natural-blind.json.gz",
+    "270526-natural-cash.json.gz",
+    "270526-natural-intel.json.gz",
+    "270526-natural-lean.json.gz",
+    "270526-natural-open.json.gz",
+    "270526-natural-risk.json.gz",
+    "270526-natural-tech.json.gz",
+    "270526-natural-trust.json.gz",
+    "270526-natural-warm.json.gz",
+    "270667-natural-warm.json.gz",
+    "270731-natural-warm.json.gz",
+    "270770-natural-warm.json.gz",
+    "270874-natural-warm.json.gz",
+    "270940-natural-blind.json.gz",
+    "270940-natural-cash.json.gz",
+    "270940-natural-intel.json.gz",
+    "270940-natural-lean.json.gz",
+    "270940-natural-open.json.gz",
+    "270940-natural-risk.json.gz",
+    "270940-natural-tech.json.gz",
+    "270940-natural-trust.json.gz",
+    "270940-natural-warm.json.gz"
+  ],
+  "rawMatrix": true,
+  "rawStudies": true,
+  "bankruptcies": {
+    "total": 35,
+    "complete": true,
+    "derived": 17,
+    "archived": 35
+  },
+  "timed": {
+    "n": 1000,
+    "ms": 338112.03099999996,
+    "commands": 989362,
+    "bankrupt": 3,
+    "exactRaw": true
+  },
+  "branches": {
+    "inventory": "5fb96ea172a991b880555aa182e01f5875cbf4d7c4a575c54a4c7d8db6ad8c8b",
+    "reports": 16,
+    "counts": {
+      "controls": 3988,
+      "forks": 5085,
+      "swaps": 6055,
+      "unavailable": 24
+    }
+  }
+}
