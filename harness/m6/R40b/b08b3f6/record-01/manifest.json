@@ -1,0 +1,30 @@
+{
+  "base": "71cfc6a1bd863b3a0942f6ba7b637b62b86dce5a",
+  "target": "b08b3f650d1c0be4686f6d1b3a70ae251a11b0f3",
+  "stage": "R40b",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-lead.test.ts",
+    "apps/sim-cli/src/console.ts",
+    "apps/sim-cli/src/experience-command-coverage.ts",
+    "content/campaign/city-v4.json",
+    "docs/DECISIONS.md",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "packages/oot-content/src/life.ts",
+    "packages/oot-core/src/city/leads.ts",
+    "packages/oot-core/src/city/market.ts",
+    "packages/oot-core/src/city/model.ts",
+    "packages/oot-core/src/city/tender.ts",
+    "packages/oot-core/src/index.ts",
+    "packages/oot-platform/src/experience-contract.ts",
+    "packages/oot-platform/src/experience-projection.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run apps/sim-cli/city-lead.test.ts"
+  ]
+}
