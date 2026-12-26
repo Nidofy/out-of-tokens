@@ -1,0 +1,28 @@
+{
+  "source": "3b8fb33baaeef08b50497e61673dbedc803a1cd1",
+  "study": "e892f9444cec6c41390d25995358b084f6d1aa6f",
+  "record": null,
+  "sourceManifest": "b624ac22a08b0c3c375b2d7e9591e2ddcfb9f13dbc6df33bafa6bdc21dceadfa",
+  "policyHash": "592c5e5639e1f7cf085aed9a01fdd571d420b6dd0d61d86aa0ebee7126abaf02",
+  "scenarioHash": "a8fd82ecd4b787d398e08b3a4aafd01e3b2f0efb3a9254f96ea7c0a59e4294a4",
+  "contentHash": "6cf6e02e6a4795d902f80c52e955e27e2c179ae9af77f46969a5f04f2e659807",
+  "rulesHash": "3190f955db57148b324e0057f4c72912d87fd310d4527d61b2fcf52f98337c10",
+  "sourceJournal": "da101cca3891e3ce61cbd87b7b3e4ebfe84f03ca859916f480cac8b28cf9ef8e",
+  "request": {
+    "first": 260001,
+    "last": 260300,
+    "use": "train",
+    "scenario": "matrix",
+    "workers": 10,
+    "out": "../artifacts/m6-017-train-r02"
+  },
+  "stamp": {
+    "path": "static-core/city/rival-economy.js",
+    "before": "07a6c4a7522f435a54d2c3db665233aad9a39d3f6da767a9557b9c3bc07fec84",
+    "after": "c531d272ee3699614dbcdde727ecc13616b9a162a07a00378937835e18483c8b",
+    "pin": "const choice = choose(evaluate(ctx), draw);",
+    "patch": "ctx.self.performance = {}; ctx.market.prices = [];\n        "
+  },
+  "workers": 10,
+  "engine": "0.17.0"
+}

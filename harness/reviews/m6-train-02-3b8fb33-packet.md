@@ -66,3 +66,15 @@
     node harness/m6/qualification/balance.mjs ../artifacts/m6-017-train-r02 ../artifacts/m6-017-train-r02-audit
 
 [逐表复算](../../harness/m6/R50/3b8fb33/train-02/audit.json)核对 45 组各策略的初态、资金、到章槽和尾部指标，以及 108 项 Holm 检验。自然组 60 天内每条路线有 294 至 298 个种子到第 4 章。B 组则按普通路线最多 120 天取得共同起点，不与前者混为一项。未推断非劣、等效或支配。单变量分支和角色替换另作研究。
+
+## 调查、替换与经济复演
+
+原研究在 e892f94 执行，统计复演在 6045094 完成，b2ef9f6 加入离线核对。下列命令的研究和统计输出是首次生成的独立目录，复核已有归档只需最后一行。
+
+    node harness/m6/studies/run.mjs ../artifacts/m6-017-train-r02 ../artifacts/m6-017-train-r02-studies 10
+    node harness/m6/studies/report.mjs ../artifacts/m6-017-train-r02 ../artifacts/m6-017-train-r02-studies ../artifacts/m6-017-train-r02-report
+    node harness/m6/qualification/records.mjs harness/m6/R50/3b8fb33/train-02 ../artifacts/m6-017-train-r02 ../artifacts/m6-017-train-r02-studies ../artifacts/m6-017-train-r02-report
+
+[完整结果与分母](../../harness/m6/R50/3b8fb33/train-02/study.md)含项目损益、角色替换、主决策改变、三分叉与消融。宽公告查后期末相比立即投平均多 596.24 元，区间跨零，相比等时不查多 575.98 元。窄公告 201 个合格机会中 35 个立即投更好，另 99 个没有合格机会。保留不查路线，不把诊断区间当作全局优势。
+
+救火、分包全零窗占 87.4% 至 93.8%。仅真实公开中标项目违约且有符合条件的剩余工作、冷却和来源资格时发出，参见 packages/oot-core/src/city/client-state.ts 的 studioOutcome。保留稀有机制，不调高同行违约或补发虚构项目。开发验证和正式批次沿用同规则，真人触达率未知。
