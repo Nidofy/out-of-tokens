@@ -1,0 +1,25 @@
+{
+  "base": "9e685e2fdc3b8d128a05b027ec921f55cd2e155a",
+  "target": "0c70a12d516afc2acdea27c936366d1b0cc9540f",
+  "stage": "R50p",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/studies/metrics.mjs",
+    "harness/m6/studies/protocol.md",
+    "harness/m6/studies/recruitment-check.mjs",
+    "harness/m6/studies/recruitment.mjs",
+    "harness/m6/studies/retally.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/studies/recruitment-check.mjs ../artifacts/m6-017-r50o-probe/single/41.json.gz",
+    "node harness/m6/studies/retally.mjs cash ../artifacts/m6-017-r50p-cash",
+    "node harness/m6/studies/retally.mjs warm ../artifacts/m6-017-r50p-warm",
+    "node harness/m6/studies/retally.mjs risk ../artifacts/m6-017-r50p-risk"
+  ]
+}
