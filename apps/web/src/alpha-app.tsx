@@ -85,8 +85,10 @@ function SecondaryFallbackSurface({
  useEffect(()=>{
   if(!failed)return;
   const active=document.activeElement;
-  if(!active||active===document.body||active.tagName==='DIALOG'||!active.closest('button,[tabindex]')){
-   requestAnimationFrame(()=>retryRef.current?.focus({preventScroll:true}));
+  if(!active||active===document.body||active.matches('dialog,dialog>.dialog-head>h2')||!active.closest('button,[tabindex]')){
+   requestAnimationFrame(()=>{
+    if(document.activeElement===active||document.activeElement===document.body)retryRef.current?.focus({preventScroll:true});
+   });
   }
  },[failed]);
  return (

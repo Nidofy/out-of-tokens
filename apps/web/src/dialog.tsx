@@ -22,7 +22,7 @@ export function guardNonDismissibleDialog(dialog:NonDismissibleDialogLike|null,m
 }
 
 export function Dialog({english,title,close,children,dismissible=true,className='',layout,system=false,notice,returnFocus}:{english:boolean;title:string;close:()=>void;children:ComponentChildren;dismissible?:boolean;className?:string;layout?:'tri'|'single';system?:boolean;notice?:ComponentChildren;returnFocus?:()=>HTMLElement|null}){
- const ref=useRef<HTMLDialogElement>(null);
+ const ref=useRef<HTMLDialogElement>(null),heading=useRef<HTMLHeadingElement>(null);
  const mountedRef=useRef(false);
  const dismissibleRef=useRef(dismissible);
  dismissibleRef.current=dismissible;
@@ -31,7 +31,10 @@ export function Dialog({english,title,close,children,dismissible=true,className=
   const previous=returnFocus?.()??document.activeElement as HTMLElement|null,dialog=ref.current!;
   mountedRef.current=true;
   if(!dialog.open)dialog.showModal();
-  dialog.focus({preventScroll:true});
+  // A visible title is a neutral starting point even in a confirmation.
+  // Some full-screen panels render their own title and hide the dialog head.
+  const start=heading.current;
+  (start?.getClientRects().length?start:dialog).focus({preventScroll:true});
   return()=>{mountedRef.current=false;if(dialog.open)dialog.close();queueMicrotask(()=>{
    // A replacement modal owns focus; restoring an old trigger would steal it.
    if(document.querySelector('dialog[open],[role="dialog"][aria-modal="true"]'))return;
@@ -47,7 +50,7 @@ export function Dialog({english,title,close,children,dismissible=true,className=
     .filter(el=>el.tabIndex>=0&&!el.matches(':disabled')&&el.getClientRects().length&&
      !el.closest('[hidden],[inert]')&&getComputedStyle(el).visibility==='visible');
    const first=nodes[0],last=nodes.at(-1);
-   if(!first||!last||e.target===box||(e.shiftKey?e.target===first:e.target===last)){
+   if(!first||!last||e.target===box||e.target===heading.current||(e.shiftKey?e.target===first:e.target===last)){
     e.preventDefault();
     ((e.shiftKey?last:first)??box).focus();
    }
@@ -55,7 +58,7 @@ export function Dialog({english,title,close,children,dismissible=true,className=
   if(e.key==='Escape'&&dismissible&&/^(metro-|legacy-|saves-dialog|ui2-messenger-dialog|messenger-fallback-dialog)/.test(className)){
    e.preventDefault();e.stopPropagation();close();return
   }
-  if(!dismissible&&e.key==='Escape'){e.preventDefault();e.stopPropagation();}}} onCancel={e=>{e.preventDefault();if(dismissible)close();else queueMicrotask(restoreMandatoryOpen);}} onClose={restoreMandatoryOpen}><div class="dialog-head"><h2>{title}</h2>{dismissible&&<button aria-label={english?'Close':'关闭'} onClick={close}>×</button>}</div>{system?<>{notice&&<div class="system-notice">{notice}</div>}<div class="system-body">{children}</div></>:children}</dialog>;
+  if(!dismissible&&e.key==='Escape'){e.preventDefault();e.stopPropagation();}}} onCancel={e=>{e.preventDefault();if(dismissible)close();else queueMicrotask(restoreMandatoryOpen);}} onClose={restoreMandatoryOpen}><div class="dialog-head"><h2 tabIndex={-1} ref={heading}>{title}</h2>{dismissible&&<button aria-label={english?'Close':'关闭'} onClick={close}>×</button>}</div>{system?<>{notice&&<div class="system-notice">{notice}</div>}<div class="system-body">{children}</div></>:children}</dialog>;
 }
 
 /** Stable slot IDs own records; partial or reordered storage responses never relabel a save. */
