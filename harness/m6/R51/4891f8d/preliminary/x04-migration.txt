@@ -1,0 +1,16 @@
+159.0.8154.113
+held, 6 days + hidden + manual {"manual-1":"empty","manual-2":"empty","manual-3":"e2b602cf578d8fdc6bd02cf21db53d0379a3d66b0d6912fbed8847834bd5bce1","auto":"619835fc1e921a3fb93b03ef0adc4d68888ef2ef6e310e616c00ef9e96cfb7d6","boundary-head":"846bbafb0024b607fef4d08e7052ad45c81d68f0fa353c17d2644e28f329ca9d","backup-1":"51f5e912f81e1e3d878c12e04d1801298b225b2772d9460b43dfcfc4dd648d12","backup-2":"19edce46f593a756997780546dec986091ab7edc1f19eb4fd22674f434111e49","backup-3":"05bc3e73d16886bb2e463de2f7c8733c44e58fbe2f6b333332a164c89483f017","backup-4":"b6347fd421ef35adf24d30a718125feb84b83332d1324d6bbc8c1d48ed702686","backup-5":"e169d8c8eb08d0e6d0f57711f0c2888bf2045d6f5df147f64c692d434ee68146"}
+held to manual 0.16.4 => 0.17.0 0446723bd5bc1d92e0872fa7dfc8d3ed0329b8e048315fab1d70d73719909846
+cancel + 503 retry + CAS {"manual-1":"d2888f9abed272e8695e17125d0afb2fdd13e24e36a16c648d67ab9d9c366378","manual-2":"empty","manual-3":"e2b602cf578d8fdc6bd02cf21db53d0379a3d66b0d6912fbed8847834bd5bce1","auto":"619835fc1e921a3fb93b03ef0adc4d68888ef2ef6e310e616c00ef9e96cfb7d6","boundary-head":"846bbafb0024b607fef4d08e7052ad45c81d68f0fa353c17d2644e28f329ca9d","backup-1":"51f5e912f81e1e3d878c12e04d1801298b225b2772d9460b43dfcfc4dd648d12","backup-2":"19edce46f593a756997780546dec986091ab7edc1f19eb4fd22674f434111e49","backup-3":"05bc3e73d16886bb2e463de2f7c8733c44e58fbe2f6b333332a164c89483f017","backup-4":"b6347fd421ef35adf24d30a718125feb84b83332d1324d6bbc8c1d48ed702686","backup-5":"e169d8c8eb08d0e6d0f57711f0c2888bf2045d6f5df147f64c692d434ee68146"}
+export identical 38f4481b23f147f4caae63a7f80002a2212c744dadf89c3c844f2bccad0af2a0
+confirmed, six boundary writes {"manual-1":"d2888f9abed272e8695e17125d0afb2fdd13e24e36a16c648d67ab9d9c366378","manual-2":"empty","manual-3":"e2b602cf578d8fdc6bd02cf21db53d0379a3d66b0d6912fbed8847834bd5bce1","auto":"7a1b223b80a1e79cda186e2b0a849b05ebee7d14b95108a321bc80be9423cfee","boundary-head":"15f5dce03a5a7bd34ed7230814addf24bf5acf80d639d3dd8de8679534af39e9","backup-1":"d0a461887ba69424ebe984cb8a7a87d61da8894747ddf8cc1c640110bb4be8be","backup-2":"7898f33c5248676619e7f66fcbe9c49dfb0361652800ffddc9aa6300ff81f56f","backup-3":"40a12829ad21c4a0feeb43015713f9da7a49dfaced7524c9983cb747a58a5477","backup-4":"4239c13ba2f497ffb7cb39ece599f62510ffa67381d37a547758b3a28f76755c","backup-5":"15b9320a56271b803ca884e000d622f3644ac07f9ef0057c13e84ec27bdc1956"}
+loaded legacy 24 commands 150 CLI c7b7bda86ba1bee359a5b7f2e8e8296a914bf2322c70010e118ad812fdfb055c
+full slots download 0.16.0 => 0.17.0 0446723bd5bc1d92e0872fa7dfc8d3ed0329b8e048315fab1d70d73719909846
+two tabs, same revision changed source, occupied target, shifted backup, full slots export OK
+manual to auto 0.16.0 => 0.17.0 0446723bd5bc1d92e0872fa7dfc8d3ed0329b8e048315fab1d70d73719909846
+file to auto 0.16.4 => 0.17.0 0446723bd5bc1d92e0872fa7dfc8d3ed0329b8e048315fab1d70d73719909846
+0.16.0 slot / 0.16.4 file, explicit same-version load without rotating-source prompt OK
+switch confirmation initial {"tag":"H2","correct":true,"header":true}
+switch confirmation {"n":4,"backward":true,"forward":true}
+unrelated auto stays held, fresh start cancel and double confirmation OK
+Uncaught page errors 0

@@ -1,0 +1,1893 @@
+{
+  "meta": {
+    "sha": "1745653315e0fc50e50e8fbbfbbad8bf16611190",
+    "path": "../artifacts/p2-1745653-24ab-z/tree",
+    "archiveSha256": "4d916ba6933eef78361c0f6b9381721fc529dd3b21efb4dfb1cd056e232159d2",
+    "files": 4004,
+    "indexSha256": "7b3ab3833798e8937e40ce13b0b0e61b1182b7df6a780d882e48a007318eeb54",
+    "productFiles": 463,
+    "productSha256": "fcebf1071c48de7b7231872991f9b0bc868753851112c19ee2609bbe5e0da0ce"
+  },
+  "tag": "vf5-build-w3",
+  "version": "8.3.6",
+  "probe": "d6a46a71b07f7da6bd06259274f1c1324a6134bbfd3df136116b012b2848c1ce",
+  "attachment": "3afb73c170a8e9c3eb65ce8169a45bf7f68421a07bd5b1420d900d31cb716e92",
+  "builder": "caa09cce9c0dad0c49c76d4c949608d73631ed03b40d24c4de13e3aff2ef0a21",
+  "productionKey": "oot-alpha-069045527e79",
+  "productionHash": "af42b23c829956b046b9e997f92b216c784ccce14bedc26cb00e3e2a4a976517",
+  "instrumentedHash": "458e7a863f12c42822cc4c87e652e6adbb93b612c8d6915c272dd469c7296791",
+  "scene": "2cd7e8539aee1006f396f1b32223b1f5dbdb2e1e60c2c781e67126e9cb148937",
+  "lab": "6e2481341098a66dd7488a64b2f83f79d93ffb0309b24a95ea59944efb64d797",
+  "productionFiles": {
+    "PAPER-DOLL-LICENSE.txt": [
+      1091,
+      "a0e65e0111e605bf1187ab4191b2160e405b7a1fbce76e2309e20c4b8423732b"
+    ],
+    "art/acquired.webp": [
+      43924,
+      "a5f5befbaa7ab89cd795f5bb9f2abf1430bfd319cc5286e70bbe26e432635f7e"
+    ],
+    "art/ai-village/LICENSE.txt": [
+      1091,
+      "a0e65e0111e605bf1187ab4191b2160e405b7a1fbce76e2309e20c4b8423732b"
+    ],
+    "art/ai-village/bluewhale/character.json": [
+      6052,
+      "a463fcc63680251cae884264bfd4281eddd71916500147ef5c2932bbe8094652"
+    ],
+    "art/ai-village/bluewhale/parts/ahoge.png": [
+      227823,
+      "8f903e7ee482290a66cd456389aa5514abffe1c14002e493abf33562f4dd80aa"
+    ],
+    "art/ai-village/bluewhale/parts/arm-left.png": [
+      145264,
+      "a9f4c816d936c213c468f64f4c689f5c4d5785d0abcc1a4145440c3b71d8a31d"
+    ],
+    "art/ai-village/bluewhale/parts/arm-right.png": [
+      144585,
+      "b10b9f324f8416e83cd83f1b45202ca6324b3ac070d0a7d4fb2d9db7e135a1ee"
+    ],
+    "art/ai-village/bluewhale/parts/back-hair.png": [
+      600730,
+      "9a1b94abcf0b6baa106d6f5f81022f8c7292f16a0b2c882df08e01d254ca6b81"
+    ],
+    "art/ai-village/bluewhale/parts/curl-left.png": [
+      182478,
+      "ab9c962460846d126edc2173df6a61fe3a0d6a72c01b53a407f5b2ad7f421333"
+    ],
+    "art/ai-village/bluewhale/parts/curl-right.png": [
+      168419,
+      "11279b404a5a061877bc34c2d19c7b69060502418cfb78e5572145244dfd2592"
+    ],
+    "art/ai-village/bluewhale/parts/ear-left.png": [
+      51025,
+      "faa3ec252ff1795f5c9b2a185975d8b44f130d8f662acac8ba5e125900f97095"
+    ],
+    "art/ai-village/bluewhale/parts/ear-right.png": [
+      49390,
+      "81db0d20de076b4249011b2c12111d11e755d509754112450ac492d360c4eea2"
+    ],
+    "art/ai-village/bluewhale/parts/face-happy.png": [
+      285079,
+      "fc4b43ae66d5f1b2ac056a281a43382bcc5248f727a01e5eaa246cb4eafc45b1"
+    ],
+    "art/ai-village/bluewhale/parts/face-neutral.png": [
+      333064,
+      "6f2ab20403d5e22355ac71ccd1dc7029cc1389e51ca88289424e2a6fd36d4020"
+    ],
+    "art/ai-village/bluewhale/parts/face-sleepy.png": [
+      277686,
+      "a4f550272882d23755b0da25331c6d698513679c7e00152754677b42c11b9b58"
+    ],
+    "art/ai-village/bluewhale/parts/face-surprised.png": [
+      333867,
+      "78678843eaf532ff24618d0abd99b6eada66207dc015d0aee2427e08aa9e43cf"
+    ],
+    "art/ai-village/bluewhale/parts/front-hair.png": [
+      411644,
+      "64cbfc4e5e0c8ace47e113495a08d44e42faa6f4dc4743c5556349ad430455ce"
+    ],
+    "art/ai-village/bluewhale/parts/headband.png": [
+      330037,
+      "20e90cab0d1be583dd1e1bbb10c74bd79d00716d1e8b82ac7cbe118f6e000496"
+    ],
+    "art/ai-village/bluewhale/parts/leg-left.png": [
+      141026,
+      "0166bffe16b481f225b57b94d550d5b475b27629525f886fdcdca20bf8f95285"
+    ],
+    "art/ai-village/bluewhale/parts/leg-right.png": [
+      143730,
+      "c0cbbcdcf61d5bb9269bb91f199de92b6013b90b67158d6d9460515b87b4ac72"
+    ],
+    "art/ai-village/bluewhale/parts/skirt.png": [
+      990006,
+      "9f579115623627a1b58fcd57e10cc773908639a225208ffca35c90c6a46f7211"
+    ],
+    "art/ai-village/bluewhale/parts/tail-fin.png": [
+      196483,
+      "43445a0e929d3c5dae02c5fbd3f0c27d37ae0fc0a55c35b5652acd36f85e02d5"
+    ],
+    "art/ai-village/bluewhale/parts/tail-root.png": [
+      179241,
+      "c398730ca65e755ca7c7f0df8c43bf5d698f9101faf1cf6f966cd45caad86000"
+    ],
+    "art/ai-village/bluewhale/parts/torso.png": [
+      494040,
+      "51df6259a50511633fbc092e3dbe844b75f273c83ad9f91455d246aef2d7313e"
+    ],
+    "art/ai-village/claude/character.json": [
+      3359,
+      "10b87e85cd4f5190fd740eb6ca3426dccfdbe04bc7cd14d4687593cb86ccfce8"
+    ],
+    "art/ai-village/claude/parts/arm-left.png": [
+      89414,
+      "d0f55b58c3197b704078677b9715400d7945006715f0af6c604fc239b87dc5de"
+    ],
+    "art/ai-village/claude/parts/arm-right.png": [
+      91211,
+      "d23df1b6af757eb17a7e2bdbd37d8b12105bf3660d276846bf9d2f60e2486c1b"
+    ],
+    "art/ai-village/claude/parts/back-hair.png": [
+      228464,
+      "117e75a0c0eb3c59c3629c1a064c002ff4ba4a7ef71018c449735e1b94b953ce"
+    ],
+    "art/ai-village/claude/parts/face-happy.png": [
+      168953,
+      "3da0845f98cca118a09a6493685f3dcf738172edae447ea9bfa5c53a2a456742"
+    ],
+    "art/ai-village/claude/parts/face-neutral.png": [
+      167783,
+      "14ea0154b43c496c1f93c373f9ab650598d6d5c1a9b9ef2c364094072cb0b7a1"
+    ],
+    "art/ai-village/claude/parts/face-sleepy.png": [
+      163070,
+      "895436d0044cc643c15fe752c79a43bdca5036fdc0c3c0cc2ddf8bcc8e118f14"
+    ],
+    "art/ai-village/claude/parts/face-surprised.png": [
+      168235,
+      "e5a871de08d8d905e200e19a8fa9c746ec98658a825c118d8b2d3cddffe7d206"
+    ],
+    "art/ai-village/claude/parts/leg-left.png": [
+      65890,
+      "cbbd1465135f34dd470fd00875c3234f31eb2e24fd125c4f5a00de92f0410f17"
+    ],
+    "art/ai-village/claude/parts/leg-right.png": [
+      65974,
+      "22678d983c4e05ea9d968254c7afe3117dd47c98c7ca41cb438151872f05d3d3"
+    ],
+    "art/ai-village/claude/parts/ornament.png": [
+      102812,
+      "2eaa618a56933cd64328284c7751e566e9ba364075502acdea4a786310126332"
+    ],
+    "art/ai-village/claude/parts/torso.png": [
+      177840,
+      "d6c26a58c188f61f06c04ccceddfc75ade22c58c0d7b06a5d686ed214a47ee1a"
+    ],
+    "art/ai-village/gemini/character.json": [
+      3360,
+      "8816dd3317310b198caf10a15796e5bc917e6a1025d98e87508fd4f9e42f3541"
+    ],
+    "art/ai-village/gemini/parts/arm-left.png": [
+      87025,
+      "db5f30d3dc0edc6321172527abdc360986d7e2c9a6b521c91e57e954c80f3dc0"
+    ],
+    "art/ai-village/gemini/parts/arm-right.png": [
+      95541,
+      "d2921cfc6deac13e2a3bcdd464bedeb791eef9a26506741f40cefd369a068121"
+    ],
+    "art/ai-village/gemini/parts/back-hair.png": [
+      215685,
+      "3938573142575308e809d34cae95e6dcf96db4de2bf23301658eec2bed7b0eab"
+    ],
+    "art/ai-village/gemini/parts/face-happy.png": [
+      191400,
+      "b4985256f9d571dcf9072c4a7094db841712adf5da099eb5426ec78faa9695d2"
+    ],
+    "art/ai-village/gemini/parts/face-neutral.png": [
+      192282,
+      "740be4fd45b1657535bb500100950fab75f7aea42e5bb5b6d58358369ccd4f93"
+    ],
+    "art/ai-village/gemini/parts/face-sleepy.png": [
+      184815,
+      "9ac6759602a3028a7d02357e06813d2b55c38488dde7ba277bee9a01aa376f00"
+    ],
+    "art/ai-village/gemini/parts/face-surprised.png": [
+      192355,
+      "3f45598b0ef1a6da0cb14e8cc53626bdbbfcd3d1c5fe51a92def5a411b599e77"
+    ],
+    "art/ai-village/gemini/parts/leg-left.png": [
+      83659,
+      "ff260e9d3d4a1c7bba6ef0ca9d38aa61ef1973fc70d7d1e4d4bf754a5db8b2bf"
+    ],
+    "art/ai-village/gemini/parts/leg-right.png": [
+      78921,
+      "278fb0ec569397ccd9d5c0b86e1a7ba836e18c730a8dd8f3e71de724625b1a21"
+    ],
+    "art/ai-village/gemini/parts/ornament.png": [
+      93972,
+      "e144319dbd33f9f2d9ea1faebd8ad004413515229942f4d84e2691476a7d3ee1"
+    ],
+    "art/ai-village/gemini/parts/torso.png": [
+      180407,
+      "9c729b12b1b5c424700d378a74f11e2e5a78b944b0dab4be96450ef4899d66ce"
+    ],
+    "art/ai-village/glm/character.json": [
+      3357,
+      "4c0c7db96ba69e723f99926509fb86719fab71f9d5793b8477234c0e9d923e6b"
+    ],
+    "art/ai-village/glm/parts/arm-left.png": [
+      93857,
+      "70854bf1bd968494955ad8439ee361d32af34a130c200c58325cdfedbf518d56"
+    ],
+    "art/ai-village/glm/parts/arm-right.png": [
+      103907,
+      "16c03834a5ca3643a37528a184a2b0e6dbc7daba8af8a98881d4dd1503db9efb"
+    ],
+    "art/ai-village/glm/parts/back-hair.png": [
+      1331705,
+      "1dbfd247a575191c9124424562169418a5d006189f631b8e4f5c6603aaafada5"
+    ],
+    "art/ai-village/glm/parts/face-happy.png": [
+      197298,
+      "fe16ad224df7ea9875c3a1c1d91455b3f1a8bae6caa700bcce03fa2a81bcf814"
+    ],
+    "art/ai-village/glm/parts/face-neutral.png": [
+      192589,
+      "7ccc79a4c7437903f9eae45631adb25f2dd7b4846e17ffa322ce668c84443a38"
+    ],
+    "art/ai-village/glm/parts/face-sleepy.png": [
+      191661,
+      "668a3a9f93940732549e8600a90d36e42cdd9533aba7e3f5c1371fd7fb0d7ad0"
+    ],
+    "art/ai-village/glm/parts/face-surprised.png": [
+      194122,
+      "ed7a52f8ee4fcead61f06022492021c80b78bafdcff01c12c8f235c0389d9e28"
+    ],
+    "art/ai-village/glm/parts/leg-left.png": [
+      83909,
+      "b45f9d95be078ffce054b6925c2272b5e65712a6721ed45f80fc329762f03d28"
+    ],
+    "art/ai-village/glm/parts/leg-right.png": [
+      79687,
+      "262997fca00da5e320321cfb61f2048435c2e21808cc36addc67d68652046562"
+    ],
+    "art/ai-village/glm/parts/ornament.png": [
+      117385,
+      "c6a08727ae0992bad2cd0dc430ec83a8853b39320d406e8dcde64825b4b086bd"
+    ],
+    "art/ai-village/glm/parts/torso.png": [
+      181705,
+      "e38dcfc974499e888a5fceb77cda5235b019f71a95229c2a62a5209f26276be9"
+    ],
+    "art/ai-village/gpt/character.json": [
+      3357,
+      "622f0a838f0e03b240991468661e59e15f2a3ac22be93a99a3649f0176d42409"
+    ],
+    "art/ai-village/gpt/parts/arm-left.png": [
+      92792,
+      "10152d19d4cc3ce43675b5294d25757e8b0cd624a35278dea0d452bdfa70c3d7"
+    ],
+    "art/ai-village/gpt/parts/arm-right.png": [
+      97581,
+      "1bdfddb6b1d6cd68dcdbd291a914c3d32725f8dc2088f4ef72b1911dcf66cbaa"
+    ],
+    "art/ai-village/gpt/parts/back-hair.png": [
+      195529,
+      "d7e3d0d0fe99596aa3b5107e4cd056ccb88c88ecd76540f6f0a37a55ad014061"
+    ],
+    "art/ai-village/gpt/parts/face-happy.png": [
+      185963,
+      "9a56e2b3278f530e5fc82182c917e358158a12f4e4254f8ef250c2a79ea4c97f"
+    ],
+    "art/ai-village/gpt/parts/face-neutral.png": [
+      188224,
+      "03f8d3daf770a651a9a2a03077388141b73213bbdfcbf34436c37d93049eecb0"
+    ],
+    "art/ai-village/gpt/parts/face-sleepy.png": [
+      178124,
+      "77f67046559a8716bb0aa4eb4d8935cec2dd6c523563c4b778a2d438087fff46"
+    ],
+    "art/ai-village/gpt/parts/face-surprised.png": [
+      186297,
+      "011378928d2acd6ce1b06a09c8b75b64f66f125901ba1055724d538ddd8b2523"
+    ],
+    "art/ai-village/gpt/parts/leg-left.png": [
+      55905,
+      "1bfc2e990361cdb2ab38b080f30dd3d7c713b574609135387a01df120fadc337"
+    ],
+    "art/ai-village/gpt/parts/leg-right.png": [
+      53800,
+      "9f4cfb4f1a49f917e46c0d7050de59e7d242cc21f1c0f47c53adc9b1a66f6735"
+    ],
+    "art/ai-village/gpt/parts/ornament.png": [
+      101967,
+      "ff87c0434138a7ecb115a5b50701b9c1b9741979190b13249a6c82fb43b2e82e"
+    ],
+    "art/ai-village/gpt/parts/torso.png": [
+      151110,
+      "525458cfb737f5f8a3536175d560abc1e706d849761bdd96ceeafc5cc9bd859b"
+    ],
+    "art/ai-village/grok/character.json": [
+      3357,
+      "3ab96899a5e82b78cf8d1dbeaca9ee0b4fdd8de06ae2c2b76dba8608b7cb58ef"
+    ],
+    "art/ai-village/grok/parts/arm-left.png": [
+      85531,
+      "8b766c3cf9f04cf232c82c2ff9815286087538f448463034744010bae8e4c547"
+    ],
+    "art/ai-village/grok/parts/arm-right.png": [
+      88550,
+      "bbcec0602a75c26e78968311f27cf0f2a896328bf3847d5ee5ff53d9d6a5544e"
+    ],
+    "art/ai-village/grok/parts/back-hair.png": [
+      234096,
+      "93c312817c52138a025a62b72a8a041de1413620eeedec942ec22c8aa6517325"
+    ],
+    "art/ai-village/grok/parts/face-happy.png": [
+      192394,
+      "50fc8e6263a758421a45b227b8fd4de7e019f3c45182d0bc9ded654fde28cf1b"
+    ],
+    "art/ai-village/grok/parts/face-neutral.png": [
+      190144,
+      "cc283b7b3d498cc71c005566d33828a804056f3ddf218d04367c0e0ed44062a9"
+    ],
+    "art/ai-village/grok/parts/face-sleepy.png": [
+      185064,
+      "c7b339c7047846b8eac058acefea371201f8bdbeafe1db7d4d937231f20f343e"
+    ],
+    "art/ai-village/grok/parts/face-surprised.png": [
+      192179,
+      "b4bb1c39f026f6aa274279aa5be0cc0d53791a1fc908b40d3dc3d4447c5a0ff2"
+    ],
+    "art/ai-village/grok/parts/leg-left.png": [
+      58127,
+      "d4e0e2668c578e722b3a08b092375e2c5a3c9d0da0e08ae0e5fc82270e4e3c87"
+    ],
+    "art/ai-village/grok/parts/leg-right.png": [
+      55169,
+      "85f2bb24b4baf6c5b85613c946a19ce4231911e8a3b37a0fb673b01906be58a9"
+    ],
+    "art/ai-village/grok/parts/ornament.png": [
+      41429,
+      "8cda4a71c67683eea68f9ebeab3829da19ba570d934d70fc46eaa8c7a275c133"
+    ],
+    "art/ai-village/grok/parts/torso.png": [
+      157743,
+      "c43cb8432e09f9ab15508cdbbb68115baa5bc9788d79f709294cfbd711854fc2"
+    ],
+    "art/ai-village/kimi/character.json": [
+      3357,
+      "a6d5fd002f30be5aaf9fd52a823d86cfb2976ed3c88701c01a0ac8de9149bbd8"
+    ],
+    "art/ai-village/kimi/parts/arm-left.png": [
+      92147,
+      "6f1f427461551f87e0357bb32376ea6c2a02ab7886a1556d233d72e66b88dce9"
+    ],
+    "art/ai-village/kimi/parts/arm-right.png": [
+      91620,
+      "645bb84bc05f097de751577a5f3f0f75c9191bd99acf3d90d4e2ff0ad85edb0b"
+    ],
+    "art/ai-village/kimi/parts/back-hair.png": [
+      225147,
+      "7417ed3767435ed07e3f514a6137f6a2548240d5e7d66bea0d444d6224971537"
+    ],
+    "art/ai-village/kimi/parts/face-happy.png": [
+      198689,
+      "5655a709d9c9899e54bbdd7bbd60214ef873434c5027ab22bacd2238dd2f4ef4"
+    ],
+    "art/ai-village/kimi/parts/face-neutral.png": [
+      200348,
+      "7ffe17f67c384f6ee74cf8a5bc6da409d55870404bf96a44b25ae7a7d6bd8a73"
+    ],
+    "art/ai-village/kimi/parts/face-sleepy.png": [
+      190679,
+      "d0bc1a4cac39a3a349588e22f8683956ed60befeb38424418d7d0961b2442a56"
+    ],
+    "art/ai-village/kimi/parts/face-surprised.png": [
+      197258,
+      "819c650d292f756e1b7dc36cddc92d619fa680c94f18650ecef180fa617c73a7"
+    ],
+    "art/ai-village/kimi/parts/leg-left.png": [
+      59798,
+      "33449d9c6469d6472609f0f491091b35e44a0bbd22f3f2d626f01ceff12a0b34"
+    ],
+    "art/ai-village/kimi/parts/leg-right.png": [
+      59247,
+      "16220dc31128a235c7f3757661230b327fd1c173a7597de64d9eddac1a53b836"
+    ],
+    "art/ai-village/kimi/parts/ornament.png": [
+      108195,
+      "00ce390521fe2a53ae956f3509d485172343fc1ddf8ac9dad0ea7b2261fe679b"
+    ],
+    "art/ai-village/kimi/parts/torso.png": [
+      199477,
+      "54a20566f91494b5b4aaba89d78caf720ec95d36dca9a9eae8a036213fe973c4"
+    ],
+    "art/ai-village/llama/character.json": [
+      3358,
+      "2338cf4292e83f81fae5dfaf9c59d1c646220a6f760406d74929e60a88e9eb26"
+    ],
+    "art/ai-village/llama/parts/arm-left.png": [
+      71817,
+      "967adf98c3e66cc752a561ff5421d83efba6d6cb6fd4ef04bfd48f86eedfec8a"
+    ],
+    "art/ai-village/llama/parts/arm-right.png": [
+      70438,
+      "d2b00a1916c52eba9b2112a8e66d960a5aab218c2c06ba9c83a5129b6e14bc33"
+    ],
+    "art/ai-village/llama/parts/back-hair.png": [
+      162939,
+      "4a9dc513facd5f7b922facf007a4e58fed14daeb046b94c2bf97b35fa4b714ea"
+    ],
+    "art/ai-village/llama/parts/face-happy.png": [
+      151916,
+      "fd0b6c9fb5e217aef6a2eb0fb95cc6e988a0471f718dc4685b5045bb66816cfc"
+    ],
+    "art/ai-village/llama/parts/face-neutral.png": [
+      157169,
+      "d4e1c2e19b6886c4426df4f4b7ebcc9fa98cc09abb7a4138f51897bd233dc3ab"
+    ],
+    "art/ai-village/llama/parts/face-sleepy.png": [
+      151100,
+      "3a1df4c8a11dc1ff4819da9e15c48b35f2c0d914d442b44e6ee5f425e02ec212"
+    ],
+    "art/ai-village/llama/parts/face-surprised.png": [
+      158761,
+      "b365d714d20a964ee1c7d9cc89ada1e897d5bfa336810e672a0e36623bfb1c50"
+    ],
+    "art/ai-village/llama/parts/leg-left.png": [
+      61781,
+      "244276cb98a7fed4d558fe8b861be9fff14719c53c305d93418ecf5bc61f4bcc"
+    ],
+    "art/ai-village/llama/parts/leg-right.png": [
+      62034,
+      "1729c2d487b0f46d097724850837d9cfa425c79061e73bf833cdae61712a7bb4"
+    ],
+    "art/ai-village/llama/parts/ornament.png": [
+      75950,
+      "03d64e5e6faa6d1219378f2db76d67e801cde4a1d3741a1cb4affe696772f615"
+    ],
+    "art/ai-village/llama/parts/torso.png": [
+      138210,
+      "5d1bdefbebb45f8ac97219d896c2e959059bc2d1175b4d429c3bba09116a7ab8"
+    ],
+    "art/ai-village/minimax/character.json": [
+      3361,
+      "d6292aa8921516da06f6f4a2bbfb900442eba346266b618a2fa577c62e24c478"
+    ],
+    "art/ai-village/minimax/parts/arm-left.png": [
+      93891,
+      "9ff58a70c0cf99e6f91d15b6fab65cf30fcdc7f4fcff81b0e3be874af9de1ace"
+    ],
+    "art/ai-village/minimax/parts/arm-right.png": [
+      94259,
+      "c1eb4c3b6e29b4caf0c32c46847043dd816efec4c0bf7ada68b9c85c0039f6a4"
+    ],
+    "art/ai-village/minimax/parts/back-hair.png": [
+      238520,
+      "80c839aeb3d01b256e67a6a08bb22b817f6fcc982b20943dd0e068a3363b4444"
+    ],
+    "art/ai-village/minimax/parts/face-happy.png": [
+      211854,
+      "be5465114ef5bfa74bd7c76b8b1d94a6331b2764fe86144970b0dcb30ac15725"
+    ],
+    "art/ai-village/minimax/parts/face-neutral.png": [
+      210517,
+      "52a7f16c951d10c072e5e0d5687cec5d1b80c4e489496095339c8f75b8a52dae"
+    ],
+    "art/ai-village/minimax/parts/face-sleepy.png": [
+      203762,
+      "50b71f6f17bf667132e9ccdb2fd235e2ab791246e0de42afac6b18b7fb0d75b1"
+    ],
+    "art/ai-village/minimax/parts/face-surprised.png": [
+      209732,
+      "37a7fa75d4b92493df9476822ce4c5476fb9413f9620fb68ebfde9868b538aca"
+    ],
+    "art/ai-village/minimax/parts/leg-left.png": [
+      68663,
+      "a6b2cf200d1608a9ec0bfbe886b28985335986db1fc7d50f089e110c66550f53"
+    ],
+    "art/ai-village/minimax/parts/leg-right.png": [
+      68472,
+      "2ce2673577915de6ab202c61c0f78527ed0e9aa74ccc2042b213df0aa961e448"
+    ],
+    "art/ai-village/minimax/parts/ornament.png": [
+      132496,
+      "5641ea94a8e3ac00a405712e0c8b44f6fb78ea58d3d1bc6b6e92563f762f7f7e"
+    ],
+    "art/ai-village/minimax/parts/torso.png": [
+      189850,
+      "41da6f36984f6b17262ad442d0381cce0c738562aacbb8f42e7f9aff878cc62a"
+    ],
+    "art/ai-village/mistral/character.json": [
+      3361,
+      "b3aa9f329bfdd62e6eec8c44b718e3e2f51e2d89f2d1b943453e82910916ad5c"
+    ],
+    "art/ai-village/mistral/parts/arm-left.png": [
+      102059,
+      "dc2b2d005e4b1ced4e5acdd6800a8f29da522708b8b34c8161b569cf2863b958"
+    ],
+    "art/ai-village/mistral/parts/arm-right.png": [
+      102276,
+      "63b3de9a662da7b58445b940b23873d0c60a6b362de03a642b0f30d0f8afb371"
+    ],
+    "art/ai-village/mistral/parts/back-hair.png": [
+      1515695,
+      "6d208ca844d642bbad62fce3e402a47bcc264319c7ba55c9bbcf59facd9f204d"
+    ],
+    "art/ai-village/mistral/parts/face-happy.png": [
+      205990,
+      "cbad5b533d483172baa56bd973f2b7204ad6959c5cfe7ed1b61aca5f525f31cb"
+    ],
+    "art/ai-village/mistral/parts/face-neutral.png": [
+      205898,
+      "3fd48ffcbdafc8946edadcadd8642275441aba9ec3026fe7efc7564881e27110"
+    ],
+    "art/ai-village/mistral/parts/face-sleepy.png": [
+      201332,
+      "a5c51e21e5e21cbba1632b38d4042640811fde5b6283a31f2a32e25f6a263241"
+    ],
+    "art/ai-village/mistral/parts/face-surprised.png": [
+      206438,
+      "3db39f87d27e0d14322ed6d2a0178a0a1d8773abb12c5de4fceebcea0f9919fb"
+    ],
+    "art/ai-village/mistral/parts/leg-left.png": [
+      73775,
+      "ca8d15b18992d1af11b713d9b9efadd58b689840d2211f25296a20fb8517c720"
+    ],
+    "art/ai-village/mistral/parts/leg-right.png": [
+      71807,
+      "562b0a8071f5eec1f9537808bea9bef08fff52b22fea1892016f78762f9d0c67"
+    ],
+    "art/ai-village/mistral/parts/ornament.png": [
+      77057,
+      "90f797e0a791f55aa0e08cb930dda168c7925e3da452efd6c51c014ed0a2d411"
+    ],
+    "art/ai-village/mistral/parts/torso.png": [
+      213641,
+      "767a5961ebec292242da95b24c7aa5e42c8df186b5b1c027e8748b85eff2a526"
+    ],
+    "art/ai-village/portraits/bluewhale.png": [
+      32688,
+      "c2b5f342ac03ac19612c0cb5f5450534fcbfd7526a37dece89a0a299cd43e68b"
+    ],
+    "art/ai-village/portraits/claude.png": [
+      35565,
+      "2613cb3d3cd03b4d53ff0c86b93afb3a3df677b04915ff0472f4220de14cacbd"
+    ],
+    "art/ai-village/portraits/gemini.png": [
+      35272,
+      "d25b5b368bd7161e625742545e1d1ee3824c71d9c914157576f5d4b7ac5f8cc3"
+    ],
+    "art/ai-village/portraits/glm.png": [
+      24467,
+      "82933b1fdba34ebb96f71292a5ce56a158f928cab38ce8dafccecaed054d83ee"
+    ],
+    "art/ai-village/portraits/gpt.png": [
+      30371,
+      "1adf1bf17fbb0d4d8faadabeb1e34b2b380d2fbcb1b7895a32f1ef7c421a4476"
+    ],
+    "art/ai-village/portraits/grok.png": [
+      32838,
+      "d857f4d75b5da717608f31fe3409f4d4f59df837fd25427bf2b4bc608ae74f67"
+    ],
+    "art/ai-village/portraits/kimi.png": [
+      34874,
+      "1e49a295539b96499cf8df90df5c2c95b248395e23158a763483d2c18c1f85f4"
+    ],
+    "art/ai-village/portraits/llama.png": [
+      19983,
+      "b8db7042184bc54ab3da81d6a4b0d84f99b676d2e865a9b4c945d404ebabccdb"
+    ],
+    "art/ai-village/portraits/minimax.png": [
+      22338,
+      "cdc183bc666110e534ce1c2736fc89df2041015fd54c7745310d1e7e952d68f3"
+    ],
+    "art/ai-village/portraits/mistral.png": [
+      26803,
+      "a6f67e90cafb26a70590229e4ce6fc8c44b18ee0d54d13170028bf6ba94a08cb"
+    ],
+    "art/ai-village/portraits/qwen.png": [
+      34652,
+      "d927c9d574cd75d7846e0d1ea3d07f8c7820c694e7fc70bda21a5c72e63141cf"
+    ],
+    "art/ai-village/portraits/seedance.png": [
+      22108,
+      "00c38bd5a80b7c2d0b8a80f5ed45ff89f5568cf3d5404dca26890034015939fd"
+    ],
+    "art/ai-village/qwen/character.json": [
+      3358,
+      "830ae524d01d192983945835405eb4a7c697e67e6af1a24b97c29ce2343011ee"
+    ],
+    "art/ai-village/qwen/parts/arm-left.png": [
+      110170,
+      "2d22eeaa7c3f984c4135a024a192a5a7c4a5e7290ee5b95bcf900bdf898f9cfc"
+    ],
+    "art/ai-village/qwen/parts/arm-right.png": [
+      112440,
+      "b064fbbf4f53cb310ee48bf4d87c9ee1a74d8a0af1a83fd5535727bcb214f280"
+    ],
+    "art/ai-village/qwen/parts/back-hair.png": [
+      197770,
+      "c6e27ea5ef6faa6ea3e50df76dfd5724d70fdb9782f2640a6d729cbe0371275c"
+    ],
+    "art/ai-village/qwen/parts/face-happy.png": [
+      199930,
+      "b424dbdfc747ed8a238138de640a72c94a2318e38b4b82b30a4c93a0ea2f667f"
+    ],
+    "art/ai-village/qwen/parts/face-neutral.png": [
+      196089,
+      "8ee5c7db9cf706218325b2540a171c9198e9c232916dbf0c37e3d0344c5f8be6"
+    ],
+    "art/ai-village/qwen/parts/face-sleepy.png": [
+      190586,
+      "c207cc93890a55dbd5bc333c2d5cbf12ac77308812257d9e0b25b669491054a2"
+    ],
+    "art/ai-village/qwen/parts/face-surprised.png": [
+      202747,
+      "c1d4008247580af7de3216063bf24b5619c7c66b460cf82d6d774fc8e2936b6d"
+    ],
+    "art/ai-village/qwen/parts/leg-left.png": [
+      56964,
+      "cc4c1c52b35a8dabe23122837c98188daaba9dab836966224204dbc5c8495840"
+    ],
+    "art/ai-village/qwen/parts/leg-right.png": [
+      54150,
+      "5b780025461fed45b06293dd2f82ca0da5fa6d7b4f882822d69ab2785d5d7480"
+    ],
+    "art/ai-village/qwen/parts/ornament.png": [
+      82592,
+      "e39d99c8a1a6e604cb884d3fdfd227fae6c28fceb737c8181475d1a13f601f7d"
+    ],
+    "art/ai-village/qwen/parts/torso.png": [
+      178988,
+      "7f7daebc19a899601189c2b2c76a0af520ee009f01e8731f292cd45af8a51130"
+    ],
+    "art/ai-village/seedance/character.json": [
+      3362,
+      "aff93dfe3f8bfd9f6c19fa7a3a9be7f74f28df80330f07d65b4ed9175d6ad96b"
+    ],
+    "art/ai-village/seedance/parts/arm-left.png": [
+      75429,
+      "2584968ff3b8da57f958f0cc88f2b2327b5c74b5eba51f6eff0cba1fef659fb7"
+    ],
+    "art/ai-village/seedance/parts/arm-right.png": [
+      76585,
+      "881bbf192fe7c25dbf696ba46960d7b5d6624f4f71af7534e41e3914a729e820"
+    ],
+    "art/ai-village/seedance/parts/back-hair.png": [
+      190016,
+      "7e539512c85544b8378cf515de5d82f6ba5dfd3502ced7f0d6eb3b0dabe4db87"
+    ],
+    "art/ai-village/seedance/parts/face-happy.png": [
+      146497,
+      "db29d2f741812d30479b9f21e8d2cddb4e7f53167eae5e0d2c471b129000b073"
+    ],
+    "art/ai-village/seedance/parts/face-neutral.png": [
+      144369,
+      "24c6053ebb53433f26b8a237e7cf95b8179027f0d87fcd19b4ee594027bce47d"
+    ],
+    "art/ai-village/seedance/parts/face-sleepy.png": [
+      143161,
+      "344eea976c22ae5e2e9688a9870121da758364902d1b19088057b71d096b29b9"
+    ],
+    "art/ai-village/seedance/parts/face-surprised.png": [
+      146392,
+      "b9167464ad468c40658fdfc5faeffc366b91a660f184954ef395cdcbc38ff763"
+    ],
+    "art/ai-village/seedance/parts/leg-left.png": [
+      58821,
+      "e90e8182315c3228427ceddba303f80d7861082aa7a54b56b0bc51f7a393e0d2"
+    ],
+    "art/ai-village/seedance/parts/leg-right.png": [
+      59891,
+      "07219150fa4ca6082140d0e8c64d4597c1ba37f3884be67932f7a31e44eb76fd"
+    ],
+    "art/ai-village/seedance/parts/ornament.png": [
+      93818,
+      "9f7bdab3e60666bc7fe3ad9b004f46427328b99be327eb0f9483a4daf0cd4452"
+    ],
+    "art/ai-village/seedance/parts/torso.png": [
+      127812,
+      "89d8e180869ab5ce7c7f708785a625352eadb30ef1a99b56481ebe4017707bb6"
+    ],
+    "art/campus.webp": [
+      261194,
+      "46399f4bce47625f417f6a19377144b7f97b7c8355cbd335d63fa4a01eaaa119"
+    ],
+    "art/canteen.webp": [
+      328846,
+      "7b9a9918d26d80fe55d2baee781a6e43ef5ca32b0ed4de9c6f933a281e8b31cf"
+    ],
+    "art/castle.webp": [
+      50328,
+      "35da20afb0f42b7f4948eec263a9b3f96e51501e3627578974ab5935a47c3896"
+    ],
+    "art/garage.webp": [
+      237378,
+      "658b7ca46d5d0ca75f0f6d7fc5d3fca2af9f2e5917c099d02d03496571a724dd"
+    ],
+    "art/incubator.webp": [
+      279674,
+      "7c7ed445a362f8bfd28526c14852c80cec170d073d9e6312b17b54f14ddafc98"
+    ],
+    "art/independent.webp": [
+      52384,
+      "90bbdab72c95c7bcdc37e7a5d3d6e989c371339cff2864d3b44d2b4985774ffd"
+    ],
+    "art/lab.webp": [
+      176334,
+      "10f38c91cc4313869e5b4e838970f9aec131e7a256c78b3c20cb239564918ff2"
+    ],
+    "art/library.webp": [
+      225232,
+      "572f68330230aee42be83c98eeaaa07cda37180243a460d914c4db8d79a77cd4"
+    ],
+    "art/office.webp": [
+      222814,
+      "8806ad7f792864037dd861c2eea3cd9ab9c0ea25ce73cf90e6efb50efc5823dd"
+    ],
+    "art/office/SOURCE.txt": [
+      234,
+      "b03ac42724df7a858b51fd607ed9a4f0258426b63cb5ca37d6527c8ec8fb52e8"
+    ],
+    "art/office/basic-back.svg": [
+      1861,
+      "d90d69025797baff51371ec7e08276c608c7007bd4231d55a01cf4f066247bf0"
+    ],
+    "art/office/basic-front.svg": [
+      2797,
+      "e87ee3a2220131bb0ce55efa8d5eb089c07da790542170b269239c26010a9873"
+    ],
+    "art/office/coffee-back.svg": [
+      2182,
+      "55ae79418fbe7f0bff390d5738606418b757d9d1994a4245fbe431b396c6a4cf"
+    ],
+    "art/office/coffee-front.svg": [
+      1587,
+      "9657c99a699870c3007d7422c4e02078fd20c5d743f5ffda98a9bcf078d8c59d"
+    ],
+    "art/office/dining-back.svg": [
+      1587,
+      "9657c99a699870c3007d7422c4e02078fd20c5d743f5ffda98a9bcf078d8c59d"
+    ],
+    "art/office/dining-front.svg": [
+      2162,
+      "aa7361baf64b38419d58adca18ce0fc26712d2048a7636dac1222d62ae244db6"
+    ],
+    "art/office/reading-back.svg": [
+      1587,
+      "9657c99a699870c3007d7422c4e02078fd20c5d743f5ffda98a9bcf078d8c59d"
+    ],
+    "art/office/reading-front.svg": [
+      2110,
+      "d3361132bedb4b852abc1809c35b259e09c38589e155f858339c01634ec15f3b"
+    ],
+    "art/office/server-back.svg": [
+      3049,
+      "d0c79e0781b2e7cd0d3fb2ffe7784b9da2c5e4cda98a59fa04806ecd0779979c"
+    ],
+    "art/office/server-front.svg": [
+      1587,
+      "9657c99a699870c3007d7422c4e02078fd20c5d743f5ffda98a9bcf078d8c59d"
+    ],
+    "art/office/sofa-back.svg": [
+      2218,
+      "176085a85a1410ef3760e02344aa2b24ba5e135c13ac2ec77e6387f005ba1003"
+    ],
+    "art/office/sofa-front.svg": [
+      1587,
+      "9657c99a699870c3007d7422c4e02078fd20c5d743f5ffda98a9bcf078d8c59d"
+    ],
+    "art/office/standard-back.svg": [
+      1933,
+      "f0024650c6213bb49db05d0fa5978e0a3febd8a77cea112607462e3092bcace0"
+    ],
+    "art/office/standard-front.svg": [
+      3431,
+      "e9d7508e0e2edbd1de9bb201b700713514b388416e0f5b67009ad31223032177"
+    ],
+    "art/office/whiteboard-back.svg": [
+      2272,
+      "4d2b9a73b7fd35dc56d3ddf8f5e942581c3a500bd2f6683bd930e1605f139c16"
+    ],
+    "art/office/whiteboard-front.svg": [
+      1587,
+      "9657c99a699870c3007d7422c4e02078fd20c5d743f5ffda98a9bcf078d8c59d"
+    ],
+    "art/open-source.webp": [
+      72516,
+      "dcedf10559289eb923b65a6728e5e9619b43d82b837aae5472670bcaf806a25e"
+    ],
+    "art/paper.webp": [
+      57634,
+      "930e35c347cdefab4fe7541554c52c560b7f76535bb900e6746a2010c95f2b18"
+    ],
+    "art/paperclip.webp": [
+      38254,
+      "226089cf9907c576c35ef3e1f3e6a4a1bb82f374e8eadf42af560c1826bdd020"
+    ],
+    "art/slime.webp": [
+      65282,
+      "9398163ea3d8e2fecfb6dfa32d93a69e7cc1dc3b5949da676cc6bbdd47f460c1"
+    ],
+    "art/stage-b/LICENSE.txt": [
+      1091,
+      "a0e65e0111e605bf1187ab4191b2160e405b7a1fbce76e2309e20c4b8423732b"
+    ],
+    "art/stage-b/bluewhale.r1.svg": [
+      6323795,
+      "f75933f9437d425613f79a8d29b523dd5cde0b11c5928c9bfcb24ca8e0769051"
+    ],
+    "art/stage-b/claude.sonnet.svg": [
+      1322045,
+      "040ad56357e0a448c77e726a1c9548b4e147d901b9daa4925dd7de1fa9a89d4a"
+    ],
+    "art/stage-b/gemini.pro.svg": [
+      1370106,
+      "d32be39fc14d922f6d8af91709371de8d639d86b60749393b7ab347f52615080"
+    ],
+    "art/stage-b/gpt.4o.svg": [
+      1247486,
+      "8784d485acc8470ffe8c5797b2fae14e5b1012abcfc6fa50bb19eababa77c237"
+    ],
+    "art/stage-b/kimi.k2.svg": [
+      1380383,
+      "a4edaf142c3b650f7d12a5155457e3c541b700985c39d6db24062083ba196ff3"
+    ],
+    "art/stage-b/llama.3.1.svg": [
+      1061404,
+      "cd29fbc6a4625c517122068c26f328f060a73801f6c45dd411e15d0670ede47e"
+    ],
+    "art/stage-b/manifest.json": [
+      15826,
+      "5695529e3dc2bead4dac7f5fc3671fc98c9a56cfffb81706170ada4b1d3602b7"
+    ],
+    "art/stage-b/mistral.large.svg": [
+      3151035,
+      "1d147e0bdf724e19ecaaa3aa457c279303be684fd70da1738040bc474761018b"
+    ],
+    "art/stage-b/qwen.qwq.svg": [
+      1325301,
+      "d207e98a3a7d30cea4bc2d39f47103bf59c1d5a14bcea74e638a6311ae25617e"
+    ],
+    "art/warm-shop.webp": [
+      69262,
+      "907ee42ebc4c1946a56dd0f3bd48c76bbd82d4e35ff133a378a59240ac32d217"
+    ],
+    "assets/BitmapFont-BWRe53qI.js": [
+      49,
+      "47242d9d1e4b94a60196554b4ef3ad3c8f36508f221b5c73b2625302d3f65762"
+    ],
+    "assets/Cache-fNcOcM1E.js": [
+      1100,
+      "d7fd8c5fb06aaff2fb738e050d31f83bb9dc3bdfcd3eeaf5fa361ed84f2f62ad"
+    ],
+    "assets/CanvasPool-BKClwQdf.js": [
+      71190,
+      "e0c1d447584a954a4f88e36c5f35dce8a5a31606840cd36058886677c52c0c65"
+    ],
+    "assets/CanvasRenderer-BeEU-K-o.js": [
+      53,
+      "ce16cf1fa7474919563a49d64a23978d4d3f38b2ac4b4104c3a8fc46b2395a11"
+    ],
+    "assets/Filter-C-9RPzfk.js": [
+      41957,
+      "0fbf00e1b8a31b5cec32b2f1ad18ea1cf264633704db314e07a48b2a8bb56c76"
+    ],
+    "assets/GCManagedHash-By9KI96M.js": [
+      19320,
+      "10bfeffd3d23def64dacca036641ff19d76fe605804832ce8dbb806a9cd75fe5"
+    ],
+    "assets/GraphicsContext-B48FNXTa.js": [
+      61677,
+      "a0e6652a5c436eec5a93d30822d487f53a847e8c457a0641615d9ba27e95d11c"
+    ],
+    "assets/RenderTargetSystem-C7yGXsaD.js": [
+      58801,
+      "7f5ba45a17b231c02e1510ef0d4f1b42fc0660748080d27d541098808b3c377a"
+    ],
+    "assets/WebGLRenderer-BgUlJoT3.js": [
+      52,
+      "8753a3565f6cbd6a431e18cd7bbb3d69684d809906d5b33250c7121eedce57b9"
+    ],
+    "assets/WebGPURenderer-6UIXQSGJ.js": [
+      53,
+      "7663dc381235f54ceec65ec1e717007090ee1c4bb3e1e335c32033bd1b87685b"
+    ],
+    "assets/browserAll-CeeO5AMb.js": [
+      43501,
+      "9230b5a53c4c7144fd7aa4b27e505d1b578bb10a67c338f7407db16063df3bb3"
+    ],
+    "assets/canvasUtils-B0HNDru7.js": [
+      6011,
+      "0a78b1b09505346ec03d25df66081128bd5c34218415c136126bb4f85040dc13"
+    ],
+    "assets/flavor-worker-XLSTFJQC.js": [
+      2181,
+      "f59cc3cb2f3c53671d65cd55cce27e71fb62589e417da6bdca1c18dab7631cf5"
+    ],
+    "assets/getTexelRangeRects-DRn4s913.js": [
+      11358,
+      "cf2b91a2826461a1751b60b12e478162aee4413b2bdf101badc3d5078ab800ae"
+    ],
+    "assets/getTextureBatchBindGroup-CIH9f4hr.js": [
+      344,
+      "b5c2ac7ee925ca1fb00792ee978551ba1606be01b4ad06c3887f4c3152e2ad59"
+    ],
+    "assets/index-CSDYi72E.css": [
+      81393,
+      "ccb08fc290a2939ba554929ba4607183f5eaba5b043965a47e26b8b7b6be2a05"
+    ],
+    "assets/index-E552thuI.js": [
+      439579,
+      "e5d227b3b824e38d53756b8c68973aaef425cee79dd4fd0fa5a3734436ca48c8"
+    ],
+    "assets/init-DHRYtT_p.js": [
+      14842,
+      "90138693facdb055b6265afa09949950bd4013db703c9532a7d7371c7c8f44f0"
+    ],
+    "assets/scene-DxTCx_aQ.js": [
+      279765,
+      "935614f8aa9320dab170c9479ff8bf6b34256f19634d9360ec44516057e4e07e"
+    ],
+    "assets/webworkerAll-BhuSnH6A.js": [
+      55,
+      "1de3ea3c29b585e46662a67cbfcf5b996e64b8b7f21b939812da5e8f201e2555"
+    ],
+    "icon.svg": [
+      206,
+      "b2e4cade8854681655f02debc2c252e62b8dc8934113507639f8e74c45cc6b42"
+    ],
+    "index.html": [
+      955,
+      "9e3f1610de4fd449cb835ff1b436d04aeeeaaa09caad14791e7c067ba8d8638a"
+    ],
+    "manifest.webmanifest": [
+      311,
+      "fb5578ea05897f58be239f7714bad5eef659475d13050d7963c5abb75d62e35b"
+    ],
+    "offline-assets.json": [
+      10175,
+      "eaf7ff4b2975732ed10bdaf0e8bfed6a75a3315a2dd8e1c0f17d62ed3cb93ed3"
+    ],
+    "sw.js": [
+      9939,
+      "b8e3206a80ef9b965f887f284e8676bcb897321895fc416e270ed89b2710de95"
+    ]
+  },
+  "files": {
+    "PAPER-DOLL-LICENSE.txt": [
+      1091,
+      "a0e65e0111e605bf1187ab4191b2160e405b7a1fbce76e2309e20c4b8423732b"
+    ],
+    "art/acquired.webp": [
+      43924,
+      "a5f5befbaa7ab89cd795f5bb9f2abf1430bfd319cc5286e70bbe26e432635f7e"
+    ],
+    "art/ai-village/LICENSE.txt": [
+      1091,
+      "a0e65e0111e605bf1187ab4191b2160e405b7a1fbce76e2309e20c4b8423732b"
+    ],
+    "art/ai-village/bluewhale/character.json": [
+      6052,
+      "a463fcc63680251cae884264bfd4281eddd71916500147ef5c2932bbe8094652"
+    ],
+    "art/ai-village/bluewhale/parts/ahoge.png": [
+      227823,
+      "8f903e7ee482290a66cd456389aa5514abffe1c14002e493abf33562f4dd80aa"
+    ],
+    "art/ai-village/bluewhale/parts/arm-left.png": [
+      145264,
+      "a9f4c816d936c213c468f64f4c689f5c4d5785d0abcc1a4145440c3b71d8a31d"
+    ],
+    "art/ai-village/bluewhale/parts/arm-right.png": [
+      144585,
+      "b10b9f324f8416e83cd83f1b45202ca6324b3ac070d0a7d4fb2d9db7e135a1ee"
+    ],
+    "art/ai-village/bluewhale/parts/back-hair.png": [
+      600730,
+      "9a1b94abcf0b6baa106d6f5f81022f8c7292f16a0b2c882df08e01d254ca6b81"
+    ],
+    "art/ai-village/bluewhale/parts/curl-left.png": [
+      182478,
+      "ab9c962460846d126edc2173df6a61fe3a0d6a72c01b53a407f5b2ad7f421333"
+    ],
+    "art/ai-village/bluewhale/parts/curl-right.png": [
+      168419,
+      "11279b404a5a061877bc34c2d19c7b69060502418cfb78e5572145244dfd2592"
+    ],
+    "art/ai-village/bluewhale/parts/ear-left.png": [
+      51025,
+      "faa3ec252ff1795f5c9b2a185975d8b44f130d8f662acac8ba5e125900f97095"
+    ],
+    "art/ai-village/bluewhale/parts/ear-right.png": [
+      49390,
+      "81db0d20de076b4249011b2c12111d11e755d509754112450ac492d360c4eea2"
+    ],
+    "art/ai-village/bluewhale/parts/face-happy.png": [
+      285079,
+      "fc4b43ae66d5f1b2ac056a281a43382bcc5248f727a01e5eaa246cb4eafc45b1"
+    ],
+    "art/ai-village/bluewhale/parts/face-neutral.png": [
+      333064,
+      "6f2ab20403d5e22355ac71ccd1dc7029cc1389e51ca88289424e2a6fd36d4020"
+    ],
+    "art/ai-village/bluewhale/parts/face-sleepy.png": [
+      277686,
+      "a4f550272882d23755b0da25331c6d698513679c7e00152754677b42c11b9b58"
+    ],
+    "art/ai-village/bluewhale/parts/face-surprised.png": [
+      333867,
+      "78678843eaf532ff24618d0abd99b6eada66207dc015d0aee2427e08aa9e43cf"
+    ],
+    "art/ai-village/bluewhale/parts/front-hair.png": [
+      411644,
+      "64cbfc4e5e0c8ace47e113495a08d44e42faa6f4dc4743c5556349ad430455ce"
+    ],
+    "art/ai-village/bluewhale/parts/headband.png": [
+      330037,
+      "20e90cab0d1be583dd1e1bbb10c74bd79d00716d1e8b82ac7cbe118f6e000496"
+    ],
+    "art/ai-village/bluewhale/parts/leg-left.png": [
+      141026,
+      "0166bffe16b481f225b57b94d550d5b475b27629525f886fdcdca20bf8f95285"
+    ],
+    "art/ai-village/bluewhale/parts/leg-right.png": [
+      143730,
+      "c0cbbcdcf61d5bb9269bb91f199de92b6013b90b67158d6d9460515b87b4ac72"
+    ],
+    "art/ai-village/bluewhale/parts/skirt.png": [
+      990006,
+      "9f579115623627a1b58fcd57e10cc773908639a225208ffca35c90c6a46f7211"
+    ],
+    "art/ai-village/bluewhale/parts/tail-fin.png": [
+      196483,
+      "43445a0e929d3c5dae02c5fbd3f0c27d37ae0fc0a55c35b5652acd36f85e02d5"
+    ],
+    "art/ai-village/bluewhale/parts/tail-root.png": [
+      179241,
+      "c398730ca65e755ca7c7f0df8c43bf5d698f9101faf1cf6f966cd45caad86000"
+    ],
+    "art/ai-village/bluewhale/parts/torso.png": [
+      494040,
+      "51df6259a50511633fbc092e3dbe844b75f273c83ad9f91455d246aef2d7313e"
+    ],
+    "art/ai-village/claude/character.json": [
+      3359,
+      "10b87e85cd4f5190fd740eb6ca3426dccfdbe04bc7cd14d4687593cb86ccfce8"
+    ],
+    "art/ai-village/claude/parts/arm-left.png": [
+      89414,
+      "d0f55b58c3197b704078677b9715400d7945006715f0af6c604fc239b87dc5de"
+    ],
+    "art/ai-village/claude/parts/arm-right.png": [
+      91211,
+      "d23df1b6af757eb17a7e2bdbd37d8b12105bf3660d276846bf9d2f60e2486c1b"
+    ],
+    "art/ai-village/claude/parts/back-hair.png": [
+      228464,
+      "117e75a0c0eb3c59c3629c1a064c002ff4ba4a7ef71018c449735e1b94b953ce"
+    ],
+    "art/ai-village/claude/parts/face-happy.png": [
+      168953,
+      "3da0845f98cca118a09a6493685f3dcf738172edae447ea9bfa5c53a2a456742"
+    ],
+    "art/ai-village/claude/parts/face-neutral.png": [
+      167783,
+      "14ea0154b43c496c1f93c373f9ab650598d6d5c1a9b9ef2c364094072cb0b7a1"
+    ],
+    "art/ai-village/claude/parts/face-sleepy.png": [
+      163070,
+      "895436d0044cc643c15fe752c79a43bdca5036fdc0c3c0cc2ddf8bcc8e118f14"
+    ],
+    "art/ai-village/claude/parts/face-surprised.png": [
+      168235,
+      "e5a871de08d8d905e200e19a8fa9c746ec98658a825c118d8b2d3cddffe7d206"
+    ],
+    "art/ai-village/claude/parts/leg-left.png": [
+      65890,
+      "cbbd1465135f34dd470fd00875c3234f31eb2e24fd125c4f5a00de92f0410f17"
+    ],
+    "art/ai-village/claude/parts/leg-right.png": [
+      65974,
+      "22678d983c4e05ea9d968254c7afe3117dd47c98c7ca41cb438151872f05d3d3"
+    ],
+    "art/ai-village/claude/parts/ornament.png": [
+      102812,
+      "2eaa618a56933cd64328284c7751e566e9ba364075502acdea4a786310126332"
+    ],
+    "art/ai-village/claude/parts/torso.png": [
+      177840,
+      "d6c26a58c188f61f06c04ccceddfc75ade22c58c0d7b06a5d686ed214a47ee1a"
+    ],
+    "art/ai-village/gemini/character.json": [
+      3360,
+      "8816dd3317310b198caf10a15796e5bc917e6a1025d98e87508fd4f9e42f3541"
+    ],
+    "art/ai-village/gemini/parts/arm-left.png": [
+      87025,
+      "db5f30d3dc0edc6321172527abdc360986d7e2c9a6b521c91e57e954c80f3dc0"
+    ],
+    "art/ai-village/gemini/parts/arm-right.png": [
+      95541,
+      "d2921cfc6deac13e2a3bcdd464bedeb791eef9a26506741f40cefd369a068121"
+    ],
+    "art/ai-village/gemini/parts/back-hair.png": [
+      215685,
+      "3938573142575308e809d34cae95e6dcf96db4de2bf23301658eec2bed7b0eab"
+    ],
+    "art/ai-village/gemini/parts/face-happy.png": [
+      191400,
+      "b4985256f9d571dcf9072c4a7094db841712adf5da099eb5426ec78faa9695d2"
+    ],
+    "art/ai-village/gemini/parts/face-neutral.png": [
+      192282,
+      "740be4fd45b1657535bb500100950fab75f7aea42e5bb5b6d58358369ccd4f93"
+    ],
+    "art/ai-village/gemini/parts/face-sleepy.png": [
+      184815,
+      "9ac6759602a3028a7d02357e06813d2b55c38488dde7ba277bee9a01aa376f00"
+    ],
+    "art/ai-village/gemini/parts/face-surprised.png": [
+      192355,
+      "3f45598b0ef1a6da0cb14e8cc53626bdbbfcd3d1c5fe51a92def5a411b599e77"
+    ],
+    "art/ai-village/gemini/parts/leg-left.png": [
+      83659,
+      "ff260e9d3d4a1c7bba6ef0ca9d38aa61ef1973fc70d7d1e4d4bf754a5db8b2bf"
+    ],
+    "art/ai-village/gemini/parts/leg-right.png": [
+      78921,
+      "278fb0ec569397ccd9d5c0b86e1a7ba836e18c730a8dd8f3e71de724625b1a21"
+    ],
+    "art/ai-village/gemini/parts/ornament.png": [
+      93972,
+      "e144319dbd33f9f2d9ea1faebd8ad004413515229942f4d84e2691476a7d3ee1"
+    ],
+    "art/ai-village/gemini/parts/torso.png": [
+      180407,
+      "9c729b12b1b5c424700d378a74f11e2e5a78b944b0dab4be96450ef4899d66ce"
+    ],
+    "art/ai-village/glm/character.json": [
+      3357,
+      "4c0c7db96ba69e723f99926509fb86719fab71f9d5793b8477234c0e9d923e6b"
+    ],
+    "art/ai-village/glm/parts/arm-left.png": [
+      93857,
+      "70854bf1bd968494955ad8439ee361d32af34a130c200c58325cdfedbf518d56"
+    ],
+    "art/ai-village/glm/parts/arm-right.png": [
+      103907,
+      "16c03834a5ca3643a37528a184a2b0e6dbc7daba8af8a98881d4dd1503db9efb"
+    ],
+    "art/ai-village/glm/parts/back-hair.png": [
+      1331705,
+      "1dbfd247a575191c9124424562169418a5d006189f631b8e4f5c6603aaafada5"
+    ],
+    "art/ai-village/glm/parts/face-happy.png": [
+      197298,
+      "fe16ad224df7ea9875c3a1c1d91455b3f1a8bae6caa700bcce03fa2a81bcf814"
+    ],
+    "art/ai-village/glm/parts/face-neutral.png": [
+      192589,
+      "7ccc79a4c7437903f9eae45631adb25f2dd7b4846e17ffa322ce668c84443a38"
+    ],
+    "art/ai-village/glm/parts/face-sleepy.png": [
+      191661,
+      "668a3a9f93940732549e8600a90d36e42cdd9533aba7e3f5c1371fd7fb0d7ad0"
+    ],
+    "art/ai-village/glm/parts/face-surprised.png": [
+      194122,
+      "ed7a52f8ee4fcead61f06022492021c80b78bafdcff01c12c8f235c0389d9e28"
+    ],
+    "art/ai-village/glm/parts/leg-left.png": [
+      83909,
+      "b45f9d95be078ffce054b6925c2272b5e65712a6721ed45f80fc329762f03d28"
+    ],
+    "art/ai-village/glm/parts/leg-right.png": [
+      79687,
+      "262997fca00da5e320321cfb61f2048435c2e21808cc36addc67d68652046562"
+    ],
+    "art/ai-village/glm/parts/ornament.png": [
+      117385,
+      "c6a08727ae0992bad2cd0dc430ec83a8853b39320d406e8dcde64825b4b086bd"
+    ],
+    "art/ai-village/glm/parts/torso.png": [
+      181705,
+      "e38dcfc974499e888a5fceb77cda5235b019f71a95229c2a62a5209f26276be9"
+    ],
+    "art/ai-village/gpt/character.json": [
+      3357,
+      "622f0a838f0e03b240991468661e59e15f2a3ac22be93a99a3649f0176d42409"
+    ],
+    "art/ai-village/gpt/parts/arm-left.png": [
+      92792,
+      "10152d19d4cc3ce43675b5294d25757e8b0cd624a35278dea0d452bdfa70c3d7"
+    ],
+    "art/ai-village/gpt/parts/arm-right.png": [
+      97581,
+      "1bdfddb6b1d6cd68dcdbd291a914c3d32725f8dc2088f4ef72b1911dcf66cbaa"
+    ],
+    "art/ai-village/gpt/parts/back-hair.png": [
+      195529,
+      "d7e3d0d0fe99596aa3b5107e4cd056ccb88c88ecd76540f6f0a37a55ad014061"
+    ],
+    "art/ai-village/gpt/parts/face-happy.png": [
+      185963,
+      "9a56e2b3278f530e5fc82182c917e358158a12f4e4254f8ef250c2a79ea4c97f"
+    ],
+    "art/ai-village/gpt/parts/face-neutral.png": [
+      188224,
+      "03f8d3daf770a651a9a2a03077388141b73213bbdfcbf34436c37d93049eecb0"
+    ],
+    "art/ai-village/gpt/parts/face-sleepy.png": [
+      178124,
+      "77f67046559a8716bb0aa4eb4d8935cec2dd6c523563c4b778a2d438087fff46"
+    ],
+    "art/ai-village/gpt/parts/face-surprised.png": [
+      186297,
+      "011378928d2acd6ce1b06a09c8b75b64f66f125901ba1055724d538ddd8b2523"
+    ],
+    "art/ai-village/gpt/parts/leg-left.png": [
+      55905,
+      "1bfc2e990361cdb2ab38b080f30dd3d7c713b574609135387a01df120fadc337"
+    ],
+    "art/ai-village/gpt/parts/leg-right.png": [
+      53800,
+      "9f4cfb4f1a49f917e46c0d7050de59e7d242cc21f1c0f47c53adc9b1a66f6735"
+    ],
+    "art/ai-village/gpt/parts/ornament.png": [
+      101967,
+      "ff87c0434138a7ecb115a5b50701b9c1b9741979190b13249a6c82fb43b2e82e"
+    ],
+    "art/ai-village/gpt/parts/torso.png": [
+      151110,
+      "525458cfb737f5f8a3536175d560abc1e706d849761bdd96ceeafc5cc9bd859b"
+    ],
+    "art/ai-village/grok/character.json": [
+      3357,
+      "3ab96899a5e82b78cf8d1dbeaca9ee0b4fdd8de06ae2c2b76dba8608b7cb58ef"
+    ],
+    "art/ai-village/grok/parts/arm-left.png": [
+      85531,
+      "8b766c3cf9f04cf232c82c2ff9815286087538f448463034744010bae8e4c547"
+    ],
+    "art/ai-village/grok/parts/arm-right.png": [
+      88550,
+      "bbcec0602a75c26e78968311f27cf0f2a896328bf3847d5ee5ff53d9d6a5544e"
+    ],
+    "art/ai-village/grok/parts/back-hair.png": [
+      234096,
+      "93c312817c52138a025a62b72a8a041de1413620eeedec942ec22c8aa6517325"
+    ],
+    "art/ai-village/grok/parts/face-happy.png": [
+      192394,
+      "50fc8e6263a758421a45b227b8fd4de7e019f3c45182d0bc9ded654fde28cf1b"
+    ],
+    "art/ai-village/grok/parts/face-neutral.png": [
+      190144,
+      "cc283b7b3d498cc71c005566d33828a804056f3ddf218d04367c0e0ed44062a9"
+    ],
+    "art/ai-village/grok/parts/face-sleepy.png": [
+      185064,
+      "c7b339c7047846b8eac058acefea371201f8bdbeafe1db7d4d937231f20f343e"
+    ],
+    "art/ai-village/grok/parts/face-surprised.png": [
+      192179,
+      "b4bb1c39f026f6aa274279aa5be0cc0d53791a1fc908b40d3dc3d4447c5a0ff2"
+    ],
+    "art/ai-village/grok/parts/leg-left.png": [
+      58127,
+      "d4e0e2668c578e722b3a08b092375e2c5a3c9d0da0e08ae0e5fc82270e4e3c87"
+    ],
+    "art/ai-village/grok/parts/leg-right.png": [
+      55169,
+      "85f2bb24b4baf6c5b85613c946a19ce4231911e8a3b37a0fb673b01906be58a9"
+    ],
+    "art/ai-village/grok/parts/ornament.png": [
+      41429,
+      "8cda4a71c67683eea68f9ebeab3829da19ba570d934d70fc46eaa8c7a275c133"
+    ],
+    "art/ai-village/grok/parts/torso.png": [
+      157743,
+      "c43cb8432e09f9ab15508cdbbb68115baa5bc9788d79f709294cfbd711854fc2"
+    ],
+    "art/ai-village/kimi/character.json": [
+      3357,
+      "a6d5fd002f30be5aaf9fd52a823d86cfb2976ed3c88701c01a0ac8de9149bbd8"
+    ],
+    "art/ai-village/kimi/parts/arm-left.png": [
+      92147,
+      "6f1f427461551f87e0357bb32376ea6c2a02ab7886a1556d233d72e66b88dce9"
+    ],
+    "art/ai-village/kimi/parts/arm-right.png": [
+      91620,
+      "645bb84bc05f097de751577a5f3f0f75c9191bd99acf3d90d4e2ff0ad85edb0b"
+    ],
+    "art/ai-village/kimi/parts/back-hair.png": [
+      225147,
+      "7417ed3767435ed07e3f514a6137f6a2548240d5e7d66bea0d444d6224971537"
+    ],
+    "art/ai-village/kimi/parts/face-happy.png": [
+      198689,
+      "5655a709d9c9899e54bbdd7bbd60214ef873434c5027ab22bacd2238dd2f4ef4"
+    ],
+    "art/ai-village/kimi/parts/face-neutral.png": [
+      200348,
+      "7ffe17f67c384f6ee74cf8a5bc6da409d55870404bf96a44b25ae7a7d6bd8a73"
+    ],
+    "art/ai-village/kimi/parts/face-sleepy.png": [
+      190679,
+      "d0bc1a4cac39a3a349588e22f8683956ed60befeb38424418d7d0961b2442a56"
+    ],
+    "art/ai-village/kimi/parts/face-surprised.png": [
+      197258,
+      "819c650d292f756e1b7dc36cddc92d619fa680c94f18650ecef180fa617c73a7"
+    ],
+    "art/ai-village/kimi/parts/leg-left.png": [
+      59798,
+      "33449d9c6469d6472609f0f491091b35e44a0bbd22f3f2d626f01ceff12a0b34"
+    ],
+    "art/ai-village/kimi/parts/leg-right.png": [
+      59247,
+      "16220dc31128a235c7f3757661230b327fd1c173a7597de64d9eddac1a53b836"
+    ],
+    "art/ai-village/kimi/parts/ornament.png": [
+      108195,
+      "00ce390521fe2a53ae956f3509d485172343fc1ddf8ac9dad0ea7b2261fe679b"
+    ],
+    "art/ai-village/kimi/parts/torso.png": [
+      199477,
+      "54a20566f91494b5b4aaba89d78caf720ec95d36dca9a9eae8a036213fe973c4"
+    ],
+    "art/ai-village/llama/character.json": [
+      3358,
+      "2338cf4292e83f81fae5dfaf9c59d1c646220a6f760406d74929e60a88e9eb26"
+    ],
+    "art/ai-village/llama/parts/arm-left.png": [
+      71817,
+      "967adf98c3e66cc752a561ff5421d83efba6d6cb6fd4ef04bfd48f86eedfec8a"
+    ],
+    "art/ai-village/llama/parts/arm-right.png": [
+      70438,
+      "d2b00a1916c52eba9b2112a8e66d960a5aab218c2c06ba9c83a5129b6e14bc33"
+    ],
+    "art/ai-village/llama/parts/back-hair.png": [
+      162939,
+      "4a9dc513facd5f7b922facf007a4e58fed14daeb046b94c2bf97b35fa4b714ea"
+    ],
+    "art/ai-village/llama/parts/face-happy.png": [
+      151916,
+      "fd0b6c9fb5e217aef6a2eb0fb95cc6e988a0471f718dc4685b5045bb66816cfc"
+    ],
+    "art/ai-village/llama/parts/face-neutral.png": [
+      157169,
+      "d4e1c2e19b6886c4426df4f4b7ebcc9fa98cc09abb7a4138f51897bd233dc3ab"
+    ],
+    "art/ai-village/llama/parts/face-sleepy.png": [
+      151100,
+      "3a1df4c8a11dc1ff4819da9e15c48b35f2c0d914d442b44e6ee5f425e02ec212"
+    ],
+    "art/ai-village/llama/parts/face-surprised.png": [
+      158761,
+      "b365d714d20a964ee1c7d9cc89ada1e897d5bfa336810e672a0e36623bfb1c50"
+    ],
+    "art/ai-village/llama/parts/leg-left.png": [
+      61781,
+      "244276cb98a7fed4d558fe8b861be9fff14719c53c305d93418ecf5bc61f4bcc"
+    ],
+    "art/ai-village/llama/parts/leg-right.png": [
+      62034,
+      "1729c2d487b0f46d097724850837d9cfa425c79061e73bf833cdae61712a7bb4"
+    ],
+    "art/ai-village/llama/parts/ornament.png": [
+      75950,
+      "03d64e5e6faa6d1219378f2db76d67e801cde4a1d3741a1cb4affe696772f615"
+    ],
+    "art/ai-village/llama/parts/torso.png": [
+      138210,
+      "5d1bdefbebb45f8ac97219d896c2e959059bc2d1175b4d429c3bba09116a7ab8"
+    ],
+    "art/ai-village/minimax/character.json": [
+      3361,
+      "d6292aa8921516da06f6f4a2bbfb900442eba346266b618a2fa577c62e24c478"
+    ],
+    "art/ai-village/minimax/parts/arm-left.png": [
+      93891,
+      "9ff58a70c0cf99e6f91d15b6fab65cf30fcdc7f4fcff81b0e3be874af9de1ace"
+    ],
+    "art/ai-village/minimax/parts/arm-right.png": [
+      94259,
+      "c1eb4c3b6e29b4caf0c32c46847043dd816efec4c0bf7ada68b9c85c0039f6a4"
+    ],
+    "art/ai-village/minimax/parts/back-hair.png": [
+      238520,
+      "80c839aeb3d01b256e67a6a08bb22b817f6fcc982b20943dd0e068a3363b4444"
+    ],
+    "art/ai-village/minimax/parts/face-happy.png": [
+      211854,
+      "be5465114ef5bfa74bd7c76b8b1d94a6331b2764fe86144970b0dcb30ac15725"
+    ],
+    "art/ai-village/minimax/parts/face-neutral.png": [
+      210517,
+      "52a7f16c951d10c072e5e0d5687cec5d1b80c4e489496095339c8f75b8a52dae"
+    ],
+    "art/ai-village/minimax/parts/face-sleepy.png": [
+      203762,
+      "50b71f6f17bf667132e9ccdb2fd235e2ab791246e0de42afac6b18b7fb0d75b1"
+    ],
+    "art/ai-village/minimax/parts/face-surprised.png": [
+      209732,
+      "37a7fa75d4b92493df9476822ce4c5476fb9413f9620fb68ebfde9868b538aca"
+    ],
+    "art/ai-village/minimax/parts/leg-left.png": [
+      68663,
+      "a6b2cf200d1608a9ec0bfbe886b28985335986db1fc7d50f089e110c66550f53"
+    ],
+    "art/ai-village/minimax/parts/leg-right.png": [
+      68472,
+      "2ce2673577915de6ab202c61c0f78527ed0e9aa74ccc2042b213df0aa961e448"
+    ],
+    "art/ai-village/minimax/parts/ornament.png": [
+      132496,
+      "5641ea94a8e3ac00a405712e0c8b44f6fb78ea58d3d1bc6b6e92563f762f7f7e"
+    ],
+    "art/ai-village/minimax/parts/torso.png": [
+      189850,
+      "41da6f36984f6b17262ad442d0381cce0c738562aacbb8f42e7f9aff878cc62a"
+    ],
+    "art/ai-village/mistral/character.json": [
+      3361,
+      "b3aa9f329bfdd62e6eec8c44b718e3e2f51e2d89f2d1b943453e82910916ad5c"
+    ],
+    "art/ai-village/mistral/parts/arm-left.png": [
+      102059,
+      "dc2b2d005e4b1ced4e5acdd6800a8f29da522708b8b34c8161b569cf2863b958"
+    ],
+    "art/ai-village/mistral/parts/arm-right.png": [
+      102276,
+      "63b3de9a662da7b58445b940b23873d0c60a6b362de03a642b0f30d0f8afb371"
+    ],
+    "art/ai-village/mistral/parts/back-hair.png": [
+      1515695,
+      "6d208ca844d642bbad62fce3e402a47bcc264319c7ba55c9bbcf59facd9f204d"
+    ],
+    "art/ai-village/mistral/parts/face-happy.png": [
+      205990,
+      "cbad5b533d483172baa56bd973f2b7204ad6959c5cfe7ed1b61aca5f525f31cb"
+    ],
+    "art/ai-village/mistral/parts/face-neutral.png": [
+      205898,
+      "3fd48ffcbdafc8946edadcadd8642275441aba9ec3026fe7efc7564881e27110"
+    ],
+    "art/ai-village/mistral/parts/face-sleepy.png": [
+      201332,
+      "a5c51e21e5e21cbba1632b38d4042640811fde5b6283a31f2a32e25f6a263241"
+    ],
+    "art/ai-village/mistral/parts/face-surprised.png": [
+      206438,
+      "3db39f87d27e0d14322ed6d2a0178a0a1d8773abb12c5de4fceebcea0f9919fb"
+    ],
+    "art/ai-village/mistral/parts/leg-left.png": [
+      73775,
+      "ca8d15b18992d1af11b713d9b9efadd58b689840d2211f25296a20fb8517c720"
+    ],
+    "art/ai-village/mistral/parts/leg-right.png": [
+      71807,
+      "562b0a8071f5eec1f9537808bea9bef08fff52b22fea1892016f78762f9d0c67"
+    ],
+    "art/ai-village/mistral/parts/ornament.png": [
+      77057,
+      "90f797e0a791f55aa0e08cb930dda168c7925e3da452efd6c51c014ed0a2d411"
+    ],
+    "art/ai-village/mistral/parts/torso.png": [
+      213641,
+      "767a5961ebec292242da95b24c7aa5e42c8df186b5b1c027e8748b85eff2a526"
+    ],
+    "art/ai-village/portraits/bluewhale.png": [
+      32688,
+      "c2b5f342ac03ac19612c0cb5f5450534fcbfd7526a37dece89a0a299cd43e68b"
+    ],
+    "art/ai-village/portraits/claude.png": [
+      35565,
+      "2613cb3d3cd03b4d53ff0c86b93afb3a3df677b04915ff0472f4220de14cacbd"
+    ],
+    "art/ai-village/portraits/gemini.png": [
+      35272,
+      "d25b5b368bd7161e625742545e1d1ee3824c71d9c914157576f5d4b7ac5f8cc3"
+    ],
+    "art/ai-village/portraits/glm.png": [
+      24467,
+      "82933b1fdba34ebb96f71292a5ce56a158f928cab38ce8dafccecaed054d83ee"
+    ],
+    "art/ai-village/portraits/gpt.png": [
+      30371,
+      "1adf1bf17fbb0d4d8faadabeb1e34b2b380d2fbcb1b7895a32f1ef7c421a4476"
+    ],
+    "art/ai-village/portraits/grok.png": [
+      32838,
+      "d857f4d75b5da717608f31fe3409f4d4f59df837fd25427bf2b4bc608ae74f67"
+    ],
+    "art/ai-village/portraits/kimi.png": [
+      34874,
+      "1e49a295539b96499cf8df90df5c2c95b248395e23158a763483d2c18c1f85f4"
+    ],
+    "art/ai-village/portraits/llama.png": [
+      19983,
+      "b8db7042184bc54ab3da81d6a4b0d84f99b676d2e865a9b4c945d404ebabccdb"
+    ],
+    "art/ai-village/portraits/minimax.png": [
+      22338,
+      "cdc183bc666110e534ce1c2736fc89df2041015fd54c7745310d1e7e952d68f3"
+    ],
+    "art/ai-village/portraits/mistral.png": [
+      26803,
+      "a6f67e90cafb26a70590229e4ce6fc8c44b18ee0d54d13170028bf6ba94a08cb"
+    ],
+    "art/ai-village/portraits/qwen.png": [
+      34652,
+      "d927c9d574cd75d7846e0d1ea3d07f8c7820c694e7fc70bda21a5c72e63141cf"
+    ],
+    "art/ai-village/portraits/seedance.png": [
+      22108,
+      "00c38bd5a80b7c2d0b8a80f5ed45ff89f5568cf3d5404dca26890034015939fd"
+    ],
+    "art/ai-village/qwen/character.json": [
+      3358,
+      "830ae524d01d192983945835405eb4a7c697e67e6af1a24b97c29ce2343011ee"
+    ],
+    "art/ai-village/qwen/parts/arm-left.png": [
+      110170,
+      "2d22eeaa7c3f984c4135a024a192a5a7c4a5e7290ee5b95bcf900bdf898f9cfc"
+    ],
+    "art/ai-village/qwen/parts/arm-right.png": [
+      112440,
+      "b064fbbf4f53cb310ee48bf4d87c9ee1a74d8a0af1a83fd5535727bcb214f280"
+    ],
+    "art/ai-village/qwen/parts/back-hair.png": [
+      197770,
+      "c6e27ea5ef6faa6ea3e50df76dfd5724d70fdb9782f2640a6d729cbe0371275c"
+    ],
+    "art/ai-village/qwen/parts/face-happy.png": [
+      199930,
+      "b424dbdfc747ed8a238138de640a72c94a2318e38b4b82b30a4c93a0ea2f667f"
+    ],
+    "art/ai-village/qwen/parts/face-neutral.png": [
+      196089,
+      "8ee5c7db9cf706218325b2540a171c9198e9c232916dbf0c37e3d0344c5f8be6"
+    ],
+    "art/ai-village/qwen/parts/face-sleepy.png": [
+      190586,
+      "c207cc93890a55dbd5bc333c2d5cbf12ac77308812257d9e0b25b669491054a2"
+    ],
+    "art/ai-village/qwen/parts/face-surprised.png": [
+      202747,
+      "c1d4008247580af7de3216063bf24b5619c7c66b460cf82d6d774fc8e2936b6d"
+    ],
+    "art/ai-village/qwen/parts/leg-left.png": [
+      56964,
+      "cc4c1c52b35a8dabe23122837c98188daaba9dab836966224204dbc5c8495840"
+    ],
+    "art/ai-village/qwen/parts/leg-right.png": [
+      54150,
+      "5b780025461fed45b06293dd2f82ca0da5fa6d7b4f882822d69ab2785d5d7480"
+    ],
+    "art/ai-village/qwen/parts/ornament.png": [
+      82592,
+      "e39d99c8a1a6e604cb884d3fdfd227fae6c28fceb737c8181475d1a13f601f7d"
+    ],
+    "art/ai-village/qwen/parts/torso.png": [
+      178988,
+      "7f7daebc19a899601189c2b2c76a0af520ee009f01e8731f292cd45af8a51130"
+    ],
+    "art/ai-village/seedance/character.json": [
+      3362,
+      "aff93dfe3f8bfd9f6c19fa7a3a9be7f74f28df80330f07d65b4ed9175d6ad96b"
+    ],
+    "art/ai-village/seedance/parts/arm-left.png": [
+      75429,
+      "2584968ff3b8da57f958f0cc88f2b2327b5c74b5eba51f6eff0cba1fef659fb7"
+    ],
+    "art/ai-village/seedance/parts/arm-right.png": [
+      76585,
+      "881bbf192fe7c25dbf696ba46960d7b5d6624f4f71af7534e41e3914a729e820"
+    ],
+    "art/ai-village/seedance/parts/back-hair.png": [
+      190016,
+      "7e539512c85544b8378cf515de5d82f6ba5dfd3502ced7f0d6eb3b0dabe4db87"
+    ],
+    "art/ai-village/seedance/parts/face-happy.png": [
+      146497,
+      "db29d2f741812d30479b9f21e8d2cddb4e7f53167eae5e0d2c471b129000b073"
+    ],
+    "art/ai-village/seedance/parts/face-neutral.png": [
+      144369,
+      "24c6053ebb53433f26b8a237e7cf95b8179027f0d87fcd19b4ee594027bce47d"
+    ],
+    "art/ai-village/seedance/parts/face-sleepy.png": [
+      143161,
+      "344eea976c22ae5e2e9688a9870121da758364902d1b19088057b71d096b29b9"
+    ],
+    "art/ai-village/seedance/parts/face-surprised.png": [
+      146392,
+      "b9167464ad468c40658fdfc5faeffc366b91a660f184954ef395cdcbc38ff763"
+    ],
+    "art/ai-village/seedance/parts/leg-left.png": [
+      58821,
+      "e90e8182315c3228427ceddba303f80d7861082aa7a54b56b0bc51f7a393e0d2"
+    ],
+    "art/ai-village/seedance/parts/leg-right.png": [
+      59891,
+      "07219150fa4ca6082140d0e8c64d4597c1ba37f3884be67932f7a31e44eb76fd"
+    ],
+    "art/ai-village/seedance/parts/ornament.png": [
+      93818,
+      "9f7bdab3e60666bc7fe3ad9b004f46427328b99be327eb0f9483a4daf0cd4452"
+    ],
+    "art/ai-village/seedance/parts/torso.png": [
+      127812,
+      "89d8e180869ab5ce7c7f708785a625352eadb30ef1a99b56481ebe4017707bb6"
+    ],
+    "art/campus.webp": [
+      261194,
+      "46399f4bce47625f417f6a19377144b7f97b7c8355cbd335d63fa4a01eaaa119"
+    ],
+    "art/canteen.webp": [
+      328846,
+      "7b9a9918d26d80fe55d2baee781a6e43ef5ca32b0ed4de9c6f933a281e8b31cf"
+    ],
+    "art/castle.webp": [
+      50328,
+      "35da20afb0f42b7f4948eec263a9b3f96e51501e3627578974ab5935a47c3896"
+    ],
+    "art/garage.webp": [
+      237378,
+      "658b7ca46d5d0ca75f0f6d7fc5d3fca2af9f2e5917c099d02d03496571a724dd"
+    ],
+    "art/incubator.webp": [
+      279674,
+      "7c7ed445a362f8bfd28526c14852c80cec170d073d9e6312b17b54f14ddafc98"
+    ],
+    "art/independent.webp": [
+      52384,
+      "90bbdab72c95c7bcdc37e7a5d3d6e989c371339cff2864d3b44d2b4985774ffd"
+    ],
+    "art/lab.webp": [
+      176334,
+      "10f38c91cc4313869e5b4e838970f9aec131e7a256c78b3c20cb239564918ff2"
+    ],
+    "art/library.webp": [
+      225232,
+      "572f68330230aee42be83c98eeaaa07cda37180243a460d914c4db8d79a77cd4"
+    ],
+    "art/office.webp": [
+      222814,
+      "8806ad7f792864037dd861c2eea3cd9ab9c0ea25ce73cf90e6efb50efc5823dd"
+    ],
+    "art/office/SOURCE.txt": [
+      234,
+      "b03ac42724df7a858b51fd607ed9a4f0258426b63cb5ca37d6527c8ec8fb52e8"
+    ],
+    "art/office/basic-back.svg": [
+      1861,
+      "d90d69025797baff51371ec7e08276c608c7007bd4231d55a01cf4f066247bf0"
+    ],
+    "art/office/basic-front.svg": [
+      2797,
+      "e87ee3a2220131bb0ce55efa8d5eb089c07da790542170b269239c26010a9873"
+    ],
+    "art/office/coffee-back.svg": [
+      2182,
+      "55ae79418fbe7f0bff390d5738606418b757d9d1994a4245fbe431b396c6a4cf"
+    ],
+    "art/office/coffee-front.svg": [
+      1587,
+      "9657c99a699870c3007d7422c4e02078fd20c5d743f5ffda98a9bcf078d8c59d"
+    ],
+    "art/office/dining-back.svg": [
+      1587,
+      "9657c99a699870c3007d7422c4e02078fd20c5d743f5ffda98a9bcf078d8c59d"
+    ],
+    "art/office/dining-front.svg": [
+      2162,
+      "aa7361baf64b38419d58adca18ce0fc26712d2048a7636dac1222d62ae244db6"
+    ],
+    "art/office/reading-back.svg": [
+      1587,
+      "9657c99a699870c3007d7422c4e02078fd20c5d743f5ffda98a9bcf078d8c59d"
+    ],
+    "art/office/reading-front.svg": [
+      2110,
+      "d3361132bedb4b852abc1809c35b259e09c38589e155f858339c01634ec15f3b"
+    ],
+    "art/office/server-back.svg": [
+      3049,
+      "d0c79e0781b2e7cd0d3fb2ffe7784b9da2c5e4cda98a59fa04806ecd0779979c"
+    ],
+    "art/office/server-front.svg": [
+      1587,
+      "9657c99a699870c3007d7422c4e02078fd20c5d743f5ffda98a9bcf078d8c59d"
+    ],
+    "art/office/sofa-back.svg": [
+      2218,
+      "176085a85a1410ef3760e02344aa2b24ba5e135c13ac2ec77e6387f005ba1003"
+    ],
+    "art/office/sofa-front.svg": [
+      1587,
+      "9657c99a699870c3007d7422c4e02078fd20c5d743f5ffda98a9bcf078d8c59d"
+    ],
+    "art/office/standard-back.svg": [
+      1933,
+      "f0024650c6213bb49db05d0fa5978e0a3febd8a77cea112607462e3092bcace0"
+    ],
+    "art/office/standard-front.svg": [
+      3431,
+      "e9d7508e0e2edbd1de9bb201b700713514b388416e0f5b67009ad31223032177"
+    ],
+    "art/office/whiteboard-back.svg": [
+      2272,
+      "4d2b9a73b7fd35dc56d3ddf8f5e942581c3a500bd2f6683bd930e1605f139c16"
+    ],
+    "art/office/whiteboard-front.svg": [
+      1587,
+      "9657c99a699870c3007d7422c4e02078fd20c5d743f5ffda98a9bcf078d8c59d"
+    ],
+    "art/open-source.webp": [
+      72516,
+      "dcedf10559289eb923b65a6728e5e9619b43d82b837aae5472670bcaf806a25e"
+    ],
+    "art/paper.webp": [
+      57634,
+      "930e35c347cdefab4fe7541554c52c560b7f76535bb900e6746a2010c95f2b18"
+    ],
+    "art/paperclip.webp": [
+      38254,
+      "226089cf9907c576c35ef3e1f3e6a4a1bb82f374e8eadf42af560c1826bdd020"
+    ],
+    "art/slime.webp": [
+      65282,
+      "9398163ea3d8e2fecfb6dfa32d93a69e7cc1dc3b5949da676cc6bbdd47f460c1"
+    ],
+    "art/stage-b/LICENSE.txt": [
+      1091,
+      "a0e65e0111e605bf1187ab4191b2160e405b7a1fbce76e2309e20c4b8423732b"
+    ],
+    "art/stage-b/bluewhale.r1.svg": [
+      6323795,
+      "f75933f9437d425613f79a8d29b523dd5cde0b11c5928c9bfcb24ca8e0769051"
+    ],
+    "art/stage-b/claude.sonnet.svg": [
+      1322045,
+      "040ad56357e0a448c77e726a1c9548b4e147d901b9daa4925dd7de1fa9a89d4a"
+    ],
+    "art/stage-b/gemini.pro.svg": [
+      1370106,
+      "d32be39fc14d922f6d8af91709371de8d639d86b60749393b7ab347f52615080"
+    ],
+    "art/stage-b/gpt.4o.svg": [
+      1247486,
+      "8784d485acc8470ffe8c5797b2fae14e5b1012abcfc6fa50bb19eababa77c237"
+    ],
+    "art/stage-b/kimi.k2.svg": [
+      1380383,
+      "a4edaf142c3b650f7d12a5155457e3c541b700985c39d6db24062083ba196ff3"
+    ],
+    "art/stage-b/llama.3.1.svg": [
+      1061404,
+      "cd29fbc6a4625c517122068c26f328f060a73801f6c45dd411e15d0670ede47e"
+    ],
+    "art/stage-b/manifest.json": [
+      15826,
+      "5695529e3dc2bead4dac7f5fc3671fc98c9a56cfffb81706170ada4b1d3602b7"
+    ],
+    "art/stage-b/mistral.large.svg": [
+      3151035,
+      "1d147e0bdf724e19ecaaa3aa457c279303be684fd70da1738040bc474761018b"
+    ],
+    "art/stage-b/qwen.qwq.svg": [
+      1325301,
+      "d207e98a3a7d30cea4bc2d39f47103bf59c1d5a14bcea74e638a6311ae25617e"
+    ],
+    "art/warm-shop.webp": [
+      69262,
+      "907ee42ebc4c1946a56dd0f3bd48c76bbd82d4e35ff133a378a59240ac32d217"
+    ],
+    "assets/BitmapFont-DgK3Aegv.js": [
+      49,
+      "ebe0744e3f5e119bf812b1bb37f46ad76bc1c1c2693b0618f43d5c2bb5ec4b47"
+    ],
+    "assets/Cache-fNcOcM1E.js": [
+      1100,
+      "d7fd8c5fb06aaff2fb738e050d31f83bb9dc3bdfcd3eeaf5fa361ed84f2f62ad"
+    ],
+    "assets/CanvasPool-BKClwQdf.js": [
+      71190,
+      "e0c1d447584a954a4f88e36c5f35dce8a5a31606840cd36058886677c52c0c65"
+    ],
+    "assets/CanvasRenderer-CJWuQfs3.js": [
+      53,
+      "ac8c428d115189ad9a4e5390ed336448c4cc946236c4154b3a88b1201cc95968"
+    ],
+    "assets/Filter-C-9RPzfk.js": [
+      41957,
+      "0fbf00e1b8a31b5cec32b2f1ad18ea1cf264633704db314e07a48b2a8bb56c76"
+    ],
+    "assets/GCManagedHash-By9KI96M.js": [
+      19320,
+      "10bfeffd3d23def64dacca036641ff19d76fe605804832ce8dbb806a9cd75fe5"
+    ],
+    "assets/GraphicsContext-B48FNXTa.js": [
+      61677,
+      "a0e6652a5c436eec5a93d30822d487f53a847e8c457a0641615d9ba27e95d11c"
+    ],
+    "assets/RenderTargetSystem-C7yGXsaD.js": [
+      58801,
+      "7f5ba45a17b231c02e1510ef0d4f1b42fc0660748080d27d541098808b3c377a"
+    ],
+    "assets/WebGLRenderer-DauqB9Tx.js": [
+      52,
+      "4dfd0e6f199810dae620b7ee4fb52611bdcb1dc296b3691f36deb954f2ba9a69"
+    ],
+    "assets/WebGPURenderer-C9YTcY4N.js": [
+      53,
+      "1db653a75481d8484fcd57bc017a4338600d0faf1761868a22e27136b0067c96"
+    ],
+    "assets/browserAll-DJ1iLbB3.js": [
+      43501,
+      "0351653644af2dc7004933b256a9bf4f9d48efc10b85d4cfe49a424686c0e6d4"
+    ],
+    "assets/canvasUtils-B0HNDru7.js": [
+      6011,
+      "0a78b1b09505346ec03d25df66081128bd5c34218415c136126bb4f85040dc13"
+    ],
+    "assets/flavor-worker-XLSTFJQC.js": [
+      2181,
+      "f59cc3cb2f3c53671d65cd55cce27e71fb62589e417da6bdca1c18dab7631cf5"
+    ],
+    "assets/getTexelRangeRects-DRn4s913.js": [
+      11358,
+      "cf2b91a2826461a1751b60b12e478162aee4413b2bdf101badc3d5078ab800ae"
+    ],
+    "assets/getTextureBatchBindGroup-CIH9f4hr.js": [
+      344,
+      "b5c2ac7ee925ca1fb00792ee978551ba1606be01b4ad06c3887f4c3152e2ad59"
+    ],
+    "assets/index-B18mx7jl.js": [
+      442556,
+      "17b25b6d709982c5d75fbe8daac76fd4f389c291ae6b4fbe3ba1d2a5c8fb2032"
+    ],
+    "assets/index-CSDYi72E.css": [
+      81393,
+      "ccb08fc290a2939ba554929ba4607183f5eaba5b043965a47e26b8b7b6be2a05"
+    ],
+    "assets/init-HBb_bgDB.js": [
+      14842,
+      "2c460631040ebd18ffadac8a7f0b2e7873571cdbd6dd8cbc67717aed13bd4cd6"
+    ],
+    "assets/scene-D24XRR18.js": [
+      280997,
+      "b4f923aa0a53d78698fa81da1e0622251d60c66c5c2784e2d46dcf4211ad3da7"
+    ],
+    "assets/vf-metrics-Cgfr8K-A.js": [
+      1573,
+      "72528fda41240a2cb09cbe671bcfcd2e77c7593a411a0af43557d85d61ce7514"
+    ],
+    "assets/webworkerAll-CZ6EkLq4.js": [
+      55,
+      "8f8f5162281a4f7d7caa616cd63b4870cdf81c2d472f6931411512d7eb16989a"
+    ],
+    "icon.svg": [
+      206,
+      "b2e4cade8854681655f02debc2c252e62b8dc8934113507639f8e74c45cc6b42"
+    ],
+    "index.html": [
+      5890,
+      "71182e0a8c3ade31e0690723e1b599e59e187d04392fcf13f872076ddc87125a"
+    ],
+    "manifest.webmanifest": [
+      311,
+      "fb5578ea05897f58be239f7714bad5eef659475d13050d7963c5abb75d62e35b"
+    ]
+  }
+}
