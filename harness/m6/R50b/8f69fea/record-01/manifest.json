@@ -1,0 +1,21 @@
+{
+  "base": "e0c04b7c24e1281c717b2da8e06debb128a59c97",
+  "target": "8f69fea528b533b303b1c98aefd9ab975af7021c",
+  "stage": "R50b",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/scenarios/archive-cost.mjs",
+    "packages/oot-core/city-clone.test.ts",
+    "packages/oot-core/src/city/clone.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/scenarios/archive-cost.mjs",
+    "node node_modules/vitest/vitest.mjs run packages/oot-core/city-clone.test.ts"
+  ]
+}

@@ -1,0 +1,27 @@
+RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ❯ packages/oot-core/city-clone.test.ts (1 test | 1 failed) 12ms
+   × A04 · archived state stays detached down to empty arrays, inherited-name keys and optional properties 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/oot-core/city-clone.test.ts > A04 · archived state stays detached down to empty arrays, inherited-name keys and optional properties
+AssertionError: expected { overtime: [], loan: +0, …(28) } to strictly equal { overtime: [], loan: +0, …(28) }
+
+Compared values have no visual difference.
+
+ ❯ packages/oot-core/city-clone.test.ts:17:18
+     15|     Object.defineProperty(city.assets,'__proto__',{value:source,enumer…
+     16|     const copy=cloneForPlanning(s),snapshot=cloneCity(city);
+     17|     expect(copy).toStrictEqual(s);
+       |                  ^
+     18|     expect(snapshot).toStrictEqual(city);
+     19|     expect(Object.getPrototypeOf(snapshot.assets)).toBe(Object.prototy…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 13 passed (14)
+   Start at  09:37:56
+   Duration  3.22s (transform 2.35s, setup 0ms, import 3.23s, tests 1.81s, environment 0ms)
