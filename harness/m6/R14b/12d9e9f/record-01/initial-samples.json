@@ -1,0 +1,903 @@
+{
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "hardwareConcurrency": 16,
+  "visibility": [],
+  "longTasks": [
+    {
+      "start": 153.80000019073486,
+      "duration": 95
+    },
+    {
+      "start": 380.7000002861023,
+      "duration": 240
+    },
+    {
+      "start": 945.7000002861023,
+      "duration": 60
+    },
+    {
+      "start": 1007.8000001907349,
+      "duration": 98
+    },
+    {
+      "start": 1336.9000000953674,
+      "duration": 66
+    },
+    {
+      "start": 1575.4000000953674,
+      "duration": 155
+    },
+    {
+      "start": 2003.4000000953674,
+      "duration": 685
+    },
+    {
+      "start": 3611.5,
+      "duration": 216
+    },
+    {
+      "start": 3828.7000002861023,
+      "duration": 1133
+    },
+    {
+      "start": 7035.200000286102,
+      "duration": 454
+    }
+  ],
+  "results": [
+    {
+      "name": "build-2",
+      "steps": 529,
+      "commandsHash": "25a91c4ea2ba6b2e0a3a8b6d603f3985b3511419e0ba3723e7cdb899b0e04796",
+      "stateHash": "b689097fccba7e1edee0441baa7bf6199a3d0fb8ac55efc83bb52086d7b06dda",
+      "policies": {
+        "checkpoint": {
+          "samples": [
+            {
+              "captureMs": 3.1000003814697266,
+              "queueMs": 18.09999990463257,
+              "encoderMs": 139,
+              "postMessageMs": 2.0999999046325684,
+              "worker": true,
+              "incoming": 23.400146484375,
+              "encoding": 114.5,
+              "returning": 0.2998046875,
+              "ioMs": 6.199999809265137,
+              "started": 633.9000000953674,
+              "finished": 800.7000002861023,
+              "constructMs": 3.5,
+              "enqueueMs": 3.6999998092651367,
+              "totalMs": 166.80000019073486,
+              "visibility": "visible"
+            }
+          ],
+          "summary": {
+            "captureMs": {
+              "max": 3.1000003814697266
+            },
+            "queueMs": {
+              "max": 18.09999990463257
+            },
+            "encoderMs": {
+              "max": 139
+            },
+            "postMessageMs": {
+              "max": 2.0999999046325684
+            },
+            "incoming": {
+              "max": 23.400146484375
+            },
+            "encoding": {
+              "max": 114.5
+            },
+            "returning": {
+              "max": 0.2998046875
+            },
+            "ioMs": {
+              "max": 6.199999809265137
+            },
+            "constructMs": {
+              "max": 3.5
+            },
+            "enqueueMs": {
+              "max": 3.6999998092651367
+            },
+            "totalMs": {
+              "max": 166.80000019073486
+            }
+          }
+        },
+        "boundary": {
+          "samples": [
+            {
+              "captureMs": 2.3000001907348633,
+              "queueMs": 1,
+              "encoderMs": 131.59999990463257,
+              "postMessageMs": 1.1999998092651367,
+              "worker": true,
+              "incoming": 1.300048828125,
+              "encoding": 130.10009765625,
+              "returning": 0.199951171875,
+              "ioMs": 4.699999809265137,
+              "started": 805.4000000953674,
+              "finished": 945.0999999046326,
+              "constructMs": 2.6999998092651367,
+              "enqueueMs": 2.4000000953674316,
+              "totalMs": 139.69999980926514,
+              "visibility": "visible"
+            }
+          ],
+          "summary": {
+            "captureMs": {
+              "max": 2.3000001907348633
+            },
+            "queueMs": {
+              "max": 1
+            },
+            "encoderMs": {
+              "max": 131.59999990463257
+            },
+            "postMessageMs": {
+              "max": 1.1999998092651367
+            },
+            "incoming": {
+              "max": 1.300048828125
+            },
+            "encoding": {
+              "max": 130.10009765625
+            },
+            "returning": {
+              "max": 0.199951171875
+            },
+            "ioMs": {
+              "max": 4.699999809265137
+            },
+            "constructMs": {
+              "max": 2.6999998092651367
+            },
+            "enqueueMs": {
+              "max": 2.4000000953674316
+            },
+            "totalMs": {
+              "max": 139.69999980926514
+            }
+          }
+        }
+      },
+      "phases": [
+        {
+          "copyMs": 3.0999999046325684,
+          "replayMs": 48.19999980926514,
+          "stateHashMs": 2.4000000953674316,
+          "contentHashMs": 5
+        }
+      ],
+      "phaseSummary": {
+        "copyMs": {
+          "max": 3.0999999046325684
+        },
+        "replayMs": {
+          "max": 48.19999980926514
+        },
+        "stateHashMs": {
+          "max": 2.4000000953674316
+        },
+        "contentHashMs": {
+          "max": 5
+        }
+      }
+    },
+    {
+      "name": "guide-1",
+      "steps": 419,
+      "commandsHash": "16948a99b05fef990767eddbdba76566c999821c5f332ed6fd4bd058e9028acd",
+      "stateHash": "3d84d407ba6a4ad0e1577d768291e4ea5bf2a65733d7c5db1b5ce2825d5466ff",
+      "policies": {
+        "checkpoint": {
+          "samples": [
+            {
+              "captureMs": 2.0999999046325684,
+              "queueMs": 6.400000095367432,
+              "encoderMs": 95.09999990463257,
+              "postMessageMs": 1.4000000953674316,
+              "worker": true,
+              "incoming": 18.900146484375,
+              "encoding": 75.800048828125,
+              "returning": 0.099853515625,
+              "ioMs": 1.4000000953674316,
+              "started": 1111.2000002861023,
+              "finished": 1216.3000001907349,
+              "constructMs": 2.200000286102295,
+              "enqueueMs": 2.0999999046325684,
+              "totalMs": 105.09999990463257,
+              "visibility": "visible"
+            }
+          ],
+          "summary": {
+            "captureMs": {
+              "max": 2.0999999046325684
+            },
+            "queueMs": {
+              "max": 6.400000095367432
+            },
+            "encoderMs": {
+              "max": 95.09999990463257
+            },
+            "postMessageMs": {
+              "max": 1.4000000953674316
+            },
+            "incoming": {
+              "max": 18.900146484375
+            },
+            "encoding": {
+              "max": 75.800048828125
+            },
+            "returning": {
+              "max": 0.099853515625
+            },
+            "ioMs": {
+              "max": 1.4000000953674316
+            },
+            "constructMs": {
+              "max": 2.200000286102295
+            },
+            "enqueueMs": {
+              "max": 2.0999999046325684
+            },
+            "totalMs": {
+              "max": 105.09999990463257
+            }
+          }
+        },
+        "boundary": {
+          "samples": [
+            {
+              "captureMs": 2.0999999046325684,
+              "queueMs": 0.5,
+              "encoderMs": 74.59999990463257,
+              "postMessageMs": 1.0999999046325684,
+              "worker": true,
+              "incoming": 1.30029296875,
+              "encoding": 73.300048828125,
+              "returning": -0.000244140625,
+              "ioMs": 1.9000000953674316,
+              "started": 1219.8000001907349,
+              "finished": 1298.9000000953674,
+              "constructMs": 2.700000286102295,
+              "enqueueMs": 2.0999999046325684,
+              "totalMs": 79.09999990463257,
+              "visibility": "visible"
+            }
+          ],
+          "summary": {
+            "captureMs": {
+              "max": 2.0999999046325684
+            },
+            "queueMs": {
+              "max": 0.5
+            },
+            "encoderMs": {
+              "max": 74.59999990463257
+            },
+            "postMessageMs": {
+              "max": 1.0999999046325684
+            },
+            "incoming": {
+              "max": 1.30029296875
+            },
+            "encoding": {
+              "max": 73.300048828125
+            },
+            "returning": {
+              "max": -0.000244140625
+            },
+            "ioMs": {
+              "max": 1.9000000953674316
+            },
+            "constructMs": {
+              "max": 2.700000286102295
+            },
+            "enqueueMs": {
+              "max": 2.0999999046325684
+            },
+            "totalMs": {
+              "max": 79.09999990463257
+            }
+          }
+        }
+      },
+      "phases": [
+        {
+          "copyMs": 3.0999999046325684,
+          "replayMs": 27.40000009536743,
+          "stateHashMs": 1.4000000953674316,
+          "contentHashMs": 4.5
+        }
+      ],
+      "phaseSummary": {
+        "copyMs": {
+          "max": 3.0999999046325684
+        },
+        "replayMs": {
+          "max": 27.40000009536743
+        },
+        "stateHashMs": {
+          "max": 1.4000000953674316
+        },
+        "contentHashMs": {
+          "max": 4.5
+        }
+      }
+    },
+    {
+      "name": "restart-60",
+      "steps": 962,
+      "commandsHash": "eb98024438e47e62e752d994fc105ecda4ae43793db1062d23ab34976bd870f4",
+      "stateHash": "734929e873ec0cef59bf8889cf874558bbb9cd1be76f2b5a8346855680041d40",
+      "policies": {
+        "checkpoint": {
+          "samples": [
+            {
+              "captureMs": 2.3000001907348633,
+              "queueMs": 1.0999999046325684,
+              "encoderMs": 70.09999990463257,
+              "postMessageMs": 1.1000003814697266,
+              "worker": true,
+              "incoming": 14.60009765625,
+              "encoding": 55,
+              "returning": 0.19970703125,
+              "ioMs": 1.5999999046325684,
+              "started": 1406,
+              "finished": 1481.0999999046326,
+              "constructMs": 2.1999998092651367,
+              "enqueueMs": 2.3000001907348633,
+              "totalMs": 75.09999990463257,
+              "visibility": "visible"
+            }
+          ],
+          "summary": {
+            "captureMs": {
+              "max": 2.3000001907348633
+            },
+            "queueMs": {
+              "max": 1.0999999046325684
+            },
+            "encoderMs": {
+              "max": 70.09999990463257
+            },
+            "postMessageMs": {
+              "max": 1.1000003814697266
+            },
+            "incoming": {
+              "max": 14.60009765625
+            },
+            "encoding": {
+              "max": 55
+            },
+            "returning": {
+              "max": 0.19970703125
+            },
+            "ioMs": {
+              "max": 1.5999999046325684
+            },
+            "constructMs": {
+              "max": 2.1999998092651367
+            },
+            "enqueueMs": {
+              "max": 2.3000001907348633
+            },
+            "totalMs": {
+              "max": 75.09999990463257
+            }
+          }
+        },
+        "boundary": {
+          "samples": [
+            {
+              "captureMs": 2.5,
+              "queueMs": 0.8000001907348633,
+              "encoderMs": 55.19999980926514,
+              "postMessageMs": 1.4000000953674316,
+              "worker": true,
+              "incoming": 2.000244140625,
+              "encoding": 52.900146484375,
+              "returning": 0.19970703125,
+              "ioMs": 2.5,
+              "started": 1484.5,
+              "finished": 1545.5,
+              "constructMs": 2.5999999046325684,
+              "enqueueMs": 2.5,
+              "totalMs": 61,
+              "visibility": "visible"
+            }
+          ],
+          "summary": {
+            "captureMs": {
+              "max": 2.5
+            },
+            "queueMs": {
+              "max": 0.8000001907348633
+            },
+            "encoderMs": {
+              "max": 55.19999980926514
+            },
+            "postMessageMs": {
+              "max": 1.4000000953674316
+            },
+            "incoming": {
+              "max": 2.000244140625
+            },
+            "encoding": {
+              "max": 52.900146484375
+            },
+            "returning": {
+              "max": 0.19970703125
+            },
+            "ioMs": {
+              "max": 2.5
+            },
+            "constructMs": {
+              "max": 2.5999999046325684
+            },
+            "enqueueMs": {
+              "max": 2.5
+            },
+            "totalMs": {
+              "max": 61
+            }
+          }
+        }
+      },
+      "phases": [
+        {
+          "copyMs": 2.1999998092651367,
+          "replayMs": 22.5,
+          "stateHashMs": 0.8000001907348633,
+          "contentHashMs": 2.8999996185302734
+        }
+      ],
+      "phaseSummary": {
+        "copyMs": {
+          "max": 2.1999998092651367
+        },
+        "replayMs": {
+          "max": 22.5
+        },
+        "stateHashMs": {
+          "max": 0.8000001907348633
+        },
+        "contentHashMs": {
+          "max": 2.8999996185302734
+        }
+      }
+    },
+    {
+      "name": "metro-window",
+      "steps": 361,
+      "commandsHash": "4b53573055ad6aa8f39137522a9b63105528e62406285e455a68a833e31c7be7",
+      "stateHash": "ba189a333337dc8bf9557ea7582799a0b469a28065092b994299f735a4ba4b97",
+      "policies": {
+        "checkpoint": {
+          "samples": [
+            {
+              "captureMs": 2.1000003814697266,
+              "queueMs": 1,
+              "encoderMs": 111.69999980926514,
+              "postMessageMs": 1.1999998092651367,
+              "worker": true,
+              "incoming": 22,
+              "encoding": 89.5,
+              "returning": 0.099853515625,
+              "ioMs": 1.9000000953674316,
+              "started": 1734.0999999046326,
+              "finished": 1850.9000000953674,
+              "constructMs": 2.1999998092651367,
+              "enqueueMs": 2.200000286102295,
+              "totalMs": 116.80000019073486,
+              "visibility": "visible"
+            }
+          ],
+          "summary": {
+            "captureMs": {
+              "max": 2.1000003814697266
+            },
+            "queueMs": {
+              "max": 1
+            },
+            "encoderMs": {
+              "max": 111.69999980926514
+            },
+            "postMessageMs": {
+              "max": 1.1999998092651367
+            },
+            "incoming": {
+              "max": 22
+            },
+            "encoding": {
+              "max": 89.5
+            },
+            "returning": {
+              "max": 0.099853515625
+            },
+            "ioMs": {
+              "max": 1.9000000953674316
+            },
+            "constructMs": {
+              "max": 2.1999998092651367
+            },
+            "enqueueMs": {
+              "max": 2.200000286102295
+            },
+            "totalMs": {
+              "max": 116.80000019073486
+            }
+          }
+        },
+        "boundary": {
+          "samples": [
+            {
+              "captureMs": 2.1999998092651367,
+              "queueMs": 0.6000003814697266,
+              "encoderMs": 94.59999990463257,
+              "postMessageMs": 1,
+              "worker": true,
+              "incoming": 1.199951171875,
+              "encoding": 93,
+              "returning": 0.300048828125,
+              "ioMs": 2.299999713897705,
+              "started": 1854.4000000953674,
+              "finished": 1954.0999999046326,
+              "constructMs": 2.8000001907348633,
+              "enqueueMs": 2.1999998092651367,
+              "totalMs": 99.69999980926514,
+              "visibility": "visible"
+            }
+          ],
+          "summary": {
+            "captureMs": {
+              "max": 2.1999998092651367
+            },
+            "queueMs": {
+              "max": 0.6000003814697266
+            },
+            "encoderMs": {
+              "max": 94.59999990463257
+            },
+            "postMessageMs": {
+              "max": 1
+            },
+            "incoming": {
+              "max": 1.199951171875
+            },
+            "encoding": {
+              "max": 93
+            },
+            "returning": {
+              "max": 0.300048828125
+            },
+            "ioMs": {
+              "max": 2.299999713897705
+            },
+            "constructMs": {
+              "max": 2.8000001907348633
+            },
+            "enqueueMs": {
+              "max": 2.1999998092651367
+            },
+            "totalMs": {
+              "max": 99.69999980926514
+            }
+          }
+        }
+      },
+      "phases": [
+        {
+          "copyMs": 3.200000286102295,
+          "replayMs": 36.799999713897705,
+          "stateHashMs": 2.200000286102295,
+          "contentHashMs": 5.699999809265137
+        }
+      ],
+      "phaseSummary": {
+        "copyMs": {
+          "max": 3.200000286102295
+        },
+        "replayMs": {
+          "max": 36.799999713897705
+        },
+        "stateHashMs": {
+          "max": 2.200000286102295
+        },
+        "contentHashMs": {
+          "max": 5.699999809265137
+        }
+      }
+    },
+    {
+      "name": "metro-60",
+      "steps": 1381,
+      "commandsHash": "d529fca3ae3a109b2653ed4049ecc8a1ae0bd0cc5400a3fa9c8155fbb5e2af39",
+      "stateHash": "76a1136719605c9015456a2516ab09141feb3c0abf404e1454295158af1af879",
+      "policies": {
+        "checkpoint": {
+          "samples": [
+            {
+              "captureMs": 3.5,
+              "queueMs": 0.5999999046325684,
+              "encoderMs": 394,
+              "postMessageMs": 2.1999998092651367,
+              "worker": true,
+              "incoming": 14.199951171875,
+              "encoding": 379.400146484375,
+              "returning": 0.199951171875,
+              "ioMs": 2.5999999046325684,
+              "started": 2693,
+              "finished": 3093.800000190735,
+              "constructMs": 3.5999999046325684,
+              "enqueueMs": 3.5,
+              "totalMs": 400.80000019073486,
+              "visibility": "visible"
+            }
+          ],
+          "summary": {
+            "captureMs": {
+              "max": 3.5
+            },
+            "queueMs": {
+              "max": 0.5999999046325684
+            },
+            "encoderMs": {
+              "max": 394
+            },
+            "postMessageMs": {
+              "max": 2.1999998092651367
+            },
+            "incoming": {
+              "max": 14.199951171875
+            },
+            "encoding": {
+              "max": 379.400146484375
+            },
+            "returning": {
+              "max": 0.199951171875
+            },
+            "ioMs": {
+              "max": 2.5999999046325684
+            },
+            "constructMs": {
+              "max": 3.5999999046325684
+            },
+            "enqueueMs": {
+              "max": 3.5
+            },
+            "totalMs": {
+              "max": 400.80000019073486
+            }
+          }
+        },
+        "boundary": {
+          "samples": [
+            {
+              "captureMs": 3.4000000953674316,
+              "queueMs": 0.5,
+              "encoderMs": 505.5,
+              "postMessageMs": 2.0999999046325684,
+              "worker": true,
+              "incoming": 2.099853515625,
+              "encoding": 503,
+              "returning": 0.199951171875,
+              "ioMs": 2.8000001907348633,
+              "started": 3098.5999999046326,
+              "finished": 3610.9000000953674,
+              "constructMs": 3.799999713897705,
+              "enqueueMs": 3.5,
+              "totalMs": 512.3000001907349,
+              "visibility": "visible"
+            }
+          ],
+          "summary": {
+            "captureMs": {
+              "max": 3.4000000953674316
+            },
+            "queueMs": {
+              "max": 0.5
+            },
+            "encoderMs": {
+              "max": 505.5
+            },
+            "postMessageMs": {
+              "max": 2.0999999046325684
+            },
+            "incoming": {
+              "max": 2.099853515625
+            },
+            "encoding": {
+              "max": 503
+            },
+            "returning": {
+              "max": 0.199951171875
+            },
+            "ioMs": {
+              "max": 2.8000001907348633
+            },
+            "constructMs": {
+              "max": 3.799999713897705
+            },
+            "enqueueMs": {
+              "max": 3.5
+            },
+            "totalMs": {
+              "max": 512.3000001907349
+            }
+          }
+        }
+      },
+      "phases": [
+        {
+          "copyMs": 3.4000000953674316,
+          "replayMs": 205.2000002861023,
+          "stateHashMs": 4.699999809265137,
+          "contentHashMs": 2.8000001907348633
+        }
+      ],
+      "phaseSummary": {
+        "copyMs": {
+          "max": 3.4000000953674316
+        },
+        "replayMs": {
+          "max": 205.2000002861023
+        },
+        "stateHashMs": {
+          "max": 4.699999809265137
+        },
+        "contentHashMs": {
+          "max": 2.8000001907348633
+        }
+      }
+    },
+    {
+      "name": "metro-120",
+      "steps": 1884,
+      "commandsHash": "2c4609401ee41b621dfa622a2b8266d2ad73e0cacab59779c0e8dbe1ab307c5f",
+      "stateHash": "a334af3d52766122e1958bb43359bf150182ff0cda3d348952433a0714ad006e",
+      "policies": {
+        "checkpoint": {
+          "samples": [
+            {
+              "captureMs": 9.599999904632568,
+              "queueMs": 1.0999999046325684,
+              "encoderMs": 912.8000001907349,
+              "postMessageMs": 5.199999809265137,
+              "worker": true,
+              "incoming": 25.10009765625,
+              "encoding": 887.2001953125,
+              "returning": 0.19970703125,
+              "ioMs": 3,
+              "started": 4974.300000190735,
+              "finished": 5900.800000190735,
+              "constructMs": 11.5,
+              "enqueueMs": 9.900000095367432,
+              "totalMs": 926.5,
+              "visibility": "visible"
+            }
+          ],
+          "summary": {
+            "captureMs": {
+              "max": 9.599999904632568
+            },
+            "queueMs": {
+              "max": 1.0999999046325684
+            },
+            "encoderMs": {
+              "max": 912.8000001907349
+            },
+            "postMessageMs": {
+              "max": 5.199999809265137
+            },
+            "incoming": {
+              "max": 25.10009765625
+            },
+            "encoding": {
+              "max": 887.2001953125
+            },
+            "returning": {
+              "max": 0.19970703125
+            },
+            "ioMs": {
+              "max": 3
+            },
+            "constructMs": {
+              "max": 11.5
+            },
+            "enqueueMs": {
+              "max": 9.900000095367432
+            },
+            "totalMs": {
+              "max": 926.5
+            }
+          }
+        },
+        "boundary": {
+          "samples": [
+            {
+              "captureMs": 5.899999618530273,
+              "queueMs": 0.5,
+              "encoderMs": 1116.1000003814697,
+              "postMessageMs": 2.9000000953674316,
+              "worker": true,
+              "incoming": 3.10009765625,
+              "encoding": 1112.800048828125,
+              "returning": 0.19970703125,
+              "ioMs": 3.5,
+              "started": 5908.200000286102,
+              "finished": 7034.200000286102,
+              "constructMs": 6.300000190734863,
+              "enqueueMs": 5.899999618530273,
+              "totalMs": 1126,
+              "visibility": "visible"
+            }
+          ],
+          "summary": {
+            "captureMs": {
+              "max": 5.899999618530273
+            },
+            "queueMs": {
+              "max": 0.5
+            },
+            "encoderMs": {
+              "max": 1116.1000003814697
+            },
+            "postMessageMs": {
+              "max": 2.9000000953674316
+            },
+            "incoming": {
+              "max": 3.10009765625
+            },
+            "encoding": {
+              "max": 1112.800048828125
+            },
+            "returning": {
+              "max": 0.19970703125
+            },
+            "ioMs": {
+              "max": 3.5
+            },
+            "constructMs": {
+              "max": 6.300000190734863
+            },
+            "enqueueMs": {
+              "max": 5.899999618530273
+            },
+            "totalMs": {
+              "max": 1126
+            }
+          }
+        }
+      },
+      "phases": [
+        {
+          "copyMs": 4.899999618530273,
+          "replayMs": 437.90000009536743,
+          "stateHashMs": 7.900000095367432,
+          "contentHashMs": 3.5999999046325684
+        }
+      ],
+      "phaseSummary": {
+        "copyMs": {
+          "max": 4.899999618530273
+        },
+        "replayMs": {
+          "max": 437.90000009536743
+        },
+        "stateHashMs": {
+          "max": 7.900000095367432
+        },
+        "contentHashMs": {
+          "max": 3.5999999046325684
+        }
+      }
+    }
+  ],
+  "error": null,
+  "finishedVisibility": "visible"
+}

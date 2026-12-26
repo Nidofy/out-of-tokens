@@ -1,0 +1,22 @@
+{
+  "base": "0395323f6da0a24fdc49af9d2060169280f2f167",
+  "target": "12d9e9f99517706352526a7e89367f8854dde0fc",
+  "stage": "R14b",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/experience-checkpoint.test.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "packages/oot-persistence/src/browser.ts",
+    "packages/oot-platform/src/checkpoint-contract.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/qualification/save-inputs.mjs <新输入目录>",
+    "node harness/m6/qualification/save-performance.mjs <输入目录> <新输出目录>",
+    "node node_modules/vitest/vitest.mjs run apps/sim-cli/experience-checkpoint.test.ts apps/sim-cli/city-cli.test.ts"
+  ]
+}

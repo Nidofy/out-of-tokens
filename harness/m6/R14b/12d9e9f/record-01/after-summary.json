@@ -1,0 +1,86 @@
+{
+  "build-2-checkpoint": {
+    "n": 30,
+    "p95": 47.30000019073486,
+    "maximum": 2.0999999046325684,
+    "longTasks": [],
+    "pass": true
+  },
+  "build-2-boundary": {
+    "n": 30,
+    "p95": 42.299999713897705,
+    "maximum": 3,
+    "longTasks": [],
+    "pass": true
+  },
+  "guide-1-checkpoint": {
+    "n": 30,
+    "p95": 30.59999990463257,
+    "maximum": 2.5,
+    "longTasks": [],
+    "pass": true
+  },
+  "guide-1-boundary": {
+    "n": 30,
+    "p95": 32.09999990463257,
+    "maximum": 2.6000003814697266,
+    "longTasks": [],
+    "pass": true
+  },
+  "restart-60-checkpoint": {
+    "n": 30,
+    "p95": 27.5,
+    "maximum": 2.1999998092651367,
+    "longTasks": [],
+    "pass": true
+  },
+  "restart-60-boundary": {
+    "n": 30,
+    "p95": 42.299999713897705,
+    "maximum": 3.5,
+    "longTasks": [],
+    "pass": true
+  },
+  "metro-window-checkpoint": {
+    "n": 30,
+    "p95": 48.90000009536743,
+    "maximum": 2.5999999046325684,
+    "longTasks": [],
+    "pass": true
+  },
+  "metro-window-boundary": {
+    "n": 30,
+    "p95": 44.89999961853027,
+    "maximum": 2.5,
+    "longTasks": [],
+    "pass": true
+  },
+  "metro-60-checkpoint": {
+    "n": 30,
+    "p95": 258.69999980926514,
+    "maximum": 3.8000001907348633,
+    "longTasks": [],
+    "pass": true
+  },
+  "metro-60-boundary": {
+    "n": 30,
+    "p95": 233.59999990463257,
+    "maximum": 4,
+    "longTasks": [],
+    "pass": true
+  },
+  "metro-120-checkpoint": {
+    "n": 30,
+    "p95": 423.09999990463257,
+    "maximum": 4.5,
+    "longTasks": [],
+    "pass": true
+  },
+  "metro-120-boundary": {
+    "n": 30,
+    "p95": 451.7999997138977,
+    "maximum": 5,
+    "longTasks": [],
+    "pass": true
+  }
+}
