@@ -1,0 +1,26 @@
+{
+  "base": "d9b17780765fef68d4e2a43fe7ec3b81f8c32085",
+  "target": "3a513ad7ade0449c009326a36a6af79353783e50",
+  "stage": "R40h",
+  "node": "v24.16.0",
+  "files": [
+    "apps/web/src/city-desk.tsx",
+    "apps/web/src/city.css",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/scenarios/metro/kits.mjs",
+    "packages/oot-platform/src/experience-contract.ts",
+    "packages/oot-platform/src/experience-projection.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/scenarios/metro/kits.mjs",
+    "node harness/m6/scenarios/metro/life.mjs",
+    "node harness/m6/scenarios/metro/layout.mjs",
+    "node harness/m6/scenarios/metro/negotiation.mjs",
+    "node harness/m6/scenarios/metro/directory.mjs"
+  ]
+}
