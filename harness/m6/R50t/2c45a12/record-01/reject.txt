@@ -1,0 +1,24 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- '1c3983e0c149b3115de0b6a4c7f7e12e0ff694e7f31c67cb70121c4142948670'
+
+    at inputs (file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/m6/studies/inputs.mjs:20:12)
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/m6/studies/replay.mjs:98:34
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:633:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: '1c3983e0c149b3115de0b6a4c7f7e12e0ff694e7f31c67cb70121c4142948670',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.16.0

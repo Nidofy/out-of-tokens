@@ -1,0 +1,30 @@
+{
+  "base": "e892f9444cec6c41390d25995358b084f6d1aa6f",
+  "target": "2c45a12d665490f16d3b77f78706a9c9aea7cc72",
+  "stage": "R50t",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/R50r/4cbe7c3/t4-01/SHA256SUMS.txt",
+    "harness/m6/R50r/4cbe7c3/t4-01/evidence.json.gz",
+    "harness/m6/studies/check.mjs",
+    "harness/m6/studies/development.mjs",
+    "harness/m6/studies/inputs.mjs",
+    "harness/m6/studies/protocol.md",
+    "harness/m6/studies/replay.mjs",
+    "harness/m6/studies/report.mjs",
+    "harness/m6/studies/verify-all.mjs",
+    "harness/reviews/m6-r50r-4cbe7c3-t4.md"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/studies/development.mjs ../artifacts/m6-017-r50q-dev",
+    "node harness/m6/studies/check.mjs ../artifacts/m6-017-r50q-dev",
+    "node harness/m6/studies/replay.mjs ../artifacts/m6-017-train-r02 ../artifacts/m6-017-train-r02-studies 260048",
+    "node harness/m6/studies/replay.mjs ../artifacts/m6-017-train-r02 ../artifacts/m6-017-train-r02-studies 260049"
+  ]
+}
