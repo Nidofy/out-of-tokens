@@ -1,0 +1,24 @@
+{
+  "base": "2f3e0265f923162fda0e349f87fe32fdb3cb3ec8",
+  "target": "40fec8d1fc79c353f6f32837d3108d3b5d95ae75",
+  "stage": "R50m",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-freeze.test.ts",
+    "apps/sim-cli/src/city-batch.ts",
+    "apps/sim-cli/src/city-freeze.ts",
+    "apps/sim-cli/src/city-panel.ts",
+    "apps/sim-cli/src/city-timing.ts",
+    "apps/sim-cli/src/city-worker.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/prepare.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run apps/sim-cli/city-freeze.test.ts apps/sim-cli/city-batch.test.ts apps/sim-cli/city-seeds.test.ts"
+  ]
+}
