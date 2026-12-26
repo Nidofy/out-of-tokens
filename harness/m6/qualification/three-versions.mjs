@@ -1,3 +1,4 @@
+import {waitForReading} from './await-reading.mjs';
 // Simulate three consecutive installs with the real worker and generated,
 // content-distinct module names. Only the separate upgrade test runs the old game.
 import {readFileSync,mkdirSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
@@ -78,11 +79,12 @@ try{
     assert.deepEqual(await keys(),['oot-alpha-c',bridge]);
     await a.close();
     await hit(c,panel('c'));
-    await c.waitForFunction(async([key,file])=>!(await (await caches.open(key)).match(file)),[bridge,panel('a')]);
+    await waitForReading(()=>c.evaluate(async([key,file])=>await caches.has(key)&&
+        !(await (await caches.open(key)).match(file)),[bridge,panel('a')]),'remove A while B remains');
     await hit(b,panel('b'));await hit(b,shared);
     await b.close();
     await hit(c,panel('c'));
-    await c.waitForFunction(async key=>!await caches.has(key),bridge);
+    await waitForReading(()=>c.evaluate(async key=>!await caches.has(key),bridge),'remove shared bridge');
     assert.deepEqual(await keys(),['oot-alpha-c']);
     console.log('A retired alone, then B. Only the active cache remains.');
 }finally{

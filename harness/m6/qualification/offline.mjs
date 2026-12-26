@@ -1,3 +1,4 @@
+import {waitForReading} from './await-reading.mjs';
 // Run against an unmodified current Web build and the frozen 0.16.4 Web directory.
 // Both applications share a disposable origin. No real profile or network service.
 import {serve,sha,json} from '../../phase2/vf5-local.mjs';
@@ -83,16 +84,12 @@ const store=async(page,input)=>page.evaluate(input=>new Promise((resolve,reject)
 async function forward(page){
     await page.locator('.advance-period:enabled').click();
     await page.waitForSelector('.ui2-hud-save-pill[data-save-kind=saved]');
-    await page.waitForFunction(async()=>new Promise((ok,fail)=>{
-        const r=indexedDB.open('out-of-tokens-office-2');
-        r.onerror=()=>fail(r.error);
-        r.onsuccess=()=>{
-            const db=r.result,q=db.transaction('slots').objectStore('slots').get('auto');
-            q.onsuccess=()=>{db.close();ok(!!q.result&&JSON.parse(q.result.text).commands.length>0)};
-            q.onerror=()=>fail(q.error);
-        };
-    }));
-    return (await store(page)).auto;
+    const saved=await waitForReading(async()=>{
+        const {auto}=await store(page);
+        return auto&&JSON.parse(auto.text).commands.length>0&&auto;
+    },'offline checkpoint');
+    assert.deepEqual(JSON.parse(saved.text).commands,[{type:'advance'}]);
+    return saved;
 }
 async function limited(context){
     const start=host.requests.length,url=host.url('cold','core');
@@ -170,7 +167,7 @@ async function upgrade(context){
     console.log('First tab updated, previous save intact');
     await activate(other);
     assert.equal(await other.locator('.update-chip').count(),0);
-    await other.waitForFunction(async old=>!await caches.has(old),temporary);
+    await waitForReading(()=>other.evaluate(async old=>!await caches.has(old),temporary),'bridge retired');
     assert.deepEqual(await other.evaluate(()=>caches.keys()),[next.key]);
     assert.deepEqual((await store(other)).auto,before);
     console.log('Other tab refreshed, cached update cleared');
