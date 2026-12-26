@@ -1,0 +1,27 @@
+{
+  "base": "3b8fb33baaeef08b50497e61673dbedc803a1cd1",
+  "target": "48e3f696fc3783958823c456bc94e8598d25aaec",
+  "stage": "R51e",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/R51a/12d9e9f/t4-01/SHA256SUMS.txt",
+    "harness/m6/R51a/12d9e9f/t4-01/evidence.json.gz",
+    "harness/m6/qualification/browser-replay.mjs",
+    "harness/m6/qualification/first-difference.mjs",
+    "harness/m6/qualification/trace-check.mjs",
+    "harness/m6/qualification/trace.mjs",
+    "harness/reviews/m6-r51a-12d9e9f-t4.md"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node --test harness/m6/qualification/trace-check.mjs",
+    "node harness/m6/qualification/node-replay.mjs ../artifacts/m6-017-r50l-3 ../artifacts/m6-017-r51e-node 1 development",
+    "node harness/m6/qualification/browser-replay.mjs ../artifacts/m6-017-r51e-node ../artifacts/m6-017-r51e-chrome chrome 1",
+    "node harness/m6/qualification/browser-replay.mjs ../artifacts/m6-017-r51e-node ../artifacts/m6-017-r51e-webkit webkit 1"
+  ]
+}
