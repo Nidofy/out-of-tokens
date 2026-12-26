@@ -1,0 +1,18 @@
+{
+  "base": "62bfabaab6b1e9ba65dbf9c41ebfdf21e64ecfb9",
+  "target": "a308082003cf9bba40bf7e9bcb5eb01f9341d67f",
+  "stage": "R15e",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/legacy-retry.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/qualification/legacy-retry.mjs"
+  ]
+}

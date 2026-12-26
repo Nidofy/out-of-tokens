@@ -342,3 +342,5 @@ G4 → R50 + R51 + R52 → R53 → G5
 2026-12-26 **R51g [f5b3902](../harness/reviews/m6-r51g-f5b3902-packet.md)**。Chrome 159、真实临时 FileSaves。记录第 1 次 CHECKPOINT_PENDING 失败，第 2 次只读对账通过但重复关闭写入，第 3 次三次推进严格三笔写入、他人进度保留。未变更 0.3.0-experimental 的 0.2.1-rc.5 宿主范围。全检 936 项。
 
 2026-12-26 **R15e · 两版旧档验证资源的断网与更新竞态**。分别实测 0.16.0 和 0.16.4 的验证 Worker。先等真实缓存逐字节匹配，主动断网并移除验证资源，联网重试后再模拟缓存损坏。两个版本均可恢复原摘要。另一标签激活新 Worker 后旧预览不能写入，所有存档槽位摘要保持不变。全检 936 项。
+
+2026-12-26 **R15e [a308082](../harness/reviews/m6-r15e-a308082-packet.md)**。两份匹配清单分别走 VERIFIER_UNAVAILABLE、LEGACY_RESOURCE_MISMATCH、MIGRATION_STALE。显式重试后两份资源摘要相符，两次拒绝写入后旧档逐槽不变。Chrome 159 无页面异常。全检 936 项。
