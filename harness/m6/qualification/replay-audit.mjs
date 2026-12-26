@@ -96,6 +96,11 @@ function unpack(buf,r){
     assert.deepEqual([commands.length,expected.steps.length,expected.windows.length],[r.commands,r.commands,r.windows]);
     const end=expected.windows.at(-1);
     assert.deepEqual([expected.windows[0][0],end[0],end[2]],[0,r.commands,r.final]);
+    // The original R51l development fixture predates per-row origin fields.
+    if(base!=='development'||'prefix' in r||'initial' in r){
+        assert.match(r.initial,/^[a-f0-9]{64}$/);
+        assert.equal(expected.windows.find(w=>w[0]===r.prefix)?.[2],r.initial,'chapter origin');
+    }
     return {seed,commands,expected};
 }
 for(const r of input){

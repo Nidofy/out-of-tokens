@@ -24,12 +24,14 @@ if(parentPort){
         const late=lookup('chapter2'),trial=late.origin?late:lookup('natural');
         const commands=commandLog(pack,trial),text=JSON.stringify(commands);
         const expected=await trace(api,seed,commands);
+        const {prefix,hash:initial}=trial.origin;
+        assert.equal(expected.windows.find(w=>w[0]===prefix)?.[2],initial,'chapter origin');
         const final=expected.windows.at(-1)[2];
         assert.equal(trial.endHash,final);
         const raw=JSON.stringify(expected);
         const data=gzipSync(JSON.stringify({seed,text,expected}),{level:3});
         writeFileSync(join(out,'seeds',seed+'.json.gz'),data,{flag:'wx'});
-        parentPort.postMessage({seed,source:digest,scenario:trial.scenario,commands:commands.length,
+        parentPort.postMessage({seed,source:digest,scenario:trial.scenario,prefix,initial,commands:commands.length,
             commandText:fingerprint(text),windows:expected.windows.length,final,trace:fingerprint(raw),file:fingerprint(data)});
     });
 }else{

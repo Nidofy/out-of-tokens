@@ -34,17 +34,26 @@ test('matched checkbox cannot override a changed browser record, wrong journal o
 });
 test('matrix comparison includes the full prefix and falls back only for a missing origin',()=>{
     const packs=[{seed:41,digest:'record'}];
-    const second={seed:41,scenario:'chapter2',commands:44,final:'late',source:'record'};
-    const start={...second,scenario:'natural',commands:12,final:'early'};
-    const matrix=unreached=>[
-        'seed,scenario,policy,reason,prefix,commands,final',
-        '41,natural,intel,limit,0,12,early',
-        unreached?'41,chapter2,intel,unreached-bankrupt,,,':'41,chapter2,intel,limit,9,35,late',
-        ...Array(43).fill('41,stress,cash,limit,9,20,other')
+    const early='a'.repeat(64),late='b'.repeat(64),opening='c'.repeat(64),chapter='d'.repeat(64);
+    const second={seed:41,scenario:'chapter2',initial:chapter,prefix:9,commands:44,final:late,source:'record'};
+    const start={...second,scenario:'natural',initial:opening,prefix:0,commands:12,final:early};
+    const valid=['limit',9,chapter,35,late],missing=['unreached-bankrupt','','','',''];
+    const matrix=values=>[
+        'seed,scenario,policy,reason,prefix,initial,commands,final',
+        ['41,natural,intel,limit,0',opening,12,early].join(','),
+        ['41,chapter2,intel',...values].join(','),
+        ...Array(43).fill('41,stress,cash,limit,9,other,20,other')
     ].join('\n');
-    assert.equal(reconcile([second],packs,matrix(false)),0);
-    assert.equal(reconcile([start],packs,matrix(true)),1);
-    for(const bad of [start,{...second,source:'wrong'},{...second,commands:35},{...second,final:'early'}])
-        assert.throws(()=>reconcile([bad],packs,matrix(false)));
-    assert.throws(()=>reconcile([second],packs,matrix(true)));
+    assert.equal(reconcile([second],packs,matrix(valid)),0);
+    assert.equal(reconcile([start],packs,matrix(missing)),1);
+    for(const bad of [start,{...second,source:'wrong'},{...second,commands:35},{...second,final:early},
+        {...second,initial:opening},{...second,prefix:8}])
+        assert.throws(()=>reconcile([bad],packs,matrix(valid)));
+    assert.throws(()=>reconcile([second],packs,matrix(missing)));
+    for(const cells of [valid.slice().with(0,'unreached-bankrupt'),missing.slice().with(0,'unreached-fictional')])
+        assert.throws(()=>reconcile([start],packs,matrix(cells)));
+    for(let i=1;i<5;i++){
+        assert.throws(()=>reconcile([start],packs,matrix(missing.with(i,valid[i]))));
+        assert.throws(()=>reconcile([second],packs,matrix(valid.with(i,''))));
+    }
 });
