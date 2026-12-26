@@ -1,0 +1,19 @@
+{
+  "base": "82e2142b0f16710d87e36cdbfa3bb9d8472c9791",
+  "target": "c2e1b6111d3f2b7f2c599b0c452d9ac8e0a912e4",
+  "stage": "R50ag",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/scenarios/seed-scan-check.mjs",
+    "harness/m6/scenarios/seed-scan.mjs"
+  ],
+  "commands": [
+    "$env:VITEST_MAX_WORKERS='4'; pnpm check",
+    "node --test harness/m6/scenarios/seed-scan-check.mjs",
+    "node harness/m6/scenarios/seed-scan.mjs 26bebc44fefff1f1487aeec138efe5f14094f2fe ../artifacts/new-scan-control.json --replication"
+  ]
+}
