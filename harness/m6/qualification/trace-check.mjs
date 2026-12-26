@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {loadCityCandidate} from '../../../packages/oot-content/dist/index.js';
-import {dispatchCommand} from '../../../packages/oot-core/dist/index.js';
+import {dispatchCommand,createInitialState} from '../../../packages/oot-core/dist/index.js';
 import {replay,hash} from '../../../packages/oot-persistence/dist/index.js';
 import {trace} from './trace.mjs';
 import {firstDifference} from './first-difference.mjs';
@@ -59,4 +59,19 @@ test('earliest divergence wins across initial state, windows, steps and missing 
     missing.steps.pop();
     assert.deepEqual(firstDifference(original,missing),{kind:'step',prefix:index+1,
         expected:original.steps.at(-1),actual:null});
+});
+
+test('a pending event on a different job diverges before choose, even with matching event titles',async()=>{
+    const probe=job=>trace({...api,createInitialState,dispatchCommand:(s,cmd)=>{
+        const pending=cmd.type==='advance'?{slot:s.absoluteSlot,job,card:c.events[0].id}:null;
+        const state={...s,pending,absoluteSlot:s.absoluteSlot+(pending?0:1)};
+        return {state,error:null,events:pending?[{type:'PendingChoice',message:c.events[0].title}]:[]};
+    }},41,[{type:'advance'},{type:'choose',index:0}]);
+    const a=await probe('job:a'),b=await probe('job:b');
+    assert.deepEqual(JSON.parse(a.steps[0])[5],[c.events[0].id,0,'job:a']);
+    assert.equal(JSON.parse(a.steps[1])[5],null);
+    assert.deepEqual(a.windows.map(x=>x[0]),[0,1,2]);
+    assert.deepEqual(a.windows.at(-1),b.windows.at(-1));
+    const first=firstDifference(a,b);
+    assert.deepEqual([first.kind,first.prefix],['step',1]);
 });

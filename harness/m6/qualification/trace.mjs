@@ -6,7 +6,7 @@ export async function trace(api,seed,commands){
     // Include same-slot actions (including declining and withdrawing), and
     // transitions that can occur automatically without a player city command.
     const transitions=new Set(['HearingOpened','BidEvaluated','OfferExpired','OfferDeclined',
-        'ContractSigned','CityDeliveryRecorded','BidWithdrawn','DemoReady','IntelReported']);
+        'ContractSigned','CityDeliveryRecorded','BidWithdrawn','DemoReady','IntelReported','PendingChoice']);
     const mark=async index=>{
         const [full,ledger,resources]=await Promise.all([hash(s),hash(s.ledger),hash(s.resources)]);
         windows.push([index,s.absoluteSlot,full,ledger,resources]);
@@ -29,7 +29,8 @@ export async function trace(api,seed,commands){
             .map(k=>[city.rng[k].cursor,city.rng[k].draws]):null;
         const streams=[s.rng.board,s.rng.event,s.rng.quality,p.clarifyRng,cursor];
         const events=r.events.map(x=>[x.type,x.message]);
-        steps.push(JSON.stringify([r.error,u,p.chapter,p.chapterZero,s.bankrupt,s.pending?.id??null,stages,work,events,streams]));
+        const pending=s.pending?[s.pending.card,s.pending.slot,s.pending.job??null]:null;
+        steps.push(JSON.stringify([r.error,u,p.chapter,p.chapterZero,s.bankrupt,pending,stages,work,events,streams]));
         let boundary=false;
         const cadence=c.campaign.city.rules.cadence;
         for(const t of tenders)if(!observed.has(t.id)){
@@ -41,7 +42,7 @@ export async function trace(api,seed,commands){
         }
         if(i===commands.length-1||boundary||previous!==p.chapter||r.error||
             before!==u&&(u%28===0||due.has(u)||city&&(u-city.unlockedAtSlot)%cadence.intervalSlots===0)||
-            cmd.type==='city'||events.some(([type])=>transitions.has(type)))
+            cmd.type==='city'||cmd.type==='choose'||events.some(([type])=>transitions.has(type)))
             await mark(i+1);
     }
     return {steps,windows};
