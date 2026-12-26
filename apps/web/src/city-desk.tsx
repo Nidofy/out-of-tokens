@@ -11,7 +11,8 @@ import type {CityExperience,CityPublicView,CityPreview,CityTenderView,GameView,N
 import {Dialog} from './dialog.js';
 import {names} from './presentation.js';
 import {defaultMemberMode} from './commission-workbench.js';
-import {resolveAvatarArt,resolveExpressionAvatarArt} from './art/portrait-resolver.js';
+import {CityDigest,CrewPortrait,LeadMessage} from './city-life.js';
+export {crewPortraitChain} from './city-life.js';
 import initialStrings from '../../../content/campaign/city-i18n-v1.json';
 import expansionStrings from '../../../content/campaign/city-i18n-v2.json';
 import termsStrings from '../../../content/campaign/city-i18n-v3.json';
@@ -22,7 +23,7 @@ type Pair=[string,string];
 type Mode='local'|'cloud';
 type Draft={tier:DemoTier;focus?:'tech-dd'|'coffee-chat'|'market-research';style:DemoStyle;first:string;second:string;mode:Mode;otherMode:Mode;scout:string;price:number;speaker:string;lead:string};
 type Props={
-    api:CityExperience;city:CityPublicView;view:GameView;english:boolean;busy:boolean;
+    initialTenderId?:string|null;api:CityExperience;city:CityPublicView;view:GameView;english:boolean;busy:boolean;
     next:NextPeriodPreview;send:(cmd:Command)=>Promise<boolean>;close:()=>void;
     campus:()=>void;assign:(job:string)=>void;toggleLanguage:()=>void;returnFocus:()=>HTMLElement|null;
     warning?:string|undefined;openSaves:()=>void;onStamp?:()=>void;
@@ -116,12 +117,6 @@ export function orgEmblemArt(orgId:string):string|null{
     return null;
 }
 
-export function crewPortraitChain(id:string,mood:'focused'|'flustered'|'happy'='focused'):string[]{
-    const expr=resolveExpressionAvatarArt(id,mood);
-    const base=resolveAvatarArt(id);
-    return expr===base?[base]:[expr,base];
-}
-
 export function preemptedPairMember(first:string,second:string,pairSlots:number|undefined):string|null{
     if(!first||!second||first===second||pairSlots!==1)return null;
     return first<second?second:first;
@@ -157,20 +152,10 @@ function OrgEmblem({id,size='sm'}:{id:string;size?:'sm'|'md'}){
     return <SafeImg src={orgEmblemArt(id)} className={`metro-org-emblem is-${size}`}/>;
 }
 
-function CrewPortrait({id,mood='focused'}:{id:string;mood?:'focused'|'flustered'|'happy'}){
-    const chain=crewPortraitChain(id,mood);
-    return <PortraitSources key={id+':'+mood+':'+chain.join('|')} chain={chain}/>;
-}
-function PortraitSources({chain}:{chain:string[]}){
-    const [index,setIndex]=useState(0);
-    const src=chain[index];
-    if(!src)return null;
-    return <img key={src} class="metro-face" alt="" src={src} decoding="async" onError={()=>setIndex(index+1)}/>;
-}
-export function CityDesk({api,city,view,english,busy,send,next,close,campus,assign,toggleLanguage,returnFocus,warning,openSaves,onStamp}:Props){
+export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,close,campus,assign,toggleLanguage,returnFocus,warning,openSaves,onStamp}:Props){
     const tr=(a:string,b:string)=>english?b:a,L=(key:string)=>cityTitle(key,english);
     const [mode,setMode]=useState<'list'|'districts'>(()=>window.matchMedia('(max-width:619px), (max-height:500px)').matches?'list':'districts');
-    const [selected,setSelected]=useState<string|null>(null);
+    const [selected,setSelected]=useState<string|null>(()=>city.tenders.find(t=>t.tenderId===initialTenderId)?.tenderId??null);
     const [drafts,setDrafts]=useState<Record<string,Draft>>({});
     const [confirm,ask]=useState<'withdraw-bid'|'abandon-demo'|'decline-contract'|'campus'|'close'|null>(null);
     const [error,fail]=useState('');
@@ -225,6 +210,7 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
         try{
             ask(null);setChangedBid(null);fail('');
             if(!await send(cmd))fail(tr('操作未完成，请重新核对当前状态。','Action not applied. Review the current status.'));
+            else if(cmd.type==='city'&&cmd.action==='respond-lead'&&city.lead&&cmd.choice==='inspect')choose(city.lead.tenderId);
             else if(cmd.type==='city'&&cmd.action==='revise-bid')setChangedBid(cmd.tenderId);
             else if(cmd.type==='city'&&cmd.action==='confirm-contract'){setJustSignedId(cmd.tenderId);onStamp?.();}
         }finally{posting.current=false}
@@ -247,6 +233,12 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
             <div class="metro-hero-meta"><b>{tr('本周','This week')} · {city.week.trendKeys.map(L).join(' · ')||'—'}</b>
             <small>{tr('下周','Next week')} · {city.week.nextWeekKeys.map(L).join(' · ')||'—'}</small></div>
         </header>
+        {city.lead&&<LeadMessage lead={city.lead} english={english} locked={locked} respond={choice=>{
+            const lead=city.lead!;
+            if(lead.kept)choose(lead.tenderId);
+            else void run({type:'city',action:'respond-lead',leadId:lead.leadId,expectedVersion:lead.leadVersion,choice});
+        }}/>}
+        <CityDigest city={city} english={english} title={L} open={choose}/>
         <div class="metro-grid">
             <section class="metro-sheet metro-tasks">
                 <h3><Icon name="briefcase"/><span>{tr('最近截止','Due next')}</span></h3>

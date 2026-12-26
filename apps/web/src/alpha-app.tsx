@@ -182,6 +182,7 @@ export function AlphaApp(){
  const cityActive=cityView!=null;
  const cityAttention=cityView?.todos.some(x=>x.kind==='hearing'||x.kind==='sign')??false;
  const [metro,setMetro]=useState(false);
+ const [metroTarget,setMetroTarget]=useState<{lineageId:string;id:string}|null>(null);
  const metroTrigger=useRef<HTMLElement|null>(null);
  const journalTab=cityActive&&requestedJournalTab==='bids'?'chronicle':requestedJournalTab;
  useEffect(()=>{if(cityActive&&requestedJournalTab==='bids')setJournalTab('chronicle')},[cityActive,requestedJournalTab]);
@@ -278,6 +279,7 @@ export function AlphaApp(){
  };
  const openMetro=()=>{
   if(!hasActiveCity())return;
+  setMetroTarget(null);
   metroTrigger.current=mapOpen?mapTrigger.current:commissionTrigger.current;
   setMapOpen(false);setActiveBark(null);setHud(null);setChatOpen(false);updatePanel(null);setMetro(true);
  };
@@ -671,6 +673,19 @@ export function AlphaApp(){
    <secondary.MessengerDrawer
     open={chatOpen}
     close={()=>setChatOpen(false)}
+    leadNote={cityView?.lead?{lead:cityView.lead,english,locked:locked||!!nextPeriod.blocked,respond:async choice=>{
+     const lead=cityView.lead!,latest=game.session.getCityView();
+     if(!latest||latest.lineageId!==cityView.lineageId||latest.revision!==cityView.revision)return;
+     if(!lead.kept){
+      const ok=await send({type:'city',action:'respond-lead',leadId:lead.leadId,expectedVersion:lead.leadVersion,choice});
+      if(!ok)return;
+      game.dismissFeedback();
+     }
+     if(choice==='inspect'&&game.session.lineageId===cityView.lineageId){
+      openMetro();metroTrigger.current=chatTrigger.current;
+      setMetroTarget({id:lead.tenderId,lineageId:cityView.lineageId});
+     }
+    }}:undefined}
     threads={livingView.threads}
     readIds={readThreadIds}
     onMarkRead={tid=>{const next=appCbRef.current.markThreadRead(uiStore,game.lineageId,tid);setReadThreadIds(new Set(next));}}
@@ -686,7 +701,7 @@ export function AlphaApp(){
     <SecondaryFallbackSurface status={secondaryState.status} english={english} onRetry={retrySecondary} onCancel={()=>setChatOpen(false)}/>
    </Dialog>
   )
- ):null,[chatOpen,secondary,secondaryState.status,livingView.threads,readThreadIds,english,still,locked,uiStore,game.lineageId]);
+ ):null,[chatOpen,secondary,secondaryState.status,livingView.threads,readThreadIds,english,still,locked,uiStore,game.lineageId,cityView,nextPeriod.blocked]);
 
  const switchConfirmLayer=useMemo(()=>(
   <SwitchConfirmDialog
@@ -721,7 +736,7 @@ export function AlphaApp(){
     chapterTitle={chapterTitles[p.chapter]??''}
     advance={advanceInfo}
     deltas={deltas}
-    unreadThreads={unreadThreads}
+    unreadThreads={unreadThreads+Number(!!cityView?.lead&&!cityView.lead.kept)}
     teaReady={livingView.teaReady}
     cityAttention={cityAttention}
     audioPrefs={audioPrefs}
@@ -899,7 +914,7 @@ export function AlphaApp(){
     </StageHubShell>
    )}
 
-   {metro&&cityView&&(secondary?<secondary.CityDesk key={game.lineageId} api={game.session} city={cityView} view={view} english={english} busy={locked} next={nextPeriod}
+   {metro&&cityView&&(secondary?<secondary.CityDesk initialTenderId={metroTarget?.lineageId===game.lineageId?metroTarget.id:null} key={game.lineageId} api={game.session} city={cityView} view={view} english={english} busy={locked} next={nextPeriod}
     send={async cmd=>{const ok=await send(cmd);if(ok&&cmd.type==='city')game.dismissFeedback();return ok}}
     campus={()=>{mapTrigger.current=metroTrigger.current;setMetro(false);setMapOpen(true)}} close={()=>setMetro(false)} assign={id=>{setMetro(false);setJobFilter('active');setJobId(id);commissionTrigger.current=metroTrigger.current}}
     toggleLanguage={()=>setEnglish(!english)} returnFocus={()=>metroTrigger.current??moreTrigger.current}

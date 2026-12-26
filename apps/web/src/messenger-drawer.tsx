@@ -1,3 +1,5 @@
+import {LeadMessage,type LeadProps} from './city-life.js';
+
 import {useEffect,useState} from 'preact/hooks';
 import {Dialog} from './dialog.js';
 import {Icon} from './icons.js';
@@ -12,6 +14,7 @@ import type {Command} from 'oot-core';
 import type {LivingThreadView} from './living-adapter.js';
 
 type Props={
+ leadNote?:LeadProps|undefined;
  open:boolean;
  close:()=>void;
  threads:readonly LivingThreadView[];
@@ -25,7 +28,7 @@ type Props={
  returnFocus?:()=>HTMLElement|null;
 };
 
-export function MessengerDrawer({open,close,threads,readIds,onMarkRead,english,still,locked,previewActivity,onReply,returnFocus}:Props){
+export function MessengerDrawer({leadNote,open,close,threads,readIds,onMarkRead,english,still,locked,previewActivity,onReply,returnFocus}:Props){
  const tr=(zh:string,en:string)=>english?en:zh;
  const copy=messengerStatusCopy(english);
  const [selectedId,setSelectedId]=useState<string>('');
@@ -63,6 +66,7 @@ export function MessengerDrawer({open,close,threads,readIds,onMarkRead,english,s
 
  return (
   <Dialog english={english} system className="ui2-messenger-dialog" title={tr('工坊群聊 · 工作台频道','Studio Messenger')} close={close} {...(returnFocus?{returnFocus}:{})}>
+   {leadNote&&<LeadMessage {...leadNote}/>}
    <div class="ui2-messenger-layout">
     <div class="ui2-thread-list" role="tablist" aria-label={tr('群聊话题列表','Message threads')}>
      {threads.length===0&&<p class="ui2-muted-note">{tr('还没有收发过群聊动态。','No chat threads yet.')}</p>}

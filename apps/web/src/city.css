@@ -367,3 +367,37 @@
  .metro-news p { font-size:13px; }
  .metro-news small { color:var(--metro-copper); margin-right:6px; }
 }
+
+@layer ui2-modules {
+ .studio-app .metro-letter, .studio-app .metro-report {
+    margin: 0 0 12px; padding: 14px 16px; border-radius: 13px;
+    border: 1px solid var(--line); color: var(--ink); background: var(--metro-sheet);
+    font-size: 14px; line-height: 1.5; min-width: 0; overflow-wrap: anywhere;
+ }
+ .studio-app .metro-letter { background: var(--metro-intel-bg); border-left: 4px solid var(--metro-sage); }
+ .studio-app .metro-letter-body { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+ .studio-app .metro-letter-body .metro-face {
+    display: block; width: 54px; height: 54px; flex: 0 0 54px; object-fit: contain;
+    background: var(--metro-sheet); border-radius: 50%; border: 1px solid var(--line);
+ }
+ .studio-app .metro-letter-body p { margin: 3px 0; line-height: 1.6; }
+ .studio-app .metro-letter small, .studio-app .metro-report small { color: var(--metro-sage); font-size: 13px; }
+ .studio-app .metro-letter-actions, .studio-app .metro-kit { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+ .studio-app .metro-letter-actions button, .studio-app .metro-kit button { min-height: 44px; min-width: 44px; white-space: normal; }
+ .studio-app .metro-report { padding: 3px 14px; }
+ .studio-app .metro-report[open] { padding-bottom: 12px; }
+ .studio-app .metro-report>summary { min-height: 44px; cursor: pointer; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 700; }
+ .studio-app .metro-report>summary::after { content: '+'; margin-left: auto; font-size: 20px; color: var(--metro-copper); }
+ .studio-app .metro-report[open]>summary::after { content: '−'; }
+ .studio-app .metro-cash { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(180px,100%),1fr)); gap: 8px; margin: 8px 0; }
+ .studio-app .metro-cash span { padding: 8px 12px; background: var(--metro-stale-bg); color: var(--metro-stale-ink); border-radius: 10px; font-size: 13px; }
+ .studio-app .metro-cash b { display: block; font-size: 21px; color: var(--ink); font-variant-numeric: tabular-nums; }
+ .studio-app .metro-report .metro-letter-body { border-block-start: 1px solid var(--line); margin: 12px 0; padding-top: 12px; }
+ .studio-app .metro-report .metro-tags span { color: var(--metro-sage); background: var(--metro-intel-bg); }
+ .studio-app .metro-kit { border-top: 1px solid var(--line); padding-top: 10px; }
+ @media (max-width:619px) {
+   .studio-app .metro-letter { padding: 10px; }
+   .studio-app .metro-letter-actions button { flex: 1 1 82px; padding: 6px 8px; }
+   .studio-app .metro-letter-body .metro-face { width: 44px; height: 44px; flex-basis: 44px; }
+ }
+}
