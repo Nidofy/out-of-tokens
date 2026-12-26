@@ -68,3 +68,5 @@ node harness/m6/qualification/file-import.mjs
     node --test harness/m6/qualification/bankruptcy-check.mjs
 
 样例树的 260008.json.gz 是[首轮开发训练](../R50/8d3ced4/train-01/inventory.json)的原始种子包，包含非代表的自然和第 2 章破产，单测核对原有摘要。
+
+若已有完整逐局表与研究但部分前缀未到章，报告保留缺失分母并在页首标明证据不足。输入摘要、请求数、分组和未达总数都要一致，硬失败继续拒绝。报告可生成不代表已通过经济门槛，冻结前提仍要求两个完整开发队列。

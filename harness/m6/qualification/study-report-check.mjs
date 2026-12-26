@@ -1,6 +1,6 @@
 // node --test harness/m6/qualification/study-report-check.mjs
 import {test} from 'node:test';
-import {amount} from './summary-table.mjs';
+import {amount,coverageWarning} from './summary-table.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -45,4 +45,19 @@ test('all development briefs agree with the archived cent distributions',()=>{
         const out=execFileSync(process.execPath,['harness/m6/qualification/summary-table.mjs',archive,packet]);
         assert.match(out.toString(),/45 rows verified/);
     }
+});
+
+test('incomplete development cohorts remain diagnostic, contradictory totals are rejected',()=>{
+    const get=(d,f)=>JSON.parse(readFileSync(join('harness/m6/R50',d,f+'.json')));
+    const full='8ab4175/train-03',early='8d3ced4/train-01';
+    assert.deepEqual(coverageWarning(get(full,'audit'),get(full,'summary'),get(full,'completion')),[]);
+    const summary=get(early,'summary'),done=get(early,'completion');
+    const measures=Object.fromEntries(summary.reports.map(x=>[x.scenario+'/'+x.policy,{n:x.n,missing:x.missing}]));
+    const audit={complete:false,rows:13500,missing:1935,holmRejected:96,pairs:108,measures};
+    assert.match(coverageWarning(audit,summary,done)[0],/证据不足.*13500.*1935/);
+    for(const fields of [{complete:true},{rows:13499},{missing:0},{measures:{}},{pairs:107}])
+        assert.throws(()=>coverageWarning({...audit,...fields},summary,done));
+    assert.throws(()=>coverageWarning(audit,summary,{...done,failed:1}));
+    measures['chapter4/warm'].missing--;
+    assert.throws(()=>coverageWarning(audit,summary,done));
 });

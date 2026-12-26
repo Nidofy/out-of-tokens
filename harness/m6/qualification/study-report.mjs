@@ -1,6 +1,6 @@
 // Render only from an offline archive. The original command packs stay in
 // their recorded directory. By default compare without modifying a report.
-import {amount} from './summary-table.mjs';
+import {amount,coverageWarning} from './summary-table.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -17,13 +17,14 @@ const pack=inventory.branch;
 const input=json(join(pathRoot,'manifest.json'));
 const audit=json(join(pathRoot,'audit.json'));
 assert.equal(audit.candidate,input.candidate);
-assert.equal(audit.complete,true);
+assert.deepEqual(Object.keys(audit.hashes).sort(),['manifest.json','completion.json','summary.json','runs.csv','pairs.csv'].sort());
 assert.deepEqual(audit.range,[input.request.first,input.request.last]);
 for(const [file,sum] of Object.entries(audit.hashes)){
     assert.ok(['manifest.json','completion.json','summary.json','runs.csv','pairs.csv'].includes(file));
     const data=file==='runs.csv'?gunzipSync(readFileSync(join(pathRoot,file+'.gz'))):readFileSync(join(pathRoot,file));
     assert.equal(sha(data),sum,file);
 }
+const warning=coverageWarning(audit,json(join(pathRoot,'summary.json')),json(join(pathRoot,'completion.json')));
 const get=k=>{
     const raw=k+'.json',entry=inventory.files[raw]?raw:raw+'.gz';
     const expected=inventory.files[entry];
@@ -45,7 +46,7 @@ const ex=get('examples'),ctrl=get('controls'),counter=get('counterExamples'),mem
 const choice=get('choices'),availability=get('availability'),scouts=get('informed');
 const labels={cash:'普通单',blind:'盲投',lean:'节约',tech:'技术',intel:'调查',risk:'冒险',trust:'关系',open:'本地',warm:'低压'};
 const region={natural:'自然开局',chapter2:'第 2 章',chapter3:'第 3 章',chapter4:'第 4 章',stress:'120 日压力'};
-const lines=['# '+stage+' · 经营与对照研究','',
+const lines=['# '+stage+' · 经营与对照研究','',...warning,
     '主矩阵 '+input.candidate+'，对照研究 '+meta.study+'。使用同一套策略、规则与内容。','',
     '总计 '+audit.rows+' 条主轨迹，含 '+audit.missing+' 条未到达。对照从现金策略真实前缀出发，共重放 '+counts.controls+' 条消融、'+counts.forks+' 条调查分支、'+counts.swaps+' 条合法动作或替换及 '+counts.unavailable+' 条不可比较分支。','',
     '[主矩阵](summary.json) · [逐局原值](runs.csv.gz) · [配对比较](pairs.csv) · [独立统计复算](audit.json) · [研究原件索引](studies/inventory.json)',''];
