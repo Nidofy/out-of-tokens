@@ -103,9 +103,23 @@ try{
     const {page}=win;
     page.setDefaultTimeout(20000);
     page.on('pageerror',e=>errors.push(e.message));
-    let lose=false,dropped=0;
+    let lose=false,dropped=0,delay=false,miss=false;
+    const attempted=[];
     await page.route(api,async route=>{
-        if(!lose||route.request().method()!=='POST')return route.continue();
+        if(route.request().method()!=='POST')return route.continue();
+        const {text,expectedRevision}=route.request().postDataJSON();
+        attempted.push({expectedRevision,commands:JSON.parse(text).commands.length,sha:sha(text)});
+        if(miss){miss=false;return route.abort('failed')}
+        if(delay){
+            delay=false;
+            const reply=await route.fetch();
+            assert.equal(reply.status(),200);
+            await select('.studio-app').evaluate(el=>el.setAttribute('data-write-held',''));
+            await select('[data-checkpoint-seen]').waitFor();
+            await route.fulfill({response:reply});
+            return;
+        }
+        if(!lose)return route.continue();
         lose=false;
         const r=await route.fetch();
         assert.equal(r.status(),200);
@@ -160,9 +174,29 @@ try{
     await page.keyboard.press('Escape');
     await close.click();await panel.waitFor({state:'hidden'});
     const firstSignals=await detach();
+    const backups=()=>parse(join(profile,'out-of-tokens','v1','slots.json')).slots;
+    const history=backups();
+    for(let i=1;i<=5;i++){
+        await mounted();await saved.waitFor();
+        await close.click();await panel.waitFor({state:'hidden'});
+        await detach();
+        assert.deepEqual(await check(2,'cold-close-'+i),lost);
+        assert.equal(writes(),2);
+        assert.deepEqual(backups(),history);
+    }
     await mounted();await saved.waitFor();
     assert.deepEqual(await check(2,'remounted'),lost);
-    await move.click();await saved.waitFor();
+    // Hold the POST response until the still-saving iframe actually receives
+    // the close request. No timing or network speed assumptions.
+    await select('.studio-app').evaluate(el=>{
+        window.addEventListener('message',e=>{
+            if(e.source===parent&&e.data?.type==='oot:checkpoint')el.setAttribute('data-checkpoint-seen','');
+        });
+    });
+    delay=true;
+    await move.click();await select('[data-write-held]').waitFor();
+    await check(3,'committed-before-close');
+    await close.click();await panel.waitFor({state:'hidden'});
     const secondSignals=await detach();
     const last=await check(3,'unloaded');
     assert.equal(last.revision,3);assert.equal(writes(),3);
@@ -171,14 +205,67 @@ try{
     assert.deepEqual(readdirSync(profile),['out-of-tokens']);
     const envelope=parse(join(profile,'out-of-tokens','v1','slots.json'));
     assert.deepEqual(envelope.slots.auto,last);
+    // A preview that ends in cancellation cannot acknowledge a lost POST.
+    // Lose one request before it reaches the service, another response after
+    // the newer snapshot reaches the service. Retain both commands.
+    // First cross a real day boundary. Its prefix must be confirmed before
+    // the newer command. Then exercise coalescing inside one day.
+    const retrySignals=[];
+    let newest=last;
+    for(const count of [3,5]){
+        const before=attempted.length,prior=writes(),initial=newest;
+        const boundary=count===3;
+        await mounted();await saved.waitFor();
+        miss=true;
+        await move.click();await select(pill+'[data-save-kind=error]').waitFor();
+        await move.click();
+        await select(pill).click();
+        const saves=select('.saves-dialog');
+        await select('[data-slot=auto] .save-actions button').click();
+        const prompt=select('.ui2-switch-confirm-dialog');
+        await prompt.waitFor();
+        await select('.ui2-switch-confirm-actions button:last-child').click();
+        await prompt.waitFor({state:'hidden'});
+        const retry=saves.getByRole('button',{name:/重试保存|Retry save/}).first();
+        await retry.click();
+        await saves.locator('.ui2-save-banner').filter({hasText:/只读核对自动档|Reconcile autosave/}).waitFor();
+        assert.equal(attempted.length,before+1);
+        assert.deepEqual(await check(count,'preview-cancelled'),initial);
+        await frame.getByRole('button',{name:/只读核对自动档|Reconcile autosave/}).click();
+        await select(pill+'[data-save-kind=dirty]').waitFor();
+        assert.equal(writes(),prior);
+        await page.keyboard.press('Escape');
+        lose=true;
+        await close.click();
+        await status.filter({hasText:'Save unconfirmed'}).waitFor();
+        const sent=boundary?count+1:count+2;
+        const lostAgain=await check(sent,'second-response-lost');
+        assert.equal(lostAgain.revision,initial.revision+1);
+        assert.deepEqual(attempted.slice(-2).map(x=>x.commands),[count+1,sent]);
+        assert.equal(sha(lostAgain.text),attempted.at(-1).sha);
+        await select(pill).click();
+        await frame.getByRole('button',{name:/只读核对自动档|Reconcile autosave/}).click();
+        if(boundary)await select(pill+'[data-save-kind=dirty]').waitFor();
+        else await saved.waitFor();
+        assert.equal(writes(),prior+1);
+        await page.keyboard.press('Escape');
+        await close.click();await panel.waitFor({state:'hidden'});
+        retrySignals.push(await detach());
+        newest=await check(count+2,'second-reconciled');
+        assert.equal(newest.revision,lostAgain.revision+Number(boundary));
+        if(boundary)assert.equal(backups()['backup-1'].text,lostAgain.text);
+        else assert.deepEqual(newest,lostAgain);
+        assert.equal(writes(),prior+1+Number(boundary));
+    }
+    assert.equal(dropped,3);
     // Another owner now wins the CAS race. Inspecting the slots must not
     // silently move this panel to the other owner's revision.
     await mounted();await saved.waitFor();
     const remote=await fetch(api,{method:'POST',headers:{'content-type':'application/json'},
-        body:JSON.stringify({id:'auto',text:first.text,expectedRevision:last.revision})});
+        body:JSON.stringify({id:'auto',text:first.text,expectedRevision:newest.revision})});
     assert.equal(remote.status,200);
     const committed=await check(1,'different-writer');
-    assert.equal(committed.revision,last.revision+1);
+    assert.equal(committed.revision,newest.revision+1);
     await move.click();
     await select(pill+'[data-save-kind=paused]').waitFor();
     await select(pill).click();
@@ -189,9 +276,9 @@ try{
     await status.filter({hasText:'Save unconfirmed'}).waitFor();
     const conflictSignals=await detach(false);
     assert.deepEqual(await check(1,'conflict-preserved'),committed);
-    assert.deepEqual(traffic.filter(x=>x.method==='POST').map(x=>x.status),[200,200,200,200,409]);
+    assert.deepEqual(traffic.filter(x=>x.method==='POST').map(x=>x.status),[200,200,200,200,200,200,200,409]);
     assert.deepEqual(errors,[]);
-    dump('result',{browser:win.version,traffic,journal,dropped,firstSignals,secondSignals,conflictSignals,errors});
+    dump('result',{browser:win.version,traffic,journal,dropped,attempted,firstSignals,secondSignals,retrySignals,conflictSignals,errors});
     console.log(journal,'fixture disconnect, uncertain save, read-only reconcile, conflict and unmount PASS');
 }catch(e){
     dump('failure',{traffic,journal,errors,problem:String(e),signals:await win?.page.evaluate(()=>window.hostTest?.signals).catch(()=>[])});
