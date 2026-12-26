@@ -1,0 +1,18 @@
+entry flavor-worker.ts assets/flavor-worker-De1R3iS-.js 2181 modules 7 imports
+entry experience-worker.ts assets/experience-worker-DCuIoibx.js 363 modules 1 imports assets/worker-B1j7Pg-s.js assets/content-Can4wNZ0.js
+entry index.html assets/index-CDSf7gqP.js 214715 modules 61 imports assets/living-adapter-DfBDk5j4.js assets/browser-DE6Gqjei.js assets/worker-B1j7Pg-s.js assets/content-Can4wNZ0.js
+entry save-encoder-worker.ts assets/save-encoder-worker-YT0_uboo.js 220 modules 1 imports assets/worker-B1j7Pg-s.js
+entry secondary-panels.ts assets/secondary-panels-B9DJXaws.js 162362 modules 16 imports assets/living-adapter-DfBDk5j4.js assets/index-CDSf7gqP.js assets/content-Can4wNZ0.js assets/browser-DE6Gqjei.js assets/furniture-rig-3gMNbDTJ.js
+isolated {"sourceEngine":"0.16.0","sourceSHA":"2f865162d9c7c657378afb3b7ce6739c87f127a2","sourceContent":"office-2","sourceContentHash":"6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116","sourceRulesHash":"20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067","protocol":1,"mapping":2,"targetEngine":"0.17.0","targetContent":"office-2-city-v5.1","path":"assets/legacy/2f865162d9c7/9e49fc7c5a6dbcbfb57f43db63416ba85d52bfefcf7f39a77dbdf6ee63fa602a.js","hash":"9e49fc7c5a6dbcbfb57f43db63416ba85d52bfefcf7f39a77dbdf6ee63fa602a","bytes":466501} 129 816eed6b91046df5b1750e20cac011f9dc465d548bccdb983a364b37d16a4a5b
+isolated {"sourceEngine":"0.16.4","sourceSHA":"3f9dd438aef11a2e8460ff457692a301e8172c32","sourceContent":"office-2","sourceContentHash":"6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116","sourceRulesHash":"20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067","protocol":1,"mapping":2,"targetEngine":"0.17.0","targetContent":"office-2-city-v5.1","path":"assets/legacy/3f9dd438aef1/4f391122df8c445df209e25f69fea53dff275f544a8856982e29aad5c6112f37.js","hash":"4f391122df8c445df209e25f69fea53dff275f544a8856982e29aad5c6112f37","bytes":466531} 129 e207ccbd8f52d56b802c67290feaf87bcd4f00f9f0964a82905153c502664394
+module overlap renderedLength (pre-final, not additive to raw bundle) 3 5111 city data 0
+core 5689689 deferred 11799174 core difference -400754
+index 765612 214715 -550897
+shared 0 76749 76749
+secondary 109613 162362 52749
+migrationHost 0 4764 4764
+experience 472612 363 -472249
+encoder 100300 220 -100080
+flavor 2189 2181 -8
+style 153988 175678 21690
+allJS 2100020 1677220 -422800

@@ -1,0 +1,15 @@
+{
+  name: 'train',
+  path: 'harness/m6/R50/8ab4175/train-03',
+  rows: 13500,
+  candidate: '8ab4175144438e2139d6c1d19822b8f9660b4657',
+  inventory: 'fb40a64e1b336192f15639fba15c8c69484c02c7845574d49a910a584feb0e43'
+}
+{
+  name: 'validation',
+  path: 'harness/m6/R50/3f9e73b/validation-02',
+  rows: 9000,
+  candidate: '3f9e73b9c1dcbddb2287781e7c45e0d368363d13',
+  inventory: '37bc2d817882e6515351e5b56ed3332c49b86bdf5a22d1142736384d4a9b9766'
+}
+Ready to pin a6a5fc4940432bf698eab095f43bd3afed2d399e 7 build inventories

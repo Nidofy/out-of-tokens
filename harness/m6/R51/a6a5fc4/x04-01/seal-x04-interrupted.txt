@@ -1,0 +1,92 @@
+target a6a5fc4940432bf698eab095f43bd3afed2d399e Node v24.16.0
+{
+  key: 'oot-alpha-c427e5359599',
+  total: 366,
+  core: 186,
+  coreBytes: 5689689,
+  above6MB: -310311,
+  headroom8MiB: 2698919,
+  deferred: 178,
+  deferredBytes: 11799174
+}
+{
+  state: { state: 'activating', control: true },
+  heldFile: 'art/acquired.webp',
+  core: 186,
+  requests: 218,
+  deferredSuccess: 0
+}
+finished activation after network cut false
+save initial {
+  tag: 'H2',
+  hasFocus: true,
+  className: '',
+  label: null,
+  visible: false,
+  title: true,
+  button: false
+}
+campus initial {
+  tag: 'H2',
+  hasFocus: true,
+  className: '',
+  label: null,
+  visible: true,
+  title: true,
+  button: false
+}
+metro initial {
+  tag: 'H2',
+  hasFocus: true,
+  className: '',
+  label: null,
+  visible: false,
+  title: true,
+  button: false
+}
+stage hearing
+stage signed
+offline signed 20 6a3ceb5a8ba1db1e779f9a9e4e455a03f51e1a20521245247c457e1fc3520a58 [
+  {
+    tenderId: 'city:1:1',
+    expectedVersion: 8,
+    type: 'city',
+    action: 'defend-round',
+    round: 1,
+    optionId: 'accept-scope',
+    speakerId: 'qwen'
+  },
+  {
+    tenderId: 'city:1:1',
+    expectedVersion: 9,
+    type: 'city',
+    action: 'defend-round',
+    round: 2,
+    optionId: 'written'
+  },
+  {
+    tenderId: 'city:1:1',
+    expectedVersion: 10,
+    type: 'city',
+    action: 'confirm-contract'
+  }
+]
+campus initial {
+  tag: 'H2',
+  hasFocus: true,
+  className: '',
+  label: null,
+  visible: true,
+  title: true,
+  button: false
+}
+metro initial {
+  tag: 'H2',
+  hasFocus: true,
+  className: '',
+  label: null,
+  visible: false,
+  title: true,
+  button: false
+}
+fresh offline / signed 200 true cached 186 deferred 0, page errors 0, external requests 0

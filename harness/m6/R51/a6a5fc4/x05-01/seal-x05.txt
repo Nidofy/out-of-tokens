@@ -1,0 +1,137 @@
+{
+  web: {
+    files: 366,
+    sum: '42eb42af9e0d541d4b96561bbdb193180b33eab8b7e7ab3f2de4290ddce46efa'
+  },
+  sharedDistribution: true,
+  standalone: {
+    content: 'office-2-city-v5.1',
+    contentHash: '6cf6e02e6a4795d902f80c52e955e27e2c179ae9af77f46969a5f04f2e659807',
+    rulesHash: '3190f955db57148b324e0057f4c72912d87fd310d4527d61b2fcf52f98337c10'
+  },
+  hosted: {
+    content: 'office-2',
+    contentHash: '6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116',
+    rulesHash: '20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067'
+  },
+  adapter: '0.3.0-experimental',
+  required: '0.2.1-rc.5',
+  realDSH: false,
+  authentication: 'connection/request fixture only'
+}
+[
+  {
+    stage: 'advanced',
+    revision: 1,
+    commands: 1,
+    state: '6b1b911669d4a7afe8646d343ec8636ca75e86136c9cbad0552237e0496dc7a5'
+  },
+  {
+    stage: 'committed-response-lost',
+    revision: 2,
+    commands: 2,
+    state: '351effdfa0ee3871bc4167e8a5e88043c6346f0154a40156c89b18a3ade721e8'
+  },
+  {
+    stage: 'reconciled',
+    revision: 2,
+    commands: 2,
+    state: '351effdfa0ee3871bc4167e8a5e88043c6346f0154a40156c89b18a3ade721e8'
+  },
+  {
+    stage: 'cold-close-1',
+    revision: 2,
+    commands: 2,
+    state: '351effdfa0ee3871bc4167e8a5e88043c6346f0154a40156c89b18a3ade721e8'
+  },
+  {
+    stage: 'cold-close-2',
+    revision: 2,
+    commands: 2,
+    state: '351effdfa0ee3871bc4167e8a5e88043c6346f0154a40156c89b18a3ade721e8'
+  },
+  {
+    stage: 'cold-close-3',
+    revision: 2,
+    commands: 2,
+    state: '351effdfa0ee3871bc4167e8a5e88043c6346f0154a40156c89b18a3ade721e8'
+  },
+  {
+    stage: 'cold-close-4',
+    revision: 2,
+    commands: 2,
+    state: '351effdfa0ee3871bc4167e8a5e88043c6346f0154a40156c89b18a3ade721e8'
+  },
+  {
+    stage: 'cold-close-5',
+    revision: 2,
+    commands: 2,
+    state: '351effdfa0ee3871bc4167e8a5e88043c6346f0154a40156c89b18a3ade721e8'
+  },
+  {
+    stage: 'remounted',
+    revision: 2,
+    commands: 2,
+    state: '351effdfa0ee3871bc4167e8a5e88043c6346f0154a40156c89b18a3ade721e8'
+  },
+  {
+    stage: 'committed-before-close',
+    revision: 3,
+    commands: 3,
+    state: 'bc2e1cbcbd513fd50239612b319de00a00b4b83d466c992572cf1af509ebc18c'
+  },
+  {
+    stage: 'unloaded',
+    revision: 3,
+    commands: 3,
+    state: 'bc2e1cbcbd513fd50239612b319de00a00b4b83d466c992572cf1af509ebc18c'
+  },
+  {
+    stage: 'preview-cancelled',
+    revision: 3,
+    commands: 3,
+    state: 'bc2e1cbcbd513fd50239612b319de00a00b4b83d466c992572cf1af509ebc18c'
+  },
+  {
+    stage: 'second-response-lost',
+    revision: 4,
+    commands: 4,
+    state: '14c94bf048f9acbf3f7fe45123a8cd6b6db1778b5699896099e7b374143b7142'
+  },
+  {
+    stage: 'second-reconciled',
+    revision: 5,
+    commands: 5,
+    state: 'e4a6646792cb577e3d9e701bab2dd0d604fb84340cbeb2c3442b81c65a5b073d'
+  },
+  {
+    stage: 'preview-cancelled',
+    revision: 5,
+    commands: 5,
+    state: 'e4a6646792cb577e3d9e701bab2dd0d604fb84340cbeb2c3442b81c65a5b073d'
+  },
+  {
+    stage: 'second-response-lost',
+    revision: 6,
+    commands: 7,
+    state: 'ef7f1fdbeaf011d96690be4dab8bfb9770b7e57a2e41b2b25fc104c8da559119'
+  },
+  {
+    stage: 'second-reconciled',
+    revision: 6,
+    commands: 7,
+    state: 'ef7f1fdbeaf011d96690be4dab8bfb9770b7e57a2e41b2b25fc104c8da559119'
+  },
+  {
+    stage: 'different-writer',
+    revision: 7,
+    commands: 1,
+    state: '6b1b911669d4a7afe8646d343ec8636ca75e86136c9cbad0552237e0496dc7a5'
+  },
+  {
+    stage: 'conflict-preserved',
+    revision: 7,
+    commands: 1,
+    state: '6b1b911669d4a7afe8646d343ec8636ca75e86136c9cbad0552237e0496dc7a5'
+  }
+] fixture disconnect, uncertain save, read-only reconcile, conflict and unmount PASS
