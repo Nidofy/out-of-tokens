@@ -1,3 +1,4 @@
+import {signPractice,verifyPractice} from './sign.mjs';
 // The smoke test runs an extracted distribution, with one isolated browser
 // context per example. Never write to an existing game profile.
 import {readdirSync,readFileSync,mkdirSync,writeFileSync} from 'node:fs';
@@ -62,12 +63,6 @@ async function play(name){
     const click=sel=>page.locator(sel).first().click();
     const shot=key=>page.screenshot({path:join(evidence,key+'.png')});
     const cmd=action=>click('[data-act="'+action+'"]');
-    const advance=async count=>{for(let i=0;i<count;i++)await cmd('advance')};
-    const field=async(key,value)=>{
-        const option=page.locator('[data-field="'+key+'"] [data-option="'+value+'"]');
-        if(await option.count())return option.first().click();
-        return page.selectOption('select[data-field="'+key+'"]',value);
-    };
     try{
         await page.goto(url);await show('.advance-period:enabled');
         const file=join(folder,'examples',name+'.json'),initial=get(file);
@@ -86,27 +81,15 @@ async function play(name){
         const result={name,hash:initial.stateHash,entry:initial.commands.length,offline:true};
         await shot(name);
         if(name==='first-tender'){
-            await click('[data-tender="city:1:1"]');
-            await advance(2);await field('scout','qwen');await cmd('scout');await advance(1);
-            await show('[data-report]');await field('first','kimi');
-            await cmd('start-demo');await advance(5);await cmd('submit-bid');await advance(6);
-            await field('speaker','qwen');await shot('hearing');
-            await click('[data-answer="accept-scope"]');await show('[data-answer=show-proof]');
-            await click('[data-answer=written]');await show('[data-result=selected]');
-            assert.match(await page.locator('[data-result]').innerText(),/¥0/);
-            await cmd('confirm-contract');await show('[data-result=signed]');
-            await shot('signed');
-            const expected=get('harness/m6/scenarios/metro/success.json');
-            const index=expected.commands.findIndex(k=>k.action==='confirm-contract');
-            assert.ok(index>=0);
+            await signPractice(page,shot);
             const signed=await stored(page);
-            assert.deepEqual(signed.commands,expected.commands.slice(0,index+1));
+            const expected=verifyPractice(signed);
             result.signedHash=signed.stateHash;
             await page.reload();await show('.advance-period:enabled');
             await restored(page,signed);
             await page.keyboard.press('m');await click('.map-dialog [data-open-city]');
             await click('[data-tender="city:1:1"]');await show('[data-result=signed]');
-            result.signedAt=index+1;
+            result.signedAt=signed.commands.length;
             await cmd('assign');await show('.commission-log');
             await click('button.stage-hub-advance');
             for(const actor of ['Kimi','Qwen']){

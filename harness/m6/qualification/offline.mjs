@@ -1,3 +1,4 @@
+import {signPractice,verifyPractice} from './sign.mjs';
 import {waitForReading} from './await-reading.mjs';
 // Run against an unmodified current Web build and the frozen 0.16.4 Web directory.
 // Both applications share a disposable origin. No real profile or network service.
@@ -112,6 +113,33 @@ async function limited(context){
     await cold.waitForSelector('.advance-period:enabled');
     assert.equal((await store(cold)).auto.text,saved.text);
     console.log('Cold offline before deferred assets',next.deferredAssets.length,'not cached, '+received.length+' observed requests, save SHA-256',sha(saved.text));
+    const file='harness/m6/scenarios/metro/start.json';
+    await cold.locator('.ui2-hud-save-pill').click();
+    await cold.locator('.save-transfer input[type=file]').first().setInputFiles(file);
+    const initial=json(file);
+    await waitForReading(async()=>JSON.parse((await store(cold)).auto.text).stateHash===initial.stateHash,
+        'offline practice import');
+    if(await cold.locator('[data-modal=open]').count())await cold.keyboard.press('Escape');
+    await cold.waitForSelector('.advance-period:enabled');
+    const open=async()=>{
+        await cold.keyboard.press('m');
+        await cold.locator('.map-dialog [data-open-city]').click();
+        await cold.waitForSelector('.metro');
+    };
+    await open();
+    await signPractice(cold);
+    const signed=JSON.parse((await store(cold)).auto.text);
+    verifyPractice(signed);
+    await cold.reload();await cold.waitForSelector('.advance-period:enabled');
+    await open();
+    await cold.locator('[data-tender="city:1:1"]').first().click();
+    await cold.waitForSelector('[data-result=signed]');
+    assert.equal(JSON.parse((await store(cold)).auto.text).stateHash,signed.stateHash);
+    const after=await cold.evaluate(async k=>(await (await caches.open(k)).keys()).map(x=>x.url),next.key);
+    assert.ok(next.deferredAssets.every(f=>!after.includes(new URL(f,url).href)));
+    assert.ok(host.requests.slice(start).every(([p,n])=>n!==200||!next.deferredAssets.includes(p.split('/').slice(3).join('/'))));
+    console.log('Core only, both hearing answers, contract and cold reload, no deferred files',
+        signed.commands.length,signed.stateHash);
     host.stopServing(false);
     await context.setOffline(false);
 }
