@@ -1,0 +1,24 @@
+{
+  "base": "d35a9c20860c729f1a2d66a18ab1058bae28ca12",
+  "target": "9786911d5c4cb1312481d2ec88b8fc7998b91c8e",
+  "stage": "R50ab",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/README.md",
+    "harness/m6/qualification/study-report-check.mjs",
+    "harness/m6/qualification/study-report.mjs",
+    "harness/m6/qualification/summary-table.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node --test harness/m6/qualification/study-report-check.mjs harness/m6/qualification/ready-check.mjs",
+    "node harness/m6/qualification/study-report.mjs harness/m6/R50/8ab4175/train-03",
+    "node harness/m6/R50aa/ba7f1ef/record-01/unpack.mjs ../artifacts/new-train-audit",
+    "node harness/m6/R50ab/9786911/record-01/coverage.mjs ../artifacts/new-train-audit"
+  ]
+}
