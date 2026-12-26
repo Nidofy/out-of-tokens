@@ -1,0 +1,50 @@
+{
+  key: 'oot-alpha-97dc09de0703',
+  core: 5941975,
+  deferred: 10866142,
+  nCore: 181,
+  nDeferred: 176,
+  n: 357
+} SHA-256 dd64ae8d6b2a263058d7d7427faae2c1d7ff75fb8386173fe820e9bcbd80b2ce
+{
+  key: 'oot-alpha-da7274b669be',
+  core: 6338101,
+  deferred: 11799174,
+  nCore: 182,
+  nDeferred: 178,
+  n: 360
+} SHA-256 f7a0da7184c368fbb62bf48c5002807c145c5c6acca40decea7f7342ee650807
+limited 159.0.8154.113
+coverage oot-alpha-da7274b669be 14 182 http://127.0.0.1:55011/cold/core/
+Verified cache oot-alpha-da7274b669be 182
+Cold offline before deferred assets 178 not cached, 178 observed requests, save SHA-256 b05dd188fa5920182c03ed9983f0b27297f2012df141534f7b66f884745e96c5
+upgrade 159.0.8154.113
+coverage oot-alpha-97dc09de0703 24 357 http://127.0.0.1:55011/old/production/
+Verified cache oot-alpha-97dc09de0703 357
+Old auto 1 1 748a8ed3605dc52e9f8f7596364a4f3f456197283c3e1c683f79fd4751ae2874
+coverage oot-alpha-97dc09de0703 1 357 http://127.0.0.1:55011/old/production/
+Verified cache oot-alpha-97dc09de0703 357
+Explicit activation required {
+  ready: 'installed',
+  active: 'activated',
+  keys: [ 'oot-alpha-97dc09de0703', 'oot-alpha-da7274b669be' ]
+}
+coverage oot-alpha-da7274b669be 1 360 http://127.0.0.1:55011/old/production/
+Verified cache oot-alpha-da7274b669be 360
+First tab updated, previous save intact
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForEvent: Timeout 45000ms exceeded while waiting for event "framenavigated"
+=========================== logs ===========================
+waiting for event "framenavigated"
+============================================================
+[local runner path]
+[local runner path]
+[local runner path]
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.16.0

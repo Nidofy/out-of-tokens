@@ -1,0 +1,22 @@
+{
+  "base": "ae46441727fe32270667b5c2bea44d5fc97551e1",
+  "target": "29255cc4ae13e2937734eb54b931609c9dd100de",
+  "stage": "R15b",
+  "node": "v24.16.0",
+  "files": [
+    "apps/web/build/offline-worker.js",
+    "apps/web/offline-vary.test.ts",
+    "apps/web/vite.config.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/offline.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/qualification/offline.mjs ../artifacts/p2-3f9dd43-24ab/tree/apps/web/dist",
+    "node node_modules/vitest/vitest.mjs run apps/web/offline-vary.test.ts"
+  ]
+}
