@@ -1,0 +1,51 @@
+{
+  name: 'train',
+  path: 'harness/m6/R50/f227265/train-04',
+  rows: 13500,
+  candidate: 'f227265e213049722b310556eb0fe702ff51ea46',
+  inventory: 'de3cb48ebaef77b1ff66ad8975565ec3f8f251a939b0c9610273fe4c57d8446b'
+}
+{
+  use: 'train',
+  first: 260001,
+  last: 260300,
+  previous: '8ab4175144438e2139d6c1d19822b8f9660b4657',
+  current: 'f227265e213049722b310556eb0fe702ff51ea46',
+  runs: 13500,
+  archives: 300,
+  replays: 90,
+  seedIndex: '769e3a658b210b92708874298079d02b0b6ba7633d61dfe5e0e37f241108c40d',
+  replayIndex: 'ff276b83543db947270be11e0d40eb117c5e0c787fc1a05cd2d4953e9a7ddaec',
+  hashes: {
+    'pairs.csv': 'd9516c2d5e5d293a9ac4213f0b8d24315ed0bc8c35dbb241db56d2bdfd89435c',
+    'runs.csv': 'e193a5c113537acbfafd09847e62e75cbf94eb91118941628b5584008e1c7a2e',
+    'event-trace.jsonl': '4632981dcaf5374aa82d1d233d6e59ef507b4869be0a8021a9f031201e43f822',
+    'verified.json': 'b6effccf63433de570fe974442ab39756da5b0bf4541ed558fb4342d4d471f16'
+  }
+}
+{
+  name: 'validation',
+  path: 'harness/m6/R50/815c7fc/validation-03',
+  rows: 9000,
+  candidate: '815c7fccfe607f478c29c979d7776ae737e9a546',
+  inventory: 'e246643afc3082264b8a47e063be0370bdb01df4b482362f6d48ed44f56aa4dc'
+}
+{
+  use: 'validation',
+  first: 261001,
+  last: 261200,
+  previous: '3f9e73b9c1dcbddb2287781e7c45e0d368363d13',
+  current: '815c7fccfe607f478c29c979d7776ae737e9a546',
+  runs: 9000,
+  archives: 200,
+  replays: 90,
+  seedIndex: 'c82189cf05cbb2ab1b81060665e43ad04fe232d93f186c42cb035e59b6e2de2e',
+  replayIndex: '5c20d0015e48462ea0f2d23bebe543056cefea6f42c1aff4aee4620a355504ed',
+  hashes: {
+    'pairs.csv': 'ebc5bacd9a8a1d549a47289bbe84acff3fb7507681ef91d7969f70f83fad8820',
+    'runs.csv': '9f9b179bd28a707bc9d79ab00cf87883419a7d00211628bb9ea4b84ff524f481',
+    'event-trace.jsonl': '6d760f46570f722665b00ad213122b3af23b413e5a453f8f4e1e3ad1fa50cf4c',
+    'verified.json': 'd64d8acc93c4e15ad005d536bbbb125263313574c4ce860d40eb63182c1aa8cf'
+  }
+}
+Checked without pinning bfdcc760efb5905677b207a93efb49228dfd0b83 7 build inventories
