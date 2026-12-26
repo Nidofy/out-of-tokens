@@ -78,6 +78,15 @@ const tryUse=async(start,route)=>{
     await game.importSave(JSON.stringify(start));
     await open(route,start,prep?320:duo?390:1280,prep,!prep);await enter();await select(3);
     await field('style','experience');await field('first','qwen');await field('mode','local');
+    if(!duo){
+        await field('first','bluewhale');await field('second','kimi');
+        await click('[data-previous-team]');
+        assert.equal(await page.inputValue('[data-field=first]'),'qwen');
+        assert.equal(await page.inputValue('[data-field=second]'),'');
+        assert.equal(await page.inputValue('[data-field=mode]'),'local');
+        await check('prefill-'+route,'[data-previous-team]');
+        await replay(route+' prefill only',start);
+    }
     if(duo){await field('second','kimi');await field('otherMode','local')}
     if(prep){
         await click('[data-use-kit]');
@@ -139,6 +148,19 @@ const tryUse=async(start,route)=>{
 await run(async()=>{
     await earn(true);
     const base=await earn(false);
+    const job='184-0';
+    send({type:'accept',job});send({type:'assign',job,team:team.slice(0,1)});
+    const occupied=await doc();
+    await open('busy-team',occupied,320,true,false);await enter();await select(3);
+    await field('tier','deep');await field('first','bluewhale');await field('mode','local');
+    await click('[data-use-kit]');
+    await click('[data-previous-team]');
+    assert.match(await page.locator('[data-team-note]').innerText(),/unchanged.*Qwen/);
+    assert.equal(await page.inputValue('[data-field=first]'),'bluewhale');
+    await show('[data-field=tier] [data-option=deep][aria-pressed=true]');
+    await show('[data-use-kit][aria-pressed=true]');
+    await check('busy-team','[data-previous-team]');
+    await replay('occupied member skipped, no automatic action',occupied);
     await tryUse(base,'prep');await tryUse(base,'scope');await tryUse(await fromDuo(),'duo');
     console.log('PASS');
 });

@@ -1,0 +1,25 @@
+159.0.8154.113
+Before selection Storyboard template · Left 2 Summer on Display · Source ›
+back from source {
+  kind: 'BUTTON',
+  outer: '<button data-kit-source="city:1:2">Summer on Display · Source ›</button>',
+  weekOpen: true,
+  stage: 'directory'
+}
+source unchanged 53 commands 166 CLI e991a815f3cea35001571ae10ae1a0b245ef45150377cddc692fdca11adae1ae
+preview unchanged 71 commands 184 CLI 6ee4c6b7bc46b2fb732af2a8195a9e5b1d5056b75ef5fc4b3e9a356d4298d6b7
+Preview restored 故事板模板 · 余 2 橱窗里的夏天 · 来源 ›
+draft no debit 71 commands 184 CLI 6ee4c6b7bc46b2fb732af2a8195a9e5b1d5056b75ef5fc4b3e9a356d4298d6b7
+pre-decline offer 88 commands 196 CLI c77feb58fad43b4ecf307c7274cbdb6e3a0b6ef3b09c245f1f7b22257dffbef1
+cancel decline {
+  kind: 'BUTTON',
+  outer: '<button data-request="decline-contract">Decline contract</button>',
+  weekOpen: undefined,
+  stage: 'offered'
+}
+cancel decline unchanged 88 commands 196 CLI c77feb58fad43b4ecf307c7274cbdb6e3a0b6ef3b09c245f1f7b22257dffbef1
+decline unchanged balance 89 commands 196 CLI 0a38138eb37aea2a9ccc3e10162e2baeacf9d5092076e791e82c519a7336e60c
+Decline restored Storyboard template · Left 2 Summer on Display · Source ›
+decline reload 89 commands 196 CLI 0a38138eb37aea2a9ccc3e10162e2baeacf9d5092076e791e82c519a7336e60c
+PASS
+Uncaught page errors 0

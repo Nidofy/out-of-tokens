@@ -225,3 +225,18 @@ test('R30-T4 · available proof and phase budget are explicit, full answers carr
     expect(receipt.own!.parts.at(-1)).toEqual({key:'D',value:5,max:5});
     expect(receipt.actionableKeys).not.toContain('improve-D');
 });
+
+test('B20 · last demo roster requires a completed demo and does not alias saved state',async()=>{
+    const {g,view,city,until,roundTrip}=await setup();
+    until(128);
+    expect(view().previousDemoTeam).toBeUndefined();
+    city('start-demo',team('qwen'));
+    expect(view().previousDemoTeam).toBeUndefined();
+    until(134);
+    const v=view().previousDemoTeam!;
+    expect(v).toEqual(team('qwen').team);
+    Reflect.set(v[0]!,'mode','cloud');Reflect.set(v[0]!,'character','someone');
+    expect(view().previousDemoTeam).toEqual(team('qwen').team);
+    await roundTrip();
+    expect(g.getCityView()!.previousDemoTeam).toEqual(team('qwen').team);
+});

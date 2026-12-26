@@ -231,6 +231,7 @@ export interface CityReportView {
 export interface CityPublicView extends Readonly<RevisionIdentity> {
   readonly cityContract: 1; readonly slot: CitySlot;
   readonly lastWeek?:CityReportView;
+  readonly previousDemoTeam?:readonly Readonly<DemoMember>[];
   readonly assets?:readonly {readonly id:string;readonly remaining:number;readonly sources:readonly string[]}[];
   readonly lead?:{readonly leadId:string;readonly leadVersion:number;readonly tenderId:string;readonly actorId:string;
     readonly actorVersion:string;readonly postedAt:CitySlot;readonly expiresAt:CitySlot;readonly kept:boolean};

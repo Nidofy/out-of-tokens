@@ -1,0 +1,20 @@
+159.0.8154.113
+chat-zh Shift+Tab { before: '关闭', after: [ true, 'BUTTON', '第二周的杯垫未读 · 可回复 +2 好感' ] }
+chat-zh Tab { before: '第二周的杯垫未读 · 可回复 +2 好感', after: [ true, 'BUTTON', '关闭' ] }
+city-zh Shift+Tab { before: '关闭', after: [ true, 'SUMMARY', '卷王外包厂繁忙' ] }
+city-zh Tab { before: '卷王外包厂繁忙', after: [ true, 'BUTTON', '关闭' ] }
+no change 4 commands 130 CLI fbc2f240633afcf8973235ccf4148cc7337e6c4c52590c358b48ee461269822d
+loading Shift+Tab { before: 'Close', after: [ true, 'BUTTON', 'Close' ] }
+loading Tab { before: 'Close', after: [ true, 'BUTTON', 'Close' ] }
+chat-en Shift+Tab {
+  before: 'Close',
+  after: [ true, 'BUTTON', 'Coasters for week twoUnread ' ]
+}
+chat-en Tab {
+  before: 'Coasters for week twoUnread ',
+  after: [ true, 'BUTTON', 'Close' ]
+}
+city-en Shift+Tab { before: 'Close', after: [ true, 'SUMMARY', 'Rush Order WorksBusy' ] }
+city-en Tab { before: 'Rush Order WorksBusy', after: [ true, 'BUTTON', 'Close' ] }
+no change 4 commands 130 CLI fbc2f240633afcf8973235ccf4148cc7337e6c4c52590c358b48ee461269822d
+Uncaught page errors 0

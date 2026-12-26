@@ -58,7 +58,10 @@ await run(async()=>{
         assert.match(await page.locator('[data-message]').innerText(),/插座|sockets/);
         await check('message-'+choice+(inCity?'-city':''),'[data-message]');
         await hit('[data-lead-answer='+choice+']');answer(choice);
-        if(choice==='inspect')await show('[data-act=start-demo]');
+        if(choice==='inspect'){
+            await show('[data-act=start-demo]');
+            await key('Escape');await focused('.metro [data-heading]');
+        }
         if(choice==='rest'){await hide('[data-message]');await focused('[data-lead-skipped]')}
         if(choice==='keep'){await show('[data-kept=true]');await focused('[data-lead-answer=inspect]')}
         await replay(choice,await doc());

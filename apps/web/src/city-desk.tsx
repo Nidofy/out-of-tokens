@@ -21,7 +21,7 @@ const strings={...initialStrings,...expansionStrings,...termsStrings,...lifeStri
 
 type Pair=[string,string];
 type Mode='local'|'cloud';
-type Draft={useKit?:boolean;tier:DemoTier;focus?:'tech-dd'|'coffee-chat'|'market-research';style:DemoStyle;first:string;second:string;mode:Mode;otherMode:Mode;scout:string;price:number;speaker:string;lead:string};
+type Draft={filled?:{count:number;skipped:string[];slot:number};useKit?:boolean;tier:DemoTier;focus?:'tech-dd'|'coffee-chat'|'market-research';style:DemoStyle;first:string;second:string;mode:Mode;otherMode:Mode;scout:string;price:number;speaker:string;lead:string};
 type Props={
     initialTenderId?:string|null;api:CityExperience;city:CityPublicView;view:GameView;english:boolean;busy:boolean;
     next:NextPeriodPreview;send:(cmd:Command)=>Promise<boolean>;close:()=>void;
@@ -217,7 +217,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
         if(back)back.scrollIntoView({block:'center'});
         (back??root.querySelector<HTMLElement>(confirm?'[data-cancel]':'[data-heading]'))?.focus({preventScroll:true});
     },[selected,t?.status,t?.hearing?.round,confirm]);
-    const run=async(cmd:Command)=>{
+    const run=async(cmd:Command,origin?:HTMLElement)=>{
         if(posting.current||locked)return;
         const latest=api.getCityView();
         if(!latest||latest.revision!==city.revision||latest.lineageId!==city.lineageId||latest.contentVersion!==city.contentVersion||
@@ -228,7 +228,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
         try{
             ask(null);setChangedBid(null);fail('');
             if(!await send(cmd))fail(tr('操作未完成，请重新核对当前状态。','Action not applied. Review the current status.'));
-            else if(cmd.type==='city'&&cmd.action==='respond-lead'&&city.lead&&cmd.choice==='inspect')choose(city.lead.tenderId);
+            else if(cmd.type==='city'&&cmd.action==='respond-lead'&&city.lead&&cmd.choice==='inspect')choose(city.lead.tenderId,origin);
             else if(cmd.type==='city'&&cmd.action==='revise-bid')setChangedBid(cmd.tenderId);
             else if(cmd.type==='city'&&cmd.action==='confirm-contract'){setJustSignedId(cmd.tenderId);onStamp?.();}
         }finally{posting.current=false}
@@ -254,7 +254,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
         <LeadMessage english={english} note={city.lead?{lead:city.lead,locked,respond:(choice,origin)=>{
             const lead=city.lead!;
             if(lead.kept)choose(lead.tenderId,origin);
-            else void run({type:'city',action:'respond-lead',leadId:lead.leadId,expectedVersion:lead.leadVersion,choice});
+            else void run({type:'city',action:'respond-lead',leadId:lead.leadId,expectedVersion:lead.leadVersion,choice},origin);
         }}:undefined}/>
         <CityDigest city={city} english={english} title={L} open={choose}/>
         <div class="metro-grid">
@@ -316,12 +316,31 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
         const preferred=view.actors[0]?.id??'';
         const draft:Draft=drafts[id]??{tier:row.tier??'standard',first:preferred,second:'',style:'technical',mode:actorMode(preferred),otherMode:'local',
             price:row.submittedPricePermille??1000,scout:preferred,speaker:hearing?.attending?.speakerId??preferred,lead:hearing?.attending?.leadId??''};
-        const change=(patch:Partial<Draft>)=>{setDrafts(prev=>({...prev,[id]:{...draft,...patch}}));setChangedBid(null);fail('')};
+        const change=(patch:Partial<Draft>)=>{
+            const next={...draft,...patch};
+            if(!patch.filled)delete next.filled;
+            setDrafts(prev=>({...prev,[id]:next}));setChangedBid(null);fail('');
+        };
         const plan={...key,draftKey:JSON.stringify(draft)};
         const member=(character:string,mode:Mode)=>({character,mode,role:'worker' as const});
         const team=[member(draft.first,draft.mode)];
         if(draft.second)team.push(member(draft.second,draft.otherMode));
         const demo={style:draft.style,tier:draft.tier,team,...(draft.useKit&&row.asset?{assetId:row.asset.id}:{})};
+        const fillLastTeam=()=>{
+            const skipped:string[]=[],valid:typeof team=[];
+            for(const m of city.previousDemoTeam??[]){
+                // Use current availability, version, mode and seat checks. This deliberately
+                // doesn't carry over an old quote, scope, asset or a prior approval.
+                const candidate=[...valid,member(m.character,m.mode)];
+                const preview=api.previewDemoBid({...plan,tier:draft.tier,style:draft.style,team:candidate});
+                if(preview.legal)valid.push(candidate.at(-1)!);
+                else skipped.push(m.character);
+            }
+            const [first,second]=valid;
+            change({filled:{count:valid.length,skipped,slot:city.slot},...(first?{
+                first:first.character,mode:first.mode,second:second?.character??'',otherMode:second?.mode??'local'
+            }:{})});
+        };
         const hint=row.templateHint;
         const software=hint?.software==='rag'?tr('RAG 知识库','RAG'):tr('提示词优化','Prompt tuning');
         const actor=(field:'scout'|'first'|'second'|'speaker'|'lead',label:string,optional=false)=><label>
@@ -467,6 +486,18 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
                             {(['technical','experience','local'] as const).map(k=><button type="button" class="metro-seg-btn" data-option={k} aria-pressed={draft.style===k} disabled={locked} key={k} onClick={()=>change({style:k})}>{L(k)}</button>)}
                         </div>
                     </fieldset>
+                    {city.previousDemoTeam&&<div class="metro-reuse">
+                        <button type="button" data-previous-team disabled={locked} onClick={fillLastTeam}>
+                            {tr('沿用上次样机阵容','Use last demo team')} · {city.previousDemoTeam.map(m=>person(m.character)).join(' + ')}
+                        </button>
+                        <small role="status" data-team-note>
+                            {draft.filled?.slot===city.slot?<>{draft.filled.count?
+                                tr('已预填并重新校验，请核对后确认。','Team checked. Review the draft before confirming.'):
+                                tr('上次成员均不可用，原草稿未改。','Previous team unavailable. Your draft is unchanged.')}
+                                {!!draft.filled.skipped.length&&tr(' 已跳过 ',' Skipped ')+draft.filled.skipped.map(person).join(' · ')}</>:
+                                tr('只预填可用成员与算力模式，不会派工或投标。','Fills available workers and modes only. No assignment or bid.')}
+                        </small>
+                    </div>}
                     <div class="metro-pair"><CrewPortrait id={draft.first} mood={demoMood}/>{actor('first',tr('执行人','Worker'))}{mode('mode')}</div>
                     <div class="metro-pair">{draft.second&&<CrewPortrait id={draft.second} mood={demoMood}/>}{actor('second',tr('第二位执行人','Second worker'),true)}{draft.second&&mode('otherMode')}</div>
                     {quote}

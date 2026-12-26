@@ -1,0 +1,177 @@
+159.0.8154.113
+zh-normal messenger loop 11 first/last <button aria-label="关闭">×</button> <button role="tab" aria-selected="false" data-thread-state="unread" class="ui2-thread-item
+zh-normal messenger Shift+Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<button role="tab" aria-selected="false" data-thread-state="unread" class="ui2-thread-item"><img src'
+}
+zh-normal messenger Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<button aria-label="关闭">×</button>'
+}
+zh-normal keep 5 commands 130 CLI 422dd7d0e6bd79a9ea3f3a79d17f8cbfd583be4bceda3e9b813372812c68648f
+zh-normal after keep {
+  inside: true,
+  shown: true,
+  tag: 'BUTTON',
+  label: '看看项目',
+  matches: 'primary'
+}
+zh-normal after Escape from chat deep link {
+  inside: true,
+  shown: true,
+  tag: 'BUTTON',
+  label: '看看项目',
+  matches: 'primary'
+}
+zh-normal directory loop 12 first/last <button aria-label="关闭">×</button> <summary><span class="metro-org-head"><img class="metro-org-emblem is-sm" alt="" src="./ar
+zh-normal directory Shift+Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<summary><span class="metro-org-head"><img class="metro-org-emblem is-sm" alt="" src="./art/cards/ri'
+}
+zh-normal directory Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<button aria-label="关闭">×</button>'
+}
+zh-normal deep link and close 5 commands 130 CLI 422dd7d0e6bd79a9ea3f3a79d17f8cbfd583be4bceda3e9b813372812c68648f
+en-normal messenger loop 11 first/last <button aria-label="Close">×</button> <button role="tab" aria-selected="false" data-thread-state="unread" class="ui2-thread-item
+en-normal messenger Shift+Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<button role="tab" aria-selected="false" data-thread-state="unread" class="ui2-thread-item"><img src'
+}
+en-normal messenger Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<button aria-label="Close">×</button>'
+}
+en-normal keep 5 commands 130 CLI 422dd7d0e6bd79a9ea3f3a79d17f8cbfd583be4bceda3e9b813372812c68648f
+en-normal after keep {
+  inside: true,
+  shown: true,
+  tag: 'BUTTON',
+  label: 'See the brief',
+  matches: 'primary'
+}
+en-normal after Escape from chat deep link {
+  inside: true,
+  shown: true,
+  tag: 'BUTTON',
+  label: 'See the brief',
+  matches: 'primary'
+}
+en-normal directory loop 12 first/last <button aria-label="Close">×</button> <summary><span class="metro-org-head"><b>Rush Order Works</b></span><span>Busy</span></sum
+en-normal directory Shift+Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<summary><span class="metro-org-head"><b>Rush Order Works</b></span><span>Busy</span></summary>'
+}
+en-normal directory Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<button aria-label="Close">×</button>'
+}
+en-normal deep link and close 5 commands 130 CLI 422dd7d0e6bd79a9ea3f3a79d17f8cbfd583be4bceda3e9b813372812c68648f
+zh-503 loading loop 3 first/last <button aria-label="关闭">×</button> <button type="button" class="ui2-secondary-cancel"><span>关闭并返回</span></button>
+zh-503 loading Shift+Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<button type="button" class="ui2-secondary-cancel"><span>关闭并返回</span></button>'
+}
+zh-503 loading Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<button aria-label="关闭">×</button>'
+}
+zh-503 messenger loop 11 first/last <button aria-label="关闭">×</button> <button role="tab" aria-selected="false" data-thread-state="unread" class="ui2-thread-item
+zh-503 messenger Shift+Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<button role="tab" aria-selected="false" data-thread-state="unread" class="ui2-thread-item"><img src'
+}
+zh-503 messenger Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<button aria-label="关闭">×</button>'
+}
+zh-503 keep 5 commands 130 CLI 422dd7d0e6bd79a9ea3f3a79d17f8cbfd583be4bceda3e9b813372812c68648f
+zh-503 after keep {
+  inside: true,
+  shown: true,
+  tag: 'BUTTON',
+  label: '看看项目',
+  matches: 'primary'
+}
+zh-503 after Escape from chat deep link {
+  inside: true,
+  shown: true,
+  tag: 'BUTTON',
+  label: '看看项目',
+  matches: 'primary'
+}
+zh-503 directory loop 12 first/last <button aria-label="关闭">×</button> <summary><span class="metro-org-head"><img class="metro-org-emblem is-sm" alt="" src="./ar
+zh-503 directory Shift+Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<summary><span class="metro-org-head"><img class="metro-org-emblem is-sm" alt="" src="./art/cards/ri'
+}
+zh-503 directory Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<button aria-label="关闭">×</button>'
+}
+zh-503 deep link and close 5 commands 130 CLI 422dd7d0e6bd79a9ea3f3a79d17f8cbfd583be4bceda3e9b813372812c68648f
+en-503 loading loop 3 first/last <button aria-label="Close">×</button> <button type="button" class="ui2-secondary-cancel"><span>Close</span></button>
+en-503 loading Shift+Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<button type="button" class="ui2-secondary-cancel"><span>Close</span></button>'
+}
+en-503 loading Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<button aria-label="Close">×</button>'
+}
+en-503 messenger loop 11 first/last <button aria-label="Close">×</button> <button role="tab" aria-selected="false" data-thread-state="unread" class="ui2-thread-item
+en-503 messenger Shift+Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<button role="tab" aria-selected="false" data-thread-state="unread" class="ui2-thread-item"><img src'
+}
+en-503 messenger Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<button aria-label="Close">×</button>'
+}
+en-503 keep 5 commands 130 CLI 422dd7d0e6bd79a9ea3f3a79d17f8cbfd583be4bceda3e9b813372812c68648f
+en-503 after keep {
+  inside: true,
+  shown: true,
+  tag: 'BUTTON',
+  label: 'See the brief',
+  matches: 'primary'
+}
+en-503 after Escape from chat deep link {
+  inside: true,
+  shown: true,
+  tag: 'BUTTON',
+  label: 'See the brief',
+  matches: 'primary'
+}
+en-503 directory loop 12 first/last <button aria-label="Close">×</button> <summary><span class="metro-org-head"><b>Rush Order Works</b></span><span>Busy</span></sum
+en-503 directory Shift+Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<summary><span class="metro-org-head"><b>Rush Order Works</b></span><span>Busy</span></summary>'
+}
+en-503 directory Tab {
+  matching: true,
+  inDialog: true,
+  actual: '<button aria-label="Close">×</button>'
+}
+en-503 deep link and close 5 commands 130 CLI 422dd7d0e6bd79a9ea3f3a79d17f8cbfd583be4bceda3e9b813372812c68648f
+PASS
+Uncaught page errors 0

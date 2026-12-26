@@ -203,9 +203,13 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
     const lead=currentLead(city,slot),w=city.lastWeek;
     const receipts=(city.receiptIndex??[]).map(e=>receipt(s,c,city.tenders[e.tenderId!]!,e));
     const tenders=order.tenders.map(id=>city.tenders[id]!);
+    // Only the studio's confirmed, completed demos can supply a reusable roster.
+    const previous=r.life?tenders.reduce<TenderState|undefined>((latest,t)=>
+        (t.demo?.completedAt??-1)>(latest?.demo?.completedAt??-1)?t:latest,undefined)?.demo:undefined;
     const trips=Object.values(city.deployments).filter(x=>x.status==='active').sort(byId);
     return {contract:identity.contract,contentVersion:identity.contentVersion,lineageId:identity.lineageId,
         revision:identity.revision,cityContract:1,slot,
+        ...(previous?{previousDemoTeam:previous.team.map(m=>({character:m.character,mode:m.mode,role:'worker' as const}))}:{}),
         ...(w?{lastWeek:{start:w.start,end:w.end,restSlots:w.restSlots,overtimeSlots:w.overtimeSlots,
             ordinaryCents:w.ordinaryCents,cityCents:w.cityCents,ordinaryPhases:w.ordinaryPhases,
             cityPhases:w.cityPhases,clients:w.clients,onTime:w.onTime,directions:[...w.directions],contributors:[...w.contributors],

@@ -1,0 +1,74 @@
+159.0.8154.113
+lead {
+  leadId: 'lead:city:1:1',
+  leadVersion: 1,
+  tenderId: 'city:1:1',
+  actorId: 'qwen',
+  actorVersion: 'qwen.2.5',
+  postedAt: 130,
+  expiresAt: 138,
+  kept: false
+}
+after keep {
+  kind: 'BUTTON',
+  outer: '<button type="button" class="primary" data-lead-answer="inspect">看看项目</button>',
+  weekOpen: undefined,
+  stage: undefined
+}
+kept text Qwen · 留一张靠窗的桌子已保留 · 投标截止槽 138
+看看项目
+one choice 5 commands 130 CLI 422dd7d0e6bd79a9ea3f3a79d17f8cbfd583be4bceda3e9b813372812c68648f
+after inspect {
+  kind: 'H2',
+  outer: '<h2 tabindex="-1" data-heading="true">断网书目台</h2>',
+  weekOpen: undefined,
+  stage: 'open'
+}
+back from inspector {
+  kind: 'BUTTON',
+  outer: '<button type="button" class="primary" data-lead-answer="inspect">看看项目</button>',
+  weekOpen: undefined,
+  stage: 'directory'
+}
+kept opened again 5 commands 130 CLI 422dd7d0e6bd79a9ea3f3a79d17f8cbfd583be4bceda3e9b813372812c68648f
+back from kept via city {
+  kind: 'BUTTON',
+  outer: '<button type="button" class="primary" data-lead-answer="inspect">看看项目</button>',
+  weekOpen: undefined,
+  stage: 'directory'
+}
+from city stable 5 commands 130 CLI 422dd7d0e6bd79a9ea3f3a79d17f8cbfd583be4bceda3e9b813372812c68648f
+expires without fee 13 commands 138 CLI 156fba7a4babed74b4cd8d3c67bbfc7c45a45a49d6d6376b9b7d9e7b1fe96eff
+after rest {
+  kind: 'P',
+  outer: '<p class="metro-letter" data-lead-skipped="true" role="status" tabindex="-1">Lead skipped. Nobody was sent out.</p>',
+  weekOpen: undefined,
+  stage: undefined
+}
+rest 5 commands 130 CLI 09e5b1e7fd93bd63a21b0baa2bfa2dd8bc090f05fee0eab2760b50252b1a8847
+report 工作室周报
+槽 140–167
+断网书目台
+按时交付 ›
+普通委托
+¥0.00
+0 期交付
+城市合同
+¥1909.00
+1 期交付
+合同现金流含预付、结款和违约扣款，未扣经营费用。
+
+城市客户 1 · 准时履约 1 · 休息 132 · 加班 0 人槽
+
+本周参与 · Kimi · Qwen
+Kimi · 槽 149
+
+客户回访时，又提起了这次准时交付。
+back from digest {
+  kind: 'BUTTON',
+  outer: '<button class="metro-row" data-highlight="city:1:1"><span>断网书目台</span><b>按时交付 ›</b></button>',
+  weekOpen: true,
+  stage: 'directory'
+}
+week unchanged 51 commands 168 CLI e493d14f5a3672d51ebe6be19a66194b51baf6dfe6c5539da1ec3408bdac279f
+Uncaught page errors 0
