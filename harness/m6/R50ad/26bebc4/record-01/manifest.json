@@ -1,0 +1,38 @@
+{
+  "base": "ce59abf12792d9e86058a7fb3d675e8fc23425be",
+  "target": "26bebc44fefff1f1487aeec138efe5f14094f2fe",
+  "stage": "R50ad",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-freeze.test.ts",
+    "apps/sim-cli/city-seeds.test.ts",
+    "apps/sim-cli/src/city-batch.ts",
+    "apps/sim-cli/src/city-freeze.ts",
+    "apps/sim-cli/src/city-seeds.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/archive.mjs",
+    "harness/m6/qualification/bankruptcy-check.mjs",
+    "harness/m6/qualification/bankruptcy.mjs",
+    "harness/m6/qualification/development-diff.mjs",
+    "harness/m6/qualification/prepare.mjs",
+    "harness/m6/qualification/records.mjs",
+    "harness/m6/qualification/replication-coverage-check.mjs",
+    "harness/m6/qualification/replication-coverage.mjs",
+    "harness/m6/qualification/study-report.mjs",
+    "harness/m6/scenarios/seed-scan.mjs",
+    "harness/m6/seed-registry.json",
+    "harness/m6/studies/inputs.mjs",
+    "harness/m6/studies/source-check.mjs",
+    "harness/m6/studies/source.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "node --test harness/m6/studies/source-check.mjs harness/m6/qualification/bankruptcy-check.mjs harness/m6/qualification/ready-check.mjs harness/m6/qualification/replication-coverage-check.mjs harness/m6/qualification/study-report-check.mjs harness/m6/qualification/replay-audit-check.mjs",
+    "pnpm exec vitest run apps/sim-cli/city-freeze.test.ts apps/sim-cli/city-seeds.test.ts",
+    "node apps/sim-cli/dist/city.js seeds",
+    "node harness/m6/qualification/records.mjs harness/m6/R50/56eec4a/formal-01"
+  ]
+}
