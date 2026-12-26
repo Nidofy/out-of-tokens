@@ -1,0 +1,29 @@
+{
+  "base": "4891f8db465293f65fb1a269fae6ca1c9294abe5",
+  "target": "ba7f1efb671301d1a595ab72fb1602520d9095ff",
+  "stage": "R50aa",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/README.md",
+    "harness/m6/qualification/archive.mjs",
+    "harness/m6/qualification/bankruptcy-check.mjs",
+    "harness/m6/qualification/bankruptcy.mjs",
+    "harness/m6/qualification/fixtures/train-01/seeds/260008.json.gz",
+    "harness/m6/qualification/records.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node --test harness/m6/qualification/bankruptcy-check.mjs",
+    "node harness/m6/R50aa/ba7f1ef/record-01/unpack.mjs ../artifacts/bankruptcy-audit-copy",
+    "node harness/m6/qualification/records.mjs ../artifacts/bankruptcy-audit-copy",
+    "node harness/m6/qualification/records.mjs ../artifacts/bankruptcy-audit-copy ../artifacts/m6-017-train-r01",
+    "node harness/m6/qualification/records-check.mjs ../artifacts/bankruptcy-corruption",
+    "node harness/m6/qualification/balance.mjs ../artifacts/m6-017-train-r01 ../artifacts/bankruptcy-proof",
+    "node harness/m6/qualification/archive.mjs ../artifacts/bankruptcy-copy ../artifacts/m6-017-train-r01 ../artifacts/bankruptcy-proof"
+  ]
+}
