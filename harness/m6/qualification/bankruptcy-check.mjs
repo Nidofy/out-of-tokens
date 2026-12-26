@@ -26,6 +26,7 @@ test('reconcile every bankruptcy including those beyond first and worst',()=>{
     assert.equal(Object.keys(derived).length,1410);
     assert.ok(!verified.has(key)&&verified.has('260005-chapter2-warm'));
     assert.equal(coverage('formal',index,failuresByKey,verified,all),derived);
+    assert.throws(()=>coverage('replication',{archives,replays},failuresByKey,verified,all),/MISSING_BANKRUPTCY_INVENTORY/);
     assert.deepEqual(coverage('train',{archives,replays},failuresByKey,verified,new Set()),{});
     assert.throws(()=>coverage('formal',{archives,replays},failuresByKey,verified,all),/MISSING_BANKRUPTCY_INVENTORY/);
     assert.throws(()=>coverage('formal',{...index,derivedBankruptcies:{}},failuresByKey,verified,all),/BANKRUPTCY_INVENTORY/);

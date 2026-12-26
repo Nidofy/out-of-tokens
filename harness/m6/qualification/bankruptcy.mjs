@@ -73,7 +73,7 @@ export function coverage(use,inventory,bankrupt,checks,selected){
     // Historical development receipts kept only a few examples. The formal
     // batch and all new receipts must include every failure, even on ties.
     const indexed=Object.hasOwn(inventory,'derivedBankruptcies');
-    assert.ok(indexed||use!=='formal','MISSING_BANKRUPTCY_INVENTORY');
+    assert.ok(indexed||!['formal','replication'].includes(use),'MISSING_BANKRUPTCY_INVENTORY');
     const derived=indexed?inventory.derivedBankruptcies:{};
     if(indexed){
         const required=[...bankrupt.keys()].filter(key=>!checks.has(key));

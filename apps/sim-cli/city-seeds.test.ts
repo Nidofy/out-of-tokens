@@ -23,10 +23,11 @@ test('B01 · the checked in reservation table and the former formal journal are 
     const actual=verifyRegistry();
     expect(JSON.parse(readFileSync(join(evidenceRoot,'seed-registry.json'),'utf8'))).toEqual(actual);
     expect(actual.queues.map(q=>[q.purpose,q.first,q.last])).toEqual([
-        ['legacy',7001,8000],['train',260001,260300],['validation',261001,261200],['formal',270001,271000]
+        ['legacy',7001,8000],['train',260001,260300],['validation',261001,261200],['formal',270001,271000],
+        ['replication',280001,281100]
     ]);
-    for(const v of [7001,8000,260001,261200,270001,271000])expect(()=>rejectReserved(v)).toThrow('RESERVED_SEED');
-    for(const v of [0,7000,8001,268800,271001])expect(()=>rejectReserved(v)).not.toThrow();
+    for(const v of [7001,8000,260001,261200,270001,271000,280001,280500,281100])expect(()=>rejectReserved(v)).toThrow('RESERVED_SEED');
+    for(const v of [0,7000,8001,268800,271001,280000,281101])expect(()=>rejectReserved(v)).not.toThrow();
 });
 test('B01 · the CLI rejects holes, cross-queue or malformed ranges, missing fields and ambiguous options',()=>{
     const {data}=sandbox();
@@ -70,6 +71,31 @@ test('B01 · standalone city CLI rejects reserved seeds even from a different di
     const cwd=temp(),bin=fileURLToPath(new URL('./dist/city.js',import.meta.url));
     const run=(args:string[])=>spawnSync(process.execPath,[bin,...args],{cwd,input:'',encoding:'utf8',timeout:10000});
     expect(run(['seeds']).status).toBe(0);
-    const rejected=run(['play','--profile','full','--seed','270001']);
-    expect(rejected.status).toBe(1);expect(rejected.stderr).toContain('RESERVED_SEED');
+    for(const seed of ['270001','280001','281100']){
+        const rejected=run(['play','--profile','full','--seed',seed]);
+        expect(rejected.status).toBe(1);expect(rejected.stderr).toContain('RESERVED_SEED');
+    }
+});
+
+test('B01 · replication is a separate one-shot full matrix after both development cohorts and the first matrix',()=>{
+    const {data,root,file}=sandbox(),range='280001..281100',args=request(range,'matrix');
+    for(const invalid of ['280000..281100','280001..281101','280002..281100','281100..281100','270001..281100'])
+        expect(()=>classifyRange(invalid,data)).toThrow();
+    expect(()=>parseBatch(request(range),data)).toThrow('FORMAL_PLAN_REQUIRED');
+    expect(()=>parseBatch([...args,'--workers','10'],data)).toThrow('FORMAL_PLAN_REQUIRED');
+    markOpening('train',sha,root);
+    expect(()=>markOpening('replication',sha,root)).toThrow('FIRST_MATRIX_REQUIRED');
+    markOpening('formal',sha,root);
+    expect(()=>markOpening('replication',sha,root)).toThrow('FIRST_MATRIX_REQUIRED');
+    markOpening('validation',sha,root);
+    const before=verifyRegistry(root);
+    expect(parseBatch(args,before).use).toBe('replication');
+    markOpening('replication','c'.repeat(40),root);
+    const after=verifyRegistry(root);
+    expect(after.queues.slice(0,4)).toEqual(before.queues.slice(0,4));
+    expect(after.queues[4]!.status).toBe('closed');
+    expect(()=>parseBatch(args,after)).toThrow('SEEDS_CONSUMED');
+    expect(()=>markOpening('replication',sha,root)).toThrow('SEEDS_CONSUMED');
+    writeFileSync(file,JSON.stringify(before));
+    expect(()=>verifyRegistry(root)).toThrow('UNRECORDED_OPENING');
 });

@@ -1,5 +1,6 @@
 // Collect an already completed matrix. Read-only on originals, creates a
 // single new directory. Never starts a simulation or touches queue status.
+import {replicationCoverage} from './replication-coverage.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createReadStream,mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
@@ -81,7 +82,7 @@ for(const key of picks)if(key){
     put(key+'.json.gz',gzipSync(raw));
 }
 console.log('Bankruptcies',bankrupt.size,'rebuilt from raw packs',Object.keys(inventory.derivedBankruptcies).length);
-if(use==='formal'){
+if(use==='formal'||use==='replication'){
     inventory.single={};
     for(const file of ['journal.jsonl','completion.json']){
         const data=bytes(root,'single/'+file);
@@ -91,6 +92,7 @@ if(use==='formal'){
 }
 save('inventory',inventory);
 save('audit',proof);
+if(use==='replication')save('coverage',replicationCoverage(dir));
 console.log({candidate:input.candidate,rows:done.count,missing:done.missing,recordedReplays:reps.length});
 
 if(branch){

@@ -1,6 +1,7 @@
 // Read-only cross-check of one M6 matrix evidence folder and, when present,
 // its paired experiments. Accept raw directories only as explicit arguments.
 // No batch runner, no fresh game seeds, no registry mutations.
+import {replicationCoverage} from './replication-coverage.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createReadStream,existsSync,readFileSync,readdirSync} from 'node:fs';
@@ -30,6 +31,7 @@ function ordered(text,first,n){
 }
 const c=loadCityCandidate();
 const meta=file(dir,'manifest.json'),inventory=file(dir,'inventory.json');
+if(meta.request.use==='replication')assert.deepEqual(file(dir,'coverage.json'),replicationCoverage(dir));
 const {first,last,scenario}=meta.request,n=last-first+1;
 assert.equal(scenario,'matrix');
 assert.equal(meta.contentHash,hash(c));assert.equal(meta.rulesHash,hashRules(c));
@@ -104,7 +106,7 @@ const result={candidate:meta.candidate,range:[first,last],rows:lines.length,miss
     rawMatrix:!!matrix,rawStudies:!!studies,
     bankruptcies:{total:bankrupt.size,complete:[...bankrupt.keys()].every(k=>selected.has(k)),derived:Object.keys(derived).length,
         archived:[...bankrupt.keys()].filter(key=>selected.has(key)).length}};
-if(meta.request.use==='formal'){
+if(['formal','replication'].includes(meta.request.use)){
     for(const f of ['completion.json','journal.jsonl']){
         const entry=inventory.single[f];
         assert.equal(digest(bytes(dir,'single-'+f)),entry,f);

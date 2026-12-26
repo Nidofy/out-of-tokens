@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {verifySource} from './source.mjs';
+import {oneShot} from '../../../apps/sim-cli/dist/city-seeds.js';
 import {identity} from '../../../apps/sim-cli/dist/city-batch.js';
 import {fingerprint} from '../../../apps/sim-cli/dist/city-worker.js';
 
@@ -21,8 +22,8 @@ export function inputs(matrix,out){
     assert.equal(study.engine,input.runtime.engineVersion);
     for(const key of ['policyHash','scenarioHash','contentHash','rulesHash','record'])
         assert.equal(study[key],input[key],key);
-    if(input.request.use==='formal'){
-        const receipt=JSON.parse(readFileSync(new URL('../openings/formal-study.json',import.meta.url),'utf8'));
+    if(oneShot(input.request.use)){
+        const receipt=JSON.parse(readFileSync(new URL('../openings/'+input.request.use+'-study.json',import.meta.url),'utf8'));
         assert.deepEqual(receipt,study);
     }
     assert.deepEqual(study.request,input.request);

@@ -5,7 +5,7 @@ import {dirname,join,resolve} from 'node:path';
 import {engineVersion} from 'oot-core';
 import {loadCityCandidate} from 'oot-content';
 import {hash,hashRules} from 'oot-persistence';
-import {evidenceRoot,markOpening,parseBatch,verifyRegistry} from './city-seeds.js';
+import {evidenceRoot,markOpening,oneShot,parseBatch,verifyRegistry} from './city-seeds.js';
 import {fingerprint,runWorkers} from './city-worker.js';
 import type {Progress} from './city-worker.js';
 import {frozen,requireClean} from './city-freeze.js';
@@ -30,7 +30,7 @@ export async function batch(args:string[]){
     const request=parseBatch(args,verifyRegistry());
     requireClean();
     const current=identity();
-    const lock=request.use==='formal'?frozen(current):null;
+    const lock=oneShot(request.use)?frozen(current,request.use):null;
     if(lock)request.workers=lock.workers;
     const id=lock?.release??current,out=resolve(request.out),started=Date.now();
     mkdirSync(dirname(out),{recursive:true});

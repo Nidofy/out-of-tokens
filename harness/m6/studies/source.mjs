@@ -6,11 +6,11 @@ import {readFileSync,readdirSync,writeFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {hash} from '../../../packages/oot-persistence/dist/index.js';
 import {fingerprint} from '../../../apps/sim-cli/dist/city-worker.js';
-import {evidenceRoot,verifyRegistry} from '../../../apps/sim-cli/dist/city-seeds.js';
+import {fileFor} from '../../../apps/sim-cli/dist/city-freeze.js';
+import {evidenceRoot,oneShot,verifyRegistry} from '../../../apps/sim-cli/dist/city-seeds.js';
 
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
-const releaseFile='harness/m6/frozen-candidate.json';
-const claim='harness/m6/openings/formal-study.json';
+const claim=use=>'harness/m6/openings/'+use+'-study.json';
 const exact=/^[a-f0-9]{40}$/;
 const fields=['contentVersion','contentHash','rulesHash','policyHash','scenarioHash'];
 
@@ -21,8 +21,8 @@ export function checkMatrix(m,current,finished,rows,queues,freeze){
     for(const key of fields)assert.equal(m[key],current[key],key);
     assert.equal(m.runtime.engineVersion,current.runtime.engineVersion,'engine');
     const registered=queues.find(x=>x.purpose===q.use);
-    assert.ok(registered&&['train','validation','formal'].includes(q.use),'USE');
-    const formal=q.use==='formal';
+    assert.ok(registered&&['train','validation','formal','replication'].includes(q.use),'USE');
+    const formal=oneShot(q.use);
     assert.equal(registered.status,formal?'closed':'open');
     assert.ok(registered.firstOpen&&q.first>=registered.first&&q.last<=registered.last);
     assert.ok(rows.length>0&&rows.length===q.last-q.first+1);
@@ -46,7 +46,8 @@ export function checkMatrix(m,current,finished,rows,queues,freeze){
     for(const key of Object.keys(freeze.subject))assert.deepEqual(m[key],freeze.subject[key],key);
 }
 export function verifySource(m,current,finished,rows,reporting=false){
-    const formal=m.request.use==='formal';
+    const formal=oneShot(m.request.use);
+    const releaseFile=formal?fileFor(m.request.use):null;
     const proof=formal?JSON.parse(readFileSync(releaseFile,'utf8')):null;
     checkMatrix(m,current,finished,rows,verifyRegistry().queues,proof);
     if(!formal)return;
@@ -65,11 +66,11 @@ export function verifySource(m,current,finished,rows,reporting=false){
         assert.equal(list.length,files);
         assert.equal(hash(list.map(f=>[f,fingerprint(readFileSync(join(dist,f)))])),sum,base);
     }
-    if(!reporting)requireUnclaimed();
+    if(!reporting)requireUnclaimed(process.cwd(),m.request.use);
 }
 // A merge can discard the claim while the other parent still records it.
-export function requireUnclaimed(cwd=process.cwd()){
-    const history=execFileSync('git',['log','--all','--full-history','-1','--format=%H','--',claim],
+export function requireUnclaimed(cwd=process.cwd(),use='formal'){
+    const history=execFileSync('git',['log','--all','--full-history','-1','--format=%H','--',claim(use)],
         {cwd,encoding:'utf8'});
     assert.equal(history.trim(),'','FORMAL_STUDY_CONSUMED');
 }
@@ -77,5 +78,6 @@ export function claimOnce(file,meta){
     writeFileSync(file,JSON.stringify(meta,null,2)+'\n',{flag:'wx',flush:true});
 }
 export function reserveStudy(meta){
-    if(meta.request.use==='formal')claimOnce(join(evidenceRoot,'openings','formal-study.json'),meta);
+    const {use}=meta.request;
+    if(oneShot(use))claimOnce(join(evidenceRoot,'openings',use+'-study.json'),meta);
 }

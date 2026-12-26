@@ -16,6 +16,13 @@ test('formal input requires the exact frozen identity and one exclusive claim',(
     const check=(source,stamp=proof)=>checkMatrix(source,current,{failed:0,count:45},
         [{seed:41,failed:0,digest:'c'.repeat(64)}],registry,stamp);
     check(m);
+    const extra={...m,request:{...m.request,use:'replication'}};
+    const first={failed:0,count:45},row=[{seed:41,failed:0,digest:'d'.repeat(64)}];
+    const queue=[{...registry[0],purpose:'replication'}];
+    checkMatrix(extra,current,first,row,queue,proof);
+    assert.throws(()=>check(extra));
+    assert.throws(()=>checkMatrix(extra,current,first,row,queue,null));
+    assert.throws(()=>checkMatrix(extra,current,first,row,[{...queue[0],last:42}],proof));
     for(const key of ['policyHash','contentHash','scenarioHash','rulesHash'])assert.throws(()=>check({...m,[key]:'wrong'}));
     assert.throws(()=>check({...m,runtime:{engineVersion:'wrong'}}));
     assert.throws(()=>check(m,null));
@@ -47,4 +54,11 @@ test('study reservation survives a merge that discarded its only visible copy',(
     assert.ok(!existsSync(join(cwd,file)));
     assert.equal(git('log','--all','-1','--format=%H','--',file),'');
     assert.throws(()=>requireUnclaimed(cwd),/FORMAL_STUDY_CONSUMED/);
+    requireUnclaimed(cwd,'replication');
+    const extra='harness/m6/openings/replication-study.json';
+    mkdirSync(join(cwd,'harness/m6/openings'),{recursive:true});
+    claimOnce(join(cwd,extra),{fixture:true});
+    git('add','--',extra);
+    git('commit','--quiet','-m','synthetic second claim');
+    assert.throws(()=>requireUnclaimed(cwd,'replication'),/FORMAL_STUDY_CONSUMED/);
 });

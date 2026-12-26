@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {loadCityCandidate} from 'oot-content';
 import {measureCash,loadCash} from './src/city-timing.js';
-import {compareFreeze,requireUnopened} from './src/city-freeze.js';
+import {compareFreeze,fileFor,requireUnopened,sameProduct} from './src/city-freeze.js';
 import {readPack,runWorkers} from './src/city-worker.js';
 import type {Progress} from './src/city-worker.js';
 import {simulateSeed,verifyOrigins} from './src/city-panel.js';
@@ -55,4 +55,29 @@ test('B01 · a consumption record on another local ref prevents reopening an old
     git('switch','--quiet','sealed');
     expect(existsSync(join(cwd,relative))).toBe(false);
     expect(()=>requireUnopened(cwd)).toThrow('SEEDS_CONSUMED');
+    requireUnopened(cwd,'replication');
+    git('switch','--quiet','evidence');
+    const extra='harness/m6/openings/replication-study.json';
+    writeFileSync(join(cwd,extra),'{}');
+    git('add','--',extra);
+    git('commit','--quiet','-m','independent study claim');
+    git('switch','--quiet','sealed');
+    expect(()=>requireUnopened(cwd,'replication')).toThrow('SEEDS_CONSUMED');
 },20000);
+
+test('B01 · the independent cohort changes the CLI only, preserving the six product builds and policy',()=>{
+    expect(fileFor('replication')).not.toBe(fileFor('formal'));
+    const old={candidate:'a',runtime:{engineVersion:'0.17.0'},contentHash:'x',rulesHash:'y',policyHash:'p',scenarioHash:'old'};
+    const next={...old,candidate:'b',scenarioHash:'new'};
+    const builds=['apps/sim-cli','apps/web','apps/dsh','packages/oot-core','packages/oot-content',
+        'packages/oot-persistence','packages/oot-platform'].map(base=>({base,files:1,sum:'a'}));
+    const revised=builds.map((x,i)=>i?x:{...x,sum:'b'});
+    sameProduct(old,next,builds,revised);
+    for(const drift of [{policyHash:'z'},{contentHash:'z'},{rulesHash:'z'},{runtime:{engineVersion:'dev'}}])
+        expect(()=>sameProduct(old,{...next,...drift},builds,revised)).toThrow('FROZEN_CANDIDATE_DRIFT');
+    for(const k of [1,2,3,4,5,6]){
+        const changed=revised.map((x,i)=>i===k?{...x,sum:'c'}:x);
+        expect(()=>sameProduct(old,next,builds,changed)).toThrow('FROZEN_CANDIDATE_DRIFT');
+        expect(()=>sameProduct(old,next,builds.slice(0,k),revised.slice(0,k))).toThrow('FROZEN_CANDIDATE_DRIFT');
+    }
+});

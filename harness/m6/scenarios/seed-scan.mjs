@@ -6,7 +6,7 @@ import {writeFileSync} from 'node:fs';
 const source=process.argv[2]??'HEAD',file=process.argv[3];
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:128*1024*1024});
 const sha=git('rev-parse','--verify',source+'^{commit}').trim();
-const intervals=[[260001,260300],[261001,261200],[270001,271000]];
+const intervals=[[260001,260300],[261001,261200],[270001,271000],[280001,281100]];
 const ranges=[],hits=[],numeric=[];
 const intersects=(a,b)=>intervals.some(([l,h])=>l<=b&&a<=h);
 const files=git('ls-tree','-rlz',sha).split('\0').flatMap(entry=>{
@@ -30,7 +30,7 @@ function* blobs(){
     }
 }
 for(const [name,data] of blobs()){
-    for(const m of data.matchAll(/\b(?:260\d{3}|261\d{3}|270\d{3}|271000)\b/g)){
+    for(const m of data.matchAll(/\b(?:260\d{3}|261\d{3}|270\d{3}|271000|28[01]\d{3})\b/g)){
         if(intersects(+m[0],+m[0])&&/(?:seed|createInitialState|rng|gameSession|playBot|runBot|随机|种子)/i.test(data.slice(Math.max(0,m.index-80),m.index)))numeric.push([name,m.index,m[0]]);
     }
     for(const m of data.matchAll(/(?:seed(?:s|start|end|_from|_to)?["' ]*[:= ]+\s*\[?|createInitialState\([^,\n]+,\s*|--seed(?:s)?\s+)(\d{1,10})/gi)){

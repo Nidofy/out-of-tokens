@@ -12,9 +12,12 @@ export const intervals=[
     ['train',260001,260300,protocol],
     ['validation',261001,261200,protocol],
     ['formal',270001,271000,protocol],
+    ['replication',280001,281100,'ce59abf12792d9e86058a7fb3d675e8fc23425be'],
 ] as const;
 type Purpose=typeof intervals[number][0];
 export type Use=Exclude<Purpose,'legacy'>;
+export type LockedUse=Extract<Use,'formal'|'replication'>;
+export const oneShot=(purpose:Purpose):purpose is LockedUse=>purpose==='formal'||purpose==='replication';
 export interface Opening {candidate:string;record:string}
 interface Queue {purpose:Purpose;first:number;last:number;source:string;status:'sealed'|'open'|'closed';firstOpen:Opening|null}
 interface Registry {format:1;queues:Queue[]}
@@ -41,8 +44,10 @@ export function validateRegistry(value:unknown):Registry {
         if(purpose==='legacy')requireSeed(q.status==='closed'&&opening.candidate===legacy&&
             opening.record==='harness/m07/phase2-7001-8000/journal.jsonl');
         else{
-            requireSeed(q.status===(purpose==='formal'?'closed':'open')&&opening.record==='harness/m6/openings/'+purpose+'.json');
-            if(purpose==='formal')requireSeed(data.queues[1]!.status==='open','UNTRAINED_CANDIDATE');
+            requireSeed(q.status===(oneShot(purpose)?'closed':'open')&&opening.record==='harness/m6/openings/'+purpose+'.json');
+            if(oneShot(purpose))requireSeed(data.queues[1]!.status==='open','UNTRAINED_CANDIDATE');
+            if(purpose==='replication')requireSeed(data.queues[2]!.status==='open'&&
+                data.queues[3]!.status==='closed','FIRST_MATRIX_REQUIRED');
         }
     }
     return data;
@@ -69,7 +74,7 @@ export function classifyRange(input:string,data:Registry){
     const row=data.queues.find(q=>first<=last&&q.first<=first&&last<=q.last);
     requireSeed(row&&row.purpose!=='legacy','RESERVED_OR_UNKNOWN_RANGE');
     requireSeed(row.status!=='closed','SEEDS_CONSUMED');
-    if(row.purpose==='formal')requireSeed(first===row.first&&last===row.last,'PARTIAL_FORMAL');
+    if(oneShot(row.purpose))requireSeed(first===row.first&&last===row.last,'PARTIAL_FORMAL');
     return {first,last,use:row.purpose};
 }
 export const scenarioNames=['natural','chapter2','chapter3','chapter4','stress','matrix'] as const;
@@ -87,7 +92,7 @@ export function parseBatch(args:string[],data:Registry){
     const range=classifyRange(v.seeds??'',data);
     const workers=v.workers??'1';
     requireSeed(/^(?:[1-9]|[12]\d|3[0-2])$/.test(workers),'INVALID_WORKERS');
-    if(range.use==='formal')requireSeed(scenario==='matrix'&&v.workers===undefined,'FORMAL_PLAN_REQUIRED');
+    if(oneShot(range.use))requireSeed(scenario==='matrix'&&v.workers===undefined,'FORMAL_PLAN_REQUIRED');
     return {...range,scenario,workers:Number(workers),out:v.out!};
 }
 export type BatchRequest=ReturnType<typeof parseBatch>;
@@ -100,7 +105,7 @@ export function markOpening(use:Use,candidate:string,root=evidenceRoot){
     if(q.firstOpen)return;
     const dest=claim(root,use);
     q.firstOpen={candidate,record:'harness/m6/openings/'+use+'.json'};
-    q.status=use==='formal'?'closed':'open';
+    q.status=oneShot(use)?'closed':'open';
     validateRegistry(data);
     mkdirSync(dirname(dest),{recursive:true});
     const put=(name:string,value:unknown)=>writeFileSync(name,JSON.stringify(value,null,2)+'\n',{flag:'wx',flush:true});

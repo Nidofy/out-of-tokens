@@ -1,6 +1,7 @@
 // Render only from an offline archive. The original command packs stay in
 // their recorded directory. By default compare without modifying a report.
 import {amount,coverageWarning} from './summary-table.mjs';
+import {replicationCoverage,replicationText} from './replication-coverage.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -25,6 +26,11 @@ for(const [file,sum] of Object.entries(audit.hashes)){
     assert.equal(sha(data),sum,file);
 }
 const warning=coverageWarning(audit,json(join(pathRoot,'summary.json')),json(join(pathRoot,'completion.json')));
+if(input.request.use==='replication'){
+    const check=replicationCoverage(pathRoot);
+    assert.deepEqual(check,json(join(pathRoot,'coverage.json')));
+    warning.splice(0,warning.length,...replicationText(check));
+}
 const get=k=>{
     const raw=k+'.json',entry=inventory.files[raw]?raw:raw+'.gz';
     const expected=inventory.files[entry];
@@ -37,7 +43,7 @@ const get=k=>{
 const meta=get('manifest');
 assert.equal(meta.source,input.candidate);
 assert.equal(meta.sourceManifest,audit.hashes['manifest.json']);
-const stage=basename(resolve(pathRoot)).replace(/^train-/,'训练 ').replace(/^formal-/,'正式 ').replace(/^validation-/,'验证 ');
+const stage=basename(resolve(pathRoot)).replace(/^train-/,'训练 ').replace(/^formal-/,'正式 ').replace(/^replication-/,'独立复验 ').replace(/^validation-/,'验证 ');
 const {counts}=inventory,idx=get('index'),n=idx.n,market=get('markets'),eco=get('economy'),roles=get('roles');
 assert.equal(idx.source,input.candidate);
 assert.equal(idx.study,meta.study);
