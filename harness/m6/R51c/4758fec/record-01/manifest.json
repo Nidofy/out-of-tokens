@@ -1,0 +1,22 @@
+{
+  "base": "a5f1438a7e7ed16f86be28de49a22b6827762d9b",
+  "target": "4758fecfe409aa4066462fa9d4d5b8725160e5f2",
+  "stage": "R51c",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/browser-replay.mjs",
+    "harness/m6/qualification/node-replay.mjs",
+    "harness/m6/qualification/trace.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/qualification/node-replay.mjs <development 输出> <node 新目录> 1 development",
+    "node harness/m6/qualification/browser-replay.mjs <node 目录> <chrome 新目录> chrome",
+    "node harness/m6/qualification/browser-replay.mjs <node 目录> <webkit 新目录> webkit"
+  ]
+}
