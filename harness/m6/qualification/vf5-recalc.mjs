@@ -1,6 +1,7 @@
 // Read-only reproduction. No Chrome window, candidate or baseline re-sampling.
 import {prepare,sha,json,versions} from '../../phase2/vf5-local.mjs';
 import {inspect,sequence,compare} from '../../phase2/vf5-metrics.mjs';
+import {checkSession} from './vf5-session.mjs';
 import {residencyVerdict} from './vf5-long.mjs';
 import {join,relative} from 'node:path';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
@@ -47,14 +48,18 @@ if(!root){
         assert.equal(hash,sha(readFileSync(source)));
         assert.deepEqual(inspect(json(source)),before);
     }
+    const protocol=sha(readFileSync(join(root,'protocol.json')));
+    for(const stage of ['first','confirm','long-current','long-c68541d'])
+        assert.equal(existsSync(join(root,stage)),exists(stage+'/start'),'missing start for '+stage);
+    assert.ok(!exists('confirm/start')||exists('first/start'));
+    assert.ok(!exists('long-c68541d/start')||exists('long-current/start'));
     let passed=false,canConfirm=false;
     for(const stage of ['first','confirm']){
         if(!exists(stage+'/start'))break;
         if(stage==='confirm')assert.ok(canConfirm);
-        const start=load(stage+'/start');
-        assert.equal(start.protocol,sha(readFileSync(join(root,'protocol.json'))));
-        assert.ok(inspect(load(start.preflight)).valid);
-        const verdict=compare(sequence.map((_,i)=>load(stage+'/'+(i+1))));
+        const rows=sequence.map((_,i)=>load(stage+'/'+(i+1)));
+        checkSession(load,stage,protocol,frozen.environment,rows);
+        const verdict=compare(rows);
         assert.deepEqual(verdict,load(stage+'/verdict'));
         console.log(stage,verdict.pass,verdict.groups,verdict.delta);
         passed=verdict.pass;
@@ -66,6 +71,7 @@ if(!root){
         if(!exists(path+'/start'))continue;
         assert.ok(passed);
         const row=load(path+'/1');
+        checkSession(load,path,protocol,frozen.environment,[row]);
         assert.ok(row.long&&row.scenario==='twelve'&&row.version===key);
         const verdict=await residencyVerdict(row);
         assert.deepEqual(verdict,load(path+'/verdict'));
