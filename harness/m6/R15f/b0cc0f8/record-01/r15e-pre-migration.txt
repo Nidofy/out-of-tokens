@@ -1,0 +1,77 @@
+159.0.8154.113
+held, 6 days + hidden + manual {"manual-1":"empty","manual-2":"empty","manual-3":"8be048e1ad6dd2ccf880a9b48ba8df0a89ae7bf2e3e0e2bfa3f8b247f83dab43","auto":"619835fc1e921a3fb93b03ef0adc4d68888ef2ef6e310e616c00ef9e96cfb7d6","boundary-head":"846bbafb0024b607fef4d08e7052ad45c81d68f0fa353c17d2644e28f329ca9d","backup-1":"51f5e912f81e1e3d878c12e04d1801298b225b2772d9460b43dfcfc4dd648d12","backup-2":"19edce46f593a756997780546dec986091ab7edc1f19eb4fd22674f434111e49","backup-3":"05bc3e73d16886bb2e463de2f7c8733c44e58fbe2f6b333332a164c89483f017","backup-4":"b6347fd421ef35adf24d30a718125feb84b83332d1324d6bbc8c1d48ed702686","backup-5":"e169d8c8eb08d0e6d0f57711f0c2888bf2045d6f5df147f64c692d434ee68146"}
+×
+自动保存暂停，旧档仍在
+
+在存档列表验证或导出原档。可另存到空手动槽。
+
+导出当前进度
+旧自动档
+导出原档
+放弃旧自动档并新开
+
+3 个手动档、1 个自动档、最近 5 个跨日或边界备份。冲突时保留原件。完整的 0.16.0 和 0.16.4 存档可先验证，再转入空手动档。
+
+手动存档
+手动档 1
+2026/12/26 12:40:22
+保存
+载入
+导出原文
+验证旧档
+手动档 2
+空
+保存
+载入
+手动档 3
+2026/12/26 12:40:21
+保存
+载入
+导出原文
+验证旧档
+自动存档
+
+旧版自动/备份档请先点击“验证旧档”迁移至空手动槽后再载入。
+
+自动档
+2026/5/29 04:26:40
+载入
+导出原文
+验证旧档
+备份档（最近 5 个跨日/边界节点）
+文件备份
+导出当前进度
+导入文件
+跨版本继承导入 [
+  '|保存|保存 · 手动档 3',
+  '|载入|载入 · 手动档 3',
+  '|导出原文|',
+  '|验证旧档|',
+  '|载入|载入 · 自动档',
+  '|导出原文|',
+  '|验证旧档|',
+  '|导出当前进度|'
+]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '0446723bd5bc1d92e0872fa7dfc8d3ed0329b8e048315fab1d70d73719909846'
+- '1db6064a4644b1c1e4578d40bbfa83b9111fa9f6a72b5245e978996aa6d99d59'
+
+    at held (file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/m6/R15/4d521b0/web-01/migration.mjs:64:9)
+    at async file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/m6/R15/4d521b0/web-01/migration.mjs:132:21
+    at async run (file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/m6/R15/4d521b0/web-01/surface.mjs:95:3)
+    at async file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/m6/R15/4d521b0/web-01/migration.mjs:132:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '0446723bd5bc1d92e0872fa7dfc8d3ed0329b8e048315fab1d70d73719909846',
+  expected: '1db6064a4644b1c1e4578d40bbfa83b9111fa9f6a72b5245e978996aa6d99d59',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.16.0

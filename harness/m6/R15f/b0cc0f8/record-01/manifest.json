@@ -1,0 +1,18 @@
+{
+  "base": "954cc4b9db6007f65bbf157ed940e459bd37823e",
+  "target": "b0cc0f8a2f3434e12f752133063c026c3dcd738c",
+  "stage": "R15f",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/migration.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/qualification/migration.mjs"
+  ]
+}

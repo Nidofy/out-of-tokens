@@ -1,0 +1,79 @@
+159.0.8154.113
+held, 6 days + hidden + manual {"manual-1":"empty","manual-2":"empty","manual-3":"7b19a0ea6ffaeac38332a96c1c73f5df795a00293b66e4dc5a1db1500e24f245","auto":"619835fc1e921a3fb93b03ef0adc4d68888ef2ef6e310e616c00ef9e96cfb7d6","boundary-head":"846bbafb0024b607fef4d08e7052ad45c81d68f0fa353c17d2644e28f329ca9d","backup-1":"51f5e912f81e1e3d878c12e04d1801298b225b2772d9460b43dfcfc4dd648d12","backup-2":"19edce46f593a756997780546dec986091ab7edc1f19eb4fd22674f434111e49","backup-3":"05bc3e73d16886bb2e463de2f7c8733c44e58fbe2f6b333332a164c89483f017","backup-4":"b6347fd421ef35adf24d30a718125feb84b83332d1324d6bbc8c1d48ed702686","backup-5":"e169d8c8eb08d0e6d0f57711f0c2888bf2045d6f5df147f64c692d434ee68146"}
+held to manual 0.16.4 => 0.17.0 0446723bd5bc1d92e0872fa7dfc8d3ed0329b8e048315fab1d70d73719909846
+cancel + 503 retry + CAS {"manual-1":"0a3739e62a655b0614b787f0ee6bf92f9e0fbc7f578a23b6093fdf7a73641df5","manual-2":"empty","manual-3":"7b19a0ea6ffaeac38332a96c1c73f5df795a00293b66e4dc5a1db1500e24f245","auto":"619835fc1e921a3fb93b03ef0adc4d68888ef2ef6e310e616c00ef9e96cfb7d6","boundary-head":"846bbafb0024b607fef4d08e7052ad45c81d68f0fa353c17d2644e28f329ca9d","backup-1":"51f5e912f81e1e3d878c12e04d1801298b225b2772d9460b43dfcfc4dd648d12","backup-2":"19edce46f593a756997780546dec986091ab7edc1f19eb4fd22674f434111e49","backup-3":"05bc3e73d16886bb2e463de2f7c8733c44e58fbe2f6b333332a164c89483f017","backup-4":"b6347fd421ef35adf24d30a718125feb84b83332d1324d6bbc8c1d48ed702686","backup-5":"e169d8c8eb08d0e6d0f57711f0c2888bf2045d6f5df147f64c692d434ee68146"}
+export identical 38f4481b23f147f4caae63a7f80002a2212c744dadf89c3c844f2bccad0af2a0
+confirmed, six boundary writes {"manual-1":"0a3739e62a655b0614b787f0ee6bf92f9e0fbc7f578a23b6093fdf7a73641df5","manual-2":"empty","manual-3":"7b19a0ea6ffaeac38332a96c1c73f5df795a00293b66e4dc5a1db1500e24f245","auto":"01a194e1bd4b452f4014f54343f5c94955235ddf63914ff6289eb3530e741bb3","boundary-head":"86f1396db15bf1e5fa2b6b868f1f31dee9aa0f3f58eca937850698e2fd1e4c05","backup-1":"ac60feeee7f127671ee28a7d8d520e203e247d9566eb5bbcab7f462519c951d3","backup-2":"d4cfc5970fadeea0dda32960cf5ab5f241d879f9e9f0be024871dbe4255fb57b","backup-3":"c53fab5c3e6034c2a03f09580e68a63b322fe3e44aa17c05f9a04c4996b084fa","backup-4":"8d415c926c2462f772761facb866c4f729767665dad3c8437fa805d884c90432","backup-5":"03dae3f74ba5ca08b1d776ea4e7a4eda92a50b3d07b77758efe39284bd3545b6"}
+loaded legacy 24 commands 150 CLI c7b7bda86ba1bee359a5b7f2e8e8296a914bf2322c70010e118ad812fdfb055c
+有明确用途
+Seedance 1.0
+STUDIO O.T.
+□ 代码
+□ 写作
+□ 推理
+☑ 创意
+☑ 多媒体
+待招募 · ¥1300 · 声望 19 · 开放章节 2
+声望不足
+本槽可能停工: —
+存档与备份
+×
+
+3 个手动档、1 个自动档、最近 5 个跨日或边界备份。冲突时保留原件。完整的 0.16.0 和 0.16.4 存档可先验证，再转入空手动档。
+
+手动存档
+手动档 1
+空
+保存
+载入
+手动档 2
+空
+保存
+载入
+手动档 3
+2026/5/29 04:26:40
+保存
+载入
+导出原文
+验证旧档
+自动存档
+
+由游戏自动保存；有记录后可载入。
+
+自动档
+2026/5/29 04:26:40
+载入
+导出原文
+验证旧档
+备份档（最近 5 个跨日/边界节点）
+文件备份
+导出当前进度
+导入文件
+跨版本继承导入 [
+  '|保存|保存 · 手动档 3',
+  '|载入|载入 · 手动档 3',
+  '|导出原文|',
+  '|验证旧档|',
+  '|载入|载入 · 自动档',
+  '|导出原文|',
+  '|验证旧档|',
+  '|导出当前进度|'
+]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 6500ms exceeded.
+Call log:
+  - waiting for locator('.save-backups summary').first()
+
+    at click (D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\harness\m6\R15\4d521b0\web-01\surface.mjs:26:44)
+    at cases (D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\harness\m6\qualification\migration.mjs:108:8)
+    at async file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/m6/qualification/migration.mjs:149:34
+    at async run (D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\harness\m6\R15\4d521b0\web-01\surface.mjs:95:3)
+    at async file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/m6/qualification/migration.mjs:149:1 {
+  log: [ "  - waiting for locator('.save-backups summary').first()" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.16.0
