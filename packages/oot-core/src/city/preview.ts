@@ -116,7 +116,7 @@ function signability(s:State,c:Content,t:TenderState,kind:PlanKind,plan:Plan){
     const base=kind==='defense'&&t.status==='hearing'?t.defense?.draftTerms:
         kind==='contract'&&t.status==='offered'?t.offer?.terms:undefined;
     if(!base)return;
-    const next=kind==='defense'?defenseTerms(c,t,plan.optionId??''):{terms:base,delta:null};
+    const next=kind==='defense'?defenseTerms(s,c,t,plan.optionId??''):{terms:base,delta:null};
     const crisis=liquidCash(s)<0,blocked=crisis&&totalWP(next.terms)>4000;
     const speaker=kind==='defense'?speakerDetail(s,c,t,plan.optionId!,plan.speakerId,plan.leadId):undefined;
     const advance=(v:NonNullable<typeof base>)=>advanceOf(v.phases[0]!,v.advancePermille);
@@ -127,7 +127,7 @@ function signability(s:State,c:Content,t:TenderState,kind:PlanKind,plan:Plan){
         availableHeads:eligibleHeads(s,c,next.terms.localOnly?'local':'either'),
         ...(speaker?{speaker}:{}),
     }:{};
-    return {...details,canSignNow:!blocked,...(blocked?{reason:'CRISIS_WP_CAP' as 'CRISIS_WP_CAP'|'OFFER_CLOSED'}:{}),
+    return {...details,...(next.terms.scopeAssetId?{scopeAssetId:next.terms.scopeAssetId}:{}),canSignNow:!blocked,...(blocked?{reason:'CRISIS_WP_CAP' as 'CRISIS_WP_CAP'|'OFFER_CLOSED'}:{}),
         totalWPBefore:totalWP(base)/100,totalWP:totalWP(next.terms)/100,
         firstPhaseWPBefore:base.phases[0]!.committedWP/100,firstPhaseWP:next.terms.phases[0]!.committedWP/100,
         slackBefore:t.submitted?slack(t,base):null,slackAfter:t.submitted?slack(t,next.terms):null,crisisCapWP:crisis?40:null,scoreDelta:next.delta};
@@ -155,7 +155,7 @@ interface PreviewResult {
     energy?:{actorId:string;amount:number}[];
     priceRange?:[number,number];
     quote?:{feeCents:number;advanceCents:number;penaltyCents:number;points:[number,number];belowLow:boolean};
-    targetWP?:number;
+    targetWP?:number;savedWP?:number;
     missing?:string[];
 }
 function missingChoices(input:Plan,t:TenderState){
@@ -227,6 +227,7 @@ export function planCity(original:State,c:Content,kind:PlanKind,input:Plan):Prev
             }
         }else if(kind==='demo'&&t.status==='building'){
             if(rules(c).negotiation)result.targetWP=t.demo!.targetWP/100;
+            if(t.demo!.savedWP)result.savedWP=t.demo!.savedWP/100;
             const forecast=estimate(s,c,t);
             result.actorSlots=forecast.actorSlots;
             result.shortages=forecast.shortages;

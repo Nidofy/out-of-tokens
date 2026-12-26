@@ -1,3 +1,5 @@
+import {grantAsset} from './assets.js';
+
 import {shareLead} from './leads.js';
 
 import type {State,Content,DomainEvent} from '../model.js';
@@ -108,6 +110,7 @@ export function finishDelivery(s:State,c:Content,events:DomainEvent[]){
         }
         t.status=done?'fulfilled':'failed';t.version++;
         record(s,events,'CityDeliveryRecorded',t);
+        if(done)grantAsset(s,c,t,events);
     }
 }
 export function resolveMarket(s:State,c:Content,events:DomainEvent[]){

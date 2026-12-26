@@ -1,3 +1,5 @@
+import {prepareDemo,consumeAsset,scopeAsset} from './assets.js';
+
 import {respondLead} from './leads.js';
 
 import type {Content,DomainEvent,State} from '../model.js';
@@ -54,11 +56,11 @@ export function dispatchCity(s:State,c:Content,cmd:CityCommand,events:DomainEven
         }
         case 'start-demo':{
             const tier=investmentTier(c,cmd.tier);
-            check(cmd.assetId===undefined&&r.styles.includes(cmd.style),'CITY_LOCKED');
+            check(r.styles.includes(cmd.style),'CITY_LOCKED');
             check(open&&t.status==='open','DEMO_CLOSED');
             check(!(def.localOnly||cmd.style==='local')||cmd.team.every(m=>m.mode==='local'),'HARD_CONSTRAINT');
-            const targetWP=Math.max(1,Math.ceil(t.phaseWP[0]!*tier.ratioPermille/100000))*100;
-            reserveDemo(s,c,t,{id:'demo:'+t.id,style:cmd.style,tier:cmd.tier,team:cmd.team,targetWP,
+            const prep=prepareDemo(s,c,t,Math.max(1,Math.ceil(t.phaseWP[0]!*tier.ratioPermille/100000)),cmd.assetId);
+            reserveDemo(s,c,t,{id:'demo:'+t.id,style:cmd.style,tier:cmd.tier,team:cmd.team,...prep,
                 progress:0,weighted:0,defects:0,quality:0,evidenceIds:[],referenceSlot:-1,
                 referenceContributors:[],normalizedRefWP:0,contributors:[],actorSlots:0});
             if(preview)return;
@@ -100,8 +102,11 @@ export function dispatchCity(s:State,c:Content,cmd:CityCommand,events:DomainEven
             check(t.status==='offered'&&t.offer&&slot<t.offer.offerUntil,'OFFER_CLOSED');
             if(cmd.action==='decline-contract')passOffer(s,c,t,events,false);
             else{
+                const asset=t.offer.terms.scopeAssetId;
+                if(asset)check(asset===scopeAsset(s,c,t),'ASSET_MISMATCH');
                 const job=sign(s,c,t,pay,preview);
                 if(preview)return;
+                if(asset)consumeAsset(s,c,t,asset,events);
                 if(job.cityTerms!.riskFlags.includes('scope')){
                     const org=city.organizations[t.orgId]!;
                     const scope=r.hearing.options.find(o=>o.id==='accept-scope')!;

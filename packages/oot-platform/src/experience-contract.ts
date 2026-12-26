@@ -77,6 +77,7 @@ interface DemoChoices {
     readonly style?: DemoStyle;
     readonly tier?: DemoTier;
     readonly team?: readonly Readonly<DemoMember>[];
+    readonly assetId?:string;
 }
 export interface ScoutDraft extends TenderDraft, DemoChoices {
     readonly actorId: string;
@@ -84,7 +85,6 @@ export interface ScoutDraft extends TenderDraft, DemoChoices {
 }
 export interface DemoBidDraft extends TenderDraft, DemoChoices {
     readonly pricePermille?: number;
-    readonly assetId?: string;
 }
 export interface AnswerDraft extends TenderDraft {
     readonly round: number;
@@ -116,6 +116,7 @@ export type CityIdentity = Readonly<RevisionIdentity> & {
   readonly cityContract: 1; readonly tenderId: string; readonly tenderVersion: number; readonly draftKey: string;
 };
 export interface CitySignability {
+  readonly scopeAssetId?:string;
   readonly canSignNow: boolean;
   readonly advanceBefore?:CityCents; readonly advanceAfter?:CityCents; readonly advancePermille?:number;
   readonly slotsBefore?:number; readonly slotsAfter?:number; readonly availableHeads?:number;
@@ -130,7 +131,7 @@ export interface CitySignability {
 export type CityPreview = CityIdentity & {
   readonly legal: boolean; readonly error?: string;
   readonly costs: readonly Readonly<Fact>[]; readonly constraints: readonly Readonly<Fact>[]; readonly alternatives: readonly Readonly<Fact>[];
-  readonly targetWP?:CityWP;
+  readonly targetWP?:CityWP; readonly savedWP?:CityWP;
   readonly quote?:{readonly feeCents:CityCents;readonly advanceCents:CityCents;readonly penaltyCents:CityCents;
                     readonly points:readonly [number,number];readonly belowLow:boolean};
   readonly publicRange?: readonly [number, number];
@@ -151,6 +152,7 @@ export interface CityTenderView {
   readonly scoutFocuses?:readonly ('tech-dd'|'coffee-chat'|'market-research')[];
   readonly submittedPricePermille?:number;
   readonly pricing?:{readonly min:number;readonly max:number;readonly step:number};
+  readonly asset?:{readonly id:string;readonly remaining:number;readonly savedWP?:CityWP;readonly usedAt?:CitySlot};
   readonly tiers?:readonly {readonly id:'concept'|'standard'|'deep';readonly ratioPermille:number;readonly quality:number}[];
   readonly tier?:'concept'|'standard'|'deep';
   readonly workSlots?:number;
@@ -185,6 +187,7 @@ export interface CityContractPhaseView {
   readonly resumeAt?:CitySlot;
 }
 export interface CityContractSummary {
+  readonly scopeAssetId?:string;
   readonly tenderId: string; readonly tenderVersion: number; readonly jobId?: string;
   readonly orgId: string; readonly templateId: string; readonly major: boolean;
   readonly sourceKind: CityTenderKind; readonly sourceId?: string; readonly sourcePhase?:number;
@@ -211,6 +214,7 @@ export interface CityReceiptView {
 }
 export interface CityPublicView extends Readonly<RevisionIdentity> {
   readonly cityContract: 1; readonly slot: CitySlot;
+  readonly assets?:readonly {readonly id:string;readonly remaining:number;readonly sources:readonly string[]}[];
   readonly lead?:{readonly leadId:string;readonly leadVersion:number;readonly tenderId:string;readonly actorId:string;
     readonly actorVersion:string;readonly postedAt:CitySlot;readonly expiresAt:CitySlot;readonly kept:boolean};
   readonly week: { readonly start: CitySlot; readonly trendKeys: readonly string[]; readonly nextWeekKeys: readonly string[] };

@@ -28,3 +28,5 @@ export {planCity,cityOrder,type PlanKind} from './city/preview.js';
 export {advanceOf,reworkOf,penaltyOf,effectiveTerms} from './city/contract.js';
 
 export {currentLead} from './city/leads.js';
+
+export {familyFor} from './city/assets.js';

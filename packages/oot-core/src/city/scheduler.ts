@@ -1,3 +1,5 @@
+import {consumeAsset,qualifyAsset} from './assets.js';
+
 import {effectiveTerms,incidentalWorkDelta,checkDeployment} from './contract.js';
 import {finishProof,noteProof} from './intelligence.js';
 import type { Content, DomainEvent, Job, Member, ResourceEntry, State, Version } from '../model.js';
@@ -296,6 +298,10 @@ function runDemos(s:State,c:Content,frame:WorkFrame,execution?:Execution) {
             continue;
         }
         if(!commit || !run.contributors.length)continue;
+        if(d.assetId&&d.assetUsedAt===undefined){
+            consumeAsset(s,c,t,d.assetId,commit.events);
+            d.assetUsedAt=s.absoluteSlot;
+        }
         const complete=work.progress>=work.work;
         if(!complete || d.actorSlots===0){
             d.normalizedRefWP=run.normalizedRefWP;
@@ -311,7 +317,10 @@ function runDemos(s:State,c:Content,frame:WorkFrame,execution?:Execution) {
         if(complete){
             d.quality=clamp(100*d.weighted/d.progress+duoValue(duos,'quality')-6*d.defects+commit.quality()*10-5);
             d.evidenceIds.push('poc:'+t.id);
-            if(c.campaign?.city?.rules&&s.absoluteSlot+1<t.closeSlot)finishProof(s,c,t);
+            if(c.campaign?.city?.rules&&s.absoluteSlot+1<t.closeSlot){
+                finishProof(s,c,t);
+                qualifyAsset(s,c,t);
+            }
             t.status='ready';
         }
     }

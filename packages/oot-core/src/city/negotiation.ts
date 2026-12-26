@@ -1,3 +1,5 @@
+import {scopeAsset,familyFor} from './assets.js';
+
 import type {Content,State} from '../model.js';
 import type {DemoTier,TenderState} from './model.js';
 import {definition,rules,requireCity as check} from './invariants.js';
@@ -26,10 +28,15 @@ export function prompts(c:Content,t:TenderState){
     }
     return ids;
 }
-export function defenseOptions(c:Content,t:TenderState){
+export function defenseOptions(c:Content,t:TenderState,s?:State){
     const r=rules(c),d=t.defense!;
     const q=r.negotiation?.questions.find(x=>x.id===d.promptId);
-    if(!q)return r.hearing.options.map(x=>x.id);
+    if(!q){
+        const ids:string[]=r.hearing.options.map(x=>x.id);
+        const family=familyFor(c,t);
+        if(d.round===1&&family&&s?.campaign?.city?.assets[family.id])ids.splice(1,0,'reuse-scope');
+        return ids;
+    }
     return [...q.options];
 }
 export function proved(t:TenderState,promptId=t.defense!.promptId){
@@ -65,14 +72,18 @@ export function speakerDetail(s:State,c:Content,t:TenderState,id:string,speaker?
 }
 
 // Changing a draft is pure. The command and its preview share the exact arithmetic.
-export function defenseTerms(c:Content,t:TenderState,optionId:string){
+export function defenseTerms(s:State,c:Content,t:TenderState,optionId:string){
     const r=rules(c),d=t.defense!,base=d.draftTerms;
-    check(defenseOptions(c,t).includes(optionId),'INVALID_OPTION');
+    check(defenseOptions(c,t,s).includes(optionId),'INVALID_OPTION');
     const option=r.hearing.options.find(o=>o.id===optionId);
     const effect=r.negotiation?.effects.find(e=>e.id===optionId);
     const terms={...base,phases:base.phases.map(p=>({...p})),riskFlags:[...base.riskFlags]};
     const p=terms.phases[0]!;
-    if(option?.id==='accept-scope'){
+    if(optionId==='reuse-scope'){
+        terms.scopeAssetId=scopeAsset(s,c,t);
+        p.extraWork+=Math.ceil(p.frozenWorkWP*r.life!.scopePermille/100000)*100;
+        terms.riskFlags.push('scope');
+    }else if(option?.id==='accept-scope'){
         p.extraWork+=Math.ceil(p.frozenWorkWP*option.extraPermille/100000)*100;
         terms.riskFlags.push('scope');
     }else if(effect){
@@ -90,7 +101,7 @@ export function defenseTerms(c:Content,t:TenderState,optionId:string){
         }
     }
     p.committedWP=p.reworkBaseWP=p.frozenWorkWP+p.extraWork;
-    const next=Math.max(-6,Math.min(6,d.delta+(option?.scoreDelta??effect!.delta)));
+    const next=Math.max(-6,Math.min(6,d.delta+(option?.scoreDelta??effect?.delta??r.life!.scopeDelta)));
     return {terms,delta:next-d.delta};
 }
 

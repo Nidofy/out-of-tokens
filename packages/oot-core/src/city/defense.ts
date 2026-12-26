@@ -1,3 +1,5 @@
+import {grantAsset} from './assets.js';
+
 import type {Content,DomainEvent,State} from '../model.js';
 import type {ContractTerms,TenderState} from './model.js';
 import {liquidCash} from '../economy.js';
@@ -65,6 +67,7 @@ export function settleBids(s:State,c:Content,t:TenderState,events:DomainEvent[])
         award(s,c,t,winner);
     }
     record(s,events,'BidEvaluated',t);
+    if(t.status==='lost')grantAsset(s,c,t,events);
 }
 export function passOffer(s:State,c:Content,t:TenderState,events:DomainEvent[],expired:boolean){
     t.status=expired?'expired':'declined';
@@ -73,7 +76,7 @@ export function passOffer(s:State,c:Content,t:TenderState,events:DomainEvent[],e
 }
 export function answer(s:State,c:Content,t:TenderState,option:string,actors:string[],events:DomainEvent[],preview=false){
     const d=t.defense!;
-    const {terms,delta}=defenseTerms(c,t,option);
+    const {terms,delta}=defenseTerms(s,c,t,option);
     if(option==='written')check(!actors.length,'INVALID_TEAM');
     else{
         check(actors.length,'SPEAKER_REQUIRED');

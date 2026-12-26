@@ -113,6 +113,7 @@ export interface ContractPhase {
     shareNum: number; shareDen: number;
 }
 export interface ContractTerms {
+    scopeAssetId?:AssetId;
     termsVersion: 1; tenderId: string; orgId: string; templateId: string;
     sourceKind: TenderKind; sourceId?: string; sourcePhase?:number; major: boolean; pricePermille: number;
     advancePermille: 200 | 300 | 400 | 500; extraWorkSlots: number; localOnly: boolean; minTeamSize: number;
@@ -150,6 +151,7 @@ export interface RivalStudioState {
 }
 // targetWP and normalizedRefWP are hundredths. progress and weighted use Job units.
 export interface DemoState {
+    savedWP?:number; assetUsedAt?:number; qualifiedAssetId?:AssetId;
     id: string; style: DemoStyle; tier: DemoTier; team: DemoMember[]; targetWP: number;
     progress: number; weighted: number; defects: number; quality: number;
     evidenceIds: string[]; assetId?: string; referenceSlot: number; referenceContributors: string[];
@@ -162,6 +164,7 @@ export interface DefenseState {
     draftTerms: ContractTerms; until: number;
 }
 export interface TenderState {
+    earnedAssetId?:AssetId;
     id: string; orgId: string; kind: TenderKind; templateId: string; major: boolean;
     postedAt: number; closeSlot: number; version: number;
     status: 'open' | 'building' | 'ready' | 'submitted' | 'hearing' | 'offered' | 'signed'
@@ -200,7 +203,7 @@ export interface CityState {
     rng: CityRng; market: MarketState; organizations: Record<string, OrganizationState>;
     rivals: Record<string, RivalStudioState>; tenders: Record<string, TenderState>;
     deployments: Record<string, CityDeployment>; intelligence: Record<string, IntelReport>;
-    assets: Record<string, { templateFamily: string; evidenceIds: string[] }>;
+    assets: Record<string, { templateFamily: string; evidenceIds: string[]; remaining:number }>;
     achievements: { legacyWin: boolean; majorDelivered: boolean };
     receiptIndex?: CityState['history'];
     history: { eventId: string; slot: number; kind: string; tenderId?: string; jobId?: string; amount?:number; orgId?:string; sourceId?:string; missingWP?:number }[];

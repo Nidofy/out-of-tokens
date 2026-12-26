@@ -1,4 +1,4 @@
-import {tenderDefinition,currentLead,hearingCeiling,defenseOptions,publicPricing,cityOrder,planCity,advanceOf,penaltyOf,reworkOf,effectiveTerms} from 'oot-core';
+import {tenderDefinition,familyFor,currentLead,hearingCeiling,defenseOptions,publicPricing,cityOrder,planCity,advanceOf,penaltyOf,reworkOf,effectiveTerms} from 'oot-core';
 import type {PlanKind,CityState,OrganizationDef,TenderState} from 'oot-core';
 import type {ScoutDraft,DemoBidDraft,AnswerDraft,CityPublicView,CityContractSummary,CityOrgView,CityReceiptView} from './experience-contract.js';
 import {createInitialState,dispatchCommand,getViewModel,restEligible} from 'oot-core';
@@ -99,6 +99,7 @@ export function previewCity(s:State,c:Content,identity:RevisionIdentity,kind:Pla
             actorId:x.actorId,amount:x.amount,unit:'energy'})),
         ...(p.actorSlots===undefined?{}:{opportunity:{actorSlots:p.actorSlots,
             basis:kind==='demo'?'formal-first-until-close-no-events':'attendance-this-slot'}}),
+        ...(p.savedWP?{savedWP:p.savedWP}:{}),
         ...(p.targetWP!==undefined?{targetWP:p.targetWP}:{}),...(p.quote?{quote:p.quote}:{}),
         ...(p.priceRange?{publicRange:[p.priceRange[0],p.priceRange[1]]}:{}),
         ...(p.timing?{scoutTiming:p.timing}:{}),...(p.terms?{signability:p.terms}:{})};
@@ -116,6 +117,7 @@ function contractSummary(s:State,c:Content,t:TenderState):CityContractSummary|nu
         sourceKind:terms.sourceKind,...(terms.sourcePhase!==undefined?{sourcePhase:terms.sourcePhase}:{}),...(terms.sourceId?{sourceId:terms.sourceId}:{}),
         shareWP:{taken:first.shareNum/100,total:first.shareDen/100},pricePermille:terms.pricePermille,
         advancePermille:terms.advancePermille,totalFeeCents:terms.phases.reduce((a,p)=>a+p.feeCents,0),
+        ...(terms.scopeAssetId?{scopeAssetId:terms.scopeAssetId}:{}),
         localOnly:terms.localOnly,minTeamSize:terms.minTeamSize,extraWorkSlots:terms.extraWorkSlots,
         phases:terms.phases.map((phase,index)=>{
             const p=job?effectiveTerms(job,index,c)!:phase;
@@ -165,7 +167,11 @@ function receipt(s:State,c:Content,t:TenderState,e:HistoryRow):CityReceiptView{
         ...((outcome==='declined'||outcome==='expired')&&t.publicWinner&&t.publicWinner!=='player'?
             {successorOrgId:t.publicWinner}:{}),
         ...(own&&id&&score?.scores[id]?{winner:{orgId:id,total:score.scores[id]![6]!}}:{}),
-        reusable:t.demo?.evidenceIds.includes(proof)?[{kind:'evidence',id:proof}]:[],
+        reusable:[
+            ...(t.demo?.evidenceIds.includes(proof)?[{kind:'evidence' as const,id:proof}]:[]),
+            ...(t.earnedAssetId&&(outcome==='not-selected'||outcome==='fulfilled')?
+                [{kind:'asset' as const,id:t.earnedAssetId}]:[])
+        ],
         advanceCents:outcome==='signed'?e.amount??0:0,
         ...(e.kind==='CityDeliveryRecorded'&&t.trustDelta!==undefined?{trustDelta:t.trustDelta}:{})};
 }
@@ -199,13 +205,17 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
     const trips=Object.values(city.deployments).filter(x=>x.status==='active').sort(byId);
     return {contract:identity.contract,contentVersion:identity.contentVersion,lineageId:identity.lineageId,
         revision:identity.revision,cityContract:1,slot,
+        ...(r.life?{assets:r.life.families.flatMap(f=>{
+            const a=city.assets[f.id];
+            return a?[{id:f.id,remaining:a.remaining,sources:a.evidenceIds.map(id=>id.slice('poc:'.length))}]:[];
+        })}:{}),
         ...(lead?{lead:{leadId:lead.id,leadVersion:lead.version,tenderId:lead.tenderId,actorId:lead.actorId,
             actorVersion:lead.actorVersion,postedAt:lead.postedAt,expiresAt:lead.expiresAt,kept:lead.status==='kept'}}:{}),
         week:{start:city.market.week*28,trendKeys:[...city.market.currentTrend],nextWeekKeys:[...city.market.nextTrend]},
         todos:order.todos,orgs:order.orgs.map(id=>organization(city,spec.organizations.find(x=>x.id===id)!,receipts)),
         tenders:tenders.map(t=>{
             const d=tenderDefinition(c,t),template=c.commissions.find(x=>x.id===t.templateId)!;
-            const pricing=publicPricing(c,t);
+            const pricing=publicPricing(c,t),family=familyFor(c,t),asset=family&&city.assets[family.id];
             const attended=t.defense?.speakerId?city.attendance?.[t.defense.speakerId]:undefined;
             const attending=attended&&attended.owner==='defense:'+t.id&&attended.until>slot?
                 {speakerId:t.defense!.speakerId!,...(t.defense?.leadId?{leadId:t.defense.leadId}:{})}:undefined;
@@ -219,6 +229,9 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
                     tiers:r.negotiation.tiers.map(v=>({...v})),workSlots:template.workSlots,
                     ...(demo?{tier:demo.tier}:{})
                 }:{}),
+                ...(family&&asset?{asset:{id:family.id,remaining:asset.remaining,
+                    ...(demo?.savedWP?{savedWP:demo.savedWP/100}:{}),
+                    ...(demo?.assetUsedAt!==undefined?{usedAt:demo.assetUsedAt}:{})}}:{}),
                 publicLowPermille:pricing.low,rawRewardCents:Math.round(template.reward*100),
                 ruleFactorPermille:r.evaluation.rewardScalePermille,evaluationKeys:[...keys],actions:order.available.get(t.id)!,
                 ...(r.market?{scoutFocuses:r.market.focuses.filter(f=>!city.deployments[t.id+':'+f]),
@@ -230,7 +243,7 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
                     ...(demo?.style==='local'?{localCommitment:true as const}:{}),
                     ...(demo?{demoProgressWP:demo.progress,demoTargetWP:demo.targetWP/100}:{})}}:{}),
                 ...(hearing?{hearing:{round:hearing.round,maxRounds:hearing.maxRounds,promptId:hearing.promptId,autoWrittenAt:hearing.until,
-                    ...(r.negotiation?{options:defenseOptions(c,t),delta:hearing.delta,...(attending?{attending}:{})}:{})}}:{})};
+                    ...(r.negotiation?{options:defenseOptions(c,t,s),delta:hearing.delta,...(attending?{attending}:{})}:{})}}:{})};
         }),
         deployments:trips.map(x=>({id:x.id,actorId:x.actor,tenderId:x.tenderId,focus:x.focus,until:x.until})),
         reports:Object.values(city.intelligence).sort(byId).map(x=>{
