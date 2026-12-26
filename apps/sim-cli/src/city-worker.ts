@@ -4,6 +4,7 @@ import {gzipSync,gunzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {Worker,workerData,parentPort} from 'node:worker_threads';
 import {loadCityCandidate} from 'oot-content';
+import {loadCash} from './city-timing.js';
 import {simulateSeed,verifyPack} from './city-panel.js';
 import type {Pack} from './city-panel.js';
 import type {BatchRequest,Scenario} from './city-seeds.js';
@@ -19,11 +20,12 @@ export function readPack(out:string,seed:number,scenario:Scenario,digest:string)
 }
 export interface Progress {seed:number;digest:string;ms:number;failed:number}
 
-function runner({scenario,out}:Pick<BatchRequest,'scenario'|'out'>){
+type Inputs=Pick<BatchRequest,'scenario'|'out'> & {standard?:Record<number,string>};
+function runner({scenario,out,standard}:Inputs){
     const c=loadCityCandidate();
     return (seed:number):Progress=>{
         const before=performance.now();
-        const pack=simulateSeed(c,seed,scenario);
+        const pack=simulateSeed(c,seed,scenario,standard?loadCash(out,seed,standard[seed]!):undefined);
         const bytes=gzipSync(JSON.stringify(pack),{level:3});
         writeFileSync(packPath(out,seed),bytes,{flag:'wx',flush:true});
         verifyPack(pack,seed,scenario);
@@ -37,7 +39,7 @@ if(parentPort&&workerData?.cityBatch===true){
     parentPort.on('message',(seed:number)=>parentPort!.postMessage(simulate(seed)));
 }
 
-export async function runWorkers(request:BatchRequest,record:(r:Progress)=>void){
+export async function runWorkers(request:BatchRequest & Inputs,record:(r:Progress)=>void){
     const {first,last,workers}=request;
     if(workers===1){
         const simulate=runner(request);

@@ -42,7 +42,14 @@ function trial(c:Content,seed:number,scenario:Case,policy:Policy,start:Start|und
         return {...base,reason:'exception',error:String(e)};
     }
 }
-export function simulateSeed(c:Content,seed:number,scenario:Scenario):Pack{
+export function timedCash(c:Content,seed:number){
+    const initial=createInitialState(c,seed);
+    const origin={slot:0,prefix:0,hash:hash(initial),inSlot:0,begin:cents(liquidCash(initial))};
+    return trial(c,seed,'natural','cash',root(initial),origin,'none',null);
+}
+export function simulateSeed(c:Content,seed:number,scenario:Scenario,standard?:Trial):Pack{
+    if(standard&&(standard.seed!==seed||standard.policy!=='cash'||standard.scenario!=='natural'||
+        (scenario!=='matrix'&&scenario!=='natural')))throw Error('WRONG_SINGLE_RUN');
     const initial=createInitialState(c,seed),scenarios=matrix(scenario);
     const last=Math.max(...scenarios.map(chapter));
     const forks=last?chapterStarts(c,initial,last):null;
@@ -53,7 +60,8 @@ export function simulateSeed(c:Content,seed:number,scenario:Scenario):Pack{
         const origin=start?{slot:start.state.absoluteSlot,prefix:start.prefix.length,
             hash:hash(start.state),inSlot:start.inSlot,begin:cents(liquidCash(start.state))}:null;
         for(const policy of policies)
-            trials.push(trial(c,seed,name,policy,start,origin,prefixStop,prefixError));
+            trials.push(standard&&name==='natural'&&policy==='cash'?standard:
+                trial(c,seed,name,policy,start,origin,prefixStop,prefixError));
         if(start&&origin?.hash!==hash(start.state))throw Error('SHARED_STATE_MUTATED');
     }
     return {seed,prefix,prefixStop,prefixError,trials};
