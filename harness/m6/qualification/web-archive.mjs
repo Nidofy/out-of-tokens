@@ -9,7 +9,11 @@ import {once} from 'node:events';
 import assert from 'node:assert/strict';
 import {browserWindow} from '../scenarios/runtime.mjs';
 
-const [folder,evidence]=process.argv.slice(2).map(x=>resolve(x));
+// The optional touch path isolates emulated input from offline installation.
+const [folder,evidence]=process.argv.slice(2,4).map(x=>resolve(x));
+const input=process.argv[4]??'desktop';
+assert.ok(['desktop','touch-chrome','touch-webkit'].includes(input));
+const touch=input!=='desktop';
 const get=file=>JSON.parse(readFileSync(file,'utf8'));
 const manifest=get(join(folder,'manifest.json'));
 assert.equal(manifest.engineVersion,'0.17.0');
@@ -55,39 +59,98 @@ async function restored(page,expected){
     return data;
 }
 async function play(name){
-    const ctx=await win.browser.newContext({viewport:{width:1280,height:800}});
+    const portrait={width:390,height:844},landscape={width:844,height:390};
+    const english=input==='touch-webkit';
+    const ctx=await win.browser.newContext(touch?
+        {viewport:portrait,deviceScaleFactor:2,isMobile:true,hasTouch:true,serviceWorkers:'block'}:
+        {viewport:{width:1280,height:800}});
     const page=await ctx.newPage();
+    let taps=0;
+    if(touch)await page.addInitScript(en=>{
+        if(location.protocol!=='http:')return;
+        localStorage.setItem('oot-display-locale',en?'1':'0');
+        localStorage.setItem('oot-display-theme',en?'1':'0');
+        window.taps=0;
+        addEventListener('pointerdown',e=>{
+            if(e.isTrusted&&e.pointerType==='touch')window.taps++;
+        },true);
+    },english);
+    const activate=async element=>{
+        if(!touch)return element.click();
+        const before=await page.evaluate(()=>window.taps);
+        await element.tap();
+        assert.equal(await page.evaluate(()=>window.taps),before+1,'trusted touch');
+        taps++;
+    };
     page.setDefaultTimeout(30000);
     page.on('pageerror',e=>errors.push(String(e)));
     const show=sel=>page.locator(sel).first().waitFor({state:'visible'});
-    const click=sel=>page.locator(sel).first().click();
-    const shot=key=>page.screenshot({path:join(evidence,key+'.png')});
+    const click=sel=>activate(page.locator(sel).first());
+    const openMap=async()=>{
+        if(!touch)await page.keyboard.press('m');
+        else if(await page.locator('.hud-place').isVisible())await click('.hud-place');
+        else{
+            await click('.ui2-hud-icon[aria-label="'+(english?'Studio terminal':'工作室终端')+'"]');
+            await activate(page.locator('.ui2-terminal').getByRole('button',{name:english?'Studio map':'园区地图'}));
+        }
+        await click('.map-dialog [data-open-city]');await show('.metro');
+    };
+    const shot=async key=>{
+        if(touch){
+            if(key==='hearing'||key==='signed')
+                await page.setViewportSize(key==='hearing'?landscape:portrait);
+            await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+            const metrics=await page.locator('.metro').evaluate(e=>{
+                const surface=e.closest('.system-body');
+                return {width:innerWidth,height:innerHeight,overflow:surface.scrollWidth-surface.clientWidth,
+                    pointers:navigator.maxTouchPoints,ratio:devicePixelRatio};
+            });
+            console.log(key,metrics);
+            assert.ok(taps>0);
+            assert.equal(metrics.ratio,2);
+            assert.ok(metrics.overflow<=1);
+            const expected=key==='hearing'?landscape:portrait;
+            assert.equal(metrics.width,expected.width);
+            assert.equal(metrics.height,expected.height);
+        }
+        await page.screenshot({path:join(evidence,key+'.png')});
+    };
     const cmd=action=>click('[data-act="'+action+'"]');
     try{
         await page.goto(url);await show('.advance-period:enabled');
         const file=join(folder,'examples',name+'.json'),initial=get(file);
         await click('.ui2-hud-save-pill');
-        await page.locator('.save-transfer input[type=file]').first().setInputFiles(file);
+        const box=page.locator('.save-transfer input[type=file]').first();
+        await page.locator('.save-transfer label:first-of-type input[type=file]:enabled')
+            .waitFor({state:'attached'});
+        // The WebKit driver can intermittently lose the host path before File.text().
+        // Use exactly the same file bytes and still import through the real input.
+        await box.setInputFiles(input==='touch-webkit'?
+            {name:name+'.json',buffer:readFileSync(file),mimeType:'application/json'}:file);
         await restored(page,initial);
-        if(await page.locator('[data-modal=open]').count())await page.keyboard.press('Escape');
+        if(await page.locator('[data-modal=open]').count()){
+            if(touch)await click('.saves-dialog .dialog-head button');
+            else await page.keyboard.press('Escape');
+        }
         await show('.advance-period:enabled');
-        await page.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated',
-            undefined,{timeout:90000});
-        await ctx.setOffline(true);
+        if(!touch){
+            await page.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated',
+                undefined,{timeout:90000});
+            await ctx.setOffline(true);
+        }
         await page.reload();await show('.advance-period:enabled');
         await restored(page,initial);
-        await page.keyboard.press('m');
-        await click('.map-dialog [data-open-city]');await show('.metro');
-        const result={name,hash:initial.stateHash,entry:initial.commands.length,offline:true};
+        await openMap();
+        const result={name,hash:initial.stateHash,entry:initial.commands.length,offline:!touch};
         await shot(name);
         if(name==='first-tender'){
-            await signPractice(page,shot);
+            await signPractice(page,shot,activate);
             const signed=await stored(page);
             const expected=verifyPractice(signed);
             result.signedHash=signed.stateHash;
             await page.reload();await show('.advance-period:enabled');
             await restored(page,signed);
-            await page.keyboard.press('m');await click('.map-dialog [data-open-city]');
+            await openMap();
             await click('[data-tender="city:1:1"]');await show('[data-result=signed]');
             result.signedAt=signed.commands.length;
             await cmd('assign');await show('.commission-log');
@@ -100,7 +163,9 @@ async function play(name){
             await click('.commission-detail button.primary:visible');await show('[data-modal=closed]');
             await click('.advance-period');await click('.ui2-choice-card');
             for(let i=0;i<7;i++)await click('.advance-period');
-            await page.keyboard.press('2');await click('.commission-card');
+            if(touch)await click('.studio-dock button:nth-child(2)');
+            else await page.keyboard.press('2');
+            await click('.commission-card');
             await click('.commission-detail button.primary:visible');await show('.ui2-delivery-dialog');
             await click('.ui2-delivery-dialog .dialog-head button');await show('[data-modal=closed]');
             await restored(page,expected);
@@ -111,12 +176,13 @@ async function play(name){
             result.deliveredAt=expected.commands.length;
             result.deliveredHash=expected.stateHash;
         }
+        if(touch)result.trustedTaps=taps;
         outcomes.push(result);
         console.log(result);
     }catch(error){
         dump('error',{name,error:String(error),errors,save:await page.locator('.ui2-hud-save-pill').getAttribute('data-save-kind',{timeout:1000}).catch(()=>null),
             text:(await page.locator('body').innerText().catch(()=>'')).slice(0,1400)});
-        await shot('failure').catch(()=>{});
+        await page.screenshot({path:join(evidence,'failure.png')}).catch(()=>{});
         throw error;
     }finally{await ctx.close()}
 }
@@ -127,10 +193,10 @@ try{
         assert.equal((await fetch(url+file)).status,404);
     assert.equal((await fetch(url,{method:'POST'})).status,405);
     assert.equal((await fetch(url+'sw.js',{method:'HEAD'})).status,200);
-    win=await browserWindow('chrome');
+    win=await browserWindow(input==='touch-webkit'?'webkit':'chrome');
     for(const name of ['chapter-2','first-tender'])await play(name);
     assert.deepEqual(errors,[]);
-    dump('summary',{version:win.version,source:manifest.sourceCommit,files:files.length,outcomes,errors});
+    dump('summary',{input,engine:win.engine,version:win.version,source:manifest.sourceCommit,files:files.length,outcomes,errors});
 }finally{
     if(server.exitCode===null&&!server.signalCode)server.kill();
     await ended;

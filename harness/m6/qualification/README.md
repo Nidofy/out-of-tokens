@@ -46,3 +46,17 @@ node harness/m6/qualification/replay-audit.mjs harness/m6/R51l/e1aa1aa/record-01
 ```
 
 正式复核使用当前候选的 replay 文件夹和对应的 R50 主矩阵归档替换两项参数。可再传原始 Node 回放目录，核验所有逐种子压缩命令、状态和账本窗口。无此参数仍会逐项对照三端日志、B01 对应种子、进章前缀加后续命令总数、最终状态和打包的首例，在 Node 重放首例。开发 41 仅作回归。该检查不会启动策略、新游戏批次或移动浏览器。
+
+## 解压包与触摸模拟
+
+在目录名中用该包的实际目录。证据路径需为新目录，每次运行只用一个回环服务。
+
+```powershell
+$web='../artifacts/0.17.0/verified/Out-of-Tokens-0.17.0-web'
+node harness/m6/qualification/web-archive.mjs $web ../artifacts/desktop-proof
+node harness/m6/qualification/web-archive.mjs $web ../artifacts/touch-chrome-proof touch-chrome
+node harness/m6/qualification/web-archive.mjs $web ../artifacts/touch-webkit-proof touch-webkit
+node harness/m6/qualification/file-import.mjs
+```
+
+前 3 项对照包内清单，分别打开两份示例档，检查签约和履约时自动档的哈希与命令，并刷新后复查。桌面 Chrome 使用真实文件路径选择和断网。触摸模式不启用 Service Worker，按钮使用 tap 并逐次核对可信的 touch 指针事件，原生 select 用选项接口。WebKit 通过驱动将示例文件的原始字节交给输入框，避开该驱动在 Windows 间歇丢失临时路径的问题。文件失效由第 4 项在生产构建上独立注入，核对中英文错误、重试与存档隔离。以上不证明真机可用。

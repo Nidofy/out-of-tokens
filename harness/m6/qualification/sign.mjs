@@ -4,14 +4,14 @@ import {loadCityCandidate} from '../../../packages/oot-content/dist/index.js';
 import {hash,restore} from '../../../packages/oot-persistence/dist/index.js';
 
 // Same input and button sequence in the minimal offline cache and extracted package.
-export async function signPractice(page,shot=async()=>{}){
-    const click=sel=>page.locator(sel).first().click();
+export async function signPractice(page,shot=async()=>{},activate=element=>element.click()){
+    const click=sel=>activate(page.locator(sel).first());
     const show=sel=>page.locator(sel).first().waitFor({state:'visible'});
     const cmd=action=>click('[data-act="'+action+'"]');
     const advance=async count=>{for(let i=0;i<count;i++)await cmd('advance')};
     const field=async(key,value)=>{
         const option=page.locator('[data-field="'+key+'"] [data-option="'+value+'"]');
-        if(await option.count())return option.first().click();
+        if(await option.count())return activate(option.first());
         return page.selectOption('select[data-field="'+key+'"]',value);
     };
     await click('[data-tender="city:1:1"]');
