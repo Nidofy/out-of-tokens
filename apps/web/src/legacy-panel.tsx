@@ -3,12 +3,13 @@ import {manualSlots} from 'oot-platform';
 import {Dialog} from './dialog.js';
 import type {useGame} from './use-game.js';
 import type {Manual,Protection} from './legacy-transfer.js';
-import {exportText} from './legacy-transfer.js';
+import {exportText,saveFileErrors} from './legacy-transfer.js';
 
 type Game=ReturnType<typeof useGame>;
 type Props={game:Game;english:boolean};
 const cash=(cents:number)=>'¥'+(cents/100).toFixed(2);
 const errors:Record<string,[string,string]>={
+    ...saveFileErrors,
     VERIFIER_UNAVAILABLE:['旧版验证组件暂不可用，原存档已保留。','The verifier is unavailable. Your original save is intact.'],
     LEGACY_INCOMPLETE:['需要带完整命令记录的原档，只有摘要无法验证。','An original save with its command history is required. A summary alone cannot be verified.'],
     INCOMPATIBLE_SAVE:['只支持原版 0.16.0 和 0.16.4 的完整战役。','Only original 0.16.0 and 0.16.4 campaigns are supported.'],

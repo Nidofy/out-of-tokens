@@ -1,6 +1,6 @@
 import {createSecondaryLoader} from './secondary-loader.js';
 import {identifyLegacy} from 'oot-persistence/browser';
-import {protectedSource,sameRecord,readLegacyFile,exportText,shouldReleaseHeldAuto} from './legacy-transfer.js';
+import {protectedSource,sameRecord,readLegacyFile,readSaveFile,exportText,shouldReleaseHeldAuto} from './legacy-transfer.js';
 import type {Manual,MigrationState,Protection,Preview} from './legacy-transfer.js';
 import {visualReviewEnabled} from './visual-review.js';
 import {LabSaves,labSession} from './office-lab.js';
@@ -608,11 +608,10 @@ export function useGame(){
   if(held.current)throw Error('INCOMPATIBLE_SAVE');
   cancelMigration();
   if(!file)return;
-  if(file.size===0||file.size>8000000)throw Error('INVALID_SAVE_SIZE');
   const coord=coordinatorRef.current;
   if(!coord)throw Error('COORDINATOR_MISSING');
   if(storageUnavailableRef.current&&!confirmed)throw Error('SWITCH_REQUIRES_CONFIRMATION');
-  const text=await file.text();
+  const text=await readSaveFile(file);
   const switched=await switchImportedSession(session,coord,text,{
    ...(confirmed?{confirmed:true as const}:{}),
   });

@@ -36,9 +36,23 @@ export function sameRecord(a:StoredSave|null|undefined,b:StoredSave|null|undefin
         a?.meta?.lineageId===b?.meta?.lineageId&&JSON.stringify(a?.meta?.migration)===JSON.stringify(b?.meta?.migration);
 }
 
-export async function readLegacyFile(file:File){
+export const saveFileErrors:Record<string,[string,string]>={
+    SAVE_FILE_UNREADABLE:['无法读取文件，当前进度不变。请将文件保存到本机后重新选择。','Could not read the file. Your progress is unchanged. Save a local copy and select it again.'],
+    INVALID_SAVE_SIZE:['请选择非空且不超过 8 MB 的存档。','Choose a nonempty save file of up to 8 MB.']
+};
+
+// A file handle can become stale between selection and import confirmation.
+// Keep OS errors separate from JSON, version and integrity errors.
+async function fromDevice<T>(file:File,read:()=>Promise<T>){
     if(!file.size||file.size>8000000)throw Error('INVALID_SAVE_SIZE');
-    const bytes=await file.arrayBuffer();
+    try{return await read()}
+    catch{throw Error('SAVE_FILE_UNREADABLE')}
+}
+
+export const readSaveFile=(file:File)=>fromDevice(file,()=>file.text());
+
+export async function readLegacyFile(file:File){
+    const bytes=await fromDevice(file,()=>file.arrayBuffer());
     let text:string;
     try{text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes)}
     catch{throw Error('BAD_JSON')}

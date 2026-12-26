@@ -1,7 +1,7 @@
 import {test,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {classifyColdStartError} from './src/use-game.js';
-import {protectedSource,readLegacyFile,shouldReleaseHeldAuto} from './src/legacy-transfer.js';
+import {protectedSource,readSaveFile,readLegacyFile,shouldReleaseHeldAuto} from './src/legacy-transfer.js';
 import {cityTitle,crewPortraitChain,orgEmblemArt,pickFulfilledActor,preemptedPairMember,resolveHearingMood,showOnTimeThanks} from './src/city-desk.js';
 import {defaultMemberMode} from './src/commission-workbench.js';
 import {saveSlotRows} from './src/dialog.js';
@@ -24,6 +24,19 @@ test('A01 · standalone browser and CLI use identical full content, original loa
     await expect(restoreBrowser(content,start)).rejects.toThrow('INCOMPATIBLE_SAVE');
     const r=await restoreBrowser(c,fixture('success'));
     expect(r.state.absoluteSlot).toBe(149);
+});
+test('A11 · unreadable files fail before parsing on both import paths',async()=>{
+    const text=fixture('start');
+    expect(await readSaveFile(new File([text],'valid.json'))).toBe(text);
+    for(const read of [readSaveFile,readLegacyFile]){
+        const missing=()=>Promise.reject(new DOMException('local file detail','NotFoundError'));
+        const bad=(size:number)=>Object.defineProperty(
+            Object.assign(new File(['{}'],'missing.json'),{text:missing,arrayBuffer:missing}),'size',{value:size});
+        await expect(read(bad(8000000))).rejects.toThrow(/^SAVE_FILE_UNREADABLE$/);
+        for(const size of [0,8000001])await expect(read(bad(size))).rejects.toThrow(/^INVALID_SAVE_SIZE$/);
+        await expect(read(new File(['{}'],'ok.json'))).resolves.toBe('{}');
+    }
+    await expect(readLegacyFile(new File([new Uint8Array([0xff])],'bad.json'))).rejects.toThrow(/^BAD_JSON$/);
 });
 test('A11 · protect the exact legacy record across rotations, never just the old slot label',async()=>{
     const text=fixture('start'),v=JSON.parse(text).baseSnapshot.v2;
