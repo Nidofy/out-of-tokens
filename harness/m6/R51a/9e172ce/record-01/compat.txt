@@ -1,0 +1,42 @@
+{
+  "target": "ac9d81c",
+  "version": "office-2-city-v5.1",
+  "rules": "3190f955db57148b324e0057f4c72912d87fd310d4527d61b2fcf52f98337c10",
+  "checks": [
+    {
+      "name": "start",
+      "oldVersion": "office-2-city-v5.1",
+      "nodeRejects": true,
+      "browserRejects": true,
+      "current": "0446723bd5bc1d92e0872fa7dfc8d3ed0329b8e048315fab1d70d73719909846"
+    },
+    {
+      "name": "success",
+      "oldVersion": "office-2-city-v5.1",
+      "nodeRejects": true,
+      "browserRejects": true,
+      "current": "97ce9c25996060b0d7fc465cace9d971692f5062f8752e7b7dcc9efc0dba9a77"
+    },
+    {
+      "name": "failure",
+      "oldVersion": "office-2-city-v5.1",
+      "nodeRejects": true,
+      "browserRejects": true,
+      "current": "4bed553df0ad4d776b594b8d409945527123cbea8ab276a16e8565aa4381e380"
+    },
+    {
+      "name": "decline",
+      "oldVersion": "office-2-city-v5.1",
+      "nodeRejects": true,
+      "browserRejects": true,
+      "current": "5368daf95223752507442a586d302fa127d02e93970bb69514c01e80bcb5f48d"
+    },
+    {
+      "name": "breach",
+      "oldVersion": "office-2-city-v5.1",
+      "nodeRejects": true,
+      "browserRejects": true,
+      "current": "acfb3d855add5c59ccd83ab7cdd6b067c3404334d708940fe39f1711dedc265e"
+    }
+  ]
+}
