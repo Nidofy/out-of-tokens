@@ -1,0 +1,23 @@
+ 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/sim-cli/city-freeze.test.ts > B01/X02 · timed fresh cash is the exact matrix cell and the worker cannot replace its command log
+Error: Test timed out in 45000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ apps/sim-cli/city-freeze.test.ts:12:1
+     10| import {simulateSeed,verifyOrigins} from './src/city-panel.js';
+     11|
+     12| test('B01/X02 · timed fresh cash is the exact matrix cell and the work…
+       | ^
+     13|     const seed=41,c=loadCityCandidate();
+     14|     const out=mkdtempSync(join(tmpdir(),'city-standard-'));
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 101 passed (102)
+      Tests  1 failed | 935 passed (936)
+   Start at  12:20:10
+   Duration  303.13s (transform 10.33s, setup 0ms, import 98.41s, tests 420.46s, environment 38ms)
+
+[ELIFECYCLE] Test failed. See above for more details.
+[ELIFECYCLE] Command failed with exit code 1.

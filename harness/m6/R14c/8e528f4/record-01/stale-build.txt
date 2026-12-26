@@ -1,0 +1,22 @@
+ 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/web/host-checkpoint.test.ts > read-only host check resolves a lost response, including an unsuccessful close, without an extra write
+TypeError: coord.checkpointHost is not a function
+ ❯ apps/web/host-checkpoint.test.ts:41:25
+     39|     expect(result.revision).toBe(1);
+     40|     expect(coord.currentStatus).toMatchObject({kind:'saved',savedAt:10…
+     41|     expect((await coord.checkpointHost()).kind).toBe('saved');
+       |                         ^
+     42|     expect((await coord.checkpointHost()).kind).toBe('saved');
+     43|     expect(posts).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 101 passed (102)
+      Tests  1 failed | 935 passed (936)
+   Start at  12:14:00
+   Duration  250.26s (transform 8.92s, setup 0ms, import 92.39s, tests 328.45s, environment 11ms)
+
+[ELIFECYCLE] Test failed. See above for more details.
+[ELIFECYCLE] Command failed with exit code 1.

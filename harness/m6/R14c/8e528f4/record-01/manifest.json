@@ -1,0 +1,20 @@
+{
+  "base": "7dbf0d2a6254539499c4c5d4919b58a336edfd0d",
+  "target": "8e528f40a85ddb1087c5b117c0c092153a5012a1",
+  "stage": "R14c",
+  "node": "v24.16.0",
+  "files": [
+    "apps/web/host-checkpoint.test.ts",
+    "apps/web/src/use-game.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "packages/oot-platform/src/checkpoint.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run apps/web/host-checkpoint.test.ts apps/web/host-reconcile.test.ts apps/sim-cli/experience-checkpoint.test.ts --maxWorkers=1"
+  ]
+}
