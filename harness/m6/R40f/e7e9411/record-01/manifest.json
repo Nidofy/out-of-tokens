@@ -1,0 +1,30 @@
+{
+  "base": "2a917d65697cd70c818a516917ce0d1c6614395c",
+  "target": "e7e941153d5b3093f7919330311ad3ec30c8fc5b",
+  "stage": "R40f",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-experience.test.ts",
+    "apps/sim-cli/city-routes.test.ts",
+    "apps/web/src/city-content.ts",
+    "apps/web/src/city-desk.tsx",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/scenarios/metro/breach.json",
+    "harness/m6/scenarios/metro/decline.json",
+    "harness/m6/scenarios/metro/failure.json",
+    "harness/m6/scenarios/metro/start.json",
+    "harness/m6/scenarios/metro/success.json",
+    "packages/oot-content/src/index.ts",
+    "packages/oot-persistence/src/legacy-export.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run apps/sim-cli/city-routes.test.ts",
+    "node harness/m6/scenarios/metro/fixtures.mjs",
+    "node harness/m6/scenarios/browser.mjs"
+  ]
+}
