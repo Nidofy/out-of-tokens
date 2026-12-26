@@ -30,6 +30,8 @@ class StorageFeedbackError extends Error {
  constructor(error:unknown){super(error instanceof Error?error.message:String(error));}
 }
 
+const readAfterSwitch=(storage:SaveStorage)=>storage instanceof HostSaves?storage.readAfterSwitch():storage.read('auto');
+
 export interface ManualSlotLoadParams {
  id:SaveSlot;
  confirmed:boolean;
@@ -82,7 +84,7 @@ export async function executeManualSlotLoad({
   ...(confirmed?{confirmed:true as const}:{}),
  });
  let autoRev=0,available=true;
- try{autoRev=(await storage.read('auto'))?.revision??0;}catch{available=false;}
+ try{autoRev=(await readAfterSwitch(storage))?.revision??0;}catch{available=false;}
  const snap=session.workerSnapshot();
  // Do not adopt an unrelated writer's revision during a protected switch.
  if(protectedAutoRev!==undefined)autoRev=protectedAutoRev;
@@ -295,15 +297,17 @@ export function useGame(){
   return {...raw,revision:live.revision,lineageId:live.lineageId};
  };
 
- const bindCoordinator=(expectedAutoRev:number):CheckpointCoordinator=>{
+ const bindCoordinator=(source:number|{loadedAuto:StoredSave}):CheckpointCoordinator=>{
+  const expectedAutoRev=typeof source==='number'?source:source.loadedAuto.revision;
   unsubRef.current?.();
   unsubRef.current=null;
   coordinatorRef.current?.dispose();
   if(!encoderRef.current)encoderRef.current=createSaveEncoder();
   lastKnownAutoRevRef.current=expectedAutoRev;
   revisions.current.auto=expectedAutoRev;
-  const coord=new CheckpointCoordinator(()=>session.checkpointSnapshot(),storage,expectedAutoRev,encoderRef.current);
+  const coord=new CheckpointCoordinator(()=>session.checkpointSnapshot(),storage,source,encoderRef.current);
   coordinatorRef.current=coord;
+  let hydrating=typeof source!=='number';
   unsubRef.current=coord.subscribe(status=>{
    if(held.current||!mountedRef.current||coord!==coordinatorRef.current||status.lineageId!==session.lineageId)return;
    if(status.kind==='paused'){
@@ -322,6 +326,7 @@ export function useGame(){
     return;
    }
    if(status.kind==='saved'){
+    if(hydrating){setSaveStatus(mapCoordinatorStatus(status));return;}
     const live=session.workerSnapshot();
     if(matchesRevision(status,live)){
      paused.current=false;
@@ -340,6 +345,7 @@ export function useGame(){
    }
    setSaveStatus(mapCoordinatorStatus(status));
   });
+  hydrating=false;
   return coord;
  };
 
@@ -400,8 +406,7 @@ export function useGame(){
      writeSlotLineage('auto',session.lineageId,!!lab);
      setLineageId(session.lineageId);
      setView(session.view);
-     bindCoordinator(auto.revision);
-     setSaveStatus({kind:'saved',revision:session.workerSnapshot().revision,lineageId:session.lineageId,savedAt:auto.savedAt});
+     bindCoordinator({loadedAuto:auto});
      if(auto.lineageReset)report('LINEAGE_RESET',{surface:'global'},false);
     }else{
      writeSlotLineage('auto',session.lineageId,!!lab);
@@ -496,7 +501,7 @@ export function useGame(){
 
   let autoRev=0;
   if(!storageUnavailableRef.current){
-   try{autoRev=(await storage.read('auto'))?.revision??0;}
+   try{autoRev=(await readAfterSwitch(storage))?.revision??0;}
    catch{storageUnavailableRef.current=true;}
   }
   paused.current=false;
@@ -612,7 +617,7 @@ export function useGame(){
    ...(confirmed?{confirmed:true as const}:{}),
   });
   let autoRev=0,available=true;
-  try{autoRev=(await storage.read('auto'))?.revision??0;}catch{available=false;}
+  try{autoRev=(await readAfterSwitch(storage))?.revision??0;}catch{available=false;}
   paused.current=!available;
   storageUnavailableRef.current=!available;
   importedUnsavedRef.current=true;

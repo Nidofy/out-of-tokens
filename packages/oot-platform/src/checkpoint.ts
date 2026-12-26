@@ -1,5 +1,5 @@
 import { HostSaves, type SaveStorage } from './host-storage.js';
-import type { WritePolicy } from './storage.js';
+import type { StoredSave, WritePolicy } from './storage.js';
 import { defaultSaveEncoder, matchesRevision } from './checkpoint-contract.js';
 import type { CheckpointSnapshot, CheckpointReason, SaveEncoder, SaveStatus } from './checkpoint-contract.js';
 
@@ -9,6 +9,9 @@ export class CheckpointCoordinator {
     private pending: Pending | null = null;
     private active: Promise<void> | null = null;
     private expectedRevision: number;
+    // A cold import may have noncanonical whitespace. Keep its exact text only
+    // while the imported revision remains current, never across a new command.
+    private loadedHostText: string | undefined;
     // Keep only the uncertain host POST, including an older day boundary.
     // The current pending snapshot can already include later commands.
     private unconfirmed: { text: string; revision: number } | null = null;
@@ -20,10 +23,20 @@ export class CheckpointCoordinator {
     private boundaries: { revision: number; commandCount: number }[] = [];
     private readonly external = () => this.pause('external-change');
     constructor(private readonly capture: () => CheckpointSnapshot, private readonly storage: SaveStorage,
-        expectedRevision: number, private readonly encoder: SaveEncoder = defaultSaveEncoder) {
+        source: number | { loadedAuto: StoredSave }, private readonly encoder: SaveEncoder = defaultSaveEncoder) {
         const snapshot = capture();
-        this.expectedRevision = expectedRevision;
-        this.status = { ...this.identity(snapshot), kind: 'idle' };
+        // Revision-only bindings include fresh sessions and manual switches.
+        // Only a successful import of this very autosave acknowledges its contents.
+        if (typeof source === 'number') {
+            this.expectedRevision = source;
+            this.status = { ...this.identity(snapshot), kind: 'idle' };
+        } else {
+            const row = source.loadedAuto;
+            if (row.id !== 'auto' || !Number.isSafeInteger(row.revision) || row.revision < 1) throw Error('INVALID_AUTOSAVE');
+            this.expectedRevision = row.revision;
+            if (storage instanceof HostSaves) this.loadedHostText = row.text;
+            this.status = { ...this.identity(snapshot), kind: 'saved', savedAt: row.savedAt };
+        }
         storage.onExternalChange = this.external;
     }
     private identity(s: CheckpointSnapshot) {
@@ -46,6 +59,7 @@ export class CheckpointCoordinator {
         const snapshot = this.capture();
         if (snapshot.lineageId !== this.lineageId) throw Error('LINEAGE_CHANGED');
         if (snapshot.revision < this.status.revision) throw Error('STALE_CHECKPOINT');
+        this.loadedHostText = undefined;
         const policy = reason === 'command' || reason === 'host-checkpoint' ? 'checkpoint' : 'boundary';
         // Preserve boundaries as log-prefix markers, not extra retained State snapshots.
         if (policy === 'boundary' && snapshot.revision > this.lastBoundaryRevision) {
@@ -92,6 +106,10 @@ export class CheckpointCoordinator {
      * unchanged host save by reading it instead of rotating away two backups. */
     async checkpointHost(): Promise<SaveStatus> {
         if (!(this.storage instanceof HostSaves)) throw Error('NOT_HOST_STORAGE');
+        if (this.active || this.pending) {
+            const flushed = await this.drain();
+            if (!this.canSwitchWithoutConfirm) return flushed;
+        }
         if (this.status.kind === 'saved' && matchesRevision(this.status, this.capture())) {
             await this.reconcileHost();
             const checked = this.currentStatus;
@@ -112,11 +130,13 @@ export class CheckpointCoordinator {
             if (before.lineageId !== this.lineageId) throw Error('LINEAGE_CHANGED');
             const attempt = this.unconfirmed;
             const revision = attempt?.revision ?? before.revision;
+            const loaded = matchesRevision(this.status, before) ? this.loadedHostText : undefined;
             if (empty && this.expectedRevision !== 0) throw Error('SAVE_CONFLICT');
             const result = empty
                 ? { rows: await this.storage.reconcileEmpty(), revision: 0, committed: false }
                 : await this.storage.reconcile('auto', this.expectedRevision,
-                    attempt?.text ?? await this.encoder.encode(before.input));
+                    attempt?.text ?? loaded ?? await this.encoder.encode(before.input));
+            if (loaded !== undefined && !result.committed) throw Error('SAVE_CONFLICT');
             const live = this.capture();
             if (this.disposed || live.lineageId !== this.lineageId) throw Error('LINEAGE_CHANGED');
             if (result.committed) {
@@ -126,9 +146,12 @@ export class CheckpointCoordinator {
             this.expectedRevision = result.revision;
             this.unconfirmed = null;
             const row = result.rows.find(r => r?.id === 'auto');
-            this.publish(result.committed && row && live.revision === revision
-                ? { ...this.identity(live), kind: 'saved', savedAt: row.savedAt }
-                : { ...this.identity(live), kind: 'dirty' });
+            if (result.committed && row && live.revision === revision) {
+                // A read-only close is not a new save. Avoid triggering the UI's
+                // post-save slot refresh just as the host unloads the frame.
+                if (this.status.kind !== 'saved' || !matchesRevision(this.status, live) || this.status.savedAt !== row.savedAt)
+                    this.publish({ ...this.identity(live), kind: 'saved', savedAt: row.savedAt });
+            } else this.publish({ ...this.identity(live), kind: 'dirty' });
             return result;
         } catch (error) {
             if (error instanceof Error && error.message === 'SAVE_CONFLICT') this.pause('conflict');

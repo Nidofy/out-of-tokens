@@ -14,7 +14,10 @@ export class HostSaves implements SaveStorage {
   this.lifetime.signal.throwIfAborted();const p=this.request(this.endpoint,{...init,credentials:'same-origin',redirect:'error',cache:'no-store',signal:AbortSignal.any([this.lifetime.signal,AbortSignal.timeout(10000)])}).then(async r=>{const b=await r.json() as {error?:string;records?:(StoredSave|null)[];revision?:number};if(!r.ok)throw Error(b.error??'HOST_ERROR');return b;});this.pending.add(p);try{return await p;}finally{this.pending.delete(p);}
  }
  async list(){const rows=(await this.call()).records;if(!Array.isArray(rows)||rows.length!==saveSlots.length||rows.some((r,i)=>r!==null&&(!r||r.id!==saveSlots[i]||typeof r.text!=='string'||!Number.isSafeInteger(r.revision)||r.revision<1)))throw Error('INVALID_HOST_RESPONSE');return Promise.all(rows.map(r=>r?this.lineageMap.restore(r):null));}
- async read(id:SaveSlot){if(!saveSlots.includes(id))throw Error('INVALID_SLOT');const rows=await this.list();this.uncertain=false;return rows.find(r=>r?.id===id)??null;}
+ async read(id:SaveSlot){if(!saveSlots.includes(id))throw Error('INVALID_SLOT');const rows=await this.list();return rows.find(r=>r?.id===id)??null;}
+ // A preview or a cancelled selection must not unlock an uncertain POST.
+ // Use only after committing a different session and abandoning its old queue.
+ async readAfterSwitch(){const auto=await this.read('auto');this.uncertain=false;return auto;}
  async reconcileEmpty(){const rows=await this.list();if(rows.some(Boolean))throw Error('EXISTING_SAVE');this.uncertain=false;return rows;}
  async reconcile(id:WritableSlot,expectedRevision:number,text:string){
   const rows=await this.list(),row=rows.find(r=>r?.id===id)??null,revision=row?.revision??0;

@@ -84,3 +84,119 @@ test('opening the slot list never makes another writer’s revision into an acce
     expect(()=>coord.dispose()).toThrow('CHECKPOINT_PENDING');
     await coord.abandonPending(true);coord.dispose();await host.close();
 });
+
+async function boot() {
+    const g=new GameSession(loadFullContent(),41);
+    expect(g.send({type:'advance'}).error).toBeNull();
+    const row={id:'auto' as const,text:JSON.stringify(JSON.parse(await g.exportSave()),null,2),revision:7,savedAt:300};
+    const session=new GameSession(loadFullContent(),41);
+    await session.importSave(row.text);
+    let remote={...row};
+    const posts:number[]=[];
+    let reads=0;
+    const host=new HostSaves(async(_input,init)=>{
+        if(init?.method==='POST'){
+            const {text,expectedRevision}=JSON.parse(String(init.body));
+            posts.push(expectedRevision);
+            remote={...remote,text,revision:remote.revision+1};
+            return Response.json({revision:remote.revision});
+        }
+        reads++;
+        return Response.json({records:[null,null,null,remote,null,null,null,null,null]});
+    });
+    const capture=()=>session.checkpointSnapshot();
+    return {session,host,capture,row,posts,reads:()=>reads,replace:(text:string,revision:number)=>{remote={...row,text,revision};}};
+}
+
+test('cold-loaded host saves survive five closes and a disposal each without rotating a single backup',async()=>{
+    const {host,capture,row,posts,reads}=await boot();
+    for(let i=0;i<5;i++){
+        const coord=new CheckpointCoordinator(capture,host,{loadedAuto:row});
+        expect(coord.currentStatus).toMatchObject({kind:'saved',savedAt:300});
+        for(let j=0;j<2;j++)expect((await coord.checkpointHost()).kind).toBe('saved');
+        coord.dispose();
+    }
+    expect(posts).toEqual([]);
+    expect(reads()).toBe(10);
+    await host.close();
+});
+
+test.each([7,8])('unchanged cold session cannot acknowledge or replace different host text at revision %i',async rev=>{
+    const {host,capture,row,posts,replace}=await boot();
+    const coord=new CheckpointCoordinator(capture,host,{loadedAuto:row});
+    replace('changed externally',rev);
+    await expect(coord.checkpointHost()).rejects.toThrow('SAVE_CONFLICT');
+    expect(coord.currentStatus).toMatchObject({kind:'paused',cause:'conflict'});
+    expect(posts).toEqual([]);
+    coord.dispose();await host.close();
+});
+
+test('a positive CAS revision alone is not evidence that a switched file was already saved',async()=>{
+    const {host,capture,row,posts}=await boot();
+    expect(()=>new CheckpointCoordinator(capture,host,{loadedAuto:{...row,id:'manual-1'}})).toThrow('INVALID_AUTOSAVE');
+    const coord=new CheckpointCoordinator(capture,host,row.revision);
+    expect(coord.currentStatus.kind).toBe('idle');
+    expect((await coord.checkpointHost()).kind).toBe('saved');
+    expect(posts).toEqual([7]);
+    coord.dispose();await host.close();
+});
+
+test('a close while encoding a new command joins its pending write',async()=>{
+    const {host,capture,row,posts,session}=await boot();
+    const coord=new CheckpointCoordinator(capture,host,{loadedAuto:row});
+    expect(session.send({type:'advance'}).error).toBeNull();
+    let onSaving!:()=>void;
+    const started=new Promise<void>(resolve=>{onSaving=resolve;});
+    coord.subscribe(status=>{if(status.kind==='saving')onSaving();});
+    coord.enqueue('command');
+    await started;
+    expect((await coord.checkpointHost()).kind).toBe('saved');
+    expect((await coord.checkpointHost()).kind).toBe('saved');
+    expect(posts).toEqual([7]);
+    coord.dispose();await host.close();
+});
+
+test('preview and cancel cannot unlock an uncertain write before reconciliation',async()=>{
+    const {session,host,capture,row,posts}=await boot();
+    const original=host.write.bind(host);
+    const interrupted=new HostSaves(async(_url,init)=>{
+        if(init?.method==='POST'){
+            const {text,expectedRevision}=JSON.parse(String(init.body));
+            if(attempts++===0)throw Error('OFFLINE');
+            await original('auto',text,expectedRevision);
+            throw Error('LOST_RESPONSE');
+        }
+        return Response.json({records:await host.list()});
+    });
+    let attempts=0;
+    const coord=new CheckpointCoordinator(capture,interrupted,{loadedAuto:row});
+    const advance=()=>{
+        expect(session.send({type:'advance'}).error).toBeNull();
+        coord.enqueue('command');
+    };
+    advance();
+    expect((await coord.drain()).kind).toBe('error');
+    advance();
+    expect((await interrupted.read('auto'))?.revision).toBe(7);
+    expect(await coord.retry()).toMatchObject({kind:'error',code:'WRITE_UNCERTAIN'});
+    expect(attempts).toBe(1);
+    expect((await coord.reconcileHost()).committed).toBe(false);
+    expect((await coord.retry()).kind).toBe('error');
+    expect(attempts).toBe(2);
+    expect((await coord.reconcileHost()).committed).toBe(true);
+    expect((await coord.checkpointHost()).kind).toBe('saved');
+    expect(posts).toEqual([7]);
+    expect(JSON.parse((await host.read('auto'))!.text).commands).toHaveLength(3);
+    coord.dispose();await interrupted.close();await host.close();
+});
+test('only the post-switch read may release a discarded session’s uncertain request',async()=>{
+    const {host,coord,advance,posts}=fixture('before');
+    advance();await coord.drain();
+    expect(await host.read('manual-1')).toBeNull();
+    await expect(host.write('auto','ignored',0)).rejects.toThrow('WRITE_UNCERTAIN');
+    await coord.abandonPending(true);coord.dispose();
+    expect(await host.readAfterSwitch()).toBeNull();
+    expect(await host.write('auto','new session',0)).toBe(1);
+    expect(posts).toHaveLength(2);
+    await host.close();
+});

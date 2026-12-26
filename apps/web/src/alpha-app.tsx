@@ -141,7 +141,7 @@ Object.assign(messages,officeErrors,actionErrors,{
  RECONCILED:['自动档已只读核对，当前进度保留；可以继续保存。','Autosave reconciled. Current progress is preserved.'],
  RECONCILED_EMPTY:['宿主确认所有槽位为空，可以重新保存。','Host confirmed empty slots. You may save again.'],
  EXISTING_SAVE:['宿主已有存档，请显式载入，不覆盖。','A save exists. Load it explicitly before writing.'],
- WRITE_UNCERTAIN:['上次写入结果不确定，请先载入最新档对账；也可导出当前进度。','Write outcome unknown. Load the latest save to reconcile, or export current progress.'],
+ WRITE_UNCERTAIN:['上次宿主写入结果未知。请先点「只读核对自动档」，也可导出当前进度。','Host write unconfirmed. Select Reconcile autosave or export current progress.'],
  Restarted:['新的工作室，新的开始。','A new studio, a new start.'],
  ENDING_FINISHED:['本周目已结束，可选择继续无尽经营。','This run has ended. Continue in endless mode.'],
  CHALLENGE_TEAM:['队伍不符合本周挑战，请调整版本或部署方式。','Adjust versions or deployment for this weekly challenge.'],
