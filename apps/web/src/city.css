@@ -28,7 +28,8 @@
   --metro-stale-bg: #332e2a;
   --metro-stale-ink: #b8aa9b;
   --metro-offered: #e5c17b;
-  --metro-signed-ring: #8bc29a;
+  /* The double border touches both dark paper and a light stamp. */
+  --metro-signed-ring: #438b6d;
   --metro-signed-bg: #f4efd9;
   --metro-signed-ink: #8f2d19;
   --metro-copper: #e8bd80;
