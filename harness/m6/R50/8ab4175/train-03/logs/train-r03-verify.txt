@@ -1,0 +1,29 @@
+{
+  "candidate": "8ab4175144438e2139d6c1d19822b8f9660b4657",
+  "range": [
+    260001,
+    260300
+  ],
+  "rows": 13500,
+  "missing": 0,
+  "inventory": "fb40a64e1b336192f15639fba15c8c69484c02c7845574d49a910a584feb0e43",
+  "recordedReplays": 90,
+  "archivedReplays": [
+    "260001-chapter2-intel.json.gz",
+    "260001-chapter4-warm.json.gz",
+    "260001-natural-cash.json.gz",
+    "260001-stress-risk.json.gz"
+  ],
+  "rawMatrix": true,
+  "rawStudies": true,
+  "branches": {
+    "inventory": "1f4ec5d4125c2788b6beec97ae4da8fe735aebd92252306e21e346f8808c5c31",
+    "reports": 16,
+    "counts": {
+      "controls": 1200,
+      "forks": 1503,
+      "swaps": 2572,
+      "unavailable": 22
+    }
+  }
+}

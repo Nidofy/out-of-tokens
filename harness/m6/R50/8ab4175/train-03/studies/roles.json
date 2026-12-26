@@ -1,0 +1,5402 @@
+{
+  "natural/cash/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 21521,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 44917,
+    "zeroWork": 0
+  },
+  "natural/cash/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14399,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 41192,
+    "zeroWork": 0
+  },
+  "natural/cash/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14975,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 50448,
+    "zeroWork": 0
+  },
+  "natural/cash/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14493,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 49666,
+    "zeroWork": 0
+  },
+  "natural/cash/gpt": {
+    "sessions": 300,
+    "slots": 51013,
+    "work": 14104,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 33858,
+    "zeroWork": 0
+  },
+  "natural/cash/kimi": {
+    "sessions": 300,
+    "slots": 50039,
+    "work": 14044,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 25451,
+    "zeroWork": 0
+  },
+  "natural/cash/claude": {
+    "sessions": 300,
+    "slots": 48874,
+    "work": 10965,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 27534,
+    "zeroWork": 0
+  },
+  "natural/cash/gemini": {
+    "sessions": 300,
+    "slots": 42994,
+    "work": 12626,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 27839,
+    "zeroWork": 0
+  },
+  "natural/cash/grok": {
+    "sessions": 300,
+    "slots": 41907,
+    "work": 3192,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 36406,
+    "zeroWork": 0
+  },
+  "natural/cash/minimax": {
+    "sessions": 300,
+    "slots": 39767,
+    "work": 5761,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 31855,
+    "zeroWork": 0
+  },
+  "natural/cash/seedance": {
+    "sessions": 300,
+    "slots": 37261,
+    "work": 5996,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 29274,
+    "zeroWork": 0
+  },
+  "natural/cash/glm": {
+    "sessions": 296,
+    "slots": 22923,
+    "work": 5211,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 14079,
+    "zeroWork": 2
+  },
+  "natural/blind/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 21984,
+    "city": 1210,
+    "report": 0,
+    "defense": 13,
+    "recovery": 44522,
+    "zeroWork": 0
+  },
+  "natural/blind/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15500,
+    "city": 948,
+    "report": 0,
+    "defense": 31,
+    "recovery": 40064,
+    "zeroWork": 0
+  },
+  "natural/blind/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16455,
+    "city": 2024,
+    "report": 0,
+    "defense": 31,
+    "recovery": 48920,
+    "zeroWork": 0
+  },
+  "natural/blind/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15276,
+    "city": 1584,
+    "report": 0,
+    "defense": 34,
+    "recovery": 48825,
+    "zeroWork": 0
+  },
+  "natural/blind/gpt": {
+    "sessions": 300,
+    "slots": 51013,
+    "work": 14107,
+    "city": 650,
+    "report": 0,
+    "defense": 153,
+    "recovery": 33706,
+    "zeroWork": 0
+  },
+  "natural/blind/kimi": {
+    "sessions": 300,
+    "slots": 50039,
+    "work": 13654,
+    "city": 1880,
+    "report": 0,
+    "defense": 118,
+    "recovery": 25950,
+    "zeroWork": 0
+  },
+  "natural/blind/claude": {
+    "sessions": 300,
+    "slots": 48874,
+    "work": 11061,
+    "city": 33,
+    "report": 0,
+    "defense": 943,
+    "recovery": 26386,
+    "zeroWork": 0
+  },
+  "natural/blind/gemini": {
+    "sessions": 300,
+    "slots": 42898,
+    "work": 12877,
+    "city": 1095,
+    "report": 0,
+    "defense": 50,
+    "recovery": 27505,
+    "zeroWork": 0
+  },
+  "natural/blind/grok": {
+    "sessions": 300,
+    "slots": 41686,
+    "work": 4822,
+    "city": 471,
+    "report": 0,
+    "defense": 4,
+    "recovery": 34534,
+    "zeroWork": 0
+  },
+  "natural/blind/minimax": {
+    "sessions": 300,
+    "slots": 39486,
+    "work": 7121,
+    "city": 870,
+    "report": 0,
+    "defense": 32,
+    "recovery": 30191,
+    "zeroWork": 0
+  },
+  "natural/blind/seedance": {
+    "sessions": 300,
+    "slots": 37174,
+    "work": 6457,
+    "city": 333,
+    "report": 0,
+    "defense": 0,
+    "recovery": 28726,
+    "zeroWork": 0
+  },
+  "natural/blind/glm": {
+    "sessions": 297,
+    "slots": 22751,
+    "work": 5860,
+    "city": 392,
+    "report": 0,
+    "defense": 0,
+    "recovery": 13296,
+    "zeroWork": 1
+  },
+  "natural/lean/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 21826,
+    "city": 708,
+    "report": 0,
+    "defense": 16,
+    "recovery": 44625,
+    "zeroWork": 0
+  },
+  "natural/lean/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15094,
+    "city": 705,
+    "report": 0,
+    "defense": 25,
+    "recovery": 40476,
+    "zeroWork": 0
+  },
+  "natural/lean/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15757,
+    "city": 1324,
+    "report": 0,
+    "defense": 39,
+    "recovery": 49626,
+    "zeroWork": 0
+  },
+  "natural/lean/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14669,
+    "city": 1043,
+    "report": 0,
+    "defense": 27,
+    "recovery": 49447,
+    "zeroWork": 0
+  },
+  "natural/lean/gpt": {
+    "sessions": 300,
+    "slots": 51013,
+    "work": 14358,
+    "city": 177,
+    "report": 0,
+    "defense": 179,
+    "recovery": 33431,
+    "zeroWork": 0
+  },
+  "natural/lean/kimi": {
+    "sessions": 300,
+    "slots": 50039,
+    "work": 13329,
+    "city": 1555,
+    "report": 0,
+    "defense": 89,
+    "recovery": 26241,
+    "zeroWork": 0
+  },
+  "natural/lean/claude": {
+    "sessions": 300,
+    "slots": 48874,
+    "work": 11036,
+    "city": 1,
+    "report": 0,
+    "defense": 948,
+    "recovery": 26458,
+    "zeroWork": 0
+  },
+  "natural/lean/gemini": {
+    "sessions": 300,
+    "slots": 42899,
+    "work": 12578,
+    "city": 246,
+    "report": 0,
+    "defense": 59,
+    "recovery": 27770,
+    "zeroWork": 0
+  },
+  "natural/lean/grok": {
+    "sessions": 300,
+    "slots": 41723,
+    "work": 4097,
+    "city": 135,
+    "report": 0,
+    "defense": 9,
+    "recovery": 35304,
+    "zeroWork": 1
+  },
+  "natural/lean/minimax": {
+    "sessions": 300,
+    "slots": 39395,
+    "work": 6458,
+    "city": 240,
+    "report": 0,
+    "defense": 41,
+    "recovery": 30763,
+    "zeroWork": 0
+  },
+  "natural/lean/seedance": {
+    "sessions": 300,
+    "slots": 36945,
+    "work": 6131,
+    "city": 83,
+    "report": 0,
+    "defense": 0,
+    "recovery": 28836,
+    "zeroWork": 0
+  },
+  "natural/lean/glm": {
+    "sessions": 298,
+    "slots": 22831,
+    "work": 5788,
+    "city": 444,
+    "report": 0,
+    "defense": 0,
+    "recovery": 13431,
+    "zeroWork": 0
+  },
+  "natural/tech/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 21929,
+    "city": 1063,
+    "report": 0,
+    "defense": 15,
+    "recovery": 44607,
+    "zeroWork": 0
+  },
+  "natural/tech/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15127,
+    "city": 843,
+    "report": 0,
+    "defense": 19,
+    "recovery": 40437,
+    "zeroWork": 0
+  },
+  "natural/tech/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16162,
+    "city": 1811,
+    "report": 0,
+    "defense": 27,
+    "recovery": 49223,
+    "zeroWork": 0
+  },
+  "natural/tech/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14787,
+    "city": 1496,
+    "report": 0,
+    "defense": 28,
+    "recovery": 49311,
+    "zeroWork": 0
+  },
+  "natural/tech/gpt": {
+    "sessions": 300,
+    "slots": 51013,
+    "work": 13983,
+    "city": 369,
+    "report": 0,
+    "defense": 176,
+    "recovery": 33796,
+    "zeroWork": 0
+  },
+  "natural/tech/kimi": {
+    "sessions": 300,
+    "slots": 50039,
+    "work": 13777,
+    "city": 1962,
+    "report": 0,
+    "defense": 117,
+    "recovery": 25851,
+    "zeroWork": 0
+  },
+  "natural/tech/claude": {
+    "sessions": 300,
+    "slots": 48874,
+    "work": 11287,
+    "city": 25,
+    "report": 0,
+    "defense": 919,
+    "recovery": 26170,
+    "zeroWork": 0
+  },
+  "natural/tech/gemini": {
+    "sessions": 300,
+    "slots": 42879,
+    "work": 12611,
+    "city": 597,
+    "report": 0,
+    "defense": 68,
+    "recovery": 27712,
+    "zeroWork": 0
+  },
+  "natural/tech/grok": {
+    "sessions": 300,
+    "slots": 41663,
+    "work": 4396,
+    "city": 223,
+    "report": 0,
+    "defense": 5,
+    "recovery": 34942,
+    "zeroWork": 1
+  },
+  "natural/tech/minimax": {
+    "sessions": 300,
+    "slots": 39609,
+    "work": 6998,
+    "city": 533,
+    "report": 0,
+    "defense": 30,
+    "recovery": 30431,
+    "zeroWork": 0
+  },
+  "natural/tech/seedance": {
+    "sessions": 300,
+    "slots": 37266,
+    "work": 6339,
+    "city": 132,
+    "report": 0,
+    "defense": 0,
+    "recovery": 28931,
+    "zeroWork": 0
+  },
+  "natural/tech/glm": {
+    "sessions": 297,
+    "slots": 22698,
+    "work": 5875,
+    "city": 343,
+    "report": 0,
+    "defense": 0,
+    "recovery": 13213,
+    "zeroWork": 0
+  },
+  "natural/intel/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 21971,
+    "city": 1265,
+    "report": 34,
+    "defense": 11,
+    "recovery": 44514,
+    "zeroWork": 0
+  },
+  "natural/intel/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15435,
+    "city": 970,
+    "report": 9,
+    "defense": 19,
+    "recovery": 40094,
+    "zeroWork": 0
+  },
+  "natural/intel/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16581,
+    "city": 1862,
+    "report": 16,
+    "defense": 29,
+    "recovery": 48775,
+    "zeroWork": 0
+  },
+  "natural/intel/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15143,
+    "city": 1567,
+    "report": 15,
+    "defense": 37,
+    "recovery": 48929,
+    "zeroWork": 0
+  },
+  "natural/intel/gpt": {
+    "sessions": 300,
+    "slots": 51013,
+    "work": 13975,
+    "city": 623,
+    "report": 63,
+    "defense": 151,
+    "recovery": 33772,
+    "zeroWork": 0
+  },
+  "natural/intel/kimi": {
+    "sessions": 300,
+    "slots": 50039,
+    "work": 13803,
+    "city": 2057,
+    "report": 410,
+    "defense": 117,
+    "recovery": 25420,
+    "zeroWork": 0
+  },
+  "natural/intel/claude": {
+    "sessions": 300,
+    "slots": 48874,
+    "work": 10905,
+    "city": 37,
+    "report": 545,
+    "defense": 937,
+    "recovery": 25958,
+    "zeroWork": 0
+  },
+  "natural/intel/gemini": {
+    "sessions": 300,
+    "slots": 42887,
+    "work": 12704,
+    "city": 1077,
+    "report": 47,
+    "defense": 56,
+    "recovery": 27604,
+    "zeroWork": 0
+  },
+  "natural/intel/grok": {
+    "sessions": 300,
+    "slots": 41647,
+    "work": 4874,
+    "city": 434,
+    "report": 3,
+    "defense": 3,
+    "recovery": 34459,
+    "zeroWork": 0
+  },
+  "natural/intel/minimax": {
+    "sessions": 300,
+    "slots": 39535,
+    "work": 7172,
+    "city": 941,
+    "report": 27,
+    "defense": 42,
+    "recovery": 30147,
+    "zeroWork": 0
+  },
+  "natural/intel/seedance": {
+    "sessions": 300,
+    "slots": 37193,
+    "work": 6543,
+    "city": 378,
+    "report": 0,
+    "defense": 0,
+    "recovery": 28659,
+    "zeroWork": 0
+  },
+  "natural/intel/glm": {
+    "sessions": 298,
+    "slots": 22341,
+    "work": 5712,
+    "city": 381,
+    "report": 0,
+    "defense": 0,
+    "recovery": 13095,
+    "zeroWork": 1
+  },
+  "natural/risk/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 22152,
+    "city": 1414,
+    "report": 0,
+    "defense": 17,
+    "recovery": 44356,
+    "zeroWork": 0
+  },
+  "natural/risk/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15697,
+    "city": 1332,
+    "report": 0,
+    "defense": 51,
+    "recovery": 39848,
+    "zeroWork": 0
+  },
+  "natural/risk/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16730,
+    "city": 2545,
+    "report": 0,
+    "defense": 50,
+    "recovery": 48629,
+    "zeroWork": 0
+  },
+  "natural/risk/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15430,
+    "city": 1906,
+    "report": 0,
+    "defense": 44,
+    "recovery": 48655,
+    "zeroWork": 0
+  },
+  "natural/risk/gpt": {
+    "sessions": 300,
+    "slots": 51013,
+    "work": 13889,
+    "city": 536,
+    "report": 0,
+    "defense": 148,
+    "recovery": 33921,
+    "zeroWork": 0
+  },
+  "natural/risk/kimi": {
+    "sessions": 300,
+    "slots": 50039,
+    "work": 13733,
+    "city": 2060,
+    "report": 0,
+    "defense": 128,
+    "recovery": 25849,
+    "zeroWork": 0
+  },
+  "natural/risk/claude": {
+    "sessions": 300,
+    "slots": 48874,
+    "work": 11484,
+    "city": 75,
+    "report": 0,
+    "defense": 885,
+    "recovery": 26001,
+    "zeroWork": 0
+  },
+  "natural/risk/gemini": {
+    "sessions": 300,
+    "slots": 42827,
+    "work": 12834,
+    "city": 1214,
+    "report": 0,
+    "defense": 63,
+    "recovery": 27479,
+    "zeroWork": 0
+  },
+  "natural/risk/grok": {
+    "sessions": 300,
+    "slots": 41626,
+    "work": 4996,
+    "city": 520,
+    "report": 0,
+    "defense": 4,
+    "recovery": 34307,
+    "zeroWork": 0
+  },
+  "natural/risk/minimax": {
+    "sessions": 300,
+    "slots": 39508,
+    "work": 7178,
+    "city": 963,
+    "report": 0,
+    "defense": 61,
+    "recovery": 30128,
+    "zeroWork": 0
+  },
+  "natural/risk/seedance": {
+    "sessions": 300,
+    "slots": 37154,
+    "work": 6588,
+    "city": 379,
+    "report": 0,
+    "defense": 16,
+    "recovery": 28564,
+    "zeroWork": 0
+  },
+  "natural/risk/glm": {
+    "sessions": 297,
+    "slots": 22443,
+    "work": 5851,
+    "city": 570,
+    "report": 0,
+    "defense": 0,
+    "recovery": 13033,
+    "zeroWork": 2
+  },
+  "natural/trust/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 22185,
+    "city": 1103,
+    "report": 0,
+    "defense": 13,
+    "recovery": 44336,
+    "zeroWork": 0
+  },
+  "natural/trust/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15484,
+    "city": 871,
+    "report": 0,
+    "defense": 28,
+    "recovery": 40062,
+    "zeroWork": 0
+  },
+  "natural/trust/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16717,
+    "city": 1841,
+    "report": 0,
+    "defense": 35,
+    "recovery": 48653,
+    "zeroWork": 0
+  },
+  "natural/trust/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15133,
+    "city": 1593,
+    "report": 0,
+    "defense": 36,
+    "recovery": 48968,
+    "zeroWork": 0
+  },
+  "natural/trust/gpt": {
+    "sessions": 300,
+    "slots": 51013,
+    "work": 14001,
+    "city": 601,
+    "report": 0,
+    "defense": 160,
+    "recovery": 33808,
+    "zeroWork": 0
+  },
+  "natural/trust/kimi": {
+    "sessions": 300,
+    "slots": 50039,
+    "work": 13461,
+    "city": 1838,
+    "report": 0,
+    "defense": 114,
+    "recovery": 26125,
+    "zeroWork": 0
+  },
+  "natural/trust/claude": {
+    "sessions": 300,
+    "slots": 48874,
+    "work": 11143,
+    "city": 16,
+    "report": 0,
+    "defense": 929,
+    "recovery": 26318,
+    "zeroWork": 0
+  },
+  "natural/trust/gemini": {
+    "sessions": 300,
+    "slots": 42898,
+    "work": 12770,
+    "city": 1102,
+    "report": 0,
+    "defense": 51,
+    "recovery": 27623,
+    "zeroWork": 0
+  },
+  "natural/trust/grok": {
+    "sessions": 300,
+    "slots": 41686,
+    "work": 4937,
+    "city": 499,
+    "report": 0,
+    "defense": 4,
+    "recovery": 34431,
+    "zeroWork": 0
+  },
+  "natural/trust/minimax": {
+    "sessions": 300,
+    "slots": 39487,
+    "work": 7060,
+    "city": 876,
+    "report": 0,
+    "defense": 34,
+    "recovery": 30251,
+    "zeroWork": 0
+  },
+  "natural/trust/seedance": {
+    "sessions": 300,
+    "slots": 37181,
+    "work": 6411,
+    "city": 336,
+    "report": 0,
+    "defense": 0,
+    "recovery": 28779,
+    "zeroWork": 0
+  },
+  "natural/trust/glm": {
+    "sessions": 296,
+    "slots": 22424,
+    "work": 5550,
+    "city": 398,
+    "report": 0,
+    "defense": 1,
+    "recovery": 13329,
+    "zeroWork": 0
+  },
+  "natural/open/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 21839,
+    "city": 983,
+    "report": 0,
+    "defense": 12,
+    "recovery": 44690,
+    "zeroWork": 0
+  },
+  "natural/open/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15170,
+    "city": 949,
+    "report": 0,
+    "defense": 31,
+    "recovery": 40383,
+    "zeroWork": 0
+  },
+  "natural/open/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16084,
+    "city": 1785,
+    "report": 0,
+    "defense": 30,
+    "recovery": 49303,
+    "zeroWork": 0
+  },
+  "natural/open/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14857,
+    "city": 1429,
+    "report": 0,
+    "defense": 35,
+    "recovery": 49245,
+    "zeroWork": 0
+  },
+  "natural/open/gpt": {
+    "sessions": 300,
+    "slots": 51013,
+    "work": 14294,
+    "city": 15,
+    "report": 0,
+    "defense": 163,
+    "recovery": 33511,
+    "zeroWork": 0
+  },
+  "natural/open/kimi": {
+    "sessions": 300,
+    "slots": 50039,
+    "work": 13405,
+    "city": 2107,
+    "report": 0,
+    "defense": 106,
+    "recovery": 26189,
+    "zeroWork": 0
+  },
+  "natural/open/claude": {
+    "sessions": 300,
+    "slots": 48874,
+    "work": 11060,
+    "city": 3,
+    "report": 0,
+    "defense": 906,
+    "recovery": 26422,
+    "zeroWork": 0
+  },
+  "natural/open/gemini": {
+    "sessions": 300,
+    "slots": 42898,
+    "work": 12632,
+    "city": 12,
+    "report": 0,
+    "defense": 50,
+    "recovery": 27734,
+    "zeroWork": 0
+  },
+  "natural/open/grok": {
+    "sessions": 300,
+    "slots": 41686,
+    "work": 4115,
+    "city": 7,
+    "report": 0,
+    "defense": 5,
+    "recovery": 35258,
+    "zeroWork": 0
+  },
+  "natural/open/minimax": {
+    "sessions": 300,
+    "slots": 39474,
+    "work": 6569,
+    "city": 21,
+    "report": 0,
+    "defense": 30,
+    "recovery": 30734,
+    "zeroWork": 0
+  },
+  "natural/open/seedance": {
+    "sessions": 300,
+    "slots": 37186,
+    "work": 6127,
+    "city": 6,
+    "report": 0,
+    "defense": 0,
+    "recovery": 29065,
+    "zeroWork": 0
+  },
+  "natural/open/glm": {
+    "sessions": 298,
+    "slots": 22672,
+    "work": 5701,
+    "city": 358,
+    "report": 0,
+    "defense": 0,
+    "recovery": 13374,
+    "zeroWork": 0
+  },
+  "natural/warm/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 20088,
+    "city": 1082,
+    "report": 0,
+    "defense": 8,
+    "recovery": 46340,
+    "zeroWork": 0
+  },
+  "natural/warm/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14118,
+    "city": 689,
+    "report": 0,
+    "defense": 15,
+    "recovery": 41073,
+    "zeroWork": 0
+  },
+  "natural/warm/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 13820,
+    "city": 1614,
+    "report": 0,
+    "defense": 20,
+    "recovery": 52257,
+    "zeroWork": 0
+  },
+  "natural/warm/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12824,
+    "city": 1625,
+    "report": 0,
+    "defense": 42,
+    "recovery": 53070,
+    "zeroWork": 0
+  },
+  "natural/warm/gpt": {
+    "sessions": 300,
+    "slots": 49141,
+    "work": 11093,
+    "city": 592,
+    "report": 0,
+    "defense": 117,
+    "recovery": 34892,
+    "zeroWork": 0
+  },
+  "natural/warm/kimi": {
+    "sessions": 300,
+    "slots": 47885,
+    "work": 11535,
+    "city": 1763,
+    "report": 0,
+    "defense": 96,
+    "recovery": 26095,
+    "zeroWork": 0
+  },
+  "natural/warm/claude": {
+    "sessions": 300,
+    "slots": 46575,
+    "work": 8786,
+    "city": 23,
+    "report": 0,
+    "defense": 916,
+    "recovery": 26605,
+    "zeroWork": 0
+  },
+  "natural/warm/gemini": {
+    "sessions": 300,
+    "slots": 39427,
+    "work": 9009,
+    "city": 1116,
+    "report": 0,
+    "defense": 40,
+    "recovery": 28113,
+    "zeroWork": 0
+  },
+  "natural/warm/grok": {
+    "sessions": 300,
+    "slots": 38344,
+    "work": 2833,
+    "city": 401,
+    "report": 0,
+    "defense": 4,
+    "recovery": 33373,
+    "zeroWork": 1
+  },
+  "natural/warm/minimax": {
+    "sessions": 300,
+    "slots": 35814,
+    "work": 4087,
+    "city": 820,
+    "report": 0,
+    "defense": 22,
+    "recovery": 29745,
+    "zeroWork": 0
+  },
+  "natural/warm/seedance": {
+    "sessions": 300,
+    "slots": 33421,
+    "work": 4328,
+    "city": 244,
+    "report": 0,
+    "defense": 0,
+    "recovery": 27262,
+    "zeroWork": 0
+  },
+  "natural/warm/glm": {
+    "sessions": 295,
+    "slots": 19778,
+    "work": 2914,
+    "city": 273,
+    "report": 0,
+    "defense": 0,
+    "recovery": 13449,
+    "zeroWork": 5
+  },
+  "chapter2/cash/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14993,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 51224,
+    "zeroWork": 0
+  },
+  "chapter2/cash/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 7602,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 53927,
+    "zeroWork": 0
+  },
+  "chapter2/cash/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 11177,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 56429,
+    "zeroWork": 0
+  },
+  "chapter2/cash/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14005,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 53610,
+    "zeroWork": 0
+  },
+  "chapter2/cash/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 20816,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 46832,
+    "zeroWork": 0
+  },
+  "chapter2/cash/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 22284,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 38959,
+    "zeroWork": 0
+  },
+  "chapter2/cash/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16344,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 44926,
+    "zeroWork": 0
+  },
+  "chapter2/cash/gemini": {
+    "sessions": 300,
+    "slots": 70935,
+    "work": 21829,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 44926,
+    "zeroWork": 0
+  },
+  "chapter2/cash/grok": {
+    "sessions": 300,
+    "slots": 69848,
+    "work": 4815,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 61075,
+    "zeroWork": 0
+  },
+  "chapter2/cash/minimax": {
+    "sessions": 300,
+    "slots": 67708,
+    "work": 9769,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 54114,
+    "zeroWork": 0
+  },
+  "chapter2/cash/seedance": {
+    "sessions": 300,
+    "slots": 65202,
+    "work": 10716,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 50811,
+    "zeroWork": 0
+  },
+  "chapter2/cash/glm": {
+    "sessions": 300,
+    "slots": 50790,
+    "work": 11690,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 33779,
+    "zeroWork": 0
+  },
+  "chapter2/blind/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15338,
+    "city": 1997,
+    "report": 0,
+    "defense": 14,
+    "recovery": 50983,
+    "zeroWork": 0
+  },
+  "chapter2/blind/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 9541,
+    "city": 1372,
+    "report": 0,
+    "defense": 31,
+    "recovery": 51940,
+    "zeroWork": 0
+  },
+  "chapter2/blind/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 13136,
+    "city": 3235,
+    "report": 0,
+    "defense": 42,
+    "recovery": 54408,
+    "zeroWork": 0
+  },
+  "chapter2/blind/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 13580,
+    "city": 2333,
+    "report": 0,
+    "defense": 50,
+    "recovery": 53959,
+    "zeroWork": 0
+  },
+  "chapter2/blind/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 20635,
+    "city": 1207,
+    "report": 0,
+    "defense": 236,
+    "recovery": 46775,
+    "zeroWork": 0
+  },
+  "chapter2/blind/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 20307,
+    "city": 3350,
+    "report": 0,
+    "defense": 155,
+    "recovery": 40998,
+    "zeroWork": 0
+  },
+  "chapter2/blind/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16440,
+    "city": 51,
+    "report": 0,
+    "defense": 1571,
+    "recovery": 43003,
+    "zeroWork": 0
+  },
+  "chapter2/blind/gemini": {
+    "sessions": 300,
+    "slots": 70839,
+    "work": 22654,
+    "city": 1958,
+    "report": 0,
+    "defense": 69,
+    "recovery": 43962,
+    "zeroWork": 0
+  },
+  "chapter2/blind/grok": {
+    "sessions": 300,
+    "slots": 69627,
+    "work": 7582,
+    "city": 643,
+    "report": 0,
+    "defense": 4,
+    "recovery": 58059,
+    "zeroWork": 0
+  },
+  "chapter2/blind/minimax": {
+    "sessions": 300,
+    "slots": 67427,
+    "work": 12202,
+    "city": 1233,
+    "report": 0,
+    "defense": 38,
+    "recovery": 51361,
+    "zeroWork": 0
+  },
+  "chapter2/blind/seedance": {
+    "sessions": 300,
+    "slots": 65115,
+    "work": 11497,
+    "city": 392,
+    "report": 0,
+    "defense": 0,
+    "recovery": 49932,
+    "zeroWork": 0
+  },
+  "chapter2/blind/glm": {
+    "sessions": 300,
+    "slots": 50611,
+    "work": 13196,
+    "city": 925,
+    "report": 0,
+    "defense": 0,
+    "recovery": 32125,
+    "zeroWork": 0
+  },
+  "chapter2/lean/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15085,
+    "city": 1250,
+    "report": 0,
+    "defense": 18,
+    "recovery": 51128,
+    "zeroWork": 0
+  },
+  "chapter2/lean/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 8966,
+    "city": 963,
+    "report": 0,
+    "defense": 25,
+    "recovery": 52526,
+    "zeroWork": 0
+  },
+  "chapter2/lean/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12414,
+    "city": 2283,
+    "report": 0,
+    "defense": 48,
+    "recovery": 55141,
+    "zeroWork": 0
+  },
+  "chapter2/lean/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 13175,
+    "city": 1664,
+    "report": 0,
+    "defense": 40,
+    "recovery": 54381,
+    "zeroWork": 0
+  },
+  "chapter2/lean/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 21080,
+    "city": 389,
+    "report": 0,
+    "defense": 272,
+    "recovery": 46290,
+    "zeroWork": 0
+  },
+  "chapter2/lean/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 20060,
+    "city": 2930,
+    "report": 0,
+    "defense": 123,
+    "recovery": 41221,
+    "zeroWork": 0
+  },
+  "chapter2/lean/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16283,
+    "city": 4,
+    "report": 0,
+    "defense": 1634,
+    "recovery": 43190,
+    "zeroWork": 0
+  },
+  "chapter2/lean/gemini": {
+    "sessions": 300,
+    "slots": 70840,
+    "work": 22248,
+    "city": 565,
+    "report": 0,
+    "defense": 82,
+    "recovery": 44340,
+    "zeroWork": 0
+  },
+  "chapter2/lean/grok": {
+    "sessions": 300,
+    "slots": 69664,
+    "work": 6542,
+    "city": 210,
+    "report": 0,
+    "defense": 9,
+    "recovery": 59147,
+    "zeroWork": 0
+  },
+  "chapter2/lean/minimax": {
+    "sessions": 300,
+    "slots": 67336,
+    "work": 11217,
+    "city": 400,
+    "report": 0,
+    "defense": 48,
+    "recovery": 52256,
+    "zeroWork": 0
+  },
+  "chapter2/lean/seedance": {
+    "sessions": 300,
+    "slots": 64886,
+    "work": 11157,
+    "city": 119,
+    "report": 0,
+    "defense": 0,
+    "recovery": 50063,
+    "zeroWork": 0
+  },
+  "chapter2/lean/glm": {
+    "sessions": 300,
+    "slots": 50729,
+    "work": 13102,
+    "city": 1030,
+    "report": 0,
+    "defense": 1,
+    "recovery": 32319,
+    "zeroWork": 0
+  },
+  "chapter2/tech/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15281,
+    "city": 1817,
+    "report": 0,
+    "defense": 17,
+    "recovery": 51097,
+    "zeroWork": 0
+  },
+  "chapter2/tech/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 9082,
+    "city": 1207,
+    "report": 0,
+    "defense": 19,
+    "recovery": 52413,
+    "zeroWork": 0
+  },
+  "chapter2/tech/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12854,
+    "city": 2965,
+    "report": 0,
+    "defense": 35,
+    "recovery": 54704,
+    "zeroWork": 0
+  },
+  "chapter2/tech/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12896,
+    "city": 2229,
+    "report": 0,
+    "defense": 37,
+    "recovery": 54645,
+    "zeroWork": 0
+  },
+  "chapter2/tech/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 20589,
+    "city": 704,
+    "report": 0,
+    "defense": 260,
+    "recovery": 46786,
+    "zeroWork": 0
+  },
+  "chapter2/tech/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 20422,
+    "city": 3434,
+    "report": 0,
+    "defense": 160,
+    "recovery": 40911,
+    "zeroWork": 0
+  },
+  "chapter2/tech/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16647,
+    "city": 33,
+    "report": 0,
+    "defense": 1550,
+    "recovery": 42826,
+    "zeroWork": 0
+  },
+  "chapter2/tech/gemini": {
+    "sessions": 300,
+    "slots": 70820,
+    "work": 22354,
+    "city": 1105,
+    "report": 0,
+    "defense": 96,
+    "recovery": 44196,
+    "zeroWork": 0
+  },
+  "chapter2/tech/grok": {
+    "sessions": 300,
+    "slots": 69604,
+    "work": 6947,
+    "city": 297,
+    "report": 0,
+    "defense": 6,
+    "recovery": 58675,
+    "zeroWork": 0
+  },
+  "chapter2/tech/minimax": {
+    "sessions": 300,
+    "slots": 67550,
+    "work": 12035,
+    "city": 740,
+    "report": 0,
+    "defense": 35,
+    "recovery": 51646,
+    "zeroWork": 0
+  },
+  "chapter2/tech/seedance": {
+    "sessions": 300,
+    "slots": 65207,
+    "work": 11300,
+    "city": 160,
+    "report": 0,
+    "defense": 0,
+    "recovery": 50211,
+    "zeroWork": 0
+  },
+  "chapter2/tech/glm": {
+    "sessions": 300,
+    "slots": 50595,
+    "work": 13168,
+    "city": 865,
+    "report": 0,
+    "defense": 0,
+    "recovery": 32115,
+    "zeroWork": 0
+  },
+  "chapter2/intel/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15472,
+    "city": 2084,
+    "report": 57,
+    "defense": 11,
+    "recovery": 50865,
+    "zeroWork": 0
+  },
+  "chapter2/intel/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 9546,
+    "city": 1354,
+    "report": 12,
+    "defense": 19,
+    "recovery": 51908,
+    "zeroWork": 0
+  },
+  "chapter2/intel/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 13360,
+    "city": 3117,
+    "report": 21,
+    "defense": 42,
+    "recovery": 54157,
+    "zeroWork": 0
+  },
+  "chapter2/intel/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 13441,
+    "city": 2310,
+    "report": 23,
+    "defense": 52,
+    "recovery": 54061,
+    "zeroWork": 0
+  },
+  "chapter2/intel/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 20547,
+    "city": 1174,
+    "report": 122,
+    "defense": 230,
+    "recovery": 46742,
+    "zeroWork": 0
+  },
+  "chapter2/intel/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 20532,
+    "city": 3552,
+    "report": 500,
+    "defense": 156,
+    "recovery": 40311,
+    "zeroWork": 0
+  },
+  "chapter2/intel/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16014,
+    "city": 54,
+    "report": 887,
+    "defense": 1565,
+    "recovery": 42500,
+    "zeroWork": 0
+  },
+  "chapter2/intel/gemini": {
+    "sessions": 300,
+    "slots": 70828,
+    "work": 22513,
+    "city": 1886,
+    "report": 61,
+    "defense": 76,
+    "recovery": 44026,
+    "zeroWork": 0
+  },
+  "chapter2/intel/grok": {
+    "sessions": 300,
+    "slots": 69588,
+    "work": 7672,
+    "city": 629,
+    "report": 4,
+    "defense": 3,
+    "recovery": 57936,
+    "zeroWork": 0
+  },
+  "chapter2/intel/minimax": {
+    "sessions": 300,
+    "slots": 67476,
+    "work": 12383,
+    "city": 1379,
+    "report": 28,
+    "defense": 47,
+    "recovery": 51191,
+    "zeroWork": 0
+  },
+  "chapter2/intel/seedance": {
+    "sessions": 300,
+    "slots": 65134,
+    "work": 11658,
+    "city": 467,
+    "report": 0,
+    "defense": 0,
+    "recovery": 49788,
+    "zeroWork": 0
+  },
+  "chapter2/intel/glm": {
+    "sessions": 300,
+    "slots": 50267,
+    "work": 13002,
+    "city": 929,
+    "report": 0,
+    "defense": 0,
+    "recovery": 32028,
+    "zeroWork": 0
+  },
+  "chapter2/risk/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15520,
+    "city": 2096,
+    "report": 0,
+    "defense": 19,
+    "recovery": 50860,
+    "zeroWork": 0
+  },
+  "chapter2/risk/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 9823,
+    "city": 1851,
+    "report": 0,
+    "defense": 51,
+    "recovery": 51647,
+    "zeroWork": 0
+  },
+  "chapter2/risk/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 13460,
+    "city": 3822,
+    "report": 0,
+    "defense": 65,
+    "recovery": 54066,
+    "zeroWork": 0
+  },
+  "chapter2/risk/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 13681,
+    "city": 2770,
+    "report": 0,
+    "defense": 59,
+    "recovery": 53843,
+    "zeroWork": 0
+  },
+  "chapter2/risk/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 20314,
+    "city": 1013,
+    "report": 0,
+    "defense": 251,
+    "recovery": 47072,
+    "zeroWork": 0
+  },
+  "chapter2/risk/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 20382,
+    "city": 3593,
+    "report": 0,
+    "defense": 161,
+    "recovery": 40912,
+    "zeroWork": 0
+  },
+  "chapter2/risk/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16849,
+    "city": 100,
+    "report": 0,
+    "defense": 1490,
+    "recovery": 42664,
+    "zeroWork": 0
+  },
+  "chapter2/risk/gemini": {
+    "sessions": 300,
+    "slots": 70768,
+    "work": 22633,
+    "city": 2231,
+    "report": 0,
+    "defense": 83,
+    "recovery": 43888,
+    "zeroWork": 0
+  },
+  "chapter2/risk/grok": {
+    "sessions": 300,
+    "slots": 69567,
+    "work": 7721,
+    "city": 689,
+    "report": 0,
+    "defense": 4,
+    "recovery": 57862,
+    "zeroWork": 0
+  },
+  "chapter2/risk/minimax": {
+    "sessions": 300,
+    "slots": 67449,
+    "work": 12444,
+    "city": 1370,
+    "report": 0,
+    "defense": 69,
+    "recovery": 51113,
+    "zeroWork": 0
+  },
+  "chapter2/risk/seedance": {
+    "sessions": 300,
+    "slots": 65095,
+    "work": 11720,
+    "city": 492,
+    "report": 0,
+    "defense": 18,
+    "recovery": 49676,
+    "zeroWork": 0
+  },
+  "chapter2/risk/glm": {
+    "sessions": 300,
+    "slots": 50332,
+    "work": 13313,
+    "city": 1322,
+    "report": 0,
+    "defense": 0,
+    "recovery": 31760,
+    "zeroWork": 0
+  },
+  "chapter2/trust/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16212,
+    "city": 1646,
+    "report": 0,
+    "defense": 14,
+    "recovery": 50072,
+    "zeroWork": 0
+  },
+  "chapter2/trust/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 9628,
+    "city": 1192,
+    "report": 0,
+    "defense": 28,
+    "recovery": 51840,
+    "zeroWork": 0
+  },
+  "chapter2/trust/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14347,
+    "city": 2799,
+    "report": 0,
+    "defense": 50,
+    "recovery": 53188,
+    "zeroWork": 0
+  },
+  "chapter2/trust/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 13477,
+    "city": 2386,
+    "report": 0,
+    "defense": 48,
+    "recovery": 54067,
+    "zeroWork": 0
+  },
+  "chapter2/trust/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 20482,
+    "city": 1134,
+    "report": 0,
+    "defense": 239,
+    "recovery": 46928,
+    "zeroWork": 0
+  },
+  "chapter2/trust/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 20109,
+    "city": 3269,
+    "report": 0,
+    "defense": 149,
+    "recovery": 41179,
+    "zeroWork": 0
+  },
+  "chapter2/trust/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16571,
+    "city": 30,
+    "report": 0,
+    "defense": 1562,
+    "recovery": 42927,
+    "zeroWork": 0
+  },
+  "chapter2/trust/gemini": {
+    "sessions": 300,
+    "slots": 70839,
+    "work": 22668,
+    "city": 1952,
+    "report": 0,
+    "defense": 71,
+    "recovery": 43960,
+    "zeroWork": 0
+  },
+  "chapter2/trust/grok": {
+    "sessions": 300,
+    "slots": 69627,
+    "work": 7830,
+    "city": 781,
+    "report": 0,
+    "defense": 4,
+    "recovery": 57824,
+    "zeroWork": 0
+  },
+  "chapter2/trust/minimax": {
+    "sessions": 300,
+    "slots": 67428,
+    "work": 12246,
+    "city": 1241,
+    "report": 0,
+    "defense": 38,
+    "recovery": 51316,
+    "zeroWork": 0
+  },
+  "chapter2/trust/seedance": {
+    "sessions": 300,
+    "slots": 65122,
+    "work": 11534,
+    "city": 394,
+    "report": 0,
+    "defense": 0,
+    "recovery": 49902,
+    "zeroWork": 0
+  },
+  "chapter2/trust/glm": {
+    "sessions": 300,
+    "slots": 50283,
+    "work": 11837,
+    "city": 1102,
+    "report": 0,
+    "defense": 1,
+    "recovery": 33221,
+    "zeroWork": 0
+  },
+  "chapter2/open/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15143,
+    "city": 1661,
+    "report": 0,
+    "defense": 14,
+    "recovery": 51209,
+    "zeroWork": 0
+  },
+  "chapter2/open/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 8983,
+    "city": 1306,
+    "report": 0,
+    "defense": 31,
+    "recovery": 52498,
+    "zeroWork": 0
+  },
+  "chapter2/open/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12611,
+    "city": 2999,
+    "report": 0,
+    "defense": 40,
+    "recovery": 54950,
+    "zeroWork": 0
+  },
+  "chapter2/open/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12938,
+    "city": 2087,
+    "report": 0,
+    "defense": 49,
+    "recovery": 54606,
+    "zeroWork": 0
+  },
+  "chapter2/open/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 21084,
+    "city": 35,
+    "report": 0,
+    "defense": 248,
+    "recovery": 46310,
+    "zeroWork": 0
+  },
+  "chapter2/open/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 20217,
+    "city": 3636,
+    "report": 0,
+    "defense": 135,
+    "recovery": 41094,
+    "zeroWork": 0
+  },
+  "chapter2/open/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16330,
+    "city": 5,
+    "report": 0,
+    "defense": 1543,
+    "recovery": 43138,
+    "zeroWork": 0
+  },
+  "chapter2/open/gemini": {
+    "sessions": 300,
+    "slots": 70839,
+    "work": 22280,
+    "city": 37,
+    "report": 0,
+    "defense": 74,
+    "recovery": 44310,
+    "zeroWork": 0
+  },
+  "chapter2/open/grok": {
+    "sessions": 300,
+    "slots": 69627,
+    "work": 6380,
+    "city": 13,
+    "report": 0,
+    "defense": 5,
+    "recovery": 59276,
+    "zeroWork": 0
+  },
+  "chapter2/open/minimax": {
+    "sessions": 300,
+    "slots": 67415,
+    "work": 11427,
+    "city": 37,
+    "report": 0,
+    "defense": 37,
+    "recovery": 52123,
+    "zeroWork": 0
+  },
+  "chapter2/open/seedance": {
+    "sessions": 300,
+    "slots": 65127,
+    "work": 10962,
+    "city": 7,
+    "report": 0,
+    "defense": 0,
+    "recovery": 50479,
+    "zeroWork": 0
+  },
+  "chapter2/open/glm": {
+    "sessions": 300,
+    "slots": 50570,
+    "work": 12844,
+    "city": 838,
+    "report": 0,
+    "defense": 1,
+    "recovery": 32426,
+    "zeroWork": 0
+  },
+  "chapter2/warm/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12130,
+    "city": 1564,
+    "report": 0,
+    "defense": 11,
+    "recovery": 54265,
+    "zeroWork": 0
+  },
+  "chapter2/warm/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 6041,
+    "city": 918,
+    "report": 0,
+    "defense": 29,
+    "recovery": 55388,
+    "zeroWork": 0
+  },
+  "chapter2/warm/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 8634,
+    "city": 2623,
+    "report": 0,
+    "defense": 18,
+    "recovery": 58857,
+    "zeroWork": 0
+  },
+  "chapter2/warm/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 10133,
+    "city": 2397,
+    "report": 0,
+    "defense": 41,
+    "recovery": 57336,
+    "zeroWork": 0
+  },
+  "chapter2/warm/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15212,
+    "city": 1357,
+    "report": 0,
+    "defense": 233,
+    "recovery": 52140,
+    "zeroWork": 0
+  },
+  "chapter2/warm/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16655,
+    "city": 3508,
+    "report": 0,
+    "defense": 118,
+    "recovery": 44575,
+    "zeroWork": 0
+  },
+  "chapter2/warm/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 11552,
+    "city": 27,
+    "report": 0,
+    "defense": 1683,
+    "recovery": 47858,
+    "zeroWork": 0
+  },
+  "chapter2/warm/gemini": {
+    "sessions": 300,
+    "slots": 70795,
+    "work": 15611,
+    "city": 2162,
+    "report": 0,
+    "defense": 37,
+    "recovery": 50981,
+    "zeroWork": 0
+  },
+  "chapter2/warm/grok": {
+    "sessions": 300,
+    "slots": 69573,
+    "work": 3749,
+    "city": 622,
+    "report": 0,
+    "defense": 6,
+    "recovery": 61837,
+    "zeroWork": 0
+  },
+  "chapter2/warm/minimax": {
+    "sessions": 300,
+    "slots": 67402,
+    "work": 6467,
+    "city": 1158,
+    "report": 0,
+    "defense": 22,
+    "recovery": 57063,
+    "zeroWork": 0
+  },
+  "chapter2/warm/seedance": {
+    "sessions": 300,
+    "slots": 65089,
+    "work": 7735,
+    "city": 314,
+    "report": 0,
+    "defense": 0,
+    "recovery": 53631,
+    "zeroWork": 0
+  },
+  "chapter2/warm/glm": {
+    "sessions": 300,
+    "slots": 50657,
+    "work": 7091,
+    "city": 890,
+    "report": 0,
+    "defense": 0,
+    "recovery": 38211,
+    "zeroWork": 0
+  },
+  "chapter3/cash/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15232,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 50706,
+    "zeroWork": 0
+  },
+  "chapter3/cash/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 6237,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 59244,
+    "zeroWork": 0
+  },
+  "chapter3/cash/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 11662,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 56046,
+    "zeroWork": 0
+  },
+  "chapter3/cash/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 17124,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 50586,
+    "zeroWork": 0
+  },
+  "chapter3/cash/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 23855,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 43772,
+    "zeroWork": 0
+  },
+  "chapter3/cash/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 26057,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 39210,
+    "zeroWork": 0
+  },
+  "chapter3/cash/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 17977,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 47189,
+    "zeroWork": 0
+  },
+  "chapter3/cash/gemini": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 23552,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 43922,
+    "zeroWork": 0
+  },
+  "chapter3/cash/grok": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 4089,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 63548,
+    "zeroWork": 0
+  },
+  "chapter3/cash/minimax": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 10069,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 57574,
+    "zeroWork": 0
+  },
+  "chapter3/cash/seedance": {
+    "sessions": 300,
+    "slots": 71996,
+    "work": 12078,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 55583,
+    "zeroWork": 0
+  },
+  "chapter3/cash/glm": {
+    "sessions": 300,
+    "slots": 71993,
+    "work": 16737,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 48666,
+    "zeroWork": 0
+  },
+  "chapter3/blind/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14990,
+    "city": 1636,
+    "report": 0,
+    "defense": 3,
+    "recovery": 51141,
+    "zeroWork": 0
+  },
+  "chapter3/blind/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 8115,
+    "city": 857,
+    "report": 0,
+    "defense": 0,
+    "recovery": 57337,
+    "zeroWork": 0
+  },
+  "chapter3/blind/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12417,
+    "city": 2573,
+    "report": 0,
+    "defense": 24,
+    "recovery": 55260,
+    "zeroWork": 0
+  },
+  "chapter3/blind/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14193,
+    "city": 1555,
+    "report": 0,
+    "defense": 25,
+    "recovery": 53486,
+    "zeroWork": 0
+  },
+  "chapter3/blind/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 23768,
+    "city": 1317,
+    "report": 0,
+    "defense": 206,
+    "recovery": 43636,
+    "zeroWork": 0
+  },
+  "chapter3/blind/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 22155,
+    "city": 3205,
+    "report": 0,
+    "defense": 79,
+    "recovery": 43062,
+    "zeroWork": 0
+  },
+  "chapter3/blind/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 17784,
+    "city": 26,
+    "report": 0,
+    "defense": 1459,
+    "recovery": 45626,
+    "zeroWork": 0
+  },
+  "chapter3/blind/gemini": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 24822,
+    "city": 1791,
+    "report": 0,
+    "defense": 55,
+    "recovery": 42538,
+    "zeroWork": 0
+  },
+  "chapter3/blind/grok": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 6539,
+    "city": 378,
+    "report": 0,
+    "defense": 0,
+    "recovery": 61070,
+    "zeroWork": 0
+  },
+  "chapter3/blind/minimax": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12822,
+    "city": 834,
+    "report": 0,
+    "defense": 11,
+    "recovery": 54805,
+    "zeroWork": 0
+  },
+  "chapter3/blind/seedance": {
+    "sessions": 300,
+    "slots": 71995,
+    "work": 12869,
+    "city": 168,
+    "report": 0,
+    "defense": 0,
+    "recovery": 54788,
+    "zeroWork": 0
+  },
+  "chapter3/blind/glm": {
+    "sessions": 300,
+    "slots": 71990,
+    "work": 18218,
+    "city": 1171,
+    "report": 0,
+    "defense": 1,
+    "recovery": 47154,
+    "zeroWork": 0
+  },
+  "chapter3/lean/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14782,
+    "city": 1150,
+    "report": 0,
+    "defense": 2,
+    "recovery": 51311,
+    "zeroWork": 0
+  },
+  "chapter3/lean/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 7577,
+    "city": 547,
+    "report": 0,
+    "defense": 0,
+    "recovery": 57884,
+    "zeroWork": 0
+  },
+  "chapter3/lean/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 11983,
+    "city": 2032,
+    "report": 0,
+    "defense": 32,
+    "recovery": 55690,
+    "zeroWork": 0
+  },
+  "chapter3/lean/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14650,
+    "city": 1146,
+    "report": 0,
+    "defense": 24,
+    "recovery": 53032,
+    "zeroWork": 0
+  },
+  "chapter3/lean/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 24028,
+    "city": 453,
+    "report": 0,
+    "defense": 229,
+    "recovery": 43349,
+    "zeroWork": 0
+  },
+  "chapter3/lean/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 22302,
+    "city": 2915,
+    "report": 0,
+    "defense": 91,
+    "recovery": 42896,
+    "zeroWork": 0
+  },
+  "chapter3/lean/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 17703,
+    "city": 10,
+    "report": 0,
+    "defense": 1532,
+    "recovery": 45722,
+    "zeroWork": 0
+  },
+  "chapter3/lean/gemini": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 24489,
+    "city": 601,
+    "report": 0,
+    "defense": 55,
+    "recovery": 42869,
+    "zeroWork": 0
+  },
+  "chapter3/lean/grok": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 5692,
+    "city": 130,
+    "report": 0,
+    "defense": 0,
+    "recovery": 61923,
+    "zeroWork": 0
+  },
+  "chapter3/lean/minimax": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 11888,
+    "city": 377,
+    "report": 0,
+    "defense": 13,
+    "recovery": 55737,
+    "zeroWork": 0
+  },
+  "chapter3/lean/seedance": {
+    "sessions": 300,
+    "slots": 71995,
+    "work": 12556,
+    "city": 78,
+    "report": 0,
+    "defense": 0,
+    "recovery": 55102,
+    "zeroWork": 0
+  },
+  "chapter3/lean/glm": {
+    "sessions": 300,
+    "slots": 71993,
+    "work": 18198,
+    "city": 1389,
+    "report": 0,
+    "defense": 2,
+    "recovery": 47178,
+    "zeroWork": 0
+  },
+  "chapter3/tech/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14695,
+    "city": 1566,
+    "report": 0,
+    "defense": 3,
+    "recovery": 51420,
+    "zeroWork": 0
+  },
+  "chapter3/tech/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 7870,
+    "city": 775,
+    "report": 0,
+    "defense": 0,
+    "recovery": 57587,
+    "zeroWork": 0
+  },
+  "chapter3/tech/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12046,
+    "city": 2465,
+    "report": 0,
+    "defense": 26,
+    "recovery": 55629,
+    "zeroWork": 0
+  },
+  "chapter3/tech/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14214,
+    "city": 1481,
+    "report": 0,
+    "defense": 21,
+    "recovery": 53471,
+    "zeroWork": 0
+  },
+  "chapter3/tech/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 23848,
+    "city": 766,
+    "report": 0,
+    "defense": 208,
+    "recovery": 43553,
+    "zeroWork": 0
+  },
+  "chapter3/tech/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 22324,
+    "city": 3260,
+    "report": 0,
+    "defense": 84,
+    "recovery": 42879,
+    "zeroWork": 0
+  },
+  "chapter3/tech/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 17920,
+    "city": 18,
+    "report": 0,
+    "defense": 1466,
+    "recovery": 45535,
+    "zeroWork": 0
+  },
+  "chapter3/tech/gemini": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 24844,
+    "city": 992,
+    "report": 0,
+    "defense": 50,
+    "recovery": 42518,
+    "zeroWork": 0
+  },
+  "chapter3/tech/grok": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 6109,
+    "city": 144,
+    "report": 0,
+    "defense": 0,
+    "recovery": 61510,
+    "zeroWork": 0
+  },
+  "chapter3/tech/minimax": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12563,
+    "city": 440,
+    "report": 0,
+    "defense": 13,
+    "recovery": 55062,
+    "zeroWork": 0
+  },
+  "chapter3/tech/seedance": {
+    "sessions": 300,
+    "slots": 71995,
+    "work": 12734,
+    "city": 47,
+    "report": 0,
+    "defense": 0,
+    "recovery": 54924,
+    "zeroWork": 0
+  },
+  "chapter3/tech/glm": {
+    "sessions": 300,
+    "slots": 71990,
+    "work": 18076,
+    "city": 1145,
+    "report": 0,
+    "defense": 0,
+    "recovery": 47300,
+    "zeroWork": 0
+  },
+  "chapter3/intel/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14981,
+    "city": 1710,
+    "report": 58,
+    "defense": 4,
+    "recovery": 51092,
+    "zeroWork": 0
+  },
+  "chapter3/intel/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 8289,
+    "city": 876,
+    "report": 6,
+    "defense": 0,
+    "recovery": 57152,
+    "zeroWork": 0
+  },
+  "chapter3/intel/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12616,
+    "city": 2567,
+    "report": 14,
+    "defense": 29,
+    "recovery": 55044,
+    "zeroWork": 0
+  },
+  "chapter3/intel/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14012,
+    "city": 1544,
+    "report": 28,
+    "defense": 25,
+    "recovery": 53640,
+    "zeroWork": 0
+  },
+  "chapter3/intel/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 23754,
+    "city": 1309,
+    "report": 136,
+    "defense": 209,
+    "recovery": 43512,
+    "zeroWork": 0
+  },
+  "chapter3/intel/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 22076,
+    "city": 3365,
+    "report": 231,
+    "defense": 75,
+    "recovery": 42919,
+    "zeroWork": 0
+  },
+  "chapter3/intel/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 17472,
+    "city": 27,
+    "report": 877,
+    "defense": 1447,
+    "recovery": 45045,
+    "zeroWork": 0
+  },
+  "chapter3/intel/gemini": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 24985,
+    "city": 1793,
+    "report": 50,
+    "defense": 61,
+    "recovery": 42325,
+    "zeroWork": 0
+  },
+  "chapter3/intel/grok": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 6460,
+    "city": 340,
+    "report": 0,
+    "defense": 0,
+    "recovery": 61150,
+    "zeroWork": 0
+  },
+  "chapter3/intel/minimax": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12635,
+    "city": 821,
+    "report": 6,
+    "defense": 11,
+    "recovery": 54981,
+    "zeroWork": 0
+  },
+  "chapter3/intel/seedance": {
+    "sessions": 300,
+    "slots": 71995,
+    "work": 12954,
+    "city": 154,
+    "report": 0,
+    "defense": 0,
+    "recovery": 54704,
+    "zeroWork": 0
+  },
+  "chapter3/intel/glm": {
+    "sessions": 300,
+    "slots": 71990,
+    "work": 18530,
+    "city": 1148,
+    "report": 0,
+    "defense": 1,
+    "recovery": 46848,
+    "zeroWork": 0
+  },
+  "chapter3/risk/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14911,
+    "city": 1540,
+    "report": 0,
+    "defense": 1,
+    "recovery": 51217,
+    "zeroWork": 0
+  },
+  "chapter3/risk/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 8368,
+    "city": 1192,
+    "report": 0,
+    "defense": 1,
+    "recovery": 57070,
+    "zeroWork": 0
+  },
+  "chapter3/risk/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12436,
+    "city": 2806,
+    "report": 0,
+    "defense": 39,
+    "recovery": 55226,
+    "zeroWork": 0
+  },
+  "chapter3/risk/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14226,
+    "city": 1912,
+    "report": 0,
+    "defense": 33,
+    "recovery": 53444,
+    "zeroWork": 0
+  },
+  "chapter3/risk/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 23445,
+    "city": 1055,
+    "report": 0,
+    "defense": 210,
+    "recovery": 43955,
+    "zeroWork": 0
+  },
+  "chapter3/risk/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 22261,
+    "city": 3385,
+    "report": 0,
+    "defense": 89,
+    "recovery": 42948,
+    "zeroWork": 0
+  },
+  "chapter3/risk/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 17912,
+    "city": 47,
+    "report": 0,
+    "defense": 1415,
+    "recovery": 45567,
+    "zeroWork": 0
+  },
+  "chapter3/risk/gemini": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 24798,
+    "city": 2064,
+    "report": 0,
+    "defense": 67,
+    "recovery": 42543,
+    "zeroWork": 0
+  },
+  "chapter3/risk/grok": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 6655,
+    "city": 315,
+    "report": 0,
+    "defense": 0,
+    "recovery": 60950,
+    "zeroWork": 0
+  },
+  "chapter3/risk/minimax": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 13065,
+    "city": 857,
+    "report": 0,
+    "defense": 25,
+    "recovery": 54548,
+    "zeroWork": 0
+  },
+  "chapter3/risk/seedance": {
+    "sessions": 300,
+    "slots": 71995,
+    "work": 12981,
+    "city": 206,
+    "report": 0,
+    "defense": 7,
+    "recovery": 54667,
+    "zeroWork": 0
+  },
+  "chapter3/risk/glm": {
+    "sessions": 300,
+    "slots": 71990,
+    "work": 18558,
+    "city": 1786,
+    "report": 0,
+    "defense": 0,
+    "recovery": 46821,
+    "zeroWork": 0
+  },
+  "chapter3/trust/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15676,
+    "city": 1284,
+    "report": 0,
+    "defense": 3,
+    "recovery": 50341,
+    "zeroWork": 0
+  },
+  "chapter3/trust/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 8489,
+    "city": 643,
+    "report": 0,
+    "defense": 0,
+    "recovery": 56966,
+    "zeroWork": 0
+  },
+  "chapter3/trust/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 13669,
+    "city": 2201,
+    "report": 0,
+    "defense": 23,
+    "recovery": 54005,
+    "zeroWork": 0
+  },
+  "chapter3/trust/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14398,
+    "city": 1601,
+    "report": 0,
+    "defense": 22,
+    "recovery": 53286,
+    "zeroWork": 0
+  },
+  "chapter3/trust/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 23777,
+    "city": 1227,
+    "report": 0,
+    "defense": 205,
+    "recovery": 43619,
+    "zeroWork": 0
+  },
+  "chapter3/trust/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 22028,
+    "city": 3218,
+    "report": 0,
+    "defense": 79,
+    "recovery": 43184,
+    "zeroWork": 0
+  },
+  "chapter3/trust/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 17928,
+    "city": 32,
+    "report": 0,
+    "defense": 1457,
+    "recovery": 45585,
+    "zeroWork": 0
+  },
+  "chapter3/trust/gemini": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 24983,
+    "city": 1690,
+    "report": 0,
+    "defense": 59,
+    "recovery": 42394,
+    "zeroWork": 0
+  },
+  "chapter3/trust/grok": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 6739,
+    "city": 562,
+    "report": 0,
+    "defense": 0,
+    "recovery": 60868,
+    "zeroWork": 0
+  },
+  "chapter3/trust/minimax": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12701,
+    "city": 816,
+    "report": 0,
+    "defense": 10,
+    "recovery": 54928,
+    "zeroWork": 0
+  },
+  "chapter3/trust/seedance": {
+    "sessions": 300,
+    "slots": 71995,
+    "work": 12829,
+    "city": 158,
+    "report": 0,
+    "defense": 0,
+    "recovery": 54829,
+    "zeroWork": 0
+  },
+  "chapter3/trust/glm": {
+    "sessions": 300,
+    "slots": 71990,
+    "work": 16781,
+    "city": 1439,
+    "report": 0,
+    "defense": 0,
+    "recovery": 48597,
+    "zeroWork": 0
+  },
+  "chapter3/open/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14755,
+    "city": 1402,
+    "report": 0,
+    "defense": 2,
+    "recovery": 51337,
+    "zeroWork": 0
+  },
+  "chapter3/open/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 7739,
+    "city": 760,
+    "report": 0,
+    "defense": 0,
+    "recovery": 57724,
+    "zeroWork": 0
+  },
+  "chapter3/open/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 11810,
+    "city": 2504,
+    "report": 0,
+    "defense": 20,
+    "recovery": 55876,
+    "zeroWork": 0
+  },
+  "chapter3/open/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14032,
+    "city": 1385,
+    "report": 0,
+    "defense": 26,
+    "recovery": 53650,
+    "zeroWork": 0
+  },
+  "chapter3/open/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 24215,
+    "city": 36,
+    "report": 0,
+    "defense": 198,
+    "recovery": 43195,
+    "zeroWork": 0
+  },
+  "chapter3/open/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 22219,
+    "city": 3522,
+    "report": 0,
+    "defense": 75,
+    "recovery": 42994,
+    "zeroWork": 0
+  },
+  "chapter3/open/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 17724,
+    "city": 2,
+    "report": 0,
+    "defense": 1480,
+    "recovery": 45733,
+    "zeroWork": 0
+  },
+  "chapter3/open/gemini": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 24754,
+    "city": 34,
+    "report": 0,
+    "defense": 53,
+    "recovery": 42599,
+    "zeroWork": 0
+  },
+  "chapter3/open/grok": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 5802,
+    "city": 3,
+    "report": 0,
+    "defense": 0,
+    "recovery": 61818,
+    "zeroWork": 0
+  },
+  "chapter3/open/minimax": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12129,
+    "city": 31,
+    "report": 0,
+    "defense": 13,
+    "recovery": 55494,
+    "zeroWork": 0
+  },
+  "chapter3/open/seedance": {
+    "sessions": 300,
+    "slots": 71996,
+    "work": 12540,
+    "city": 2,
+    "report": 0,
+    "defense": 0,
+    "recovery": 55120,
+    "zeroWork": 0
+  },
+  "chapter3/open/glm": {
+    "sessions": 300,
+    "slots": 71990,
+    "work": 18016,
+    "city": 1146,
+    "report": 0,
+    "defense": 0,
+    "recovery": 47358,
+    "zeroWork": 0
+  },
+  "chapter3/warm/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 10109,
+    "city": 1264,
+    "report": 0,
+    "defense": 0,
+    "recovery": 56287,
+    "zeroWork": 0
+  },
+  "chapter3/warm/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 3515,
+    "city": 374,
+    "report": 0,
+    "defense": 0,
+    "recovery": 61922,
+    "zeroWork": 0
+  },
+  "chapter3/warm/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 5987,
+    "city": 1896,
+    "report": 0,
+    "defense": 0,
+    "recovery": 61646,
+    "zeroWork": 0
+  },
+  "chapter3/warm/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 9581,
+    "city": 1700,
+    "report": 0,
+    "defense": 23,
+    "recovery": 58030,
+    "zeroWork": 0
+  },
+  "chapter3/warm/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16067,
+    "city": 1535,
+    "report": 0,
+    "defense": 139,
+    "recovery": 51396,
+    "zeroWork": 0
+  },
+  "chapter3/warm/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16539,
+    "city": 3574,
+    "report": 0,
+    "defense": 47,
+    "recovery": 48672,
+    "zeroWork": 0
+  },
+  "chapter3/warm/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 11088,
+    "city": 10,
+    "report": 0,
+    "defense": 1649,
+    "recovery": 52314,
+    "zeroWork": 0
+  },
+  "chapter3/warm/gemini": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15129,
+    "city": 1921,
+    "report": 0,
+    "defense": 4,
+    "recovery": 52318,
+    "zeroWork": 0
+  },
+  "chapter3/warm/grok": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 1384,
+    "city": 385,
+    "report": 0,
+    "defense": 0,
+    "recovery": 66203,
+    "zeroWork": 10
+  },
+  "chapter3/warm/minimax": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 4393,
+    "city": 654,
+    "report": 0,
+    "defense": 0,
+    "recovery": 63192,
+    "zeroWork": 0
+  },
+  "chapter3/warm/seedance": {
+    "sessions": 300,
+    "slots": 71995,
+    "work": 7585,
+    "city": 69,
+    "report": 0,
+    "defense": 0,
+    "recovery": 60015,
+    "zeroWork": 0
+  },
+  "chapter3/warm/glm": {
+    "sessions": 300,
+    "slots": 71990,
+    "work": 10035,
+    "city": 1148,
+    "report": 0,
+    "defense": 0,
+    "recovery": 55211,
+    "zeroWork": 0
+  },
+  "chapter4/cash/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15187,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 50772,
+    "zeroWork": 0
+  },
+  "chapter4/cash/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 6306,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 59824,
+    "zeroWork": 0
+  },
+  "chapter4/cash/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 11753,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 55971,
+    "zeroWork": 0
+  },
+  "chapter4/cash/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 17476,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 50248,
+    "zeroWork": 0
+  },
+  "chapter4/cash/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 23974,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 43700,
+    "zeroWork": 0
+  },
+  "chapter4/cash/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 26310,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 39802,
+    "zeroWork": 0
+  },
+  "chapter4/cash/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 18030,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 47737,
+    "zeroWork": 0
+  },
+  "chapter4/cash/gemini": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 23620,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 43932,
+    "zeroWork": 0
+  },
+  "chapter4/cash/grok": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 4108,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 63525,
+    "zeroWork": 0
+  },
+  "chapter4/cash/minimax": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 10096,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 57570,
+    "zeroWork": 0
+  },
+  "chapter4/cash/seedance": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12078,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 55576,
+    "zeroWork": 0
+  },
+  "chapter4/cash/glm": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16846,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 49163,
+    "zeroWork": 0
+  },
+  "chapter4/blind/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14844,
+    "city": 1611,
+    "report": 0,
+    "defense": 1,
+    "recovery": 51325,
+    "zeroWork": 0
+  },
+  "chapter4/blind/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 8213,
+    "city": 804,
+    "report": 0,
+    "defense": 0,
+    "recovery": 57906,
+    "zeroWork": 0
+  },
+  "chapter4/blind/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12497,
+    "city": 2573,
+    "report": 0,
+    "defense": 26,
+    "recovery": 55198,
+    "zeroWork": 0
+  },
+  "chapter4/blind/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14294,
+    "city": 1598,
+    "report": 0,
+    "defense": 23,
+    "recovery": 53403,
+    "zeroWork": 0
+  },
+  "chapter4/blind/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 23720,
+    "city": 1276,
+    "report": 0,
+    "defense": 205,
+    "recovery": 43734,
+    "zeroWork": 0
+  },
+  "chapter4/blind/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 22298,
+    "city": 3251,
+    "report": 0,
+    "defense": 91,
+    "recovery": 43714,
+    "zeroWork": 0
+  },
+  "chapter4/blind/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 17799,
+    "city": 27,
+    "report": 0,
+    "defense": 1443,
+    "recovery": 46254,
+    "zeroWork": 0
+  },
+  "chapter4/blind/gemini": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 25030,
+    "city": 1827,
+    "report": 0,
+    "defense": 48,
+    "recovery": 42440,
+    "zeroWork": 0
+  },
+  "chapter4/blind/grok": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 6772,
+    "city": 388,
+    "report": 0,
+    "defense": 0,
+    "recovery": 60838,
+    "zeroWork": 0
+  },
+  "chapter4/blind/minimax": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12795,
+    "city": 811,
+    "report": 0,
+    "defense": 12,
+    "recovery": 54857,
+    "zeroWork": 0
+  },
+  "chapter4/blind/seedance": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12951,
+    "city": 144,
+    "report": 0,
+    "defense": 0,
+    "recovery": 54700,
+    "zeroWork": 0
+  },
+  "chapter4/blind/glm": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 18404,
+    "city": 1149,
+    "report": 0,
+    "defense": 1,
+    "recovery": 47573,
+    "zeroWork": 0
+  },
+  "chapter4/lean/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14543,
+    "city": 1097,
+    "report": 0,
+    "defense": 1,
+    "recovery": 51626,
+    "zeroWork": 0
+  },
+  "chapter4/lean/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 7674,
+    "city": 531,
+    "report": 0,
+    "defense": 0,
+    "recovery": 58453,
+    "zeroWork": 0
+  },
+  "chapter4/lean/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12038,
+    "city": 2015,
+    "report": 0,
+    "defense": 34,
+    "recovery": 55650,
+    "zeroWork": 0
+  },
+  "chapter4/lean/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14979,
+    "city": 1126,
+    "report": 0,
+    "defense": 26,
+    "recovery": 52717,
+    "zeroWork": 0
+  },
+  "chapter4/lean/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 24099,
+    "city": 453,
+    "report": 0,
+    "defense": 206,
+    "recovery": 43352,
+    "zeroWork": 0
+  },
+  "chapter4/lean/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 22538,
+    "city": 2860,
+    "report": 0,
+    "defense": 86,
+    "recovery": 43477,
+    "zeroWork": 0
+  },
+  "chapter4/lean/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 17668,
+    "city": 11,
+    "report": 0,
+    "defense": 1526,
+    "recovery": 46335,
+    "zeroWork": 0
+  },
+  "chapter4/lean/gemini": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 24495,
+    "city": 642,
+    "report": 0,
+    "defense": 62,
+    "recovery": 42951,
+    "zeroWork": 0
+  },
+  "chapter4/lean/grok": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 5841,
+    "city": 131,
+    "report": 0,
+    "defense": 0,
+    "recovery": 61778,
+    "zeroWork": 0
+  },
+  "chapter4/lean/minimax": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 11891,
+    "city": 383,
+    "report": 0,
+    "defense": 9,
+    "recovery": 55764,
+    "zeroWork": 0
+  },
+  "chapter4/lean/seedance": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12536,
+    "city": 75,
+    "report": 0,
+    "defense": 0,
+    "recovery": 55116,
+    "zeroWork": 0
+  },
+  "chapter4/lean/glm": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 18267,
+    "city": 1453,
+    "report": 0,
+    "defense": 1,
+    "recovery": 47721,
+    "zeroWork": 0
+  },
+  "chapter4/tech/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14620,
+    "city": 1523,
+    "report": 0,
+    "defense": 2,
+    "recovery": 51527,
+    "zeroWork": 0
+  },
+  "chapter4/tech/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 7842,
+    "city": 793,
+    "report": 0,
+    "defense": 1,
+    "recovery": 58281,
+    "zeroWork": 0
+  },
+  "chapter4/tech/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12285,
+    "city": 2443,
+    "report": 0,
+    "defense": 27,
+    "recovery": 55410,
+    "zeroWork": 0
+  },
+  "chapter4/tech/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14348,
+    "city": 1471,
+    "report": 0,
+    "defense": 23,
+    "recovery": 53350,
+    "zeroWork": 0
+  },
+  "chapter4/tech/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 23965,
+    "city": 770,
+    "report": 0,
+    "defense": 205,
+    "recovery": 43492,
+    "zeroWork": 0
+  },
+  "chapter4/tech/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 22334,
+    "city": 3258,
+    "report": 0,
+    "defense": 98,
+    "recovery": 43672,
+    "zeroWork": 0
+  },
+  "chapter4/tech/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 17990,
+    "city": 23,
+    "report": 0,
+    "defense": 1432,
+    "recovery": 46061,
+    "zeroWork": 0
+  },
+  "chapter4/tech/gemini": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 24909,
+    "city": 1011,
+    "report": 0,
+    "defense": 50,
+    "recovery": 42536,
+    "zeroWork": 0
+  },
+  "chapter4/tech/grok": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 6209,
+    "city": 152,
+    "report": 0,
+    "defense": 0,
+    "recovery": 61412,
+    "zeroWork": 0
+  },
+  "chapter4/tech/minimax": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12557,
+    "city": 415,
+    "report": 0,
+    "defense": 14,
+    "recovery": 55091,
+    "zeroWork": 0
+  },
+  "chapter4/tech/seedance": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12775,
+    "city": 51,
+    "report": 0,
+    "defense": 0,
+    "recovery": 54876,
+    "zeroWork": 0
+  },
+  "chapter4/tech/glm": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 18275,
+    "city": 1147,
+    "report": 0,
+    "defense": 0,
+    "recovery": 47704,
+    "zeroWork": 0
+  },
+  "chapter4/intel/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14914,
+    "city": 1686,
+    "report": 68,
+    "defense": 1,
+    "recovery": 51122,
+    "zeroWork": 0
+  },
+  "chapter4/intel/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 8302,
+    "city": 848,
+    "report": 6,
+    "defense": 0,
+    "recovery": 57804,
+    "zeroWork": 0
+  },
+  "chapter4/intel/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12848,
+    "city": 2527,
+    "report": 15,
+    "defense": 28,
+    "recovery": 54827,
+    "zeroWork": 0
+  },
+  "chapter4/intel/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14200,
+    "city": 1623,
+    "report": 24,
+    "defense": 23,
+    "recovery": 53474,
+    "zeroWork": 0
+  },
+  "chapter4/intel/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 23799,
+    "city": 1287,
+    "report": 138,
+    "defense": 198,
+    "recovery": 43523,
+    "zeroWork": 0
+  },
+  "chapter4/intel/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 22155,
+    "city": 3328,
+    "report": 237,
+    "defense": 95,
+    "recovery": 43612,
+    "zeroWork": 0
+  },
+  "chapter4/intel/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 17476,
+    "city": 26,
+    "report": 926,
+    "defense": 1440,
+    "recovery": 45625,
+    "zeroWork": 0
+  },
+  "chapter4/intel/gemini": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 25105,
+    "city": 1862,
+    "report": 54,
+    "defense": 54,
+    "recovery": 42294,
+    "zeroWork": 0
+  },
+  "chapter4/intel/grok": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 6594,
+    "city": 344,
+    "report": 0,
+    "defense": 0,
+    "recovery": 61014,
+    "zeroWork": 0
+  },
+  "chapter4/intel/minimax": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12711,
+    "city": 814,
+    "report": 6,
+    "defense": 12,
+    "recovery": 54928,
+    "zeroWork": 0
+  },
+  "chapter4/intel/seedance": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 13042,
+    "city": 139,
+    "report": 0,
+    "defense": 0,
+    "recovery": 54607,
+    "zeroWork": 0
+  },
+  "chapter4/intel/glm": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 18597,
+    "city": 1121,
+    "report": 0,
+    "defense": 2,
+    "recovery": 47392,
+    "zeroWork": 0
+  },
+  "chapter4/risk/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14722,
+    "city": 1486,
+    "report": 0,
+    "defense": 1,
+    "recovery": 51438,
+    "zeroWork": 0
+  },
+  "chapter4/risk/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 8502,
+    "city": 1158,
+    "report": 0,
+    "defense": 1,
+    "recovery": 57610,
+    "zeroWork": 0
+  },
+  "chapter4/risk/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12716,
+    "city": 2779,
+    "report": 0,
+    "defense": 49,
+    "recovery": 54954,
+    "zeroWork": 0
+  },
+  "chapter4/risk/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14121,
+    "city": 1966,
+    "report": 0,
+    "defense": 31,
+    "recovery": 53568,
+    "zeroWork": 0
+  },
+  "chapter4/risk/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 23547,
+    "city": 1023,
+    "report": 0,
+    "defense": 202,
+    "recovery": 43904,
+    "zeroWork": 0
+  },
+  "chapter4/risk/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 22119,
+    "city": 3348,
+    "report": 0,
+    "defense": 94,
+    "recovery": 43885,
+    "zeroWork": 0
+  },
+  "chapter4/risk/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 18013,
+    "city": 56,
+    "report": 0,
+    "defense": 1401,
+    "recovery": 46078,
+    "zeroWork": 0
+  },
+  "chapter4/risk/gemini": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 24935,
+    "city": 2139,
+    "report": 0,
+    "defense": 71,
+    "recovery": 42478,
+    "zeroWork": 0
+  },
+  "chapter4/risk/grok": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 6721,
+    "city": 321,
+    "report": 0,
+    "defense": 0,
+    "recovery": 60880,
+    "zeroWork": 0
+  },
+  "chapter4/risk/minimax": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12989,
+    "city": 832,
+    "report": 0,
+    "defense": 22,
+    "recovery": 54645,
+    "zeroWork": 0
+  },
+  "chapter4/risk/seedance": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12940,
+    "city": 178,
+    "report": 0,
+    "defense": 4,
+    "recovery": 54705,
+    "zeroWork": 0
+  },
+  "chapter4/risk/glm": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 18801,
+    "city": 1768,
+    "report": 0,
+    "defense": 2,
+    "recovery": 47191,
+    "zeroWork": 0
+  },
+  "chapter4/trust/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 15606,
+    "city": 1334,
+    "report": 0,
+    "defense": 1,
+    "recovery": 50401,
+    "zeroWork": 0
+  },
+  "chapter4/trust/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 8580,
+    "city": 619,
+    "report": 0,
+    "defense": 0,
+    "recovery": 57538,
+    "zeroWork": 0
+  },
+  "chapter4/trust/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 13880,
+    "city": 2115,
+    "report": 0,
+    "defense": 25,
+    "recovery": 53808,
+    "zeroWork": 0
+  },
+  "chapter4/trust/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14350,
+    "city": 1640,
+    "report": 0,
+    "defense": 23,
+    "recovery": 53348,
+    "zeroWork": 0
+  },
+  "chapter4/trust/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 23690,
+    "city": 1212,
+    "report": 0,
+    "defense": 201,
+    "recovery": 43764,
+    "zeroWork": 0
+  },
+  "chapter4/trust/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 22160,
+    "city": 3201,
+    "report": 0,
+    "defense": 94,
+    "recovery": 43849,
+    "zeroWork": 0
+  },
+  "chapter4/trust/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 17992,
+    "city": 32,
+    "report": 0,
+    "defense": 1443,
+    "recovery": 46161,
+    "zeroWork": 0
+  },
+  "chapter4/trust/gemini": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 25097,
+    "city": 1743,
+    "report": 0,
+    "defense": 48,
+    "recovery": 42381,
+    "zeroWork": 0
+  },
+  "chapter4/trust/grok": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 6807,
+    "city": 552,
+    "report": 0,
+    "defense": 0,
+    "recovery": 60795,
+    "zeroWork": 0
+  },
+  "chapter4/trust/minimax": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12694,
+    "city": 830,
+    "report": 0,
+    "defense": 11,
+    "recovery": 54960,
+    "zeroWork": 0
+  },
+  "chapter4/trust/seedance": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12906,
+    "city": 138,
+    "report": 0,
+    "defense": 0,
+    "recovery": 54746,
+    "zeroWork": 0
+  },
+  "chapter4/trust/glm": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16757,
+    "city": 1404,
+    "report": 0,
+    "defense": 1,
+    "recovery": 49230,
+    "zeroWork": 0
+  },
+  "chapter4/open/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14595,
+    "city": 1396,
+    "report": 0,
+    "defense": 2,
+    "recovery": 51555,
+    "zeroWork": 0
+  },
+  "chapter4/open/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 7719,
+    "city": 698,
+    "report": 0,
+    "defense": 0,
+    "recovery": 58406,
+    "zeroWork": 0
+  },
+  "chapter4/open/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 11951,
+    "city": 2468,
+    "report": 0,
+    "defense": 19,
+    "recovery": 55754,
+    "zeroWork": 0
+  },
+  "chapter4/open/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14134,
+    "city": 1391,
+    "report": 0,
+    "defense": 22,
+    "recovery": 53568,
+    "zeroWork": 0
+  },
+  "chapter4/open/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 24375,
+    "city": 38,
+    "report": 0,
+    "defense": 203,
+    "recovery": 43079,
+    "zeroWork": 0
+  },
+  "chapter4/open/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 22291,
+    "city": 3572,
+    "report": 0,
+    "defense": 87,
+    "recovery": 43721,
+    "zeroWork": 0
+  },
+  "chapter4/open/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 17848,
+    "city": 2,
+    "report": 0,
+    "defense": 1454,
+    "recovery": 46226,
+    "zeroWork": 0
+  },
+  "chapter4/open/gemini": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 24769,
+    "city": 29,
+    "report": 0,
+    "defense": 49,
+    "recovery": 42683,
+    "zeroWork": 0
+  },
+  "chapter4/open/grok": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 5828,
+    "city": 3,
+    "report": 0,
+    "defense": 0,
+    "recovery": 61785,
+    "zeroWork": 0
+  },
+  "chapter4/open/minimax": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12153,
+    "city": 26,
+    "report": 0,
+    "defense": 10,
+    "recovery": 55500,
+    "zeroWork": 0
+  },
+  "chapter4/open/seedance": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 12622,
+    "city": 2,
+    "report": 0,
+    "defense": 0,
+    "recovery": 55030,
+    "zeroWork": 0
+  },
+  "chapter4/open/glm": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 18111,
+    "city": 1145,
+    "report": 0,
+    "defense": 0,
+    "recovery": 47866,
+    "zeroWork": 0
+  },
+  "chapter4/warm/bluewhale": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 10074,
+    "city": 1256,
+    "report": 0,
+    "defense": 0,
+    "recovery": 56296,
+    "zeroWork": 0
+  },
+  "chapter4/warm/qwen": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 3525,
+    "city": 413,
+    "report": 0,
+    "defense": 0,
+    "recovery": 62539,
+    "zeroWork": 1
+  },
+  "chapter4/warm/llama": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 6001,
+    "city": 1932,
+    "report": 0,
+    "defense": 1,
+    "recovery": 61651,
+    "zeroWork": 0
+  },
+  "chapter4/warm/mistral": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 9757,
+    "city": 1724,
+    "report": 0,
+    "defense": 21,
+    "recovery": 57876,
+    "zeroWork": 0
+  },
+  "chapter4/warm/gpt": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16142,
+    "city": 1549,
+    "report": 0,
+    "defense": 145,
+    "recovery": 51348,
+    "zeroWork": 0
+  },
+  "chapter4/warm/kimi": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 16809,
+    "city": 3565,
+    "report": 0,
+    "defense": 48,
+    "recovery": 49176,
+    "zeroWork": 0
+  },
+  "chapter4/warm/claude": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 11034,
+    "city": 8,
+    "report": 0,
+    "defense": 1632,
+    "recovery": 53011,
+    "zeroWork": 0
+  },
+  "chapter4/warm/gemini": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 14888,
+    "city": 1948,
+    "report": 0,
+    "defense": 6,
+    "recovery": 52654,
+    "zeroWork": 0
+  },
+  "chapter4/warm/grok": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 1330,
+    "city": 374,
+    "report": 0,
+    "defense": 0,
+    "recovery": 66250,
+    "zeroWork": 13
+  },
+  "chapter4/warm/minimax": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 4306,
+    "city": 639,
+    "report": 0,
+    "defense": 1,
+    "recovery": 63274,
+    "zeroWork": 0
+  },
+  "chapter4/warm/seedance": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 7511,
+    "city": 66,
+    "report": 0,
+    "defense": 0,
+    "recovery": 60083,
+    "zeroWork": 0
+  },
+  "chapter4/warm/glm": {
+    "sessions": 300,
+    "slots": 72000,
+    "work": 10107,
+    "city": 1052,
+    "report": 0,
+    "defense": 0,
+    "recovery": 55882,
+    "zeroWork": 0
+  },
+  "stress/cash/bluewhale": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 30026,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 102067,
+    "zeroWork": 0
+  },
+  "stress/cash/qwen": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 13723,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 115462,
+    "zeroWork": 0
+  },
+  "stress/cash/llama": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 22823,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 112442,
+    "zeroWork": 0
+  },
+  "stress/cash/mistral": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 31375,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 103899,
+    "zeroWork": 0
+  },
+  "stress/cash/gpt": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 44867,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 90421,
+    "zeroWork": 0
+  },
+  "stress/cash/kimi": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 48536,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 80347,
+    "zeroWork": 0
+  },
+  "stress/cash/claude": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 34335,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 94284,
+    "zeroWork": 0
+  },
+  "stress/cash/gemini": {
+    "sessions": 300,
+    "slots": 142935,
+    "work": 45588,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 88690,
+    "zeroWork": 0
+  },
+  "stress/cash/grok": {
+    "sessions": 300,
+    "slots": 141848,
+    "work": 8892,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 124639,
+    "zeroWork": 0
+  },
+  "stress/cash/minimax": {
+    "sessions": 300,
+    "slots": 139708,
+    "work": 19814,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 111788,
+    "zeroWork": 0
+  },
+  "stress/cash/seedance": {
+    "sessions": 300,
+    "slots": 137202,
+    "work": 22839,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 106400,
+    "zeroWork": 0
+  },
+  "stress/cash/glm": {
+    "sessions": 300,
+    "slots": 122790,
+    "work": 28601,
+    "city": 0,
+    "report": 0,
+    "defense": 0,
+    "recovery": 84513,
+    "zeroWork": 0
+  },
+  "stress/blind/bluewhale": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 30399,
+    "city": 3659,
+    "report": 0,
+    "defense": 18,
+    "recovery": 101924,
+    "zeroWork": 0
+  },
+  "stress/blind/qwen": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 18027,
+    "city": 2274,
+    "report": 0,
+    "defense": 31,
+    "recovery": 111095,
+    "zeroWork": 0
+  },
+  "stress/blind/llama": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 26379,
+    "city": 5998,
+    "report": 0,
+    "defense": 64,
+    "recovery": 108795,
+    "zeroWork": 0
+  },
+  "stress/blind/mistral": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 26796,
+    "city": 4285,
+    "report": 0,
+    "defense": 79,
+    "recovery": 108370,
+    "zeroWork": 0
+  },
+  "stress/blind/gpt": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 44451,
+    "city": 2491,
+    "report": 0,
+    "defense": 404,
+    "recovery": 90413,
+    "zeroWork": 0
+  },
+  "stress/blind/kimi": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 41106,
+    "city": 6810,
+    "report": 0,
+    "defense": 240,
+    "recovery": 87753,
+    "zeroWork": 0
+  },
+  "stress/blind/claude": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 34717,
+    "city": 104,
+    "report": 0,
+    "defense": 2752,
+    "recovery": 90598,
+    "zeroWork": 0
+  },
+  "stress/blind/gemini": {
+    "sessions": 300,
+    "slots": 142839,
+    "work": 48251,
+    "city": 3882,
+    "report": 0,
+    "defense": 112,
+    "recovery": 85796,
+    "zeroWork": 0
+  },
+  "stress/blind/grok": {
+    "sessions": 300,
+    "slots": 141627,
+    "work": 14623,
+    "city": 1110,
+    "report": 0,
+    "defense": 5,
+    "recovery": 118637,
+    "zeroWork": 0
+  },
+  "stress/blind/minimax": {
+    "sessions": 300,
+    "slots": 139427,
+    "work": 25310,
+    "city": 2144,
+    "report": 0,
+    "defense": 51,
+    "recovery": 105969,
+    "zeroWork": 0
+  },
+  "stress/blind/seedance": {
+    "sessions": 300,
+    "slots": 137115,
+    "work": 24639,
+    "city": 574,
+    "report": 0,
+    "defense": 0,
+    "recovery": 104517,
+    "zeroWork": 0
+  },
+  "stress/blind/glm": {
+    "sessions": 300,
+    "slots": 122611,
+    "work": 30493,
+    "city": 2463,
+    "report": 0,
+    "defense": 1,
+    "recovery": 82475,
+    "zeroWork": 0
+  },
+  "stress/lean/bluewhale": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 30234,
+    "city": 2393,
+    "report": 0,
+    "defense": 19,
+    "recovery": 101918,
+    "zeroWork": 0
+  },
+  "stress/lean/qwen": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 17009,
+    "city": 1607,
+    "report": 0,
+    "defense": 25,
+    "recovery": 112137,
+    "zeroWork": 0
+  },
+  "stress/lean/llama": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 25258,
+    "city": 4674,
+    "report": 0,
+    "defense": 78,
+    "recovery": 109925,
+    "zeroWork": 0
+  },
+  "stress/lean/mistral": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 27507,
+    "city": 3301,
+    "report": 0,
+    "defense": 67,
+    "recovery": 107681,
+    "zeroWork": 0
+  },
+  "stress/lean/gpt": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 45283,
+    "city": 861,
+    "report": 0,
+    "defense": 455,
+    "recovery": 89534,
+    "zeroWork": 0
+  },
+  "stress/lean/kimi": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 41867,
+    "city": 6302,
+    "report": 0,
+    "defense": 220,
+    "recovery": 86959,
+    "zeroWork": 0
+  },
+  "stress/lean/claude": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 34101,
+    "city": 22,
+    "report": 0,
+    "defense": 2990,
+    "recovery": 91170,
+    "zeroWork": 0
+  },
+  "stress/lean/gemini": {
+    "sessions": 300,
+    "slots": 142840,
+    "work": 47241,
+    "city": 1319,
+    "report": 0,
+    "defense": 124,
+    "recovery": 86802,
+    "zeroWork": 0
+  },
+  "stress/lean/grok": {
+    "sessions": 300,
+    "slots": 141664,
+    "work": 12782,
+    "city": 428,
+    "report": 0,
+    "defense": 9,
+    "recovery": 120532,
+    "zeroWork": 0
+  },
+  "stress/lean/minimax": {
+    "sessions": 300,
+    "slots": 139336,
+    "work": 23607,
+    "city": 806,
+    "report": 0,
+    "defense": 64,
+    "recovery": 107576,
+    "zeroWork": 0
+  },
+  "stress/lean/seedance": {
+    "sessions": 300,
+    "slots": 136886,
+    "work": 23776,
+    "city": 218,
+    "report": 0,
+    "defense": 0,
+    "recovery": 105160,
+    "zeroWork": 0
+  },
+  "stress/lean/glm": {
+    "sessions": 300,
+    "slots": 122729,
+    "work": 30709,
+    "city": 2730,
+    "report": 0,
+    "defense": 2,
+    "recovery": 82348,
+    "zeroWork": 0
+  },
+  "stress/tech/bluewhale": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 30289,
+    "city": 3349,
+    "report": 0,
+    "defense": 20,
+    "recovery": 102135,
+    "zeroWork": 0
+  },
+  "stress/tech/qwen": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 17409,
+    "city": 2042,
+    "report": 0,
+    "defense": 20,
+    "recovery": 111734,
+    "zeroWork": 0
+  },
+  "stress/tech/llama": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 25633,
+    "city": 5691,
+    "report": 0,
+    "defense": 55,
+    "recovery": 109561,
+    "zeroWork": 0
+  },
+  "stress/tech/mistral": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 26080,
+    "city": 4085,
+    "report": 0,
+    "defense": 60,
+    "recovery": 109097,
+    "zeroWork": 0
+  },
+  "stress/tech/gpt": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 44683,
+    "city": 1440,
+    "report": 0,
+    "defense": 435,
+    "recovery": 90130,
+    "zeroWork": 0
+  },
+  "stress/tech/kimi": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 41227,
+    "city": 6999,
+    "report": 0,
+    "defense": 258,
+    "recovery": 87647,
+    "zeroWork": 0
+  },
+  "stress/tech/claude": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 34989,
+    "city": 74,
+    "report": 0,
+    "defense": 2747,
+    "recovery": 90329,
+    "zeroWork": 0
+  },
+  "stress/tech/gemini": {
+    "sessions": 300,
+    "slots": 142820,
+    "work": 47684,
+    "city": 2144,
+    "report": 0,
+    "defense": 138,
+    "recovery": 86293,
+    "zeroWork": 0
+  },
+  "stress/tech/grok": {
+    "sessions": 300,
+    "slots": 141604,
+    "work": 13708,
+    "city": 490,
+    "report": 0,
+    "defense": 6,
+    "recovery": 119534,
+    "zeroWork": 0
+  },
+  "stress/tech/minimax": {
+    "sessions": 300,
+    "slots": 139550,
+    "work": 24893,
+    "city": 1193,
+    "report": 0,
+    "defense": 46,
+    "recovery": 106502,
+    "zeroWork": 0
+  },
+  "stress/tech/seedance": {
+    "sessions": 300,
+    "slots": 137207,
+    "work": 24145,
+    "city": 233,
+    "report": 0,
+    "defense": 0,
+    "recovery": 105090,
+    "zeroWork": 0
+  },
+  "stress/tech/glm": {
+    "sessions": 300,
+    "slots": 122595,
+    "work": 30403,
+    "city": 2298,
+    "report": 0,
+    "defense": 2,
+    "recovery": 82539,
+    "zeroWork": 0
+  },
+  "stress/intel/bluewhale": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 30519,
+    "city": 3761,
+    "report": 113,
+    "defense": 11,
+    "recovery": 101793,
+    "zeroWork": 0
+  },
+  "stress/intel/qwen": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 18019,
+    "city": 2315,
+    "report": 21,
+    "defense": 19,
+    "recovery": 111070,
+    "zeroWork": 0
+  },
+  "stress/intel/llama": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 26459,
+    "city": 5891,
+    "report": 35,
+    "defense": 65,
+    "recovery": 108676,
+    "zeroWork": 0
+  },
+  "stress/intel/mistral": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 26747,
+    "city": 4131,
+    "report": 48,
+    "defense": 75,
+    "recovery": 108365,
+    "zeroWork": 0
+  },
+  "stress/intel/gpt": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 44482,
+    "city": 2415,
+    "report": 217,
+    "defense": 392,
+    "recovery": 90166,
+    "zeroWork": 0
+  },
+  "stress/intel/kimi": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 41052,
+    "city": 7066,
+    "report": 700,
+    "defense": 239,
+    "recovery": 87145,
+    "zeroWork": 0
+  },
+  "stress/intel/claude": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 34022,
+    "city": 107,
+    "report": 1650,
+    "defense": 2753,
+    "recovery": 89631,
+    "zeroWork": 0
+  },
+  "stress/intel/gemini": {
+    "sessions": 300,
+    "slots": 142828,
+    "work": 48182,
+    "city": 3781,
+    "report": 94,
+    "defense": 115,
+    "recovery": 85746,
+    "zeroWork": 0
+  },
+  "stress/intel/grok": {
+    "sessions": 300,
+    "slots": 141588,
+    "work": 14874,
+    "city": 1084,
+    "report": 4,
+    "defense": 3,
+    "recovery": 118353,
+    "zeroWork": 0
+  },
+  "stress/intel/minimax": {
+    "sessions": 300,
+    "slots": 139476,
+    "work": 25600,
+    "city": 2350,
+    "report": 31,
+    "defense": 63,
+    "recovery": 105683,
+    "zeroWork": 0
+  },
+  "stress/intel/seedance": {
+    "sessions": 300,
+    "slots": 137134,
+    "work": 24787,
+    "city": 674,
+    "report": 0,
+    "defense": 0,
+    "recovery": 104385,
+    "zeroWork": 0
+  },
+  "stress/intel/glm": {
+    "sessions": 300,
+    "slots": 122267,
+    "work": 30286,
+    "city": 2395,
+    "report": 0,
+    "defense": 2,
+    "recovery": 82362,
+    "zeroWork": 0
+  },
+  "stress/risk/bluewhale": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 30957,
+    "city": 3526,
+    "report": 0,
+    "defense": 21,
+    "recovery": 101409,
+    "zeroWork": 0
+  },
+  "stress/risk/qwen": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 18485,
+    "city": 3039,
+    "report": 0,
+    "defense": 51,
+    "recovery": 110627,
+    "zeroWork": 0
+  },
+  "stress/risk/llama": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 26617,
+    "city": 6818,
+    "report": 0,
+    "defense": 85,
+    "recovery": 108543,
+    "zeroWork": 0
+  },
+  "stress/risk/mistral": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 26932,
+    "city": 4957,
+    "report": 0,
+    "defense": 84,
+    "recovery": 108225,
+    "zeroWork": 0
+  },
+  "stress/risk/gpt": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 43960,
+    "city": 2085,
+    "report": 0,
+    "defense": 426,
+    "recovery": 90871,
+    "zeroWork": 0
+  },
+  "stress/risk/kimi": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 41205,
+    "city": 7182,
+    "report": 0,
+    "defense": 245,
+    "recovery": 87644,
+    "zeroWork": 0
+  },
+  "stress/risk/claude": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 35288,
+    "city": 160,
+    "report": 0,
+    "defense": 2668,
+    "recovery": 90151,
+    "zeroWork": 0
+  },
+  "stress/risk/gemini": {
+    "sessions": 300,
+    "slots": 142768,
+    "work": 48095,
+    "city": 4403,
+    "report": 0,
+    "defense": 127,
+    "recovery": 85885,
+    "zeroWork": 0
+  },
+  "stress/risk/grok": {
+    "sessions": 300,
+    "slots": 141567,
+    "work": 14887,
+    "city": 1097,
+    "report": 0,
+    "defense": 5,
+    "recovery": 118312,
+    "zeroWork": 0
+  },
+  "stress/risk/minimax": {
+    "sessions": 300,
+    "slots": 139449,
+    "work": 25671,
+    "city": 2318,
+    "report": 0,
+    "defense": 92,
+    "recovery": 105575,
+    "zeroWork": 0
+  },
+  "stress/risk/seedance": {
+    "sessions": 300,
+    "slots": 137095,
+    "work": 24849,
+    "city": 722,
+    "report": 0,
+    "defense": 25,
+    "recovery": 104247,
+    "zeroWork": 0
+  },
+  "stress/risk/glm": {
+    "sessions": 300,
+    "slots": 122332,
+    "work": 30861,
+    "city": 3293,
+    "report": 0,
+    "defense": 1,
+    "recovery": 81863,
+    "zeroWork": 0
+  },
+  "stress/trust/bluewhale": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 32423,
+    "city": 2977,
+    "report": 0,
+    "defense": 16,
+    "recovery": 99740,
+    "zeroWork": 0
+  },
+  "stress/trust/qwen": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 18283,
+    "city": 1934,
+    "report": 0,
+    "defense": 28,
+    "recovery": 110832,
+    "zeroWork": 0
+  },
+  "stress/trust/llama": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 29835,
+    "city": 4983,
+    "report": 0,
+    "defense": 76,
+    "recovery": 105324,
+    "zeroWork": 0
+  },
+  "stress/trust/mistral": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 27116,
+    "city": 4370,
+    "report": 0,
+    "defense": 73,
+    "recovery": 108059,
+    "zeroWork": 0
+  },
+  "stress/trust/gpt": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 44523,
+    "city": 2365,
+    "report": 0,
+    "defense": 418,
+    "recovery": 90340,
+    "zeroWork": 0
+  },
+  "stress/trust/kimi": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 40747,
+    "city": 6667,
+    "report": 0,
+    "defense": 245,
+    "recovery": 88081,
+    "zeroWork": 0
+  },
+  "stress/trust/claude": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 35107,
+    "city": 74,
+    "report": 0,
+    "defense": 2739,
+    "recovery": 90394,
+    "zeroWork": 0
+  },
+  "stress/trust/gemini": {
+    "sessions": 300,
+    "slots": 142839,
+    "work": 48329,
+    "city": 3836,
+    "report": 0,
+    "defense": 115,
+    "recovery": 85750,
+    "zeroWork": 0
+  },
+  "stress/trust/grok": {
+    "sessions": 300,
+    "slots": 141627,
+    "work": 15011,
+    "city": 1422,
+    "report": 0,
+    "defense": 4,
+    "recovery": 118247,
+    "zeroWork": 0
+  },
+  "stress/trust/minimax": {
+    "sessions": 300,
+    "slots": 139428,
+    "work": 25274,
+    "city": 2186,
+    "report": 0,
+    "defense": 51,
+    "recovery": 106006,
+    "zeroWork": 0
+  },
+  "stress/trust/seedance": {
+    "sessions": 300,
+    "slots": 137122,
+    "work": 24677,
+    "city": 558,
+    "report": 0,
+    "defense": 0,
+    "recovery": 104486,
+    "zeroWork": 0
+  },
+  "stress/trust/glm": {
+    "sessions": 300,
+    "slots": 122283,
+    "work": 26538,
+    "city": 3046,
+    "report": 0,
+    "defense": 1,
+    "recovery": 86171,
+    "zeroWork": 0
+  },
+  "stress/open/bluewhale": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 30128,
+    "city": 3055,
+    "report": 0,
+    "defense": 16,
+    "recovery": 102234,
+    "zeroWork": 0
+  },
+  "stress/open/qwen": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 16871,
+    "city": 2173,
+    "report": 0,
+    "defense": 31,
+    "recovery": 112266,
+    "zeroWork": 0
+  },
+  "stress/open/llama": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 25283,
+    "city": 5680,
+    "report": 0,
+    "defense": 66,
+    "recovery": 109911,
+    "zeroWork": 0
+  },
+  "stress/open/mistral": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 26114,
+    "city": 3844,
+    "report": 0,
+    "defense": 72,
+    "recovery": 109066,
+    "zeroWork": 0
+  },
+  "stress/open/gpt": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 45450,
+    "city": 80,
+    "report": 0,
+    "defense": 414,
+    "recovery": 89402,
+    "zeroWork": 0
+  },
+  "stress/open/kimi": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 41353,
+    "city": 7418,
+    "report": 0,
+    "defense": 232,
+    "recovery": 87505,
+    "zeroWork": 0
+  },
+  "stress/open/claude": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 34464,
+    "city": 8,
+    "report": 0,
+    "defense": 2728,
+    "recovery": 90919,
+    "zeroWork": 0
+  },
+  "stress/open/gemini": {
+    "sessions": 300,
+    "slots": 142839,
+    "work": 47404,
+    "city": 81,
+    "report": 0,
+    "defense": 123,
+    "recovery": 86606,
+    "zeroWork": 0
+  },
+  "stress/open/grok": {
+    "sessions": 300,
+    "slots": 141627,
+    "work": 12628,
+    "city": 25,
+    "report": 0,
+    "defense": 5,
+    "recovery": 120655,
+    "zeroWork": 0
+  },
+  "stress/open/minimax": {
+    "sessions": 300,
+    "slots": 139415,
+    "work": 24078,
+    "city": 61,
+    "report": 0,
+    "defense": 48,
+    "recovery": 107197,
+    "zeroWork": 0
+  },
+  "stress/open/seedance": {
+    "sessions": 300,
+    "slots": 137127,
+    "work": 23561,
+    "city": 15,
+    "report": 0,
+    "defense": 0,
+    "recovery": 105602,
+    "zeroWork": 0
+  },
+  "stress/open/glm": {
+    "sessions": 300,
+    "slots": 122570,
+    "work": 29893,
+    "city": 2297,
+    "report": 0,
+    "defense": 1,
+    "recovery": 83029,
+    "zeroWork": 0
+  },
+  "stress/warm/bluewhale": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 23086,
+    "city": 2687,
+    "report": 0,
+    "defense": 12,
+    "recovery": 109777,
+    "zeroWork": 0
+  },
+  "stress/warm/qwen": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 9648,
+    "city": 1384,
+    "report": 0,
+    "defense": 29,
+    "recovery": 119507,
+    "zeroWork": 0
+  },
+  "stress/warm/llama": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 15889,
+    "city": 4521,
+    "report": 0,
+    "defense": 20,
+    "recovery": 119326,
+    "zeroWork": 0
+  },
+  "stress/warm/mistral": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 19379,
+    "city": 4580,
+    "report": 0,
+    "defense": 55,
+    "recovery": 115802,
+    "zeroWork": 0
+  },
+  "stress/warm/gpt": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 32109,
+    "city": 2903,
+    "report": 0,
+    "defense": 354,
+    "recovery": 102786,
+    "zeroWork": 0
+  },
+  "stress/warm/kimi": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 32188,
+    "city": 7391,
+    "report": 0,
+    "defense": 160,
+    "recovery": 96652,
+    "zeroWork": 0
+  },
+  "stress/warm/claude": {
+    "sessions": 300,
+    "slots": 144000,
+    "work": 22836,
+    "city": 51,
+    "report": 0,
+    "defense": 3061,
+    "recovery": 102609,
+    "zeroWork": 0
+  },
+  "stress/warm/gemini": {
+    "sessions": 300,
+    "slots": 142795,
+    "work": 31360,
+    "city": 4327,
+    "report": 0,
+    "defense": 40,
+    "recovery": 102810,
+    "zeroWork": 0
+  },
+  "stress/warm/grok": {
+    "sessions": 300,
+    "slots": 141573,
+    "work": 5363,
+    "city": 1113,
+    "report": 0,
+    "defense": 6,
+    "recovery": 127834,
+    "zeroWork": 0
+  },
+  "stress/warm/minimax": {
+    "sessions": 300,
+    "slots": 139402,
+    "work": 11105,
+    "city": 1919,
+    "report": 0,
+    "defense": 27,
+    "recovery": 120106,
+    "zeroWork": 0
+  },
+  "stress/warm/seedance": {
+    "sessions": 300,
+    "slots": 137089,
+    "work": 15674,
+    "city": 391,
+    "report": 0,
+    "defense": 0,
+    "recovery": 113398,
+    "zeroWork": 0
+  },
+  "stress/warm/glm": {
+    "sessions": 300,
+    "slots": 122657,
+    "work": 16077,
+    "city": 2529,
+    "report": 0,
+    "defense": 0,
+    "recovery": 96930,
+    "zeroWork": 0
+  }
+}

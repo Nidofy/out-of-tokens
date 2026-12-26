@@ -1,0 +1,2792 @@
+{
+  "chapter2/blind": {
+    "totals": {
+      "windows": 600,
+      "zero_rescue": 586,
+      "zero_subcontract": 571,
+      "zero_all": 558,
+      "partialSlots": 4800,
+      "partialEvents": 2,
+      "duplicateRows": 0
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.07666666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 48,
+        "mean": 1122.9166666666667,
+        "median": 950,
+        "p10": 100,
+        "p90": 2500
+      },
+      "gap": {
+        "n": 8,
+        "mean": 65.5,
+        "median": 42,
+        "p10": 24,
+        "p90": 140
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.07166666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.023333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.07666666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.05333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter2/cash": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 449,
+      "zero_subcontract": 600,
+      "zero_all": 449,
+      "partialSlots": 4800,
+      "partialEvents": 33
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.325,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "capacityGap": {
+        "n": 228,
+        "mean": 1032.017543859649,
+        "median": 900,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 117,
+        "mean": 69.62393162393163,
+        "median": 57,
+        "p10": 26,
+        "p90": 139
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.25166666666666665,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.325,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.325,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter2/intel": {
+    "totals": {
+      "windows": 600,
+      "zero_rescue": 592,
+      "zero_subcontract": 571,
+      "zero_all": 563,
+      "partialSlots": 4800,
+      "partialEvents": 2,
+      "duplicateRows": 0
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.06666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 42,
+        "mean": 1121.4285714285713,
+        "median": 1050,
+        "p10": 100,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 6,
+        "mean": 46,
+        "median": 30,
+        "p10": 24,
+        "p90": 112
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.06166666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.013333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.06666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.05333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter2/lean": {
+    "totals": {
+      "windows": 600,
+      "zero_rescue": 517,
+      "zero_subcontract": 573,
+      "zero_all": 498,
+      "partialSlots": 4800,
+      "partialEvents": 2,
+      "duplicateRows": 0
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.20166666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "capacityGap": {
+        "n": 123,
+        "mean": 987.8048780487804,
+        "median": 700,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 35,
+        "mean": 66.11428571428571,
+        "median": 56,
+        "p10": 24,
+        "p90": 129
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.18333333333333332,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.155,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.20166666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.04666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter2/open": {
+    "totals": {
+      "windows": 600,
+      "zero_rescue": 526,
+      "zero_subcontract": 571,
+      "zero_all": 506,
+      "partialSlots": 4800,
+      "partialEvents": 6,
+      "duplicateRows": 0
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.18666666666666668,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "capacityGap": {
+        "n": 118,
+        "mean": 1016.9491525423729,
+        "median": 850,
+        "p10": 200,
+        "p90": 1900
+      },
+      "gap": {
+        "n": 39,
+        "mean": 79.82051282051282,
+        "median": 72,
+        "p10": 24,
+        "p90": 160
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.17166666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.13333333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.18666666666666668,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.05333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter2/risk": {
+    "totals": {
+      "windows": 600,
+      "zero_rescue": 591,
+      "zero_subcontract": 571,
+      "zero_all": 563,
+      "partialSlots": 4800,
+      "partialEvents": 2,
+      "duplicateRows": 0
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.06666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 42,
+        "mean": 1126.1904761904761,
+        "median": 850,
+        "p10": 200,
+        "p90": 2500
+      },
+      "gap": {
+        "n": 7,
+        "mean": 67.85714285714286,
+        "median": 68,
+        "p10": 24,
+        "p90": 112
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.06333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.015,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.06666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.051666666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter2/tech": {
+    "totals": {
+      "windows": 600,
+      "zero_rescue": 547,
+      "zero_subcontract": 573,
+      "zero_all": 525,
+      "partialSlots": 4800,
+      "partialEvents": 2,
+      "duplicateRows": 0
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.14,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "capacityGap": {
+        "n": 86,
+        "mean": 982.5581395348837,
+        "median": 750,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 18,
+        "mean": 61.833333333333336,
+        "median": 52,
+        "p10": 24,
+        "p90": 112
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.13333333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.09166666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.14,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.04833333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter2/trust": {
+    "totals": {
+      "windows": 600,
+      "zero_rescue": 588,
+      "zero_subcontract": 572,
+      "zero_all": 561,
+      "partialSlots": 4800,
+      "partialEvents": 2,
+      "duplicateRows": 0
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.07333333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 46,
+        "mean": 1178.2608695652175,
+        "median": 1100,
+        "p10": 100,
+        "p90": 2500
+      },
+      "gap": {
+        "n": 8,
+        "mean": 51,
+        "median": 30,
+        "p10": 24,
+        "p90": 112
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.06666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.021666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.07333333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.051666666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter2/warm": {
+    "totals": {
+      "windows": 600,
+      "zero_rescue": 585,
+      "zero_subcontract": 573,
+      "zero_all": 559,
+      "partialSlots": 4800,
+      "partialEvents": 2,
+      "duplicateRows": 0
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.07833333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 49,
+        "mean": 1108.1632653061224,
+        "median": 900,
+        "p10": 100,
+        "p90": 2500
+      },
+      "gap": {
+        "n": 10,
+        "mean": 51.3,
+        "median": 32,
+        "p10": 24,
+        "p90": 108
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.07,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.02666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.07833333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.051666666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter3/blind": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 574,
+      "zero_subcontract": 566,
+      "zero_all": 544,
+      "partialSlots": 4800,
+      "partialEvents": 8
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.10833333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 73,
+        "mean": 1109.5890410958905,
+        "median": 900,
+        "p10": 100,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 23,
+        "mean": 93.73913043478261,
+        "median": 84,
+        "p10": 24,
+        "p90": 172
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.1,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.04833333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.10833333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.06,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter3/cash": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 464,
+      "zero_subcontract": 600,
+      "zero_all": 464,
+      "partialSlots": 4800,
+      "partialEvents": 12
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.3233333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "capacityGap": {
+        "n": 206,
+        "mean": 1024.7572815533981,
+        "median": 900,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 109,
+        "mean": 62.1651376146789,
+        "median": 55,
+        "p10": 27,
+        "p90": 136
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.22666666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.3233333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.3233333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter3/intel": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 573,
+      "zero_subcontract": 568,
+      "zero_all": 545,
+      "partialSlots": 4800,
+      "partialEvents": 8
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.10666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 72,
+        "mean": 1116.6666666666667,
+        "median": 900,
+        "p10": 100,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 22,
+        "mean": 93.63636363636364,
+        "median": 84,
+        "p10": 24,
+        "p90": 172
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.09833333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.05,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.10666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.056666666666666664,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter3/lean": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 528,
+      "zero_subcontract": 560,
+      "zero_all": 498,
+      "partialSlots": 4800,
+      "partialEvents": 11
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.20333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "capacityGap": {
+        "n": 133,
+        "mean": 972.1804511278195,
+        "median": 800,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 55,
+        "mean": 74.41818181818182,
+        "median": 75,
+        "p10": 19,
+        "p90": 130
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.18666666666666668,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.13333333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.20333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.07,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter3/open": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 532,
+      "zero_subcontract": 568,
+      "zero_all": 507,
+      "partialSlots": 4800,
+      "partialEvents": 8
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.185,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "capacityGap": {
+        "n": 119,
+        "mean": 985.7142857142857,
+        "median": 800,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 43,
+        "mean": 73.37209302325581,
+        "median": 58,
+        "p10": 19,
+        "p90": 135
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.16666666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.12833333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.185,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.056666666666666664,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter3/risk": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 575,
+      "zero_subcontract": 568,
+      "zero_all": 547,
+      "partialSlots": 4800,
+      "partialEvents": 7
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.10333333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 69,
+        "mean": 1147.8260869565217,
+        "median": 1000,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 21,
+        "mean": 89.9047619047619,
+        "median": 84,
+        "p10": 24,
+        "p90": 159
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.095,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.04666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.10333333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.056666666666666664,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter3/tech": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 551,
+      "zero_subcontract": 565,
+      "zero_all": 523,
+      "partialSlots": 4800,
+      "partialEvents": 7
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.14833333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "capacityGap": {
+        "n": 96,
+        "mean": 1028.125,
+        "median": 900,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 32,
+        "mean": 75,
+        "median": 65.5,
+        "p10": 24,
+        "p90": 156
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.14,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.08833333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.14833333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.06,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter3/trust": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 575,
+      "zero_subcontract": 570,
+      "zero_all": 549,
+      "partialSlots": 4800,
+      "partialEvents": 7
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.1,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 67,
+        "mean": 1138.8059701492537,
+        "median": 1000,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 21,
+        "mean": 89.9047619047619,
+        "median": 84,
+        "p10": 24,
+        "p90": 159
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.09166666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.04666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.1,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.05333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter3/warm": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 574,
+      "zero_subcontract": 565,
+      "zero_all": 543,
+      "partialSlots": 4800,
+      "partialEvents": 8
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.11,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 74,
+        "mean": 1152.7027027027027,
+        "median": 950,
+        "p10": 100,
+        "p90": 2300
+      },
+      "gap": {
+        "n": 23,
+        "mean": 93.73913043478261,
+        "median": 84,
+        "p10": 24,
+        "p90": 172
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.10166666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.04833333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.11,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.06166666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter4/blind": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 575,
+      "zero_subcontract": 567,
+      "zero_all": 546,
+      "partialSlots": 4800,
+      "partialEvents": 8
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.10666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 72,
+        "mean": 1123.611111111111,
+        "median": 900,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 22,
+        "mean": 93.9090909090909,
+        "median": 99,
+        "p10": 27,
+        "p90": 172
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.09666666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.045,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.10666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.06166666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter4/cash": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 461,
+      "zero_subcontract": 600,
+      "zero_all": 461,
+      "partialSlots": 4800,
+      "partialEvents": 23
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.3283333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "capacityGap": {
+        "n": 220,
+        "mean": 1031.8181818181818,
+        "median": 900,
+        "p10": 200,
+        "p90": 2100
+      },
+      "gap": {
+        "n": 119,
+        "mean": 59.0672268907563,
+        "median": 54,
+        "p10": 26,
+        "p90": 137
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.23166666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.3283333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.3283333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter4/intel": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 576,
+      "zero_subcontract": 568,
+      "zero_all": 547,
+      "partialSlots": 4800,
+      "partialEvents": 8
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.10333333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 70,
+        "mean": 1130,
+        "median": 900,
+        "p10": 100,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 20,
+        "mean": 92.9,
+        "median": 93,
+        "p10": 24,
+        "p90": 172
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.09333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.043333333333333335,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.10333333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.06,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter4/lean": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 530,
+      "zero_subcontract": 560,
+      "zero_all": 500,
+      "partialSlots": 4800,
+      "partialEvents": 10
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.2,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "capacityGap": {
+        "n": 130,
+        "mean": 986.1538461538462,
+        "median": 850,
+        "p10": 200,
+        "p90": 2100
+      },
+      "gap": {
+        "n": 50,
+        "mean": 77.46,
+        "median": 74.5,
+        "p10": 18,
+        "p90": 130
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.18333333333333332,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.12666666666666668,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.2,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.07333333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter4/open": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 533,
+      "zero_subcontract": 564,
+      "zero_all": 507,
+      "partialSlots": 4800,
+      "partialEvents": 7
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.195,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "capacityGap": {
+        "n": 124,
+        "mean": 977.4193548387096,
+        "median": 800,
+        "p10": 200,
+        "p90": 2000
+      },
+      "gap": {
+        "n": 45,
+        "mean": 72.62222222222222,
+        "median": 57,
+        "p10": 18,
+        "p90": 135
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.17166666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.12833333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.195,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.06666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter4/risk": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 577,
+      "zero_subcontract": 569,
+      "zero_all": 549,
+      "partialSlots": 4800,
+      "partialEvents": 7
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.1,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 67,
+        "mean": 1158.2089552238806,
+        "median": 1000,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 19,
+        "mean": 88.73684210526316,
+        "median": 84,
+        "p10": 24,
+        "p90": 177
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.09,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.041666666666666664,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.1,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.058333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter4/tech": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 557,
+      "zero_subcontract": 565,
+      "zero_all": 530,
+      "partialSlots": 4800,
+      "partialEvents": 7
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.14166666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "capacityGap": {
+        "n": 92,
+        "mean": 1048.9130434782608,
+        "median": 900,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 29,
+        "mean": 80.10344827586206,
+        "median": 73,
+        "p10": 24,
+        "p90": 177
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.13,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.07833333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.14166666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.06333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter4/trust": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 577,
+      "zero_subcontract": 568,
+      "zero_all": 548,
+      "partialSlots": 4800,
+      "partialEvents": 7
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.10166666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 68,
+        "mean": 1136.764705882353,
+        "median": 950,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 20,
+        "mean": 89.9,
+        "median": 93,
+        "p10": 24,
+        "p90": 135
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.09166666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.041666666666666664,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.10166666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.06,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "chapter4/warm": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 575,
+      "zero_subcontract": 568,
+      "zero_all": 547,
+      "partialSlots": 4800,
+      "partialEvents": 8
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.105,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 71,
+        "mean": 1157.7464788732395,
+        "median": 1000,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 21,
+        "mean": 93.04761904761905,
+        "median": 96,
+        "p10": 27,
+        "p90": 172
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.095,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.045,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.105,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.06,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "natural/blind": {
+    "totals": {
+      "windows": 600,
+      "zero_rescue": 587,
+      "zero_subcontract": 592,
+      "zero_all": 579,
+      "partialSlots": 4800,
+      "partialEvents": 2,
+      "duplicateRows": 0
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.04,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 26,
+        "mean": 1134.6153846153845,
+        "median": 1150,
+        "p10": 200,
+        "p90": 2000
+      },
+      "gap": {
+        "n": 3,
+        "mean": 34.666666666666664,
+        "median": 28,
+        "p10": 24,
+        "p90": 52
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.035,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.023333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.04,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.016666666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "natural/cash": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 600,
+      "zero_rescue": 509,
+      "zero_subcontract": 600,
+      "zero_all": 509,
+      "partialSlots": 4800,
+      "partialEvents": 3
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.20333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "capacityGap": {
+        "n": 125,
+        "mean": 1036.8,
+        "median": 700,
+        "p10": 100,
+        "p90": 2500
+      },
+      "gap": {
+        "n": 34,
+        "mean": 51.05882352941177,
+        "median": 42,
+        "p10": 24,
+        "p90": 82
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.15166666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.20333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.20333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "natural/intel": {
+    "totals": {
+      "windows": 600,
+      "zero_rescue": 593,
+      "zero_subcontract": 593,
+      "zero_all": 586,
+      "partialSlots": 4800,
+      "partialEvents": 2,
+      "duplicateRows": 0
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.028333333333333332,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 19,
+        "mean": 1089.4736842105262,
+        "median": 1300,
+        "p10": 100,
+        "p90": 2000
+      },
+      "gap": {
+        "n": 3,
+        "mean": 34.666666666666664,
+        "median": 28,
+        "p10": 24,
+        "p90": 52
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.023333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.013333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.028333333333333332,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.015,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "natural/lean": {
+    "totals": {
+      "windows": 600,
+      "zero_rescue": 540,
+      "zero_subcontract": 598,
+      "zero_all": 539,
+      "partialSlots": 4800,
+      "partialEvents": 6,
+      "duplicateRows": 0
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.12,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "capacityGap": {
+        "n": 78,
+        "mean": 957.6923076923077,
+        "median": 700,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 15,
+        "mean": 45.666666666666664,
+        "median": 52,
+        "p10": 24,
+        "p90": 80
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.10333333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.11666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.12,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.0033333333333333335,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "natural/open": {
+    "totals": {
+      "windows": 600,
+      "zero_rescue": 549,
+      "zero_subcontract": 592,
+      "zero_all": 545,
+      "partialSlots": 4800,
+      "partialEvents": 4,
+      "duplicateRows": 0
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.11,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 70,
+        "mean": 952.8571428571429,
+        "median": 700,
+        "p10": 200,
+        "p90": 1800
+      },
+      "gap": {
+        "n": 12,
+        "mean": 51.083333333333336,
+        "median": 52,
+        "p10": 24,
+        "p90": 73
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.09833333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.095,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.11,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.015,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "natural/risk": {
+    "totals": {
+      "windows": 600,
+      "zero_rescue": 593,
+      "zero_subcontract": 593,
+      "zero_all": 586,
+      "partialSlots": 4800,
+      "partialEvents": 2,
+      "duplicateRows": 0
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.02666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 18,
+        "mean": 1155.5555555555557,
+        "median": 1050,
+        "p10": 200,
+        "p90": 2500
+      },
+      "gap": {
+        "n": 2,
+        "mean": 26,
+        "median": 26,
+        "p10": 24,
+        "p90": 28
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.023333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.011666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.02666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.015,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "natural/tech": {
+    "totals": {
+      "windows": 600,
+      "zero_rescue": 558,
+      "zero_subcontract": 590,
+      "zero_all": 551,
+      "partialSlots": 4800,
+      "partialEvents": 3,
+      "duplicateRows": 0
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.095,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 60,
+        "mean": 943.3333333333334,
+        "median": 700,
+        "p10": 200,
+        "p90": 1900
+      },
+      "gap": {
+        "n": 8,
+        "mean": 47.75,
+        "median": 49,
+        "p10": 24,
+        "p90": 82
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.08666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.07666666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.095,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.018333333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "natural/trust": {
+    "totals": {
+      "windows": 600,
+      "zero_rescue": 590,
+      "zero_subcontract": 593,
+      "zero_all": 583,
+      "partialSlots": 4800,
+      "partialEvents": 2,
+      "duplicateRows": 0
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.035,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 23,
+        "mean": 1200,
+        "median": 1300,
+        "p10": 200,
+        "p90": 2000
+      },
+      "gap": {
+        "n": 4,
+        "mean": 32,
+        "median": 26,
+        "p10": 24,
+        "p90": 52
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.028333333333333332,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.02,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.035,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.015,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "natural/warm": {
+    "totals": {
+      "windows": 600,
+      "zero_rescue": 590,
+      "zero_subcontract": 599,
+      "zero_all": 589,
+      "partialSlots": 4800,
+      "partialEvents": 5,
+      "duplicateRows": 0
+    },
+    "distributions": {
+      "all": {
+        "n": 600,
+        "mean": 0.02,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 17,
+        "mean": 1158.8235294117646,
+        "median": 1000,
+        "p10": 300,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 1,
+        "mean": 56,
+        "median": 56,
+        "p10": 56,
+        "p90": 56
+      },
+      "kinds": {
+        "n": 600,
+        "mean": 0.018333333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 600,
+        "mean": 0.018333333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 600,
+        "mean": 0.02,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 600,
+        "mean": 0.0016666666666666668,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "stress/blind": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 1200,
+      "zero_rescue": 1182,
+      "zero_subcontract": 1113,
+      "zero_all": 1096,
+      "partialSlots": 9600,
+      "partialEvents": 12
+    },
+    "distributions": {
+      "all": {
+        "n": 1200,
+        "mean": 0.1025,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 135,
+        "mean": 1029.6296296296296,
+        "median": 800,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 63,
+        "mean": 118.55555555555556,
+        "median": 84,
+        "p10": 28,
+        "p90": 243
+      },
+      "kinds": {
+        "n": 1200,
+        "mean": 0.0875,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 1200,
+        "mean": 0.015,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 1200,
+        "mean": 0.1025,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 1200,
+        "mean": 0.0875,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "stress/cash": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 1200,
+      "zero_rescue": 906,
+      "zero_subcontract": 1200,
+      "zero_all": 906,
+      "partialSlots": 9600,
+      "partialEvents": 21
+    },
+    "distributions": {
+      "all": {
+        "n": 1200,
+        "mean": 0.33666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "capacityGap": {
+        "n": 425,
+        "mean": 1014.8235294117648,
+        "median": 800,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 301,
+        "mean": 94.6312292358804,
+        "median": 62,
+        "p10": 27,
+        "p90": 196
+      },
+      "kinds": {
+        "n": 1200,
+        "mean": 0.245,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "rescue": {
+        "n": 1200,
+        "mean": 0.33666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "sources": {
+        "n": 1200,
+        "mean": 0.33666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "subcontract": {
+        "n": 1200,
+        "mean": 0,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "stress/intel": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 1200,
+      "zero_rescue": 1190,
+      "zero_subcontract": 1116,
+      "zero_all": 1106,
+      "partialSlots": 9600,
+      "partialEvents": 14
+    },
+    "distributions": {
+      "all": {
+        "n": 1200,
+        "mean": 0.09416666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 127,
+        "mean": 1002.3622047244095,
+        "median": 800,
+        "p10": 100,
+        "p90": 2100
+      },
+      "gap": {
+        "n": 57,
+        "mean": 113.6842105263158,
+        "median": 84,
+        "p10": 28,
+        "p90": 240
+      },
+      "kinds": {
+        "n": 1200,
+        "mean": 0.07833333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 1200,
+        "mean": 0.008333333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 1200,
+        "mean": 0.09416666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 1200,
+        "mean": 0.08583333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "stress/lean": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 1200,
+      "zero_rescue": 1099,
+      "zero_subcontract": 1106,
+      "zero_all": 1017,
+      "partialSlots": 9600,
+      "partialEvents": 15
+    },
+    "distributions": {
+      "all": {
+        "n": 1200,
+        "mean": 0.18083333333333335,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "capacityGap": {
+        "n": 232,
+        "mean": 947.4137931034483,
+        "median": 700,
+        "p10": 200,
+        "p90": 2000
+      },
+      "gap": {
+        "n": 120,
+        "mean": 122.625,
+        "median": 97.5,
+        "p10": 28,
+        "p90": 244
+      },
+      "kinds": {
+        "n": 1200,
+        "mean": 0.1625,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "rescue": {
+        "n": 1200,
+        "mean": 0.0925,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 1200,
+        "mean": 0.18083333333333335,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "subcontract": {
+        "n": 1200,
+        "mean": 0.08833333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "stress/open": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 1200,
+      "zero_rescue": 1089,
+      "zero_subcontract": 1111,
+      "zero_all": 1015,
+      "partialSlots": 9600,
+      "partialEvents": 15
+    },
+    "distributions": {
+      "all": {
+        "n": 1200,
+        "mean": 0.18416666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "capacityGap": {
+        "n": 236,
+        "mean": 975.4237288135594,
+        "median": 800,
+        "p10": 200,
+        "p90": 1900
+      },
+      "gap": {
+        "n": 126,
+        "mean": 115.2936507936508,
+        "median": 84,
+        "p10": 29,
+        "p90": 224
+      },
+      "kinds": {
+        "n": 1200,
+        "mean": 0.16666666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "rescue": {
+        "n": 1200,
+        "mean": 0.0975,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 1200,
+        "mean": 0.18416666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "subcontract": {
+        "n": 1200,
+        "mean": 0.08666666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "stress/risk": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 1200,
+      "zero_rescue": 1189,
+      "zero_subcontract": 1111,
+      "zero_all": 1101,
+      "partialSlots": 9600,
+      "partialEvents": 11
+    },
+    "distributions": {
+      "all": {
+        "n": 1200,
+        "mean": 0.09666666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 127,
+        "mean": 1021.2598425196851,
+        "median": 800,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 58,
+        "mean": 111.36206896551724,
+        "median": 84,
+        "p10": 28,
+        "p90": 224
+      },
+      "kinds": {
+        "n": 1200,
+        "mean": 0.08333333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 1200,
+        "mean": 0.009166666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 1200,
+        "mean": 0.09666666666666666,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 1200,
+        "mean": 0.0875,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "stress/tech": {
+    "totals": {
+      "windows": 1200,
+      "zero_rescue": 1128,
+      "zero_subcontract": 1124,
+      "zero_all": 1060,
+      "partialSlots": 9600,
+      "partialEvents": 12,
+      "duplicateRows": 0
+    },
+    "distributions": {
+      "all": {
+        "n": 1200,
+        "mean": 0.13583333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "capacityGap": {
+        "n": 175,
+        "mean": 992.5714285714286,
+        "median": 800,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 80,
+        "mean": 136.8875,
+        "median": 108.5,
+        "p10": 28,
+        "p90": 329
+      },
+      "kinds": {
+        "n": 1200,
+        "mean": 0.12333333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "rescue": {
+        "n": 1200,
+        "mean": 0.06166666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 1200,
+        "mean": 0.13583333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 1
+      },
+      "subcontract": {
+        "n": 1200,
+        "mean": 0.07416666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "stress/trust": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 1200,
+      "zero_rescue": 1186,
+      "zero_subcontract": 1116,
+      "zero_all": 1103,
+      "partialSlots": 9600,
+      "partialEvents": 12
+    },
+    "distributions": {
+      "all": {
+        "n": 1200,
+        "mean": 0.09833333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 130,
+        "mean": 1051.5384615384614,
+        "median": 800,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 61,
+        "mean": 110.63934426229508,
+        "median": 84,
+        "p10": 28,
+        "p90": 240
+      },
+      "kinds": {
+        "n": 1200,
+        "mean": 0.08166666666666667,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 1200,
+        "mean": 0.0125,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 1200,
+        "mean": 0.09833333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 1200,
+        "mean": 0.08583333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  },
+  "stress/warm": {
+    "totals": {
+      "duplicateRows": 0,
+      "windows": 1200,
+      "zero_rescue": 1183,
+      "zero_subcontract": 1121,
+      "zero_all": 1105,
+      "partialSlots": 9600,
+      "partialEvents": 12
+    },
+    "distributions": {
+      "all": {
+        "n": 1200,
+        "mean": 0.09583333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "capacityGap": {
+        "n": 127,
+        "mean": 1066.9291338582677,
+        "median": 900,
+        "p10": 200,
+        "p90": 2200
+      },
+      "gap": {
+        "n": 57,
+        "mean": 100.05263157894737,
+        "median": 80,
+        "p10": 28,
+        "p90": 196
+      },
+      "kinds": {
+        "n": 1200,
+        "mean": 0.08,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "rescue": {
+        "n": 1200,
+        "mean": 0.015,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "sources": {
+        "n": 1200,
+        "mean": 0.09583333333333334,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      },
+      "subcontract": {
+        "n": 1200,
+        "mean": 0.08083333333333333,
+        "median": 0,
+        "p10": 0,
+        "p90": 0
+      }
+    }
+  }
+}
