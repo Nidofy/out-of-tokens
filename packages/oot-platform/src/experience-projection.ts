@@ -110,6 +110,7 @@ function contractSummary(s:State,c:Content,t:TenderState):CityContractSummary|nu
     const terms=t.status==='offered'?t.offer?.terms:job?.cityTerms;
     if(!terms)return null;
     const first=terms.phases[0]!;
+    const paid=job?s.ledger.filter(x=>x.reason==='delivery:'+job.id||x.reason==='breach:'+job.id):[];
     return {tenderId:t.id,tenderVersion:t.version,orgId:t.orgId,templateId:t.templateId,major:t.major,
         ...(job?{jobId:job.id,deadline:job.deadline}:{offerUntil:t.offer!.offerUntil}),status:t.status,
         sourceKind:terms.sourceKind,...(terms.sourcePhase!==undefined?{sourcePhase:terms.sourcePhase}:{}),...(terms.sourceId?{sourceId:terms.sourceId}:{}),
@@ -119,7 +120,9 @@ function contractSummary(s:State,c:Content,t:TenderState):CityContractSummary|nu
         phases:terms.phases.map((phase,index)=>{
             const p=job?effectiveTerms(job,index,c)!:phase;
             const advanceCents=index===0?advanceOf(p,terms.advancePermille):0;
-            return {index,workSlots:p.workSlots,committedWP:p.committedWP/100,feeCents:p.feeCents,advanceCents,
+            const payment=paid[index];
+            return {index,workSlots:p.workSlots+(index===0?terms.extraWorkSlots:0),
+                ...(payment?{settledCents:Math.round(payment.amount*100),settlementSlot:payment.slot}:{}),committedWP:p.committedWP/100,feeCents:p.feeCents,advanceCents,
                 normalFinalCents:p.feeCents-advanceCents,breachRefundCents:advanceCents,
                 breachPenaltyCents:penaltyOf(p),reworkWP:reworkOf(p),
                 status:!job||job.phase<index?'pending':job.phase>index?'delivered':job.status==='breached'?'failed':'active'};
@@ -195,6 +198,9 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
         tenders:tenders.map(t=>{
             const d=tenderDefinition(c,t),template=c.commissions.find(x=>x.id===t.templateId)!;
             const pricing=publicPricing(c,t);
+            const attended=t.defense?.speakerId?city.attendance?.[t.defense.speakerId]:undefined;
+            const attending=attended&&attended.owner==='defense:'+t.id&&attended.until>slot?
+                {speakerId:t.defense!.speakerId!,...(t.defense?.leadId?{leadId:t.defense.leadId}:{})}:undefined;
             const demo=t.demo,cost=investment(s,t),hearing=t.status==='hearing'?t.defense:undefined;
             return {tenderId:t.id,tenderVersion:t.version,orgId:t.orgId,kind:t.kind,templateId:t.templateId,
                 major:t.major,status:t.status,postedAt:t.postedAt,closeSlot:t.closeSlot,lastSubmitSlot:t.closeSlot-1,
@@ -214,7 +220,7 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
                     evidence:demo?.evidenceIds.includes(d.proof.id)?'verified':t.status==='building'?'pending':'none',
                     ...(demo?{demoProgressWP:demo.progress,demoTargetWP:demo.targetWP/100}:{})}}:{}),
                 ...(hearing?{hearing:{round:hearing.round,maxRounds:hearing.maxRounds,promptId:hearing.promptId,autoWrittenAt:hearing.until,
-                    ...(r.negotiation?{options:defenseOptions(c,t),delta:hearing.delta}:{})}}:{})};
+                    ...(r.negotiation?{options:defenseOptions(c,t),delta:hearing.delta,...(attending?{attending}:{})}:{})}}:{})};
         }),
         deployments:trips.map(x=>({id:x.id,actorId:x.actor,tenderId:x.tenderId,focus:x.focus,until:x.until})),
         reports:Object.values(city.intelligence).sort(byId).map(x=>{

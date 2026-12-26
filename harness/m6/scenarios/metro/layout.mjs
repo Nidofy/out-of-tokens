@@ -25,7 +25,7 @@ const matrix=async(label,compact=false)=>{
     if(ratio<4.5)low.push([el.textContent.slice(0,10),ratio]);
     checked++;min=Math.min(min,ratio);
    }
-   const controls=Array.from(box.querySelectorAll('button,select,summary')).filter(el=>el.getClientRects().length);
+   const controls=Array.from(box.querySelectorAll('button,select,input,summary')).filter(el=>el.getClientRects().length);
    const invalid=[],miss=[];
    for(const el of controls){
     const r=el.getBoundingClientRect();

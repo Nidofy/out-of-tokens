@@ -1,3 +1,4 @@
+import {QuoteControls} from './city-quote.js';
 import {CampusSwitch} from './metro-map.js';
 import {storyClientArt} from './story-art.js';
 import {stampSealCrestArt} from './generated-art.js';
@@ -5,7 +6,7 @@ import {Icon} from './icons.js';
 import {periodText} from './decision-panels.js';
 import {hasReasonCopy,resolveReasonCopy} from './experience-ui-copy.js';
 import {useLayoutEffect,useRef,useState} from 'preact/hooks';
-import type {Command,DemoStyle} from 'oot-core';
+import type {Command,DemoStyle,DemoTier} from 'oot-core';
 import type {CityExperience,CityPublicView,CityPreview,CityTenderView,GameView,NextPeriodPreview} from 'oot-platform';
 import {Dialog} from './dialog.js';
 import {names} from './presentation.js';
@@ -18,7 +19,7 @@ const strings={...initialStrings,...expansionStrings,...termsStrings};
 
 type Pair=[string,string];
 type Mode='local'|'cloud';
-type Draft={focus?:'tech-dd'|'coffee-chat'|'market-research';style:DemoStyle;first:string;second:string;mode:Mode;otherMode:Mode;scout:string;price:number;speaker:string;lead:string};
+type Draft={tier:DemoTier;focus?:'tech-dd'|'coffee-chat'|'market-research';style:DemoStyle;first:string;second:string;mode:Mode;otherMode:Mode;scout:string;price:number;speaker:string;lead:string};
 type Props={
     api:CityExperience;city:CityPublicView;view:GameView;english:boolean;busy:boolean;
     next:NextPeriodPreview;send:(cmd:Command)=>Promise<boolean>;close:()=>void;
@@ -37,6 +38,7 @@ const labels:Record<string,Pair>={
     EVIDENCE_REQUIRED:['缺少可核验的样机证据','No verified demo evidence'],
     ALREADY_VERIFIED:['已有可用证据，无需复测','Evidence already verified'],
     ADVANCE_LIMIT:['预付比例已到边界','Deposit limit reached'],
+    standard:['标准样机','Standard'],
     'local-only':['要求全本地','Local only'],'cloud-or-local':['云端或本地','Cloud or local'],
     open:['招标中','Open'],building:['制作中','Building'],
     ready:['待投标','Ready to submit'],submitted:['已投标','Submitted'],hearing:['答辩中','Hearing'],
@@ -82,7 +84,6 @@ const labels:Record<string,Pair>={
     NOT_ENOUGH_ENERGY:['精力不足，请换人。','Low energy. Choose someone else.']
 };
 const money=(cents:number)=>'¥'+(cents/100).toFixed(2);
-const quoteCents=(rawCents:number,factorPermille:number,pricePermille:number)=>Number((2n*BigInt(rawCents)*BigInt(factorPermille)*BigInt(pricePermille)+1_000_000n)/2_000_000n);
 const signed=(n:number)=>n>0?'+'+n:String(n);
 const person=(id:string)=>names[id]??id;
 export const cityTitle=(key:string,en:boolean):string=>{
@@ -302,16 +303,16 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
             return a?defaultMemberMode(a.modes,localOnly):'local';
         };
         const preferred=view.actors[0]?.id??'';
-        const draft:Draft=drafts[id]??{first:preferred,second:'',style:'technical',mode:actorMode(preferred),otherMode:'local',
-            price:row.submittedPricePermille??1000,scout:preferred,speaker:preferred,lead:''};
+        const draft:Draft=drafts[id]??{tier:row.tier??'standard',first:preferred,second:'',style:'technical',mode:actorMode(preferred),otherMode:'local',
+            price:row.submittedPricePermille??1000,scout:preferred,speaker:hearing?.attending?.speakerId??preferred,lead:hearing?.attending?.leadId??''};
         const change=(patch:Partial<Draft>)=>{setDrafts(prev=>({...prev,[id]:{...draft,...patch}}));setChangedBid(null);fail('')};
         const plan={...key,draftKey:JSON.stringify(draft)};
         const member=(character:string,mode:Mode)=>({character,mode,role:'worker' as const});
         const team=[member(draft.first,draft.mode)];
         if(draft.second)team.push(member(draft.second,draft.otherMode));
-        const demo={style:draft.style,tier:'standard' as const,team};
+        const demo={style:draft.style,tier:draft.tier,team};
         const actor=(field:'scout'|'first'|'second'|'speaker'|'lead',label:string,optional=false)=><label>
-            {label}<select data-field={field} value={draft[field]} disabled={locked} onChange={e=>{
+            {label}<select data-field={field} value={draft[field]} disabled={locked||((field==='speaker'||field==='lead')&&!!hearing?.attending)} onChange={e=>{
                 const value=e.currentTarget.value;
                 const patch:Partial<Draft>={[field]:value};
                 if(field==='first'&&value)patch.mode=actorMode(value);
@@ -336,21 +337,15 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                 <span>{tr('合计','Total')} {s.totalWPBefore} → {s.totalWP} WP</span>
                 {row.kind==='public'?<span>{tr('余量','Slack')} {s.slackBefore} → {s.slackAfter} {tr('槽','slots')}</span>:
                  <span>{tr('无样机，派人后核对工期','No demo. Check capacity when assigning.')}</span>}
+                {s.availableHeads!==undefined&&<span>{tr('当前可派','Available now')} {s.availableHeads}</span>}
+                {s.slotsBefore!==undefined&&s.slotsBefore!==s.slotsAfter&&<span>{tr('首期工期','Phase 1 slots')} {s.slotsBefore} → {s.slotsAfter}</span>}
+                {s.advanceAfter!==undefined&&s.advanceBefore!==undefined&&<span>{tr('签约预付','Deposit')} {s.advanceBefore!==s.advanceAfter&&money(s.advanceBefore)+' → '}{money(s.advanceAfter)} · {s.advancePermille}‰</span>}
                 {s.scoreDelta!==null&&<span>{L('D')} {signed(s.scoreDelta)}</span>}
                 {s.crisisCapWP!==null&&<span>{tr('危机上限','Crisis cap')} {s.crisisCapWP} WP</span>}
                 <b>{s.canSignNow?tr('可签约','Signable'):tr('当前不可签','Cannot sign now')}</b>
                 {s.reason&&<strong class="metro-warn">{L(s.reason)}</strong>}
             </div>}{preview(p)}</>;
         };
-        const quote=<fieldset class="metro-segment-group" data-field="price">
-            <legend>{tr('报价系数','Quote')}</legend>
-            <div class="metro-segmented" role="group" aria-label={tr('报价系数','Quote')}>
-                {[900,1000,1100].map(value=><button type="button" class="metro-seg-btn" data-option={String(value)} aria-pressed={draft.price===value} disabled={locked} key={value} onClick={()=>change({price:value})}>
-                    <b>{value}‰</b>
-                    {row.kind==='public'&&<small>{money(quoteCents(row.rawRewardCents,row.ruleFactorPermille,value))}</small>}
-                </button>)}
-            </div>
-        </fieldset>;
         const reports=city.reports.filter(r=>r.tenderId===id);
         const creating=row.actions.includes('start-demo');
         const scouting=row.actions.includes('scout');
@@ -368,10 +363,17 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
         const skippedMember=draft.second&&two?.legal?preemptedPairMember(draft.first,draft.second,two.opportunity?.actorSlots):null;
         const forecast=(p:CityPreview|null)=>p?.opportunity?String(p.opportunity.actorSlots)+tr(' 人槽',' person-slots'):p?.error?L(p.error):'—';
         const quotePlan=bid?api.previewDemoBid({...plan,pricePermille:draft.price}):null;
+        const submitted=row.submittedPricePermille;
+        const sealed=bid&&submitted!==undefined?submitted===draft.price?quotePlan?.quote:
+            api.previewDemoBid({...plan,pricePermille:submitted}).quote:undefined;
+        const quote=<QuoteControls english={english} locked={locked} row={row} price={draft.price}
+            quote={(quotePlan??current)?.quote} onChange={price=>change({price})}/>;
         const receipt=city.receipts.filter(x=>x.tenderId===id).at(-1);
         const contract=city.contracts.find(x=>x.tenderId===id);
         const signPlan=contract?.status==='offered'?api.previewContract(plan):null;
         const ledger=view.resources.filter(x=>x.job==='demo:'+id);
+        const source=city.tenders.find(x=>x.tenderId===contract?.sourceId);
+        const letter=contract?.sourcePhase!==undefined&&source?source.templateId:row.templateId;
         const onTimeThanks=receipt?showOnTimeThanks(city,row,receipt,contract):false;
         const fulfilledActor=onTimeThanks?pickFulfilledActor(view,contract,ledger):null;
         const positiveOutcome=receipt?.outcome==='selected'||receipt?.outcome==='signed'||receipt?.outcome==='fulfilled';
@@ -393,8 +395,9 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                     <h3><Icon name="book"/><span>{tr('公开要求','Public brief')}</span></h3>
                     <p>{L(row.deliverableKey)}</p>
                     <div class="metro-tags">{row.hardLines.map(k=><strong key={k}>{L(k)}</strong>)}{row.publicTags.map(k=><span key={k}>{L(k)}</span>)}</div>
-                    <p>{tr('原价','Base')} {money(row.rawRewardCents)} · {tr('规则系数','Rate')} {row.ruleFactorPermille}‰</p>
-                    <p>{tr('意向区间','Preferred range')} {row.priceRangePermille.join('–')}‰ · {tr('至少 ','Min. ')}{row.minTeamSize}{tr(' 人',row.minTeamSize===1?' person':' people')}</p>
+                    <p>{row.phaseWP.length>1?tr('每期原价','Base per phase'):tr('原价','Base')} {money(row.rawRewardCents)} · {tr('规则系数','Rate')} {row.ruleFactorPermille}‰</p>
+                    <p>{row.kind==='public'&&<>{tr('意向区间','Preferred range')} {row.priceRangePermille.join('–')}‰ · </>}{tr('至少 ','Min. ')}{row.minTeamSize}{tr(' 人',row.minTeamSize===1?' person':' people')}</p>
+                    {row.workSlots!==undefined&&<small>{row.phaseWP.length}{tr(' 期，每期 ',row.phaseWP.length===1?' phase, ':' phases, ')}{row.workSlots}{tr(' 个工作槽',' work slots each')}</small>}
                     {intel&&<div class="metro-sub">
                         <h3><Icon name="view"/><span>{tr('可选尽调','Optional research')}</span></h3>
                         <label>{tr('调查方向','Research focus')}
@@ -426,7 +429,16 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                     </aside>)}
                 </section>
                 {creating&&<section class="metro-sheet">
-                    <h3><Icon name="sliders"/><span>{tr('筹备标准样机','Prepare a standard demo')}</span></h3>
+                    <h3><Icon name="sliders"/><span>{tr('筹备样机','Prepare demo')}</span></h3>
+                    {row.tiers&&<fieldset class="metro-segment-group" data-field="tier">
+                        <legend>{tr('投入档位 · 目标比例与质量修正','Investment · scope and quality')}</legend>
+                        <div class="metro-segmented" role="group" aria-label={tr('投入档位','Investment')}>
+                            {row.tiers.map(v=><button class="metro-seg-btn" data-option={v.id} key={v.id}
+                                disabled={locked} aria-pressed={draft.tier===v.id} onClick={()=>change({tier:v.id})}>
+                                <b>{L(v.id)}</b><small>{v.ratioPermille/10}% · Q {signed(v.quality)}</small>
+                            </button>)}
+                        </div>
+                    </fieldset>}
                     <fieldset class="metro-segment-group" data-field="style">
                         <legend>{tr('方案定位','Approach')}</legend>
                         <div class="metro-segmented" role="group" aria-label={tr('方案定位','Approach')}>
@@ -442,8 +454,11 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                     <p>{tr('本地容量','Local capacity')} {view.localCapacity} U · {tr('云端余额','Cloud balance')} {view.quota} + {view.purchased} T</p>
                     <p>{tr('符合专长且实际产出 >0 WP 时可获能力证明（完工后核实）。','Verified evidence is awarded on completion if a matching specialist contributes >0 WP.')}</p>
                     <small>{tr('预览假设无突发事件且正式合同优先。','Estimates assume no events and prioritize signed work.')}</small>
-                    <p>{tr('单人','Solo')} · {forecast(one)}</p>
+                    <div class="metro-work-summary" aria-live="polite">
+                        {current?.targetWP!==undefined&&<b data-demo-target>{L(draft.tier)} · {current.targetWP} WP</b>}
+                        <p>{tr('单人','Solo')} · {forecast(one)}</p>
                     {pair&&<p>{tr('双人','Pair')} (+{person(pair)}) · {forecast(two)}</p>}
+                    </div>
                     {skippedMember&&<p class="metro-warn" data-preempt-warn={skippedMember}>{tr(`预计 1 人槽即可完工，按序靠后的 ${person(skippedMember)} 可能 0 产出且不计入证明。`,`Expected to finish in 1 person-slot; ${person(skippedMember)} (later in dispatch order) may contribute 0 WP and miss evidence.`)}</p>}
                     {current&&preview(current)}
                     <button class="primary" data-act="start-demo" disabled={locked||!current?.legal} onClick={()=>void run({...cmd,action:'start-demo',...demo})}>{tr('确认制作','Start demo')}</button>
@@ -451,14 +466,14 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                 {(cost||bid)&&<section class="metro-sheet">
                     <h3><Icon name="bolt"/><span>{tr('投入与报价','Investment and bid')}</span></h3>
                     {cost&&<>
-                        {cost.demoTargetWP!==undefined&&<p>{cost.demoProgressWP} / {cost.demoTargetWP} WP · {cost.evidence==='verified'?tr('已验证','Verified'):cost.evidence==='pending'?tr('预计可取得证明','Evidence pending'):tr('未验证','Unverified')}</p>}
+                        {cost.demoTargetWP!==undefined&&<p>{row.tier&&L(row.tier)+' · '}{cost.demoProgressWP} / {cost.demoTargetWP} WP · {cost.evidence==='verified'?tr('已验证','Verified'):cost.evidence==='pending'?tr('预计可取得证明','Evidence pending'):tr('未验证','Unverified')}</p>}
                         <p>{cost.actorSlots}{tr(' 人槽',' person-slots')} · {money(cost.spentCents)} · {cost.quotaUsed} T</p>
                     </>}
                     <small>{tr('本地容量','Local capacity')} {view.localCapacity} U · {tr('云端余额','Cloud balance')} {view.quota} + {view.purchased} T</small>
                     {demoStops.map((f,i)=><p class="metro-warn metro-stop-row" key={i}>{f.actorId&&<CrewPortrait id={f.actorId} mood="flustered"/>}<span>{resolveReasonCopy(f.reason,english)} · {person(f.actorId??'')} · {tr('缺少 ','Short by ')}{f.amount} {f.unit==='quota'?'T':'U'}</span></p>)}
                     {ledger.length>0&&<details><summary>{tr('近期样机流水','Recent demo usage')}</summary>{ledger.map((x,i)=><p key={i}>{slot}{x.slot} · {person(x.character)} · {x.units} {x.mode==='local'?'U':'T'} · ¥{x.electricity.toFixed(2)}</p>)}</details>}
                     {bid&&quotePlan&&<>
-                        {row.submittedPricePermille!==undefined&&<p data-current-price>{tr('已投报价','Submitted quote')} · {row.submittedPricePermille}‰ · {money(quoteCents(row.rawRewardCents,row.ruleFactorPermille,row.submittedPricePermille))}</p>}
+                        {row.submittedPricePermille!==undefined&&<p data-current-price>{tr('已投报价','Submitted quote')} · {row.submittedPricePermille}‰ · {sealed&&money(sealed.feeCents)}</p>}
                         {quote}{preview(quotePlan)}
                         <button class="primary" data-act={bid} disabled={locked||!quotePlan.legal||row.submittedPricePermille===draft.price} onClick={()=>void run({...cmd,action:bid,pricePermille:draft.price})}>{bid==='submit-bid'?tr('提交投标','Submit bid'):tr('确认改价','Revise bid')}</button></>}
                     {row.actions.includes('abandon-demo')&&<button disabled={locked} data-request="abandon-demo" onClick={()=>request('abandon-demo')}>{tr('放弃样机','Abandon demo')}</button>}
@@ -466,11 +481,15 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                 </section>}
                 {hearing&&<section class="metro-sheet metro-main">
                     <h3 class="metro-question">{seal&&<SafeImg src={seal} className="metro-face"/>}<span>{L(row.orgId)} · {tr('第 ','Round ')}{hearing.round} / {hearing.maxRounds}</span></h3>
-                    <p>{L(hearing.promptId)}</p>
+                    <p data-prompt={hearing.promptId}>{L(hearing.promptId)}</p>
+                    {hearing.delta!==undefined&&<small>{tr('已累计答辩分','Hearing points so far')} {signed(hearing.delta)}</small>}
+                    {hearing.attending&&<p>{tr('本槽沿用原出席人，不重复扣精力。','Same speakers this slot. No extra energy charge.')}</p>}
                     <b>{tr('自动书面回复槽 ','Automatic written reply at ')}{hearing.autoWrittenAt} · {hearing.autoWrittenAt-city.slot}{tr(' 槽后',' slots left')}</b>
                     <div class="metro-pair"><CrewPortrait id={draft.speaker} mood={speakerMood}/>{actor('speaker',tr('主讲','Speaker'))}{draft.lead&&<CrewPortrait id={draft.lead} mood={speakerMood}/>}{actor('lead',tr('搭档','Partner'),true)}</div>
                     {defenseRows.map(({optionId,args,p})=><article class="metro-answer" key={optionId}>
                         <b>{L(optionId)}</b>
+                        {p.signability?.speaker&&<small>{person(p.signability.speaker.actorId)} · {L(p.signability.speaker.key)}</small>}
+                        {optionId==='written'&&hearing.round<hearing.maxRounds&&<small>{tr('保留当前承诺并结束余下问答。','Keep current commitments and skip the remaining questions.')}</small>}
                         {optionId==='quote-later'&&<small>{tr('只保留后续商业线索，不增加本合同承诺或收入。','Only a future lead. No additional work or income in this contract.')}</small>}
                         {terms(p)}
                         <button data-answer={optionId} disabled={locked||!p.legal||(optionId!=='written'&&p.signability?.canSignNow===false)} onClick={()=>void run({...cmd,action:'defend-round',...args})}>
@@ -489,8 +508,8 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                     {receipt.outcome==='signed'&&<p>{tr('实收预付','Advance received')} {money(receipt.advanceCents)}</p>}
                     {receipt.trustDelta!==undefined&&<p>{L('T')} {signed(receipt.trustDelta)}</p>}
                     {receipt.reusable.map(x=><small key={x.id}>{x.kind==='evidence'?tr('已取得能力证明','Verified evidence'):tr('可复用资产','Reusable asset')}</small>)}
-                    {receipt.outcome==='failed'&&<p>{L(row.templateId+'.failed')}</p>}
-                    {onTimeThanks?<p class="metro-thanks">{L(row.templateId+'.thanks')}</p>:receipt.outcome==='fulfilled'&&<p>{tr('合同已签收结案（逾期交付）。','Contract settled (late delivery).')}</p>}
+                    {receipt.outcome==='failed'&&<p>{L(letter+'.failed')}</p>}
+                    {onTimeThanks?<p class="metro-thanks">{L(letter+'.thanks')}</p>:receipt.outcome==='fulfilled'&&<p>{tr('合同已签收结案（逾期交付）。','Contract settled (late delivery).')}</p>}
                     {receipt.own&&<details>
                         <summary>{tr('本方得分','Our score')} {receipt.own.total}</summary>
                         {receipt.own.parts.map(x=><div class="metro-score" key={x.key}><span>{x.key} · {L(x.key)}</span><b>{x.value} / {x.max}</b></div>)}
@@ -500,19 +519,27 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                     {receipt.outcome==='not-selected'&&<button onClick={()=>choose(null)}>{tr('查看其他机会','Browse opportunities')}</button>}
                 </section>}
                 {contract&&<section class="metro-sheet metro-contract">
-                    <h3><Icon name="check"/><span>{tr('公开合同','Public contract')} · {money(contract.totalFeeCents)}</span></h3>
+                    <h3><Icon name="check"/><span>{tr('合同总额','Contract total')} · {money(contract.totalFeeCents)}</span></h3>
                     {row.sourceStudio&&<p>{tr('接力来源','Hand-off from')} · {L(row.sourceStudio)}</p>}
-                    <p>{L(contract.orgId)} · {L(contract.sourceKind)} {contract.sourceId} · {tr('原范围','Initial share')} {contract.shareWP.taken} / {contract.shareWP.total} WP · {contract.pricePermille}‰</p>
+                    <p>{L(contract.orgId)} · {L(contract.sourceKind)} · {contract.pricePermille}‰</p>
+                    {source&&<p>{tr('源项目','Source')} · {L(source.templateId)}{contract.sourcePhase!==undefined&&' · '+tr('第 ','Phase ')+(contract.sourcePhase+1)+tr(' 期','')}</p>}
+                    {row.sourceStudio&&<p>{tr('接手范围','Handoff scope')} {contract.shareWP.taken} / {contract.shareWP.total} WP</p>}
+                    <p>{tr('签约预付','Deposit')} {contract.advancePermille}‰ · {tr('仅首期，签约后另行派人。','Phase 1 only. Assign a team after signing.')}</p>
                     {contract.offerUntil!==undefined&&contract.status==='offered'&&<b>{tr('签约截止槽 ','Sign before slot ')}{contract.offerUntil}</b>}
                     {contract.deadline!==undefined&&<p>{tr('交付截止槽 ','Due slot ')}{contract.deadline}</p>}
-                    {contract.phases.map(p=><dl key={p.index} class="metro-facts">
+                    {contract.phases.map(p=><section key={p.index} class="metro-phase" data-phase={p.index}>
+                        <h4><span>{tr('第 ','Phase ')}{p.index+1}{tr(' 期','')} · {p.workSlots}{tr(' 工作槽',' work slots')}</span><b>{money(p.feeCents)}</b></h4>
+                        <small>{p.status==='delivered'?tr('本期已交付','Delivered'):p.status==='failed'?tr('本期违约','Breached'):p.status==='active'?tr('本期执行中','In progress'):tr('尚未开始','Upcoming')}</small>
+                        {p.settledCents!==undefined&&<p data-settled>{slot}{p.settlementSlot} · {tr('实际结算','Actual settlement')} {money(p.settledCents)}</p>}
+                        <dl class="metro-facts">
                         <div><dt>{tr('签约工作量','Contract scope')}</dt><dd>{p.committedWP} WP</dd></div>
                         <div><dt>{tr('返工','Rework')}</dt><dd>{p.reworkWP} WP</dd></div>
                         <div><dt>{tr('约定预付','Agreed advance')}</dt><dd>{money(p.advanceCents)}</dd></div>
                         <div><dt>{tr('正常尾款','Normal balance')}</dt><dd>{money(p.normalFinalCents)}</dd></div>
                         <div><dt>{tr('违约退还','Refund on breach')}</dt><dd>{money(p.breachRefundCents)}</dd></div>
                         <div><dt>{tr('违约罚金','Penalty')}</dt><dd>{money(p.breachPenaltyCents)}</dd></div>
-                    </dl>)}
+                        </dl>
+                    </section>)}
                     {signPlan&&<>{terms(signPlan)}
                         <button class="primary" data-act="confirm-contract" disabled={locked||!signPlan.legal||!signPlan.signability?.canSignNow} onClick={()=>void run({...cmd,action:'confirm-contract'})}>{tr('确认签约','Sign contract')}</button>
                         <button disabled={locked} data-request="decline-contract" onClick={()=>request('decline-contract')}>{tr('拒签','Decline contract')}</button></>}

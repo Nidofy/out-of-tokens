@@ -158,7 +158,8 @@ export interface CityTenderView {
                           readonly demoProgressWP?: CityWP; readonly demoTargetWP?: CityWP;
                           readonly evidence: 'none' | 'pending' | 'verified' };
   readonly hearing?: { readonly round: number; readonly maxRounds: number; readonly promptId: string;
-                       readonly autoWrittenAt: CitySlot; readonly options?:readonly string[]; readonly delta?:number };        // DefenseState.until，S6 自动书面应答时点
+                       readonly autoWrittenAt: CitySlot; readonly options?:readonly string[]; readonly delta?:number;
+                       readonly attending?:{readonly speakerId:string;readonly leadId?:string} };        // DefenseState.until，S6 自动书面应答时点
 }
 export interface CityOrgView {
   readonly orgId: string; readonly role: 'client' | 'rival'; readonly districtId: string;
@@ -174,6 +175,7 @@ export interface CityOrgView {
 }
 export interface CityContractPhaseView {
   readonly index: number; readonly workSlots: number; readonly committedWP: CityWP;
+  readonly settledCents?:CityCents; readonly settlementSlot?:CitySlot;
   readonly feeCents: CityCents; readonly advanceCents: CityCents;    // 仅 index 0 非零
   readonly normalFinalCents: CityCents;                              // feeCents − advanceCents，不含评级/资源
   readonly breachRefundCents: CityCents; readonly breachPenaltyCents: CityCents;
