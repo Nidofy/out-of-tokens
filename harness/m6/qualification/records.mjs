@@ -1,0 +1,138 @@
+// Read-only cross-check of one M6 matrix evidence folder and, when present,
+// its paired experiments. Accept raw directories only as explicit arguments.
+// No batch runner, no fresh game seeds, no registry mutations.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {createReadStream,existsSync,readFileSync,readdirSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {gunzipSync} from 'node:zlib';
+import {loadCityCandidate} from '../../../packages/oot-content/dist/index.js';
+import {restore,hash,hashRules} from '../../../packages/oot-persistence/dist/index.js';
+
+const args=process.argv.slice(2);
+assert.ok([1,2,4].includes(args.length),'records.mjs <archive> [matrix [studies report]]');
+const [dir,matrix,studies,report]=args.map(p=>resolve(p));
+const bytes=(base,name)=>readFileSync(join(base,name));
+const file=(base,name)=>JSON.parse(bytes(base,name));
+const digest=data=>createHash('sha256').update(data).digest('hex');
+async function compare(base,name,expected){
+    assert.match(name,/^(?:(?:seeds|branches|replays)\/)?[A-Za-z0-9_-]+\.(?:csv|jsonl|json(?:\.gz)?)$/);
+    const h=createHash('sha256');
+    for await(const chunk of createReadStream(join(base,name)))h.update(chunk);
+    assert.equal(h.digest('hex'),expected,name);
+}
+function ordered(text,first,n){
+    const list=text.toString().trim().split(/\r?\n/).map(x=>JSON.parse(x)).sort((a,b)=>a.seed-b.seed);
+    assert.equal(list.length,n);
+    list.forEach((row,i)=>assert.equal(row.seed,first+i));
+    return list;
+}
+const c=loadCityCandidate();
+const meta=file(dir,'manifest.json'),inventory=file(dir,'inventory.json');
+const {first,last,scenario}=meta.request,n=last-first+1;
+assert.equal(scenario,'matrix');
+assert.equal(meta.contentHash,hash(c));assert.equal(meta.rulesHash,hashRules(c));
+const files=['manifest.json','completion.json','summary.json','journal.jsonl','verified.json','runs.csv','pairs.csv','event-trace.jsonl'];
+assert.deepEqual(Object.keys(inventory.files).sort(),files.sort());
+const runs=gunzipSync(bytes(dir,'runs.csv.gz'));
+for(const name of files){
+    const entry=inventory.files[name];
+    if(name!=='event-trace.jsonl'){
+        const raw=name==='runs.csv'?runs:bytes(dir,name);
+        assert.equal(raw.length,entry.bytes,name);
+        assert.equal(digest(raw),entry.sha256,name);
+    }
+    if(matrix)await compare(matrix,name,entry.sha256);
+}
+const completed=file(dir,'completion.json'),summary=file(dir,'summary.json');
+assert.equal(completed.count,n*45);assert.equal(summary.count,completed.count);
+assert.equal(summary.missing,completed.missing);assert.equal(summary.holmRejected,completed.holm);
+const journal=ordered(bytes(dir,'journal.jsonl'),first,n);
+assert.equal(journal.reduce((a,x)=>a+x.failed,0),completed.failed);
+assert.equal(Object.keys(inventory.archives).length,n);
+for(const row of journal){
+    const name='seeds/'+row.seed+'.json.gz';
+    assert.equal(inventory.archives[name],row.digest,name);
+    if(matrix)await compare(matrix,name,row.digest);
+}
+const [head,...lines]=runs.toString().trim().split(/\r?\n/);
+assert.equal(lines.length,completed.count);
+const columns=head.split(','),col=k=>{const i=columns.indexOf(k);assert.ok(i>=0,k);return i};
+const byKey=new Map(lines.map(x=>x.split(',')).map(row=>[row.slice(0,3).join('-'),row]));
+assert.equal(byKey.size,completed.count);
+const verified=file(dir,'verified.json');
+const checks=new Map(verified.map(row=>[row.key,row]));
+assert.equal(verified.length,checks.size);
+for(const [key,check] of checks){
+    const row=byKey.get(key);
+    assert.ok(row,key);assert.equal(row[col('final')],check.hash,key);
+    assert.equal(Number(row[col('commands')])+Number(row[col('prefix')]),check.commands,key);
+    assert.ok(inventory.replays[key+'.json']);
+}
+if(matrix)for(const [name,sum] of Object.entries(inventory.replays))await compare(matrix,'replays/'+name,sum);
+const samples=readdirSync(dir).filter(f=>/^\d+-.+\.json\.gz$/.test(f));
+assert.ok(samples.length>0);
+for(const name of samples){
+    const raw=gunzipSync(bytes(dir,name)),check=checks.get(name.slice(0,-8));
+    assert.equal(digest(raw),inventory.replays[name.slice(0,-3)],name);
+    assert.ok(check,name);
+    const doc=JSON.parse(raw);
+    assert.equal(doc.seed,Number(name.split('-')[0]));
+    assert.equal(doc.commands.length,check.commands);
+    assert.equal(hash(restore(c,raw.toString()).state),check.hash,name);
+}
+const result={candidate:meta.candidate,range:[first,last],rows:lines.length,missing:summary.missing,
+    inventory:digest(bytes(dir,'inventory.json')),recordedReplays:verified.length,archivedReplays:samples,
+    rawMatrix:!!matrix,rawStudies:!!studies};
+const folder=join(dir,'studies');
+if(studies||existsSync(folder)){
+    const inv=file(folder,'inventory.json');
+    const extracted=new Map();
+    for(const [name,entry] of Object.entries(inv.files)){
+        assert.match(name,/^[A-Za-z0-9_-]+\.(?:jsonl|json(?:\.gz)?)$/);
+        const stored=bytes(folder,name);
+        assert.equal(stored.length,entry.storedBytes,name);
+        assert.equal(digest(stored),entry.storedHash,name);
+        assert.ok(name===entry.source||name===entry.source+'.gz');
+        const data=name===entry.source?stored:gunzipSync(stored);
+        assert.equal(data.length,entry.bytes,name);
+        assert.equal(digest(data),entry.sha256,name);
+        assert.ok(!extracted.has(entry.source));
+        extracted.set(entry.source,data);
+        if(studies&&!entry.source.endsWith('.json.gz')){
+            await compare(['manifest.json','completion.json','journal.jsonl'].includes(name)?studies:report,
+                entry.source,entry.sha256);
+        }
+    }
+    const source=JSON.parse(extracted.get('manifest.json')),index=JSON.parse(extracted.get('index.json'));
+    assert.equal(source.source,meta.candidate);assert.deepEqual(source.request,meta.request);
+    assert.equal(index.source,meta.candidate);assert.equal(index.study,source.study);
+    assert.deepEqual(index.request,source.request);
+    assert.equal(source.sourceManifest,inventory.files['manifest.json'].sha256);
+    assert.equal(source.sourceJournal,inventory.files['journal.jsonl'].sha256);
+    assert.equal(index.panel,source.sourceJournal);
+    for(const k of ['policyHash','rulesHash','contentHash','scenarioHash','record'])assert.equal(source[k],meta[k],k);
+    const log=extracted.get('journal.jsonl');
+    assert.equal(index.branches,digest(log));
+    assert.equal(index.n,n);assert.equal(index.replayed.length,n);
+    assert.equal(JSON.parse(extracted.get('completion.json')).n,n);
+    assert.equal(Object.keys(inv.samples).length,n);
+    for(const [name,sum] of Object.entries(index.files))assert.equal(digest(extracted.get(name)),sum,name);
+    const counts={controls:0,forks:0,swaps:0,unavailable:0};
+    for(const [i,row] of ordered(log,first,n).entries()){
+        const name=row.seed+'.json.gz';
+        assert.equal(row.digest,inv.samples[name]);
+        assert.equal(index.replayed[i].seed,row.seed);
+        for(const k of Object.keys(counts))counts[k]+=index.replayed[i][k];
+        if(studies)await compare(studies,'branches/'+name,row.digest);
+        if(extracted.has(name)){
+            const raw=extracted.get(name);
+            assert.equal(digest(raw),row.digest);
+            const trial=JSON.parse(gunzipSync(raw));
+            assert.equal(trial.seed,row.seed);assert.equal(trial.full,i<48);
+        }
+    }
+    assert.deepEqual(counts,inv.counts);
+    result.branches={inventory:digest(bytes(folder,'inventory.json')),reports:Object.keys(index.files).length,counts};
+}
+console.log(JSON.stringify(result,null,2));
