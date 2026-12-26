@@ -1,0 +1,24 @@
+{
+  "base": "be40265bfa181978949a940508079d3ba5b7e29c",
+  "target": "188731c78065e940ce7e2908a448c9f5c5adf34e",
+  "stage": "R40a",
+  "node": "v24.16.0",
+  "files": [
+    "content/campaign/city-i18n-v4.json",
+    "content/campaign/city-v4.json",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "packages/oot-content/city-life.test.ts",
+    "packages/oot-content/src/browser.ts",
+    "packages/oot-content/src/index.ts",
+    "packages/oot-content/src/life.ts",
+    "packages/oot-core/src/city/model.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run packages/oot-content/city-life.test.ts"
+  ]
+}
