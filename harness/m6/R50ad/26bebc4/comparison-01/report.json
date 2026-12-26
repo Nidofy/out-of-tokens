@@ -1,0 +1,305 @@
+{
+  "candidate": "56eec4ad704bd10ec75bc2178ae6f33e7b9e2f12",
+  "compiler": "6.0.3",
+  "inventory": "dbd1aaaa6f9394c1dc8579c0ef436f4fc019a7fba2bb7bdc8e42b515ccc404eb",
+  "results": [
+    {
+      "base": "apps/sim-cli",
+      "files": 44,
+      "execution": "88289910ad091f40e7e7fd76d5970b67a21b4d48ee4524dc20e0977985d81abd",
+      "clean": "c740031cc296990d60514bf5e703bcd5a8aa5b22cab15b9fc9dfb512fd49d8b5",
+      "original": "82c081c4b5de402fedbb282b705a6df0c372fcc297dfd6cdabcccb14e17031f4",
+      "matchesOriginal": false,
+      "jsFiles": 22,
+      "js": "ad00ef3fc288d0eda9c07a77517a642ffe126d3e74f0e6a7ccd9c78534024a84",
+      "changed": {
+        "city-measures.d.ts": {
+          "unionOnly": true,
+          "changed": [
+            70
+          ]
+        },
+        "city-report.d.ts": {
+          "unionOnly": true,
+          "changed": [
+            49
+          ]
+        },
+        "city-statistics.d.ts": {
+          "unionOnly": true,
+          "changed": [
+            62,
+            63,
+            78,
+            79
+          ]
+        },
+        "city-work-policy.d.ts": {
+          "unionOnly": true,
+          "changed": [
+            10,
+            13,
+            20,
+            22
+          ]
+        }
+      }
+    },
+    {
+      "base": "apps/web",
+      "files": 366,
+      "execution": "d4c2b6a06e7c9730f9326aa6eff25465901a39920a5086b935a0520dc1f89081",
+      "clean": "d4c2b6a06e7c9730f9326aa6eff25465901a39920a5086b935a0520dc1f89081",
+      "original": "d4c2b6a06e7c9730f9326aa6eff25465901a39920a5086b935a0520dc1f89081",
+      "matchesOriginal": true,
+      "jsFiles": 29,
+      "js": "5470b0f6924011c4bef0be092a72450b68324b8e17782c366ab72b8ae916f30b",
+      "changed": {}
+    },
+    {
+      "base": "apps/dsh",
+      "files": 369,
+      "execution": "056943e162888708893ce350a71a965d92170444b75ee2a817ff0073cdbe6836",
+      "clean": "056943e162888708893ce350a71a965d92170444b75ee2a817ff0073cdbe6836",
+      "original": "056943e162888708893ce350a71a965d92170444b75ee2a817ff0073cdbe6836",
+      "matchesOriginal": true,
+      "jsFiles": 31,
+      "js": "0d69d850d2e0b3f3261f3cc42aa453972e52666f35b0b018117e0a10e28732e6",
+      "changed": {}
+    },
+    {
+      "base": "packages/oot-core",
+      "files": 78,
+      "execution": "543be8deb19746268308d0d45854ea6d864f2ea0ce8d6c7a56f838575ab5ace1",
+      "clean": "e6ab052bf387a1ada20c8990b59343aed61e07a68ce713959fec34946d5f3eaa",
+      "original": "543be8deb19746268308d0d45854ea6d864f2ea0ce8d6c7a56f838575ab5ace1",
+      "matchesOriginal": true,
+      "jsFiles": 39,
+      "js": "bd316407e15752b466129d38e6689cc519d4acbcd76985b1a9fbe1488094e2ff",
+      "changed": {
+        "activity-preview.d.ts": {
+          "unionOnly": true,
+          "changed": [
+            13
+          ]
+        },
+        "city/clone.d.ts": {
+          "unionOnly": false,
+          "changed": [
+            12,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            47,
+            49,
+            50,
+            60,
+            63,
+            64,
+            65,
+            66,
+            72,
+            73,
+            74
+          ]
+        },
+        "projects.d.ts": {
+          "unionOnly": true,
+          "changed": [
+            33
+          ]
+        },
+        "simulation.d.ts": {
+          "unionOnly": false,
+          "changed": [
+            79,
+            111,
+            115,
+            126,
+            133,
+            134,
+            135,
+            150,
+            151,
+            152,
+            153,
+            163,
+            167,
+            168,
+            169,
+            170,
+            173,
+            174,
+            175,
+            176,
+            177,
+            209,
+            211,
+            242,
+            298,
+            299,
+            300,
+            301,
+            302,
+            303,
+            304,
+            305,
+            306,
+            307,
+            308,
+            309,
+            310,
+            313,
+            314,
+            315,
+            316,
+            317,
+            318,
+            319,
+            320
+          ]
+        }
+      }
+    },
+    {
+      "base": "packages/oot-content",
+      "files": 10,
+      "execution": "eedb3f27a528738d801ad29f9875fe86b5e5dfad6ffe844a043fafcfc69871d4",
+      "clean": "eedb3f27a528738d801ad29f9875fe86b5e5dfad6ffe844a043fafcfc69871d4",
+      "original": "eedb3f27a528738d801ad29f9875fe86b5e5dfad6ffe844a043fafcfc69871d4",
+      "matchesOriginal": true,
+      "jsFiles": 5,
+      "js": "b1fd8ffac110f641ce6295fe4e1274a0a63bc164aad30a5b4a29f84ba3979948",
+      "changed": {}
+    },
+    {
+      "base": "packages/oot-persistence",
+      "files": 10,
+      "execution": "b94a6c0f34b44b58c6d914693b9f4bc3bb999ee72c3cf27a93007d78d65eb3bd",
+      "clean": "b94a6c0f34b44b58c6d914693b9f4bc3bb999ee72c3cf27a93007d78d65eb3bd",
+      "original": "b94a6c0f34b44b58c6d914693b9f4bc3bb999ee72c3cf27a93007d78d65eb3bd",
+      "matchesOriginal": true,
+      "jsFiles": 5,
+      "js": "a2a40d188fd9f98ea0343e037602c453d1429386b5bfdb3986da03a44adba524",
+      "changed": {}
+    },
+    {
+      "base": "packages/oot-platform",
+      "files": 28,
+      "execution": "1992fb8c7ee4c839276c5f12be403a6f1c33874b0e7d16e4795446214558830e",
+      "clean": "cc16eba21a678aac056e51241a0b063a1ee27d8fa81be1e4c73842debd52cd9f",
+      "original": "1992fb8c7ee4c839276c5f12be403a6f1c33874b0e7d16e4795446214558830e",
+      "matchesOriginal": true,
+      "jsFiles": 14,
+      "js": "caadb5549df266b90f97ca2ac7a9d494714ab707aed04b549195b45afd42dac3",
+      "changed": {
+        "decision-view.d.ts": {
+          "unionOnly": false,
+          "changed": [
+            60,
+            92,
+            96,
+            107,
+            114,
+            115,
+            116,
+            131,
+            132,
+            133,
+            134,
+            144,
+            148,
+            149,
+            150,
+            151,
+            154,
+            155,
+            156,
+            157,
+            158,
+            190,
+            192,
+            223,
+            279,
+            280,
+            281,
+            282,
+            283,
+            284,
+            285,
+            286,
+            287,
+            288,
+            289,
+            290,
+            291,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301
+          ]
+        },
+        "session.d.ts": {
+          "unionOnly": false,
+          "changed": [
+            74,
+            106,
+            110,
+            121,
+            128,
+            129,
+            130,
+            145,
+            146,
+            147,
+            148,
+            158,
+            162,
+            163,
+            164,
+            165,
+            168,
+            169,
+            170,
+            171,
+            172,
+            204,
+            206,
+            237,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301,
+            302,
+            303,
+            304,
+            305,
+            308,
+            309,
+            310,
+            311,
+            312,
+            313,
+            314,
+            315
+          ]
+        }
+      }
+    }
+  ]
+}
