@@ -1,0 +1,26 @@
+{
+  "base": "4c19faf4798be3f7cf60f0537655deb279d7924b",
+  "target": "e98ddbcd00449b09e3dc43f2fc2544c1784c06c1",
+  "stage": "R51s",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/node-replay.mjs",
+    "harness/m6/qualification/replay-audit-check.mjs",
+    "harness/m6/qualification/replay-audit.mjs",
+    "harness/m6/qualification/replay-route.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node --test harness/m6/qualification/replay-audit-check.mjs",
+    "node harness/m6/R51s/e98ddbc/record-01/audit-history.mjs ../artifacts/m6-017-train-r01",
+    "node harness/m6/qualification/node-replay.mjs ../artifacts/m6-017-r50w-dev ../artifacts/new-node 1 development",
+    "node harness/m6/qualification/browser-replay.mjs ../artifacts/new-node ../artifacts/new-chrome chrome 1",
+    "node harness/m6/qualification/browser-replay.mjs ../artifacts/new-node ../artifacts/new-webkit webkit 1",
+    "node harness/m6/qualification/replay-audit.mjs harness/m6/R51s/e98ddbc/record-01/replay development ../artifacts/new-node"
+  ]
+}
