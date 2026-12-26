@@ -1,0 +1,27 @@
+{
+  "base": "cd15a1b6d8ad209847cd0dc7293e0e29bebd0fb3",
+  "target": "60d132ef613f12f33c895fde8d52b0f14336d2b4",
+  "stage": "R50v",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-freeze.test.ts",
+    "apps/sim-cli/src/city-freeze.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/archive.mjs",
+    "harness/m6/qualification/prepare.mjs",
+    "harness/m6/qualification/ready-check.mjs",
+    "harness/m6/qualification/ready.mjs",
+    "harness/m6/qualification/records.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node --test harness/m6/qualification/ready-check.mjs",
+    "pnpm exec vitest run apps/sim-cli/city-freeze.test.ts",
+    "node harness/m6/qualification/archive.mjs ../artifacts/m6-017-r50v-copy/validation-01 ../artifacts/m6-017-validation-r01 ../artifacts/m6-017-validation-r01-audit",
+    "node harness/m6/qualification/records.mjs harness/m6/R50/85a20c2/validation-01 ../artifacts/m6-017-validation-r01"
+  ]
+}
