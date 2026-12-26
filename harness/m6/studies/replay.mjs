@@ -6,11 +6,11 @@ import {hash} from '../../../packages/oot-persistence/dist/index.js';
 import {branch,startOf} from './shared.mjs';
 import {staticEngine} from './ablation.mjs';
 
-import {c,value,notice,preview,result,checkpoint} from './shared.mjs';
+import {value,notice,checkpoint} from './shared.mjs';
 import {verifyShape} from './coverage.mjs';
-import {information} from './triptych.mjs';
-import {sensitivity} from './sensitivity.mjs';
-import {available,byId} from '../../../apps/sim-cli/dist/city-work-policy.js';
+import {information,plan as scoutPlan,variant} from './triptych.mjs';
+import {sensitivity,simulate} from './sensitivity.mjs';
+import {policyFor} from '../../../apps/sim-cli/dist/city-market-policy.js';
 
 function originOf(start,location){
     assert.ok(Number.isInteger(location.continued)&&location.continued>=0);
@@ -19,9 +19,16 @@ function originOf(start,location){
     assert.deepEqual(checkpoint(start,g),location);
     return {state:g.state,index:g.index,inSlot:g.inSlot};
 }
-function checkControl(start,arm,engine){
+function checkControl(start,arm,name,engine){
     const game=branch(start,engine);
-    for(const cmd of arm.commands)game.send(cmd);
+    // noIntel and noTrust must already equal the complete B2 blind log.
+    const policy=['noReuse','staticRivals'].includes(name)?policyFor('blind',{noReuse:name==='noReuse'}):null;
+    const end=start.state.absoluteSlot+240;
+    for(const cmd of arm.commands){
+        assert.ok(game.state.absoluteSlot<end&&!game.state.bankrupt,'EXTRA_CONTROL_COMMAND');
+        if(policy)assert.deepEqual(cmd,policy(game.board),'CONTROL_PROTOCOL '+name+' '+game.index);
+        game.send(cmd);
+    }
     const s=game.state;
     const tenders=Object.values(s.campaign.city.tenders).filter(t=>t.submitted);
     assert.ok(s.bankrupt||s.absoluteSlot===start.state.absoluteSlot+240,'INCOMPLETE_CONTROL');
@@ -30,84 +37,21 @@ function checkControl(start,arm,engine){
         delta:value(s)-value(start.state)},'CONTROL_OBSERVATIONS');
 }
 function checkInformation(start,origin,sample,arm){
-    const {id}=sample,game=branch(origin);
-    const first=origin.state.absoluteSlot,t=origin.state.campaign.city.tenders[id];
-    const horizons=[t.closeSlot+c.campaign.city.rules.cadence.hearingSlots,first+28,start.state.absoluteSlot+240];
-    const next=()=>arm.commands[game.commands.length];
-    const consume=until=>{
-        while(!game.state.bankrupt&&game.state.absoluteSlot<until){
-            assert.ok(next(),'INCOMPLETE_FORK');game.send(next());
-        }
-    };
-    assert.equal(sample.begin,value(origin.state));
-    if(arm.name==='delay')assert.equal(next().type,'advance');
-    else{
-        assert.equal(next().tenderId,id);
-        assert.equal(next().action,arm.name==='immediate'?'start-demo':'scout');
-        if(arm.name==='informed')assert.equal(next().focus,sample.focus);
-    }
-    consume(first+1);
-    const skipped=arm.name!=='immediate'&&!game.state.bankrupt&&
-        !(next()?.action==='start-demo'&&next()?.tenderId===id);
-    assert.equal(arm.skipped,skipped);
-    for(const [i,until] of horizons.entries()){
-        consume(until);
-        assert.deepEqual(arm.boundaries[i],{...result(game,id),until,delta:value(game.state)-sample.begin},
-            'FORK_BOUNDARY '+arm.name+' '+i);
-    }
-    assert.equal(game.commands.length,arm.commands.length,'EXTRA_FORK_COMMANDS');
-    assert.equal(hash(game.state),arm.hash);
-}
-function rejection(g,id,plan,speaker,submitted){
-    if(g.state.bankrupt)return 'BANKRUPT';
-    const board=g.board,t=notice(board,id);
-    if(!g.commands.length){
-        const {team,tier,style}=plan;
-        const pre=board.preview('demo',{...preview(t),team,tier,style});
-        if(!pre.legal)return pre.error;
-        if(pre.constraints.some(x=>x.reason==='DEMO_TOO_LATE'))return 'INSUFFICIENT_TIME';
-    }else if(!submitted){
-        assert.equal(g.state.absoluteSlot,t.lastSubmitSlot);
-        if(!t.actions.includes('submit-bid'))return 'NOT_READY';
-        const pre=board.preview('demo',{...preview(t),pricePermille:plan.pricePermille});
-        if(!pre.legal)return pre.error;
-    }else{
-        assert.ok(g.state.absoluteSlot>=t.closeSlot);
-        if(!t.hearing||!t.actions.includes('defend-round'))return 'WRITTEN_ONLY';
-        const who=available(board.view,5).sort(byId).find(a=>!speaker||a.id===speaker);
-        if(!who)return 'NO_SPEAKER';
-        const answer=board.preview('defense',{...preview(t),optionId:plan.optionId,speakerId:who.id,round:1});
-        if(!answer.legal)return answer.error;
-    }
-    throw Error('UNSUPPORTED_REJECTION');
+    const board=branch(origin).board,t=notice(board,sample.id);
+    const recording={family:'FORK',commands:arm.commands};
+    const proof=variant(origin,t,scoutPlan(board,t),arm.name,start.state.absoluteSlot+240,recording);
+    for(const [i,observation] of proof.boundaries.entries())
+        assert.deepEqual(arm.boundaries[i],observation,'FORK_BOUNDARY '+arm.name+' '+i);
+    assert.deepEqual(arm,proof,'FORK_OBSERVATIONS');
 }
 function checkSwap(origin,id,arm,plan,speaker){
     assert.deepEqual(arm.plan,plan);
-    const g=branch(origin);
-    for(const cmd of arm.commands)g.send(cmd);
-    assert.equal(hash(g.state),arm.hash);
-    const actions=g.commands.filter(cmd=>cmd.type==='city');
-    assert.ok(actions.every(x=>x.tenderId===id));
-    const [demo,offer,answer]=actions;
-    if(demo){
-        assert.equal(demo.action,'start-demo');
-        for(const key of ['style','tier','team'])assert.deepEqual(demo[key],plan[key]);
-    }
-    if(offer){
-        assert.equal(offer.action,'submit-bid');assert.equal(offer.pricePermille,plan.pricePermille);
-    }
-    if(!arm.legal){
-        assert.equal(arm.legal,false);assert.equal(answer,undefined);
-        assert.equal(arm.reason,rejection(g,id,plan,speaker,!!offer));
-        return;
-    }
-    assert.equal(answer.action,'defend-round');assert.equal(answer.optionId,plan.optionId);
-    if(speaker)assert.equal(answer.speakerId,speaker);
-    const ledger=g.state.resources.slice(origin.state.resources.length).filter(r=>r.job==='demo:'+id);
-    const cost=ledger.reduce((sum,r)=>sum+Math.round(r.electricity*100)+Math.round(r.purchased*100)*.5,0);
-    const units=ledger.reduce((sum,r)=>sum+Math.round(r.units*100),0);
-    assert.deepEqual(arm,{legal:true,plan,speaker:answer.speakerId,cost,units,actorSlots:ledger.length,
-        commands:g.commands,...result(g,id),hash:arm.hash},'SWAP_OBSERVATIONS');
+    const t=notice(branch(origin).board,id);
+    const recording={family:'SWAP',commands:arm.commands};
+    const proof=simulate(origin,t,plan,speaker,recording);
+    // The same public plan must account for the whole recorded prefix, including
+    // no-op slots and legal rejections. Verify both raw inputs and all results.
+    assert.deepEqual(arm,proof,'SWAP_OBSERVATIONS');
 }
 
 // Re-scan eligibility on the recorded cash prefix. These selectors return only
@@ -117,7 +61,7 @@ export function verifyStudy(pack,study,staticDispatch,full=study.full){
     const b2=startOf(pack,'chapter2'),b4=startOf(pack,'chapter4');
     const proof={seed:pack.seed,controls:0,forks:0,swaps:0,unavailable:0};
     for(const [name,x] of Object.entries(study.controls??{})){
-        checkControl(b2,x,name==='staticRivals'?staticDispatch:undefined);
+        checkControl(b2,x,name,name==='staticRivals'?staticDispatch:undefined);
         proof.controls++;
     }
     const opportunities=information(b2,false);

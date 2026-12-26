@@ -21,10 +21,14 @@ export function startOf(pack,scenario){
     assert.equal(hash(state),initial);
     return {state,inSlot,index:prefix,initial,trial};
 }
-export function branch(start,run=dispatchCommand){
+export function branch(start,run=dispatchCommand,recording=null){
     let {state,inSlot,index}=start;
     const commands=[];
-    const send=cmd=>{
+    const send=required=>{
+        // A verifier has no permission to dispatch an inferred command. Require
+        // the exact recorded one, including fields, position and slot advances.
+        const cmd=recording?recording.commands[commands.length]:required;
+        if(recording)assert.deepEqual(cmd,required,recording.family+'_PROTOCOL step '+commands.length);
         assert.ok(inSlot<decisionLimit,'PAIR_TIMEOUT');
         const r=run(state,cmd,c);
         assert.equal(r.error,null,'PAIR_COMMAND:'+JSON.stringify(cmd)+' '+r.error);

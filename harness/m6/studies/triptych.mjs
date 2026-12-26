@@ -3,7 +3,7 @@ import {available,byId} from '../../../apps/sim-cli/dist/city-work-policy.js';
 import {policyFor,prepare,priceFor} from '../../../apps/sim-cli/dist/city-market-policy.js';
 import {c,onCash,branch,base,preview,notice,value,checkpoint,result} from './shared.mjs';
 
-function plan(b,t){
+export function plan(b,t){
     if(!t.actions.includes('scout')||!t.actions.includes('start-demo'))return;
     const start=prepare(b,t,'blind');
     if(!start)return;
@@ -20,8 +20,8 @@ function plan(b,t){
         return {action,start,band:narrow?'narrow':'wide',focus,low,high};
 }
 
-function variant(origin,t,choices,name,end){
-    const g=branch(origin),u=origin.state.absoluteSlot,id=t.tenderId;
+export function variant(origin,t,choices,name,end,recording=null){
+    const g=branch(origin,undefined,recording),u=origin.state.absoluteSlot,id=t.tenderId;
     const informed=name==='informed',immediate=name==='immediate';
     if(immediate)g.send(choices.start);
     if(informed)g.send(choices.action);

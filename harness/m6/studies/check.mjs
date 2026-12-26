@@ -72,3 +72,50 @@ test('the independent report reader rejects a re-hashed amount change even with 
     assert.deepEqual(await check(trial),[verified]);
     await assert.rejects(check(change(t=>t.controls.noReuse.delta++)),/CONTROL_OBSERVATIONS/);
 });
+
+test('a blind control with reused assets cannot stand in for the no-reuse control',()=>{
+    const reused=trial.controls.noIntel.commands.filter(x=>x.assetId||x.optionId==='reuse-scope');
+    assert.ok(reused.length>0);
+    assert.throws(()=>verifyShape(pack,change(t=>{t.controls.noReuse=t.controls.noIntel}),true),
+        /REUSE_IN_DISABLED_ARM/);
+    assert.throws(()=>verifyShape(pack,change(t=>{
+        t.controls.noReuse.commands.push({type:'city',action:'defend-round',optionId:'reuse-scope'});
+    }),true),/REUSE_IN_DISABLED_ARM/);
+});
+
+test('same proposal submitted one slot early fails before the outcome check',async()=>{
+    const {branch,startOf,notice}=await import('./shared.mjs');
+    const {hash}=await import('../../../packages/oot-persistence/dist/index.js');
+    const altered=change(t=>{
+        const arm=t.swaps.primary.trials.price,q=arm.commands;
+        const i=q.findIndex(x=>x.action==='submit-bid');
+        assert.equal(q[i-1].type,'advance');
+        [q[i-1],q[i]]=[q[i],q[i-1]];
+    });
+    const {id,trials,location}=altered.swaps.primary,arm=trials.price;
+    const start=startOf(pack,'chapter4'),game=branch(start);
+    for(const cmd of start.trial.commands.slice(0,location.continued))game.send(cmd);
+    const expected=notice(game.board,id).lastSubmitSlot;
+    for(const cmd of arm.commands){
+        if(cmd.action==='submit-bid')assert.equal(game.state.absoluteSlot,expected-1);
+        game.send(cmd);
+    }
+    arm.hash=hash(game.state);
+    assert.throws(()=>verifyStudy(pack,altered,dispatch),/SWAP_PROTOCOL/);
+});
+
+test('a delayed fork with an immediate start cannot borrow another legal ending',()=>{
+    assert.throws(()=>verifyStudy(pack,change(t=>{
+        const a=t.forks.narrow.arms;
+        a[2]={...a[0],name:'delay'};
+    }),dispatch),/FORK_PROTOCOL/);
+});
+
+test('a different legal input tier cannot replace the preselected immediate demo',()=>{
+    const altered=change(t=>{
+        const first=t.forks.wide.arms[0].commands[0];
+        assert.equal(first.tier,'standard');
+        first.tier='deep';
+    });
+    assert.throws(()=>verifyStudy(pack,altered,dispatch),/FORK_PROTOCOL step 0/);
+});

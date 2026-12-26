@@ -24,6 +24,8 @@ export function verifyShape(pack,data,full){
             assert.ok(arm&&arm.commands.length>0&&Number.isSafeInteger(arm.delta),'CONTROL_MISSING');
             assert.match(arm.hash,/^[a-f0-9]{64}$/);
         }
+        for(const cmd of data.controls.noReuse.commands)
+            assert.ok(!Object.hasOwn(cmd,'assetId')&&cmd.optionId!=='reuse-scope','REUSE_IN_DISABLED_ARM');
         for(const name of ['noIntel','noTrust']){
             const arm=data.controls[name];
             assert.equal(arm.delta,data.refs.blind,'BLIND_DELTA');

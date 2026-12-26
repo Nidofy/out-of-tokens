@@ -12,8 +12,8 @@ function choice(b,t){
     return {style:sample.style,tier:'standard',team:[sample.team[0]],pricePermille:priceFor(b.city,t,'blind'),
         optionId:'quote-later'};
 }
-function simulate(origin,t,plan,fixedSpeaker){
-    const g=branch(origin);
+export function simulate(origin,t,plan,fixedSpeaker,recording=null){
+    const g=branch(origin,undefined,recording);
     const {style,tier,team,pricePermille,optionId}=plan,id=t.tenderId;
     const reject=reason=>({legal:false,reason,plan,commands:g.commands,hash:hash(g.state)});
     const draft={style,tier,team},pilot=g.board.preview('demo',{...preview(t),...draft});
