@@ -159,9 +159,11 @@ test('save status & two-state switch confirmation guard trigger strictly on paus
  expect(shouldConfirmBeforeSwitch({...base,kind:'saving'})).toBe(false);
  expect(shouldConfirmBeforeSwitch({...base,kind:'saved'})).toBe(false);
 
- expect(shouldConfirmBeforeSwitch({...base,kind:'paused',cause:'external-change'})).toBe(true);
- expect(switchReasonFromSaveStatus({...base,kind:'paused',cause:'external-change'})).toBe('paused');
- expect(shouldConfirmBeforeSwitch({...base,kind:'error',code:'STORAGE_WRITE_FAILED'})).toBe(true);
+ const external={...base,kind:'paused',cause:'external-change'} as const;
+ const failed={...base,kind:'error',code:'STORAGE_WRITE_FAILED'} as const;
+ expect(shouldConfirmBeforeSwitch(external)).toBe(true);
+ expect(switchReasonFromSaveStatus(external)).toBe('paused');
+ expect(shouldConfirmBeforeSwitch(failed)).toBe(true);
  expect(switchReasonFromSaveStatus({...base,kind:'error'})).toBe('error');
  expect(shouldConfirmBeforeSwitch({...base,kind:'imported-unsaved',storageUnavailable:true})).toBe(true);
  expect(switchReasonFromSaveStatus({...base,kind:'imported-unsaved',storageUnavailable:true})).toBe('storage-unavailable');
@@ -453,6 +455,7 @@ test('I2 regression: explicit manual auto load drains dirty queue into backup-1 
  // Wrap storage.read so first read('auto') captures rev1 original BEFORE drain completes rev2 dirty write
  let readCount=0;
  const racedStorage:SaveStorage={
+  onExternalChange:null,
   list:()=>storage.list(),
   read:async slot=>{
    const row=await storage.read(slot);
@@ -460,7 +463,6 @@ test('I2 regression: explicit manual auto load drains dirty queue into backup-1 
    return row;
   },
   write:(slot,text,expectedRev,policy,meta)=>storage.write(slot,text,expectedRev,policy,meta),
-  remove:slot=>storage.remove(slot),
   close:()=>storage.close()
  };
 
@@ -516,6 +518,7 @@ test('I3 regression: post-commit auto read failure keeps switched session render
  let readManualDone=false;
  let writeAfterFailure=0;
  const faultStorage:SaveStorage={
+  onExternalChange:null,
   list:()=>backing.list(),
   read:async slot=>{
    if(slot==='manual-1'){
@@ -529,7 +532,6 @@ test('I3 regression: post-commit auto read failure keeps switched session render
    if(readManualDone)writeAfterFailure++;
    return backing.write(slot,text,expectedRev,policy,meta);
   },
-  remove:slot=>backing.remove(slot),
   close:()=>backing.close()
  };
 

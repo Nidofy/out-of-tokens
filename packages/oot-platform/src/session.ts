@@ -16,7 +16,7 @@ export class GameSession implements ExperienceSession, CityExperience {
     private readonly content: Content;
     private lineage: string;
     private commandsLocked = false;
-    constructor(content: Content, seed = 1, lineageId = globalThis.crypto.randomUUID()) { this.lineage = lineageId; this.content = structuredClone(content); this.state = createInitialState(this.content, seed); }
+    constructor(content: Content, seed = 1, lineageId: string = globalThis.crypto.randomUUID()) { this.lineage = lineageId; this.content = structuredClone(content); this.state = createInitialState(this.content, seed); }
     get lineageId() { return this.lineage; }
     lockCommands(): () => void {
         if (this.commandsLocked) throw Error('SESSION_SWITCHING');
