@@ -1,0 +1,22 @@
+{
+  "base": "313c4ab7020dc21c0bbb6e06a4b085dfd2eeb8f3",
+  "target": "c19873fd285a2c20b637fdf8bb3ff4c39c41afa4",
+  "stage": "R15c",
+  "node": "v24.16.0",
+  "files": [
+    "apps/web/build/offline-worker.js",
+    "apps/web/offline-vary.test.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/three-versions.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run apps/web/offline-vary.test.ts",
+    "node harness/m6/qualification/three-versions.mjs",
+    "node harness/m6/qualification/offline.mjs ../artifacts/p2-3f9dd43-24ab/tree/apps/web/dist"
+  ]
+}
