@@ -1,0 +1,34 @@
+import {GameSession} from '../../../../../packages/oot-platform/dist/index.js';
+import {assert,json,content,restore,page,click,show,hide,key,act,field,entry,fresh,enter,advance,run,replay,saved} from '../../../../../harness/m6/R15/4d521b0/web-01/surface.mjs';
+const root='harness/m6/scenarios/metro/';
+const session=new GameSession(content);
+await session.importSave(JSON.stringify(json(root+'success.json')));
+const send=cmd=>{const out=session.send(cmd);assert.equal(out.error,null,JSON.stringify([cmd,out.error]));};
+const to=slot=>{while(session.getCityView().slot<slot||session.view.pending)send(session.view.pending?{type:'choose',index:0}:{type:'advance'});};
+const tender=()=>session.getCityView().tenders.find(x=>x.templateId==='launch-brief');
+const doCity=(action,args={})=>{const row=tender();send({type:'city',action,tenderId:row.tenderId,expectedVersion:row.tenderVersion,...args});};
+const doc=async()=>JSON.parse(await session.exportSave());
+const team=ids=>ids.map(character=>({character,mode:'local',role:'worker'}));
+const answer=(round,optionId,speakerId='qwen',leadId)=>doCity('defend-round',{round,optionId,...(speakerId?{speakerId}:{}),...(leadId?{leadId}:{})});
+to(184);
+const start=await doc(), id=tender().tenderId, jid='job:'+id;
+doCity('start-demo',{team:team(['qwen']),style:'experience',tier:'deep'});
+to(191);const ready=await doc();doCity('submit-bid',{pricePermille:900});const sealed=await doc();to(196);
+const hearing=await doc();
+const open=async()=>{await enter();await click('[data-tender="'+id+'"]')};
+const auto=async(name,document,english=false)=>{await fresh(name,[entry('auto',document)],{english,art:!english});await open();};
+
+answer(1,'accept-scope');answer(2,'show-proof');answer(3,'trade-buffer');doCity('confirm-contract');
+const contract=()=>session.getCityView().contracts.find(c=>c.tenderId===id);
+const job=()=>session.view.jobs.find(j=>j.id===jid);
+const inspect=()=>console.log('snapshot',session.getCityView().slot,job()?.status,job()?.phase,job()?.quality,job()?.progress,contract().phases.map(p=>[p.status,p.settlementSlot,p.settledCents,p.workSlots]));
+inspect();
+to(197);send({type:'assign',job:jid,team:[...team(['qwen']),{character:'kimi',role:'reviewer',mode:'local'}]});
+for(let i=0;i<14&&job()?.status!=='review';i++){to(session.getCityView().slot+1);inspect()}
+if(job()?.status==='review'&&job().quality<job().passQuality){send({type:'rework',job:jid});for(let i=0;i<8&&job()?.status!=='review';i++)to(session.getCityView().slot+1)}if(job()?.status==='review')send({type:'deliver',job:jid});
+inspect();
+const first=await doc();const state=restore(content,JSON.stringify(first)).state;
+const j=state.jobs.find(j=>j.id===jid);console.log('true after first',j.status,j.phase,j.resumeAt,j.deadline);
+to(j.deadline+2);const failure=await doc();inspect();console.log('post breach',session.getCityView().receipts.filter(t=>t.tenderId===id).map(r=>[r.outcome,r.slot,r.advanceCents]));
+await run(async()=>{await auto('waiting',first);console.log('shown first',await page.locator('.metro-contract').innerText());await replay('waiting',first);
+await auto('failed',failure,true);console.log('shown breach',await page.locator('.metro-contract').innerText());await replay('breach',failure);});

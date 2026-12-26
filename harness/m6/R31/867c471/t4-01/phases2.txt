@@ -1,0 +1,136 @@
+snapshot 196 accepted 0 0 0 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 198 working 0 0 6.67 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 199 working 0 0 6.67 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 200 working 0 0 6.67 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 201 working 0 0 16.41 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 202 working 0 0 24.04 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 203 working 0 0 24.04 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 204 working 0 0 24.04 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 205 review 0 52.51 25 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 206 breached 0 49.66 30 [
+  [ 'failed', 206, -48605, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+true after first breached 0 196 209
+snapshot 211 breached 0 49.66 30 [
+  [ 'failed', 206, -48605, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+post breach [
+  [ 'selected', 196, 0 ],
+  [ 'signed', 196, 18227 ],
+  [ 'failed', 206, 0 ]
+]
+159.0.8154.113
+shown first 合同总额 · ¥1822.68
+
+新业务孵化组 · 公开招标 · 900‰
+
+签约预付 200‰ · 仅首期，签约后另行派人。
+
+交付截止槽 209
+
+第 1 期 · 7 工作槽
+¥911.34
+本期违约
+
+槽 206 · 实际结算 ¥-486.05
+
+签约工作量
+25 WP
+返工
+5 WP
+约定预付
+¥182.27
+正常尾款
+¥729.07
+违约退还
+¥182.27
+违约罚金
+¥303.78
+第 2 期 · 6 工作槽
+¥911.34
+尚未开始
+签约工作量
+20 WP
+返工
+4 WP
+约定预付
+¥0.00
+正常尾款
+¥911.34
+违约退还
+¥0.00
+违约罚金
+¥303.78
+waiting 100 commands 206 CLI d2c6eb936b7b3cd105cfe878d4947bc20a8ef79b6004505fa2b06e422f0beda8
+shown breach Contract total · ¥1822.68
+
+Venture Studio · Public tender · 900‰
+
+Deposit 200‰ · Phase 1 only. Assign a team after signing.
+
+Due slot 209
+
+Phase 1 · 7 work slots
+¥911.34
+Breached
+
+Slot 206 · Actual settlement ¥-486.05
+
+Contract scope
+25 WP
+Rework
+5 WP
+Agreed advance
+¥182.27
+Normal balance
+¥729.07
+Refund on breach
+¥182.27
+Penalty
+¥303.78
+Phase 2 · 6 work slots
+¥911.34
+Upcoming
+Contract scope
+20 WP
+Rework
+4 WP
+Agreed advance
+¥0.00
+Normal balance
+¥911.34
+Refund on breach
+¥0.00
+Penalty
+¥303.78
+breach 105 commands 211 CLI b88cee2bf717efb8ce794a2aedbf5875b48e0429b20c593af19f08f595eb15fd
+Uncaught page errors 0

@@ -1,0 +1,150 @@
+snapshot 196 accepted 0 0 0 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 198 working 0 0 3.7 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 199 working 0 0 3.7 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 200 working 0 0 3.7 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 201 working 0 0 10.04 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 202 working 0 0 14.27 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 203 working 0 0 14.27 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 204 working 0 0 14.27 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 205 working 0 0 20.61 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 206 working 0 0 25.89 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 207 working 0 0 25.89 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 208 working 0 0 25.89 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 209 review 0 66.26 30 [
+  [ 'active', undefined, undefined, 7 ],
+  [ 'pending', undefined, undefined, 6 ]
+]
+snapshot 209 waiting 1 0 0 [
+  [ 'delivered', 209, 72907, 7 ],
+  [ 'active', undefined, undefined, 6 ]
+]
+true after first waiting 1 210 222
+snapshot 224 review 1 68.92 20 [
+  [ 'delivered', 209, 72907, 7 ],
+  [ 'active', undefined, undefined, 6 ]
+]
+post breach [ [ 'selected', 196, 0 ], [ 'signed', 196, 18227 ] ]
+159.0.8154.113
+shown first 合同总额 · ¥1822.68
+
+新业务孵化组 · 公开招标 · 900‰
+
+签约预付 200‰ · 仅首期，签约后另行派人。
+
+交付截止槽 222
+
+第 1 期 · 7 工作槽
+¥911.34
+本期已交付
+
+槽 209 · 实际结算 ¥729.07
+
+签约工作量
+25 WP
+返工
+5 WP
+约定预付
+¥182.27
+正常尾款
+¥729.07
+违约退还
+¥182.27
+违约罚金
+¥303.78
+第 2 期 · 6 工作槽
+¥911.34
+本期执行中
+签约工作量
+20 WP
+返工
+4 WP
+约定预付
+¥0.00
+正常尾款
+¥911.34
+违约退还
+¥0.00
+违约罚金
+¥303.78
+派人 · 前往工作台
+waiting 103 commands 209 CLI d4f6bfeb5be031d599ecb19ca9f98618b58fff119cbe229c6004cf9cdeedf6e8
+shown breach Contract total · ¥1822.68
+
+Venture Studio · Public tender · 900‰
+
+Deposit 200‰ · Phase 1 only. Assign a team after signing.
+
+Due slot 222
+
+Phase 1 · 7 work slots
+¥911.34
+Delivered
+
+Slot 209 · Actual settlement ¥729.07
+
+Contract scope
+25 WP
+Rework
+5 WP
+Agreed advance
+¥182.27
+Normal balance
+¥729.07
+Refund on breach
+¥182.27
+Penalty
+¥303.78
+Phase 2 · 6 work slots
+¥911.34
+In progress
+Contract scope
+20 WP
+Rework
+4 WP
+Agreed advance
+¥0.00
+Normal balance
+¥911.34
+Refund on breach
+¥0.00
+Penalty
+¥303.78
+Assign team · Workbench
+breach 119 commands 224 CLI 3549ab130ed4bffd3c49129c08bf6ac6615c8e085a416a200ca36835b0eceb1c
+Uncaught page errors 0

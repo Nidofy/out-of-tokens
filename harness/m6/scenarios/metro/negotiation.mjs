@@ -88,10 +88,67 @@ async function route(english){
     assert.match(await page.locator('[data-result=signed]').innerText(),/182\.27/);
     await replay(lang+' two phases, three rounds',expected);
 }
+async function phaseRoute(breach){
+    await session.importSave(JSON.stringify(expected));
+    const job='job:'+tender;
+    const sendJob=(type,args={})=>assert.equal(session.send({type,job,...args}).error,null);
+    const inspectPhase=async(label,states,english)=>{
+        const current=JSON.parse(await session.exportSave());
+        const c=session.getCityView().contracts.find(row=>row.tenderId===tender);
+        assert.deepEqual(c.phases.map(p=>p.status),states,label);
+        await fresh('phase-'+label,[entry('auto',current)],{english,art:false});
+        await open();
+        for(const [i,status] of states.entries())await show('[data-phase="'+i+'"][data-status="'+status+'"]');
+        if(states.includes('waiting'))assert.match(await page.locator('.metro-contract').innerText(),/起始槽 210/);
+        if(states.includes('review'))assert.equal(await page.locator('[data-act="assign"]').innerText(),'Open workbench');
+        if(states.includes('failed'))assert.equal(await page.locator('[data-act="assign"]').count(),0);
+        await shot(label,'[data-phase="1"]');
+        await replay(label,current);
+    };
+    if(!breach)await inspectPhase('accepted',['accepted','pending'],false);
+    to(197);
+    sendJob('assign',{team:[{character:'qwen',role:'worker',mode:'local'},
+        {character:'kimi',role:breach?'worker':'reviewer',mode:'local'}]});
+    if(breach){
+        to(205);sendJob('rework');to(206);sendJob('deliver');
+        await inspectPhase('cancelled',['failed','cancelled'],true);
+    }else{
+        to(209);sendJob('deliver');
+        await inspectPhase('waiting',['delivered','waiting'],false);
+        to(224);await inspectPhase('review',['delivered','review'],true);
+        sendJob('deliver');await inspectPhase('completed',['delivered','delivered'],false);
+        assert.equal(await page.locator('[data-settled]').count(),2);
+    }
+}
 await run(async()=>{
     await route(false);await route(true);
+    await phaseRoute(false);await phaseRoute(true);
+    await session.importSave(JSON.stringify(start));
+    send('start-demo',{team:[{character:'qwen',mode:'local',role:'worker'}],style:'experience',tier:'deep'});
+    to(191);send('submit-bid',{pricePermille:900});to(196);
+    send('defend-round',{round:1,optionId:'accept-scope',speakerId:'qwen',leadId:'kimi'});
+    to(197);
+    for(const [i,optionId] of ['show-proof','trade-buffer'].entries())
+        send('defend-round',{round:i+2,optionId,speakerId:'bluewhale'});
+    const offer=await session.exportSave();
+    for(const expired of [false,true]){
+        await session.importSave(offer);
+        if(expired)to(211);else send('decline-contract');
+        const doc=JSON.parse(await session.exportSave());
+        const outcome=expired?'expired':'declined';
+        await fresh('successor-'+outcome,[entry('auto',doc)],{english:expired,art:false});
+        await open();
+        const receipt=page.locator('[data-result="'+outcome+'"]');
+        await show('[data-successor=budget]');
+        assert.match(await receipt.innerText(),expired?/Initial selection/:/评标时初选/);
+        assert.doesNotMatch(await receipt.innerText(),/For next time|下次可改进/);
+        assert.doesNotMatch(await receipt.locator('[data-successor]').innerText(),/\d/);
+        await shot(outcome,'[data-successor]');
+        await replay(outcome+' and reassigned',doc);
+    }
     await fresh('old-bid',[entry('auto',json(root+'success.json'))]);
     await enter();await click('[data-tender="city:1:1"]');
+    await show('[data-phase="0"][data-status=delivered]');
     await show('[data-settled]');
     assert.equal(await page.locator('[data-settled]').count(),1);
     await replay('view past settlement',json(root+'success.json'));

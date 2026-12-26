@@ -125,7 +125,11 @@ function contractSummary(s:State,c:Content,t:TenderState):CityContractSummary|nu
                 ...(payment?{settledCents:Math.round(payment.amount*100),settlementSlot:payment.slot}:{}),committedWP:p.committedWP/100,feeCents:p.feeCents,advanceCents,
                 normalFinalCents:p.feeCents-advanceCents,breachRefundCents:advanceCents,
                 breachPenaltyCents:penaltyOf(p),reworkWP:reworkOf(p),
-                status:!job||job.phase<index?'pending':job.phase>index?'delivered':job.status==='breached'?'failed':'active'};
+                ...(job?.status==='waiting'&&job.phase===index?{resumeAt:job.resumeAt}:{}),
+                status:!job?'pending':job.phase<index?(job.status==='breached'?'cancelled':'pending'):
+                    job.phase>index||job.status==='delivered'?'delivered':job.status==='breached'?'failed':
+                    job.status==='working'?'active':job.status==='review'||job.status==='waiting'||job.status==='accepted'?
+                        job.status:'pending'};
         })};
 }
 function investment(s:State,t:TenderState){
@@ -158,6 +162,8 @@ function receipt(s:State,c:Content,t:TenderState,e:HistoryRow):CityReceiptView{
     return {eventId:e.eventId,tenderId:t.id,slot:e.slot,...(e.jobId?{jobId:e.jobId}:{}),outcome,
         headlineKey:outcome,actionableKeys:actions,cost:investment(s,t),
         ...(own?{own:{total:own[6]!,parts}}:{}),
+        ...((outcome==='declined'||outcome==='expired')&&t.publicWinner&&t.publicWinner!=='player'?
+            {successorOrgId:t.publicWinner}:{}),
         ...(own&&id&&score?.scores[id]?{winner:{orgId:id,total:score.scores[id]![6]!}}:{}),
         reusable:t.demo?.evidenceIds.includes(proof)?[{kind:'evidence',id:proof}]:[],
         advanceCents:outcome==='signed'?e.amount??0:0,

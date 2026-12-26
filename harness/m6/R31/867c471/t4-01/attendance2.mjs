@@ -1,0 +1,38 @@
+import {GameSession} from '../../../../../packages/oot-platform/dist/index.js';
+import {assert,json,content,restore,page,click,show,hide,key,act,field,entry,fresh,enter,advance,run,replay,saved} from '../../../../../harness/m6/R15/4d521b0/web-01/surface.mjs';
+const root='harness/m6/scenarios/metro/';
+const session=new GameSession(content);
+await session.importSave(JSON.stringify(json(root+'success.json')));
+const send=cmd=>{const out=session.send(cmd);assert.equal(out.error,null,JSON.stringify([cmd,out.error]));};
+const to=slot=>{while(session.getCityView().slot<slot||session.view.pending)send(session.view.pending?{type:'choose',index:0}:{type:'advance'});};
+const tender=()=>session.getCityView().tenders.find(x=>x.templateId==='launch-brief');
+const doCity=(action,args={})=>{const row=tender();send({type:'city',action,tenderId:row.tenderId,expectedVersion:row.tenderVersion,...args});};
+const doc=async()=>JSON.parse(await session.exportSave());
+const team=ids=>ids.map(character=>({character,mode:'local',role:'worker'}));
+const answer=(round,optionId,speakerId='qwen',leadId)=>doCity('defend-round',{round,optionId,...(speakerId?{speakerId}:{}),...(leadId?{leadId}:{})});
+to(184);
+const start=await doc(), id=tender().tenderId, jid='job:'+id;
+doCity('start-demo',{team:team(['qwen']),style:'experience',tier:'deep'});
+to(191);const ready=await doc();doCity('submit-bid',{pricePermille:900});const sealed=await doc();to(196);
+const hearing=await doc();
+const open=async()=>{await enter();await click('[data-tender="'+id+'"]')};
+const auto=async(name,document,english=false)=>{await fresh(name,[entry('auto',document)],{english,art:!english});await open();};
+
+await run(async()=>{
+ await auto('hearing',hearing,true);
+ await page.setViewportSize({width:390,height:844});
+ await field('speaker','qwen');await field('lead','qwen');
+ console.log('duplicate', await page.locator('article:has([data-answer=accept-scope])').innerText());
+ assert.ok(await page.locator('[data-answer=accept-scope]').isDisabled());
+ assert.ok(await page.locator('[data-answer=written]').isEnabled());
+ await field('lead','kimi');await page.locator('[data-answer=accept-scope]').press('Enter');answer(1,'accept-scope','qwen','kimi');await show('[data-prompt=proof-source]');
+ console.log('r2', await page.locator('.metro-main').innerText());assert.equal(await page.inputValue('[data-field=lead]'),'kimi');assert.ok(await page.locator('[data-field=lead]').isDisabled());
+ await replay('two actors',await doc());await advance(1);to(197);
+ assert.ok(await page.locator('[data-field=lead]').isEnabled());await field('lead','');await field('speaker','bluewhale');await click('[data-answer=show-proof]');answer(2,'show-proof','bluewhale');await show('[data-prompt=terms-window]');
+ console.log('r3',await page.locator('.metro-main').innerText());
+ console.log('status before reload',await page.locator('.ui2-hud-save-pill').getAttribute('data-save-kind'));await saved();await page.reload();await open();assert.equal(await page.inputValue('[data-field=speaker]'),'bluewhale');assert.equal(await page.inputValue('[data-field=lead]'),'');await replay('cross-slot',await doc());
+ await click('[data-answer=trade-buffer]');answer(3,'trade-buffer','bluewhale');await show('[data-result=selected]');console.log('offer',await page.locator('.metro-contract').innerText());
+ await click('[data-request=decline-contract]');await key('Escape');await show('[data-request=decline-contract]:focus');await replay('decline cancelled',await doc());
+ await click('[data-request=decline-contract]');await click('[data-confirm=decline-contract]');doCity('decline-contract');await show('[data-result=declined]');await replay('declined',await doc());console.log('declined',await page.locator('[data-result]').innerText());
+ await auto('expire',hearing);await advance(4);console.log('auto',await page.locator('[data-result]').innerText());assert.equal(await page.locator('[data-answer]').count(),0);await replay('auto written');
+});

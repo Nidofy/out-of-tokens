@@ -137,7 +137,7 @@ test.each(['qwen','kimi'])('A07–A11 · %s, natural offer, proof, hearing, cont
     const length=g.checkpointSnapshot().input.commands.length;
     city('confirm-contract');
     expect(view().receipts.map(r=>[r.outcome,r.advanceCents])).toEqual([['selected',0],['signed',49800]]);
-    expect(view().contracts[0]!.phases[0]).toMatchObject({committedWP:50,feeCents:166000,reworkWP:10,
+    expect(view().contracts[0]!.phases[0]).toMatchObject({status:'accepted',committedWP:50,feeCents:166000,reworkWP:10,
         advanceCents:49800,normalFinalCents:116200,breachPenaltyCents:49800,breachRefundCents:49800});
     expect(g.view.cash).toBeCloseTo(cash+498);
     const checkpoint=g.checkpointSnapshot();
@@ -153,6 +153,7 @@ test.each(['qwen','kimi'])('A07–A11 · %s, natural offer, proof, hearing, cont
     until(163);
     expect(view().receipts.at(-1)).toMatchObject({outcome:'failed',advanceCents:0});
     expect(view().contracts[0]!.status).toBe('failed');
+    expect(view().contracts[0]!.phases[0]!.status).toBe('failed');
     await roundTrip();
 },20000);
 

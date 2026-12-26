@@ -505,7 +505,7 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                         <span class="metro-seal" data-event={receipt.eventId} data-just-signed={justSignedId===row.tenderId?'true':undefined}>{(receipt.outcome==='signed'||receipt.outcome==='fulfilled')&&<SafeImg src={stampSealCrestArt} className="metro-seal-crest" ariaHidden/>}<span>{L(receipt.outcome)}</span></span>
                         {fulfilledActor&&<CrewPortrait id={fulfilledActor} mood="happy"/>}
                     </div>
-                    {!positiveOutcome&&receipt.actionableKeys[0]&&<p>{tr('下次可改进 · ','For next time · ')}{L(receipt.actionableKeys[0])}</p>}
+                    {receipt.outcome==='not-selected'&&receipt.actionableKeys[0]&&<p>{tr('下次可改进 · ','For next time · ')}{L(receipt.actionableKeys[0])}</p>}
                     <small>{tr('已投入','Spent')} · {receipt.cost.actorSlots}{tr(' 人槽',' person-slots')} · {money(receipt.cost.spentCents)} · {receipt.cost.quotaUsed} T</small>
                     {receipt.outcome==='selected'&&<p>{tr('尚未签约，已收预付 ¥0。','No contract yet. Advance received ¥0.')}</p>}
                     {receipt.outcome==='signed'&&<p>{tr('实收预付','Advance received')} {money(receipt.advanceCents)}</p>}
@@ -518,7 +518,8 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                         {receipt.own.parts.map(x=><div class="metro-score" key={x.key}><span>{x.key} · {L(x.key)}</span><b>{x.value} / {x.max}</b></div>)}
                         {positiveOutcome&&receipt.actionableKeys[0]&&<small>{tr('复盘提示 · ','Note · ')}{L(receipt.actionableKeys[0])}</small>}
                     </details>}
-                    {receipt.winner&&<small class="metro-winner-line"><OrgEmblem id={receipt.winner.orgId}/><span>{tr('获选方','Selected')} · {L(receipt.winner.orgId)} · {receipt.winner.total}</span></small>}
+                    {receipt.winner&&<small class="metro-winner-line"><OrgEmblem id={receipt.winner.orgId}/><span>{receipt.outcome==='declined'||receipt.outcome==='expired'?tr('评标时初选','Initial selection'):tr('获选方','Selected')} · {L(receipt.winner.orgId)} · {receipt.winner.total}</span></small>}
+                    {receipt.successorOrgId&&<small class="metro-winner-line" data-successor={receipt.successorOrgId}><OrgEmblem id={receipt.successorOrgId}/><span>{tr('顺延承接','Reassigned to')} · {L(receipt.successorOrgId)}</span></small>}
                     {receipt.outcome==='not-selected'&&<button onClick={()=>choose(null)}>{tr('查看其他机会','Browse opportunities')}</button>}
                 </section>}
                 {contract&&<section class="metro-sheet metro-contract">
@@ -528,12 +529,17 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                     {source&&<p>{tr('源项目','Source')} · {L(source.templateId)}{contract.sourcePhase!==undefined&&' · '+tr('第 ','Phase ')+(contract.sourcePhase+1)+tr(' 期','')}</p>}
                     {row.sourceStudio&&<p>{tr('接手范围','Handoff scope')} {contract.shareWP.taken} / {contract.shareWP.total} WP</p>}
                     <p>{contract.localOnly?tr('所有期次限本地执行，换队同样适用。','Local only for all phases and replacement teams.'):tr('履约可选云端或本地。','Use cloud or local for delivery.')}</p>
-                    <p>{tr('签约预付','Deposit')} {contract.advancePermille}‰ · {tr('仅首期，签约后另行派人。','Phase 1 only. Assign a team after signing.')}</p>
+                    <p>{tr('签约预付','Deposit')} {contract.advancePermille}‰ · {contract.status==='offered'?tr('仅首期，签约后另行派人。','Phase 1 only. Assign a team after signing.'):tr('仅首期。','Phase 1 only.')}</p>
                     {contract.offerUntil!==undefined&&contract.status==='offered'&&<b>{tr('签约截止槽 ','Sign before slot ')}{contract.offerUntil}</b>}
                     {contract.deadline!==undefined&&<p>{tr('交付截止槽 ','Due slot ')}{contract.deadline}</p>}
-                    {contract.phases.map(p=><section key={p.index} class="metro-phase" data-phase={p.index}>
+                    {contract.phases.map(p=><section key={p.index} class="metro-phase" data-phase={p.index} data-status={p.status}>
                         <h4><span>{tr('第 ','Phase ')}{p.index+1}{tr(' 期','')} · {p.workSlots}{tr(' 工作槽',' work slots')}</span><b>{money(p.feeCents)}</b></h4>
-                        <small>{p.status==='delivered'?tr('本期已交付','Delivered'):p.status==='failed'?tr('本期违约','Breached'):p.status==='active'?tr('本期执行中','In progress'):tr('尚未开始','Upcoming')}</small>
+                        <small>{({
+                            delivered:tr('本期已交付','Delivered'),failed:tr('本期违约','Breached'),
+                            active:tr('本期执行中','In progress'),accepted:tr('待派人','Ready to assign'),
+                            review:tr('待验收','Ready for review'),cancelled:tr('前期违约，已取消','Cancelled after breach'),
+                            pending:tr('尚未开始','Upcoming'),waiting:tr('等待开工，起始槽 ','Waiting until slot ')+p.resumeAt
+                        })[p.status]}</small>
                         {p.settledCents!==undefined&&<p data-settled>{slot}{p.settlementSlot} · {tr('实际结算','Actual settlement')} {money(p.settledCents)}</p>}
                         <dl class="metro-facts">
                         <div><dt>{tr('签约工作量','Contract scope')}</dt><dd>{p.committedWP} WP</dd></div>
@@ -547,7 +553,7 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
                     {signPlan&&<>{terms(signPlan)}
                         <button class="primary" data-act="confirm-contract" disabled={locked||!signPlan.legal||!signPlan.signability?.canSignNow} onClick={()=>void run({...cmd,action:'confirm-contract'})}>{tr('确认签约','Sign contract')}</button>
                         <button disabled={locked} data-request="decline-contract" onClick={()=>request('decline-contract')}>{tr('拒签','Decline contract')}</button></>}
-                    {contract.jobId&&contract.status==='signed'&&<button class="primary" data-act="assign" onClick={()=>assign(contract.jobId!)}>{tr('派人 · 前往工作台','Assign team · Workbench')}</button>}
+                    {contract.jobId&&contract.status==='signed'&&<button class="primary" data-act="assign" onClick={()=>assign(contract.jobId!)}>{contract.phases.some(p=>p.status==='accepted')?tr('派人 · 前往工作台','Assign team · Workbench'):tr('前往工作台','Open workbench')}</button>}
                 </section>}
             </div>
         </>;

@@ -181,7 +181,8 @@ export interface CityContractPhaseView {
   readonly feeCents: CityCents; readonly advanceCents: CityCents;    // 仅 index 0 非零
   readonly normalFinalCents: CityCents;                              // feeCents − advanceCents，不含评级/资源
   readonly breachRefundCents: CityCents; readonly breachPenaltyCents: CityCents;
-  readonly reworkWP: CityWP; readonly status: 'pending' | 'active' | 'delivered' | 'failed';
+  readonly reworkWP: CityWP; readonly status: 'pending' | 'accepted' | 'waiting' | 'active' | 'review' | 'delivered' | 'failed' | 'cancelled';
+  readonly resumeAt?:CitySlot;
 }
 export interface CityContractSummary {
   readonly tenderId: string; readonly tenderVersion: number; readonly jobId?: string;
@@ -200,6 +201,7 @@ export interface CityReceiptView {
   readonly headlineKey: string; readonly actionableKeys: readonly string[];   // 最大可行动原因优先
   readonly own?: { readonly total: number;
                    readonly parts: readonly { readonly key: CityScoreKey; readonly value: number; readonly max: number }[] };
+  readonly successorOrgId?:string;
   readonly winner?: { readonly orgId: string; readonly total: number };       // 仅评标后获准披露
   readonly cost: { readonly actorSlots: number; readonly spentCents: CityCents; readonly quotaUsed: number;
                    readonly bidFeeCents: CityCents };
