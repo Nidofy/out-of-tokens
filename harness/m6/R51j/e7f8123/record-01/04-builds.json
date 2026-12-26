@@ -1,0 +1,21 @@
+{
+  "web": {
+    "files": 362,
+    "sum": "866fb7804ab9c6d02aff8ab033668367c28f1fa2ccb9f01f18a6b355c71bbf16"
+  },
+  "sharedDistribution": true,
+  "standalone": {
+    "content": "office-2-city-v5.1",
+    "contentHash": "6cf6e02e6a4795d902f80c52e955e27e2c179ae9af77f46969a5f04f2e659807",
+    "rulesHash": "3190f955db57148b324e0057f4c72912d87fd310d4527d61b2fcf52f98337c10"
+  },
+  "hosted": {
+    "content": "office-2",
+    "contentHash": "6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116",
+    "rulesHash": "20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067"
+  },
+  "adapter": "0.3.0-experimental",
+  "required": "0.2.1-rc.5",
+  "realDSH": false,
+  "authentication": "connection/request fixture only"
+}

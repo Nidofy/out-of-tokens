@@ -1,0 +1,333 @@
+{
+  "browser": "159.0.8154.113",
+  "traffic": [
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "journal": [
+    {
+      "stage": "advanced",
+      "revision": 1,
+      "commands": 1,
+      "state": "6b1b911669d4a7afe8646d343ec8636ca75e86136c9cbad0552237e0496dc7a5"
+    },
+    {
+      "stage": "committed-response-lost",
+      "revision": 2,
+      "commands": 2,
+      "state": "351effdfa0ee3871bc4167e8a5e88043c6346f0154a40156c89b18a3ade721e8"
+    },
+    {
+      "stage": "reconciled",
+      "revision": 2,
+      "commands": 2,
+      "state": "351effdfa0ee3871bc4167e8a5e88043c6346f0154a40156c89b18a3ade721e8"
+    },
+    {
+      "stage": "cold-close-1",
+      "revision": 2,
+      "commands": 2,
+      "state": "351effdfa0ee3871bc4167e8a5e88043c6346f0154a40156c89b18a3ade721e8"
+    },
+    {
+      "stage": "cold-close-2",
+      "revision": 2,
+      "commands": 2,
+      "state": "351effdfa0ee3871bc4167e8a5e88043c6346f0154a40156c89b18a3ade721e8"
+    },
+    {
+      "stage": "cold-close-3",
+      "revision": 2,
+      "commands": 2,
+      "state": "351effdfa0ee3871bc4167e8a5e88043c6346f0154a40156c89b18a3ade721e8"
+    },
+    {
+      "stage": "cold-close-4",
+      "revision": 2,
+      "commands": 2,
+      "state": "351effdfa0ee3871bc4167e8a5e88043c6346f0154a40156c89b18a3ade721e8"
+    },
+    {
+      "stage": "cold-close-5",
+      "revision": 2,
+      "commands": 2,
+      "state": "351effdfa0ee3871bc4167e8a5e88043c6346f0154a40156c89b18a3ade721e8"
+    },
+    {
+      "stage": "remounted",
+      "revision": 2,
+      "commands": 2,
+      "state": "351effdfa0ee3871bc4167e8a5e88043c6346f0154a40156c89b18a3ade721e8"
+    },
+    {
+      "stage": "committed-before-close",
+      "revision": 3,
+      "commands": 3,
+      "state": "bc2e1cbcbd513fd50239612b319de00a00b4b83d466c992572cf1af509ebc18c"
+    },
+    {
+      "stage": "unloaded",
+      "revision": 3,
+      "commands": 3,
+      "state": "bc2e1cbcbd513fd50239612b319de00a00b4b83d466c992572cf1af509ebc18c"
+    },
+    {
+      "stage": "different-writer",
+      "revision": 4,
+      "commands": 1,
+      "state": "6b1b911669d4a7afe8646d343ec8636ca75e86136c9cbad0552237e0496dc7a5"
+    },
+    {
+      "stage": "conflict-preserved",
+      "revision": 4,
+      "commands": 1,
+      "state": "6b1b911669d4a7afe8646d343ec8636ca75e86136c9cbad0552237e0496dc7a5"
+    }
+  ],
+  "dropped": 1,
+  "firstSignals": [
+    {
+      "type": "oot:ready"
+    },
+    {
+      "type": "oot:checkpoint-result",
+      "id": 1,
+      "ok": false
+    },
+    {
+      "type": "oot:checkpoint-result",
+      "id": 2,
+      "ok": true
+    },
+    {
+      "type": "oot:checkpoint-result",
+      "id": 3,
+      "ok": true
+    }
+  ],
+  "secondSignals": [
+    {
+      "type": "oot:ready"
+    },
+    {
+      "type": "oot:checkpoint-result",
+      "id": 1,
+      "ok": true
+    },
+    {
+      "type": "oot:checkpoint-result",
+      "id": 2,
+      "ok": true
+    }
+  ],
+  "conflictSignals": [
+    {
+      "type": "oot:ready"
+    },
+    {
+      "type": "oot:checkpoint-result",
+      "id": 1,
+      "ok": false
+    },
+    {
+      "type": "oot:checkpoint-result",
+      "id": 2,
+      "ok": false
+    }
+  ],
+  "errors": []
+}

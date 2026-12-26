@@ -1,0 +1,18 @@
+{
+  "base": "216ad617a1e08d6e42555d18941a4848c0b6e85b",
+  "target": "e7f8123850d460d40e10de72809bb02d2df74c61",
+  "stage": "R51j",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/host.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/qualification/host.mjs ../artifacts/m6-017-r14d-chrome-04"
+  ]
+}
