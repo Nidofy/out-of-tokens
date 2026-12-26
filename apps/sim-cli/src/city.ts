@@ -8,6 +8,7 @@ import type {Command,Content} from 'oot-core';
 import {loadCityCandidate} from 'oot-content';
 import {GameSession} from 'oot-platform';
 import {explain,fullHelp,fullStatus,parseFullLine,previewLine} from './console.js';
+import {rejectReserved,verifyRegistry} from './city-seeds.js';
 import {verifiedReplay} from './replay.js';
 
 function options(){
@@ -25,6 +26,7 @@ function options(){
     if(mode==='replay'&&(!file||out||seed!==undefined))throw Error('回放请指定 --file，种子取自存档');
     if(file&&seed!==undefined)throw Error('--file 与 --seed 不能同时使用');
     if(seed!==undefined&&(!/^\d+$/.test(seed)||Number(seed)>0xffffffff))throw Error('INVALID_SEED');
+    if(seed!==undefined)rejectReserved(Number(seed));
     return {mode,seed:Number(seed??1),file,out};
 }
 
@@ -93,6 +95,10 @@ async function play(c:Content,seed:number,file:string|undefined,out:string|undef
 }
 
 async function main(){
+    if(process.argv.length===3&&process.argv[2]==='seeds'){
+        for(const q of verifyRegistry().queues)console.log(q.purpose,q.first+'..'+q.last,q.status);
+        return;
+    }
     const args=options();
     if(!args){console.log(fullHelp);return}
     const c=loadCityCandidate();

@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "queues": [
+    {
+      "purpose": "legacy",
+      "first": 7001,
+      "last": 8000,
+      "source": "3f9dd438aef11a2e8460ff457692a301e8172c32",
+      "status": "closed",
+      "firstOpen": {
+        "candidate": "3f9dd438aef11a2e8460ff457692a301e8172c32",
+        "record": "harness/m07/phase2-7001-8000/journal.jsonl"
+      }
+    },
+    {
+      "purpose": "train",
+      "first": 260001,
+      "last": 260300,
+      "source": "08358961d8f0d52d36787d1434b80b3aada4fa47",
+      "status": "sealed",
+      "firstOpen": null
+    },
+    {
+      "purpose": "validation",
+      "first": 261001,
+      "last": 261200,
+      "source": "08358961d8f0d52d36787d1434b80b3aada4fa47",
+      "status": "sealed",
+      "firstOpen": null
+    },
+    {
+      "purpose": "formal",
+      "first": 270001,
+      "last": 271000,
+      "source": "08358961d8f0d52d36787d1434b80b3aada4fa47",
+      "status": "sealed",
+      "firstOpen": null
+    }
+  ]
+}

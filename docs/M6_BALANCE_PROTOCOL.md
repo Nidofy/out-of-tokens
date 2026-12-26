@@ -89,7 +89,7 @@ minTeamSize 是模板声明的正式履约参考人数，正整数，切片两�
 pnpm sim:city replay --profile full --file harness/m6/scenarios/success.json
 ```
 
-以下 batch 与训练输出路径属于后续批量模拟计划，未执行。
+[种子台账](../harness/m6/seed-registry.json)与[首轮预登记](../harness/m6/scenarios/policy-v1.md)已接入。下列为批量调用示例，实际执行见各轮独立清单。
 
 ```text
 pnpm sim:city batch --profile full --scenario chapter2 --seeds 260001..260300 --days 60 --policies all --out harness/m6/train/r01
