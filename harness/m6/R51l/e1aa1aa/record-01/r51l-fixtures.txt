@@ -1,0 +1,12 @@
+✔ explicit offer decline hashes the command itself, even if play continues at once (6.2291ms)
+✔ an unanswered offer expires naturally and hashes the exact expiry window (14.4752ms)
+✔ earliest divergence wins across initial state, windows, steps and missing or extra rows (0.4933ms)
+✔ a pending event on a different job diverges before choose, even with matching event titles (1.2065ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 552.1777

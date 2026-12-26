@@ -1,0 +1,22 @@
+{
+  "base": "28c05708bf9bb7154a756c6454748c2cd69c191c",
+  "target": "e1aa1aa1cc6e463e266c31b397b73fafffa02e6c",
+  "stage": "R51l",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/trace-check.mjs",
+    "harness/m6/qualification/trace.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node --test harness/m6/qualification/trace-check.mjs",
+    "node harness/m6/qualification/node-replay.mjs ../artifacts/m6-017-r50w-dev ../artifacts/x01-check 1 development",
+    "node harness/m6/qualification/browser-replay.mjs ../artifacts/x01-check ../artifacts/x01-check-chrome chrome 1",
+    "node harness/m6/qualification/browser-replay.mjs ../artifacts/x01-check ../artifacts/x01-check-webkit webkit 1"
+  ]
+}
