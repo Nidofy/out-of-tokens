@@ -462,8 +462,7 @@ export function useGame(){
      return;
     }
     try{
-     coord.enqueue('host-checkpoint');
-     const status=await coord.drain();
+     const status=await coord.checkpointHost();
      const ok=status.kind==='saved'||status.kind==='idle';
      parent.postMessage({type:'oot:checkpoint-result',id,ok},location.origin);
     }catch{
@@ -632,33 +631,20 @@ export function useGame(){
   report(!available?'IMPORTED_NO_STORAGE':switched.migrated?'MIGRATED':'LOADED',{surface:'saves'});
  },{surface:'saves'});
 
- const reconcileEmpty=()=>run(async()=>{
+ const reconcileHost=(empty:boolean)=>run(async()=>{
   if(!(storage instanceof HostSaves))return;
-  const rows=await storage.reconcileEmpty();
-  paused.current=false;storageUnavailableRef.current=false;
-  syncSlotRevisions(rows);
-  setRecords(rows);
-  bindCoordinator(0);
-  report('RECONCILED_EMPTY',{surface:'saves'});
- },{surface:'saves'});
-
- const reconcile=()=>run(async()=>{
-  if(!(storage instanceof HostSaves))return;
-  const encoder=encoderRef.current??createSaveEncoder();
-  const text=await encoder.encode(session.checkpointSnapshot().input);
-  const result=await storage.reconcile('auto',lastKnownAutoRevRef.current,text);
+  const coord=coordinatorRef.current;
+  if(!coord)throw Error('COORDINATOR_MISSING');
+  const result=await coord.reconcileHost(empty);
   paused.current=false;storageUnavailableRef.current=false;
   syncSlotRevisions(result.rows);
   revisions.current.auto=result.revision;
   lastKnownAutoRevRef.current=result.revision;
   setRecords(result.rows);
-  bindCoordinator(result.revision);
-  const snap=session.workerSnapshot();
-  setSaveStatus(result.committed
-   ?{kind:'saved',revision:snap.revision,lineageId:snap.lineageId,savedAt:Date.now()}
-   :{kind:'dirty',revision:snap.revision,lineageId:snap.lineageId});
-  report('RECONCILED',{surface:'saves'});
+  report(empty?'RECONCILED_EMPTY':'RECONCILED',{surface:'saves'});
  },{surface:'saves'});
+ const reconcile=()=>reconcileHost(false);
+ const reconcileEmpty=()=>reconcileHost(true);
 
  const retrySave=()=>run(async()=>{
   const coord=coordinatorRef.current;

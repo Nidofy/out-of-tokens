@@ -1,6 +1,6 @@
-import type { SaveStorage } from './host-storage.js';
+import { HostSaves, type SaveStorage } from './host-storage.js';
 import type { WritePolicy } from './storage.js';
-import { defaultSaveEncoder } from './checkpoint-contract.js';
+import { defaultSaveEncoder, matchesRevision } from './checkpoint-contract.js';
 import type { CheckpointSnapshot, CheckpointReason, SaveEncoder, SaveStatus } from './checkpoint-contract.js';
 
 type Pending = { snapshot: CheckpointSnapshot; policy: WritePolicy };
@@ -9,6 +9,10 @@ export class CheckpointCoordinator {
     private pending: Pending | null = null;
     private active: Promise<void> | null = null;
     private expectedRevision: number;
+    // Keep only the uncertain host POST, including an older day boundary.
+    // The current pending snapshot can already include later commands.
+    private unconfirmed: { text: string; revision: number } | null = null;
+    private reconciling = false;
     private status: SaveStatus;
     private listeners = new Set<(status: SaveStatus) => void>();
     private disposed = false;
@@ -54,7 +58,7 @@ export class CheckpointCoordinator {
         this.start();
     }
     private start() {
-        if (this.active || !this.pending || !this.canSwitchWithoutConfirm || this.disposed) return;
+        if (this.active || this.reconciling || !this.pending || !this.canSwitchWithoutConfirm || this.disposed) return;
         // Yield the command handler. This is scheduling, not a claim of Worker execution.
         this.active = new Promise<void>(resolve => setTimeout(resolve, 0)).then(async () => {
             while (this.pending && this.canSwitchWithoutConfirm) {
@@ -67,7 +71,10 @@ export class CheckpointCoordinator {
                     const text = await this.encoder.encode(boundary ? {...item.snapshot.input,throughCommand:boundary.commandCount} : item.snapshot.input);
                     // External notification during encoding must prevent starting a stale write.
                     if (!this.canSwitchWithoutConfirm) { this.pending ??= item; if(boundary)this.boundaries.unshift(boundary); break; }
+                    if (this.storage instanceof HostSaves)
+                        this.unconfirmed ??= { text, revision: identity.revision };
                     this.expectedRevision = await this.storage.write('auto', text, this.expectedRevision, item.policy, { lineageId: this.lineageId });
+                    this.unconfirmed = null;
                     if (this.canSwitchWithoutConfirm) this.publish(this.pending
                         ? { ...this.status, kind: 'dirty' }
                         : { ...identity, kind: 'saved', savedAt: Date.now() });
@@ -81,6 +88,55 @@ export class CheckpointCoordinator {
             }
         }).finally(() => { this.active = null; });
     }
+    /** Save-and-close may be followed immediately by disposal. Acknowledge an
+     * unchanged host save by reading it instead of rotating away two backups. */
+    async checkpointHost(): Promise<SaveStatus> {
+        if (!(this.storage instanceof HostSaves)) throw Error('NOT_HOST_STORAGE');
+        if (this.status.kind === 'saved' && matchesRevision(this.status, this.capture())) {
+            await this.reconcileHost();
+            const checked = this.currentStatus;
+            if (checked.kind === 'saved') return checked;
+        }
+        if (this.canSwitchWithoutConfirm) this.enqueue('host-checkpoint');
+        return this.drain();
+    }
+    /** Compare against the last acknowledged CAS token. Listing slots is not an acknowledgement. */
+    async reconcileHost(empty = false) {
+        if (!(this.storage instanceof HostSaves)) throw Error('NOT_HOST_STORAGE');
+        if (this.disposed) throw Error('COORDINATOR_DISPOSED');
+        if (this.reconciling) throw Error('CHECKPOINT_PENDING');
+        this.reconciling = true;
+        try {
+            if (this.active) await this.active;
+            const before = this.capture();
+            if (before.lineageId !== this.lineageId) throw Error('LINEAGE_CHANGED');
+            const attempt = this.unconfirmed;
+            const revision = attempt?.revision ?? before.revision;
+            if (empty && this.expectedRevision !== 0) throw Error('SAVE_CONFLICT');
+            const result = empty
+                ? { rows: await this.storage.reconcileEmpty(), revision: 0, committed: false }
+                : await this.storage.reconcile('auto', this.expectedRevision,
+                    attempt?.text ?? await this.encoder.encode(before.input));
+            const live = this.capture();
+            if (this.disposed || live.lineageId !== this.lineageId) throw Error('LINEAGE_CHANGED');
+            if (result.committed) {
+                this.boundaries = this.boundaries.filter(item => item.revision > revision);
+                if (this.pending && this.pending.snapshot.revision <= revision) this.pending = null;
+            }
+            this.expectedRevision = result.revision;
+            this.unconfirmed = null;
+            const row = result.rows.find(r => r?.id === 'auto');
+            this.publish(result.committed && row && live.revision === revision
+                ? { ...this.identity(live), kind: 'saved', savedAt: row.savedAt }
+                : { ...this.identity(live), kind: 'dirty' });
+            return result;
+        } catch (error) {
+            if (error instanceof Error && error.message === 'SAVE_CONFLICT') this.pause('conflict');
+            throw error;
+        } finally {
+            this.reconciling = false;
+        }
+    }
     async drain(): Promise<SaveStatus> {
         this.start();
         if (this.active) await this.active;
@@ -93,6 +149,7 @@ export class CheckpointCoordinator {
         if (this.active) await this.active;
         this.pending = null;
         this.boundaries = [];
+        this.unconfirmed = null;
     }
     async retry(): Promise<SaveStatus> {
         if (this.status.kind === 'paused') return this.currentStatus; // Never refresh CAS after conflict.
