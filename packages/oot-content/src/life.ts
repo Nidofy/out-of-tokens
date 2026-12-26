@@ -39,6 +39,6 @@ export function withCityLife(base:Content,input:unknown):Content{
     r.life=data satisfies CityLifeRules;
     r.version=data.version;
     r.actions.push('respond-lead');
-    c.version='office-2-city-v5';
+    c.version='office-2-city-v5.1';
     return c;
 }

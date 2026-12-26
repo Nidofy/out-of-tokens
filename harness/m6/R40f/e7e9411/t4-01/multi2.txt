@@ -1,0 +1,26 @@
+{"start":140,"end":168,"restSlots":107,"overtimeSlots":0,"ordinaryCents":0,"cityCents":106240,"ordinaryPhases":0,"cityPhases":1,"clients":1,"onTime":0,"directions":[],"contributors":["bluewhale","qwen"],"highlight":{"slot":140,"tenderId":"city:1:1","kind":"signed"}}
+{"start":168,"end":196,"restSlots":107,"overtimeSlots":0,"ordinaryCents":0,"cityCents":106240,"ordinaryPhases":0,"cityPhases":1,"clients":1,"onTime":0,"directions":[],"contributors":["bluewhale","qwen"]}
+{"first":"bluewhale","last":"qwen","report":{"start":196,"end":224,"restSlots":108,"overtimeSlots":0,"ordinaryCents":0,"cityCents":106240,"ordinaryPhases":0,"cityPhases":1,"clients":1,"onTime":1,"directions":[],"contributors":["qwen"],"highlight":{"slot":205,"tenderId":"city:1:1","kind":"on-time"},"story":{"actorId":"bluewhale","key":"story-return","slot":205,"tenderId":"city:1:1"}},"amounts":[{"slot":140,"reason":"advance:job:city:1:1","amount":212.48},{"slot":145,"reason":"delivery:job:city:1:1","amount":849.92},{"slot":173,"reason":"delivery:job:city:1:1","amount":1062.4},{"slot":205,"reason":"delivery:job:city:1:1","amount":1062.4}],"work":[["qwen",49.49,196],["qwen",41.23,197],["qwen",49.28,200],["qwen",28,201]]}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'bluewhale'
+- 'qwen'
+
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/t4-e7e9411-26/multi2.mjs:24:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:633:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'bluewhale',
+  expected: 'qwen',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.16.0

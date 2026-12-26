@@ -45,7 +45,13 @@ export function closeCityWeek(s:State,c:Content,events:DomainEvent[]){
     w.clients=clients.size;
     if(w.clients>=2)tags.add('service');
     if(w.ordinaryPhases&&w.restSlots&&!w.overtimeSlots)tags.add('warm');
-    for(const row of s.resources)if(inside(row.slot)&&row.units>0)crew.add(row.character);
+    // A returning client can span several weeks and different crews.
+    // Attribute this week's story only to someone who worked on that item this week.
+    const contributors=new Map<string,string>();
+    for(const row of s.resources)if(inside(row.slot)&&row.units>0){
+        crew.add(row.character);
+        if(!contributors.has(row.job))contributors.set(row.job,row.character);
+    }
     for(const report of Object.values(city.intelligence))if(inside(report.observedAtSlot))crew.add(report.sourceActorId);
     const notes:NonNullable<CityWeekReport['story']>[]=[];
     for(const t of ordered(city)){
@@ -62,7 +68,8 @@ export function closeCityWeek(s:State,c:Content,events:DomainEvent[]){
         if(d.tier==='deep'&&d.style==='technical'){tags.add('tech');key='story-tech'}
         if(d.evidenceIds.includes('offline-run')&&life.lead.templates.includes(t.templateId)){tags.add('open');key='story-open'}
         if(proof==='storyboard'){tags.add('creative');key='story-creative'}
-        if(key)notes.push({actorId:d.contributors[0]!,slot:d.completedAt,key,tenderId:t.id});
+        const actorId=contributors.get(d.id);
+        if(key&&actorId)notes.push({actorId,slot:d.completedAt,key,tenderId:t.id});
     }
     for(const e of city.receiptIndex??[]){
         if(!e.tenderId||!inside(e.slot))continue;
@@ -73,7 +80,7 @@ export function closeCityWeek(s:State,c:Content,events:DomainEvent[]){
             w.highlight={slot:e.slot,tenderId:id,kind};
             if(kind==='on-time'){
                 w.onTime++;
-                const actor=s.resources.find(r=>r.job===j.id&&r.units>0)?.character;
+                const actor=contributors.get(j.id);
                 if(actor)notes.push({actorId:actor,key:'story-return',slot:e.slot,tenderId:id});
             }
         }else if(e.kind==='ContractSigned')w.highlight={slot:e.slot,tenderId:id,kind:'signed'};

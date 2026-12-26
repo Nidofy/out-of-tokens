@@ -10,7 +10,7 @@ const input=()=>({
 });
 test('R40 · two bounded families, five paths, unchanged ordinary jobs and existing duos',()=>{
     const c=loadLivingCityContent(),r=c.campaign!.city!.rules!;
-    expect(c.version).toBe('office-2-city-v5');
+    expect(c.version).toBe('office-2-city-v5.1');
     expect(r.life?.families.flatMap(f=>f.templates).sort()).toEqual(r.tenders.map(t=>t.templateId).sort());
     expect(r.life?.directions).toEqual(['tech','service','open','creative','warm']);
     expect(r.actions).toContain('respond-lead');

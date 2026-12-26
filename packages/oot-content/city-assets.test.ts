@@ -64,7 +64,9 @@ test('E05 · scope 40 → 42 WP, one debit only at signature, refresh only on fi
     answer(1,'reuse-scope');answer(2,'show-proof');
     expect(planCity(s(),c,'contract',key()).terms!.totalWP).toBe(42);
     expect(city().assets[kit]!.remaining).toBe(1);
-    city().assets[kit]!.remaining=0;act('confirm-contract',{},'ASSET_EMPTY');
+    city().assets[kit]!.remaining=0;
+    expect(planCity(s(),c,'contract',key())).toMatchObject({error:'ASSET_EMPTY',terms:{canSignNow:false,reason:'ASSET_EMPTY'}});
+    act('confirm-contract',{},'ASSET_EMPTY');
     city().assets[kit]!.remaining=1;act('confirm-contract');
     expect(city().assets[kit]!.remaining).toBe(0);
     const job=t().jobId!;

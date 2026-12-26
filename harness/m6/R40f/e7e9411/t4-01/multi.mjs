@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {game,team} from './game.mjs';
+const {s,c,city,job,t,send,until,act,plan,bid,answer}=game();
+bid();answer(1,'accept-scope');answer(2,'show-proof');answer(3,'trade-buffer');
+assert.equal(plan('contract').terms.totalWP,65);act('confirm-contract');
+const id=job().id;
+until(141);send({type:'assign',job:id,team:team('bluewhale','qwen')});
+until(145);send({type:'deliver',job:id});
+until(170);console.log(JSON.stringify(city().lastWeek));send({type:'rework',job:id});until(173);send({type:'deliver',job:id});
+until(196);console.log(JSON.stringify(city().lastWeek));
+const first=s().resources.find(r=>r.job===id&&r.units>0).character;
+const last=first==='qwen'?'bluewhale':'qwen';
+send({type:'assign',job:id,team:team(last)});
+until(201);if(job().status==='review'&&job().quality<job().target){send({type:'rework',job:id});until(205)}
+send({type:'deliver',job:id});
+assert.equal(t().status,'fulfilled');
+until(224);
+const w=city().lastWeek;
+console.log(JSON.stringify({first,last,report:w,amounts:s().ledger.filter(p=>p.reason.endsWith(':'+id)),work:s().resources.filter(p=>p.job===id&&p.slot>=196).map(p=>[p.character,p.units,p.slot])}));
+assert.equal(w.cityCents,106240);
+assert.equal(w.cityPhases,1);
+assert.equal(w.onTime,1);
+assert.deepEqual(w.contributors,[last]);
+assert.equal(w.story?.actorId,last);

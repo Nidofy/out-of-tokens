@@ -62,3 +62,20 @@ test('E05 · hearing participants and final refusal replace the earlier provisio
     expect(city().lastWeek).toMatchObject({cityCents:0,clients:0,onTime:0,contributors:['bluewhale','qwen'],
         highlight:{kind:'declined',tenderId:'city:1:1',slot:140}});
 });
+
+test('E05 · a new crew on the last phase receives its own weekly thanks',()=>{
+    const {s,city,submit,to,act,t,answer,send}=game(3,41,false);
+    submit(false,1000);to(140);
+    answer(1,'accept-scope');answer(2,'show-proof');answer(3,'trade-buffer');
+    act('confirm-contract');
+    const job=t().jobId!;
+    to(141);send({type:'assign',job,team:[...team].reverse()});
+    to(145);send({type:'deliver',job});
+    to(170);send({type:'rework',job});to(173);send({type:'deliver',job});
+    to(196);send({type:'assign',job,team:[team[0]!]});
+    expect(s().resources.find(r=>r.job===job)?.character).toBe('bluewhale');
+    to(201);send({type:'rework',job});to(205);send({type:'deliver',job});
+    to(224);
+    expect(city().lastWeek).toMatchObject({start:196,end:224,cityCents:106240,cityPhases:1,onTime:1,
+        contributors:['qwen'],story:{actorId:'qwen',slot:205,key:'story-return'}});
+});

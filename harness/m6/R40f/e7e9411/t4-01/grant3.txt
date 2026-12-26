@@ -1,0 +1,12 @@
+demo 49.06 [ 'poc:city:1:2', 'offline-run', 'storyboard' ] undefined
+slot 166 commands 43 reimports 1 stock {} cash 2740.52
+outcome lost
+slot 166 commands 44 reimports 5 stock {} cash 2740.52
+file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/t4-e7e9411-26/grant3.mjs:31
+assert.equal(g.getCityView().assets[0].remaining,2);
+                                      ^
+
+TypeError: Cannot read properties of undefined (reading 'remaining')
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/t4-e7e9411-26/grant3.mjs:31:39
+
+Node.js v24.16.0

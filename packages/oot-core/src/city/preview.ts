@@ -128,7 +128,7 @@ function signability(s:State,c:Content,t:TenderState,kind:PlanKind,plan:Plan){
         availableHeads:eligibleHeads(s,c,next.terms.localOnly?'local':'either'),
         ...(speaker?{speaker}:{}),
     }:{};
-    return {...details,...(next.duo?{duo:next.duo}:{}),...(next.terms.scopeAssetId?{scopeAssetId:next.terms.scopeAssetId}:{}),canSignNow:!blocked,...(blocked?{reason:'CRISIS_WP_CAP' as 'CRISIS_WP_CAP'|'OFFER_CLOSED'}:{}),
+    return {...details,...(next.duo?{duo:next.duo}:{}),...(next.terms.scopeAssetId?{scopeAssetId:next.terms.scopeAssetId}:{}),canSignNow:!blocked,...(blocked?{reason:'CRISIS_WP_CAP' as 'CRISIS_WP_CAP'|'OFFER_CLOSED'|'ASSET_EMPTY'|'ASSET_MISMATCH'|'ASSET_ALREADY_USED'}:{}),
         totalWPBefore:totalWP(base)/100,totalWP:totalWP(next.terms)/100,
         firstPhaseWPBefore:base.phases[0]!.committedWP/100,firstPhaseWP:next.terms.phases[0]!.committedWP/100,
         slackBefore:t.submitted?slack(t,base):null,slackAfter:t.submitted?slack(t,next.terms):null,crisisCapWP:crisis?40:null,scoreDelta:next.delta};
@@ -237,7 +237,9 @@ export function planCity(original:State,c:Content,kind:PlanKind,input:Plan):Prev
     }catch(e){
         result.error=reason(e);
         if(result.terms&&kind==='contract'&&result.terms.canSignNow)
-            result.terms={...result.terms,canSignNow:false,reason:'OFFER_CLOSED'};
+            result.terms={...result.terms,canSignNow:false,reason:
+                result.error==='ASSET_EMPTY'||result.error==='ASSET_MISMATCH'||result.error==='ASSET_ALREADY_USED'?
+                    result.error:'OFFER_CLOSED'};
     }
     return result;
 }

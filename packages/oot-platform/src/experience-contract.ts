@@ -106,7 +106,8 @@ export type CityActionName = 'scout' | 'start-demo' | 'abandon-demo' | 'submit-b
   | 'defend-round' | 'confirm-contract' | 'decline-contract' | 'respond-lead';
 export type CityTodoKind = 'submit' | 'hearing' | 'sign' | 'scout-return' | 'demo-ready';
 export type CityScoreKey = 'Q' | 'F' | 'P' | 'T' | 'C' | 'D';
-export type CitySignReason = 'CRISIS_WP_CAP' | 'NEGATIVE_SLACK' | 'CASH_RECHECK' | 'HARD_LINE' | 'OFFER_CLOSED' | 'CITY_LOCKED';
+export type CitySignReason = 'CRISIS_WP_CAP' | 'NEGATIVE_SLACK' | 'CASH_RECHECK' | 'HARD_LINE' | 'OFFER_CLOSED' | 'CITY_LOCKED'
+  | 'ASSET_EMPTY' | 'ASSET_MISMATCH' | 'ASSET_ALREADY_USED';
 export interface CityRange {
   readonly key: string; readonly unit: 'cents' | 'permille' | 'score' | 'wp' | 'slots';
   readonly perPhase?:true;

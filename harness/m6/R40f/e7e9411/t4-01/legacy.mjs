@@ -1,0 +1,10 @@
+import {build} from '../../../../../apps/web/node_modules/vite/dist/node/index.js';
+import {legacySources} from '../../../../../packages/oot-persistence/dist/browser.js';
+import {compileLegacy,emitLegacy} from '../../../../../tools/m6-legacy-export/build.mjs';
+import {writeFileSync} from 'node:fs';
+const workers=[];
+for(const row of legacySources)workers.push(await compileLegacy(build,process.cwd(),row));
+const legacy=workers.map(w=>w.asset);
+emitLegacy('apps/web/dist',workers);
+writeFileSync('apps/web/dist/offline-assets.json',JSON.stringify({legacy,legacyGraphs:workers.map(w=>w.graph)}));
+console.log(legacy.map(w=>[w.engineVersion,w.hash,w.bytes]));

@@ -1,0 +1,26 @@
+{"start":140,"end":168,"restSlots":107,"overtimeSlots":0,"ordinaryCents":0,"cityCents":106240,"ordinaryPhases":0,"cityPhases":1,"clients":1,"onTime":0,"directions":[],"contributors":["bluewhale","qwen"],"highlight":{"slot":140,"tenderId":"city:1:1","kind":"signed"}}
+{"start":168,"end":196,"restSlots":107,"overtimeSlots":0,"ordinaryCents":0,"cityCents":106240,"ordinaryPhases":0,"cityPhases":1,"clients":1,"onTime":0,"directions":[],"contributors":["bluewhale","qwen"]}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"cmd":{"type":"deliver","job":"job:city:1:1"},"actual":"REWORK_AVAILABLE","slot":201,"job":"review","quality":53.01,"progress":20}
++ actual - expected
+
++ 'REWORK_AVAILABLE'
+- null
+
+    at send (file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/t4-e7e9411-26/game.mjs:19:11)
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/t4-e7e9411-26/multi.mjs:15:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:633:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'REWORK_AVAILABLE',
+  expected: null,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.16.0

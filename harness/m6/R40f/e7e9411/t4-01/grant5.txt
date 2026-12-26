@@ -1,0 +1,10 @@
+demo 54.49 [ 'poc:city:1:2', 'storyboard' ] storyboard-kit
+slot 166 commands 44 reimports 1 stock {} cash 2738.12
+outcome lost
+slot 166 commands 45 reimports 5 stock {"storyboard-kit":{"templateFamily":"storyboard-kit","evidenceIds":["poc:city:1:2"],"remaining":2}} cash 2738.12
+next public museum-silent
+slot 184 commands 63 reimports 2 stock {"storyboard-kit":{"templateFamily":"storyboard-kit","evidenceIds":["poc:city:1:2"],"remaining":2}} cash 438.12
+slot 184 commands 64 reimports 2 stock {"storyboard-kit":{"templateFamily":"storyboard-kit","evidenceIds":["poc:city:1:2"],"remaining":2}} cash 438.12
+slot 185 commands 65 reimports 5 stock {"storyboard-kit":{"templateFamily":"storyboard-kit","evidenceIds":["poc:city:1:2"],"remaining":1}} cash 438.12
+slot 188 commands 69 reimports 3 stock {"storyboard-kit":{"templateFamily":"storyboard-kit","evidenceIds":["poc:city:1:2"],"remaining":1}} cash 438.12
+PASS unmodified playable fixture, scored full prompt proof from tea-window, no replay farming or double charges after museum-silent production and cancellation

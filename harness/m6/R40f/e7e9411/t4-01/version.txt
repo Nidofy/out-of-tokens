@@ -1,0 +1,14 @@
+rules office-2-city-v4.1 793a19fb2ab898ff735d5b61c192b9c7092010eb9f36ad04c2b18ab77377926b office-2-city-v5 ba54ea9018910556009273251ea2dbc6ac23599fdef68be67386d7c6a3376e7c
+file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/t4-e7e9411-26/tree/packages/oot-persistence/dist/migration-v2.js:16
+        throw Error('INCOMPATIBLE_SAVE');
+              ^
+
+Error: INCOMPATIBLE_SAVE
+    at validateOrigin (file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/t4-e7e9411-26/tree/packages/oot-persistence/dist/migration-v2.js:16:15)
+    at applyV2 (file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/t4-e7e9411-26/tree/packages/oot-persistence/dist/migration-v2.js:49:5)
+    at applyMigrationSnapshot (file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/t4-e7e9411-26/tree/packages/oot-persistence/dist/shared.js:177:16)
+    at replay (file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/t4-e7e9411-26/tree/packages/oot-persistence/dist/shared.js:295:32)
+    at restore (file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/t4-e7e9411-26/tree/packages/oot-persistence/dist/index.js:24:19)
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/t4-e7e9411-26/version.mjs:14:108
+
+Node.js v24.16.0

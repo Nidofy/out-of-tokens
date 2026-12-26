@@ -7,7 +7,7 @@ export const legacySources = [
 ].map(source=>({...source,sourceContent:'office-2',
     sourceContentHash:'6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116',
     sourceRulesHash:'20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067',
-    protocol:1,mapping:2,targetEngine:'0.17.0-dev.r10',targetContent:'office-2-city-v5'}));
+    protocol:1,mapping:2,targetEngine:'0.17.0-dev.r10',targetContent:'office-2-city-v5.1'}));
 
 export type LegacySource=typeof legacySources[number];
 export type LegacyAsset=LegacySource & {path:string;hash:string;bytes:number};
