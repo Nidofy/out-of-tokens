@@ -9,6 +9,7 @@ const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:128*1024
 const sha=git('rev-parse','--verify',source+'^{commit}').trim();
 if(process.argv.length>5||process.argv[4]&&process.argv[4]!=='--replication')throw Error('SCAN_OPTIONS');
 const intervals=process.argv[4]?[[280001,281100]]:[[260001,260300],[261001,261200],[270001,271000],[280001,281100]];
+const compressed=name=>/\.gz$/i.test(name);
 const tables=[],ranges=[],hits=[],numeric=[];
 const intersects=(a,b)=>intervals.some(([l,h])=>l<=b&&a<=h);
 const files=git('ls-tree','-rlz',sha).split('\0').flatMap(entry=>{
@@ -27,7 +28,7 @@ function* blobs(){
         for(const {bytes,name} of group){
             start=buffer.indexOf(10,start)+1;
             const payload=buffer.subarray(start,start+bytes);
-            yield [name,(name.endsWith('.gz')?gunzipSync(payload):payload).toString('utf8')];
+            yield [name,(compressed(name)?gunzipSync(payload):payload).toString('utf8')];
             start+=bytes+1;
         }
     }
@@ -86,6 +87,6 @@ for(const [name,data] of blobs()){
     }
     if(/\.csv(?:\.gz)?$/i.test(name))scanColumns(name,data);
 }
-const result={sha,intervals,files:files.length,compressed:files.filter(f=>f.name.endsWith('.gz')).length,tables,hits,ranges,numeric};
+const result={sha,intervals,files:files.length,compressed:files.filter(f=>compressed(f.name)).length,tables,hits,ranges,numeric};
 console.log(sha,files.length,hits.length,ranges.length,JSON.stringify(result).slice(0,980));
 if(file)writeFileSync(file,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
