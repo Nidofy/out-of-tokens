@@ -1,7 +1,8 @@
 // Verify the actual production Worker URLs and valid replies under a subpath.
 // Use fresh profiles. The Chrome check reloads offline before either worker is used.
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
 import {serve,sha} from '../../phase2/vf5-local.mjs';
 import {signPractice} from './sign.mjs';
 import {browserWindow} from '../scenarios/runtime.mjs';
@@ -9,7 +10,9 @@ import {browserWindow} from '../scenarios/runtime.mjs';
 const dir='apps/web/dist',engine=process.argv[2]??'chrome';
 const {coreAssets,key}=JSON.parse(readFileSync(dir+'/offline-assets.json'));
 const files=Object.fromEntries([...coreAssets,'sw.js','offline-assets.json'].map(x=>[x,true]));
-const web=await serve({prod:{dir,files}});
+const product={dir,files};
+const web=await serve({prod:product});
+const upgrade=process.argv[3];
 const errors=[];
 let win;
 try{
@@ -18,6 +21,7 @@ try{
     const context=await win.browser.newContext({viewport:{width:1280,height:800},serviceWorkers:offline?'allow':'block'});
     const page=await context.newPage();
     const url=web.url('prod','workers');
+    page.setDefaultTimeout(20000);
     page.on('pageerror',e=>errors.push(e.message));
     await page.addInitScript(()=>{
         globalThis.workerReplies=[];
@@ -41,12 +45,16 @@ try{
     const click=sel=>page.locator(sel).first().click();
     await page.goto(url+'index.html');
     await show('.advance-period:enabled');
+    let finish;
     if(offline){
         await page.waitForFunction(()=>navigator.serviceWorker.controller?.state==='activated',null,{timeout:90000});
         assert.ok(await page.evaluate(key=>caches.has(key),key));
+        if(upgrade)finish=await cutover(upgrade,page,url);
         await context.setOffline(true);
-        await page.reload();
-        await show('.advance-period:enabled');
+        if(!upgrade){
+            await page.reload();
+            await show('.advance-period:enabled');
+        }
     }
     const content=readFileSync('harness/m6/scenarios/metro/start.json');
     await click('.ui2-hud-save-pill');
@@ -77,5 +85,66 @@ try{
     assert.ok(advice.jobs.some(n=>Number.isInteger(n)&&n>0));
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({engine:win.engine,version:win.version,offline,key,save,advice,errors},null,2));
+    await finish?.();
     await context.close();
 }finally{await win?.close();await web.close()}
+
+// Activate a successor with disjoint filenames from another tab. Keep the
+// old app untouched until both module workers have to start offline.
+async function cutover(root,page,url){
+    const name='assets/successor-00000001.js';
+    const newKey='oot-alpha-000000000001';
+    const api=readFileSync('apps/web/build/offline-worker.js','utf8');
+    const core=['index.html',name];
+    mkdirSync(root);
+    mkdirSync(join(root,'assets'));
+    writeFileSync(join(root,'index.html'),'<title>Successor</title>');
+    writeFileSync(join(root,name),'export const later=1;');
+    writeFileSync(join(root,'sw.js'),'const CACHE='+JSON.stringify(newKey)+',CORE='+JSON.stringify(core)+',DEFERRED=[];\n'+api);
+    const control=await page.context().newPage();
+    // A passive controlled client avoids initializing the game a second time.
+    await control.goto(url+'icon.svg');
+    console.log('Control ready',await control.title());
+    Object.assign(product,{dir:root,files:Object.fromEntries([...core,'sw.js'].map(k=>[k,true]))});
+    console.log('Switching to synthetic successor');
+    const deadline=new Promise((_,reject)=>setTimeout(()=>reject(Error('ACTIVATION_TIMEOUT')),30000).unref());
+    await Promise.race([deadline,control.evaluate(async()=>{
+        const reg=await navigator.serviceWorker.getRegistration();
+        await reg.update();
+        const until=performance.now()+25000;
+        while(reg.waiting?.state!=='installed'){
+            if(performance.now()>until)throw Error('UPDATE_TIMEOUT');
+            await new Promise(r=>setTimeout(r,50));
+        }
+        reg.waiting.postMessage({type:'ACTIVATE'});
+    })]);
+    console.log('Activation requested');
+    await page.waitForFunction(async key=>navigator.serviceWorker.controller?.state==='activated'
+        &&await caches.has('oot-previous-'+key),newKey,{polling:100});
+    console.log('Bridge ready');
+    await control.close();
+    const fresh=await page.context().newPage();
+    await fresh.goto(url+'index.html');
+    assert.equal(await fresh.title(),'Successor');
+    console.log('Current tab ready');
+    await page.bringToFront();
+    return async()=>{
+        const retired=coreAssets.filter(p=>p.startsWith('assets/')&&p.endsWith('.js'));
+        assert.ok(retired.some(f=>f.includes('experience-worker-')));
+        const allowed=await fresh.evaluate(async names=>{
+            const ok=[];
+            for(const path of names){
+                try{if((await fetch(path)).ok)ok.push(path)}catch{/* offline */}
+            }
+            return ok;
+        },retired);
+        assert.deepEqual(allowed,[]);
+        await page.close();
+        // Fetch a current module to let the worker reclaim closed clients.
+        await fresh.waitForFunction(async({key,name})=>{
+            await fetch(name);
+            return !await caches.has('oot-previous-'+key);
+        },{key:newKey,name},{polling:100,timeout:15000});
+        console.log('Synthetic activation: current blocked',retired.length,'previous scripts, previous cache released');
+    };
+}

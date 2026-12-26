@@ -5,8 +5,11 @@ const previous = 'oot-previous-' + CACHE;
 const marker = new URL('__active_windows__',scope).href;
 const moduleUrl = href => href.startsWith(scope) &&
     /^assets\/[\w-]+-[\w-]{8,}\.(?:js|css)$/.test(href.slice(scope.length));
-const clientsInScope = async () => (await self.clients.matchAll({type:'window',includeUncontrolled:true}))
-    .filter(c => c.url.startsWith(scope)).map(c => c.id);
+// Include already-running dedicated module workers in a subsequent cutover.
+// Unrelated workers, other scopes, and unhashed entry points do not qualify.
+const clientsInScope = async () => (await self.clients.matchAll({type:'all',includeUncontrolled:true}))
+    .filter(c => c.url.startsWith(scope) && (c.type === 'window' || c.type === 'worker' && moduleUrl(c.url)))
+    .map(c => c.id);
 
 // Activation can happen while an older window has yet to load its saves panel.
 // Preserve only its hashed module URLs, scoped to the pre-activation clients.
@@ -62,7 +65,24 @@ async function keepOpenWindows(keys) {
     await Promise.all([...stale,...obsolete].map(k => caches.delete(k)));
 }
 
-let known, retiring;
+let known, retiring, updating = Promise.resolve();
+// Keep a worker launch and the last-window cleanup from losing each other's
+// changes. A second worker can start while the first is still importing.
+function updateGroups(task) {
+    const next = updating.then(task);
+    updating = next.catch(() => {});
+    return next;
+}
+function inheritModules(cache,owner,id) {
+    return updateGroups(async () => {
+        const groups = await oldClients();
+        const group = groups.find(g => g.ids.includes(owner));
+        if (!group || groups.some(g => g.ids.includes(id))) return;
+        const next = groups.map(g => g === group ? {...g,ids:[...g.ids,id]} : g);
+        known = Promise.resolve(next);
+        try {await remember(cache,next)} catch { /* A full cache can still use the in-memory grant. */ }
+    });
+}
 function oldClients() {
     return known ??= caches.has(previous).then(present =>
         present ? caches.open(previous).then(assignments) : []);
@@ -83,7 +103,7 @@ async function releaseClosed() {
     known = Promise.resolve(next);
 }
 function retire() {
-    return retiring ??= releaseClosed().finally(() => {retiring = undefined});
+    return retiring ??= updateGroups(releaseClosed).finally(() => {retiring = undefined});
 }
 async function activate() {
     if (typeof caches.keys === 'function') await keepOpenWindows(await caches.keys());
@@ -107,8 +127,15 @@ async function respond(e,url) {
         if (hit) return hit;
         if (moduleUrl(url.href) && !manifestUrls.has(url.href) && e.clientId &&
             (await oldClients()).some(g => g.ids.includes(e.clientId) && g.urls.includes(url.href))) {
-            const fallback = await (await caches.open(previous)).match(req,{ignoreVary:true});
-            if (fallback) return fallback;
+            const bridge = await caches.open(previous);
+            const fallback = await bridge.match(req,{ignoreVary:true});
+            if (fallback) {
+                // The worker entry uses its creator's ID. Its static imports
+                // use the browser-issued resulting ID, even on a cold start.
+                if (req.destination === 'worker' && e.resultingClientId)
+                    await inheritModules(bridge,e.clientId,e.resultingClientId);
+                return fallback;
+            }
         }
     }
     try {

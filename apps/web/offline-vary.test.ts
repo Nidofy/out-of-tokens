@@ -124,7 +124,7 @@ test('X04 · three live releases retain only their own lazy modules and drop eac
     expect([...stores.keys()]).toEqual([third]);
 });
 
-function windowLab(scope:string,clients:()=>string[]){
+function windowLab(scope:string,clients:()=>string[],workers:()=>{id:string;url:string}[]=()=>[]){
     const stores=new Map<string,Map<string,Response>>();
     const name=(q:string|Request)=>typeof q==='string'?q:q.url;
     const caches={
@@ -144,13 +144,17 @@ function windowLab(scope:string,clients:()=>string[]){
     };
     function start(script:string){
         const events:Record<string,(e:unknown)=>void>={};
-        const self={registration:{scope},clients:{claim:async()=>{},matchAll:async()=>clients().map(id=>({id,url:scope}))},
+        const self={registration:{scope},clients:{claim:async()=>{},matchAll:async({type}:{type:string})=>[
+            ...clients().map(id=>({id,url:scope,type:'window'})),
+            ...(type==='all'?workers().map(w=>({...w,type:'worker'})):[])
+        ]},
             addEventListener:(name:string,fn:(e:unknown)=>void)=>events[name]=fn};
         runInNewContext(script,{URL,self,Response,caches,fetch:async()=>new Response('missing',{status:404})});
-        const get=async(url:string,clientId:string)=>{
+        const get=async(url:string,clientId:string,destination:RequestDestination='',resultingClientId='')=>{
             let result:Promise<Response>|undefined;
             const pending:Promise<unknown>[]=[];
-            events.fetch!({request:new Request(url),clientId,respondWith:(p:Promise<Response>)=>result=p,
+            const request=Object.defineProperty(new Request(url),'destination',{value:destination});
+            events.fetch!({request,clientId,resultingClientId,respondWith:(p:Promise<Response>)=>result=p,
                 waitUntil:(p:Promise<unknown>)=>pending.push(p)});
             await Promise.all(pending);
             return (await result)!.text();
@@ -159,3 +163,40 @@ function windowLab(scope:string,clients:()=>string[]){
     }
     return {stores,caches,start};
 }
+
+test('X04 · only an old entry fetched by its own tab can pass the module list to its workers',async()=>{
+    const scope='https://example.test/game/';
+    let windows=['old'];
+    let workers=[{id:'booting',url:scope+'assets/save-encoder-worker-ijklmnop.js'},
+        {id:'outside',url:'https://example.test/assets/save-encoder-worker-ijklmnop.js'},
+        {id:'plain',url:scope+'assets/worker.js'}];
+    const {stores,caches,start}=windowLab(scope,()=>windows,()=>workers);
+    const source=readFileSync(new URL('./build/offline-worker.js',import.meta.url),'utf8');
+    const script='const CORE=["assets/index-12345678.js"],DEFERRED=[],CACHE="oot-alpha-current";\n'+source;
+    const previous=await caches.open('oot-alpha-earlier');
+    const a=scope+'assets/experience-worker-abcdefgh.js',b=scope+'assets/save-encoder-worker-ijklmnop.js';
+    const chunk=scope+'assets/content-abcdefgh.js',page=scope+'assets/index-12345678.js';
+    for(const url of [a,b,chunk])await previous.put(url,new Response(url));
+    await (await caches.open('oot-alpha-current')).put(page,new Response('current'));
+    const worker=start(script);
+    let ready:Promise<unknown>|undefined;
+    worker.events.activate!({waitUntil:(p:Promise<unknown>)=>ready=p});
+    await ready;
+    windows.push('new');
+    const get=worker.get;
+    expect(await get(a,'new','worker','unbound')).toBe('missing');
+    expect(await get(a,'old','script','not-worker')).toBe(a);
+    expect(await get(page,'old','worker','new-build')).toBe('current');
+    const results=await Promise.all([get(a,'old','worker','advice'),get(b,'old','worker','encode')]);
+    expect(results).toEqual([a,b]);
+    const after=start(script);
+    for(const client of ['advice','encode','booting'])expect(await after.get(chunk,client,'worker')).toBe(chunk);
+    for(const client of ['new','unbound','not-worker','new-build','plain','outside',''])
+        expect(await after.get(chunk,client,'worker')).toBe('missing');
+    expect(stores.get('oot-alpha-current')?.has(chunk)).toBe(false);
+    windows=['new'];
+    workers=[];
+    await after.get(page,'new');
+    expect(await after.get(chunk,'advice','worker')).toBe('missing');
+    expect(stores.has('oot-previous-oot-alpha-current')).toBe(false);
+});
