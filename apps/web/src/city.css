@@ -187,6 +187,14 @@
  .metro-phase { border-top: 1px solid var(--line); padding: 12px 0; }
  .metro-phase h4 { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; margin: 0 0 6px; gap: 6px; color: var(--ink); }
  .metro-phase h4 b, .metro-phase [data-settled] { color: var(--metro-sage); font-variant-numeric: tabular-nums; }
+ .metro-phase [data-settled] {
+  display: grid; gap: 4px; margin: 8px 0; padding: 9px 12px; background: var(--metro-intel-bg);
+  border-inline-start: 3px solid currentColor; border-radius: 8px; overflow-wrap: anywhere;
+ }
+ .metro-phase [data-adjustment] { color: var(--ink); font-size: 13px; }
+ .metro-phase[data-status=failed] [data-settled] {
+  color: var(--metro-stale-ink); background: var(--metro-stale-bg);
+ }
  .metro-phase dl { margin: 4px 0; }
  .metro-phase .metro-facts > div { gap: 8px; flex-wrap: wrap; }
  .metro-range {

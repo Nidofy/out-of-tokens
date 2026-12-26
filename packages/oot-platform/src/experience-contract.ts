@@ -189,6 +189,10 @@ export interface CityOrgView {
 export interface CityContractPhaseView {
   readonly index: number; readonly workSlots: number; readonly committedWP: CityWP;
   readonly settledCents?:CityCents; readonly settlementSlot?:CitySlot;
+  /** Actual phase cash including its advance. Excludes operating expenses. */
+  readonly collectedCents?:CityCents;
+  /** Successful settlement versus the agreed fee. Includes rating, delay and CRM. */
+  readonly adjustmentCents?:CityCents;
   readonly feeCents: CityCents; readonly advanceCents: CityCents;    // 仅 index 0 非零
   readonly normalFinalCents: CityCents;                              // feeCents − advanceCents，不含评级/资源
   readonly breachRefundCents: CityCents; readonly breachPenaltyCents: CityCents;

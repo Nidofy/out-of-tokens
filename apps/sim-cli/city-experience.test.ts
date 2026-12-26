@@ -137,6 +137,7 @@ test.each(['qwen','kimi'])('A07–A11 · %s, natural offer, proof, hearing, cont
     const length=g.checkpointSnapshot().input.commands.length;
     city('confirm-contract');
     expect(view().receipts.map(r=>[r.outcome,r.advanceCents])).toEqual([['selected',0],['signed',49800]]);
+    expect(view().contracts[0]!.phases[0]).not.toHaveProperty('collectedCents');
     expect(view().contracts[0]!.phases[0]).toMatchObject({status:'accepted',committedWP:50,feeCents:166000,reworkWP:10,
         advanceCents:49800,normalFinalCents:116200,breachPenaltyCents:49800,breachRefundCents:49800});
     expect(g.view.cash).toBeCloseTo(cash+498);
@@ -239,4 +240,21 @@ test('B20 · last demo roster requires a completed demo and does not alias saved
     expect(view().previousDemoTeam).toEqual(team('qwen').team);
     await roundTrip();
     expect(g.getCityView()!.previousDemoTeam).toEqual(team('qwen').team);
+});
+
+test.each([
+    ['success',141100,190900,24900],
+    ['breach',-99600,-49800,undefined]
+] as const)('phase receipt matches actual ledger entries after %s, excluding expenses',async(name,settled,collected,adjustment)=>{
+    const g=new GameSession(c,41);
+    await g.importSave(readFileSync(new URL('../../harness/m6/scenarios/metro/'+name+'.json',import.meta.url),'utf8'));
+    const contract=g.getCityView()!.contracts.find(x=>x.tenderId==='city:1:1')!;
+    const phase=contract.phases[0]!;
+    const ledger=g.workerSnapshot().state.ledger;
+    const payments=ledger.filter(x=>['advance','delivery','breach'].some(reason=>x.reason===reason+':'+contract.jobId));
+    expect(payments).toHaveLength(2);
+    expect(phase.settledCents).toBe(settled);
+    expect(phase.collectedCents).toBe(collected);
+    expect(phase.collectedCents).toBe(payments.reduce((sum,x)=>sum+Math.round(100*x.amount),0));
+    expect(phase.adjustmentCents).toBe(adjustment);
 });

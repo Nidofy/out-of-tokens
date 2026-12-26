@@ -123,8 +123,12 @@ function contractSummary(s:State,c:Content,t:TenderState):CityContractSummary|nu
             const p=job?effectiveTerms(job,index,c)!:phase;
             const advanceCents=index===0?advanceOf(p,terms.advancePermille):0;
             const payment=paid[index];
+            const settledCents=payment?Math.round(payment.amount*100):0;
+            const collectedCents=settledCents+advanceCents;
             return {index,workSlots:p.workSlots+(index===0?terms.extraWorkSlots:0),
-                ...(payment?{settledCents:Math.round(payment.amount*100),settlementSlot:payment.slot}:{}),committedWP:p.committedWP/100,feeCents:p.feeCents,advanceCents,
+                ...(payment?{settledCents,settlementSlot:payment.slot,collectedCents,
+                    ...(payment.reason.startsWith('delivery:')?{adjustmentCents:collectedCents-p.feeCents}:{})}:{}),
+                committedWP:p.committedWP/100,feeCents:p.feeCents,advanceCents,
                 normalFinalCents:p.feeCents-advanceCents,breachRefundCents:advanceCents,
                 breachPenaltyCents:penaltyOf(p),reworkWP:reworkOf(p),
                 ...(job?.status==='waiting'&&job.phase===index?{resumeAt:job.resumeAt}:{}),

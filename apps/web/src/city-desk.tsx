@@ -90,6 +90,7 @@ const labels:Record<string,Pair>={
     NOT_ENOUGH_ENERGY:['精力不足，请换人。','Low energy. Choose someone else.']
 };
 const money=(cents:number)=>'¥'+(cents/100).toFixed(2);
+const flowMoney=(cents:number)=>(cents>0?'+':cents<0?'-':'')+money(Math.abs(cents));
 const signed=(n:number)=>n>0?'+'+n:String(n);
 const person=(id:string)=>names[id]??id;
 export const cityTitle=(key:string,en:boolean):string=>{
@@ -610,7 +611,13 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
                             review:tr('待验收','Ready for review'),cancelled:tr('前期违约，已取消','Cancelled after breach'),
                             pending:tr('尚未开始','Upcoming'),waiting:tr('等待开工，起始槽 ','Waiting until slot ')+p.resumeAt
                         })[p.status]}</small>
-                        {p.settledCents!==undefined&&<p data-settled>{slot}{p.settlementSlot} · {tr('实际结算','Actual settlement')} {money(p.settledCents)}</p>}
+                        {p.settledCents!==undefined&&p.collectedCents!==undefined&&<div data-settled>
+                            <span>{slot}{p.settlementSlot} · {tr('实际结算','Actual settlement')} <b>{flowMoney(p.settledCents)}</b></span>
+                            {p.adjustmentCents!==undefined&&p.adjustmentCents!==0&&<span data-adjustment>
+                                {tr('已含评级、时限等调整','Includes rating, timing and other adjustments')} {flowMoney(p.adjustmentCents)}
+                            </span>}
+                            <strong data-collected>{p.advanceCents?tr('本期合计（含预付）','Phase total incl. advance'):tr('本期合计','Phase total')} {flowMoney(p.collectedCents)}</strong>
+                        </div>}
                         <dl class="metro-facts">
                         <div><dt>{tr('签约工作量','Contract scope')}</dt><dd>{p.committedWP} WP</dd></div>
                         <div><dt>{tr('返工','Rework')}</dt><dd>{p.reworkWP} WP</dd></div>

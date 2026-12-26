@@ -102,6 +102,14 @@ async function phaseRoute(breach){
         if(states.includes('waiting'))assert.match(await page.locator('.metro-contract').innerText(),/起始槽 210/);
         if(states.includes('review'))assert.equal(await page.locator('[data-act="assign"]').innerText(),'Open workbench');
         if(states.includes('failed'))assert.equal(await page.locator('[data-act="assign"]').count(),0);
+        for(const p of c.phases){
+            const payment=page.locator('[data-phase="'+p.index+'"] [data-collected]');
+            if(p.settledCents===undefined){assert.equal(await payment.count(),0);continue}
+            const net=p.settledCents+p.advanceCents;
+            assert.equal(p.collectedCents,net);
+            const amount=(net<0?'-':net>0?'+':'')+'¥'+(Math.abs(net)/100).toFixed(2);
+            assert.ok((await payment.innerText()).includes(amount));
+        }
         await shot(label,'[data-phase="1"]');
         await replay(label,current);
     };
@@ -151,6 +159,9 @@ await run(async()=>{
     await show('[data-phase="0"][data-status=delivered]');
     await show('[data-settled]');
     assert.equal(await page.locator('[data-settled]').count(),1);
+    assert.equal(await page.locator('[data-collected]').innerText(),'本期合计（含预付） +¥1909.00');
+    assert.match(await page.locator('[data-adjustment]').innerText(),/\+¥249\.00/);
+    await shot('receipt','[data-collected]');
     await replay('view past settlement',json(root+'success.json'));
     const tea=new GameSession(content);
     await tea.importSave(JSON.stringify(json(root+'success.json')));
