@@ -1,0 +1,89 @@
+target 4891f8db465293f65fb1a269fae6ca1c9294abe5 Node v24.16.0
+{
+  origin: 'http://127.0.0.1:51232/',
+  engine: '159.0.8154.113',
+  expected: {
+    save: '77806a3de932ba7c838c74c957fe59d392b09dfda29eb19bebb2ff64433c410f',
+    experience: 176
+  },
+  closure: [
+    'assets/save-encoder-worker-YT0_uboo.js',
+    'assets/experience-worker-DCuIoibx.js',
+    'assets/browser-DE6Gqjei.js',
+    'assets/worker-B1j7Pg-s.js',
+    'assets/content-Can4wNZ0.js'
+  ],
+  bootstrap: 'fd826471bcdf09b438c3c1a54a552a7e87f8f09a4d2afa292158875360a98cfb'
+}
+TRACE {"url":"/index.html","dest":"document","ref":"","clientId":"","result":"e342cef9-9883-4431-af4b-25d10822d40d","client":"","live":[["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/solo-00000001.js","dest":"","ref":"http://127.0.0.1:51232/index.html","clientId":"e342cef9-9883-4431-af4b-25d10822d40d","result":"","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/save-encoder-worker-YT0_uboo.js","dest":"","ref":"http://127.0.0.1:51232/index.html","clientId":"e342cef9-9883-4431-af4b-25d10822d40d","result":"","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/experience-worker-DCuIoibx.js","dest":"","ref":"http://127.0.0.1:51232/index.html","clientId":"e342cef9-9883-4431-af4b-25d10822d40d","result":"","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/browser-DE6Gqjei.js","dest":"","ref":"http://127.0.0.1:51232/index.html","clientId":"e342cef9-9883-4431-af4b-25d10822d40d","result":"","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/worker-B1j7Pg-s.js","dest":"","ref":"http://127.0.0.1:51232/index.html","clientId":"e342cef9-9883-4431-af4b-25d10822d40d","result":"","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/content-Can4wNZ0.js","dest":"","ref":"http://127.0.0.1:51232/index.html","clientId":"e342cef9-9883-4431-af4b-25d10822d40d","result":"","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/solo-00000001.js","dest":"worker","ref":"http://127.0.0.1:51232/index.html","clientId":"e342cef9-9883-4431-af4b-25d10822d40d","result":"085d0a17-a0a2-4246-b1c3-9f09c451cf10","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/save-encoder-worker-YT0_uboo.js","dest":"worker","ref":"http://127.0.0.1:51232/index.html","clientId":"e342cef9-9883-4431-af4b-25d10822d40d","result":"bfb4264c-642b-45f4-9443-2118562e2c5c","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/worker-B1j7Pg-s.js","dest":"worker","ref":"http://127.0.0.1:51232/assets/save-encoder-worker-YT0_uboo.js","clientId":"bfb4264c-642b-45f4-9443-2118562e2c5c","result":"","client":["worker","http://127.0.0.1:51232/assets/save-encoder-worker-YT0_uboo.js"],"live":[["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"],["worker","bfb4264c-642b-45f4-9443-2118562e2c5c","http://127.0.0.1:51232/assets/save-encoder-worker-YT0_uboo.js"]]}
+TRACE {"url":"/assets/browser-DE6Gqjei.js","dest":"worker","ref":"http://127.0.0.1:51232/assets/worker-B1j7Pg-s.js","clientId":"bfb4264c-642b-45f4-9443-2118562e2c5c","result":"","client":["worker","http://127.0.0.1:51232/assets/save-encoder-worker-YT0_uboo.js"],"live":[["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"],["worker","bfb4264c-642b-45f4-9443-2118562e2c5c","http://127.0.0.1:51232/assets/save-encoder-worker-YT0_uboo.js"]]}
+TRACE {"url":"/assets/experience-worker-DCuIoibx.js","dest":"worker","ref":"http://127.0.0.1:51232/index.html","clientId":"e342cef9-9883-4431-af4b-25d10822d40d","result":"8e1e0540-032e-435c-a33e-06b9b4f54de3","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/worker-B1j7Pg-s.js","dest":"worker","ref":"http://127.0.0.1:51232/assets/experience-worker-DCuIoibx.js","clientId":"8e1e0540-032e-435c-a33e-06b9b4f54de3","result":"","client":["worker","http://127.0.0.1:51232/assets/experience-worker-DCuIoibx.js"],"live":[["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"],["worker","8e1e0540-032e-435c-a33e-06b9b4f54de3","http://127.0.0.1:51232/assets/experience-worker-DCuIoibx.js"]]}
+TRACE {"url":"/assets/content-Can4wNZ0.js","dest":"worker","ref":"http://127.0.0.1:51232/assets/experience-worker-DCuIoibx.js","clientId":"8e1e0540-032e-435c-a33e-06b9b4f54de3","result":"","client":["worker","http://127.0.0.1:51232/assets/experience-worker-DCuIoibx.js"],"live":[["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"],["worker","8e1e0540-032e-435c-a33e-06b9b4f54de3","http://127.0.0.1:51232/assets/experience-worker-DCuIoibx.js"]]}
+TRACE {"url":"/assets/browser-DE6Gqjei.js","dest":"worker","ref":"http://127.0.0.1:51232/assets/worker-B1j7Pg-s.js","clientId":"8e1e0540-032e-435c-a33e-06b9b4f54de3","result":"","client":["worker","http://127.0.0.1:51232/assets/experience-worker-DCuIoibx.js"],"live":[["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"],["worker","8e1e0540-032e-435c-a33e-06b9b4f54de3","http://127.0.0.1:51232/assets/experience-worker-DCuIoibx.js"]]}
+A offline control {
+  requests: {
+    'assets/solo-00000001.js': 200,
+    'assets/save-encoder-worker-YT0_uboo.js': 200,
+    'assets/experience-worker-DCuIoibx.js': 200,
+    'assets/browser-DE6Gqjei.js': 200,
+    'assets/worker-B1j7Pg-s.js': 200,
+    'assets/content-Can4wNZ0.js': 200
+  },
+  solo: 41,
+  save: '77806a3de932ba7c838c74c957fe59d392b09dfda29eb19bebb2ff64433c410f',
+  experience: 176
+}
+Cutover cache proof {
+  keys: [ 'oot-alpha-222222222222', 'oot-previous-oot-alpha-222222222222' ],
+  groups: [ { count: 2, urls: [Array] } ],
+  kept: [
+    'http://127.0.0.1:51232/assets/solo-00000001.js',
+    'http://127.0.0.1:51232/assets/save-encoder-worker-YT0_uboo.js',
+    'http://127.0.0.1:51232/assets/experience-worker-DCuIoibx.js',
+    'http://127.0.0.1:51232/assets/browser-DE6Gqjei.js',
+    'http://127.0.0.1:51232/assets/worker-B1j7Pg-s.js',
+    'http://127.0.0.1:51232/assets/content-Can4wNZ0.js',
+    'http://127.0.0.1:51232/__active_windows__'
+  ]
+}
+TRACE {"url":"/index.html","dest":"document","ref":"","clientId":"","result":"69bebf8c-8bfc-45b6-ab0d-302a2a9e98a5","client":"","live":[["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/solo-00000001.js","dest":"","ref":"http://127.0.0.1:51232/index.html","clientId":"212b9d24-d7fe-41f8-934a-97191064ca05","result":"","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","69bebf8c-8bfc-45b6-ab0d-302a2a9e98a5","http://127.0.0.1:51232/index.html"],["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/save-encoder-worker-YT0_uboo.js","dest":"","ref":"http://127.0.0.1:51232/index.html","clientId":"212b9d24-d7fe-41f8-934a-97191064ca05","result":"","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","69bebf8c-8bfc-45b6-ab0d-302a2a9e98a5","http://127.0.0.1:51232/index.html"],["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/experience-worker-DCuIoibx.js","dest":"","ref":"http://127.0.0.1:51232/index.html","clientId":"212b9d24-d7fe-41f8-934a-97191064ca05","result":"","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","69bebf8c-8bfc-45b6-ab0d-302a2a9e98a5","http://127.0.0.1:51232/index.html"],["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/browser-DE6Gqjei.js","dest":"","ref":"http://127.0.0.1:51232/index.html","clientId":"212b9d24-d7fe-41f8-934a-97191064ca05","result":"","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","69bebf8c-8bfc-45b6-ab0d-302a2a9e98a5","http://127.0.0.1:51232/index.html"],["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/worker-B1j7Pg-s.js","dest":"","ref":"http://127.0.0.1:51232/index.html","clientId":"212b9d24-d7fe-41f8-934a-97191064ca05","result":"","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","69bebf8c-8bfc-45b6-ab0d-302a2a9e98a5","http://127.0.0.1:51232/index.html"],["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/content-Can4wNZ0.js","dest":"","ref":"http://127.0.0.1:51232/index.html","clientId":"212b9d24-d7fe-41f8-934a-97191064ca05","result":"","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","69bebf8c-8bfc-45b6-ab0d-302a2a9e98a5","http://127.0.0.1:51232/index.html"],["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/solo-00000001.js","dest":"worker","ref":"http://127.0.0.1:51232/index.html","clientId":"212b9d24-d7fe-41f8-934a-97191064ca05","result":"9ca0121e-1dfc-4844-b516-64133739b7e3","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","69bebf8c-8bfc-45b6-ab0d-302a2a9e98a5","http://127.0.0.1:51232/index.html"],["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/save-encoder-worker-YT0_uboo.js","dest":"worker","ref":"http://127.0.0.1:51232/index.html","clientId":"212b9d24-d7fe-41f8-934a-97191064ca05","result":"1b58ba5a-b4f3-48b3-81da-6ac7c4642432","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","69bebf8c-8bfc-45b6-ab0d-302a2a9e98a5","http://127.0.0.1:51232/index.html"],["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/worker-B1j7Pg-s.js","dest":"worker","ref":"http://127.0.0.1:51232/assets/save-encoder-worker-YT0_uboo.js","clientId":"1b58ba5a-b4f3-48b3-81da-6ac7c4642432","result":"","client":["worker","http://127.0.0.1:51232/assets/save-encoder-worker-YT0_uboo.js"],"live":[["window","69bebf8c-8bfc-45b6-ab0d-302a2a9e98a5","http://127.0.0.1:51232/index.html"],["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"],["worker","1b58ba5a-b4f3-48b3-81da-6ac7c4642432","http://127.0.0.1:51232/assets/save-encoder-worker-YT0_uboo.js"]]}
+TRACE {"url":"/assets/browser-DE6Gqjei.js","dest":"worker","ref":"http://127.0.0.1:51232/assets/worker-B1j7Pg-s.js","clientId":"1b58ba5a-b4f3-48b3-81da-6ac7c4642432","result":"","client":["worker","http://127.0.0.1:51232/assets/save-encoder-worker-YT0_uboo.js"],"live":[["window","69bebf8c-8bfc-45b6-ab0d-302a2a9e98a5","http://127.0.0.1:51232/index.html"],["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"],["worker","1b58ba5a-b4f3-48b3-81da-6ac7c4642432","http://127.0.0.1:51232/assets/save-encoder-worker-YT0_uboo.js"]]}
+TRACE {"url":"/assets/experience-worker-DCuIoibx.js","dest":"worker","ref":"http://127.0.0.1:51232/index.html","clientId":"212b9d24-d7fe-41f8-934a-97191064ca05","result":"1e4b3a70-b9e9-4987-af47-d37cc8d0afa6","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","69bebf8c-8bfc-45b6-ab0d-302a2a9e98a5","http://127.0.0.1:51232/index.html"],["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+TRACE {"url":"/assets/worker-B1j7Pg-s.js","dest":"worker","ref":"http://127.0.0.1:51232/assets/experience-worker-DCuIoibx.js","clientId":"1e4b3a70-b9e9-4987-af47-d37cc8d0afa6","result":"","client":["worker","http://127.0.0.1:51232/assets/experience-worker-DCuIoibx.js"],"live":[["window","69bebf8c-8bfc-45b6-ab0d-302a2a9e98a5","http://127.0.0.1:51232/index.html"],["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"],["worker","1e4b3a70-b9e9-4987-af47-d37cc8d0afa6","http://127.0.0.1:51232/assets/experience-worker-DCuIoibx.js"]]}
+TRACE {"url":"/assets/content-Can4wNZ0.js","dest":"worker","ref":"http://127.0.0.1:51232/assets/experience-worker-DCuIoibx.js","clientId":"1e4b3a70-b9e9-4987-af47-d37cc8d0afa6","result":"","client":["worker","http://127.0.0.1:51232/assets/experience-worker-DCuIoibx.js"],"live":[["window","69bebf8c-8bfc-45b6-ab0d-302a2a9e98a5","http://127.0.0.1:51232/index.html"],["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"],["worker","1e4b3a70-b9e9-4987-af47-d37cc8d0afa6","http://127.0.0.1:51232/assets/experience-worker-DCuIoibx.js"]]}
+TRACE {"url":"/assets/browser-DE6Gqjei.js","dest":"worker","ref":"http://127.0.0.1:51232/assets/worker-B1j7Pg-s.js","clientId":"1e4b3a70-b9e9-4987-af47-d37cc8d0afa6","result":"","client":["worker","http://127.0.0.1:51232/assets/experience-worker-DCuIoibx.js"],"live":[["window","69bebf8c-8bfc-45b6-ab0d-302a2a9e98a5","http://127.0.0.1:51232/index.html"],["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"],["worker","1e4b3a70-b9e9-4987-af47-d37cc8d0afa6","http://127.0.0.1:51232/assets/experience-worker-DCuIoibx.js"]]}
+Old cold tab after B activation, offline {
+  requests: {
+    'assets/solo-00000001.js': 200,
+    'assets/save-encoder-worker-YT0_uboo.js': 200,
+    'assets/experience-worker-DCuIoibx.js': 200,
+    'assets/browser-DE6Gqjei.js': 200,
+    'assets/worker-B1j7Pg-s.js': 200,
+    'assets/content-Can4wNZ0.js': 200
+  },
+  solo: 41,
+  save: '77806a3de932ba7c838c74c957fe59d392b09dfda29eb19bebb2ff64433c410f',
+  experience: 176
+}
+TRACE {"url":"/assets/save-encoder-worker-YT0_uboo.js","dest":"","ref":"http://127.0.0.1:51232/index.html","clientId":"69bebf8c-8bfc-45b6-ab0d-302a2a9e98a5","result":"","client":["window","http://127.0.0.1:51232/index.html"],"live":[["window","69bebf8c-8bfc-45b6-ab0d-302a2a9e98a5","http://127.0.0.1:51232/index.html"],["window","e342cef9-9883-4431-af4b-25d10822d40d","http://127.0.0.1:51232/index.html"],["window","212b9d24-d7fe-41f8-934a-97191064ca05","http://127.0.0.1:51232/index.html"]]}
+Current tab fetching A entry 0
+old tab replies match same-generation control true
