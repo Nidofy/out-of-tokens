@@ -1,6 +1,7 @@
 // Read-only reproduction. No Chrome window, candidate or baseline re-sampling.
 import {prepare,sha,json,versions} from '../../phase2/vf5-local.mjs';
-import {inspect,sequence,compare,summarizeLong} from '../../phase2/vf5-metrics.mjs';
+import {inspect,sequence,compare} from '../../phase2/vf5-metrics.mjs';
+import {residencyVerdict} from './vf5-long.mjs';
 import {join,relative} from 'node:path';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -23,6 +24,7 @@ if(!root){
     const exists=f=>existsSync(join(root,f+'.json'));
     const {frozen}=load('protocol');
     assert.equal(frozen.runner,sha(readFileSync(new URL('./vf5-round.mjs',import.meta.url))));
+    assert.equal(frozen.postProcessor,sha(readFileSync(new URL('./vf5-long.mjs',import.meta.url))));
     assert.equal(frozen.root,root);
     assert.equal(frozen.build,build);
     assert.deepEqual(frozen.sequence,sequence);
@@ -65,7 +67,7 @@ if(!root){
         assert.ok(passed);
         const row=load(path+'/1');
         assert.ok(row.long&&row.scenario==='twelve'&&row.version===key);
-        const verdict=summarizeLong(row);
+        const verdict=await residencyVerdict(row);
         assert.deepEqual(verdict,load(path+'/verdict'));
         residency.push(verdict.pass);
         console.log(path,verdict.pass,verdict.first95,verdict.last95,verdict.heap);

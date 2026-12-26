@@ -6,7 +6,8 @@ import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 import {host,prepare,serve,openWindow,sha,json} from '../../phase2/vf5-local.mjs'
 import {sample} from '../../phase2/vf5-sample.mjs'
-import {sequence,order,labs,inspect,compare,summarizeLong} from '../../phase2/vf5-metrics.mjs'
+import {sequence,order,labs,inspect,compare} from '../../phase2/vf5-metrics.mjs';
+import {residencyVerdict} from './vf5-long.mjs';
 
 const [action,build,pre]=process.argv.slice(2)
 const actions=['first','confirm','long-current','long-c68541d']
@@ -37,6 +38,7 @@ const frozen={
     const path='harness/phase2/vf5-'+file
     return [path,sha(readFileSync(path,'utf8').replaceAll('\r\n','\n'))]
   })),
+  postProcessor:sha(readFileSync(new URL('./vf5-long.mjs',import.meta.url))),
   environment:json(join(pre,'current-standard.json')).env,
   limits:{first:1,confirm:1,confirmOnly:'complete first exceeds a relative metric',longPerProduct:1,
     qualification:'visible and focused, 1280x720, DPR 1, zh light, unmodified preferences, 180 frames + 12 trusted toggles',
@@ -96,7 +98,7 @@ if(action==='register'){
       const progress=p=>console.log(new Date().toISOString(),p.elapsed,p.frames,p.count,p.env.visibility,p.env.focus)
       const row=await sample(win,server,part,'twelve',{long:true,progress})
       save(action+'/1',row)
-      const verdict=summarizeLong(row)
+      const verdict=await residencyVerdict(row)
       save(action+'/verdict',verdict)
       console.log(JSON.stringify({...verdict,windows:undefined}))
       if(!verdict.pass)process.exitCode=1
