@@ -67,14 +67,17 @@ test('B01 · a failed claim cannot authorize another opening, training retains i
     expect(()=>verifyRegistry(root)).toThrow('UNRECORDED_OPENING');
     expect(()=>markOpening('formal',sha,root)).toThrow('UNRECORDED_OPENING');
 });
-test('B01 · standalone city CLI rejects reserved seeds even from a different directory',()=>{
-    const cwd=temp(),bin=fileURLToPath(new URL('./dist/city.js',import.meta.url));
-    const run=(args:string[])=>spawnSync(process.execPath,[bin,...args],{cwd,input:'',encoding:'utf8',timeout:10000});
-    expect(run(['seeds']).status).toBe(0);
-    for(const seed of ['270001','280001','281100']){
-        const rejected=run(['play','--profile','full','--seed',seed]);
-        expect(rejected.status).toBe(1);expect(rejected.stderr).toContain('RESERVED_SEED');
-    }
+function runIsolated(args:string[]){
+    const bin=fileURLToPath(new URL('./dist/city.js',import.meta.url));
+    return spawnSync(process.execPath,[bin,...args],{cwd:temp(),input:'',encoding:'utf8',timeout:10000});
+}
+test('B01 · the registry is readable even from a different directory',()=>{
+    expect(runIsolated(['seeds']).status).toBe(0);
+});
+test.each(['270001','280001','281100'])('B01 · standalone city CLI rejects reserved seed %s away from the repository',seed=>{
+    const rejected=runIsolated(['play','--profile','full','--seed',seed]);
+    expect(rejected.status).toBe(1);
+    expect(rejected.stderr).toContain('RESERVED_SEED');
 });
 
 test('B01 · replication is a separate one-shot full matrix after both development cohorts and the first matrix',()=>{
