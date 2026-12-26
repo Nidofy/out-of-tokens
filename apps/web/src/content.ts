@@ -24,6 +24,3 @@ export function campaignContent(){
 export function assignmentContent(version:string){
     return version===content.version?content:campaignContent();
 }
-
-// Only requested explicitly by the migration host.
-export const loadLegacyExporter=()=>import('./legacy-export-host.js');

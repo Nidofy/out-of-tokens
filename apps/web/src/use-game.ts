@@ -24,7 +24,7 @@ import {
 } from 'oot-platform';
 import type {Draft,LineageMapStorage,SaveSlot,SaveStatus,SaveStorage,StoredSave,SuggestResult,WritableSlot} from 'oot-platform';
 import type {Command} from 'oot-core';
-import {content,campaignContent,loadLegacyExporter} from './content.js';
+import {content,campaignContent} from './content.js';
 
 class StorageFeedbackError extends Error {
  constructor(error:unknown){super(error instanceof Error?error.message:String(error));}
@@ -172,7 +172,7 @@ function createFaultyDevFactory(fault:string|null):IDBFactory{
  return globalThis.indexedDB;
 }
 
-const verifierLoader=createSecondaryLoader(loadLegacyExporter,import.meta.url);
+const verifierLoader=createSecondaryLoader(()=>import('./legacy-export-host.js'),import.meta.url);
 
 export function classifyColdStartError(e:unknown){
  const code=e instanceof Error?e.message:'STORAGE_UNAVAILABLE';

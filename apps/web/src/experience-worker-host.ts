@@ -1,3 +1,5 @@
+import workerUrl from './experience-worker.ts?worker&url';
+
 import {matchesRevision} from 'oot-platform';
 import type {Draft,RevisionIdentity,SuggestResult,WorkerSnapshot} from 'oot-platform';
 import {suggestAssignmentsFromSnapshot} from 'oot-platform/worker';
@@ -85,7 +87,7 @@ export function createSuggestionClient():ManagedSuggestionClient{
   if(disposed||workerDisabled)return null;
   if(worker)return worker;
   try{
-   const w=new Worker(new URL('./experience-worker.ts',import.meta.url),{type:'module'});
+   const w=new Worker(workerUrl,{type:'module'});
    w.onmessage=(e:MessageEvent<CandidateWorkerResponse>)=>{
     const item=pending.get(e.data.id);
     if(!item)return;

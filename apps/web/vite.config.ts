@@ -2,6 +2,7 @@ import {readdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import { build, defineConfig } from 'vite';
 import { resolve } from 'node:path';
+import {moduleWorkers} from './build/module-workers.mjs';
 import {legacySources} from 'oot-persistence/browser';
 import {compileLegacy,emitLegacy} from '../../tools/m6-legacy-export/build.mjs';
 
@@ -12,7 +13,7 @@ export default defineConfig(async ({command})=>{
  return {
     define:{__OOT_LEGACY__:JSON.stringify(legacy)},
     base: './',
-    plugins: [{name:'local-verifier-assets',apply:'serve',configureServer(server){
+    plugins: [moduleWorkers,{name:'local-verifier-assets',apply:'serve',configureServer(server){
         server.middlewares.use((req,res,next)=>{
             const match=workers.find(w=>req.url==='/'+w.asset.path);
             if(!match||req.method!=='GET')return next();

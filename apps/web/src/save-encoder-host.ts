@@ -1,3 +1,5 @@
+import workerUrl from './save-encoder-worker.ts?worker&url';
+
 import {defaultSaveEncoder} from 'oot-platform/worker';
 import type {SaveEncoder,SaveInput} from 'oot-platform/worker';
 import type {SaveEncoderWorkerRequest,SaveEncoderWorkerResponse} from './save-encoder-worker.js';
@@ -47,7 +49,7 @@ export function createSaveEncoder():ManagedSaveEncoder{
   if(disposed||workerDisabled)return null;
   if(worker)return worker;
   try{
-   const w=new Worker(new URL('./save-encoder-worker.ts',import.meta.url),{type:'module'});
+   const w=new Worker(workerUrl,{type:'module'});
    w.onmessage=(e:MessageEvent<SaveEncoderWorkerResponse>)=>{
     const item=pending.get(e.data.id);
     if(!item)return;
