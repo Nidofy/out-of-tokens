@@ -32,7 +32,7 @@ export function loadCitySlice(){
     return validateCitySlice({rules:read('city'),templates:read('commissions-city'),texts:read('city-i18n')},loadFullContent());
 }
 
-export const loadCityCandidate=loadMetroContent;
+export const loadCityCandidate=loadNegotiationContent;
 
 export function loadMetroContent(){
     const read=(name:string):unknown=>JSON.parse(readFileSync(

@@ -134,3 +134,8 @@ test('R16 · zero-byte existing org emblem mapping, portrait fallback chain, pre
     expect(resolveHearingMood(500,'verified',blocked)).toBe('flustered');
     expect(resolveHearingMood(-10,'verified',okPreview)).toBe('flustered');
 });
+
+test('R20-F01 · old development rules are rejected before any command is replayed',async()=>{
+    const text=readFileSync(new URL('../../harness/m6/R20fix/91ab3f4/t4-01/8d38153-u154.json',import.meta.url),'utf8');
+    await expect(restoreBrowser(campaignContent(),text)).rejects.toThrow('INCOMPATIBLE_SAVE');
+});

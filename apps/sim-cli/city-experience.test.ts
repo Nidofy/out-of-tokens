@@ -114,9 +114,16 @@ test.each(['qwen','kimi'])('A07–A11 · %s, natural offer, proof, hearing, cont
         .toMatchObject({totalWP:40,firstPhaseWP:40,scoreDelta:1,canSignNow:true});
     const cash=g.view.cash;
     city('defend-round',answer);
+    expect(t().hearing).toMatchObject({round:2,maxRounds:2,promptId:'proof-offline',delta:3});
+    await roundTrip();
+    expect(t().hearing!.options).toEqual(['show-proof','retest','state-limits','written']);
+    expect(g.previewDefense({...draft(),round:2,optionId:'show-proof',speakerId:'qwen'}))
+        .toMatchObject({legal:true,signability:{totalWP:50,scoreDelta:2},costs:[]});
+    expect(view().receipts).toEqual([]);
+    city('defend-round',{round:2,optionId:'written'});
     const r=view().receipts[0]!;
     expect(r.advanceCents).toBe(0);
-    expect(r.own!.parts.at(-1)).toEqual({key:'D',value:3,max:3});
+    expect(r.own!.parts.at(-1)).toEqual({key:'D',value:3,max:6});
     expect(Object.keys(r.winner!).sort()).toEqual(['orgId','total']);
     expect(g.view.cash).toBe(cash);
     await roundTrip();
@@ -178,18 +185,21 @@ test('T4 · public brief and weighted contributions retain the original total an
     until(129);city('start-demo',team('qwen'));
     until(134);city('submit-bid',{pricePermille:1000});
     until(140);city('defend-round',answer);
+    expect(t().hearing).toMatchObject({round:2,maxRounds:2,promptId:'proof-offline',delta:3});
+    expect(view().receipts).toEqual([]);
+    city('defend-round',{round:2,optionId:'written'});
     const r=view().receipts[0]!;
     expect(r.own).toEqual({total:78,parts:[
         {key:'Q',value:20.3,max:35},{key:'F',value:22.5,max:25},{key:'P',value:15,max:15},
-        {key:'T',value:7.5,max:15},{key:'C',value:10,max:10},{key:'D',value:3,max:3}]});
-    expect(r.actionableKeys).toEqual(['improve-Q','improve-T','improve-F']);
+        {key:'T',value:7.5,max:15},{key:'C',value:10,max:10},{key:'D',value:3,max:6}]});
+    expect(r.actionableKeys).toEqual(['improve-Q','improve-T','improve-D','improve-F']);
 });
 test('T4 · partial demo drafts suggest missing choices without spending or submitting',async()=>{
     const {g,city,draft,until}=await setup();
     until(128);
     const before=hash(g.checkpointSnapshot()),input={...draft(),style:'technical',pricePermille:1000} as const;
     const plan=g.previewDemoBid(input);
-    expect(plan).toMatchObject({legal:false,publicRange:[900,1100],error:'DEMO_INCOMPLETE',costs:[]});
+    expect(plan).toMatchObject({legal:false,publicRange:[800,1100],error:'DEMO_INCOMPLETE',costs:[]});
     expect(plan.alternatives.map(x=>x.reason)).toEqual(['choose-tier','choose-team']);
     expect(g.previewDemoBid({...input,expectedVersion:0}).error).toBe('STALE_TENDER');
     expect(g.previewDemoBid({...input,team:[]}).error).toBe('INVALID_CITY_COMMAND');
@@ -197,5 +207,5 @@ test('T4 · partial demo drafts suggest missing choices without spending or subm
     expect(hash(g.checkpointSnapshot())).toBe(before);
     city('start-demo',team('qwen'));
     until(134);
-    expect(g.previewDemoBid(draft())).toMatchObject({legal:false,error:'PRICE_REQUIRED',publicRange:[900,1100]});
+    expect(g.previewDemoBid(draft())).toMatchObject({legal:false,error:'PRICE_REQUIRED',publicRange:[800,1100]});
 });

@@ -13,7 +13,8 @@ import {defaultMemberMode} from './commission-workbench.js';
 import {resolveAvatarArt,resolveExpressionAvatarArt} from './art/portrait-resolver.js';
 import initialStrings from '../../../content/campaign/city-i18n-v1.json';
 import expansionStrings from '../../../content/campaign/city-i18n-v2.json';
-const strings={...initialStrings,...expansionStrings};
+import termsStrings from '../../../content/campaign/city-i18n-v3.json';
+const strings={...initialStrings,...expansionStrings,...termsStrings};
 
 type Pair=[string,string];
 type Mode='local'|'cloud';
@@ -33,6 +34,9 @@ const labels:Record<string,Pair>={
     StudioDelayed:['未按期完成','Missed deadline'],StudioDelivered:['按时交付','Delivered on time'],
     OpportunityExpired:['后续机会逾期','Follow-up expired'],DirectWithdrawn:['直签撤回','Invite withdrawn'],
     neutral:['市场平稳','Steady demand'],unpublished:['负载未公布','Workload unpublished'],
+    EVIDENCE_REQUIRED:['缺少可核验的样机证据','No verified demo evidence'],
+    ALREADY_VERIFIED:['已有可用证据，无需复测','Evidence already verified'],
+    ADVANCE_LIMIT:['预付比例已到边界','Deposit limit reached'],
     'local-only':['要求全本地','Local only'],'cloud-or-local':['云端或本地','Cloud or local'],
     open:['招标中','Open'],building:['制作中','Building'],
     ready:['待投标','Ready to submit'],submitted:['已投标','Submitted'],hearing:['答辩中','Hearing'],
@@ -207,7 +211,7 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
         const back=target&&!target.matches(':disabled')&&target.getClientRects().length?target:null;
         if(back)back.scrollIntoView({block:'center'});
         (back??root.querySelector<HTMLElement>(confirm?'[data-cancel]':'[data-heading]'))?.focus({preventScroll:true});
-    },[selected,t?.status,confirm]);
+    },[selected,t?.status,t?.hearing?.round,confirm]);
     const run=async(cmd:Command)=>{
         if(posting.current||locked)return;
         const latest=api.getCityView();
@@ -373,7 +377,7 @@ export function CityDesk({api,city,view,english,busy,send,next,close,campus,assi
         const positiveOutcome=receipt?.outcome==='selected'||receipt?.outcome==='signed'||receipt?.outcome==='fulfilled';
         const demoMood:'focused'|'flustered'|'happy'=current&&(!current.legal||current.constraints.length>0)?'flustered':'focused';
         const demoStops=next.stops.filter(f=>f.jobId==='demo:'+id);
-        const defenseRows=hearing?(['written','accept-scope','quote-later','hold-scope'] as const).map(optionId=>{
+        const defenseRows=hearing?(hearing.options??['written','accept-scope','quote-later','hold-scope']).map(optionId=>{
             const args={round:hearing.round,optionId,...(optionId==='written'?{}:{speakerId:draft.speaker,...(draft.lead?{leadId:draft.lead}:{})})};
             return {optionId,args,p:api.previewDefense({...plan,...args})};
         }):[];

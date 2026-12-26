@@ -1,4 +1,4 @@
-import {tenderDefinition,cityOrder,planCity,advanceOf,penaltyOf,reworkOf,effectiveTerms} from 'oot-core';
+import {tenderDefinition,defenseOptions,publicPricing,cityOrder,planCity,advanceOf,penaltyOf,reworkOf,effectiveTerms} from 'oot-core';
 import type {PlanKind,CityState,OrganizationDef,TenderState} from 'oot-core';
 import type {ScoutDraft,DemoBidDraft,AnswerDraft,CityPublicView,CityContractSummary,CityOrgView,CityReceiptView} from './experience-contract.js';
 import {createInitialState,dispatchCommand,getViewModel,restEligible} from 'oot-core';
@@ -99,6 +99,7 @@ export function previewCity(s:State,c:Content,identity:RevisionIdentity,kind:Pla
             actorId:x.actorId,amount:x.amount,unit:'energy'})),
         ...(p.actorSlots===undefined?{}:{opportunity:{actorSlots:p.actorSlots,
             basis:kind==='demo'?'formal-first-until-close-no-events':'attendance-this-slot'}}),
+        ...(p.targetWP!==undefined?{targetWP:p.targetWP}:{}),...(p.quote?{quote:p.quote}:{}),
         ...(p.priceRange?{publicRange:[p.priceRange[0],p.priceRange[1]]}:{}),
         ...(p.timing?{scoutTiming:p.timing}:{}),...(p.terms?{signability:p.terms}:{})};
 }
@@ -193,12 +194,18 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
         todos:order.todos,orgs:order.orgs.map(id=>organization(city,spec.organizations.find(x=>x.id===id)!,receipts)),
         tenders:tenders.map(t=>{
             const d=tenderDefinition(c,t),template=c.commissions.find(x=>x.id===t.templateId)!;
+            const pricing=publicPricing(c,t);
             const demo=t.demo,cost=investment(s,t),hearing=t.status==='hearing'?t.defense:undefined;
             return {tenderId:t.id,tenderVersion:t.version,orgId:t.orgId,kind:t.kind,templateId:t.templateId,
                 major:t.major,status:t.status,postedAt:t.postedAt,closeSlot:t.closeSlot,lastSubmitSlot:t.closeSlot-1,
                 deliverableKey:t.templateId+'.brief',phaseWP:t.phaseWP.map(n=>n/100),publicTags:[...t.publicTags],hardLines:[...t.hardLines],
-                minTeamSize:d.minTeamSize,priceRangePermille:[d.softPermille[0],d.softPermille[1]],
-                publicLowPermille:r.publicLowPermille,rawRewardCents:Math.round(template.reward*100),
+                minTeamSize:d.minTeamSize,priceRangePermille:pricing.soft,
+                ...(r.negotiation&&t.kind==='public'?{
+                    pricing:{min:r.negotiation.prices.min,max:pricing.cap,step:r.negotiation.prices.step},
+                    tiers:r.negotiation.tiers.map(v=>({...v})),workSlots:template.workSlots,
+                    ...(demo?{tier:demo.tier}:{})
+                }:{}),
+                publicLowPermille:pricing.low,rawRewardCents:Math.round(template.reward*100),
                 ruleFactorPermille:r.evaluation.rewardScalePermille,evaluationKeys:[...keys],actions:order.available.get(t.id)!,
                 ...(r.market?{scoutFocuses:r.market.focuses.filter(f=>!city.deployments[t.id+':'+f]),
                     ...(t.sourceStudio?{sourceStudio:t.sourceStudio}:{}),
@@ -206,7 +213,8 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
                 ...(cost.actorSlots||demo?{investment:{actorSlots:cost.actorSlots,spentCents:cost.spentCents,quotaUsed:cost.quotaUsed,
                     evidence:demo?.evidenceIds.includes(d.proof.id)?'verified':t.status==='building'?'pending':'none',
                     ...(demo?{demoProgressWP:demo.progress,demoTargetWP:demo.targetWP/100}:{})}}:{}),
-                ...(hearing?{hearing:{round:hearing.round,maxRounds:hearing.maxRounds,promptId:hearing.promptId,autoWrittenAt:hearing.until}}:{})};
+                ...(hearing?{hearing:{round:hearing.round,maxRounds:hearing.maxRounds,promptId:hearing.promptId,autoWrittenAt:hearing.until,
+                    ...(r.negotiation?{options:defenseOptions(c,t),delta:hearing.delta}:{})}}:{})};
         }),
         deployments:trips.map(x=>({id:x.id,actorId:x.actor,tenderId:x.tenderId,focus:x.focus,until:x.until})),
         reports:Object.values(city.intelligence).sort(byId).map(x=>{

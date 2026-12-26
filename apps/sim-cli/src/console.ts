@@ -112,7 +112,8 @@ pnpm sim:city replay --profile full --file INPUT
 status 查看工作台和本章目标，view 查看完整公开战役，city 查看公告、尽调结论和回执。
 campaign ACTION ID [TARGET]   任意合法战役、办公室或城市指令也可逐行输入 JSON
 scout ID ACTOR [FOCUS]        tech-dd 技术尽调 / coffee-chat 客户拜访 / market-research 同行调研
-start-demo ID STYLE ACTOR:MODE [ACTOR:MODE]   标准档，例 start-demo city:1:1 technical kimi:local
+start-demo ID STYLE [TIER] ACTOR:MODE [ACTOR:MODE]  例 start-demo city:1:1 technical deep kimi:local
+TIER 可用 concept、standard（默认）或 deep。报价 800–1400‰，步幅 10‰，以每单公开上限为准。
 abandon-demo ID | submit-bid ID PRICE | revise-bid ID PRICE | withdraw-bid ID
 defend-round ID OPTION [SPEAKER [LEAD]]   例 defend-round city:1:1 accept-scope qwen
 confirm-contract ID | decline-contract ID
@@ -174,13 +175,15 @@ export function parseFullLine(line:string,game:GameSession):unknown{
         case 'scout':
             count(1,2);
             return {...base,actorId:args[0],focus:args[1]??'tech-dd'};
-        case 'start-demo':
-            count(2,3);
-            return {...base,style:args[0],tier:'standard',team:args.slice(1).map(member=>{
+        case 'start-demo':{
+            const tier=['concept','standard','deep'].includes(args[1]??'')?args[1]:undefined;
+            count(tier?3:2,tier?4:3);
+            return {...base,style:args[0],tier:tier??'standard',team:args.slice(tier?2:1).map(member=>{
                 const [character,mode,...extra]=member.split(':');
                 if(extra.length)throw Error('INVALID_CITY_COMMAND');
                 return {character,role:'worker',mode};
             })};
+        }
         case 'submit-bid':
         case 'revise-bid':
             count(1);
@@ -207,7 +210,9 @@ export function fullStatus(game:GameSession){
     else{
         for(const t of city.tenders.filter(t=>t.actions.length||t.closeSlot>city.slot)){
             lines.push(t.tenderId+'@'+t.tenderVersion+' '+t.deliverableKey+' '+t.status+
-                ' 最后投标槽 '+t.lastSubmitSlot+'  '+t.actions.join(' '));
+                (t.kind==='public'?' 最后投标槽 '+t.lastSubmitSlot:'')+'  '+t.actions.join(' '));
+            if(t.pricing)lines.push('  报价 '+t.pricing.min+'–'+t.pricing.max+'‰，低价参考 '+t.publicLowPermille+'‰，分期 '+t.phaseWP.join(' + ')+' WP');
+            if(t.hearing)lines.push('  答辩 '+t.hearing.round+'/'+t.hearing.maxRounds+' '+t.hearing.promptId+' '+t.hearing.options?.join(' '));
         }
         for(const r of city.reports.filter(r=>!r.expired))lines.push('尽调 '+JSON.stringify(r));
         const receipt=city.receipts.at(-1);

@@ -65,13 +65,13 @@ const route=async english=>{
  await field('second','');await advance(2);await field('scout','qwen');await act('scout');await advance(1);
  await act('start-demo');await advance(5);await matrix(tag+'-bid',true);await act('submit-bid');
  await advance(6);await field('speaker','qwen');await matrix(tag+'-hearing');
- await click('[data-answer=accept-scope]');await matrix(tag+'-offer');
+ await click('[data-answer=accept-scope]');await matrix(tag+'-proof');await click('[data-answer=written]');await matrix(tag+'-offer');
  await act('confirm-contract');await matrix(tag+'-signed');
  await act('directory');await key('Escape');await show('[data-confirm=close]');
  await key('Escape');await hide('[data-confirm=close]');await key('Escape');
  await click('[data-confirm=close]');await hide('.metro-dialog');
  const doc=await replay(tag+' keyboard');
- assert.equal(doc.commands.length,19);
+ assert.equal(doc.commands.length,20);
  console.log('Tab/Shift-Tab, Enter, Escape, restore, resize, language, single signature',tag);
 };
 await run(async()=>{await route(false);await route(true)});

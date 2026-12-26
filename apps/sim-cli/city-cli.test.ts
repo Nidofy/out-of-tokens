@@ -162,7 +162,7 @@ test.each(['0.16.0','0.16.4'])('A11 · %s migrated source survives CLI loads in 
     expect(base.v2!.sourceEngine).toBe(version);
     const path=read(fixture('success.txt')).trim().split(/\r?\n/);
     const stops=new Map([[0,'open'],[5,'building'],[10,'ready'],[11,'submitted'],[15,'hearing'],
-        [18,'offered'],[19,'signed'],[31,'fulfilled']]);
+        [18,'hearing'],[19,'offered'],[20,'signed'],[32,'fulfilled']]);
     const lines:string[]=[];
     for(let i=0;i<=path.length;i++){
         if(i)lines.push(path[i-1]!);
@@ -187,7 +187,7 @@ test('A08 · abandon, withdrawal, written defense and expiry reproduce as distin
         ...lines.slice(0,5),'save demo.json','abandon-demo city:1:1','save abandoned.json',
         'load demo.json',...lines.slice(5,11),'save bid.json','withdraw-bid city:1:1','save withdrawn.json',
         'load bid.json',...lines.slice(11,17),'save hearing.json','defend-round city:1:1 written','save written.json',
-        'load hearing.json',lines[17],...Array<string>(8).fill('advance'),'save expired.json','quit',''
+        'load hearing.json',lines[17],lines[18],...Array<string>(8).fill('advance'),'save expired.json','quit',''
     ].join('\n'));
     expect(result.status,result.stderr).toBe(0);
     const tender=(name:string)=>restore(c,read(join(cwd,name+'.json'))).state.campaign!.city!.tenders['city:1:1']!;
@@ -228,4 +228,23 @@ test('P3 · full errors retain machine-readable codes and add context in Chinese
         expect(explain(error)).toContain(error);
         expect(explain(error)).toMatch(/[\u4e00-\u9fff]/);
     }
+});
+
+test('R30 · a compact tier argument preserves old shorthand and round-trips the chosen demo',async()=>{
+    const g=new GameSession(c);
+    await g.importSave(read(start));
+    const cmd=(tail:string)=>parseFullLine('start-demo city:1:1 technical '+tail,g);
+    expect(cmd('qwen:local')).toEqual(cmd('standard qwen:local'));
+    for(const tier of ['concept','deep']){
+        const raw=cmd(tier+' qwen:local bluewhale:local');
+        expect(raw).toMatchObject({tier,team:[{character:'qwen'},{character:'bluewhale'}]});
+    }
+    expect(()=>cmd('deep')).toThrow('INVALID_CITY_COMMAND');
+    for(let i=0;i<2;i++)expect(g.send({type:'advance'}).error).toBeNull();
+    expect(g.send(cmd('deep qwen:local') as import('oot-core').Command).error).toBeNull();
+    const checkpoint=restore(c,await g.exportSave());
+    expect(checkpoint.state.campaign!.city!.tenders['city:1:1']!.demo).toMatchObject({tier:'deep',targetWP:1200});
+    expect(()=>cmd('concept qwen:local bluewhale:local llama:local')).toThrow('INVALID_CITY_COMMAND');
+    const old=readFileSync(new URL('../../harness/m6/R20fix/91ab3f4/t4-01/8d38153-u154.json',import.meta.url),'utf8');
+    expect(()=>restore(c,old)).toThrow('INCOMPATIBLE_SAVE');
 });

@@ -46,7 +46,7 @@ const play=async(name,{english=false,sw=false}={})=>{
   await field('first',name==='failure'?'qwen':'kimi');
   await act('start-demo');await advance(5);await act('submit-bid');await advance(6);
   await field('speaker','qwen');await shot('hearing');
-  await click('[data-answer="accept-scope"]');
+  await click('[data-answer="accept-scope"]');await show('[data-answer=show-proof]');await click('[data-answer=written]');
   if(name==='failure')await show('[data-result=not-selected]');
   else{
    await show('[data-result=selected]');

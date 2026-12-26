@@ -116,6 +116,9 @@ export type CityIdentity = Readonly<RevisionIdentity> & {
 };
 export interface CitySignability {
   readonly canSignNow: boolean;
+  readonly advanceBefore?:CityCents; readonly advanceAfter?:CityCents; readonly advancePermille?:number;
+  readonly slotsBefore?:number; readonly slotsAfter?:number; readonly availableHeads?:number;
+  readonly speaker?:{ readonly actorId:string; readonly key:string };
   readonly reason?: CitySignReason;
   readonly totalWPBefore: CityWP;      readonly totalWP: CityWP;       // 本合同全期 committedWP 合计（危机门基数）
   readonly firstPhaseWPBefore: CityWP; readonly firstPhaseWP: CityWP;  // S6 “首期 40 → 50 WP”
@@ -126,6 +129,9 @@ export interface CitySignability {
 export type CityPreview = CityIdentity & {
   readonly legal: boolean; readonly error?: string;
   readonly costs: readonly Readonly<Fact>[]; readonly constraints: readonly Readonly<Fact>[]; readonly alternatives: readonly Readonly<Fact>[];
+  readonly targetWP?:CityWP;
+  readonly quote?:{readonly feeCents:CityCents;readonly advanceCents:CityCents;readonly penaltyCents:CityCents;
+                    readonly points:readonly [number,number];readonly belowLow:boolean};
   readonly publicRange?: readonly [number, number];
   readonly signability?: CitySignability;          // 答辩与签约有可计算条款时必填
   readonly opportunity?: { readonly actorSlots: number; readonly displacedWP?: CityWP; readonly basis: string };
@@ -143,12 +149,16 @@ export interface CityTenderView {
   readonly actions: readonly CityActionName[];
   readonly scoutFocuses?:readonly ('tech-dd'|'coffee-chat'|'market-research')[];
   readonly submittedPricePermille?:number;
+  readonly pricing?:{readonly min:number;readonly max:number;readonly step:number};
+  readonly tiers?:readonly {readonly id:'concept'|'standard'|'deep';readonly ratioPermille:number;readonly quality:number}[];
+  readonly tier?:'concept'|'standard'|'deep';
+  readonly workSlots?:number;
   readonly sourceStudio?:string;
   readonly investment?: { readonly actorSlots: number; readonly spentCents: CityCents; readonly quotaUsed: number;
                           readonly demoProgressWP?: CityWP; readonly demoTargetWP?: CityWP;
                           readonly evidence: 'none' | 'pending' | 'verified' };
   readonly hearing?: { readonly round: number; readonly maxRounds: number; readonly promptId: string;
-                       readonly autoWrittenAt: CitySlot };        // DefenseState.until，S6 自动书面应答时点
+                       readonly autoWrittenAt: CitySlot; readonly options?:readonly string[]; readonly delta?:number };        // DefenseState.until，S6 自动书面应答时点
 }
 export interface CityOrgView {
   readonly orgId: string; readonly role: 'client' | 'rival'; readonly districtId: string;
