@@ -4,6 +4,8 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {gzipSync} from 'node:zlib';
 import {loadCityCandidate} from 'oot-content';
+import {createInitialState,dispatchCommand} from 'oot-core';
+import {verifyOrigins} from './src/city-panel.js';
 import {csv,summarize} from './src/city-report.js';
 import {fingerprint,packPath,readPack} from './src/city-worker.js';
 import {policies} from './src/city-work-policy.js';
@@ -16,6 +18,18 @@ test('B01 · censored pack produces nine missing rows, no imputation or overwrit
     const pack:Pack={seed,prefix:[],prefixError:null,prefixStop:'bankrupt',
         trials:policies.map(policy=>({seed,scenario:'chapter3',policy,origin:null,commands:[],endHash:null,
             score:null,reason:'unreached-bankrupt',error:null}))};
+    const content=loadCityCandidate();
+    for(const prefixStop of ['bankrupt','limit','timeout','reached'])
+        expect(()=>verifyOrigins(content,{...pack,prefixStop})).toThrow('FALSE_PREFIX_STOP');
+    let current=createInitialState(content,seed);
+    while(!current.bankrupt&&current.absoluteSlot<480){
+        const cmd=current.pending?{type:'choose' as const,index:0}:{type:'advance' as const};
+        const r=dispatchCommand(current,cmd,content);
+        if(r.error)throw Error(r.error);
+        pack.prefix.push(cmd);
+        current=r.state;
+    }
+    expect(current.bankrupt).toBe(true);
     const bytes=gzipSync(JSON.stringify(pack)),digest=fingerprint(bytes);
     writeFileSync(packPath(out,seed),bytes);
     const request={scenario:'chapter3',out,use:'train',workers:1,first:seed,last:seed} as const;

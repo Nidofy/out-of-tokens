@@ -1,0 +1,28 @@
+bad-prefix ACCEPTED
+bad-inslot ACCEPTED
+bad-begin ACCEPTED
+summary accepted bad-begin {
+  count: 9,
+  hard: [],
+  missing: 0,
+  active: 1,
+  cash: 5236240,
+  actual: 4236240,
+  verified: 9
+}
+bad-reason ACCEPTED
+missing-score ACCEPTED
+summary accepted missing-score {
+  count: 9,
+  hard: [],
+  missing: 1,
+  active: 0,
+  cash: null,
+  actual: 4236240,
+  verified: 8
+}
+null-financial ACCEPTED
+null-delta rejected INCOMPLETE_RUN
+different-hash rejected FORK_MISMATCH
+missing-trial rejected MISSING_RUN
+duplicate-trial rejected EXTRA_RUN

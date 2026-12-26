@@ -1,0 +1,10 @@
+bad-prefix rejected FORK_MISMATCH
+bad-inslot rejected INVALID_ORIGIN
+bad-begin rejected INCONSISTENT_METRICS
+bad-reason rejected INCOMPLETE_RUN
+missing-score rejected INCOMPLETE_RUN
+null-financial rejected INCONSISTENT_METRICS
+null-delta rejected INCONSISTENT_METRICS
+different-hash rejected INVALID_ORIGIN
+missing-trial rejected MISSING_RUN
+duplicate-trial rejected EXTRA_RUN

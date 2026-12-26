@@ -98,7 +98,7 @@ export function verifyPack(pack:Pack,seed:number,scenario:Scenario){
 // independently of the policy and measurements used to generate the pack.
 export function verifyOrigins(c:Content,pack:Pack){
     const starts=new Map<number,Origin>();
-    let s=createInitialState(c,pack.seed),inSlot=0;
+    let s=createInitialState(c,pack.seed),inSlot=0,illegal=false;
     const mark=(prefix:number)=>starts.set(s.campaign!.chapter,{slot:s.absoluteSlot,
         prefix,hash:hash(s),inSlot,begin:cents(liquidCash(s))});
     mark(0);
@@ -106,7 +106,7 @@ export function verifyOrigins(c:Content,pack:Pack){
         if(cmd.type==='city'||cmd.type==='restart'||cmd.type==='loan')throw Error('UNNATURAL_PREFIX');
         const r=dispatchCommand(s,cmd,c);
         if(r.error){
-            if(i===pack.prefix.length-1&&pack.prefixStop==='illegal'&&pack.prefixError===r.error)break;
+            if(i===pack.prefix.length-1&&pack.prefixStop==='illegal'&&pack.prefixError===r.error){illegal=true;break}
             throw Error('REPLAY_PREFIX:'+r.error);
         }
         const changed=r.state.campaign!.chapter!==s.campaign!.chapter;
@@ -114,6 +114,14 @@ export function verifyOrigins(c:Content,pack:Pack){
         s=r.state;
         if(changed)mark(i+1);
     }
+    const goal=Math.max(...pack.trials.map(t=>chapter(t.scenario)));
+    const stop=goal===0?'none':illegal?'illegal':s.bankrupt?'bankrupt':
+        s.campaign!.chapter>=goal?'reached':s.absoluteSlot===480?'limit':
+        inSlot===decisionLimit?'timeout':'premature';
+    if(stop==='premature'||stop!==pack.prefixStop||(!illegal&&pack.prefixError!==null)||
+        (!goal&&pack.prefix.length>0)||s.absoluteSlot>480||
+        stop==='reached'&&starts.get(goal)?.prefix!==pack.prefix.length)
+        throw Error('FALSE_PREFIX_STOP');
     for(const t of pack.trials){
         if(hash(starts.get(chapter(t.scenario))??null)!==hash(t.origin))throw Error('REPLAY_ORIGIN:'+keyOf(t));
     }

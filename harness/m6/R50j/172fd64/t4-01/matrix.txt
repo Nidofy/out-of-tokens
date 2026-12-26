@@ -1,0 +1,96 @@
+begin development input 41 office-2-city-v5.1 {
+  first: 41,
+  last: 41,
+  scenario: 'matrix',
+  out: '../matrix41',
+  workers: 2
+}
+development input completed {
+  seed: 41,
+  ms: 78276,
+  digest: '5dded3e0b88d0c8593b05a98aaae9da325c435bb7ed188f171c7929b8a45335a',
+  failed: 0
+}
+natural cash 0 0 788 1207457 0 limit
+natural blind 0 0 837 2226886 4 limit
+natural lean 0 0 823 1634665 4 limit
+natural tech 0 0 846 2375368 4 limit
+natural intel 0 0 842 2308281 4 limit
+natural risk 0 0 181 -1163233 0 bankrupt
+natural trust 0 0 856 2436356 4 limit
+natural open 0 0 833 2149860 4 limit
+natural warm 0 0 133 -609292 0 bankrupt
+chapter2 cash 90 256 806 4236240 0 limit
+chapter2 blind 90 256 876 5867006 7 limit
+chapter2 lean 90 256 878 5516391 7 limit
+chapter2 tech 90 256 886 6099212 7 limit
+chapter2 intel 90 256 883 5932384 7 limit
+chapter2 risk 90 256 905 5625577 7 limit
+chapter2 trust 90 256 904 6182480 7 limit
+chapter2 open 90 256 874 5690912 7 limit
+chapter2 warm 90 256 698 1091228 7 limit
+chapter3 cash 153 480 775 5624973 0 limit
+chapter3 blind 153 480 844 7293610 5 limit
+chapter3 lean 153 480 834 6894687 5 limit
+chapter3 tech 153 480 845 7471912 5 limit
+chapter3 intel 153 480 844 7293610 5 limit
+chapter3 risk 153 480 865 7485766 5 limit
+chapter3 trust 153 480 830 7024060 5 limit
+chapter3 open 153 480 835 7018767 5 limit
+chapter3 warm 153 480 687 2639663 5 limit
+chapter4 cash 177 583 740 6551166 0 limit
+chapter4 blind 177 583 786 8006254 4 limit
+chapter4 lean 177 583 790 7840995 4 limit
+chapter4 tech 177 583 787 8175059 4 limit
+chapter4 intel 177 583 798 7977093 4 limit
+chapter4 risk 177 583 809 7896215 4 limit
+chapter4 trust 177 583 795 8027125 4 limit
+chapter4 open 177 583 786 7899754 4 limit
+chapter4 warm 177 583 656 3730315 4 limit
+stress cash 90 256 1522 10729242 0 limit
+stress blind 90 256 1623 14059102 8 limit
+stress lean 90 256 1625 13807417 8 limit
+stress tech 90 256 1637 14357190 8 limit
+stress intel 90 256 1628 14248131 8 limit
+stress risk 90 256 1692 14289263 8 limit
+stress trust 90 256 1666 13793289 8 limit
+stress open 90 256 1642 14448007 8 limit
+stress warm 90 256 1304 4415227 10 limit
+summary hard []
+replay checks 45
+verified natural prefix natural 0 {
+  slot: 0,
+  prefix: 0,
+  hash: '77806a3de932ba7c838c74c957fe59d392b09dfda29eb19bebb2ff64433c410f',
+  inSlot: 0,
+  begin: 500000
+}
+verified natural prefix chapter2 2 {
+  slot: 90,
+  prefix: 256,
+  hash: '778431c3308c0243853be7d30e6e17e57034e6bae9e506eb12c5c93ec414d557',
+  inSlot: 3,
+  begin: 307006
+}
+verified natural prefix chapter3 3 {
+  slot: 153,
+  prefix: 480,
+  hash: '622836b508a818ae20a4418ff8c584e54c88eecf070e4a911ec23c4d2d5e3a77',
+  inSlot: 3,
+  begin: 476086
+}
+verified natural prefix chapter4 4 {
+  slot: 177,
+  prefix: 583,
+  hash: '5651dda78e4f012d9028e23aae54ed80ac98564144fa30ed6555b6852595b263',
+  inSlot: 3,
+  begin: 466701
+}
+verified natural prefix stress 2 {
+  slot: 90,
+  prefix: 256,
+  hash: '778431c3308c0243853be7d30e6e17e57034e6bae9e506eb12c5c93ec414d557',
+  inSlot: 3,
+  begin: 307006
+}
+PASS development matrix

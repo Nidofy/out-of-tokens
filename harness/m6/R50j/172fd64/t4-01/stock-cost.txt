@@ -1,0 +1,21 @@
+observed [
+  [ 'city:1:1', 'book-offline', 90, 'fulfilled' ],
+  [ 'city:1:2', 'tea-window', 118, 'fulfilled' ],
+  [ 'city:1:3', 'book-offline', 146, 'fulfilled' ],
+  [ 'city:1:5', 'infra-index', 174, 'fulfilled' ],
+  [ 'city:1:6', 'tea-window', 202, 'expired' ],
+  [ 'city:1:7', 'book-offline', 230, 'expired' ],
+  [ 'city:1:8', 'commons-schema', 258, 'fulfilled' ],
+  [ 'city:1:9', 'museum-silent', 286, 'fulfilled' ],
+  [ 'city:1:10', 'infra-index', 314, 'fulfilled' ],
+  [ 'city:1:11', 'infra-index', 342, 'expired' ],
+  [ 'city:1:12', 'tea-window', 370, 'expired' ],
+  [ 'city:1:14', 'launch-brief', 398, 'expired' ],
+  [ 'city:1:15', 'commons-schema', 426, 'expired' ],
+  [ 'city:1:16', 'infra-index', 454, 'fulfilled' ],
+  [ 'city:1:17', 'commons-schema', 482, 'expired' ],
+  [ 'city:1:18', 'infra-index', 510, 'expired' ],
+  [ 'city:1:20', 'launch-brief', 538, 'expired' ],
+  [ 'city:1:21', 'commons-schema', 566, 'open' ]
+]
+misses 0
