@@ -4,6 +4,7 @@
 import {convertLegacyNode} from '../../../packages/oot-persistence/dist/index.js';
 import {assert,sha,content,json,restore,originals,ctx,page,click,show,hide,key,shot,storage,entry,fresh,run,saved,replay} from '../R15/4d521b0/web-01/surface.mjs';
 import {readFileSync} from 'node:fs';
+import {checkFocus} from './focus.mjs';
 const saves=async()=>{await click('.ui2-hud-save-pill');await show('.save-groups')};
 const slot=id=>'[data-slot="'+id+'"] ';
 const verify=async(id)=>{await click(slot(id)+'[data-verify-slot]');await show('[data-step=review]')};
@@ -138,7 +139,9 @@ const cases=async()=>{
  await fresh('file-while-held',[entry('auto',legacy)]);
  await saves();await file(older);await transfer('manual-1');
  const kept=await storage();
- await click(slot('manual-1')+'button[aria-label^=载入]');await click('.ui2-switch-confirm-dialog button.primary');
+ await click(slot('manual-1')+'button[aria-label^=载入]');
+ await checkFocus(page,'.ui2-switch-confirm-dialog','switch confirmation');
+ await click('.ui2-switch-confirm-dialog button.primary');
  await hide('.saves-dialog');await click('.advance-period');await show('.ui2-hud-save-pill[data-save-kind=error]');
  compare(kept,await storage());
  await saves();await click('.migration-held button:last-child');await click('[data-protect-cancel]');

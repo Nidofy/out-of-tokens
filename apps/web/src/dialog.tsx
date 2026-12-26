@@ -39,16 +39,21 @@ export function Dialog({english,title,close,children,dismissible=true,className=
   });};
  },[]);
  return <dialog data-layout={layout} class={`${className}${system?' system-dialog':''}`} ref={ref} tabIndex={-1} aria-label={title} onKeyDown={e=>{
-  if(/^(metro-|legacy-|saves-dialog|ui2-messenger-dialog|messenger-fallback-dialog)/.test(className)){
-   if(e.key==='Escape'&&dismissible){e.preventDefault();e.stopPropagation();close();return}
-   if(e.key==='Tab'){
-    const nodes=Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button:enabled,select:enabled,input:enabled,summary,a[href],[tabindex="0"]'))
-     .filter(el=>el.getClientRects().length&&!el.closest('[hidden],[inert]'));
-    const first=nodes[0],last=nodes.at(-1);
-    if(first&&last&&(e.shiftKey?e.target===first||e.target===e.currentTarget:e.target===last)){
-     e.preventDefault();(e.shiftKey?last:first).focus();
-    }
+  if(e.key==='Tab'&&!e.defaultPrevented&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
+   // A modal makes the surrounding page inert, but native Tab can still
+   // leave the document. Keep the same loop while a panel loads or fails.
+   const box=e.currentTarget;
+   const nodes=Array.from(box.querySelectorAll<HTMLElement>('button,select,input,textarea,summary,a[href],[tabindex],[contenteditable="true"]'))
+    .filter(el=>el.tabIndex>=0&&!el.matches(':disabled')&&el.getClientRects().length&&
+     !el.closest('[hidden],[inert]')&&getComputedStyle(el).visibility==='visible');
+   const first=nodes[0],last=nodes.at(-1);
+   if(!first||!last||e.target===box||(e.shiftKey?e.target===first:e.target===last)){
+    e.preventDefault();
+    ((e.shiftKey?last:first)??box).focus();
    }
+  }
+  if(e.key==='Escape'&&dismissible&&/^(metro-|legacy-|saves-dialog|ui2-messenger-dialog|messenger-fallback-dialog)/.test(className)){
+   e.preventDefault();e.stopPropagation();close();return
   }
   if(!dismissible&&e.key==='Escape'){e.preventDefault();e.stopPropagation();}}} onCancel={e=>{e.preventDefault();if(dismissible)close();else queueMicrotask(restoreMandatoryOpen);}} onClose={restoreMandatoryOpen}><div class="dialog-head"><h2>{title}</h2>{dismissible&&<button aria-label={english?'Close':'关闭'} onClick={close}>×</button>}</div>{system?<>{notice&&<div class="system-notice">{notice}</div>}<div class="system-body">{children}</div></>:children}</dialog>;
 }
