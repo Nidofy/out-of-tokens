@@ -1,0 +1,25 @@
+{
+  "base": "39e81adb92acae02bd46ff0a7158e24423ea069d",
+  "target": "6abf080e44642352407c59bed9e1d468093aaf10",
+  "stage": "R50i",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-batch.test.ts",
+    "apps/sim-cli/src/city-batch.ts",
+    "apps/sim-cli/src/city-report.ts",
+    "apps/sim-cli/src/city-worker.ts",
+    "apps/sim-cli/src/city.ts",
+    "apps/sim-cli/src/console.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/scenarios/README.md"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run apps/sim-cli/city-batch.test.ts apps/sim-cli/city-seeds.test.ts",
+    "node apps/sim-cli/dist/city.js seeds"
+  ]
+}
