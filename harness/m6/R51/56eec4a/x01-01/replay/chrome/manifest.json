@@ -1,0 +1,24 @@
+{
+  "candidate": "56eec4ad704bd10ec75bc2178ae6f33e7b9e2f12",
+  "request": {
+    "first": 270001,
+    "last": 271000,
+    "use": "formal",
+    "scenario": "matrix",
+    "workers": 10,
+    "out": "../artifacts/m6-017-formal"
+  },
+  "workers": 6,
+  "node": "v24.16.0",
+  "engineVersion": "0.17.0",
+  "content": "office-2-city-v5.1",
+  "contentHash": "6cf6e02e6a4795d902f80c52e955e27e2c179ae9af77f46969a5f04f2e659807",
+  "rulesHash": "3190f955db57148b324e0057f4c72912d87fd310d4527d61b2fcf52f98337c10",
+  "route": "chapter2-intel or unreached natural-intel",
+  "observer": "784ad76cc3f09e5591f5535df8fb01aaf270fa1d208cfa7cbda6129bdbe6925e",
+  "browser": "Chrome",
+  "version": "159.0.8154.113",
+  "pages": 4,
+  "compiled": "a86c5641b23536da8c7696e9efa819bea256be24b0ed0293ef14499522dba836",
+  "source": "9299d87475f768b406f4444577fd84e0a6d2fe9a2c668be91db27a1c8eb2282c"
+}
