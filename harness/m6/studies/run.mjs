@@ -4,7 +4,7 @@ import {readFileSync,appendFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {Worker,parentPort,workerData} from 'node:worker_threads';
 import {gzipSync} from 'node:zlib';
-import {execFileSync} from 'node:child_process';
+import {verifySource,reserveStudy} from './source.mjs';
 import {hash,hashRules} from '../../../packages/oot-persistence/dist/index.js';
 import {readPack,fingerprint} from '../../../apps/sim-cli/dist/city-worker.js';
 import {identity} from '../../../apps/sim-cli/dist/city-batch.js';
@@ -36,13 +36,16 @@ async function run(source,out,workers){
     const journal=readFileSync(join(source,'journal.jsonl'),'utf8');
     const queue=journal.trim().split(/\r?\n/).map(x=>JSON.parse(x)).sort((a,b)=>a.seed-b.seed);
     assert.equal(queue.length,q.last-q.first+1);
-    queue.forEach((x,i)=>assert.equal(x.seed,q.first+i));
+    verifySource(manifest,info,finished,queue);
     mkdirSync(out);
     mkdirSync(join(out,'branches'));
     const stamp=prepareStatic(out);
-    const meta={source:manifest.candidate,study:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+    const meta={source:manifest.candidate,study:info.candidate,record:manifest.record,
+        sourceManifest:fingerprint(readFileSync(join(source,'manifest.json'))),policyHash:info.policyHash,
+        scenarioHash:info.scenarioHash,contentHash:info.contentHash,rulesHash:info.rulesHash,
         sourceJournal:fingerprint(journal),request:q,stamp,workers,engine:info.runtime.engineVersion};
     writeFileSync(join(out,'manifest.json'),JSON.stringify(meta,null,2)+'\n',{flag:'wx'});
+    reserveStudy(meta);
     const started=Date.now();
     let done=0;
     const pool=Array.from({length:Math.min(workers,queue.length)},()=>new Worker(new URL(import.meta.url),

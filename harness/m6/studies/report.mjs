@@ -12,6 +12,14 @@ const [matrix,out,report]=process.argv.slice(2).map(x=>resolve(x));
 const data=(p,name)=>JSON.parse(readFileSync(join(p,name+'.json'),'utf8'));
 const input=data(matrix,'manifest'),study=data(out,'manifest');
 assert.equal(study.source,input.candidate);
+assert.equal(study.sourceManifest,fingerprint(readFileSync(join(matrix,'manifest.json'))));
+assert.equal(study.engine,input.runtime.engineVersion);
+for(const key of ['policyHash','scenarioHash','contentHash','rulesHash','record'])
+    assert.equal(study[key],input[key],key);
+if(input.request.use==='formal'){
+    const receipt=JSON.parse(readFileSync(new URL('../openings/formal-study.json',import.meta.url),'utf8'));
+    assert.deepEqual(receipt,study);
+}
 assert.deepEqual(study.request,input.request);
 const {first,last}=study.request;
 const n=last-first+1;
