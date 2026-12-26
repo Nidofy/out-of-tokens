@@ -1,0 +1,9 @@
+FAIL  apps/dsh/host.test.ts > Authenticated route contract serves game and CAS while foreign namespaces fall through
+Error: Test timed out in 5000ms.
+FAIL  apps/dsh/host.test.ts > Host refuses foreign origin, malformed JSON and unsupported methods
+Error: Test timed out in 5000ms.
+FAIL  packages/oot-content/city-transactions.test.ts > A04,A08 · free written answer, lost bid, decline and automatic succession
+Error: Test timed out in 5000ms.
+Tests  4 failed | 919 passed (923)
+FAIL  apps/sim-cli/city-cli.test.ts > A01 · full profile is mandatory, deterministic and separate from the historical loaders
+Error: Test timed out in 30000ms.
