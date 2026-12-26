@@ -1,0 +1,19 @@
+{
+  "base": "d381abe51c0002f4a9444410b81b0cda82387c74",
+  "target": "654341bf3d75aca24970f31357c3e1da98f4241f",
+  "stage": "R50h",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-panel.test.ts",
+    "apps/sim-cli/src/city-panel.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run apps/sim-cli/city-panel.test.ts"
+  ]
+}
