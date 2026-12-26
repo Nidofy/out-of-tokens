@@ -1,0 +1,24 @@
+{
+  "base": "cc8ca3296d245d92115a90a04195d71944604611",
+  "target": "2ef41aa31f27b75f03cc851e30dca378c60eb918",
+  "stage": "R40g",
+  "node": "v24.16.0",
+  "files": [
+    "apps/web/src/alpha-app.tsx",
+    "apps/web/src/city-desk.tsx",
+    "apps/web/src/city-life.tsx",
+    "apps/web/src/city.css",
+    "apps/web/src/messenger-drawer.tsx",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/scenarios/metro/life.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/scenarios/metro/life.mjs",
+    "node harness/m6/scenarios/metro/layout.mjs"
+  ]
+}
