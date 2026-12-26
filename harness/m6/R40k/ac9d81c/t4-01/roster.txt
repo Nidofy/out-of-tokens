@@ -1,0 +1,34 @@
+159.0.8154.113
+while in progress [ { character: 'kimi', mode: 'local', role: 'worker' } ]
+finished [
+  { character: 'qwen', mode: 'cloud', role: 'worker' },
+  { character: 'kimi', mode: 'local', role: 'worker' }
+]
+open third tender [ 'cloud-or-local', 'max-1400' ] undefined [
+  { character: 'qwen', mode: 'cloud', role: 'worker' },
+  { character: 'kimi', mode: 'local', role: 'worker' }
+]
+free {"before":{"first":"bluewhale","second":"llama","mode":"local","otherMode":"cloud","style":"technical","tier":"deep","price":"810","asset":null},"result":{"first":"qwen","second":"kimi","mode":"cloud","otherMode":"local","style":"technical","tier":"deep","price":"810","asset":null},"note":"Team checked. Review the draft before confirming."}
+free twice, no command 71 commands 184 CLI f602be713a2c70b8f74fe2e8d4f556a9b7be0271a5882799641d056e06e3079b
+local only {"before":{"first":"qwen","second":"kimi","mode":"cloud","otherMode":"local","style":"local","tier":"deep","price":"810","asset":null},"result":{"first":"kimi","second":"","mode":"local","otherMode":null,"style":"local","tier":"deep","price":"810","asset":null},"note":"Team checked. Review the draft before confirming. Skipped Qwen"}
+local only twice, no command 71 commands 184 CLI f602be713a2c70b8f74fe2e8d4f556a9b7be0271a5882799641d056e06e3079b
+fresh defaults {
+  first: 'bluewhale',
+  second: '',
+  mode: 'cloud',
+  otherMode: null,
+  style: 'technical',
+  tier: 'standard',
+  price: '1000',
+  asset: null
+}
+reload no auto-fill 71 commands 184 CLI f602be713a2c70b8f74fe2e8d4f556a9b7be0271a5882799641d056e06e3079b
+skip first {"before":{"first":"bluewhale","second":"llama","mode":"local","otherMode":"cloud","style":"technical","tier":"deep","price":"810","asset":null},"result":{"first":"kimi","second":"","mode":"local","otherMode":null,"style":"technical","tier":"deep","price":"810","asset":null},"note":"已预填并重新校验，请核对后确认。 已跳过 Qwen"}
+skip first twice, no command 73 commands 184 CLI 74754d01f33c752fecfb0299ff98fbb27ffc37b374fdbc46969fd13b272750ca
+skip second {"before":{"first":"bluewhale","second":"llama","mode":"local","otherMode":"cloud","style":"technical","tier":"deep","price":"810","asset":null},"result":{"first":"qwen","second":"","mode":"cloud","otherMode":null,"style":"technical","tier":"deep","price":"810","asset":null},"note":"已预填并重新校验，请核对后确认。 已跳过 Kimi"}
+skip second twice, no command 73 commands 184 CLI 0f68e2d7e2b7cba8cb531832f6372b70247293baa9a6c5142a567d53999e90d6
+skip both {"before":{"first":"bluewhale","second":"llama","mode":"local","otherMode":"cloud","style":"technical","tier":"deep","price":"810","asset":null},"result":{"first":"bluewhale","second":"llama","mode":"local","otherMode":"cloud","style":"technical","tier":"deep","price":"810","asset":null},"note":"Previous team unavailable. Your draft is unchanged. Skipped Qwen · Kimi"}
+skip both twice, no command 73 commands 184 CLI 842f0a0f7644ee31c75887fab657fb283dad72de9e117ba6e08664f061cf67b4
+no finished demo, no button 2 commands 128 CLI d38d48aa8153dbc6c27caf03d1bc1db5f5cc72f134fcb2a010b29b9378d31975
+PASS
+Uncaught page errors 0

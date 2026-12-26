@@ -1,0 +1,48 @@
+# 原始导出起点为 t4-0a84867-26/tree，其余命令均从 t4-ac9d81c-26/tree 运行。
+$ErrorActionPreference='Stop'
+$dest='../../t4-ac9d81c-26'
+if (Test-Path -LiteralPath $dest) {throw 'existing output'}
+New-Item -ItemType Directory -Path ($dest+'/tree') | Out-Null
+$archive=Join-Path (Resolve-Path $dest) 'snapshot.tar'
+git -C ../../../out-of-tokens archive --format=tar --output=$archive ac9d81c734c3bc6d48ec44c5a5237036c7b7ad72
+if($LASTEXITCODE -ne 0){exit $LASTEXITCODE}
+Set-Location ($dest+'/tree')
+python -c "import tarfile; archive=tarfile.open('../snapshot.tar'); archive.extractall('.',filter='data')"
+if($LASTEXITCODE -ne 0){exit $LASTEXITCODE}
+(Get-Content ../../t4-3a513ad-26/verify-after.mjs) -replace '3a513ad7ade0449c009326a36a6af79353783e50','ac9d81c734c3bc6d48ec44c5a5237036c7b7ad72' | Set-Content -Encoding utf8 ../verify-after.mjs
+git -C ../../../out-of-tokens diff --check 0a84867..ac9d81c *> ../verify.log
+if($LASTEXITCODE -ne 0){Get-Content ../verify.log;exit $LASTEXITCODE}
+'git diff --check 0a84867..ac9d81c PASS' | Add-Content ../verify.log
+Get-Content docs/STATUS.md -Head 1
+Get-ChildItem harness/m6/R40j/0a84867/t4-01 -Name
+$ErrorActionPreference='Stop'
+$env:COREPACK_ENABLE_NETWORK='0'
+pnpm install --store-dir D:\.pnpm-store --offline --frozen-lockfile --ignore-scripts *> ../deps.log
+if ($LASTEXITCODE -ne 0){Get-Content ../deps.log -Tail 12; exit $LASTEXITCODE}
+$env:GIT_OPTIONAL_LOCKS='0'
+$env:GIT_DIR=(Get-Item ../../../out-of-tokens/.git -Force).FullName
+pnpm build *> ../build.log
+$n=$LASTEXITCODE
+Get-Content ../build.log -Tail 12
+if ($n -ne 0){exit $n}
+node node_modules/vitest/vitest.mjs run apps/web/city-web.test.ts apps/sim-cli/city-experience.test.ts *> ../web.log
+$n=$LASTEXITCODE
+Get-Content ../web.log -Tail 12
+if ($n -ne 0){exit $n}
+git -C ../../../out-of-tokens rev-parse 0a84867 ac9d81c | Add-Content ../verify.log
+node -e "for(const name of ['start','success','failure','breach']){const {schemaVersion,engineVersion,contentVersion,contentHash,rulesHash,stateHash,seed}=require('./harness/m6/scenarios/metro/'+name+'.json');console.log(JSON.stringify({name,schemaVersion,engineVersion,contentVersion,contentHash,rulesHash,stateHash,seed}))}" | Add-Content ../verify.log
+node ../verify-after.mjs | Add-Content ../verify.log
+Get-Content ../verify.log | Select-Object -Last 1
+$ErrorActionPreference='Stop'
+foreach($item in 'vanished','life','kits'){
+ $script=if($item -in 'life','kits'){"harness/m6/scenarios/metro/$item.mjs"}else{"harness/m6/R40j/0a84867/t4-01/$item.mjs"}
+ node $script *> "../$item.log"
+ $n=$LASTEXITCODE
+ if ($n -ne 0){Get-Content "../$item.log" -Tail 20;exit $n}
+ Write-Output $item
+ Get-Content "../$item.log" -Tail 2
+}
+foreach($item in 'rosterSmoke','roster','draftK'){
+  node "../$item.mjs" *> "../$item.log"
+  if($LASTEXITCODE -ne 0){exit $LASTEXITCODE}
+}

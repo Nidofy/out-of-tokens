@@ -1,0 +1,8 @@
+file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/m6-017-webkit.mjs:48
+    console.log('WebKit',win.env.browser,c.version,meta.hash,hashRules(c),meta.wrong);
+                                 ^
+
+TypeError: Cannot read properties of undefined (reading 'browser')
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/m6-017-webkit.mjs:48:34
+
+Node.js v24.16.0

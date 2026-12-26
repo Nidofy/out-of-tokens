@@ -1,0 +1,12 @@
+while in progress [ { character: 'kimi', mode: 'local', role: 'worker' } ]
+finished [
+  { character: 'qwen', mode: 'cloud', role: 'worker' },
+  { character: 'kimi', mode: 'local', role: 'worker' }
+]
+open third tender [ 'cloud-or-local', 'max-1400' ] undefined [
+  { character: 'qwen', mode: 'cloud', role: 'worker' },
+  { character: 'kimi', mode: 'local', role: 'worker' }
+]
+busy [ 0 ] [ 'qwen' ]
+busy [ 1 ] [ 'kimi' ]
+busy [ 0, 1 ] [ 'qwen', 'kimi' ]
