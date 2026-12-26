@@ -1,0 +1,20 @@
+{
+  "base": "1da129cb04663116c5423ce403c3c79c1431d220",
+  "target": "a1ad518a6cc47efcfc0b37c12084a7cbf7e10064",
+  "stage": "R50f",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-accounts.test.ts",
+    "apps/sim-cli/src/city-accounts.ts",
+    "apps/sim-cli/src/city-measures.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run apps/sim-cli/city-accounts.test.ts"
+  ]
+}
