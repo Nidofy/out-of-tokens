@@ -182,7 +182,8 @@ function night(v:View,policy:Policy):Command|undefined{
     }
     if(v.absoluteSlot%4===3)return;
     const free=v.actors.filter(a=>a.busyUntil<=v.absoluteSlot&&!v.overtime.includes(a.id)&&
-        (a.location==='library'||a.location==='canteen')).sort(byId);
+        (a.location==='library'||a.location==='canteen')).sort((a,b)=>
+        Number(b.location===p.scene)-Number(a.location===p.scene)||byId(a,b));
     const hungry=free.filter(a=>p.relations[a.id]!.hunger>=(policy==='warm'?50:60));
     const next=spendable(v)>=30?hungry[0]:undefined;
     if(next)return p.scene===next.location?campaign('meal',next.id):visit(next.location);
