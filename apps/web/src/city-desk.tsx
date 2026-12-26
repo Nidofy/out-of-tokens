@@ -15,7 +15,8 @@ import {resolveAvatarArt,resolveExpressionAvatarArt} from './art/portrait-resolv
 import initialStrings from '../../../content/campaign/city-i18n-v1.json';
 import expansionStrings from '../../../content/campaign/city-i18n-v2.json';
 import termsStrings from '../../../content/campaign/city-i18n-v3.json';
-const strings={...initialStrings,...expansionStrings,...termsStrings};
+import lifeStrings from '../../../content/campaign/city-i18n-v4.json';
+const strings={...initialStrings,...expansionStrings,...termsStrings,...lifeStrings};
 
 type Pair=[string,string];
 type Mode='local'|'cloud';

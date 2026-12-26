@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "engineVersion": "0.17.0-dev.r10",
-  "contentVersion": "office-2-city-v4.1",
-  "contentHash": "05c683f99f3c73c3a18ad8d2e4316abd7df418e6714977ab2f9374ec607fb642",
-  "rulesHash": "793a19fb2ab898ff735d5b61c192b9c7092010eb9f36ad04c2b18ab77377926b",
+  "contentVersion": "office-2-city-v5",
+  "contentHash": "08eb63b72074736419c6a75b15a0b93a7acce1692711b735606aeaa4e6337bcf",
+  "rulesHash": "ba54ea9018910556009273251ea2dbc6ac23599fdef68be67386d7c6a3376e7c",
   "seed": 2,
   "migrationVersion": 2,
-  "baseSnapshotHash": "e10c4b18d5b52c75dce7b58ebfe1da2ea95e71b7b15970736307a358a585e4ee",
+  "baseSnapshotHash": "f8c60e4f751b578de088c0c3dc33c7320d6c117193e8197d198c6448b36785d0",
   "baseSnapshot": {
     "seed": 2,
     "cash": 5440.52,
@@ -129,7 +129,7 @@
       "protocol": 1,
       "mapping": 2,
       "targetEngine": "0.17.0-dev.r10",
-      "targetContent": "office-2-city-v4.1",
+      "targetContent": "office-2-city-v5",
       "migrationVersion": 2,
       "sourceTextHash": "38f4481b23f147f4caae63a7f80002a2212c744dadf89c3c844f2bccad0af2a0",
       "sourceStateHash": "6c37dab29565a15f6286a7c66256d897d15c7d24f0eca6a816bce6e9bc3bf8f4",
@@ -216,7 +216,7 @@
     }
   },
   "commands": [],
-  "stateHash": "be92c4e8eb24f2d64fc56593ad7a269cd65820bfb68dfe1a4c5451788e93ff68",
+  "stateHash": "1c40bac08ea7097f70576a7f7b696459f429389184fde54fbe4b1473e1848f37",
   "snapshot": {
     "seed": 2,
     "cash": 5440.52,

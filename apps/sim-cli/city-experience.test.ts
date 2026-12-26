@@ -47,7 +47,7 @@ async function setup(){
 test('A04/A05/A09 · 100 independent plans, late windows, no private score, RNG or write through',async()=>{
     const {g,draft,view,until}=await setup();
     expect(coverageFor(c).city.scout).toBe('attendance');
-    expect(coverageFor(c).city['respond-lead']).toBe('disabled');
+    expect(coverageFor(c).city['respond-lead']).toBe('lead');
     until(128);
     const input={...draft(),...scout,...team('qwen')};
     const baseline=hash(g.checkpointSnapshot());
