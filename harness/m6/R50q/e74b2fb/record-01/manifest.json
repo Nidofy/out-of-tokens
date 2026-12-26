@@ -1,0 +1,29 @@
+{
+  "base": "963966c92fd1f3aec01cef049a4c2badf9dc53c5",
+  "target": "e74b2fbfa81d18b09f33b3ae7573aa67612eb510",
+  "stage": "R50q",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/studies/check.mjs",
+    "harness/m6/studies/coverage.mjs",
+    "harness/m6/studies/metrics.mjs",
+    "harness/m6/studies/protocol.md",
+    "harness/m6/studies/replay.mjs",
+    "harness/m6/studies/report.mjs",
+    "harness/m6/studies/run.mjs",
+    "harness/m6/studies/sensitivity.mjs",
+    "harness/m6/studies/source.mjs",
+    "harness/m6/studies/triptych.mjs",
+    "harness/m6/studies/verify-all.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/studies/development.mjs ../artifacts/m6-017-r50q-dev",
+    "node harness/m6/studies/check.mjs ../artifacts/m6-017-r50q-dev"
+  ]
+}
