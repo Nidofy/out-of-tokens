@@ -1,0 +1,37 @@
+{
+  "base": "b6c97d765b2926730872ece9261fa25790c8992f",
+  "target": "cb1e5163e52f354a8400c854776844abccdc3762",
+  "stage": "R31fix",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-experience.test.ts",
+    "apps/web/src/city-desk.tsx",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/R31/867c471/t4-01/attendance2.mjs",
+    "harness/m6/R31/867c471/t4-01/attendance2.txt",
+    "harness/m6/R31/867c471/t4-01/decline.mjs",
+    "harness/m6/R31/867c471/t4-01/decline.txt",
+    "harness/m6/R31/867c471/t4-01/delivery.mjs",
+    "harness/m6/R31/867c471/t4-01/delivery.txt",
+    "harness/m6/R31/867c471/t4-01/negotiation.txt",
+    "harness/m6/R31/867c471/t4-01/phases2.mjs",
+    "harness/m6/R31/867c471/t4-01/phases2.txt",
+    "harness/m6/R31/867c471/t4-01/switch.mjs",
+    "harness/m6/R31/867c471/t4-01/switch.txt",
+    "harness/m6/R31/867c471/t4-01/targeted.txt",
+    "harness/m6/R31/867c471/t4-01/waiting.mjs",
+    "harness/m6/R31/867c471/t4-01/waiting.txt",
+    "harness/m6/scenarios/metro/negotiation.mjs",
+    "harness/reviews/m6-r31-867c471-t4.md",
+    "packages/oot-platform/src/experience-contract.ts",
+    "packages/oot-platform/src/experience-projection.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/scenarios/metro/negotiation.mjs"
+  ]
+}
