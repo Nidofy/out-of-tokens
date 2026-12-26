@@ -5,6 +5,9 @@ import {createHash} from 'node:crypto';
 import {createReadStream,mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {gzipSync} from 'node:zlib';
+import {loadCityCandidate} from '../../../packages/oot-content/dist/index.js';
+import {hash as stateHash,hashRules} from '../../../packages/oot-persistence/dist/index.js';
+import {failures,failureCommands,bankruptcySave} from './bankruptcy.mjs';
 
 const args=process.argv.slice(2);
 assert.ok([3,5].includes(args.length),'archive.mjs <new storage> <matrix> <audit> [<branches> <reports>]');
@@ -54,14 +57,30 @@ for(const f of readdirSync(join(root,'replays')))inventory.replays[f]=hash(bytes
 const reps=read(root,'verified');
 const picks=new Set([reps[0]?.key,...['natural-cash','chapter2-intel','chapter4-warm','stress-risk'].map(
     id=>reps.find(x=>x.key.endsWith('-'+id))?.key)]);
-for(const line of bytes(root,'runs.csv').toString().trimEnd().split(/\r?\n/).slice(1)){
-    const [seed,scene,policy,reason]=line.split(',');
-    if(reason==='bankrupt')picks.add([seed,scene,policy].join('-'));
-}
+const c=loadCityCandidate();
+assert.equal(input.contentHash,stateHash(c));
+assert.equal(input.rulesHash,hashRules(c));
+const commands=failureCommands(c,root,inventory.archives);
+const recorded=new Set(reps.map(r=>r.key));
+const bankrupt=failures(bytes(root,'runs.csv'));
+for(const key of bankrupt.keys())picks.add(key);
+inventory.derivedBankruptcies={};
 for(const key of picks)if(key){
     assert.match(key,/^\d+-[a-z0-9]+-[a-z]+$/);
-    put(key+'.json.gz',gzipSync(bytes(root,'replays/'+key+'.json')));
+    let raw;
+    if(recorded.has(key)){
+        // Missing or damaged representative files must never be substituted.
+        raw=bytes(root,'replays/'+key+'.json');
+        assert.equal(hash(raw),inventory.replays[key+'.json'],key);
+    }else{
+        const row=bankrupt.get(key);
+        assert.ok(row&&!inventory.replays[key+'.json'],key);
+        raw=bankruptcySave(c,row,commands(row));
+        inventory.derivedBankruptcies[key]={source:inventory.archives['seeds/'+row.seed+'.json.gz'],sha256:hash(raw)};
+    }
+    put(key+'.json.gz',gzipSync(raw));
 }
+console.log('Bankruptcies',bankrupt.size,'rebuilt from raw packs',Object.keys(inventory.derivedBankruptcies).length);
 if(use==='formal'){
     inventory.single={};
     for(const file of ['journal.jsonl','completion.json']){

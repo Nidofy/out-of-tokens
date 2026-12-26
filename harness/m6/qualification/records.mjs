@@ -7,7 +7,8 @@ import {createReadStream,existsSync,readFileSync,readdirSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {loadCityCandidate} from '../../../packages/oot-content/dist/index.js';
-import {restore,hash,hashRules} from '../../../packages/oot-persistence/dist/index.js';
+import {failures,failureCommands,verifyBankruptcy,coverage} from './bankruptcy.mjs';
+import {restore,replay,hash,hashRules} from '../../../packages/oot-persistence/dist/index.js';
 
 const args=process.argv.slice(2);
 assert.ok([1,2,4].includes(args.length),'records.mjs <archive> [matrix [studies report]]');
@@ -72,18 +73,37 @@ for(const [key,check] of checks){
 if(matrix)for(const [name,sum] of Object.entries(inventory.replays))await compare(matrix,'replays/'+name,sum);
 const samples=readdirSync(dir).filter(f=>/^\d+-.+\.json\.gz$/.test(f));
 assert.ok(samples.length>0);
-for(const name of samples){
-    const raw=gunzipSync(bytes(dir,name)),check=checks.get(name.slice(0,-8));
-    assert.equal(digest(raw),inventory.replays[name.slice(0,-3)],name);
-    assert.ok(check,name);
+const bankrupt=failures(runs);
+const selected=new Set(samples.map(f=>f.slice(0,-8)));
+const derived=coverage(meta.request.use,inventory,bankrupt,checks,selected);
+const commands=matrix&&failureCommands(c,matrix,inventory.archives);
+for(const name of samples.sort()){
+    const key=name.slice(0,-8),row=bankrupt.get(key),extra=derived[key];
+    const raw=gunzipSync(bytes(dir,name)),check=checks.get(key);
+    if(extra){
+        assert.ok(row&&!check&&!inventory.replays[key+'.json'],key);
+        assert.equal(digest(raw),extra.sha256,name);
+    }else{
+        assert.equal(digest(raw),inventory.replays[key+'.json'],name);
+        assert.ok(check,name);
+    }
     const doc=JSON.parse(raw);
     assert.equal(doc.seed,Number(name.split('-')[0]));
-    assert.equal(doc.commands.length,check.commands);
-    assert.equal(hash(restore(c,raw.toString()).state),check.hash,name);
+    assert.equal(doc.commands.length,extra?row.prefix+row.steps:check.commands);
+    const {state}=restore(c,raw.toString());
+    if(check)assert.equal(hash(state),check.hash,name);
+    if(row){
+        assert.ok(!doc.baseSnapshot,key);
+        if(matrix)assert.deepEqual(doc.commands,commands(row),key);
+        assert.equal(hash(replay(c,row.seed,doc.commands.slice(0,row.prefix))),row.initial,key);
+        verifyBankruptcy(row,state);
+    }
 }
 const result={candidate:meta.candidate,range:[first,last],rows:lines.length,missing:summary.missing,
     inventory:digest(bytes(dir,'inventory.json')),recordedReplays:verified.length,archivedReplays:samples,
-    rawMatrix:!!matrix,rawStudies:!!studies};
+    rawMatrix:!!matrix,rawStudies:!!studies,
+    bankruptcies:{total:bankrupt.size,complete:[...bankrupt.keys()].every(k=>selected.has(k)),derived:Object.keys(derived).length,
+        archived:[...bankrupt.keys()].filter(key=>selected.has(key)).length}};
 if(meta.request.use==='formal'){
     for(const f of ['completion.json','journal.jsonl']){
         const entry=inventory.single[f];

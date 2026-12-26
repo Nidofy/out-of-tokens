@@ -60,3 +60,11 @@ node harness/m6/qualification/file-import.mjs
 ```
 
 前 3 项对照包内清单，分别打开三份示例档，检查第 4 章的全部机构与重大项目、练习单签约和履约时自动档的哈希与命令，并刷新后复查。桌面 Chrome 使用真实文件路径选择和断网。触摸模式不启用 Service Worker，按钮使用 tap 并逐次核对可信的 touch 指针事件，原生 select 用选项接口。WebKit 通过驱动将示例文件的原始字节交给输入框，避开该驱动在 Windows 间歇丢失临时路径的问题。文件失效由第 4 项在生产构建上独立注入，核对中英文错误、重试与存档隔离。以上不证明真机可用。
+
+## 同组多次破产
+
+批处理保留首例、最差及破产代表。归档还要收齐其余破产局。archive.mjs 从与原始 journal.jsonl 摘要一致的种子包中取出章节前缀及实际命令，重建回放，不执行策略。inventory.json 的 derivedBankruptcies 单列补充回放的源包和保存文本 SHA-256，原始 verified.json 与 replays 保持不变。已登记的代表文件若丢失应当报错。records.mjs 会从命令恢复每份破产回放，核对起点、终态、时段和资金。有原件时还需逐条对比命令。早期开发归档另报实际保留数量，不承担正式证明。
+
+    node --test harness/m6/qualification/bankruptcy-check.mjs
+
+样例树的 260008.json.gz 是[首轮开发训练](../R50/8d3ced4/train-01/inventory.json)的原始种子包，包含非代表的自然和第 2 章破产，单测核对原有摘要。
