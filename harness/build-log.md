@@ -663,3 +663,5 @@ VF4-A固定实现 d3e0c87d96bf4fe3baa77ab745163d8baa9ca052；实现提交前stag
 2026-12-26 **R15e [a308082](../harness/reviews/m6-r15e-a308082-packet.md)**。两份匹配清单分别走 VERIFIER_UNAVAILABLE、LEGACY_RESOURCE_MISMATCH、MIGRATION_STALE。显式重试后两份资源摘要相符，两次拒绝写入后旧档逐槽不变。Chrome 159 无页面异常。全检 936 项。
 
 2026-12-26 **R51i · 离线交付与练习提示**。增加可选练习路线和落标对照。解压后从第 2 章练习档签约，第 20 条命令冷刷新，再安排两人本地履约，第 32 条交付后再刷新核回执。全程断网，按实际命令和状态哈希比对。全检 936 项。
+
+2026-12-26 **R51i [5ab5538](../harness/reviews/m6-r51i-5ab5538-packet.md)**。Chrome 159 使用 Windows 解压副本测试 527 文件，签约哈希 6a3ceb5a，交付 97ce9c25。第 38 天槽 149 查看回信和信任 +8。含独立玩家提示文件，未放入离线核心清单。全检 936 项。
