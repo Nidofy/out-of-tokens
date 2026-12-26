@@ -1,0 +1,82 @@
+159.0.8154.113
+zh map fallback initial {"tag":"BUTTON","correct":true,"header":false}
+zh map fallback {"n":4,"backward":true,"forward":true}
+zh city fallback initial {"tag":"BUTTON","correct":true,"header":false}
+zh city fallback {"n":3,"backward":true,"forward":true}
+zh directory initial {"tag":"H2","correct":true,"header":false}
+zh directory {"n":11,"backward":true,"forward":true}
+zh campus initial {"tag":"DIALOG","correct":false,"header":false}
+zh saves initial {"tag":"DIALOG","correct":false,"header":false}
+en map fallback initial {"tag":"BUTTON","correct":true,"header":false}
+en map fallback {"n":4,"backward":true,"forward":true}
+en city fallback initial {"tag":"BUTTON","correct":true,"header":false}
+en city fallback {"n":3,"backward":true,"forward":true}
+en directory initial {"tag":"H2","correct":true,"header":false}
+en directory {"n":11,"backward":true,"forward":true}
+en campus initial {"tag":"DIALOG","correct":false,"header":false}
+en saves initial {"tag":"DIALOG","correct":false,"header":false}
+e
+□ Writing
+□ Reasoning
+☑ Creativity
+☑ Media
+Not recruited · ¥1150 · Reputation 16 · Chapter 2
+Eligible · View profile
+Storyboard
+Seedance
+Every shot has a purpose.
+Seedance 1.0
+STUDIO O.T.
+□ Code
+□ Writing
+□ Reasoning
+☑ Creativity
+☑ Media
+Not recruited · ¥1300 · Reputation 19 · Chapter 2
+Not enough reputation
+May stop this period: —
+Team
+Jobs
+Studio
+Journal [
+  'poster-card|Sweet\nGrok\nUnexpec|',
+  'poster-card|Silence\nGLM\nA quie|',
+  'poster-card|Stage\nMiniMax\nPaci|',
+  'poster-card|Storyboard\nSeedanc|',
+  '|Team|',
+  '|Jobs|',
+  '|Studio|',
+  '|Journal|'
+]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'AssertionError [ERR_ASSERTION]: zh campus initial focus',
++   'AssertionError [ERR_ASSERTION]: zh saves initial focus',
++   'AssertionError [ERR_ASSERTION]: en campus initial focus',
++   'AssertionError [ERR_ASSERTION]: en saves initial focus'
++ ]
+- []
+
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/m6-8ab4175-dry/tree/harness/m6/scenarios/metro/focus.mjs:30:12
+    at async run (file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/m6-8ab4175-dry/tree/harness/m6/R15/4d521b0/web-01/surface.mjs:95:3)
+    at async file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/m6-8ab4175-dry/tree/harness/m6/scenarios/metro/focus.mjs:9:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'AssertionError [ERR_ASSERTION]: zh campus initial focus',
+    'AssertionError [ERR_ASSERTION]: zh saves initial focus',
+    'AssertionError [ERR_ASSERTION]: en campus initial focus',
+    'AssertionError [ERR_ASSERTION]: en saves initial focus'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.16.0

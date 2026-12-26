@@ -1,0 +1,24 @@
+{
+  "base": "ef94f4db2449b38ce2fd05e286e22d8bed14566a",
+  "target": "53efc4cb14b0d6df9a1a953c5b1cbb2272929f36",
+  "stage": "R51q",
+  "node": "v24.16.0",
+  "files": [
+    "apps/web/src/alpha-app.tsx",
+    "apps/web/src/dialog.tsx",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/focus.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/scenarios/metro/focus.mjs",
+    "node harness/m6/scenarios/metro/layout.mjs",
+    "node harness/m6/scenarios/metro/life.mjs",
+    "node harness/m6/scenarios/metro/directory.mjs",
+    "node harness/m6/qualification/migration.mjs"
+  ]
+}
