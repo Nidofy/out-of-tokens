@@ -16,7 +16,7 @@ verifyPack(pack,41,'matrix');
 assert.ok(pack.trials.every(x=>!x.error));
 const stamp=prepareStatic(out),rival=await staticEngine(out,stamp);
 const result=study(pack,rival,true);
-const verified=await verifyStudy(pack,result,rival);
+const verified=await verifyStudy(pack,result,rival,true);
 assert.equal(verified.controls,4);
 assert.equal(verified.forks,6);
 assert.ok(verified.swaps>=5);

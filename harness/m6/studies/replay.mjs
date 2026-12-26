@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {gunzipSync} from 'node:zlib';
+import {inputs,position,readStudy} from './inputs.mjs';
+import {readPack} from '../../../apps/sim-cli/dist/city-worker.js';
 import {resolve} from 'node:path';
 import {hash} from '../../../packages/oot-persistence/dist/index.js';
 import {branch,startOf} from './shared.mjs';
@@ -56,7 +56,8 @@ function checkSwap(origin,id,arm,plan,speaker){
 
 // Re-scan eligibility on the recorded cash prefix. These selectors return only
 // public opportunities and plans. Dispatch strictly the commands in the log.
-export function verifyStudy(pack,study,staticDispatch,full=study.full){
+export function verifyStudy(pack,study,staticDispatch,full){
+    assert.equal(typeof full,'boolean','MISSING_ROSTER_EXPECTATION');
     verifyShape(pack,study,full);
     const b2=startOf(pack,'chapter2'),b4=startOf(pack,'chapter4');
     const proof={seed:pack.seed,controls:0,forks:0,swaps:0,unavailable:0};
@@ -93,10 +94,12 @@ export function verifyStudy(pack,study,staticDispatch,full=study.full){
     return proof;
 }
 if(import.meta.main){
-    const [matrix,out,seed]=process.argv.slice(2);
-    const input=name=>JSON.parse(gunzipSync(readFileSync(resolve(name,seed+'.json.gz'))));
-    const pack=input(resolve(matrix,'seeds')),report=input(resolve(out,'branches'));
-    const {stamp}=JSON.parse(readFileSync(resolve(out,'manifest.json'),'utf8'));
-    const engine=await staticEngine(resolve(out),stamp);
-    console.log(await verifyStudy(pack,report,engine));
+    const [matrix,out,raw]=process.argv.slice(2);
+    const {study,panel,branches}=inputs(matrix,out);
+    const i=position(raw,study.request);
+    const {seed,digest}=panel.rows[i];
+    const pack=readPack(matrix,seed,'matrix',digest);
+    const report=readStudy(out,branches.rows[i]);
+    const engine=await staticEngine(resolve(out),study.stamp);
+    console.log(verifyStudy(pack,report,engine,i<48));
 }

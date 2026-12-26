@@ -8,6 +8,7 @@ import {tmpdir} from 'node:os';
 import {gunzipSync,gzipSync} from 'node:zlib';
 import {recorder} from './metrics.mjs';
 import {verifyStudy} from './replay.mjs';
+import {position} from './inputs.mjs';
 import {verifyAll} from './verify-all.mjs';
 import {verifyShape} from './coverage.mjs';
 import {staticEngine} from './ablation.mjs';
@@ -49,7 +50,7 @@ test('a missing control family, re-based reference, altered blind yield or erase
     bad(t=>t.swaps.local.roster.pop());
 });
 test('semantic replay detects a changed counterfactual amount, boundary, missing opportunity or cost',()=>{
-    const reject=(edit,message)=>assert.throws(()=>verifyStudy(pack,change(edit),dispatch),message);
+    const reject=(edit,message)=>assert.throws(()=>verifyStudy(pack,change(edit),dispatch,true),message);
     reject(t=>t.controls.noReuse.delta++,/CONTROL_OBSERVATIONS/);
     reject(t=>t.forks.wide.arms[0].boundaries[1].delta++,/FORK_BOUNDARY/);
     reject(t=>{t.swaps.primary=null;t.coverage.primary='no-eligible-notice'},/MISSING_SWAP/);
@@ -101,14 +102,14 @@ test('same proposal submitted one slot early fails before the outcome check',asy
         game.send(cmd);
     }
     arm.hash=hash(game.state);
-    assert.throws(()=>verifyStudy(pack,altered,dispatch),/SWAP_PROTOCOL/);
+    assert.throws(()=>verifyStudy(pack,altered,dispatch,true),/SWAP_PROTOCOL/);
 });
 
 test('a delayed fork with an immediate start cannot borrow another legal ending',()=>{
     assert.throws(()=>verifyStudy(pack,change(t=>{
         const a=t.forks.narrow.arms;
         a[2]={...a[0],name:'delay'};
-    }),dispatch),/FORK_PROTOCOL/);
+    }),dispatch,true),/FORK_PROTOCOL/);
 });
 
 test('a different legal input tier cannot replace the preselected immediate demo',()=>{
@@ -117,5 +118,22 @@ test('a different legal input tier cannot replace the preselected immediate demo
         assert.equal(first.tier,'standard');
         first.tier='deep';
     });
-    assert.throws(()=>verifyStudy(pack,altered,dispatch),/FORK_PROTOCOL step 0/);
+    assert.throws(()=>verifyStudy(pack,altered,dispatch,true),/FORK_PROTOCOL step 0/);
+});
+
+test('one-seed diagnostics require the independent cohort and the recorded seed position',()=>{
+    const request={first:41,last:120};
+    for(const raw of ['40','121','041','41.0','../41','4e1',undefined])
+        assert.throws(()=>position(raw,request),/SEED_OUTSIDE_STUDY/);
+    assert.equal(position('88',request),47);
+    assert.equal(position('89',request),48);
+    const reduced=change(t=>{
+        t.full=false;
+        t.swaps.local=null;t.swaps.flexible=null;t.swaps.primary.roster=[];
+        t.coverage.local='outside-roster-sample';t.coverage.flexible='outside-roster-sample';
+    });
+    verifyShape(pack,reduced,false);
+    assert.throws(()=>verifyStudy(pack,reduced,dispatch),/MISSING_ROSTER_EXPECTATION/);
+    const i=position(String(pack.seed),request);
+    assert.throws(()=>verifyStudy(pack,reduced,dispatch,i<48),assert.AssertionError);
 });
