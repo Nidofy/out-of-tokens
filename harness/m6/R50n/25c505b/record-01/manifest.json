@@ -1,0 +1,23 @@
+{
+  "base": "6b2eb71fdcb7890ca2b05b83b2eae6efc58a027b",
+  "target": "25c505bb49d6de3a663da4b1b7789fa7799a61be",
+  "stage": "R50n",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-accounts.test.ts",
+    "apps/sim-cli/city-episode.test.ts",
+    "apps/sim-cli/city-market-policy.test.ts",
+    "apps/sim-cli/fixtures/city-four-wp-41.json.gz",
+    "apps/sim-cli/src/city-work-policy.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/scenarios/policy-v1.md"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run apps/sim-cli/city-market-policy.test.ts apps/sim-cli/city-episode.test.ts apps/sim-cli/city-accounts.test.ts apps/sim-cli/city-panel.test.ts apps/sim-cli/city-freeze.test.ts --maxWorkers=2"
+  ]
+}
