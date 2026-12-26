@@ -1,0 +1,14 @@
+metro-60 independent CPU phase probes: 2/30
+metro-120 boundary: sample 25/30
+build-2-checkpoint {"n":30,"p95":40.59999990463257,"maximum":2.0999999046325684,"longTasks":[],"pass":true}
+build-2-boundary {"n":30,"p95":37.40000009536743,"maximum":1.8000001907348633,"longTasks":[],"pass":true}
+guide-1-checkpoint {"n":30,"p95":36.40000009536743,"maximum":2.8000001907348633,"longTasks":[],"pass":true}
+guide-1-boundary {"n":30,"p95":40.200000286102295,"maximum":2.1000003814697266,"longTasks":[],"pass":true}
+restart-60-checkpoint {"n":30,"p95":43.700000286102295,"maximum":3.1000003814697266,"longTasks":[],"pass":true}
+restart-60-boundary {"n":30,"p95":39.10000038146973,"maximum":2.5999999046325684,"longTasks":[],"pass":true}
+metro-window-checkpoint {"n":30,"p95":38.299999713897705,"maximum":3.1999998092651367,"longTasks":[],"pass":true}
+metro-window-boundary {"n":30,"p95":41,"maximum":2.1999998092651367,"longTasks":[],"pass":true}
+metro-60-checkpoint {"n":30,"p95":245.7999997138977,"maximum":5.299999713897705,"longTasks":[],"pass":true}
+metro-60-boundary {"n":30,"p95":244.30000019073486,"maximum":4,"longTasks":[],"pass":true}
+metro-120-checkpoint {"n":30,"p95":395.69999980926514,"maximum":5.799999713897705,"longTasks":[],"pass":true}
+metro-120-boundary {"n":30,"p95":389.8999996185303,"maximum":5.300000190734863,"longTasks":[],"pass":true}
