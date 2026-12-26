@@ -1,6 +1,6 @@
 # R50 / R51　0.17.0 候选冻结
 
-产品基线 04748e1，固定目标 a6a5fc4940432bf698eab095f43bd3afed2d399e。本记录的直接父提交是产品快照。对照 [7 项构建清单与运行身份](../m6/frozen-candidate.json)，[独立解包清单](../m6/R51/a6a5fc4/preflight/snapshot.json)列出 9,957 个文件。此时尚未启用正式种子。
+产品基线 04748e1，固定目标 a6a5fc4940432bf698eab095f43bd3afed2d399e。本记录的直接父提交是产品快照。对照 [7 项构建清单与运行身份](../m6/R51/a6a5fc4/frozen-candidate.json)，[独立解包清单](../m6/R51/a6a5fc4/preflight/snapshot.json)列出 9,957 个文件。此时尚未启用正式种子。
 
 ## 进入冻结的条件
 
