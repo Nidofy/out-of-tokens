@@ -54,7 +54,7 @@ function variant(origin,t,choices,name,end){
     }
     return {name,skipped,boundaries:outcomes,hash:hash(g.state),commands:g.commands};
 }
-export function information(start){
+export function information(start,execute=true){
     const vacancies={wide:null,narrow:null};
     if(!start)return vacancies;
     const end=start.state.absoluteSlot+240;
@@ -67,7 +67,7 @@ export function information(start){
             if(!choices)continue;
             const location=checkpoint(start,g);
             const origin={state:g.state,index:g.index,inSlot:g.inSlot};
-            const arms=['immediate','informed','delay'].map(name=>variant(origin,t,choices,name,end));
+            const arms=execute?['immediate','informed','delay'].map(name=>variant(origin,t,choices,name,end)):[];
             vacancies[size]={location,id:t.tenderId,client:t.orgId,template:t.templateId,focus:choices.focus,
                 range:t.priceRangePermille,begin:value(g.state),arms};
         }

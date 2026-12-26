@@ -2,6 +2,7 @@
 // Additional strata are descriptive and never enter the Holm family.
 import assert from 'node:assert/strict';
 import {generator,resample,describe} from '../../../apps/sim-cli/dist/city-statistics.js';
+import {verifyShape} from './coverage.mjs';
 import {recruitment} from './recruitment.mjs';
 import {c} from './shared.mjs';
 const allActors=[...new Set(c.versions.map(x=>x.character))].sort();
@@ -19,7 +20,7 @@ const weightKeys=['advance','net','incident','event','earned','outstanding','ret
 
 export function recorder(){
     const roles={},economy={},markets={},pairs={},chapterPairs={},strata={},costs={},noMember={};
-    const informed={},choices={},examples={},roster={},failed={},coverage={},counterExamples={};
+    const availability={},informed={},choices={},examples={},roster={},failed={},coverage={},counterExamples={};
     let count=0,previous=0;
     function paired(table,k,seed,a,b){
         const obs=table[k]??=[];
@@ -222,6 +223,8 @@ export function recorder(){
     function compare(pack,record){
         assert.equal(pack.seed,record.seed);
         assert.ok(pack.seed>previous);
+        verifyShape(pack,record,count<48);
+        for(const [key,outcome] of Object.entries(record.coverage))update(availability,key+'/'+outcome);
         previous=pack.seed;count++;
         const {seed,controls,refs,forks,swaps}=record;
         for(const t of pack.trials)trial(t);
@@ -269,7 +272,7 @@ export function recorder(){
                 negative:values.filter(x=>x<0).length,missing:count-values.length};
         };
         return {n:count,controls:mapValues(pairs,pairedResult),stratified:mapValues(chapterPairs,pairedResult),
-            choices,failed,roster,examples,counterExamples,informed:mapValues(informed,finish),
+            availability,choices,failed,roster,examples,counterExamples,informed:mapValues(informed,finish),
             economy:mapValues(economy,finish),markets:mapValues(markets,finish),roles,costs:mapValues(costs,finish),
             byClient:mapValues(strata,finish),noMember,ordinary:mapValues(coverage,finish)};
     }

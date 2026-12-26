@@ -13,14 +13,13 @@ import {c,startOf} from './shared.mjs';
 import {ablations,prepareStatic,staticEngine} from './ablation.mjs';
 import {information} from './triptych.mjs';
 import {sensitivity} from './sensitivity.mjs';
+import {coverage,references,verifyShape} from './coverage.mjs';
 
 export function study(pack,staticDispatch,full){
     verifyOrigins(c,pack);
     const start=startOf(pack,'chapter2'),late=startOf(pack,'chapter4');
     const controls=ablations(pack,start,staticDispatch),forks=information(start),swaps=sensitivity(late,full);
-    const refs=Object.fromEntries(pack.trials.filter(x=>x.scenario==='chapter2')
-        .map(x=>[x.policy,x.score?.delta??null]));
-    return {seed:pack.seed,refs,controls,forks,swaps};
+    return {seed:pack.seed,refs:references(pack),full,controls,forks,swaps,coverage:coverage(pack,forks,swaps,full)};
 }
 
 async function run(source,out,workers){
@@ -78,9 +77,11 @@ if(parentPort){
     parentPort.on('message',({seed,digest})=>{
         const now=performance.now();
         const pack=readPack(source,seed,'matrix',digest);
-        const data=study(pack,staticDispatch,seed-first<48);
+        const full=seed-first<48;
+        const data=study(pack,staticDispatch,full);
         const bytes=gzipSync(JSON.stringify(data),{level:3});
         writeFileSync(join(out,'branches',seed+'.json.gz'),bytes,{flag:'wx',flush:true});
+        verifyShape(pack,data,full);
         parentPort.postMessage({seed,digest:fingerprint(bytes),ms:Math.round(performance.now()-now)});
     });
 }else if(import.meta.main)await run(resolve(process.argv[2]),resolve(process.argv[3]),Number(process.argv[4]??1));

@@ -45,7 +45,7 @@ export function checkMatrix(m,current,finished,rows,queues,freeze){
     assert.deepEqual(freeze.subject,{...current,candidate:m.candidate});
     for(const key of Object.keys(freeze.subject))assert.deepEqual(m[key],freeze.subject[key],key);
 }
-export function verifySource(m,current,finished,rows){
+export function verifySource(m,current,finished,rows,reporting=false){
     const formal=m.request.use==='formal';
     const proof=formal?JSON.parse(readFileSync(releaseFile,'utf8')):null;
     checkMatrix(m,current,finished,rows,verifyRegistry().queues,proof);
@@ -65,7 +65,7 @@ export function verifySource(m,current,finished,rows){
         assert.equal(list.length,files);
         assert.equal(hash(list.map(f=>[f,fingerprint(readFileSync(join(dist,f)))])),sum,base);
     }
-    assert.equal(git('log','--all','-1','--format=%H','--',claim),'','FORMAL_STUDY_CONSUMED');
+    if(!reporting)assert.equal(git('log','--all','-1','--format=%H','--',claim),'','FORMAL_STUDY_CONSUMED');
 }
 export function claimOnce(file,meta){
     writeFileSync(file,JSON.stringify(meta,null,2)+'\n',{flag:'wx',flush:true});

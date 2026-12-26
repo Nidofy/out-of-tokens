@@ -2,11 +2,11 @@
 import assert from 'node:assert/strict';
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
-import {gunzipSync} from 'node:zlib';
+import {verifySource} from './source.mjs';
+import {identity} from '../../../apps/sim-cli/dist/city-batch.js';
 import {fingerprint,readPack} from '../../../apps/sim-cli/dist/city-worker.js';
 import {recorder} from './metrics.mjs';
-import {verifyStudy} from './replay.mjs';
-import {staticEngine} from './ablation.mjs';
+import {readStudy,verifyAll} from './verify-all.mjs';
 
 const [matrix,out,report]=process.argv.slice(2).map(x=>resolve(x));
 const data=(p,name)=>JSON.parse(readFileSync(join(p,name+'.json'),'utf8'));
@@ -34,16 +34,15 @@ const queue=p=>{
 };
 const panel=queue(matrix),branches=queue(out);
 assert.equal(panel.digest,study.sourceJournal);
+verifySource(input,identity(),data(matrix,'completion'),panel.rows,true);
 mkdirSync(report);
-const record=recorder(),replayed=[];
-const rival=await staticEngine(out,study.stamp);
+const record=recorder();
+const replayed=await verifyAll(matrix,out,report,study,panel.rows,branches.rows,study.workers);
 for(const [i,{seed,digest}] of panel.rows.entries()){
     const pack=readPack(matrix,seed,'matrix',digest);
-    const bytes=readFileSync(join(out,'branches',seed+'.json.gz'));
-    assert.equal(fingerprint(bytes),branches.rows[i].digest);
-    const trial=JSON.parse(gunzipSync(bytes));
+    const trial=readStudy(out,branches.rows[i]);
+    assert.equal(replayed[i].seed,seed);
     record.compare(pack,trial);
-    if(i===0||i===Math.floor(n/2)||i===n-1)replayed.push(await verifyStudy(pack,trial,rival));
 }
 const result=record.summary();
 const inventory={source:study.source,study:study.study,request:study.request,n,

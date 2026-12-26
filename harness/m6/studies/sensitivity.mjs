@@ -15,7 +15,7 @@ function choice(b,t){
 function simulate(origin,t,plan,fixedSpeaker){
     const g=branch(origin);
     const {style,tier,team,pricePermille,optionId}=plan,id=t.tenderId;
-    const reject=reason=>({legal:false,reason,plan,commands:g.commands});
+    const reject=reason=>({legal:false,reason,plan,commands:g.commands,hash:hash(g.state)});
     const draft={style,tier,team},pilot=g.board.preview('demo',{...preview(t),...draft});
     if(!pilot.legal)return reject(pilot.error);
     if(pilot.constraints.some(x=>x.reason==='DEMO_TOO_LATE'))return reject('INSUFFICIENT_TIME');
@@ -48,7 +48,7 @@ function simulate(origin,t,plan,fixedSpeaker){
     return {legal:true,plan,speaker:speaker.id,cost,units,actorSlots:ledger.length,commands:g.commands,
         ...result(g,id),hash:hash(g.state)};
 }
-function compare(start,g,b,t,plan,full){
+function compare(start,g,b,t,plan,full,execute){
     const origin={state:g.state,index:g.index,inSlot:g.inSlot};
     const pool=free(b.view,t),other=pool.find(a=>a.id!==plan.team[0].character);
     const price=plan.pricePermille===t.pricing.max?t.pricing.min:t.pricing.max;
@@ -59,14 +59,17 @@ function compare(start,g,b,t,plan,full){
         answer:{...plan,optionId:'accept-scope'},
         team:{...plan,team:[...plan.team,member(other)]},
     };
+    const meta={location:checkpoint(start,g),id:t.tenderId,client:t.orgId,template:t.templateId,
+        recruited:b.view.actors.map(a=>a.id),eligible:pool.map(a=>a.id)};
+    const rosterPlans=full?pool.map(a=>({...plan,team:[member(a)]})):[];
+    if(!execute)return {...meta,variations,rosterPlans};
     const reference=simulate(origin,t,plan);
     const run=x=>simulate(origin,t,x,reference.speaker);
     const trials=Object.fromEntries(Object.entries(variations).map(([name,x])=>[name,x===plan?reference:run(x)]));
-    const roster=full?pool.map(a=>run({...plan,team:[member(a)]})):[];
-    return {location:checkpoint(start,g),id:t.tenderId,client:t.orgId,template:t.templateId,
-        recruited:b.view.actors.map(a=>a.id),eligible:pool.map(a=>a.id),trials,roster};
+    const roster=rosterPlans.map(run);
+    return {...meta,trials,roster};
 }
-export function sensitivity(start,full){
+export function sensitivity(start,full,execute=true){
     const sampled={primary:null,local:null,flexible:null};
     if(!start)return sampled;
     onCash(start,(b,g)=>{
@@ -76,7 +79,7 @@ export function sensitivity(start,full){
             if(sampled[kind]||t.kind!=='public')continue;
             const plan=choice(b,t);
             if(!plan)continue;
-            const test=compare(start,g,b,t,plan,full);
+            const test=compare(start,g,b,t,plan,full,execute);
             if(!sampled.primary)sampled.primary=test;
             if(full)sampled[kind]=test;
             if(!full||sampled.local&&sampled.flexible)return true;
