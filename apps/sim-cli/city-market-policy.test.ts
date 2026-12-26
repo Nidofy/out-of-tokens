@@ -1,11 +1,14 @@
 import {expect,test} from 'vitest';
-import {createInitialState} from 'oot-core';
+import {createInitialState,dispatchCommand} from 'oot-core';
 import type {CityCommand} from 'oot-core';
 import {loadCityCandidate} from 'oot-content';
-import {hash} from 'oot-persistence';
+import {hash,replay} from 'oot-persistence';
+import {observeDecisions} from 'oot-platform';
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
 import {chapterStarts,episode} from './src/city-episode.js';
 import {policies} from './src/city-work-policy.js';
-import {draft,policyFor} from './src/city-market-policy.js';
+import {draft,prepare,policyFor} from './src/city-market-policy.js';
 const c=loadCityCandidate();
 const b2=chapterStarts(c,createInitialState(c,41),2).starts.get(2)!;
 
@@ -54,18 +57,20 @@ test('B01 · removing investigation or relationship preferences restores the bli
 },15000);
 
 test('B01 · a four-WP demo with zero template saving is still proposed without spending a use',()=>{
-    let seen=0;
-    const result=episode(c,b2,96,policyFor('blind'),(_s,cmd,r,b)=>{
-        if(cmd.type!=='city'||cmd.action!=='start-demo')return;
-        const t=b.city!.tenders.find(x=>x.tenderId===cmd.tenderId)!;
-        if(t.templateId!=='infra-index'||!t.asset?.remaining)return;
-        const plan={...draft(t),team:cmd.team,tier:cmd.tier,style:cmd.style};
-        expect(b.preview('demo',{...plan,assetId:t.asset.id}).error).toBe('ASSET_NO_SAVING');
-        expect(b.preview('demo',plan)).toMatchObject({legal:true,targetWP:4});
-        expect(cmd.assetId).toBeUndefined();
-        expect(r.state.campaign!.city!.assets[t.asset.id]!.remaining).toBe(t.asset.remaining);
-        seen++;
-    });
-    expect(result.reason).toBe('limit');
-    expect(seen).toBe(1);
+    // Preserve the historical pre-fix opportunity even when the ordinary
+    // strategy, chapter transitions and subsequent tenders change.
+    const file=new URL('./fixtures/city-four-wp-41.json.gz',import.meta.url);
+    const {seed,commands,expected}=JSON.parse(gunzipSync(readFileSync(file)).toString('utf8'));
+    const state=replay(c,seed,commands),b=observeDecisions(state,c,commands.length);
+    const t=b.city!.tenders.find(x=>x.tenderId===expected.tenderId)!;
+    expect([state.absoluteSlot,t.templateId]).toEqual([174,'infra-index']);
+    const cmd=prepare(b,t,'blind')!;
+    expect(cmd).toEqual(expected);
+    const plan={...draft(t),team:cmd.team,tier:cmd.tier,style:cmd.style};
+    expect(b.preview('demo',{...plan,assetId:t.asset!.id}).error).toBe('ASSET_NO_SAVING');
+    expect(b.preview('demo',plan)).toMatchObject({legal:true,targetWP:4});
+    expect(cmd.assetId).toBeUndefined();
+    const r=dispatchCommand(state,cmd,c);
+    expect(r.error).toBeNull();
+    expect(r.state.campaign!.city!.assets[t.asset!.id]!.remaining).toBe(t.asset!.remaining);
 },15000);

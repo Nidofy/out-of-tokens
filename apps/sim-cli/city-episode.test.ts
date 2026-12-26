@@ -3,7 +3,7 @@ import {createInitialState,dispatchCommand} from 'oot-core';
 import {loadCityCandidate} from 'oot-content';
 import {hash} from 'oot-persistence';
 import {cash,chapterStarts,episode,root} from './src/city-episode.js';
-import {decisionLimit} from './src/city-work-policy.js';
+import {decideWork,decisionLimit} from './src/city-work-policy.js';
 
 const c=loadCityCandidate(),initial=createInitialState(c,41);
 test('B01 · ordinary campaign reaches three genuine forks, no city bid or borrowing',()=>{
@@ -41,3 +41,17 @@ test('B01 · terminal cases, failure and decision cap include last command witho
     const stopped=chapterStarts(c,{...initial,bankrupt:true});
     expect([stopped.starts.size,stopped.run.reason,stopped.run.commands.length]).toEqual([0,'bankrupt',0]);
 });
+
+test.each(['risk','warm'] as const)('B01 · %s can reach chapter four on ordinary work without early overtime',policy=>{
+    const run=episode(c,root(initial),480,b=>decideWork(b,policy),(s,cmd,r,b)=>{
+        if(cmd.type==='loan'||cmd.type==='city'||cmd.type==='restart'||r.error)
+            throw Error(r.error??cmd.type);
+        if(cmd.type!=='overtime')return;
+        expect(policy).toBe('risk');
+        expect(s.campaign!.chapter).toBeGreaterThanOrEqual(2);
+        expect(b.view.jobs.some(j=>j.status==='working'&&j.deadline<=s.absoluteSlot+1&&
+            j.team.some(m=>m.role==='worker'&&m.character===cmd.character))).toBe(true);
+    },4);
+    expect(run.reason).toBe('reached');
+    expect(run.state.campaign!.chapter).toBe(4);
+},15000);

@@ -68,13 +68,13 @@ export function assignment(v:View,j:Card,policy:Policy,min=1,local=false,require
                 const count=n+Number(!!reviewer);
                 if(count<min)continue;
                 const quality=weighted/total+(reviewer?.match??0)/10-j.hidden*8;
-                const capacity=total*turn,missing=Math.max(0,j.work-capacity);
+                const capacity=total*turn*1.05,missing=Math.max(0,j.work-capacity);
                 const qMargin=quality-target;
-                if(!required&&(missing>0||qMargin<0))continue;
+                if(!required&&(missing>0||qMargin<(j.id.startsWith('project:')?0:3)))continue;
                 const slots=Math.max(1,Math.ceil(j.work/total));
                 const gross=j.reward* Math.min(1.15,.95+qMargin*.008);
-                const value=(gross-cost*slots)/(Math.max(1,slots*count))+
-                    Math.min(6,qMargin)*10-Math.max(0,-qMargin)*100-missing*40-
+                const value=(gross-cost*slots)/(Math.max(1,slots*(1+0.25*(count-1))))+
+                    Math.min(10,qMargin)*18+(reviewer&&qMargin<15?45:0)-Math.max(0,-qMargin)*100-missing*40-
                     (j.delivery==='retainer'?count*35:0);
                 if(best&&best.value>=value)continue;
                 best={team:[...workers.map(x=>member(x.a)),...(reviewer?[member(reviewer.a,'reviewer')]:[])],
@@ -125,7 +125,7 @@ const upgrades=['gpt','kimi','gemini','claude','llama','mistral','bluewhale','qw
 const tools=['vllm','search','rag','prompt','analyst','sandbox','autotest','ci','explain',
     'management','crm','contract','tokenbank','versioncontrol','compact','filter','monitor'];
 function upgrade(v:View):Command|undefined{
-    const p=v.campaign!,cash=spendable(v),cat=v.catalog!;
+    const p=v.campaign!,cash=spendable(v)-1400,cat=v.catalog!;
     const duo=v.living.duos.find(d=>d.canUnlock);
     if(duo)return campaign('duo',duo.id);
     for(const id of upgrades){
@@ -134,6 +134,10 @@ function upgrade(v:View):Command|undefined{
         const best=[...cat.versions].reverse().find(x=>x.character===id&&p.unlocked.includes(x.id));
         if(best&&a.version!==best.id)return campaign('switch',a.id,best.id);
     }
+    const buffer=Math.min(v.cash,v.liquidCash-reserve(v));
+    const tool=cat.software.find(t=>t.id==='vllm')!;
+    if(!p.software.includes(tool.id)&&p.research>=tool.research&&buffer>=tool.cost&&
+        tool.requires.every(x=>p.software.includes(x)))return campaign('software',tool.id);
     if(cash<180)return;
     if(p.chapter>=2&&p.hardware.network<2&&cash>=[600,1800][p.hardware.network]!)
         return campaign('hardware','network');
@@ -171,8 +175,8 @@ function assignAccepted(b:Board,policy:Policy):Command|undefined{
 
 function night(v:View,policy:Policy):Command|undefined{
     const p=v.campaign!;
-    if(policy==='risk'){
-        for(const j of v.jobs.filter(j=>j.status==='working'&&j.deadline<=v.absoluteSlot+4)){
+    if(policy==='risk'&&p.chapter>=2){
+        for(const j of v.jobs.filter(j=>j.status==='working'&&j.deadline<=v.absoluteSlot+(cityJob(j)?4:1))){
             for(const m of j.team.filter(m=>m.role==='worker')){
                 const a=v.actors.find(a=>a.id===m.character)!;
                 if(a.energy>=30&&a.busyUntil<=v.absoluteSlot&&!v.overtime.includes(a.id))
@@ -185,7 +189,7 @@ function night(v:View,policy:Policy):Command|undefined{
         (a.location==='library'||a.location==='canteen')).sort((a,b)=>
         Number(b.location===p.scene)-Number(a.location===p.scene)||byId(a,b));
     const hungry=free.filter(a=>p.relations[a.id]!.hunger>=(policy==='warm'?50:60));
-    const next=spendable(v)>=30?hungry[0]:undefined;
+    const next=v.liquidCash-reserve(v)>=30?hungry[0]:undefined;
     if(next)return p.scene===next.location?campaign('meal',next.id):visit(next.location);
     const student=free.find(a=>a.location==='library'&&a.energy>=45);
     if(student&&p.research<36)return p.scene==='library'?campaign('study',student.id):visit('library');
@@ -204,7 +208,7 @@ const chapterPriority=(v:View,j:Card)=>j.id.startsWith('project:')?4:
 function takeJob(v:View,policy:Policy):Command|undefined{
     const p=v.campaign!,crew=available(v,policy==='warm'?55:20);
     const busy=committed(v).filter(j=>!cityJob(j));
-    if(busy.length>=(policy==='warm'?1:2)||!crew.length||!seats(v,'work'))return;
+    if(busy.length>=(policy==='warm'&&v.liquidCash>7000&&!busy.some(j=>j.delivery==='retainer')?1:2)||!crew.length||!seats(v,'work'))return;
     const project=v.projects.find(d=>d.id==='incubator'&&!d.completed&&p.chapter===d.chapter);
     if(project){
         if(!project.route)return campaign('project-start',project.id,'guide');
@@ -221,7 +225,7 @@ function takeJob(v:View,policy:Policy):Command|undefined{
         const priority=chapterPriority(v,j);
         const plan=assignment(v,j,policy);
         if(!plan&&!j.hidden)return [];
-        const value=(plan?.value??j.reward/Math.max(1,j.work)*3)-j.hidden*35;
+        const value=(plan?.value??j.reward/Math.max(1,j.work)*3)-j.hidden*65;
         return [{j,priority,value,plan}];
     }).sort((a,b)=>b.priority-a.priority||b.value-a.value||
         order(a.j.template,b.j.template)||byId(a.j,b.j));

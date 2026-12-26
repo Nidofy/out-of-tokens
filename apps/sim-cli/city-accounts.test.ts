@@ -1,4 +1,7 @@
 import {expect,test} from 'vitest';
+import {gunzipSync} from 'node:zlib';
+import {readFileSync} from 'node:fs';
+import type {Command} from 'oot-core';
 import {createInitialState,dispatchCommand} from 'oot-core';
 import {loadCityCandidate} from 'oot-content';
 import {accounts,cents} from './src/city-accounts.js';
@@ -54,8 +57,22 @@ test('B01 · the 28-entry news feed cannot truncate decisions or double charge o
 
 test('B01 · first two completed jobs on a fresh campaign include non-city deliveries',()=>{
     const m=meters(c,initial);
-    const run=episode(c,root(initial),16,policyFor('cash'),m.audit);
+    const file=new URL('./fixtures/city-four-wp-41.json.gz',import.meta.url);
+    const fixture:{seed:number;commands:Command[]}=JSON.parse(gunzipSync(readFileSync(file)).toString());
+    expect(fixture.seed).toBe(41);
+    let index=0;
+    const run=episode(c,root(initial),16,()=>fixture.commands[index++]!,m.audit);
+    expect([run.reason,index]).toEqual(['limit',33]);
     const d=m.finish(run).details;
     expect(d.completed.map(x=>[x.slot,x.kind])).toEqual([[6,'ordinary'],[14,'ordinary']]);
+    expect(d.deliveries).toHaveLength(0);
+});
+
+test('B01 · the second training policy records both ordinary completions before any tender',()=>{
+    const m=meters(c,initial);
+    const run=episode(c,root(initial),18,policyFor('cash'),m.audit);
+    expect(run.reason).toBe('limit');
+    const d=m.finish(run).details;
+    expect(d.completed.map(x=>[x.slot,x.kind])).toEqual([[2,'ordinary'],[17,'ordinary']]);
     expect(d.deliveries).toHaveLength(0);
 });
