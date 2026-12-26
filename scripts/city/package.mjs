@@ -81,6 +81,8 @@ add('start.cmd',['@echo off','setlocal','if /i "%~1"=="--check" goto check',
 const guide=readFileSync(join(here,'README.txt'),'utf8').replaceAll('\r','').trimEnd();
 add('README.txt','\uFEFF'+guide.replaceAll('\n','\r\n')+'\r\n\r\n'+
     (preview?'内部预检包 · ':'')+'源代码提交 '+candidate+'\r\n');
+const practice=readFileSync(join(here,'first-tender.txt'),'utf8').replaceAll('\r','').trimEnd();
+add('examples/first-tender.txt','\uFEFF'+practice.replaceAll('\n','\r\n')+'\r\n');
 const sources=notices(add,sha);
 const metadata={schemaVersion:1,sourceCommit:candidate,engineVersion,contentVersion:c.version,
     contentHash,rulesHash,webHash,cacheKey:site.key,coreBytes,deferredBytes,

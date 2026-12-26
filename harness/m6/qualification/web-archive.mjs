@@ -107,6 +107,26 @@ async function play(name){
             await page.keyboard.press('m');await click('.map-dialog [data-open-city]');
             await click('[data-tender="city:1:1"]');await show('[data-result=signed]');
             result.signedAt=index+1;
+            await cmd('assign');await show('.commission-log');
+            await click('button.stage-hub-advance');
+            for(const actor of ['Kimi','Qwen']){
+                const field='select[aria-label^="'+actor+' "]';
+                await page.selectOption(field+':has(option[value=worker])','worker');
+                assert.equal(await page.locator(field+':has(option[value=local])').inputValue(),'local');
+            }
+            await click('.commission-detail button.primary:visible');await show('[data-modal=closed]');
+            await click('.advance-period');await click('.ui2-choice-card');
+            for(let i=0;i<7;i++)await click('.advance-period');
+            await page.keyboard.press('2');await click('.commission-card');
+            await click('.commission-detail button.primary:visible');await show('.ui2-delivery-dialog');
+            await click('.ui2-delivery-dialog .dialog-head button');await show('[data-modal=closed]');
+            await restored(page,expected);
+            await page.reload();await show('.advance-period:enabled');await restored(page,expected);
+            await click('.studio-dock button:nth-child(2)');await show('[data-modal=open]');
+            await click('.commission-directory [data-open-city]');await click('[data-tender="city:1:1"]');
+            await show('[data-result=fulfilled]');await shot('fulfilled');
+            result.deliveredAt=expected.commands.length;
+            result.deliveredHash=expected.stateHash;
         }
         outcomes.push(result);
         console.log(result);
