@@ -1,0 +1,89 @@
+159.0.8154.113
+success-zh-1280 32 commands 149 CLI 97ce9c25996060b0d7fc465cace9d971692f5062f8752e7b7dcc9efc0dba9a77
+success-zh-1280 light seal 7.11 (218) edge 6.00 (704) reply 7.10 (607) amount 7.10 (136) total 7.10 (410) detail 11.97 (259)
+breach-zh-1280 43 commands 163 CLI acfb3d855add5c59ccd83ab7cdd6b067c3404334d708940fe39f1711dedc265e
+breach-zh-1280 light seal 6.40 (215) edge 6.40 (110) amount 6.63 (155) total 6.63 (394)
+failure-zh-1280 19 commands 140 CLI 4bed553df0ad4d776b594b8d409945527123cbea8ab276a16e8565aa4381e380
+failure-zh-1280 light seal 6.40 (136) edge 6.40 (68)
+success-zh-390 32 commands 149 CLI 97ce9c25996060b0d7fc465cace9d971692f5062f8752e7b7dcc9efc0dba9a77
+success-zh-390 light seal 7.11 (225) edge 5.90 (712) reply 7.10 (628) amount 7.10 (141) total 7.10 (391) detail 11.97 (260)
+breach-zh-390 43 commands 163 CLI acfb3d855add5c59ccd83ab7cdd6b067c3404334d708940fe39f1711dedc265e
+breach-zh-390 light seal 6.40 (223) edge 6.40 (114) amount 6.63 (157) total 6.63 (371)
+failure-zh-390 19 commands 140 CLI 4bed553df0ad4d776b594b8d409945527123cbea8ab276a16e8565aa4381e380
+failure-zh-390 light seal 6.40 (143) edge 6.40 (72)
+success-en-1280 32 commands 149 CLI 97ce9c25996060b0d7fc465cace9d971692f5062f8752e7b7dcc9efc0dba9a77
+success-en-1280 dark seal 7.11 (219) edge 1.77 (480) reply 7.00 (296) amount 7.20 (117) total 7.20 (490) detail 10.56 (162)
+breach-en-1280 43 commands 163 CLI acfb3d855add5c59ccd83ab7cdd6b067c3404334d708940fe39f1711dedc265e
+breach-en-1280 dark seal 8.17 (318) edge 8.17 (195) amount 5.92 (141) total 5.92 (469)
+failure-en-1280 19 commands 140 CLI 4bed553df0ad4d776b594b8d409945527123cbea8ab276a16e8565aa4381e380
+failure-en-1280 dark seal 8.17 (287) edge 8.17 (180)
+success-en-390 32 commands 149 CLI 97ce9c25996060b0d7fc465cace9d971692f5062f8752e7b7dcc9efc0dba9a77
+success-en-390 dark seal 7.11 (218) edge 1.77 (488) reply 7.00 (281) amount 7.20 (129) total 7.20 (456) detail 10.56 (154)
+breach-en-390 43 commands 163 CLI acfb3d855add5c59ccd83ab7cdd6b067c3404334d708940fe39f1711dedc265e
+breach-en-390 dark seal 8.17 (313) edge 8.17 (196) amount 5.92 (143) total 5.92 (452)
+failure-en-390 19 commands 140 CLI 4bed553df0ad4d776b594b8d409945527123cbea8ab276a16e8565aa4381e380
+failure-en-390 dark seal 8.17 (286) edge 8.17 (184)
+· Research, proof or quality requirement unmet
+
+Offline run verified
+
+4 person-slots · ¥5.60 · 0 T
+
+Local capacity 120 U · Cloud balance 180 + 0 T
+Recent demo usage
+Not selected
+
+For next time · Improve demo quality by changing the team.
+
+Spent · 4 person-slots · ¥5.60 · 0 T
+Verified evidence
+Our score 78
+Selected · Artisan Geek Lab · 79
+Browse opportunities [
+  '|Jobs|',
+  '|Studio|',
+  '|Journal|',
+  '|×|Close',
+  '|Directory|',
+  'metro-language|中文|',
+  '|Advance|',
+  '|Browse opportuniti|'
+]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   [
++     'success-en-1280',
++     'edge',
++     480,
++     1.7697642586422981
++   ],
++   [
++     'success-en-390',
++     'edge',
++     488,
++     1.7697642586422981
++   ]
++ ]
+- []
+
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/m6/qualification/pixels.mjs:106:16
+    at async run (file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/m6/R15/4d521b0/web-01/surface.mjs:95:3)
+    at async file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/m6/qualification/pixels.mjs:99:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    [ 'success-en-1280', 'edge', 480, 1.7697642586422981 ],
+    [ 'success-en-390', 'edge', 488, 1.7697642586422981 ]
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.16.0

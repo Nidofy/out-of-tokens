@@ -1,0 +1,19 @@
+{
+  "base": "398db290d0a71e0eb9e77ac6c6e86c24072ca665",
+  "target": "c4d01f98dec7cebade3d22fc2501353a912b6ce3",
+  "stage": "R51k",
+  "node": "v24.16.0",
+  "files": [
+    "apps/web/src/city.css",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/pixels.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/qualification/pixels.mjs ../artifacts/m6-017-r51k-pixels-02"
+  ]
+}

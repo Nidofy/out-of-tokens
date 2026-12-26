@@ -1,0 +1,2106 @@
+{
+  "pages": [
+    {
+      "id": "success-zh-1280",
+      "theme": "light",
+      "lang": "zh-CN",
+      "dpr": 1,
+      "overflow": 0,
+      "tender": "city:1:1",
+      "outcome": "fulfilled",
+      "commands": 32,
+      "hash": "97ce9c25996060b0d7fc465cace9d971692f5062f8752e7b7dcc9efc0dba9a77"
+    },
+    {
+      "id": "breach-zh-1280",
+      "theme": "light",
+      "lang": "zh-CN",
+      "dpr": 1,
+      "overflow": 0,
+      "tender": "city:1:1",
+      "outcome": "failed",
+      "commands": 43,
+      "hash": "acfb3d855add5c59ccd83ab7cdd6b067c3404334d708940fe39f1711dedc265e"
+    },
+    {
+      "id": "failure-zh-1280",
+      "theme": "light",
+      "lang": "zh-CN",
+      "dpr": 1,
+      "overflow": 0,
+      "tender": "city:1:1",
+      "outcome": "not-selected",
+      "commands": 19,
+      "hash": "4bed553df0ad4d776b594b8d409945527123cbea8ab276a16e8565aa4381e380"
+    },
+    {
+      "id": "success-zh-390",
+      "theme": "light",
+      "lang": "zh-CN",
+      "dpr": 1,
+      "overflow": 0,
+      "tender": "city:1:1",
+      "outcome": "fulfilled",
+      "commands": 32,
+      "hash": "97ce9c25996060b0d7fc465cace9d971692f5062f8752e7b7dcc9efc0dba9a77"
+    },
+    {
+      "id": "breach-zh-390",
+      "theme": "light",
+      "lang": "zh-CN",
+      "dpr": 1,
+      "overflow": 0,
+      "tender": "city:1:1",
+      "outcome": "failed",
+      "commands": 43,
+      "hash": "acfb3d855add5c59ccd83ab7cdd6b067c3404334d708940fe39f1711dedc265e"
+    },
+    {
+      "id": "failure-zh-390",
+      "theme": "light",
+      "lang": "zh-CN",
+      "dpr": 1,
+      "overflow": 0,
+      "tender": "city:1:1",
+      "outcome": "not-selected",
+      "commands": 19,
+      "hash": "4bed553df0ad4d776b594b8d409945527123cbea8ab276a16e8565aa4381e380"
+    },
+    {
+      "id": "success-en-1280",
+      "theme": "dark",
+      "lang": "en",
+      "dpr": 1,
+      "overflow": 0,
+      "tender": "city:1:1",
+      "outcome": "fulfilled",
+      "commands": 32,
+      "hash": "97ce9c25996060b0d7fc465cace9d971692f5062f8752e7b7dcc9efc0dba9a77"
+    },
+    {
+      "id": "breach-en-1280",
+      "theme": "dark",
+      "lang": "en",
+      "dpr": 1,
+      "overflow": 0,
+      "tender": "city:1:1",
+      "outcome": "failed",
+      "commands": 43,
+      "hash": "acfb3d855add5c59ccd83ab7cdd6b067c3404334d708940fe39f1711dedc265e"
+    },
+    {
+      "id": "failure-en-1280",
+      "theme": "dark",
+      "lang": "en",
+      "dpr": 1,
+      "overflow": 0,
+      "tender": "city:1:1",
+      "outcome": "not-selected",
+      "commands": 19,
+      "hash": "4bed553df0ad4d776b594b8d409945527123cbea8ab276a16e8565aa4381e380"
+    },
+    {
+      "id": "success-en-390",
+      "theme": "dark",
+      "lang": "en",
+      "dpr": 1,
+      "overflow": 0,
+      "tender": "city:1:1",
+      "outcome": "fulfilled",
+      "commands": 32,
+      "hash": "97ce9c25996060b0d7fc465cace9d971692f5062f8752e7b7dcc9efc0dba9a77"
+    },
+    {
+      "id": "breach-en-390",
+      "theme": "dark",
+      "lang": "en",
+      "dpr": 1,
+      "overflow": 0,
+      "tender": "city:1:1",
+      "outcome": "failed",
+      "commands": 43,
+      "hash": "acfb3d855add5c59ccd83ab7cdd6b067c3404334d708940fe39f1711dedc265e"
+    },
+    {
+      "id": "failure-en-390",
+      "theme": "dark",
+      "lang": "en",
+      "dpr": 1,
+      "overflow": 0,
+      "tender": "city:1:1",
+      "outcome": "not-selected",
+      "commands": 19,
+      "hash": "4bed553df0ad4d776b594b8d409945527123cbea8ab276a16e8565aa4381e380"
+    }
+  ],
+  "rows": [
+    {
+      "id": "success-zh-1280",
+      "label": "seal",
+      "selector": ".metro-seal > span",
+      "clip": {
+        "x": 177,
+        "y": 223,
+        "width": 64,
+        "height": 24
+      },
+      "ref": [
+        143,
+        45,
+        25
+      ],
+      "text": "履约完成",
+      "width": 64,
+      "count": 218,
+      "min": 7.114937627500195,
+      "peak": 7.114937627500195,
+      "closest": 0,
+      "example": {
+        "x": 25,
+        "y": 4,
+        "ink": [
+          143,
+          45,
+          25
+        ],
+        "base": [
+          244,
+          239,
+          217
+        ]
+      },
+      "height": 24,
+      "limit": 4.5,
+      "pass": true,
+      "image": "bc170c39fa1b931760f7cdca6e156cfec1fc69c4d7832fa1526cde2a5cc46a0f",
+      "backdrop": "5b9d0b88fe7075d0644394e7c46bb3557373f9831991560169a0609d24f482c6"
+    },
+    {
+      "id": "success-zh-1280",
+      "label": "edge",
+      "selector": ".metro-seal",
+      "clip": {
+        "x": 119,
+        "y": 207,
+        "width": 144,
+        "height": 57
+      },
+      "ref": [
+        41,
+        100,
+        80
+      ],
+      "text": "履约完成",
+      "width": 144,
+      "count": 704,
+      "min": 5.999088279129829,
+      "peak": 6.436233574992593,
+      "closest": 0,
+      "example": {
+        "x": 28,
+        "y": 5,
+        "ink": [
+          41,
+          100,
+          80
+        ],
+        "base": [
+          244,
+          239,
+          217
+        ]
+      },
+      "height": 57,
+      "limit": 3,
+      "pass": true,
+      "image": "facb06bf4c38930569a043e369b5f38ec484144128b735876526d97e8b90e304",
+      "backdrop": "08c6f40ff6e521eff1eaea3b4673ed0cf897a1dd46ffadbbe9b41c35f5231731"
+    },
+    {
+      "id": "success-zh-1280",
+      "label": "reply",
+      "selector": ".metro-thanks",
+      "clip": {
+        "x": 124,
+        "y": 350,
+        "width": 384,
+        "height": 39
+      },
+      "ref": [
+        36,
+        87,
+        56
+      ],
+      "text": "按时收到了。今天断网，柜台也没耽误借书。",
+      "width": 384,
+      "count": 607,
+      "min": 7.102272611669631,
+      "peak": 7.102272611669631,
+      "closest": 0,
+      "example": {
+        "x": 17,
+        "y": 14,
+        "ink": [
+          36,
+          87,
+          56
+        ],
+        "base": [
+          226,
+          239,
+          230
+        ]
+      },
+      "height": 39,
+      "limit": 4.5,
+      "pass": true,
+      "image": "3a252c8e0476284ca215ab9c24f92eecdf0ffe5d13ec006d947590a805675962",
+      "backdrop": "062affbd9432e3fbed32fa24f6e13bdd0fbaf465061200daa434b85a4e3060c2"
+    },
+    {
+      "id": "success-zh-1280",
+      "label": "amount",
+      "selector": "[data-settled] b",
+      "clip": {
+        "x": 680,
+        "y": 406,
+        "width": 76,
+        "height": 20
+      },
+      "ref": [
+        36,
+        87,
+        56
+      ],
+      "text": "+¥1411.00",
+      "width": 76,
+      "count": 136,
+      "min": 7.102272611669631,
+      "peak": 7.102272611669631,
+      "closest": 0,
+      "example": {
+        "x": 12,
+        "y": 4,
+        "ink": [
+          36,
+          87,
+          56
+        ],
+        "base": [
+          226,
+          239,
+          230
+        ]
+      },
+      "height": 20,
+      "limit": 4.5,
+      "pass": true,
+      "image": "805fdaa1cd1c80b2a940a4123cca2406be9abc143790e1314862f2a4ab3274c1",
+      "backdrop": "d492384676cdd4b7d88576644c0cf71fb25fc924fd0866f5a74966464c8ba896"
+    },
+    {
+      "id": "success-zh-1280",
+      "label": "total",
+      "selector": "[data-collected]",
+      "clip": {
+        "x": 566,
+        "y": 404,
+        "width": 563,
+        "height": 22
+      },
+      "ref": [
+        36,
+        87,
+        56
+      ],
+      "text": "本期合计（含预付） +¥1909.00",
+      "width": 563,
+      "count": 410,
+      "min": 7.102272611669631,
+      "peak": 7.102272611669631,
+      "closest": 0,
+      "example": {
+        "x": 7,
+        "y": 6,
+        "ink": [
+          36,
+          87,
+          56
+        ],
+        "base": [
+          226,
+          239,
+          230
+        ]
+      },
+      "height": 22,
+      "limit": 4.5,
+      "pass": true,
+      "image": "438910b5503704c47fdf8ddca1f5c227160f5884df63e300eb3421280d74e994",
+      "backdrop": "a6792921d1d48ca617640f87b912066509d3d12f6b3a85421f625fd3b16b0d11"
+    },
+    {
+      "id": "success-zh-1280",
+      "label": "detail",
+      "selector": "[data-adjustment]",
+      "clip": {
+        "x": 566,
+        "y": 405,
+        "width": 563,
+        "height": 20
+      },
+      "ref": [
+        51,
+        41,
+        34
+      ],
+      "text": "已含评级、时限等调整 +¥249.00",
+      "width": 563,
+      "count": 259,
+      "min": 11.966618516864449,
+      "peak": 11.966618516864449,
+      "closest": 0,
+      "example": {
+        "x": 2,
+        "y": 4,
+        "ink": [
+          51,
+          41,
+          34
+        ],
+        "base": [
+          226,
+          239,
+          230
+        ]
+      },
+      "height": 20,
+      "limit": 4.5,
+      "pass": true,
+      "image": "b31c8add054c5ed76c5edd1a074f3362d3165e162c485f1ba14544a0cc190d6b",
+      "backdrop": "072220f6a4e4a6933e1719e6926b45ffea2cf01e7fa73dff3d64f6685c946639"
+    },
+    {
+      "id": "breach-zh-1280",
+      "label": "seal",
+      "selector": ".metro-seal > span",
+      "clip": {
+        "x": 140,
+        "y": 220,
+        "width": 64,
+        "height": 23
+      },
+      "ref": [
+        122,
+        82,
+        27
+      ],
+      "text": "履约失败",
+      "width": 64,
+      "count": 215,
+      "min": 6.399794160568883,
+      "peak": 6.399794160568883,
+      "closest": 0,
+      "example": {
+        "x": 25,
+        "y": 3,
+        "ink": [
+          122,
+          82,
+          27
+        ],
+        "base": [
+          252,
+          246,
+          235
+        ]
+      },
+      "height": 23,
+      "limit": 4.5,
+      "pass": true,
+      "image": "77d640f2076acd507558ab1258c6a7f4ecab3c165698a8070f866595b5232da4",
+      "backdrop": "d6fe12b041f0e32cf1c4d227a5f445e5638977c7d66094e3f2899bbefce7dc9f"
+    },
+    {
+      "id": "breach-zh-1280",
+      "label": "edge",
+      "selector": ".metro-seal",
+      "clip": {
+        "x": 119,
+        "y": 207,
+        "width": 106,
+        "height": 49
+      },
+      "ref": [
+        122,
+        82,
+        27
+      ],
+      "text": "履约失败",
+      "width": 106,
+      "count": 110,
+      "min": 6.399794160568883,
+      "peak": 6.399794160568883,
+      "closest": 0,
+      "example": {
+        "x": 28,
+        "y": 5,
+        "ink": [
+          122,
+          82,
+          27
+        ],
+        "base": [
+          252,
+          246,
+          235
+        ]
+      },
+      "height": 49,
+      "limit": 3,
+      "pass": true,
+      "image": "a4bcb0ebd5bfcbed367b964ecd15131ecbec3a8210bc53bf7b1363b26909ee21",
+      "backdrop": "d2c739fca5651ac6cb049f91bbfa4d6616c09e0b7b70203e9327dcbbac7e8ef7"
+    },
+    {
+      "id": "breach-zh-1280",
+      "label": "amount",
+      "selector": "[data-settled] b",
+      "clip": {
+        "x": 680,
+        "y": 406,
+        "width": 63,
+        "height": 20
+      },
+      "ref": [
+        92,
+        80,
+        68
+      ],
+      "text": "-¥996.00",
+      "width": 63,
+      "count": 155,
+      "min": 6.631040869853669,
+      "peak": 6.631040869853669,
+      "closest": 0,
+      "example": {
+        "x": 8,
+        "y": 4,
+        "ink": [
+          92,
+          80,
+          68
+        ],
+        "base": [
+          239,
+          236,
+          230
+        ]
+      },
+      "height": 20,
+      "limit": 4.5,
+      "pass": true,
+      "image": "0f70713e7b2c5f08128891ab4b6595a94650705cdf22aa28218d8a4239037082",
+      "backdrop": "5361e2ae8429f606945f8ff49fc3c72b9a4ea78f6411427d91e21c4db9aa0445"
+    },
+    {
+      "id": "breach-zh-1280",
+      "label": "total",
+      "selector": "[data-collected]",
+      "clip": {
+        "x": 566,
+        "y": 405,
+        "width": 563,
+        "height": 22
+      },
+      "ref": [
+        92,
+        80,
+        68
+      ],
+      "text": "本期合计（含预付） -¥498.00",
+      "width": 563,
+      "count": 394,
+      "min": 6.631040869853669,
+      "peak": 6.631040869853669,
+      "closest": 0,
+      "example": {
+        "x": 7,
+        "y": 5,
+        "ink": [
+          92,
+          80,
+          68
+        ],
+        "base": [
+          239,
+          236,
+          230
+        ]
+      },
+      "height": 22,
+      "limit": 4.5,
+      "pass": true,
+      "image": "52e1bbaeb9a6d4e4df8cbf20a44c67bcc40b4f30910ff5a03c361918549f161d",
+      "backdrop": "a1db2bbf7c76e53f0a81ce2b1a5549e7e16986893ec202c2a67bf6f82bb3a9e8"
+    },
+    {
+      "id": "failure-zh-1280",
+      "label": "seal",
+      "selector": ".metro-seal > span",
+      "clip": {
+        "x": 140,
+        "y": 220,
+        "width": 48,
+        "height": 23
+      },
+      "ref": [
+        122,
+        82,
+        27
+      ],
+      "text": "未获选",
+      "width": 48,
+      "count": 136,
+      "min": 6.399794160568883,
+      "peak": 6.399794160568883,
+      "closest": 0,
+      "example": {
+        "x": 21,
+        "y": 4,
+        "ink": [
+          122,
+          82,
+          27
+        ],
+        "base": [
+          252,
+          246,
+          235
+        ]
+      },
+      "height": 23,
+      "limit": 4.5,
+      "pass": true,
+      "image": "305dbb97cd54c850dc6e8a585a9d1449ae43741d71c45ebb359dd462aae21a78",
+      "backdrop": "6d4203f26cbae30b0a0bc8956a640cb7c300373a4064549993f7de9fcaaf9739"
+    },
+    {
+      "id": "failure-zh-1280",
+      "label": "edge",
+      "selector": ".metro-seal",
+      "clip": {
+        "x": 119,
+        "y": 207,
+        "width": 90,
+        "height": 49
+      },
+      "ref": [
+        122,
+        82,
+        27
+      ],
+      "text": "未获选",
+      "width": 90,
+      "count": 68,
+      "min": 6.399794160568883,
+      "peak": 6.399794160568883,
+      "closest": 0,
+      "example": {
+        "x": 28,
+        "y": 5,
+        "ink": [
+          122,
+          82,
+          27
+        ],
+        "base": [
+          252,
+          246,
+          235
+        ]
+      },
+      "height": 49,
+      "limit": 3,
+      "pass": true,
+      "image": "d2ab4bc4001e948a10e22d782abf4763165bf6312c5456b508fb53e745ae5504",
+      "backdrop": "5e9a687998e3d92a1e03e7d47594583e663bde494ff392965c8218797710d5b0"
+    },
+    {
+      "id": "success-zh-390",
+      "label": "seal",
+      "selector": ".metro-seal > span",
+      "clip": {
+        "x": 88,
+        "y": 214,
+        "width": 65,
+        "height": 24
+      },
+      "ref": [
+        143,
+        45,
+        25
+      ],
+      "text": "履约完成",
+      "width": 65,
+      "count": 225,
+      "min": 7.114937627500195,
+      "peak": 7.114937627500195,
+      "closest": 0,
+      "example": {
+        "x": 26,
+        "y": 4,
+        "ink": [
+          143,
+          45,
+          25
+        ],
+        "base": [
+          244,
+          239,
+          217
+        ]
+      },
+      "height": 24,
+      "limit": 4.5,
+      "pass": true,
+      "image": "75b809a18b54a5337266282598fe11d58ccc079a25440e78a0782fae8b5127f5",
+      "backdrop": "a69caa252a1a4bd4b7a0015eb801cedb9849153bb51c580aa18930afb0f41fcc"
+    },
+    {
+      "id": "success-zh-390",
+      "label": "edge",
+      "selector": ".metro-seal",
+      "clip": {
+        "x": 30,
+        "y": 198,
+        "width": 145,
+        "height": 57
+      },
+      "ref": [
+        41,
+        100,
+        80
+      ],
+      "text": "履约完成",
+      "width": 145,
+      "count": 712,
+      "min": 5.895980561408036,
+      "peak": 6.436233574992593,
+      "closest": 0,
+      "example": {
+        "x": 28,
+        "y": 7,
+        "ink": [
+          43,
+          101,
+          82
+        ],
+        "base": [
+          244,
+          239,
+          217
+        ]
+      },
+      "height": 57,
+      "limit": 3,
+      "pass": true,
+      "image": "b324f34d687b569f2e3c930590546b1f6223809bd4afa92c33b059528b1d3282",
+      "backdrop": "265a5c93d0ff7a5d9c5b78de59b307c419bd8b21a377a64fddd23c463d15915d"
+    },
+    {
+      "id": "success-zh-390",
+      "label": "reply",
+      "selector": ".metro-thanks",
+      "clip": {
+        "x": 35,
+        "y": 341,
+        "width": 305,
+        "height": 61
+      },
+      "ref": [
+        36,
+        87,
+        56
+      ],
+      "text": "按时收到了。今天断网，柜台也没耽误借书。",
+      "width": 305,
+      "count": 628,
+      "min": 7.102272611669631,
+      "peak": 7.102272611669631,
+      "closest": 0,
+      "example": {
+        "x": 18,
+        "y": 14,
+        "ink": [
+          36,
+          87,
+          56
+        ],
+        "base": [
+          226,
+          239,
+          230
+        ]
+      },
+      "height": 61,
+      "limit": 4.5,
+      "pass": true,
+      "image": "298d605b1c5d76c7d418bec67a92ea7a05df096d238145e356ffecfe4ebf6c56",
+      "backdrop": "e250b076eb4f299b588c5f74000b7a42cb9ac60e45278387292e5f01162d0b23"
+    },
+    {
+      "id": "success-zh-390",
+      "label": "amount",
+      "selector": "[data-settled] b",
+      "clip": {
+        "x": 165,
+        "y": 468,
+        "width": 76,
+        "height": 20
+      },
+      "ref": [
+        36,
+        87,
+        56
+      ],
+      "text": "+¥1411.00",
+      "width": 76,
+      "count": 141,
+      "min": 7.102272611669631,
+      "peak": 7.102272611669631,
+      "closest": 0,
+      "example": {
+        "x": 12,
+        "y": 4,
+        "ink": [
+          36,
+          87,
+          56
+        ],
+        "base": [
+          226,
+          239,
+          230
+        ]
+      },
+      "height": 20,
+      "limit": 4.5,
+      "pass": true,
+      "image": "d5a3b48689cd672fad65f3c27d6d4358e87f406381a54ede510e59735be3dad5",
+      "backdrop": "d492384676cdd4b7d88576644c0cf71fb25fc924fd0866f5a74966464c8ba896"
+    },
+    {
+      "id": "success-zh-390",
+      "label": "total",
+      "selector": "[data-collected]",
+      "clip": {
+        "x": 50,
+        "y": 466,
+        "width": 278,
+        "height": 22
+      },
+      "ref": [
+        36,
+        87,
+        56
+      ],
+      "text": "本期合计（含预付） +¥1909.00",
+      "width": 278,
+      "count": 391,
+      "min": 7.102272611669631,
+      "peak": 7.102272611669631,
+      "closest": 0,
+      "example": {
+        "x": 24,
+        "y": 6,
+        "ink": [
+          36,
+          87,
+          56
+        ],
+        "base": [
+          226,
+          239,
+          230
+        ]
+      },
+      "height": 22,
+      "limit": 4.5,
+      "pass": true,
+      "image": "94e385d54d4e4a338f3be3c385607d161b5ac6717c9ec33cd433760b6af97eb7",
+      "backdrop": "cd2ad0c6aa4b1f6e5a3d654847a2c2655d6ab63eca906d45186983bfc1308c34"
+    },
+    {
+      "id": "success-zh-390",
+      "label": "detail",
+      "selector": "[data-adjustment]",
+      "clip": {
+        "x": 50,
+        "y": 467,
+        "width": 278,
+        "height": 20
+      },
+      "ref": [
+        51,
+        41,
+        34
+      ],
+      "text": "已含评级、时限等调整 +¥249.00",
+      "width": 278,
+      "count": 260,
+      "min": 11.966618516864449,
+      "peak": 11.966618516864449,
+      "closest": 0,
+      "example": {
+        "x": 3,
+        "y": 4,
+        "ink": [
+          51,
+          41,
+          34
+        ],
+        "base": [
+          226,
+          239,
+          230
+        ]
+      },
+      "height": 20,
+      "limit": 4.5,
+      "pass": true,
+      "image": "c54c21bc8009602d309710e2fa86bc13f8b830fc77bc4040517ad9caed35b591",
+      "backdrop": "4702db5471b31568e2cb4de56875f93cdff3215f33e0502c815e6bc02a4806df"
+    },
+    {
+      "id": "breach-zh-390",
+      "label": "seal",
+      "selector": ".metro-seal > span",
+      "clip": {
+        "x": 51,
+        "y": 211,
+        "width": 65,
+        "height": 23
+      },
+      "ref": [
+        122,
+        82,
+        27
+      ],
+      "text": "履约失败",
+      "width": 65,
+      "count": 223,
+      "min": 6.399794160568883,
+      "peak": 6.399794160568883,
+      "closest": 0,
+      "example": {
+        "x": 26,
+        "y": 3,
+        "ink": [
+          122,
+          82,
+          27
+        ],
+        "base": [
+          252,
+          246,
+          235
+        ]
+      },
+      "height": 23,
+      "limit": 4.5,
+      "pass": true,
+      "image": "adde731d91b5d05bcde8a01422df6f709fa0cf7dd663a22eaeb62a99030ab183",
+      "backdrop": "92fd95f0f160a737283ccaad88ed8f70ebceca054e4a55cb405ab7a368070e12"
+    },
+    {
+      "id": "breach-zh-390",
+      "label": "edge",
+      "selector": ".metro-seal",
+      "clip": {
+        "x": 30,
+        "y": 198,
+        "width": 107,
+        "height": 49
+      },
+      "ref": [
+        122,
+        82,
+        27
+      ],
+      "text": "履约失败",
+      "width": 107,
+      "count": 114,
+      "min": 6.399794160568883,
+      "peak": 6.399794160568883,
+      "closest": 0,
+      "example": {
+        "x": 28,
+        "y": 5,
+        "ink": [
+          122,
+          82,
+          27
+        ],
+        "base": [
+          252,
+          246,
+          235
+        ]
+      },
+      "height": 49,
+      "limit": 3,
+      "pass": true,
+      "image": "1d3982194d521104c10afd6201279879b3facbd611d83b937da6f1ffe8991d57",
+      "backdrop": "e9d6947dfdf2ebe4b9f7b9bfed07d3e821d5fbef5a4405fe8443f60e1af4966f"
+    },
+    {
+      "id": "breach-zh-390",
+      "label": "amount",
+      "selector": "[data-settled] b",
+      "clip": {
+        "x": 165,
+        "y": 467,
+        "width": 63,
+        "height": 20
+      },
+      "ref": [
+        92,
+        80,
+        68
+      ],
+      "text": "-¥996.00",
+      "width": 63,
+      "count": 157,
+      "min": 6.631040869853669,
+      "peak": 6.631040869853669,
+      "closest": 0,
+      "example": {
+        "x": 7,
+        "y": 5,
+        "ink": [
+          92,
+          80,
+          68
+        ],
+        "base": [
+          239,
+          236,
+          230
+        ]
+      },
+      "height": 20,
+      "limit": 4.5,
+      "pass": true,
+      "image": "9ceb5d8a841a2610884b18a887e2918e79191a1cae797d60b9516b63ae5f3b9d",
+      "backdrop": "5361e2ae8429f606945f8ff49fc3c72b9a4ea78f6411427d91e21c4db9aa0445"
+    },
+    {
+      "id": "breach-zh-390",
+      "label": "total",
+      "selector": "[data-collected]",
+      "clip": {
+        "x": 50,
+        "y": 466,
+        "width": 278,
+        "height": 22
+      },
+      "ref": [
+        92,
+        80,
+        68
+      ],
+      "text": "本期合计（含预付） -¥498.00",
+      "width": 278,
+      "count": 371,
+      "min": 6.631040869853669,
+      "peak": 6.631040869853669,
+      "closest": 0,
+      "example": {
+        "x": 24,
+        "y": 6,
+        "ink": [
+          92,
+          80,
+          68
+        ],
+        "base": [
+          239,
+          236,
+          230
+        ]
+      },
+      "height": 22,
+      "limit": 4.5,
+      "pass": true,
+      "image": "382e74538b5e13ab2a45d323d7bc20303746f66c4b4fef81548e7b9df36d7e36",
+      "backdrop": "ef303d48339ea14e50f98ac0b6c3a2d916004a8e68a32baaff1e18588dd5f4b8"
+    },
+    {
+      "id": "failure-zh-390",
+      "label": "seal",
+      "selector": ".metro-seal > span",
+      "clip": {
+        "x": 51,
+        "y": 211,
+        "width": 49,
+        "height": 23
+      },
+      "ref": [
+        122,
+        82,
+        27
+      ],
+      "text": "未获选",
+      "width": 49,
+      "count": 143,
+      "min": 6.399794160568883,
+      "peak": 6.399794160568883,
+      "closest": 0,
+      "example": {
+        "x": 8,
+        "y": 3,
+        "ink": [
+          122,
+          82,
+          27
+        ],
+        "base": [
+          252,
+          246,
+          235
+        ]
+      },
+      "height": 23,
+      "limit": 4.5,
+      "pass": true,
+      "image": "8e16f8058f118fd33ba9b39e897ae149562d34d0371cd501cf66ebb2c078039b",
+      "backdrop": "ca29488c7991b35324449d5a7e8a80cd958d36241c8ce0cd34e01ce258bdc84b"
+    },
+    {
+      "id": "failure-zh-390",
+      "label": "edge",
+      "selector": ".metro-seal",
+      "clip": {
+        "x": 30,
+        "y": 198,
+        "width": 91,
+        "height": 49
+      },
+      "ref": [
+        122,
+        82,
+        27
+      ],
+      "text": "未获选",
+      "width": 91,
+      "count": 72,
+      "min": 6.399794160568883,
+      "peak": 6.399794160568883,
+      "closest": 0,
+      "example": {
+        "x": 28,
+        "y": 5,
+        "ink": [
+          122,
+          82,
+          27
+        ],
+        "base": [
+          252,
+          246,
+          235
+        ]
+      },
+      "height": 49,
+      "limit": 3,
+      "pass": true,
+      "image": "197171165ffed85f13ffe316ce5160a09d8176450f3501750f625528395f8e4a",
+      "backdrop": "3e9fb8df7d574a79604d41c3094e258cca6832a72e6b9e1f590e592817b266b5"
+    },
+    {
+      "id": "success-en-1280",
+      "label": "seal",
+      "selector": ".metro-seal > span",
+      "clip": {
+        "x": 141,
+        "y": 221,
+        "width": 72,
+        "height": 23
+      },
+      "ref": [
+        143,
+        45,
+        25
+      ],
+      "text": "Delivered",
+      "width": 72,
+      "count": 219,
+      "min": 7.114937627500195,
+      "peak": 7.114937627500195,
+      "closest": 0,
+      "example": {
+        "x": 22,
+        "y": 5,
+        "ink": [
+          143,
+          45,
+          25
+        ],
+        "base": [
+          244,
+          239,
+          217
+        ]
+      },
+      "height": 23,
+      "limit": 4.5,
+      "pass": true,
+      "image": "4b35805de6c380310684a8fc5eb43b65028ddab70b75f02a0a95016ca80ca586",
+      "backdrop": "9d1ae34a5e2bb427eeb45c8f5d31ad5f6dbc7a3c6217d5bf999984f8ec73374c"
+    },
+    {
+      "id": "success-en-1280",
+      "label": "edge",
+      "selector": ".metro-seal",
+      "clip": {
+        "x": 119,
+        "y": 207,
+        "width": 116,
+        "height": 51
+      },
+      "ref": [
+        139,
+        194,
+        154
+      ],
+      "text": "Delivered",
+      "width": 116,
+      "count": 480,
+      "min": 1.7697642586422981,
+      "peak": 6.857675441324068,
+      "closest": 0,
+      "example": {
+        "x": 28,
+        "y": 5,
+        "ink": [
+          139,
+          194,
+          154
+        ],
+        "base": [
+          244,
+          239,
+          217
+        ]
+      },
+      "height": 51,
+      "limit": 3,
+      "pass": false,
+      "image": "b0e88343bd882aec4ec0ebf555e538a87c0dabc5d73b7be36fb07be6f471fe38",
+      "backdrop": "a87b10de38411d0f3ea858638bb0f6433f2255c53e0fd8079bc057fb9773919d"
+    },
+    {
+      "id": "success-en-1280",
+      "label": "reply",
+      "selector": ".metro-thanks",
+      "clip": {
+        "x": 124,
+        "y": 345,
+        "width": 384,
+        "height": 60
+      },
+      "ref": [
+        149,
+        213,
+        170
+      ],
+      "text": "Right on time. Even with the network down, the desk kept lending books.",
+      "width": 384,
+      "count": 296,
+      "min": 6.9962540227441155,
+      "peak": 7.200702109477164,
+      "closest": 0,
+      "example": {
+        "x": 211,
+        "y": 17,
+        "ink": [
+          147,
+          210,
+          168
+        ],
+        "base": [
+          31,
+          59,
+          43
+        ]
+      },
+      "height": 60,
+      "limit": 4.5,
+      "pass": true,
+      "image": "097489b1b7a3b78a1be4d3e19b975bc22766f66975215c8a9aacf66ee1d97e9f",
+      "backdrop": "9a607623a352446ed63c694eeced98dd0c1f540d4993789ac2f25b4b04e2ec1d"
+    },
+    {
+      "id": "success-en-1280",
+      "label": "amount",
+      "selector": "[data-settled] b",
+      "clip": {
+        "x": 739,
+        "y": 406,
+        "width": 71,
+        "height": 20
+      },
+      "ref": [
+        149,
+        213,
+        170
+      ],
+      "text": "+¥1411.00",
+      "width": 71,
+      "count": 117,
+      "min": 7.200702109477164,
+      "peak": 7.200702109477164,
+      "closest": 0,
+      "example": {
+        "x": 11,
+        "y": 5,
+        "ink": [
+          149,
+          213,
+          170
+        ],
+        "base": [
+          31,
+          59,
+          43
+        ]
+      },
+      "height": 20,
+      "limit": 4.5,
+      "pass": true,
+      "image": "38ebf84ff3b3202490705457640563941f8ea928465136de4933415953cd1ef8",
+      "backdrop": "9d4751e6ae77edd89f954e72be0b37b0e6addf5c90c321689653344d678e6db7"
+    },
+    {
+      "id": "success-en-1280",
+      "label": "total",
+      "selector": "[data-collected]",
+      "clip": {
+        "x": 566,
+        "y": 404,
+        "width": 563,
+        "height": 22
+      },
+      "ref": [
+        149,
+        213,
+        170
+      ],
+      "text": "Phase total incl. advance +¥1909.00",
+      "width": 563,
+      "count": 490,
+      "min": 7.200702109477164,
+      "peak": 7.200702109477164,
+      "closest": 0,
+      "example": {
+        "x": 2,
+        "y": 7,
+        "ink": [
+          149,
+          213,
+          170
+        ],
+        "base": [
+          31,
+          59,
+          43
+        ]
+      },
+      "height": 22,
+      "limit": 4.5,
+      "pass": true,
+      "image": "c208a11aaafc56f2e9378fc628104cf6267af8fc2311a1046195b7b2c368f1fe",
+      "backdrop": "5d2abbfaa3d5585e7c0370949183ea1b1e62a70c4194bd40f1e3b6e38324d568"
+    },
+    {
+      "id": "success-en-1280",
+      "label": "detail",
+      "selector": "[data-adjustment]",
+      "clip": {
+        "x": 566,
+        "y": 405,
+        "width": 563,
+        "height": 20
+      },
+      "ref": [
+        247,
+        237,
+        224
+      ],
+      "text": "Includes rating, timing and other adjustments +¥249.00",
+      "width": 563,
+      "count": 162,
+      "min": 10.557133448958904,
+      "peak": 10.557133448958904,
+      "closest": 0,
+      "example": {
+        "x": 283,
+        "y": 6,
+        "ink": [
+          247,
+          237,
+          224
+        ],
+        "base": [
+          31,
+          59,
+          43
+        ]
+      },
+      "height": 20,
+      "limit": 4.5,
+      "pass": true,
+      "image": "111092afe7342b28b90fbacaceb767a2bcd555b46bb512ba97de757cc1213ad8",
+      "backdrop": "545e679ba4f298d9dc705148ab9ff7e7d4ec23c28b27267627c21a83c4422a42"
+    },
+    {
+      "id": "breach-en-1280",
+      "label": "seal",
+      "selector": ".metro-seal > span",
+      "clip": {
+        "x": 140,
+        "y": 220,
+        "width": 112,
+        "height": 23
+      },
+      "ref": [
+        229,
+        193,
+        123
+      ],
+      "text": "Contract failed",
+      "width": 112,
+      "count": 318,
+      "min": 8.168010614160739,
+      "peak": 8.168010614160739,
+      "closest": 0,
+      "example": {
+        "x": 73,
+        "y": 5,
+        "ink": [
+          229,
+          193,
+          123
+        ],
+        "base": [
+          48,
+          43,
+          38
+        ]
+      },
+      "height": 23,
+      "limit": 4.5,
+      "pass": true,
+      "image": "0ba98f36dc06d01b3cdcae62677e4134fdf0322e808171071acc00ff51d280c9",
+      "backdrop": "a471d9bb995982c27691a19fac7c05c13ce77721b8acd0f146b3e74135c47daf"
+    },
+    {
+      "id": "breach-en-1280",
+      "label": "edge",
+      "selector": ".metro-seal",
+      "clip": {
+        "x": 119,
+        "y": 207,
+        "width": 154,
+        "height": 49
+      },
+      "ref": [
+        229,
+        193,
+        123
+      ],
+      "text": "Contract failed",
+      "width": 154,
+      "count": 195,
+      "min": 8.168010614160739,
+      "peak": 8.168010614160739,
+      "closest": 0,
+      "example": {
+        "x": 28,
+        "y": 5,
+        "ink": [
+          229,
+          193,
+          123
+        ],
+        "base": [
+          48,
+          43,
+          38
+        ]
+      },
+      "height": 49,
+      "limit": 3,
+      "pass": true,
+      "image": "f26f9ae8159436a66168dfa11e0173d4dcf9ba338f9267f6767b3c36974dec4a",
+      "backdrop": "6969e8ce598f84f906236c6d06345de9fc9f38837499204a437b9ae95982bbc1"
+    },
+    {
+      "id": "breach-en-1280",
+      "label": "amount",
+      "selector": "[data-settled] b",
+      "clip": {
+        "x": 739,
+        "y": 406,
+        "width": 58,
+        "height": 20
+      },
+      "ref": [
+        184,
+        170,
+        155
+      ],
+      "text": "-¥996.00",
+      "width": 58,
+      "count": 141,
+      "min": 5.917771758976854,
+      "peak": 5.917771758976854,
+      "closest": 0,
+      "example": {
+        "x": 7,
+        "y": 5,
+        "ink": [
+          184,
+          170,
+          155
+        ],
+        "base": [
+          51,
+          46,
+          42
+        ]
+      },
+      "height": 20,
+      "limit": 4.5,
+      "pass": true,
+      "image": "9c29f8ac6bbec75d103eebe0a675a0060ff49514b4ac4b5c1a5aa7c9ca0c7131",
+      "backdrop": "61f107747ce3de2414f18b26b85ac4931f0696e24b863dc7df94e5eb485e4dea"
+    },
+    {
+      "id": "breach-en-1280",
+      "label": "total",
+      "selector": "[data-collected]",
+      "clip": {
+        "x": 566,
+        "y": 405,
+        "width": 563,
+        "height": 22
+      },
+      "ref": [
+        184,
+        170,
+        155
+      ],
+      "text": "Phase total incl. advance -¥498.00",
+      "width": 563,
+      "count": 469,
+      "min": 5.917771758976854,
+      "peak": 5.917771758976854,
+      "closest": 0,
+      "example": {
+        "x": 2,
+        "y": 6,
+        "ink": [
+          184,
+          170,
+          155
+        ],
+        "base": [
+          51,
+          46,
+          42
+        ]
+      },
+      "height": 22,
+      "limit": 4.5,
+      "pass": true,
+      "image": "96acec25af49de847ef8a16a3620fa0fab641bb950303f20c65f1ccdda27edb9",
+      "backdrop": "97be0fcae45be294a685b00caf356540c821d3ff1ce227e0ed0586201c46f15e"
+    },
+    {
+      "id": "failure-en-1280",
+      "label": "seal",
+      "selector": ".metro-seal > span",
+      "clip": {
+        "x": 140,
+        "y": 220,
+        "width": 95,
+        "height": 23
+      },
+      "ref": [
+        229,
+        193,
+        123
+      ],
+      "text": "Not selected",
+      "width": 95,
+      "count": 287,
+      "min": 8.168010614160739,
+      "peak": 8.168010614160739,
+      "closest": 0,
+      "example": {
+        "x": 51,
+        "y": 5,
+        "ink": [
+          229,
+          193,
+          123
+        ],
+        "base": [
+          48,
+          43,
+          38
+        ]
+      },
+      "height": 23,
+      "limit": 4.5,
+      "pass": true,
+      "image": "89f726dc0bd8acf6b95f21af6c67294b7ba759d7b12a959c422e4fb683823a9c",
+      "backdrop": "e0d890aa0cc9719eab5930925f04cdba51b49bca84cca0ef2b7d2e49a2a75adc"
+    },
+    {
+      "id": "failure-en-1280",
+      "label": "edge",
+      "selector": ".metro-seal",
+      "clip": {
+        "x": 119,
+        "y": 207,
+        "width": 137,
+        "height": 49
+      },
+      "ref": [
+        229,
+        193,
+        123
+      ],
+      "text": "Not selected",
+      "width": 137,
+      "count": 180,
+      "min": 8.168010614160739,
+      "peak": 8.168010614160739,
+      "closest": 0,
+      "example": {
+        "x": 28,
+        "y": 5,
+        "ink": [
+          229,
+          193,
+          123
+        ],
+        "base": [
+          48,
+          43,
+          38
+        ]
+      },
+      "height": 49,
+      "limit": 3,
+      "pass": true,
+      "image": "73cc1d23cff1f08f6ee43b4df12ed717dfc5282307976c9c29e82e3daba6e139",
+      "backdrop": "c445b6fc2052b8da88186efd24f671da27b9d6b5dc877535415253d8ece5147d"
+    },
+    {
+      "id": "success-en-390",
+      "label": "seal",
+      "selector": ".metro-seal > span",
+      "clip": {
+        "x": 52,
+        "y": 212,
+        "width": 73,
+        "height": 23
+      },
+      "ref": [
+        143,
+        45,
+        25
+      ],
+      "text": "Delivered",
+      "width": 73,
+      "count": 218,
+      "min": 7.114937627500195,
+      "peak": 7.114937627500195,
+      "closest": 0,
+      "example": {
+        "x": 23,
+        "y": 5,
+        "ink": [
+          143,
+          45,
+          25
+        ],
+        "base": [
+          244,
+          239,
+          217
+        ]
+      },
+      "height": 23,
+      "limit": 4.5,
+      "pass": true,
+      "image": "bea1a2f970cc67a60c5dd8062cfd23ee27daf1c5b0d241944624ed79979aa801",
+      "backdrop": "4eaa844b486fce23b7751deb93e5e25a7251ae92c855f98792aa318034104691"
+    },
+    {
+      "id": "success-en-390",
+      "label": "edge",
+      "selector": ".metro-seal",
+      "clip": {
+        "x": 30,
+        "y": 198,
+        "width": 117,
+        "height": 51
+      },
+      "ref": [
+        139,
+        194,
+        154
+      ],
+      "text": "Delivered",
+      "width": 117,
+      "count": 488,
+      "min": 1.7697642586422981,
+      "peak": 6.857675441324068,
+      "closest": 0,
+      "example": {
+        "x": 28,
+        "y": 5,
+        "ink": [
+          139,
+          194,
+          154
+        ],
+        "base": [
+          244,
+          239,
+          217
+        ]
+      },
+      "height": 51,
+      "limit": 3,
+      "pass": false,
+      "image": "27217f3a7e4170798f4e8e0fd4626b64ba7a296598ee544f9a9a790f53b6d569",
+      "backdrop": "fc418ea749b94886d546ae1f531f34bdc15c0085246137a9d084612f4a453f1a"
+    },
+    {
+      "id": "success-en-390",
+      "label": "reply",
+      "selector": ".metro-thanks",
+      "clip": {
+        "x": 35,
+        "y": 336,
+        "width": 305,
+        "height": 60
+      },
+      "ref": [
+        149,
+        213,
+        170
+      ],
+      "text": "Right on time. Even with the network down, the desk kept lending books.",
+      "width": 305,
+      "count": 281,
+      "min": 6.9962540227441155,
+      "peak": 7.200702109477164,
+      "closest": 0,
+      "example": {
+        "x": 22,
+        "y": 17,
+        "ink": [
+          147,
+          210,
+          168
+        ],
+        "base": [
+          31,
+          59,
+          43
+        ]
+      },
+      "height": 60,
+      "limit": 4.5,
+      "pass": true,
+      "image": "3adcdcdb778eec9ef60da53bc7d4db9c8f58047d0df7e904ac32f58b2677131a",
+      "backdrop": "8b948c9a9c1604f8fba0570857e7b1eb0e78b4195409b8aa58aca68f022b5568"
+    },
+    {
+      "id": "success-en-390",
+      "label": "amount",
+      "selector": "[data-settled] b",
+      "clip": {
+        "x": 223,
+        "y": 467,
+        "width": 71,
+        "height": 20
+      },
+      "ref": [
+        149,
+        213,
+        170
+      ],
+      "text": "+¥1411.00",
+      "width": 71,
+      "count": 129,
+      "min": 7.200702109477164,
+      "peak": 7.200702109477164,
+      "closest": 0,
+      "example": {
+        "x": 17,
+        "y": 6,
+        "ink": [
+          149,
+          213,
+          170
+        ],
+        "base": [
+          31,
+          59,
+          43
+        ]
+      },
+      "height": 20,
+      "limit": 4.5,
+      "pass": true,
+      "image": "8053e709d55d6d124b1eb0b2f3cd6cc629b0dac42e2293194711c9f65d2a6202",
+      "backdrop": "9d4751e6ae77edd89f954e72be0b37b0e6addf5c90c321689653344d678e6db7"
+    },
+    {
+      "id": "success-en-390",
+      "label": "total",
+      "selector": "[data-collected]",
+      "clip": {
+        "x": 50,
+        "y": 466,
+        "width": 278,
+        "height": 22
+      },
+      "ref": [
+        149,
+        213,
+        170
+      ],
+      "text": "Phase total incl. advance +¥1909.00",
+      "width": 278,
+      "count": 456,
+      "min": 7.200702109477164,
+      "peak": 7.200702109477164,
+      "closest": 0,
+      "example": {
+        "x": 3,
+        "y": 7,
+        "ink": [
+          149,
+          213,
+          170
+        ],
+        "base": [
+          31,
+          59,
+          43
+        ]
+      },
+      "height": 22,
+      "limit": 4.5,
+      "pass": true,
+      "image": "73cd4179608e422b762522f0cb736d8a1ae70529b16bb4030784bdfe3e44a809",
+      "backdrop": "6039bdecd29d5ebff90b40dd8c264ce5ad87b2bc411325c910d6943a099fc78d"
+    },
+    {
+      "id": "success-en-390",
+      "label": "detail",
+      "selector": "[data-adjustment]",
+      "clip": {
+        "x": 50,
+        "y": 457,
+        "width": 278,
+        "height": 40
+      },
+      "ref": [
+        247,
+        237,
+        224
+      ],
+      "text": "Includes rating, timing and other adjustments +¥249.00",
+      "width": 278,
+      "count": 154,
+      "min": 10.557133448958904,
+      "peak": 10.557133448958904,
+      "closest": 0,
+      "example": {
+        "x": 8,
+        "y": 9,
+        "ink": [
+          247,
+          237,
+          224
+        ],
+        "base": [
+          31,
+          59,
+          43
+        ]
+      },
+      "height": 40,
+      "limit": 4.5,
+      "pass": true,
+      "image": "03ffdafb3eb7bcedff9a567dc10b819597d3489bc9af43429e772a50f738fa8b",
+      "backdrop": "2f6aef83dee54b228d3b2b93c26641aef17dcc007dd30033dfcaa1d000f336f4"
+    },
+    {
+      "id": "breach-en-390",
+      "label": "seal",
+      "selector": ".metro-seal > span",
+      "clip": {
+        "x": 51,
+        "y": 211,
+        "width": 113,
+        "height": 23
+      },
+      "ref": [
+        229,
+        193,
+        123
+      ],
+      "text": "Contract failed",
+      "width": 113,
+      "count": 313,
+      "min": 8.168010614160739,
+      "peak": 8.168010614160739,
+      "closest": 0,
+      "example": {
+        "x": 74,
+        "y": 5,
+        "ink": [
+          229,
+          193,
+          123
+        ],
+        "base": [
+          48,
+          43,
+          38
+        ]
+      },
+      "height": 23,
+      "limit": 4.5,
+      "pass": true,
+      "image": "45623b1d75f3e91de1124df546292f32726e7859bc3679d0b7aa2a94cd82e816",
+      "backdrop": "dd00e57e1e26d68421a183df23396644877d96d33db6b8839a061b057148439f"
+    },
+    {
+      "id": "breach-en-390",
+      "label": "edge",
+      "selector": ".metro-seal",
+      "clip": {
+        "x": 30,
+        "y": 198,
+        "width": 155,
+        "height": 49
+      },
+      "ref": [
+        229,
+        193,
+        123
+      ],
+      "text": "Contract failed",
+      "width": 155,
+      "count": 196,
+      "min": 8.168010614160739,
+      "peak": 8.168010614160739,
+      "closest": 0,
+      "example": {
+        "x": 29,
+        "y": 5,
+        "ink": [
+          229,
+          193,
+          123
+        ],
+        "base": [
+          48,
+          43,
+          38
+        ]
+      },
+      "height": 49,
+      "limit": 3,
+      "pass": true,
+      "image": "3e0eed63cbdb3bae70068b2a7421de41c3bd094018d42287061b3860970fc667",
+      "backdrop": "7db4cc57d4d26c7f5accf6d6c264d93249f898b87336f2e7368c904f73c9cda7"
+    },
+    {
+      "id": "breach-en-390",
+      "label": "amount",
+      "selector": "[data-settled] b",
+      "clip": {
+        "x": 223,
+        "y": 467,
+        "width": 59,
+        "height": 20
+      },
+      "ref": [
+        184,
+        170,
+        155
+      ],
+      "text": "-¥996.00",
+      "width": 59,
+      "count": 143,
+      "min": 5.917771758976854,
+      "peak": 5.917771758976854,
+      "closest": 0,
+      "example": {
+        "x": 17,
+        "y": 6,
+        "ink": [
+          184,
+          170,
+          155
+        ],
+        "base": [
+          51,
+          46,
+          42
+        ]
+      },
+      "height": 20,
+      "limit": 4.5,
+      "pass": true,
+      "image": "23d05436c749d84d999ed825d683f66c531e564f2ccc4c04b92040790779174c",
+      "backdrop": "b8d0feabf31490d89938b4569990be54e74b7577087a4cb5c133d389c17a6db4"
+    },
+    {
+      "id": "breach-en-390",
+      "label": "total",
+      "selector": "[data-collected]",
+      "clip": {
+        "x": 50,
+        "y": 466,
+        "width": 278,
+        "height": 22
+      },
+      "ref": [
+        184,
+        170,
+        155
+      ],
+      "text": "Phase total incl. advance -¥498.00",
+      "width": 278,
+      "count": 452,
+      "min": 5.917771758976854,
+      "peak": 5.917771758976854,
+      "closest": 0,
+      "example": {
+        "x": 3,
+        "y": 7,
+        "ink": [
+          184,
+          170,
+          155
+        ],
+        "base": [
+          51,
+          46,
+          42
+        ]
+      },
+      "height": 22,
+      "limit": 4.5,
+      "pass": true,
+      "image": "b5828228877e9407dd065c521e840be47f37bdf563c29e22d664a1ce0be6ca6a",
+      "backdrop": "318fc44b8e36eda69a391ff754aefd81dbe063bbeffb1d6bc6d4bef1a014d8e2"
+    },
+    {
+      "id": "failure-en-390",
+      "label": "seal",
+      "selector": ".metro-seal > span",
+      "clip": {
+        "x": 51,
+        "y": 211,
+        "width": 96,
+        "height": 23
+      },
+      "ref": [
+        229,
+        193,
+        123
+      ],
+      "text": "Not selected",
+      "width": 96,
+      "count": 286,
+      "min": 8.168010614160739,
+      "peak": 8.168010614160739,
+      "closest": 0,
+      "example": {
+        "x": 51,
+        "y": 5,
+        "ink": [
+          229,
+          193,
+          123
+        ],
+        "base": [
+          48,
+          43,
+          38
+        ]
+      },
+      "height": 23,
+      "limit": 4.5,
+      "pass": true,
+      "image": "8766d8841b533e890ae8920c5ce005e33e056093e4f79ca658716896fffde2b6",
+      "backdrop": "3058fd50afa7b923527dd5ee34380f6a4de60110667c3a70a0c42730efcbdd39"
+    },
+    {
+      "id": "failure-en-390",
+      "label": "edge",
+      "selector": ".metro-seal",
+      "clip": {
+        "x": 30,
+        "y": 198,
+        "width": 138,
+        "height": 49
+      },
+      "ref": [
+        229,
+        193,
+        123
+      ],
+      "text": "Not selected",
+      "width": 138,
+      "count": 184,
+      "min": 8.168010614160739,
+      "peak": 8.168010614160739,
+      "closest": 0,
+      "example": {
+        "x": 28,
+        "y": 5,
+        "ink": [
+          229,
+          193,
+          123
+        ],
+        "base": [
+          48,
+          43,
+          38
+        ]
+      },
+      "height": 49,
+      "limit": 3,
+      "pass": true,
+      "image": "05acfe5ed5c5f4d31abd4b52da4acf27d4c1be3c0223643ff4a8c2db7efefa38",
+      "backdrop": "c48aa4da052a85f1f7b5f962abe374c7f8d9d4e935df5fbad79d5b347b882b96"
+    }
+  ]
+}
