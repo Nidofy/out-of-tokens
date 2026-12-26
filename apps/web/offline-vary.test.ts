@@ -53,6 +53,78 @@ test('X04 · only windows present before activation may finish loading their old
     const stale='oot-alpha-before',bridge='oot-previous-'+meta.key;
     const old=scope+'assets/secondary-panels-abcdefgh.js',legacy=scope+'assets/legacy/old/snapshot.js';
     let windows=['first','second'];
+    const {stores,caches,start}=windowLab(scope,()=>windows);
+    const oldCache=await caches.open(stale);
+    for(const u of [old,legacy,scope+'index.html',scope+'assets/unhashed.js',entry])
+        await oldCache.put(u,new Response('previous'));
+    await (await caches.open(meta.key)).put(entry,new Response('current'));
+    let active:Promise<unknown>|undefined;
+    const worker=start(script);
+    worker.events.activate!({waitUntil:(p:Promise<unknown>)=>active=p});
+    await active;
+    expect(stores.has(stale)).toBe(false);
+    expect([...stores.get(bridge)!.keys()].sort()).toEqual([scope+'__active_windows__',old].sort());
+    expect(await worker.get(old,'first')).toBe('previous');
+    expect(await worker.get(old,'new-window')).toBe('missing');
+    expect(await worker.get(legacy,'second')).toBe('missing');
+    windows=['second','new-window'];
+    const restarted=start(script);
+    expect(await restarted.get(entry,'new-window')).toBe('current');
+    expect(await restarted.get(old,'second')).toBe('previous');
+    expect(stores.get(meta.key)?.has(old)).toBe(false);
+    windows=['new-window'];
+    expect(await restarted.get(entry,'new-window')).toBe('current');
+    expect(stores.has(bridge)).toBe(false);
+    expect(await restarted.get(old,'second')).toBe('missing');
+});
+
+test('X04 · three live releases retain only their own lazy modules and drop each cohort on close',async()=>{
+    const scope='https://example.test/game/',windows=['A'];
+    const {stores,caches,start}=windowLab(scope,()=>windows);
+    const moduleOf=(id:string)=>'assets/panel-'+id.repeat(8)+'.js';
+    const shared='assets/chunk-abcdefgh.css',third='oot-alpha-c',bridge='oot-previous-'+third;
+    const source=readFileSync(new URL('./build/offline-worker.js',import.meta.url),'utf8');
+    async function upgrade(id:string,activate=true){
+        const key='oot-alpha-'+id;
+        const urls=[moduleOf(id),...(id==='c'?[]:[shared])];
+        const code='const CORE='+JSON.stringify(urls)+',DEFERRED=[],CACHE='+JSON.stringify(key)+';\n'+source;
+        const current=await caches.open(key);
+        for(const url of urls)await current.put(scope+url,new Response(url));
+        const worker=start(code);
+        if(activate){
+            let ready:Promise<unknown>|undefined;
+            worker.events.activate!({waitUntil:(p:Promise<unknown>)=>ready=p});
+            await ready;
+        }
+        return worker.get;
+    }
+    await upgrade('a');
+    const middle=await upgrade('b');
+    expect(await middle(scope+moduleOf('a'),'A')).toBe(moduleOf('a'));
+    windows.push('B');
+    await upgrade('c');
+    windows.push('C');
+    // A worker restart must not grant cross-generation access.
+    const get=await upgrade('c',false);
+    for(const id of ['A','B','C']){
+        for(const target of ['a','b']){
+            const url=moduleOf(target);
+            expect(await get(scope+url,id)).toBe(target===id.toLowerCase()?url:'missing');
+        }
+        expect(await get(scope+shared,id)).toBe(id==='C'?'missing':shared);
+    }
+    expect([...stores.keys()].sort()).toEqual([third,bridge]);
+    windows.shift();
+    expect(await get(scope+moduleOf('c'),'C')).toBe(moduleOf('c'));
+    expect(stores.get(bridge)?.has(scope+moduleOf('a'))).toBe(false);
+    expect(await get(scope+shared,'B')).toBe(shared);
+    expect(await get(scope+moduleOf('b'),'B')).toBe(moduleOf('b'));
+    windows.shift();
+    await get(scope+moduleOf('c'),'C');
+    expect([...stores.keys()]).toEqual([third]);
+});
+
+function windowLab(scope:string,clients:()=>string[]){
     const stores=new Map<string,Map<string,Response>>();
     const name=(q:string|Request)=>typeof q==='string'?q:q.url;
     const caches={
@@ -60,6 +132,7 @@ test('X04 · only windows present before activation may finish loading their old
             const store=stores.get(key)??new Map<string,Response>();
             stores.set(key,store);
             return {
+                delete:async(q:string|Request)=>store.delete(name(q)),
                 keys:async()=>[...store.keys()].map(x=>new Request(x)),
                 put:async(q:string|Request,data:Response)=>{store.set(name(q),data.clone())},
                 match:async(q:string|Request)=>store.get(name(q))?.clone()
@@ -69,13 +142,9 @@ test('X04 · only windows present before activation may finish loading their old
         keys:async()=>[...stores.keys()],
         delete:async(key:string)=>stores.delete(key)
     };
-    const oldCache=await caches.open(stale);
-    for(const u of [old,legacy,scope+'index.html',scope+'assets/unhashed.js',entry])
-        await oldCache.put(u,new Response('previous'));
-    await (await caches.open(meta.key)).put(entry,new Response('current'));
-    function start(){
+    function start(script:string){
         const events:Record<string,(e:unknown)=>void>={};
-        const self={registration:{scope},clients:{claim:async()=>{},matchAll:async()=>windows.map(id=>({id,url:scope}))},
+        const self={registration:{scope},clients:{claim:async()=>{},matchAll:async()=>clients().map(id=>({id,url:scope}))},
             addEventListener:(name:string,fn:(e:unknown)=>void)=>events[name]=fn};
         runInNewContext(script,{URL,self,Response,caches,fetch:async()=>new Response('missing',{status:404})});
         const get=async(url:string,clientId:string)=>{
@@ -88,22 +157,5 @@ test('X04 · only windows present before activation may finish loading their old
         };
         return {events,get};
     }
-    let active:Promise<unknown>|undefined;
-    const worker=start();
-    worker.events.activate!({waitUntil:(p:Promise<unknown>)=>active=p});
-    await active;
-    expect(stores.has(stale)).toBe(false);
-    expect([...stores.get(bridge)!.keys()].sort()).toEqual([scope+'__active_windows__',old].sort());
-    expect(await worker.get(old,'first')).toBe('previous');
-    expect(await worker.get(old,'new-window')).toBe('missing');
-    expect(await worker.get(legacy,'second')).toBe('missing');
-    windows=['second','new-window'];
-    const restarted=start();
-    expect(await restarted.get(entry,'new-window')).toBe('current');
-    expect(await restarted.get(old,'second')).toBe('previous');
-    expect(stores.get(meta.key)?.has(old)).toBe(false);
-    windows=['new-window'];
-    expect(await restarted.get(entry,'new-window')).toBe('current');
-    expect(stores.has(bridge)).toBe(false);
-    expect(await restarted.get(old,'second')).toBe('missing');
-});
+    return {stores,caches,start};
+}

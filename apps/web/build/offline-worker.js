@@ -11,44 +11,79 @@ const clientsInScope = async () => (await self.clients.matchAll({type:'window',i
 // Activation can happen while an older window has yet to load its saves panel.
 // Preserve only its hashed module URLs, scoped to the pre-activation clients.
 // Never copy a shell, verifier, data file or old module into the current cache.
+// Store the module list separately from the bytes. Two active versions can
+// share a module in the current cache and both need it on the next update.
+const modules = async cache => (await cache.keys()).map(r => r.url).filter(moduleUrl);
+async function assignments(cache) {
+    const entry = await cache.match(marker);
+    if (!entry) return [];
+    const list = await entry.json();
+    // The first bridge stored a single list of client IDs.
+    if (typeof list[0] === 'string') return [{ids:list,urls:await modules(cache)}];
+    return list;
+}
+const remember = (cache,groups) => cache.put(marker,new Response(JSON.stringify(groups)));
 async function keepOpenWindows(keys) {
     const stale = keys.filter(k => k.startsWith('oot-alpha-') && k !== CACHE);
-    if (stale.length && self.clients.matchAll) {
-        const ids = await clientsInScope();
-        if (ids.length) {
-            const bridge = await caches.open(previous);
-            await bridge.put(marker,new Response(JSON.stringify(ids)));
-            for (const key of stale) {
-                const cache = await caches.open(key);
-                for (const req of await cache.keys()) {
-                    if (!moduleUrl(req.url) || manifestUrls.has(req.url)) continue;
-                    const hit = await cache.match(req,{ignoreVary:true});
-                    if (hit?.ok) await bridge.put(req,hit);
-                }
+    const obsolete = keys.filter(k => k.startsWith('oot-previous-') && k !== previous);
+    if ((stale.length || obsolete.length) && self.clients.matchAll) {
+        const live = await clientsInScope();
+        const groups = [], sources = [];
+        for (const key of obsolete) {
+            const cache = await caches.open(key);
+            sources.push(cache);
+            for (const group of await assignments(cache)) {
+                const ids = group.ids.filter(id => live.includes(id));
+                if (ids.length) groups.push({ids,urls:group.urls});
             }
         }
+        // Do not let A windows acquire B's private module URLs on B -> C.
+        const ids = live.filter(id => !groups.some(g => g.ids.includes(id)));
+        for (const key of stale) {
+            const cache = await caches.open(key);
+            sources.push(cache);
+            if (ids.length) groups.push({ids,urls:await modules(cache)});
+        }
+        if (groups.length) {
+            const bridge = await caches.open(previous);
+            const wanted = new Set(groups.flatMap(g => g.urls));
+            for (const url of wanted) {
+                if (!moduleUrl(url) || manifestUrls.has(url)) continue;
+                for (const cache of sources) {
+                    const hit = await cache.match(url,{ignoreVary:true});
+                    if (!hit?.ok) continue;
+                    await bridge.put(url,hit);
+                    break;
+                }
+            }
+            await remember(bridge,groups);
+        }
     }
-    const obsolete = keys.filter(k => k.startsWith('oot-previous-') && k !== previous);
     await Promise.all([...stale,...obsolete].map(k => caches.delete(k)));
 }
 
-let known;
-async function oldClients() {
-    if (!known) known = (async ()=>{
-        if (!await caches.has(previous)) return [];
-        const response = await (await caches.open(previous)).match(marker);
-        return response ? response.json() : [];
-    })();
-    return known;
+let known, retiring;
+function oldClients() {
+    return known ??= caches.has(previous).then(present =>
+        present ? caches.open(previous).then(assignments) : []);
 }
-async function retire() {
-    const ids = await oldClients();
-    if (!ids.length) return;
+async function releaseClosed() {
+    const groups = await oldClients();
+    if (!groups.length) return;
     const live = await clientsInScope();
-    if (!ids.some(id => live.includes(id))) {
-        await caches.delete(previous);
-        known = Promise.resolve([]);
+    const next = groups.filter(g => g.ids.some(id => live.includes(id)));
+    if (next.length === groups.length) return;
+    if (!next.length) await caches.delete(previous);
+    else {
+        const cache = await caches.open(previous);
+        await remember(cache,next);
+        for (const url of await modules(cache))
+            if (!next.some(g => g.urls.includes(url))) await cache.delete(url);
     }
+    known = Promise.resolve(next);
+}
+function retire() {
+    return retiring ??= releaseClosed().finally(() => {retiring = undefined});
 }
 async function activate() {
     if (typeof caches.keys === 'function') await keepOpenWindows(await caches.keys());
@@ -70,7 +105,8 @@ async function respond(e,url) {
     if (!repair) {
         const hit = await cache.match(req,{ignoreVary:true});
         if (hit) return hit;
-        if (moduleUrl(url.href) && !manifestUrls.has(url.href) && e.clientId && (await oldClients()).includes(e.clientId)) {
+        if (moduleUrl(url.href) && !manifestUrls.has(url.href) && e.clientId &&
+            (await oldClients()).some(g => g.ids.includes(e.clientId) && g.urls.includes(url.href))) {
             const fallback = await (await caches.open(previous)).match(req,{ignoreVary:true});
             if (fallback) return fallback;
         }
