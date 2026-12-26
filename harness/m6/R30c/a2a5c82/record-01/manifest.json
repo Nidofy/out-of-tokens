@@ -1,0 +1,31 @@
+{
+  "base": "c46388e1ad9da239566cd4ab33a9f80309a2a7c5",
+  "target": "a2a5c8288567e3a783ed7301962edfbbc16f3420",
+  "stage": "R30c",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "packages/oot-content/city-phases.test.ts",
+    "packages/oot-core/city-windows.test.ts",
+    "packages/oot-core/src/city/client-state.ts",
+    "packages/oot-core/src/city/contract.ts",
+    "packages/oot-core/src/city/defense.ts",
+    "packages/oot-core/src/city/invariants.ts",
+    "packages/oot-core/src/city/market.ts",
+    "packages/oot-core/src/city/model.ts",
+    "packages/oot-core/src/city/rival-economy.ts",
+    "packages/oot-core/src/city/rival-policy.ts",
+    "packages/oot-core/src/city/windows.ts",
+    "packages/oot-core/src/index.ts",
+    "packages/oot-platform/src/experience-contract.ts",
+    "packages/oot-platform/src/experience-projection.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run packages/oot-core/city-windows.test.ts packages/oot-content/city-phases.test.ts"
+  ]
+}
