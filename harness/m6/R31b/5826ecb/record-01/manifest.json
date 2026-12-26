@@ -1,0 +1,25 @@
+{
+  "base": "a173571cd460f9f304d2538df608b70b7decaefb",
+  "target": "5826ecb2b2fe9f8a1eedc98fadf8468f93004f31",
+  "stage": "R31b",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-experience.test.ts",
+    "apps/web/src/city-desk.tsx",
+    "apps/web/src/city.css",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/scenarios/metro/negotiation.mjs",
+    "packages/oot-platform/src/experience-contract.ts",
+    "packages/oot-platform/src/experience-projection.ts",
+    "scripts/city/first-tender.txt"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run apps/sim-cli/city-experience.test.ts",
+    "node harness/m6/scenarios/metro/negotiation.mjs"
+  ]
+}
