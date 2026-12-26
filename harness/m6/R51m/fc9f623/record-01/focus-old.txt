@@ -1,0 +1,80 @@
+159.0.8154.113
+zh map fallback {"n":4,"backward":false,"forward":false}
+zh city fallback {"n":3,"backward":false,"forward":false}
+zh directory {"n":11,"backward":true,"forward":true}
+zh campus {"n":6,"backward":false,"forward":false}
+zh saves {"n":11,"backward":true,"forward":true}
+en map fallback {"n":4,"backward":false,"forward":false}
+en city fallback {"n":3,"backward":false,"forward":false}
+en directory {"n":11,"backward":true,"forward":true}
+en campus {"n":6,"backward":false,"forward":false}
+en saves {"n":11,"backward":true,"forward":true}
+e
+□ Writing
+□ Reasoning
+☑ Creativity
+☑ Media
+Not recruited · ¥1150 · Reputation 16 · Chapter 2
+Eligible · View profile
+Storyboard
+Seedance
+Every shot has a purpose.
+Seedance 1.0
+STUDIO O.T.
+□ Code
+□ Writing
+□ Reasoning
+☑ Creativity
+☑ Media
+Not recruited · ¥1300 · Reputation 19 · Chapter 2
+Not enough reputation
+May stop this period: —
+Team
+Jobs
+Studio
+Journal [
+  'poster-card|Sweet\nGrok\nUnexpec|',
+  'poster-card|Silence\nGLM\nA quie|',
+  'poster-card|Stage\nMiniMax\nPaci|',
+  'poster-card|Storyboard\nSeedanc|',
+  '|Team|',
+  '|Jobs|',
+  '|Studio|',
+  '|Journal|'
+]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'AssertionError [ERR_ASSERTION]: zh map fallback',
++   'AssertionError [ERR_ASSERTION]: zh city fallback',
++   'AssertionError [ERR_ASSERTION]: zh campus',
++   'AssertionError [ERR_ASSERTION]: en map fallback',
++   'AssertionError [ERR_ASSERTION]: en city fallback',
++   'AssertionError [ERR_ASSERTION]: en campus'
++ ]
+- []
+
+    at file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/m6-017-focus-old/case.mjs:30:12
+    at async run (file:///D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens/harness/m6/R15/4d521b0/web-01/surface.mjs:95:3)
+    at async file:///D:/Documents/FeiyangChen/devApps/ai-game/artifacts/m6-017-focus-old/case.mjs:9:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'AssertionError [ERR_ASSERTION]: zh map fallback',
+    'AssertionError [ERR_ASSERTION]: zh city fallback',
+    'AssertionError [ERR_ASSERTION]: zh campus',
+    'AssertionError [ERR_ASSERTION]: en map fallback',
+    'AssertionError [ERR_ASSERTION]: en city fallback',
+    'AssertionError [ERR_ASSERTION]: en campus'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.16.0
