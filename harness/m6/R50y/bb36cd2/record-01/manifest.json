@@ -1,0 +1,19 @@
+{
+  "base": "4e06e4633b1b22a5d85ba4fc9633a0ebb749b140",
+  "target": "bb36cd25d6f45cc7abf6f69dbdcd51ff89f112eb",
+  "stage": "R50y",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/studies/source-check.mjs",
+    "harness/m6/studies/source.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node --test harness/m6/studies/source-check.mjs"
+  ]
+}
