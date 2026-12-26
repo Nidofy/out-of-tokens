@@ -61,3 +61,16 @@ pnpm sim:city replay --profile full --file saves/first-run.json
 ```
 
 `node harness/m6/scenarios/browser.mjs` 用仓库的隔离 Chrome 测试环境和内存构建，复核起点来自固定旧档，比较四份日志的每个命令前缀、最终重存和错误内容拒绝。它只读取这里的测试档。历史 `sim:play`、`sim:replay`、`sim:batch` 继续使用各自原有内容和策略。城市批量模拟另按后续任务卡实施。
+
+## R50 经济队列
+
+先执行 `pnpm sim:city seeds` 查看队列状态。训练与开发验证使用登记的闭区间，允许另建目录复验。正式仅在另行冻结后启用一次。保留既有 sim:batch 的五条策略。以下示例会在首次执行时启用训练队列。
+
+    pnpm sim:city batch --profile full --scenario matrix --seeds 260001..260300 --days 60 --policies all --workers 8 --out ../artifacts/m6-train-r01
+
+可单选 natural、chapter2、chapter3、chapter4 或 stress。stress 单选须指定 120 天。matrix 指定 60 天，另含 B2 起点的 120 天长局。多线程按种子分包，分析依种子升序。请从干净的已提交构建执行。输出目录必须不存在，失败后保留该目录。独立文件的用途如下。
+
+- manifest.json 记录目标、内容与代码摘要和运行环境。journal.jsonl 每个种子追加一次完成记录和压缩包 SHA-256。
+- seeds/*.json.gz 内含原始种子、真实现金路线公共命令、各章前缀长度、起点槽、状态摘要、各策略命令和终局摘要。无起点的行保留原因。完整命令为 prefix 的前 origin.prefix 条后接本行 commands。
+- runs.csv 每次尝试一行。货币为分，购入 T 用百分之一 T，保留分摊产生的半分。event-trace.jsonl 含角色、城市事件、项目贡献、救火来源、FIFO、调查以及损失恢复。连续两次落标的恢复时长为随后首次已结槽净偿付资金超过两败时与零两者较大值所用槽数。
+- summary.json 保留未达、破产和零投标。pairs.csv 的差值方向为 a 减 b，缺失不填零，未入选场景保留空比较。verified.json 列出已重新执行的首例、最差和破产代表。可用 `pnpm sim:city replay --profile full --file PATH` 复查 replays 中的游戏存档。带 diagnostic 后缀的是失败命令记录，不能当作成功存档。

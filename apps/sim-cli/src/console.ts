@@ -108,6 +108,7 @@ export function explain(error: string): string {
 // Short forms only construct commands. Validation and costs remain in GameSession.send.
 export const fullHelp = `pnpm sim:city play --profile full [--seed N | --file INPUT] [--out NEW]
 pnpm sim:city replay --profile full --file INPUT
+pnpm sim:city batch --profile full --scenario matrix --seeds FIRST..LAST --days 60 --policies all --out NEW
 pnpm sim:city seeds   查看城市跑批区间。手动新局请避开保留种子。
 
 status 查看工作台和本章目标，view 查看完整公开战役，city 查看公告、尽调结论和回执。

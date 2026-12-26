@@ -99,6 +99,10 @@ async function main(){
         for(const q of verifyRegistry().queues)console.log(q.purpose,q.first+'..'+q.last,q.status);
         return;
     }
+    if(process.argv[2]==='batch'){
+        const {batch}=await import('./city-batch.js');
+        return batch(process.argv.slice(3));
+    }
     const args=options();
     if(!args){console.log(fullHelp);return}
     const c=loadCityCandidate();
