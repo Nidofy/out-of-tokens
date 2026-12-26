@@ -1,0 +1,73 @@
+bid launch-brief qwen local [ 'poc:city:1:1', 'offline-run' ] [ 'scope-launch', 'proof-offline', 'terms-window' ] true 59
+score [
+   59, 50, 100, 90,
+  100,  5,  84
+] player [ 'accept-scope', 'show-proof', 'keep-terms' ]
+contract true 182268
+cloud assign HARD_CONSTRAINT accepted
+worked []
+bid infra-index qwen local [ 'poc:city:1:1', 'offline-run', 'retrieval' ] [ 'scope-infra', 'proof-offline', 'terms-window' ] true 65
+score [
+   65, 75, 100, 90,
+  100,  5,  87
+] player [ 'accept-scope', 'show-proof', 'keep-terms' ]
+contract true 318720
+cloud assign HARD_CONSTRAINT accepted
+worked []
+bid tea-window qwen local [ 'poc:city:1:1', 'offline-run' ] [ 'scope-voice' ] true 59
+score [
+  59, 50, 100, 90,
+  80,  3,  71
+] budget [ 'accept-scope' ]
+bid museum-silent qwen local [ 'poc:city:1:1', 'offline-run' ] [ 'scope-museum' ] true 62
+score [
+  62, 50, 100, 90,
+  80,  3,  73
+] player [ 'accept-scope' ]
+contract true 130310
+cloud assign HARD_CONSTRAINT accepted
+worked []
+budget launch-brief {
+  key: 'budget',
+  unit: 'cents',
+  perPhase: true,
+  low: 86071,
+  high: 99235,
+  basis: 'coffee-chat'
+} {
+  feeCents: 182268,
+  advanceCents: 27340,
+  penaltyCents: 30378,
+  points: [ 50, 100 ],
+  belowLow: false
+}
+bid launch-brief qwen experience [ 'poc:city:1:1', 'offline-run', 'storyboard' ] [ 'scope-launch', 'proof-source', 'terms-window' ] false 59
+score [
+   59, 90, 100, 90,
+  100,  5,  92
+] player [ 'accept-scope', 'show-proof', 'keep-terms' ]
+contract false 182268
+cloud assign null working
+worked [ [ 141, 'qwen', 'cloud', 43.54 ] ]
+budget infra-index {
+  key: 'budget',
+  unit: 'cents',
+  perPhase: true,
+  low: 97741,
+  high: 114739,
+  basis: 'coffee-chat'
+} {
+  feeCents: 318720,
+  advanceCents: 31872,
+  penaltyCents: 31872,
+  points: [ 62, 100 ],
+  belowLow: false
+}
+bid infra-index qwen technical [ 'poc:city:1:1', 'offline-run', 'retrieval', 'dedup' ] [ 'scope-infra', 'proof-offline', 'terms-window' ] true 65
+score [
+   65, 75, 100, 90,
+  100,  5,  87
+] player [ 'accept-scope', 'show-proof', 'keep-terms' ]
+contract true 318720
+cloud assign HARD_CONSTRAINT accepted
+worked []

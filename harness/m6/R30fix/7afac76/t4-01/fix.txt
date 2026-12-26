@@ -1,0 +1,11 @@
+receipt tea-window local local none true true [ 'accept-scope' ] { key: 'D', value: 3, max: 3 } [ 'improve-F', 'improve-Q', 'improve-T', 'improve-C' ]
+scouted infra-index 97741 114739 perPhase true quote 106240 x 3 = 318720
+receipt infra-index local local none true true [ 'accept-scope', 'show-proof', 'keep-terms' ] { key: 'D', value: 5, max: 5 } [ 'improve-Q', 'improve-F', 'improve-T' ]
+receipt launch-brief experience cloud none false false [ 'accept-scope', 'retest', 'keep-terms' ] { key: 'D', value: 4, max: 4 } [ 'improve-Q', 'improve-F', 'improve-T', 'improve-C' ]
+scouted launch-brief 86071 99235 perPhase true quote 91134 x 2 = 182268
+receipt launch-brief experience local verified true false [ 'accept-scope', 'show-proof', 'keep-terms' ] { key: 'D', value: 5, max: 5 } [ 'improve-Q', 'improve-T', 'improve-F' ]
+flexible execution retained
+receipt launch-brief local local none true true [ 'accept-scope', 'show-proof', 'keep-terms' ] { key: 'D', value: 5, max: 5 } [ 'improve-Q', 'improve-F', 'improve-T' ]
+corrupt offer refused INVALID_CONTRACT
+first phase 246 review 59.43 246
+real second phase 247 working 1 local 63794

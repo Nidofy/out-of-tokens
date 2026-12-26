@@ -1,0 +1,60 @@
+import {GameSession} from '../../../../../packages/oot-platform/dist/index.js';
+import {assert,json,content,restore,page,click,show,hide,key,act,field,entry,fresh,enter,advance,run,replay,saved} from '../../../../../harness/m6/R15/4d521b0/web-01/surface.mjs';
+const root='harness/m6/scenarios/metro/';
+const session=new GameSession(content);
+await session.importSave(JSON.stringify(json(root+'success.json')));
+const send=cmd=>{const out=session.send(cmd);assert.equal(out.error,null,JSON.stringify([cmd,out.error]));};
+const to=slot=>{while(session.getCityView().slot<slot||session.view.pending)send(session.view.pending?{type:'choose',index:0}:{type:'advance'});};
+const tender=()=>session.getCityView().tenders.find(x=>x.templateId==='launch-brief');
+const doCity=(action,args={})=>{const row=tender();send({type:'city',action,tenderId:row.tenderId,expectedVersion:row.tenderVersion,...args});};
+const doc=async()=>JSON.parse(await session.exportSave());
+const team=ids=>ids.map(character=>({character,mode:'local',role:'worker'}));
+const answer=(round,optionId,speakerId='qwen',leadId)=>doCity('defend-round',{round,optionId,...(speakerId?{speakerId}:{}),...(leadId?{leadId}:{})});
+to(184);
+const start=await doc(), id=tender().tenderId, jid='job:'+id;
+doCity('start-demo',{team:team(['qwen']),style:'experience',tier:'deep'});
+to(191);const ready=await doc();doCity('submit-bid',{pricePermille:900});const sealed=await doc();to(196);
+const hearing=await doc();
+const open=async()=>{await enter();await click('[data-tender="'+id+'"]')};
+const auto=async(name,document,english=false)=>{await fresh(name,[entry('auto',document)],{english,art:!english});await open();};
+
+const branch=async()=>{await session.importSave(JSON.stringify(hearing));};
+const offer=async()=>{await branch();answer(1,'accept-scope');answer(2,'show-proof');answer(3,'trade-buffer');doCity('confirm-contract');};
+const clock=()=>session.getCityView().slot;
+const phase=()=>session.getCityView().contracts.find(c=>c.tenderId===id);
+const inspect=async(name,labels,english,requireText,forbidText)=>{
+ const current=await doc(), c=phase();
+ const job=restore(content,JSON.stringify(current)).state.jobs.find(x=>x.id===jid);
+ assert.deepEqual(c.phases.map(x=>x.status),labels);
+ console.log(name,clock(),job.status,job.resumeAt,c.phases.map(x=>[x.status,x.settledCents,x.resumeAt]));
+ await auto(name,current,english);await page.setViewportSize({width:390,height:844});
+ const contract=page.locator('.metro-contract'), body=await contract.innerText();
+ assert.match(body,requireText);assert.doesNotMatch(body,forbidText);
+ assert.deepEqual(await contract.locator('[data-phase]').evaluateAll(es=>es.map(e=>e.dataset.status)),labels);
+ await replay(name,current);
+};
+await run(async()=>{
+ await offer();await inspect('accepted',['accepted','pending'],true,/Ready to assign/,/In progress/);
+ to(197);send({type:'assign',job:jid,team:[...team(['qwen']),{character:'kimi',role:'reviewer',mode:'local'}]});
+ await inspect('started',['active','pending'],false,/本期执行中/,/派人 · 前往工作台/);
+ to(209);send({type:'deliver',job:jid});
+ await inspect('waiting',['delivered','waiting'],true,/Waiting until slot 210/,/Assign team|In progress/);
+ to(224);await inspect('review',['delivered','review'],false,/待验收/,/派人 · 前往工作台|本期执行中/);
+ send({type:'deliver',job:jid});await inspect('closed',['delivered','delivered'],true,/Actual settlement ¥838.43/,/Assign team|Open workbench/);assert.deepEqual(phase().phases.map(x=>x.settledCents),[72907,83843]);
+ await offer();to(197);send({type:'assign',job:jid,team:team(['kimi','qwen'])});to(205);send({type:'rework',job:jid});to(206);send({type:'deliver',job:jid});
+ await inspect('cancelled',['failed','cancelled'],false,/前期违约，已取消/,/尚未开始|前往工作台/);
+ assert.deepEqual(phase().phases.map(x=>x.settledCents),[-48605,undefined]);
+ for(const expired of [false,true]){
+  await branch();answer(1,'accept-scope','qwen','kimi');to(197);answer(2,'show-proof','bluewhale');answer(3,'trade-buffer','bluewhale');
+  if(expired)to(211);else doCity('decline-contract');
+  const current=await doc(), outcome=expired?'expired':'declined';
+  await auto(outcome,current,!expired);
+  const row=page.locator('[data-result="'+outcome+'"]');const text=await row.innerText();
+  console.log(outcome,text);
+  assert.match(text,expired?/评标时初选/:/Initial selection/);assert.match(text,expired?/顺延承接/:/Reassigned to/);
+  assert.doesNotMatch(text,/下次可改进|For next time/);
+  const dst=row.locator('[data-successor]');assert.doesNotMatch(await dst.innerText(),/\d/);
+  const actual=session.getCityView().orgs.find(x=>x.orgId==='launch').publicHistory.find(x=>x.tenderId===id);
+  assert.equal(await dst.getAttribute('data-successor'),actual.winnerOrgId);await replay(outcome,current);
+ }
+});
