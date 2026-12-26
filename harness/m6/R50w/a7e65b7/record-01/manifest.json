@@ -1,0 +1,24 @@
+{
+  "base": "2b178eb1fd3f8c69499ca0d2a97dc329f005f469",
+  "target": "a7e65b7e8d7fce04aeefff2e0d3aae42d8879811",
+  "stage": "R50w",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-measures.test.ts",
+    "apps/sim-cli/src/city-measures.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/observation-diff.mjs",
+    "harness/m6/studies/check.mjs",
+    "harness/m6/studies/metrics.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "pnpm exec vitest run apps/sim-cli/city-measures.test.ts",
+    "node harness/m6/studies/development.mjs ../artifacts/m6-017-r50w-dev",
+    "node harness/m6/studies/check.mjs ../artifacts/m6-017-r50w-dev"
+  ]
+}

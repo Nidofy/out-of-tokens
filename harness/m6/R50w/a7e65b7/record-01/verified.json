@@ -1,0 +1,47 @@
+{
+  "verified": {
+    "seed": 41,
+    "controls": 4,
+    "forks": 6,
+    "swaps": 27,
+    "unavailable": 0
+  },
+  "samples": {
+    "primary": {
+      "id": "city:1:4",
+      "template": "infra-index",
+      "comparable": 5,
+      "roster": 3
+    },
+    "local": {
+      "id": "city:1:4",
+      "template": "infra-index",
+      "comparable": 5,
+      "roster": 3
+    },
+    "flexible": {
+      "id": "city:1:5",
+      "template": "tea-window",
+      "comparable": 5,
+      "roster": 6
+    }
+  },
+  "stamp": {
+    "path": "static-core/city/rival-economy.js",
+    "before": "07a6c4a7522f435a54d2c3db665233aad9a39d3f6da767a9557b9c3bc07fec84",
+    "after": "c531d272ee3699614dbcdde727ecc13616b9a162a07a00378937835e18483c8b",
+    "pin": "const choice = choose(evaluate(ctx), draw);",
+    "patch": "ctx.self.performance = {}; ctx.market.prices = [];\n        "
+  },
+  "initial": {
+    "cash": 12426139,
+    "blind": 13404667,
+    "lean": 12865173,
+    "tech": 13382101,
+    "intel": 13122757,
+    "risk": 13383146,
+    "trust": 12534766,
+    "open": 13102875,
+    "warm": 7943307
+  }
+}
