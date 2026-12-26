@@ -1,0 +1,18 @@
+{
+  "base": "4b278b59038aaa52b018bfe8266b5a614b5b8a06",
+  "target": "5806d06ddeeafb7b4f411911a726a999f9a74012",
+  "stage": "R50s",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/balance.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/qualification/balance.mjs harness/m6/R50/8d3ced4/train-01 ../artifacts/m6-017-r50s-audit-1"
+  ]
+}
