@@ -1,0 +1,23 @@
+{
+  "base": "4fd97ba7dad63291453f8e57c05e814818d048f4",
+  "target": "70a8a377e5a11ca5c11f9a01883320129dca5d0e",
+  "stage": "R51r",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/vf5-recalc.mjs",
+    "harness/m6/qualification/vf5-session-check.mjs",
+    "harness/m6/qualification/vf5-session.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node --test harness/m6/qualification/vf5-session-check.mjs harness/m6/qualification/vf5-long-check.mjs",
+    "node --check harness/m6/qualification/vf5-round.mjs",
+    "node --check harness/m6/qualification/vf5-recalc.mjs",
+    "node harness/m6/qualification/vf5-recalc.mjs harness/m07/phase2-a0a123a-24ab4751444a4b988342392a61fe6bfe/vf5-build-w3"
+  ]
+}
