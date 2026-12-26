@@ -1,0 +1,32 @@
+{
+  "base": "a76f5a34a6469fd8109ebcb60a55971afaa2f35e",
+  "target": "0c039dbe5bc1c9f146d5707c859b5c66f2d53593",
+  "stage": "R15h",
+  "node": "v24.16.0",
+  "files": [
+    "apps/web/build/module-workers.mjs",
+    "apps/web/city-workers.test.ts",
+    "apps/web/src/content.ts",
+    "apps/web/src/experience-worker-host.ts",
+    "apps/web/src/save-encoder-host.ts",
+    "apps/web/src/use-game.ts",
+    "apps/web/vite.config.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/module-workers.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/typescript/bin/tsc --noEmit --pretty false --target ES2022 --module ESNext --moduleResolution Bundler --strict --exactOptionalPropertyTypes --noUncheckedIndexedAccess --skipLibCheck --types node --verbatimModuleSyntax --ignoreConfig --resolveJsonModule --lib ES2022,DOM,DOM.Iterable --jsx react-jsx --jsxImportSource preact apps/web/node_modules/vite/client.d.ts apps/web/city-workers.test.ts apps/web/city-web.test.ts apps/sim-cli/experience-ui.test.ts",
+    "node harness/m6/R15/4d521b0/web-01/graph.mjs",
+    "node harness/m6/qualification/module-workers.mjs chrome",
+    "node harness/m6/qualification/module-workers.mjs webkit",
+    "node harness/m6/R15h/0c039db/record-01/dev.mjs",
+    "node harness/m6/qualification/offline.mjs ../artifacts/p2-3f9dd43-24ab/tree/apps/web/dist",
+    "node harness/m6/qualification/legacy-retry.mjs",
+    "node harness/m6/qualification/save-performance.mjs ../artifacts/m6-017-r51e-2 ../artifacts/new-save-setup setup"
+  ]
+}

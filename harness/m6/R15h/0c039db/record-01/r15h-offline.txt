@@ -1,0 +1,39 @@
+{
+  key: 'oot-alpha-97dc09de0703',
+  core: 5941975,
+  deferred: 10866142,
+  nCore: 181,
+  nDeferred: 176,
+  n: 357
+} SHA-256 dd64ae8d6b2a263058d7d7427faae2c1d7ff75fb8386173fe820e9bcbd80b2ce
+{
+  key: 'oot-alpha-35ab3ddfb46a',
+  core: 5689517,
+  deferred: 11799174,
+  nCore: 186,
+  nDeferred: 178,
+  n: 364
+} SHA-256 a522098418dfe8572144a0514f53f3c8169580e7a1044436f80a02052756050c
+limited 159.0.8154.113
+coverage oot-alpha-35ab3ddfb46a 3 186 http://127.0.0.1:62244/cold/core/
+Verified cache oot-alpha-35ab3ddfb46a 186
+Cold offline before deferred assets 178 not cached, 178 observed requests, save SHA-256 b05dd188fa5920182c03ed9983f0b27297f2012df141534f7b66f884745e96c5
+Core only, both hearing answers, contract and cold reload, no deferred files 20 6a3ceb5a8ba1db1e779f9a9e4e455a03f51e1a20521245247c457e1fc3520a58
+upgrade 159.0.8154.113
+coverage oot-alpha-97dc09de0703 13 357 http://127.0.0.1:62244/old/production/
+Verified cache oot-alpha-97dc09de0703 357
+Old auto 1 1 748a8ed3605dc52e9f8f7596364a4f3f456197283c3e1c683f79fd4751ae2874
+coverage oot-alpha-97dc09de0703 1 357 http://127.0.0.1:62244/old/production/
+Verified cache oot-alpha-97dc09de0703 357
+Explicit activation required {
+  ready: 'installed',
+  active: 'activated',
+  keys: [ 'oot-alpha-35ab3ddfb46a', 'oot-alpha-97dc09de0703' ]
+}
+coverage oot-alpha-35ab3ddfb46a 1 364 http://127.0.0.1:62244/old/production/
+Verified cache oot-alpha-35ab3ddfb46a 364
+Isolated old chunks 10 unavailable to fresh document
+First tab updated, previous save intact
+Other tab refreshed, cached update cleared
+Cold offline, reviewed and converted a different slot 16263a1bc495d5b63e21de432a7ff49b56fb5110e096c5371ceeee5fb887d825
+Production update and cold core PASS

@@ -1,0 +1,15 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('.commission-card').first()
+
+    at click (D:\Documents\FeiyangChen\devApps\ai-game\artifacts\m6-8ab4175-dry\tree\harness\m6\qualification\module-workers.mjs:38:48)
+    at D:\Documents\FeiyangChen\devApps\ai-game\artifacts\m6-8ab4175-dry\tree\harness\m6\qualification\module-workers.mjs:56:11 {
+  log: [ "  - waiting for locator('.commission-card').first()" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.16.0
