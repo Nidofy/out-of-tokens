@@ -1,0 +1,17 @@
+{
+  "base": "3b5a20c0c8b98cc812f8abc3ae08307046ce409b",
+  "target": "473e381aa0897191b5e0f706efd0a4934306c121",
+  "stage": "R50ae1",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-seeds.test.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md"
+  ],
+  "commands": [
+    "pnpm exec vitest run apps/sim-cli/city-seeds.test.ts --reporter=verbose",
+    "$env:VITEST_MAX_WORKERS='4'; pnpm check"
+  ]
+}
