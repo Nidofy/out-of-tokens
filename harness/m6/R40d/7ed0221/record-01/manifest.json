@@ -1,0 +1,28 @@
+{
+  "base": "fac42468282ac44e9f0e0c4a8b16a85757d90dae",
+  "target": "7ed022128dc17072a63f89ba9992fc4988128d7e",
+  "stage": "R40d",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "packages/oot-content/city-assets.test.ts",
+    "packages/oot-content/city-living-fixture.ts",
+    "packages/oot-content/city-partners.test.ts",
+    "packages/oot-core/src/city/defense.ts",
+    "packages/oot-core/src/city/model.ts",
+    "packages/oot-core/src/city/negotiation.ts",
+    "packages/oot-core/src/city/partners.ts",
+    "packages/oot-core/src/city/preview.ts",
+    "packages/oot-core/src/city/scheduler.ts",
+    "packages/oot-platform/src/experience-contract.ts",
+    "packages/oot-platform/src/experience-projection.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run packages/oot-content/city-partners.test.ts packages/oot-content/city-assets.test.ts"
+  ]
+}
