@@ -5,6 +5,7 @@ import {resolve,join} from 'node:path';
 import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
+import {firstDifference} from './first-difference.mjs';
 import {browserWindow} from '../scenarios/runtime.mjs';
 import {serve} from '../../phase2/vf5-local.mjs';
 import {fingerprint} from '../../../apps/sim-cli/dist/city-worker.js';
@@ -42,13 +43,6 @@ const built=await build({root:web,configFile:false,publicDir:false,logLevel:'err
 const code=(Array.isArray(built)?built[0]:built).output[0].code;
 const host=await serve({probe:{dir:web,files:{}}});
 const put=(name,value)=>writeFileSync(join(out,name+'.json'),JSON.stringify(value,null,2)+'\n',{flag:'wx'});
-function compare(expected,actual){
-    for(const [i,step] of expected.steps.entries())if(actual.steps[i]!==step)
-        return {prefix:i+1,kind:'step',expected:step,actual:actual.steps[i]};
-    for(const [i,b] of expected.windows.entries())if(JSON.stringify(actual.windows[i])!==JSON.stringify(b))
-        return {prefix:b[0],kind:'window',expected:b,actual:actual.windows[i]};
-    return {prefix:expected.steps.length,kind:'length or encoding'};
-}
 let win,completed=0,steps=0,windows=0;
 const errors=[];
 try{
@@ -76,7 +70,7 @@ try{
             const raw=await page.evaluate(({seed,text})=>globalThis.execute(seed,text),{seed,text});
             const digest=fingerprint(raw),elapsed=Math.round(performance.now()-started);
             if(digest!==record.trace){
-                const issue=compare(expected,JSON.parse(raw));
+                const issue=firstDifference(expected,JSON.parse(raw));
                 put('mismatch-'+seed,{seed,issue,commands:JSON.parse(text).slice(0,issue.prefix)});
                 throw Error('DIVERGENCE '+seed+' '+issue.kind+' '+issue.prefix);
             }

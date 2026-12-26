@@ -3,6 +3,10 @@ export async function trace(api,seed,commands){
     const {c,createInitialState,dispatchCommand,hash}=api;
     let s=createInitialState(c,seed);
     const steps=[],windows=[],due=new Set(),observed=new Set();
+    // Include same-slot actions (including declining and withdrawing), and
+    // transitions that can occur automatically without a player city command.
+    const transitions=new Set(['HearingOpened','BidEvaluated','OfferExpired','OfferDeclined',
+        'ContractSigned','CityDeliveryRecorded','BidWithdrawn','DemoReady','IntelReported']);
     const mark=async index=>{
         const [full,ledger,resources]=await Promise.all([hash(s),hash(s.ledger),hash(s.resources)]);
         windows.push([index,s.absoluteSlot,full,ledger,resources]);
@@ -37,7 +41,7 @@ export async function trace(api,seed,commands){
         }
         if(i===commands.length-1||boundary||previous!==p.chapter||r.error||
             before!==u&&(u%28===0||due.has(u)||city&&(u-city.unlockedAtSlot)%cadence.intervalSlots===0)||
-            events.some(([type])=>['BidEvaluated','ContractSigned','HearingOpened','ContractDeclined'].includes(type)))
+            cmd.type==='city'||events.some(([type])=>transitions.has(type)))
             await mark(i+1);
     }
     return {steps,windows};
