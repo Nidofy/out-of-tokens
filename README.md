@@ -24,8 +24,11 @@ pnpm test:art-repro
 独立 Web 和 CLI 的完整战役使用 `office-2-city-v5.1`。第 2 章开放算力城。可以接普通委托继续经营，也能在三片街区收集线索、制作样机、报价和参加听证。六家客户会记录履约情况，四家同行会按项目负荷参与市场。可获得老客户直签、救火和分包机会。工作室群聊、可复用模板和每周回顾会记录真实行动。
 
 - 从新局开始可用上方 Web 命令或 `pnpm sim:city play --profile full --seed 41`。
-- 快速体验可手动导入[第 2 章测试档](harness/m6/scenarios/metro/start.json)。这是一份合成场景，仅用于体验和验证。另有[四条可重放路线](harness/m6/scenarios/README.md)。
+- 本地独立包需要 Node 24。完整解压后在 Windows 双击 `start.cmd`，或运行 `node start.mjs`，打开 <http://127.0.0.1:4179/>。首次体验请用独立的浏览器配置，已有进度先导出备份。
+- 从右上角进入「存档与备份」，用「导入文件」选包内 `examples/chapter-2.json`（正常经营）或 `examples/first-tender.json`（合成练习）。等到「已保存」再刷新。按 M 打开园区，选择「算力城」。
+- 仓库内也可手动导入[第 2 章测试档](harness/m6/scenarios/metro/start.json)。这是一份合成场景，仅用于体验和验证。另有[四条可重放路线](harness/m6/scenarios/README.md)。
 - 原版 0.16.0、0.16.4 的完整战役档需进入「存档与备份」验证，再转入空手动槽。请先导出原件。早期开发版不直接兼容。
+- 在已通过全检的项目中运行 `node scripts/city/package.mjs ../artifacts/city-preview preview` 可生成预检 ZIP。输出必须是新目录。封板包使用 `frozen`，会核对候选提交、Web 逐文件摘要、规则和内容。见[玩家说明](scripts/city/README.txt)。
 - 独立 Web 的门禁、已测设备和宿主限制以[项目状态](docs/STATUS.md)为准。DSH 宿主仍使用原战役，独立验证。
 
 ## 原战役基础（0.16.0 公开试玩冲刺基线）
