@@ -1,0 +1,24 @@
+{
+  "base": "53cf2f10621d2742c0b32af2109fcfe52705e9c9",
+  "target": "5df7685c23bfee5513fd1e50f483de7eb125a9f8",
+  "stage": "R50x",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/R50/3b8fb33/train-02/study.md",
+    "harness/m6/qualification/README.md",
+    "harness/m6/qualification/study-report-check.mjs",
+    "harness/m6/qualification/study-report.mjs",
+    "harness/reviews/m6-train-02-3b8fb33-packet.md"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node --test harness/m6/qualification/study-report-check.mjs",
+    "node harness/m6/qualification/study-report.mjs harness/m6/R50/3b8fb33/train-02",
+    "node harness/m6/qualification/records.mjs harness/m6/R50/3b8fb33/train-02"
+  ]
+}
