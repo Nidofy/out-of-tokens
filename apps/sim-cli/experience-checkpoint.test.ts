@@ -226,3 +226,19 @@ test('manual auto-load after drain remains unsaved until a fresh load boundary c
     expect((await storage.read('backup-1'))!.meta?.lineageId).toBe(session.lineageId);
     next.dispose();await storage.close();
 });
+
+test('only an explicit boundary derives its state from the exact command prefix',async()=>{
+    const session=new GameSession(loadContent(),1);
+    session.send({type:'accept',job:'0-0'});
+    const expected=await session.exportSave();
+    const input=session.checkpointSnapshot().input;
+    const changed={...input,state:{...input.state,cash:input.state.cash+1}};
+    await expect(defaultSaveEncoder.encode(changed)).rejects.toThrow('STATE_LOG_MISMATCH');
+    expect(await defaultSaveEncoder.encode({...changed,throughCommand:1})).toBe(expected);
+    const bad={...input,commands:[{type:'deliver',job:'missing'}]};
+    await expect(defaultSaveEncoder.encode({...bad,throughCommand:1})).rejects.toThrow();
+    const cmds=structuredClone(input.commands);
+    const pending=defaultSaveEncoder.encode({...input,commands:cmds,throughCommand:1});
+    Object.assign(cmds[0]!,{job:'changed-during-write'});
+    expect(await pending).toBe(expected);
+});

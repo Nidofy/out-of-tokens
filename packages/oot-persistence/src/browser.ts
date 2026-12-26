@@ -35,12 +35,24 @@ export async function saveBrowser(
     state: State,
     baseSnapshot?: MigrationSnapshot
 ): Promise<string> {
-    // Capture before the first await so later UI commands cannot alter this save.
-    const log = structuredClone(commands), snapshotState = structuredClone(state), base = baseSnapshot ? structuredClone(baseSnapshot) : undefined;
+    return encodeReplay(c,seed,commands,baseSnapshot,{state});
+}
+
+// A boundary owns an exact command prefix. Its caller has no trustworthy
+// snapshot for that revision. Derive one once from the detached log.
+export async function savePrefixBrowser(c:Content,seed:number,commands:unknown[],base?:MigrationSnapshot) {
+    return encodeReplay(c,seed,commands,base);
+}
+async function encodeReplay(c:Content,seed:number,commands:unknown[],baseSnapshot:MigrationSnapshot|undefined,
+    supplied?:{state:State}):Promise<string>{
+    const log = structuredClone(commands), base = baseSnapshot ? structuredClone(baseSnapshot) : undefined;
+    const computed = replay(c,seed,log,base);
+    const snapshotState = supplied ? structuredClone(supplied.state) : computed;
     const migSnapshot = extractMigrationSnapshot(snapshotState);
+    const fromLog = hashBrowser(computed);
     const [replayed, stateHash, contentHash, rulesHash, snapshotHash] = await Promise.all([
-        hashBrowser(replay(c, seed, log, base)),
-        hashBrowser(snapshotState),
+        fromLog,
+        supplied ? hashBrowser(snapshotState) : fromLog,
         hashBrowser(c),
         hashRulesBrowser(c),
         hashBrowser(migSnapshot),

@@ -1,5 +1,5 @@
 import type { Content, State } from 'oot-core';
-import { saveBrowser, replay } from 'oot-persistence/browser';
+import { saveBrowser, savePrefixBrowser } from 'oot-persistence/browser';
 import type { MigrationSnapshot } from 'oot-persistence/browser';
 
 export const EXPERIENCE_CONTRACT = 1 as const;
@@ -19,8 +19,8 @@ export const defaultSaveEncoder: SaveEncoder = {
         const count = input.throughCommand;
         if (count !== undefined && (!Number.isSafeInteger(count) || count < 0 || count > input.commands.length)) return Promise.reject(Error('INVALID_CHECKPOINT_PREFIX'));
         const commands = count === undefined ? [...input.commands] : input.commands.slice(0, count);
-        const state = count === undefined ? input.state : replay(input.content, input.seed, commands, input.baseSnapshot);
-        return saveBrowser(input.content, input.seed, commands, state, input.baseSnapshot);
+        if (count !== undefined) return savePrefixBrowser(input.content, input.seed, commands, input.baseSnapshot);
+        return saveBrowser(input.content, input.seed, commands, input.state, input.baseSnapshot);
     },
 };
 export function matchesRevision(a: RevisionIdentity, b: RevisionIdentity): boolean {
