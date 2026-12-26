@@ -1,0 +1,2299 @@
+{
+  "candidate": "85a20c2ef9bfe9475c418544132bffb718b4c8dd",
+  "range": [
+    261001,
+    261200
+  ],
+  "hashes": {
+    "manifest.json": "a6bec8c6464146596793071b295fee612c66db2226be84bb84cd8f1bb79f6d42",
+    "completion.json": "308f40aaa31825692c3814edfda0f647f80cfbcf422b3f0c5cba980fddece7d3",
+    "summary.json": "06060e1b6ddedfe6185e112af9c45e7e38f33efaad10d23c7a271162139ae5d1",
+    "runs.csv": "9f9b179bd28a707bc9d79ab00cf87883419a7d00211628bb9ea4b84ff524f481",
+    "pairs.csv": "ebc5bacd9a8a1d549a47289bbe84acff3fb7507681ef91d7969f70f83fad8820"
+  },
+  "rows": 9000,
+  "missing": 0,
+  "pairs": 108,
+  "holmRejected": 74,
+  "analysis": {
+    "bootstrap": 10000,
+    "permutations": 100000,
+    "bootstrapSeed": 6121501,
+    "permutationSeed": 6121502,
+    "alpha": 0.05
+  },
+  "complete": true,
+  "measures": {
+    "natural/blind": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 200,
+          "median": 56
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 198,
+          "median": 165
+        },
+        {
+          "chapter": 4,
+          "n": 198,
+          "median": 165
+        }
+      ],
+      "mean": 5418557.7,
+      "rest": 1337.405,
+      "restShare": 0.6486746695768159
+    },
+    "natural/cash": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 1,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 200,
+          "median": 56
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 161.5
+        },
+        {
+          "chapter": 4,
+          "n": 199,
+          "median": 173
+        }
+      ],
+      "mean": 5149178.245,
+      "rest": 1364.985,
+      "restShare": 0.6615943872914319
+    },
+    "natural/intel": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 200,
+          "median": 56
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 165
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 165
+        }
+      ],
+      "mean": 5469920.865,
+      "rest": 1331.065,
+      "restShare": 0.6456184004384752
+    },
+    "natural/lean": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 200,
+          "median": 56
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 162
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 165.5
+        }
+      ],
+      "mean": 5243730.64,
+      "rest": 1347.93,
+      "restShare": 0.6535101328420441
+    },
+    "natural/open": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 200,
+          "median": 56
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 199,
+          "median": 162
+        },
+        {
+          "chapter": 4,
+          "n": 199,
+          "median": 165
+        }
+      ],
+      "mean": 5305827.26,
+      "rest": 1347.295,
+      "restShare": 0.6526327262158497
+    },
+    "natural/risk": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 200,
+          "median": 56
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 162
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 163.5
+        }
+      ],
+      "mean": 5434809.015,
+      "rest": 1331.24,
+      "restShare": 0.645432485436752
+    },
+    "natural/tech": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 200,
+          "median": 56
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 163.5
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 165
+        }
+      ],
+      "mean": 5393967.845,
+      "rest": 1341.595,
+      "restShare": 0.6503315656296353
+    },
+    "natural/trust": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 200,
+          "median": 56
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 163.5
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 165
+        }
+      ],
+      "mean": 5511015.635,
+      "rest": 1335.765,
+      "restShare": 0.6476656177421779
+    },
+    "natural/warm": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0.005,
+      "zeroBids": 0.005,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 200,
+          "median": 56
+        },
+        {
+          "chapter": 2,
+          "n": 199,
+          "median": 100
+        },
+        {
+          "chapter": 3,
+          "n": 194,
+          "median": 169
+        },
+        {
+          "chapter": 4,
+          "n": 193,
+          "median": 170
+        }
+      ],
+      "mean": 3016080.465,
+      "rest": 1361.5,
+      "restShare": 0.6872167092338909
+    },
+    "chapter2/blind": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 165
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 165
+        }
+      ],
+      "mean": 11852858.26,
+      "rest": 1930.685,
+      "restShare": 0.6993525134251587
+    },
+    "chapter2/cash": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 1,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 161.5
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 11460599.715,
+      "rest": 1968.415,
+      "restShare": 0.7126219356567103
+    },
+    "chapter2/intel": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 165
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 165
+        }
+      ],
+      "mean": 11929498.53,
+      "rest": 1922.345,
+      "restShare": 0.6963176406240379
+    },
+    "chapter2/lean": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 162
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 165.5
+        }
+      ],
+      "mean": 11583489.57,
+      "rest": 1944.5,
+      "restShare": 0.7041106009472632
+    },
+    "chapter2/open": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 162
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 165
+        }
+      ],
+      "mean": 11625808.32,
+      "rest": 1945.29,
+      "restShare": 0.7039403929174974
+    },
+    "chapter2/risk": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 162
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 163.5
+        }
+      ],
+      "mean": 11845733.78,
+      "rest": 1923.195,
+      "restShare": 0.6964073298220774
+    },
+    "chapter2/tech": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 163.5
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 165
+        }
+      ],
+      "mean": 11840875.49,
+      "rest": 1935.615,
+      "restShare": 0.7008070297395347
+    },
+    "chapter2/trust": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 163.5
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 165
+        }
+      ],
+      "mean": 12033815.085,
+      "rest": 1925.49,
+      "restShare": 0.6972699323186564
+    },
+    "chapter2/warm": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 162
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 165
+        }
+      ],
+      "mean": 7391362.49,
+      "rest": 2109.44,
+      "restShare": 0.7640780725632207
+    },
+    "chapter3/blind": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 161.5
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 15393471.61,
+      "rest": 2035.3,
+      "restShare": 0.706714885180099
+    },
+    "chapter3/cash": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 1,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 161.5
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 15214065.25,
+      "rest": 2053.425,
+      "restShare": 0.7130084081466833
+    },
+    "chapter3/intel": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 161.5
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 15447377.655,
+      "rest": 2029.6,
+      "restShare": 0.7047356807161248
+    },
+    "chapter3/lean": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 161.5
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 15148824.575,
+      "rest": 2041.985,
+      "restShare": 0.7090361100646019
+    },
+    "chapter3/open": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 161.5
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 15141035.44,
+      "rest": 2045.685,
+      "restShare": 0.7103208568219185
+    },
+    "chapter3/risk": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 161.5
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 15361096.065,
+      "rest": 2030.495,
+      "restShare": 0.705046450539854
+    },
+    "chapter3/tech": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 161.5
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 15416909.305,
+      "rest": 2037.49,
+      "restShare": 0.7074753163688889
+    },
+    "chapter3/trust": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 161.5
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 15541649.615,
+      "rest": 2030.205,
+      "restShare": 0.7049457541723887
+    },
+    "chapter3/warm": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 161.5
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 8867157.495,
+      "rest": 2292.265,
+      "restShare": 0.7959405474757331
+    },
+    "chapter4/blind": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 3,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 15754947.72,
+      "rest": 2039.04,
+      "restShare": 0.708
+    },
+    "chapter4/cash": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 1,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 3,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 15524503.805,
+      "rest": 2058.94,
+      "restShare": 0.7149097222222223
+    },
+    "chapter4/intel": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 3,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 15782679.45,
+      "rest": 2032.87,
+      "restShare": 0.7058576388888889
+    },
+    "chapter4/lean": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 3,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 15463471.015,
+      "rest": 2046.345,
+      "restShare": 0.7105364583333333
+    },
+    "chapter4/open": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 3,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 15504325.02,
+      "rest": 2049.49,
+      "restShare": 0.7116284722222223
+    },
+    "chapter4/risk": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 3,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 15721064.945,
+      "rest": 2033.945,
+      "restShare": 0.7062309027777778
+    },
+    "chapter4/tech": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 3,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 15731922.4,
+      "rest": 2041.77,
+      "restShare": 0.7089479166666667
+    },
+    "chapter4/trust": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 3,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 15892513.775,
+      "rest": 2034,
+      "restShare": 0.70625
+    },
+    "chapter4/warm": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 3,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 9101545.65,
+      "rest": 2300.81,
+      "restShare": 0.7988923611111111
+    },
+    "stress/blind": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 165
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 165
+        }
+      ],
+      "mean": 27896110.145,
+      "rest": 3994.125,
+      "restShare": 0.7080934462630802
+    },
+    "stress/cash": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 1,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 161.5
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 173
+        }
+      ],
+      "mean": 27170841.115,
+      "rest": 4049.52,
+      "restShare": 0.7177181302024116
+    },
+    "stress/intel": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 165
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 165
+        }
+      ],
+      "mean": 27929615.325,
+      "rest": 3982.795,
+      "restShare": 0.7060779367209563
+    },
+    "stress/lean": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 162
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 165.5
+        }
+      ],
+      "mean": 27342081.17,
+      "rest": 4013.66,
+      "restShare": 0.711434972809325
+    },
+    "stress/open": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 162
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 165
+        }
+      ],
+      "mean": 27348632.475,
+      "rest": 4020.505,
+      "restShare": 0.7124222325784142
+    },
+    "stress/risk": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 162
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 163.5
+        }
+      ],
+      "mean": 27875942.16,
+      "rest": 3981.71,
+      "restShare": 0.705777355517367
+    },
+    "stress/tech": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 163.5
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 165
+        }
+      ],
+      "mean": 27765057.65,
+      "rest": 4004.005,
+      "restShare": 0.7096808212719649
+    },
+    "stress/trust": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 163.5
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 165
+        }
+      ],
+      "mean": 28241031.4,
+      "rest": 3981.09,
+      "restShare": 0.7056830932363374
+    },
+    "stress/warm": {
+      "n": 200,
+      "missing": 0,
+      "bankruptcy": 0,
+      "zeroBids": 0,
+      "reach": [
+        {
+          "chapter": 1,
+          "n": 0,
+          "median": null
+        },
+        {
+          "chapter": 2,
+          "n": 200,
+          "median": 92
+        },
+        {
+          "chapter": 3,
+          "n": 200,
+          "median": 162
+        },
+        {
+          "chapter": 4,
+          "n": 200,
+          "median": 165
+        }
+      ],
+      "mean": 17042575.685,
+      "rest": 4427.52,
+      "restShare": 0.7849148120866585
+    }
+  },
+  "screen": {
+    "blind": {
+      "candidate": false,
+      "opponents": {
+        "cash": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter4"
+          ]
+        },
+        "intel": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "lean": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "open": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "risk": {
+          "blocks": [
+            "natural/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "tech": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": []
+        },
+        "trust": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "warm": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        }
+      }
+    },
+    "cash": {
+      "candidate": false,
+      "opponents": {
+        "blind": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "intel": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "lean": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "open": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "risk": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "tech": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "trust": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "warm": {
+          "blocks": [
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        }
+      }
+    },
+    "intel": {
+      "candidate": false,
+      "opponents": {
+        "blind": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": []
+        },
+        "cash": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "lean": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "open": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "risk": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest"
+          ],
+          "significantCashAdvantages": []
+        },
+        "tech": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": []
+        },
+        "trust": {
+          "blocks": [
+            "natural/cash",
+            "natural/rest",
+            "chapter2/cash",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter3/rest",
+            "chapter4/cash",
+            "chapter4/rest",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "warm": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        }
+      }
+    },
+    "lean": {
+      "candidate": false,
+      "opponents": {
+        "blind": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "cash": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter3/rest",
+            "chapter4/cash",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": []
+        },
+        "intel": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "open": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/cash",
+            "chapter4/rest",
+            "stress/cash",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": []
+        },
+        "risk": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "tech": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "trust": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "warm": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        }
+      }
+    },
+    "open": {
+      "candidate": false,
+      "opponents": {
+        "blind": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "cash": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter3/rest",
+            "chapter4/cash",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": []
+        },
+        "intel": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "lean": {
+          "blocks": [
+            "natural/rest",
+            "chapter3/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "risk": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "tech": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "trust": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "warm": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        }
+      }
+    },
+    "risk": {
+      "candidate": false,
+      "opponents": {
+        "blind": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/cash",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter3/rest",
+            "chapter4/cash",
+            "chapter4/rest",
+            "stress/cash",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": []
+        },
+        "cash": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2"
+          ]
+        },
+        "intel": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": []
+        },
+        "lean": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "open": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "tech": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter3/rest",
+            "chapter4/cash",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": []
+        },
+        "trust": {
+          "blocks": [
+            "natural/cash",
+            "natural/rest",
+            "chapter2/cash",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter4/cash",
+            "chapter4/rest",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "warm": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        }
+      }
+    },
+    "tech": {
+      "candidate": false,
+      "opponents": {
+        "blind": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "cash": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "intel": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "lean": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "open": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "risk": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "trust": {
+          "blocks": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "warm": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        }
+      }
+    },
+    "trust": {
+      "candidate": false,
+      "opponents": {
+        "blind": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "cash": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "intel": {
+          "blocks": [
+            "stress/rest"
+          ],
+          "significantCashAdvantages": []
+        },
+        "lean": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "open": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "risk": {
+          "blocks": [
+            "chapter3/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "tech": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter4"
+          ]
+        },
+        "warm": {
+          "blocks": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significantCashAdvantages": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        }
+      }
+    },
+    "warm": {
+      "candidate": false,
+      "opponents": {
+        "blind": {
+          "blocks": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "cash": {
+          "blocks": [
+            "natural/cash",
+            "natural/survival",
+            "natural/rest",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "intel": {
+          "blocks": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "lean": {
+          "blocks": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "open": {
+          "blocks": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "risk": {
+          "blocks": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "tech": {
+          "blocks": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        },
+        "trust": {
+          "blocks": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significantCashAdvantages": []
+        }
+      }
+    }
+  },
+  "alerts": []
+}

@@ -28,8 +28,11 @@
       "first": 261001,
       "last": 261200,
       "source": "08358961d8f0d52d36787d1434b80b3aada4fa47",
-      "status": "sealed",
-      "firstOpen": null
+      "status": "open",
+      "firstOpen": {
+        "candidate": "85a20c2ef9bfe9475c418544132bffb718b4c8dd",
+        "record": "harness/m6/openings/validation.json"
+      }
     },
     {
       "purpose": "formal",
