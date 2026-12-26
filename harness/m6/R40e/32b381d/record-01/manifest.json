@@ -1,0 +1,28 @@
+{
+  "base": "db2b6de44359f4dcf4d45f1f1e75bfcc39f14b10",
+  "target": "32b381d8b8e0e8c5a35931a97d0276664d3115f0",
+  "stage": "R40e",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/src/console.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "packages/oot-content/city-partners.test.ts",
+    "packages/oot-content/city-week.test.ts",
+    "packages/oot-core/src/city/defense.ts",
+    "packages/oot-core/src/city/market.ts",
+    "packages/oot-core/src/city/model.ts",
+    "packages/oot-core/src/city/scheduler.ts",
+    "packages/oot-core/src/city/weekly.ts",
+    "packages/oot-core/src/simulation.ts",
+    "packages/oot-platform/src/experience-contract.ts",
+    "packages/oot-platform/src/experience-projection.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run packages/oot-content/city-week.test.ts"
+  ]
+}
