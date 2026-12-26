@@ -1,10 +1,11 @@
 import {test,expect} from 'vitest';
-import {mkdtempSync,mkdirSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,writeFileSync,existsSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {loadCityCandidate} from 'oot-content';
 import {measureCash,loadCash} from './src/city-timing.js';
-import {compareFreeze} from './src/city-freeze.js';
+import {compareFreeze,requireUnopened} from './src/city-freeze.js';
 import {readPack,runWorkers} from './src/city-worker.js';
 import type {Progress} from './src/city-worker.js';
 import {simulateSeed,verifyOrigins} from './src/city-panel.js';
@@ -35,3 +36,23 @@ test('B01 · freeze comparison fails closed on content, input, worker or compile
         {subject:{...stamp.subject,contentHash:'x'}},{subject:{...stamp.subject,candidate:'x'}}])
         expect(()=>compareFreeze(stamp,{...stamp,...patch})).toThrow('FROZEN_CANDIDATE_DRIFT');
 });
+
+test('B01 · a consumption record on another local ref prevents reopening an older sealed tree',()=>{
+    const cwd=mkdtempSync(join(tmpdir(),'city-history-'));
+    const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>!/^GIT_/i.test(k)));
+    const git=(...args:string[])=>execFileSync('git',['-c','user.name=Fixture','-c','user.email=fixture@localhost',
+        '-c','commit.gpgsign=false',...args],{cwd,env,encoding:'utf8'});
+    git('init','--quiet','--template=','-b','sealed');
+    expect(existsSync(join(cwd,'.git','HEAD'))).toBe(true);
+    git('commit','--allow-empty','--quiet','-m','initial state');
+    requireUnopened(cwd);
+    git('switch','--quiet','-c','evidence');
+    const relative='harness/m6/openings/formal.json';
+    mkdirSync(join(cwd,'harness/m6/openings'),{recursive:true});
+    writeFileSync(join(cwd,relative),'{"fixture":true}\n');
+    git('add','--',relative);
+    git('commit','--quiet','-m','recorded in a different branch');
+    git('switch','--quiet','sealed');
+    expect(existsSync(join(cwd,relative))).toBe(false);
+    expect(()=>requireUnopened(cwd)).toThrow('SEEDS_CONSUMED');
+},20000);

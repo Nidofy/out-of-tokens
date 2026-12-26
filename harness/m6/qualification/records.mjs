@@ -84,6 +84,40 @@ for(const name of samples){
 const result={candidate:meta.candidate,range:[first,last],rows:lines.length,missing:summary.missing,
     inventory:digest(bytes(dir,'inventory.json')),recordedReplays:verified.length,archivedReplays:samples,
     rawMatrix:!!matrix,rawStudies:!!studies};
+if(meta.request.use==='formal'){
+    for(const f of ['completion.json','journal.jsonl']){
+        const entry=inventory.single[f];
+        assert.equal(digest(bytes(dir,'single-'+f)),entry,f);
+        if(matrix)await compare(join(matrix,'single'),f,entry);
+    }
+    const timed=file(dir,'single-completion.json');
+    assert.deepEqual([timed.first,timed.last,timed.n,timed.workers,timed.days,timed.scenario,timed.policy],
+        [first,last,n,1,60,'natural','cash']);
+    const lines=bytes(dir,'single-journal.jsonl').toString().trim().split(/\r?\n/).map(x=>JSON.parse(x));
+    assert.equal(lines.length,n);
+    let ms=0,commands=0,bankrupt=0;
+    for(const [i,r] of lines.entries()){
+        const key=r.seed+'-natural-cash',row=byKey.get(key);
+        assert.equal(r.seed,first+i);assert.ok(row,key);
+        assert.ok(Number.isFinite(r.time)&&r.time>=0);
+        assert.match(r.digest,/^[a-f0-9]{64}$/);
+        assert.equal(r.hash,row[col('final')],key);
+        assert.equal(r.reason,row[col('reason')],key);
+        assert.equal(r.slots,Number(row[col('to')]),key);
+        ms+=r.time;commands+=Number(row[col('commands')]);
+        if(r.reason==='bankrupt')bankrupt++;
+        if(matrix){
+            const zip=bytes(matrix,'single/'+r.seed+'.json.gz');
+            assert.equal(digest(zip),r.digest,key);
+            const pack=JSON.parse(gunzipSync(bytes(matrix,'seeds/'+r.seed+'.json.gz')));
+            const cell=pack.trials.find(x=>x.scenario==='natural'&&x.policy==='cash');
+            assert.ok(cell&&gunzipSync(zip).equals(Buffer.from(JSON.stringify(cell))),key);
+        }
+    }
+    assert.deepEqual([timed.computeMs,timed.commands,timed.bankrupt,timed.interrupted],[ms,commands,bankrupt,0]);
+    assert.ok(timed.withOutputMs>=timed.computeMs);
+    result.timed={n,ms,commands,bankrupt,exactRaw:!!matrix};
+}
 const folder=join(dir,'studies');
 if(studies||existsSync(folder)){
     const inv=file(folder,'inventory.json');

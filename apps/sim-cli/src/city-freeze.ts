@@ -9,9 +9,9 @@ import {fingerprint} from './city-worker.js';
 const root=resolve(evidenceRoot,'../..');
 export const freezeFile='harness/m6/frozen-candidate.json';
 const git=(...args:string[])=>execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:64*1024*1024}).trim();
-const paths=['apps','packages','content','scripts','tools/m6-legacy-export','package.json','pnpm-lock.yaml',
+const paths=['apps','packages','content','scripts','art','tools/m6-legacy-export','pnpm-workspace.yaml','tsconfig.json','package.json','pnpm-lock.yaml',
     'tsconfig.base.json','harness/m6/scenarios','harness/m6/studies','harness/m6/qualification',
-    'harness/m6/openings','harness/m6/seed-registry.json','docs/M6_BALANCE_PROTOCOL.md','docs/M6_ACCEPTANCE.md'];
+    'harness/m6/openings','harness/m6/R50','harness/m6/seed-registry.json','docs/M6_BALANCE_PROTOCOL.md','docs/M6_ACCEPTANCE.md'];
 const builds=['apps/sim-cli','apps/web','apps/dsh','packages/oot-core','packages/oot-content',
     'packages/oot-persistence','packages/oot-platform'];
 const inventory=(base:string)=>{
@@ -25,10 +25,19 @@ const inventory=(base:string)=>{
 export function requireClean(){
     if(git('status','--porcelain','--untracked-files=normal','--',...paths,freezeFile))throw Error('DIRTY_CANDIDATE');
 }
+export function requireUnopened(cwd=root){
+    // A checkout of the freeze record can look sealed again. Follow every
+    // local ref, including the branch that recorded consumption and later
+    // merges that might have removed that record from the current tree.
+    const previous=execFileSync('git',['log','--all','--full-history','-1','--format=%H','--',
+        'harness/m6/openings/formal.json','harness/m6/openings/formal-study.json'],{cwd,encoding:'utf8'});
+    if(previous.trim())throw Error('SEEDS_CONSUMED');
+}
 type Stamp={candidate:string;runtime:{engineVersion:string};contentHash:string;rulesHash:string;
     policyHash:string;scenarioHash:string};
 export function freezeIdentity<T extends Stamp>(identity:T,workers:number){
     if(!Number.isInteger(workers)||workers<1||workers>16)throw Error('BAD_FROZEN_WORKERS');
+    requireUnopened();
     const queues=verifyRegistry().queues;
     if(queues[1]!.status!=='open'||queues[2]!.status!=='open'||queues[3]!.status!=='sealed')
         throw Error('INVALID_FREEZE_STAGE');
