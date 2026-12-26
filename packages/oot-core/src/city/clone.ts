@@ -5,14 +5,26 @@ import type { CampaignFallback, CityState, ContractTerms } from './model.js';
 // reports and optional terms. This copier must never decide public visibility.
 function copyTree<T>(value: T): T {
     if (value === null || typeof value !== 'object') return value;
-    if (Array.isArray(value)) return value.map(copyTree) as T;
-    return Object.fromEntries(Object.entries(value).map(([key,child])=>[key,copyTree(child)])) as T;
+    if (Array.isArray(value)) {
+        const a=new Array(value.length);
+        for(let i=0;i<a.length;i++)if(Object.hasOwn(value,i))a[i]=copyTree(value[i]);
+        return a as T;
+    }
+    // Each branch needs its own identity, even in archived rows. Avoid a second
+    // tree of temporary key-value pairs on every command and preview.
+    const from=value as Record<string,unknown>,result:Record<string,unknown>={};
+    for(const key of Object.keys(from)){
+        const child=copyTree(from[key]);
+        if(key==='__proto__')Object.defineProperty(result,key,{value:child,enumerable:true,writable:true,configurable:true});
+        else result[key]=child;
+    }
+    return result as T;
 }
 export const cloneCity = (city: CityState) => copyTree(city);
 export const cloneFallback = (fallback: CampaignFallback) => copyTree(fallback);
 export function cloneJob(job: Job): Job {
     return {
-        ...job, team:job.team.map(member=>({...member})),
+        ...job, team:job.team.length?job.team.map(member=>({...member})):[],
         ...(job.cityTerms ? { cityTerms:copyTree<ContractTerms>(job.cityTerms) } : {}),
     };
 }
