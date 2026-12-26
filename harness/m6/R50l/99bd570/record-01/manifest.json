@@ -1,0 +1,31 @@
+{
+  "base": "ab472ebdd35834644563bdab1741d46450ec7727",
+  "target": "99bd570478bcd640c2fe3a36be2704732c0e88e6",
+  "stage": "R50l",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-accounts.test.ts",
+    "apps/sim-cli/src/city-measures.ts",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/studies/ablation.mjs",
+    "harness/m6/studies/development.mjs",
+    "harness/m6/studies/metrics.mjs",
+    "harness/m6/studies/protocol.md",
+    "harness/m6/studies/replay.mjs",
+    "harness/m6/studies/report.mjs",
+    "harness/m6/studies/run.mjs",
+    "harness/m6/studies/sensitivity.mjs",
+    "harness/m6/studies/shared.mjs",
+    "harness/m6/studies/triptych.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/studies/development.mjs ../artifacts/new-development",
+    "node harness/m6/studies/run.mjs <已完成同版矩阵> <新目录> 8",
+    "node harness/m6/studies/report.mjs <已完成同版矩阵> <对照目录> <新目录>"
+  ]
+}
