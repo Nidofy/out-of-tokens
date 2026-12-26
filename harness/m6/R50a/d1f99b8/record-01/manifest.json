@@ -1,0 +1,28 @@
+{
+  "base": "ddecef3e17f5270be4bc5f00288af9dfab8767af",
+  "target": "d1f99b849fab8da1517d8fc3eb97101b55359561",
+  "stage": "R50a",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-seeds.test.ts",
+    "apps/sim-cli/src/city-seeds.ts",
+    "apps/sim-cli/src/city.ts",
+    "apps/sim-cli/src/console.ts",
+    "docs/M6_BALANCE_PROTOCOL.md",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/scenarios/policy-v1.md",
+    "harness/m6/scenarios/seed-scan.mjs",
+    "harness/m6/seed-registry.json",
+    "package.json"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/scenarios/seed-scan.mjs ddecef3",
+    "node apps/sim-cli/dist/city.js seeds",
+    "node node_modules/vitest/vitest.mjs run apps/sim-cli/city-seeds.test.ts"
+  ]
+}
