@@ -1,0 +1,23 @@
+{
+  "base": "e8b0cdda9b8f1b7f5ea9b1a507fa4ae74ffccbbf",
+  "target": "2816aaae063384c26ebef2906386e8688a3ae074",
+  "stage": "R51p",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/qualification/README.md",
+    "harness/m6/qualification/replay-audit-check.mjs",
+    "harness/m6/qualification/replay-audit.mjs",
+    "harness/m6/qualification/replay-route.mjs"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node --test harness/m6/qualification/replay-audit-check.mjs",
+    "node harness/m6/qualification/replay-audit.mjs harness/m6/R51l/e1aa1aa/record-01/replay development",
+    "node harness/m6/qualification/replay-audit.mjs harness/m6/R51l/e1aa1aa/record-01/replay development ../artifacts/m6-017-r51l-node"
+  ]
+}
