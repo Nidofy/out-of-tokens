@@ -1,0 +1,25 @@
+{
+  "base": "2e7006793b887e11151b3342984c8f663cb75f77",
+  "target": "b1727fa0455ebf465aa45e1290540650545c5439",
+  "stage": "R50o",
+  "node": "v24.16.0",
+  "files": [
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/R50n/3b8fb33/t4-01/SHA256SUMS.txt",
+    "harness/m6/R50n/3b8fb33/t4-01/evidence.json.gz",
+    "harness/m6/studies/protocol.md",
+    "harness/m6/studies/report.mjs",
+    "harness/m6/studies/run.mjs",
+    "harness/m6/studies/source-check.mjs",
+    "harness/m6/studies/source.mjs",
+    "harness/reviews/m6-r50n-3b8fb33-t4.md"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node --test harness/m6/studies/source-check.mjs"
+  ]
+}
