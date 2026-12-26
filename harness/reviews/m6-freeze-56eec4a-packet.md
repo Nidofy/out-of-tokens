@@ -24,7 +24,7 @@
 在独立导出的固定快照中构建，检查历史和逐样本证据。以下最后一条只读检查依赖本地开发原件及未启封状态。正式启封后须改查归档，不应再从历史提交启封。
 
     pnpm check
-    node harness/m6/R51/a6a5fc4/x02-01/verify.mjs
+    node harness/m6/R51/56eec4a/x02-01/verify.mjs
     node harness/m6/qualification/prepare.mjs ../artifacts/m6-017-train-r03 ../artifacts/m6-017-validation-r02 10 --check
 
 正式运行只使用此冻结记录的来源、二进制和 10 个工作线程。单线程诊断、正式矩阵、分叉和跨端复演各自报告。无真人环节按 D082 处理，人数 0。此处只冻结，不签 G5。

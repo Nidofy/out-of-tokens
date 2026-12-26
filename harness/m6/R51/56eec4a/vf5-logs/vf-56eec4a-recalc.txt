@@ -1,0 +1,90 @@
+[
+  {
+    version: 'current',
+    source: '56eec4ad704bd10ec75bc2178ae6f33e7b9e2f12',
+    production: '322b641cb35068ea311af2f41e72f0a7f52060d86d3e3e2bbc4ccd758f730424',
+    files: 365
+  },
+  {
+    version: '1745653',
+    source: '1745653315e0fc50e50e8fbbfbbad8bf16611190',
+    production: 'af42b23c829956b046b9e997f92b216c784ccce14bedc26cb00e3e2a4a976517',
+    files: 233
+  },
+  {
+    version: 'c68541d',
+    source: 'c68541da920b346b02c11b8e27540024c8ea30a5',
+    production: 'd2a07e1f0ebe55489a16efe8d7fb75ff2918cdd19aa49d52ade33a3d9dd23833',
+    files: 223
+  }
+]
+first true {
+  standard: {
+    '1745653': {
+      ready: 354.55000019073486,
+      frame95: 8.700000286102295,
+      input95: 15.399999618530273
+    },
+    current: {
+      ready: 292.15000009536743,
+      frame95: 8.900000095367432,
+      input95: 15.200000286102295
+    },
+    c68541d: {
+      ready: 305.10000014305115,
+      frame95: 8.700000286102295,
+      input95: 14.199999809265137
+    }
+  },
+  twelve: {
+    '1745653': {
+      ready: 472.4999997615814,
+      frame95: 8.799999713897705,
+      input95: 14.300000190734863
+    },
+    current: {
+      ready: 358.25,
+      frame95: 8.800000190734863,
+      input95: 14.900000095367432
+    },
+    c68541d: {
+      ready: 451.89999985694885,
+      frame95: 8.699999809265137,
+      input95: 14.399999618530273
+    }
+  }
+} {
+  standard: {
+    '1745653': {
+      ready: -0.17599774379297284,
+      frame95: 0.022988483067595267,
+      input95: -0.012986969959877581
+    },
+    c68541d: {
+      ready: -0.04244510010361158,
+      frame95: 0.022988483067595267,
+      input95: 0.07042256973726735
+    }
+  },
+  twelve: {
+    '1745653': {
+      ready: -0.2417989414163615,
+      frame95: 5.418604254181503e-8,
+      input95: 0.041958034729350224
+    },
+    c68541d: {
+      ready: -0.20723611393360086,
+      frame95: 0.011494296972653917,
+      input95: 0.034722256255739437
+    }
+  }
+}
+long-current true 8.600000381469727 8.699999809265137 {
+  start: 21032960,
+  end: 40370606,
+  min: 19422670,
+  max: 40370606,
+  heapIncreasing: false
+}
+long-c68541d false undefined undefined undefined
+Short pass true Long pass false
