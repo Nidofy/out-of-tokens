@@ -101,6 +101,8 @@ export function meters(c:Content,start:State){
             return {id:t.id,client:t.orgId,template:t.templateId,posted:t.postedAt,kind:t.kind,
                 status:t.status,width:high-low,price:bid?.pricePermille,style:t.demo?.style,tier:t.demo?.tier,
                 crew:t.demo?.contributors,assessed:t.scoreReceipt!==undefined,win:t.scoreReceipt?.winnerOrgId==='player',
+                noBids:t.scoreReceipt?Object.keys(t.scoreReceipt.scores).length===0:null,
+                noWinner:t.scoreReceipt?!t.scoreReceipt.winnerOrgId:null,
                 signed:t.signedAt,rounds:t.defense?.answers.length,skipped:t.defense?.answers.includes('written'),
                 hearingSlots:decision!==undefined&&hearing!==undefined?decision-hearing:null,
                 ...(prior?{scout:{...prior,switched:t.demo?t.demo.style!==prior.style:null,

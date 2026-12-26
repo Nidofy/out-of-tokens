@@ -45,6 +45,11 @@ test('B01 · the 28-entry news feed cannot truncate decisions or double charge o
     expect(summary.scouts).toBeGreaterThan(0);
     expect(d.tenders.filter(t=>t.scout)).toHaveLength(summary.scouts);
     expect(d.tenders.filter(t=>t.win)).toHaveLength(summary.wins);
+    for(const t of d.tenders){
+        const receipt=run.state.campaign!.city!.tenders[t.id]!.scoreReceipt;
+        expect(t.noBids).toBe(receipt?Object.keys(receipt.scores).length===0:null);
+        expect(t.noWinner).toBe(receipt?!receipt.winnerOrgId:null);
+    }
 },20000);
 
 test('B01 · first two completed jobs on a fresh campaign include non-city deliveries',()=>{
