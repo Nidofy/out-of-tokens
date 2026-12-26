@@ -1,0 +1,43 @@
+{
+  "base": "30f03731d7b910b55a7b793bfabe1cb73f0e14ba",
+  "target": "ac9d81c734c3bc6d48ec44c5a5237036c7b7ad72",
+  "stage": "R40k",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-experience.test.ts",
+    "apps/web/src/city-desk.tsx",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md",
+    "harness/m6/R40j/0a84867/t4-01/build.txt",
+    "harness/m6/R40j/0a84867/t4-01/commands.txt",
+    "harness/m6/R40j/0a84867/t4-01/edge.txt",
+    "harness/m6/R40j/0a84867/t4-01/extra.txt",
+    "harness/m6/R40j/0a84867/t4-01/fault.txt",
+    "harness/m6/R40j/0a84867/t4-01/focusCheck.mjs",
+    "harness/m6/R40j/0a84867/t4-01/focusCheck.txt",
+    "harness/m6/R40j/0a84867/t4-01/kits.txt",
+    "harness/m6/R40j/0a84867/t4-01/life.txt",
+    "harness/m6/R40j/0a84867/t4-01/loop.txt",
+    "harness/m6/R40j/0a84867/t4-01/loopCheck.mjs",
+    "harness/m6/R40j/0a84867/t4-01/loopCheck.txt",
+    "harness/m6/R40j/0a84867/t4-01/modal.txt",
+    "harness/m6/R40j/0a84867/t4-01/vanished.mjs",
+    "harness/m6/R40j/0a84867/t4-01/vanished.txt",
+    "harness/m6/R40j/0a84867/t4-01/verify.txt",
+    "harness/m6/R40j/0a84867/t4-01/web.txt",
+    "harness/m6/scenarios/metro/kits.mjs",
+    "harness/m6/scenarios/metro/life.mjs",
+    "harness/reviews/m6-r40j-0a84867-t4.md",
+    "packages/oot-platform/src/experience-contract.ts",
+    "packages/oot-platform/src/experience-projection.ts"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node harness/m6/scenarios/metro/kits.mjs",
+    "node harness/m6/scenarios/metro/life.mjs",
+    "node harness/m6/scenarios/metro/layout.mjs"
+  ]
+}
