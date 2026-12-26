@@ -1,0 +1,23 @@
+apps/sim-cli/experience-ui.test.ts(162,58): error TS2353: Object literal may only specify known properties, and 'cause' does not exist in type 'Pick<UiSaveStatus, "kind" | "storageUnavailable">'.
+apps/sim-cli/experience-ui.test.ts(163,59): error TS2353: Object literal may only specify known properties, and 'cause' does not exist in type 'Pick<UiSaveStatus, "kind" | "storageUnavailable">'.
+apps/sim-cli/experience-ui.test.ts(164,57): error TS2353: Object literal may only specify known properties, and 'code' does not exist in type 'Pick<UiSaveStatus, "kind" | "storageUnavailable">'.
+apps/sim-cli/experience-ui.test.ts(236,30): error TS2345: Argument of type '"lineage-main"' is not assignable to parameter of type '`${string}-${string}-${string}-${string}-${string}`'.
+apps/sim-cli/experience-ui.test.ts(237,34): error TS2345: Argument of type '"lineage-other"' is not assignable to parameter of type '`${string}-${string}-${string}-${string}-${string}`'.
+apps/sim-cli/experience-ui.test.ts(340,35): error TS2345: Argument of type '"lineage-learn"' is not assignable to parameter of type '`${string}-${string}-${string}-${string}-${string}`'.
+apps/sim-cli/experience-ui.test.ts(358,30): error TS2345: Argument of type '"lineage-w2"' is not assignable to parameter of type '`${string}-${string}-${string}-${string}-${string}`'.
+apps/sim-cli/experience-ui.test.ts(404,38): error TS2345: Argument of type '`trace-${number}`' is not assignable to parameter of type '`${string}-${string}-${string}-${string}-${string}`'.
+apps/sim-cli/experience-ui.test.ts(413,37): error TS2345: Argument of type '"stress-seed21"' is not assignable to parameter of type '`${string}-${string}-${string}-${string}-${string}`'.
+apps/sim-cli/experience-ui.test.ts(430,36): error TS2345: Argument of type '"lineage-i2"' is not assignable to parameter of type '`${string}-${string}-${string}-${string}-${string}`'.
+apps/sim-cli/experience-ui.test.ts(463,3): error TS2353: Object literal may only specify known properties, and 'remove' does not exist in type 'SaveStorage'.
+apps/sim-cli/experience-ui.test.ts(463,10): error TS7006: Parameter 'slot' implicitly has an 'any' type.
+apps/sim-cli/experience-ui.test.ts(463,24): error TS2339: Property 'remove' does not exist on type 'BrowserSaves'.
+apps/sim-cli/experience-ui.test.ts(507,42): error TS2345: Argument of type '"lineage-target"' is not assignable to parameter of type '`${string}-${string}-${string}-${string}-${string}`'.
+apps/sim-cli/experience-ui.test.ts(513,40): error TS2345: Argument of type '"lineage-initial"' is not assignable to parameter of type '`${string}-${string}-${string}-${string}-${string}`'.
+apps/sim-cli/experience-ui.test.ts(532,3): error TS2353: Object literal may only specify known properties, and 'remove' does not exist in type 'SaveStorage'.
+apps/sim-cli/experience-ui.test.ts(532,10): error TS7006: Parameter 'slot' implicitly has an 'any' type.
+apps/sim-cli/experience-ui.test.ts(532,24): error TS2339: Property 'remove' does not exist on type 'BrowserSaves'.
+apps/sim-cli/experience-ui.test.ts(589,37): error TS2345: Argument of type '"w3-replay"' is not assignable to parameter of type '`${string}-${string}-${string}-${string}-${string}`'.
+apps/sim-cli/experience-ui.test.ts(622,33): error TS2345: Argument of type '"w3-duo-test"' is not assignable to parameter of type '`${string}-${string}-${string}-${string}-${string}`'.
+apps/sim-cli/experience-ui.test.ts(639,45): error TS2345: Argument of type '"w3-i4-multiphase"' is not assignable to parameter of type '`${string}-${string}-${string}-${string}-${string}`'.
+apps/sim-cli/experience-ui.test.ts(675,41): error TS2345: Argument of type '"w3-i4-rework"' is not assignable to parameter of type '`${string}-${string}-${string}-${string}-${string}`'.
+apps/sim-cli/experience-ui.test.ts(815,46): error TS2345: Argument of type '"lineage-guide-sync"' is not assignable to parameter of type '`${string}-${string}-${string}-${string}-${string}`'.
