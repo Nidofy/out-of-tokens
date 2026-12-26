@@ -1,0 +1,21 @@
+{
+  "base": "9bfda2c4d1df316a7efc9202f817e519e2ab7bc7",
+  "target": "ac3157b60ac17f925b9103ac2d39894e3d0c25b1",
+  "stage": "R50d",
+  "node": "v24.16.0",
+  "files": [
+    "apps/sim-cli/city-episode.test.ts",
+    "apps/sim-cli/src/city-episode.ts",
+    "apps/sim-cli/src/city-work-policy.ts",
+    "apps/sim-cli/tsconfig.json",
+    "docs/M6_CODEX_IMPLEMENTATION_TASKS.md",
+    "docs/M6_ROADMAP.md",
+    "docs/STATUS.md",
+    "harness/build-log.md"
+  ],
+  "commands": [
+    "pnpm check",
+    "git diff --check HEAD^ HEAD",
+    "node node_modules/vitest/vitest.mjs run apps/sim-cli/city-episode.test.ts"
+  ]
+}
