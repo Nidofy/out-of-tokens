@@ -196,7 +196,8 @@ export function useGame(){
   // Use the existing DB so 0.16 autosaves and every backup remain discoverable.
   return new BrowserSaves('out-of-tokens-'+content.version,createFaultyDevFactory(fault));
  });
- const [view,setView]=useState(session.view);
+ // Panel-only renders must not rebuild the entire campaign projection.
+ const [view,setView]=useState(()=>session.view);
  const [busy,setBusy]=useState(true);
  const [records,setRecords]=useState<(StoredSave|null)[]>([]);
  const held=useRef(false);
@@ -525,8 +526,9 @@ export function useGame(){
    const cashBefore=session.view.cash;
    const r=session.send(cmd);
    if(r.error)throw Error(r.error);
-   setView(session.view);
-   report(cmd.type==='deliver'?'DELIVERED:'+(session.view.cash-cashBefore).toFixed(2):cmd.type==='accept'?'ACCEPTED':cmd.type==='assign'?'ASSIGNED':cmd.type==='scope'?'ScopeAgreed':r.events.filter(e=>e.type!=='CommandApplied').at(-1)?.type??r.events.at(-1)?.type??'DONE',target,false,presentationEvent(cmd,feedbackId.current+1,session.view.cash-cashBefore));
+   const nextView=session.view;
+   setView(nextView);
+   report(cmd.type==='deliver'?'DELIVERED:'+(nextView.cash-cashBefore).toFixed(2):cmd.type==='accept'?'ACCEPTED':cmd.type==='assign'?'ASSIGNED':cmd.type==='scope'?'ScopeAgreed':r.events.filter(e=>e.type!=='CommandApplied').at(-1)?.type??r.events.at(-1)?.type??'DONE',target,false,presentationEvent(cmd,feedbackId.current+1,nextView.cash-cashBefore));
    if(held.current)return;
    const snap=session.workerSnapshot();
    if(storageUnavailableRef.current){

@@ -183,7 +183,7 @@ export function AlphaApp(){
  const [studioTab,setStudioTab]=useState<StudioTab>('overview');
  const [requestedJournalTab,setJournalTab]=useState<JournalTab>('chronicle');
  const hasActiveCity=()=>game.session.cityContract===1&&game.session.getCityView()!=null;
- const cityView=useMemo(()=>game.session.cityContract===1?game.session.getCityView():null,[game.session,view,panel]);
+ const cityView=useMemo(()=>game.session.cityContract===1?game.session.getCityView():null,[game.session,view]);
  const cityActive=cityView!=null;
  const cityAttention=cityView?.todos.some(x=>x.kind==='hearing'||x.kind==='sign')??false;
  const [metro,setMetro]=useState(false);

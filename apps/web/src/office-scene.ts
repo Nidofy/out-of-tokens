@@ -216,6 +216,8 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   }
   anchorDirty=true;
   tick(0);
+  // While the ticker is stopped, a new state or a late asset still needs one paint.
+  if(paused)app.render();
  }
 
  function tick(ms:number){if(!latest)return;const still=isSceneStill();const targetCam=officeCamera(app.screen.width,app.screen.height,layout?'overview':zone,layoutFocus,layout?1:zoom,layout?defaultCameraPan:pan);
@@ -363,6 +365,10 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  app.canvas.addEventListener('wheel',e=>{if(dead||layout||paused||e.ctrlKey||e.metaKey)return;e.preventDefault();const pt=localPt(e.clientX,e.clientY),delta=Math.max(-100,Math.min(100,e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?app.screen.height:1))),rawZoom=zoom-delta*.002,clearFocus=!!(layoutFocus&&rawZoom<zoom&&zoom<=1),effFocus=clearFocus?null:layoutFocus,targetZoom=clearFocus?1.3:rawZoom;const zed=zoomOfficeCamera(app.screen.width,app.screen.height,zone,effFocus,zoom,pan,targetZoom,pt);zoom=zed.zoom;pan=zed.pan;if(clearFocus)layoutFocus=null;camBypass=true;sync();onCamera?.({zoom,pan,clearFocus});},{...sig,passive:false});
  for(const evt of ['gesturestart','gesturechange'] as const)app.canvas.addEventListener(evt,e=>e.preventDefault(),{...sig,passive:false});
  window.addEventListener('blur',()=>{pointers.clear();pinchDist=0;gestureMoved=false;},sig);
+ // The application ticker also has a low-priority render callback. Skipping
+ // the simulation tick alone still submits every identical frame behind a panel.
+ app.renderer.on('resize',()=>{if(paused)queueSync();});
+ app.canvas.addEventListener('webglcontextrestored',()=>{if(paused)queueSync();},sig);
  app.ticker.add(t=>{if(dead||document.hidden||paused)return;const current=`${app.screen.width}/${app.screen.height}/${host.closest('[data-mode="layout"]')!==null}`;if(current!==size){size=current;camBypass=true;sync();}elapsed+=Math.min(t.deltaMS,50)/1000;tick(Math.min(t.deltaMS,50));});
 
  return {
@@ -376,13 +382,16 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    const viewChanged=view!==latest||nextEnglish!==english||capacityByActor!==latestCapacity||layoutNow!==layout;
    const camChanged=focusChanged||zoneChanged||Math.abs(nextZoom-zoom)>0.0001||Math.abs(nextPan.x-pan.x)>0.01||Math.abs(nextPan.y-pan.y)>0.01;
    const instantDrag=Math.abs(nextZoom-zoom)<0.12&&(Math.abs(nextPan.x-pan.x)>0.01||Math.abs(nextPan.y-pan.y)>0.01)&&!focusChanged&&!zoneChanged;
-   layoutFocus=previewFocus;zone=cameraZone;zoom=nextZoom;pan=nextPan;latest=view;latestCapacity=capacityByActor;english=nextEnglish;paused=isPaused;
+   layoutFocus=previewFocus;zone=cameraZone;zoom=nextZoom;pan=nextPan;latest=view;latestCapacity=capacityByActor;english=nextEnglish;
+   if(paused!==isPaused){
+    paused=isPaused;
+    if(paused)app.stop();else app.start();
+   }
    camBypass=instantDrag||paused;
    if(focusChanged&&previewFocus){pulseTarget={x:previewFocus.x,y:previewFocus.y};pulseTimer=1000;}
    if(syncedOnce&&!viewChanged&&!camChanged)return;
    syncedOnce=true;
    sync();
-   if(paused)app.renderer.render(app.stage);
   },
   destroy(){dead=true;inputAbort.abort();decorProps.clear();background.destroy();app.destroy(true,{children:true});}
  };
