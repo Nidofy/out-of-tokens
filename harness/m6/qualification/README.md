@@ -36,3 +36,12 @@ node harness/m6/qualification/study-report.mjs $copy "$copy/study.md"
 主矩阵归档按 R50、目标短 SHA、用途和轮次分目录。准备程序要求两组完整的开发结果已入库，各有一份与原始清单匹配的 inventory.json 和独立计算的 audit.json。检查归档、源树、版本、规则、策略、构建和 Git 历史后才能冻结。附加 --check 进行只读核对，不生成冻结文件。签认提交必须紧跟已测候选。对已消耗的正式队列，即使本地切回旧快照也不得再次运行。独立仓库之间没有共享锁，唯一启封由主树串行负责。
 
 经济、设备、真人和独审的判据见[验收矩阵](../../../docs/M6_ACCEPTANCE.md)。正式输入、输出路径和实际状态以每轮清单及审查包为准。
+
+## X01 已归档的三端回放
+
+```powershell
+node --test harness/m6/qualification/replay-audit-check.mjs
+node harness/m6/qualification/replay-audit.mjs harness/m6/R51l/e1aa1aa/record-01/replay development
+```
+
+正式复核使用当前候选的 replay 文件夹和对应的 R50 主矩阵归档替换两项参数。可再传原始 Node 回放目录，核验所有逐种子压缩命令、状态和账本窗口。无此参数仍会逐项对照三端日志、B01 对应种子、进章前缀加后续命令总数、最终状态和打包的首例，在 Node 重放首例。开发 41 仅作回归。该检查不会启动策略、新游戏批次或移动浏览器。
