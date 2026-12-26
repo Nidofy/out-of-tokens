@@ -1,0 +1,106 @@
+159.0.8154.113
+city-rest 5 commands 130 CLI 80f3d19f0be2885165812323185e8590f5c5286cc4420ceb92491bb940172e6f
+settled {
+  inDialog: false,
+  label: '第33天 · 晚上\n¥5441\n180 T\n',
+  tag: 'BODY',
+  id: '',
+  modal: 'open'
+}
+tab {
+  inDialog: true,
+  label: '老街书社\n断网书目台\n提交前 · 槽 138',
+  tag: 'BUTTON',
+  id: 'metro-row',
+  modal: 'open'
+}
+back { inDialog: true, label: '小院日常', tag: 'BUTTON', id: '', modal: 'open' }
+escape {
+  inDialog: false,
+  label: '工作室终端',
+  tag: 'BUTTON',
+  id: 'ui2-hud-icon',
+  modal: 'closed'
+}
+city-keep 5 commands 130 CLI 13ad1c906edd10e4a4d58c1914d731249cf1aa74e1815a5d3f8db7158045a47d
+settled {
+  inDialog: false,
+  label: 'Day 33 · Evening\n¥5441',
+  tag: 'BODY',
+  id: '',
+  modal: 'open'
+}
+tab {
+  inDialog: true,
+  label: 'Old Street Books\nOffli',
+  tag: 'BUTTON',
+  id: 'metro-row',
+  modal: 'open'
+}
+back {
+  inDialog: true,
+  label: 'See the brief',
+  tag: 'BUTTON',
+  id: 'inspect',
+  modal: 'open'
+}
+escape {
+  inDialog: false,
+  label: 'Studio terminal',
+  tag: 'BUTTON',
+  id: 'ui2-hud-icon',
+  modal: 'closed'
+}
+chat-rest 5 commands 130 CLI 80f3d19f0be2885165812323185e8590f5c5286cc4420ceb92491bb940172e6f
+settled {
+  inDialog: false,
+  label: '第33天 · 晚上\n¥5441\n180 T\n',
+  tag: 'BODY',
+  id: '',
+  modal: 'open'
+}
+tab {
+  inDialog: true,
+  label: '门牌刚挂好\n未读 · 可回复 +2 好感',
+  tag: 'BUTTON',
+  id: 'ui2-thread-item',
+  modal: 'open'
+}
+back { inDialog: true, label: '关闭', tag: 'BUTTON', id: '', modal: 'open' }
+escape {
+  inDialog: false,
+  label: '工坊群聊 (C)',
+  tag: 'BUTTON',
+  id: 'ui2-hud-icon',
+  modal: 'closed'
+}
+chat-keep 5 commands 130 CLI 13ad1c906edd10e4a4d58c1914d731249cf1aa74e1815a5d3f8db7158045a47d
+settled {
+  inDialog: false,
+  label: 'Day 33 · Evening\n¥5441',
+  tag: 'BODY',
+  id: '',
+  modal: 'open'
+}
+tab {
+  inDialog: true,
+  label: 'The sign is up\nUnread ',
+  tag: 'BUTTON',
+  id: 'ui2-thread-item',
+  modal: 'open'
+}
+back {
+  inDialog: true,
+  label: 'See the brief',
+  tag: 'BUTTON',
+  id: 'inspect',
+  modal: 'open'
+}
+escape {
+  inDialog: false,
+  label: 'Team chat (C)',
+  tag: 'BUTTON',
+  id: 'ui2-hud-icon',
+  modal: 'closed'
+}
+Uncaught page errors 0

@@ -39,7 +39,7 @@ export function Dialog({english,title,close,children,dismissible=true,className=
   });};
  },[]);
  return <dialog data-layout={layout} class={`${className}${system?' system-dialog':''}`} ref={ref} tabIndex={-1} aria-label={title} onKeyDown={e=>{
-  if(/^(metro-|legacy-|saves-dialog)/.test(className)){
+  if(/^(metro-|legacy-|saves-dialog|ui2-messenger-dialog|messenger-fallback-dialog)/.test(className)){
    if(e.key==='Escape'&&dismissible){e.preventDefault();e.stopPropagation();close();return}
    if(e.key==='Tab'){
     const nodes=Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button:enabled,select:enabled,input:enabled,summary,a[href],[tabindex="0"]'))

@@ -1,0 +1,31 @@
+import {GameSession} from '../../../../../packages/oot-platform/dist/index.js';
+import {assert,json,content,restore,page,click,show,hide,key,act,field,entry,fresh,enter,advance,run,replay,saved} from '../../../../../harness/m6/R15/4d521b0/web-01/surface.mjs';
+const root='harness/m6/scenarios/metro/';
+const game=new GameSession(content);
+const data=name=>json(root+name+'.json');
+const send=cmd=>{const out=game.send(cmd);assert.equal(out.error,null,JSON.stringify([cmd,out.error]));};
+const to=slot=>{while(game.view.absoluteSlot<slot||game.view.pending)send(game.view.pending?{type:'choose',index:0}:{type:'advance'});};
+const doc=async()=>JSON.parse(await game.exportSave());
+const view=()=>game.getCityView();
+const actOn=(n,action,args={})=>{const row=view().tenders.find(t=>t.tenderId==='city:1:'+n);send({type:'city',action,tenderId:row.tenderId,expectedVersion:row.tenderVersion,...args})};
+const load=async name=>await game.importSave(JSON.stringify(typeof name==='string'?data(name):name));
+const focus=async name=>console.log(name,await page.evaluate(()=>{const el=document.activeElement;return {kind:el.tagName,outer:el.outerHTML.slice(0,115),weekOpen:document.querySelector('[data-week-report]')?.open,stage:document.querySelector('.metro')?.dataset.stage}}));
+const start=async(name,english,art,width=390,height=844)=>{await fresh(name,[entry('auto',await doc())],{english,art});await page.setViewportSize({width,height});};
+const keyOpen=async sel=>{await page.locator(sel).first().focus();await key('Enter')};
+const select=async n=>click('[data-tender="city:1:'+n+'"]');
+const chat=async()=>{await click('.ui2-hud-icon[aria-label*="(C)"]');await show('.ui2-messenger-dialog')};
+const answer=(lead,choice)=>send({type:'city',action:'respond-lead',leadId:lead.leadId,expectedVersion:lead.leadVersion,choice});
+const team=['qwen','kimi'].map(character=>({character,mode:'local',role:'worker'}));
+
+await run(async()=>{
+ await load('start');to(130);const lead=view().lead,orig=await doc();console.log("lead",lead);
+ await start('keep-msg',false,false,320);await chat();await keyOpen('[data-lead-answer=keep]');answer(lead,'keep');await show('[data-kept=true]');await focus('after keep');
+ console.log('kept text',await page.locator('[data-message]').innerText());await replay('one choice',await doc());
+ await keyOpen('[data-lead-answer=inspect]');await show('[data-act=start-demo]');await focus('after inspect');
+ await key('Escape');await show('.metro-tasks');await focus('back from inspector');await replay('kept opened again',await doc());
+ await keyOpen('[data-lead-answer=inspect]');await show('[data-act=start-demo]');await key('Escape');await show('.metro-tasks');await focus('back from kept via city');
+ await replay('from city stable',await doc());await advance(8);to(138);assert.equal(await page.locator('[data-message]').count(),0);await replay('expires without fee',await doc());
+ await load(orig);await start('rest-msg',true,false,844,390);await chat();await keyOpen('[data-lead-answer=rest]');answer(lead,'rest');await hide('[data-message]');await focus('after rest');await replay('rest',await doc());
+ await load('success');to(168);await start('week',false,false);await enter();await keyOpen('[data-week-report] summary');await show('[data-week-cash]');console.log('report',await page.locator('[data-week-report]').innerText());
+ await keyOpen('[data-highlight]');await show('[data-result]');await key('Escape');await show('.metro-tasks');await focus('back from digest');await replay('week unchanged',await doc());
+});

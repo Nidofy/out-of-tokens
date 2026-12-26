@@ -57,6 +57,11 @@ const earn=async failed=>{
     assert.equal(await page.locator('[data-earned=storyboard-kit]').count(),failed?0:1);
     assert.ok((await page.locator('[data-kit-grade]').innerText()).includes(grade.rawQuality+' / '+grade.pass));
     await check('grade-'+failed,'[data-kit-grade]');
+    if(!failed){
+        await page.keyboard.press('Escape');
+        await show('[data-week-report][open] [data-kit-source="city:1:2"]');
+        assert.equal(await page.evaluate(()=>document.activeElement.dataset.kitSource),'city:1:2');
+    }
     await replay('raw quality '+grade.rawQuality+' earned '+!failed,await doc());
     to(184);return doc();
 };

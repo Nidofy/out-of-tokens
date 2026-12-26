@@ -1,0 +1,10 @@
+rules office-2-city-v5 ba54ea9018910556009273251ea2dbc6ac23599fdef68be67386d7c6a3376e7c office-2-city-v5.1 3190f955db57148b324e0057f4c72912d87fd310d4527d61b2fcf52f98337c10
+save start commands 0 normalized hash same, 4 cross-version rejections plus a failed import which preserves session
+save success commands 32 normalized hash same, 4 cross-version rejections plus a failed import which preserves session
+save failure commands 19 normalized hash same, 4 cross-version rejections plus a failed import which preserves session
+save decline commands 20 normalized hash same, 4 cross-version rejections plus a failed import which preserves session
+save breach commands 43 normalized hash same, 4 cross-version rejections plus a failed import which preserves session
+migration 0.16.0 loss office-2-city-v5.1 126
+migration 0.16.0 win office-2-city-v5.1 126
+migration 0.16.4 loss office-2-city-v5.1 126
+migration 0.16.4 win office-2-city-v5.1 126

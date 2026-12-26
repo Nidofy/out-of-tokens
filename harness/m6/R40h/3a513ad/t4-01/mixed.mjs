@@ -1,0 +1,42 @@
+import {GameSession} from '../../../../../packages/oot-platform/dist/index.js';
+import {assert,json,content,restore,page,click,show,hide,key,act,field,entry,fresh,enter,advance,run,replay,saved} from '../../../../../harness/m6/R15/4d521b0/web-01/surface.mjs';
+const root='harness/m6/scenarios/metro/';
+const game=new GameSession(content);
+const data=name=>json(root+name+'.json');
+const send=cmd=>{const out=game.send(cmd);assert.equal(out.error,null,JSON.stringify([cmd,out.error]));};
+const to=slot=>{while(game.view.absoluteSlot<slot||game.view.pending)send(game.view.pending?{type:'choose',index:0}:{type:'advance'});};
+const doc=async()=>JSON.parse(await game.exportSave());
+const view=()=>game.getCityView();
+const actOn=(n,action,args={})=>{const row=view().tenders.find(t=>t.tenderId==='city:1:'+n);send({type:'city',action,tenderId:row.tenderId,expectedVersion:row.tenderVersion,...args})};
+const load=async name=>await game.importSave(JSON.stringify(typeof name==='string'?data(name):name));
+const focus=async name=>console.log(name,await page.evaluate(()=>{const el=document.activeElement;return {kind:el.tagName,outer:el.outerHTML.slice(0,115),weekOpen:document.querySelector('[data-week-report]')?.open,stage:document.querySelector('.metro')?.dataset.stage}}));
+const start=async(name,english,art,width=390,height=844)=>{await fresh(name,[entry('auto',await doc())],{english,art});await page.setViewportSize({width,height});};
+const keyOpen=async sel=>{await page.locator(sel).first().focus();await key('Enter')};
+const select=async n=>click('[data-tender="city:1:'+n+'"]');
+const chat=async()=>{await click('.ui2-hud-icon[aria-label*="(C)"]');await show('.ui2-messenger-dialog')};
+const answer=(lead,choice)=>send({type:'city',action:'respond-lead',leadId:lead.leadId,expectedVersion:lead.leadVersion,choice});
+const team=['qwen','kimi'].map(character=>({character,mode:'local',role:'worker'}));
+
+const fmt=x=>'¥'+(x/100).toFixed(2);
+const checkWeek=async(label,en)=>{
+ const w=view().lastWeek;
+ console.log(label,JSON.stringify(w));
+ await start(label,en,false,en?320:390);await enter();await keyOpen('[data-week-report] summary');
+ const el=page.locator('[data-week-report]');const cash=await el.locator('[data-week-cash] b').allTextContents();
+ assert.deepEqual(cash,[fmt(w.ordinaryCents),fmt(w.cityCents)]);const paths=await el.locator('[data-direction]').evaluateAll(nodes=>nodes.map(x=>[x.dataset.direction,x.innerText]));
+ assert.deepEqual(paths.map(x=>x[0]),w.directions);assert.ok(paths.every(x=>!!x[1].trim()));console.log(cash,paths);
+ assert.equal(await el.locator('[data-week-story]').count(),+(!!w.story));assert.equal(await el.locator('[data-highlight]').count(),+(!!w.highlight));
+ assert.deepEqual(await el.evaluate(el=>[el.scrollWidth-el.clientWidth,el.closest('.system-body').scrollWidth-el.closest('.system-body').clientWidth]),[0,0]);
+ await replay(label,await doc());
+ await page.reload();await enter();await keyOpen('[data-week-report] summary');assert.deepEqual(await el.locator('[data-week-cash] b').allTextContents(),cash);await replay(label+' reload',await doc());
+};
+await run(async()=>{
+ await load('start');to(140);assert.equal(view().lastWeek.ordinaryCents+view().lastWeek.cityCents,0);await checkWeek('quiet',false);
+ await load('success');const job='148-4';
+ send({type:'accept',job});send({type:'assign',job,team});to(154);send({type:'deliver',job});to(156);
+ send({type:'campaign',action:'software',id:'prompt'});actOn(2,'start-demo',{team:team.slice(0,1),style:'experience',tier:'standard'});to(163);actOn(2,'submit-bid',{pricePermille:1100});to(166);
+ actOn(2,'defend-round',{round:1,optionId:'written'});to(168);
+ await checkWeek('mixed-zh',false);await checkWeek('mixed-en',true);
+ await load('breach');to(168);assert.ok(view().lastWeek.cityCents<0);await checkWeek('negative',true);
+ console.log('PASS');
+});

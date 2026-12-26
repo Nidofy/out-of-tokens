@@ -673,7 +673,7 @@ export function AlphaApp(){
    <secondary.MessengerDrawer
     open={chatOpen}
     close={()=>setChatOpen(false)}
-    leadNote={cityView?.lead?{lead:cityView.lead,english,locked:locked||!!nextPeriod.blocked,respond:async choice=>{
+    leadNote={cityView?.lead?{lead:cityView.lead,locked:locked||!!nextPeriod.blocked,respond:async choice=>{
      const lead=cityView.lead!,latest=game.session.getCityView();
      if(!latest||latest.lineageId!==cityView.lineageId||latest.revision!==cityView.revision)return;
      if(!lead.kept){

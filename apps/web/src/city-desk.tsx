@@ -165,20 +165,25 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
     const [error,fail]=useState('');
     const [changedBid,setChangedBid]=useState<string|null>(null);
     const [justSignedId,setJustSignedId]=useState<string|null>(null);
-    const region=useRef<HTMLDivElement>(null),posting=useRef(false),last=useRef('');
+    const region=useRef<HTMLDivElement>(null),posting=useRef(false),last=useRef(initialTenderId??'');
     const t=city.tenders.find(row=>row.tenderId===selected);
     const slot=tr('槽 ','Slot '),locked=busy||!!next.blocked;
     const reviewPendingIds=new Set(next.waiting.filter(w=>w.reason==='review-pending'&&w.jobId).map(w=>w.jobId!));
     const dueNowIds=new Set(next.deadlines.filter(d=>d.reason==='due-this-slot'&&d.jobId).map(d=>d.jobId!));
     const urgentReviewId=view.jobs.find(j=>reviewPendingIds.has(j.id)&&(dueNowIds.has(j.id)||j.deadline<=next.slot))?.id;
-    const expanded=useRef<string[]>([]),fromOrg=useRef(false),restoreConfirm=useRef<typeof confirm>(null);
+    const originKind=useRef<'org'|'tasks'|'highlight'|'kitSource'|'lead'>(initialTenderId?'lead':'tasks');
+    const reportOpen=useRef(false);
+    const expanded=useRef<string[]>([]),restoreConfirm=useRef<typeof confirm>(null);
     const rememberDirectory=()=>{
-        if(region.current&&!selected)expanded.current=Array.from(region.current.querySelectorAll<HTMLDetailsElement>('[data-org][open]'),el=>el.dataset.org!);
+        if(!region.current||selected)return;
+        reportOpen.current=!!region.current.querySelector('[data-week-report][open]');
+        expanded.current=Array.from(region.current.querySelectorAll<HTMLDetailsElement>('[data-org][open]'),el=>el.dataset.org!);
     };
     const choose=(id:string|null,origin?:HTMLElement)=>{
         if(id){
             last.current=id;
-            fromOrg.current=!!origin?.closest('.metro-orgs');
+            originKind.current=origin?.closest('.metro-orgs')?'org':origin?.hasAttribute('data-kit-source')?'kitSource':
+                origin?.hasAttribute('data-highlight')?'highlight':origin?.hasAttribute('data-lead-answer')?'lead':'tasks';
             rememberDirectory();
         }
         ask(null);setChangedBid(null);setJustSignedId(null);setSelected(id);fail('');
@@ -194,11 +199,20 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
         if(!selected&&!confirm)for(const el of root.querySelectorAll<HTMLDetailsElement>('details[data-org]')){
             if(expanded.current.includes(el.dataset.org!))el.open=true;
         }
+        const report=root.querySelector<HTMLDetailsElement>('[data-week-report]');
+        if(report&&!selected&&!confirm&&reportOpen.current)report.open=true;
+        const trigger=()=>{
+            const kind=originKind.current;
+            if(kind==='lead')return city.lead?.tenderId===last.current?root.querySelector<HTMLElement>('[data-lead-answer=inspect]'):null;
+            const selector=kind==='org'?'.metro-orgs [data-tender]':kind==='tasks'?'.metro-tasks [data-tender]':
+                kind==='highlight'?'[data-highlight]':'[data-kit-source]';
+            return Array.from(root.querySelectorAll<HTMLElement>(selector))
+                .find(x=>x.dataset[kind==='org'||kind==='tasks'?'tender':kind]===last.current);
+        };
         const target=previous==='close'?root.closest('dialog')?.querySelector<HTMLElement>('.dialog-head button'):
             previous==='campus'?root.querySelector<HTMLElement>('[data-show-campus]'):
             previous?root.querySelector<HTMLElement>('[data-request="'+previous+'"]'):
-            !selected&&!confirm?Array.from(root.querySelectorAll<HTMLElement>(fromOrg.current?'.metro-orgs [data-tender]':'.metro-tasks [data-tender]'))
-                .find(x=>x.dataset.tender===last.current):null;
+            !selected&&!confirm?trigger():null;
         const back=target&&!target.matches(':disabled')&&target.getClientRects().length?target:null;
         if(back)back.scrollIntoView({block:'center'});
         (back??root.querySelector<HTMLElement>(confirm?'[data-cancel]':'[data-heading]'))?.focus({preventScroll:true});
@@ -237,11 +251,11 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
             <div class="metro-hero-meta"><b>{tr('本周','This week')} · {city.week.trendKeys.map(L).join(' · ')||'—'}</b>
             <small>{tr('下周','Next week')} · {city.week.nextWeekKeys.map(L).join(' · ')||'—'}</small></div>
         </header>
-        {city.lead&&<LeadMessage lead={city.lead} english={english} locked={locked} respond={choice=>{
+        <LeadMessage english={english} note={city.lead?{lead:city.lead,locked,respond:(choice,origin)=>{
             const lead=city.lead!;
-            if(lead.kept)choose(lead.tenderId);
+            if(lead.kept)choose(lead.tenderId,origin);
             else void run({type:'city',action:'respond-lead',leadId:lead.leadId,expectedVersion:lead.leadVersion,choice});
-        }}/>}
+        }}:undefined}/>
         <CityDigest city={city} english={english} title={L} open={choose}/>
         <div class="metro-grid">
             <section class="metro-sheet metro-tasks">

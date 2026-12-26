@@ -1,0 +1,5 @@
+confirmed ASSET_EMPTY public and command same with no state mutation
+confirmed ASSET_ALREADY_USED public and command same with no state mutation
+confirmed ASSET_MISMATCH public and command same with no state mutation
+controlled no valid producer {"start":140,"end":168,"restSlots":100,"overtimeSlots":0,"ordinaryCents":0,"cityCents":166000,"ordinaryPhases":0,"cityPhases":1,"clients":1,"onTime":1,"directions":[],"contributors":["llama","qwen"],"highlight":{"kind":"on-time","slot":149,"tenderId":"city:1:1"}}
+real control {"start":140,"end":168,"restSlots":104,"overtimeSlots":0,"ordinaryCents":0,"cityCents":166000,"ordinaryPhases":0,"cityPhases":1,"clients":1,"onTime":1,"directions":[],"contributors":["bluewhale","qwen"],"highlight":{"kind":"on-time","slot":149,"tenderId":"city:1:1"},"story":{"actorId":"bluewhale","slot":149,"key":"story-return","tenderId":"city:1:1"}}

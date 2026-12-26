@@ -1,0 +1,74 @@
+159.0.8154.113
+lead {
+  leadId: 'lead:city:1:1',
+  leadVersion: 1,
+  tenderId: 'city:1:1',
+  actorId: 'qwen',
+  actorVersion: 'qwen.2.5',
+  postedAt: 130,
+  expiresAt: 138,
+  kept: false
+}
+after keep {
+  kind: 'BODY',
+  outer: '<body><div id="app"><div class="studio-app" data-panel="closed" data-modal="open" data-view-open="false" data-overl',
+  weekOpen: undefined,
+  stage: undefined
+}
+kept text Qwen · 留一张靠窗的桌子已保留 · 投标截止槽 138
+看看项目
+one choice 5 commands 130 CLI 13ad1c906edd10e4a4d58c1914d731249cf1aa74e1815a5d3f8db7158045a47d
+after inspect {
+  kind: 'H2',
+  outer: '<h2 tabindex="-1" data-heading="true">断网书目台</h2>',
+  weekOpen: undefined,
+  stage: 'open'
+}
+back from inspector {
+  kind: 'H2',
+  outer: '<h2 data-heading="true" tabindex="-1">机构名册</h2>',
+  weekOpen: undefined,
+  stage: 'directory'
+}
+kept opened again 5 commands 130 CLI 13ad1c906edd10e4a4d58c1914d731249cf1aa74e1815a5d3f8db7158045a47d
+back from kept via city {
+  kind: 'BUTTON',
+  outer: '<button class="metro-row" data-tender="city:1:1"><span class="metro-row-lead"><span><small>老街书社</small><b>断网书目台</b>',
+  weekOpen: undefined,
+  stage: 'directory'
+}
+from city stable 5 commands 130 CLI 13ad1c906edd10e4a4d58c1914d731249cf1aa74e1815a5d3f8db7158045a47d
+expires without fee 13 commands 138 CLI 78fa69506bde729a3a7e3600e371b804819bfed8bf025ff1619fb2a9f7034ca2
+after rest {
+  kind: 'BODY',
+  outer: '<body><div id="app"><div class="studio-app" data-panel="closed" data-modal="open" data-view-open="false" data-overl',
+  weekOpen: undefined,
+  stage: undefined
+}
+rest 5 commands 130 CLI 80f3d19f0be2885165812323185e8590f5c5286cc4420ceb92491bb940172e6f
+report 工作室周报
+槽 140–167
+断网书目台
+按时交付 ›
+普通委托
+¥0.00
+0 期交付
+城市合同
+¥1909.00
+1 期交付
+合同现金流含预付、结款和违约扣款，未扣经营费用。
+
+城市客户 1 · 准时履约 1 · 休息 132 · 加班 0 人槽
+
+本周参与 · Kimi · Qwen
+Kimi · 槽 149
+
+客户回访时，又提起了这次准时交付。
+back from digest {
+  kind: 'BUTTON',
+  outer: '<button class="metro-row" data-tender="city:1:1"><span class="metro-row-lead"><img class="metro-org-emblem is-sm" a',
+  weekOpen: false,
+  stage: 'directory'
+}
+week unchanged 51 commands 168 CLI cf2ba222d40ec323991afa8921232a69547c8f1993bf3046cf5438c498584fc6
+Uncaught page errors 0

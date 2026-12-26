@@ -1,4 +1,4 @@
-import {useState} from 'preact/hooks';
+import {useLayoutEffect,useRef,useState} from 'preact/hooks';
 import type {CityPublicView} from 'oot-platform';
 import {resolveAvatarArt,resolveExpressionAvatarArt} from './art/portrait-resolver.js';
 import messages from '../../../content/campaign/city-i18n-v4.json';
@@ -10,10 +10,26 @@ const who=(id:string)=>names[id]??id;
 export type LeadChoice='inspect'|'keep'|'rest';
 export interface LeadProps {
     lead:NonNullable<CityPublicView['lead']>;
-    english:boolean;locked:boolean;
-    respond:(choice:LeadChoice)=>void;
+    locked:boolean;
+    respond:(choice:LeadChoice,origin:HTMLButtonElement)=>void;
 }
-export function LeadMessage({lead,english,locked,respond}:LeadProps){
+export function LeadMessage({note,english}:{note:LeadProps|undefined;english:boolean}){
+    // Keep the slot mounted when its action removes the last button.
+    const pending=useRef<LeadChoice|null>(null),inspect=useRef<HTMLButtonElement>(null),receipt=useRef<HTMLParagraphElement>(null);
+    const [skipped,setSkipped]=useState(false);
+    useLayoutEffect(()=>{
+        if(note&&skipped)setSkipped(false);
+        if(!note&&pending.current==='rest'&&!skipped){setSkipped(true);return}
+        const target=pending.current==='keep'&&note?.lead.kept&&!note.locked?inspect.current:
+            pending.current==='rest'?receipt.current:null;
+        if(!target)return;
+        pending.current=null;
+        if(document.activeElement===document.body||document.activeElement===target.closest('dialog'))target.focus();
+    },[note,skipped]);
+    if(!note)return skipped?<p class="metro-letter" data-lead-skipped ref={receipt} role="status" tabIndex={-1}>
+        {english?'Lead skipped. Nobody was sent out.':'已略过线索，没有安排外派。'}
+    </p>:null;
+    const {lead,locked,respond}=note;
     const tr=(cn:string,en:string)=>english?en:cn;
     const text=phrase('window-'+lead.actorVersion,english);
     return <aside class="metro-letter" data-message={lead.leadId} data-kept={lead.kept}>
@@ -28,13 +44,14 @@ export function LeadMessage({lead,english,locked,respond}:LeadProps){
         <div class="metro-letter-actions">
             {(['inspect','keep','rest'] as const).map(k=>k==='inspect'||!lead.kept?
                 <button type="button" class={k==='inspect'?'primary':''} key={k} data-lead-answer={k}
-                    disabled={locked} onClick={()=>respond(k)}>{phrase(k,english)}</button>:null)}
+                    ref={k==='inspect'?inspect:null} disabled={locked}
+                    onClick={e=>{pending.current=k;respond(k,e.currentTarget)}}>{phrase(k,english)}</button>:null)}
         </div>
     </aside>;
 }
 
 const money=(cents:number)=>'¥'+(cents/100).toFixed(2);
-type DigestProps={city:CityPublicView;english:boolean;title:(id:string)=>string;open:(id:string)=>void};
+type DigestProps={city:CityPublicView;english:boolean;title:(id:string)=>string;open:(id:string,origin:HTMLButtonElement)=>void};
 export function CityDigest({city,english,title,open}:DigestProps){
     const w=city.lastWeek,assets=city.assets??[],tr=(zh:string,en:string)=>english?en:zh;
     if(!w&&!assets.length)return null;
@@ -46,7 +63,7 @@ export function CityDigest({city,english,title,open}:DigestProps){
             {!!assets.length&&<b>{tr('模板','Kits')} · {assets.length}</b>}
         </summary>
         {w&&<>
-            {h&&project&&<button class="metro-row" data-highlight={project.tenderId} onClick={()=>open(project.tenderId)}>
+            {h&&project&&<button class="metro-row" data-highlight={project.tenderId} onClick={e=>open(project.tenderId,e.currentTarget)}>
                 <span>{title(project.templateId)}</span><b>{title(h.kind==='lost'?'not-selected':h.kind==='selection'?'selected':h.kind)} ›</b>
             </button>}
             <div class="metro-cash" data-week-cash>
@@ -66,7 +83,7 @@ export function CityDigest({city,english,title,open}:DigestProps){
         </>}
         {assets.map(a=><div key={a.id} class="metro-kit" data-kit={a.id}>
             <b>{title(a.id)} · {tr('余 ','Left ')}{a.remaining}</b>
-            {a.sources.map(id=><button key={id} data-kit-source={id} onClick={()=>open(id)}>
+            {a.sources.map(id=><button key={id} data-kit-source={id} onClick={e=>open(id,e.currentTarget)}>
                 {title(city.tenders.find(t=>t.tenderId===id)?.templateId??'')} · {tr('来源','Source')} ›</button>)}
         </div>)}
     </details>;

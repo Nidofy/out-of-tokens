@@ -1,0 +1,23 @@
+159.0.8154.113
+quiet {"start":126,"end":140,"restSlots":70,"overtimeSlots":0,"ordinaryCents":0,"cityCents":0,"ordinaryPhases":0,"cityPhases":0,"clients":0,"onTime":0,"directions":[],"contributors":[]}
+[ '¥0.00', '¥0.00' ] []
+quiet 14 commands 140 CLI caf1599bd604ce24f6ffeb87af68b942f07f7421f3973bc67e42e1e8437b5e43
+quiet reload 14 commands 140 CLI caf1599bd604ce24f6ffeb87af68b942f07f7421f3973bc67e42e1e8437b5e43
+mixed-zh {"start":140,"end":168,"restSlots":125,"overtimeSlots":0,"ordinaryCents":98770,"cityCents":190900,"ordinaryPhases":1,"cityPhases":1,"clients":1,"onTime":1,"directions":["service","creative","warm"],"contributors":["kimi","qwen"],"highlight":{"kind":"lost","slot":166,"tenderId":"city:1:2"},"story":{"actorId":"qwen","slot":157,"key":"story-creative","tenderId":"city:1:2"}}
+[ '¥987.70', '¥1909.00' ] [ [ 'service', '全栈服务' ], [ 'creative', '创意工作室' ], [ 'warm', '温暖小店' ] ]
+mixed-zh 60 commands 168 CLI 85ab28c63b78e5bd3ec42e6eefc87d0081b0206b12d74e85613fadec48174c05
+mixed-zh reload 60 commands 168 CLI 85ab28c63b78e5bd3ec42e6eefc87d0081b0206b12d74e85613fadec48174c05
+mixed-en {"start":140,"end":168,"restSlots":125,"overtimeSlots":0,"ordinaryCents":98770,"cityCents":190900,"ordinaryPhases":1,"cityPhases":1,"clients":1,"onTime":1,"directions":["service","creative","warm"],"contributors":["kimi","qwen"],"highlight":{"kind":"lost","slot":166,"tenderId":"city:1:2"},"story":{"actorId":"qwen","slot":157,"key":"story-creative","tenderId":"city:1:2"}}
+[ '¥987.70', '¥1909.00' ] [
+  [ 'service', 'Full service' ],
+  [ 'creative', 'Creative studio' ],
+  [ 'warm', 'Cozy studio' ]
+]
+mixed-en 60 commands 168 CLI 85ab28c63b78e5bd3ec42e6eefc87d0081b0206b12d74e85613fadec48174c05
+mixed-en reload 60 commands 168 CLI 85ab28c63b78e5bd3ec42e6eefc87d0081b0206b12d74e85613fadec48174c05
+negative {"start":140,"end":168,"restSlots":139,"overtimeSlots":0,"ordinaryCents":0,"cityCents":-49800,"ordinaryPhases":0,"cityPhases":0,"clients":0,"onTime":0,"directions":[],"contributors":["qwen"],"highlight":{"kind":"failed","slot":163,"tenderId":"city:1:1"}}
+[ '¥0.00', '¥-498.00' ] []
+negative 48 commands 168 CLI 7041dda605c78c1504f9b3c80d2ac99dfed6bb730e1547bbcb78c662ba983419
+negative reload 48 commands 168 CLI 7041dda605c78c1504f9b3c80d2ac99dfed6bb730e1547bbcb78c662ba983419
+PASS
+Uncaught page errors 0

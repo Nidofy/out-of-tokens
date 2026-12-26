@@ -1,0 +1,33 @@
+159.0.8154.113
+partners null
+speaker only { n: 0, m: 0, faces: 0 }
+paired { n: 0, m: 0, faces: 0 }
+preview unchanged 86 commands 196 CLI 3a44bd50d7069de54a03e1d9ea4bfaab07bf0585aae424c70875bf63b3bcdce0
+second round { n: 0, m: 0, faces: 0 }
+one round 87 commands 196 CLI 2dbf4bab3f909a9cf8bc8aec9b7eeea735e29f0572d56f49145b92abf28fffba
+after reload { n: 0, m: 0, faces: 0 }
+after reload 87 commands 196 CLI 2dbf4bab3f909a9cf8bc8aec9b7eeea735e29f0572d56f49145b92abf28fffba
+partners {
+  id: 'qwen-kimi',
+  actors: [
+    { actorId: 'kimi', version: 'kimi.1.5' },
+    { actorId: 'qwen', version: 'qwen.2.5' }
+  ]
+}
+speaker only { n: 0, m: 0, faces: 0 }
+paired { n: 3, m: 0, faces: 0 }
+preview unchanged 87 commands 196 CLI 97e1633a1c6409a5bc11681207207f7cef735233dc1643cdfbfdb72ec4e7a751
+alternate lead bluewhale
+different lead { n: 0, m: 0, faces: 0 }
+pair reselected { n: 3, m: 0, faces: 0 }
+second round { n: 0, m: 1, faces: 0 }
+one round 88 commands 196 CLI df0bda58d0d7a0319961380ffd9898bad08311bf5027a5d9d9b85fac9eea7300
+after reload { n: 0, m: 1, faces: 0 }
+after reload 88 commands 196 CLI df0bda58d0d7a0319961380ffd9898bad08311bf5027a5d9d9b85fac9eea7300
+Kimi · Round 1 · D +1
+
+We made this part together. Want to see how the shots connect?
+offer { n: 0, m: 1, faces: 0 }
+offer 90 commands 196 CLI e19d2d1c81608d12ef273e3ee9d700b43a7b2ed2234d5837fc33d5b1758e6f2b
+PASS
+Uncaught page errors 0
