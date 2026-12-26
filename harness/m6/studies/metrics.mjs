@@ -2,6 +2,9 @@
 // Additional strata are descriptive and never enter the Holm family.
 import assert from 'node:assert/strict';
 import {generator,resample,describe} from '../../../apps/sim-cli/dist/city-statistics.js';
+import {recruitment} from './recruitment.mjs';
+import {c} from './shared.mjs';
+const allActors=[...new Set(c.versions.map(x=>x.character))].sort();
 const update=(obj,k,n=1)=>{obj[k]=(obj[k]??0)+n};
 const distribution=(obj,k,x)=>{if(Number.isFinite(x))(obj[k]??=[]).push(x)};
 const mapValues=(table,f)=>Object.fromEntries(Object.entries(table).sort(([a],[b])=>a<b?-1:a>b?1:0)
@@ -28,6 +31,7 @@ export function recorder(){
     function trial(t){
         if(!t.score)return;
         const {scenario,policy,score:x}=t,key=scenario+'/'+policy;
+        const status=recruitment(t,allActors);
         const {tenders,roles:members,ordinary,lossPairs,ledger:l}=x.details;
         const {totals:v,samples:d}=group(economy,key);
         update(v,'sessions');
@@ -77,11 +81,21 @@ export function recorder(){
                         update(v,'noBids',+t.noBids);
                         update(v,'noWinner',+t.noWinner);
                     }
-                    for(const a of Object.keys(members)){
-                        if(t.crew?.includes(a))continue;
-                        const r=noMember[key+'/'+a]??={};
-                        update(r,'absentFromDemo');
-                        update(r,'bids',Number(t.price!=null));update(r,'wins',+t.win);
+                    for(const id of allActors){
+                        const {posting,decision,atDemo,contributing}=status(t,id);
+                        const r=noMember[key+'/'+id]??={};
+                        const track=name=>{
+                            const band=r[name]??={};
+                            update(band,'assessed');
+                            update(band,'bids',Number(t.price!=null));
+                            update(band,'wins',Number(t.win));
+                            update(band,'produced',Number(contributing));
+                        };
+                        track('all');
+                        track('posting/'+posting);
+                        track('decision/'+decision);
+                        track('demo/'+atDemo);
+                        if(!contributing)track('absentFromDemo');
                     }
                 }
             }
