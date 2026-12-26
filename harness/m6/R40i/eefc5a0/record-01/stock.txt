@@ -1,0 +1,15 @@
+demo 129 {
+  id: 'bluewhale-qwen',
+  key: 'duo-retrieval',
+  actors: [
+    { actorId: 'bluewhale', version: 'bluewhale.v3' },
+    { actorId: 'qwen', version: 'qwen.2.5' }
+  ]
+} {
+  templateFamily: 'retrieval-kit',
+  remaining: 0,
+  evidenceIds: [ 'poc:prior' ]
+}
+empty preview {"terms":{"advanceBefore":49800,"advanceAfter":49800,"advancePermille":300,"slotsBefore":8,"slotsAfter":8,"availableHeads":2,"scopeAssetId":"retrieval-kit","canSignNow":false,"totalWPBefore":42,"totalWP":42,"firstPhaseWPBefore":42,"firstPhaseWP":42,"slackBefore":5,"slackAfter":5,"crisisCapWP":null,"scoreDelta":null,"reason":"ASSET_EMPTY"},"error":"ASSET_EMPTY"}
+signed {"duo":{"actorId":"bluewhale","version":"bluewhale.v3","key":"duo-retrieval","round":1,"slot":140},"stock":{"templateFamily":"retrieval-kit","remaining":2,"evidenceIds":["poc:prior","poc:city:1:1"]},"report":{"start":140,"end":168,"restSlots":104,"overtimeSlots":0,"ordinaryCents":0,"cityCents":166000,"ordinaryPhases":0,"cityPhases":1,"clients":1,"onTime":1,"directions":[],"contributors":["bluewhale","qwen"],"highlight":{"slot":149,"tenderId":"city:1:1","kind":"on-time"},"story":{"actorId":"bluewhale","key":"story-return","slot":149,"tenderId":"city:1:1"}}}
+PASS all 300 nested preview tamper attempts did not alter state or content
