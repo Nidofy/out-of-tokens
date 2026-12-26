@@ -89,7 +89,7 @@ export function answer(s:State,c:Content,t:TenderState,option:string,actors:stri
     }
     if(preview)return;
     if(duo){
-        d.duoReply=duo;
+        d.duoReply={...duo,slot:s.absoluteSlot};
         record(s,events,'PartnerEvidence',t);
     }
     d.draftTerms=terms;

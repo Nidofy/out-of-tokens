@@ -200,12 +200,17 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
     const city=s.campaign?.city,spec=c.campaign?.city,r=spec?.rules;
     if(!city||!spec||!r)return null;
     const order=cityOrder(s,c),slot=s.absoluteSlot;
-    const lead=currentLead(city,slot);
+    const lead=currentLead(city,slot),w=city.lastWeek;
     const receipts=(city.receiptIndex??[]).map(e=>receipt(s,c,city.tenders[e.tenderId!]!,e));
     const tenders=order.tenders.map(id=>city.tenders[id]!);
     const trips=Object.values(city.deployments).filter(x=>x.status==='active').sort(byId);
     return {contract:identity.contract,contentVersion:identity.contentVersion,lineageId:identity.lineageId,
         revision:identity.revision,cityContract:1,slot,
+        ...(w?{lastWeek:{start:w.start,end:w.end,restSlots:w.restSlots,overtimeSlots:w.overtimeSlots,
+            ordinaryCents:w.ordinaryCents,cityCents:w.cityCents,ordinaryPhases:w.ordinaryPhases,
+            cityPhases:w.cityPhases,clients:w.clients,onTime:w.onTime,directions:[...w.directions],contributors:[...w.contributors],
+            ...(w.highlight?{highlight:{kind:w.highlight.kind,slot:w.highlight.slot,tenderId:w.highlight.tenderId}}:{}),
+            ...(w.story?{story:{actorId:w.story.actorId,slot:w.story.slot,key:w.story.key,tenderId:w.story.tenderId}}:{})}}:{}),
         ...(r.life?{assets:r.life.families.flatMap(f=>{
             const a=city.assets[f.id];
             return a?[{id:f.id,remaining:a.remaining,sources:a.evidenceIds.map(id=>id.slice('poc:'.length))}]:[];

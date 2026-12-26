@@ -25,7 +25,7 @@ test('E05 · only two actual contributors can explain their joint proof, once, c
         .toMatchObject({duo:expected,scoreDelta:4,totalWP:50});
     expect(s()).toEqual(initial);
     expect(act('defend-round',first)).toContain('PartnerEvidence');
-    expect(t().defense!.duoReply).toEqual(expected);
+    expect(t().defense!.duoReply).toEqual({...expected,slot:140});
     expect(s().actors.map(x=>x.energy)).toEqual(a.map((n,i)=>n-(i<2?5:0)));
     const proof={round:2,optionId:'show-proof',...both};
     expect(planCity(s(),c,'defense',{...key(),...proof}).terms).not.toHaveProperty('duo');

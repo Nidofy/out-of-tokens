@@ -219,6 +219,7 @@ export function fullStatus(game:GameSession){
     if(v.nextFallbackCheckSlot!==null)lines.push('下次保底检查 '+v.nextFallbackCheckSlot);
     if(!city)lines.push('城市尚未解锁。输入 view 查看战役、伙伴和项目。');
     else{
+        if(city.lastWeek)lines.push('上周实绩 '+JSON.stringify(city.lastWeek));
         for(const a of city.assets??[])lines.push('可复用 '+a.id+' 剩余 '+a.remaining+' 次');
         if(city.lead)lines.push('千问的留言 '+city.lead.leadId+' → '+city.lead.tenderId+' 截止槽 '+city.lead.expiresAt+(city.lead.kept?' 已保留':''));
         for(const t of city.tenders.filter(t=>t.actions.length||t.closeSlot>city.slot)){

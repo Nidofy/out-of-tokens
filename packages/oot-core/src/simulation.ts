@@ -1,3 +1,5 @@
+import {observeRest} from './city/weekly.js';
+
 import {activate,effectiveTerms,reworkOf,penaltyOf,applyPhaseTerms,checkDeployment} from './city/contract.js';
 import {dispatchCity} from './city/tender.js';
 import {enterCity,resolveMarket,finishDelivery} from './city/market.js';
@@ -116,6 +118,7 @@ function resolve(s: State, c: Content, events: DomainEvent[], multiplier = 1, ta
         if (j.status === 'waiting' && s.absoluteSlot >= j.resumeAt)
             j.status = 'working';
     const {worked}=scheduleWork(s,c,{events,quality:()=>draw(s,'quality'),multiplier,target,eventJob,tokenRate});
+    observeRest(s,c,worked);
     finishCrewSlot(s,c,worked);
     for (const j of s.jobs)
         if (active(j) && s.absoluteSlot > j.deadline + Math.floor(j.duration / 2))

@@ -1,3 +1,5 @@
+import {closeCityWeek} from './weekly.js';
+
 import {grantAsset} from './assets.js';
 
 import {shareLead} from './leads.js';
@@ -140,6 +142,7 @@ export function resolveMarket(s:State,c:Content,events:DomainEvent[]){
     }
     runStudios(city,slot,{s,c,events});
     if(slot%28===0){
+        closeCityWeek(s,c,events);
         city.market.week=Math.floor(slot/28);
         city.market.posted=city.market.hearings=0;
         for(const org of rules(c).organizations)if(org.kind!=='rival-studio'){

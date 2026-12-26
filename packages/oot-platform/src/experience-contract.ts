@@ -218,8 +218,16 @@ export interface CityReceiptView {
   readonly advanceCents: CityCents;                                           // selected 恒 0；signed 为实付
   readonly trustDelta?: number;                                               // 仅 fulfilled / failed
 }
+export interface CityReportView {
+  readonly start:number;readonly end:number;readonly restSlots:number;readonly overtimeSlots:number;
+  readonly ordinaryCents:number;readonly cityCents:number;readonly ordinaryPhases:number;readonly cityPhases:number;
+  readonly clients:number;readonly onTime:number;readonly directions:readonly string[];readonly contributors:readonly string[];
+  readonly highlight?:{readonly tenderId:string;readonly slot:number;readonly kind:string};
+  readonly story?:{readonly tenderId:string;readonly slot:number;readonly actorId:string;readonly key:string};
+}
 export interface CityPublicView extends Readonly<RevisionIdentity> {
   readonly cityContract: 1; readonly slot: CitySlot;
+  readonly lastWeek?:CityReportView;
   readonly assets?:readonly {readonly id:string;readonly remaining:number;readonly sources:readonly string[]}[];
   readonly lead?:{readonly leadId:string;readonly leadVersion:number;readonly tenderId:string;readonly actorId:string;
     readonly actorVersion:string;readonly postedAt:CitySlot;readonly expiresAt:CitySlot;readonly kept:boolean};

@@ -321,6 +321,7 @@ function runDemos(s:State,c:Content,frame:WorkFrame,execution?:Execution) {
             d.quality=clamp(100*d.weighted/d.progress+duoValue(duos,'quality')-6*d.defects+commit.quality()*10-5);
             d.evidenceIds.push('poc:'+t.id);
             if(c.campaign?.city?.rules&&s.absoluteSlot+1<t.closeSlot){
+                if(c.campaign.city.rules.life)d.completedAt=s.absoluteSlot+1;
                 finishProof(s,c,t);
                 qualifyAsset(s,c,t);
                 archivePartners(s,c,t);

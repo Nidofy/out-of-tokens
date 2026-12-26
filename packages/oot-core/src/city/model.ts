@@ -152,7 +152,7 @@ export interface RivalStudioState {
 // targetWP and normalizedRefWP are hundredths. progress and weighted use Job units.
 export interface DemoState {
     savedWP?:number; assetUsedAt?:number; qualifiedAssetId?:AssetId;
-    contributorVersions?:Record<string,string>;
+    completedAt?:number;contributorVersions?:Record<string,string>;
     partners?:{id:string;key:string;actors:{actorId:string;version:string}[]};
     id: string; style: DemoStyle; tier: DemoTier; team: DemoMember[]; targetWP: number;
     progress: number; weighted: number; defects: number; quality: number;
@@ -160,7 +160,7 @@ export interface DemoState {
     normalizedRefWP: number; contributors: string[]; actorSlots: number; proofMatched?:boolean;
 }
 export interface DefenseState {
-    duoReply?:{actorId:string;version:string;key:string;round:number};
+    duoReply?:{actorId:string;version:string;key:string;round:number;slot:number};
     round: number; maxRounds: number; promptId: string; evidenceIds: string[];
     speakerId?: string; leadId?: string; answers: string[]; delta: number;
     prompts?:string[]; attendeeSlots?:number;
@@ -199,7 +199,15 @@ export interface CityLead {
     id:string;version:number;tenderId:string;actorId:string;actorVersion:string;
     postedAt:number;expiresAt:number;status:'new'|'inspected'|'kept'|'rested';
 }
+export interface CityWeekReport {
+    start:number;end:number;restSlots:number;overtimeSlots:number;
+    ordinaryCents:number;cityCents:number;ordinaryPhases:number;cityPhases:number;
+    clients:number;onTime:number;directions:CityDirection[];contributors:string[];
+    highlight?:{tenderId:string;slot:number;kind:'on-time'|'late'|'failed'|'signed'|'selection'|'lost'|'withdrawn'|'declined'|'expired'};
+    story?:{tenderId:string;slot:number;actorId:string;key:string};
+}
 export interface CityState {
+    lastWeek?:CityWeekReport;weekActivity?:{restSlots:number;overtimeSlots:number;attended:string[]};
     lead?:CityLead;
     attendance?: Record<string,{owner:string;position:number;until:number;energyBefore:number;energyAfter:number}>;
     schemaVersion: 1; unlockedAtSlot: number; lastResolvedSlot: number; nextSerial: number;
