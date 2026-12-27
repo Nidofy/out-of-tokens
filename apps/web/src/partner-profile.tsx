@@ -9,12 +9,15 @@ import {ExperienceArtSlot} from './experience-art-slot.js';
 import {experienceDuoCopy} from './experience-copy.js';
 import {campaignContent,content} from './content.js';
 import {FlavorPanel} from './flavor-panel.js';
-import {characterProfiles,characterPosters,versionDelta,recruitmentBlock,recruitmentReasons} from './character-profiles.js';
+import {characterProfiles,castPosters as characterPosters,versionDelta,recruitmentBlock,recruitmentReasons} from './character-profiles.js';
 import {resolveAvatarArt,resolveCharacterStageArt,resolveFlagshipPortraitArt} from './art/portrait-resolver.js';
 import {names} from './presentation.js';
 import {sceneText,skillText} from './ui-labels.js';
 import {partnerAvailability} from './partner-state.js';
-import {actorIds} from './studio-ui.js';
+import {AppearanceStrip} from './appearance-strip.js';
+import {isFlagshipVersion} from './art/portrait-resolver.js';
+import {rigId,appearanceId} from './art/appearance.js';
+import {castIds} from './studio-ui.js';
 import {Icon} from './icons.js';
 import {OrnamentDivider,RhythmChart,PipTrack} from './ornaments.js';
 import {isFlagshipUnlocked,resolveProfileTab} from './ui2-logic.js';
@@ -68,18 +71,19 @@ import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolve
 
  const activeTab=resolveProfileTab(preferredTab,!!actor);
  const v=versions.find(item=>item.id===previewVersionId)??base;
- const stageBId=stageBMap[characterId]??null;
- const flagshipSrc=resolveFlagshipPortraitArt(characterId);
+ const actorIds=castIds(view),artId=rigId(view,characterId);
+ const stageBId=p.duty?versions[1]?.id??null:stageBMap[characterId]??null;
+ const flagshipSrc=resolveFlagshipPortraitArt(artId);
  const flagshipReady=isFlagshipUnlocked(view,characterId,stageBId);
  const wantsFlagship=!!flagshipSrc&&(stageForm==='auto'?(stageBId?v.id===stageBId:flagshipReady):stageForm==='flagship');
- const requested=resolveCharacterStageArt(characterId,{versionId:v.id,forceForm:wantsFlagship?'flagship':'base'});
+ const requested=resolveCharacterStageArt(artId,{versionId:v.id,forceForm:wantsFlagship?'flagship':'base'});
  // A missing portrait cannot veto a version, a research payment, or a live switch.
  // Preserve the last usable look on this character, including after a cold start.
  const [shown,setShown]=useState<{id:string;flagship:boolean}|null>(null);
  const [artUnavailable,explainArt]=useState(false);
  const [attempt,retry]=useState(0);
  const isFlagshipShown=shown?.id===characterId?shown.flagship:wantsFlagship;
- const stageVisual=resolveCharacterStageArt(characterId,{versionId:v.id,forceForm:isFlagshipShown?'flagship':'base'});
+ const stageVisual=resolveCharacterStageArt(artId,{versionId:v.id,forceForm:isFlagshipShown?'flagship':'base'});
  const tryForm=(form:'standard'|'flagship'|'auto',versionId=v.id)=>{
   setPreviewVersionId(versionId);setStageForm(form);retry(n=>n+1);
  };
@@ -91,7 +95,7 @@ import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolve
    if(!live)return;
    if(ok)setShown({id:characterId,flagship:wantsFlagship});
    else if(shown?.id!==characterId&&(wantsFlagship||flagshipReady)){
-    const fallback=resolveCharacterStageArt(characterId,{forceForm:wantsFlagship?'base':'flagship'});
+    const fallback=resolveCharacterStageArt(artId,{forceForm:wantsFlagship?'base':'flagship'});
     if(await ensureArt(fallback.src)&&live)setShown({id:characterId,flagship:!wantsFlagship});
    }
    if(live)explainArt(!ok);
@@ -113,6 +117,7 @@ import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolve
  const trainUsed=Object.entries(versionBonuses).filter(([k])=>k!=='alignment').reduce((n,[,x])=>n+(x??0),0);
  const alignUsed=versionBonuses.alignment?1:0;
  const isLocalVersion=base.modes.includes('local');
+ const resting=!!actor&&!!p.duty&&!p.duty.front.includes(actor.id);
  const rpNeeded=Math.max(0,10-p.research);
  const trainRpNeeded=Math.max(0,5-p.research);
 
@@ -123,7 +128,7 @@ import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolve
      const member=view.actors.find(x=>x.id===id),rec=catalog.recruits.find(r=>r.character===id);
      const canRec=!!rec&&!recruitmentBlock(view,rec,locked);
      return <button key={id} class="ui2-rail-avatar" role="tab" aria-selected={id===characterId} data-recruited={!!member} style={{'--poster-color':characterPosters[id]!.themeColor}} title={`${names[id]} · ${member?`${tr('精力','Energy')} ${member.energy}`:canRec?tr('可招募','Eligible'):tr('待解锁','Locked')}`} onClick={()=>selectCharacter(id)}>
-      <img src={resolveAvatarArt(id)} alt=""/>
+      <img loading="lazy" class="m7-avatar" data-appearance={appearanceId(view,id)} data-advanced={isFlagshipVersion(id,member?.version)} src={resolveAvatarArt(rigId(view,id))} alt=""/>
       <span class="ui2-rail-name">{names[id]}</span>
       {member?<i class="ui2-rail-energy" data-low={member.energy<35} style={{width:`${Math.min(100,member.energy)}%`}}/>:<i class="ui2-rail-badge" data-ready={canRec}><Icon name={canRec?'spark':'lock'}/></i>}
      </button>;
@@ -133,7 +138,7 @@ import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolve
    <div class="ui2-profile-columns">
     <aside ref={stageRef} class="ui2-profile-stage" style={{'--poster-color':poster.themeColor}}>
      <span class="ui2-stage-watermark" aria-hidden="true">{stageWatermark}</span>
-     <div class="ui2-stage-art" data-art-tier={stageVisual.tier} data-inverted={inverted} data-locked-silhouette={silhouetteLock}>
+     <div class="ui2-stage-art" data-appearance={appearanceId(view,characterId)} data-art-tier={stageVisual.tier} data-inverted={inverted} data-locked-silhouette={silhouetteLock}>
       <img key={stageArtSrc} src={stageArtSrc} alt=""/>
       {silhouetteLock&&(
        <div class="ui2-silhouette-lock">
@@ -149,12 +154,14 @@ import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolve
        <span class="ui2-version-chip">{v.name}</span>
       </div>
       <OrnamentDivider/>
+      {actor&&p.duty&&<AppearanceStrip key={characterId} view={view} id={characterId} english={english} send={send} locked={locked}/>}
       <p class="ui2-stage-bio">{characterProfiles[characterId]?.[english?1:0]}</p>
+      {resting&&<p>{tr('休息室 · 可送礼、聊天、读故事。在工作室的值班页换班。','Lounge · Gifts, chat and stories are available. Change duty in Studio.')}</p>}
       {artUnavailable&&<p role="status" class="ui2-card m7-art-note">{tr('立绘暂未缓存。可正常研发、切换模型，联网后再加载新外观。','Portrait unavailable offline. Research and model changes still work. The new look will load on reconnect.')}</p>}
       <div class="ui2-stage-controls">
        {flagshipSrc&&<button aria-pressed={isFlagshipShown} onClick={()=>void tryForm(isFlagshipShown?'standard':'flagship')}><Icon name="spark"/><span>{isFlagshipShown?tr('标准形态','Standard form'):tr('旗舰形态','Flagship form')}</span></button>}
        {characterId==='claude'&&<button aria-pressed={inverted} onClick={()=>setInverted(!inverted)}><Icon name="refresh"/><span>{tr('封号倒置视角','Inverted view')}</span></button>}
-       {actor&&locate&&<button onClick={locate}><Icon name="pin"/><span>{tr('定位到场景','Locate')}</span></button>}
+       {actor&&locate&&!resting&&<button onClick={locate}><Icon name="pin"/><span>{tr('定位到场景','Locate')}</span></button>}
        {actor&&!sameScene&&!onExpedition&&<button class="primary" disabled={locked} onClick={()=>{void send({type:'campaign',action:'visit',id:actor.location}).then(ok=>{if(ok){close();closePanel();}});}}><Icon name="map"/><span>{tr(`前往${scene(actor.location)}`,`Visit ${scene(actor.location)}`)}</span></button>}
        {entryMode==='direct'&&onOpenGallery&&<button onClick={onOpenGallery}><Icon name="people"/><span>{tr('全部伙伴画廊','All teammates')}</span></button>}
       </div>
@@ -228,7 +235,7 @@ import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolve
            <button class="ui2-action-card" disabled={locked||lifeBusy||!sameScene} onClick={()=>{void life('chat',actor.id).then(ok=>{if(ok)onTriggerBark({id:Date.now(),actorId:actor.id,emote:'sparkle',label:tr('日常聊天','Chat'),text:pickSocialBark(livingCatalog,actor.id,'chat',rel.affinity,english),deltas:[tr('压力 -10','Stress -10'),tr('心情 +5','Mood +5'),tr('好感 +3','Affinity +3')]});});}}><b>{tr('日常聊天','Chat')}</b><small>{tr('压力 -10 · 心情 +5 · 好感 +3','Stress -10 · Mood +5 · Affinity +3')}</small>{chatP?.legal&&<small class="ui2-act-preview" data-skip={chatP.skipsNightRecovery?'true':'false'}>{chatP.compactText}</small>}</button>
            <button class="ui2-action-card" aria-expanded={giftOpen} disabled={locked||lifeBusy||!sameScene} onClick={()=>setGiftOpen(v=>!v)}><b>{giftOpen?tr('收起好礼列表','Hide gifts'):tr('挑选心意好礼','Choose gift')}</b><small>{tr('6 种专属心意礼物 · 偏爱款额外惊喜','6 signature gifts · Bonus on loved items')}</small>{giftP?.legal&&<small class="ui2-act-preview" data-skip={giftP.skipsNightRecovery?'true':'false'}>{giftP.compactText}</small>}</button>
            <button class="ui2-action-card" disabled={locked||lifeBusy||!sameScene||!['canteen','library'].includes(p.scene)||view.cash<30} onClick={()=>{void life('meal',actor.id).then(ok=>{if(ok)onTriggerBark({id:Date.now(),actorId:actor.id,emote:'rice',label:tr('聚餐 / 外卖','Meal / takeaway'),text:pickSocialBark(livingCatalog,actor.id,'meal',rel.affinity,english),partnerId:view.actors.find(a=>a.id!==actor.id&&a.location===actor.location&&!a.busy)?.id,partnerText:view.actors.some(a=>a.id!==actor.id&&a.location===actor.location&&!a.busy)?tr('给你留了靠窗的位置，慢慢吃。','Saved you a window seat. Take your time.'):undefined,deltas:[tr('精力 +25','Energy +25'),tr('心情 +10','Mood +10'),tr('饥饿 -60','Hunger -60'),tr('压力 -8','Stress -8')]});});}}><b>{tr('聚餐 / 外卖 ¥30','Meal / takeaway ¥30')}</b><small>{tr('精力 +25 · 压力 −8 · 饥饿 −60 · 心情 +10','Energy +25 · Stress −8 · Hunger −60 · Mood +10')}</small>{mealP?.legal&&<small class="ui2-act-preview" data-skip={mealP.skipsNightRecovery?'true':'false'}>{mealP.compactText}</small>}</button>
-           <button class="ui2-action-card" disabled={locked||lifeBusy||!sameScene||p.scene!=='library'||actor.energy<10} onClick={()=>{void life('study',actor.id).then(ok=>{if(ok)onTriggerBark({id:Date.now(),actorId:actor.id,emote:'idea',label:tr('共同学习','Study together'),text:pickSocialBark(livingCatalog,actor.id,'study',rel.affinity,english),deltas:[tr('研发 +2 RP','+2 RP'),tr('精力 -10','Energy -10')]});});}}><b>{tr('共同学习 +2 RP','Study together +2 RP')}</b><small>{tr('消耗 10 精力 · 仅限图书馆场景','Costs 10 energy · Library only')}</small>{studyP?.legal&&<small class="ui2-act-preview" data-skip={studyP.skipsNightRecovery?'true':'false'}>{studyP.compactText}</small>}</button>
+           <button class="ui2-action-card" disabled={resting||locked||lifeBusy||!sameScene||p.scene!=='library'||actor.energy<10} onClick={()=>{void life('study',actor.id).then(ok=>{if(ok)onTriggerBark({id:Date.now(),actorId:actor.id,emote:'idea',label:tr('共同学习','Study together'),text:pickSocialBark(livingCatalog,actor.id,'study',rel.affinity,english),deltas:[tr('研发 +2 RP','+2 RP'),tr('精力 -10','Energy -10')]});});}}><b>{tr('共同学习 +2 RP','Study together +2 RP')}</b><small>{tr('消耗 10 精力 · 仅限图书馆场景','Costs 10 energy · Library only')}</small>{studyP?.legal&&<small class="ui2-act-preview" data-skip={studyP.skipsNightRecovery?'true':'false'}>{studyP.compactText}</small>}</button>
            <button class="ui2-action-card" disabled={!canRecall} onClick={()=>void life('recall',actor.id)}><b>{tr('请回工作室','Recall to workshop')}</b><small>{p.software.includes('remote')?tr('已部署远程协作，可跨场景呼叫','Remote software active'):tr('需位于同一非工作室场景','Same non-workshop scene required')}</small>{recallP?.legal&&<small class="ui2-act-preview">{recallP.compactText}</small>}</button>
            <button class="ui2-action-card" disabled={locked||view.absoluteSlot%4<2||onExpedition||view.overtime.includes(actor.id)||actor.energy<10||actor.busyUntil>view.absoluteSlot||!activeJobs.some(j=>j.status==='working')} onClick={()=>void send({type:'overtime',character:actor.id})}><b>{tr('安排本槽加班','Overtime this slot')}</b><small>{tr('在岗且精力 ≥10。确认即扣心情，晚间 10、深夜 20。次晨节律 ×0.8','Assigned, energy ≥10. Costs 10 mood in the evening or 20 at night on confirmation. Next morning ×0.8')}</small>{otP?.legal&&<small class="ui2-act-preview" data-skip={otP.skipsNightRecovery?'true':'false'}>{otP.compactText}</small>}</button>
           </div>
@@ -261,7 +268,7 @@ import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolve
             return (
              <article key={d.id} class="ui2-duo-card" data-unlocked={d.unlocked}>
               <div class="ui2-duo-head">
-               <img src={resolveAvatarArt(partnerId)} alt=""/>
+               <img src={resolveAvatarArt(rigId(view,partnerId))} alt=""/>
                <div>
                 <b>{tr(d.title,d.titleEn)} · {names[partnerId]??partnerId}</b>
                 <small>{tr(`搭档交付 ${Math.min(d.sharedDeliveries,minDel)}/${minDel}`,`Co-deliveries ${Math.min(d.sharedDeliveries,minDel)}/${minDel}`)} · {d.unlocked?tr('默契已激活','Synergy active'):!recruitedPartner?tr('伙伴未招募','Partner not recruited'):d.sharedDeliveries<minDel?tr('同队交付累计进度','Ship together to unlock'):d.canUnlock?tr('可召开茶会解锁','Ready for duo tea'):tr('需双方空闲且同场景（或已装远程协作）','Both partners must be free & in same scene')}</small>

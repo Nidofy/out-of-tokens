@@ -1,7 +1,7 @@
 import type {Command, CityAction} from 'oot-core';
 // Explicit review inventory: new commands/actions cannot silently bypass availability review.
 export const commandCoverage:Record<Command['type'],'activity'|'settlement'|'disabled'>={
-    city:'disabled',seal:'settlement','deep-scan':'activity','reset-audit':'activity',
+    city:'disabled',staff:'activity',seal:'settlement','deep-scan':'activity','reset-audit':'activity',
     campaign:'activity',office:'activity',scope:'activity',overtime:'activity',loan:'activity',repay:'activity',
     restart:'settlement',advance:'settlement',choose:'settlement',accept:'activity',reject:'activity',
     deliver:'settlement',rework:'activity',clarify:'activity',respond:'activity',assign:'activity',buy:'activity',

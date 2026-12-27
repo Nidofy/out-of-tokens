@@ -1,0 +1,583 @@
+{
+  "schemaVersion": 1,
+  "type": "AppearanceVisualSpec",
+  "byAppearanceId": {
+    "gpt_astra_star": {
+      "appearanceId": "gpt_astra_star",
+      "characterId": "gpt",
+      "avatar": "portraits/avatars/gpt_astra_star.webp",
+      "avatarCropPx": [
+        85,
+        68,
+        163,
+        146
+      ],
+      "topperId": "star_knot",
+      "topper": "arena/toppers/dango-top-star_knot.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        108
+      ]
+    },
+    "gpt_astra_dragon": {
+      "appearanceId": "gpt_astra_dragon",
+      "characterId": "gpt",
+      "avatar": "portraits/avatars/gpt.webp",
+      "avatarCropPx": [
+        72,
+        63,
+        184,
+        175
+      ],
+      "topperId": "dragon_horn",
+      "topper": "arena/toppers/dango-top-dragon_horn.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        108
+      ]
+    },
+    "gpt_sol_base": {
+      "appearanceId": "gpt_sol_base",
+      "characterId": "gpt_sol",
+      "avatar": "portraits/avatars/gpt_sol.webp",
+      "avatarCropPx": [
+        77,
+        85,
+        179,
+        187
+      ],
+      "topperId": "star_knot",
+      "topper": "arena/toppers/dango-top-star_knot.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        108
+      ]
+    },
+    "gpt_luna_base": {
+      "appearanceId": "gpt_luna_base",
+      "characterId": "gpt_luna",
+      "avatar": "portraits/avatars/gpt_luna.webp",
+      "avatarCropPx": [
+        74,
+        48,
+        186,
+        160
+      ],
+      "topperId": "star_knot",
+      "topper": "arena/toppers/dango-top-star_knot.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        108
+      ]
+    },
+    "gpt_terra_base": {
+      "appearanceId": "gpt_terra_base",
+      "characterId": "gpt_terra",
+      "avatar": "portraits/avatars/gpt_terra.webp",
+      "avatarCropPx": [
+        72,
+        63,
+        184,
+        175
+      ],
+      "topperId": "star_knot",
+      "topper": "arena/toppers/dango-top-star_knot.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        108
+      ]
+    },
+    "claude_base": {
+      "appearanceId": "claude_base",
+      "characterId": "claude",
+      "avatar": "portraits/avatars/claude.webp",
+      "avatarCropPx": [
+        78,
+        72,
+        176,
+        170
+      ],
+      "topperId": "claude_daisy",
+      "topper": "arena/toppers/dango-top-claude_daisy.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        108
+      ]
+    },
+    "claude_fable_base": {
+      "appearanceId": "claude_fable_base",
+      "characterId": "claude_fable",
+      "avatar": "portraits/avatars/claude_fable.webp",
+      "avatarCropPx": [
+        74,
+        51,
+        186,
+        163
+      ],
+      "topperId": "claude_daisy",
+      "topper": "arena/toppers/dango-top-claude_daisy.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        108
+      ]
+    },
+    "claude_haiku_base": {
+      "appearanceId": "claude_haiku_base",
+      "characterId": "claude_haiku",
+      "avatar": "portraits/avatars/claude_haiku.webp",
+      "avatarCropPx": [
+        77,
+        75,
+        189,
+        187
+      ],
+      "topperId": "claude_daisy",
+      "topper": "arena/toppers/dango-top-claude_daisy.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        108
+      ]
+    },
+    "claude_opus_base": {
+      "appearanceId": "claude_opus_base",
+      "characterId": "claude_opus",
+      "avatar": "portraits/avatars/claude_opus.webp",
+      "avatarCropPx": [
+        72,
+        63,
+        184,
+        175
+      ],
+      "topperId": "claude_lapis",
+      "topper": "arena/toppers/dango-top-claude_lapis.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        108
+      ]
+    },
+    "bluewhale_base": {
+      "appearanceId": "bluewhale_base",
+      "characterId": "bluewhale",
+      "avatar": "portraits/avatars/bluewhale.webp",
+      "avatarCropPx": [
+        72,
+        63,
+        184,
+        175
+      ],
+      "topperId": "bluewhale_fin",
+      "topper": "arena/toppers/dango-top-bluewhale_fin.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        104
+      ]
+    },
+    "bluewhale_flash_base": {
+      "appearanceId": "bluewhale_flash_base",
+      "characterId": "bluewhale_flash",
+      "avatar": "portraits/avatars/bluewhale_flash.webp",
+      "avatarCropPx": [
+        75,
+        53,
+        187,
+        165
+      ],
+      "topperId": "bluewhale_fin",
+      "topper": "arena/toppers/dango-top-bluewhale_fin.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        104
+      ]
+    },
+    "gemini_base": {
+      "appearanceId": "gemini_base",
+      "characterId": "gemini",
+      "avatar": "portraits/avatars/gemini.webp",
+      "avatarCropPx": [
+        23,
+        0,
+        233,
+        210
+      ],
+      "topperId": null,
+      "topper": null,
+      "suppressTopEarPatch": true,
+      "topperAnchorPx": null
+    },
+    "gemini_neon_base": {
+      "appearanceId": "gemini_neon_base",
+      "characterId": "gemini_neon",
+      "avatar": "portraits/avatars/gemini_neon.webp",
+      "avatarCropPx": [
+        48,
+        17,
+        238,
+        207
+      ],
+      "topperId": null,
+      "topper": null,
+      "suppressTopEarPatch": true,
+      "topperAnchorPx": null
+    },
+    "gemini_helium_base": {
+      "appearanceId": "gemini_helium_base",
+      "characterId": "gemini_helium",
+      "avatar": "portraits/avatars/gemini_helium.webp",
+      "avatarCropPx": [
+        23,
+        0,
+        233,
+        210
+      ],
+      "topperId": null,
+      "topper": null,
+      "suppressTopEarPatch": true,
+      "topperAnchorPx": null
+    },
+    "gemini_hydrogen_base": {
+      "appearanceId": "gemini_hydrogen_base",
+      "characterId": "gemini_hydrogen",
+      "avatar": "portraits/avatars/gemini_hydrogen.webp",
+      "avatarCropPx": [
+        23,
+        0,
+        233,
+        210
+      ],
+      "topperId": null,
+      "topper": null,
+      "suppressTopEarPatch": true,
+      "topperAnchorPx": null
+    },
+    "llama_base": {
+      "appearanceId": "llama_base",
+      "characterId": "llama",
+      "avatar": "portraits/avatars/llama.webp",
+      "avatarCropPx": [
+        23,
+        0,
+        233,
+        210
+      ],
+      "topperId": null,
+      "topper": null,
+      "suppressTopEarPatch": true,
+      "topperAnchorPx": null
+    },
+    "qwen_base": {
+      "appearanceId": "qwen_base",
+      "characterId": "qwen",
+      "avatar": "portraits/avatars/qwen.webp",
+      "avatarCropPx": [
+        76,
+        72,
+        180,
+        176
+      ],
+      "topperId": "qwen_beret",
+      "topper": "arena/toppers/dango-top-qwen_beret.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        100
+      ]
+    },
+    "qwen_coder_base": {
+      "appearanceId": "qwen_coder_base",
+      "characterId": "qwen_coder",
+      "avatar": "portraits/avatars/qwen_coder.webp",
+      "avatarCropPx": [
+        72,
+        63,
+        184,
+        175
+      ],
+      "topperId": "qwen_beret",
+      "topper": "arena/toppers/dango-top-qwen_beret.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        100
+      ]
+    },
+    "kimi_base": {
+      "appearanceId": "kimi_base",
+      "characterId": "kimi",
+      "avatar": "portraits/avatars/kimi.webp",
+      "avatarCropPx": [
+        72,
+        63,
+        184,
+        175
+      ],
+      "topperId": "kimi_star",
+      "topper": "arena/toppers/dango-top-kimi_star.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        96
+      ]
+    },
+    "kimi_k2_base": {
+      "appearanceId": "kimi_k2_base",
+      "characterId": "kimi_k2",
+      "avatar": "portraits/avatars/kimi_k2.webp",
+      "avatarCropPx": [
+        73,
+        52,
+        185,
+        164
+      ],
+      "topperId": "kimi_star",
+      "topper": "arena/toppers/dango-top-kimi_star.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        96
+      ]
+    },
+    "mistral_base": {
+      "appearanceId": "mistral_base",
+      "characterId": "mistral",
+      "avatar": "portraits/avatars/mistral.webp",
+      "avatarCropPx": [
+        72,
+        63,
+        184,
+        175
+      ],
+      "topperId": "mistral_hat",
+      "topper": "arena/toppers/dango-top-mistral_hat.webp",
+      "suppressTopEarPatch": true,
+      "topperAnchorPx": [
+        64,
+        108
+      ]
+    },
+    "mistral_large_base": {
+      "appearanceId": "mistral_large_base",
+      "characterId": "mistral_large",
+      "avatar": "portraits/avatars/mistral_large.webp",
+      "avatarCropPx": [
+        75,
+        76,
+        187,
+        188
+      ],
+      "topperId": "mistral_hat",
+      "topper": "arena/toppers/dango-top-mistral_hat.webp",
+      "suppressTopEarPatch": true,
+      "topperAnchorPx": [
+        64,
+        108
+      ]
+    },
+    "grok_base": {
+      "appearanceId": "grok_base",
+      "characterId": "grok",
+      "avatar": "portraits/avatars/grok.webp",
+      "avatarCropPx": [
+        72,
+        63,
+        184,
+        175
+      ],
+      "topperId": "grok_crown",
+      "topper": "arena/toppers/dango-top-grok_crown.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        108
+      ]
+    },
+    "minimax_base": {
+      "appearanceId": "minimax_base",
+      "characterId": "minimax",
+      "avatar": "portraits/avatars/minimax.webp",
+      "avatarCropPx": [
+        72,
+        63,
+        184,
+        175
+      ],
+      "topperId": "minimax_clef",
+      "topper": "arena/toppers/dango-top-minimax_clef.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        108
+      ]
+    },
+    "seedance_base": {
+      "appearanceId": "seedance_base",
+      "characterId": "seedance",
+      "avatar": "portraits/avatars/seedance.webp",
+      "avatarCropPx": [
+        72,
+        63,
+        184,
+        175
+      ],
+      "topperId": "seedance_halo",
+      "topper": "arena/toppers/dango-top-seedance_halo.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        108
+      ]
+    },
+    "glm_base": {
+      "appearanceId": "glm_base",
+      "characterId": "glm",
+      "avatar": "portraits/avatars/glm.webp",
+      "avatarCropPx": [
+        72,
+        63,
+        184,
+        175
+      ],
+      "topperId": "glm_tassel",
+      "topper": "arena/toppers/dango-top-glm_tassel.webp",
+      "suppressTopEarPatch": true,
+      "topperAnchorPx": [
+        64,
+        82
+      ]
+    },
+    "glm_air_base": {
+      "appearanceId": "glm_air_base",
+      "characterId": "glm_air",
+      "avatar": "portraits/avatars/glm_air.webp",
+      "avatarCropPx": [
+        105,
+        61,
+        217,
+        173
+      ],
+      "topperId": "glm_tassel",
+      "topper": "arena/toppers/dango-top-glm_tassel.webp",
+      "suppressTopEarPatch": true,
+      "topperAnchorPx": [
+        64,
+        82
+      ]
+    },
+    "claude_academy": {
+      "appearanceId": "claude_academy",
+      "characterId": "claude",
+      "avatar": "portraits/academy/claude-avatar.webp",
+      "avatarCropPx": [
+        82,
+        66,
+        180,
+        164
+      ],
+      "topperId": "claude_daisy",
+      "topper": "arena/toppers/dango-top-claude_daisy.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        108
+      ]
+    },
+    "qwen_academy": {
+      "appearanceId": "qwen_academy",
+      "characterId": "qwen",
+      "avatar": "portraits/academy/qwen-avatar.webp",
+      "avatarCropPx": [
+        83,
+        70,
+        183,
+        170
+      ],
+      "topperId": "qwen_beret",
+      "topper": "arena/toppers/dango-top-qwen_beret.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        100
+      ]
+    },
+    "gemini_academy": {
+      "appearanceId": "gemini_academy",
+      "characterId": "gemini",
+      "avatar": "portraits/academy/gemini-avatar.webp",
+      "avatarCropPx": [
+        23,
+        0,
+        233,
+        210
+      ],
+      "topperId": null,
+      "topper": null,
+      "suppressTopEarPatch": true,
+      "topperAnchorPx": null
+    },
+    "glm_academy": {
+      "appearanceId": "glm_academy",
+      "characterId": "glm",
+      "avatar": "portraits/academy/glm-avatar.webp",
+      "avatarCropPx": [
+        81,
+        53,
+        193,
+        165
+      ],
+      "topperId": "glm_tassel",
+      "topper": "arena/toppers/dango-top-glm_tassel.webp",
+      "suppressTopEarPatch": true,
+      "topperAnchorPx": [
+        64,
+        82
+      ]
+    },
+    "grok_academy": {
+      "appearanceId": "grok_academy",
+      "characterId": "grok",
+      "avatar": "portraits/academy/grok-avatar.webp",
+      "avatarCropPx": [
+        72,
+        63,
+        184,
+        175
+      ],
+      "topperId": "grok_crown",
+      "topper": "arena/toppers/dango-top-grok_crown.webp",
+      "suppressTopEarPatch": false,
+      "topperAnchorPx": [
+        64,
+        108
+      ]
+    }
+  },
+  "onMissingAsset": "keepLastReadyAppearance",
+  "topperCanvas": [
+    128,
+    128
+  ],
+  "previewCanvas": [
+    200,
+    224
+  ],
+  "faceBoundsPx": [
+    32,
+    80,
+    168,
+    216
+  ],
+  "socketPx": [
+    100,
+    101
+  ]
+}

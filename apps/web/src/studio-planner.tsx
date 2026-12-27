@@ -4,6 +4,7 @@ import type {Command,Harness} from 'oot-core';
 import type {GameView} from 'oot-platform';
 import {names} from './presentation.js';
 
+import {StaffPanel} from './staff-panel.js';
 type Props={view:GameView;send:(cmd:Command)=>Promise<boolean>;english:boolean;locked:boolean;openOffice:()=>void};
 const name=(id:string)=>names[id]??id;
 const icon=(kind:'harness'|'plugin',id:string)=>'./art/m7-expansion/'+(kind==='plugin'?'plugins':'harnesses')+'/'+kind+'-'+id+'.webp';
@@ -22,15 +23,16 @@ export function StudioPlanner({view,send,english,locked,openOffice}:Props){
    h.reputation?tr('声望 ','Rep ')+h.reputation:'',...software].filter(Boolean).join(' · ');
  };
  const weekend=day>=20&&slot%4>=2;
- const ready=view.actors.filter(a=>a.energy>=10&&a.busyUntil<=slot&&!view.office!.reservations[a.id]&&!view.overtime.includes(a.id));
+ const ready=view.actors.filter(a=>(!p.duty||p.duty.front.includes(a.id))&&a.energy>=10&&a.busyUntil<=slot&&!view.office!.reservations[a.id]&&!view.overtime.includes(a.id));
  const maker=ready.find(a=>a.id===selected)?.id??ready[0]?.id;
- const tabs=[['policy',tr('运营法案','Policies')],['gear',tr('制作与配装','Gear')],['plugin',tr('插件工坊','Plugins')],['grid',tr('机房','Racks')]] as const;
+ const tabs=[['policy',tr('运营法案','Policies')],['gear',tr('制作与配装','Gear')],['plugin',tr('插件工坊','Plugins')],['grid',tr('机房','Racks')],['duty',tr('值班与带教','Duty & mentors')]] as const;
  return <section class="m7-week ui2-card">
   <div class="m7-week-title"><b>{tr('第 '+(Math.floor(slot/28)+1)+' 周计划','Week '+(Math.floor(slot/28)+1))}</b>
    <small>{day?tr('下周一可换装','Re-equip Monday'):tr('已沿用 · 可直接开工','Carried over · ready to work')}</small>
    <small>{b.kits.filter(k=>k.actor).length} / {b.kits.length} {tr('已装备','equipped')} · ★ {starsOf(b)}</small>
   </div>
-  <div class="m7-tabs">{tabs.map(([id,text])=><button key={id} aria-pressed={panel===id} onClick={()=>setPanel(id)}>{text}</button>)}</div>
+  <div class="m7-tabs">{tabs.filter(([id])=>id!=='duty'||view.staff).map(([id,text])=><button key={id} aria-pressed={panel===id} onClick={()=>setPanel(id)}>{text}</button>)}</div>
+  {panel==='duty'&&view.staff&&<StaffPanel view={view} send={send} english={english} locked={locked}/>}
   {panel==='policy'&&<>
     <p>{tr('每组最多选一条，再点取消。周一可调整全部，作息可调至周六上午。','Choose one per pair. Tap again to remove. Changes on Monday, work hours through Saturday morning.')}</p>
     {['time','power','review'].map(group=><div class="m7-dual" key={group}>

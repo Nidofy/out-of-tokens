@@ -8,17 +8,18 @@ import './generated-art.css';
 import {sceneCamera,initialSceneCamera,dismissPresence} from './scene-navigation.js';
 import {loadScene,preloadWorkshop} from './scene-preload.js';
 import {visualReviewEnabled} from './visual-review.js';
-import {createActorAnchors,actorFocus,jobFocus,zoneNames,clampOfficePan,zoomOfficeCamera,defaultCameraPan} from './office-scene-spec.js';
+import {enteringPan,createActorAnchors,actorFocus,jobFocus,zoneNames,clampOfficePan,zoomOfficeCamera,defaultCameraPan} from './office-scene-spec.js';
 import type {CameraPan,OfficeFocus,CameraZone} from './office-scene-spec.js';
 import type {Furniture} from 'oot-core';
 import {Onboarding} from './onboarding.js';
-import {characterPosters,recruitmentBlock,recruitmentReasons} from './character-profiles.js';
+import {rigId} from './art/appearance.js';
+import {castPosters as characterPosters,recruitmentBlock,recruitmentReasons} from './character-profiles.js';
 import {isFlagshipVersion,resolveBasePortraitArt,resolveCharacterStageArt,resolveExpressionAvatarArt,resolveFlagshipPortraitArt} from './art/portrait-resolver.js';
 import {TOWN_MAP_PINS,resolveTownMapBackdropArt} from './art/story-expansion-resolver.js';
 import {effectLabel} from './player-labels.js';
 import {controllerTracker} from './update-observer.js';
 import {Icon} from './icons.js';
-import {Portrait,actorIds,sceneArt,chapterPlaces} from './studio-ui.js';
+import {Portrait,castIds,sceneArt,chapterPlaces} from './studio-ui.js';
 import {waitingUpdate,activateUpdate} from './updates.js';
 import {useEffect,useMemo,useRef,useState,useReducer} from 'preact/hooks';
 import type {DraftTeam,JobFilter} from './commission-workbench.js';
@@ -175,6 +176,7 @@ export function AlphaApp(){
  const [arranging,setArranging]=useState(false),[layoutItems,setLayoutItems]=useState<Furniture[]|null>(null);
 
  const game=useGame(),{view,busy,send}=game;
+ const actorIds=castIds(view);
  const offline=useOffline(view,!busy,!game.held&&!game.hosted&&!visualReviewEnabled&&!new URLSearchParams(location.search).has('desktop'));
  const [panel,updatePanel]=useState<HubPanel|null>(null);
  const [portraitsWarm,setPortraitsWarm]=useState(false);
@@ -340,7 +342,14 @@ export function AlphaApp(){
  const modalOpen=!!(metro||panel||mapOpen||saves||settings||arranging||chatOpen||view.pending||view.bankrupt||ritual||deliveryFeedback||game.pendingSwitch);
  const closeLocations=(reason:'escape'|'close'|'modal')=>{const next=dismissPresence(locationsOpen,reason,modalOpen);setLocationsOpen(next.open);if(next.restoreFocus)locationsTrigger.current?.focus({preventScroll:true});};
  useEffect(()=>{if(modalOpen)closeLocations('modal');},[modalOpen]);
- useEffect(()=>{resetCamera();setLocationsOpen(false);},[p.scene]);
+ const entering=useRef(true);
+ useEffect(()=>{entering.current=true;resetCamera();setLocationsOpen(false);},[p.scene,game.lineageId]);
+ useEffect(()=>{
+  if(busy||!entering.current||!view.campaign?.duty)return;
+  entering.current=false;
+  const pan=enteringPan(view,innerWidth,innerHeight);
+  if(pan)cameraDispatch({type:'pan',pan});
+ },[view,busy,p.scene,game.lineageId]);
 
  useEffect(()=>{
   const curActors=view.actors.map(a=>a.id),curQuota=view.quota+view.purchased,curRp=p.research;
@@ -368,7 +377,7 @@ export function AlphaApp(){
     if(addedActor){
      seenRituals.current.add(`rec:${addedActor}`);
      const pos=characterPosters[addedActor]!;
-     setRitual({kind:'recruit',title:names[addedActor]??addedActor,subtitle:pos.tagline[english?1:0],badge:tr('新伙伴入驻','New teammate'),img:resolveBasePortraitArt(addedActor),themeColor:pos.themeColor,sWord:pos.sWord});
+     setRitual({kind:'recruit',title:names[addedActor]??addedActor,subtitle:pos.tagline[english?1:0],badge:tr('新伙伴入驻','New teammate'),img:resolveBasePortraitArt(rigId(view,addedActor)),themeColor:pos.themeColor,sWord:pos.sWord});
     }else if(p.chapter>prev.chapter&&!seenRituals.current.has(`ch:${p.chapter}`)){
      seenRituals.current.add(`ch:${p.chapter}`);
      const chapterNames=[tr('开源车库联盟','Open-source garage'),tr('第一笔大订单','The first large order'),tr('模型更新之夜','Model release night'),tr('429危机','The 429 crisis'),tr('最后一个Token','The last token')];
@@ -378,10 +387,10 @@ export function AlphaApp(){
      if(switchedAdv){
       seenRituals.current.add(`ver:${switchedAdv.version}`);
       const pos=characterPosters[switchedAdv.id]!;
-      setRitual({kind:'version',title:`${names[switchedAdv.id]} · ${switchedAdv.version}`,subtitle:pos.tagline[english?1:0],badge:tr('进阶版本觉醒','Advanced version'),img:resolveCharacterStageArt(switchedAdv.id,{versionId:switchedAdv.version,forceForm:'flagship'}).src,themeColor:pos.themeColor,sWord:pos.sWord});
+      setRitual({kind:'version',title:`${names[switchedAdv.id]} · ${switchedAdv.version}`,subtitle:pos.tagline[english?1:0],badge:tr('进阶版本觉醒','Advanced version'),img:resolveCharacterStageArt(rigId(view,switchedAdv.id),{versionId:switchedAdv.version,forceForm:'flagship'}).src,themeColor:pos.themeColor,sWord:pos.sWord});
      }else{
       const awakenedId=curAwakened.find(id=>!prev.awakened.includes(id)&&!seenRituals.current.has(`awk:${id}`));
-      const awakenedArt=awakenedId?resolveFlagshipPortraitArt(awakenedId):null;
+      const awakenedArt=awakenedId?resolveFlagshipPortraitArt(rigId(view,awakenedId)):null;
       if(awakenedId&&awakenedArt){
        seenRituals.current.add(`awk:${awakenedId}`);
        const pos=characterPosters[awakenedId]!;
@@ -453,7 +462,7 @@ export function AlphaApp(){
  const chapterTitles=[tr('开源车库联盟','Open-source garage'),tr('第一笔大订单','The first large order'),tr('模型更新之夜','Model release night'),tr('429危机','The 429 crisis'),tr('最后一个Token','The last token')];
  const hubOpen=!!(panel&&!view.pending&&!view.bankrupt);
  const activeHub:HubPanel=panel??lastHubRef.current;
- const showPortraits=portraitsWarm||hubOpen;
+ const showPortraits=activeHub==='actors'&&!actorId&&hubOpen;
  useEffect(()=>{if(hubOpen&&!portraitsWarm)setPortraitsWarm(true);},[hubOpen,portraitsWarm]);
  useEffect(()=>secondaryLoader.subscribe(setSecondaryState),[]);
  const needSecondary=!!(metro||arranging||chatOpen||saves||settings||mapOpen||view.pending||view.bankrupt||ritual||deliveryFeedback||(hubOpen&&(activeHub!=='actors'||!!actorId)));
@@ -478,7 +487,7 @@ export function AlphaApp(){
  const chatterBubble=useMemo(()=>pickStageChatter(view,livingCatalog,livingView,english,chatterStep,nextPeriod.stops,capacityByActor),[view,livingCatalog,livingView,english,chatterStep,nextPeriod.stops,capacityByActor]);
  const sceneView=useMemo(()=>layoutItems&&view.office?{...view,office:{...view.office,items:layoutItems}}:view,[view,layoutItems]);
  const posterCards=useMemo(()=>actorIds.filter(id=>actorFilter==='all'||(actorFilter==='recruited')===view.actors.some(a=>a.id===id)).map(id=>{
-  const a=view.actors.find(x=>x.id===id),r=catalog.recruits.find(x=>x.character===id),poster=characterPosters[id]!,v=catalog.versions.find(x=>a?x.id===a.version:x.character===id)!,visual=resolveCharacterStageArt(id,{versionId:v.id}),block=r?recruitmentBlock(view,r,locked):null;
+  const a=view.actors.find(x=>x.id===id),r=catalog.recruits.find(x=>x.character===id),poster=characterPosters[id]!,v=catalog.versions.find(x=>a?x.id===a.version:x.character===id)!,visual=resolveCharacterStageArt(rigId(view,id),{versionId:v.id}),block=r?recruitmentBlock(view,r,locked):null;
   const top=Object.entries(a?.skills??v.skills).filter(([k])=>k!=='recall').sort((x,y)=>y[1]-x[1]).slice(0,2).map(([k])=>k);
   return {id,a,r,poster,v,visual,reason:block?recruitmentReasons[block]:null,top};
  }),[view,catalog,actorFilter,locked]);
@@ -488,7 +497,7 @@ export function AlphaApp(){
     {posterCards.map(({id,a,r,poster,v,visual,reason,top})=>(
      <button class="poster-card" key={id} data-character={id} data-recruited={!!a} data-mirror={poster.mirror} style={{'--poster-color':poster.themeColor}} onClick={()=>{setActorEntry('gallery');setActorId(id);}}>
       <span class="poster-title"><strong class="poster-word">{poster.sWord}</strong><b>{names[id]}</b><span>{poster.tagline[english?1:0]}</span><small>{v.name}</small></span>
-      <img class="poster-art" src={showPortraits?visual.src:undefined} alt="" decoding="async"/>
+      <img loading="lazy" class="poster-art" src={showPortraits?visual.src:undefined} alt="" decoding="async"/>
       <span class="poster-check-strip"><span class="poster-stamp">STUDIO O.T.</span>{(['code','write','reason','create','media'] as const).map(k=><span key={k}>{top.includes(k)?'☑':'□'} {skillText[k][english?1:0]}</span>)}</span>
       <span class="poster-status-bar">{a?`${a.location==='expedition'?(english?'On expedition':'远征中'):sceneText[a.location][english?1:0]} · ${english?'Energy':'精力'} ${a.energy} · ${english?'Mood':'心情'} ${a.mood} · ${english?'Load':'负载'} ${a.load}/${capacityByActor[a.id]?.context??''}`:r?<>{english?'Not recruited':'待招募'} · ¥{r.cost} · {english?'Reputation':'声望'} {r.reputation} · {english?'Chapter':'开放章节'} {r.minChapter??0}<br/>{reason?reason[english?1:0]:(english?'Eligible · View profile':'可招募 · 点击查看档案')}</>:null}</span>
      </button>
@@ -645,7 +654,7 @@ export function AlphaApp(){
  const sceneStageLayer=useMemo(()=>(
   <div class="scene-stage" data-period={view.absoluteSlot%4}>
    <Scene paused={modalOpen&&!arranging} camera={arranging?editorFocus:sceneFocus} zone={arranging?'overview':cameraZone} zoom={arranging?1:cameraZoom} pan={arranging?defaultCameraPan:cameraPan} capacityByActor={capacityByActor} onCamera={next=>appCbRef.current.cameraDispatch({type:'zoom',zoom:next.zoom,pan:next.pan,clearFocus:next.clearFocus})} presence={ids=>appCbRef.current.setOffscreen(ids)} anchors={anchors.publish} view={sceneView} english={english} select={id=>appCbRef.current.openDirectActor(id)} furniture={id=>{const job=furnitureJobId(sceneView,id);if(job)appCbRef.current.setJobId(job);else if(sceneView.campaign?.scene==='workshop'&&!locked){appCbRef.current.openOffice();}}}/>
-   <StageChatterOverlay bubble={chatterBubble} step={banterPhase} anchors={anchors} view={sceneView} hidden={modalOpen||arranging||urgentPriorityActive} onInspectActor={id=>{appCbRef.current.unlockAudio();appCbRef.current.fx('tap',id);appCbRef.current.openDirectActor(id);}}/>
+   <StageChatterOverlay lineage={game.lineageId} english={english} still={still} bubble={chatterBubble} step={banterPhase} anchors={anchors} view={sceneView} hidden={modalOpen||arranging||urgentPriorityActive} onInspectActor={id=>{appCbRef.current.unlockAudio();appCbRef.current.fx('tap',id);appCbRef.current.openDirectActor(id);}}/>
    {hud==='view'&&<nav class="office-camera" aria-label={tr('场景视角','Scene camera')}><div class="camera-zones">{(Object.keys(zoneNames) as CameraZone[]).map(id=><button key={id} aria-pressed={!sceneFocus&&cameraZone===id&&Math.abs(cameraPan.x)<1&&Math.abs(cameraPan.y)<1} onClick={()=>{appCbRef.current.cameraDispatch({type:'zone',zone:id});}}>{zoneNames[id][english?1:0]}</button>)}</div><div class="camera-zoom-row" role="group" aria-label={tr('镜头缩放','Camera zoom')}><button aria-label={tr('缩小','Zoom out')} disabled={!sceneFocus&&cameraZoom<=1} onClick={()=>appCbRef.current.stepZoom(-.1)}>−</button><output aria-label={tr('当前缩放','Current zoom')}>{Math.round((sceneFocus?1.6*cameraZoom:cameraZoom)*100)}%</output><button aria-label={tr('放大','Zoom in')} disabled={cameraZoom>=1.5} onClick={()=>appCbRef.current.stepZoom(.1)}>+</button><button disabled={!cameraMoved} onClick={()=>appCbRef.current.resetCamera()}>{tr('恢复全景','Reset view')}</button></div><small class="camera-hint">{tr('单指拖动平移 · 双指或滚轮缩放','Drag to pan · Pinch or wheel to zoom')}</small></nav>}
   </div>
  ),[view.absoluteSlot,modalOpen,arranging,editorFocus,sceneFocus,cameraZone,cameraZoom,cameraPan,capacityByActor,sceneView,english,chatterBubble,banterPhase,anchors,urgentPriorityActive,hud,locked,cameraMoved]);
@@ -712,6 +721,7 @@ export function AlphaApp(){
      }
      return true;
     }}:undefined}
+    gptLook={rigId(view,'gpt')}
     threads={livingView.threads}
     readIds={readThreadIds}
     onMarkRead={tid=>{const next=appCbRef.current.markThreadRead(uiStore,game.lineageId,tid);setReadThreadIds(new Set(next));}}
@@ -743,7 +753,7 @@ export function AlphaApp(){
 
  const dialogOpen=!!(metro||hubOpen||mapOpen||saves||settings||chatOpen||(arranging&&!secondary)||view.pending||view.bankrupt||ritual||deliveryFeedback||game.pendingSwitch);
  return (
-  <div class="studio-app" onKeyDown={e=>{if(e.key==='Escape'&&!modalOpen){if(locationsOpen){closeLocations('escape');e.preventDefault();e.stopPropagation();}else if(hud){setHud(null);e.stopPropagation();}}}} data-panel={panel??'closed'} data-modal={dialogOpen?'open':'closed'} data-view-open={hud==='view'} data-overlay={hud??'closed'} data-mode={arranging&&!!secondary?'layout':'office'}>
+  <div class="studio-app" data-outfits-ready={offline.prepared} onKeyDown={e=>{if(e.key==='Escape'&&!modalOpen){if(locationsOpen){closeLocations('escape');e.preventDefault();e.stopPropagation();}else if(hud){setHud(null);e.stopPropagation();}}}} data-panel={panel??'closed'} data-modal={dialogOpen?'open':'closed'} data-view-open={hud==='view'} data-overlay={hud??'closed'} data-mode={arranging&&!!secondary?'layout':'office'}>
    {game.lab&&<div class="office-lab-badge">LAB · {game.lab} · isolated memory saves</div>}
    {sceneStageLayer}
 
@@ -987,7 +997,7 @@ export function AlphaApp(){
              </span>
              <small>{hint}</small>
              {present.length>0&&(
-              <span class="map-people">{present.map(a=><span key={a.id} title={names[a.id]}><Portrait id={a.id} variant="map"/></span>)}</span>
+              <span class="map-people">{present.map(a=><span key={a.id} title={names[a.id]}><Portrait id={rigId(view,a.id)} variant="map"/></span>)}</span>
              )}
             </button>
            );
@@ -1016,7 +1026,7 @@ export function AlphaApp(){
            <img src={sceneArt(id,p.chapter,night)} alt=""/>
            {p.scene===id&&<span class="ui2-here-pill">{tr('当前所在','Current')}</span>}
            <b>{scene(id)}</b>
-           <span class="map-people">{view.actors.filter(a=>a.location===id&&(id===p.scene||p.software.includes('messenger'))).map(a=><span key={a.id} title={names[a.id]}><Portrait id={a.id} variant="map"/></span>)}</span>
+           <span class="map-people">{view.actors.filter(a=>a.location===id&&(id===p.scene||p.software.includes('messenger'))).map(a=><span key={a.id} title={names[a.id]}><Portrait id={rigId(view,a.id)} variant="map"/></span>)}</span>
            <span class="ui2-map-hint"><Icon name={id==='workshop'?'briefcase':id==='canteen'?'sun':'book'}/><small>{hint}</small></span>
           </button>;
          })}
@@ -1064,7 +1074,7 @@ export function AlphaApp(){
          {evActor&&(
           <div class="ui2-event-actor">
            <div class="ui2-event-actor-avatar">
-            <img class="ui2-event-portrait" src={resolveExpressionAvatarArt(evActor.id,'flustered')} alt=""/>
+            <img class="ui2-event-portrait" src={resolveExpressionAvatarArt(rigId(view,evActor.id),'flustered')} alt=""/>
             <EmoteBadge emote="sweat" view={view}/>
            </div>
            <div>

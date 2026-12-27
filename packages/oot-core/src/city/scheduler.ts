@@ -1,3 +1,4 @@
+import {matchFloor,creditWork,lessonWork,hiddenCost,defectStudy} from '../staff.js';
 import {pauseAudit,handoverShift,clearHazards,seal} from '../handover.js';
 import {adjustQuality,policy,repairOf,kitFactors,teamFactors} from '../studio.js';
 import {availableCompute} from '../m7-life.js';
@@ -93,7 +94,7 @@ export function estimateResources(s: State, c: Content, j: WorkItem, partial = f
         const v = effectiveVersion(s, c, a, m.mode);
         if (!attending(a.id) || !challengeAllows(s,c,a.version,m.mode))
             continue;
-        const match = matchingScore(c,j,v);
+        const match = j.id.startsWith('demo:')?matchingScore(c,j,v):matchFloor(s,j,a.id,matchingScore(c,j,v));
         const role = m.role === 'worker' ? (1 + (pv?.skills.reason ?? 0) * .015+(arch?.03:0)) * team.team*team.help : m.role === 'planner' || m.role === 'tool' ? .5 : .3;
         const station=stationEffects(s,c,a.id,j.id,m.role,projectedIds);
         const kit=kitFactors(s,j,m);
@@ -149,7 +150,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
         const a = s.actors.find(a => a.id === m.character)!;
         if(!challengeAllows(s,c,a.version,m.mode))continue;
         const v = effectiveVersion(s,c,a,m.mode);
-        const matching = matchingScore(c, j, v);
+        const matching = demo?matchingScore(c,j,v):matchFloor(s,j,a.id,matchingScore(c,j,v));
         if (!canAttend(s,a.id)) continue;
         if (m.role === 'worker' && j.progress >= j.work)
             continue;
@@ -193,7 +194,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
                     return false;
                 const stationW=stationEffects(s,c,wa.id,j.id,w.role,working);
                 const gear=kitFactors(s,{...j,progress:progressBefore},w);
-                const wp = Math.min(Math.max(0, round(j.work - j.progress - units)), round((owns(s, 'prompt') && progressBefore === 0 ? 1.2 : 1) * (1 + (s.campaign?.hardware.office ?? 0) * .1) * (1+stationW.efficiency) * duoEfficiency(duos,wa.id) * 10 * matchingScore(c, j, wv) * (wv.speed+gear.speed) * gear.output * shiftRhythm(wa, wv, s.absoluteSlot) * (wa.energy >= 60 ? 1 : wa.energy >= 30 ? .85 : .6) * moodFactor(wa.mood) * needsFactor(s,wa.id) * (wa.load > wv.context+stationW.context ? .7 : 1) * wf * (m.role === 'planner' ? 1 + v.skills.reason * .015+(station.arch?.03:0) : bonus) * teamCost));
+                const wp = Math.min(Math.max(0, round(j.work - j.progress - units)), round((owns(s, 'prompt') && progressBefore === 0 ? 1.2 : 1) * (1 + (s.campaign?.hardware.office ?? 0) * .1) * (1+stationW.efficiency) * duoEfficiency(duos,wa.id) * 10 * (demo?matchingScore(c,j,wv):matchFloor(s,j,wa.id,matchingScore(c,j,wv))) * (wv.speed+gear.speed) * gear.output * shiftRhythm(wa, wv, s.absoluteSlot) * (wa.energy >= 60 ? 1 : wa.energy >= 30 ? .85 : .6) * moodFactor(wa.mood) * needsFactor(s,wa.id) * (wa.load > wv.context+stationW.context ? .7 : 1) * wf * (m.role === 'planner' ? 1 + v.skills.reason * .015+(station.arch?.03:0) : bonus) * teamCost));
                 const available = remaining(pool,w.mode) - (w.mode === m.mode ? cost : 0);
                 return round(available) >= round(wp * wv.price * gear.price * (workerAffected ? tokenRate : 1));
             });
@@ -228,6 +229,8 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
             if(!execution.projection)execution.events.push({ type: 'ResourceSpent', message: `${a.id}: ${cost} ${m.mode === 'cloud' ? 'T' : '本地算力'}，${demo?'样机':'委托'} ${j.id}` });
             s.tokensUsed = round(s.tokensUsed + cost);
             if(s.campaign){
+                if(!execution.projection)creditWork(s,a.id);
+                if(!demo&&s.campaign.duty)lessonWork(s,c,j as Job,m,!!execution.projection);
                 const p=s.campaign,r=p.relations[a.id]!;
                 r.xp+=p.studio?2:1;
                 if((c.campaign?.maxChapter??0)>=2)r.stress=clamp(r.stress+4+station.stress);
@@ -248,7 +251,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
             const delivered = Math.min(units, Math.max(0, j.work - j.progress));
             j.progress = round(j.progress + delivered);
             j.weighted = round(j.weighted + delivered * matching);
-            if (execution && !execution.projection && m.role === 'worker' && execution.quality() < 0.25 * (owns(s, 'rag') ? 1 - .25 * (toolReady ? 2 : 1) : 1) * (owns(s, 'search') && tRecall(c, j) ? 1 - .2 * (toolReady ? 2 : 1) : 1) * (1 - v.stability / 10) * (energy === 0.6 ? 1.5 : 1) * (overloaded ? 1.5 : 1) * (station.station==='ergo-creative'&&['media','design','write'].includes(c.commissions.find(x=>x.id===j.template)!.category??'')?.85:1))
+            if (execution && !execution.projection && m.role === 'worker' && execution.quality() < 0.25 * (demo?1:defectStudy(s,a.id)) * (owns(s, 'rag') ? 1 - .25 * (toolReady ? 2 : 1) : 1) * (owns(s, 'search') && tRecall(c, j) ? 1 - .2 * (toolReady ? 2 : 1) : 1) * (1 - v.stability / 10) * (energy === 0.6 ? 1.5 : 1) * (overloaded ? 1.5 : 1) * (station.station==='ergo-creative'&&['media','design','write'].includes(c.commissions.find(x=>x.id===j.template)!.category??'')?.85:1))
                 { if(defectGuard>0)defectGuard--;else j.defects++; }
         }
         if ((execution||quote) && m.role === 'reviewer') {
@@ -274,7 +277,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
 function finishPhase(s:State,j:Job,execution:Execution,duo:number) {
     j.status='review';
     if(execution.projection)return;
-    const base=100*j.weighted/Math.max(1,j.progress)+j.review+j.qualityBonus+duo-8*j.hidden-6*j.defects;
+    const base=100*j.weighted/Math.max(1,j.progress)+j.review+j.qualityBonus+duo-hiddenCost(j)-6*j.defects;
     if(pauseAudit(s,j,base,execution.events))return;
     j.quality=clamp(adjustQuality(s,j,base,execution.quality()*10-5));
     execution.events.push({type:'Ready',message:j.id+' 待交付，质量 '+j.quality});
@@ -338,6 +341,7 @@ function scanBookings(s:State,c:Content,frame:WorkFrame,execution?:Execution){
         s.tokensUsed=round(s.tokensUsed+r.units);
         if(execution.projection)continue;
         if(!j.credits?.includes(a.id))(j.credits??=[]).push(a.id);
+        creditWork(s,a.id);
         relation.xp+=2;
         s.resources.push(entry);
         clearHazards(s,c,j,r.count,a.id);

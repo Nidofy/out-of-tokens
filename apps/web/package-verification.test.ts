@@ -152,6 +152,18 @@ const batch9Fx = ['emote-slack', 'emote-anger', 'emote-dizzy', 'emote-heart', 'e
 
 const batch10ACharacters = ['qwen', 'llama', 'mistral', 'gpt', 'claude'] as const;
 const batch10BCharacters = ['kimi', 'gemini', 'grok', 'glm', 'minimax', 'seedance'] as const;
+// Exact additional delivery manifest pinned from ac9dac16. Never filter away
+// unexpected files in legacy directories: compare to the union of both waves.
+const expansionFiles=(JSON.parse(readFileSync('harness/m7/0185/extra-sha.json','utf8')) as {file:string;sha256:string;bytes:number}[]);
+const addedPaths=expansionFiles.map(x=>'art/'+x.file);
+it('re-verifies SHA-256 for each M7 newcomer and appearance in both distribution trees',()=>{
+ for(const {file,sha256,bytes} of expansionFiles){
+  for(const root of ['apps/web/public','apps/web/dist','apps/dsh/dist/web']){
+   const copy=readFileSync(join(root,'art',file));
+   expect(copy.length).toBe(bytes);expect(createHash('sha256').update(copy).digest('hex')).toBe(sha256);
+  }
+ }
+});
 const chibiPoses = ['stand_3q', 'walk_3q', 'work_front', 'rest_3q', 'back_3q'] as const;
 
 type Pixels = [string, number, number, number[], number[], number | null, number, number];
@@ -307,7 +319,7 @@ it.each([8, 9])('checks Art-Batch %i PNGs, decoded WebP geometry, rig, catalog a
   }
  }
  const offline = JSON.parse(readFileSync(resolve('apps/web/dist/offline-assets.json'), 'utf8')) as {assets: string[]};
- const allChibiPaths = ['art/chibi/fx/catalog.json',
+ const allChibiPaths = ['art/chibi/fx/catalog.json',...addedPaths.filter(p=>p.startsWith('art/chibi/')),
   ...chibiCharacters.flatMap(id => ['rig.json', ...chibiPoses.map(p => p + '.webp')]
    .map(name => `art/chibi/characters/${id}/${name}`)),
   ...chibiFxIds.map(id => chibiFxArt(id).slice(2))];
@@ -730,7 +742,7 @@ it('decodes all 36 partner portraits and verifies both art batches, the catalog 
  for (const root of ['apps/web/dist', 'apps/dsh/dist/web']) {
   const offline: {assets: string[]} = JSON.parse(readFileSync(join(root, 'offline-assets.json'), 'utf8'));
   const legacy = offline.assets.filter(p => p.startsWith(directory) && !p.startsWith(directory + 'expressions/'));
-  expect(legacy.sort()).toEqual([...published.keys()].sort());
+  expect(legacy.sort()).toEqual([...published.keys(),...addedPaths.filter(p=>p.startsWith(directory)&&!p.startsWith(directory+'expressions/'))].sort());
   for (const [path, hash] of published) expect(digest(join(root, path)).sha256).toBe(hash);
  }
 });
@@ -922,7 +934,8 @@ function decodeRuntimeArt(paths: string[]): (Pick<RuntimeArt, 'width' | 'height'
 }
 
 function verifyArtPackages(directory: string, entries: RuntimeArt[], catalog: ArtFile) {
- const inventory = ['catalog.json', ...entries.map(e => e.file)].sort();
+ const additions=addedPaths.filter(p=>p.startsWith(directory+'/')).map(p=>p.slice(directory.length+1));
+ const inventory = ['catalog.json', ...entries.map(e => e.file), ...additions].sort();
  const pub = join('apps/web/public', directory);
  expect(readdirSync(pub).sort()).toEqual(inventory);
  expect(fileSha(join(pub, 'catalog.json'))).toBe(catalog.sha256);

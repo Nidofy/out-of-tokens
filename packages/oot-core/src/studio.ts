@@ -1,3 +1,4 @@
+import {lessonOutput,creditWork} from './staff.js';
 import type {Command,State,Skill,Job,Member,Content} from './model.js';
 import {round} from './economy.js';
 import {availability} from './city/availability.js';
@@ -183,7 +184,7 @@ export function applyStudio(s:State,c:Content,cmd:Extract<Command,{type:'campaig
         t.progress+=work;t.weighted+=work*score*10;
         if(!t.by.includes(id))t.by.push(id);
         if(t.progress===15)t.quality=round(t.weighted/15);
-        a.energy-=10;a.busyUntil=s.absoluteSlot+1;
+        creditWork(s,a.id);a.energy-=10;a.busyUntil=s.absoluteSlot+1;
     }
     if(action==='feature'){
         check(d.plugins.some(x=>x.id===id)&&b.plugins[id]?.quality!==undefined,'PLUGIN_LOCKED');
@@ -260,7 +261,7 @@ export function kitFactors(s:State,j:JobFrame,m:Member){
     const expert=p?.relations[m.character]?.expertise;
     const expertise=m.role==='worker'&&expert==='builder';
     const coverage=m.role==='reviewer'&&expert==='editor'?1.05:1;
-    const output=(warm?1.2:fast?1.18:1)*(onboarding?.85:1)*(rest?1.1:1)*(afternoon(s)?1.07:1)*(single?1.05:1)*(expertise?1.05:1);
+    const output=lessonOutput(s,m.character,j.progress)*(warm?1.2:fast?1.18:1)*(onboarding?.85:1)*(rest?1.1:1)*(afternoon(s)?1.07:1)*(single?1.05:1)*(expertise?1.05:1);
     return {kit,context,output,coverage,price:(1-context)*(kit==='dsh'?.88:kit==='codex'?1.1:1),speed:kit==='antigravity'?.15:0};
 }
 export function teamFactors(s:State,j:JobFrame,planner?:string){

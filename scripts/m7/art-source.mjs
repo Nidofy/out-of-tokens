@@ -3,7 +3,9 @@
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 export const artSource='ac9dac1646cb95b0019ab513b2d325993111ca58';
-export function readWave(root,batches,wave){
+// The four trial members require the pawn sockets, and Astra needs both outfits.
+export const pilotFile=f=>f==='arena/appearance-toppers.json'||f.startsWith('arena/toppers/')||f.includes('gpt_astra_star');
+export function readWave(root,batches,wave,pilot=false){
     const blob=names=>{
         const payload=execFileSync('git',['cat-file','--batch'],{cwd:root,maxBuffer:32<<20,
             input:names.map(n=>artSource+':'+n+'\n').join('')});
@@ -19,7 +21,7 @@ export function readWave(root,batches,wave){
     const folder=b=>'art/art-batch-'+b+'/';
     const records=blob(batches.map(b=>folder(b)+'manifest.json'));
     const manifests=Object.fromEntries(records.map((bytes,i)=>[batches[i],JSON.parse(bytes)]));
-    const requested=batches.flatMap(b=>manifests[b].runtime.filter(a=>wave==='all'||a.wave<=wave)
+    const requested=batches.flatMap(b=>manifests[b].runtime.filter(a=>wave==='all'||a.wave<=wave||pilot&&pilotFile(a.file))
         .map(a=>({path:folder(b)+'runtime/'+a.file,expected:a.sha256})));
     const bytes=blob(requested.map(r=>r.path));
     const files=new Map(requested.map(({path,expected},i)=>{

@@ -15,9 +15,9 @@ const result=await build({base:'./',configFile:false,root:resolve('apps/web'),pu
         return `
         import {render,h} from 'preact';
         import {StageChatterOverlay} from './stage-chatter';
-        export function show(host,id,positions){
+        export function show(host,id,positions,view){
             if(!id){render(null,host);return;}
-            render(h(StageChatterOverlay,{key:id,step:0,bubble:{
+            render(h(StageChatterOverlay,{key:id,step:0,view,bubble:{
                 actorId:id,emote:'idea',text:'这一处我来复核，先别关掉白板。'
             },anchors:{read:()=>positions,subscribe:()=>()=>{}},hidden:false,onInspectActor:()=>{}}),host);
         }
@@ -55,7 +55,7 @@ function stage(chapter,night,full,crew=false){
         if(!p.unlocked.includes(version))p.unlocked.push(version);
         return {...s.actors[0],id,version};
     });
-    if(p.duty)p.duty.active=[...ids];
+    if(p.duty)p.duty.front=[...ids];
     for(let i=0;i<3;i++){
         const job='0-'+i,team=[ids[6+i],ids[2*i],ids[2*i+1]].map((character,k)=>({
             character,role:['worker','reviewer','planner'][k],mode:'cloud',
@@ -90,7 +90,7 @@ await browserLab(async lab=>{
             host.id='room';document.body.append(host);
             const api=await import('/visual/scene.js');
             const bubble=document.createElement('div');document.body.append(bubble);
-            window.show=id=>api.show(bubble,id,window.anchors);
+            window.show=id=>api.show(bubble,id,window.anchors,window.crew);
             window.clicked=[];window.workshop=await api.createWorkshop(host,id=>window.clicked.push(id),undefined,undefined,undefined,a=>window.anchors=a);
         });
         await page.addStyleTag({url:lab.host.url+manifest.coreAssets.find(a=>a.endsWith('.css')&&a.includes('index-'))});
@@ -107,7 +107,7 @@ await browserLab(async lab=>{
         for(const [width,height] of [[1280,720],[1920,1080],[1024,576],[390,844]]){
             await page.setViewportSize({width,height});
             const v=stage(4,false,true,true);
-            await page.evaluate(v=>{window.clicked=[];window.workshop.update(v,'zh',null,innerWidth===390?'meeting':'overview',1,{x:0,y:0});},v);
+            await page.evaluate(v=>{window.crew=v;window.clicked=[];window.workshop.update(v,'zh',null,innerWidth===390?'meeting':'overview',1,{x:0,y:0});},v);
             await page.waitForFunction(w=>window.measure?.entries.length===6&&window.measure.entries.every(e=>e.face)&&
                 Math.abs(window.measure.scale-Math.max(w/1920,innerHeight/1080))<.001,width);
             const {entries,scale,cam}=await page.evaluate(()=>window.measure);

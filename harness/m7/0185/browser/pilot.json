@@ -1,0 +1,401 @@
+[
+  {
+    "mode": "1280-zh",
+    "key": "oot-alpha-d9c9687638bb",
+    "pre": "b0bbe5def6e08a18b58feaf23df7b253b936fead38553a7eda5a274cced2bd66",
+    "errors": [],
+    "prewarmed": 35,
+    "neighborLeaks": [],
+    "offlineRoster": {},
+    "workshopLayout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": []
+    },
+    "star": {
+      "looks": [
+        "gpt_astra_star",
+        "gpt_astra_star",
+        "gpt_astra_star",
+        "gpt_astra_star"
+      ],
+      "icon": 40,
+      "sources": [
+        [
+          "./art/portraits/avatars/gpt_astra_star.webp",
+          256,
+          256
+        ],
+        [
+          "./art/portraits/base/gpt_astra_star.webp",
+          768,
+          1024
+        ],
+        [
+          "./art/portraits/avatars/gpt_astra_star.webp",
+          256,
+          256
+        ],
+        [
+          "./art/arena/toppers/dango-top-star_knot.webp",
+          128,
+          128
+        ],
+        [
+          "./art/portraits/base/gpt_astra_star.webp",
+          768,
+          1024
+        ]
+      ]
+    },
+    "starLayout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "after": "89c544a00bdd225c1023346162cfd39ab9831818444cb610c6389e0815dc722d",
+    "dragon": {
+      "looks": [
+        "gpt_astra_dragon",
+        "gpt_astra_dragon",
+        "gpt_astra_dragon",
+        "gpt_astra_dragon"
+      ],
+      "icon": 40,
+      "sources": [
+        [
+          "./art/portraits/avatars/gpt.webp",
+          256,
+          256
+        ],
+        [
+          "./art/portraits/base/gpt.webp",
+          768,
+          1024
+        ],
+        [
+          "./art/portraits/avatars/gpt.webp",
+          256,
+          256
+        ],
+        [
+          "./art/arena/toppers/dango-top-dragon_horn.webp",
+          128,
+          128
+        ],
+        [
+          "./art/portraits/base/gpt.webp",
+          768,
+          1024
+        ]
+      ]
+    },
+    "dragonLayout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "relayLayout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": []
+    },
+    "relay": [
+      "大姐今天长龙角啦！",
+      "下季也给你订一对！"
+    ],
+    "archiveLayout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "afterRoster": "3ff1d544b69753bbc1a7bc5c8c7f75a7a12be37cae89811a9640d1ed601ac916",
+    "rosterLayout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "reloaded": "3ff1d544b69753bbc1a7bc5c8c7f75a7a12be37cae89811a9640d1ed601ac916"
+  },
+  {
+    "mode": "390-en",
+    "key": "oot-alpha-d9c9687638bb",
+    "pre": "b0bbe5def6e08a18b58feaf23df7b253b936fead38553a7eda5a274cced2bd66",
+    "errors": [],
+    "prewarmed": 35,
+    "neighborLeaks": [],
+    "offlineRoster": {
+      "gpt_sol": {
+        "looks": [
+          "gpt_sol_base",
+          "gpt_sol_base",
+          "gpt_sol_base",
+          "gpt_sol_base"
+        ],
+        "icon": 40,
+        "sources": [
+          [
+            "./art/portraits/avatars/gpt_sol.webp",
+            256,
+            256
+          ],
+          [
+            "./art/portraits/base/gpt_sol.webp",
+            768,
+            1024
+          ],
+          [
+            "./art/portraits/avatars/gpt_sol.webp",
+            256,
+            256
+          ],
+          [
+            "./art/arena/toppers/dango-top-star_knot.webp",
+            128,
+            128
+          ],
+          [
+            "./art/portraits/base/gpt_sol.webp",
+            768,
+            1024
+          ]
+        ]
+      },
+      "claude_opus": {
+        "looks": [
+          "claude_opus_base",
+          "claude_opus_base",
+          "claude_opus_base",
+          "claude_opus_base"
+        ],
+        "icon": 40,
+        "sources": [
+          [
+            "./art/portraits/avatars/claude_opus.webp",
+            256,
+            256
+          ],
+          [
+            "./art/portraits/base/claude_opus.webp",
+            768,
+            1024
+          ],
+          [
+            "./art/portraits/avatars/claude_opus.webp",
+            256,
+            256
+          ],
+          [
+            "./art/arena/toppers/dango-top-claude_lapis.webp",
+            128,
+            128
+          ],
+          [
+            "./art/portraits/base/claude_opus.webp",
+            768,
+            1024
+          ]
+        ]
+      },
+      "gemini_neon": {
+        "looks": [
+          "gemini_neon_base",
+          "gemini_neon_base",
+          "gemini_neon_base",
+          "gemini_neon_base"
+        ],
+        "icon": 40,
+        "sources": [
+          [
+            "./art/portraits/avatars/gemini_neon.webp",
+            256,
+            256
+          ],
+          [
+            "./art/portraits/base/gemini_neon.webp",
+            768,
+            1024
+          ],
+          [
+            "./art/portraits/avatars/gemini_neon.webp",
+            256,
+            256
+          ],
+          [
+            "./art/portraits/base/gemini_neon.webp",
+            768,
+            1024
+          ]
+        ]
+      },
+      "bluewhale_flash": {
+        "looks": [
+          "bluewhale_flash_base",
+          "bluewhale_flash_base",
+          "bluewhale_flash_base",
+          "bluewhale_flash_base"
+        ],
+        "icon": 40,
+        "sources": [
+          [
+            "./art/portraits/avatars/bluewhale_flash.webp",
+            256,
+            256
+          ],
+          [
+            "./art/portraits/base/bluewhale_flash.webp",
+            768,
+            1024
+          ],
+          [
+            "./art/portraits/avatars/bluewhale_flash.webp",
+            256,
+            256
+          ],
+          [
+            "./art/arena/toppers/dango-top-bluewhale_fin.webp",
+            128,
+            128
+          ],
+          [
+            "./art/portraits/base/bluewhale_flash.webp",
+            768,
+            1024
+          ]
+        ]
+      }
+    },
+    "offline-teamLayout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": []
+    },
+    "cached": {
+      "pre": 220,
+      "post": 220,
+      "evicted": []
+    },
+    "neonLayout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "retained": {
+      "looks": [
+        "gpt_astra_star",
+        "gpt_astra_star",
+        "gpt_astra_star",
+        "gpt_astra_star"
+      ],
+      "icon": 40,
+      "sources": [
+        [
+          "./art/portraits/avatars/gpt_astra_star.webp",
+          256,
+          256
+        ],
+        [
+          "./art/portraits/base/gpt_astra_star.webp",
+          768,
+          1024
+        ],
+        [
+          "./art/portraits/avatars/gpt_astra_star.webp",
+          256,
+          256
+        ],
+        [
+          "./art/arena/toppers/dango-top-star_knot.webp",
+          128,
+          128
+        ],
+        [
+          "./art/portraits/base/gpt_astra_star.webp",
+          768,
+          1024
+        ]
+      ]
+    },
+    "retainedLayout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "after": "89c544a00bdd225c1023346162cfd39ab9831818444cb610c6389e0815dc722d",
+    "dragon": {
+      "looks": [
+        "gpt_astra_dragon",
+        "gpt_astra_dragon",
+        "gpt_astra_dragon",
+        "gpt_astra_dragon"
+      ],
+      "icon": 40,
+      "sources": [
+        [
+          "./art/portraits/avatars/gpt.webp",
+          256,
+          256
+        ],
+        [
+          "./art/portraits/base/gpt.webp",
+          768,
+          1024
+        ],
+        [
+          "./art/portraits/avatars/gpt.webp",
+          256,
+          256
+        ],
+        [
+          "./art/arena/toppers/dango-top-dragon_horn.webp",
+          128,
+          128
+        ],
+        [
+          "./art/portraits/base/gpt.webp",
+          768,
+          1024
+        ]
+      ]
+    },
+    "dragonLayout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "afterRoster": "3ff1d544b69753bbc1a7bc5c8c7f75a7a12be37cae89811a9640d1ed601ac916",
+    "rosterLayout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "reloaded": "3ff1d544b69753bbc1a7bc5c8c7f75a7a12be37cae89811a9640d1ed601ac916"
+  }
+]

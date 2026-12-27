@@ -1,5 +1,7 @@
 import {Assets, Texture} from 'pixi.js';
 import type {GameView} from 'oot-platform';
+import {rigId,visibleOnDuty} from './appearance.js';
+import {additionalRigs} from '../portraits-art.js';
 import {chibiFxArt, chibiFxIds, chibiRigPath, hasChibiRig} from '../chibi-art.js';
 import type {
  ChibiFxCatalogItem,
@@ -69,7 +71,7 @@ export function isLegacyChibiFallbackActive(): boolean {
 }
 
 export function shouldUseChibiRig(characterId: string): boolean {
- return hasChibiRig(characterId) && !isLegacyChibiFallbackActive();
+ return hasChibiRig(characterId) && (additionalRigs.includes(characterId)||!isLegacyChibiFallbackActive());
 }
 
 export function loadChibiFxBundle(): Promise<LoadedChibiFxBundle> {
@@ -113,6 +115,20 @@ export function loadChibiFxBundle(): Promise<LoadedChibiFxBundle> {
  return task;
 }
 
+const missingPoses=new Set<string>();
+async function poseTexture(url:string,canvas:[number,number]){
+ const request=missingPoses.has(url)?url+'?vcr4Retry=pose':url;
+ const texture=await Assets.load<Texture>(request);
+ // A partially warmed set may have a rig but still lack one of the poses.
+ // Do not keep the 256px emergency sticker in Pixi's long-lived rig cache.
+ if(texture.width!==canvas[0]||texture.height!==canvas[1]){
+  missingPoses.add(url);
+  await Assets.unload(request).catch(()=>{});
+  throw Error('CHIBI_INCOMPLETE_POSE');
+ }
+ missingPoses.delete(url);
+ return texture;
+}
 export function loadMapleChibiRig(characterId: string): Promise<LoadedMapleChibi> {
  const rigUrl = chibiRigPath(characterId);
  if (!rigUrl) return Promise.reject(Error('CHIBI_RIG_UNAVAILABLE'));
@@ -132,7 +148,7 @@ export function loadMapleChibiRig(characterId: string): Promise<LoadedMapleChibi
    poseKeys.map(async key => {
     const spec = data.poses[key];
     if (!spec?.file) throw Error(`CHIBI_POSE_MISSING:${key}`);
-    const tex = await Assets.load<Texture>(base + spec.file);
+    const tex = await poseTexture(base+spec.file,data.canvas);
     return [key, tex] as const;
    })
   );
@@ -143,7 +159,7 @@ export function loadMapleChibiRig(characterId: string): Promise<LoadedMapleChibi
     const spec = data.optionalPoses?.[key];
     if (!spec?.file) return null;
     try {
-     const tex = await Assets.load<Texture>(base + spec.file);
+     const tex = await poseTexture(base+spec.file,data.canvas);
      return [key, tex] as const;
     } catch {
      return null;
@@ -174,9 +190,9 @@ export function warmChibiAssets(view: GameView): void {
  const scene = view.campaign?.scene ?? 'workshop';
  let anyChibi = false;
  for (const a of view.actors) {
-  if (a.location === scene && hasChibiRig(a.id)) {
+  if (a.location === scene && visibleOnDuty(view,a.id) && hasChibiRig(a.id)) {
    anyChibi = true;
-   void loadMapleChibiRig(a.id).catch(() => {});
+   void loadMapleChibiRig(rigId(view,a.id)).catch(() => {});
   }
  }
  if (anyChibi) void loadChibiFxBundle().catch(() => {});

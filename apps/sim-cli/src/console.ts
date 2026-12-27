@@ -91,6 +91,13 @@ export function explain(error: string): string {
     if(error==='SCAN_TOO_LATE')return '深扫将导致超时违约，不可选'
     if(error==='INVALID_HANDOVER')return '交接委托数据异常'
     if(error==='INVALID_HAZARDS')return '隐患定义重复'
+    if(error==='INVALID_ROSTER')return '请核对值班与助教人数，同一人只能选一个岗位。'
+    if(error==='DUTY_LOCKED')return '伙伴还有在途安排，履约后再换班。'
+    if(error==='WEEK_CONFLICT')return '本周已出勤或提供助教加成，周一再换。'
+    if(error==='INVALID_LESSON')return '带教需要符合关系且共同出勤的师徒。'
+    if(error==='OFF_DUTY')return '该伙伴本周未值班，请先调整排班。'
+    if(error==='READ_AT_NIGHT')return '请在晚间前往图书馆伴读。'
+    if(error==='INVALID_FAMILY')return '家族成员或版本引用错误'
     if(error==='SLA_SKILL')return '处理技能不足，可改派伙伴或请顾问';
     if(error==='OUT_OF_TOKENS')return '可用额度或本地算力不足';
     if (error.startsWith('REPLAY_COMMAND:'))return '回放中的命令被拒绝 ['+error+']';

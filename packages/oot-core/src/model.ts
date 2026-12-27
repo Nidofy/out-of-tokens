@@ -69,6 +69,7 @@ export interface ProjectDefinition {
 }
 export interface ProjectState {route: string; step: number; job: string; attempts: number; history: string[]; completed: boolean}
 export interface CampaignContent {
+    families?:import('./staff.js').Families;
     handover?:import('./handover.js').HandoverContent;
     expansion?: true;
     studio?:import('./studio.js').StudioContent;
@@ -102,6 +103,11 @@ export interface Relation {
     inspirationAt?: number;
 }
 export interface CampaignState {
+    duty?:import('./staff.js').Duty;
+    lessonRng?:number;
+    invitations?:string[];
+    runRosterIds?:string[];
+    inheritedEndings?:string[];
     libraryStamp?:{job:string;slot:number;remedy:boolean};
     studio?:import('./studio.js').StudioState;
     city?: import('./city/model.js').CityState;
@@ -153,6 +159,11 @@ export interface Actor {
     lastOvertimeSlot?: number;
 }
 export interface Job {
+    flashRolled?:true;
+    flashMoment?:true;
+    mediaLesson?:true;
+    interfaceLesson?:true;
+    haikuRefund?:true;
     closedSlot?:number;
     handover?: import('./handover.js').Handover;
     cityTerms?: import('./city/model.js').ContractTerms;
@@ -234,7 +245,7 @@ export interface State {
     loanGraceWeek?: number;
     campaign?: CampaignState;
 }
-export type Command = import('./handover.js').HandoverCommand | import('./city/model.js').CityCommand | import('./office.js').OfficeCommand | {type:'scope';job:string;option:string} | {
+export type Command = import('./staff.js').StaffCommand | import('./handover.js').HandoverCommand | import('./city/model.js').CityCommand | import('./office.js').OfficeCommand | {type:'scope';job:string;option:string} | {
     type: 'campaign';
     action: 'craft' | 'equip' | 'pin' | 'fan' | 'policy' | 'develop' | 'feature' | 'expertise' | 'tea' | 'duo' | 'chat-reply' | 'project-start' | 'project-next' | 'visit' | 'chat' | 'gift' | 'meal' | 'study' | 'recall' | 'recruit' | 'unlock' | 'switch' | 'train' | 'align' | 'software' | 'hardware' | 'chapter' | 'story' | 'subscribe' | 'expedition' | 'ending' | 'endless' | 'bid' | 'challenge' | 'accept-fallback' | 'decline-fallback';
     id: string;
@@ -256,7 +267,9 @@ export type Command = import('./handover.js').HandoverCommand | import('./city/m
     type: 'choose';
     index: number;
 } | {
-    type: 'accept' | 'reject' | 'deliver' | 'rework';
+    type: 'deliver'; job:string; lesson?: import('./staff.js').Lesson;
+} | {
+    type: 'accept' | 'reject' | 'rework';
     job: string;
 } | {
     type: 'respond';

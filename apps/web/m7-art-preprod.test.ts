@@ -42,7 +42,7 @@ it('recounts the three disjoint offline tiers and rejects prefetch creep',()=>{
  expect(bytes(index.assets)).toBe(index.fullBytes);
  expect(index.largestWarm).toBeLessThanOrEqual(4500000);
  expect(CORE.filter((p:string)=>p.includes('/portraits/avatars/')&&p.endsWith('.webp'))).toHaveLength(4);
- expect(WARM_DEFERRED.every((p:string)=>/^art\/(scenes|chibi\/characters|portraits\/(avatars|base|flagship))\//.test(p))).toBe(true);
+ expect(WARM_DEFERRED.every((p:string)=>/^art\/(scenes|arena\/toppers|chibi\/characters|portraits\/(avatars|base|flagship))\//.test(p))).toBe(true);
  expect(WARM_DEFERRED.filter((p:string)=>p.startsWith('art/scenes/'))).toHaveLength(8);
  expect(ON_DEMAND_PACKS).toContain('art/furniture/arch-board-back.webp');
 });
@@ -97,4 +97,34 @@ it('keeps the lab portal inside the overview at desktop and tablet sizes without
     expect(Math.min(cx, cy, width-cx, height-cy)).toBeGreaterThan(radius);
     expect(Math.min(r-l, b-t) * cam.scale).toBeGreaterThanOrEqual(44);
   }
+});
+
+it('integrates only pinned pilot looks, resolves the exact socket and rejects unregistered forms',()=>{
+ const manifest=readJson('apps/web/dist/offline-assets.json');
+ const rows=catalog(root,'17','0.18.5').assets as {file:string}[];
+ expect(rows.filter(a=>a.file.endsWith('.webp'))).toHaveLength(60);
+ expect(rows.filter(a=>a.file.endsWith('rig.json'))).toHaveLength(4);
+ const map=readJson(join(root,'arena/appearance-toppers.json'));
+ const t=map.byAppearanceId;
+ expect(t.gpt_astra_star.topperId).toBe('star_knot');expect(t.gpt_astra_dragon.topperId).toBe('dragon_horn');
+ for(const id of ['llama','gemini','gemini_neon']){
+  expect(t[id+'_base'].suppressTopEarPatch).toBe(true);expect(t[id+'_base'].topper).toBeNull();
+ }
+ const extra=['gpt_astra_star','gpt_sol','claude_opus','gemini_neon','bluewhale_flash'];
+ for(const id of extra){
+  const rig=readJson(join(root,'chibi/characters',id,'rig.json'));
+  expect(rig.id).toBe(id);
+  const spec=t[id==='gpt_astra_star'?id:id+'_base'];
+  expect(spec.avatar).toBe('portraits/avatars/'+id+'.webp');
+  expect(manifest.warmAssets).toContain('art/'+spec.avatar);
+  if(spec.topper)expect(manifest.warmAssets).toContain('art/'+spec.topper);
+  expect(manifest.onDemandAssets).toContain('art/portraits/expressions/'+id+'-focused.webp');
+  const work=rig.poses.work_front;
+  expect(work.anchors.deskClipY).toBe(370);
+  if(id==='bluewhale_flash'){
+   expect(work.desktopProp).toMatchObject({screenSide:'left',kind:'riceBall'});
+   expect(work.desktopProp.bottomY).toBeLessThanOrEqual(342);
+  }
+ }
+ expect(new Set(['llama','grok','minimax','seedance','mistral'].map(id=>t[id+'_base'].topperId)).size).toBe(5);
 });

@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "batch": "17",
+  "wave": "0.18.5",
+  "assets": [
+    {
+      "file": "chibi/characters/bluewhale_flash/back_3q.webp",
+      "bytes": 29532,
+      "sha256": "005bbc2625be118dc499c171aeb917b783003932a73bfe038b5cc6535061c0df",
+      "warmGroup": "actor:bluewhale_flash"
+    },
+    {
+      "file": "chibi/characters/bluewhale_flash/rest_3q.webp",
+      "bytes": 30540,
+      "sha256": "ec52b635811be5576e049e891804472238bc9c164e4622c020410c97cb54fa28",
+      "warmGroup": "actor:bluewhale_flash"
+    },
+    {
+      "file": "chibi/characters/bluewhale_flash/rig.json",
+      "bytes": 4235,
+      "sha256": "fb116c22335073ee704bc4b8ac80fcf0f1af068919a520c8eb40c8249c653f35",
+      "warmGroup": "actor:bluewhale_flash"
+    },
+    {
+      "file": "chibi/characters/bluewhale_flash/stand_3q.webp",
+      "bytes": 33720,
+      "sha256": "a7c39f459e19547c4d30bd50dc01501e62d5782588eb9ae1f5cbe43bc0f3df6a",
+      "warmGroup": "actor:bluewhale_flash"
+    },
+    {
+      "file": "chibi/characters/bluewhale_flash/walk_3q.webp",
+      "bytes": 37804,
+      "sha256": "c7e77f2bfe47573f94fdc444ae99f8eb2e3755a841dbc9b340616e790ddf553f",
+      "warmGroup": "actor:bluewhale_flash"
+    },
+    {
+      "file": "chibi/characters/bluewhale_flash/work_front.webp",
+      "bytes": 33092,
+      "sha256": "c561fa822fb3ac74fc9540318076b36e75d58798f297b5274f8404155ea936ed",
+      "warmGroup": "actor:bluewhale_flash"
+    },
+    {
+      "file": "chibi/characters/claude_opus/back_3q.webp",
+      "bytes": 18206,
+      "sha256": "b48760589a070bdea934b073d38d417fb917ce487194e14e2c9f6a5465fb786e",
+      "warmGroup": "actor:claude_opus"
+    },
+    {
+      "file": "chibi/characters/claude_opus/rest_3q.webp",
+      "bytes": 19400,
+      "sha256": "c314208dc0c0f0dd8a1f98684f8e9f94a1d90373fe3664bdc4187f35045d1aba",
+      "warmGroup": "actor:claude_opus"
+    },
+    {
+      "file": "chibi/characters/claude_opus/rig.json",
+      "bytes": 4232,
+      "sha256": "c7704bae2dded6efe05261e44c34b869c92ebfaef672c75a374c5435cdd369b3",
+      "warmGroup": "actor:claude_opus"
+    },
+    {
+      "file": "chibi/characters/claude_opus/stand_3q.webp",
+      "bytes": 21394,
+      "sha256": "1f1f2340cb773dac7673ae817938f4e2ce19cb40d8789bab573cd25830563d11",
+      "warmGroup": "actor:claude_opus"
+    },
+    {
+      "file": "chibi/characters/claude_opus/walk_3q.webp",
+      "bytes": 25142,
+      "sha256": "0534e1a9647c5e5b4dfde2b0df781868c901e9cbb8f7fab301f0930b2ee8341c",
+      "warmGroup": "actor:claude_opus"
+    },
+    {
+      "file": "chibi/characters/claude_opus/work_front.webp",
+      "bytes": 27028,
+      "sha256": "495de4f59089df35238bc91f2461ff85ef7d0cb196e22f49b43c677b6b3633d4",
+      "warmGroup": "actor:claude_opus"
+    },
+    {
+      "file": "chibi/characters/gemini_neon/back_3q.webp",
+      "bytes": 36076,
+      "sha256": "f172e5682b9279cb20a4796d7517763837bec1b8520324e1965a824a9b1a3c6d",
+      "warmGroup": "actor:gemini_neon"
+    },
+    {
+      "file": "chibi/characters/gemini_neon/rest_3q.webp",
+      "bytes": 41602,
+      "sha256": "13ed8e9f6422bb6509ba951d70146ef4c76cca87fa5c9b2817c9501dea30cbe7",
+      "warmGroup": "actor:gemini_neon"
+    },
+    {
+      "file": "chibi/characters/gemini_neon/rig.json",
+      "bytes": 4232,
+      "sha256": "930a3d6731a5b44c7921e290a94fcabdf7799518ed781b289088221bb8acb1ec",
+      "warmGroup": "actor:gemini_neon"
+    },
+    {
+      "file": "chibi/characters/gemini_neon/stand_3q.webp",
+      "bytes": 44484,
+      "sha256": "628783ab4b75096661ec060dabb1a8d5d9e1490b13eb4d8fb6069550af0edb5b",
+      "warmGroup": "actor:gemini_neon"
+    },
+    {
+      "file": "chibi/characters/gemini_neon/walk_3q.webp",
+      "bytes": 43440,
+      "sha256": "8a6781a66c3f4a00f29ce38f80bc13d5a6ef44875519b4cd7918057b248338b7",
+      "warmGroup": "actor:gemini_neon"
+    },
+    {
+      "file": "chibi/characters/gemini_neon/work_front.webp",
+      "bytes": 43796,
+      "sha256": "97b48cba56a8c72ac112599b2e97228d555bbb9c86d6b9662747bad65b00e98d",
+      "warmGroup": "actor:gemini_neon"
+    },
+    {
+      "file": "chibi/characters/gpt_sol/back_3q.webp",
+      "bytes": 24022,
+      "sha256": "45dc386c9c567a1ca2b1690c632524731f6c21685bf33236e39914a8c6292605",
+      "warmGroup": "actor:gpt_sol"
+    },
+    {
+      "file": "chibi/characters/gpt_sol/rest_3q.webp",
+      "bytes": 29928,
+      "sha256": "b0a4b15870104616828ea3dd23f873fe99d22edbf4a652cb03d3add74ad1953e",
+      "warmGroup": "actor:gpt_sol"
+    },
+    {
+      "file": "chibi/characters/gpt_sol/rig.json",
+      "bytes": 4230,
+      "sha256": "9992b9f0e733e7093398f5127f543e99840a6e29c732b73fe8a445d100503372",
+      "warmGroup": "actor:gpt_sol"
+    },
+    {
+      "file": "chibi/characters/gpt_sol/stand_3q.webp",
+      "bytes": 28138,
+      "sha256": "bb07fd9dedbf04729b47a6fef8f893858e805745711a1b8582af4a9f915810c8",
+      "warmGroup": "actor:gpt_sol"
+    },
+    {
+      "file": "chibi/characters/gpt_sol/walk_3q.webp",
+      "bytes": 30484,
+      "sha256": "521f20f50c6d4c003865a6c5b02f249e7c9f0b1dbdd3ac5a3efa5853159838c5",
+      "warmGroup": "actor:gpt_sol"
+    },
+    {
+      "file": "chibi/characters/gpt_sol/work_front.webp",
+      "bytes": 28888,
+      "sha256": "13761a178c91c309c01a6337b4c9a65daadba8ad481a307df5f177f3a5cd90c0",
+      "warmGroup": "actor:gpt_sol"
+    },
+    {
+      "file": "portraits/avatars/bluewhale_flash.webp",
+      "bytes": 16258,
+      "sha256": "efdf383043a8f3024f3d27f980e946bf2fb1c8a4723c8a4e5dc6ac2d1143ac01",
+      "warmGroup": "actor:bluewhale_flash"
+    },
+    {
+      "file": "portraits/avatars/claude_opus.webp",
+      "bytes": 9130,
+      "sha256": "5ef59a5ad72a48f02472044d526aa365641b2467fc33442eaaf492ce45da83c3",
+      "warmGroup": "actor:claude_opus"
+    },
+    {
+      "file": "portraits/avatars/gemini_neon.webp",
+      "bytes": 21576,
+      "sha256": "f397890c4cfb5dddda2f5fe211df6e50d9eae7683f5609a858d3d1f98769f5fe",
+      "warmGroup": "actor:gemini_neon"
+    },
+    {
+      "file": "portraits/avatars/gpt_sol.webp",
+      "bytes": 15888,
+      "sha256": "3aae9f7f3e5bfede862950f50592ecb8c7b1b0bfbddac099fc6773240de0c46f",
+      "warmGroup": "actor:gpt_sol"
+    },
+    {
+      "file": "portraits/base/bluewhale_flash.webp",
+      "bytes": 59874,
+      "sha256": "e0c91eacabfd108606516033ed9d615253923dbd9026869f125ad8474e42c8ab",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/base/claude_opus.webp",
+      "bytes": 35272,
+      "sha256": "c4805b16ede47073b8d7bf1bb1afc2e33140e1051593bcd44b0a084f19c60256",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/base/gemini_neon.webp",
+      "bytes": 80730,
+      "sha256": "933f9b357fb71c751f2a0c6770fd68538559a5683f27dcaf1463ea7266ac0eae",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/base/gpt_sol.webp",
+      "bytes": 48698,
+      "sha256": "8a391535be5a4d4b4f7239d889f344e93667588e5f679f4135e543a32f7244b0",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/bluewhale_flash-drool.webp",
+      "bytes": 16310,
+      "sha256": "5a1632c9af23029c4085ca3d7d78c6534798ad7ba028ec9e3884945489279793",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/bluewhale_flash-flustered.webp",
+      "bytes": 16446,
+      "sha256": "de2fa7575f1b3df1de3125be023af9cafdd0c4b043e66437146c939798360355",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/bluewhale_flash-focused.webp",
+      "bytes": 16352,
+      "sha256": "75a9082d439c0d1dab8ec4086beb2651ae3998e9f410b09157de17e7fb608b0b",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/bluewhale_flash-happy.webp",
+      "bytes": 16120,
+      "sha256": "c40d2b20df08132218403b7c1910212837d14e15873d47b658a5201c7ead5db6",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/bluewhale_flash-iron_basin.webp",
+      "bytes": 16184,
+      "sha256": "13807590daf846d8e7012aeb5df41630b70b1c3ecc1a6008156185244b1150ef",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/bluewhale_flash-smug.webp",
+      "bytes": 16332,
+      "sha256": "f7ec0f17e4e3a29daa0db6ae3e80ac7ba4dd5de9a80b80eed01297e91266f3d8",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/bluewhale_flash-speechless.webp",
+      "bytes": 15962,
+      "sha256": "2881cd5d84ed8c5d2b02d95ebd70768dc886d92b0008a33c2bc847b6f42269e5",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_opus-drool.webp",
+      "bytes": 9512,
+      "sha256": "67ea16c17021c48e6b0bcc8e775fa8152c6196292faf95d75587fdc97d233128",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_opus-flustered.webp",
+      "bytes": 9512,
+      "sha256": "c9e5450c78e31cfee57fe82a78d411367265e2fb03ea9f21bd8bb4210acb96e1",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_opus-focused.webp",
+      "bytes": 9390,
+      "sha256": "b51707fdf559dd77f8c0cf047ed5f26300191a1f2fe8fc784df46fffef906719",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_opus-happy.webp",
+      "bytes": 8944,
+      "sha256": "20b71f1c8d8c4ae29b76a6e14d3fd458eff0fa95be470b8a884ff926ac2f3d2e",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_opus-iron_basin.webp",
+      "bytes": 9788,
+      "sha256": "3ca0c417cf96e2f8f1293a1c6ccf7b4fa016e50550639a49b2058ac2f0eef696",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_opus-smug.webp",
+      "bytes": 9250,
+      "sha256": "360f7ea428ec2909dd774c60a6b10491a468f7548456d014f4de9593df49b965",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_opus-speechless.webp",
+      "bytes": 9190,
+      "sha256": "daf4e5859c01c18b7bebd9a894f564799f2a95d03373deb5e109373c69fde209",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_neon-drool.webp",
+      "bytes": 21222,
+      "sha256": "6a7a14406c205c5b6e743c5ca1eddc6fb512a07c2e5e224b259e76c278d48dfa",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_neon-flustered.webp",
+      "bytes": 21416,
+      "sha256": "2c9fc02743dfc6931f43007c6043273ca55e71bc257c9b8a63408221ba021c92",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_neon-focused.webp",
+      "bytes": 21198,
+      "sha256": "978fb6143afc3986c3c5436e898072b293aa7f009d6cd89a78b0ae4df08e707b",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_neon-happy.webp",
+      "bytes": 20820,
+      "sha256": "4720be6cafbd2d9a8e3d94fb2ba9a102a2b2af3a81fb23160767ea76a569a45d",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_neon-iron_basin.webp",
+      "bytes": 21994,
+      "sha256": "9d089a45f3ac4c7f75134886be702f8b87fec09bf14c00a9f6d340f68f91393b",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_neon-smug.webp",
+      "bytes": 21352,
+      "sha256": "f853388146c01164a41d739b2e57f63657135fd1ce0160f6e38fa9d9e1ef79c6",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_neon-speechless.webp",
+      "bytes": 21200,
+      "sha256": "abf6086b2f82990fbb2badacf13e299cb77b403eb7fcc7b3dd3da1fd1d90febd",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_sol-drool.webp",
+      "bytes": 15938,
+      "sha256": "045ba259a559ed5ad290f8cd80c302b2821b730a4e50db90a251b7c751f930bc",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_sol-flustered.webp",
+      "bytes": 15952,
+      "sha256": "85d53250539890ced7c52cd25502c2c01a576b051f7c90255fb0d76ae5ab34f2",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_sol-focused.webp",
+      "bytes": 15770,
+      "sha256": "108df741c32344cdcb604d68757912f35b7b5a1ff7c15691ea9e3ba52cfbda47",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_sol-happy.webp",
+      "bytes": 15592,
+      "sha256": "5f7733c103082f7bbc125a83d974a6038ebeb27dc9f0056e79ae5f7969ce8a52",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_sol-iron_basin.webp",
+      "bytes": 16604,
+      "sha256": "334c22b0b3652b7dbe823623444aef3a89718d437de17a6a83b6e2ba57fc92f4",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_sol-smug.webp",
+      "bytes": 15524,
+      "sha256": "bc593526b2e300fba0383c7857062ecb327f93194c60a6bdceda6b0ee22ea339",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_sol-speechless.webp",
+      "bytes": 15730,
+      "sha256": "2e3736b38c77ec8b8111341d785bb624546f4ddb351e416d066dc32a21209fdf",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/flagship/bluewhale_flash.webp",
+      "bytes": 77776,
+      "sha256": "67a4e0c832e831a1ad7b1076c825f06f14ccb8ea87fa0267faffbe409b175ff5",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/flagship/claude_opus.webp",
+      "bytes": 63124,
+      "sha256": "2eb00885d11cf523bc79e7804fc8533657b042b85d2e8caabb0ec70c53a75436",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/flagship/gemini_neon.webp",
+      "bytes": 114782,
+      "sha256": "b24f6cdf2b9daedb6173f88c3e654c73b1d03624994e1991c341c3020e758ddd",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/flagship/gpt_sol.webp",
+      "bytes": 80662,
+      "sha256": "966ba0c6e1b28ab9674552c5ea54f041276eb009eb6175ddb1a8e7f35761a5a7",
+      "warmGroup": null
+    }
+  ],
+  "appearances": {
+    "gpt_sol": {
+      "stand_3q": "chibi/characters/gpt_sol/stand_3q.webp",
+      "walk_3q": "chibi/characters/gpt_sol/walk_3q.webp",
+      "back_3q": "chibi/characters/gpt_sol/back_3q.webp",
+      "work_front": "chibi/characters/gpt_sol/work_front.webp",
+      "rest_3q": "chibi/characters/gpt_sol/rest_3q.webp",
+      "base": "portraits/base/gpt_sol.webp",
+      "flagship": "portraits/flagship/gpt_sol.webp",
+      "avatar": "portraits/avatars/gpt_sol.webp",
+      "happy": "portraits/expressions/gpt_sol-happy.webp",
+      "flustered": "portraits/expressions/gpt_sol-flustered.webp",
+      "focused": "portraits/expressions/gpt_sol-focused.webp",
+      "smug": "portraits/expressions/gpt_sol-smug.webp",
+      "speechless": "portraits/expressions/gpt_sol-speechless.webp",
+      "iron_basin": "portraits/expressions/gpt_sol-iron_basin.webp",
+      "drool": "portraits/expressions/gpt_sol-drool.webp",
+      "rig": "chibi/characters/gpt_sol/rig.json"
+    },
+    "claude_opus": {
+      "stand_3q": "chibi/characters/claude_opus/stand_3q.webp",
+      "walk_3q": "chibi/characters/claude_opus/walk_3q.webp",
+      "back_3q": "chibi/characters/claude_opus/back_3q.webp",
+      "work_front": "chibi/characters/claude_opus/work_front.webp",
+      "rest_3q": "chibi/characters/claude_opus/rest_3q.webp",
+      "base": "portraits/base/claude_opus.webp",
+      "flagship": "portraits/flagship/claude_opus.webp",
+      "avatar": "portraits/avatars/claude_opus.webp",
+      "happy": "portraits/expressions/claude_opus-happy.webp",
+      "flustered": "portraits/expressions/claude_opus-flustered.webp",
+      "focused": "portraits/expressions/claude_opus-focused.webp",
+      "smug": "portraits/expressions/claude_opus-smug.webp",
+      "speechless": "portraits/expressions/claude_opus-speechless.webp",
+      "iron_basin": "portraits/expressions/claude_opus-iron_basin.webp",
+      "drool": "portraits/expressions/claude_opus-drool.webp",
+      "rig": "chibi/characters/claude_opus/rig.json"
+    },
+    "gemini_neon": {
+      "stand_3q": "chibi/characters/gemini_neon/stand_3q.webp",
+      "walk_3q": "chibi/characters/gemini_neon/walk_3q.webp",
+      "back_3q": "chibi/characters/gemini_neon/back_3q.webp",
+      "work_front": "chibi/characters/gemini_neon/work_front.webp",
+      "rest_3q": "chibi/characters/gemini_neon/rest_3q.webp",
+      "base": "portraits/base/gemini_neon.webp",
+      "flagship": "portraits/flagship/gemini_neon.webp",
+      "avatar": "portraits/avatars/gemini_neon.webp",
+      "happy": "portraits/expressions/gemini_neon-happy.webp",
+      "flustered": "portraits/expressions/gemini_neon-flustered.webp",
+      "focused": "portraits/expressions/gemini_neon-focused.webp",
+      "smug": "portraits/expressions/gemini_neon-smug.webp",
+      "speechless": "portraits/expressions/gemini_neon-speechless.webp",
+      "iron_basin": "portraits/expressions/gemini_neon-iron_basin.webp",
+      "drool": "portraits/expressions/gemini_neon-drool.webp",
+      "rig": "chibi/characters/gemini_neon/rig.json"
+    },
+    "bluewhale_flash": {
+      "stand_3q": "chibi/characters/bluewhale_flash/stand_3q.webp",
+      "walk_3q": "chibi/characters/bluewhale_flash/walk_3q.webp",
+      "back_3q": "chibi/characters/bluewhale_flash/back_3q.webp",
+      "work_front": "chibi/characters/bluewhale_flash/work_front.webp",
+      "rest_3q": "chibi/characters/bluewhale_flash/rest_3q.webp",
+      "base": "portraits/base/bluewhale_flash.webp",
+      "flagship": "portraits/flagship/bluewhale_flash.webp",
+      "avatar": "portraits/avatars/bluewhale_flash.webp",
+      "happy": "portraits/expressions/bluewhale_flash-happy.webp",
+      "flustered": "portraits/expressions/bluewhale_flash-flustered.webp",
+      "focused": "portraits/expressions/bluewhale_flash-focused.webp",
+      "smug": "portraits/expressions/bluewhale_flash-smug.webp",
+      "speechless": "portraits/expressions/bluewhale_flash-speechless.webp",
+      "iron_basin": "portraits/expressions/bluewhale_flash-iron_basin.webp",
+      "drool": "portraits/expressions/bluewhale_flash-drool.webp",
+      "rig": "chibi/characters/bluewhale_flash/rig.json"
+    }
+  },
+  "states": [
+    "avatar",
+    "happy",
+    "flustered",
+    "focused",
+    "smug",
+    "speechless",
+    "iron_basin",
+    "drool"
+  ],
+  "poses": [
+    "stand_3q",
+    "walk_3q",
+    "back_3q",
+    "work_front",
+    "rest_3q"
+  ],
+  "deskCalibration": {
+    "pose": "work_front",
+    "desks": [
+      "dual-coder",
+      "ergo-creative",
+      "focus-pod"
+    ],
+    "coordinateSystem": "furniture-texture-px",
+    "texturePixelsPerWorldUnit": 2,
+    "originPx": [
+      280,
+      400
+    ],
+    "alignActorRowPx": 370,
+    "toFurnitureRowPx": 224,
+    "actorCenterX": 280,
+    "extraXByDeskAndLook": {}
+  }
+}

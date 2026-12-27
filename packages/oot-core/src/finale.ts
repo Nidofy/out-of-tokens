@@ -1,4 +1,5 @@
 import {hasMajorCooperation} from './chapter-goal.js';
+import {creditWork} from './staff.js';
 import { availability } from './city/availability.js';
 export { challengeAllows } from './city/availability.js';
 import type {Command, Content, State} from './model.js';
@@ -23,12 +24,14 @@ export function finaleGoal(s:State,c:Content):boolean{
 }
 export function endingReady(s:State,c:Content,id:string):boolean{
  const p=s.campaign!,f=p.finale;if(!f||f.ending||!p.completed.includes(4))return false;
- const fullRoster=s.actors.length===new Set(c.versions.map(v=>v.character)).size;
+ const ids=p.runRosterIds??[...new Set(c.versions.map(v=>v.character))];
+ if(p.inheritedEndings?.includes(id))return true;
+ const affinity=(who:string,target:number)=>s.actors.some(a=>a.id===who)&&(p.relations[who]?.affinity??0)>=target;
  switch(id){
  case 'independent':return liquidCash(s)>=12000&&s.reputation>=30;
  case 'acquired':return true;
- case 'open-source':return c.versions.filter(v=>v.modes.includes('local')).every(v=>!!p.relations[v.character]&&p.relations[v.character]!.affinity>=85);
- case 'warm-shop':return fullRoster&&s.actors.every(a=>p.relations[a.id]!.affinity>=65);
+ case 'open-source':return ids.filter(who=>c.versions.some(v=>v.character===who&&v.modes.includes('local'))).every(who=>affinity(who,85));
+ case 'warm-shop':return ids.every(who=>affinity(who,65));
  case 'paperclip':return f.souvenirs.includes('paper')&&s.absoluteSlot>=112&&s.ledger.filter(l=>l.reason.startsWith('delivery:')&&l.slot>=s.absoluteSlot-112).length>=28&&s.actors.every(a=>p.relations[a.id]!.affinity<25);
  default:return false;
  }
@@ -48,6 +51,7 @@ export function applyFinale(s:State,c:Content,cmd:Extract<Command,{type:'campaig
   const w=worlds.find(w=>w.id===cmd.target),a=s.actors.find(a=>a.id===cmd.id);check(p.chapter>=3&&w&&a,'EXPEDITION_LOCKED');
   check(availability(s,c,a!,'team').legal,'ACTOR_BUSY');
   check(s.cash>=w!.cost&&a!.energy>=30,'INSUFFICIENT_RESOURCES');
+  creditWork(s,a!.id);
   s.cash=round(s.cash-w!.cost);s.ledger.push({slot:s.absoluteSlot,reason:'expedition:'+w!.id,amount:-w!.cost});a!.energy-=20;a!.busyUntil=s.absoluteSlot+w!.slots;
   f!.expeditions.push({actor:a!.id,world:w!.id,until:a!.busyUntil,claimed:false});return true;
  }

@@ -44,9 +44,13 @@ function record<T,U>(source:Record<string,T>, copy:(v:T)=>U): Record<string,U> {
     return Object.fromEntries(Object.entries(source).map(([key,value])=>[key,copy(value)]));
 }
 
-export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng'|'incidentRng'|'city'|'fallback'> {
+export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng'|'lessonRng'|'incidentRng'|'city'|'fallback'> {
     const f=p.finale, office=p.office;
     return {
+        ...(p.duty?{duty:copyTree(p.duty)}:{}),
+        ...(p.runRosterIds?{runRosterIds:[...p.runRosterIds]}:{}),
+        ...(p.invitations?{invitations:[...p.invitations]}:{}),
+        ...(p.inheritedEndings?{inheritedEndings:[...p.inheritedEndings]}:{}),
         ...(p.libraryStamp?{libraryStamp:{...p.libraryStamp}}:{}),
         ...(p.studio?{studio:copyTree(p.studio)}:{}),
         ...(p.researchedVersions ? {researchedVersions:[...p.researchedVersions]} : {}),
@@ -84,7 +88,7 @@ export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng
 
 export function publicJob(j: Job): Omit<Job,'cityTerms'|'handover'> {
     return {
-        ...fields(j,'strictGate','scope','originalTemplate','rewardFactor','challengeWeek','id','template','status','posted','deadline','duration',
+        ...fields(j,'interfaceLesson','mediaLesson','flashMoment','haikuRefund','strictGate','scope','originalTemplate','rewardFactor','challengeWeek','id','template','status','posted','deadline','duration',
             'hidden','work','progress','weighted','review','defects','reworked','advance','quality','phase',
             'resumeAt','qualityBonus','clarifyingUntil','reviewCoverage','revealed'),
         team:j.team.map((m:Member)=>fields(m,'character','role','mode')),

@@ -1,16 +1,19 @@
 import assert from 'node:assert/strict';
-import {browserLab,tab,assertLayout,manifest,store,out,chapter,row,textButtons,slots} from './lab.mjs';
+import {browserLab,tab,assertLayout,manifest,json,store,out,chapter,row,textButtons,slots} from './lab.mjs';
 
 const m=manifest,root=m.key;
 const report={key:root,core:m.coreBytes,full:m.fullBytes,worstWarm:m.largestWarm};
 const older='../artifacts/0.17.1/Out-of-Tokens-0.17.1-web-preview/web';
 const current=chapter(710011,2);
 const sample=current.snapshot();
-const ids=current.state.actors.map(a=>a.id);
+const ids=current.state.actors.filter(a=>!current.state.campaign.duty||current.state.campaign.duty.front.includes(a.id))
+    .map(a=>a.id==='gpt'&&current.state.campaign.duty&&!current.state.campaign.duty.dragon?'gpt_astra_star':a.id);
 const tracks=['garage','incubator','office','campus','lab'];
 const prefix=m.assets.includes('art/scenes/office.webp')?'art/scenes/':'art/';
 const rooms=[prefix+'office.webp',prefix+'office-night.webp'];
-const expected=m.warmAssets.filter(f=>rooms.includes(f)||ids.some(id=>f.startsWith('art/chibi/characters/'+id+'/')||f==='art/portraits/avatars/'+id+'.webp'||f==='art/portraits/base/'+id+'.webp'));
+const sockets=json('apps/web/public/art/arena/appearance-toppers.json').byAppearanceId;
+const toppers=ids=>ids.map(id=>sockets[id==='gpt'?'gpt_astra_dragon':id==='gpt_astra_star'?id:id+'_base']?.topper).filter(Boolean).map(p=>'art/'+p);
+const expected=m.warmAssets.filter(f=>rooms.includes(f)||toppers(ids).includes(f)||ids.some(id=>f.startsWith('art/chibi/characters/'+id+'/')||f==='art/portraits/avatars/'+id+'.webp'||f==='art/portraits/base/'+id+'.webp'));
 const loaded=async(page,key=root)=>page.evaluate(async key=>Array.from(await (await caches.open(key)).keys(),r=>new URL(r.url).pathname.slice(1)),key);
 const measure=req=>({bytes:req.reduce((s,x)=>s+x.bytes,0),calls:req.length,files:new Set(req.map(x=>x.file)).size,failed:req.filter(r=>r.status!==200)});
 async function until(page,condition,label,limit=200){
@@ -73,7 +76,7 @@ async function initial(lab){
         const first=lab.host.requests.slice(start);
         report.first=measure(first);
         report.first.warm=first.filter(r=>m.warmAssets.includes(r.file)).map(r=>r.file);
-        assert(report.first.warm.every(f=>/^art\/portraits\/base\/(qwen|bluewhale|mistral|llama)\.webp$/.test(f)));
+        assert(report.first.warm.every(f=>toppers(['bluewhale','qwen','llama','mistral']).includes(f)||/^art\/portraits\/base\/(qwen|bluewhale|mistral|llama)\.webp$/.test(f)));
         assert(!first.some(r=>r.file.startsWith('assets/legacy/')));
         const cached=await loaded(page);
         assert(m.coreAssets.every(f=>cached.includes(f)));

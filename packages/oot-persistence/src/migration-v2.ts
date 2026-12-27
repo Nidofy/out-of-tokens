@@ -1,4 +1,4 @@
-import {migrateStudio,activeDemos,paidVersions,capacityForCompute,createStateBase,dealInitialBoard,enterCity,officeSlots,slotZone} from 'oot-core';
+import {startDuty,migrateStudio,activeDemos,paidVersions,capacityForCompute,createStateBase,dealInitialBoard,enterCity,officeSlots,slotZone} from 'oot-core';
 import type {Content,State} from 'oot-core';
 import {legacySources,migrationResets} from './legacy-export.js';
 import type {LegacySource,MigrationV2} from './legacy-export.js';
@@ -54,8 +54,54 @@ function restoreOffice(c:Content,chapter:number,{items,nextId}:MigrationV2['offi
     })};
 }
 
+/** Translate live version keys only. The frozen export, receipt labels and historical resources remain intact. */
+function alias(c:Content,id:string){
+    const names=c.campaign?.families?.rename;
+    return names&&Object.hasOwn(names,id)?names[id]!:id;
+}
+function remap(c:Content,actors:{version:string}[],unlocked:string[],
+    relations:Record<string,{training?:{version:string}|null;bonuses:NonNullable<State['campaign']>['relations'][string]['bonuses']}>){
+    if(!c.campaign?.families)return;
+    for(const a of actors)a.version=alias(c,a.version);
+    for(const r of Object.values(relations)){
+        if(r.training)r.training.version=alias(c,r.training.version);
+        const copied=Object.entries(r.bonuses).map(([key,value])=>[alias(c,key),value] as const);
+        need(unique(copied.map(([key])=>key)));
+        r.bonuses=Object.fromEntries(copied);
+    }
+    for(let i=0;i<unlocked.length;i++)unlocked[i]=alias(c,unlocked[i]!);
+}
+function familyCarry(s:State,c:Content){
+    const p=s.campaign!,families=c.campaign?.families;
+    if(!families)return;
+    const oldIds=Object.keys(families.familyId).filter(id=>families.familyId[id]===id);
+    const invited=new Set(p.invitations??[]);
+    if(!p.runRosterIds){
+        p.runRosterIds=oldIds;
+        const earned=(id:string,version:string)=>s.actors.some(a=>a.id===id)&&p.researchedVersions!.includes(alias(c,version));
+        if(earned('claude','claude.sonnet'))invited.add('claude_haiku');
+        if(earned('kimi','kimi.k2'))invited.add('kimi_k2');
+        if(earned('mistral','mistral.large'))invited.add('mistral_large');
+        const ready=(id:string,n:number)=>s.actors.some(a=>a.id===id)&&(p.relations[id]?.affinity??0)>=n;
+        const originalLocal=oldIds.filter(id=>c.versions.some(v=>v.character===id&&v.modes.includes('local')));
+        p.inheritedEndings=[];
+        if(oldIds.every(id=>ready(id,65)))p.inheritedEndings.push('warm-shop');
+        if(originalLocal.every(id=>ready(id,85)))p.inheritedEndings.push('open-source');
+    }
+    p.invitations=[...invited];
+    for(const id of Object.keys(families.familyId)){
+        const base=c.versions.find(v=>v.character===id)!.id;
+        if(!p.unlocked.includes(base))p.unlocked.push(base);
+    }
+    if(!p.duty){
+        startDuty(s);
+        p.duty!.worked=[...new Set(s.resources.filter(r=>!r.automatic&&Math.floor(r.slot/28)===Math.floor(s.absoluteSlot/28))
+            .map(r=>r.character).filter(id=>s.actors.some(a=>a.id===id)))];
+    }
+}
+
 export function applyV2(c:Content,snap:MigrationSnapshot):State {
-    const v=snap.v2,sp=snap.campaign,d=c.campaign;
+    const v=snap.v2,sp=snap.campaign&&structuredClone(snap.campaign),d=c.campaign;
     need(v&&sp&&d?.office&&d.city?.rules);
     need(c.balance?.debtSlot===56&&c.balance.debt===8000&&c.balance.weekly===2300&&c.balance.localCapacity===120);
     const s=createStateBase(c,snap.seed),p=s.campaign!;
@@ -82,6 +128,7 @@ export function applyV2(c:Content,snap:MigrationSnapshot):State {
     s.localCapacity=capacityForCompute(c,p.hardware.compute);
     p.office=restoreOffice(c,p.chapter,v.office);
     need(unique(sp.software)&&sp.software.every(id=>d.software.some(x=>x.id===id)));
+    remap(c,sp.recruited,sp.unlocked,sp.relations);
     need(unique(sp.unlocked)&&sp.unlocked.every(id=>c.versions.some(x=>x.id===id)));
     p.software=[...sp.software];p.unlocked=[...sp.unlocked];
     if(d.expansion)p.researchedVersions=paidVersions(c,p.unlocked);
@@ -124,6 +171,7 @@ export function applyV2(c:Content,snap:MigrationSnapshot):State {
     if(sp.endless)f.endlessAt=v.sourceAbsoluteSlot;
     // This target was initialized from defaults. Its empty studio is not legacy equipment.
     if(d.studio){delete p.studio;migrateStudio(s);}
+    if(d.families){delete p.runRosterIds;delete p.duty;familyCarry(s,c);}
     dealInitialBoard(s,c);
     enterCity(s,c,[],v.legacyWin,v.majorDelivered);
     return s;
@@ -135,6 +183,8 @@ function carryCampaign(c:Content,fresh:State,verified:State,memory?:MigrationV2[
     need(c.campaign?.expansion&&p.office&&p.projects&&p.finale&&p.relations);
     s.engineVersion=fresh.engineVersion;
     s.contentVersion=c.version;
+    remap(c,s.actors,p.unlocked,p.relations);
+    if(p.researchedVersions)p.researchedVersions=p.researchedVersions.map(id=>alias(c,id));
     const ids=new Map(c.versions.map(x=>[x.id,x]));
     need(unique(p.unlocked)&&p.unlocked.every(id=>ids.has(id)));
     p.researchedVersions??=paidVersions(c,p.unlocked);
@@ -146,7 +196,7 @@ function carryCampaign(c:Content,fresh:State,verified:State,memory?:MigrationV2[
         need(!r.training||ids.get(r.training.version)?.character===a.id);
         need(Object.keys(r.bonuses).every(key=>ids.get(key)?.character===a.id));
     }
-    const teams=[...s.jobs.filter(j=>['accepted','waiting','working','review'].includes(j.status)).map(j=>j.team),
+    const teams=[...s.jobs.filter(j=>['pre-review','hotspot','accepted','waiting','working','review'].includes(j.status)).map(j=>j.team),
         ...activeDemos(s).map(t=>t.demo.team)];
     for(const team of teams)for(const m of team){
         const actor=s.actors.find(a=>a.id===m.character);
@@ -166,6 +216,7 @@ function carryCampaign(c:Content,fresh:State,verified:State,memory?:MigrationV2[
         }
         migrateStudio(s);
     }
+    familyCarry(s,c);
     need(s.jobs.every(j=>c.commissions.some(t=>t.id===j.template)));
     return s;
 }

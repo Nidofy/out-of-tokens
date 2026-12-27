@@ -1,3 +1,4 @@
+import {creditWork} from './staff.js';
 import type {Actor,Command,Content,Incident,Job,Relation,State} from './model.js';
 import {xorshift32} from './city/rng.js';
 import {actorScene,effectiveVersion} from './campaign.js';
@@ -91,6 +92,7 @@ export function resolveIncident(s:State,c:Content,j:Job,cmd:Extract<Command,{typ
                 !s.campaign!.incidents.some(x=>x!==incident&&x.job===j.id&&x.severity==='high-severity'&&(!x.resolved||x.remedy==='penalty')))
                 s.campaign!.libraryStamp??={job:j.id,slot:s.absoluteSlot,remedy:true};
         }else if(v.skills.code<5&&Math.max(...Object.values(v.skills))<6)throw Error('SLA_SKILL');
+        creditWork(s,a.id);
         a.busyUntil=s.absoluteSlot+1;
         a.energy-=(root?20:15);
         remember(s,a.id,'rescue');

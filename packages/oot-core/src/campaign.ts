@@ -1,6 +1,7 @@
 import {combos} from './office.js';
 import {applyStudio,equipped,freshStudio,syncGrid} from './studio.js';
 import {remember} from './m7-life.js';
+import {onDuty,helper,teacher,fillDuty,creditWork} from './staff.js';
 import { availability } from './city/availability.js';
 import { cloneCity, cloneFallback, publicCampaign } from './city/clone.js';
 import {initialOffice} from './office.js';
@@ -26,6 +27,7 @@ export function cloneCampaign(p: CampaignState): CampaignState {
         ...(p.completedProjectIds ? {completedProjectIds:[...p.completedProjectIds]} : {}),
         ...(p.inheritedDelivery ? {inheritedDelivery:{...p.inheritedDelivery}} : {}),
         clarifyRng:p.clarifyRng,
+        ...(p.lessonRng!==undefined?{lessonRng:p.lessonRng}:{}),
         ...(p.incidentRng!==undefined ? {incidentRng:p.incidentRng} : {}),
         ...(p.city ? {city:cloneCity(p.city)} : {}),
         ...(p.fallback ? {fallback:cloneFallback(p.fallback)} : {}),
@@ -44,7 +46,7 @@ export function effectiveVersion(s: State, c: Content, a: Actor, mode: 'cloud' |
     const p = s.campaign;
     if (!p) return v;
     const b = p.relations[a.id]?.bonuses[a.version] ?? {};
-    return { ...v, ...(p.researchedVersions&&(p.relations[a.id]?.affinity??0)>=65?{rhythm:v.rhythm.map(n=>n===.8?.95:n)}:{}), skills: Object.fromEntries(Object.entries(v.skills).map(([k, n]) => [k, Math.min(10, (n + (b[k as Skill] ?? 0)) * (k === 'reason' && mode === 'local' && owns(s, 'vllm') ? 1.3 : 1))])) as Version['skills'], context: v.context + p.hardware.storage, stability: Math.min(10, v.stability + (b.alignment ?? 0)) };
+    return { ...v, ...(p.researchedVersions&&(p.relations[a.id]?.affinity??0)>=65?{rhythm:v.rhythm.map(n=>n===.8?.95:n)}:{}), skills: Object.fromEntries(Object.entries(v.skills).map(([k, n]) => [k, Math.min(10, (n + (b[k as Skill] ?? 0)) * (k === 'reason' && mode === 'local' && owns(s, 'vllm') ? 1.3 : 1))])) as Version['skills'], context: v.context + p.hardware.storage + (a.id==='kimi_k2'&&teacher(s,a.id)?2:0), stability: Math.min(10, v.stability + (b.alignment ?? 0)) };
 }
 export function tickCampaign(s: State) {
     tickFinale(s);
@@ -116,10 +118,10 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
     if (cmd.action === 'visit') { check(['workshop', 'canteen', 'library'].includes(cmd.id), 'UNKNOWN_SCENE'); p.scene = cmd.id as Scene; return; }
     if (cmd.action === 'recruit') {
         const recruit = spec.recruits.find(x => x.character === cmd.id);
-        check(recruit && p.chapter >= (recruit.minChapter??0) && !s.actors.some(a => a.id === cmd.id) && s.reputation >= recruit.reputation, 'RECRUIT_LOCKED');
+        check(recruit && p.chapter >= (recruit.minChapter??0) && !s.actors.some(a => a.id === cmd.id) && (s.reputation >= recruit.reputation||!!p.invitations?.includes(cmd.id)), 'RECRUIT_LOCKED');
         pay(recruit!.cost);
         s.actors.push({ id: cmd.id, version: c.versions.find(v => v.character === cmd.id)!.id, energy: 100, mood: 70, load: 0, busyUntil: 0 });
-        p.relations[cmd.id] = newRelation(); return;
+        p.relations[cmd.id] = newRelation(); fillDuty(s);return;
     }
     if (cmd.action === 'software') {
         const u = spec.software.find(x => x.id === cmd.id);
@@ -175,7 +177,7 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
         check(['code', 'write', 'reason', 'create', 'media', 'recall', 'alignment'].includes(skill), 'UNKNOWN_SKILL');
         const b = r.bonuses[a!.version] ?? {};
         check(skill === 'alignment' ? !b.alignment : Object.entries(b).filter(([k]) => k !== 'alignment').reduce((n, [, x]) => n + (x ?? 0), 0) < 2, 'TRAINING_LIMIT');
-        pay(300, 5); a!.busyUntil = s.absoluteSlot + (skill === 'alignment' ? 4 : 8); r.training = { until: a!.busyUntil, version: a!.version, skill }; r.location = 'library'; r.locationUntil = a!.busyUntil; return;
+        creditWork(s,a!.id);pay(300, 5); a!.busyUntil = s.absoluteSlot + (skill === 'alignment' ? 4 : 8); r.training = { until: a!.busyUntil, version: a!.version, skill }; r.location = 'library'; r.locationUntil = a!.busyUntil; return;
     }
     check(availability(s,c,a!,'life').legal, 'ACTOR_BUSY');
     check(actorScene(s, a!) === p.scene || (cmd.action === 'recall' && owns(s,'remote')), 'ACTOR_ELSEWHERE');
@@ -184,7 +186,11 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
         r.hunger=cap(r.hunger-(spec.expansion?60:50));r.stress=cap(r.stress-8);
         a!.energy = cap(a!.energy + 25); a!.mood = cap(a!.mood + (spec.expansion?10:8));
         if(spec.expansion){r.mealAt=s.absoluteSlot;remember(s,a!.id,'meal');} }
-    if (cmd.action === 'study') { check(p.scene === 'library', 'WRONG_SCENE'); check(a!.energy >= 10, 'TIRED'); a!.energy -= 10; r.xp += p.studio?6:10; p.research += 2; }
+    if (cmd.action === 'study') {
+        check(onDuty(s,a!.id),'OFF_DUTY');
+        creditWork(s,a!.id);
+        if(a!.id==='glm_air'&&teacher(s,a!.id)&&p.duty!.extraStudy<2){p.research++;p.duty!.extraStudy++;}
+        check(p.scene === 'library', 'WRONG_SCENE'); check(a!.energy >= 10, 'TIRED'); a!.energy -= 10; r.xp += p.studio?6:10; p.research += 2; }
     if (cmd.action === 'chat') { r.stress=cap(r.stress-10); a!.mood = cap(a!.mood + 5); r.affinity = cap(r.affinity + 3); }
     if (cmd.action === 'gift') {
         if(cmd.target===undefined || !spec.living){pay(60); a!.mood = cap(a!.mood + 10); r.affinity = cap(r.affinity + 5);}
@@ -202,7 +208,7 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
 export const clarifyChance=(s:State,c:Content,a:Actor)=>{
     const base=Math.min(.95,.35+.04*effectiveVersion(s,c,a).skills.recall+(owns(s,'analyst')?.15:0));
     const corner=s.campaign?.studio&&combos(s.campaign.office!.items,s.campaign.chapter).brainstorm;
-    const chance=Math.min(1,base+(corner?.05:0)+(equipped(s,a.id)==='qoder'?.1:0));
+    const chance=Math.min(1,base+(helper(s,c,a.id)?.10:0)+(a.id==='claude_haiku'&&teacher(s,a.id)?.15:0)+(corner?.05:0)+(equipped(s,a.id)==='qoder'?.1:0));
     if(!s.campaign?.duos?.includes('qwen-kimi') || !['qwen','kimi'].includes(a.id))return chance;
     const q=s.actors.find(a=>a.id==='qwen'),k=s.actors.find(a=>a.id==='kimi');
     return q&&k&&actorScene(s,q)!=='expedition'&&actorScene(s,q)===actorScene(s,k)?Math.min(1,chance+.12):chance;

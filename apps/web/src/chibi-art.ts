@@ -1,3 +1,4 @@
+import {additionalRigs} from './portraits-art.js';
 export const chibiCharacters = [
     'bluewhale', 'qwen', 'llama', 'mistral', 'gpt', 'claude',
     'kimi', 'gemini', 'grok', 'glm', 'minimax', 'seedance',
@@ -10,7 +11,7 @@ export const chibiFxIds = [
 ] as const;
 
 export function hasChibiRig(characterId: string): boolean {
-    return chibiCharacters.some(id => id === characterId);
+    return additionalRigs.includes(characterId)||chibiCharacters.some(id => id === characterId);
 }
 
 export function chibiRigPath(characterId: string): string | null {

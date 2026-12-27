@@ -1,3 +1,4 @@
+import {observeWorkshop,parseStaff,parseLesson,applyStaff,staffView,startDuty,fillDuty,creditWork,refreshDuty,assist,teacher,hiddenCost,mentorDelivery} from './staff.js';
 import {combos} from './office.js';
 import {weekendBan,creditDelivery,phaseSwap,startPhase,startStudioWeek,closeStudioWeek,rewardProject,harnessQuote} from './studio.js';
 import {affinityStage,hungerChange,morningNotes,ordinaryIncident,resolveIncident,expireIncident,remember} from './m7-life.js';
@@ -74,6 +75,7 @@ export function createStateBase(c: Content, seed: number): State {
     for (const stream of ['board', 'event', 'quality'] as const)
         state.rng[stream] = mix(state.rng[stream]);
     if (c.campaign) {state.campaign = initialCampaign(c);state.campaign.clarifyRng=mix(seed ^ 0x49feab21);
+        if(c.campaign.families){state.campaign.runRosterIds=Object.keys(c.campaign.families.familyId);startDuty(state);}
         if(c.campaign.expansion)state.campaign.incidentRng=mix(seed ^ 0x7151a001);}
     return state;
 }
@@ -111,6 +113,7 @@ function finishCrewSlot(s:State,c:Content,worked:Set<string>){
     }
     s.absoluteSlot++;
     startStudioWeek(s);
+    refreshDuty(s);
     releaseSlot(s);
     for (const j of s.jobs)
         if (j.status === 'waiting' && s.absoluteSlot >= j.resumeAt)
@@ -170,6 +173,7 @@ function parse(input: unknown): Command {
     requireRule(typeof input === 'object' && input !== null && !Array.isArray(input), 'INVALID_COMMAND');
     const v = input as Record<string, unknown>;
     const t = v.type;
+    if(t==='staff')return parseStaff(v);
     if (t === 'city') return parseCity(v);
     requireRule(typeof t === 'string' && ['seal','reset-audit','deep-scan','office', 'scope', 'campaign', 'overtime', 'restart', 'loan', 'repay', 'advance', 'choose', 'buy', 'accept', 'reject', 'deliver', 'rework', 'clarify', 'respond', 'assign'].includes(t), 'UNSUPPORTED_COMMAND');
     if (t === 'campaign') return parseCampaign(v);
@@ -199,6 +203,7 @@ function parse(input: unknown): Command {
         requireRule(typeof v.character==='string'&&(v.mode==='cloud'||v.mode==='local'),'INVALID_HANDOVER');
         return {type:t,job:v.job,character:v.character,mode:v.mode};
     }
+    if(t==='deliver'&&v.lesson!==undefined)return {type:t,job:v.job,lesson:parseLesson(v.lesson)};
     if (t === 'accept' || t === 'reject' || t === 'deliver' || t === 'rework')
         return { type: t, job: v.job };
     if(t==='respond'){
@@ -270,13 +275,14 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
             crises:[...original.crises], discovered:[...original.discovered], eventLast:{...original.eventLast},
             eventHistory:original.eventHistory.map(row=>({...row})),
         };
-        if (cmd.type === 'office') {applyOffice(s,c,cmd);events.push({type:'OfficeArranged',message:'Office layout saved'});}
+        if(cmd.type==='staff')applyStaff(s,c,cmd);
+        else if (cmd.type === 'office') {applyOffice(s,c,cmd);events.push({type:'OfficeArranged',message:'Office layout saved'});}
         else if(cmd.type==='city')dispatchCity(s,c,cmd,events,money);
         else if(cmd.type==='campaign'){
             if(cmd.action==='accept-fallback'||cmd.action==='decline-fallback')
                 respondFallback(s,c,cmd.id,cmd.action==='accept-fallback',money);
             else applyCampaign(s,c,cmd);
-            if(cmd.action==='chapter'){enterCity(s,c,events);postHandover(s,c);}
+            if(cmd.action==='chapter'){fillDuty(s);enterCity(s,c,events);postHandover(s,c);}
         }
         else if (cmd.type === 'advance') {
             const cards = c.events.map(source => source.trigger === 'bluewhale-cloud' && s.campaign ? {...source,weight:(source.weight ?? 1) * .9 ** s.campaign.hardware.network} : source).map(card => ({ card, jobs: s.jobs.filter(j => eligible(s, c, card, j)) })).filter(x => x.jobs.length);
@@ -374,7 +380,13 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
             }
             else if (cmd.type === 'clarify') {
                 const a = prepareClarification(s, c, cmd);
-                if((c.campaign?.maxChapter??0)<2 || clarifyRoll(s)<clarifyChance(s,c,a)){const requirement=t.requirements?.[j.revealed ?? 0];j.work+=requirement?.work ?? 0;j.revealed=(j.revealed ?? 0)+1;j.hidden=Math.max(0,j.hidden-1);if(s.campaign?.studio)s.campaign.relations[a.id]!.xp+=4;events.push({type:'Clarified',message:requirement?.label ?? '揭示一条隐藏要求'});}else events.push({type:'ClarificationMiss',message:'本次未揭示新要求，可再次澄清'});
+                creditWork(s,a.id);assist(s,c,a.id);
+                if((c.campaign?.maxChapter??0)<2 || clarifyRoll(s)<clarifyChance(s,c,a)){const requirement=t.requirements?.[j.revealed ?? 0];j.work+=requirement?.work ?? 0;j.revealed=(j.revealed ?? 0)+1;j.hidden=Math.max(0,j.hidden-1);if(s.campaign?.studio)s.campaign.relations[a.id]!.xp+=4;events.push({type:'Clarified',message:requirement?.label ?? '揭示一条隐藏要求'});}else{
+                    if(a.id==='claude_haiku'&&teacher(s,a.id)&&!j.haikuRefund){
+                        a.energy=clamp(a.energy+5);j.haikuRefund=true;
+                    }
+                    events.push({type:'ClarificationMiss',message:'本次未揭示新要求，可再次澄清'});
+                }
                 j.clarifyingUntil = s.absoluteSlot + 1;
             }
             else if(cmd.type==='respond'&&s.campaign?.researchedVersions)resolveIncident(s,c,j,cmd,money);
@@ -406,10 +418,12 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
             else if (cmd.type === 'deliver') {
                 requireRule(j.status === 'review', 'NOT_READY');
                 if (settlement(s,c,j).tier==='fail') {
+                    requireRule(!cmd.lesson,'INVALID_LESSON');
                     requireRule(j.reworked || s.absoluteSlot > j.deadline, 'REWORK_AVAILABLE');
                     breach(s, c, j);
                 }
                 else {
+                    if(cmd.lesson)mentorDelivery(s,c,j,cmd.lesson);
                     const outcome = settlement(s,c,j);
                     money(s, outcome.net, `delivery:${j.id}`);
                     s.reputation += outcome.reputation;
@@ -459,6 +473,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
         rewardProject(s);
         reserveOffice(s,c);
         if(c.campaign?.handover)checkScans(s,c);
+        observeWorkshop(s,id=>actorScene(s,s.actors.find(a=>a.id===id)!)==='workshop');
         crisis(s, c);
         observeFallback(s,c,s.absoluteSlot!==original.absoluteSlot);
         if ('job' in cmd)
@@ -481,6 +496,7 @@ export function getViewModel(s: State, c: Content, directory:'all'|'active'='all
     return {
         ...chapterOffers(s,c),
         living:livingView(s,c), office:officeView(s,c), projects:projectViews(s,c), chapterGoal:chapterGoal(s,c), possibleStops,
+        staff:staffView(s,c),
         campaign:s.campaign ? publicCampaign(s.campaign) : null,
         harnessQuotes:c.campaign?.studio?.harnesses.map(h=>harnessQuote(s,h))??[],
         catalog:c.campaign ? publicCatalog(c.campaign,c.versions) : null,
@@ -492,7 +508,7 @@ export function getViewModel(s: State, c: Content, directory:'all'|'active'='all
             const t = c.commissions.find(t => t.id === j.template)!; return { ...publicJob(j),
             handover:j.handover?handoverCard(s,c,j):null,
             proposals:(t.proposals??[]).map(p=>{const target=c.commissions.find(x=>x.id===p.template)!;return {id:p.id, label:p.label, labelEn:p.labelEn, template:p.template, work:target.workload+(target.requirements??[]).reduce((n,r)=>n+r.work,0),pass:target.qualityLines?.[0]??60,phases:target.phases??1,reward:round(target.reward*balance(c).rewardScale),workSlots:target.workSlots};}), title: t.title, titleEn: t.titleEn ?? t.title, description: t.description, descriptionEn: t.descriptionEn ?? t.description,
-            revealedRequirements: (j.originalTemplate?c.commissions.find(x=>x.id===j.originalTemplate)?.requirements??[]:(t.requirements ?? []).slice(0,j.revealed ?? 0)).map(({label,labelEn,work})=>({label,labelEn,work})), weights: publicSkills(t.weights), reward: j.cityTerms ? effectiveTerms(j,j.status==='delivered'?j.phase-1:j.phase,c)!.feeCents/100 : round(t.reward * (j.rewardFactor??1) * balance(c).rewardScale), delivery: t.delivery, phases: j.cityTerms?.phases.length ?? t.phases ?? 1, workSlots: j.handover?.kind==='legacy'?j.handover.workSlots:j.cityTerms ? j.duration/2 : t.workSlots, clarity: t.clarity, passQuality: t.qualityLines?.[0] ?? 60, qualityLines: [...(t.qualityLines ?? [60, 75, 90])], resourceEstimate: estimateResources(s,c,j,false,plan), settlement: settlement(s,c,j), qualityBreakdown: { base: round(100 * j.weighted / Math.max(1, j.progress)), review: j.review, event: j.qualityBonus, hiddenPenalty: 8 * j.hidden, defectPenalty: 6 * j.defects }, overdue: active(j) && s.absoluteSlot > j.deadline,
+            revealedRequirements: (j.originalTemplate?c.commissions.find(x=>x.id===j.originalTemplate)?.requirements??[]:(t.requirements ?? []).slice(0,j.revealed ?? 0)).map(({label,labelEn,work})=>({label,labelEn,work})), weights: publicSkills(t.weights), reward: j.cityTerms ? effectiveTerms(j,j.status==='delivered'?j.phase-1:j.phase,c)!.feeCents/100 : round(t.reward * (j.rewardFactor??1) * balance(c).rewardScale), delivery: t.delivery, phases: j.cityTerms?.phases.length ?? t.phases ?? 1, workSlots: j.handover?.kind==='legacy'?j.handover.workSlots:j.cityTerms ? j.duration/2 : t.workSlots, clarity: t.clarity, passQuality: t.qualityLines?.[0] ?? 60, qualityLines: [...(t.qualityLines ?? [60, 75, 90])], resourceEstimate: estimateResources(s,c,j,false,plan), settlement: settlement(s,c,j), qualityBreakdown: { base: round(100 * j.weighted / Math.max(1, j.progress)), review: j.review, event: j.qualityBonus, hiddenPenalty: hiddenCost(j), defectPenalty: 6 * j.defects }, overdue: active(j) && s.absoluteSlot > j.deadline,
         }; }),
         pending: card ? { ...card, actors:s.jobs.find(j=>j.id===s.pending?.job)?.team.map(m=>m.character)??[], choices: card.choices.map(x => ({ ...x, ...(x.effects ? { effects: x.effects.map(e => ({ ...e })) } : {}) })) } : null,
         ledger: s.ledger.slice(-10).map(x => ({ ...x })),

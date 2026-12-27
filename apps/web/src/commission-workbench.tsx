@@ -1,3 +1,4 @@
+import {rigId} from './art/appearance.js';
 import {HandoverPanel,RoutePicker} from './handover-panel.js';
 import type {CityContractSummary} from 'oot-platform';
 import {useState,useEffect,useRef,useLayoutEffect} from 'preact/hooks';
@@ -447,7 +448,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
 
         {workBark&&(
          <div class="ui2-work-bark" role="status">
-          <img src={resolveExpressionAvatarArt(workBark.actorId,'focused')} alt=""/>
+          <img src={resolveExpressionAvatarArt(rigId(view,workBark.actorId),'focused')} alt=""/>
           <span><b>{names[workBark.actorId]??workBark.actorId}:</b> “{workBark.text}”</span>
          </div>
         )}
@@ -456,18 +457,18 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
         <fieldset class="assignment-team">
          <legend>{tr('派遣岗位与模式','Roles and deployment')}</legend>
          {view.actors.map(a=>{
-          const role=team[a.id]?.role??'none',needsComputerSupport=!!view.office?.requirements.find(r=>r.actor===a.id)?.computerSupport||!!view.office?.computerTemplates.includes(job.template),inThisJob=job.team.some(m=>m.character===a.id);
+          const offDuty=!!view.campaign?.duty&&!view.campaign.duty.front.includes(a.id),role=team[a.id]?.role??'none',needsComputerSupport=!!view.office?.requirements.find(r=>r.actor===a.id)?.computerSupport||!!view.office?.computerTemplates.includes(job.template),inThisJob=job.team.some(m=>m.character===a.id);
           return <label class="team-row" key={a.id} data-selected-role={role!=='none'}>
            <span class="candidate">
-            <Portrait id={a.id} variant="candidate"/>
+            <Portrait id={rigId(view,a.id)} variant="candidate"/>
             <span>
              <b>{names[a.id]}</b>
              <span class="ui2-skill-match">{topSkills.map(t=><em key={t.skill}>{skill(t.skill)} <b>{a.skills[t.skill]}</b></em>)}</span>
-             <small>{tr('精力/负载','E/L')}: {a.energy}/{a.load} · {a.price}T/WP · {inThisJob?tr('本单在岗','On job'):a.busy?tr('占用','Busy'):tr('空闲','Free')}</small>
+             <small>{tr('精力/负载','E/L')}: {a.energy}/{a.load} · {a.price}T/WP · {offDuty?tr('休息室 · 在工作室换班','Lounge · Edit duty in Studio'):inThisJob?tr('本单在岗','On job'):a.busy?tr('占用','Busy'):tr('空闲','Free')}</small>
              {role!=='none'&&view.office&&<small>{needsComputerSupport||['worker','tool'].includes(role)?tr('电脑工位','Computer station'):tr('会议席','Meeting seat')}</small>}
             </span>
            </span>
-           <select aria-label={`${names[a.id]} ${tr('岗位','role')}`} value={team[a.id]?.role??'none'} onChange={e=>{const nextRole=e.currentTarget.value as 'none'|Member['role'];updateTeam(prev=>({...prev,[a.id]:{role:nextRole,mode:prev[a.id]?.mode??defaultMemberMode(a.modes,localOnly)}}));if(nextRole!=='none')emitWorkBark(a.id,roleBarkKey[nextRole]);}}>{(['none','worker','planner','reviewer','tool'] as const).map((r,i)=><option key={r} value={r}>{tr(['不参与','执行者','负责人','审查者','工具人'][i]!,['Not assigned','Worker','Planner','Reviewer','Tool'][i]!)}</option>)}</select>
+           <select disabled={offDuty&&role==='none'} aria-label={`${names[a.id]} ${tr('岗位','role')}`} value={team[a.id]?.role??'none'} onChange={e=>{const nextRole=e.currentTarget.value as 'none'|Member['role'];updateTeam(prev=>({...prev,[a.id]:{role:nextRole,mode:prev[a.id]?.mode??defaultMemberMode(a.modes,localOnly)}}));if(nextRole!=='none')emitWorkBark(a.id,roleBarkKey[nextRole]);}}>{(['none','worker','planner','reviewer','tool'] as const).map((r,i)=><option key={r} value={r}>{tr(['不参与','执行者','负责人','审查者','工具人'][i]!,['Not assigned','Worker','Planner','Reviewer','Tool'][i]!)}</option>)}</select>
            <select aria-label={`${names[a.id]} ${tr('模式','mode')}`} value={team[a.id]?.mode??defaultMemberMode(a.modes,localOnly)} onChange={e=>updateTeam(prev=>({...prev,[a.id]:{role:prev[a.id]?.role??'none',mode:e.currentTarget.value as Member['mode']}}))}>{a.modes.map(mode=><option key={mode} value={mode}>{tr(mode==='cloud'?'云端':'本地',mode==='cloud'?'Cloud':'Local')}</option>)}</select>
           </label>;
          })}
@@ -553,6 +554,11 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
       {job.status==='review'&&(
        <>
         <button disabled={locked||!job.settlement.canRework} onClick={()=>{void send({type:'rework',job:job.id}).then(ok=>{if(ok)focusTeam();});}}>{tr('返工','Rework')}</button>
+        {job.settlement.tier!=='fail'&&view.staff?.practical.filter(x=>x.job===job.id).map(({mentor,student})=>
+            <button key={mentor+student} data-practical={student} disabled={locked||!job.settlement.canDeliver||view.actors.find(a=>a.id===mentor)!.energy<3}
+                onClick={()=>void send({type:'deliver',job:job.id,lesson:{mentor,student}}).then(ok=>{if(ok){close();closePanel();}})}>
+                {tr('带教交付','Deliver & teach')} · {names[mentor]} −3 → {names[student]}
+            </button>)}
         <button class="primary" disabled={locked||!job.settlement.canDeliver} onClick={()=>{void send({type:'deliver',job:job.id}).then(ok=>{if(ok){close();closePanel();}});}}>{job.settlement.tier==='fail'?tr('违约结案','Settle breach'):tr('验收结算','Deliver')}</button>
        </>
       )}

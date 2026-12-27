@@ -4,7 +4,7 @@ import {useEffect,useState} from 'preact/hooks';
 import {Dialog} from './dialog.js';
 import {Icon} from './icons.js';
 import {names} from './presentation.js';
-import {characterPosters} from './character-profiles.js';
+import {castPosters as characterPosters} from './character-profiles.js';
 import {emotionForThreadContext,resolveExpressionAvatarArt} from './art/portrait-resolver.js';
 import {messengerStatusCopy} from './experience-ui-copy.js';
 import {describeActivityPreview} from './experience-adapter.js';
@@ -17,6 +17,7 @@ type Props={
  leadNote?:LeadProps|undefined;
  open:boolean;
  close:()=>void;
+ gptLook?:string;
  threads:readonly LivingThreadView[];
  readIds:ReadonlySet<string>;
  onMarkRead:(threadId:string)=>void;
@@ -28,7 +29,7 @@ type Props={
  returnFocus?:()=>HTMLElement|null;
 };
 
-export function MessengerDrawer({leadNote,open,close,threads,readIds,onMarkRead,english,still,locked,previewActivity,onReply,returnFocus}:Props){
+export function MessengerDrawer({gptLook='gpt',leadNote,open,close,threads,readIds,onMarkRead,english,still,locked,previewActivity,onReply,returnFocus}:Props){
  const tr=(zh:string,en:string)=>english?en:zh;
  const copy=messengerStatusCopy(english);
  const [selectedId,setSelectedId]=useState<string>('');
@@ -53,7 +54,8 @@ export function MessengerDrawer({leadNote,open,close,threads,readIds,onMarkRead,
  if(!open)return null;
  const active=selectedId?threads.find(t=>t.id===selectedId)??null:null;
  const chosen=active&&active.chosenReply!==null?active.replies[active.chosenReply]:null;
- const replyPreview=active&&active.chosenReply===null&&previewActivity
+ const look=(id:string)=>id==='gpt'?gptLook:id;
+ const replyPreview=active&&active.replies.length>0&&active.chosenReply===null&&previewActivity
   ?describeActivityPreview(previewActivity({type:'campaign',action:'chat-reply',id:active.id,target:'0'}),english)
   :null;
 
@@ -74,7 +76,7 @@ export function MessengerDrawer({leadNote,open,close,threads,readIds,onMarkRead,
       const unread=isThreadUnread(t,readIds);
       const replied=t.chosenReply!==null;
       const speaker=t.messages[0]?.speaker??'qwen';
-      const statusText=replied?copy.repliedBadge:unread?copy.unreadBadge:copy.readPendingBadge;
+      const statusText=!t.replies.length&&!unread?tr('已收藏','Archived'):replied?copy.repliedBadge:unread?copy.unreadBadge:copy.readPendingBadge;
       return (
        <button
         key={t.id}
@@ -84,7 +86,7 @@ export function MessengerDrawer({leadNote,open,close,threads,readIds,onMarkRead,
         class="ui2-thread-item"
         onClick={()=>openThreadBody(t)}
        >
-        <img src={resolveExpressionAvatarArt(speaker,emotionForThreadContext(`${t.title} ${t.titleEn}`))} alt=""/>
+        <img src={resolveExpressionAvatarArt(look(speaker),emotionForThreadContext(`${t.title} ${t.titleEn}`))} alt=""/>
         <span>
          <b>{english?t.titleEn:t.title}</b>
          <small>{statusText}</small>
@@ -100,12 +102,12 @@ export function MessengerDrawer({leadNote,open,close,threads,readIds,onMarkRead,
       <>
        <header class="ui2-chat-header">
         <h4>{english?active.titleEn:active.title}</h4>
-        <small>{copy.streamRule}</small>
+        <small>{active.replies.length?copy.streamRule:tr('工坊见闻','Studio moments')}</small>
        </header>
        <div class="ui2-chat-messages">
         {active.messages.map((m,i)=>(
          <div key={i} class="ui2-chat-row" style={{'--poster-color':characterPosters[m.speaker]?.themeColor??'#8b673c'}}>
-          <img src={resolveExpressionAvatarArt(m.speaker,emotionForThreadContext(`${m.zh} ${m.en}`))} alt=""/>
+          <img src={resolveExpressionAvatarArt(look(m.speaker),emotionForThreadContext(`${m.zh} ${m.en}`))} alt=""/>
           <div class="ui2-chat-bubble">
            <b>{names[m.speaker]??m.speaker}</b>
            <p>{english?m.en:m.zh}</p>
@@ -122,7 +124,7 @@ export function MessengerDrawer({leadNote,open,close,threads,readIds,onMarkRead,
            </div>
           </div>
           <div class="ui2-chat-row" style={{'--poster-color':characterPosters[chosen.targetActor]?.themeColor??'#8b673c'}}>
-           <img src={resolveExpressionAvatarArt(chosen.targetActor,'happy')} alt=""/>
+           <img src={resolveExpressionAvatarArt(look(chosen.targetActor),'happy')} alt=""/>
            <div class="ui2-chat-bubble">
             <b>{names[chosen.targetActor]??chosen.targetActor} <em class="is-up">+{tr('好感','Aff')} 2</em></b>
             <p>{english?chosen.responseEn:chosen.responseZh}</p>
@@ -132,7 +134,7 @@ export function MessengerDrawer({leadNote,open,close,threads,readIds,onMarkRead,
         )}
        </div>
        <footer class="ui2-chat-replies">
-        {active.chosenReply===null?(
+        {!active.replies.length?<small>{tr('已收录 · 随时重温','Saved to your archive')}</small>:active.chosenReply===null?(
          <>
           {active.replies.map((r,idx)=>(
            <button key={idx} class="primary" disabled={locked} onClick={()=>onReply(active.id,idx)}>

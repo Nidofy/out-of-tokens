@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 2,
+  "renderer": "maple-chibi",
+  "id": "claude_opus",
+  "canvas": [
+    512,
+    512
+  ],
+  "feet": [
+    256,
+    480
+  ],
+  "targetHeight": 400,
+  "visibleHeight": 400,
+  "facingDefault": "right",
+  "heightScale": 1.0,
+  "anchors": {
+    "headTop": [
+      249,
+      81
+    ],
+    "faceCenter": [
+      292,
+      241
+    ],
+    "emoteLeft": [
+      182,
+      133
+    ],
+    "emoteRight": [
+      316,
+      133
+    ],
+    "propHand": [
+      321,
+      377
+    ],
+    "deskClipY": 370
+  },
+  "poses": {
+    "stand_3q": {
+      "file": "stand_3q.webp",
+      "mirrorable": true,
+      "feet": [
+        256,
+        480
+      ],
+      "visibleHeight": 400,
+      "poseScale": 1.0,
+      "warnings": [],
+      "anchors": {
+        "headTop": [
+          249,
+          81
+        ],
+        "faceCenter": [
+          292,
+          241
+        ],
+        "emoteLeft": [
+          182,
+          133
+        ],
+        "emoteRight": [
+          316,
+          133
+        ],
+        "propHand": [
+          321,
+          377
+        ],
+        "deskClipY": 370
+      },
+      "headWidthRatio": 1.0
+    },
+    "walk_3q": {
+      "file": "walk_3q.webp",
+      "mirrorable": true,
+      "feet": [
+        256,
+        480
+      ],
+      "visibleHeight": 400,
+      "poseScale": 1.0,
+      "warnings": [],
+      "anchors": {
+        "headTop": [
+          257,
+          81
+        ],
+        "faceCenter": [
+          300,
+          249
+        ],
+        "emoteLeft": [
+          185,
+          133
+        ],
+        "emoteRight": [
+          329,
+          133
+        ],
+        "propHand": [
+          346,
+          338
+        ],
+        "deskClipY": 370
+      },
+      "headWidthRatio": 1.036458
+    },
+    "work_front": {
+      "file": "work_front.webp",
+      "mirrorable": false,
+      "feet": [
+        256,
+        480
+      ],
+      "visibleHeight": 412,
+      "poseScale": 1.0,
+      "warnings": [],
+      "anchors": {
+        "headTop": [
+          247,
+          69
+        ],
+        "faceCenter": [
+          260,
+          254
+        ],
+        "emoteLeft": [
+          174,
+          123
+        ],
+        "emoteRight": [
+          320,
+          123
+        ],
+        "propHand": [
+          285,
+          327
+        ],
+        "deskClipY": 370
+      },
+      "headWidthRatio": 1.0,
+      "desktopProp": {
+        "kind": "scales",
+        "screenSide": "left",
+        "boxPx": [
+          148,
+          283,
+          210,
+          342
+        ],
+        "topY": 283,
+        "bottomY": 341,
+        "clearance": 29,
+        "solidPixels": 1780,
+        "coveredByDesk": 0,
+        "support": {
+          "id": "notebooks",
+          "bounds": [
+            143,
+            338,
+            214,
+            372
+          ]
+        }
+      }
+    },
+    "rest_3q": {
+      "file": "rest_3q.webp",
+      "mirrorable": true,
+      "feet": [
+        256,
+        480
+      ],
+      "visibleHeight": 344,
+      "poseScale": 1.0,
+      "warnings": [],
+      "anchors": {
+        "headTop": [
+          230,
+          115
+        ],
+        "faceCenter": [
+          262,
+          277
+        ],
+        "emoteLeft": [
+          156,
+          160
+        ],
+        "emoteRight": [
+          305,
+          160
+        ],
+        "propHand": [
+          269,
+          351
+        ],
+        "deskClipY": 370
+      },
+      "headWidthRatio": 1.0
+    }
+  },
+  "optionalPoses": {
+    "back_3q": {
+      "file": "back_3q.webp",
+      "mirrorable": true,
+      "feet": [
+        256,
+        480
+      ],
+      "visibleHeight": 400,
+      "poseScale": 1.0,
+      "warnings": [],
+      "anchors": {
+        "headTop": [
+          251,
+          81
+        ],
+        "faceCenter": [
+          251,
+          207
+        ],
+        "emoteLeft": [
+          189,
+          133
+        ],
+        "emoteRight": [
+          313,
+          133
+        ],
+        "propHand": [
+          316,
+          376
+        ],
+        "deskClipY": 370
+      },
+      "headWidthRatio": 0.916667
+    },
+    "react_front": null
+  },
+  "faceOverrides": null,
+  "motionProfile": {
+    "walkSpeed": 0.98,
+    "hopHeight": 8.5,
+    "stepCadenceHz": 2.95,
+    "squashAmount": 0.05,
+    "breathAmp": 0.022
+  }
+}

@@ -1,0 +1,20 @@
+ FAIL  apps/sim-cli/city-routes.test.ts > E05 · CLI lead inspect, isolated public snapshot and both restore paths
+ FAIL  apps/sim-cli/city-routes.test.ts > E05 · CLI lead keep, isolated public snapshot and both restore paths
+ FAIL  apps/sim-cli/city-routes.test.ts > E05 · CLI lead rest, isolated public snapshot and both restore paths
+Error: INCOMPATIBLE_SAVE
+ ❯ decode packages/oot-persistence/dist/shared.js:338:15
+--
+[Omitted long matching line]
+Error: INCOMPATIBLE_SAVE
+ ❯ decode packages/oot-persistence/dist/shared.js:338:15
+--
+ FAIL  apps/sim-cli/m7-handover.test.ts > C07 · saved gate and pending scan are replayable from the same natural chapter log
+TypeError: Cannot read properties of undefined (reading 'prefix')
+ ❯ apps/sim-cli/m7-handover.test.ts:162:85
+--
+ FAIL  apps/sim-cli/m7-natural.test.ts > M7 natural cash opening and live bid decisions survive a full save and both replay hosts
+AssertionError: expected 'OFF_DUTY' to be null
+
+--
+ Test Files  3 failed | 5 passed (8)
+      Tests  6 failed | 58 passed (64)

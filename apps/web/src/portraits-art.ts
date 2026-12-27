@@ -3,8 +3,11 @@ export const portraitCharacters = [
     'kimi', 'gemini', 'grok', 'glm', 'minimax', 'seedance',
 ] as const;
 
+// Original public tuple remains stable for the archival catalog.
+export const additionalRigs = ['gpt_astra_star','gpt_sol','claude_opus','gemini_neon','bluewhale_flash'];
+const cast:readonly string[]=[...portraitCharacters,...additionalRigs];
 function portraitPath(directory: 'base' | 'flagship' | 'avatars', id: string): string | null {
-    return portraitCharacters.some(character => character === id) ? `./art/portraits/${directory}/${id}.webp` : null;
+    return cast.includes(id) ? `./art/portraits/${directory}/${id}.webp` : null;
 }
 
 export function basePortraitArt(id: string): string | null {
@@ -22,6 +25,6 @@ export function avatarPortraitArt(id: string): string | null {
 export const portraitEmotions = ['happy', 'flustered', 'focused'] as const;
 
 export function expressionAvatarArt(id: string, emotion: string): string | null {
-    if (!portraitCharacters.some(character => character === id) || !portraitEmotions.some(state => state === emotion)) return null;
+    if (!cast.includes(id) || !portraitEmotions.some(state => state === emotion)) return null;
     return `./art/portraits/expressions/${id}-${emotion}.webp`;
 }

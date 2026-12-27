@@ -1,3 +1,4 @@
+import {visibleOnDuty} from './art/appearance.js';
 import type {GameView} from 'oot-platform';
 import {activityFor} from './scene-layout.js';
 import type {CameraTargetValues} from './ui2-logic.js';
@@ -142,7 +143,7 @@ export function clearIdleFurniture(point:{x:number;y:number},furniture:{kind:str
 /** Shared render anchors: locating and presence use exactly the renderer's placement. */
 export function actorPlacements(view:GameView){
  const scene=view.campaign?.scene??'workshop',chapter=view.campaign?.chapter??0;
- const members=view.actors.filter(a=>a.location===scene);let idle=0;
+ const members=view.actors.filter(a=>a.location===scene&&visibleOnDuty(view,a.id));let idle=0;
  const placements=members.map(a=>{
   const reservation=view.office?.reservations[a.id],item=reservation&&view.office?.items.find(i=>i.id===reservation.item),activity=activityFor(view,a.id);
   const seated=!!(scene==='workshop'&&item?.slot&&['work','review','think'].includes(activity));
@@ -155,6 +156,20 @@ export function actorPlacements(view:GameView){
   for(const p of placements.filter(p=>!p.seated))Object.assign(p,clearIdleFurniture(p,furniture,placements.filter(o=>o!==p)));
  }
  return placements;
+}
+/** On narrow screens, start on an occupied aisle if the middle is empty. */
+export function enteringPan(view:GameView,width:number,height:number){
+ if(width>=900||!view.campaign?.duty||view.campaign.scene!=='workshop')return null;
+ const crew=actorPlacements(view);
+ const {x,scale}=officeCamera(width,height,'overview');
+ const visible=(offset:number)=>crew.filter(a=>x+a.x*scale+offset>=50&&x+a.x*scale+offset<=width-50);
+ if(!crew.length||visible(0).length)return null;
+ const choices=crew.map(a=>{
+  const pan=clampOfficePan(width,height,'overview',null,1,{x:width/2-x-a.x*scale,y:0});
+  const around=visible(pan.x);
+  return {pan,score:around.length+around.filter(p=>p.seated).length};
+ });
+ return choices.sort((a,b)=>b.score-a.score||Math.abs(a.pan.x)-Math.abs(b.pan.x))[0]!.pan;
 }
 export function actorFocus(view:GameView,id:string):OfficeFocus{
  if(view.campaign?.scene!=='workshop')return null;

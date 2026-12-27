@@ -1,0 +1,9 @@
+17: FAIL  apps/web/package-verification.test.ts > checks Art-Batch 8 PNGs, decoded WebP geometry, rig, catalog and offline copies
+18: FAIL  apps/web/package-verification.test.ts > checks Art-Batch 9 PNGs, decoded WebP geometry, rig, catalog and offline copies
+19:AssertionError: expected [ …(121) ] to deeply equal [ …(91) ]
+99:[Omitted long matching line]
+100:AssertionError: expected [ …(52) ] to deeply equal [ …(37) ]
+168:[Omitted long matching line]
+169:AssertionError: expected [ 'bluewhale-flustered.webp', …(71) ] to deeply equal [ 'bluewhale-flustered.webp', …(36) ]
+245: Test Files  1 failed | 23 passed (24)
+246:      Tests  4 failed | 154 passed (158)

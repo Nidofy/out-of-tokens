@@ -37,10 +37,16 @@ export function OfficeInspector({items,slot,view,quote,label,english,message}:{
    (quiet?t(' · 专注舱隔音',' · insulated'):glm?t(' · 白噪音 +5% · 压力 +0',' · noise +5% · stress +0'):
      source.kind==='gpu-rack'?t(' · 出勤压力 +3',' · shift stress +3'):t(' · 白噪音开启',' · fan on')):'';
  const combo=combos(items,p.chapter);
+ const seats=(zone:string)=>items.reduce((n,i)=>n+(i.slot?.startsWith(zone+'-')?o.catalog.find(d=>d.id===i.kind)?.seats??0:0),0);
+ const free=(zone:string)=>Math.max(0,seats(zone)-Object.values(o.reservations).filter(r=>r.zone===zone).length);
  const company=roles.length?roles.map(([id])=>name(id)).join(' / '):t('空闲','Free');
  const selected=quote.moves.filter(x=>roles.some(([,r])=>x.job===r.job)||x.before!==x.after||x.toWP!==x.fromWP);
  const when=(v:number|null)=>v===null?t('无法在宽限期内完成','Beyond grace'):periodText(v,english);
  return <div class="m7-inspector" role="status" aria-live="polite">
+  {p.duty&&view.staff&&<span data-duty-seats>
+    {t('值班','Duty')} {p.duty.front.length}/{view.staff.limit} · {t('可用电脑桌','Free desks')} {free('work')}/{seats('work')} · {t('会议席','Meeting seats')} {free('meeting')}/{seats('meeting')} · {t('休息室助教','Aides')} {p.duty.aides.length}/3
+  </span>}
+  {p.duty&&p.chapter>=4&&<b>{t('值班上限 12 人。第 13–16 张桌可组合专业邻接、避开机柜热噪，值班人数不变。','Duty cap 12. Desks 13–16 allow more pairings and distance from hot, noisy racks. They add no duty slots.')}</b>}
   <b>{label} · {company}{pins.length>0&&' · '+t('常驻 ','Pinned ')+pins.join(' / ')}</b>
   <span>{def?t(def.name,def.nameEn)+' · '+facilityHint(def,t):t('待布置','Empty slot')} {near}</span>
   <span>{t('算力','Compute')} {view.localCapacity} → {gridFor(items,b.garageFloor).capacity} U

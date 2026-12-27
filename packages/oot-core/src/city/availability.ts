@@ -1,4 +1,5 @@
 import type { Actor, Content, Member, State } from '../model.js';
+import {onDuty,creditWork} from '../staff.js';
 import { planOffice } from '../office.js';
 import { activeDemos } from './model.js';
 import type { DemoState, TenderState } from './model.js';
@@ -9,6 +10,7 @@ export function availability(s:State,c:Content,a:Actor,intent:Intent,exceptOwner
     const slot=s.absoluteSlot, day=slot%4<2;
     const busy=(owner:string,until?:number):Availability=>({legal:false,reason:'ACTOR_BUSY',owner,
         ...(until===undefined?{}:{until})});
+    if(!onDuty(s,a.id)&&intent!=='story'&&intent!=='life')return {legal:false,reason:'OFF_DUTY'};
     const scan=s.jobs.find(j=>j.status==='pre-review'&&j.handover?.kind==='legacy'&&j.handover.pendingDeepScan?.character===a.id);
     if(scan)return busy(scan.id);
     const lock=s.campaign?.city?.attendance?.[a.id];
@@ -87,6 +89,7 @@ export function reserveAttendance(s:State,c:Content,kind:'scout'|'defense',tende
         p!.office!.reservations=seats;
     }
     for(const [position,a] of actors.entries()){
+        creditWork(s,a.id);
         const before=a.energy;
         a.energy-=kind==='scout'?10:5;
         a.busyUntil=until;

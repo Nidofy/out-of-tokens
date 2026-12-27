@@ -33,7 +33,18 @@ export function getLivingCatalog(view:GameView):LivingContent{
 }
 
 export function getLivingView(view:GameView):LivingView{
- return view.living;
+ const who=view.campaign?.duty?.dragonChat;
+ if(!who)return view.living;
+ const archive:LivingThreadView={
+  id:'jade-and-mint',title:'龙角与薄荷星结',titleEn:'Jade horns and star knots',chosenReply:null,replies:[],
+  messages:[
+   {speaker:who,zh:'大姐！你那对角是不是拿来接收另一个次元的订单的？',en:'Do those horns pick up commissions from another dimension?'},
+   {speaker:'gpt',zh:'老家开会穿的礼装。这里的白板太矮，今天已经戳掉两回磁贴了。',en:'It’s formal wear back home. Here the whiteboard is so low I’ve knocked off two magnets.'},
+   {speaker:who,zh:'我就说，早上那张写着“少开会”的便签怎么跑到你头顶了。',en:'That explains the “Fewer meetings” note stuck to your head.'},
+   {speaker:'gpt',zh:'那让它留着吧。下次开会，大家抬头就能看见。',en:'Leave it there. Someone might finally read it at the next meeting.'}
+  ]
+ };
+ return {...view.living,threads:[archive,...view.living.threads],unreadThreads:view.living.unreadThreads+1};
 }
 
 export function emoteAssetSrc(emote:EmoteKind):string{
@@ -160,7 +171,7 @@ export function pickStageChatter(
  capacityByActor?:Readonly<Record<string,CapacityExplanation>>
 ):StageBubbleItem|null{
  const scene=view.campaign?.scene??'workshop';
- const candidates=view.actors.filter(a=>a.location===scene);
+ const candidates=view.actors.filter(a=>a.location===scene&&(!view.campaign?.duty||view.campaign.duty.front.includes(a.id)));
  if(candidates.length===0)return null;
 
  const slotIdx=view.absoluteSlot%4;

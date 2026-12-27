@@ -2,7 +2,7 @@
  * Preproduction is not a service worker install list. No writes without --target.
  * Each wave is an independent delta, so applying A+B+C equals applying all.
  */
-import {artSource,readWave} from './m7/art-source.mjs';
+import {artSource,readWave,pilotFile} from './m7/art-source.mjs';
 import {createHash, randomUUID} from 'node:crypto';
 import {existsSync, lstatSync, mkdirSync, readFileSync, renameSync, writeFileSync} from 'node:fs';
 import {dirname, join, parse, resolve, relative, sep} from 'node:path';
@@ -16,6 +16,7 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const {values: options} = parseArgs({
   options: {
     wave: {type: 'string', default: 'all'},
+    'pilot-looks': {type:'boolean'},
     'dry-run': {type: 'boolean'},
     target: {type: 'string'},
     'baseline-root': {type: 'string'},
@@ -61,14 +62,16 @@ if (target) {
 }
 
 // Validate all selected source bytes and target paths before writing the first file.
-const sourceArt = readWave(root, batches, options.wave);
+const pilot=!!options['pilot-looks'];
+if(pilot&&options.wave!=='0.18.5')throw Error('Pilot avatars require 0.18.5.');
+const sourceArt = readWave(root, batches, options.wave,pilot);
 for (const batch of batches) {
   const manifest = sourceArt.manifests[batch];
   if (manifest.batch !== batch || manifest.schemaVersion !== 1) throw Error('Invalid manifest ' + batch);
   for (const asset of manifest.runtime) {
     const {file, wave, warmGroup} = asset;
     if (!waves.includes(wave)) throw Error('Invalid wave for ' + file);
-    if (options.wave !== 'all' && wave > options.wave) continue;
+    if (options.wave !== 'all' && wave > options.wave && !(pilot&&pilotFile(file))) continue;
     if (!/^(?:[a-z0-9_-]+(?:\.\d+)*\/)+[a-z0-9_-]+\.(webp|json)$/.test(file) || seen.has(file)) {
       throw Error('Duplicate or invalid staging path ' + file);
     }
@@ -76,7 +79,7 @@ for (const batch of batches) {
     const bytes = sourceArt.read(batch, file);
     if (sha(bytes) !== asset.sha256 || bytes.length !== asset.bytes) throw Error('Source hash mismatch ' + file);
     available.set(file, bytes.length);
-    if (options.wave !== 'all' && wave !== options.wave) continue;
+    if (pilot?!pilotFile(file):options.wave !== 'all' && wave !== options.wave) continue;
     if (target) {
       const dest = join(target, file);
       noLinks(dest);

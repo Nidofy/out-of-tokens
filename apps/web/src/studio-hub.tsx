@@ -11,7 +11,7 @@ import {chapterBannerArt,financeArt} from './generated-art.js';
 import {ExperienceArtSlot} from './experience-art-slot.js';
 import {resolveSoftwareIconArt} from './art/story-expansion-resolver.js';
 import {names} from './presentation.js';
-import {actorIds} from './studio-ui.js';
+import {castIds} from './studio-ui.js';
 import {recruitmentBlock} from './character-profiles.js';
 import type {HubPanel} from './ui2-logic.js';
 import {teaBreakAssetSrc} from './living-adapter.js';
@@ -174,7 +174,7 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
       <section class="ui2-card">
        <h4>{tr('工作室快捷导览','Studio shortcuts')}</h4>
        <div class="ui2-shortcut-rows">
-        <button onClick={()=>onSwitchHub('actors')}><span>{tr('在岗伙伴','Team')} {view.actors.length}/{actorIds.length} · {tr('可招募','Eligible')} {eligibleRecruits}</span><Icon name="arrow"/></button>
+        <button onClick={()=>onSwitchHub('actors')}><span>{tr('在岗伙伴','Team')} {view.actors.length}/{castIds(view).length} · {tr('可招募','Eligible')} {eligibleRecruits}</span><Icon name="arrow"/></button>
         <button onClick={()=>onSwitchHub('jobs')}><span>{tr('客户大项目与委托中心','Client projects & commissions')} ({view.projects.length})</span><Icon name="arrow"/></button>
        </div>
       </section>

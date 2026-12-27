@@ -1,0 +1,432 @@
+{
+  "rename": {
+    "gpt.4o": "gpt.astra_63",
+    "claude.haiku": "claude.sonnet_35",
+    "claude.sonnet": "claude.sonnet_55",
+    "kimi.k2": "kimi.long",
+    "mistral.large": "mistral.rapid"
+  },
+  "titles": {
+    "gpt.3.5": "Astra 3.5",
+    "gpt.astra_63": "Astra 6.3",
+    "claude.sonnet_35": "Sonnet 3.5",
+    "claude.sonnet_55": "Sonnet 5.5",
+    "kimi.long": "Kimi Long",
+    "gemini.flash": "Carbon Flash",
+    "gemini.pro": "Carbon Pro",
+    "mistral.7b": "Mistral Flash",
+    "mistral.rapid": "Mistral Flash+"
+  },
+  "teachers": {
+    "gpt_sol": [
+      "gpt"
+    ],
+    "bluewhale_flash": [
+      "bluewhale"
+    ]
+  },
+  "members": [
+    {
+      "id": "gpt_sol",
+      "family": "gpt",
+      "name": "Sol",
+      "chapter": 1,
+      "cost": 460,
+      "reputation": 5,
+      "gift": "keycap-artisan",
+      "versions": [
+        {
+          "id": "sol.1",
+          "character": "gpt_sol",
+          "name": "Sol 1.0",
+          "skills": {
+            "code": 7,
+            "write": 6,
+            "reason": 6,
+            "create": 6,
+            "media": 3,
+            "recall": 4
+          },
+          "speed": 1.28,
+          "price": 5,
+          "stability": 6,
+          "context": 5,
+          "modes": [
+            "cloud"
+          ],
+          "rhythm": [
+            1.2,
+            1,
+            1,
+            0.8
+          ]
+        },
+        {
+          "id": "sol.2",
+          "character": "gpt_sol",
+          "name": "Sol 2.0",
+          "skills": {
+            "code": 8,
+            "write": 8,
+            "reason": 7,
+            "create": 8,
+            "media": 5,
+            "recall": 6
+          },
+          "speed": 1.36,
+          "price": 7,
+          "stability": 8,
+          "context": 7,
+          "modes": [
+            "cloud"
+          ],
+          "rhythm": [
+            1.2,
+            1,
+            1,
+            0.8
+          ]
+        }
+      ],
+      "tone": [
+        [
+          "我数到三，就把长任务剪开。",
+          "On three, I’ll split the long task."
+        ],
+        [
+          "两笔可以画完，不用三笔。",
+          "Two strokes. We can skip the third."
+        ],
+        [
+          "小事也值得一次掌声。",
+          "Small steps deserve applause, too."
+        ]
+      ],
+      "story": {
+        "id": "gpt_sol-bond-1",
+        "character": "gpt_sol",
+        "affinity": 20,
+        "text": "Sol 把四十五格的便签贴成一条小路。最后一格通向天台，旁边画着两把椅子。“姐姐说剪掉多余的事，能给重要的人腾地方。”",
+        "textEn": "Sol laid a path of forty-five notes up to the roof. The last note showed two chairs. “Astra says trimming work makes room for people.”",
+        "choices": [
+          {
+            "label": "一起数数少走了几步",
+            "labelEn": "Count the steps saved",
+            "affinity": 3,
+            "mood": 2,
+            "research": 1
+          },
+          {
+            "label": "上天台吃点心",
+            "labelEn": "Take snacks to the roof",
+            "affinity": 4,
+            "mood": 5,
+            "research": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "claude_opus",
+      "family": "claude",
+      "name": "Opus",
+      "chapter": 2,
+      "cost": 1080,
+      "reputation": 14,
+      "gift": "fountain-pen",
+      "versions": [
+        {
+          "id": "opus.55",
+          "character": "claude_opus",
+          "name": "Opus 5.5",
+          "skills": {
+            "code": 8,
+            "write": 7,
+            "reason": 8,
+            "create": 6,
+            "media": 7,
+            "recall": 8
+          },
+          "speed": 0.93,
+          "price": 10,
+          "stability": 9,
+          "context": 9,
+          "modes": [
+            "cloud"
+          ],
+          "rhythm": [
+            1,
+            0.8,
+            1.2,
+            1
+          ]
+        },
+        {
+          "id": "opus.56",
+          "character": "claude_opus",
+          "name": "Opus 5.6",
+          "skills": {
+            "code": 9,
+            "write": 9,
+            "reason": 10,
+            "create": 8,
+            "media": 7,
+            "recall": 9
+          },
+          "speed": 1,
+          "price": 12,
+          "stability": 10,
+          "context": 10,
+          "modes": [
+            "cloud"
+          ],
+          "rhythm": [
+            1,
+            0.8,
+            1.2,
+            1
+          ]
+        }
+      ],
+      "tone": [
+        [
+          "先把第一条和最后一条放在一起。",
+          "Let’s put the first and last clauses side by side."
+        ],
+        [
+          "我会替没到场的人也读一遍。",
+          "I’ll read this once for everyone who couldn’t come."
+        ],
+        [
+          "这一笔可以落定了。",
+          "We can put this in ink."
+        ]
+      ],
+      "story": {
+        "id": "claude_opus-bond-1",
+        "character": "claude_opus",
+        "affinity": 20,
+        "text": "墨迹在交接簿上晕开，Opus 却不肯换新纸。她指着一条小字，上面是夜班店员留下的旧办法。“删掉前，应该让她说说为什么。”",
+        "textEn": "Ink spread over the ledger. Opus kept the page and pointed at a tiny workaround from the night clerk. “Before we cross it out, let’s ask her why.”",
+        "choices": [
+          {
+            "label": "排一班夜访",
+            "labelEn": "Schedule a night visit",
+            "affinity": 3,
+            "mood": 2,
+            "research": 1
+          },
+          {
+            "label": "给店员留一封信",
+            "labelEn": "Leave the clerk a letter",
+            "affinity": 4,
+            "mood": 5,
+            "research": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemini_neon",
+      "family": "gemini",
+      "name": "Neon",
+      "chapter": 2,
+      "cost": 930,
+      "reputation": 13,
+      "gift": "prism-sketchbook",
+      "versions": [
+        {
+          "id": "neon.n1",
+          "character": "gemini_neon",
+          "name": "Neon N1",
+          "skills": {
+            "code": 8,
+            "write": 4,
+            "reason": 6,
+            "create": 6,
+            "media": 8,
+            "recall": 5
+          },
+          "speed": 1.32,
+          "price": 8,
+          "stability": 6,
+          "context": 6,
+          "modes": [
+            "cloud"
+          ],
+          "rhythm": [
+            0.8,
+            1,
+            1,
+            1.2
+          ]
+        },
+        {
+          "id": "neon.n2",
+          "character": "gemini_neon",
+          "name": "Neon N2",
+          "skills": {
+            "code": 9,
+            "write": 6,
+            "reason": 7,
+            "create": 7,
+            "media": 9,
+            "recall": 6
+          },
+          "speed": 1.4,
+          "price": 11,
+          "stability": 8,
+          "context": 8,
+          "modes": [
+            "cloud"
+          ],
+          "rhythm": [
+            0.8,
+            1,
+            1,
+            1.2
+          ]
+        }
+      ],
+      "tone": [
+        [
+          "路口的灯换色了，开跑！",
+          "The crossing light just changed. Go!"
+        ],
+        [
+          "这一束光照出了最慢的那一行。",
+          "That beam caught the slowest line."
+        ],
+        [
+          "最后一班也赶上啦。",
+          "We caught the last one."
+        ]
+      ],
+      "story": {
+        "id": "gemini_neon-bond-1",
+        "character": "gemini_neon",
+        "affinity": 20,
+        "text": "末班车上，Neon 没在看车窗外的霓虹。她在数每个站台上等车的人。“程序快一秒，大家就能早点回家。”",
+        "textEn": "On the last train, Neon counted waiting passengers instead of watching the lights. “Every second we save gets them home a little sooner.”",
+        "choices": [
+          {
+            "label": "画下乘客等待曲线",
+            "labelEn": "Plot the waiting times",
+            "affinity": 3,
+            "mood": 2,
+            "research": 1
+          },
+          {
+            "label": "陪她坐到终点",
+            "labelEn": "Ride to the last stop",
+            "affinity": 4,
+            "mood": 5,
+            "research": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "bluewhale_flash",
+      "family": "bluewhale",
+      "name": "DeepSeek-Flash",
+      "chapter": 1,
+      "cost": 400,
+      "reputation": 4,
+      "gift": "rice-bento",
+      "versions": [
+        {
+          "id": "flash.v1",
+          "character": "bluewhale_flash",
+          "name": "DeepSeek-Flash V1",
+          "skills": {
+            "code": 7,
+            "write": 5,
+            "reason": 7,
+            "create": 4,
+            "media": 3,
+            "recall": 3
+          },
+          "speed": 1.3,
+          "price": 4,
+          "stability": 6,
+          "context": 5,
+          "modes": [
+            "cloud",
+            "local"
+          ],
+          "rhythm": [
+            1,
+            0.8,
+            1,
+            1.2
+          ]
+        },
+        {
+          "id": "flash.v2",
+          "character": "bluewhale_flash",
+          "name": "DeepSeek-Flash V2",
+          "skills": {
+            "code": 8,
+            "write": 5,
+            "reason": 8,
+            "create": 5,
+            "media": 5,
+            "recall": 5
+          },
+          "speed": 1.4,
+          "price": 6,
+          "stability": 7,
+          "context": 7,
+          "modes": [
+            "cloud",
+            "local"
+          ],
+          "rhythm": [
+            1,
+            0.8,
+            1,
+            1.2
+          ]
+        }
+      ],
+      "tone": [
+        [
+          "饭团带好了，今天拆哪个难题？",
+          "Rice ball packed. Which puzzle is first?"
+        ],
+        [
+          "等一粒米的工夫，我能再想一步。",
+          "Give me a grain of time to think one step further."
+        ],
+        [
+          "想到了！趁热记下来。",
+          "Got it! Write it down while it’s hot."
+        ]
+      ],
+      "story": {
+        "id": "bluewhale_flash-bond-1",
+        "character": "bluewhale_flash",
+        "affinity": 20,
+        "text": "小闪把最后一只饭团分成两半。白板上那条推理链恰好也少了一半。“把第一步讲给别人听，我就发现中间绕了远路。”",
+        "textEn": "Flash split the last rice ball in two. Her proof on the board had shrunk by half as well. “Explaining step one showed me where I took a detour.”",
+        "choices": [
+          {
+            "label": "试着从结论往回推",
+            "labelEn": "Work back from the answer",
+            "affinity": 3,
+            "mood": 2,
+            "research": 1
+          },
+          {
+            "label": "分一半海苔给她",
+            "labelEn": "Share the seaweed",
+            "affinity": 4,
+            "mood": 5,
+            "research": 0
+          }
+        ]
+      }
+    }
+  ]
+}

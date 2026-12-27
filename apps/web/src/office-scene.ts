@@ -4,6 +4,8 @@ import {Application,Assets,Container,Graphics,Sprite,Text,Texture,WebGLRenderer,
 import 'pixi.js/unsafe-eval';
 import type {CapacityExplanation,GameView} from 'oot-platform';
 import {MapleChibiRig,PaperDollRigAdapter} from './art/maple-chibi-rig.js';
+import {rigId,visibleOnDuty} from './art/appearance.js';
+import {isFlagshipVersion} from './art/portrait-resolver.js';
 import {loadChibiFxBundle,loadMapleChibiRig,shouldUseChibiRig,warmChibiAssets} from './art/chibi-loader.js';
 import {resolveActorBrain} from './art/actor-brain.js';
 import type {CharacterVisualRig,Facing,PoiKind} from './art/chibi-types.js';
@@ -36,7 +38,7 @@ const pixiEnvReady=typeof window!=='undefined'&&WebGLRenderer?loadEnvironmentExt
 
 export type ActorHeadAnchor={x:number;y:number;visible:boolean};
 type Walker=WorkstationMotionState&{
- root:Container;shadow:Graphics;rig?:CharacterVisualRig;
+ root:Container;shadow:Graphics;rig?:CharacterVisualRig;requested?:string;lastLook?:string;fallback?:Graphics;
  badge:Container;badgeBg:Graphics;tag:Text;lastTag:string;lastBoost:boolean;
  id:string;stage:WorkstationStage;height:number;
  facing:Facing;walkingBack:boolean;path:NavPoint[];poiId:string|null;poiKind:PoiKind;poiFacing:Facing;socialPartnerId:string|null;lastPrimaryFx:string|null;nextRoamAt:number;
@@ -96,33 +98,40 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  }
 
  function mountActorRig(target:Walker,id:string){
-  const mountLegacy=()=>loadVillageCharacter(id).then(rig=>{
-   if(dead)return;
-   const adapter=new PaperDollRigAdapter(rig.character,rig.textures);
-   target.rig=adapter;
-   target.root.addChild(adapter.root);
+  if(target.requested===id)return;
+  target.requested=id;
+  if(target.lastLook===id&&target.rig)return;
+  const pending=()=>!dead&&target.requested===id;
+  const install=(rig:CharacterVisualRig)=>{
+   if(!pending()){rig.destroy();return;}
+   target.rig?.destroy();
+   target.fallback?.destroy();
+   delete target.fallback;
+   target.rig=rig;
+   target.lastLook=id;
+   target.root.addChild(rig.root);
    queueSync();
-  });
+  };
   const standIn=()=>{
-   if(dead)return;
-   // Never request the archived PaperDoll tree on a production cache miss.
-   const icon=new Graphics().roundRect(-35,-85,70,84,23).fill(0x56887d).circle(0,-103,42).fill(0xf0d5ac)
-    .circle(-11,-103,4).fill(0x304048).circle(11,-103,4).fill(0x304048);
-   target.root.addChild(icon);
-   const retry=()=>{if(!dead){icon.destroy();mountActorRig(target,id);}};
-   if(!navigator.onLine)window.addEventListener('online',retry,{once:true,signal:inputAbort.signal});
+   if(!pending())return;
+   // Retain a loaded outfit. A cold start has a small vector portrait until online.
+   if(!target.rig&&!target.fallback){
+    target.fallback=new Graphics().roundRect(-35,-85,70,84,23).fill(0x56887d).circle(0,-103,42).fill(0xf0d5ac)
+     .circle(-11,-103,4).fill(0x304048).circle(11,-103,4).fill(0x304048);
+    target.root.addChild(target.fallback);
+   }
+   const retry=()=>{if(pending()){delete target.requested;mountActorRig(target,id);}};
+   window.addEventListener('online',retry,{once:true,signal:inputAbort.signal});
    queueSync();
   };
   if(shouldUseChibiRig(id)){
    void Promise.all([loadMapleChibiRig(id),loadChibiFxBundle()]).then(([chibi,fx])=>{
-    if(dead)return;
-    const rig=new MapleChibiRig(chibi.data,chibi.textures,fx);
-    target.rig=rig;
-    target.root.addChild(rig.root);
-    queueSync();
+    if(pending())install(new MapleChibiRig(chibi.data,chibi.textures,fx));
    }).catch(standIn);
   }else{
-   void mountLegacy().catch(()=>{target.tag.text+=' · Art unavailable';});
+   void loadVillageCharacter(id).then(rig=>{
+    if(pending())install(new PaperDollRigAdapter(rig.character,rig.textures));
+   }).catch(standIn);
   }
  }
 
@@ -199,8 +208,9 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   for(const entry of decorProps.values())entry.prop.root.visible=entry.scene===scene;
   const present=new Set(items.filter(i=>i.slot).map(i=>i.id));for(const [id,o] of objects)if(!present.has(id)){o.back.destroy({children:true});o.front.destroy({children:true});objects.delete(id);}
   for(const i of items){if(!i.slot)continue;let object=objects.get(i.id);if(object&&object.kind!==i.kind){object.back.destroy({children:true});object.front.destroy({children:true});objects.delete(i.id);object=undefined;}if(!object){const backRes=furniture(i.kind,'back'),frontRes=furniture(i.kind,'front'),fx=new FurnitureDynamicFx(i.kind);backRes.node.addChild(fx.backFx);frontRes.node.addChild(fx.frontFx);object={kind:i.kind,slot:i.slot,back:backRes.node,front:frontRes.node,backSprite:backRes.sprite,frontSprite:frontRes.sprite,hasBack:backRes.key!==null,hasFront:frontRes.key!==null,fx};objects.set(i.id,object);world.addChild(object.back,object.front);for(const entry of [{node:object.back,key:backRes.key,side:'back' as const},{node:object.front,key:frontRes.key,side:'front' as const}]){if(!entry.key){entry.node.eventMode='none';continue;}entry.node.eventMode='static';entry.node.cursor='pointer';if(!textures.has(entry.key))entry.node.hitArea=hitKinds.includes(i.kind)?(workHits.get(entry.key)??{contains:()=>false}):furnitureHitArea(i.kind,entry.side);else if(!hitKinds.includes(i.kind))entry.node.hitArea=furnitureHitArea(i.kind,entry.side);entry.node.on('pointertap',()=>{if(!gestureMoved&&performance.now()>=suppressTapUntil)onFurniture?.(i.id);});}}object.slot=i.slot;const p=slotPoint(i.slot,chapter);object.back.position.set(p.x,p.y);object.front.position.set(p.x,p.y);object.back.zIndex=p.y-2;object.front.zIndex=p.y+2;object.back.eventMode=layout||!object.hasBack?'none':'static';object.front.eventMode=layout||!object.hasFront?'none':'static';}
-  const members=v.actors.filter(a=>a.location===scene);for(const [id,a] of walkers){a.root.visible=members.some(m=>m.id===id);a.badge.visible=a.root.visible;}
-  const placements=actorPlacements(v);for(const a of members){let w=walkers.get(a.id);if(!w){const root=new Container(),badge=new Container(),badgeBg=new Graphics(),tag=new Text({text:names[a.id]??a.id,style:{fontSize:12,fill:0xfff7ea,fontFamily:'PingFang SC, Microsoft YaHei, sans-serif',fontWeight:'600'}});tag.anchor.set(.5,0);badge.addChild(badgeBg,tag);labels.addChild(badge);world.addChild(root);const shadow=new Graphics().ellipse(4,5,38,9).fill({color:0x3b2a1d,alpha:.09}).ellipse(3,4,28,6.5).fill({color:0x3b2a1d,alpha:.14}).ellipse(1,3,17,4).fill({color:0x2c1e14,alpha:.22});root.addChild(shadow);root.eventMode='static';root.cursor='pointer';root.hitArea=actorHitArea(false);root.on('pointertap',()=>{if(!gestureMoved&&performance.now()>=suppressTapUntil)onSelect(a.id);});w={id:a.id,root,shadow,badge,badgeBg,tag,lastTag:'\0',lastBoost:false,stage:'idle',station:null,x:100,y:980,bx:100,by:980,tx:100,ty:980,activity:'idle',zone:'lounge',arrived:0,height:characterHeight(a.id,980),facing:'right',walkingBack:false,path:[],poiId:null,poiKind:null,poiFacing:'right',socialPartnerId:null,lastPrimaryFx:null,nextRoamAt:elapsed+1.4+(fnvHash(a.id)%240)/100};walkers.set(a.id,w);mountActorRig(w,a.id);}
+  const members=v.actors.filter(a=>a.location===scene&&visibleOnDuty(v,a.id));for(const [id,a] of walkers){a.root.visible=members.some(m=>m.id===id);a.badge.visible=a.root.visible;}
+  const placements=actorPlacements(v);for(const a of members){let w=walkers.get(a.id);if(!w){const root=new Container(),badge=new Container(),badgeBg=new Graphics(),tag=new Text({text:names[a.id]??a.id,style:{fontSize:12,fill:0xfff7ea,fontFamily:'PingFang SC, Microsoft YaHei, sans-serif',fontWeight:'600'}});tag.anchor.set(.5,0);badge.addChild(badgeBg,tag);labels.addChild(badge);world.addChild(root);const shadow=new Graphics().ellipse(4,5,38,9).fill({color:0x3b2a1d,alpha:.09}).ellipse(3,4,28,6.5).fill({color:0x3b2a1d,alpha:.14}).ellipse(1,3,17,4).fill({color:0x2c1e14,alpha:.22});root.addChild(shadow);root.eventMode='static';root.cursor='pointer';root.hitArea=actorHitArea(false);root.on('pointertap',()=>{if(!gestureMoved&&performance.now()>=suppressTapUntil)onSelect(a.id);});w={id:a.id,root,shadow,badge,badgeBg,tag,lastTag:'\0',lastBoost:false,stage:'idle',station:null,x:100,y:980,bx:100,by:980,tx:100,ty:980,activity:'idle',zone:'lounge',arrived:0,height:characterHeight(a.id,980),facing:'right',walkingBack:false,path:[],poiId:null,poiKind:null,poiFacing:'right',socialPartnerId:null,lastPrimaryFx:null,nextRoamAt:elapsed+1.4+(fnvHash(a.id)%240)/100};walkers.set(a.id,w);}
+   mountActorRig(w,rigId(v,a.id));
    w.root.visible=true;w.root.alpha=layout?.28:1;w.badge.visible=!layout;const r=v.office?.reservations[a.id];const placement=placements.find(p=>p.id===a.id)!,seated=placement.seated;
    w.height=characterHeight(a.id,placement.y);
    const targetChanged=w.bx!==placement.x||w.by!==placement.y;
@@ -218,7 +228,8 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    }
    w.root.renderable=true;w.root.eventMode=layout?'none':'static';
    const bonus=latestCapacity?.[a.id]?.activeEfficiency??0,boost=seated&&bonus>0?` ✦+${Math.round(bonus*100)}%`:'',tired=a.energy<35?' ⚡':'';
-   const hasBoost=!!boost,tagText=seated&&r?.zone==='meeting'?(names[a.id]??a.id)+tired:(names[a.id]??a.id)+(seated?(english?(camDisplay.scale<.6?'\n':' · ')+(r!.zone==='work'?'Work':'Meet')+boost:r!.zone==='work'?(camDisplay.scale<.6?'\n电脑':' · 电脑')+boost:(camDisplay.scale<.6?'\n会议':' · 会议')):'')+tired;
+   const label=(a.id==='bluewhale_flash'?'Flash':names[a.id]??a.id)+(v.campaign?.duty&&isFlagshipVersion(a.id,a.version)?' ★':'');
+   const hasBoost=!!boost,tagText=seated&&r?.zone==='meeting'?label+tired:label+(seated?(english?(camDisplay.scale<.6?'\n':' · ')+(r!.zone==='work'?'Work':'Meet')+boost:r!.zone==='work'?(camDisplay.scale<.6?'\n电脑':' · 电脑')+boost:(camDisplay.scale<.6?'\n会议':' · 会议')):'')+tired;
    if(tagText!==w.lastTag||hasBoost!==w.lastBoost){
     w.lastTag=tagText;w.lastBoost=hasBoost;w.tag.text=tagText;
     const tw=Math.max(44,w.tag.width),th=Math.max(14,w.tag.height);w.badgeBg.clear().roundRect(-tw/2-8,-2,tw+16,th+4,9).fill({color:0x2e231b,alpha:.84}).stroke({color:hasBoost?0xe2be78:0xb89664,width:1,alpha:.78});

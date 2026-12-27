@@ -1,5 +1,5 @@
 import {Icon} from './icons.js';
-import {characterPosters} from './character-profiles.js';
+import {castPosters as characterPosters} from './character-profiles.js';
 import {emotionForEmote,resolveExpressionAvatarArt} from './art/portrait-resolver.js';
 import {names} from './presentation.js';
 import {EmoteBadge} from './stage-chatter.js';

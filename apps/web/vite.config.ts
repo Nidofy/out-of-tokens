@@ -57,6 +57,7 @@ export default defineConfig(async ({command})=>{
    return ['', '-night'].map(s=>root+id+s+'.webp').filter(f=>deferredAssets.includes(f));
  });
  const looks:Record<string,string[]>={};
+ const sockets:Record<string,{topper:string|null}>=JSON.parse(readFileSync('public/art/arena/appearance-toppers.json','utf8')).byAppearanceId;
  for(const f of deferredAssets){
    const id=f.match(/^art\/(?:chibi\/characters\/([a-z0-9_]+)\/[^/]+\.(?:json|webp)|portraits\/avatars\/([a-z0-9_]+)\.webp)$/);
    if(id)(looks[id[1]??id[2]!]??=[]).push(f);
@@ -65,13 +66,16 @@ export default defineConfig(async ({command})=>{
  const byActor=new Map<string,number>();
  const addLook=(key:string,id:string,files:string[])=>{
     looks[key]=[...new Set(files.filter(f=>deferredAssets.includes(f)))];
+    if(id==='gpt_astra_star')id='gpt';
     owner[key]=id;
     byActor.set(id,Math.max(byActor.get(id)??0,bytes(looks[key]!)));
  };
  for(const f of deferredAssets){
    const match=f.match(/^art\/portraits\/base\/([a-z0-9_]+)\.webp$/);
    if(!match)continue;
-   const id=match[1]!,shared=looks[id]??[];
+   const id=match[1]!,shared=[...(looks[id]??[])];
+   const socket=sockets[id==='gpt'?'gpt_astra_dragon':id==='gpt_astra_star'?id:id+'_base'];
+   if(socket?.topper)shared.push('art/'+socket.topper);
    addLook(id,id,[...shared,f]);
    const extra=f.replace('/base/','/flagship/');
    if(deferredAssets.includes(extra))addLook(id+'_flagship',id,[...shared,extra]);

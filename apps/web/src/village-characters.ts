@@ -3,6 +3,7 @@ import type {Character,Expression,Pose} from './art/types.js';
 import {actorIds} from './studio-ui.js';
 export interface VillageRig {character:Character;textures:Map<string,Texture>}
 export const characterCalibration:Record<string,{scale:number;headY?:number}>={
+ gpt_sol:{scale:.905},
  bluewhale:{scale:1.01},
  qwen:{scale:1},
  llama:{scale:1.03},

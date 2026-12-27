@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "engineVersion": "0.18.5",
   "contentVersion": "m7-handover",
-  "contentHash": "1f7a42d4fd8f49958cf9b4f1e5b8eee0438d4ee022274356861cd3d25b7938cc",
-  "rulesHash": "41c0565b9783994f6cfdb49ed904cd5f87b13ab6a51778fdb852953266b420ad",
+  "contentHash": "0380bf4589d6f630e9f17b3ec7cd92e22234440c1b1af4c47981ee7c73aea530",
+  "rulesHash": "7dc5d6b5edcaa866ebd51cede2cd3926cdf402ee6b084f460851adea9020604c",
   "seed": 2,
   "migrationVersion": 2,
   "baseSnapshotHash": "1fb1a0e96a8520dfb229c29abdc233d9f5612cdf318ffd5b78e08fe4d95541af",
@@ -216,7 +216,7 @@
     }
   },
   "commands": [],
-  "stateHash": "ab16f69d720e2e8d99863772a9853c61fd08d53b11861cdb9736457d6bfe86ee",
+  "stateHash": "e84335c55e2826a9b14392e148bed4b4f9e37b4bcf7585ba886c93430fa34e26",
   "snapshot": {
     "seed": 2,
     "cash": 5440.52,
@@ -286,13 +286,17 @@
         "llama.3",
         "mistral.7b",
         "gpt.3.5",
-        "claude.haiku",
+        "claude.sonnet_35",
         "kimi.1.5",
         "gemini.flash",
         "grok.base",
         "glm.base",
         "minimax.base",
-        "seedance.base"
+        "seedance.base",
+        "sol.1",
+        "opus.55",
+        "neon.n1",
+        "flash.v1"
       ],
       "relations": {
         "bluewhale": {
@@ -331,5 +335,5 @@
       "endless": false
     }
   },
-  "snapshotHash": "50ae988a150ba27917221cef5146994fcdd7fabd7896fd05f25877b6d74d909a"
+  "snapshotHash": "501b058f87c8bb48b60d42f9bc66c4dbed87b21c9d6c766ec8993673d7bf436d"
 }

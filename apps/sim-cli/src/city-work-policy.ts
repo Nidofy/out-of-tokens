@@ -197,7 +197,7 @@ function night(v:View,policy:Policy):Command|undefined{
     const hungry=free.filter(a=>p.relations[a.id]!.hunger>=(policy==='warm'?50:60));
     const next=v.liquidCash-reserve(v)>=30?hungry[0]:undefined;
     if(next)return p.scene===next.location?campaign('meal',next.id):visit(next.location);
-    const student=free.find(a=>a.location==='library'&&a.energy>=45);
+    const student=free.find(a=>a.location==='library'&&a.energy>=45&&(!p.duty||p.duty.front.includes(a.id)));
     if(student&&p.research<36)return p.scene==='library'?campaign('study',student.id):visit('library');
 }
 function supply(v:View):Command|undefined{

@@ -14,6 +14,13 @@ export const characterPosters:Record<string,{sWord:string;themeColor:string;tagl
  seedance:{sWord:'Storyboard',themeColor:'#2C7A7B',tagline:['每个镜头都有明确用途','Every shot has a purpose.'],mirror:true},
  glm:{sWord:'Silence',themeColor:'#4A4E57',tagline:['先搭框架，再落细节','A quiet moment, with you.'],mirror:false}
 };
+export const castPosters:typeof characterPosters={
+ ...characterPosters,
+ gpt_sol:{sWord:'Sunny',themeColor:'#278469',tagline:['一口气做完小订单','Small briefs, quick turnarounds.'],mirror:false},
+ claude_opus:{sWord:'Source',themeColor:'#994f39',tagline:['结论要追得到出处','Trace every claim to its source.'],mirror:false},
+ gemini_neon:{sWord:'Spectrum',themeColor:'#5754aa',tagline:['深蓝幕布后的剪辑师','An editor behind a midnight curtain.'],mirror:false},
+ bluewhale_flash:{sWord:'Spark',themeColor:'#326b9a',tagline:['米饭还热，测试已经跑完','Tests done while the rice is hot.'],mirror:false}
+};
 const advancedPortraits:Readonly<Record<string,string>>={bluewhale:'bluewhale.r1',qwen:'qwen.qwq',llama:'llama.3.1',mistral:'mistral.large',gpt:'gpt.4o',claude:'claude.sonnet',kimi:'kimi.k2',gemini:'gemini.pro',grok:'grok.3',glm:'glm.plus',minimax:'minimax.01',seedance:'seedance.pro'};
 export function stageBPortrait(characterId:string):string|null{
  const id=Object.hasOwn(advancedPortraits,characterId)?advancedPortraits[characterId]:undefined;
@@ -29,11 +36,15 @@ export function versionDelta(preview:Version,baseline:Version){
  return {price:delta(preview.price,baseline.price),speed:delta(preview.speed,baseline.speed),stability:delta(preview.stability,baseline.stability),context:delta(preview.context,baseline.context),skills:Object.fromEntries(Object.keys(baseline.skills).map(k=>[k,delta(preview.skills[k as keyof Version['skills']],baseline.skills[k as keyof Version['skills']])])) as Version['skills']};
 }
 export function recruitmentBlock(view:Pick<GameView,'actors'|'cash'|'reputation'|'campaign'>,recruit:{character:string;minChapter?:number;cost:number;reputation:number},locked=false){
- return view.actors.some(a=>a.id===recruit.character)?'recruited':locked?'locked':(view.campaign?.chapter??0)<(recruit.minChapter??0)?'chapter':view.cash<recruit.cost?'cash':view.reputation<recruit.reputation?'reputation':null;
+ return view.actors.some(a=>a.id===recruit.character)?'recruited':locked?'locked':(view.campaign?.chapter??0)<(recruit.minChapter??0)?'chapter':view.cash<recruit.cost?'cash':view.reputation<recruit.reputation&&!view.campaign?.invitations?.includes(recruit.character)?'reputation':null;
 }
 export const recruitmentReasons={recruited:['已入驻','Recruited'],locked:['请先处理当前状态','Resolve the current state first'],chapter:['章节未开放','Chapter not unlocked'],cash:['现金不足','Not enough cash'],reputation:['声望不足','Not enough reputation']} as const;
 // Editorial copy based on GDD §5.4; traits here do not grant mechanical bonuses.
 export const characterProfiles:Record<string,[string,string]>={
+ gpt_sol:['她把短单记在手腕的便签上。姐姐教她先把交付物念一遍，跑得再快也能记得终点。','She keeps quick jobs on her wrist. Her sister taught her to read the deliverables aloud before sprinting.'],
+ claude_opus:['她的书签按论据排列。审校到最后一行，才肯在报告上签字。','Her bookmarks are indexed by evidence. She signs a report only after checking its last line.'],
+ gemini_neon:['预演中最安静的那一个，能从一帧跳动里发现素材的破绽。','Quiet in rehearsal, she can spot a broken transition in a single frame.'],
+ bluewhale_flash:['饭团摆到桌角，就要开跑了。跟着师姐学会反思后，她偶尔愿意慢一点，换一条漂亮的解法。','A rice ball on the desk starts her sprint. After learning reflection she sometimes slows down to find an elegant solution.'],
  gemini:['她把文字、图像和声音摊在同一张桌上，寻找彼此遗漏的线索。演示前会先检查每一种材料是否服务于同一个目标。','She lays text, images and audio on the same desk, looking for clues each medium missed. Before a demo, she checks that every piece serves the same goal.'],
  grok:['总会从意想不到的角度追问一句。她的幽默能活跃讨论，但交付前仍愿意把大胆想法逐条对照验收清单。','She asks questions from unexpected angles. Her humor livens up discussions, but before delivery she checks bold ideas against the acceptance list.'],
  glm:['她喜欢先搭一个清楚的框架，再把零散信息放进去。遇到含糊的中文需求，会耐心把边界问明白。','She builds a clear framework before fitting the details into it. When a Chinese brief is ambiguous, she patiently asks where its boundaries lie.'],

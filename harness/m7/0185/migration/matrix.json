@@ -1,0 +1,1678 @@
+{
+  "source": "0.18.0",
+  "engineVersion": "0.18.5",
+  "contentHash": "0380bf4589d6f630e9f17b3ec7cd92e22234440c1b1af4c47981ee7c73aea530",
+  "rulesHash": "7dc5d6b5edcaa866ebd51cede2cd3926cdf402ee6b084f460851adea9020604c",
+  "seed": 710011,
+  "prefix": "harness/m7/0185/old12/commands.json",
+  "cases": [
+    {
+      "name": "unrecruited",
+      "prefixLength": 0,
+      "tail": [],
+      "sourceTextHash": "77779bb727007cb5a2789a9c400f99da3951c409321a76a1f336aadcbf91ff92",
+      "sourceStateHash": "46e67eb8b90eb1335ba120fff19ab4dee8cac5fddde4a06ab068f114184da45f",
+      "targetStateHash": "432afd84312abf6149c0a14490d3916b41e21f2276132f0d5e980cf12b75f063",
+      "reimport": "432afd84312abf6149c0a14490d3916b41e21f2276132f0d5e980cf12b75f063",
+      "chapter": 0,
+      "slot": 0,
+      "before": {
+        "bluewhale": "bluewhale.v3",
+        "qwen": "qwen.2.5",
+        "llama": "llama.3",
+        "mistral": "mistral.7b"
+      },
+      "after": {
+        "bluewhale": "bluewhale.v3",
+        "qwen": "qwen.2.5",
+        "llama": "llama.3",
+        "mistral": "mistral.7b"
+      },
+      "paidBefore": [],
+      "paidAfter": [],
+      "invitations": [],
+      "roster": [
+        "bluewhale",
+        "qwen",
+        "llama",
+        "mistral",
+        "gpt",
+        "claude",
+        "kimi",
+        "gemini",
+        "grok",
+        "glm",
+        "minimax",
+        "seedance"
+      ],
+      "front": [
+        "bluewhale",
+        "qwen",
+        "llama",
+        "mistral"
+      ],
+      "office": {},
+      "phases": [],
+      "demos": [],
+      "trainingBefore": {},
+      "trainingAfter": {},
+      "lastReceipt": null,
+      "unfinished": [],
+      "same": {
+        "clock": true,
+        "offices": true,
+        "ledger": true,
+        "resources": true,
+        "city": true,
+        "rng": true,
+        "jobs": true,
+        "reimport": true,
+        "browser": true
+      }
+    },
+    {
+      "name": "base-only",
+      "prefixLength": 210,
+      "tail": [],
+      "sourceTextHash": "d034a749efa9c4f03ca896970d865d6967bf590cac423588d1cec2b717a84abc",
+      "sourceStateHash": "cd726816582f91371d7ba0c445be906c2ecf96e948bce9631cbac2e1f47652cf",
+      "targetStateHash": "1c6d7e0bf46c2010538033e20182dd9743dc7141be7179239a96d69fbbd415ce",
+      "reimport": "1c6d7e0bf46c2010538033e20182dd9743dc7141be7179239a96d69fbbd415ce",
+      "chapter": 2,
+      "slot": 73,
+      "before": {
+        "bluewhale": "bluewhale.v3",
+        "qwen": "qwen.2.5",
+        "llama": "llama.3",
+        "mistral": "mistral.7b",
+        "gpt": "gpt.3.5",
+        "kimi": "kimi.1.5",
+        "claude": "claude.haiku"
+      },
+      "after": {
+        "bluewhale": "bluewhale.v3",
+        "qwen": "qwen.2.5",
+        "llama": "llama.3",
+        "mistral": "mistral.7b",
+        "gpt": "gpt.3.5",
+        "kimi": "kimi.1.5",
+        "claude": "claude.sonnet_35"
+      },
+      "paidBefore": [],
+      "paidAfter": [],
+      "invitations": [],
+      "roster": [
+        "bluewhale",
+        "qwen",
+        "llama",
+        "mistral",
+        "gpt",
+        "claude",
+        "kimi",
+        "gemini",
+        "grok",
+        "glm",
+        "minimax",
+        "seedance"
+      ],
+      "front": [
+        "llama",
+        "gpt",
+        "bluewhale",
+        "qwen",
+        "mistral",
+        "kimi",
+        "claude"
+      ],
+      "office": {
+        "gpt": {
+          "item": "f6",
+          "seat": 0,
+          "zone": "work",
+          "job": "72-3"
+        },
+        "llama": {
+          "item": "f9",
+          "seat": 0,
+          "zone": "work",
+          "job": "72-3"
+        }
+      },
+      "phases": [
+        {
+          "id": "72-3",
+          "phase": 0,
+          "quality": 0,
+          "status": "working",
+          "progress": 10.37,
+          "team": [
+            {
+              "character": "gpt",
+              "role": "worker",
+              "mode": "cloud"
+            },
+            {
+              "character": "llama",
+              "role": "worker",
+              "mode": "local"
+            }
+          ]
+        }
+      ],
+      "demos": [],
+      "trainingBefore": {},
+      "trainingAfter": {},
+      "lastReceipt": {
+        "bluewhale": [
+          "DeepSeek V3"
+        ],
+        "kimi": [
+          "Kimi K1.5"
+        ],
+        "qwen": [
+          "Qwen 2.5"
+        ],
+        "claude": [
+          "Claude 3 Haiku"
+        ]
+      },
+      "unfinished": [
+        [
+          "72-3:0",
+          [
+            [
+              "gpt",
+              [
+                "worker"
+              ],
+              [
+                "GPT 3.5"
+              ]
+            ],
+            [
+              "llama",
+              [
+                "worker"
+              ],
+              [
+                "Llama 3"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "same": {
+        "clock": true,
+        "offices": true,
+        "ledger": true,
+        "resources": true,
+        "city": true,
+        "rng": true,
+        "jobs": true,
+        "reimport": true,
+        "browser": true
+      }
+    },
+    {
+      "name": "paid-downgrade",
+      "prefixLength": 210,
+      "tail": [
+        {
+          "type": "advance"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "qwen"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "kimi"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "claude"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "campaign",
+          "action": "unlock",
+          "id": "claude.sonnet"
+        },
+        {
+          "type": "campaign",
+          "action": "switch",
+          "id": "claude",
+          "target": "claude.sonnet"
+        },
+        {
+          "type": "campaign",
+          "action": "switch",
+          "id": "claude",
+          "target": "claude.haiku"
+        }
+      ],
+      "sourceTextHash": "20501d86a13976964fd8b2cec80915e80ffab5747f438ac777bb2d6af4bbd721",
+      "sourceStateHash": "ce1b3eb8a438253a053f861bcd75ee203c8f5ecc4351faec322e59af054c52ea",
+      "targetStateHash": "1319355d8550e531cfa8257c80f9d01e5ece0035252cc64ef9c65f602d810fba",
+      "reimport": "1319355d8550e531cfa8257c80f9d01e5ece0035252cc64ef9c65f602d810fba",
+      "chapter": 2,
+      "slot": 75,
+      "before": {
+        "bluewhale": "bluewhale.v3",
+        "qwen": "qwen.2.5",
+        "llama": "llama.3",
+        "mistral": "mistral.7b",
+        "gpt": "gpt.3.5",
+        "kimi": "kimi.1.5",
+        "claude": "claude.haiku"
+      },
+      "after": {
+        "bluewhale": "bluewhale.v3",
+        "qwen": "qwen.2.5",
+        "llama": "llama.3",
+        "mistral": "mistral.7b",
+        "gpt": "gpt.3.5",
+        "kimi": "kimi.1.5",
+        "claude": "claude.sonnet_35"
+      },
+      "paidBefore": [
+        "claude.sonnet"
+      ],
+      "paidAfter": [
+        "claude.sonnet_55"
+      ],
+      "invitations": [
+        "claude_haiku"
+      ],
+      "roster": [
+        "bluewhale",
+        "qwen",
+        "llama",
+        "mistral",
+        "gpt",
+        "claude",
+        "kimi",
+        "gemini",
+        "grok",
+        "glm",
+        "minimax",
+        "seedance"
+      ],
+      "front": [
+        "llama",
+        "gpt",
+        "bluewhale",
+        "qwen",
+        "mistral",
+        "kimi",
+        "claude"
+      ],
+      "office": {
+        "gpt": {
+          "item": "f6",
+          "seat": 0,
+          "zone": "work",
+          "job": "72-3"
+        },
+        "llama": {
+          "item": "f9",
+          "seat": 0,
+          "zone": "work",
+          "job": "72-3"
+        }
+      },
+      "phases": [
+        {
+          "id": "72-3",
+          "phase": 0,
+          "quality": 0,
+          "status": "working",
+          "progress": 25.97,
+          "team": [
+            {
+              "character": "gpt",
+              "role": "worker",
+              "mode": "cloud"
+            },
+            {
+              "character": "llama",
+              "role": "worker",
+              "mode": "local"
+            }
+          ]
+        }
+      ],
+      "demos": [],
+      "trainingBefore": {},
+      "trainingAfter": {},
+      "lastReceipt": {
+        "bluewhale": [
+          "DeepSeek V3"
+        ],
+        "kimi": [
+          "Kimi K1.5"
+        ],
+        "qwen": [
+          "Qwen 2.5"
+        ],
+        "claude": [
+          "Claude 3 Haiku"
+        ]
+      },
+      "unfinished": [
+        [
+          "72-3:0",
+          [
+            [
+              "gpt",
+              [
+                "worker"
+              ],
+              [
+                "GPT 3.5"
+              ]
+            ],
+            [
+              "llama",
+              [
+                "worker"
+              ],
+              [
+                "Llama 3"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "same": {
+        "clock": true,
+        "offices": true,
+        "ledger": true,
+        "resources": true,
+        "city": true,
+        "rng": true,
+        "jobs": true,
+        "reimport": true,
+        "browser": true
+      }
+    },
+    {
+      "name": "training",
+      "prefixLength": 210,
+      "tail": [
+        {
+          "type": "advance"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "qwen"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "kimi"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "claude"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "campaign",
+          "action": "unlock",
+          "id": "kimi.k2"
+        },
+        {
+          "type": "campaign",
+          "action": "switch",
+          "id": "kimi",
+          "target": "kimi.k2"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "qwen"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "kimi"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "claude"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "campaign",
+          "action": "train",
+          "id": "kimi",
+          "target": "reason"
+        }
+      ],
+      "sourceTextHash": "ce2421ca5b9396787246d5594ddbb8f66bcd0d182d8f85a59883059d1fa6cdff",
+      "sourceStateHash": "040d847437a454d0f7fa67718ed2369c9d2bb1ef26cf0901b415b1a8f8f6fb8e",
+      "targetStateHash": "710055b0c7dc2444552f0dcee1c121b7215a1d42da454520f0918fd9044dee9d",
+      "reimport": "710055b0c7dc2444552f0dcee1c121b7215a1d42da454520f0918fd9044dee9d",
+      "chapter": 2,
+      "slot": 76,
+      "before": {
+        "bluewhale": "bluewhale.v3",
+        "qwen": "qwen.2.5",
+        "llama": "llama.3",
+        "mistral": "mistral.7b",
+        "gpt": "gpt.3.5",
+        "kimi": "kimi.k2",
+        "claude": "claude.haiku"
+      },
+      "after": {
+        "bluewhale": "bluewhale.v3",
+        "qwen": "qwen.2.5",
+        "llama": "llama.3",
+        "mistral": "mistral.7b",
+        "gpt": "gpt.3.5",
+        "kimi": "kimi.long",
+        "claude": "claude.sonnet_35"
+      },
+      "paidBefore": [
+        "kimi.k2"
+      ],
+      "paidAfter": [
+        "kimi.long"
+      ],
+      "invitations": [
+        "kimi_k2"
+      ],
+      "roster": [
+        "bluewhale",
+        "qwen",
+        "llama",
+        "mistral",
+        "gpt",
+        "claude",
+        "kimi",
+        "gemini",
+        "grok",
+        "glm",
+        "minimax",
+        "seedance"
+      ],
+      "front": [
+        "llama",
+        "gpt",
+        "kimi",
+        "bluewhale",
+        "qwen",
+        "mistral",
+        "claude"
+      ],
+      "office": {
+        "gpt": {
+          "item": "f6",
+          "seat": 0,
+          "zone": "work",
+          "job": "72-3"
+        },
+        "llama": {
+          "item": "f9",
+          "seat": 0,
+          "zone": "work",
+          "job": "72-3"
+        }
+      },
+      "phases": [
+        {
+          "id": "72-3",
+          "phase": 0,
+          "quality": 0,
+          "status": "working",
+          "progress": 25.97,
+          "team": [
+            {
+              "character": "gpt",
+              "role": "worker",
+              "mode": "cloud"
+            },
+            {
+              "character": "llama",
+              "role": "worker",
+              "mode": "local"
+            }
+          ]
+        }
+      ],
+      "demos": [],
+      "trainingBefore": {
+        "kimi": {
+          "training": {
+            "until": 84,
+            "version": "kimi.k2",
+            "skill": "reason"
+          },
+          "bonuses": {}
+        }
+      },
+      "trainingAfter": {
+        "kimi": {
+          "training": {
+            "until": 84,
+            "version": "kimi.long",
+            "skill": "reason"
+          },
+          "bonuses": {}
+        }
+      },
+      "lastReceipt": {
+        "bluewhale": [
+          "DeepSeek V3"
+        ],
+        "kimi": [
+          "Kimi K1.5"
+        ],
+        "qwen": [
+          "Qwen 2.5"
+        ],
+        "claude": [
+          "Claude 3 Haiku"
+        ]
+      },
+      "unfinished": [
+        [
+          "72-3:0",
+          [
+            [
+              "gpt",
+              [
+                "worker"
+              ],
+              [
+                "GPT 3.5"
+              ]
+            ],
+            [
+              "llama",
+              [
+                "worker"
+              ],
+              [
+                "Llama 3"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "same": {
+        "clock": true,
+        "offices": true,
+        "ledger": true,
+        "resources": true,
+        "city": true,
+        "rng": true,
+        "jobs": true,
+        "reimport": true,
+        "browser": true
+      }
+    },
+    {
+      "name": "trained",
+      "prefixLength": 210,
+      "tail": [
+        {
+          "type": "advance"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "qwen"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "kimi"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "claude"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "campaign",
+          "action": "unlock",
+          "id": "kimi.k2"
+        },
+        {
+          "type": "campaign",
+          "action": "switch",
+          "id": "kimi",
+          "target": "kimi.k2"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "qwen"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "kimi"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "claude"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "campaign",
+          "action": "train",
+          "id": "kimi",
+          "target": "reason"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        }
+      ],
+      "sourceTextHash": "6a72362c8a1d00c0673e21fd842f3e616fab4c77a1c1d3cef6c19e68937c6485",
+      "sourceStateHash": "459d7d32023cff9b1d1957e40642eb12af01cad9b045801882e5cb6d43e21836",
+      "targetStateHash": "a5f4c90cca380ba9bfa99123dbf79a9db86feb22349eee36ae547a725b7cf694",
+      "reimport": "a5f4c90cca380ba9bfa99123dbf79a9db86feb22349eee36ae547a725b7cf694",
+      "chapter": 2,
+      "slot": 84,
+      "before": {
+        "bluewhale": "bluewhale.v3",
+        "qwen": "qwen.2.5",
+        "llama": "llama.3",
+        "mistral": "mistral.7b",
+        "gpt": "gpt.3.5",
+        "kimi": "kimi.k2",
+        "claude": "claude.haiku"
+      },
+      "after": {
+        "bluewhale": "bluewhale.v3",
+        "qwen": "qwen.2.5",
+        "llama": "llama.3",
+        "mistral": "mistral.7b",
+        "gpt": "gpt.3.5",
+        "kimi": "kimi.long",
+        "claude": "claude.sonnet_35"
+      },
+      "paidBefore": [
+        "kimi.k2"
+      ],
+      "paidAfter": [
+        "kimi.long"
+      ],
+      "invitations": [
+        "kimi_k2"
+      ],
+      "roster": [
+        "bluewhale",
+        "qwen",
+        "llama",
+        "mistral",
+        "gpt",
+        "claude",
+        "kimi",
+        "gemini",
+        "grok",
+        "glm",
+        "minimax",
+        "seedance"
+      ],
+      "front": [
+        "llama",
+        "gpt",
+        "bluewhale",
+        "qwen",
+        "mistral",
+        "kimi",
+        "claude"
+      ],
+      "office": {
+        "gpt": {
+          "item": "f6",
+          "seat": 0,
+          "zone": "work",
+          "job": "72-3"
+        },
+        "llama": {
+          "item": "f9",
+          "seat": 0,
+          "zone": "work",
+          "job": "72-3"
+        }
+      },
+      "phases": [
+        {
+          "id": "72-3",
+          "phase": 0,
+          "quality": 76.5,
+          "status": "review",
+          "progress": 26,
+          "team": [
+            {
+              "character": "gpt",
+              "role": "worker",
+              "mode": "cloud"
+            },
+            {
+              "character": "llama",
+              "role": "worker",
+              "mode": "local"
+            }
+          ]
+        }
+      ],
+      "demos": [],
+      "trainingBefore": {
+        "kimi": {
+          "training": null,
+          "bonuses": {
+            "kimi.k2": {
+              "reason": 1
+            }
+          }
+        }
+      },
+      "trainingAfter": {
+        "kimi": {
+          "training": null,
+          "bonuses": {
+            "kimi.long": {
+              "reason": 1
+            }
+          }
+        }
+      },
+      "lastReceipt": {
+        "bluewhale": [
+          "DeepSeek V3"
+        ],
+        "kimi": [
+          "Kimi K1.5"
+        ],
+        "qwen": [
+          "Qwen 2.5"
+        ],
+        "claude": [
+          "Claude 3 Haiku"
+        ]
+      },
+      "unfinished": [
+        [
+          "72-3:0",
+          [
+            [
+              "gpt",
+              [
+                "worker"
+              ],
+              [
+                "GPT 3.5"
+              ]
+            ],
+            [
+              "llama",
+              [
+                "worker"
+              ],
+              [
+                "Llama 3"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "same": {
+        "clock": true,
+        "offices": true,
+        "ledger": true,
+        "resources": true,
+        "city": true,
+        "rng": true,
+        "jobs": true,
+        "reimport": true,
+        "browser": true
+      }
+    },
+    {
+      "name": "review",
+      "prefixLength": 210,
+      "tail": [
+        {
+          "type": "advance"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "qwen"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "kimi"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "claude"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        }
+      ],
+      "sourceTextHash": "affba515dd1efb208e53601539c85fe489a20f4e38309c0b1dd88e1efe3a2d1f",
+      "sourceStateHash": "f90ac3dbf622c63e824275d8d93f3dc6b1f8c5da41c39aeecb5e2301d2180f3c",
+      "targetStateHash": "4bc2921401890e0cfa6c06def17efa3c99fad4e34908bb14e1f4e6eef491b6b9",
+      "reimport": "4bc2921401890e0cfa6c06def17efa3c99fad4e34908bb14e1f4e6eef491b6b9",
+      "chapter": 2,
+      "slot": 77,
+      "before": {
+        "bluewhale": "bluewhale.v3",
+        "qwen": "qwen.2.5",
+        "llama": "llama.3",
+        "mistral": "mistral.7b",
+        "gpt": "gpt.3.5",
+        "kimi": "kimi.1.5",
+        "claude": "claude.haiku"
+      },
+      "after": {
+        "bluewhale": "bluewhale.v3",
+        "qwen": "qwen.2.5",
+        "llama": "llama.3",
+        "mistral": "mistral.7b",
+        "gpt": "gpt.3.5",
+        "kimi": "kimi.1.5",
+        "claude": "claude.sonnet_35"
+      },
+      "paidBefore": [],
+      "paidAfter": [],
+      "invitations": [],
+      "roster": [
+        "bluewhale",
+        "qwen",
+        "llama",
+        "mistral",
+        "gpt",
+        "claude",
+        "kimi",
+        "gemini",
+        "grok",
+        "glm",
+        "minimax",
+        "seedance"
+      ],
+      "front": [
+        "llama",
+        "gpt",
+        "bluewhale",
+        "qwen",
+        "mistral",
+        "kimi",
+        "claude"
+      ],
+      "office": {
+        "gpt": {
+          "item": "f6",
+          "seat": 0,
+          "zone": "work",
+          "job": "72-3"
+        },
+        "llama": {
+          "item": "f9",
+          "seat": 0,
+          "zone": "work",
+          "job": "72-3"
+        }
+      },
+      "phases": [
+        {
+          "id": "72-3",
+          "phase": 0,
+          "quality": 76.5,
+          "status": "review",
+          "progress": 26,
+          "team": [
+            {
+              "character": "gpt",
+              "role": "worker",
+              "mode": "cloud"
+            },
+            {
+              "character": "llama",
+              "role": "worker",
+              "mode": "local"
+            }
+          ]
+        }
+      ],
+      "demos": [],
+      "trainingBefore": {},
+      "trainingAfter": {},
+      "lastReceipt": {
+        "bluewhale": [
+          "DeepSeek V3"
+        ],
+        "kimi": [
+          "Kimi K1.5"
+        ],
+        "qwen": [
+          "Qwen 2.5"
+        ],
+        "claude": [
+          "Claude 3 Haiku"
+        ]
+      },
+      "unfinished": [
+        [
+          "72-3:0",
+          [
+            [
+              "gpt",
+              [
+                "worker"
+              ],
+              [
+                "GPT 3.5"
+              ]
+            ],
+            [
+              "llama",
+              [
+                "worker"
+              ],
+              [
+                "Llama 3"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "same": {
+        "clock": true,
+        "offices": true,
+        "ledger": true,
+        "resources": true,
+        "city": true,
+        "rng": true,
+        "jobs": true,
+        "reimport": true,
+        "browser": true
+      }
+    },
+    {
+      "name": "computer",
+      "prefixLength": 210,
+      "tail": [
+        {
+          "type": "advance"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "qwen"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "kimi"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "claude"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "deliver",
+          "job": "72-3"
+        },
+        {
+          "type": "campaign",
+          "action": "unlock",
+          "id": "gpt.4o"
+        },
+        {
+          "type": "campaign",
+          "action": "switch",
+          "id": "gpt",
+          "target": "gpt.4o"
+        },
+        {
+          "type": "accept",
+          "job": "76-3"
+        },
+        {
+          "type": "assign",
+          "job": "76-3",
+          "team": [
+            {
+              "character": "qwen",
+              "role": "worker",
+              "mode": "local"
+            },
+            {
+              "character": "gpt",
+              "role": "planner",
+              "mode": "cloud"
+            }
+          ]
+        }
+      ],
+      "sourceTextHash": "e12bc9903b69aed74d37e0b844cc8f16f10f9d665438298f3a119555c0367d81",
+      "sourceStateHash": "be73e0e6ef80f89efedb43741140b333c2d675db6df1ac13214388402a0b0e0a",
+      "targetStateHash": "8aa0d01e353022a0068aa2c29ca482cdda5a7f3948cb260c60fa1161e50f52df",
+      "reimport": "8aa0d01e353022a0068aa2c29ca482cdda5a7f3948cb260c60fa1161e50f52df",
+      "chapter": 2,
+      "slot": 77,
+      "before": {
+        "bluewhale": "bluewhale.v3",
+        "qwen": "qwen.2.5",
+        "llama": "llama.3",
+        "mistral": "mistral.7b",
+        "gpt": "gpt.4o",
+        "kimi": "kimi.1.5",
+        "claude": "claude.haiku"
+      },
+      "after": {
+        "bluewhale": "bluewhale.v3",
+        "qwen": "qwen.2.5",
+        "llama": "llama.3",
+        "mistral": "mistral.7b",
+        "gpt": "gpt.astra_63",
+        "kimi": "kimi.1.5",
+        "claude": "claude.sonnet_35"
+      },
+      "paidBefore": [
+        "gpt.4o"
+      ],
+      "paidAfter": [
+        "gpt.astra_63"
+      ],
+      "invitations": [],
+      "roster": [
+        "bluewhale",
+        "qwen",
+        "llama",
+        "mistral",
+        "gpt",
+        "claude",
+        "kimi",
+        "gemini",
+        "grok",
+        "glm",
+        "minimax",
+        "seedance"
+      ],
+      "front": [
+        "qwen",
+        "gpt",
+        "bluewhale",
+        "llama",
+        "mistral",
+        "kimi",
+        "claude"
+      ],
+      "office": {
+        "qwen": {
+          "item": "f1",
+          "seat": 0,
+          "zone": "work",
+          "job": "76-3"
+        },
+        "gpt": {
+          "item": "f2",
+          "seat": 0,
+          "zone": "work",
+          "job": "76-3"
+        }
+      },
+      "phases": [
+        {
+          "id": "76-3",
+          "phase": 0,
+          "quality": 0,
+          "status": "working",
+          "progress": 0,
+          "team": [
+            {
+              "character": "qwen",
+              "role": "worker",
+              "mode": "local"
+            },
+            {
+              "character": "gpt",
+              "role": "planner",
+              "mode": "cloud"
+            }
+          ]
+        }
+      ],
+      "demos": [],
+      "trainingBefore": {},
+      "trainingAfter": {},
+      "lastReceipt": {
+        "gpt": [
+          "GPT 3.5"
+        ],
+        "llama": [
+          "Llama 3"
+        ]
+      },
+      "unfinished": [],
+      "same": {
+        "clock": true,
+        "offices": true,
+        "ledger": true,
+        "resources": true,
+        "city": true,
+        "rng": true,
+        "jobs": true,
+        "reimport": true,
+        "browser": true
+      }
+    },
+    {
+      "name": "two-upgrades",
+      "prefixLength": 210,
+      "tail": [
+        {
+          "type": "advance"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "qwen"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "kimi"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "claude"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "campaign",
+          "action": "unlock",
+          "id": "claude.sonnet"
+        },
+        {
+          "type": "campaign",
+          "action": "switch",
+          "id": "claude",
+          "target": "claude.sonnet"
+        },
+        {
+          "type": "campaign",
+          "action": "switch",
+          "id": "claude",
+          "target": "claude.haiku"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "qwen"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "kimi"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "claude"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "qwen"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "kimi"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "claude"
+        },
+        {
+          "type": "campaign",
+          "action": "unlock",
+          "id": "kimi.k2"
+        }
+      ],
+      "sourceTextHash": "801d359d6b8baad084941651d2bea2512b8e327bde5242117d0871431b0c239d",
+      "sourceStateHash": "6080ba2569e8fbdfbaa265714e53bbe4a7e8d707c715e144cd4813c6e029b61b",
+      "targetStateHash": "325b0a0b0223f62368a7848eee58e3e5681809f4881c4c2f7448752791cda9a2",
+      "reimport": "325b0a0b0223f62368a7848eee58e3e5681809f4881c4c2f7448752791cda9a2",
+      "chapter": 2,
+      "slot": 78,
+      "before": {
+        "bluewhale": "bluewhale.v3",
+        "qwen": "qwen.2.5",
+        "llama": "llama.3",
+        "mistral": "mistral.7b",
+        "gpt": "gpt.3.5",
+        "kimi": "kimi.1.5",
+        "claude": "claude.haiku"
+      },
+      "after": {
+        "bluewhale": "bluewhale.v3",
+        "qwen": "qwen.2.5",
+        "llama": "llama.3",
+        "mistral": "mistral.7b",
+        "gpt": "gpt.3.5",
+        "kimi": "kimi.1.5",
+        "claude": "claude.sonnet_35"
+      },
+      "paidBefore": [
+        "claude.sonnet",
+        "kimi.k2"
+      ],
+      "paidAfter": [
+        "claude.sonnet_55",
+        "kimi.long"
+      ],
+      "invitations": [
+        "claude_haiku",
+        "kimi_k2"
+      ],
+      "roster": [
+        "bluewhale",
+        "qwen",
+        "llama",
+        "mistral",
+        "gpt",
+        "claude",
+        "kimi",
+        "gemini",
+        "grok",
+        "glm",
+        "minimax",
+        "seedance"
+      ],
+      "front": [
+        "qwen",
+        "llama",
+        "gpt",
+        "kimi",
+        "claude",
+        "bluewhale",
+        "mistral"
+      ],
+      "office": {
+        "gpt": {
+          "item": "f6",
+          "seat": 0,
+          "zone": "work",
+          "job": "72-3"
+        },
+        "llama": {
+          "item": "f9",
+          "seat": 0,
+          "zone": "work",
+          "job": "72-3"
+        }
+      },
+      "phases": [
+        {
+          "id": "72-3",
+          "phase": 0,
+          "quality": 76.5,
+          "status": "review",
+          "progress": 26,
+          "team": [
+            {
+              "character": "gpt",
+              "role": "worker",
+              "mode": "cloud"
+            },
+            {
+              "character": "llama",
+              "role": "worker",
+              "mode": "local"
+            }
+          ]
+        }
+      ],
+      "demos": [],
+      "trainingBefore": {},
+      "trainingAfter": {},
+      "lastReceipt": {
+        "bluewhale": [
+          "DeepSeek V3"
+        ],
+        "kimi": [
+          "Kimi K1.5"
+        ],
+        "qwen": [
+          "Qwen 2.5"
+        ],
+        "claude": [
+          "Claude 3 Haiku"
+        ]
+      },
+      "unfinished": [
+        [
+          "72-3:0",
+          [
+            [
+              "gpt",
+              [
+                "worker"
+              ],
+              [
+                "GPT 3.5"
+              ]
+            ],
+            [
+              "llama",
+              [
+                "worker"
+              ],
+              [
+                "Llama 3"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "same": {
+        "clock": true,
+        "offices": true,
+        "ledger": true,
+        "resources": true,
+        "city": true,
+        "rng": true,
+        "jobs": true,
+        "reimport": true,
+        "browser": true
+      }
+    },
+    {
+      "name": "demo",
+      "prefixLength": 210,
+      "tail": [
+        {
+          "type": "advance"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "qwen"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "kimi"
+        },
+        {
+          "type": "campaign",
+          "action": "study",
+          "id": "claude"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "campaign",
+          "action": "unlock",
+          "id": "kimi.k2"
+        },
+        {
+          "type": "campaign",
+          "action": "switch",
+          "id": "kimi",
+          "target": "kimi.k2"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "city",
+          "action": "start-demo",
+          "tenderId": "city:1:1",
+          "expectedVersion": 1,
+          "tier": "standard",
+          "style": "local",
+          "team": [
+            {
+              "character": "kimi",
+              "role": "worker",
+              "mode": "local"
+            }
+          ]
+        }
+      ],
+      "sourceTextHash": "e81465869257d2eb977fe47ec7577ad172e5d6c458c2bea9727a45948c91e0c8",
+      "sourceStateHash": "ce3571e3b7c0f530a69aa120a5e5c426775b9944e31fb4ec320a7230b31af41c",
+      "targetStateHash": "7cf4a79dfce1ef6f2927965f5d3facdc0f36e374053c152aa473e65dfe5bc65b",
+      "reimport": "7cf4a79dfce1ef6f2927965f5d3facdc0f36e374053c152aa473e65dfe5bc65b",
+      "chapter": 2,
+      "slot": 76,
+      "before": {
+        "bluewhale": "bluewhale.v3",
+        "qwen": "qwen.2.5",
+        "llama": "llama.3",
+        "mistral": "mistral.7b",
+        "gpt": "gpt.3.5",
+        "kimi": "kimi.k2",
+        "claude": "claude.haiku"
+      },
+      "after": {
+        "bluewhale": "bluewhale.v3",
+        "qwen": "qwen.2.5",
+        "llama": "llama.3",
+        "mistral": "mistral.7b",
+        "gpt": "gpt.3.5",
+        "kimi": "kimi.long",
+        "claude": "claude.sonnet_35"
+      },
+      "paidBefore": [
+        "kimi.k2"
+      ],
+      "paidAfter": [
+        "kimi.long"
+      ],
+      "invitations": [
+        "kimi_k2"
+      ],
+      "roster": [
+        "bluewhale",
+        "qwen",
+        "llama",
+        "mistral",
+        "gpt",
+        "claude",
+        "kimi",
+        "gemini",
+        "grok",
+        "glm",
+        "minimax",
+        "seedance"
+      ],
+      "front": [
+        "llama",
+        "gpt",
+        "kimi",
+        "bluewhale",
+        "qwen",
+        "mistral",
+        "claude"
+      ],
+      "office": {
+        "gpt": {
+          "item": "f6",
+          "seat": 0,
+          "zone": "work",
+          "job": "72-3"
+        },
+        "llama": {
+          "item": "f9",
+          "seat": 0,
+          "zone": "work",
+          "job": "72-3"
+        },
+        "kimi": {
+          "item": "f1",
+          "seat": 0,
+          "zone": "work",
+          "job": "demo:city:1:1"
+        }
+      },
+      "phases": [
+        {
+          "id": "72-3",
+          "phase": 0,
+          "quality": 0,
+          "status": "working",
+          "progress": 25.97,
+          "team": [
+            {
+              "character": "gpt",
+              "role": "worker",
+              "mode": "cloud"
+            },
+            {
+              "character": "llama",
+              "role": "worker",
+              "mode": "local"
+            }
+          ]
+        }
+      ],
+      "demos": [
+        [
+          {
+            "character": "kimi",
+            "role": "worker",
+            "mode": "local"
+          }
+        ]
+      ],
+      "trainingBefore": {},
+      "trainingAfter": {},
+      "lastReceipt": {
+        "bluewhale": [
+          "DeepSeek V3"
+        ],
+        "kimi": [
+          "Kimi K1.5"
+        ],
+        "qwen": [
+          "Qwen 2.5"
+        ],
+        "claude": [
+          "Claude 3 Haiku"
+        ]
+      },
+      "unfinished": [
+        [
+          "72-3:0",
+          [
+            [
+              "gpt",
+              [
+                "worker"
+              ],
+              [
+                "GPT 3.5"
+              ]
+            ],
+            [
+              "llama",
+              [
+                "worker"
+              ],
+              [
+                "Llama 3"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "same": {
+        "clock": true,
+        "offices": true,
+        "ledger": true,
+        "resources": true,
+        "city": true,
+        "rng": true,
+        "jobs": true,
+        "reimport": true,
+        "browser": true
+      }
+    }
+  ],
+  "sourceSHA": "1887726b005af61dac513c8d0190e0145885d0b2"
+}

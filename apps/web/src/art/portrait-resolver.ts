@@ -1,4 +1,4 @@
-import {avatarPortraitArt,basePortraitArt,expressionAvatarArt,flagshipPortraitArt} from '../portraits-art.js';
+import {additionalRigs,avatarPortraitArt,basePortraitArt,expressionAvatarArt,flagshipPortraitArt} from '../portraits-art.js';
 import {stageBPortrait} from '../character-profiles.js';
 
 export type PortraitEmotion='default'|'happy'|'flustered'|'focused';
@@ -41,12 +41,16 @@ export function isLegacyPortraitsFallbackActive():boolean{
  }
 }
 
+const currentForms:Readonly<Record<string,string>>={
+ gpt:'gpt.astra_63',gpt_astra_star:'gpt.astra_63',claude:'claude.sonnet_55',kimi:'kimi.long',mistral:'mistral.rapid',
+ gpt_sol:'sol.2',claude_opus:'opus.56',gemini_neon:'neon.n2',bluewhale_flash:'flash.v2'
+};
 export function isFlagshipVersion(characterId:string,versionId?:string|undefined):boolean{
- return !!versionId&&Object.hasOwn(FLAGSHIP_VERSION_BY_CHARACTER,characterId)&&FLAGSHIP_VERSION_BY_CHARACTER[characterId]===versionId;
+ return !!versionId&&(currentForms[characterId]===versionId||FLAGSHIP_VERSION_BY_CHARACTER[characterId]===versionId);
 }
 
 export function resolveAvatarArt(characterId:string,legacyOverride?:boolean):string{
- const isLegacy=legacyOverride??isLegacyPortraitsFallbackActive();
+ const isLegacy=!additionalRigs.includes(characterId)&&(legacyOverride??isLegacyPortraitsFallbackActive());
  if(isLegacy)return `./art/ai-village/portraits/${characterId}.png`;
  return avatarPortraitArt(characterId)??`./art/ai-village/portraits/${characterId}.png`;
 }
@@ -56,7 +60,7 @@ export function resolveExpressionAvatarArt(
  emotion:PortraitEmotion='default',
  legacyOverride?:boolean
 ):string{
- const isLegacy=legacyOverride??isLegacyPortraitsFallbackActive();
+ const isLegacy=!additionalRigs.includes(characterId)&&(legacyOverride??isLegacyPortraitsFallbackActive());
  if(isLegacy||emotion==='default')return resolveAvatarArt(characterId,isLegacy);
  return expressionAvatarArt(characterId,emotion)??resolveAvatarArt(characterId,false);
 }
@@ -77,13 +81,13 @@ export function emotionForThreadContext(text:string):PortraitEmotion{
 }
 
 export function resolveBasePortraitArt(characterId:string,legacyOverride?:boolean):string{
- const isLegacy=legacyOverride??isLegacyPortraitsFallbackActive();
+ const isLegacy=!additionalRigs.includes(characterId)&&(legacyOverride??isLegacyPortraitsFallbackActive());
  if(isLegacy)return `./art/ai-village/portraits/${characterId}.png`;
  return basePortraitArt(characterId)??`./art/ai-village/portraits/${characterId}.png`;
 }
 
 export function resolveFlagshipPortraitArt(characterId:string,legacyOverride?:boolean):string|null{
- const isLegacy=legacyOverride??isLegacyPortraitsFallbackActive();
+ const isLegacy=!additionalRigs.includes(characterId)&&(legacyOverride??isLegacyPortraitsFallbackActive());
  if(isLegacy)return stageBPortrait(characterId);
  return flagshipPortraitArt(characterId)??stageBPortrait(characterId);
 }
@@ -99,7 +103,7 @@ export function resolveCharacterStageArt(
  characterId:string,
  options?:{versionId?:string|undefined;forceForm?:'base'|'flagship'|undefined;legacy?:boolean|undefined}
 ):ResolvedStageArt{
- const isLegacy=options?.legacy??isLegacyPortraitsFallbackActive();
+ const isLegacy=!additionalRigs.includes(characterId)&&(options?.legacy??isLegacyPortraitsFallbackActive());
  const versionId=options?.versionId;
  const useFlagship=options?.forceForm==='flagship'
   ?true
@@ -110,7 +114,7 @@ export function resolveCharacterStageArt(
  if(useFlagship){
   const flagshipSrc=resolveFlagshipPortraitArt(characterId,isLegacy);
   if(flagshipSrc){
-   const badgeId=Object.hasOwn(FLAGSHIP_VERSION_BY_CHARACTER,characterId)?FLAGSHIP_VERSION_BY_CHARACTER[characterId]!:versionId;
+   const badgeId=isFlagshipVersion(characterId,versionId)?versionId:FLAGSHIP_VERSION_BY_CHARACTER[characterId]??currentForms[characterId]??versionId;
    return {
     src:flagshipSrc,
     tier:'flagship',
