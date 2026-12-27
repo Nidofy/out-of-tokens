@@ -10,7 +10,7 @@ const cup=<T extends string,A extends string,B extends string,C extends string>
         moves:z.tuple([z.literal(a),z.literal(b),z.literal(c)])
     });
 const arena=z.strictObject({
-    revision:z.literal(1),
+    revision:z.literal(2),
     cups:z.tuple([
         cup('bridge',1,2,'strip','guard','cable'),
         cup('soccer',2,2,'wall','wing','link')

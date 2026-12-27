@@ -1,7 +1,7 @@
 import {expect,it} from 'vitest';
 import {loadCityCandidate,loadLivingCityContent} from 'oot-content';
 import {
-    createInitialState,dispatchCommand,getViewModel,arenaView,availableCompute,activityEffects,
+    previewPeriod,liquidCash,createInitialState,dispatchCommand,getViewModel,arenaView,availableCompute,activityEffects,
     type ArenaCommand,type State,type Cup,type Move,type Tier,type Command
 } from 'oot-core';
 import {save,restore,hash,hashRules} from 'oot-persistence';
@@ -88,21 +88,46 @@ it('charges exactly once per team, splits cloud balances, reserves local capacit
 it('quotes the two-slot Sunday debt cliff in cents, including electricity, subscription and loan interest',()=>{
     const s=opening(first,54);
     s.electricity=11.47;s.campaign!.subscription=1;s.loan=150;
-    s.cash=2300+8000+120+7.5+11.47+149.99;
+    s.cash=10588.97;
+    // The original cash-only check showed ¥0 here and allowed a ¥150 shortfall.
+    expect(view(s).fees.find(f=>f.id==='full')).toMatchObject({monday:-150,blocked:'cash'});
+    reject(s,enter('bridge',crew,'full'),'ARENA_CASH');
+    s.cash=2300+8000+120+7.5+11.47+150+149.99;
     const quote=view(s);
-    expect(quote.cash).toEqual({slot:56,subscription:120,interest:7.5,debt:8000,weekly:2431.47,net:149.99});
+    expect(quote.cash).toEqual({principal:150,liquid:10588.96,advances:0,slot:56,subscription:120,interest:7.5,debt:8000,weekly:2431.47,net:149.99});
     expect(quote.fees.find(f=>f.id==='full')).toMatchObject({monday:-.01,blocked:'cash'});
     reject(s,enter('bridge',crew,'full'),'ARENA_CASH');
-    s.cash=10588.97;
+    s.cash=10738.97;
     const h=act(s,enter('bridge',crew,'full'));
     expect(active(h).bill.monday).toBe(0);
     const monday=advance(act(h,play(h,'strip')),2);
-    expect(monday.cash).toBe(0);
+    expect(monday.cash).toBe(150);
+    expect(liquidCash(monday)).toBe(0);
+    expect(monday.crisisSince).toBeNull();
     expect(monday.debtPaid).toBe(true);
     expect(monday.ledger.slice(-3).map(x=>x.amount)).toEqual([-2431.47,-7.5,-8000]);
     const short=opening(first,54);
     expect(view(short).fees.filter(f=>!f.blocked).map(f=>f.id)).toEqual(['quick']);
     expect(active(act(short,enter())).bill.monday).toBe(-7600);
+});
+it('protects open advances in the projected cash line even after taking out a loan',()=>{
+    const s=opening(first,54);
+    const j=s.jobs.at(-1)!;
+    j.advance=135.25;
+    s.cash=10580;
+    for(const status of ['working','accepted','review','waiting','pre-review','hotspot'] as const){
+        j.status=status;
+        expect(view(s).cash).toMatchObject({advances:135.25,liquid:10444.75,net:144.75});
+        expect(view(s).fees.find(f=>f.id==='full')).toMatchObject({monday:-5.25,blocked:'cash'});
+        reject(s,enter('bridge',crew,'full'),'ARENA_CASH');
+    }
+    j.status='working';
+    const borrowed=act(s,{type:'loan',amount:1000});
+    expect(view(borrowed).cash).toMatchObject({net:94.75,principal:1000,advances:135.25});
+    reject(borrowed,enter('bridge',crew,'full'),'ARENA_CASH');
+    j.status='delivered';
+    expect(view(s).cash.advances).toBe(0);
+    expect(view(s).fees.find(f=>f.id==='full')).toMatchObject({monday:130,blocked:null});
 });
 it('blocks collisions and explains who owns the evening in both directions',()=>{
     const s=opening();
@@ -139,6 +164,7 @@ it('resumes the same halftime with a frozen clock, identical decision stream and
     for(const cmd of [step,enter(),{type:'loan',amount:20},{type:'campaign',action:'visit',id:'library'},
         {type:'staff',action:'roster',front:crew,aides:[]},{type:'campaign',action:'ending',id:'independent'}])
         reject(h,cmd,'ARENA_HALFTIME');
+    expect(previewPeriod(h,c)).toMatchObject({blocked:'arena-halftime',working:[],resting:[],bills:[]});
     expect(activityEffects(h,c,step).error).toBe('ACTIVITY_NOT_SUPPORTED');
     const decision=play(h,'strip');
     for(let pass=0;pass<2;pass++){

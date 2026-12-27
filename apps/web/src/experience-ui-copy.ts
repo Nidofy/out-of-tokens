@@ -130,6 +130,7 @@ const REASON_MAP:Record<string,readonly [string,string]>={
  'weekly-bill':['即将触发周结（房租、订阅与本地电费）','Upcoming weekly bill (rent, subscription, electricity)'],
  'debt-due':['第 14 天旧债结算到期','Inherited debt settlement due on Day 14'],
  'electricity':['累计本地算力待结电费','Pending local-compute electricity charge'],
+ 'arena-halftime':['返回擂台，选好中场锦囊','Pick a tactic in the arena first'],
  'pending-choice':['有待决策事件，必须先选择才能推进','Pending event choice must be resolved first'],
  bankrupt:['工作室处于破产状态，请重开或读档','Studio bankrupt; restart or load a save'],
  ending:['本周目已终局，可开启无尽经营或读档','Run completed; enter endless mode or load a save'],

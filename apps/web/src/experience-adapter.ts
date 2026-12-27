@@ -152,6 +152,8 @@ export function formatAdvanceDisplay(
   subtitle=tr('先完成办公室布置','Finish office layout first');
  }else if(preview.blocked==='bankrupt'){
   subtitle=tr('工作室待重整','Studio requires restart');
+ }else if(preview.blocked==='arena-halftime'){
+  subtitle=resolveReasonCopy(preview.blocked,english);
  }else if(preview.blocked==='pending-choice'){
   subtitle=tr('待处理事件抉择','Resolve pending event');
  }else if(preview.blocked==='ending'){

@@ -1,0 +1,753 @@
+{
+  "key": "oot-alpha-a95ce2e5cc64",
+  "browser": "159.0.8154.113",
+  "test": {
+    "stages": [
+      "bridge"
+    ],
+    "seed": 730098,
+    "commands": [
+      {
+        "type": "accept",
+        "job": "0-0"
+      },
+      {
+        "type": "assign",
+        "job": "0-0",
+        "team": [
+          {
+            "character": "mistral",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "bluewhale",
+            "role": "reviewer",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "clarify",
+        "job": "0-3",
+        "character": "llama"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "choose",
+        "index": 0
+      },
+      {
+        "type": "clarify",
+        "job": "0-3",
+        "character": "llama"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "deliver",
+        "job": "0-0"
+      },
+      {
+        "type": "campaign",
+        "action": "visit",
+        "id": "library"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "accept",
+        "job": "4-3"
+      },
+      {
+        "type": "assign",
+        "job": "4-3",
+        "team": [
+          {
+            "character": "llama",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "bluewhale",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "mistral",
+            "role": "reviewer",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "deliver",
+        "job": "4-3"
+      },
+      {
+        "type": "accept",
+        "job": "8-3"
+      },
+      {
+        "type": "assign",
+        "job": "8-3",
+        "team": [
+          {
+            "character": "mistral",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "clarify",
+        "job": "8-4",
+        "character": "bluewhale"
+      },
+      {
+        "type": "clarify",
+        "job": "8-4",
+        "character": "llama"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "choose",
+        "index": 0
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "accept",
+        "job": "12-4"
+      },
+      {
+        "type": "assign",
+        "job": "12-4",
+        "team": [
+          {
+            "character": "bluewhale",
+            "role": "worker",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "choose",
+        "index": 0
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "deliver",
+        "job": "8-3"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "campaign",
+        "action": "software",
+        "id": "vllm"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "accept",
+        "job": "16-1"
+      },
+      {
+        "type": "assign",
+        "job": "16-1",
+        "team": [
+          {
+            "character": "mistral",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "llama",
+            "role": "reviewer",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "choose",
+        "index": 0
+      },
+      {
+        "type": "deliver",
+        "job": "12-4"
+      },
+      {
+        "type": "accept",
+        "job": "20-1"
+      },
+      {
+        "type": "assign",
+        "job": "20-1",
+        "team": [
+          {
+            "character": "bluewhale",
+            "role": "worker",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "rework",
+        "job": "16-1"
+      },
+      {
+        "type": "campaign",
+        "action": "meal",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "deliver",
+        "job": "16-1"
+      },
+      {
+        "type": "accept",
+        "job": "24-4"
+      },
+      {
+        "type": "assign",
+        "job": "24-4",
+        "team": [
+          {
+            "character": "mistral",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "llama",
+            "role": "reviewer",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "deliver",
+        "job": "20-1"
+      },
+      {
+        "type": "deliver",
+        "job": "24-4"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "accept",
+        "job": "32-2"
+      },
+      {
+        "type": "assign",
+        "job": "32-2",
+        "team": [
+          {
+            "character": "mistral",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "accept",
+        "job": "32-0"
+      },
+      {
+        "type": "assign",
+        "job": "32-0",
+        "team": [
+          {
+            "character": "bluewhale",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "llama",
+            "role": "reviewer",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "rework",
+        "job": "32-2"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "deliver",
+        "job": "32-2"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "accept",
+        "job": "40-2"
+      },
+      {
+        "type": "assign",
+        "job": "40-2",
+        "team": [
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "mistral",
+            "role": "reviewer",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "choose",
+        "index": 0
+      },
+      {
+        "type": "campaign",
+        "action": "meal",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "choose",
+        "index": 0
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "deliver",
+        "job": "32-0"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "accept",
+        "job": "48-2"
+      },
+      {
+        "type": "assign",
+        "job": "48-2",
+        "team": [
+          {
+            "character": "bluewhale",
+            "role": "worker",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "choose",
+        "index": 0
+      },
+      {
+        "type": "deliver",
+        "job": "40-2"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "accept",
+        "job": "52-2"
+      },
+      {
+        "type": "assign",
+        "job": "52-2",
+        "team": [
+          {
+            "character": "mistral",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "llama",
+            "role": "reviewer",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "choose",
+        "index": 0
+      },
+      {
+        "type": "loan",
+        "amount": 600
+      },
+      {
+        "type": "arena",
+        "action": "enter",
+        "cup": "bridge",
+        "tier": "local",
+        "team": [
+          "bluewhale",
+          "qwen"
+        ]
+      },
+      {
+        "type": "arena",
+        "action": "play",
+        "id": "730098-1-cup-1",
+        "move": "guard"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      }
+    ],
+    "half": {
+      "state": "c03c45c66b741cf9931910bffac90dc8056185592fa070c78dc60cf6a606c12a",
+      "revision": 2,
+      "raw": "d78549a07b017c7f641a793fe079785aedbe21f4d41eda50a4508b3ec5f4913d",
+      "cursor": 2127751010
+    },
+    "end": {
+      "state": "d53b8e5eff5f6274ab9cfaf0b5031101f663c83d5534b28ad3b0b6e9df2b409e",
+      "revision": 3,
+      "raw": "828446c8e5d914ff518588553c68088953adb547c02b07d8f6e1ceca25768652",
+      "cursor": 2127751010
+    },
+    "why": "下一时段\n返回擂台，选好中场锦囊",
+    "quote": "第 56 槽结账\n\n账面 ¥11,795.35 − 贷款本金 ¥600 − 未结预付款 ¥597.6 = 净偿付资金 ¥10,597.75\n\n¥10,597.75 − 周费与电费 ¥2,419.37 − 利息 ¥30 − 旧债 ¥8,000\n\n含订阅，不计未交付收入和后续开支。\n留足还款资金。推荐免费闪电档，也可跳过。",
+    "forecast": {
+      "slot": 56,
+      "subscription": 0,
+      "weekly": 2419.37,
+      "interest": 30,
+      "debt": 8000,
+      "liquid": 10597.75,
+      "principal": 600,
+      "advances": 597.6,
+      "net": 148.38
+    },
+    "tiers": [
+      {
+        "id": "quick",
+        "energy": 8,
+        "tokens": 0,
+        "cash": 0,
+        "power": 0,
+        "cost": 0,
+        "quota": 0,
+        "purchased": 0,
+        "local": 0,
+        "electricity": 0,
+        "monday": 148.38,
+        "blocked": null
+      },
+      {
+        "id": "standard",
+        "energy": 12,
+        "tokens": 60,
+        "cash": 0,
+        "power": 1,
+        "cost": 0,
+        "quota": 60,
+        "purchased": 0,
+        "local": 0,
+        "electricity": 0,
+        "monday": 148.38,
+        "blocked": null
+      },
+      {
+        "id": "local",
+        "energy": 12,
+        "tokens": 60,
+        "cash": 0,
+        "power": 1,
+        "cost": 6,
+        "quota": 0,
+        "purchased": 0,
+        "local": 60,
+        "electricity": 6,
+        "monday": 142.38,
+        "blocked": null
+      },
+      {
+        "id": "full",
+        "energy": 16,
+        "tokens": 180,
+        "cash": 150,
+        "power": 2,
+        "cost": 150,
+        "quota": 180,
+        "purchased": 0,
+        "local": 0,
+        "electricity": 0,
+        "monday": -1.62,
+        "blocked": "cash"
+      },
+      {
+        "id": "ticket",
+        "energy": 16,
+        "tokens": 0,
+        "cash": 0,
+        "power": 2,
+        "cost": 0,
+        "quota": 0,
+        "purchased": 0,
+        "local": 0,
+        "electricity": 0,
+        "monday": 148.38,
+        "blocked": "ticket"
+      }
+    ],
+    "refused": "ARENA_CASH",
+    "actual": {
+      "balance": 1339.98,
+      "liquid": 142.38,
+      "loan": 600,
+      "slot": 56,
+      "ledger": [
+        {
+          "slot": 56,
+          "reason": "weekly",
+          "amount": -2425.37
+        },
+        {
+          "slot": 56,
+          "reason": "loan-interest",
+          "amount": -30
+        },
+        {
+          "slot": 56,
+          "reason": "inherited-debt",
+          "amount": -8000
+        }
+      ]
+    },
+    "errors": [],
+    "warnings": []
+  }
+}

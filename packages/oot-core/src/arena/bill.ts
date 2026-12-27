@@ -1,5 +1,5 @@
 import type {Content,State} from '../model.js';
-import {balance} from '../economy.js';
+import {balance,liquidCash} from '../economy.js';
 import {availableCompute} from '../m7-life.js';
 import {availability} from '../city/availability.js';
 import {onDuty} from '../staff.js';
@@ -15,7 +15,12 @@ export function mondayCash(s:State,c:Content){
     const weekly=round(b.weekly+s.electricity+subscription);
     const interest=round(s.loan*b.interest);
     const debt=!s.debtPaid&&slot>=b.debtSlot?b.debt:0;
-    return {slot,subscription,weekly,interest,debt,net:round(s.cash-weekly-interest-debt)};
+    // The old-debt gate and crisis checks treat both principal and open
+    // advances as liabilities. A loan must never make a costly tier legal.
+    const liquid=liquidCash(s);
+    const advances=round(s.cash-s.loan-liquid);
+    return {slot,subscription,weekly,interest,debt,liquid,principal:s.loan,advances,
+        net:round(liquid-weekly-interest-debt)};
 }
 export function feeBill(s:State,c:Content,fee:Fee,ticket:boolean):Bill {
     const local=fee.id==='local'?fee.tokens:0;

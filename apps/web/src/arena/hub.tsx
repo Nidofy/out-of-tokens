@@ -4,7 +4,8 @@ import type {GameView} from 'oot-platform';
 import {callSign} from '../career.js';
 import {Dialog} from '../dialog.js';
 import {Pawn} from '../appearance-strip.js';
-import {Token} from './look.js';
+import {Token,expression,portrait} from './look.js';
+import {ensureArt} from '../offline.js';
 import {FrameStory,Field,Score} from './stage.js';
 import {
     briefing,copy,feeTitle,forecast,label,outcome,receipt,rivalName,sign,tacticInfo,title,yen,
@@ -68,7 +69,7 @@ function Enroll({a,t,view,busy,join}:{busy:boolean;join:(c:ArenaCommand)=>void}&
             </div>
             <div class="arena-cups">
                 {a.cups.map(d=><button type="button" data-cup={d.id} key={d.id} aria-pressed={cup===d.id} onClick={()=>choose(d.id)}>
-                    <img src={'./art/arena/stages/arena-stage-'+d.id+'.webp'} alt=""/>
+                    <img src={'./art/arena/trophies/trophy-'+d.id+'.webp'} alt=""/>
                     <strong>{title(d.id,t)}</strong>
                     <small>{d.min===d.max?d.min:d.min+'–'+d.max} {t('人','players')} · {forecast(a,d.id,t)}</small>
                 </button>)}
@@ -90,7 +91,7 @@ function Enroll({a,t,view,busy,join}:{busy:boolean;join:(c:ArenaCommand)=>void}&
             <small>{t('点选可换人。队满时替换最后一位，点击已选成员可移除。','Tap to select or remove. A full team swaps the last player.')}</small>
         </section>
         <section class="arena-fees">
-            <div class="arena-row"><h3>{t('整队一次扣费','One fee per team')}</h3><small>{t('周一预计余额','Monday balance')}</small></div>
+            <div class="arena-row"><h3>{t('整队一次扣费','One fee per team')}</h3><small>{t('周一预计净偿付资金','Monday net cash')}</small></div>
             {a.fees.map(f=><button type="button" key={f.id} class="arena-fee" data-tier={f.id}
                     aria-pressed={f.id===tier} disabled={!!f.blocked} onClick={()=>selectTier(f.id)}>
                 <span><b>{feeTitle(f.id,t)}</b>
@@ -100,7 +101,11 @@ function Enroll({a,t,view,busy,join}:{busy:boolean;join:(c:ArenaCommand)=>void}&
             </button>)}
             <div class="arena-account" data-warn={a.fees.some(f=>f.blocked==='cash')}>
                 <b>{t('第 '+cash.slot+' 槽结账','Due at slot '+cash.slot)}</b>
-                <p>{yen(view.cash)} − {t('周费与电费','Weekly costs')} {yen(cash.weekly)}
+                <p>{t('账面 ','Cash ')}{yen(view.cash)}
+                    {cash.principal?' − '+t('贷款本金 ','Principal ')+yen(cash.principal):''}
+                    {cash.advances?' − '+t('未结预付款 ','Open advances ')+yen(cash.advances):''}
+                    {' = '+t('净偿付资金 ','Net cash ')+yen(cash.liquid)}</p>
+                <p>{yen(cash.liquid)} − {t('周费与电费','Weekly costs')} {yen(cash.weekly)}
                     {cash.interest?' − '+t('利息 ','Interest ')+yen(cash.interest):''}
                     {cash.debt?' − '+t('旧债 ','Old debt ')+yen(cash.debt):''}</p>
                 <small>{t('含订阅，不计未交付收入和后续开支。','Includes subscriptions, excludes future income and spending.')}</small>
@@ -118,6 +123,14 @@ function Intermission({a,t,view,match,busy,save,play,durable}:Common&{
     match:Match;busy:boolean;save:()=>void;play:(m:Move)=>void;durable:boolean;
 }){
     const b=match.board;
+    useEffect(()=>{
+        // A player may go offline after saving at half-time. Warm only
+        // this match's reactions and cut-in, never another stadium.
+        const first=match.team.players[0]!;
+        const paths=[portrait(first),expression(first,'speechless'),expression(first,'iron_basin'),
+            ...match.team.players.flatMap(p=>[expression(p,'happy'),expression(p,'flustered')])];
+        for(const path of new Set(paths))void ensureArt(path);
+    },[match.id]);
     return <div class="arena-half" data-halftime={match.id}>
         <div class="arena-stop">
             <Score match={match} t={t}/>

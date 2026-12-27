@@ -11,6 +11,11 @@ const g=opening(710011,132);
 const city=()=>observeDecisions(g.state,c,g.log.length);
 const tender=()=>city().city.tenders.find(t=>t.tenderId==='city:1:3');
 g.send({type:'campaign',action:'policy',id:'weekend',target:'on'});
+const shifts=()=>{
+    const {front,aides}=g.state.campaign.duty;
+    return {front:front.slice(),aides:aides.slice()};
+};
+const incumbent=shifts();
 g.send({type:'campaign',action:'visit',id:'workshop'});
 g.send(market(city(),'blind'));
 const step=()=>g.send(g.state.pending?{type:'choose',index:0}:{type:'advance'});
@@ -25,7 +30,8 @@ const job='job:city:1:3';
 const start=g.log.length;
 const work=()=>g.state.jobs.find(j=>j.id===job);
 await browserLab(async lab=>{
-    const record={key:manifest.key,browser:lab.version,seed:g.state.seed,prefix:g.log.slice(),closeSlot:tender().closeSlot,
+    assert.deepEqual(shifts(),incumbent);
+    const record={incumbent,monday:shifts(),key:manifest.key,browser:lab.version,seed:g.state.seed,prefix:g.log.slice(),closeSlot:tender().closeSlot,
         reused:g.state.campaign.studio.policies.slice(),checkpoints:[]};
     const v=await tab(lab,{still:false,rows:[row('auto',g.snapshot())]});
     const {page,errors,warnings}=v;
@@ -110,6 +116,8 @@ await browserLab(async lab=>{
         record.commands=g.log.slice(start);
         record.policyClicks=record.commands.filter(x=>x.action==='policy').length;
         assert.equal(record.policyClicks,0);
+        assert.equal(record.commands.filter(x=>x.action==='roster').length,0);
+        assert.deepEqual(shifts(),incumbent);
         assert.deepEqual(record.reused,['weekend']);
         assert.deepEqual(g.state.campaign.studio.policies,record.reused);
         assert.deepEqual(JSON.parse((await slots(page)).auto.text).commands.slice(start),record.commands);

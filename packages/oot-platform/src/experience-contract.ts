@@ -17,7 +17,7 @@ export interface NextPeriodPreview extends RevisionIdentity {
     stops: Fact<'cloud-quota' | 'local-capacity'>[];
     deadlines: Fact<'due-this-slot' | 'due-next-day'>[];
     bills: Fact<'weekly-bill' | 'debt-due' | 'electricity'>[];
-    blocked: null | 'pending-choice' | 'bankrupt' | 'ending' | 'arranging';
+    blocked: null | 'arena-halftime' | 'pending-choice' | 'bankrupt' | 'ending' | 'arranging';
 }
 export interface ActorActivity {
     actorId: string; occupiedSlots: number; occupiesUntil: number | null;

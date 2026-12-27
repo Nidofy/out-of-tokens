@@ -1,5 +1,5 @@
 import {game,opening,c,out,store} from './lab.mjs';
-import {arenaView,getViewModel,dispatchCommand} from '../../packages/oot-core/dist/index.js';
+import {liquidCash,arenaView,getViewModel,dispatchCommand} from '../../packages/oot-core/dist/index.js';
 import {restore,hash,hashRules} from '../../packages/oot-persistence/dist/index.js';
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
@@ -19,7 +19,7 @@ export const entry=(cup,tier='quick')=>({type:'arena',action:'enter',cup,tier,
 export const decide=(g,move)=>({type:'arena',action:'play',id:g.state.campaign.arena.active.match.id,move});
 export const last=g=>g.state.campaign.arena.history.at(-1);
 export const paid=()=>opening(730071,54);
-export const stateOf=g=>({slot:g.state.absoluteSlot,cash:g.state.cash,quota:g.state.quota,purchased:g.state.purchased,
+export const stateOf=g=>({slot:g.state.absoluteSlot,cash:g.state.cash,liquidCash:liquidCash(g.state),quota:g.state.quota,purchased:g.state.purchased,
     tokens:g.state.tokensUsed,rng:g.state.rng,arenaCursor:g.state.campaign.arena?.rng??null,entries:g.state.campaign.arena?.entries??0,
     energy:g.state.actors.map(a=>[a.id,a.energy]),hash:hash(g.state)});
 function cross(row){
@@ -72,7 +72,8 @@ function highPower(){
     const finished=stateOf(g);
     g.send(advance);g.send(advance);
     const monday=stateOf(g);
-    assert.equal(monday.cash,charge.monday);
+    assert.equal(monday.liquidCash,charge.monday);
+    assert.equal(monday.cash,Math.round((charge.monday+v.cash.advances+v.cash.principal)*100)/100);
     assert.equal(monday.slot,56);assert(g.state.debtPaid);
     assert.equal(g.state.resources.filter(x=>x.job==='arena:bridge').length,1);
     assert.equal(g.state.ledger.filter(x=>x.reason==='arena:bridge').length,1);
@@ -95,6 +96,6 @@ function generate(){
     const fees=highPower();
     const result={rules:hashRules(c),content:hash(c),prefix:{repeat:50,command:advance},matches,fees};
     store(out+'/cross-cups.json',result);
-    console.log('Sunday',fees.before.cash,fees.charge.monday,fees.monday.cash);
+    console.log('Sunday',fees.before.cash,fees.charge.monday,fees.monday.cash,fees.monday.liquidCash);
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)generate();

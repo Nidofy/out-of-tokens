@@ -127,6 +127,7 @@ export async function tab(lab,{width=1280,height=720,english=false,dark=false,st
 }
 export const textButtons=page=>page.locator('button:visible').evaluateAll(list=>list.map(b=>[b.className,b.innerText.slice(0,32),b.ariaLabel].filter(Boolean).join(' ')));
 export const screenshot=async(page,name,opt={})=>{
+    if(process.env.M7_CAPTURE&&!new RegExp(process.env.M7_CAPTURE).test(name))return;
     mkdirSync(out,{recursive:true});
     return page.screenshot({path:join(out,name+'.jpg'),type:'jpeg',quality:87,...opt});
 };

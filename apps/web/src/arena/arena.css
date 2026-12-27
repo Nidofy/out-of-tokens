@@ -46,7 +46,7 @@
  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;
  padding:8px 10px 8px 85px;position:relative;overflow:hidden;text-align:left;min-height:88px
 }
-.arena-cups img{position:absolute;left:6px;width:69px;height:calc(100% - 12px);top:6px;object-fit:cover;border-radius:8px;background:#a5b792}
+.arena-cups img{position:absolute;left:6px;width:69px;height:calc(100% - 12px);top:6px;object-fit:contain;border-radius:8px;background:#dfc69830}
 .arena-cups strong{font-size:15px;line-height:1.35}
 .arena-team{grid-template-columns:repeat(3,minmax(0,1fr));max-height:230px;overflow:auto;padding:2px}
 .arena-room .m7-pawn{width:59px;margin-top:-13px}

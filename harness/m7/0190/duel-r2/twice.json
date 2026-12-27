@@ -1,0 +1,124 @@
+{
+  "key": "oot-alpha-a95ce2e5cc64",
+  "browser": "159.0.8154.113",
+  "row": {
+    "seed": 730108,
+    "cmd": {
+      "type": "arena",
+      "action": "enter",
+      "cup": "soccer",
+      "tier": "quick",
+      "team": [
+        "mistral",
+        "llama"
+      ]
+    },
+    "move": "wing",
+    "shots": [
+      {
+        "shot": "away",
+        "tally": "0-1"
+      },
+      {
+        "shot": "away",
+        "tally": "0-2"
+      }
+    ],
+    "finished": {
+      "state": "501277205c5ec7cca7e53b01e73d1c9b149dfaddff7a32a9e052b8b09d7fc2ce",
+      "revision": 3,
+      "raw": "fb3dc98eee09a56cda4863c9ce338413ccd9d6d740de216b27db916c2516f560",
+      "cursor": 3201738474
+    },
+    "report": {
+      "match": {
+        "id": "730108-1-cup-1",
+        "slot": 50,
+        "season": 1,
+        "weekend": 1,
+        "rival": 0,
+        "seedRank": 5,
+        "team": {
+          "players": [
+            {
+              "id": "mistral",
+              "look": "mistral_base",
+              "version": "mistral.7b",
+              "reason": 5,
+              "create": 5,
+              "code": 5,
+              "speed": 1.5,
+              "stability": 5,
+              "recall": 4,
+              "planner": false
+            },
+            {
+              "id": "llama",
+              "look": "llama_base",
+              "version": "llama.3",
+              "reason": 5,
+              "create": 6,
+              "code": 5,
+              "speed": 1.2,
+              "stability": 5,
+              "recall": 5,
+              "planner": false
+            }
+          ],
+          "kin": false,
+          "duo": false,
+          "power": 0
+        },
+        "bill": {
+          "id": "quick",
+          "energy": 8,
+          "tokens": 0,
+          "cash": 0,
+          "power": 0,
+          "cost": 0,
+          "quota": 0,
+          "purchased": 0,
+          "local": 0,
+          "electricity": 0,
+          "monday": -7600,
+          "blocked": null
+        },
+        "board": {
+          "cup": "soccer",
+          "shape": "block",
+          "pace": 68,
+          "coordination": 50,
+          "home": 1,
+          "away": 0,
+          "depth": 25,
+          "space": 4,
+          "table": 4,
+          "opponent": 4
+        }
+      },
+      "end": {
+        "cup": "soccer",
+        "move": "wing",
+        "attack": 72,
+        "target": 79,
+        "goals": 0,
+        "conceded": 2,
+        "home": 1,
+        "away": 2,
+        "table": 4,
+        "opponent": 7
+      },
+      "won": false,
+      "draw": false,
+      "basin": true,
+      "delta": -18,
+      "rating": 982,
+      "prizes": [
+        "iron_basin"
+      ],
+      "mood": 0
+    },
+    "errors": [],
+    "warnings": []
+  }
+}

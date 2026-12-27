@@ -15,7 +15,7 @@ export interface PeriodFacts {
     stops:Fact<'cloud-quota'|'local-capacity'>[];
     deadlines:Fact<'due-this-slot'|'due-next-day'>[];
     bills:Fact<'weekly-bill'|'debt-due'|'electricity'>[];
-    blocked:null|'pending-choice'|'bankrupt'|'ending'|'arranging';
+    blocked:null|'arena-halftime'|'pending-choice'|'bankrupt'|'ending'|'arranging';
 }
 // Keep historical demo labels usable after the tender has been archived.
 export function demoTitles(c:Content,templateId?:string):{templateId?:string;title?:string;titleEn?:string} {
@@ -27,7 +27,7 @@ export function demoTitles(c:Content,templateId?:string):{templateId?:string;tit
 /** Independent scalar projection. Never dispatches advance/choose, rolls RNG, or computes quality. */
 export function previewPeriod(s:State,c:Content):PeriodFacts {
     const result:PeriodFacts={slot:s.absoluteSlot,nextSlot:s.absoluteSlot+1,working:[],resting:[],recoverySkipped:[],waiting:[],stops:[],deadlines:[],bills:[],blocked:null};
-    result.blocked=s.bankrupt?'bankrupt':s.campaign?.finale?.ending&&!s.campaign.finale.endless?'ending':s.pending?'pending-choice':null;
+    result.blocked=s.bankrupt?'bankrupt':s.campaign?.finale?.ending&&!s.campaign.finale.endless?'ending':s.pending?'pending-choice':s.campaign?.arena?.active?'arena-halftime':null;
     if(result.blocked)return result;
     const possibleEvent=balance(c).eventChance>0&&(s.absoluteSlot%4<2||s.overtime.length>0)&&c.events.some(card=>s.jobs.some(j=>eligible(s,c,card,j)));
     const certainty:Certainty=possibleEvent?{certainty:'conditional',conditions:['no-event-interference']}:{certainty:'certain'};
