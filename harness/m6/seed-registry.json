@@ -50,8 +50,11 @@
       "first": 280001,
       "last": 281100,
       "source": "ce59abf12792d9e86058a7fb3d675e8fc23425be",
-      "status": "sealed",
-      "firstOpen": null
+      "status": "closed",
+      "firstOpen": {
+        "candidate": "bfdcc760efb5905677b207a93efb49228dfd0b83",
+        "record": "harness/m6/openings/replication.json"
+      }
     }
   ]
 }

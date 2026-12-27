@@ -1,0 +1,66 @@
+{
+  "candidate": "bfdcc760efb5905677b207a93efb49228dfd0b83",
+  "range": [
+    280001,
+    281100
+  ],
+  "rows": 49500,
+  "missing": 72,
+  "inventory": "d6959aaf9167986c05692bf350e2ad027320f516834fa4ea6e767ea285666f60",
+  "recordedReplays": 91,
+  "archivedReplays": [
+    "280001-chapter2-intel.json.gz",
+    "280001-chapter4-warm.json.gz",
+    "280001-natural-cash.json.gz",
+    "280001-stress-risk.json.gz",
+    "280045-natural-warm.json.gz",
+    "280081-natural-warm.json.gz",
+    "280246-natural-warm.json.gz",
+    "280292-natural-warm.json.gz",
+    "280297-natural-blind.json.gz",
+    "280297-natural-cash.json.gz",
+    "280297-natural-intel.json.gz",
+    "280297-natural-lean.json.gz",
+    "280297-natural-open.json.gz",
+    "280297-natural-risk.json.gz",
+    "280297-natural-tech.json.gz",
+    "280297-natural-trust.json.gz",
+    "280297-natural-warm.json.gz",
+    "280337-natural-warm.json.gz",
+    "280459-natural-warm.json.gz",
+    "280703-natural-warm.json.gz",
+    "280765-natural-blind.json.gz",
+    "280765-natural-cash.json.gz",
+    "280765-natural-intel.json.gz",
+    "280765-natural-lean.json.gz",
+    "280765-natural-open.json.gz",
+    "280765-natural-risk.json.gz",
+    "280765-natural-tech.json.gz",
+    "280765-natural-trust.json.gz"
+  ],
+  "rawMatrix": true,
+  "rawStudies": true,
+  "bankruptcies": {
+    "total": 24,
+    "complete": true,
+    "derived": 14,
+    "archived": 24
+  },
+  "timed": {
+    "n": 1100,
+    "ms": 462942.06139999925,
+    "commands": 1093319,
+    "bankrupt": 2,
+    "exactRaw": true
+  },
+  "branches": {
+    "inventory": "f18b265f8fa91ecd9f4b1e6b10bf4475112b2c18fc8d41ff0ee4c7a1a41c436a",
+    "reports": 16,
+    "counts": {
+      "controls": 4392,
+      "forks": 5589,
+      "swaps": 6587,
+      "unavailable": 32
+    }
+  }
+}

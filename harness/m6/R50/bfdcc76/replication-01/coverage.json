@@ -1,0 +1,2147 @@
+{
+  "candidate": "bfdcc760efb5905677b207a93efb49228dfd0b83",
+  "record": "95191a95b3726d27433e4d91a61eb8f44e22a33d",
+  "hashes": {
+    "manifest.json": "1dfa9ec06e559161037f7fbdb2a84a4bc220eefd5419e7e5954ec5d52b8eccfe",
+    "completion.json": "786f41ea1ea60efb643e20e64a098d24e70ce0a4273aea9c232659f2710abd6c",
+    "summary.json": "a331bb7997589f3b8784e2a703fd832b08f5e4e599ce1bd525935d17c0db2462",
+    "runs.csv": "8ac7342a3873d9f6a8d41d4d948a1e6c773d6bd4887f9589f55bd29d14bd2ce4",
+    "pairs.csv": "bee3bba2cb25e8bc0cdd9b7bf2caeca565a341c512deb09a344bb0f5b58e42f6"
+  },
+  "first": 280001,
+  "last": 281100,
+  "minimum": 1000,
+  "requested": 1100,
+  "common": 1098,
+  "excluded": [
+    {
+      "seed": 280297,
+      "missed": {
+        "chapter2": "unreached-bankrupt",
+        "chapter3": "unreached-bankrupt",
+        "chapter4": "unreached-bankrupt",
+        "stress": "unreached-bankrupt"
+      }
+    },
+    {
+      "seed": 280765,
+      "missed": {
+        "chapter2": "unreached-bankrupt",
+        "chapter3": "unreached-bankrupt",
+        "chapter4": "unreached-bankrupt",
+        "stress": "unreached-bankrupt"
+      }
+    }
+  ],
+  "sizes": {
+    "natural": 1100,
+    "chapter2": 1098,
+    "chapter3": 1098,
+    "chapter4": 1098,
+    "stress": 1098
+  },
+  "pairMinimum": 1098,
+  "coverage": true,
+  "missingRows": 72,
+  "matched": {
+    "values": {
+      "natural/blind": {
+        "n": 1100,
+        "cents": 6105575104,
+        "bankrupt": 2,
+        "rest": 1472145
+      },
+      "natural/cash": {
+        "n": 1100,
+        "cents": 5690722351,
+        "bankrupt": 2,
+        "rest": 1504553
+      },
+      "natural/intel": {
+        "n": 1100,
+        "cents": 6090835673,
+        "bankrupt": 2,
+        "rest": 1466616
+      },
+      "natural/lean": {
+        "n": 1100,
+        "cents": 5829540530,
+        "bankrupt": 2,
+        "rest": 1483904
+      },
+      "natural/open": {
+        "n": 1100,
+        "cents": 5896757288,
+        "bankrupt": 2,
+        "rest": 1482605
+      },
+      "natural/risk": {
+        "n": 1100,
+        "cents": 6057363892,
+        "bankrupt": 2,
+        "rest": 1465215
+      },
+      "natural/tech": {
+        "n": 1100,
+        "cents": 6016178637,
+        "bankrupt": 2,
+        "rest": 1476508
+      },
+      "natural/trust": {
+        "n": 1100,
+        "cents": 6180437531,
+        "bankrupt": 2,
+        "rest": 1471119
+      },
+      "natural/warm": {
+        "n": 1100,
+        "cents": 3281212941,
+        "bankrupt": 8,
+        "rest": 1502197
+      },
+      "chapter2/blind": {
+        "n": 1098,
+        "cents": 13121483671,
+        "bankrupt": 0,
+        "rest": 2115163
+      },
+      "chapter2/cash": {
+        "n": 1098,
+        "cents": 12517644101,
+        "bankrupt": 0,
+        "rest": 2160341
+      },
+      "chapter2/intel": {
+        "n": 1098,
+        "cents": 13105660496,
+        "bankrupt": 0,
+        "rest": 2107658
+      },
+      "chapter2/lean": {
+        "n": 1098,
+        "cents": 12679590176,
+        "bankrupt": 0,
+        "rest": 2132123
+      },
+      "chapter2/open": {
+        "n": 1098,
+        "cents": 12774960491,
+        "bankrupt": 0,
+        "rest": 2132080
+      },
+      "chapter2/risk": {
+        "n": 1098,
+        "cents": 13020721904,
+        "bankrupt": 0,
+        "rest": 2107642
+      },
+      "chapter2/tech": {
+        "n": 1098,
+        "cents": 12978078566,
+        "bankrupt": 0,
+        "rest": 2122304
+      },
+      "chapter2/trust": {
+        "n": 1098,
+        "cents": 13251906129,
+        "bankrupt": 0,
+        "rest": 2111472
+      },
+      "chapter2/warm": {
+        "n": 1098,
+        "cents": 8062177601,
+        "bankrupt": 0,
+        "rest": 2315201
+      },
+      "chapter3/blind": {
+        "n": 1098,
+        "cents": 16959250432,
+        "bankrupt": 0,
+        "rest": 2230664
+      },
+      "chapter3/cash": {
+        "n": 1098,
+        "cents": 16618512204,
+        "bankrupt": 0,
+        "rest": 2254180
+      },
+      "chapter3/intel": {
+        "n": 1098,
+        "cents": 16960828401,
+        "bankrupt": 0,
+        "rest": 2224818
+      },
+      "chapter3/lean": {
+        "n": 1098,
+        "cents": 16686388550,
+        "bankrupt": 0,
+        "rest": 2237991
+      },
+      "chapter3/open": {
+        "n": 1098,
+        "cents": 16638731413,
+        "bankrupt": 0,
+        "rest": 2243075
+      },
+      "chapter3/risk": {
+        "n": 1098,
+        "cents": 16845634181,
+        "bankrupt": 0,
+        "rest": 2227389
+      },
+      "chapter3/tech": {
+        "n": 1098,
+        "cents": 16867733602,
+        "bankrupt": 0,
+        "rest": 2235220
+      },
+      "chapter3/trust": {
+        "n": 1098,
+        "cents": 17026380733,
+        "bankrupt": 0,
+        "rest": 2227614
+      },
+      "chapter3/warm": {
+        "n": 1098,
+        "cents": 9697589311,
+        "bankrupt": 0,
+        "rest": 2514847
+      },
+      "chapter4/blind": {
+        "n": 1098,
+        "cents": 17326875195,
+        "bankrupt": 0,
+        "rest": 2236619
+      },
+      "chapter4/cash": {
+        "n": 1098,
+        "cents": 16993507031,
+        "bankrupt": 0,
+        "rest": 2260319
+      },
+      "chapter4/intel": {
+        "n": 1098,
+        "cents": 17323295167,
+        "bankrupt": 0,
+        "rest": 2230600
+      },
+      "chapter4/lean": {
+        "n": 1098,
+        "cents": 17045006931,
+        "bankrupt": 0,
+        "rest": 2244506
+      },
+      "chapter4/open": {
+        "n": 1098,
+        "cents": 17013157104,
+        "bankrupt": 0,
+        "rest": 2249015
+      },
+      "chapter4/risk": {
+        "n": 1098,
+        "cents": 17226993051,
+        "bankrupt": 0,
+        "rest": 2232651
+      },
+      "chapter4/tech": {
+        "n": 1098,
+        "cents": 17237304525,
+        "bankrupt": 0,
+        "rest": 2240904
+      },
+      "chapter4/trust": {
+        "n": 1098,
+        "cents": 17396299017,
+        "bankrupt": 0,
+        "rest": 2232473
+      },
+      "chapter4/warm": {
+        "n": 1098,
+        "cents": 9944662277,
+        "bankrupt": 0,
+        "rest": 2525344
+      },
+      "stress/blind": {
+        "n": 1098,
+        "cents": 30782370355,
+        "bankrupt": 0,
+        "rest": 4380767
+      },
+      "stress/cash": {
+        "n": 1098,
+        "cents": 29806950481,
+        "bankrupt": 0,
+        "rest": 4445031
+      },
+      "stress/intel": {
+        "n": 1098,
+        "cents": 30781928444,
+        "bankrupt": 0,
+        "rest": 4367275
+      },
+      "stress/lean": {
+        "n": 1098,
+        "cents": 30050575426,
+        "bankrupt": 0,
+        "rest": 4403799
+      },
+      "stress/open": {
+        "n": 1098,
+        "cents": 30007796527,
+        "bankrupt": 0,
+        "rest": 4411230
+      },
+      "stress/risk": {
+        "n": 1098,
+        "cents": 30592854059,
+        "bankrupt": 0,
+        "rest": 4369414
+      },
+      "stress/tech": {
+        "n": 1098,
+        "cents": 30507948202,
+        "bankrupt": 0,
+        "rest": 4392966
+      },
+      "stress/trust": {
+        "n": 1098,
+        "cents": 31042752113,
+        "bankrupt": 0,
+        "rest": 4368825
+      },
+      "stress/warm": {
+        "n": 1098,
+        "cents": 18646001663,
+        "bankrupt": 0,
+        "rest": 4861032
+      }
+    },
+    "opponents": {
+      "blind": {
+        "cash": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "intel": {
+          "worse": [
+            "chapter3/cash"
+          ],
+          "significant": []
+        },
+        "lean": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "open": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "risk": {
+          "worse": [],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "tech": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "trust": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "warm": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        }
+      },
+      "cash": {
+        "blind": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "intel": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "lean": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "open": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "risk": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "tech": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "trust": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "warm": {
+          "worse": [
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        }
+      },
+      "intel": {
+        "blind": {
+          "worse": [
+            "natural/cash",
+            "natural/rest",
+            "chapter2/cash",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/cash",
+            "chapter4/rest",
+            "stress/cash",
+            "stress/rest"
+          ],
+          "significant": []
+        },
+        "cash": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "lean": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "open": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "risk": {
+          "worse": [
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "tech": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "trust": {
+          "worse": [
+            "natural/cash",
+            "natural/rest",
+            "chapter2/cash",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter3/rest",
+            "chapter4/cash",
+            "chapter4/rest",
+            "stress/cash",
+            "stress/rest"
+          ],
+          "significant": []
+        },
+        "warm": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        }
+      },
+      "lean": {
+        "blind": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "cash": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2"
+          ]
+        },
+        "intel": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "open": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": []
+        },
+        "risk": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "tech": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "trust": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "warm": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        }
+      },
+      "open": {
+        "blind": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "cash": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2"
+          ]
+        },
+        "intel": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "lean": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": [
+            "chapter2"
+          ]
+        },
+        "risk": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "tech": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "trust": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "warm": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        }
+      },
+      "risk": {
+        "blind": {
+          "worse": [
+            "natural/cash",
+            "natural/rest",
+            "chapter2/cash",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter3/rest",
+            "chapter4/cash",
+            "chapter4/rest",
+            "stress/cash",
+            "stress/rest"
+          ],
+          "significant": []
+        },
+        "cash": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "intel": {
+          "worse": [
+            "natural/cash",
+            "natural/rest",
+            "chapter2/cash",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "lean": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "open": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "tech": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter3/rest",
+            "chapter4/cash",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": []
+        },
+        "trust": {
+          "worse": [
+            "natural/cash",
+            "natural/rest",
+            "chapter2/cash",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter3/rest",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "warm": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        }
+      },
+      "tech": {
+        "blind": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "cash": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "intel": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "lean": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "open": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "risk": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "trust": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "warm": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        }
+      },
+      "trust": {
+        "blind": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "cash": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "intel": {
+          "worse": [],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "lean": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "open": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "risk": {
+          "worse": [
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "tech": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        },
+        "warm": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ],
+          "significant": [
+            "chapter2",
+            "chapter3",
+            "chapter4"
+          ]
+        }
+      },
+      "warm": {
+        "blind": {
+          "worse": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "cash": {
+          "worse": [
+            "natural/cash",
+            "natural/survival",
+            "natural/rest",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "intel": {
+          "worse": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "lean": {
+          "worse": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "open": {
+          "worse": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "risk": {
+          "worse": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "tech": {
+          "worse": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        },
+        "trust": {
+          "worse": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ],
+          "significant": []
+        }
+      }
+    },
+    "alerts": []
+  },
+  "balanced": {
+    "values": {
+      "natural/blind": {
+        "n": 1098,
+        "cents": 6106759498,
+        "bankrupt": 0,
+        "rest": 1471825
+      },
+      "natural/cash": {
+        "n": 1098,
+        "cents": 5691906745,
+        "bankrupt": 0,
+        "rest": 1504233
+      },
+      "natural/intel": {
+        "n": 1098,
+        "cents": 6092020067,
+        "bankrupt": 0,
+        "rest": 1466296
+      },
+      "natural/lean": {
+        "n": 1098,
+        "cents": 5830724924,
+        "bankrupt": 0,
+        "rest": 1483584
+      },
+      "natural/open": {
+        "n": 1098,
+        "cents": 5897941682,
+        "bankrupt": 0,
+        "rest": 1482285
+      },
+      "natural/risk": {
+        "n": 1098,
+        "cents": 6058548286,
+        "bankrupt": 0,
+        "rest": 1464895
+      },
+      "natural/tech": {
+        "n": 1098,
+        "cents": 6017363031,
+        "bankrupt": 0,
+        "rest": 1476188
+      },
+      "natural/trust": {
+        "n": 1098,
+        "cents": 6181621925,
+        "bankrupt": 0,
+        "rest": 1470799
+      },
+      "natural/warm": {
+        "n": 1098,
+        "cents": 3279883852,
+        "bankrupt": 7,
+        "rest": 1500843
+      },
+      "chapter2/blind": {
+        "n": 1098,
+        "cents": 13121483671,
+        "bankrupt": 0,
+        "rest": 2115163
+      },
+      "chapter2/cash": {
+        "n": 1098,
+        "cents": 12517644101,
+        "bankrupt": 0,
+        "rest": 2160341
+      },
+      "chapter2/intel": {
+        "n": 1098,
+        "cents": 13105660496,
+        "bankrupt": 0,
+        "rest": 2107658
+      },
+      "chapter2/lean": {
+        "n": 1098,
+        "cents": 12679590176,
+        "bankrupt": 0,
+        "rest": 2132123
+      },
+      "chapter2/open": {
+        "n": 1098,
+        "cents": 12774960491,
+        "bankrupt": 0,
+        "rest": 2132080
+      },
+      "chapter2/risk": {
+        "n": 1098,
+        "cents": 13020721904,
+        "bankrupt": 0,
+        "rest": 2107642
+      },
+      "chapter2/tech": {
+        "n": 1098,
+        "cents": 12978078566,
+        "bankrupt": 0,
+        "rest": 2122304
+      },
+      "chapter2/trust": {
+        "n": 1098,
+        "cents": 13251906129,
+        "bankrupt": 0,
+        "rest": 2111472
+      },
+      "chapter2/warm": {
+        "n": 1098,
+        "cents": 8062177601,
+        "bankrupt": 0,
+        "rest": 2315201
+      },
+      "chapter3/blind": {
+        "n": 1098,
+        "cents": 16959250432,
+        "bankrupt": 0,
+        "rest": 2230664
+      },
+      "chapter3/cash": {
+        "n": 1098,
+        "cents": 16618512204,
+        "bankrupt": 0,
+        "rest": 2254180
+      },
+      "chapter3/intel": {
+        "n": 1098,
+        "cents": 16960828401,
+        "bankrupt": 0,
+        "rest": 2224818
+      },
+      "chapter3/lean": {
+        "n": 1098,
+        "cents": 16686388550,
+        "bankrupt": 0,
+        "rest": 2237991
+      },
+      "chapter3/open": {
+        "n": 1098,
+        "cents": 16638731413,
+        "bankrupt": 0,
+        "rest": 2243075
+      },
+      "chapter3/risk": {
+        "n": 1098,
+        "cents": 16845634181,
+        "bankrupt": 0,
+        "rest": 2227389
+      },
+      "chapter3/tech": {
+        "n": 1098,
+        "cents": 16867733602,
+        "bankrupt": 0,
+        "rest": 2235220
+      },
+      "chapter3/trust": {
+        "n": 1098,
+        "cents": 17026380733,
+        "bankrupt": 0,
+        "rest": 2227614
+      },
+      "chapter3/warm": {
+        "n": 1098,
+        "cents": 9697589311,
+        "bankrupt": 0,
+        "rest": 2514847
+      },
+      "chapter4/blind": {
+        "n": 1098,
+        "cents": 17326875195,
+        "bankrupt": 0,
+        "rest": 2236619
+      },
+      "chapter4/cash": {
+        "n": 1098,
+        "cents": 16993507031,
+        "bankrupt": 0,
+        "rest": 2260319
+      },
+      "chapter4/intel": {
+        "n": 1098,
+        "cents": 17323295167,
+        "bankrupt": 0,
+        "rest": 2230600
+      },
+      "chapter4/lean": {
+        "n": 1098,
+        "cents": 17045006931,
+        "bankrupt": 0,
+        "rest": 2244506
+      },
+      "chapter4/open": {
+        "n": 1098,
+        "cents": 17013157104,
+        "bankrupt": 0,
+        "rest": 2249015
+      },
+      "chapter4/risk": {
+        "n": 1098,
+        "cents": 17226993051,
+        "bankrupt": 0,
+        "rest": 2232651
+      },
+      "chapter4/tech": {
+        "n": 1098,
+        "cents": 17237304525,
+        "bankrupt": 0,
+        "rest": 2240904
+      },
+      "chapter4/trust": {
+        "n": 1098,
+        "cents": 17396299017,
+        "bankrupt": 0,
+        "rest": 2232473
+      },
+      "chapter4/warm": {
+        "n": 1098,
+        "cents": 9944662277,
+        "bankrupt": 0,
+        "rest": 2525344
+      },
+      "stress/blind": {
+        "n": 1098,
+        "cents": 30782370355,
+        "bankrupt": 0,
+        "rest": 4380767
+      },
+      "stress/cash": {
+        "n": 1098,
+        "cents": 29806950481,
+        "bankrupt": 0,
+        "rest": 4445031
+      },
+      "stress/intel": {
+        "n": 1098,
+        "cents": 30781928444,
+        "bankrupt": 0,
+        "rest": 4367275
+      },
+      "stress/lean": {
+        "n": 1098,
+        "cents": 30050575426,
+        "bankrupt": 0,
+        "rest": 4403799
+      },
+      "stress/open": {
+        "n": 1098,
+        "cents": 30007796527,
+        "bankrupt": 0,
+        "rest": 4411230
+      },
+      "stress/risk": {
+        "n": 1098,
+        "cents": 30592854059,
+        "bankrupt": 0,
+        "rest": 4369414
+      },
+      "stress/tech": {
+        "n": 1098,
+        "cents": 30507948202,
+        "bankrupt": 0,
+        "rest": 4392966
+      },
+      "stress/trust": {
+        "n": 1098,
+        "cents": 31042752113,
+        "bankrupt": 0,
+        "rest": 4368825
+      },
+      "stress/warm": {
+        "n": 1098,
+        "cents": 18646001663,
+        "bankrupt": 0,
+        "rest": 4861032
+      }
+    },
+    "opponents": {
+      "blind": {
+        "cash": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "intel": {
+          "worse": [
+            "chapter3/cash"
+          ]
+        },
+        "lean": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "open": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "risk": {
+          "worse": []
+        },
+        "tech": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "trust": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "warm": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        }
+      },
+      "cash": {
+        "blind": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "intel": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "lean": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "open": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "risk": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "tech": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "trust": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "warm": {
+          "worse": [
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        }
+      },
+      "intel": {
+        "blind": {
+          "worse": [
+            "natural/cash",
+            "natural/rest",
+            "chapter2/cash",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/cash",
+            "chapter4/rest",
+            "stress/cash",
+            "stress/rest"
+          ]
+        },
+        "cash": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "lean": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "open": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "risk": {
+          "worse": [
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "tech": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "trust": {
+          "worse": [
+            "natural/cash",
+            "natural/rest",
+            "chapter2/cash",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter3/rest",
+            "chapter4/cash",
+            "chapter4/rest",
+            "stress/cash",
+            "stress/rest"
+          ]
+        },
+        "warm": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        }
+      },
+      "lean": {
+        "blind": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "cash": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "intel": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "open": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "risk": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "tech": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "trust": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "warm": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        }
+      },
+      "open": {
+        "blind": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "cash": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "intel": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "lean": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "risk": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "tech": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "trust": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "warm": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        }
+      },
+      "risk": {
+        "blind": {
+          "worse": [
+            "natural/cash",
+            "natural/rest",
+            "chapter2/cash",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter3/rest",
+            "chapter4/cash",
+            "chapter4/rest",
+            "stress/cash",
+            "stress/rest"
+          ]
+        },
+        "cash": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "intel": {
+          "worse": [
+            "natural/cash",
+            "natural/rest",
+            "chapter2/cash",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "lean": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "open": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "tech": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter3/rest",
+            "chapter4/cash",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "trust": {
+          "worse": [
+            "natural/cash",
+            "natural/rest",
+            "chapter2/cash",
+            "chapter2/rest",
+            "chapter3/cash",
+            "chapter3/rest",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "warm": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        }
+      },
+      "tech": {
+        "blind": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "cash": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "intel": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "lean": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "open": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "risk": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "stress/cash"
+          ]
+        },
+        "trust": {
+          "worse": [
+            "natural/cash",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "warm": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        }
+      },
+      "trust": {
+        "blind": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "cash": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "intel": {
+          "worse": []
+        },
+        "lean": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "open": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "risk": {
+          "worse": [
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "tech": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        },
+        "warm": {
+          "worse": [
+            "natural/rest",
+            "chapter2/rest",
+            "chapter3/rest",
+            "chapter4/rest",
+            "stress/rest"
+          ]
+        }
+      },
+      "warm": {
+        "blind": {
+          "worse": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "cash": {
+          "worse": [
+            "natural/cash",
+            "natural/survival",
+            "natural/rest",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "intel": {
+          "worse": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "lean": {
+          "worse": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "open": {
+          "worse": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "risk": {
+          "worse": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "tech": {
+          "worse": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        },
+        "trust": {
+          "worse": [
+            "natural/cash",
+            "natural/survival",
+            "chapter2/cash",
+            "chapter3/cash",
+            "chapter4/cash",
+            "stress/cash"
+          ]
+        }
+      }
+    },
+    "alerts": []
+  },
+  "alerts": []
+}

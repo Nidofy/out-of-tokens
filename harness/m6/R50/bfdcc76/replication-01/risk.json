@@ -1,0 +1,456 @@
+{
+  "candidate": "bfdcc760efb5905677b207a93efb49228dfd0b83",
+  "record": "95191a95b3726d27433e4d91a61eb8f44e22a33d",
+  "independentSeeds": 1100,
+  "timing": {
+    "first": 280001,
+    "last": 281100,
+    "n": 1100,
+    "commands": 1093319,
+    "bankrupt": 2,
+    "interrupted": 0,
+    "workers": 1,
+    "days": 60,
+    "scenario": "natural",
+    "policy": "cash",
+    "computeMs": 462942.06139999925,
+    "withOutputMs": 467346.7018,
+    "median": 422.47750000000815,
+    "p95": 463.4264000000039,
+    "p99": 480.69780000000173,
+    "max": 651.4713999999999
+  },
+  "matrix": {
+    "requested": 49500,
+    "started": 49428,
+    "bankruptcy": 24,
+    "distinctSeeds": 9,
+    "preChapter2": 24,
+    "zeroBids": 24,
+    "withBids": 0,
+    "reached4": 49318
+  },
+  "scenarios": {
+    "natural": {
+      "requested": 9900,
+      "started": 9900,
+      "bankruptcy": 24,
+      "distinctSeeds": 9,
+      "preChapter2": 24,
+      "zeroBids": 24,
+      "withBids": 0,
+      "reached4": 9790
+    },
+    "chapter2": {
+      "requested": 9900,
+      "started": 9882,
+      "bankruptcy": 0,
+      "distinctSeeds": 0,
+      "preChapter2": 0,
+      "zeroBids": 0,
+      "withBids": 0,
+      "reached4": 9882
+    },
+    "chapter3": {
+      "requested": 9900,
+      "started": 9882,
+      "bankruptcy": 0,
+      "distinctSeeds": 0,
+      "preChapter2": 0,
+      "zeroBids": 0,
+      "withBids": 0,
+      "reached4": 9882
+    },
+    "chapter4": {
+      "requested": 9900,
+      "started": 9882,
+      "bankruptcy": 0,
+      "distinctSeeds": 0,
+      "preChapter2": 0,
+      "zeroBids": 0,
+      "withBids": 0,
+      "reached4": 9882
+    },
+    "stress": {
+      "requested": 9900,
+      "started": 9882,
+      "bankruptcy": 0,
+      "distinctSeeds": 0,
+      "preChapter2": 0,
+      "zeroBids": 0,
+      "withBids": 0,
+      "reached4": 9882
+    }
+  },
+  "natural": {
+    "cash": {
+      "requested": 1100,
+      "started": 1100,
+      "bankruptcy": 2,
+      "distinctSeeds": 2,
+      "preChapter2": 2,
+      "zeroBids": 2,
+      "withBids": 0,
+      "reached4": 1085
+    },
+    "blind": {
+      "requested": 1100,
+      "started": 1100,
+      "bankruptcy": 2,
+      "distinctSeeds": 2,
+      "preChapter2": 2,
+      "zeroBids": 2,
+      "withBids": 0,
+      "reached4": 1088
+    },
+    "lean": {
+      "requested": 1100,
+      "started": 1100,
+      "bankruptcy": 2,
+      "distinctSeeds": 2,
+      "preChapter2": 2,
+      "zeroBids": 2,
+      "withBids": 0,
+      "reached4": 1088
+    },
+    "tech": {
+      "requested": 1100,
+      "started": 1100,
+      "bankruptcy": 2,
+      "distinctSeeds": 2,
+      "preChapter2": 2,
+      "zeroBids": 2,
+      "withBids": 0,
+      "reached4": 1090
+    },
+    "intel": {
+      "requested": 1100,
+      "started": 1100,
+      "bankruptcy": 2,
+      "distinctSeeds": 2,
+      "preChapter2": 2,
+      "zeroBids": 2,
+      "withBids": 0,
+      "reached4": 1087
+    },
+    "risk": {
+      "requested": 1100,
+      "started": 1100,
+      "bankruptcy": 2,
+      "distinctSeeds": 2,
+      "preChapter2": 2,
+      "zeroBids": 2,
+      "withBids": 0,
+      "reached4": 1089
+    },
+    "trust": {
+      "requested": 1100,
+      "started": 1100,
+      "bankruptcy": 2,
+      "distinctSeeds": 2,
+      "preChapter2": 2,
+      "zeroBids": 2,
+      "withBids": 0,
+      "reached4": 1090
+    },
+    "open": {
+      "requested": 1100,
+      "started": 1100,
+      "bankruptcy": 2,
+      "distinctSeeds": 2,
+      "preChapter2": 2,
+      "zeroBids": 2,
+      "withBids": 0,
+      "reached4": 1090
+    },
+    "warm": {
+      "requested": 1100,
+      "started": 1100,
+      "bankruptcy": 8,
+      "distinctSeeds": 8,
+      "preChapter2": 8,
+      "zeroBids": 8,
+      "withBids": 0,
+      "reached4": 1083
+    }
+  },
+  "shared": [
+    {
+      "seed": 280297,
+      "chapter": 1,
+      "slot": 84,
+      "cents": -158225,
+      "crises": 3,
+      "bids": 0,
+      "outcomes": [
+        {
+          "policy": "cash",
+          "reason": "bankrupt",
+          "chapter": 1,
+          "slot": 84,
+          "bids": 0,
+          "cents": -158225
+        },
+        {
+          "policy": "blind",
+          "reason": "bankrupt",
+          "chapter": 1,
+          "slot": 84,
+          "bids": 0,
+          "cents": -158225
+        },
+        {
+          "policy": "lean",
+          "reason": "bankrupt",
+          "chapter": 1,
+          "slot": 84,
+          "bids": 0,
+          "cents": -158225
+        },
+        {
+          "policy": "tech",
+          "reason": "bankrupt",
+          "chapter": 1,
+          "slot": 84,
+          "bids": 0,
+          "cents": -158225
+        },
+        {
+          "policy": "intel",
+          "reason": "bankrupt",
+          "chapter": 1,
+          "slot": 84,
+          "bids": 0,
+          "cents": -158225
+        },
+        {
+          "policy": "risk",
+          "reason": "bankrupt",
+          "chapter": 1,
+          "slot": 84,
+          "bids": 0,
+          "cents": -158225
+        },
+        {
+          "policy": "trust",
+          "reason": "bankrupt",
+          "chapter": 1,
+          "slot": 84,
+          "bids": 0,
+          "cents": -158225
+        },
+        {
+          "policy": "open",
+          "reason": "bankrupt",
+          "chapter": 1,
+          "slot": 84,
+          "bids": 0,
+          "cents": -158225
+        },
+        {
+          "policy": "warm",
+          "reason": "bankrupt",
+          "chapter": 1,
+          "slot": 84,
+          "bids": 0,
+          "cents": -65187
+        }
+      ]
+    },
+    {
+      "seed": 280765,
+      "chapter": 1,
+      "slot": 70,
+      "cents": -26169,
+      "crises": 3,
+      "bids": 0,
+      "outcomes": [
+        {
+          "policy": "cash",
+          "reason": "bankrupt",
+          "chapter": 1,
+          "slot": 70,
+          "bids": 0,
+          "cents": -26169
+        },
+        {
+          "policy": "blind",
+          "reason": "bankrupt",
+          "chapter": 1,
+          "slot": 70,
+          "bids": 0,
+          "cents": -26169
+        },
+        {
+          "policy": "lean",
+          "reason": "bankrupt",
+          "chapter": 1,
+          "slot": 70,
+          "bids": 0,
+          "cents": -26169
+        },
+        {
+          "policy": "tech",
+          "reason": "bankrupt",
+          "chapter": 1,
+          "slot": 70,
+          "bids": 0,
+          "cents": -26169
+        },
+        {
+          "policy": "intel",
+          "reason": "bankrupt",
+          "chapter": 1,
+          "slot": 70,
+          "bids": 0,
+          "cents": -26169
+        },
+        {
+          "policy": "risk",
+          "reason": "bankrupt",
+          "chapter": 1,
+          "slot": 70,
+          "bids": 0,
+          "cents": -26169
+        },
+        {
+          "policy": "trust",
+          "reason": "bankrupt",
+          "chapter": 1,
+          "slot": 70,
+          "bids": 0,
+          "cents": -26169
+        },
+        {
+          "policy": "open",
+          "reason": "bankrupt",
+          "chapter": 1,
+          "slot": 70,
+          "bids": 0,
+          "cents": -26169
+        },
+        {
+          "policy": "warm",
+          "reason": "limit",
+          "chapter": 4,
+          "slot": 240,
+          "bids": 4,
+          "cents": 2394276
+        }
+      ]
+    }
+  ],
+  "coOccurrence": [
+    {
+      "seed": 280045,
+      "cells": [
+        "natural/warm"
+      ],
+      "end": [
+        96
+      ]
+    },
+    {
+      "seed": 280081,
+      "cells": [
+        "natural/warm"
+      ],
+      "end": [
+        84
+      ]
+    },
+    {
+      "seed": 280246,
+      "cells": [
+        "natural/warm"
+      ],
+      "end": [
+        96
+      ]
+    },
+    {
+      "seed": 280292,
+      "cells": [
+        "natural/warm"
+      ],
+      "end": [
+        84
+      ]
+    },
+    {
+      "seed": 280297,
+      "cells": [
+        "natural/cash",
+        "natural/blind",
+        "natural/lean",
+        "natural/tech",
+        "natural/intel",
+        "natural/risk",
+        "natural/trust",
+        "natural/open",
+        "natural/warm"
+      ],
+      "end": [
+        84,
+        84,
+        84,
+        84,
+        84,
+        84,
+        84,
+        84,
+        84
+      ]
+    },
+    {
+      "seed": 280337,
+      "cells": [
+        "natural/warm"
+      ],
+      "end": [
+        96
+      ]
+    },
+    {
+      "seed": 280459,
+      "cells": [
+        "natural/warm"
+      ],
+      "end": [
+        84
+      ]
+    },
+    {
+      "seed": 280703,
+      "cells": [
+        "natural/warm"
+      ],
+      "end": [
+        80
+      ]
+    },
+    {
+      "seed": 280765,
+      "cells": [
+        "natural/cash",
+        "natural/blind",
+        "natural/lean",
+        "natural/tech",
+        "natural/intel",
+        "natural/risk",
+        "natural/trust",
+        "natural/open"
+      ],
+      "end": [
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ]
+    }
+  ]
+}

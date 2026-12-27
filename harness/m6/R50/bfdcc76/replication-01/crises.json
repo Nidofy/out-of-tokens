@@ -1,0 +1,3236 @@
+{
+  "candidate": "bfdcc760efb5905677b207a93efb49228dfd0b83",
+  "total": 24,
+  "seeds": 9,
+  "uniqueRoutes": 10,
+  "threshold": 0,
+  "threeCrises": 24,
+  "beforeCity": 24,
+  "groups": [
+    {
+      "seed": 280045,
+      "failures": 1,
+      "uniqueRoutes": 1,
+      "stop": [
+        96
+      ],
+      "allBeforeCity": true
+    },
+    {
+      "seed": 280081,
+      "failures": 1,
+      "uniqueRoutes": 1,
+      "stop": [
+        84
+      ],
+      "allBeforeCity": true
+    },
+    {
+      "seed": 280246,
+      "failures": 1,
+      "uniqueRoutes": 1,
+      "stop": [
+        96
+      ],
+      "allBeforeCity": true
+    },
+    {
+      "seed": 280292,
+      "failures": 1,
+      "uniqueRoutes": 1,
+      "stop": [
+        84
+      ],
+      "allBeforeCity": true
+    },
+    {
+      "seed": 280297,
+      "failures": 9,
+      "uniqueRoutes": 2,
+      "stop": [
+        84
+      ],
+      "allBeforeCity": true
+    },
+    {
+      "seed": 280337,
+      "failures": 1,
+      "uniqueRoutes": 1,
+      "stop": [
+        96
+      ],
+      "allBeforeCity": true
+    },
+    {
+      "seed": 280459,
+      "failures": 1,
+      "uniqueRoutes": 1,
+      "stop": [
+        84
+      ],
+      "allBeforeCity": true
+    },
+    {
+      "seed": 280703,
+      "failures": 1,
+      "uniqueRoutes": 1,
+      "stop": [
+        80
+      ],
+      "allBeforeCity": true
+    },
+    {
+      "seed": 280765,
+      "failures": 8,
+      "uniqueRoutes": 1,
+      "stop": [
+        70
+      ],
+      "allBeforeCity": true
+    }
+  ],
+  "detail": [
+    {
+      "key": "280045-natural-warm",
+      "seed": 280045,
+      "sequence": "98f4391f1fc07012b007827cd895e6457816bec318870b522a8d17de925f148b",
+      "commands": 209,
+      "slots": 96,
+      "stop": 96,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -400.78,
+      "net": -400.78,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 122,
+          "slot": 56,
+          "before": 9602.96,
+          "after": -777.52,
+          "cash": -777.52,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 185,
+          "slot": 84,
+          "before": 1623.26,
+          "after": -739.09,
+          "cash": -442.78,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 209,
+          "slot": 96,
+          "before": -400.78,
+          "after": -400.78,
+          "cash": -400.78,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "delivery:0-0": 63910,
+        "advance:0-3": 27390,
+        "advance:4-1": 23655,
+        "event:meeting:4-1": 0,
+        "delivery:0-3": 182600,
+        "delivery:4-1": 23655,
+        "campaign:software:vllm": -80000,
+        "advance:16-0": 23655,
+        "event:coffee:16-0": 0,
+        "delivery:16-0": 55195,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "advance:20-1": 27390,
+        "event:typo:20-1": 0,
+        "delivery:20-1": 182600,
+        "weekly": -714707,
+        "event:tip:20-1": 0,
+        "event:loop:20-1": 0,
+        "event:offline-demo:20-1": 0,
+        "advance:32-2": 32370,
+        "event:encoding:32-2": 0,
+        "delivery:32-2": 32370,
+        "advance:48-4": 29880,
+        "event:fake-tests:48-4": 0,
+        "delivery:48-4": 84660,
+        "inherited-debt": -800000,
+        "advance:56-1": 23655,
+        "delivery:56-1": 55195,
+        "advance:project:incubator:0": 21165,
+        "delivery:project:incubator:0": 49385,
+        "advance:68-2": 23655,
+        "advance:68-0": 29631,
+        "event:thinking:68-0": 0,
+        "event:meeting:68-2": 0,
+        "delivery:68-2": 67023,
+        "event:fan-noise:68-0": 0,
+        "advance:84-1": 27838,
+        "event:rest-request:68-0": 0,
+        "breach:68-0": -59262,
+        "breach:84-1": -55676,
+        "advance:88-3": 27390,
+        "event:template-leak:88-3": 0,
+        "delivery:88-3": 63910
+      },
+      "lastEntries": [
+        {
+          "slot": 88,
+          "reason": "breach:68-0",
+          "amount": -592.62
+        },
+        {
+          "slot": 89,
+          "reason": "breach:84-1",
+          "amount": -556.76
+        },
+        {
+          "slot": 89,
+          "reason": "advance:88-3",
+          "amount": 273.9
+        },
+        {
+          "slot": 92,
+          "reason": "event:template-leak:88-3",
+          "amount": 0
+        },
+        {
+          "slot": 94,
+          "reason": "delivery:88-3",
+          "amount": 639.1
+        }
+      ]
+    },
+    {
+      "key": "280081-natural-warm",
+      "seed": 280081,
+      "sequence": "7e56154d96c194f32ea211d910e207d0e6e8b326f2c4ab46e53ab273d86a7712",
+      "commands": 191,
+      "slots": 84,
+      "stop": 84,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -1826.55,
+      "net": -2038.2,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 139,
+          "slot": 56,
+          "before": 7078.79,
+          "after": -3341.67,
+          "cash": -3341.67,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 161,
+          "slot": 68,
+          "before": -453.27,
+          "after": -453.27,
+          "cash": -453.27,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 191,
+          "slot": 84,
+          "before": 335.23,
+          "after": -2038.2,
+          "cash": -1826.55,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "event:rest-request:0-0": 0,
+        "delivery:0-0": 63910,
+        "advance:4-1": 29880,
+        "delivery:4-1": 69720,
+        "advance:8-2": 29880,
+        "event:library-close:8-2": 0,
+        "event:hallucination:8-2": 0,
+        "campaign:software:vllm": -80000,
+        "advance:16-3": 23655,
+        "event:citation:8-2": 0,
+        "delivery:8-2": 84660,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "event:rest-request:16-3": 0,
+        "event:template-leak:16-3": 0,
+        "event:typo:16-3": 0,
+        "delivery:16-3": 31540,
+        "advance:24-4": 23655,
+        "weekly": -717361,
+        "advance:28-0": 37350,
+        "event:injection:28-0": 0,
+        "event-loss:28-0": -118334,
+        "event:coffee:24-4": 0,
+        "delivery:24-4": 55195,
+        "advance:32-0": 23655,
+        "event:sycophancy:28-0": 0,
+        "delivery:32-0": 55195,
+        "advance:36-0": 32370,
+        "event:deadline:28-0": 0,
+        "breach:28-0": -74700,
+        "delivery:36-0": 75530,
+        "advance:48-2": 27390,
+        "delivery:48-2": 168905,
+        "event:loop:48-2": 0,
+        "inherited-debt": -800000,
+        "advance:56-0": 23655,
+        "delivery:56-0": 55195,
+        "advance:60-3": 27390,
+        "delivery:60-3": 77605,
+        "advance:72-0": 23655,
+        "delivery:72-0": 55195,
+        "advance:project:incubator:0": 21165,
+        "event:fan-noise:project:incubator:0": 0
+      },
+      "lastEntries": [
+        {
+          "slot": 72,
+          "reason": "advance:72-0",
+          "amount": 236.55
+        },
+        {
+          "slot": 74,
+          "reason": "delivery:72-0",
+          "amount": 551.95
+        },
+        {
+          "slot": 77,
+          "reason": "advance:project:incubator:0",
+          "amount": 211.65
+        },
+        {
+          "slot": 80,
+          "reason": "event:fan-noise:project:incubator:0",
+          "amount": 0
+        },
+        {
+          "slot": 84,
+          "reason": "weekly",
+          "amount": -2373.43
+        }
+      ]
+    },
+    {
+      "key": "280246-natural-warm",
+      "seed": 280246,
+      "sequence": "b92eb649ee200d3b347191992a2433edc7b3ce1673e17de78650810ab7a96aed",
+      "commands": 203,
+      "slots": 96,
+      "stop": 96,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -1179.25,
+      "net": -1179.25,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 127,
+          "slot": 56,
+          "before": 7656.26,
+          "after": -2750.64,
+          "cash": -2402.04,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 188,
+          "slot": 84,
+          "before": 1175.26,
+          "after": -1179.25,
+          "cash": -1179.25,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 203,
+          "slot": 96,
+          "before": -1179.25,
+          "after": -1179.25,
+          "cash": -1179.25,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "delivery:0-0": 63910,
+        "advance:0-3": 27390,
+        "advance:4-0": 23655,
+        "delivery:0-3": 168905,
+        "event:coffee:4-0": 0,
+        "campaign:software:vllm": -80000,
+        "breach:4-0": -47310,
+        "advance:16-3": 23655,
+        "advance:16-0": 32370,
+        "event:emoji:16-3": 0,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "delivery:16-3": 55195,
+        "delivery:16-0": 91715,
+        "weekly": -717089,
+        "advance:28-0": 32370,
+        "event:coffee:28-0": 0,
+        "advance:28-3": 37350,
+        "event:test-flake:28-0": 0,
+        "event:injection:28-3": 0,
+        "event-loss:28-3": -138329,
+        "delivery:28-0": 43160,
+        "advance:40-4": 29880,
+        "event:rubric:28-3": 0,
+        "event:rest-request:40-4": 0,
+        "delivery:28-3": 46688,
+        "event:fake-tests:40-4": 0,
+        "advance:48-0": 34860,
+        "delivery:40-4": 104580,
+        "inherited-debt": -800000,
+        "event:deadline:48-0": 0,
+        "delivery:48-0": 81340,
+        "advance:56-4": 27390,
+        "delivery:56-4": 63910,
+        "advance:60-1": 29880,
+        "event:fake-tests:60-1": 0,
+        "event:typo:60-1": 0,
+        "delivery:60-1": 84660,
+        "advance:project:incubator:0": 21165,
+        "delivery:project:incubator:0": 49385
+      },
+      "lastEntries": [
+        {
+          "slot": 64,
+          "reason": "event:typo:60-1",
+          "amount": 0
+        },
+        {
+          "slot": 66,
+          "reason": "delivery:60-1",
+          "amount": 846.6
+        },
+        {
+          "slot": 69,
+          "reason": "advance:project:incubator:0",
+          "amount": 211.65
+        },
+        {
+          "slot": 73,
+          "reason": "delivery:project:incubator:0",
+          "amount": 493.85
+        },
+        {
+          "slot": 84,
+          "reason": "weekly",
+          "amount": -2354.51
+        }
+      ]
+    },
+    {
+      "key": "280292-natural-warm",
+      "seed": 280292,
+      "sequence": "1087e04b8870ab6d84308bfbbbdbca261e7425d50e3119eac86f2286f2715380",
+      "commands": 180,
+      "slots": 84,
+      "stop": 84,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -1239.5,
+      "net": -1239.5,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 122,
+          "slot": 56,
+          "before": 9079.62,
+          "after": -1295.71,
+          "cash": -972.01,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 144,
+          "slot": 68,
+          "before": -830.91,
+          "after": -830.91,
+          "cash": -507.21,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 180,
+          "slot": 84,
+          "before": 1115.44,
+          "after": -1239.5,
+          "cash": -1239.5,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "delivery:0-0": 63910,
+        "advance:0-3": 27390,
+        "advance:4-3": 23655,
+        "event:fan-noise:0-3": 0,
+        "event:encoding:0-3": 0,
+        "delivery:4-3": 55195,
+        "event:release-notes:0-3": 0,
+        "delivery:0-3": 200860,
+        "campaign:software:vllm": -80000,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "event:typo:0-3": 0,
+        "advance:20-0": 27390,
+        "delivery:20-0": 182600,
+        "weekly": -712250,
+        "advance:28-0": 23655,
+        "event:hallucination:28-0": 0,
+        "event:coffee:28-0": 0,
+        "delivery:28-0": 31540,
+        "advance:36-4": 29880,
+        "delivery:36-4": 69720,
+        "advance:40-1": 32370,
+        "event:delete:40-1": 0,
+        "event:encoding:40-1": 0,
+        "event:fake-tests:40-1": 0,
+        "inherited-debt": -800000,
+        "advance:56-1": 23655,
+        "breach:40-1": -64740,
+        "delivery:56-1": 55195,
+        "advance:64-4": 32370,
+        "event:rest-request:64-4": 0,
+        "event:coffee:64-4": 0,
+        "delivery:64-4": 91715,
+        "advance:project:incubator:0": 21165,
+        "event:tip:project:incubator:0": 0,
+        "delivery:project:incubator:0": 49385
+      },
+      "lastEntries": [
+        {
+          "slot": 70,
+          "reason": "delivery:64-4",
+          "amount": 917.15
+        },
+        {
+          "slot": 73,
+          "reason": "advance:project:incubator:0",
+          "amount": 211.65
+        },
+        {
+          "slot": 73,
+          "reason": "event:tip:project:incubator:0",
+          "amount": 0
+        },
+        {
+          "slot": 77,
+          "reason": "delivery:project:incubator:0",
+          "amount": 493.85
+        },
+        {
+          "slot": 84,
+          "reason": "weekly",
+          "amount": -2354.94
+        }
+      ]
+    },
+    {
+      "key": "280297-natural-cash",
+      "seed": 280297,
+      "sequence": "810b0662efc8e8c8992602a513e226eac64a875fb49257d1285d261432d0639e",
+      "commands": 193,
+      "slots": 84,
+      "stop": 84,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -1079.27,
+      "net": -1582.25,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 135,
+          "slot": 56,
+          "before": 7541.53,
+          "after": -2868.15,
+          "cash": -2594.25,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 158,
+          "slot": 68,
+          "before": -905.2,
+          "after": -905.2,
+          "cash": -369.85,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 193,
+          "slot": 84,
+          "before": 817.05,
+          "after": -1582.25,
+          "cash": -1079.27,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "breach:0-0": -54780,
+        "advance:8-4": 27390,
+        "delivery:8-4": 200860,
+        "campaign:software:vllm": -80000,
+        "advance:16-4": 23655,
+        "event:encoding:8-4": 0,
+        "delivery:16-4": 55195,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "advance:24-1": 23655,
+        "advance:24-4": 37350,
+        "event:fake-tests:24-4": 0,
+        "delivery:24-1": 55195,
+        "weekly": -719965,
+        "advance:28-2": 23655,
+        "event:tip:28-2": 0,
+        "delivery:28-2": 55195,
+        "advance:32-1": 29880,
+        "event:typo:32-1": 0,
+        "breach:24-4": -74700,
+        "breach:32-1": -59760,
+        "advance:40-0": 29880,
+        "event:silent-update:40-0": 0,
+        "delivery:40-0": 84660,
+        "advance:44-2": 37350,
+        "event:delete:44-2": 0,
+        "delivery:44-2": 87150,
+        "advance:52-3": 27390,
+        "inherited-debt": -800000,
+        "delivery:52-3": 168905,
+        "advance:64-0": 29880,
+        "advance:64-4": 23655,
+        "event:silent-update:64-0": 0,
+        "delivery:64-0": 84660,
+        "delivery:64-4": 55195,
+        "advance:project:incubator:0": 21165,
+        "breach:project:incubator:0": -42330,
+        "advance:76-0": 24253,
+        "advance:76-2": 26045
+      },
+      "lastEntries": [
+        {
+          "slot": 72,
+          "reason": "advance:project:incubator:0",
+          "amount": 211.65
+        },
+        {
+          "slot": 74,
+          "reason": "breach:project:incubator:0",
+          "amount": -423.3
+        },
+        {
+          "slot": 77,
+          "reason": "advance:76-0",
+          "amount": 242.53
+        },
+        {
+          "slot": 77,
+          "reason": "advance:76-2",
+          "amount": 260.45
+        },
+        {
+          "slot": 84,
+          "reason": "weekly",
+          "amount": -2399.3
+        }
+      ]
+    },
+    {
+      "key": "280297-natural-blind",
+      "seed": 280297,
+      "sequence": "810b0662efc8e8c8992602a513e226eac64a875fb49257d1285d261432d0639e",
+      "commands": 193,
+      "slots": 84,
+      "stop": 84,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -1079.27,
+      "net": -1582.25,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 135,
+          "slot": 56,
+          "before": 7541.53,
+          "after": -2868.15,
+          "cash": -2594.25,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 158,
+          "slot": 68,
+          "before": -905.2,
+          "after": -905.2,
+          "cash": -369.85,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 193,
+          "slot": 84,
+          "before": 817.05,
+          "after": -1582.25,
+          "cash": -1079.27,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "breach:0-0": -54780,
+        "advance:8-4": 27390,
+        "delivery:8-4": 200860,
+        "campaign:software:vllm": -80000,
+        "advance:16-4": 23655,
+        "event:encoding:8-4": 0,
+        "delivery:16-4": 55195,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "advance:24-1": 23655,
+        "advance:24-4": 37350,
+        "event:fake-tests:24-4": 0,
+        "delivery:24-1": 55195,
+        "weekly": -719965,
+        "advance:28-2": 23655,
+        "event:tip:28-2": 0,
+        "delivery:28-2": 55195,
+        "advance:32-1": 29880,
+        "event:typo:32-1": 0,
+        "breach:24-4": -74700,
+        "breach:32-1": -59760,
+        "advance:40-0": 29880,
+        "event:silent-update:40-0": 0,
+        "delivery:40-0": 84660,
+        "advance:44-2": 37350,
+        "event:delete:44-2": 0,
+        "delivery:44-2": 87150,
+        "advance:52-3": 27390,
+        "inherited-debt": -800000,
+        "delivery:52-3": 168905,
+        "advance:64-0": 29880,
+        "advance:64-4": 23655,
+        "event:silent-update:64-0": 0,
+        "delivery:64-0": 84660,
+        "delivery:64-4": 55195,
+        "advance:project:incubator:0": 21165,
+        "breach:project:incubator:0": -42330,
+        "advance:76-0": 24253,
+        "advance:76-2": 26045
+      },
+      "lastEntries": [
+        {
+          "slot": 72,
+          "reason": "advance:project:incubator:0",
+          "amount": 211.65
+        },
+        {
+          "slot": 74,
+          "reason": "breach:project:incubator:0",
+          "amount": -423.3
+        },
+        {
+          "slot": 77,
+          "reason": "advance:76-0",
+          "amount": 242.53
+        },
+        {
+          "slot": 77,
+          "reason": "advance:76-2",
+          "amount": 260.45
+        },
+        {
+          "slot": 84,
+          "reason": "weekly",
+          "amount": -2399.3
+        }
+      ]
+    },
+    {
+      "key": "280297-natural-lean",
+      "seed": 280297,
+      "sequence": "810b0662efc8e8c8992602a513e226eac64a875fb49257d1285d261432d0639e",
+      "commands": 193,
+      "slots": 84,
+      "stop": 84,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -1079.27,
+      "net": -1582.25,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 135,
+          "slot": 56,
+          "before": 7541.53,
+          "after": -2868.15,
+          "cash": -2594.25,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 158,
+          "slot": 68,
+          "before": -905.2,
+          "after": -905.2,
+          "cash": -369.85,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 193,
+          "slot": 84,
+          "before": 817.05,
+          "after": -1582.25,
+          "cash": -1079.27,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "breach:0-0": -54780,
+        "advance:8-4": 27390,
+        "delivery:8-4": 200860,
+        "campaign:software:vllm": -80000,
+        "advance:16-4": 23655,
+        "event:encoding:8-4": 0,
+        "delivery:16-4": 55195,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "advance:24-1": 23655,
+        "advance:24-4": 37350,
+        "event:fake-tests:24-4": 0,
+        "delivery:24-1": 55195,
+        "weekly": -719965,
+        "advance:28-2": 23655,
+        "event:tip:28-2": 0,
+        "delivery:28-2": 55195,
+        "advance:32-1": 29880,
+        "event:typo:32-1": 0,
+        "breach:24-4": -74700,
+        "breach:32-1": -59760,
+        "advance:40-0": 29880,
+        "event:silent-update:40-0": 0,
+        "delivery:40-0": 84660,
+        "advance:44-2": 37350,
+        "event:delete:44-2": 0,
+        "delivery:44-2": 87150,
+        "advance:52-3": 27390,
+        "inherited-debt": -800000,
+        "delivery:52-3": 168905,
+        "advance:64-0": 29880,
+        "advance:64-4": 23655,
+        "event:silent-update:64-0": 0,
+        "delivery:64-0": 84660,
+        "delivery:64-4": 55195,
+        "advance:project:incubator:0": 21165,
+        "breach:project:incubator:0": -42330,
+        "advance:76-0": 24253,
+        "advance:76-2": 26045
+      },
+      "lastEntries": [
+        {
+          "slot": 72,
+          "reason": "advance:project:incubator:0",
+          "amount": 211.65
+        },
+        {
+          "slot": 74,
+          "reason": "breach:project:incubator:0",
+          "amount": -423.3
+        },
+        {
+          "slot": 77,
+          "reason": "advance:76-0",
+          "amount": 242.53
+        },
+        {
+          "slot": 77,
+          "reason": "advance:76-2",
+          "amount": 260.45
+        },
+        {
+          "slot": 84,
+          "reason": "weekly",
+          "amount": -2399.3
+        }
+      ]
+    },
+    {
+      "key": "280297-natural-tech",
+      "seed": 280297,
+      "sequence": "810b0662efc8e8c8992602a513e226eac64a875fb49257d1285d261432d0639e",
+      "commands": 193,
+      "slots": 84,
+      "stop": 84,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -1079.27,
+      "net": -1582.25,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 135,
+          "slot": 56,
+          "before": 7541.53,
+          "after": -2868.15,
+          "cash": -2594.25,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 158,
+          "slot": 68,
+          "before": -905.2,
+          "after": -905.2,
+          "cash": -369.85,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 193,
+          "slot": 84,
+          "before": 817.05,
+          "after": -1582.25,
+          "cash": -1079.27,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "breach:0-0": -54780,
+        "advance:8-4": 27390,
+        "delivery:8-4": 200860,
+        "campaign:software:vllm": -80000,
+        "advance:16-4": 23655,
+        "event:encoding:8-4": 0,
+        "delivery:16-4": 55195,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "advance:24-1": 23655,
+        "advance:24-4": 37350,
+        "event:fake-tests:24-4": 0,
+        "delivery:24-1": 55195,
+        "weekly": -719965,
+        "advance:28-2": 23655,
+        "event:tip:28-2": 0,
+        "delivery:28-2": 55195,
+        "advance:32-1": 29880,
+        "event:typo:32-1": 0,
+        "breach:24-4": -74700,
+        "breach:32-1": -59760,
+        "advance:40-0": 29880,
+        "event:silent-update:40-0": 0,
+        "delivery:40-0": 84660,
+        "advance:44-2": 37350,
+        "event:delete:44-2": 0,
+        "delivery:44-2": 87150,
+        "advance:52-3": 27390,
+        "inherited-debt": -800000,
+        "delivery:52-3": 168905,
+        "advance:64-0": 29880,
+        "advance:64-4": 23655,
+        "event:silent-update:64-0": 0,
+        "delivery:64-0": 84660,
+        "delivery:64-4": 55195,
+        "advance:project:incubator:0": 21165,
+        "breach:project:incubator:0": -42330,
+        "advance:76-0": 24253,
+        "advance:76-2": 26045
+      },
+      "lastEntries": [
+        {
+          "slot": 72,
+          "reason": "advance:project:incubator:0",
+          "amount": 211.65
+        },
+        {
+          "slot": 74,
+          "reason": "breach:project:incubator:0",
+          "amount": -423.3
+        },
+        {
+          "slot": 77,
+          "reason": "advance:76-0",
+          "amount": 242.53
+        },
+        {
+          "slot": 77,
+          "reason": "advance:76-2",
+          "amount": 260.45
+        },
+        {
+          "slot": 84,
+          "reason": "weekly",
+          "amount": -2399.3
+        }
+      ]
+    },
+    {
+      "key": "280297-natural-intel",
+      "seed": 280297,
+      "sequence": "810b0662efc8e8c8992602a513e226eac64a875fb49257d1285d261432d0639e",
+      "commands": 193,
+      "slots": 84,
+      "stop": 84,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -1079.27,
+      "net": -1582.25,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 135,
+          "slot": 56,
+          "before": 7541.53,
+          "after": -2868.15,
+          "cash": -2594.25,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 158,
+          "slot": 68,
+          "before": -905.2,
+          "after": -905.2,
+          "cash": -369.85,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 193,
+          "slot": 84,
+          "before": 817.05,
+          "after": -1582.25,
+          "cash": -1079.27,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "breach:0-0": -54780,
+        "advance:8-4": 27390,
+        "delivery:8-4": 200860,
+        "campaign:software:vllm": -80000,
+        "advance:16-4": 23655,
+        "event:encoding:8-4": 0,
+        "delivery:16-4": 55195,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "advance:24-1": 23655,
+        "advance:24-4": 37350,
+        "event:fake-tests:24-4": 0,
+        "delivery:24-1": 55195,
+        "weekly": -719965,
+        "advance:28-2": 23655,
+        "event:tip:28-2": 0,
+        "delivery:28-2": 55195,
+        "advance:32-1": 29880,
+        "event:typo:32-1": 0,
+        "breach:24-4": -74700,
+        "breach:32-1": -59760,
+        "advance:40-0": 29880,
+        "event:silent-update:40-0": 0,
+        "delivery:40-0": 84660,
+        "advance:44-2": 37350,
+        "event:delete:44-2": 0,
+        "delivery:44-2": 87150,
+        "advance:52-3": 27390,
+        "inherited-debt": -800000,
+        "delivery:52-3": 168905,
+        "advance:64-0": 29880,
+        "advance:64-4": 23655,
+        "event:silent-update:64-0": 0,
+        "delivery:64-0": 84660,
+        "delivery:64-4": 55195,
+        "advance:project:incubator:0": 21165,
+        "breach:project:incubator:0": -42330,
+        "advance:76-0": 24253,
+        "advance:76-2": 26045
+      },
+      "lastEntries": [
+        {
+          "slot": 72,
+          "reason": "advance:project:incubator:0",
+          "amount": 211.65
+        },
+        {
+          "slot": 74,
+          "reason": "breach:project:incubator:0",
+          "amount": -423.3
+        },
+        {
+          "slot": 77,
+          "reason": "advance:76-0",
+          "amount": 242.53
+        },
+        {
+          "slot": 77,
+          "reason": "advance:76-2",
+          "amount": 260.45
+        },
+        {
+          "slot": 84,
+          "reason": "weekly",
+          "amount": -2399.3
+        }
+      ]
+    },
+    {
+      "key": "280297-natural-risk",
+      "seed": 280297,
+      "sequence": "810b0662efc8e8c8992602a513e226eac64a875fb49257d1285d261432d0639e",
+      "commands": 193,
+      "slots": 84,
+      "stop": 84,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -1079.27,
+      "net": -1582.25,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 135,
+          "slot": 56,
+          "before": 7541.53,
+          "after": -2868.15,
+          "cash": -2594.25,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 158,
+          "slot": 68,
+          "before": -905.2,
+          "after": -905.2,
+          "cash": -369.85,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 193,
+          "slot": 84,
+          "before": 817.05,
+          "after": -1582.25,
+          "cash": -1079.27,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "breach:0-0": -54780,
+        "advance:8-4": 27390,
+        "delivery:8-4": 200860,
+        "campaign:software:vllm": -80000,
+        "advance:16-4": 23655,
+        "event:encoding:8-4": 0,
+        "delivery:16-4": 55195,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "advance:24-1": 23655,
+        "advance:24-4": 37350,
+        "event:fake-tests:24-4": 0,
+        "delivery:24-1": 55195,
+        "weekly": -719965,
+        "advance:28-2": 23655,
+        "event:tip:28-2": 0,
+        "delivery:28-2": 55195,
+        "advance:32-1": 29880,
+        "event:typo:32-1": 0,
+        "breach:24-4": -74700,
+        "breach:32-1": -59760,
+        "advance:40-0": 29880,
+        "event:silent-update:40-0": 0,
+        "delivery:40-0": 84660,
+        "advance:44-2": 37350,
+        "event:delete:44-2": 0,
+        "delivery:44-2": 87150,
+        "advance:52-3": 27390,
+        "inherited-debt": -800000,
+        "delivery:52-3": 168905,
+        "advance:64-0": 29880,
+        "advance:64-4": 23655,
+        "event:silent-update:64-0": 0,
+        "delivery:64-0": 84660,
+        "delivery:64-4": 55195,
+        "advance:project:incubator:0": 21165,
+        "breach:project:incubator:0": -42330,
+        "advance:76-0": 24253,
+        "advance:76-2": 26045
+      },
+      "lastEntries": [
+        {
+          "slot": 72,
+          "reason": "advance:project:incubator:0",
+          "amount": 211.65
+        },
+        {
+          "slot": 74,
+          "reason": "breach:project:incubator:0",
+          "amount": -423.3
+        },
+        {
+          "slot": 77,
+          "reason": "advance:76-0",
+          "amount": 242.53
+        },
+        {
+          "slot": 77,
+          "reason": "advance:76-2",
+          "amount": 260.45
+        },
+        {
+          "slot": 84,
+          "reason": "weekly",
+          "amount": -2399.3
+        }
+      ]
+    },
+    {
+      "key": "280297-natural-trust",
+      "seed": 280297,
+      "sequence": "810b0662efc8e8c8992602a513e226eac64a875fb49257d1285d261432d0639e",
+      "commands": 193,
+      "slots": 84,
+      "stop": 84,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -1079.27,
+      "net": -1582.25,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 135,
+          "slot": 56,
+          "before": 7541.53,
+          "after": -2868.15,
+          "cash": -2594.25,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 158,
+          "slot": 68,
+          "before": -905.2,
+          "after": -905.2,
+          "cash": -369.85,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 193,
+          "slot": 84,
+          "before": 817.05,
+          "after": -1582.25,
+          "cash": -1079.27,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "breach:0-0": -54780,
+        "advance:8-4": 27390,
+        "delivery:8-4": 200860,
+        "campaign:software:vllm": -80000,
+        "advance:16-4": 23655,
+        "event:encoding:8-4": 0,
+        "delivery:16-4": 55195,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "advance:24-1": 23655,
+        "advance:24-4": 37350,
+        "event:fake-tests:24-4": 0,
+        "delivery:24-1": 55195,
+        "weekly": -719965,
+        "advance:28-2": 23655,
+        "event:tip:28-2": 0,
+        "delivery:28-2": 55195,
+        "advance:32-1": 29880,
+        "event:typo:32-1": 0,
+        "breach:24-4": -74700,
+        "breach:32-1": -59760,
+        "advance:40-0": 29880,
+        "event:silent-update:40-0": 0,
+        "delivery:40-0": 84660,
+        "advance:44-2": 37350,
+        "event:delete:44-2": 0,
+        "delivery:44-2": 87150,
+        "advance:52-3": 27390,
+        "inherited-debt": -800000,
+        "delivery:52-3": 168905,
+        "advance:64-0": 29880,
+        "advance:64-4": 23655,
+        "event:silent-update:64-0": 0,
+        "delivery:64-0": 84660,
+        "delivery:64-4": 55195,
+        "advance:project:incubator:0": 21165,
+        "breach:project:incubator:0": -42330,
+        "advance:76-0": 24253,
+        "advance:76-2": 26045
+      },
+      "lastEntries": [
+        {
+          "slot": 72,
+          "reason": "advance:project:incubator:0",
+          "amount": 211.65
+        },
+        {
+          "slot": 74,
+          "reason": "breach:project:incubator:0",
+          "amount": -423.3
+        },
+        {
+          "slot": 77,
+          "reason": "advance:76-0",
+          "amount": 242.53
+        },
+        {
+          "slot": 77,
+          "reason": "advance:76-2",
+          "amount": 260.45
+        },
+        {
+          "slot": 84,
+          "reason": "weekly",
+          "amount": -2399.3
+        }
+      ]
+    },
+    {
+      "key": "280297-natural-open",
+      "seed": 280297,
+      "sequence": "810b0662efc8e8c8992602a513e226eac64a875fb49257d1285d261432d0639e",
+      "commands": 193,
+      "slots": 84,
+      "stop": 84,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -1079.27,
+      "net": -1582.25,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 135,
+          "slot": 56,
+          "before": 7541.53,
+          "after": -2868.15,
+          "cash": -2594.25,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 158,
+          "slot": 68,
+          "before": -905.2,
+          "after": -905.2,
+          "cash": -369.85,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 193,
+          "slot": 84,
+          "before": 817.05,
+          "after": -1582.25,
+          "cash": -1079.27,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "breach:0-0": -54780,
+        "advance:8-4": 27390,
+        "delivery:8-4": 200860,
+        "campaign:software:vllm": -80000,
+        "advance:16-4": 23655,
+        "event:encoding:8-4": 0,
+        "delivery:16-4": 55195,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "advance:24-1": 23655,
+        "advance:24-4": 37350,
+        "event:fake-tests:24-4": 0,
+        "delivery:24-1": 55195,
+        "weekly": -719965,
+        "advance:28-2": 23655,
+        "event:tip:28-2": 0,
+        "delivery:28-2": 55195,
+        "advance:32-1": 29880,
+        "event:typo:32-1": 0,
+        "breach:24-4": -74700,
+        "breach:32-1": -59760,
+        "advance:40-0": 29880,
+        "event:silent-update:40-0": 0,
+        "delivery:40-0": 84660,
+        "advance:44-2": 37350,
+        "event:delete:44-2": 0,
+        "delivery:44-2": 87150,
+        "advance:52-3": 27390,
+        "inherited-debt": -800000,
+        "delivery:52-3": 168905,
+        "advance:64-0": 29880,
+        "advance:64-4": 23655,
+        "event:silent-update:64-0": 0,
+        "delivery:64-0": 84660,
+        "delivery:64-4": 55195,
+        "advance:project:incubator:0": 21165,
+        "breach:project:incubator:0": -42330,
+        "advance:76-0": 24253,
+        "advance:76-2": 26045
+      },
+      "lastEntries": [
+        {
+          "slot": 72,
+          "reason": "advance:project:incubator:0",
+          "amount": 211.65
+        },
+        {
+          "slot": 74,
+          "reason": "breach:project:incubator:0",
+          "amount": -423.3
+        },
+        {
+          "slot": 77,
+          "reason": "advance:76-0",
+          "amount": 242.53
+        },
+        {
+          "slot": 77,
+          "reason": "advance:76-2",
+          "amount": 260.45
+        },
+        {
+          "slot": 84,
+          "reason": "weekly",
+          "amount": -2399.3
+        }
+      ]
+    },
+    {
+      "key": "280297-natural-warm",
+      "seed": 280297,
+      "sequence": "0aac5061c39ba20c3713313a156a7d5ec8c682a61a3c11ea80e29197c85fcf44",
+      "commands": 194,
+      "slots": 84,
+      "stop": 84,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -409.34,
+      "net": -651.87,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 135,
+          "slot": 56,
+          "before": 7541.53,
+          "after": -2868.15,
+          "cash": -2594.25,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 157,
+          "slot": 68,
+          "before": -905.2,
+          "after": -905.2,
+          "cash": -369.85,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 194,
+          "slot": 84,
+          "before": 1734.2,
+          "after": -651.87,
+          "cash": -409.34,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "breach:0-0": -54780,
+        "advance:8-4": 27390,
+        "delivery:8-4": 200860,
+        "campaign:software:vllm": -80000,
+        "advance:16-4": 23655,
+        "event:encoding:8-4": 0,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "delivery:16-4": 55195,
+        "advance:24-1": 23655,
+        "advance:24-4": 37350,
+        "event:fake-tests:24-4": 0,
+        "delivery:24-1": 55195,
+        "weekly": -718642,
+        "advance:28-2": 23655,
+        "event:tip:28-2": 0,
+        "delivery:28-2": 55195,
+        "advance:32-1": 29880,
+        "event:typo:32-1": 0,
+        "breach:24-4": -74700,
+        "breach:32-1": -59760,
+        "advance:40-0": 29880,
+        "event:silent-update:40-0": 0,
+        "delivery:40-0": 84660,
+        "advance:44-2": 37350,
+        "event:delete:44-2": 0,
+        "delivery:44-2": 87150,
+        "advance:52-3": 27390,
+        "inherited-debt": -800000,
+        "delivery:52-3": 168905,
+        "advance:64-0": 29880,
+        "advance:64-4": 23655,
+        "event:silent-update:64-0": 0,
+        "delivery:64-0": 84660,
+        "delivery:64-4": 55195,
+        "advance:project:incubator:0": 21165,
+        "delivery:project:incubator:0": 49385,
+        "advance:76-0": 24253
+      },
+      "lastEntries": [
+        {
+          "slot": 70,
+          "reason": "delivery:64-4",
+          "amount": 551.95
+        },
+        {
+          "slot": 73,
+          "reason": "advance:project:incubator:0",
+          "amount": 211.65
+        },
+        {
+          "slot": 77,
+          "reason": "delivery:project:incubator:0",
+          "amount": 493.85
+        },
+        {
+          "slot": 80,
+          "reason": "advance:76-0",
+          "amount": 242.53
+        },
+        {
+          "slot": 84,
+          "reason": "weekly",
+          "amount": -2386.07
+        }
+      ]
+    },
+    {
+      "key": "280337-natural-warm",
+      "seed": 280337,
+      "sequence": "90679e2bf58af055f7b4634a188d0119e74199a791a86d4d431be8f9ebfc7a4b",
+      "commands": 210,
+      "slots": 96,
+      "stop": 96,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -200.83,
+      "net": -474.73,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 131,
+          "slot": 56,
+          "before": 9664.63,
+          "after": -712.33,
+          "cash": -438.43,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 191,
+          "slot": 84,
+          "before": 125.97,
+          "after": -2212.83,
+          "cash": -1970.3,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 210,
+          "slot": 96,
+          "before": -474.73,
+          "after": -474.73,
+          "cash": -200.83,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "event:fan-noise:0-0": 0,
+        "delivery:0-0": 63910,
+        "advance:0-3": 27390,
+        "event:silent-update:0-3": 0,
+        "delivery:0-3": 182600,
+        "advance:12-2": 23655,
+        "campaign:software:vllm": -80000,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "event:meeting:12-2": 0,
+        "delivery:12-2": 30751,
+        "advance:24-4": 27390,
+        "event:tip:24-4": 0,
+        "weekly": -710647,
+        "event:naming:24-4": 0,
+        "delivery:24-4": 200860,
+        "advance:32-3": 23655,
+        "event:sla-warning:24-4": 0,
+        "event:template-leak:32-3": 0,
+        "event:tip:32-3": 0,
+        "delivery:32-3": 23655,
+        "advance:44-4": 29880,
+        "event:silent-update:44-4": 0,
+        "delivery:44-4": 69720,
+        "advance:48-0": 23655,
+        "event:format:48-0": 0,
+        "delivery:48-0": 67023,
+        "advance:52-1": 27390,
+        "event:typo:52-1": 0,
+        "inherited-debt": -800000,
+        "event:emoji:52-1": 0,
+        "delivery:52-1": 77605,
+        "advance:project:incubator:0": 21165,
+        "event:fan-noise:project:incubator:0": 0,
+        "breach:project:incubator:0": -42330,
+        "advance:80-3": 24253,
+        "delivery:80-3": 149557,
+        "advance:92-2": 27390
+      },
+      "lastEntries": [
+        {
+          "slot": 81,
+          "reason": "advance:80-3",
+          "amount": 242.53
+        },
+        {
+          "slot": 84,
+          "reason": "weekly",
+          "amount": -2338.8
+        },
+        {
+          "slot": 85,
+          "reason": "delivery:80-3",
+          "amount": 687.15
+        },
+        {
+          "slot": 90,
+          "reason": "delivery:80-3",
+          "amount": 808.42
+        },
+        {
+          "slot": 92,
+          "reason": "advance:92-2",
+          "amount": 273.9
+        }
+      ]
+    },
+    {
+      "key": "280459-natural-warm",
+      "seed": 280459,
+      "sequence": "60ac616a5536cffb1708e82db9967756124d42ddc03ecba18369d09f17aa1f56",
+      "commands": 184,
+      "slots": 84,
+      "stop": 84,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -1154.12,
+      "net": -1468.36,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 131,
+          "slot": 56,
+          "before": 8010.7,
+          "after": -2375.64,
+          "cash": -2051.94,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 153,
+          "slot": 68,
+          "before": -765.44,
+          "after": -765.44,
+          "cash": -466.64,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 184,
+          "slot": 84,
+          "before": 936.06,
+          "after": -1468.36,
+          "cash": -1154.12,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "delivery:0-0": 63910,
+        "advance:0-3": 27390,
+        "event:typo:0-3": 0,
+        "event:fake-tests:0-3": 0,
+        "delivery:0-3": 182600,
+        "advance:12-2": 23655,
+        "event:tip:12-2": 0,
+        "campaign:software:vllm": -80000,
+        "event:rest-request:12-2": 0,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "delivery:12-2": 31540,
+        "advance:20-0": 23655,
+        "delivery:20-0": 67023,
+        "advance:24-2": 29880,
+        "weekly": -717685,
+        "delivery:24-2": 84660,
+        "advance:28-3": 32370,
+        "delivery:28-3": 75530,
+        "advance:32-0": 27390,
+        "delivery:32-0": 63910,
+        "advance:36-2": 37350,
+        "event:two-voices:36-2": 0,
+        "event:injection:36-2": 0,
+        "event-loss:36-2": -191129,
+        "event:silent-update:36-2": 0,
+        "delivery:36-2": 48555,
+        "advance:52-1": 32370,
+        "inherited-debt": -800000,
+        "advance:56-2": 27390,
+        "event:emoji:56-2": 0,
+        "delivery:56-2": 36520,
+        "advance:64-0": 29880,
+        "delivery:52-1": 64740,
+        "delivery:64-0": 69720,
+        "advance:project:incubator:0": 21165,
+        "event:grandma:project:incubator:0": 0,
+        "delivery:project:incubator:0": 49385,
+        "advance:76-1": 31424
+      },
+      "lastEntries": [
+        {
+          "slot": 73,
+          "reason": "advance:project:incubator:0",
+          "amount": 211.65
+        },
+        {
+          "slot": 76,
+          "reason": "event:grandma:project:incubator:0",
+          "amount": 0
+        },
+        {
+          "slot": 77,
+          "reason": "delivery:project:incubator:0",
+          "amount": 493.85
+        },
+        {
+          "slot": 77,
+          "reason": "advance:76-1",
+          "amount": 314.24
+        },
+        {
+          "slot": 84,
+          "reason": "weekly",
+          "amount": -2404.42
+        }
+      ]
+    },
+    {
+      "key": "280703-natural-warm",
+      "seed": 280703,
+      "sequence": "64f0e19f6a16b20736a6a391dbe27c0e44555bdfd7560b11d681a82b19cea3e2",
+      "commands": 182,
+      "slots": 80,
+      "stop": 80,
+      "chapter": 0,
+      "outstanding": 0,
+      "cash": 250.49,
+      "net": -322.21,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 134,
+          "slot": 56,
+          "before": 7458.16,
+          "after": -2925.09,
+          "cash": -2651.19,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 156,
+          "slot": 68,
+          "before": -2278.94,
+          "after": -2278.94,
+          "cash": -2278.94,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 182,
+          "slot": 80,
+          "before": -322.21,
+          "after": -322.21,
+          "cash": 250.49,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 3,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "delivery:0-0": 63910,
+        "advance:4-4": 29880,
+        "delivery:4-4": 69720,
+        "advance:8-1": 23655,
+        "advance:8-3": 29880,
+        "delivery:8-1": 55195,
+        "event:rest-request:8-3": 0,
+        "event:silent-update:8-3": 0,
+        "campaign:software:vllm": -80000,
+        "advance:16-3": 29880,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "delivery:8-3": 50298,
+        "breach:16-3": -59760,
+        "advance:24-0": 29880,
+        "event:test-flake:24-0": 0,
+        "weekly": -477097,
+        "delivery:24-0": 84660,
+        "advance:28-3": 37350,
+        "event:typo:28-3": 0,
+        "delivery:28-3": 87150,
+        "advance:32-2": 37350,
+        "event:coffee:32-2": 0,
+        "event:hallucination:32-2": 0,
+        "event:rest-request:32-2": 0,
+        "breach:32-2": -74700,
+        "advance:48-0": 23655,
+        "advance:48-2": 27390,
+        "event:timezone:48-2": 0,
+        "delivery:48-0": 55195,
+        "inherited-debt": -800000,
+        "delivery:48-2": 172100,
+        "advance:60-1": 29880,
+        "event:coffee:60-1": 0,
+        "event:encoding:48-2": 0,
+        "breach:60-1": -59760,
+        "advance:68-2": 23655,
+        "advance:72-0": 29880,
+        "event:delete:72-0": 0,
+        "delivery:68-2": 67023,
+        "advance:76-0": 27390,
+        "event:encoding:72-0": 0
+      },
+      "lastEntries": [
+        {
+          "slot": 72,
+          "reason": "advance:72-0",
+          "amount": 298.8
+        },
+        {
+          "slot": 72,
+          "reason": "event:delete:72-0",
+          "amount": 0
+        },
+        {
+          "slot": 73,
+          "reason": "delivery:68-2",
+          "amount": 670.23
+        },
+        {
+          "slot": 76,
+          "reason": "advance:76-0",
+          "amount": 273.9
+        },
+        {
+          "slot": 77,
+          "reason": "event:encoding:72-0",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "key": "280765-natural-cash",
+      "seed": 280765,
+      "sequence": "439013c21ad68ec93132737119aff00f642e368e852594798f07a1a09dd577ad",
+      "commands": 163,
+      "slots": 70,
+      "stop": 70,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -261.69,
+      "net": -261.69,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 132,
+          "slot": 56,
+          "before": 8782.78,
+          "after": -1610.44,
+          "cash": -1236.94,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 155,
+          "slot": 68,
+          "before": -933.99,
+          "after": -933.99,
+          "cash": -311.49,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 163,
+          "slot": 70,
+          "before": 62.01,
+          "after": -261.69,
+          "cash": -261.69,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "CommandApplied"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "event:tip:0-0": 0,
+        "event:format:0-0": 0,
+        "delivery:0-0": 77605,
+        "advance:0-3": 27390,
+        "advance:4-2": 23655,
+        "delivery:0-3": 182600,
+        "campaign:software:vllm": -80000,
+        "event:emoji:4-2": 0,
+        "breach:4-2": -47310,
+        "advance:20-2": 23655,
+        "advance:20-1": 32370,
+        "event:format:20-2": 0,
+        "delivery:20-2": 55195,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "advance:24-0": 32370,
+        "weekly": -480839,
+        "delivery:20-1": 91715,
+        "advance:28-0": 29880,
+        "delivery:24-0": 75530,
+        "advance:32-1": 29880,
+        "event:rest-request:32-1": 0,
+        "delivery:28-0": 84660,
+        "breach:32-1": -59760,
+        "advance:40-2": 23655,
+        "advance:40-0": 37350,
+        "event:tiny-change:40-0": 0,
+        "event:fan-noise:40-0": 0,
+        "delivery:40-2": 55195,
+        "advance:48-1": 29880,
+        "event:hallucination:40-0": 0,
+        "breach:48-1": -59760,
+        "inherited-debt": -800000,
+        "advance:56-3": 27390,
+        "breach:40-0": -74700,
+        "advance:60-3": 29880,
+        "delivery:56-3": 77605,
+        "advance:64-3": 32370,
+        "delivery:60-3": 69720,
+        "breach:64-3": -64740
+      },
+      "lastEntries": [
+        {
+          "slot": 60,
+          "reason": "advance:60-3",
+          "amount": 298.8
+        },
+        {
+          "slot": 62,
+          "reason": "delivery:56-3",
+          "amount": 776.05
+        },
+        {
+          "slot": 64,
+          "reason": "advance:64-3",
+          "amount": 323.7
+        },
+        {
+          "slot": 69,
+          "reason": "delivery:60-3",
+          "amount": 697.2
+        },
+        {
+          "slot": 70,
+          "reason": "breach:64-3",
+          "amount": -647.4
+        }
+      ]
+    },
+    {
+      "key": "280765-natural-blind",
+      "seed": 280765,
+      "sequence": "439013c21ad68ec93132737119aff00f642e368e852594798f07a1a09dd577ad",
+      "commands": 163,
+      "slots": 70,
+      "stop": 70,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -261.69,
+      "net": -261.69,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 132,
+          "slot": 56,
+          "before": 8782.78,
+          "after": -1610.44,
+          "cash": -1236.94,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 155,
+          "slot": 68,
+          "before": -933.99,
+          "after": -933.99,
+          "cash": -311.49,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 163,
+          "slot": 70,
+          "before": 62.01,
+          "after": -261.69,
+          "cash": -261.69,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "CommandApplied"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "event:tip:0-0": 0,
+        "event:format:0-0": 0,
+        "delivery:0-0": 77605,
+        "advance:0-3": 27390,
+        "advance:4-2": 23655,
+        "delivery:0-3": 182600,
+        "campaign:software:vllm": -80000,
+        "event:emoji:4-2": 0,
+        "breach:4-2": -47310,
+        "advance:20-2": 23655,
+        "advance:20-1": 32370,
+        "event:format:20-2": 0,
+        "delivery:20-2": 55195,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "advance:24-0": 32370,
+        "weekly": -480839,
+        "delivery:20-1": 91715,
+        "advance:28-0": 29880,
+        "delivery:24-0": 75530,
+        "advance:32-1": 29880,
+        "event:rest-request:32-1": 0,
+        "delivery:28-0": 84660,
+        "breach:32-1": -59760,
+        "advance:40-2": 23655,
+        "advance:40-0": 37350,
+        "event:tiny-change:40-0": 0,
+        "event:fan-noise:40-0": 0,
+        "delivery:40-2": 55195,
+        "advance:48-1": 29880,
+        "event:hallucination:40-0": 0,
+        "breach:48-1": -59760,
+        "inherited-debt": -800000,
+        "advance:56-3": 27390,
+        "breach:40-0": -74700,
+        "advance:60-3": 29880,
+        "delivery:56-3": 77605,
+        "advance:64-3": 32370,
+        "delivery:60-3": 69720,
+        "breach:64-3": -64740
+      },
+      "lastEntries": [
+        {
+          "slot": 60,
+          "reason": "advance:60-3",
+          "amount": 298.8
+        },
+        {
+          "slot": 62,
+          "reason": "delivery:56-3",
+          "amount": 776.05
+        },
+        {
+          "slot": 64,
+          "reason": "advance:64-3",
+          "amount": 323.7
+        },
+        {
+          "slot": 69,
+          "reason": "delivery:60-3",
+          "amount": 697.2
+        },
+        {
+          "slot": 70,
+          "reason": "breach:64-3",
+          "amount": -647.4
+        }
+      ]
+    },
+    {
+      "key": "280765-natural-lean",
+      "seed": 280765,
+      "sequence": "439013c21ad68ec93132737119aff00f642e368e852594798f07a1a09dd577ad",
+      "commands": 163,
+      "slots": 70,
+      "stop": 70,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -261.69,
+      "net": -261.69,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 132,
+          "slot": 56,
+          "before": 8782.78,
+          "after": -1610.44,
+          "cash": -1236.94,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 155,
+          "slot": 68,
+          "before": -933.99,
+          "after": -933.99,
+          "cash": -311.49,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 163,
+          "slot": 70,
+          "before": 62.01,
+          "after": -261.69,
+          "cash": -261.69,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "CommandApplied"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "event:tip:0-0": 0,
+        "event:format:0-0": 0,
+        "delivery:0-0": 77605,
+        "advance:0-3": 27390,
+        "advance:4-2": 23655,
+        "delivery:0-3": 182600,
+        "campaign:software:vllm": -80000,
+        "event:emoji:4-2": 0,
+        "breach:4-2": -47310,
+        "advance:20-2": 23655,
+        "advance:20-1": 32370,
+        "event:format:20-2": 0,
+        "delivery:20-2": 55195,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "advance:24-0": 32370,
+        "weekly": -480839,
+        "delivery:20-1": 91715,
+        "advance:28-0": 29880,
+        "delivery:24-0": 75530,
+        "advance:32-1": 29880,
+        "event:rest-request:32-1": 0,
+        "delivery:28-0": 84660,
+        "breach:32-1": -59760,
+        "advance:40-2": 23655,
+        "advance:40-0": 37350,
+        "event:tiny-change:40-0": 0,
+        "event:fan-noise:40-0": 0,
+        "delivery:40-2": 55195,
+        "advance:48-1": 29880,
+        "event:hallucination:40-0": 0,
+        "breach:48-1": -59760,
+        "inherited-debt": -800000,
+        "advance:56-3": 27390,
+        "breach:40-0": -74700,
+        "advance:60-3": 29880,
+        "delivery:56-3": 77605,
+        "advance:64-3": 32370,
+        "delivery:60-3": 69720,
+        "breach:64-3": -64740
+      },
+      "lastEntries": [
+        {
+          "slot": 60,
+          "reason": "advance:60-3",
+          "amount": 298.8
+        },
+        {
+          "slot": 62,
+          "reason": "delivery:56-3",
+          "amount": 776.05
+        },
+        {
+          "slot": 64,
+          "reason": "advance:64-3",
+          "amount": 323.7
+        },
+        {
+          "slot": 69,
+          "reason": "delivery:60-3",
+          "amount": 697.2
+        },
+        {
+          "slot": 70,
+          "reason": "breach:64-3",
+          "amount": -647.4
+        }
+      ]
+    },
+    {
+      "key": "280765-natural-tech",
+      "seed": 280765,
+      "sequence": "439013c21ad68ec93132737119aff00f642e368e852594798f07a1a09dd577ad",
+      "commands": 163,
+      "slots": 70,
+      "stop": 70,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -261.69,
+      "net": -261.69,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 132,
+          "slot": 56,
+          "before": 8782.78,
+          "after": -1610.44,
+          "cash": -1236.94,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 155,
+          "slot": 68,
+          "before": -933.99,
+          "after": -933.99,
+          "cash": -311.49,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 163,
+          "slot": 70,
+          "before": 62.01,
+          "after": -261.69,
+          "cash": -261.69,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "CommandApplied"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "event:tip:0-0": 0,
+        "event:format:0-0": 0,
+        "delivery:0-0": 77605,
+        "advance:0-3": 27390,
+        "advance:4-2": 23655,
+        "delivery:0-3": 182600,
+        "campaign:software:vllm": -80000,
+        "event:emoji:4-2": 0,
+        "breach:4-2": -47310,
+        "advance:20-2": 23655,
+        "advance:20-1": 32370,
+        "event:format:20-2": 0,
+        "delivery:20-2": 55195,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "advance:24-0": 32370,
+        "weekly": -480839,
+        "delivery:20-1": 91715,
+        "advance:28-0": 29880,
+        "delivery:24-0": 75530,
+        "advance:32-1": 29880,
+        "event:rest-request:32-1": 0,
+        "delivery:28-0": 84660,
+        "breach:32-1": -59760,
+        "advance:40-2": 23655,
+        "advance:40-0": 37350,
+        "event:tiny-change:40-0": 0,
+        "event:fan-noise:40-0": 0,
+        "delivery:40-2": 55195,
+        "advance:48-1": 29880,
+        "event:hallucination:40-0": 0,
+        "breach:48-1": -59760,
+        "inherited-debt": -800000,
+        "advance:56-3": 27390,
+        "breach:40-0": -74700,
+        "advance:60-3": 29880,
+        "delivery:56-3": 77605,
+        "advance:64-3": 32370,
+        "delivery:60-3": 69720,
+        "breach:64-3": -64740
+      },
+      "lastEntries": [
+        {
+          "slot": 60,
+          "reason": "advance:60-3",
+          "amount": 298.8
+        },
+        {
+          "slot": 62,
+          "reason": "delivery:56-3",
+          "amount": 776.05
+        },
+        {
+          "slot": 64,
+          "reason": "advance:64-3",
+          "amount": 323.7
+        },
+        {
+          "slot": 69,
+          "reason": "delivery:60-3",
+          "amount": 697.2
+        },
+        {
+          "slot": 70,
+          "reason": "breach:64-3",
+          "amount": -647.4
+        }
+      ]
+    },
+    {
+      "key": "280765-natural-intel",
+      "seed": 280765,
+      "sequence": "439013c21ad68ec93132737119aff00f642e368e852594798f07a1a09dd577ad",
+      "commands": 163,
+      "slots": 70,
+      "stop": 70,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -261.69,
+      "net": -261.69,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 132,
+          "slot": 56,
+          "before": 8782.78,
+          "after": -1610.44,
+          "cash": -1236.94,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 155,
+          "slot": 68,
+          "before": -933.99,
+          "after": -933.99,
+          "cash": -311.49,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 163,
+          "slot": 70,
+          "before": 62.01,
+          "after": -261.69,
+          "cash": -261.69,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "CommandApplied"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "event:tip:0-0": 0,
+        "event:format:0-0": 0,
+        "delivery:0-0": 77605,
+        "advance:0-3": 27390,
+        "advance:4-2": 23655,
+        "delivery:0-3": 182600,
+        "campaign:software:vllm": -80000,
+        "event:emoji:4-2": 0,
+        "breach:4-2": -47310,
+        "advance:20-2": 23655,
+        "advance:20-1": 32370,
+        "event:format:20-2": 0,
+        "delivery:20-2": 55195,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "advance:24-0": 32370,
+        "weekly": -480839,
+        "delivery:20-1": 91715,
+        "advance:28-0": 29880,
+        "delivery:24-0": 75530,
+        "advance:32-1": 29880,
+        "event:rest-request:32-1": 0,
+        "delivery:28-0": 84660,
+        "breach:32-1": -59760,
+        "advance:40-2": 23655,
+        "advance:40-0": 37350,
+        "event:tiny-change:40-0": 0,
+        "event:fan-noise:40-0": 0,
+        "delivery:40-2": 55195,
+        "advance:48-1": 29880,
+        "event:hallucination:40-0": 0,
+        "breach:48-1": -59760,
+        "inherited-debt": -800000,
+        "advance:56-3": 27390,
+        "breach:40-0": -74700,
+        "advance:60-3": 29880,
+        "delivery:56-3": 77605,
+        "advance:64-3": 32370,
+        "delivery:60-3": 69720,
+        "breach:64-3": -64740
+      },
+      "lastEntries": [
+        {
+          "slot": 60,
+          "reason": "advance:60-3",
+          "amount": 298.8
+        },
+        {
+          "slot": 62,
+          "reason": "delivery:56-3",
+          "amount": 776.05
+        },
+        {
+          "slot": 64,
+          "reason": "advance:64-3",
+          "amount": 323.7
+        },
+        {
+          "slot": 69,
+          "reason": "delivery:60-3",
+          "amount": 697.2
+        },
+        {
+          "slot": 70,
+          "reason": "breach:64-3",
+          "amount": -647.4
+        }
+      ]
+    },
+    {
+      "key": "280765-natural-risk",
+      "seed": 280765,
+      "sequence": "439013c21ad68ec93132737119aff00f642e368e852594798f07a1a09dd577ad",
+      "commands": 163,
+      "slots": 70,
+      "stop": 70,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -261.69,
+      "net": -261.69,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 132,
+          "slot": 56,
+          "before": 8782.78,
+          "after": -1610.44,
+          "cash": -1236.94,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 155,
+          "slot": 68,
+          "before": -933.99,
+          "after": -933.99,
+          "cash": -311.49,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 163,
+          "slot": 70,
+          "before": 62.01,
+          "after": -261.69,
+          "cash": -261.69,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "CommandApplied"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "event:tip:0-0": 0,
+        "event:format:0-0": 0,
+        "delivery:0-0": 77605,
+        "advance:0-3": 27390,
+        "advance:4-2": 23655,
+        "delivery:0-3": 182600,
+        "campaign:software:vllm": -80000,
+        "event:emoji:4-2": 0,
+        "breach:4-2": -47310,
+        "advance:20-2": 23655,
+        "advance:20-1": 32370,
+        "event:format:20-2": 0,
+        "delivery:20-2": 55195,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "advance:24-0": 32370,
+        "weekly": -480839,
+        "delivery:20-1": 91715,
+        "advance:28-0": 29880,
+        "delivery:24-0": 75530,
+        "advance:32-1": 29880,
+        "event:rest-request:32-1": 0,
+        "delivery:28-0": 84660,
+        "breach:32-1": -59760,
+        "advance:40-2": 23655,
+        "advance:40-0": 37350,
+        "event:tiny-change:40-0": 0,
+        "event:fan-noise:40-0": 0,
+        "delivery:40-2": 55195,
+        "advance:48-1": 29880,
+        "event:hallucination:40-0": 0,
+        "breach:48-1": -59760,
+        "inherited-debt": -800000,
+        "advance:56-3": 27390,
+        "breach:40-0": -74700,
+        "advance:60-3": 29880,
+        "delivery:56-3": 77605,
+        "advance:64-3": 32370,
+        "delivery:60-3": 69720,
+        "breach:64-3": -64740
+      },
+      "lastEntries": [
+        {
+          "slot": 60,
+          "reason": "advance:60-3",
+          "amount": 298.8
+        },
+        {
+          "slot": 62,
+          "reason": "delivery:56-3",
+          "amount": 776.05
+        },
+        {
+          "slot": 64,
+          "reason": "advance:64-3",
+          "amount": 323.7
+        },
+        {
+          "slot": 69,
+          "reason": "delivery:60-3",
+          "amount": 697.2
+        },
+        {
+          "slot": 70,
+          "reason": "breach:64-3",
+          "amount": -647.4
+        }
+      ]
+    },
+    {
+      "key": "280765-natural-trust",
+      "seed": 280765,
+      "sequence": "439013c21ad68ec93132737119aff00f642e368e852594798f07a1a09dd577ad",
+      "commands": 163,
+      "slots": 70,
+      "stop": 70,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -261.69,
+      "net": -261.69,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 132,
+          "slot": 56,
+          "before": 8782.78,
+          "after": -1610.44,
+          "cash": -1236.94,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 155,
+          "slot": 68,
+          "before": -933.99,
+          "after": -933.99,
+          "cash": -311.49,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 163,
+          "slot": 70,
+          "before": 62.01,
+          "after": -261.69,
+          "cash": -261.69,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "CommandApplied"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "event:tip:0-0": 0,
+        "event:format:0-0": 0,
+        "delivery:0-0": 77605,
+        "advance:0-3": 27390,
+        "advance:4-2": 23655,
+        "delivery:0-3": 182600,
+        "campaign:software:vllm": -80000,
+        "event:emoji:4-2": 0,
+        "breach:4-2": -47310,
+        "advance:20-2": 23655,
+        "advance:20-1": 32370,
+        "event:format:20-2": 0,
+        "delivery:20-2": 55195,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "advance:24-0": 32370,
+        "weekly": -480839,
+        "delivery:20-1": 91715,
+        "advance:28-0": 29880,
+        "delivery:24-0": 75530,
+        "advance:32-1": 29880,
+        "event:rest-request:32-1": 0,
+        "delivery:28-0": 84660,
+        "breach:32-1": -59760,
+        "advance:40-2": 23655,
+        "advance:40-0": 37350,
+        "event:tiny-change:40-0": 0,
+        "event:fan-noise:40-0": 0,
+        "delivery:40-2": 55195,
+        "advance:48-1": 29880,
+        "event:hallucination:40-0": 0,
+        "breach:48-1": -59760,
+        "inherited-debt": -800000,
+        "advance:56-3": 27390,
+        "breach:40-0": -74700,
+        "advance:60-3": 29880,
+        "delivery:56-3": 77605,
+        "advance:64-3": 32370,
+        "delivery:60-3": 69720,
+        "breach:64-3": -64740
+      },
+      "lastEntries": [
+        {
+          "slot": 60,
+          "reason": "advance:60-3",
+          "amount": 298.8
+        },
+        {
+          "slot": 62,
+          "reason": "delivery:56-3",
+          "amount": 776.05
+        },
+        {
+          "slot": 64,
+          "reason": "advance:64-3",
+          "amount": 323.7
+        },
+        {
+          "slot": 69,
+          "reason": "delivery:60-3",
+          "amount": 697.2
+        },
+        {
+          "slot": 70,
+          "reason": "breach:64-3",
+          "amount": -647.4
+        }
+      ]
+    },
+    {
+      "key": "280765-natural-open",
+      "seed": 280765,
+      "sequence": "439013c21ad68ec93132737119aff00f642e368e852594798f07a1a09dd577ad",
+      "commands": 163,
+      "slots": 70,
+      "stop": 70,
+      "chapter": 1,
+      "outstanding": 0,
+      "cash": -261.69,
+      "net": -261.69,
+      "threshold": false,
+      "threeCrises": true,
+      "crises": [
+        {
+          "at": 132,
+          "slot": 56,
+          "before": 8782.78,
+          "after": -1610.44,
+          "cash": -1236.94,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 1,
+          "events": [
+            "DayEnd",
+            "WeekEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 155,
+          "slot": 68,
+          "before": -933.99,
+          "after": -933.99,
+          "cash": -311.49,
+          "outstanding": 0,
+          "chapter": 0,
+          "count": 2,
+          "events": [
+            "DayEnd",
+            "SlotResolved"
+          ]
+        },
+        {
+          "at": 163,
+          "slot": 70,
+          "before": 62.01,
+          "after": -261.69,
+          "cash": -261.69,
+          "outstanding": 0,
+          "chapter": 1,
+          "count": 3,
+          "events": [
+            "CommandApplied"
+          ]
+        }
+      ],
+      "ledgerCents": {
+        "advance:0-0": 27390,
+        "event:tip:0-0": 0,
+        "event:format:0-0": 0,
+        "delivery:0-0": 77605,
+        "advance:0-3": 27390,
+        "advance:4-2": 23655,
+        "delivery:0-3": 182600,
+        "campaign:software:vllm": -80000,
+        "event:emoji:4-2": 0,
+        "breach:4-2": -47310,
+        "advance:20-2": 23655,
+        "advance:20-1": 32370,
+        "event:format:20-2": 0,
+        "delivery:20-2": 55195,
+        "campaign:meal:qwen": -9000,
+        "campaign:meal:bluewhale": -9000,
+        "campaign:meal:llama": -9000,
+        "campaign:meal:mistral": -9000,
+        "advance:24-0": 32370,
+        "weekly": -480839,
+        "delivery:20-1": 91715,
+        "advance:28-0": 29880,
+        "delivery:24-0": 75530,
+        "advance:32-1": 29880,
+        "event:rest-request:32-1": 0,
+        "delivery:28-0": 84660,
+        "breach:32-1": -59760,
+        "advance:40-2": 23655,
+        "advance:40-0": 37350,
+        "event:tiny-change:40-0": 0,
+        "event:fan-noise:40-0": 0,
+        "delivery:40-2": 55195,
+        "advance:48-1": 29880,
+        "event:hallucination:40-0": 0,
+        "breach:48-1": -59760,
+        "inherited-debt": -800000,
+        "advance:56-3": 27390,
+        "breach:40-0": -74700,
+        "advance:60-3": 29880,
+        "delivery:56-3": 77605,
+        "advance:64-3": 32370,
+        "delivery:60-3": 69720,
+        "breach:64-3": -64740
+      },
+      "lastEntries": [
+        {
+          "slot": 60,
+          "reason": "advance:60-3",
+          "amount": 298.8
+        },
+        {
+          "slot": 62,
+          "reason": "delivery:56-3",
+          "amount": 776.05
+        },
+        {
+          "slot": 64,
+          "reason": "advance:64-3",
+          "amount": 323.7
+        },
+        {
+          "slot": 69,
+          "reason": "delivery:60-3",
+          "amount": 697.2
+        },
+        {
+          "slot": 70,
+          "reason": "breach:64-3",
+          "amount": -647.4
+        }
+      ]
+    }
+  ]
+}
