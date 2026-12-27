@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "baseline": "0ab4233c7c28b133e74f27984cf5616b49fdb64c",
+  "queues": [
+    {
+      "purpose": "train",
+      "first": 710001,
+      "last": 719999
+    },
+    {
+      "purpose": "validation",
+      "first": 720001,
+      "last": 729999
+    },
+    {
+      "purpose": "fixtures",
+      "first": 730001,
+      "last": 739999
+    }
+  ]
+}
