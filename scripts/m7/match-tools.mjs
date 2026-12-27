@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {stillBounds,fits} from './panel-bounds.mjs';
 import {hash,restore} from '../../packages/oot-persistence/dist/index.js';
 import {slots,assertLayout,screenshot,c,sha,textButtons} from './lab.mjs';
 
@@ -99,6 +100,8 @@ export async function watch(page,key,mode){
     }
     if(mode==='still'){
         assert.equal(await page.locator('.arena-strip figure').count(),3);
+        const panels=await stillBounds(page);
+        assert.ok(fits(panels),JSON.stringify(panels));
         assert.equal(await page.locator('[data-skip-arena]').count(),0);
     }
     const receipt=await page.locator('.arena-receipt').innerText();

@@ -13,7 +13,7 @@ import {alertLine,tacticName,outcome,receipt,rivalName,sign,title,type T} from '
 import {callSign} from '../career.js';
 
 export type BoardProps={match:Match;view:GameView;t:T;seconds?:number;result?:ArenaReplay};
-export function Field({match,view,t,seconds=0,result:r}:BoardProps){
+export function Field({match,view,t,seconds=0,result:r,still=false}:BoardProps & {still?:boolean}){
     const b=match.board,lead=match.team.players[0]!,end=r?.end;
     const cut=!!r&&seconds>=4&&seconds<5;
     const cheering=!!r&&seconds<4;
@@ -31,7 +31,7 @@ export function Field({match,view,t,seconds=0,result:r}:BoardProps){
         {b.cup==='tron'&&<CircuitBoard board={b} match={match} end={end?.cup==='tron'?end:undefined} seconds={seconds} view={view}/>}
         {b.cup==='tactics'&&<PaperBoard board={b} match={match} end={end?.cup==='tactics'?end:undefined} seconds={seconds} view={view}/>}
         {b.cup==='boss'&&<RaidBoard board={b} match={match} end={end?.cup==='boss'?end:undefined} seconds={seconds} view={view}/>}
-        {cheering&&<div class="arena-cheer" style={{transform:'translateX('+(42-seconds*15)+'%)'}}>
+        {cheering&&<div class="arena-cheer" style={still?undefined:{transform:'translateX('+(42-seconds*15)+'%)'}}>
             <span>{t('稳住！','Steady!')}</span>
             {seconds>=1.3&&<span>{t('看好右边！','Watch the right!')}</span>}
         </div>}
@@ -88,7 +88,7 @@ export function FrameStory({r,t,view,still,exit}:{r:ArenaReplay;t:T;view:GameVie
         <Score match={match} t={t} result={r} seconds={seconds}/>
         {still?<div class="arena-strip">{[3.9,4.6,14].map((ms,i)=>
             <figure key={i}>
-                <Field {...options} seconds={ms}/>
+                <Field {...options} seconds={ms} still/>
                 <figcaption><b>0{i+1}　{names[i===2?3:i]}</b>
                     <span>{i===0?match.board.home+' – '+match.board.away:i===1?tacticName(r.end.move,r.match.board,t):r.end.home+' – '+r.end.away}</span>
                 </figcaption>
