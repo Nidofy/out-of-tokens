@@ -49,7 +49,11 @@ export async function compileLegacy(build,root,row,vectors=false){
             const initial=baseSnapshot?applyMigrationSnapshot(c,baseSnapshot):undefined;
             return rebuildExperience(c,state.seed,commands,initial,baseSnapshot?.v2?.memory).capture();
         }`);
-    if(row.mapping===3)files.set('receipt-memory.ts',readFileSync(resolve(root,'packages/oot-platform/src/receipt-memory.ts'),'utf8'));
+    // Use the last original observer compatible with every mapping-3 source.
+    // Newer sessions collect receipt deltas inside the 0.19.0 replay itself.
+    if(row.mapping===3)files.set('receipt-memory.ts',execFileSync('git',[
+        'show','e69cae1fcfa65eda5582765b081f955d65323aba:packages/oot-platform/src/receipt-memory.ts'
+    ],{cwd:root,encoding:'utf8'}));
     files.set('identity.js','export default '+JSON.stringify(row));
     files.set('adapter.ts',readFileSync(resolve(root,'packages/oot-persistence/src/legacy-export.ts'),'utf8'));
     files.set(entry,readFileSync(resolve(root,'tools/m6-legacy-export',entry),'utf8'));

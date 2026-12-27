@@ -25,12 +25,12 @@
 - [15 组新杯赛](season-ui.json) 和 [13 组先行杯赛重跑](../final-duel/arena-browser.json) 均无控制台错误、警告或破图。两组各有 5 次完整实时演出，以 DOM 变化测量切入时刻。各组分别核对完整、跳过和离线减动效的中场和结算原始存档 SHA-256。测试用独立临时浏览器配置，不接触真实玩家档。
 - [离线减动效](machine-greed-390-still-receipt.jpg) 和 [恢复连接](machine-greed-390-still-revealed.jpg) 的角色一致。未命中缓存时用名字和缩写，联网补同一张立绘。三格漫画和上方分数对应同一时刻。
 - [双季单局](two-seasons.json) 从 710011 槽 0 合法经营，106 闪电档二关团灭，218 使用 TPU 券通关，225 独立结局转光谱创意。第一季已获得极光架，第二季不重复发放。进入新周目后回看 [第一季](archived-season-1.jpg) 和 [第二季](archived-season-2.jpg)，两组队员外观、揭榜和合照保留，评级与装备在新周目重开，回看不会改写自动存档。
-- [前两杯重验](../final-duel/cross-cups.json) 的全部 15 路结果仍与 [先行复审](../duel-r2/README.md) 一致。[临界护栏](../final-duel/debt-guard.json)、[逐球比分](../final-duel/counter.json)、[两次失球](../final-duel/twice.json) 与 [写入冲突](../final-duel/autosave-conflict.json) 通过。[城市截止、周一沿用与周末擂台](../final-duel/week.json) 共 25.062 秒，30 条命令，前排和助教不变，无重设方针点击。
+- [前两杯重验](../final-duel/cross-cups.json) 的全部 15 路结果仍与 [先行复审](../duel-r2/README.md) 一致。[临界护栏](../final-duel/debt-guard.json)、[逐球比分](../final-duel/counter.json)、[两次失球](../final-duel/twice.json) 与 [写入冲突](../final-duel/autosave-conflict.json) 通过。[城市截止、周一沿用与周末擂台](../final-duel/week.json) 共 24.566 秒，30 条命令，前排和助教不变，无重设方针点击。
 - [五起源跨档](../final-cast/cross-origin.json) 分两批独立浏览器上下文。车库、星结、审计、光谱净增 7/33/36/34 个预热资源，光谱转接盘为 34/28。每次核验了需要的资源集合。[全员和外观](../final-cast/reunion.json)、[结业](../final-cast/founder.json) 与 [X04](../final-duel/x04.json) 另档。
 
 ## D3 复审
 
-- [初次失败](../initial-slow/) 与 [修复后](film-order.json) 都在独立 Chrome 的存档库上持有同一个 1,400 毫秒的读写事务，调用真实的写盘路径。故障版第 59 毫秒出现荣誉柜，第 1,404 毫秒开始演出。修复版第 48 毫秒已是第 0 段演出，揭榜前未记录荣誉柜。见 [写入期间](while-saving.jpg)。
+- [初次失败](../initial-slow/) 与 [修复后](film-order.json) 都在独立 Chrome 的存档库上持有同一个 1,400 毫秒的读写事务，调用真实的写盘路径。故障版第 59 毫秒出现荣誉柜，第 1,404 毫秒开始演出。最终复测第 30 毫秒已是第 0 段演出，揭榜前未记录荣誉柜。见 [写入期间](while-saving.jpg)。
 - [跨局同类留念](keepsakes.json) 从自然开局连续经营两轮车库，每次在第 106 槽选择闪电档贪刀，在第 3 周目打开 [两张铁盆照](two-wipes.jpg)。首届斗笠客是 Qwen，第二届为 Neon，组队和立绘逐一吻合，回看后持久化状态不变。常规回放保留当局最近 12 场。季度纪念按唯一比赛号每季至多一条，包含回看需要的上下半场数据。
 - 同一份档进入星结起源。[起源插槽](gifted-socket.jpg) 在 Sol 的等级为 1 时直接可用，其余三名初始成员仍未开放。0 XP 卸下并重装 DSH，两个自动存档均与 Node 重放一致。
 

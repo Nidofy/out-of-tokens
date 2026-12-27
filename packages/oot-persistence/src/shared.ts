@@ -1,6 +1,6 @@
 import {applyV2} from './migration-v2.js';
 import type {MigrationV2} from './legacy-export.js';
-import { createInitialState, dispatchCommand, engineVersion } from 'oot-core';
+import { createInitialState, replayCommands, engineVersion } from 'oot-core';
 import type { Content, Skill, State } from 'oot-core';
 
 export interface MigrationRelationSnapshot {
@@ -342,16 +342,12 @@ export function applyMigrationSnapshot(c: Content, snap: MigrationSnapshot): Sta
     return base;
 }
 
-export function replay(c: Content, seed: number, commands: unknown[], baseSnapshot?: MigrationSnapshot): State {
+export function replayStart(c: Content, seed: number, baseSnapshot?: MigrationSnapshot): State {
     if(baseSnapshot?.v2&&baseSnapshot.seed!==seed)throw Error('HASH_MISMATCH');
-    let state = baseSnapshot ? applyMigrationSnapshot(c, baseSnapshot) : createInitialState(c, seed);
-    for (const command of commands) {
-        const r = dispatchCommand(state, command, c);
-        if (r.error)
-            throw Error(`REPLAY_COMMAND:${r.error}`);
-        state = r.state;
-    }
-    return state;
+    return baseSnapshot ? applyMigrationSnapshot(c, baseSnapshot) : createInitialState(c, seed);
+}
+export function replay(c: Content, seed: number, commands: unknown[], baseSnapshot?: MigrationSnapshot): State {
+    return replayCommands(replayStart(c,seed,baseSnapshot),commands,c);
 }
 
 export interface EncodeExtras {

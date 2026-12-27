@@ -1,5 +1,5 @@
 import {parseArena,applyArena,arenaView} from './arena/state.js';
-import {exact,observeWorkshop,parseStaff,parseLesson,applyStaff,staffView,startDuty,fillDuty,creditWork,refreshDuty,assist,teacher,hiddenCost,mentorDelivery} from './staff.js';
+import {exact,observeWorkshop,parseStaff,parseLesson,applyStaff,staffView,startDuty,fillDuty,creditWork,refreshDuty,assist,teacher,mentorDelivery} from './staff.js';
 import {combos} from './office.js';
 import {weekendBan,creditDelivery,phaseSwap,startPhase,startStudioWeek,closeStudioWeek,rewardProject,harnessQuote} from './studio.js';
 import {affinityStage,hungerChange,morningNotes,ordinaryIncident,resolveIncident,expireIncident,remember} from './m7-life.js';
@@ -11,7 +11,8 @@ import {enterCity,resolveMarket,finishDelivery} from './city/market.js';
 import {observeFallback,respondFallback,chapterOffers} from './chapter-goal.js';
 import { demoTitles } from './period-preview.js';
 import { mix, xorshift32 } from './city/rng.js';
-import { cloneJob, publicCampaign, publicCatalog, publicJob, publicSkills } from './city/clone.js';
+import {activeJob as active,assessmentOf,beginReceipt,type ReceiptStep} from './receipt.js';
+import { cloneJob, copyTree, publicCampaign, publicCatalog, publicJob, publicSkills } from './city/clone.js';
 import { parseCity } from './city/preview.js';
 import {parseOffice,applyOffice,reserveOffice,reserveClarification,officeView} from './office.js';
 import {beginCareer,careerView,parseCareer,starTokens,type CareerCommand} from './career.js';
@@ -90,7 +91,6 @@ function buildState(c:Content,seed:number,previous?:State,cmd?:CareerCommand):St
         if(c.campaign.expansion)state.campaign.incidentRng=mix(seed ^ 0x7151a001);}
     return state;
 }
-const active = (j: Job) => j.status==='pre-review'||j.status==='hotspot'||j.status === 'working' || j.status === 'accepted' || j.status === 'review' || j.status === 'waiting';
 function version(c: Content, a: Actor, s?: State, mode?: Member['mode']): Version { return s ? effectiveVersion(s, c, a, mode) : c.versions.find(v => v.id === a.version)!; }
 function breach(s: State, c: Content, j: Job) {
     money(s, -j.advance - settlement(s,c,j).penalty, `breach:${j.id}`);
@@ -301,14 +301,46 @@ export function checkCommandState(original:State,cmd:Command|{type:'city'},c:Con
     if(cmd.type==='career')requireRule(c.campaign?.origins && original.campaign?.career,'CAREER_LOCKED');
 }
 export function dispatchCommand(original: State, input: unknown, c: Content): Result {
+    return step(original,input,c,'borrowed');
+}
+
+/**
+ * One isolated transaction for a complete log. No intermediate state escapes
+ * on success or failure. The same parser, gates and settlement path run for
+ * every command, but long histories need only be copied once per replay.
+ */
+export function replayCommands(initial: State, commands: readonly unknown[], c: Content): State {
+    return replayLog(initial,commands,c);
+}
+export function replayJournal(initial:State,commands:readonly unknown[],c:Content){
+    const journal:ReceiptStep[]=[];
+    const state=replayLog(initial,commands,c,journal);
+    return {state,journal};
+}
+function replayLog(initial:State,commands:readonly unknown[],c:Content,journal?:ReceiptStep[]){
+    let state=copyTree(initial);
+    for(const input of commands){
+        const result=step(state,input,c,'exclusive',journal);
+        if(result.error!==null)throw Error('REPLAY_COMMAND:'+result.error);
+        state=result.state;
+    }
+    return state;
+}
+
+function step(original: State, input: unknown, c: Content, ownership:'borrowed'|'exclusive',journal?:ReceiptStep[]): Result {
     const events: DomainEvent[] = [];
     try {
         const cmd = checkedCommand(original,input,c);
+        const observe=journal?beginReceipt(original,cmd,c):null;
+        const done=(state:State,emitted=events):Result=>{
+            if(observe)journal!.push(observe(state));
+            return {state,events:emitted,error:null};
+        };
         if(cmd.type==='career'||(cmd.type==='restart'&&c.campaign?.origins)){
             if(cmd.type==='restart')requireRule(original.bankrupt,'NOT_BANKRUPT');
             const fresh=buildState(c,original.seed,original,cmd.type==='career'?cmd:undefined);
             dealInitialBoard(fresh,c);
-            return {state:fresh,events:[{type:'Restarted',message:'周目已记入编年史，新工坊开张'}],error:null};
+            return done(fresh,[{type:'Restarted',message:'周目已记入编年史，新工坊开张'}]);
         }
         if (cmd.type === 'restart') {
             requireRule(original.bankrupt, 'NOT_BANKRUPT');
@@ -317,9 +349,10 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
             fresh.discovered = [...original.discovered];
             fresh.founderXP = original.founderXP + Math.floor(original.peakReputation / 10);
             if (fresh.campaign) fresh.campaign.research = fresh.founderXP;
-            return { state: fresh, events: [{ type: 'Restarted', message: '保留图鉴和创始人经验，工作室重新开张' }], error: null };
+            return done(fresh,[{type:'Restarted',message:'保留图鉴和创始人经验，工作室重新开张'}]);
         }
-        const s: State = {
+        const previousSlot=original.absoluteSlot;
+        const s: State = ownership==='exclusive'?original:{
             ...original, ...(original.campaign ? { campaign: cloneCampaign(original.campaign) } : {}),
             overtime:[...original.overtime], rng:{...original.rng}, actors:original.actors.map(a=>({...a})),
             jobs:original.jobs.map(cloneJob), pending:original.pending ? {...original.pending} : null,
@@ -330,7 +363,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
         if(cmd.type==='arena'){
             applyArena(s,c,cmd,money);
             if(c.campaign?.handover)checkScans(s,c);
-            return {state:s,events:[{type:'CommandApplied',message:'arena '+cmd.action}],error:null};
+            return done(s,[{type:'CommandApplied',message:'arena '+cmd.action}]);
         }
         if(cmd.type==='staff')applyStaff(s,c,cmd);
         else if (cmd.type === 'office') {applyOffice(s,c,cmd);events.push({type:'OfficeArranged',message:'Office layout saved'});}
@@ -342,8 +375,15 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
             if(cmd.action==='chapter'){fillDuty(s);enterCity(s,c,events);postHandover(s,c);}
         }
         else if (cmd.type === 'advance') {
-            const cards = c.events.map(source => source.trigger === 'bluewhale-cloud' && s.campaign ? {...source,weight:(source.weight ?? 1) * .9 ** s.campaign.hardware.network} : source).map(card => ({ card, jobs: s.jobs.filter(j => eligible(s, c, card, j)) })).filter(x => x.jobs.length);
-            if (cards.length && (s.absoluteSlot % 4 < 2 || s.overtime.length) && draw(s, 'event') < balance(c).eventChance) {
+            // Event rules only consider working jobs, in board order. Scan the
+            // archive once per staffed shift, not once for every event card.
+            const working=s.absoluteSlot%4<2||s.overtime.length?s.jobs.filter(j=>j.status==='working'):[];
+            const cards=working.length?c.events.map(source=>{
+                const card=source.trigger==='bluewhale-cloud'&&s.campaign
+                    ?{...source,weight:(source.weight??1)*.9**s.campaign.hardware.network}:source;
+                return {card,jobs:working.filter(j=>eligible(s,c,card,j))};
+            }).filter(x=>x.jobs.length):[];
+            if (cards.length && draw(s, 'event') < balance(c).eventChance) {
                 let pick = draw(s, 'event') * cards.reduce((n, x) => n + (x.card.weight ?? 1), 0);
                 let chosen = cards[0]!;
                 for (const x of cards) {
@@ -532,10 +572,10 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
         if(c.campaign?.handover)checkScans(s,c);
         observeWorkshop(s,id=>actorScene(s,s.actors.find(a=>a.id===id)!)==='workshop');
         crisis(s, c);
-        observeFallback(s,c,s.absoluteSlot!==original.absoluteSlot);
+        observeFallback(s,c,s.absoluteSlot!==previousSlot);
         if ('job' in cmd)
             events.push({ type: 'CommandApplied', message: `${cmd.type}: ${cmd.job}` });
-        return { state: s, events, error: null };
+        return done(s);
     }
     catch (e) {
         return { state: original, events: [], error: e instanceof Error ? e.message : 'INVALID_COMMAND' };
@@ -566,7 +606,7 @@ export function getViewModel(s: State, c: Content, directory:'all'|'active'='all
             const t = c.commissions.find(t => t.id === j.template)!; return { ...publicJob(j),
             handover:j.handover?handoverCard(s,c,j):null,
             proposals:(t.proposals??[]).map(p=>{const target=c.commissions.find(x=>x.id===p.template)!;return {id:p.id, label:p.label, labelEn:p.labelEn, template:p.template, work:target.workload+(target.requirements??[]).reduce((n,r)=>n+r.work,0),pass:target.qualityLines?.[0]??60,phases:target.phases??1,reward:round(target.reward*balance(c).rewardScale),workSlots:target.workSlots};}), title: t.title, titleEn: t.titleEn ?? t.title, description: t.description, descriptionEn: t.descriptionEn ?? t.description,
-            revealedRequirements: (j.originalTemplate?c.commissions.find(x=>x.id===j.originalTemplate)?.requirements??[]:(t.requirements ?? []).slice(0,j.revealed ?? 0)).map(({label,labelEn,work})=>({label,labelEn,work})), weights: publicSkills(t.weights), reward: j.cityTerms ? effectiveTerms(j,j.status==='delivered'?j.phase-1:j.phase,c)!.feeCents/100 : round(t.reward * (j.rewardFactor??1) * balance(c).rewardScale), delivery: t.delivery, phases: j.cityTerms?.phases.length ?? t.phases ?? 1, workSlots: j.handover?.kind==='legacy'?j.handover.workSlots:j.cityTerms ? j.duration/2 : t.workSlots, clarity: t.clarity, passQuality: t.qualityLines?.[0] ?? 60, qualityLines: [...(t.qualityLines ?? [60, 75, 90])], resourceEstimate: estimateResources(s,c,j,false,plan), settlement: settlement(s,c,j), qualityBreakdown: { base: round(100 * j.weighted / Math.max(1, j.progress)), review: j.review, event: j.qualityBonus, hiddenPenalty: hiddenCost(j), defectPenalty: 6 * j.defects }, overdue: active(j) && s.absoluteSlot > j.deadline,
+            revealedRequirements: (j.originalTemplate?c.commissions.find(x=>x.id===j.originalTemplate)?.requirements??[]:(t.requirements ?? []).slice(0,j.revealed ?? 0)).map(({label,labelEn,work})=>({label,labelEn,work})), weights: publicSkills(t.weights), reward: j.cityTerms ? effectiveTerms(j,j.status==='delivered'?j.phase-1:j.phase,c)!.feeCents/100 : round(t.reward * (j.rewardFactor??1) * balance(c).rewardScale), delivery: t.delivery, phases: j.cityTerms?.phases.length ?? t.phases ?? 1, workSlots: j.handover?.kind==='legacy'?j.handover.workSlots:j.cityTerms ? j.duration/2 : t.workSlots, clarity: t.clarity, ...assessmentOf(j,t), resourceEstimate: estimateResources(s,c,j,false,plan), settlement: settlement(s,c,j), overdue: active(j) && s.absoluteSlot > j.deadline,
         }; }),
         pending: card ? { ...card, actors:s.jobs.find(j=>j.id===s.pending?.job)?.team.map(m=>m.character)??[], choices: card.choices.map(x => ({ ...x, ...(x.effects ? { effects: x.effects.map(e => ({ ...e })) } : {}) })) } : null,
         ledger: s.ledger.slice(-10).map(x => ({ ...x })),

@@ -1,4 +1,4 @@
-import {defaultSaveEncoder} from 'oot-platform/worker';
+import {createWorkerSaveEncoder} from 'oot-platform/worker';
 import type {SaveInput} from 'oot-platform/worker';
 
 export interface SaveEncoderWorkerRequest {
@@ -17,14 +17,11 @@ const scope=globalThis as unknown as {
  postMessage:(data:SaveEncoderWorkerResponse)=>void;
 };
 
-/**
- * Web Worker entry for canonical save encoding.
- * Delegates directly to defaultSaveEncoder so SaveInput.throughCommand prefix replay
- * and canonical save bytes remain identical across boundary and checkpoint writes.
- */
+// One verified prefix belongs to this worker and dies with it.
+const encoder=createWorkerSaveEncoder();
 scope.onmessage=e=>{
  const {id,input}=e.data;
- void defaultSaveEncoder.encode(input).then(
+ void encoder.encode(input).then(
   text=>scope.postMessage({id,text}),
   err=>scope.postMessage({id,error:err instanceof Error?err.message:String(err)})
  );

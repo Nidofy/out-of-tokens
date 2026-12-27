@@ -1,5 +1,5 @@
 /** DOM-free encoding entry for A's Worker host. Candidate search uses the same implementation as GameSession. */
-export { defaultSaveEncoder, matchesRevision, EXPERIENCE_CONTRACT } from './checkpoint-contract.js';
+export { createWorkerSaveEncoder, defaultSaveEncoder, matchesRevision, EXPERIENCE_CONTRACT } from './checkpoint-contract.js';
 export type { SaveInput, SaveEncoder, WorkerSnapshot, RevisionIdentity } from './checkpoint-contract.js';
 
 import type { Content } from 'oot-core';

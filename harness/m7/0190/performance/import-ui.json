@@ -1,0 +1,118 @@
+[
+  {
+    "name": "computer",
+    "mobile": false,
+    "expected": "264bf7f325b371312948a1c943f54ae46e8bcb79a0407ff6e9edf65a3f186309",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "264bf7f325b371312948a1c943f54ae46e8bcb79a0407ff6e9edf65a3f186309",
+        "bytes": 183198
+      },
+      {
+        "id": "manual-2",
+        "digest": "264bf7f325b371312948a1c943f54ae46e8bcb79a0407ff6e9edf65a3f186309",
+        "bytes": 183198
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "264bf7f325b371312948a1c943f54ae46e8bcb79a0407ff6e9edf65a3f186309"
+  },
+  {
+    "name": "training",
+    "mobile": true,
+    "expected": "d68372cace11e5ea584ae5267c1c19497c41976bdcd2c61c93b47b7e67f82a04",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "d68372cace11e5ea584ae5267c1c19497c41976bdcd2c61c93b47b7e67f82a04",
+        "bytes": 181304
+      },
+      {
+        "id": "manual-2",
+        "digest": "d68372cace11e5ea584ae5267c1c19497c41976bdcd2c61c93b47b7e67f82a04",
+        "bytes": 181304
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "d68372cace11e5ea584ae5267c1c19497c41976bdcd2c61c93b47b7e67f82a04"
+  },
+  {
+    "name": "review",
+    "mobile": false,
+    "expected": "697ba1e558017981b9cb6cfa287350f407b95dfcce8ac32ecf22595ac9a7601b",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "697ba1e558017981b9cb6cfa287350f407b95dfcce8ac32ecf22595ac9a7601b",
+        "bytes": 181169
+      },
+      {
+        "id": "manual-2",
+        "digest": "697ba1e558017981b9cb6cfa287350f407b95dfcce8ac32ecf22595ac9a7601b",
+        "bytes": 181169
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "697ba1e558017981b9cb6cfa287350f407b95dfcce8ac32ecf22595ac9a7601b"
+  },
+  {
+    "name": "two-upgrades",
+    "mobile": true,
+    "expected": "cd5ba1e0fb47e216e3b8089410a3b39570224f4c635b474ae2120801bac18d33",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "cd5ba1e0fb47e216e3b8089410a3b39570224f4c635b474ae2120801bac18d33",
+        "bytes": 181631
+      },
+      {
+        "id": "manual-2",
+        "digest": "cd5ba1e0fb47e216e3b8089410a3b39570224f4c635b474ae2120801bac18d33",
+        "bytes": 181631
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "cd5ba1e0fb47e216e3b8089410a3b39570224f4c635b474ae2120801bac18d33"
+  }
+]

@@ -1,4 +1,4 @@
-import {engineVersion} from 'oot-core';
+import {engineVersion,replayCommands,replayJournal} from 'oot-core';
 import {digestBytes,digestText} from './legacy-export.js';
 import type {LegacyRequest,LegacyAsset,LegacyResponse,LegacySource} from './legacy-export.js';
 import {sameOrigin} from './migration-v2.js';
@@ -7,6 +7,7 @@ import type { Content, State } from 'oot-core';
 import {
     stable,
     replay,
+    replayStart,
     encode,
     decode,
     simulationContent,
@@ -43,10 +44,41 @@ export async function saveBrowser(
 export async function savePrefixBrowser(c:Content,seed:number,commands:unknown[],base?:MigrationSnapshot) {
     return encodeReplay(c,seed,commands,base);
 }
+interface PrefixCache {
+    last?:{content:Content;seed:number;log:unknown[];base:MigrationSnapshot|undefined;state:State};
+}
+
+// Only plain data from private structured clones. Equality is strict about
+// array holes, extra keys, types and numeric values. JSON text alone would
+// conflate e.g. an absent property with a present undefined property.
+function sameData(a:unknown,b:unknown,depth=0):boolean{
+    if(Object.is(a,b))return true;
+    if(!a||!b||typeof a!=='object'||typeof b!=='object'||depth>40)return false;
+    const proto=Object.getPrototypeOf(a);
+    if(proto!==Object.getPrototypeOf(b))return false;
+    if(Array.isArray(a)){
+        if(!Array.isArray(b)||a.length!==b.length)return false;
+    }else if(proto!==Object.prototype&&proto!==null)return false;
+    const keys=Object.keys(a),other=Object.keys(b);
+    if(keys.length!==other.length)return false;
+    return keys.every((k,i)=>other[i]===k&&sameData((a as Record<string,unknown>)[k],(b as Record<string,unknown>)[k],depth+1));
+}
+
+/** Per-worker memo. The retained state is derived from commands only, never
+ * from a caller's state, a stored snapshot, a revision number or a save ID. */
+export function createCheckpointWriter(){
+    const cache:PrefixCache={};
+    return async (c:Content,seed:number,commands:unknown[],state:State|undefined,base?:MigrationSnapshot)=>
+        encodeReplay(structuredClone(c),seed,commands,base,state?{state}:undefined,cache);
+}
+
 async function encodeReplay(c:Content,seed:number,commands:unknown[],baseSnapshot:MigrationSnapshot|undefined,
-    supplied?:{state:State}):Promise<string>{
+    supplied?:{state:State},cache?:PrefixCache):Promise<string>{
     const log = structuredClone(commands), base = baseSnapshot ? structuredClone(baseSnapshot) : undefined;
-    const computed = replay(c,seed,log,base);
+    const previous=cache?.last;
+    const extendsLog=previous&&seed===previous.seed&&log.length>=previous.log.length&&
+        sameData(base,previous.base)&&sameData(c,previous.content)&&sameData(log.slice(0,previous.log.length),previous.log);
+    const computed=extendsLog?replayCommands(previous.state,log.slice(previous.log.length),c):replay(c,seed,log,base);
     const snapshotState = supplied ? structuredClone(supplied.state) : computed;
     const migSnapshot = extractMigrationSnapshot(snapshotState);
     const fromLog = hashBrowser(computed);
@@ -59,29 +91,33 @@ async function encodeReplay(c:Content,seed:number,commands:unknown[],baseSnapsho
     ]);
     if (replayed !== stateHash)
         throw Error('STATE_LOG_MISMATCH');
-    return encode(c, seed, log, contentHash, stateHash, {
+    const text=encode(c, seed, log, contentHash, stateHash, {
         rulesHash,
         snapshot: migSnapshot,
         ...(base?.v2?{baseSnapshotHash:await hashBrowser(base)} : {}),
         snapshotHash,
         ...(base ? { baseSnapshot: base } : {}),
     });
+    if(cache)cache.last={content:c,seed,log,base,state:computed};
+    return text;
 }
 
-export async function restoreBrowser(c: Content, text: string): Promise<{
-    state: State;
-    commands: unknown[];
-    baseSnapshot?: MigrationSnapshot;
-}> {
+export function restoreBrowser(c:Content,text:string){
+    return verifiedReplay(c,text,(state,commands)=>({state:replayCommands(state,commands,c)}));
+}
+export function restoreSessionBrowser(c:Content,text:string){
+    return verifiedReplay(c,text,(state,commands)=>replayJournal(state,commands,c));
+}
+async function verifiedReplay<T extends {state:State}>(c:Content,text:string,run:(s:State,commands:unknown[])=>T){
     const [contentHash, rulesHash] = await Promise.all([hashBrowser(c), hashRulesBrowser(c)]);
     const data = decode(c, text, contentHash, rulesHash);
     if(data.baseSnapshot?.v2&&await hashBrowser(data.baseSnapshot)!==data.baseSnapshotHash) throw Error('HASH_MISMATCH');
     const v=data.baseSnapshot?.v2;
     if(v?.fullState&&await hashBrowser(v.fullState)!==v.sourceStateHash)throw Error('HASH_MISMATCH');
-    const state = replay(c, data.seed, data.commands, data.baseSnapshot);
-    if (await hashBrowser(state) !== data.stateHash)
+    const result=run(replayStart(c,data.seed,data.baseSnapshot),data.commands);
+    if (await hashBrowser(result.state) !== data.stateHash)
         throw Error('HASH_MISMATCH');
-    return { state, commands: data.commands, ...(data.baseSnapshot ? { baseSnapshot: data.baseSnapshot } : {}) };
+    return { ...result, commands: data.commands, ...(data.baseSnapshot ? { baseSnapshot: data.baseSnapshot } : {}) };
 }
 
 export async function migrateSaveBrowser(c: Content, text: string): Promise<{

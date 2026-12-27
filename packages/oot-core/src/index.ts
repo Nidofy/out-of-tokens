@@ -2,6 +2,7 @@ export { engineVersion } from './version.js';
 export * from './clock.js';
 export * from './model.js';
 export * from './simulation.js';
+export {beginReceipt,type ReceiptStep} from './receipt.js';
 export { liquidCash, moodFactor, fatigueFactor } from './economy.js';
 export {worlds,endingReady} from './finale.js';
 export {compareOffice,forecastAssignment,weekConflict} from './preview.js';

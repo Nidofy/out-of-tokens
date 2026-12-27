@@ -1,8 +1,8 @@
 import { suggestAssignmentsFromSnapshot } from './suggestions.js';
-import { projectCity, previewCity, ExperienceProjection, rebuildExperience } from './experience-projection.js';
+import { projectCity, previewCity, ExperienceProjection } from './experience-projection.js';
 import { createInitialState, checkedCommand, dispatchCommand, getViewModel, weekConflict, compareOffice, forecastAssignment, activityEffects, previewPeriod, explainCapacity, explainDuos, explainMoney } from 'oot-core';
 import type { Command, Content, DomainEvent, State, Member } from 'oot-core';
-import { saveBrowser, restoreBrowser, migrateSaveBrowser, applyMigrationSnapshot } from 'oot-persistence/browser';
+import { saveBrowser, restoreSessionBrowser, migrateSaveBrowser } from 'oot-persistence/browser';
 import type { MigrationSnapshot } from 'oot-persistence/browser';
 import { EXPERIENCE_CONTRACT } from './checkpoint-contract.js';
 import type { CityExperience, CityPublicView, ScoutDraft, DemoBidDraft, AnswerDraft, ContractDraft, ActivityPreview, NextPeriodPreview, ExperienceView, ExperienceSession, Fact, Draft, SuggestResult, CapacityExplanation, DuoExplanation, FinanceExplanation } from './experience-contract.js';
@@ -94,12 +94,12 @@ export class GameSession implements ExperienceSession, CityExperience {
     }
     exportSave() { return saveBrowser(this.content, this.state.seed, this.commands, this.state, this.baseSnapshot); }
     async prepareImport(text: string, lineageId?: string): Promise<() => void> {
-        const revision = this.revision, result = await restoreBrowser(this.content, text);
+        const revision = this.revision, result = await restoreSessionBrowser(this.content, text);
         if (this.revision !== revision) throw Error('SESSION_CHANGED');
         if (lineageId !== undefined && !lineageId.trim()) throw Error('INVALID_LINEAGE');
         const nextLineage = lineageId ?? globalThis.crypto.randomUUID();
-        const initial = result.baseSnapshot ? applyMigrationSnapshot(this.content, result.baseSnapshot) : undefined;
-        const experience = rebuildExperience(this.content, result.state.seed, result.commands, initial, result.baseSnapshot?.v2?.memory);
+        const experience = new ExperienceProjection(result.baseSnapshot?.v2?.memory);
+        for(const frame of result.journal)experience.record(frame);
         let applied = false;
         return () => {
             if (applied || this.revision !== revision) throw Error('SESSION_CHANGED');
