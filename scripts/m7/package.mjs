@@ -12,6 +12,7 @@ import {notices} from '../city/notices.mjs';
 import {archive} from '../city/zip.mjs';
 
 import {artSource} from './art-source.mjs';
+import {tools} from './package-inputs.mjs';
 import {jobExamples,compareBooks} from './package-scenarios.mjs';
 
 const [destination,mode]=process.argv.slice(2);
@@ -27,8 +28,6 @@ const stamp=get('harness/m7/vectors-0.19.0.json');
 const sample=proof('final-duel/x04');
 const target=proof('release-target');
 const candidate=target.sourceCommit;
-const tools=['harness/m7/0190/release-target.json','scripts/m7/package.mjs','scripts/m7/start.mjs','scripts/m7/README.txt',
-    'scripts/m7/verify-package.mjs','scripts/m7/package-scenarios.mjs','scripts/m7/package-jobs.mjs','scripts/m7/package-smoke.mjs','scripts/m7/preview-check.mjs','scripts/city/notices.mjs','scripts/city/zip.mjs'];
 const packagerCommit=preview?null:git('log','-1','--format=%H','--',...tools);
 const contentHash=hash(c),rulesHash=hashRules(c);
 assert.equal(engineVersion,'0.19.0');

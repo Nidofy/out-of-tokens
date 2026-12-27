@@ -5,6 +5,8 @@ import {readFileSync,writeFileSync,realpathSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {verifyPackage} from './verify-package.mjs';
+import {archive} from '../city/zip.mjs';
+import {createHash} from 'node:crypto';
 
 const root=resolve(import.meta.dirname,'../../../m7-test-web-release');
 assert.equal(realpathSync(root),root);
@@ -43,3 +45,31 @@ change(join(root,'SHA256SUMS.txt'),raw=>raw.toString().replace(/^./,raw[0]===48?
     ()=>assert.throws(()=>verifyPackage(root),{name:'AssertionError'}));
 assert.deepEqual(verifyPackage(root),before);
 console.log('invalid-checksum rejected, preview restored',before.checked);
+
+const sum=bytes=>createHash('sha256').update(bytes).digest('hex');
+// Even if all individual files, ZIP and outer checksum agree, the release
+// must match the checked-in target. No official package is ever edited.
+function rebuilt(label,edit,error){
+    const m=JSON.parse(readFileSync(plan,'utf8'));
+    const file='web/index.html',path=join(dir,file);
+    change(path,data=>edit(m,data),()=>{
+        m.files[file]=sum(readFileSync(path));
+        change(plan,()=>JSON.stringify(m,null,2)+'\n',()=>{
+            const name=before.name,zip=join(root,name+'.zip');
+            const paths=[...Object.keys(m.files),'manifest.json'];
+            const packed=archive(Object.fromEntries(paths.map(f=>[name+'/'+f,readFileSync(join(dir,f))])));
+            change(zip,()=>packed,()=>{
+                change(join(root,'SHA256SUMS.txt'),()=>sum(packed)+'  '+name+'.zip\n',()=>{
+                    assert.throws(()=>verifyPackage(root),e=>e.code==='ERR_ASSERTION'&&e.message.includes(error));
+                });
+            });
+        });
+    });
+    assert.deepEqual(verifyPackage(root),before);
+    console.log(label,error,'preview restored',before.checked);
+}
+rebuilt('changed-website',(_,data)=>Buffer.concat([data,Buffer.from(' ')]),'WEB_CONTENT_MISMATCH');
+rebuilt('unexpected-tool',(m,data)=>{
+    m.packagerCommit=m.sourceCommit;
+    return data;
+},'UNEXPECTED_PREVIEW_SOURCE');

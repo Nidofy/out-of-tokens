@@ -6,6 +6,7 @@ import {inflateRawSync,crc32} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
+import {tools} from './package-inputs.mjs';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 
 export function verifyPackage(dir){
@@ -27,7 +28,22 @@ export function verifyPackage(dir){
     assert.equal(declared.contentVersion,'m7-seasons');
     const target=JSON.parse(readFileSync(new URL('../../harness/m7/0190/release-target.json',import.meta.url),'utf8'));
     for(const [key,value] of Object.entries(target))assert.equal(declared[key],value,key);
-    assert.equal(declared.distribution,name.endsWith('-preview')?'preview':'local-web');
+    const preview=name.endsWith('-preview');
+    assert.equal(declared.distribution,preview?'preview':'local-web');
+    if(preview){
+        assert.equal(declared.packagerCommit,null,'UNEXPECTED_PREVIEW_SOURCE');
+    }else{
+        const git=(...args)=>execFileSync('git',args,{
+            cwd:resolve(import.meta.dirname,'../..'),windowsHide:true,encoding:'utf8'
+        }).trim();
+        const latest=git('rev-list','-1','HEAD','--',...tools);
+        assert.match(latest,/^[a-f0-9]{40}$/);
+        assert.equal(declared.packagerCommit,latest,'WRONG_PACKAGER_SOURCE');
+        git('merge-base','--is-ancestor',target.sourceCommit,latest);
+        git('diff','--quiet',latest,'--',...tools);
+    }
+    const inventory=[],sizes=new Map();
+    let offline;
     const web=files.filter(f=>f.startsWith('web/'));
     assert.equal(web.length,767);
     // Only the exact closed inventory is read from disk. No extraction.
@@ -65,17 +81,36 @@ export function verifyPackage(dir){
         const digest=sha(raw);
         assert.equal(digest,sha(source),path);
         if(file!=='manifest.json')assert.equal(digest,declared.files[file],path);
+        if(file.startsWith('web/')){
+            inventory.push([file.slice(4),digest]);
+            sizes.set(file.slice(4),raw.length);
+            if(file==='web/offline-assets.json')offline=JSON.parse(raw.toString('utf8'));
+        }
         local=offset+packed;
         next+=46+size;
         expanded+=length;
     }
     assert.equal(local,start);
     assert.equal(next,end);
+    // Only arrays of paths and hexadecimal strings, in sorted ZIP entry order.
+    // This calculation is independent of the builder's persistence serializer.
+    const webHash=sha(JSON.stringify(inventory));
+    assert.equal(webHash,target.webHash,'WEB_CONTENT_MISMATCH');
+    assert.deepEqual([...offline.assets,'sw.js','offline-assets.json'].sort(),inventory.map(([path])=>path));
+    assert.deepEqual([...offline.coreAssets,...offline.deferredAssets].sort(),[...offline.assets].sort());
+    const bytes=paths=>paths.reduce((n,path)=>n+sizes.get(path),0);
+    assert.equal(bytes(offline.assets),target.fullBytes);
+    assert.equal(bytes(offline.coreAssets),target.coreBytes);
+    assert.equal(bytes(offline.deferredAssets),declared.deferredBytes);
+    const hashes=new Map(inventory);
+    const cacheKey='oot-alpha-'+sha(offline.assets.map(f=>f+hashes.get(f)).join('|')).slice(0,12);
+    assert.equal(cacheKey,offline.key);
+    assert.equal(cacheKey,target.cacheKey);
     assert.equal(sha(readFileSync(join(folder,'start.mjs'))),sha(readFileSync(join(import.meta.dirname,'start.mjs'))));
     const check=execFileSync(process.execPath,[join(folder,'start.mjs'),'--check'],{encoding:'utf8',windowsHide:true}).trim();
     assert.match(check,/0\.19\.0 m7-seasons 767 Web files verified/);
     return {name,product:declared.sourceCommit,packagerCommit:declared.packagerCommit,
-        cacheKey:declared.cacheKey,webHash:declared.webHash,zipSHA256:expected,zipBytes:zip.length,
+        cacheKey,webHash,zipSHA256:expected,zipBytes:zip.length,
         entries:files.length,expanded,webFiles:web.length,checked:files.length,differences:0,check};
 }
 

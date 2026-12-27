@@ -136,7 +136,7 @@ async function test({browser},url,example,index,route){
             theme:document.documentElement.dataset.theme
         }));
         assert.deepEqual(item.display,{width,height,lang:english?'en':'zh-CN',theme:dark?'dark':'light'});
-        if(['boss-partners','bridge-sun','chapter-2','star-iron','graduation','chapter-4'].includes(key))await screenshot(page,'package-'+key);
+        if(['boss-partners','bridge-sun','bridge-gale','soccer-press','chapter-2','star-iron','graduation','chapter-4'].includes(key))await screenshot(page,'package-'+key);
         if(index===0){
             await page.locator('.ui2-hud-save-pill').first().click();
             await page.locator('[data-full-offline]').click();
