@@ -37,7 +37,7 @@ export function previewPeriod(s:State,c:Content):PeriodFacts {
         const t=job.startsWith('demo:')?s.campaign?.city?.tenders?.[job.slice(5)]:undefined;
         return demoTitles(c,t?.templateId);
     };
-    for(const r of spent)working.push({...certainty,reason:r.job.startsWith('demo:')?'demo-work':'contract-work',
+    for(const r of spent)if(!r.automatic)working.push({...certainty,reason:r.job.startsWith('demo:')?'demo-work':'contract-work',
         actorId:r.character,jobId:r.job,...title(r.job)});
     for(const r of blocked)stops.push({...certainty,actorId:r.character,jobId:r.job,...title(r.job),
         ...(s.campaign?.city?{amount:r.shortage,...(r.until===null?{}:{until:r.until}),unit:r.mode==='cloud'?'quota' as const:'capacity' as const}:{}),

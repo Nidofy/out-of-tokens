@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {chapterBannerArt,projectCoverArt,financeArt,ritualBackdropArt,stampSealCrestArt} from './src/generated-art.js';
 import {emoteArt,giftArt,clientArt,teaBreakArt} from './src/living-art.js';
-import {decorPropArt, decorPropIds, furnitureKinds, furnitureLayerArt, furniturePreviewArt} from './src/furniture-art.js';
+import {studioFurniture, decorPropArt, decorPropIds, furnitureKinds, furnitureLayerArt, furniturePreviewArt} from './src/furniture-art.js';
 import {avatarPortraitArt, basePortraitArt, expressionAvatarArt, flagshipPortraitArt, portraitCharacters, portraitEmotions} from './src/portraits-art.js';
 import {endingArt, paperclipMascotArt, storyClientArt, worldArt} from './src/story-art.js';
 import {expansionOutcomeArt, expansionSoftwareArt, expansionVignetteArt, worldTownMapArt} from './src/expansion-art.js';
@@ -463,7 +463,8 @@ it('verifies Art-Batch 11 PNGs, decoded WebPs, composite sources, catalog and of
  const previews = furnitureKinds.map(k => k + '-preview');
  const originals = [...layers, ...batch11Decor];
  const images = [...originals, ...previews];
- const inventory = [...images, ...batch13Decor].map(k => k + '.webp').concat('catalog.json').sort();
+ const studio=Object.entries(studioFurniture).flatMap(([k,layers])=>[...layers,'preview'].map(l=>k+'-'+l));
+ const inventory = [...images, ...batch13Decor,...studio].map(k => k + '.webp').concat('catalog.json').sort();
  const sha = (path: string) => createHash('sha256').update(readFileSync(path)).digest('hex');
  const offline: {assets: string[]} = JSON.parse(readFileSync('apps/web/dist/offline-assets.json', 'utf8'));
  expect(entries).toHaveLength(37);
@@ -1198,13 +1199,13 @@ it('isolates both closed legacy graphs in deferred assets and binds every byte t
  const sha=(b:Buffer|string)=>createHash('sha256').update(b).digest('hex');
  const files=readdirSync(join(dist,'assets/legacy'),{recursive:true,withFileTypes:true}).filter(e=>e.isFile())
     .map(e=>join(e.parentPath,e.name).slice(dist.length+1).replaceAll('\\','/')).sort();
- expect(files).toHaveLength(3);
+ expect(files).toHaveLength(4);
  expect(offline.legacy.map(a=>a.path).sort()).toEqual(files);
  expect(new Set(offline.assets).size).toBe(offline.assets.length);
  expect(offline.coreAssets.filter(f=>f.startsWith('assets/legacy/'))).toEqual([]);
  expect(offline.deferredAssets.filter(f=>f.startsWith('assets/legacy/')).sort()).toEqual(files);
- expect(offline.legacy.map(a=>a.sourceEngine)).toEqual(['0.16.0','0.16.4','0.17.1']);
- expect(offline.legacyGraphs).toHaveLength(3);
+ expect(offline.legacy.map(a=>a.sourceEngine)).toEqual(['0.16.0','0.16.4','0.17.1','0.17.5']);
+ expect(offline.legacyGraphs).toHaveLength(4);
  for(const [index,a] of offline.legacy.entries()){
     const file=readFileSync(join(dist,a.path)),graph=offline.legacyGraphs[index]!;
     expect(a.path).toBe('assets/legacy/'+a.sourceSHA.slice(0,12)+'/'+sha(file)+'.js');

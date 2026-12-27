@@ -13,7 +13,7 @@ import {createCameraPresenter,officeCamera,clampZoom,clampOfficePan,zoomOfficeCa
 import type {CameraPan,CameraZone,OfficeFocus,WorkstationMotionState,WorkstationStage} from './office-scene-spec.js';
 import {bakeOfficeNavGrid,extractOfficePois,findNavPath,pickRoamTarget} from './office-nav.js';
 import type {NavPoint,OfficeNavGrid,OfficePoi} from './office-nav.js';
-import {actorHitArea,furnitureHitArea} from './office-hit-area.js';
+import {actorHitArea,furnitureHitArea,meetingHitArea} from './office-hit-area.js';
 import {names} from './presentation.js';
 import {sceneArt} from './studio-ui.js';
 import {stepDampedCamera} from './ui2-logic.js';
@@ -68,7 +68,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  const objects=new Map<string,{back:Container;front:Container;backSprite?:Sprite|undefined;frontSprite?:Sprite|undefined;hasBack:boolean;hasFront:boolean;fx:FurnitureDynamicFx;kind:string;slot:string}>(),walkers=new Map<string,Walker>(),textures=new Map<string,Texture>(),requested=new Set<string>(),workHits=new Map<string,ReturnType<typeof workFurnitureHitArea>>();
  const decorProps=new Map<string,{scene:string;prop:ClickableDecorProp}>();
  const decorRequestedScenes=new Set<string>();
- const hitKinds=['basic','standard','whiteboard','coffee','sofa','server','dining','reading'];
+ const hitKinds=['dual-coder','ergo-creative','focus-pod','arch-board','espresso-bar','nap-pod','rice-cooker','cat-tree','mini-node','gpu-rack','liquid-rack','quantum-cluster','basic','standard','whiteboard','coffee','sofa','server','dining','reading'];
  let navKey='',navGrid:OfficeNavGrid=bakeOfficeNavGrid([]),officePois:OfficePoi[]=[];
 
  function ensureSceneDecor(scene:string){
@@ -103,6 +103,16 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    target.root.addChild(adapter.root);
    queueSync();
   });
+  const standIn=()=>{
+   if(dead)return;
+   // Never request the archived PaperDoll tree on a production cache miss.
+   const icon=new Graphics().roundRect(-35,-85,70,84,23).fill(0x56887d).circle(0,-103,42).fill(0xf0d5ac)
+    .circle(-11,-103,4).fill(0x304048).circle(11,-103,4).fill(0x304048);
+   target.root.addChild(icon);
+   const retry=()=>{if(!dead){icon.destroy();mountActorRig(target,id);}};
+   if(!navigator.onLine)window.addEventListener('online',retry,{once:true,signal:inputAbort.signal});
+   queueSync();
+  };
   if(shouldUseChibiRig(id)){
    void Promise.all([loadMapleChibiRig(id),loadChibiFxBundle()]).then(([chibi,fx])=>{
     if(dead)return;
@@ -110,7 +120,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
     target.rig=rig;
     target.root.addChild(rig.root);
     queueSync();
-   }).catch(()=>mountLegacy()).catch(()=>{target.tag.text+=' · Art unavailable';});
+   }).catch(standIn);
   }else{
    void mountLegacy().catch(()=>{target.tag.text+=' · Art unavailable';});
   }
@@ -208,7 +218,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    }
    w.root.renderable=true;w.root.eventMode=layout?'none':'static';
    const bonus=latestCapacity?.[a.id]?.activeEfficiency??0,boost=seated&&bonus>0?` ✦+${Math.round(bonus*100)}%`:'',tired=a.energy<35?' ⚡':'';
-   const hasBoost=!!boost,tagText=(names[a.id]??a.id)+(seated?(english?(camDisplay.scale<.6?'\n':' · ')+(r!.zone==='work'?'Work':'Meet')+boost:r!.zone==='work'?(camDisplay.scale<.6?'\n电脑':' · 电脑')+boost:(camDisplay.scale<.6?'\n会议':' · 会议')):'')+tired;
+   const hasBoost=!!boost,tagText=seated&&r?.zone==='meeting'?(names[a.id]??a.id)+tired:(names[a.id]??a.id)+(seated?(english?(camDisplay.scale<.6?'\n':' · ')+(r!.zone==='work'?'Work':'Meet')+boost:r!.zone==='work'?(camDisplay.scale<.6?'\n电脑':' · 电脑')+boost:(camDisplay.scale<.6?'\n会议':' · 会议')):'')+tired;
    if(tagText!==w.lastTag||hasBoost!==w.lastBoost){
     w.lastTag=tagText;w.lastBoost=hasBoost;w.tag.text=tagText;
     const tw=Math.max(44,w.tag.width),th=Math.max(14,w.tag.height);w.badgeBg.clear().roundRect(-tw/2-8,-2,tw+16,th+4,9).fill({color:0x2e231b,alpha:.84}).stroke({color:hasBoost?0xe2be78:0xb89664,width:1,alpha:.78});
@@ -235,7 +245,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    pulseRing.clear().ellipse(0,0,28+progress*42,10+progress*16).stroke({color:0xf2d08c,width:2.5,alpha:Math.max(0,1-progress)});
   }else{pulseRing.visible=false;pulseTarget=null;}
 
-  const chapterNow=latest.campaign?.chapter??0,deskRows=(latest.campaign?.scene==='workshop'?(latest.office?.items??[]):[{kind:'dining',slot:'meeting-1'}]).filter(i=>i.slot&&['basic','standard'].includes(i.kind)).map(i=>slotPoint(i.slot!,chapterNow).y);
+  const chapterNow=latest.campaign?.chapter??0,deskRows=(latest.campaign?.scene==='workshop'?(latest.office?.items??[]):[{kind:'dining',slot:'meeting-1'}]).filter(i=>i.slot&&['basic','standard','dual-coder','focus-pod','ergo-creative'].includes(i.kind)).map(i=>slotPoint(i.slot!,chapterNow).y);
   const animTime=Number.isFinite(fixed)?fixed:elapsed;
   const night=latest.absoluteSlot%4>=2;
   const occupiedItems=new Set<string>();
@@ -296,7 +306,8 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
     w.walkingBack=false;
     if(w.poiKind&&!deskSeated)w.facing=w.poiFacing;
    }
-   w.height=characterHeight(w.id,step.scaleY);w.root.position.set(w.x,w.y);w.root.zIndex=step.zIndex;w.root.hitArea=actorHitArea(deskSeated);w.shadow.visible=!deskSeated;
+   const atBoard=w.zone==='meeting'&&Math.hypot(w.x-w.bx,w.y-w.by)<2;
+   w.height=atBoard?80:characterHeight(w.id,step.scaleY);w.root.position.set(w.x,w.y);w.root.zIndex=atBoard?step.zIndex+48:step.zIndex;w.root.hitArea=atBoard?meetingHitArea(activeCam.scale):actorHitArea(deskSeated);w.shadow.visible=!deskSeated;
    if(w.rig){
     const overloaded=!!latestCapacity?.[w.id]?.overloaded;
     if(overloaded)anyOverloaded=true;
@@ -312,10 +323,11 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
      playFoley('emote',readAudioPrefs().sfx);
     }
     w.lastPrimaryFx=brain.primaryFx;
+    if(atBoard&&objects.get(reservedItem??'')?.kind==='arch-board')brain.poseKey='stand_3q';
     w.rig.update({elapsed:animTime,dtMs:ms,height:w.height,sitOffset:sit,deskSeated,walking:step.walking,walkingBack:w.walkingBack,facing:w.facing,activity:w.activity,reaction,brain,still});
    }
    if(actorOutsideFrame(w.x,w.y,w.height+(deskSeated?48:0),activeCam.scale,targetCam,app.screen.width,app.screen.height))outside.push(w.id);
-   const tagOffset=step.tagOffset;w.badge.position.set(activeCam.x+w.x*activeCam.scale,Math.min(targetCam.clip.y+targetCam.clip.height-w.badge.height-4,activeCam.y+(w.y+tagOffset)*activeCam.scale+(w.zone==='meeting'&&activeCam.scale<.8&&latest.office?.reservations[w.id]?.seat===1?22:0)));if(!outside.includes(w.id))w.badge.x=Math.max(targetCam.clip.x+w.badge.width/2,Math.min(targetCam.clip.x+targetCam.clip.width-w.badge.width/2,w.badge.x));w.badge.visible=!layout&&w.root.visible&&w.root.renderable&&w.badge.x-w.badge.width/2>=targetCam.clip.x&&w.badge.x+w.badge.width/2<=targetCam.clip.x+targetCam.clip.width;
+   const tagOffset=step.tagOffset;w.badge.position.set(activeCam.x+w.x*activeCam.scale,Math.min(targetCam.clip.y+targetCam.clip.height-w.badge.height-4,activeCam.y+(w.y+tagOffset)*activeCam.scale+(w.zone==='meeting'&&activeCam.scale<1&&Math.round((w.x-96)/84)%2===1?23:0)));if(!outside.includes(w.id))w.badge.x=Math.max(targetCam.clip.x+w.badge.width/2,Math.min(targetCam.clip.x+targetCam.clip.width-w.badge.width/2,w.badge.x));w.badge.visible=!layout&&w.root.visible&&w.root.renderable&&w.badge.x-w.badge.width/2>=targetCam.clip.x&&w.badge.x+w.badge.width/2<=targetCam.clip.x+targetCam.clip.width;
   }
   const furnTint=furnitureTintFor(night);
   const legacyFurn=isLegacyFurnitureFallbackActive();

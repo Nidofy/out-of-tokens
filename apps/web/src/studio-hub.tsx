@@ -1,3 +1,4 @@
+import {StudioPlanner} from './studio-planner.js';
 import {useState} from 'preact/hooks';
 import {IncidentCard,morningLines} from './m7-notes.js';
 import type {Command} from 'oot-core';
@@ -44,7 +45,7 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
  const unfinished=view.projects.find(x=>x.chapter===p.chapter&&x.id==='night-shift'&&!x.completed);
  const activeIncidents=p.incidents.filter(i=>!i.resolved&&i.at<=view.absoluteSlot+(p.software.includes('monitor')?1:0));
  const eligibleRecruits=catalog.recruits.filter(r=>!recruitmentBlock(view,r,locked)).length;
- const hardwareItems=Object.entries(p.hardware).filter(([id])=>id!=='office'||!view.office);
+ const hardwareItems=Object.entries(p.hardware).filter(([id])=>(id!=='office'||!view.office)&&(id!=='compute'||!p.studio));
 
  return (
   <div class="ui2-hub-content">
@@ -70,6 +71,7 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
       <div class="ui2-card-body">
        <span class="ui2-eyebrow">{tr(`第 ${p.chapter} 章`,`Chapter ${p.chapter}`)}</span>
        <h3>{chapterTitles[p.chapter]}</h3>
+       {p.studio&&<button onClick={()=>setTab('tech')}>{tr('周计划 · 工具箱与法案','Weekly plan · Gear & policies')}</button>}
        <ul class="ui2-goal-list">
         {view.chapterGoal.requirements.map(r=><li key={r.label} data-met={r.met}>
          <Icon name={r.met?'check':'star'}/>
@@ -235,6 +237,7 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
 
    {tab==='tech'&&(
     <div class="ui2-studio-tech">
+     {p.studio&&<StudioPlanner view={view} send={send} english={english} locked={locked} openOffice={onOpenOffice}/>}
      <section>
       <h4>{tr('算力与基础设施（家具扩展请在布置中调整）','Compute & infrastructure (furniture via Arrange office)')}</h4>
       <div class="ui2-hw-grid">

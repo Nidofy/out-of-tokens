@@ -43,7 +43,7 @@ export function CommissionLog(props:Props){
  const back=()=>{props.clearLocal();select(null);setDetail(false);props.onDetailStateChange?.(false);requestAnimationFrame(()=>lastCard.current?.focus({preventScroll:true}));};
  const choose=(id:string,fromList=false)=>{props.clearLocal();if(fromList)lastCard.current=document.activeElement as HTMLButtonElement;select(id);setDetail(true);props.onDetailStateChange?.(true);};
  const categoryNames={active:tr('进行中','Active'),posted:tr('待接委托','Available'),projects:tr('客户项目','Projects'),history:tr('历史归档','History')};
- const count=(id:typeof category)=>id==='projects'?`${view.projects.filter(p=>!p.completed).length}/${view.projects.length}`:view.jobs.filter(j=>jobMatchesGroup(j.status,id)).length;
+ const count=(id:typeof category)=>id==='projects'?`${view.projects.filter(p=>!p.closed&&!p.completed).length}/${view.projects.length}`:view.jobs.filter(j=>jobMatchesGroup(j.status,id)).length;
 
  const tracking=(id:string)=><button aria-pressed={tracked===id} title={tracked===id&&props.pinned?tr('解除锁定，恢复自动追踪','Release pin and resume automatic tracking'):tr('锁定此目标','Pin this target')} onClick={()=>track(tracked===id&&props.pinned?null:id)}>{tracked===id?'◈':'◇'} {tracked===id?(props.pinned?tr('已锁定 · 解除','Pinned · Release'):tr('自动追踪 · 锁定','Auto · Pin')):tr('设为追踪','Track')}</button>;
 
@@ -75,7 +75,7 @@ export function CommissionLog(props:Props){
      {category==='projects'?view.projects.filter(p=>tr(p.title,p.titleEn).toLowerCase().includes(search.toLowerCase())).map(p=>(
       <button key={p.id} class="commission-card" data-selected={selected===`project:${p.id}`} aria-current={selected===`project:${p.id}`} data-tone={p.completed?'delivered':'review'} onClick={()=>choose(`project:${p.id}`,true)}>
        <b>{selected===`project:${p.id}`?'▸ ':''}{tr(p.title,p.titleEn)} {tracked===`project:${p.id}`?'◈':''}</b>
-       <small>{tr('章节','Chapter')} {p.chapter} · {p.completed?'✓':p.step+1}</small>
+       <small>{tr('章节','Chapter')} {p.chapter} · {p.completed?'✓':p.closed?tr('已结束','Closed'):p.step+1}</small>
       </button>
      )):Object.entries(labels).map(([group,label])=>{
       const rows=jobs.filter(j=>commissionGroup(j)===group);
@@ -99,7 +99,7 @@ export function CommissionLog(props:Props){
      {job?(
       <CommissionWorkbench {...props} savedDraft={drafts[job.id]} notice={null} key={job.id} job={job} locate={props.locateJob(job.id)} onAccepted={()=>{setCategory('active');track(job.id);}} onRejected={()=>{setCategory('posted');setSearch('');const next=view.jobs.find(j=>j.status==='posted'&&j.id!==job.id);select(next?.id??null);setDetail(!!next);}} trackControl={trackableStatuses.includes(job.status)?tracking(job.id):null}/>
      ):project&&category==='projects'?(
-      <div class="commission-project">{!project.completed&&tracking(`project:${project.id}`)}<ProjectPanel {...props} view={{...view,projects:[project]}} busy={props.locked} openJob={id=>{setSearch('');setCategory(commissionCategory(view,id,'active'));choose(id);}}/></div>
+      <div class="commission-project">{!project.completed&&!project.closed&&tracking(`project:${project.id}`)}<ProjectPanel {...props} view={{...view,projects:[project]}} busy={props.locked} openJob={id=>{setSearch('');setCategory(commissionCategory(view,id,'active'));choose(id);}}/></div>
      ):(
       <div class="commission-empty"><img class="empty-art" src="./art/upgrades/empty-desk.webp" alt=""/><CommissionEmblem/><h2>{tr('每一份委托，都是新的可能','A new possibility in every commission')}</h2><p>{tr('从左侧选择委托，阅读简报并安排伙伴。','Select a commission to read its brief and build a team.')}</p></div>
      )}

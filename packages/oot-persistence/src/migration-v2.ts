@@ -1,4 +1,4 @@
-import {paidVersions,capacityForCompute,createStateBase,dealInitialBoard,enterCity,officeSlots,slotZone} from 'oot-core';
+import {migrateStudio,activeDemos,paidVersions,capacityForCompute,createStateBase,dealInitialBoard,enterCity,officeSlots,slotZone} from 'oot-core';
 import type {Content,State} from 'oot-core';
 import {legacySources,migrationResets} from './legacy-export.js';
 import type {LegacySource,MigrationV2} from './legacy-export.js';
@@ -122,6 +122,8 @@ export function applyV2(c:Content,snap:MigrationSnapshot):State {
     f.souvenirs=[...sp.souvenirs];f.ending=sp.ending as typeof f.ending;f.endless=sp.endless;
     f.challengeWeek=Math.floor(v.sourceAbsoluteSlot/28);
     if(sp.endless)f.endlessAt=v.sourceAbsoluteSlot;
+    // This target was initialized from defaults. Its empty studio is not legacy equipment.
+    if(d.studio){delete p.studio;migrateStudio(s);}
     dealInitialBoard(s,c);
     enterCity(s,c,[],v.legacyWin,v.majorDelivered);
     return s;
@@ -145,11 +147,12 @@ function carryCampaign(c:Content,fresh:State,verified:State):State {
         need(Object.keys(r.bonuses).every(key=>ids.get(key)?.character===a.id));
     }
     const teams=[...s.jobs.filter(j=>['accepted','waiting','working','review'].includes(j.status)).map(j=>j.team),
-        ...Object.values(p.city?.tenders??{}).filter(t=>t.status==='open').map(t=>t.demo?.team??[])];
+        ...activeDemos(s).map(t=>t.demo.team)];
     for(const team of teams)for(const m of team){
         const actor=s.actors.find(a=>a.id===m.character);
         need(actor&&ids.get(actor.version)?.modes.includes(m.mode));
     }
+    if(c.campaign.studio)migrateStudio(s);
     need(s.jobs.every(j=>c.commissions.some(t=>t.id===j.template)));
     return s;
 }

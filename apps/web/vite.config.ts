@@ -36,13 +36,41 @@ export default defineConfig(async ({command})=>{
  const assets=[...files('art'),'index.html','icon.svg','icon-192.png','icon-512.png','icon-maskable-512.png','manifest.webmanifest','PAPER-DOLL-LICENSE.txt',...files('assets')];
  if(new Set(assets).size!==assets.length)throw Error('OFFLINE_ASSET_DUPLICATE');
  if(assets.filter(f=>f.startsWith('assets/legacy/')).length!==legacy.length||legacy.some(w=>!assets.includes(w.path)))throw Error('LEGACY_GRAPH_MISMATCH');
- const isCoreAsset=(f:string)=>!f.startsWith('assets/legacy/')&&(!f.startsWith('art/')||f==='art/ai-village/LICENSE.txt'||f.endsWith('/catalog.json')||/^art\/(garage|canteen|library)(-night)?\.webp$/.test(f)||f.startsWith('art/chibi/fx/')||/^art\/chibi\/characters\/(bluewhale|qwen|llama|mistral)\//.test(f)||f.startsWith('art/portraits/avatars/')||f.startsWith('art/furniture/')||f.startsWith('art/office/')||f.startsWith('art/upgrades/')||f.startsWith('art/living/')||/^art\/story\/(mascot-|client-)/.test(f));
+ const starters='bluewhale|qwen|llama|mistral';
+ const firstTeam=new RegExp('^art/(chibi/characters/('+starters+')/|portraits/avatars/('+starters+')\\.webp$)');
+ const isCoreAsset=(f:string)=>!f.startsWith('assets/legacy/')&&(
+   !f.startsWith('art/')||f==='art/ai-village/LICENSE.txt'||
+   /^art\/(garage|canteen|library)(-night)?\.webp$/.test(f)||firstTeam.test(f)||
+   /^art\/furniture\/(basic|standard|whiteboard|coffee|sofa|server|dining|reading)-(front|back|preview)\.webp$/.test(f)||
+   /^art\/(chibi\/fx|office|upgrades)\//.test(f)||/^art\/story\/(mascot-|client-)/.test(f)||
+   /^art\/living\/(emote-|client-)/.test(f)||/^art\/(furniture|portraits|living|story)\/catalog\.json$/.test(f));
  const coreAssets=assets.filter(isCoreAsset);
  const deferredAssets=assets.filter(f=>!isCoreAsset(f));
+ const sizes=Object.fromEntries(assets.map(f=>[f,readFileSync('dist/'+f).length]));
+ const bytes=(list:string[])=>list.reduce((sum,f)=>sum+sizes[f]!,0);
+ const coreBytes=bytes(coreAssets),fullBytes=bytes(assets);
+ if(coreBytes>6_200_000||coreBytes>=8*1024*1024)throw Error('CORE_BUDGET '+coreBytes);
+ // Only verified static paths can be warmed. A room can have two generations
+ // in public/ during the changeover. Never download both generations.
+ const rooms=['garage','incubator','office','campus','lab'].map(id=>{
+   const root=assets.includes('art/scenes/'+id+'.webp')?'art/scenes/':'art/';
+   return ['', '-night'].map(s=>root+id+s+'.webp').filter(f=>deferredAssets.includes(f));
+ });
+ const looks:Record<string,string[]>={};
+ for(const f of deferredAssets){
+   const id=f.match(/^art\/(?:chibi\/characters\/([a-z0-9_]+)\/[^/]+\.(?:json|webp)|portraits\/avatars\/([a-z0-9_]+)\.webp)$/);
+   if(id)(looks[id[1]??id[2]!]??=[]).push(f);
+ }
+ const warmAssets=[...rooms.flat(),...Object.values(looks).flat()].sort();
+ const eligible=new Set(warmAssets);
+ const onDemandAssets=deferredAssets.filter(f=>!eligible.has(f));
+ const largestWarm=Math.max(...rooms.map(bytes))+Object.values(looks).map(bytes).sort((a,b)=>b-a).slice(0,12).reduce((s,n)=>s+n,0);
+ if(largestWarm>4_500_000)throw Error('WARM_BUDGET '+largestWarm);
+ const warm={rooms,looks,maxBytes:4_500_000,largestWarm,sizes:Object.fromEntries(warmAssets.map(f=>[f,sizes[f]]))};
  const key='oot-alpha-'+createHash('sha256').update(assets.map(f=>f+createHash('sha256').update(readFileSync('dist/'+f)).digest('hex')).join('|')).digest('hex').slice(0,12);
- const script=`const CACHE=${JSON.stringify(key)},CORE=${JSON.stringify(coreAssets)},DEFERRED=${JSON.stringify(deferredAssets)};
+ const script=`const CACHE=${JSON.stringify(key)},CORE=${JSON.stringify(coreAssets)},DEFERRED=${JSON.stringify(deferredAssets)},WARM_DEFERRED=${JSON.stringify(warm)},OFFLINE_BYTES=${fullBytes};
 `+readFileSync('build/offline-worker.js','utf8').replaceAll('\r\n','\n');
- writeFileSync('dist/sw.js',script);writeFileSync('dist/offline-assets.json',JSON.stringify({key,assets,coreAssets,deferredAssets,legacy,legacyGraphs:workers.map(w=>w.graph)},null,2));
+ writeFileSync('dist/sw.js',script);writeFileSync('dist/offline-assets.json',JSON.stringify({key,assets,coreAssets,deferredAssets,warmAssets,onDemandAssets,coreBytes,fullBytes,largestWarm,tiers:{CORE:coreAssets,WARM_DEFERRED:warmAssets,ON_DEMAND_PACKS:onDemandAssets},legacy,legacyGraphs:workers.map(w=>w.graph)},null,2));
  }},{ name: 'browser-only-boundary', enforce: 'pre', resolveId(id) {
                 if (id.startsWith('node:'))
                     throw Error('NODE_IMPORT_IN_BROWSER:' + id);

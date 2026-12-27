@@ -8,6 +8,7 @@ export const commandCoverage:Record<Command['type'],'activity'|'settlement'|'dis
 };
 export const campaignCoverage:Record<Extract<Command,{type:'campaign'}>['action'],'occupancy-or-location'|'gain-only'|'other'|'disabled'>={
     'accept-fallback':'disabled','decline-fallback':'disabled',
+    pin:'other',fan:'other',policy:'other',craft:'other',equip:'other',feature:'other',expertise:'other',develop:'occupancy-or-location',
     train:'occupancy-or-location',align:'occupancy-or-location',chat:'occupancy-or-location',gift:'occupancy-or-location',
     meal:'occupancy-or-location',study:'occupancy-or-location',recall:'occupancy-or-location',story:'occupancy-or-location',expedition:'occupancy-or-location',
     tea:'gain-only',duo:'gain-only','chat-reply':'gain-only',

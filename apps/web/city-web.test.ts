@@ -221,7 +221,7 @@ test('0.17.1 · stacked dialog focus, localized city error codes, localOnly last
         } as unknown as typeof Worker;
         const enc1=createSaveEncoder();
         const text1=await enc1.encode(input);
-        expect(JSON.parse(text1).engineVersion).toBe('0.17.5');
+        expect(JSON.parse(text1).engineVersion).toBe('0.18.0');
         expect(terminated).toBe(1);
         enc1.dispose();
         await expect(enc1.encode(input)).rejects.toThrow('ENCODER_DISPOSED');

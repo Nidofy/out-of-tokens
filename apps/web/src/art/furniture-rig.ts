@@ -1,6 +1,6 @@
 import {Assets,Container,Graphics,Sprite,Texture} from 'pixi.js';
 import type {GameView} from 'oot-platform';
-import {decorPropArt,decorPropIds,furnitureKinds,furnitureLayerArt,furniturePreviewArt} from '../furniture-art.js';
+import {studioFurniture,decorPropArt,decorPropIds,furnitureKinds,furnitureLayerArt,furniturePreviewArt} from '../furniture-art.js';
 import type {ChibiFxId} from './chibi-types.js';
 import type {LoadedChibiFxBundle} from './chibi-loader.js';
 import {slotPoint} from '../office-scene-spec.js';
@@ -99,18 +99,18 @@ export function isLegacyFurnitureFallbackActive():boolean{
 }
 
 export function resolveFurnitureLayerUrl(kind:string,layer:FurnitureLayer):{url:string;isLegacy:boolean}|null{
- if(isLegacyFurnitureFallbackActive()){
+ if(isLegacyFurnitureFallbackActive()&&!Object.hasOwn(studioFurniture,kind)){
   return {url:`./art/office/${kind}-${layer}.svg`,isLegacy:true};
  }
  const modern=furnitureLayerArt(kind,layer);
  if(modern)return {url:modern,isLegacy:false};
  // Known furniture kind with intentionally empty layer (e.g. sofa-front) skips loading cleanly.
- if((furnitureKinds as readonly string[]).includes(kind))return null;
+ if(Object.hasOwn(studioFurniture,kind)||(furnitureKinds as readonly string[]).includes(kind))return null;
  return {url:`./art/office/${kind}-${layer}.svg`,isLegacy:true};
 }
 
 export function resolveFurniturePreviewUrl(kind:string):string{
- if(isLegacyFurnitureFallbackActive())return `./art/office/${kind}-front.svg`;
+ if(isLegacyFurnitureFallbackActive()&&!Object.hasOwn(studioFurniture,kind))return `./art/office/${kind}-front.svg`;
  return furniturePreviewArt(kind);
 }
 

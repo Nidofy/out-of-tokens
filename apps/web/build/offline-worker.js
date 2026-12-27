@@ -116,16 +116,79 @@ function retire() {
 async function activate() {
     if (typeof caches.keys === 'function') await keepOpenWindows(await caches.keys());
     await self.clients.claim();
-    const cache = await caches.open(CACHE);
-    if (typeof cache.put !== 'function') return;
-    for (const f of DEFERRED) {
-        const url = new URL(f,scope).href;
+}
+
+// Each sender may replace its own background task on a save switch. A client
+// supplies IDs, never arbitrary paths. The build computes all file weights.
+const warming = new Map();
+const inflight = new Map();
+function selectWarm(data) {
+    const {rooms,looks,sizes,maxBytes} = WARM_DEFERRED;
+    if (!Number.isInteger(data.chapter) || !rooms[data.chapter] || !Array.isArray(data.actors) ||
+        data.actors.length > 12 || data.actors.some(id=>typeof id !== 'string' || !/^[a-z0-9_]{1,50}$/.test(id))) return null;
+    const paths = [...new Set([...rooms[data.chapter],...data.actors.flatMap(id=>Object.hasOwn(looks,id)?looks[id]:[])])];
+    const bytes = paths.reduce((n,f)=>n+sizes[f],0);
+    return Number.isSafeInteger(bytes) && bytes<=maxBytes ? {paths,bytes} : null;
+}
+async function fill(cache,file) {
+    const url = new URL(file,scope).href;
+    if (!manifestUrls.has(url)) return false;
+    if (await cache.match(url,{ignoreVary:true})) return true;
+    if (!inflight.has(url)) inflight.set(url,(async()=>{
         try {
-            if (await cache.match(url,{ignoreVary:true})) continue;
             const r = await fetch(url);
-            if (r.ok && r.status === 200) await cache.put(url,r);
-        } catch { /* Optional. The user can reconnect to retry. */ }
+            if (!r.ok || r.status !== 200 || r.redirected) return false;
+            await cache.put(url,r);
+            return true;
+        } catch {return false}
+    })().finally(()=>inflight.delete(url)));
+    return inflight.get(url);
+}
+async function prepare(e) {
+    const full = e.data.type==='DOWNLOAD_ALL';
+    const reply = data=>e.ports?.[0]?.postMessage({...data,key:CACHE,fullBytes:OFFLINE_BYTES});
+    const plan = full ? {paths:[...CORE,...DEFERRED],bytes:OFFLINE_BYTES} : selectWarm(e.data);
+    if (!plan) return reply({ok:false,reason:'INVALID_WARM_MANIFEST'});
+    const id = e.source?.id ?? 'standalone';
+    if (!full) warming.set(id,plan);
+    let fetched=0, cursor=0;
+    try {
+        const cache = await caches.open(CACHE);
+        const next = async()=>{
+            while(cursor<plan.paths.length && (full || warming.get(id)===plan)) {
+                if (await fill(cache,plan.paths[cursor++])) fetched++;
+                if (full && fetched%25===0) reply({progress:fetched,total:plan.paths.length});
+            }
+        };
+        await Promise.all([next(),next(),next(),next()]);
+    } finally {
+        if (!full && warming.get(id)===plan) warming.delete(id);
+        reply({ok:fetched===plan.paths.length,fetched,total:plan.paths.length,bytes:plan.bytes});
     }
+}
+// The fallback is only the response for this request. It never takes the
+// missing asset's cache key, so reconnecting can still fetch the original.
+async function standIn(cache,url) {
+    if (!manifestUrls.has(url) || !url.startsWith(scope+'art/')) return;
+    const path = url.slice(scope.length);
+    if (/^art\/chibi\/characters\/.+\/rig\.json$/.test(path))
+        return new Response('{}',{headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
+    if (!path.endsWith('.webp')) return;
+    const room = /\/(incubator|office|campus|lab)(-night)?\.webp$/.test(path);
+    const face = path.match(/^art\/portraits\/(?:base|flagship|expressions)\/([a-z0-9_]+)[-\.]/);
+    if (face) {
+        const avatar = await cache.match(new URL('art/portraits/avatars/'+face[1]+'.webp',scope).href,{ignoreVary:true});
+        if (avatar) return avatar;
+    }
+    let file = 'art/story/mascot-paperclip-idle.webp';
+    if (room) file='art/garage'+(path.endsWith('-night.webp')?'-night':'')+'.webp';
+    if (path.startsWith('art/furniture/')) {
+        const kind = /(gpu-rack|liquid-rack|quantum-cluster|mini-node)/.test(path)?'server':
+            /arch-board/.test(path)?'whiteboard':/(espresso|rice-cooker)/.test(path)?'coffee':
+            /(nap-pod|cat-tree)/.test(path)?'sofa':'basic';
+        file='art/furniture/'+kind+'-'+(path.endsWith('-front.webp')?'front':path.endsWith('-preview.webp')?'preview':'back')+'.webp';
+    }
+    return cache.match(new URL(file,scope).href,{ignoreVary:true});
 }
 async function respond(e,url) {
     const req = e.request,cache = await caches.open(CACHE);
@@ -156,15 +219,19 @@ async function respond(e,url) {
         if (manifestUrls.has(cacheKey) && res.ok && res.status === 200 && typeof cache.put === 'function') {
             try {await cache.put(cacheKey === url.href ? req : cacheKey,res.clone())} catch { /* A full cache must not break online play. */ }
         }
+        if (!res.ok) return await standIn(cache,lookupHref) ?? res;
         return res;
     } catch (error) {
+        const fallback = await standIn(cache,lookupHref);
+        if (fallback) return fallback;
         if (req.mode === 'navigate') return cache.match(indexUrl,{ignoreVary:true});
         throw error;
     }
 }
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE)
     .then(c=>c.addAll(CORE.map(f=>new URL(f,scope).href)))));
-self.addEventListener('message',e=>{if(e.data?.type==='ACTIVATE')self.skipWaiting()});
+self.addEventListener('message',e=>{if(e.data?.type==='ACTIVATE')self.skipWaiting();
+    if(['WARM_MANIFEST','DOWNLOAD_ALL'].includes(e.data?.type))e.waitUntil(prepare(e));});
 self.addEventListener('activate',e=>e.waitUntil(activate()));
 self.addEventListener('fetch',e=>{
     const url = new URL(e.request.url);

@@ -11,9 +11,12 @@ const previous = [
 const fullSources=[
     {sourceEngine:'0.17.1',sourceSHA:'7886b12255f4ebd5a2592a7a4562ee3449560fa8',
         sourceContent:'office-2-city-v5.1',sourceContentHash:'6cf6e02e6a4795d902f80c52e955e27e2c179ae9af77f46969a5f04f2e659807',
-        sourceRulesHash:'3190f955db57148b324e0057f4c72912d87fd310d4527d61b2fcf52f98337c10'}
+        sourceRulesHash:'3190f955db57148b324e0057f4c72912d87fd310d4527d61b2fcf52f98337c10'},
+    {sourceEngine:'0.17.5',sourceSHA:'4676bf9abdf49d491d5d823d78b681dfa11be448',
+        sourceContent:'m7-activation',sourceContentHash:'86afb0610940e8a875770a0b7b590ff0c82bc0e3deb82c1fd22b7ad2beadb430',
+        sourceRulesHash:'7d27493771a127528fb5a08b3af4add2f33f4dd3b68cdf8083c84a332b9a283f'}
 ].map(source=>({...source,protocol:1,mapping:3}));
-export const legacySources=[...previous,...fullSources].map(source=>({...source,targetEngine:'0.17.5',targetContent:'m7-activation'}));
+export const legacySources=[...previous,...fullSources].map(source=>({...source,targetEngine:'0.18.0',targetContent:'m7-studio'}));
 
 export type LegacySource=typeof legacySources[number];
 export type LegacyAsset=LegacySource & {path:string;hash:string;bytes:number};

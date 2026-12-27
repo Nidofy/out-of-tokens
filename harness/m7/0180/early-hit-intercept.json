@@ -1,0 +1,392 @@
+{
+  "version": "159.0.8154.113",
+  "rooms": [
+    {
+      "key": "incubator-empty",
+      "items": 0
+    },
+    {
+      "key": "incubator-16",
+      "items": 23
+    },
+    {
+      "key": "incubator-night-empty",
+      "items": 0
+    },
+    {
+      "key": "incubator-night-16",
+      "items": 23
+    },
+    {
+      "key": "office-empty",
+      "items": 0
+    },
+    {
+      "key": "office-16",
+      "items": 23
+    },
+    {
+      "key": "office-night-empty",
+      "items": 0
+    },
+    {
+      "key": "office-night-16",
+      "items": 23
+    },
+    {
+      "key": "campus-empty",
+      "items": 0
+    },
+    {
+      "key": "campus-16",
+      "items": 23
+    },
+    {
+      "key": "campus-night-empty",
+      "items": 0
+    },
+    {
+      "key": "campus-night-16",
+      "items": 23
+    },
+    {
+      "key": "lab-empty",
+      "items": 0
+    },
+    {
+      "key": "lab-16",
+      "items": 23
+    },
+    {
+      "key": "lab-night-empty",
+      "items": 0
+    },
+    {
+      "key": "lab-night-16",
+      "items": 23
+    }
+  ],
+  "meetings": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scale": 0.6666666666666666,
+      "visible": [
+        {
+          "id": "qwen",
+          "x": 96,
+          "y": 580,
+          "face": {
+            "x": 49.8688,
+            "y": 343.28,
+            "width": 28.262400000000007,
+            "height": 24.575999999999965
+          },
+          "label": {
+            "x": 33.5,
+            "y": 394.8333333333333,
+            "width": 61,
+            "height": 20
+          },
+          "show": true
+        },
+        {
+          "id": "bluewhale",
+          "x": 180,
+          "y": 580,
+          "face": {
+            "x": 105.8688,
+            "y": 343.28,
+            "width": 28.262400000000014,
+            "height": 24.575999999999965
+          },
+          "label": {
+            "x": 81.1767578125,
+            "y": 417.8333333333333,
+            "width": 77.646484375,
+            "height": 20
+          },
+          "show": true
+        },
+        {
+          "id": "llama",
+          "x": 264,
+          "y": 580,
+          "face": {
+            "x": 161.8688,
+            "y": 343.28,
+            "width": 28.262400000000014,
+            "height": 24.575999999999965
+          },
+          "label": {
+            "x": 145.5,
+            "y": 394.8333333333333,
+            "width": 61,
+            "height": 20
+          },
+          "show": true
+        },
+        {
+          "id": "mistral",
+          "x": 336,
+          "y": 580,
+          "face": {
+            "x": 209.8688,
+            "y": 343.28,
+            "width": 28.262400000000014,
+            "height": 24.575999999999965
+          },
+          "label": {
+            "x": 193.5,
+            "y": 417.8333333333333,
+            "width": 61,
+            "height": 20
+          },
+          "show": true
+        },
+        {
+          "id": "gpt",
+          "x": 420,
+          "y": 580,
+          "face": {
+            "x": 265.8688,
+            "y": 343.28,
+            "width": 28.262399999999957,
+            "height": 24.575999999999965
+          },
+          "label": {
+            "x": 249.5,
+            "y": 394.8333333333333,
+            "width": 61,
+            "height": 20
+          },
+          "show": true
+        },
+        {
+          "id": "kimi",
+          "x": 504,
+          "y": 580,
+          "face": {
+            "x": 321.8688,
+            "y": 343.28,
+            "width": 28.262399999999957,
+            "height": 24.575999999999965
+          },
+          "label": {
+            "x": 305.5,
+            "y": 417.8333333333333,
+            "width": 61,
+            "height": 20
+          },
+          "show": true
+        }
+      ],
+      "tests": [
+        {
+          "x": 64,
+          "y": 354.66666666666663,
+          "hit": [
+            "qwen"
+          ]
+        },
+        {
+          "x": 43,
+          "y": 333.66666666666663,
+          "hit": [
+            "qwen"
+          ]
+        },
+        {
+          "x": 85,
+          "y": 375.66666666666663,
+          "hit": [
+            "qwen"
+          ]
+        },
+        {
+          "x": 43,
+          "y": 375.66666666666663,
+          "hit": [
+            "qwen"
+          ]
+        },
+        {
+          "x": 85,
+          "y": 333.66666666666663,
+          "hit": [
+            "qwen"
+          ]
+        },
+        {
+          "x": 120,
+          "y": 354.66666666666663,
+          "hit": [
+            "bluewhale"
+          ]
+        },
+        {
+          "x": 99,
+          "y": 333.66666666666663,
+          "hit": [
+            "bluewhale"
+          ]
+        },
+        {
+          "x": 141,
+          "y": 375.66666666666663,
+          "hit": [
+            "bluewhale"
+          ]
+        },
+        {
+          "x": 99,
+          "y": 375.66666666666663,
+          "hit": [
+            "bluewhale"
+          ]
+        },
+        {
+          "x": 141,
+          "y": 333.66666666666663,
+          "hit": [
+            "bluewhale"
+          ]
+        },
+        {
+          "x": 176,
+          "y": 354.66666666666663,
+          "hit": [
+            "llama"
+          ]
+        },
+        {
+          "x": 155,
+          "y": 333.66666666666663,
+          "hit": [
+            "llama"
+          ]
+        },
+        {
+          "x": 197,
+          "y": 375.66666666666663,
+          "hit": [
+            "llama"
+          ]
+        },
+        {
+          "x": 155,
+          "y": 375.66666666666663,
+          "hit": [
+            "llama"
+          ]
+        },
+        {
+          "x": 197,
+          "y": 333.66666666666663,
+          "hit": [
+            "llama"
+          ]
+        },
+        {
+          "x": 224,
+          "y": 354.66666666666663,
+          "hit": [
+            "mistral"
+          ]
+        },
+        {
+          "x": 203,
+          "y": 333.66666666666663,
+          "hit": [
+            "mistral"
+          ]
+        },
+        {
+          "x": 245,
+          "y": 375.66666666666663,
+          "hit": [
+            "mistral"
+          ]
+        },
+        {
+          "x": 203,
+          "y": 375.66666666666663,
+          "hit": [
+            "mistral"
+          ]
+        },
+        {
+          "x": 245,
+          "y": 333.66666666666663,
+          "hit": [
+            "mistral"
+          ]
+        },
+        {
+          "x": 280,
+          "y": 354.66666666666663,
+          "hit": [
+            "gpt"
+          ]
+        },
+        {
+          "x": 259,
+          "y": 333.66666666666663,
+          "hit": [
+            "gpt"
+          ]
+        },
+        {
+          "x": 301,
+          "y": 375.66666666666663,
+          "hit": [
+            "gpt"
+          ]
+        },
+        {
+          "x": 259,
+          "y": 375.66666666666663,
+          "hit": [
+            "gpt"
+          ]
+        },
+        {
+          "x": 301,
+          "y": 333.66666666666663,
+          "hit": [
+            "gpt"
+          ]
+        },
+        {
+          "x": 336,
+          "y": 354.66666666666663,
+          "hit": [
+            "kimi"
+          ]
+        },
+        {
+          "x": 315,
+          "y": 333.66666666666663,
+          "hit": [
+            "kimi"
+          ]
+        },
+        {
+          "x": 357,
+          "y": 375.66666666666663,
+          "hit": []
+        }
+      ]
+    }
+  ],
+  "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:61963/assets/browserAll-D_dfV2ha.js",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:61963/assets/CanvasPool-Be8pAXOQ.js",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:61963/assets/Filter-DGGxIWX4.js",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:61963/assets/getPo2TextureFromSource-UWwJDE-a.js",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:61963/assets/canvasUtils-BmNwibRj.js",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:61963/assets/Cache-DDFJ8Eqz.js",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) http://127.0.0.1:61963/assets/init-rwNxO8Ml.js"
+  ],
+  "warnings": []
+}

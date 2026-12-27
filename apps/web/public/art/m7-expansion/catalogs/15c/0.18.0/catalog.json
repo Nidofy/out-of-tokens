@@ -1,0 +1,641 @@
+{
+  "schemaVersion": 1,
+  "batch": "15c",
+  "wave": "0.18.0",
+  "assets": [
+    {
+      "file": "furniture/arch-board-back.webp",
+      "bytes": 28750,
+      "sha256": "b3aabd9bb5e5c32e96abd94a747ab0fa66ff454150857296807e4e79bb7e0265",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/arch-board-preview.webp",
+      "bytes": 9450,
+      "sha256": "b87cd0c321bc8f64f654dfbf38b5106bb67e3fbf2b68b5582b982cfb1381ed1b",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/cat-tree-back.webp",
+      "bytes": 26860,
+      "sha256": "aff4ec443e28fb750185e1ed23d841b8a5552c2babaf79b6342d37e7bb745950",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/cat-tree-preview.webp",
+      "bytes": 13518,
+      "sha256": "99ddf0b25cca8493f06fe89fa87a1f727184d5625a852ea8b5748b7d19fcdedd",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/dual-coder-back.webp",
+      "bytes": 19866,
+      "sha256": "08b2384b6d741960c31652805a580318be41f54942a543d9f39e86c05448ff15",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/dual-coder-front.webp",
+      "bytes": 19262,
+      "sha256": "16948b8c8b049c1b1599bdf3e81fe353eae9bad98bb3bcd507e20b51819d5c03",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/dual-coder-preview.webp",
+      "bytes": 8770,
+      "sha256": "c0cfd7bbe44405a5925780b057b11dcef947e4d6b4773ee282f43dedf3f12964",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/ergo-creative-back.webp",
+      "bytes": 19948,
+      "sha256": "f87cf3f95a6f29b8a0be56b8feb1b1d707c925d3acb77192459118e71ddc7587",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/ergo-creative-front.webp",
+      "bytes": 18584,
+      "sha256": "0ae0546ca65cddd7777875e787a60f2cf12c6ea9aeb23791c75ed83756fb3a02",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/ergo-creative-preview.webp",
+      "bytes": 7668,
+      "sha256": "28e82b39b0272dd0aad7e7e28a4e59e69ee198930ce06b8a3385e3e744ac7b67",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/espresso-bar-back.webp",
+      "bytes": 28566,
+      "sha256": "cdc8847489870bf2039e96f7bb0aae8cbb159a1fdb6ae063a17a105a6ae6052a",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/espresso-bar-preview.webp",
+      "bytes": 12532,
+      "sha256": "4431e97c670c79fff7f35b6f43a15f6dd5a1082bbde94d4fd7a5d99bdb14cbe3",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/focus-pod-back.webp",
+      "bytes": 22136,
+      "sha256": "c5b24ef1770196c54457e8ee41618a98d3aa15dc2323afbc805031efc36ed0be",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/focus-pod-front.webp",
+      "bytes": 19728,
+      "sha256": "a294c1ad9c17e63e8bd5f8e77da7e1b2329682fe191d2e461beaabcc3baa9b22",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/focus-pod-preview.webp",
+      "bytes": 8372,
+      "sha256": "f6bae98edbb73dcb0fd75b5ae1403dbb39b5664d57b5232684beea9fdf4f4eaf",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/gpu-rack-back.webp",
+      "bytes": 24392,
+      "sha256": "55a8352696da03da5fb6e50a53df117ff9677d09c9b2cd7baf8aa28ccd848007",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/gpu-rack-preview.webp",
+      "bytes": 9926,
+      "sha256": "522f01252a76d0126c8f015fc56cd24320415f169cb950643433a1cf8602461f",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/liquid-rack-back.webp",
+      "bytes": 19528,
+      "sha256": "ce5cbd67823406615c108c6ac67d03af339dcd5181705e60a986f8e68adfb579",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/liquid-rack-preview.webp",
+      "bytes": 8798,
+      "sha256": "3a8885d1fa7b90bac691d49fd76b4fad1f31eef0ed2339bf67d25bcc9e8c8024",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/mini-node-back.webp",
+      "bytes": 12114,
+      "sha256": "6cc95df8db1f564d7eb6d93dd5867fc1ec39636692983de4d76bf14a192d14a2",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/mini-node-preview.webp",
+      "bytes": 9454,
+      "sha256": "9e05703794d64b92dadf58f458bf928214b02515eebeebff08b36c6630967a9c",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/nap-pod-back.webp",
+      "bytes": 22946,
+      "sha256": "b40abc55b745d762aec3775cf30bca110438aff7b8d8cdcd8b4688833d7df680",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/nap-pod-preview.webp",
+      "bytes": 6838,
+      "sha256": "960713a93865260605a34c7df8fc6f904c5234b545239a005e2bebafe92c81d8",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/quantum-cluster-back.webp",
+      "bytes": 26738,
+      "sha256": "c9894b64891c4067f74411fba545c4eec2bb80da3c9d847b73c4f1997a4d0939",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/quantum-cluster-preview.webp",
+      "bytes": 9972,
+      "sha256": "9e18898994b093d4ff8cc8aaaebd1c2e7a685769c384421afbcbde19e82b585e",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/rice-cooker-back.webp",
+      "bytes": 22096,
+      "sha256": "accdb6bd9642172fea0c30a649d5a500b91add5c05897198bad57152a22e0c24",
+      "warmGroup": null
+    },
+    {
+      "file": "furniture/rice-cooker-preview.webp",
+      "bytes": 10968,
+      "sha256": "e5c1a554ff5335dbd588158a23060dee7993fb61b0d9cfd2761d617d6a04de67",
+      "warmGroup": null
+    },
+    {
+      "file": "scenes/campus-night.webp",
+      "bytes": 177430,
+      "sha256": "d4ae37033db095cb0e9343947f35741b2fecad71bd656b6a76f9749e2be97907",
+      "warmGroup": "room:campus"
+    },
+    {
+      "file": "scenes/campus.webp",
+      "bytes": 270270,
+      "sha256": "45befa82774db0a665629c01276d52665d8194588e9ab077701a01a149a97d40",
+      "warmGroup": "room:campus"
+    },
+    {
+      "file": "scenes/incubator-night.webp",
+      "bytes": 214546,
+      "sha256": "ceccf62d16692fcb9a781d52a52dedf71a37c35358fe885bfa1a9692af80c576",
+      "warmGroup": "room:incubator"
+    },
+    {
+      "file": "scenes/incubator.webp",
+      "bytes": 270184,
+      "sha256": "51dbaefce8b3f4fef753b20674301bb46343973dc7e4c043cebbefb1ec0a3588",
+      "warmGroup": "room:incubator"
+    },
+    {
+      "file": "scenes/lab-night.webp",
+      "bytes": 148298,
+      "sha256": "2aed12be7584e24d7800b1def34a1c0c829108b399d7670445c285e2f17dd5f4",
+      "warmGroup": "room:lab"
+    },
+    {
+      "file": "scenes/lab.webp",
+      "bytes": 175782,
+      "sha256": "77194b4d88dffd58a593d151e8a5ae207040fe548bb1625886de49482f9e59d1",
+      "warmGroup": "room:lab"
+    },
+    {
+      "file": "scenes/office-night.webp",
+      "bytes": 163506,
+      "sha256": "8ab4f42c715e2c80c83cef79f5533668abf3294b8f2f8c6867d347ceebbb950a",
+      "warmGroup": "room:office"
+    },
+    {
+      "file": "scenes/office.webp",
+      "bytes": 215364,
+      "sha256": "42c3c1c397a101b5d9afe133d23432bf3ebe42dfbbf500e74c3313d5aeeb5d7d",
+      "warmGroup": "room:office"
+    }
+  ],
+  "layerCanvas": [
+    560,
+    480
+  ],
+  "pixelsPerWorldUnit": 2,
+  "worldOriginPx": [
+    280,
+    400
+  ],
+  "previewCanvas": [
+    256,
+    256
+  ],
+  "furniture": [
+    {
+      "kind": "dual-coder",
+      "layers": [
+        "back",
+        "front"
+      ],
+      "preview": "dual-coder-preview.webp",
+      "alphaBounds": {
+        "back": [
+          167,
+          100,
+          393,
+          397
+        ],
+        "front": [
+          36,
+          158,
+          524,
+          429
+        ]
+      },
+      "previewAlphaBounds": [
+        25,
+        58,
+        231,
+        197
+      ]
+    },
+    {
+      "kind": "ergo-creative",
+      "layers": [
+        "back",
+        "front"
+      ],
+      "preview": "ergo-creative-preview.webp",
+      "alphaBounds": {
+        "back": [
+          166,
+          100,
+          393,
+          397
+        ],
+        "front": [
+          36,
+          166,
+          524,
+          429
+        ]
+      },
+      "previewAlphaBounds": [
+        25,
+        58,
+        231,
+        197
+      ]
+    },
+    {
+      "kind": "focus-pod",
+      "layers": [
+        "back",
+        "front"
+      ],
+      "preview": "focus-pod-preview.webp",
+      "alphaBounds": {
+        "back": [
+          154,
+          73,
+          406,
+          397
+        ],
+        "front": [
+          36,
+          168,
+          524,
+          429
+        ]
+      },
+      "previewAlphaBounds": [
+        25,
+        53,
+        231,
+        203
+      ]
+    },
+    {
+      "kind": "arch-board",
+      "layers": [
+        "back"
+      ],
+      "preview": "arch-board-preview.webp",
+      "alphaBounds": {
+        "back": [
+          30,
+          58,
+          529,
+          413
+        ]
+      },
+      "previewAlphaBounds": [
+        25,
+        54,
+        231,
+        201
+      ],
+      "seatOffsets": [
+        -84,
+        0,
+        84
+      ],
+      "maxFigureSpanPx": 136
+    },
+    {
+      "kind": "espresso-bar",
+      "layers": [
+        "back"
+      ],
+      "preview": "espresso-bar-preview.webp",
+      "alphaBounds": {
+        "back": [
+          91,
+          225,
+          469,
+          425
+        ]
+      },
+      "previewAlphaBounds": [
+        25,
+        73,
+        231,
+        182
+      ]
+    },
+    {
+      "kind": "nap-pod",
+      "layers": [
+        "back"
+      ],
+      "preview": "nap-pod-preview.webp",
+      "alphaBounds": {
+        "back": [
+          30,
+          140,
+          530,
+          425
+        ]
+      },
+      "previewAlphaBounds": [
+        25,
+        69,
+        231,
+        186
+      ]
+    },
+    {
+      "kind": "rice-cooker",
+      "layers": [
+        "back"
+      ],
+      "preview": "rice-cooker-preview.webp",
+      "alphaBounds": {
+        "back": [
+          143,
+          71,
+          416,
+          425
+        ]
+      },
+      "previewAlphaBounds": [
+        48,
+        25,
+        207,
+        231
+      ]
+    },
+    {
+      "kind": "cat-tree",
+      "layers": [
+        "back"
+      ],
+      "preview": "cat-tree-preview.webp",
+      "alphaBounds": {
+        "back": [
+          135,
+          81,
+          425,
+          425
+        ]
+      },
+      "previewAlphaBounds": [
+        41,
+        25,
+        215,
+        231
+      ]
+    },
+    {
+      "kind": "mini-node",
+      "layers": [
+        "back"
+      ],
+      "preview": "mini-node-preview.webp",
+      "alphaBounds": {
+        "back": [
+          177,
+          172,
+          382,
+          427
+        ]
+      },
+      "previewAlphaBounds": [
+        45,
+        25,
+        211,
+        231
+      ]
+    },
+    {
+      "kind": "gpu-rack",
+      "layers": [
+        "back"
+      ],
+      "preview": "gpu-rack-preview.webp",
+      "alphaBounds": {
+        "back": [
+          165,
+          32,
+          395,
+          427
+        ]
+      },
+      "previewAlphaBounds": [
+        68,
+        25,
+        188,
+        231
+      ]
+    },
+    {
+      "kind": "liquid-rack",
+      "layers": [
+        "back"
+      ],
+      "preview": "liquid-rack-preview.webp",
+      "alphaBounds": {
+        "back": [
+          153,
+          42,
+          406,
+          427
+        ]
+      },
+      "previewAlphaBounds": [
+        60,
+        25,
+        195,
+        231
+      ]
+    },
+    {
+      "kind": "quantum-cluster",
+      "layers": [
+        "back"
+      ],
+      "preview": "quantum-cluster-preview.webp",
+      "alphaBounds": {
+        "back": [
+          160,
+          22,
+          400,
+          427
+        ]
+      },
+      "previewAlphaBounds": [
+        67,
+        25,
+        189,
+        231
+      ]
+    }
+  ],
+  "slots": {
+    "work-1": [
+      640,
+      620
+    ],
+    "work-2": [
+      900,
+      620
+    ],
+    "work-3": [
+      1160,
+      620
+    ],
+    "work-4": [
+      1420,
+      620
+    ],
+    "work-5": [
+      676,
+      750
+    ],
+    "work-6": [
+      936,
+      750
+    ],
+    "work-7": [
+      1196,
+      750
+    ],
+    "work-8": [
+      1456,
+      750
+    ],
+    "work-9": [
+      640,
+      880
+    ],
+    "work-10": [
+      900,
+      880
+    ],
+    "work-11": [
+      1160,
+      880
+    ],
+    "work-12": [
+      1420,
+      880
+    ],
+    "work-13": [
+      676,
+      1010
+    ],
+    "work-14": [
+      936,
+      1010
+    ],
+    "work-15": [
+      1196,
+      1010
+    ],
+    "work-16": [
+      1456,
+      1010
+    ],
+    "meeting-1": [
+      180,
+      580
+    ],
+    "meeting-2": [
+      420,
+      580
+    ],
+    "lounge-1": [
+      215,
+      780
+    ],
+    "lounge-2": [
+      460,
+      780
+    ],
+    "lounge-3": [
+      215,
+      960
+    ],
+    "server-1": [
+      1740,
+      635
+    ],
+    "server-2": [
+      1740,
+      835
+    ]
+  },
+  "deskCalibration": {
+    "pose": "work_front",
+    "desks": [
+      "dual-coder",
+      "ergo-creative",
+      "focus-pod"
+    ],
+    "coordinateSystem": "furniture-texture-px",
+    "texturePixelsPerWorldUnit": 2,
+    "originPx": [
+      280,
+      400
+    ],
+    "alignActorRowPx": 370,
+    "toFurnitureRowPx": 224,
+    "actorCenterX": 280,
+    "extraXByDeskAndLook": {}
+  },
+  "portal": {
+    "scenes": [
+      "scenes/lab.webp",
+      "scenes/lab-night.webp"
+    ],
+    "coordinateSystem": "world-px",
+    "centerPx": [
+      640,
+      282
+    ],
+    "clearRadiusPx": 104,
+    "entryRectPx": [
+      598,
+      240,
+      682,
+      324
+    ]
+  }
+}

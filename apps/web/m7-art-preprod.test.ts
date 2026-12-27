@@ -1,0 +1,93 @@
+// Retain the pinned field and portal tests from ac9dac16. The integration
+// branch ships the runtime subset, not a second store of masters and rejects.
+import {expect,it} from 'vitest';
+import {createHash} from 'node:crypto';
+import {statSync,readFileSync,readdirSync} from 'node:fs';
+import {join} from 'node:path';
+import {officeCamera, slotPoint, separateOfficeLabels} from './src/office-scene-spec.js';
+import {meetingHitBox} from './src/office-hit-area.js';
+const root='apps/web/public/art';
+const readJson=(file:string)=>JSON.parse(readFileSync(file,'utf8'));
+const catalog=(root:string,batch:string,wave:string)=>readJson(join(root,'m7-expansion/catalogs',batch,wave,'catalog.json'));
+
+it('ships only accepted layers, with exact CRC-independent bytes outside CORE',()=>{
+ const index=readJson('apps/web/dist/offline-assets.json');
+ const catalogs=join(root,'m7-expansion/catalogs');
+ const files=new Set<string>();
+ for(const path of readdirSync(catalogs,{recursive:true,encoding:'utf8'})){
+    if(!path.endsWith('catalog.json'))continue;
+    const cat=readJson(join(catalogs,path));
+    expect(index.coreAssets).not.toContain('art/m7-expansion/catalogs/'+path.replaceAll('\\','/'));
+    for(const a of cat.assets){
+        expect(files.has(a.file)).toBe(false);files.add(a.file);
+        expect(index.deferredAssets).toContain('art/'+a.file);
+        for(const dir of [root,'apps/web/dist/art']){
+          const bytes=readFileSync(join(dir,a.file));
+          expect(bytes.length).toBe(a.bytes);expect(createHash('sha256').update(bytes).digest('hex')).toBe(a.sha256);
+        }
+    }
+ }
+ expect([...files].filter(x=>x.startsWith('furniture/'))).toHaveLength(27);
+ expect([...files].filter(x=>x.startsWith('scenes/'))).toHaveLength(8);
+ expect([...files].filter(x=>x.includes('/harnesses/'))).toHaveLength(6);
+ expect([...files].filter(x=>x.includes('/plugins/'))).toHaveLength(8);
+});
+it('recounts the three disjoint offline tiers and rejects prefetch creep',()=>{
+ const index=readJson('apps/web/dist/offline-assets.json');
+ const {CORE,WARM_DEFERRED,ON_DEMAND_PACKS}=index.tiers;
+ const bytes=(list:string[])=>list.reduce((sum,f)=>sum+statSync('apps/web/dist/'+f).size,0);
+ expect([...CORE,...WARM_DEFERRED,...ON_DEMAND_PACKS].sort()).toEqual([...index.assets].sort());
+ expect(new Set(index.assets).size).toBe(index.assets.length);
+ expect(bytes(CORE)).toBe(index.coreBytes);expect(index.coreBytes).toBeLessThanOrEqual(6200000);
+ expect(bytes(index.assets)).toBe(index.fullBytes);
+ expect(index.largestWarm).toBeLessThanOrEqual(4500000);
+ expect(CORE.filter((p:string)=>p.includes('/portraits/avatars/')&&p.endsWith('.webp'))).toHaveLength(4);
+ expect(WARM_DEFERRED.every((p:string)=>/^art\/(scenes|chibi\/characters|portraits\/avatars)\//.test(p))).toBe(true);
+ expect(WARM_DEFERRED.filter((p:string)=>p.startsWith('art/scenes/'))).toHaveLength(8);
+ expect(ON_DEMAND_PACKS).toContain('art/furniture/arch-board-back.webp');
+});
+it('uses real chapter slot positions and checks six 44px hit areas and the label solver', () => {
+  const {slots, furniture} = catalog(root,'15c','0.18.0');
+  const keys = [['work', 16], ['meeting', 2], ['lounge', 3], ['server', 2]] as const;
+  for (const chapter of [1, 2, 3, 4]) {
+    const expected = Object.fromEntries(keys.flatMap(([zone, count]) => Array.from({length:count}, (_, i) => {
+      const id = zone + '-' + (i + 1);
+      const {x, y} = slotPoint(id, chapter);
+      return [id, [x, y]];
+    })));
+    expect(slots).toEqual(expected);
+  }
+  const board = furniture.find((f:{kind:string}) => f.kind === 'arch-board');
+  const centers = [1, 2].flatMap(n =>
+    (board.seatOffsets as number[]).map(dx => slotPoint('meeting-' + n, 4).x + dx));
+  expect(centers).toEqual([96, 180, 264, 336, 420, 504]);
+  for (const zoom of [1, 2/3]) {
+    expect(meetingHitBox(zoom).width*zoom).toBeGreaterThanOrEqual(44);
+    const labels = separateOfficeLabels(centers.map((x, i) =>
+      ({id:String(i), x:x*zoom, y:580*zoom, width:44, height:20})), 1920*zoom, 1080*zoom);
+    expect(labels).toHaveLength(6);
+    centers.slice(1).forEach((x, i) => {
+      expect((x - centers[i]!) * zoom).toBeGreaterThanOrEqual(44);
+      expect(labels[i+1]!.x - labels[i]!.x).toBeGreaterThanOrEqual(44);
+    });
+  }
+});
+
+it('keeps the lab portal inside the overview at desktop and tablet sizes without moving work-1', () => {
+  const {portal, slots} = catalog(root, '15c', '0.18.0');
+  expect(slots['work-1']).toEqual([640, 620]);
+  expect(portal.scenes).toEqual(['scenes/lab.webp', 'scenes/lab-night.webp']);
+  expect(portal.coordinateSystem).toBe('world-px');
+  const [x, y] = portal.centerPx;
+  const [l, t, r, b] = portal.entryRectPx;
+  expect([l+r, t+b]).toEqual([2*x, 2*y]);
+  expect(Math.hypot(r-x, b-y)).toBeLessThan(portal.clearRadiusPx);
+  for (const [width, height] of [[1920,1080], [1280,720], [1024,768], [1366,768]] as const) {
+    const cam = officeCamera(width, height, 'overview');
+    const radius = portal.clearRadiusPx * cam.scale;
+    const cx = x * cam.scale + cam.x;
+    const cy = y * cam.scale + cam.y;
+    expect(Math.min(cx, cy, width-cx, height-cy)).toBeGreaterThan(radius);
+    expect(Math.min(r-l, b-t) * cam.scale).toBeGreaterThanOrEqual(44);
+  }
+});

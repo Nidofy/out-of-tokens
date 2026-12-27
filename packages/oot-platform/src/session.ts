@@ -1,6 +1,6 @@
 import { suggestAssignmentsFromSnapshot } from './suggestions.js';
 import { projectCity, previewCity, ExperienceProjection, rebuildExperience } from './experience-projection.js';
-import { createInitialState, dispatchCommand, getViewModel, forecastAssignment, activityEffects, previewPeriod, explainCapacity, explainDuos, explainMoney } from 'oot-core';
+import { createInitialState, dispatchCommand, getViewModel, weekConflict, compareOffice, forecastAssignment, activityEffects, previewPeriod, explainCapacity, explainDuos, explainMoney } from 'oot-core';
 import type { Command, Content, DomainEvent, State, Member } from 'oot-core';
 import { saveBrowser, restoreBrowser, migrateSaveBrowser, applyMigrationSnapshot } from 'oot-persistence/browser';
 import type { MigrationSnapshot } from 'oot-persistence/browser';
@@ -68,7 +68,10 @@ export class GameSession implements ExperienceSession, CityExperience {
         const result = accepted?.error ? accepted : dispatchCommand(accepted?.state??this.state, { type: 'assign', job, team }, this.content);
         return { error: result.error, estimate: result.error ? null : getViewModel(result.state, this.content).jobs.find(j => j.id === job)!.resourceEstimate, forecast: result.error ? null : forecastAssignment(result.state,this.content,result.state.jobs.find(j=>j.id===job)!) };
     }
-    previewOffice(command: Extract<Command,{type:'office'}>) {const r=dispatchCommand(this.state,command,this.content);return {error:r.error,cost:r.error?0:this.state.cash-r.state.cash,office:r.error?null:getViewModel(r.state,this.content).office};}
+    weekConflict(){return weekConflict(this.state,this.content);}
+    previewOffice(command: Extract<Command,{type:'office'}>) {const r=dispatchCommand(this.state,command,this.content);return {error:r.error,cost:r.error?0:this.state.cash-r.state.cash,
+        moves:r.error&&r.error!=='OFFICE_NO_CHANGES'?[]:compareOffice(this.state,r.state,this.content),
+        capacity:r.state.localCapacity,office:r.error?null:getViewModel(r.state,this.content).office};}
     send(command: Command): {
         error: string | null;
         events: DomainEvent[];

@@ -1,0 +1,102 @@
+{
+  "key": "oot-alpha-38d749d7b715",
+  "core": 5292281,
+  "full": 18709426,
+  "worstWarm": 2138328,
+  "browser": "159.0.8154.113",
+  "install": {
+    "bytes": 5323655,
+    "calls": 162,
+    "files": 162,
+    "failed": []
+  },
+  "beforeWarmOffline": {
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": []
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "reconnected": {
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": []
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "firstPlay": {
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": []
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "first": {
+    "bytes": 8252644,
+    "calls": 239,
+    "files": 166,
+    "failed": [],
+    "warm": []
+  },
+  "saveSwitch": {
+    "warm": {
+      "ok": true,
+      "fetched": 23,
+      "total": 23,
+      "bytes": 1000353,
+      "key": "oot-alpha-38d749d7b715",
+      "fullBytes": 18709426
+    },
+    "ids": [
+      "bluewhale",
+      "qwen",
+      "llama",
+      "mistral",
+      "gpt",
+      "kimi",
+      "claude"
+    ],
+    "room": "office",
+    "unrelated": 0
+  },
+  "fill": {
+    "bytes": 12390572,
+    "calls": 180,
+    "files": 180,
+    "failed": []
+  },
+  "allPacks": {
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "cold": {
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(protectedUrls.includes(old))\n"
+}

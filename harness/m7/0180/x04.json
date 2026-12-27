@@ -1,0 +1,109 @@
+{
+  "key": "oot-alpha-1a2ee75daff7",
+  "core": 5338027,
+  "full": 20940724,
+  "worstWarm": 2134460,
+  "browser": "159.0.8154.113",
+  "install": {
+    "bytes": 5371597,
+    "calls": 162,
+    "files": 162,
+    "failed": []
+  },
+  "beforeWarmOffline": {
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": []
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "reconnected": {
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": []
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "firstPlay": {
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": []
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "first": {
+    "bytes": 8335580,
+    "calls": 239,
+    "files": 166,
+    "failed": [],
+    "warm": []
+  },
+  "saveSwitch": {
+    "warm": {
+      "ok": true,
+      "fetched": 23,
+      "total": 23,
+      "bytes": 997761,
+      "key": "oot-alpha-1a2ee75daff7",
+      "fullBytes": 20940724
+    },
+    "ids": [
+      "bluewhale",
+      "qwen",
+      "llama",
+      "mistral",
+      "gpt",
+      "kimi",
+      "claude"
+    ],
+    "room": "office",
+    "unrelated": 0
+  },
+  "fill": {
+    "bytes": 14578716,
+    "calls": 231,
+    "files": 231,
+    "failed": []
+  },
+  "allPacks": {
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "cold": {
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "bridge": {
+    "previous": "oot-alpha-b33f73776f7e",
+    "old": "assets/secondary-panels-dLTzNyjH.js",
+    "oldWindows": 2,
+    "newWindowDenied": true,
+    "retired": true,
+    "canImport": true
+  }
+}

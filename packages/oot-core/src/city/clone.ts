@@ -24,7 +24,10 @@ export const cloneCity = (city: CityState) => copyTree(city);
 export const cloneFallback = (fallback: CampaignFallback) => copyTree(fallback);
 export function cloneJob(job: Job): Job {
     return {
-        ...job, team:job.team.length?job.team.map(member=>({...member})):[],
+        ...job,
+        ...(job.previousCrew?{previousCrew:[...job.previousCrew]}:{}),
+        ...(job.changedCrew?{changedCrew:[...job.changedCrew]}:{}),
+        ...(job.credits?{credits:[...job.credits]}:{}),team:job.team.length?job.team.map(member=>({...member})):[],
         ...(job.cityTerms ? { cityTerms:copyTree<ContractTerms>(job.cityTerms) } : {}),
     };
 }
@@ -43,6 +46,7 @@ function record<T,U>(source:Record<string,T>, copy:(v:T)=>U): Record<string,U> {
 export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng'|'incidentRng'|'city'|'fallback'> {
     const f=p.finale, office=p.office;
     return {
+        ...(p.studio?{studio:copyTree(p.studio)}:{}),
         ...(p.researchedVersions ? {researchedVersions:[...p.researchedVersions]} : {}),
         ...fields(p,'chapter','chapterZero','scene','research','chapterStarted','subscription','lastTeaDay'),
         completed:[...p.completed], software:[...p.software], unlocked:[...p.unlocked],
@@ -50,7 +54,7 @@ export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng
         incidents:p.incidents.map(x=>fields(x,'job','at','deadline','resolved','hazardId','severity','recurred','remedy')),
         ...(p.rewardedHazards?{rewardedHazards:[...p.rewardedHazards]}:{}),
         relations:record(p.relations,r=>({
-            ...fields(r,'xp','affinity','location','locationUntil','stress','hunger','mealAt','inspirationAt'),
+            ...fields(r,'xp','affinity','location','locationUntil','stress','hunger','mealAt','inspirationAt','preferredSlot','expertise'),
             ...(r.remembered?{remembered:r.remembered.map(m=>fields(m,'kind','morning'))}:{}),
             stories:[...r.stories],
             training:r.training ? fields(r.training,'until','version','skill') : null,
@@ -78,7 +82,7 @@ export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng
 
 export function publicJob(j: Job): Omit<Job,'cityTerms'> {
     return {
-        ...fields(j,'scope','originalTemplate','rewardFactor','challengeWeek','id','template','status','posted','deadline','duration',
+        ...fields(j,'strictGate','scope','originalTemplate','rewardFactor','challengeWeek','id','template','status','posted','deadline','duration',
             'hidden','work','progress','weighted','review','defects','reworked','advance','quality','phase',
             'resumeAt','qualityBonus','clarifyingUntil','reviewCoverage','revealed'),
         team:j.team.map((m:Member)=>fields(m,'character','role','mode')),
@@ -105,12 +109,13 @@ function publicLiving(l: LivingContent): LivingContent {
 
 export function publicCatalog(p:CampaignContent, versions:Content['versions']) {
     return {
+        ...(p.studio?{studio:copyTree(p.studio)}:{}),
         ...fields(p,'expansion','maxHardware','maxChapter'),
         ...(p.openingJobs ? {openingJobs:[...p.openingJobs]} : {}),
         ...(p.starterJobs ? {starterJobs:[...p.starterJobs]} : {}),
         living:p.living ? publicLiving(p.living) : undefined,
         office:p.office ? {
-            catalog:p.office.catalog.map(d=>fields(d,'id','name','nameEn','zone','price','seats','upgradeFrom','efficiency','energyCost')),
+            catalog:p.office.catalog.map(d=>({...fields(d,'id','name','nameEn','zone','price','seats','minChapter','efficiency','energyCost'),...(d.upgradeFrom?{upgradeFrom:copyTree(d.upgradeFrom)}:{})})),
             computerVersions:[...p.office.computerVersions],computerTemplates:[...p.office.computerTemplates],
         } : undefined,
         projects:p.projects?.map(d=>({

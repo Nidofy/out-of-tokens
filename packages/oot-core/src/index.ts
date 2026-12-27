@@ -4,16 +4,18 @@ export * from './model.js';
 export * from './simulation.js';
 export { liquidCash, moodFactor, fatigueFactor } from './economy.js';
 export {worlds,endingReady} from './finale.js';
-export {forecastAssignment} from './preview.js';
+export {compareOffice,forecastAssignment,weekConflict} from './preview.js';
 export {chapterGoal,paidVersions} from './chapter-goal.js';
 export {settlement} from './settlement.js';
 
 export * from './office.js';
+export * from './studio.js';
 export { activityEffects } from './activity-preview.js';
 export { previewPeriod } from './period-preview.js';
 export type { PeriodFacts } from './period-preview.js';
 export { explainCapacity, explainDuos, explainMoney } from './experience-rules.js';
 export type * from './city/model.js';
+export {activeDemos} from './city/model.js';
 export { availability, eligibleHeads, restEligible } from './city/availability.js';
 export type { WorkStop } from './city/scheduler.js';
 

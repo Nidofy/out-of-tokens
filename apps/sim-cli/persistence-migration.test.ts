@@ -4,7 +4,7 @@ import {convertLegacyNode,applyMigrationSnapshot} from 'oot-persistence';
 import { describe, expect, it } from 'vitest';
 import { IDBFactory } from 'fake-indexeddb';
 import { loadFullContent } from 'oot-content';
-import { createInitialState, dispatchCommand } from 'oot-core';
+import { capacityForCompute, createInitialState, dispatchCommand } from 'oot-core';
 import { hash, hashRules, migrateSave, restore, save } from 'oot-persistence';
 import { migrateSaveBrowser, restoreBrowser, saveBrowser } from 'oot-persistence/browser';
 import { BrowserSaves, CheckpointCoordinator, GameSession, switchImportedSession } from 'oot-platform';
@@ -225,7 +225,8 @@ describe.each(['0.16.0','0.16.4'])('original %s, isolated export',version=>{
 
 it('checks all compute levels, unpaid power, inventory, credentials, clock, and next chapter window',async()=>{
     const {baseSnapshot}=await convertLegacyNode(candidate,JSON.stringify(originals['0.16.4'].advance));
-    for(const [compute,capacity] of [120,200,800,3000,10000,24000].entries())for(const enabled of [true,false]){
+    for(const [compute,capacity] of [120,600,800,3000,10000,24000].entries())for(const enabled of [true,false]){
+        expect(capacityForCompute(candidate,compute)).toBe([120,200,800,3000,10000,24000][compute]);
         const snap=structuredClone(baseSnapshot);
         snap.campaign!.hardware.compute=compute;
         if(enabled)snap.campaign!.software.push('vllm');

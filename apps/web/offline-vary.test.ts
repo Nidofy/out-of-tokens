@@ -42,7 +42,7 @@ test('activate evicts stale oot-alpha caches while preserving current and unrela
  await activated;
  expect(claimed).toBe(true);
  expect(deleted).toEqual(['oot-alpha-stale000001','oot-alpha-stale000002']);
- expect(putUrls.length).toBe(manifest.deferredAssets.length);
+ expect(putUrls).toEqual([]);
 });
 
 test('X04 · only windows present before activation may finish loading their old panel, even after worker restart',async()=>{

@@ -70,6 +70,7 @@ export interface ProjectDefinition {
 export interface ProjectState {route: string; step: number; job: string; attempts: number; history: string[]; completed: boolean}
 export interface CampaignContent {
     expansion?: true;
+    studio?:import('./studio.js').StudioContent;
     city?: import('./city/model.js').CityContent;
     living?: LivingContent;
     office?: import('./office.js').OfficeDefinition;
@@ -84,6 +85,8 @@ export interface CampaignContent {
     stories?: {id: string; character: string; affinity: number; text: string; textEn: string; choices: {label: string; labelEn: string; affinity: number; mood: number; research: number}[]}[];
 }
 export interface Relation {
+    preferredSlot?:string;
+    expertise?:'builder'|'editor';
     xp: number;
     affinity: number;
     location: Scene | null;
@@ -98,6 +101,7 @@ export interface Relation {
     inspirationAt?: number;
 }
 export interface CampaignState {
+    studio?:import('./studio.js').StudioState;
     city?: import('./city/model.js').CityState;
     fallback?: import('./city/model.js').CampaignFallback;
     gifted?: Record<string, string[]>;
@@ -150,6 +154,11 @@ export interface Job {
     cityTerms?: import('./city/model.js').ContractTerms;
     rewardFactor?: number;
     scope?: string;
+    acceptedOrder?:number;
+    strictGate?:boolean;
+    previousCrew?:string[];
+    changedCrew?:string[];
+    credits?:string[];
     originalTemplate?: string;
     challengeWeek?: number;
     id: string;
@@ -223,7 +232,7 @@ export interface State {
 }
 export type Command = import('./city/model.js').CityCommand | import('./office.js').OfficeCommand | {type:'scope';job:string;option:string} | {
     type: 'campaign';
-    action: 'tea' | 'duo' | 'chat-reply' | 'project-start' | 'project-next' | 'visit' | 'chat' | 'gift' | 'meal' | 'study' | 'recall' | 'recruit' | 'unlock' | 'switch' | 'train' | 'align' | 'software' | 'hardware' | 'chapter' | 'story' | 'subscribe' | 'expedition' | 'ending' | 'endless' | 'bid' | 'challenge' | 'accept-fallback' | 'decline-fallback';
+    action: 'craft' | 'equip' | 'pin' | 'fan' | 'policy' | 'develop' | 'feature' | 'expertise' | 'tea' | 'duo' | 'chat-reply' | 'project-start' | 'project-next' | 'visit' | 'chat' | 'gift' | 'meal' | 'study' | 'recall' | 'recruit' | 'unlock' | 'switch' | 'train' | 'align' | 'software' | 'hardware' | 'chapter' | 'story' | 'subscribe' | 'expedition' | 'ending' | 'endless' | 'bid' | 'challenge' | 'accept-fallback' | 'decline-fallback';
     id: string;
     target?: string;
 } | {
@@ -274,6 +283,8 @@ export interface Result {
     error: string | null;
 }
 export interface ResourceEntry {
+    automatic?:true;
+    versionName?:string;
     templateId?: string;
     role?: Member['role'];
     slot: number;

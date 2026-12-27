@@ -1,5 +1,6 @@
-import {useState,useEffect,useRef} from 'preact/hooks';
-import {officeCommand,officeCost,slotZone} from 'oot-core';
+import {OfficeInspector,facilityHint} from './office-inspector.js';
+import {useState,useEffect,useRef,useMemo} from 'preact/hooks';
+import {officeCommand,officeCost,slotZone,upgradeAllowed} from 'oot-core';
 import type {OfficeFocus} from './office-scene-spec.js';
 import type {Furniture} from 'oot-core';
 import type {GameView,GameSession} from 'oot-platform';
@@ -24,12 +25,13 @@ export function OfficeEditor({view,session,english,send,onPreview,close}:{view:G
  const [zone,setZone]=useState('work'),[saving,setSaving]=useState(false),[error,setError]=useState(''),[toolsOpen,setToolsOpen]=useState(true);
  const root=useRef<HTMLElement>(null),[viewport,setViewport]=useState({width:innerWidth,height:innerHeight});
  useEffect(()=>{const observer=new ResizeObserver(entries=>{const r=entries[0]?.contentRect;if(r)setViewport({width:r.width,height:r.height});});if(root.current)observer.observe(root.current);return()=>observer.disconnect();},[]);
- const focusSlot=items.find(i=>i.id===selected)?.slot??'work-1',camera=viewport.width>=900?null:slotPoint(focusSlot,view.campaign!.chapter),cam=officeCamera(viewport.width,viewport.height,'overview',camera);
+ const [inspecting,inspect]=useState('');
+ const focusSlot=inspecting||items.find(i=>i.id===selected)?.slot||'work-1',camera=viewport.width>=900?null:slotPoint(focusSlot,view.campaign!.chapter),cam=officeCamera(viewport.width,viewport.height,'overview',camera);
  useEffect(()=>{const previous=document.activeElement as HTMLElement|null;root.current?.querySelector<HTMLButtonElement>('button')?.focus();return()=>previous?.isConnected&&previous.focus();},[]);
- const quote=session.previewOffice(officeCommand(items,original.revision)),cost=officeCost(items,original.items,original.catalog),item=items.find(i=>i.id===selected),def=original.catalog.find(d=>d.id===item?.kind),reserved=(id:string)=>Object.values(original.reservations).some(r=>r.item===id);
+ const quote=useMemo(()=>session.previewOffice(officeCommand(items,original.revision)),[session,items,original.revision,view.absoluteSlot]),cost=officeCost(items,original.items,original.catalog),item=items.find(i=>i.id===selected),def=original.catalog.find(d=>d.id===item?.kind),reserved=(id:string)=>Object.values(original.reservations).some(r=>r.item===id);
  useEffect(()=>onPreview(items,camera),[items,focusSlot,viewport.width]);
 
- const move=(slot:string|null)=>{if(!item)return;if(reserved(item.id)){setError('FURNITURE_IN_USE');return;}const other=items.find(i=>i.slot===slot&&slot!==null);if(other&&reserved(other.id)){setError('FURNITURE_IN_USE');return;}if(slot&&slotZone(slot)!==def?.zone){setError('INVALID_OFFICE_SLOT');return;}setError('');setItems(prev=>prev.map(i=>i.id===item.id?{...i,slot}:i.id===other?.id?{...i,slot:item.slot}:i));};
+ const move=(slot:string|null)=>{if(!item)return;if(reserved(item.id)&&!(view.campaign?.studio&&slot?.startsWith('work-')&&item.slot)){setError('FURNITURE_IN_USE');return;}const other=items.find(i=>i.slot===slot&&slot!==null);if(other&&reserved(other.id)&&!(view.campaign?.studio&&item.slot?.startsWith('work-')&&slot?.startsWith('work-'))){setError('FURNITURE_IN_USE');return;}if(slot&&slotZone(slot)!==def?.zone){setError('INVALID_OFFICE_SLOT');return;}inspect(slot??'');setError('');setItems(prev=>prev.map(i=>i.id===item.id?{...i,slot}:i.id===other?.id?{...i,slot:item.slot}:i));};
  const preset=(reverse:boolean)=>{const next=items.map(i=>({...i}));for(const z of ['work','meeting','lounge','server']){const free=original.slots.filter(s=>slotZone(s)===z&&!items.some(i=>i.slot===s&&reserved(i.id)));if(reverse)free.reverse();let n=0;for(const i of next.filter(i=>!reserved(i.id)&&i.slot&&original.catalog.find(d=>d.id===i.kind)?.zone===z))i.slot=free[n++]??null;}setItems(next);setError('');};
 
  const workCount=items.filter(i=>i.slot?.startsWith('work')).length,workMax=original.slots.filter(s=>s.startsWith('work')).length;
@@ -68,17 +70,20 @@ export function OfficeEditor({view,session,english,send,onPreview,close}:{view:G
       const p=slotPoint(slot,view.campaign!.chapter),occupant=items.find(i=>i.slot===slot),d=original.catalog.find(d=>d.id===occupant?.kind),active=occupant?.id===selected;
       const compatible=!def||slotZone(slot)===def.zone;
       const tier=occupant?.kind==='standard'?' ✦+10%':occupant?.kind==='basic'?' · Ⅰ':'';
-      return <g key={slot} role="button" {...{tabindex:0}} opacity={compatible?1:0.32} aria-label={`${readableSlotLabel(slot,english)} ${d?tr(d.name,d.nameEn):tr('空位','Empty')}`} onClick={e=>{e.currentTarget.focus();move(slot);}} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();move(slot);}}}>
+      return <g key={slot} class={quote.moves.some(x=>x.improved&&x.desks.some(d=>d.slot===slot))?'m7-gain-seat':''} onFocus={()=>inspect(slot)} role="button" {...{tabindex:0}} opacity={compatible?1:0.32} aria-label={`${readableSlotLabel(slot,english)} ${d?tr(d.name,d.nameEn):tr('空位','Empty')}`} onClick={e=>{e.currentTarget.focus();if(compatible)move(slot);else inspect(slot);}} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();move(slot);}}}>
        <rect x={p.x-98} y={p.y-102} width="196" height="100" rx="14" fill={active?'#f7d58e66':compatible?'#fff4dc33':'#2b211a18'} stroke={active?'#f5cf82':compatible?'#e2b96e':'#7a6854'} stroke-width={active?'3.2':'2'} stroke-dasharray={occupant?'none':'7 5'}/>
        <rect x={p.x-76} y={p.y-28} width="152" height="24" rx="12" fill="#2e231be6" stroke={active?'#f5cf82':'#b8955e'} stroke-width="1.2"/>
        <text x={p.x} y={p.y-11} text-anchor="middle" font-size="14" font-weight="600" fill="#fff7ea">{readableSlotLabel(slot,english)}{tier}{occupant&&reserved(occupant.id)?tr(' [锁]',' [Locked]'):''}</text>
       </g>;
      })}
     </svg>
-    <label>{tr('可访问的槽位选择','Accessible slot selection')}<select value={item?.slot??''} onChange={e=>move(e.currentTarget.value||null)}><option value="">{tr('收回仓库','Store in inventory')}</option>{original.slots.filter(s=>slotZone(s)===def?.zone).map(s=><option key={s} value={s}>{readableSlotLabel(s,english)}{items.some(i=>i.slot===s)?tr('（交换）',' (swap)'):''}</option>)}</select></label>
+    <label>{tr('可访问的槽位选择','Accessible slot selection')}<select value={item?.slot??''} onFocus={()=>inspect(item?.slot??'')} onChange={e=>move(e.currentTarget.value||null)}><option value="">{tr('收回仓库','Store in inventory')}</option>{original.slots.filter(s=>slotZone(s)===def?.zone).map(s=><option key={s} value={s}>{readableSlotLabel(s,english)}{items.some(i=>i.slot===s)?tr('（交换）',' (swap)'):''}</option>)}</select></label>
    </div>
 
-   <footer hidden={!toolsOpen} class="ui2-editor-drawer">
+   <footer class="ui2-editor-drawer" data-open={toolsOpen}>
+    {view.campaign?.studio&&<OfficeInspector view={view} quote={quote} items={items} slot={focusSlot} label={readableSlotLabel(focusSlot,english)} english={english}
+       message={error||quote.error&&quote.error!=='OFFICE_NO_CHANGES'?tr(...(officeErrors[error||quote.error!]??[error||quote.error!,error||quote.error!])):''}/>}
+    <div hidden={!toolsOpen} class="m7-drawer-content">
     <div class="ui2-editor-tabs">
      <div class="ui2-hub-inner-tabs" role="tablist">
       <button role="tab" aria-selected={drawerTab==='owned'} onClick={()=>setDrawerTab('owned')}>{tr(`已拥有库存 (${items.length})`,`Owned (${items.length})`)}</button>
@@ -86,7 +91,7 @@ export function OfficeEditor({view,session,english,send,onPreview,close}:{view:G
      </div>
      <div class="button-row">
       <button disabled={!item||reserved(item.id)} onClick={()=>move(null)}>{tr('收回选中','Store selected')}</button>
-      {item&&original.catalog.filter(d=>d.upgradeFrom===item.kind).map(d=><button key={d.id} class="primary" disabled={reserved(item.id)} onClick={()=>setItems(prev=>prev.map(i=>i.id===item.id?{...i,kind:d.id}:i))}>{tr('升级为','Upgrade to')} {tr(d.name,d.nameEn)} +¥{d.price-def!.price}</button>)}
+      {item&&original.catalog.filter(d=>upgradeAllowed(d,item.kind)&&upgradeAllowed(d,original.items.find(x=>x.id===item.id)?.kind??item.kind)).map(d=><button key={d.id} class="primary" disabled={(reserved(item.id)&&!(view.campaign?.studio&&d.zone==='work'))||view.campaign!.chapter<(d.minChapter??0)} onClick={()=>setItems(prev=>prev.map(i=>i.id===item.id?{...i,kind:d.id}:i))}>{tr('升级为','Upgrade to')} {tr(d.name,d.nameEn)} +¥{d.price-def!.price}</button>)}
       {item?.id.startsWith('new:')&&<button onClick={()=>{setItems(prev=>prev.filter(i=>i.id!==item.id));setSelected(original.items[0]!.id);requestAnimationFrame(()=>root.current?.querySelector<HTMLButtonElement>('.office-inventory button')?.focus({preventScroll:true}));}}>{tr('撤销采购','Remove')}</button>}
      </div>
     </div>
@@ -95,7 +100,7 @@ export function OfficeEditor({view,session,english,send,onPreview,close}:{view:G
      <div class="office-inventory ui2-thumb-strip">
       {items.map(i=>{
        const cat=original.catalog.find(d=>d.id===i.kind)!;
-       return <button key={i.id} class="ui2-furn-card" aria-pressed={selected===i.id} onClick={()=>{setSelected(i.id);setError('');}}>
+       return <button key={i.id} class="ui2-furn-card" aria-pressed={selected===i.id} onClick={()=>{inspect('');setSelected(i.id);setError('');}}>
         <img src={resolveFurniturePreviewUrl(i.kind)} alt=""/>
         <span class="ui2-furn-badge">{kindBadge(i.kind)}</span>
         <b>{tr(cat.name,cat.nameEn)}</b>
@@ -107,16 +112,17 @@ export function OfficeEditor({view,session,english,send,onPreview,close}:{view:G
      <div class="ui2-catalog-row">
       <select aria-label={tr('家具分类','Furniture category')} value={zone} onChange={e=>setZone(e.currentTarget.value)}>{['work','meeting','lounge','server'].map((z,i)=><option key={z} value={z}>{tr(['工位套餐','会议设施','休闲家具','设备外壳'][i]!,['Stations','Meeting','Lounge','Equipment shells'][i]!)}</option>)}</select>
       <div class="office-inventory ui2-thumb-strip">
-       {original.catalog.filter(d=>d.zone===zone).map(d=><button key={d.id} class="ui2-furn-card" onClick={()=>{const id=`new:${Math.max(-1,...items.filter(i=>i.id.startsWith('new:')).map(i=>Number(i.id.slice(4))))+1}`;const slot=original.slots.find(s=>slotZone(s)===d.zone&&!items.some(i=>i.slot===s))??null;setItems(prev=>[...prev,{id,kind:d.id,slot}]);setSelected(id);setDrawerTab('owned');setError('');}}>
+       {original.catalog.filter(d=>d.zone===zone).map(d=><button key={d.id} class="ui2-furn-card" disabled={view.campaign!.chapter<(d.minChapter??0)} onClick={()=>{const id=`new:${Math.max(-1,...items.filter(i=>i.id.startsWith('new:')).map(i=>Number(i.id.slice(4))))+1}`;const slot=original.slots.find(s=>slotZone(s)===d.zone&&!items.some(i=>i.slot===s))??null;setItems(prev=>[...prev,{id,kind:d.id,slot}]);inspect('');setSelected(id);setDrawerTab('owned');setError('');}}>
         <img src={resolveFurniturePreviewUrl(d.id)} alt=""/>
         <span class="ui2-furn-badge">¥{d.price}</span>
         <b>{tr('添购','Add')} {tr(d.name,d.nameEn)}</b>
-        <small>{d.efficiency?`+${Math.round(d.efficiency*100)}% ${tr('产出','output')}`:tr('扩展槽位容积','Expands capacity')}</small>
+        <small>{view.campaign!.chapter<(d.minChapter??0)?tr('开放章 ','Chapter ')+d.minChapter+' · ':''}{facilityHint(d,tr)}</small>
        </button>)}
       </div>
      </div>
     )}
-    <p class="ui2-editor-note" role="status">{error||quote.error?tr(...(officeErrors[error||quote.error!]??[error||quote.error!,error||quote.error!])):def?.zone==='work'?tr(`选中工位：执行/负责人产出 +${Math.round((def.efficiency??0)*100)}% · 精力消耗修正 +${def.energyCost??0}`,`Selected station: +${Math.round((def.efficiency??0)*100)}% output · energy adjust +${def.energyCost??0}`):tr('基础工位消耗额外2精力；标准工位产出+10%按实际计资源；设备外壳不加算力。','Basic stations cost +2 energy; standard stations add +10% output; cabinets add no compute.')}</p>
+    {!view.campaign?.studio&&<p class="ui2-editor-note" role="status">{error||quote.error?tr(...(officeErrors[error||quote.error!]??[error||quote.error!,error||quote.error!])):def&&facilityHint(def,tr)}</p>}
+    </div>
    </footer>
   </section>
  );

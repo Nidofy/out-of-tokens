@@ -1,3 +1,4 @@
+import {adjustQuality,policy,repairOf,kitFactors,teamFactors} from '../studio.js';
 import {availableCompute} from '../m7-life.js';
 import {archivePartners} from './partners.js';
 
@@ -7,7 +8,7 @@ import {effectiveTerms,incidentalWorkDelta,checkDeployment} from './contract.js'
 import {finishProof,noteProof} from './intelligence.js';
 import type { Content, DomainEvent, Job, Member, ResourceEntry, State, Version } from '../model.js';
 import { round, moodFactor, shiftRhythm } from '../economy.js';
-import { stationEffects, workEnergyCost } from '../office.js';
+import { stationDetail as stationEffects, workEnergyCost } from '../office.js';
 import { challengeAllows, canAttend, lastProductionSlot } from './availability.js';
 import { activeDemos } from './model.js';
 import type { TenderState } from './model.js';
@@ -15,7 +16,7 @@ import { drawCity } from './rng.js';
 import { effectiveVersion, owns, needsFactor, activeJobDuos, duoEfficiency, duoValue, duoEnergyCost } from '../campaign.js';
 
 const clamp = (n:number) => Math.max(0, Math.min(100, round(n)));
-type WorkItem = Pick<Job,'deadline'|'id'|'template'|'team'|'work'|'progress'|'weighted'|'defects'|'reviewCoverage'> & Partial<Pick<Job,'phase'|'cityTerms'>>;
+type WorkItem = Pick<Job,'deadline'|'id'|'template'|'team'|'work'|'progress'|'weighted'|'defects'|'reviewCoverage'> & Partial<Pick<Job,'phase'|'cityTerms'|'strictGate'|'previousCrew'|'changedCrew'|'credits'>>;
 interface Execution {
     events:DomainEvent[];
     projection?:boolean;
@@ -45,10 +46,10 @@ function ordered(team:Member[]) {
     return [...team].sort((a,b)=>order[a.role]-order[b.role] || (a.character<b.character?-1:a.character>b.character?1:0));
 }
 const remaining=(pool:ResourcePool,mode:Member['mode'])=>mode==='cloud'?pool.quota+pool.purchased:pool.local;
-function spend(pool:ResourcePool,slot:number,job:string,m:Member,units:number):ResourceEntry {
+function spend(pool:ResourcePool,slot:number,job:string,m:Member,units:number,rate=.1):ResourceEntry {
     const quota=m.mode==='cloud'?Math.min(pool.quota,units):0;
     const purchased=m.mode==='cloud'?round(units-quota):0;
-    const electricity=m.mode==='local'?round(units*.1):0;
+    const electricity=m.mode==='local'?round(units*rate):0;
     if(m.mode==='local'){
         pool.local=round(pool.local-units);
         pool.electricity=round(pool.electricity+electricity);
@@ -64,27 +65,32 @@ function tRecall(c: Content, j: WorkItem) { return c.commissions.find(t => t.id 
 // A conservative per-slot estimate: final partial work, events and outages can lower actual spend.
 export function estimateResources(s: State, c: Content, j: WorkItem, partial = false, plan?:WorkFrame) {
     const duos=activeJobDuos(s,c,j);
-    let cloud = 0, local = 0;
+    let cloud = 0, local = 0, electricity=0;
     let progress = j.progress, weighted = 0, coverage = 0;
     const members: {character:string;mode:string;cost:number;energyCost:number;efficiency:number;station:string|null}[]=[];
     const attending = (id:string)=>canAttend(s,id);
     const allowed = (m: Job['team'][number]) => attending(m.character) && challengeAllows(s,c,s.actors.find(a=>a.id===m.character)!.version,m.mode);
     const planner = j.team.find(m => m.role === 'planner' && allowed(m));
     const pv = planner ? effectiveVersion(s, c, s.actors.find(a => a.id === planner.character)!, planner.mode) : undefined;
+    const team=teamFactors(s,j,planner?.character);
+    const arch=planner&&stationEffects(s,c,planner.character,j.id,'planner').arch;
+    const projectedIds=plan?new Set(plan.spent.filter(r=>r.job===j.id&&!r.automatic).map(r=>r.character)):undefined;
     for (const m of ordered(j.team)) {
         const a = s.actors.find(a => a.id === m.character)!;
         const v = effectiveVersion(s, c, a, m.mode);
         if (!attending(a.id) || !challengeAllows(s,c,a.version,m.mode))
             continue;
         const match = matchingScore(c,j,v);
-        const role = m.role === 'worker' ? (1 + (pv?.skills.reason ?? 0) * .015) * (1 - (owns(s,'management')?0:.05) * Math.max(0, j.team.filter(m => m.role === 'worker').length - 2)) : m.role === 'planner' || m.role === 'tool' ? .5 : .3;
-        const station=stationEffects(s,c,a.id,j.id,m.role);
-        const units = (owns(s, 'prompt') && j.progress === 0 ? ((m.role==='worker'||m.role==='reviewer')&&j.team.some(m=>m.role==='tool'&&allowed(m))?1.4:1.2) : 1) * 10 * match * v.speed * (1 + (s.campaign?.hardware.office ?? 0) * .1) * (1+station.efficiency) * duoEfficiency(duos,a.id) * role * moodFactor(a.mood) * needsFactor(s,a.id) * (a.energy >= 60 ? 1 : a.energy >= 30 ? .85 : .6) * shiftRhythm(a, v, s.absoluteSlot) * (a.load > v.context ? .7 : 1);
+        const role = m.role === 'worker' ? (1 + (pv?.skills.reason ?? 0) * .015+(arch?.03:0)) * team.team*team.help : m.role === 'planner' || m.role === 'tool' ? .5 : .3;
+        const station=stationEffects(s,c,a.id,j.id,m.role,projectedIds);
+        const kit=kitFactors(s,j,m);
+        const units = (owns(s, 'prompt') && j.progress === 0 ? ((m.role==='worker'||m.role==='reviewer')&&j.team.some(m=>m.role==='tool'&&allowed(m))?1.4:1.2) : 1) * 10 * match * (v.speed+kit.speed) * kit.output * (1 + (s.campaign?.hardware.office ?? 0) * .1) * (1+station.efficiency) * duoEfficiency(duos,a.id) * role * moodFactor(a.mood) * needsFactor(s,a.id) * (a.energy >= 60 ? 1 : a.energy >= 30 ? .85 : .6) * shiftRhythm(a, v, s.absoluteSlot) * (a.load > v.context+station.context ? .7 : 1);
         if (partial && m.role === 'reviewer' && progress === j.progress && j.defects === 0) continue;
         const output = partial && m.role !== 'reviewer' ? Math.min(Math.round(units * 100) / 100, Math.max(0, Math.round((j.work - progress) * 100) / 100)) : Math.round(units * 100) / 100;
         if (partial && (m.role === 'worker' || m.role === 'planner')) { progress = Math.round((progress + output) * 100) / 100; weighted += output * match; }
         if (partial && m.role === 'reviewer' && output > 0) coverage += (progress - j.progress) * match * 10;
-        const cost = Math.round(output * v.price * 100) / 100;
+        const cost = Math.round(output * v.price * kit.price * 100) / 100;
+        if(m.mode==='local')electricity+=round(cost*(.1*station.electricity));
         members.push({character:a.id,mode:m.mode,cost:Math.round(cost*100)/100,energyCost:output>0?Math.min(a.energy,duoEnergyCost(workEnergyCost(s.absoluteSlot,station.energyCost),duos,a.id)):0,efficiency:station.efficiency,station:station.station});
         if (m.mode === 'cloud')
             cloud += cost;
@@ -93,18 +99,25 @@ export function estimateResources(s: State, c: Content, j: WorkItem, partial = f
     }
     const available=plan?.available?.get(j.id);
     return { ...(plan?{stops:plan.stops.filter(r=>r.job===j.id).map(r=>({...r}))}:{}),
-        ...(available?{available}:{}), members, cloud: Math.round(cloud * 100) / 100, local: Math.round(local * 100) / 100, progress, weighted, coverage };
+        ...(available?{available}:{}), members, electricity:round(electricity),cloud: Math.round(cloud * 100) / 100, local: Math.round(local * 100) / 100, progress, weighted, coverage };
 }
 
 // A projection mutates only the temporary pool and the scalar copy of each item.
 // Execution receives the transaction's detached state and an explicit quality sampler.
-function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Execution,demo?:DemoRun) {
+function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Execution,demo?:DemoRun,working?:Set<string>) :ReturnType<typeof activeJobDuos> {
     const {pool,worked,stops,spent}=frame;
     const {multiplier=1,target,eventJob,tokenRate=1}=execution??{};
     const progressBefore = j.progress;
+    // Never award a paired desk bonus for an absentee, an unfunded worker,
+    // or somebody whose teammate finished all work before their turn.
+    if(!working&&s.campaign?.studio&&j.team.length>1&&s.campaign.office?.items.some(i=>i.kind==='dual-coder')){
+        const test:WorkFrame={pool:{...pool},spent:[],stops:[],worked:new Set()};
+        runItem(s,c,{...j},test,undefined,demo,new Set(j.team.map(m=>m.character)));
+        working=test.worked;
+    }
     const duos=activeJobDuos(s,c,j);
     let defectGuard=duoValue(duos,'defectGuard');
-    let bonus = 1, toolReady = false;
+    let bonus = 1, toolReady = false,plannerId:string|undefined;
     // Reserve the support budget once, before any member spends resources.
     const budget = j.team.some(m=>m.role==='tool') ? estimateResources(s,c,j,true) : null;
     const supportBudgetReady = !budget || (budget.cloud <= pool.quota + pool.purchased && budget.local <= pool.local);
@@ -116,12 +129,14 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
         if (!canAttend(s,a.id)) continue;
         if (m.role === 'worker' && j.progress >= j.work)
             continue;
-        const station=stationEffects(s,c,a.id,j.id,m.role);
+        const station=stationEffects(s,c,a.id,j.id,m.role,working);
+        const kit=kitFactors(s,{...j,progress:progressBefore},m);
         const energy = a.energy >= 60 ? 1 : a.energy >= 30 ? 0.85 : 0.6;
-        const overloaded = a.load > v.context;
+        const overloaded = a.load > v.context+station.context;
         const affected = (!eventJob || eventJob === j.id) && (!target || (m.character === target && m.mode === 'cloud'));
         const effect = affected ? (m.role === 'worker' ? multiplier : Math.min(1, multiplier)) : 1;
-        const teamCost = 1 - (owns(s, 'management') ? 0 : .05) * Math.max(0, j.team.filter(m => m.role === 'worker').length - 2);
+        const support=teamFactors(s,j,m.role==='planner'?m.character:plannerId);
+        const teamCost=support.team*support.help;
         if (m.role === 'reviewer' && j.progress === progressBefore && j.defects === 0)
             continue;
         const prompt=owns(s,'prompt') && progressBefore===0 ? 1+.2*(toolReady?2:1) : 1;
@@ -130,16 +145,16 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
         const mood=moodFactor(a.mood), needs=needsFactor(s,a.id), rhythm=shiftRhythm(a,v,s.absoluteSlot);
         const role=m.role==='worker'?bonus*teamCost:m.role==='reviewer'?.3:.5;
         // Preserve the original floating point operation order for formal jobs.
-        const factors=demo?[v.speed,office,1+station.efficiency,mood,needs,overloaded?.7:1]:null;
+        const factors=demo?[(v.speed+kit.speed)*kit.output,office,1+station.efficiency,mood,needs,overloaded?.7:1]:null;
         let units=factors
             ? demoOutput(c,j,v,[...factors,prompt,efficiency,energy],[rhythm])/100
-            : round(prompt*10*matching*v.speed*office*(1+station.efficiency)*efficiency*energy*
+            : round(prompt*10*matching*(v.speed+kit.speed)*kit.output*office*(1+station.efficiency)*efficiency*energy*
                 mood*needs*rhythm*(overloaded?.7:1)*effect*role);
         if (m.role === 'worker' || m.role === 'planner' || m.role === 'tool')
             units = Math.min(units, round(j.work - j.progress));
         if (units <= 0)
             continue;
-        const cost = round(units * v.price * (affected ? tokenRate : 1));
+        const cost = round(units * v.price * kit.price * (affected ? tokenRate : 1));
         if (m.role === 'planner' || m.role === 'tool') {
             if (!supportBudgetReady) continue;
             const ready = j.team.filter(w => w.role === 'worker').some(w => {
@@ -152,9 +167,11 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
                 const wf = workerAffected ? multiplier : 1;
                 if (wf === 0)
                     return false;
-                const wp = Math.min(Math.max(0, round(j.work - j.progress - units)), round((owns(s, 'prompt') && progressBefore === 0 ? 1.2 : 1) * (1 + (s.campaign?.hardware.office ?? 0) * .1) * (1+stationEffects(s,c,wa.id,j.id,w.role).efficiency) * duoEfficiency(duos,wa.id) * 10 * matchingScore(c, j, wv) * wv.speed * shiftRhythm(wa, wv, s.absoluteSlot) * (wa.energy >= 60 ? 1 : wa.energy >= 30 ? .85 : .6) * moodFactor(wa.mood) * needsFactor(s,wa.id) * (wa.load > wv.context ? .7 : 1) * wf * (m.role === 'planner' ? 1 + v.skills.reason * .015 : bonus) * teamCost));
+                const stationW=stationEffects(s,c,wa.id,j.id,w.role,working);
+                const gear=kitFactors(s,{...j,progress:progressBefore},w);
+                const wp = Math.min(Math.max(0, round(j.work - j.progress - units)), round((owns(s, 'prompt') && progressBefore === 0 ? 1.2 : 1) * (1 + (s.campaign?.hardware.office ?? 0) * .1) * (1+stationW.efficiency) * duoEfficiency(duos,wa.id) * 10 * matchingScore(c, j, wv) * (wv.speed+gear.speed) * gear.output * shiftRhythm(wa, wv, s.absoluteSlot) * (wa.energy >= 60 ? 1 : wa.energy >= 30 ? .85 : .6) * moodFactor(wa.mood) * needsFactor(s,wa.id) * (wa.load > wv.context+stationW.context ? .7 : 1) * wf * (m.role === 'planner' ? 1 + v.skills.reason * .015+(station.arch?.03:0) : bonus) * teamCost));
                 const available = remaining(pool,w.mode) - (w.mode === m.mode ? cost : 0);
-                return round(available) >= round(wp * wv.price * (workerAffected ? tokenRate : 1));
+                return round(available) >= round(wp * wv.price * gear.price * (workerAffected ? tokenRate : 1));
             });
             if (!ready)
                 continue;
@@ -173,7 +190,8 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
             noteProof(c,demo.tender,v);
             if(c.campaign?.city?.rules?.life)(demo.tender.demo!.contributorVersions??={})[m.character]??=v.id;
         }
-        const entry=spend(pool,s.absoluteSlot,j.id,m,cost);
+        const entry=spend(pool,s.absoluteSlot,j.id,m,cost,.1*station.electricity);
+        if(s.campaign?.studio)entry.versionName=v.name;
         if(s.campaign?.city)entry.role=m.role;
         if(demo)entry.templateId=j.template;
         spent.push(entry);
@@ -182,32 +200,82 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
             if(!execution.projection)s.resources.push(entry);
             if(!execution.projection)execution.events.push({ type: 'ResourceSpent', message: `${a.id}: ${cost} ${m.mode === 'cloud' ? 'T' : '本地算力'}，${demo?'样机':'委托'} ${j.id}` });
             s.tokensUsed = round(s.tokensUsed + cost);
-            if (s.campaign) {s.campaign.relations[a.id]!.xp++;if((c.campaign?.maxChapter??0)>=2)s.campaign.relations[a.id]!.stress=clamp(s.campaign.relations[a.id]!.stress+4);}
+            if(s.campaign){
+                const p=s.campaign,r=p.relations[a.id]!;
+                r.xp+=p.studio?2:1;
+                if((c.campaign?.maxChapter??0)>=2)r.stress=clamp(r.stress+4+station.stress);
+                if(p.studio&&!demo){
+                    if(!j.credits?.includes(a.id))(j.credits??=[]).push(a.id);
+                    if(j.changedCrew)j.changedCrew=j.changedCrew.filter(id=>id!==a.id);
+                }
+            }
             a.energy = clamp(a.energy - duoEnergyCost(workEnergyCost(s.absoluteSlot,station.energyCost),duos,a.id));
             if (s.absoluteSlot % 4 < 2) a.mood = clamp(a.mood - 1);
             a.load++;
         }
         if (m.role === 'tool') toolReady = true;
-        if (m.role === 'planner')
-            bonus = 1 + v.skills.reason * 0.015;
+        if (m.role === 'planner'){
+            plannerId=m.character;bonus = 1 + v.skills.reason * 0.015+(station.arch?.03:0);
+        }
         if (m.role === 'worker' || m.role === 'planner') {
             const delivered = Math.min(units, Math.max(0, j.work - j.progress));
             j.progress = round(j.progress + delivered);
             j.weighted = round(j.weighted + delivered * matching);
-            if (execution && !execution.projection && m.role === 'worker' && execution.quality() < 0.25 * (owns(s, 'rag') ? 1 - .25 * (toolReady ? 2 : 1) : 1) * (owns(s, 'search') && tRecall(c, j) ? 1 - .2 * (toolReady ? 2 : 1) : 1) * (1 - v.stability / 10) * (energy === 0.6 ? 1.5 : 1) * (overloaded ? 1.5 : 1))
+            if (execution && !execution.projection && m.role === 'worker' && execution.quality() < 0.25 * (owns(s, 'rag') ? 1 - .25 * (toolReady ? 2 : 1) : 1) * (owns(s, 'search') && tRecall(c, j) ? 1 - .2 * (toolReady ? 2 : 1) : 1) * (1 - v.stability / 10) * (energy === 0.6 ? 1.5 : 1) * (overloaded ? 1.5 : 1) * (station.station==='ergo-creative'&&['media','design','write'].includes(c.commissions.find(x=>x.id===j.template)!.category??'')?.85:1))
                 { if(defectGuard>0)defectGuard--;else j.defects++; }
         }
-        if (execution && !execution.projection && m.role === 'reviewer') {
+        if (execution && m.role === 'reviewer') {
             j.reviewCoverage = round(j.reviewCoverage + (j.progress - progressBefore) * matching * 10);
+            if(execution.projection)continue;
             const defects = j.defects;
             for (let n = 0; n < defects; n++)
                 if (execution.quality() < Math.min(1, 0.4 + 0.05 * v.skills.reason + (owns(s, 'autotest') ? .15 : 0))) {
                     j.defects--;
-                    j.work=j.cityTerms?round(j.work+incidentalWorkDelta({phase:j.phase!,cityTerms:j.cityTerms},5)):j.work+5;
+                    const work=repairOf(s,j,a.id);
+                    j.work=j.cityTerms?round(j.work+incidentalWorkDelta({phase:j.phase!,cityTerms:j.cityTerms},work)):j.work+work;
                 }
         }
     }
     return duos;
+}
+
+function finishPhase(s:State,j:Job,execution:Execution,duo:number) {
+    j.status='review';
+    if(execution.projection)return;
+    const base=100*j.weighted/Math.max(1,j.progress)+j.review+j.qualityBonus+duo-8*j.hidden-6*j.defects;
+    j.quality=clamp(adjustQuality(s,j,base,execution.quality()*10-5));
+    execution.events.push({type:'Ready',message:j.id+' 待交付，质量 '+j.quality});
+}
+
+// Off-peak compute is a single room pool. It never marks a person present,
+// grants attendance XP, starts a new phase or bypasses a pending review.
+function batchRun(s:State,c:Content,frame:WorkFrame,execution?:Execution){
+    if(!policy(s,'night')||s.absoluteSlot%4!==3)return;
+    let budget=3.5;
+    const queue=s.jobs.filter(j=>j.status==='working'&&j.deadline>s.absoluteSlot&&j.team.every(m=>m.mode==='local'))
+        .sort((a,b)=>(a.acceptedOrder??a.posted)-(b.acceptedOrder??b.posted));
+    for(const j of queue){
+        const workers=ordered(j.team.filter(m=>m.role==='worker'));
+        if(!workers.length||budget<=0||j.progress>=j.work)continue;
+        const versions=workers.map(m=>c.versions.find(v=>v.id===s.actors.find(a=>a.id===m.character)!.version)!);
+        const matching=versions.reduce((sum,v)=>sum+matchingScore(c,j,v),0)/workers.length;
+        const price=versions.reduce((sum,v)=>sum+v.price,0)/workers.length;
+        const take=round(Math.min(budget,j.work-j.progress,price>0?Math.floor(100*frame.pool.local/price)/100:budget));
+        if(take<=0)continue;
+        const cost=round(take*price);
+        const entry=spend(frame.pool,s.absoluteSlot,j.id,workers[0]!,cost,.05);
+        entry.automatic=true;
+        frame.spent.push(entry);
+        budget=round(budget-take);
+        if(!execution)continue;
+        s.campaign!.studio!.batchAt=s.absoluteSlot;
+        if(!execution.projection)s.resources.push(entry);
+        s.tokensUsed=round(s.tokensUsed+cost);
+        j.progress=round(j.progress+take);
+        j.weighted=round(j.weighted+take*matching);
+        j.review=round(j.reviewCoverage/Math.max(1,j.progress));
+        if(j.progress>=j.work)finishPhase(s,j,execution,0);
+    }
 }
 
 export function scheduleWork(s:State,c:Content,execution?:Execution):WorkFrame {
@@ -216,8 +284,9 @@ export function scheduleWork(s:State,c:Content,execution?:Execution):WorkFrame {
         spent:[],worked:new Set(),stops:[],
         ...(!execution && s.campaign?.city?{available:new Map()}:{}),
     };
-    if(s.absoluteSlot%4>=2 && !s.overtime.length)return frame;
-    for(const j of s.jobs) {
+    const personal=s.absoluteSlot%4<2||s.overtime.length>0;
+    if(!personal&&!policy(s,'night'))return frame;
+    if(personal)for(const j of s.jobs) {
         if(j.status!=='working' && !(j.status==='waiting' && j.resumeAt<=s.absoluteSlot))continue;
         if(j.cityTerms||j.id.startsWith('job:city:')){
             effectiveTerms(j,j.phase,c);
@@ -228,12 +297,10 @@ export function scheduleWork(s:State,c:Content,execution?:Execution):WorkFrame {
         if(!execution)continue;
         j.review = round(j.reviewCoverage / Math.max(1, j.progress));
         if (j.progress >= j.work) {
-            j.status = 'review';
-            if(execution.projection)continue;
-            j.quality = clamp(100 * j.weighted / Math.max(1, j.progress) + j.review + j.qualityBonus + duoValue(duos,'quality') - 8 * j.hidden - 6 * j.defects + (execution.quality() * 10 - 5));
-            execution.events.push({ type: 'Ready', message: `${j.id} 待交付，质量 ${j.quality}` });
+            finishPhase(s,j,execution,duoValue(duos,'quality'));
         }
     }
+    batchRun(s,c,frame,execution);
     runDemos(s,c,frame,execution);
     if(execution){
         s.quota=frame.pool.quota;

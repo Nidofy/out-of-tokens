@@ -17,6 +17,10 @@ export function morningLines(view:GameView,english:boolean,history=false){
     if(!p?.researchedVersions)return [];
     const tr=(zh:string,en:string)=>english?en:zh;
     const lines:{at:number;line:string}[]=[];
+    const at=p.studio?.forecastNoiseAt;
+    if(at!==undefined&&(at===view.absoluteSlot||history))lines.push({at,line:tr('机柜试坐 · DeepSeek 借风扇声盖住了雨声。第 4 列有点热，GLM 却很喜欢这种白噪音。','Rack trial · DeepSeek tuned out the rain with the fan. Column four runs hot, but GLM enjoys the hum.')});
+    const tip=p.studio?.latestTips;
+    if(tip&&(history||tip.week*28===view.absoluteSlot))lines.push({at:tip.week*28,line:tr('开源周报 · 精选赞赏 ¥','Featured plugin · ¥')+tip.amount+' · ★ '+tip.stars});
     for(const {id} of view.actors){
         const r=p.relations[id]!;
         const message=(at:number,s:string)=>lines.push({at,line:(names[id]??id)+' · '+s});

@@ -2,6 +2,7 @@ import type {Actor,Command,Content,Incident,Job,Relation,State} from './model.js
 import {xorshift32} from './city/rng.js';
 import {actorScene,effectiveVersion} from './campaign.js';
 import {availability} from './city/availability.js';
+import {peakCapacity} from './studio.js';
 import {round} from './economy.js';
 import type {Pay} from './city/contract.js';
 
@@ -55,7 +56,7 @@ export function ordinaryIncident(s:State,j:Job,retainer:boolean){
 // Root fixes reserve local units up front. Production later in this slot
 // consumes the remainder, including when another incident is repaired.
 export function availableCompute(s:State){
-    let value=s.localCapacity;
+    let value=peakCapacity(s);
     for(let i=s.resources.length-1;i>=0;i--){
         const r=s.resources[i]!;
         if(r.slot!==s.absoluteSlot)break;

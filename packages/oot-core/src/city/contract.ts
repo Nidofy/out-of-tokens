@@ -102,6 +102,7 @@ export function canAccept(s:State,j:Job,t:Template){
     return liquidCash(s)<0&&!small?'CRISIS_SMALL_ONLY':null;
 }
 export type Pay=(s:State,amount:number,reason:string)=>void;
+import {startPhase} from '../studio.js';
 export function activate(s:State,c:Content,j:Job,t:Template,pay:Pay){
     const error=canAccept(s,j,t);
     if(error)throw Error(error);
@@ -118,6 +119,7 @@ export function activate(s:State,c:Content,j:Job,t:Template,pay:Pay){
         j.duration=t.workSlots*2;
         j.advance=round(t.reward*(j.rewardFactor??1)*balance(c).rewardScale*(s.campaign?.software.includes('contract')?.5:.3));
     }
+    startPhase(s,j);
     pay(s,j.advance,'advance:'+j.id);
 }
 export function sign(s:State,c:Content,t:TenderState,pay:Pay,preview=false){

@@ -1,3 +1,5 @@
+import {combos} from './office.js';
+import {applyStudio,equipped,freshStudio,syncGrid} from './studio.js';
 import {remember} from './m7-life.js';
 import { availability } from './city/availability.js';
 import { cloneCity, cloneFallback, publicCampaign } from './city/clone.js';
@@ -16,7 +18,7 @@ export function capacityForCompute(c: Content, level: number): number {
     return value;
 }
 export function initialCampaign(c: Content): CampaignState {
-    return { ...(c.campaign?.expansion?{researchedVersions:[]}:{}), ...(c.campaign?.office?{office:initialOffice()}:{}), ...(c.campaign?.projects?{projects:{}}:{}), ...((c.campaign?.maxChapter??0)>=4?{finale:{ending:null,endless:false,endlessAt:0,expeditions:[],souvenirs:[],bids:[],challengeWeek:0,challengeWins:[]}}:{}), chapterStarted: 0, clarifyRng: 1, subscription: 0, incidents: [], chapter: 0, chapterZero: 'pending', completed: [], scene: 'workshop', research: 0, software: [], hardware: { office: 0, compute: 0, storage: 0, network: 0 }, unlocked: c.versions.filter((v, i, all) => all.findIndex(x => x.character === v.character) === i).map(v => v.id), relations: Object.fromEntries(c.campaign!.initial.map(id => [id, newRelation()])) };
+    return { ...(c.campaign?.studio?{studio:freshStudio()}:{}), ...(c.campaign?.expansion?{researchedVersions:[]}:{}), ...(c.campaign?.office?{office:initialOffice()}:{}), ...(c.campaign?.projects?{projects:{}}:{}), ...((c.campaign?.maxChapter??0)>=4?{finale:{ending:null,endless:false,endlessAt:0,expeditions:[],souvenirs:[],bids:[],challengeWeek:0,challengeWins:[]}}:{}), chapterStarted: 0, clarifyRng: 1, subscription: 0, incidents: [], chapter: 0, chapterZero: 'pending', completed: [], scene: 'workshop', research: 0, software: [], hardware: { office: 0, compute: 0, storage: 0, network: 0 }, unlocked: c.versions.filter((v, i, all) => all.findIndex(x => x.character === v.character) === i).map(v => v.id), relations: Object.fromEntries(c.campaign!.initial.map(id => [id, newRelation()])) };
 }
 export function cloneCampaign(p: CampaignState): CampaignState {
     return {
@@ -55,7 +57,7 @@ export function tickCampaign(s: State) {
     }
     if (s.absoluteSlot >= 56 && p.chapterZero !== 'passed') p.chapterZero = s.debtPaid && liquidCash(s) >= 0 && (s.jobs.some(j => j.phase > 0) || p.inheritedDelivery?.phase) ? 'passed' : 'missed';
 }
-const actions = ['tea', 'duo', 'chat-reply', 'project-start', 'project-next', 'visit', 'chat', 'gift', 'meal', 'study', 'recall', 'recruit', 'unlock', 'switch', 'train', 'align', 'software', 'hardware', 'chapter', 'story', 'subscribe', 'expedition', 'ending', 'endless', 'bid', 'challenge', 'accept-fallback', 'decline-fallback'];
+const actions = ['craft','equip','pin','fan','policy','develop','feature','expertise','tea', 'duo', 'chat-reply', 'project-start', 'project-next', 'visit', 'chat', 'gift', 'meal', 'study', 'recall', 'recruit', 'unlock', 'switch', 'train', 'align', 'software', 'hardware', 'chapter', 'story', 'subscribe', 'expedition', 'ending', 'endless', 'bid', 'challenge', 'accept-fallback', 'decline-fallback'];
 export function parseCampaign(v: Record<string, unknown>): Extract<Command, { type: 'campaign' }> {
     if (v.action === 'accept-fallback' || v.action === 'decline-fallback') {
         const valid = Reflect.ownKeys(v).length === 3 && ['type','action','id'].every(key => {
@@ -73,6 +75,7 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
     const p = s.campaign!, spec = c.campaign!;
     if(applyProject(s,c,cmd)||applyFinale(s,c,cmd))return;
     const pay = (cash: number, research = 0) => { check(s.cash >= cash && p.research >= research, 'INSUFFICIENT_RESOURCES'); s.cash = round(s.cash - cash); p.research -= research; s.ledger.push({ slot: s.absoluteSlot, amount: -cash, reason: `campaign:${cmd.action}:${cmd.id}` }); };
+    if(applyStudio(s,c,cmd,pay))return;
     if (cmd.action === 'tea') {
         check(cmd.id === 'all', 'INVALID_CAMPAIGN_COMMAND');
         const day = Math.floor(s.absoluteSlot / 4) + 1;
@@ -81,7 +84,8 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
         const participants = s.actors.filter(a => actorScene(s,a) !== 'expedition'&&(!spec.expansion||s.absoluteSlot%4<2||teaAvailable(s,c,a)));
         check(participants.some(a => teaAvailable(s,c,a)), 'ACTOR_BUSY');
         pay(80); p.lastTeaDay = day;
-        for (const a of participants) { if(spec.expansion&&s.absoluteSlot%4>=2)a.busyUntil=s.absoluteSlot+1; a.energy=cap(a.energy+12); a.mood=cap(a.mood+8); const r=p.relations[a.id]!; r.stress=cap(r.stress-8); }
+        const extra=p.studio&&combos(p.office!.items,p.chapter).tea?3:0;
+        for (const a of participants) { if(spec.expansion&&s.absoluteSlot%4>=2)a.busyUntil=s.absoluteSlot+1; a.energy=cap(a.energy+12); a.mood=cap(a.mood+8+extra); const r=p.relations[a.id]!; r.stress=cap(r.stress-8); }
         return;
     }
     if (cmd.action === 'duo') {
@@ -119,7 +123,7 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
     if (cmd.action === 'hardware') {
         check(Object.hasOwn(p.hardware, cmd.id), 'UNKNOWN_HARDWARE');
         const key = cmd.id as keyof typeof p.hardware, level = p.hardware[key];
-        check(key!=='office'||!p.office,'USE_OFFICE_LAYOUT');
+        check((key!=='office'||!p.office)&&(key!=='compute'||!p.studio),'USE_OFFICE_LAYOUT');
         check(level < spec.maxHardware, 'MAX_LEVEL'); pay([600, 1800, 4500, 10000, 24000][level]!); p.hardware[key]++;
         if (key === 'compute') s.localCapacity = capacityForCompute(c, p.hardware.compute);
         return;
@@ -128,7 +132,7 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
         const ready = chapterGoal(s,c).ready;
         check(!p.completed.includes(p.chapter) && ready, 'CHAPTER_LOCKED');
         p.completed.push(p.chapter);
-        if(p.chapter < (spec.maxChapter ?? 0)) {p.chapter++;p.chapterStarted=s.absoluteSlot;delete p.inheritedDelivery;}
+        if(p.chapter < (spec.maxChapter ?? 0)) {p.chapter++;p.chapterStarted=s.absoluteSlot;delete p.inheritedDelivery;syncGrid(s);}
         return;
     }
     if (cmd.action === 'subscribe') {
@@ -174,7 +178,7 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
         r.hunger=cap(r.hunger-(spec.expansion?60:50));r.stress=cap(r.stress-8);
         a!.energy = cap(a!.energy + 25); a!.mood = cap(a!.mood + (spec.expansion?10:8));
         if(spec.expansion){r.mealAt=s.absoluteSlot;remember(s,a!.id,'meal');} }
-    if (cmd.action === 'study') { check(p.scene === 'library', 'WRONG_SCENE'); check(a!.energy >= 10, 'TIRED'); a!.energy -= 10; r.xp += 10; p.research += 2; }
+    if (cmd.action === 'study') { check(p.scene === 'library', 'WRONG_SCENE'); check(a!.energy >= 10, 'TIRED'); a!.energy -= 10; r.xp += p.studio?6:10; p.research += 2; }
     if (cmd.action === 'chat') { r.stress=cap(r.stress-10); a!.mood = cap(a!.mood + 5); r.affinity = cap(r.affinity + 3); }
     if (cmd.action === 'gift') {
         if(cmd.target===undefined || !spec.living){pay(60); a!.mood = cap(a!.mood + 10); r.affinity = cap(r.affinity + 5);}
@@ -191,9 +195,11 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
 
 export const clarifyChance=(s:State,c:Content,a:Actor)=>{
     const base=Math.min(.95,.35+.04*effectiveVersion(s,c,a).skills.recall+(owns(s,'analyst')?.15:0));
-    if(!s.campaign?.duos?.includes('qwen-kimi') || !['qwen','kimi'].includes(a.id))return base;
+    const corner=s.campaign?.studio&&combos(s.campaign.office!.items,s.campaign.chapter).brainstorm;
+    const chance=Math.min(1,base+(corner?.05:0)+(equipped(s,a.id)==='qoder'?.1:0));
+    if(!s.campaign?.duos?.includes('qwen-kimi') || !['qwen','kimi'].includes(a.id))return chance;
     const q=s.actors.find(a=>a.id==='qwen'),k=s.actors.find(a=>a.id==='kimi');
-    return q&&k&&actorScene(s,q)!=='expedition'&&actorScene(s,q)===actorScene(s,k)?Math.min(1,base+.12):base;
+    return q&&k&&actorScene(s,q)!=='expedition'&&actorScene(s,q)===actorScene(s,k)?Math.min(1,chance+.12):chance;
 };
 export function clarifyRoll(s:State):number {let x=s.campaign!.clarifyRng;x^=x<<13;x^=x>>>17;x^=x<<5;s.campaign!.clarifyRng=x>>>0;return(x>>>0)/4294967296;}
 export const needsFactor=(s:State,id:string)=>{const r=s.campaign?.relations[id];return r&&s.campaign&&r.hunger>=70?.85:1;};

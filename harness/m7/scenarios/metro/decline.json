@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "engineVersion": "0.17.5",
-  "contentVersion": "m7-activation",
-  "contentHash": "86afb0610940e8a875770a0b7b590ff0c82bc0e3deb82c1fd22b7ad2beadb430",
-  "rulesHash": "7d27493771a127528fb5a08b3af4add2f33f4dd3b68cdf8083c84a332b9a283f",
+  "engineVersion": "0.18.0",
+  "contentVersion": "m7-studio",
+  "contentHash": "433bd94d1f7c682a717b5bd9e842053526dcd9beaaf178f07d3ab26fef3ab21e",
+  "rulesHash": "01eab7cf77b69b8e7024d19e715887d068fdeb4f087054c869138c92e10f0cca",
   "seed": 2,
   "migrationVersion": 2,
-  "baseSnapshotHash": "055194c9dc2ea6d5a665c2af30220bfe6a80ba5b0ed2f2ab18eb27e7ae1963b8",
+  "baseSnapshotHash": "19a9f16000104c1f6270b517e591440e6bececdf327341efa6c052e49a42aefb",
   "baseSnapshot": {
     "seed": 2,
     "cash": 5440.52,
@@ -128,8 +128,8 @@
       "sourceRulesHash": "20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067",
       "protocol": 1,
       "mapping": 2,
-      "targetEngine": "0.17.5",
-      "targetContent": "m7-activation",
+      "targetEngine": "0.18.0",
+      "targetContent": "m7-studio",
       "migrationVersion": 2,
       "sourceTextHash": "38f4481b23f147f4caae63a7f80002a2212c744dadf89c3c844f2bccad0af2a0",
       "sourceStateHash": "6c37dab29565a15f6286a7c66256d897d15c7d24f0eca6a816bce6e9bc3bf8f4",
@@ -312,7 +312,7 @@
       "expectedVersion": 10
     }
   ],
-  "stateHash": "32fd395992e39431abc2ea182427f2cb471d38f8537408ed160302cab48bde19",
+  "stateHash": "0ec6aac8e5d99c9fd696f7f8f3d8fb53a49c6608ad27342a6a0cbc02f75f7874",
   "snapshot": {
     "seed": 2,
     "cash": 3134.91,
@@ -416,7 +416,7 @@
           "stories": []
         },
         "kimi": {
-          "xp": 33,
+          "xp": 35,
           "affinity": 0,
           "bonuses": {},
           "stories": []
@@ -427,5 +427,5 @@
       "endless": false
     }
   },
-  "snapshotHash": "096ab5b32a3bccfd43b3378fb16e757e038cd727a31a6c5033b551382b9d573c"
+  "snapshotHash": "cb8a93b315d41a13c0a1138a57a5d58de696ed5687c00f58a9554453dac9f578"
 }

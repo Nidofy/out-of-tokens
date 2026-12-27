@@ -37,6 +37,12 @@ const NAV_COLS = 42; // 140..1820
 const NAV_ROWS = 11; // 560..1000
 
 const FOOTPRINTS: Readonly<Record<string, {halfW: number; back: number; front: number}>> = {
+ 'dual-coder': {halfW: 104, back: 46, front: 12},
+ 'ergo-creative': {halfW: 104, back: 46, front: 12},
+ 'focus-pod': {halfW: 110, back: 50, front: 16},
+ 'arch-board': {halfW: 106, back: 36, front: 10},
+ 'nap-pod': {halfW: 106, back: 49, front: 10},
+ 'espresso-bar': {halfW: 86, back: 36, front: 10},
  basic: {halfW: 92, back: 46, front: 12},
  standard: {halfW: 92, back: 46, front: 12},
  whiteboard: {halfW: 86, back: 36, front: 10},
@@ -260,12 +266,12 @@ export function extractOfficePois(
   for (const item of items) {
    if (!item.slot) continue;
    const p = slotPoint(item.slot, chapter);
-   if (item.kind === 'coffee') {
+   if (item.kind === 'coffee'||item.kind === 'espresso-bar') {
     pois.push({id: `${item.id}:coffee`, kind: 'coffee', x: clamp(p.x + 12, 170, 1770), y: clamp(p.y + 42, 580, 960), facing: 'left'});
-   } else if (item.kind === 'sofa') {
+   } else if (item.kind === 'sofa'||item.kind === 'nap-pod') {
     pois.push({id: `${item.id}:sofa-0`, kind: 'sofa', x: clamp(p.x - 42, 170, 1770), y: clamp(p.y + 12, 580, 960), facing: 'right'});
     pois.push({id: `${item.id}:sofa-1`, kind: 'sofa', x: clamp(p.x + 42, 170, 1770), y: clamp(p.y + 12, 580, 960), facing: 'left'});
-   } else if (item.kind === 'whiteboard') {
+   } else if (item.kind === 'whiteboard'||item.kind === 'arch-board') {
     pois.push({id: `${item.id}:wb-0`, kind: 'whiteboard', x: clamp(p.x - 56, 170, 1770), y: clamp(p.y + 44, 580, 960), facing: 'right'});
     pois.push({id: `${item.id}:wb-1`, kind: 'whiteboard', x: clamp(p.x + 56, 170, 1770), y: clamp(p.y + 44, 580, 960), facing: 'left'});
    } else if (item.kind === 'server') {

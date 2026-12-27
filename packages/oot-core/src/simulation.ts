@@ -1,3 +1,5 @@
+import {combos} from './office.js';
+import {weekendBan,creditDelivery,phaseSwap,startPhase,startStudioWeek,closeStudioWeek,rewardProject,harnessQuote} from './studio.js';
 import {affinityStage,hungerChange,morningNotes,ordinaryIncident,resolveIncident,expireIncident,remember} from './m7-life.js';
 import {observeRest} from './city/weekly.js';
 
@@ -95,7 +97,18 @@ function finishCrewSlot(s:State,c:Content,worked:Set<string>){
             }
         }
     if ((c.campaign?.maxChapter??0)>=2 && s.campaign) for(const a of s.actors){if(actorScene(s,a)==='expedition')continue;const r=s.campaign.relations[a.id]!;r.hunger=clamp(r.hunger+hungerChange(s,a,worked));if(!worked.has(a.id)&&s.absoluteSlot%4===3)r.stress=clamp(r.stress-8);if(s.absoluteSlot%4===3&&(r.hunger>=80||r.stress>=80))a.mood=clamp(a.mood-5);}
+    if(s.campaign?.studio){
+        const p=s.campaign,facilities=combos(p.office!.items,p.chapter);
+        if(s.absoluteSlot%4===3)for(const a of s.actors)if(restEligible(s,a,worked)){
+            const r=p.relations[a.id]!;
+            if(facilities.rice)r.hunger=clamp(r.hunger-2);
+            if(facilities.cat)r.stress=clamp(r.stress-2);
+        }
+        if(p.chapter>=1&&p.chapter<=2&&p.studio!.forecastNoiseAt===undefined&&s.absoluteSlot%4===3&&
+            p.office!.items.some(x=>x.kind==='gpu-rack'&&x.slot))p.studio!.forecastNoiseAt=s.absoluteSlot+1;
+    }
     s.absoluteSlot++;
+    startStudioWeek(s);
     releaseSlot(s);
     for (const j of s.jobs)
         if (j.status === 'waiting' && s.absoluteSlot >= j.resumeAt)
@@ -137,7 +150,8 @@ function resolve(s: State, c: Content, events: DomainEvent[], multiplier = 1, ta
         money(s, -balance(c).weekly - s.electricity - [0,120,420][s.campaign?.subscription ?? 0]!, 'weekly');
         if (s.loan > 0)
             money(s, -round(s.loan * balance(c).interest), 'loan-interest');
-        s.reputation = Math.floor(s.reputation * 0.98);
+        const featured=closeStudioWeek(s,c,money);
+        s.reputation = Math.floor(s.reputation * (featured?.99:.98));
         s.electricity = 0;
         events.push({ type: 'WeekEnd', message: '周结：房租、订阅、电费' });
     }
@@ -290,6 +304,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
             resolve(s, c, events, choice.multiplier, card.trigger === 'bluewhale-cloud' ? 'bluewhale' : undefined, job?.id, rate);
         }
         else if (cmd.type === 'overtime') {
+            requireRule(!weekendBan(s),'WEEKEND_REST');
             requireRule(s.absoluteSlot % 4 >= 2, 'NOT_LIFE_SLOT');
             const actor = s.actors.find(a => a.id === cmd.character);
             requireRule(actor && actor.energy >= 10 && availability(s,c,actor,'overtime').legal, 'NO_ACTIVE_ACTOR');
@@ -345,7 +360,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
             }
             else if (cmd.type === 'clarify') {
                 const a = prepareClarification(s, c, cmd);
-                if((c.campaign?.maxChapter??0)<2 || clarifyRoll(s)<clarifyChance(s,c,a)){const requirement=t.requirements?.[j.revealed ?? 0];j.work+=requirement?.work ?? 0;j.revealed=(j.revealed ?? 0)+1;j.hidden=Math.max(0,j.hidden-1);events.push({type:'Clarified',message:requirement?.label ?? '揭示一条隐藏要求'});}else events.push({type:'ClarificationMiss',message:'本次未揭示新要求，可再次澄清'});
+                if((c.campaign?.maxChapter??0)<2 || clarifyRoll(s)<clarifyChance(s,c,a)){const requirement=t.requirements?.[j.revealed ?? 0];j.work+=requirement?.work ?? 0;j.revealed=(j.revealed ?? 0)+1;j.hidden=Math.max(0,j.hidden-1);if(s.campaign?.studio)s.campaign.relations[a.id]!.xp+=4;events.push({type:'Clarified',message:requirement?.label ?? '揭示一条隐藏要求'});}else events.push({type:'ClarificationMiss',message:'本次未揭示新要求，可再次澄清'});
                 j.clarifyingUntil = s.absoluteSlot + 1;
             }
             else if(cmd.type==='respond'&&s.campaign?.researchedVersions)resolveIncident(s,c,j,cmd,money);
@@ -368,6 +383,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
                     requireRule(challengeAllows(s,c,a.version,m.mode),'CHALLENGE_TEAM');
                 }
                 requireRule(cmd.team.filter(m=>m.role==='tool').length<=1 && (!cmd.team.some(m=>m.role==='tool')||owns(s,'mcp')), 'TOOL_LOCKED');
+                phaseSwap(s,j,cmd.team);
                 j.team = cmd.team;
                 if(s.campaign?.finale?.endless)j.challengeWeek=Math.floor(s.absoluteSlot/28);
                 j.status = 'working';
@@ -382,6 +398,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
                     const outcome = settlement(s,c,j);
                     money(s, outcome.net, `delivery:${j.id}`);
                     s.reputation += outcome.reputation;
+                    creditDelivery(s,c,j);
                     if(s.campaign?.researchedVersions){
                         ordinaryIncident(s,j,t.delivery==='retainer');
                         if(j.scope==='small')for(const m of j.team)remember(s,m.character,'small');
@@ -404,6 +421,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
                         j.deadline = deadlineAfterWorkSlots(j.resumeAt, t.workSlots);
                         j.duration = t.workSlots * 2;
                         if(j.cityTerms)applyPhaseTerms(j,c,j.resumeAt);
+                        startPhase(s,j);
                     }
                     else
                         j.status = 'delivered';
@@ -422,6 +440,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
         if(s.campaign)for(const incident of s.campaign.incidents){if(!incident.resolved && s.absoluteSlot>incident.deadline){expireIncident(s,incident,money);}}
         if(cmd.type==='deliver')finishDelivery(s,c,events);
         tickCampaign(s);
+        rewardProject(s);
         reserveOffice(s,c);
         crisis(s, c);
         observeFallback(s,c,s.absoluteSlot!==original.absoluteSlot);
@@ -446,6 +465,7 @@ export function getViewModel(s: State, c: Content, directory:'all'|'active'='all
         ...chapterOffers(s,c),
         living:livingView(s,c), office:officeView(s,c), projects:projectViews(s,c), chapterGoal:chapterGoal(s,c), possibleStops,
         campaign:s.campaign ? publicCampaign(s.campaign) : null,
+        harnessQuotes:c.campaign?.studio?.harnesses.map(h=>harnessQuote(s,h))??[],
         catalog:c.campaign ? publicCatalog(c.campaign,c.versions) : null,
         liquidCash: liquidCash(s), overtime: [...s.overtime], loanGraceUntil: s.loanGraceUntil ?? 0, crisisLength: balance(c).crisisLength, absoluteSlot: s.absoluteSlot, day: Math.floor(s.absoluteSlot / 4) + 1, slot: ['上午', '下午', '晚上', '深夜'][s.absoluteSlot % 4], cash: s.cash, quota: s.quota, purchased: s.purchased, localCapacity: s.localCapacity, electricity: s.electricity, loan: s.loan, crises: s.crises.length, reputation: s.reputation, founderXP: s.founderXP, nextWeeklyBill: balance(c).weekly + [0,120,420][s.campaign?.subscription ?? 0]! + s.electricity + round(s.loan * balance(c).interest), debtDue: s.debtPaid ? 0 : balance(c).debt, debtSlot: balance(c).debtSlot, bankrupt: s.bankrupt, crisisSince: s.crisisSince,
         actors: s.actors.map(a => ({ ...a, affinityStage:affinityStage(s.campaign?.relations[a.id]?.affinity??0), morningTrough: fatigueFactor(a, s.absoluteSlot) < 1, clarifyChance: (c.campaign?.maxChapter??0)>=2 ? clarifyChance(s,c,a) : 1, location: actorScene(s, a), busy: !availability(s,c,a,'assign').legal, skills: publicSkills(version(c, a, s).skills), price: version(c, a, s).price, modes: [...version(c, a, s).modes] })),

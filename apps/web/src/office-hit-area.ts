@@ -12,3 +12,13 @@ export function furnitureHitArea(kind:string,layer:'front'|'back'){
  ]):(layer==='front'?[]:kind==='whiteboard'?[[-112,-176,224,126]]:kind==='coffee'?[[-82,-158,164,172]]:kind==='server'?[[-56,-182,118,202]]:[[-120,-138,240,152]]);
  return {contains(x:number,y:number){return boxes.some(([bx,by,w,h])=>x>=bx!&&x<=bx!+w!&&y>=by!&&y<=by!+h!);}};
 }
+
+/** Meeting neighbors can be 72 world units apart, including between two boards. */
+export function meetingHitBox(scale:number){
+ const size=Math.min(70,Math.max(48,44/scale));
+ return {x:-size/2,y:-48-size/2,width:size,height:size};
+}
+export function meetingHitArea(scale:number){
+ const b=meetingHitBox(scale);
+ return actorBounds(b.x,b.y,b.width,b.height);
+}

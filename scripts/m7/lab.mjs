@@ -104,9 +104,9 @@ export const slots=(page,rows=[])=>page.evaluate(rows=>new Promise((resolve,reje
         tx.onabort=()=>reject(tx.error);
     };
 }),rows);
-export async function tab(lab,{width=1280,height=720,english=false,dark=false,still=true,sw=true,rows=[],go=true}={}){
+export async function tab(lab,{width=1280,height=720,english=false,dark=false,still=true,sw=true,rows=[],go=true,touch=width<500}={}){
     const {browser,host}=lab;
-    const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:width<500,hasTouch:width<500,
+    const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:width<500,hasTouch:touch,
         locale:english?'en-US':'zh-CN',serviceWorkers:sw?'allow':'block'});
     const page=await ctx.newPage(),errors=[],warnings=[];
     page.setDefaultTimeout(10000);

@@ -43,9 +43,9 @@ test('A01 all original activities and settlements retain their exact classificat
         settlement:'restart advance choose deliver', disabled:'city',
     }));
     expect(coverage.campaignCoverage).toEqual(groups({
-        'occupancy-or-location':'train align chat gift meal study recall story expedition',
+        'occupancy-or-location':'train align chat gift meal study recall story expedition develop',
         'gain-only':'tea duo chat-reply',
-        other:'project-start project-next visit recruit unlock switch software hardware chapter subscribe ending endless bid challenge',
+        other:'project-start project-next visit recruit unlock switch software hardware chapter subscribe ending endless bid challenge pin fan policy craft equip feature expertise',
         disabled:'accept-fallback decline-fallback',
     }));
     expect(coverage.cityCoverage).toEqual(Object.fromEntries(city.map(x=>[x.action,'disabled'])));

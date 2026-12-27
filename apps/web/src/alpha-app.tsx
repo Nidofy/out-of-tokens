@@ -45,6 +45,7 @@ import {readAudioPrefs,writeAudioPrefs,prepareFoley,unlockAudio,playFoley,playVo
 import {getLivingCatalog,getLivingView,giftReactionTier,pickSocialBark,pickEventQuote,pickSlotBeat,pickStageChatter} from './living-adapter.js';
 import type {DuoDef,GiftDef} from './living-adapter.js';
 import {EmoteBadge,StageChatterOverlay,PeriodBeatBanner} from './stage-chatter.js';
+import {OfflineButton,useOffline} from './offline.js';
 import {morningLines} from './m7-notes.js';
 import {BarkOverlay} from './bark-overlay.js';
 import type {BarkPayload} from './bark-overlay.js';
@@ -174,6 +175,7 @@ export function AlphaApp(){
  const [arranging,setArranging]=useState(false),[layoutItems,setLayoutItems]=useState<Furniture[]|null>(null);
 
  const game=useGame(),{view,busy,send}=game;
+ const offline=useOffline(view,!busy,!game.held&&!game.hosted&&!visualReviewEnabled&&!new URLSearchParams(location.search).has('desktop'));
  const [panel,updatePanel]=useState<HubPanel|null>(null);
  const [portraitsWarm,setPortraitsWarm]=useState(false);
  const [secondaryState,setSecondaryState]=useState<SecondaryLoadState<SecondaryPanels>>(()=>secondaryLoader.getState());
@@ -665,6 +667,7 @@ export function AlphaApp(){
   </div>
  ),[arranging,hud,cameraMoved,locationsOpen,offscreen,view,p.scene,english,tracked,experienceView,game.lineageId,game.lab,uiStore]);
 
+ const scheduleRisk=useMemo(()=>game.session.weekConflict(),[game.session,view]);
  const activeSla=p.researchedVersions&&p.incidents.filter(i=>!i.resolved&&i.at<=view.absoluteSlot+(p.software.includes('monitor')?1:0)).sort((a,b)=>a.deadline-b.deadline)[0];
  const priorityFeedbackLayer=useMemo(()=>(
   <div class="priority-feedback">
@@ -679,13 +682,16 @@ export function AlphaApp(){
      onDismiss={()=>setDismissedSaveKey(saveIncidentKey)}
     />
    )}
+   {p.studio&&!activeSla&&!showSaveBanner&&view.liquidCash>=0&&(scheduleRisk||view.absoluteSlot%28===0&&view.absoluteSlot>0)&&<button class="m7-monday" data-risk={!!scheduleRisk} onClick={()=>{appCbRef.current.setStudioTab('tech');appCbRef.current.setPanel('studio');}}>
+    <Icon name={scheduleRisk?'warning':'decor'}/>{scheduleRisk?tr('周计划 · ','This week · ')+(english?scheduleRisk.titleEn:scheduleRisk.title)+(scheduleRisk.late===null?tr(' · 排期不足',' · overbooked'):tr(' · 预计晚 '+scheduleRisk.late+' 槽',' · '+scheduleRisk.late+' periods late')):tr('周一 · 沿用上周计划','Monday · Keeping last week’s plan')}
+   </button>}
    {activeSla&&<button class="crisis-chip" onClick={()=>{appCbRef.current.setStudioTab('overview');appCbRef.current.setPanel('studio');}}>
     <Icon name="warning"/> {activeSla.severity==='high-severity'?tr('高危隐患','Critical risk'):tr('线上告警','Live alert')} · {tr('响应截止槽 ','Respond by slot ')}{activeSla.deadline}
    </button>}
    {view.liquidCash<0&&<button class="crisis-chip" onClick={()=>{appCbRef.current.setStudioTab('finance');appCbRef.current.setPanel('studio');}}><Icon name="warning"/> {tr('现金流预警 · 净偿付资金','Cash-flow warning · Net solvency')} ¥{view.liquidCash.toFixed(0)} · {view.crises}/3</button>}
    {(update||reloadReady)&&<button class="update-chip" onClick={()=>appCbRef.current.openSavesModal()}>{tr('新版本可用 · 先保存进度','Update available · Save progress first')}</button>}
   </div>
- ),[showSaveBanner,saveIncidentKey,game.saveStatus,english,busy,view.liquidCash,view.crises,update,reloadReady,activeSla]);
+ ),[showSaveBanner,saveIncidentKey,game.saveStatus,english,busy,view.liquidCash,view.crises,update,reloadReady,activeSla,scheduleRisk,p.studio,view.absoluteSlot]);
 
  const messengerLayer=useMemo(()=>chatOpen?(
   secondary?(
@@ -1035,6 +1041,7 @@ export function AlphaApp(){
        <button aria-pressed={audioPrefs.ambience} onClick={toggleAmbience}><span>{tr('场景环境底噪','Scene ambience')}</span><b>{audioPrefs.ambience?tr('开启','On'):tr('关闭','Off')}</b></button>
        <button onClick={()=>{setSettings(false);openSavesModal(moreTrigger.current);}}>{tr('存档与备份','Saves and backups')}</button>
       </div>
+      <OfflineButton state={offline} english={english}/>
       <footer class="system-footer"><p>{tr('独立本机存档 · 无真实模型调用','Local independent saves · No real model calls')}</p><a href="./PAPER-DOLL-LICENSE.txt">PaperDoll · MIT</a> · <a href="./art/ai-village/LICENSE.txt" target="_blank" rel="noreferrer">{tr('AI Village Q版角色','AI Village Chibi Art')}</a></footer>
      </>
     ):(
@@ -1124,6 +1131,7 @@ export function AlphaApp(){
     {secondary?(
      <>
       {(update||reloadReady)&&<p class="system-update"><button onClick={()=>update?activateUpdate(update,navigator.serviceWorker,()=>location.reload()):location.reload()}>{tr('已保存或导出进度，刷新到新版本','Progress saved or exported — refresh to new version')}</button></p>}
+      <OfflineButton state={offline} english={english}/>
       {game.hosted&&<button disabled={busy} onClick={()=>void game.reconcile()}>{tr('只读核对自动档（保留当前进度）','Reconcile autosave without replacing current progress')}</button>}
       {game.held&&<section class="migration-held"><b>{tr('旧自动档','Legacy autosave')}</b>
        <button disabled={busy} onClick={()=>void game.exportSlot('auto')}>{tr('导出原档','Export original')}</button>

@@ -32,6 +32,7 @@ export class ExperienceProjection {
         if(['accept','assign','advance','deliver','clarify'].includes(command.type))this.learned.add(command.type as Node);
         const resources=result.state.resources.slice(before.resources.length);
         for(const resource of resources) {
+            if(resource.automatic)continue;
             const job=before.jobs.find(j=>j.id===resource.job);if(!job)continue;
             const key=`${job.id}:${job.phase}`,actors=this.contributions.get(key)??new Map<string,{roles:Set<string>;names:Set<string>}>();
             const who=actors.get(resource.character)??{roles:new Set<string>(),names:new Set<string>()};
@@ -42,7 +43,7 @@ export class ExperienceProjection {
             if(role)who.roles.add(role);actors.set(resource.character,who);this.contributions.set(key,actors);
         }
         if(result.state.absoluteSlot>before.absoluteSlot){
-            const worked=new Set([...resources.map(r=>r.character),...before.overtime]);
+            const worked=new Set([...resources.filter(r=>!r.automatic).map(r=>r.character),...before.overtime]);
             if(before.actors.some(a=>restEligible(before,a,worked)))this.learned.add('rest');
         }
         const ledger=result.state.ledger.slice(before.ledger.length);

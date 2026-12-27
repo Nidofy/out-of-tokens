@@ -16,12 +16,19 @@ const layers: Record<typeof furnitureKinds[number], readonly Layer[]> = {
     reading: ['front'],
 };
 
+export const studioFurniture:Readonly<Record<string,readonly Layer[]>>={
+    'dual-coder':['back','front'],'ergo-creative':['back','front'],'focus-pod':['back','front'],
+    'arch-board':['back'],'espresso-bar':['back'],'nap-pod':['back'],'rice-cooker':['back'],'cat-tree':['back'],
+    'mini-node':['back'],'gpu-rack':['back'],'liquid-rack':['back'],'quantum-cluster':['back']
+};
 export function furnitureLayerArt(kind: string, layer: Layer): string | null {
+    if(Object.hasOwn(studioFurniture,kind))return studioFurniture[kind]!.includes(layer)?'./art/furniture/'+kind+'-'+layer+'.webp':null;
     const id = furnitureKinds.find(candidate => candidate === kind);
     return id && layers[id].includes(layer) ? `./art/furniture/${id}-${layer}.webp` : null;
 }
 
 export function furniturePreviewArt(kind: string): string {
+    if(Object.hasOwn(studioFurniture,kind))return './art/furniture/'+kind+'-preview.webp';
     const id = furnitureKinds.find(candidate => candidate === kind) ?? 'basic';
     return `./art/furniture/${id}-preview.webp`;
 }

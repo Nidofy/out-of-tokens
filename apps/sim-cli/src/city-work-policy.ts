@@ -154,7 +154,13 @@ function upgrade(v:View):Command|undefined{
         const next=advanced(v,id);
         if(next&&p.research>=10&&cash>=600)return campaign('unlock',next.id);
     }
-    if(p.hardware.compute<(p.chapter===0?1:2)&&cash>=[600,1800][p.hardware.compute]!)
+    if(p.studio&&v.office&&p.hardware.compute<(p.chapter===0?1:2)){
+        const o=v.office,rack=o.items.find(i=>i.slot==='server-1');
+        const kind=p.chapter?'gpu-rack':'mini-node',price=(p.chapter?2800:600)-(o.catalog.find(d=>d.id===rack?.kind)?.price??0);
+        if(cash>=price&&price>0)return {type:'office',revision:o.revision,items:rack?
+            o.items.map(i=>i.id===rack.id?{...i,kind}:i):[...o.items,{id:'new:0',slot:'server-1',kind}]};
+    }
+    if(!p.studio&&p.hardware.compute<(p.chapter===0?1:2)&&cash>=[600,1800][p.hardware.compute]!)
         return campaign('hardware','compute');
     for(const id of tools){
         const u=cat.software.find(s=>s.id===id)!;

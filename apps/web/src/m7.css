@@ -1,0 +1,61 @@
+.studio-app .office-editor>footer.ui2-editor-drawer{display:grid;gap:6px;grid-template-rows:auto minmax(0,1fr);max-height:min(43dvh,320px);padding:9px 14px;overflow:hidden}
+.studio-app .office-editor>footer[data-open=false]{grid-template-rows:auto;gap:0}
+.m7-inspector{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums;overflow:auto;max-height:14dvh}
+.m7-inspector span+span{border-left:2px solid var(--line);padding-inline-start:12px}
+.m7-inspector strong,.m7-gain{color:var(--selected-indicator)}
+.m7-drawer-content{min-width:0;overflow:auto;overscroll-behavior:contain}
+.studio-app .office-editor .office-inventory.ui2-thumb-strip{display:flex;flex-wrap:nowrap;align-items:stretch;overflow-x:auto;padding:5px;margin:0;gap:8px}
+.studio-app .office-editor .office-inventory.ui2-thumb-strip button{flex:0 0 155px;max-width:100%;height:auto;min-height:112px;line-height:1.4}
+.studio-app .office-editor :is(button,select){cursor:pointer}
+@media (prefers-reduced-motion:no-preference){
+ html[data-motion=full] .studio-app .m7-gain-seat>rect:first-child{animation:m7-pulse 1.15s ease-out}
+ @keyframes m7-pulse{35%{stroke:#ffe197;fill:#f9df6b7a;filter:drop-shadow(0 0 13px #ffd95e)}}
+}
+@media(max-width:559px){
+ .studio-app .office-editor>footer.ui2-editor-drawer{padding:8px;max-height:40dvh}
+ .studio-app .office-editor .ui2-editor-tabs{gap:4px}
+ .studio-app .office-editor .ui2-editor-tabs .button-row{display:flex;flex-wrap:nowrap;max-width:100%;overflow:auto}
+ .studio-app .office-editor .ui2-editor-tabs .button-row button{flex-shrink:0}
+ .m7-inspector{display:block;font-size:12px}
+ .m7-inspector>*{display:block}
+ .m7-inspector span+span{padding-inline-start:0;border:0}
+}
+
+.m7-week,.m7-profile,.m7-equip,.m7-grid article{display:grid;gap:10px;min-width:0}
+.studio-app .m7-week{grid-column:1 / -1;font-size:14px;line-height:1.55;padding:16px;overflow-wrap:anywhere}
+.m7-week-title,.m7-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.m7-week-title b{font-size:18px;margin-inline-end:auto}
+.studio-app :is(.m7-week,.m7-profile) :is(button,select){min-height:44px;min-width:0;box-sizing:border-box;font-size:14px;max-width:100%;white-space:normal}
+.studio-app :is(.m7-week,.m7-profile) :is(small,p){margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
+.studio-app .m7-tabs{border-bottom:1px solid var(--line);padding-bottom:8px}
+.m7-tabs button{flex:1 1 auto}
+.studio-app :is(.m7-week,.m7-profile) button[aria-pressed=true]{border-color:var(--selected-indicator);box-shadow:inset 0 -3px var(--selected-indicator)}
+.studio-app .m7-week button:disabled[aria-pressed=true]{opacity:1}
+.studio-app .m7-equip label{display:grid;grid-template-columns:minmax(100px,2fr) minmax(0,3fr);gap:8px;align-items:center}
+.m7-grid,.m7-dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.m7-grid article,.studio-app .m7-dual button{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:12px;border-radius:14px}
+.m7-grid article{grid-template-rows:auto 1fr auto auto}
+.m7-grid article img{object-fit:contain}
+.studio-app .m7-dual button{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:3px}
+.studio-app .m7-dual small{font-weight:400}
+.studio-app .m7-monday{pointer-events:auto;max-width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--line);font-size:13px;min-height:44px;white-space:normal}
+.studio-app .m7-monday[data-risk=true]{color:#59380e;background:#ffe3a2}
+.m7-projection{font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:559px){
+ .studio-app .m7-week{padding:10px;gap:8px}
+ .m7-dual,.m7-grid{gap:6px}
+ .m7-grid{grid-template-columns:minmax(0,1fr)}
+ .studio-app :is(.m7-grid article,.m7-dual button){padding:9px}
+ .m7-tabs button{flex:1 1 40%}
+}
+@media(max-width:559px){
+ .studio-app .office-editor>header.ui2-editor-head{display:grid;gap:3px;padding:5px 8px;grid-template-columns:1fr}
+ .studio-app .office-editor>header.ui2-editor-head>div:first-child{display:none}
+ .studio-app .office-editor .ui2-editor-meters{padding:0 4px;justify-content:space-between;gap:4px;background:transparent;font-size:12px;line-height:1.4}
+ .studio-app .office-editor>header.ui2-editor-head strong{font-size:13px}
+ .studio-app .office-editor .office-plan-toolbar{top:101px;padding:2px 6px;left:12px;right:12px;justify-content:space-around}
+ .studio-app .office-editor .office-plan>label{top:158px}
+ .studio-app .office-editor .ui2-editor-tabs .button-row{flex-wrap:wrap;gap:4px}
+ .studio-app .office-editor .ui2-editor-tabs .button-row button{flex:1 1 115px;padding:4px;min-height:44px}
+ .studio-app .stage-hub-tabs>[aria-label="Studio sections"] button{min-width:0;flex:1 1 0;line-height:1.2;white-space:normal;padding:2px}
+}

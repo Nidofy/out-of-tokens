@@ -124,7 +124,7 @@ export function idlePoint(index:number,count=4){
 }
 /** Keep idle faces out of newly occupied meeting/lounge furniture without moving slot anchors. */
 export function clearIdleFurniture(point:{x:number;y:number},furniture:{kind:string;x:number;y:number}[],others:{x:number;y:number}[]){
- const p={...point},half=(kind:string)=>(({basic:140,standard:140,whiteboard:112,coffee:82,sofa:120,server:62} as Record<string,number>)[kind]??82),top=(kind:string)=>(({basic:200,standard:200,whiteboard:176,coffee:158.4,sofa:138,server:182} as Record<string,number>)[kind]??158.4);
+ const p={...point},half=(kind:string)=>(({'dual-coder':122,'ergo-creative':122,'focus-pod':122,'arch-board':125,'espresso-bar':95,'nap-pod':125,'cat-tree':73,'rice-cooker':69,'mini-node':52,'gpu-rack':58,'liquid-rack':64,'quantum-cluster':60,basic:140,standard:140,whiteboard:112,coffee:82,sofa:120,server:62} as Record<string,number>)[kind]??82),top=(kind:string)=>(({'dual-coder':150,'ergo-creative':150,'focus-pod':164,'arch-board':171,'espresso-bar':88,'nap-pod':130,'cat-tree':160,'rice-cooker':165,'mini-node':114,'gpu-rack':184,'liquid-rack':179,'quantum-cluster':189,basic:200,standard:200,whiteboard:176,coffee:158.4,sofa:138,server:182} as Record<string,number>)[kind]??158.4);
  // Use the painted top, not the transparent 200-unit texture padding.
  const blocks=(q:typeof p,f:typeof furniture[number])=>q.y<f.y&&q.y>f.y-top(f.kind)&&Math.abs(q.x-f.x)<half(f.kind)+80;
  for(const f of furniture){if(!blocks(p,f))continue;
@@ -148,10 +148,10 @@ export function actorPlacements(view:GameView){
   const seated=!!(scene==='workshop'&&item?.slot&&['work','review','think'].includes(activity));
   // Public rows leave a full body and label gap; the left aisle clears the desktop dock.
   const p=seated?slotPoint(item!.slot!,chapter):scene==='workshop'?idlePoint(idle++,members.length):{x:540+(idle%6)*230,y:750+Math.floor(idle++/6)*220};
-  return {id:a.id,x:p.x+(seated&&reservation?.zone==='meeting'?(reservation.seat===0?-72:72):0),y:p.y,activity,seated,zone:seated?reservation!.zone:'lounge'};
+  return {id:a.id,x:p.x+(seated&&reservation?.zone==='meeting'?(item!.kind==='arch-board'?[-84,0,84][reservation.seat]!:(reservation.seat===0?-72:72)):0),y:p.y,activity,seated,zone:seated?reservation!.zone:'lounge'};
  });
  if(scene==='workshop'){
-  const furniture=(view.office?.items??[]).filter(i=>i.slot&&(['whiteboard','coffee','sofa','server'].includes(i.kind)||(chapter>0&&['basic','standard'].includes(i.kind)))).map(i=>({kind:i.kind,...slotPoint(i.slot!,chapter)}));
+  const furniture=(view.office?.items??[]).filter(i=>i.slot&&(chapter>0||!['basic','standard'].includes(i.kind))).map(i=>({kind:i.kind,...slotPoint(i.slot!,chapter)}));
   for(const p of placements.filter(p=>!p.seated))Object.assign(p,clearIdleFurniture(p,furniture,placements.filter(o=>o!==p)));
  }
  return placements;

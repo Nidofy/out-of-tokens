@@ -1,0 +1,348 @@
+{
+  "furniture": [
+    {
+      "id": "dual-coder",
+      "name": "双屏极客站",
+      "nameEn": "Twin monitors",
+      "zone": "work",
+      "price": 1250,
+      "minChapter": 1,
+      "seats": 1,
+      "upgradeFrom": [
+        "standard"
+      ],
+      "efficiency": 0.18,
+      "energyCost": 0
+    },
+    {
+      "id": "ergo-creative",
+      "name": "工学数位台",
+      "nameEn": "Artist station",
+      "zone": "work",
+      "price": 1200,
+      "minChapter": 1,
+      "seats": 1,
+      "upgradeFrom": [
+        "standard"
+      ],
+      "efficiency": 0.12,
+      "energyCost": -2
+    },
+    {
+      "id": "focus-pod",
+      "name": "静音专注舱",
+      "nameEn": "Focus pod",
+      "zone": "work",
+      "price": 2600,
+      "minChapter": 3,
+      "seats": 1,
+      "upgradeFrom": [
+        "dual-coder",
+        "ergo-creative"
+      ],
+      "efficiency": 0.24,
+      "energyCost": -1
+    },
+    {
+      "id": "arch-board",
+      "name": "三席星图白板",
+      "nameEn": "Constellation board",
+      "zone": "meeting",
+      "price": 960,
+      "minChapter": 2,
+      "seats": 3,
+      "upgradeFrom": [
+        "whiteboard"
+      ]
+    },
+    {
+      "id": "espresso-bar",
+      "name": "意式咖啡吧",
+      "nameEn": "Espresso bar",
+      "zone": "lounge",
+      "price": 520,
+      "minChapter": 1,
+      "seats": 0,
+      "upgradeFrom": [
+        "coffee"
+      ]
+    },
+    {
+      "id": "nap-pod",
+      "name": "午睡舱",
+      "nameEn": "Nap pod",
+      "zone": "lounge",
+      "price": 1350,
+      "minChapter": 2,
+      "seats": 0,
+      "upgradeFrom": [
+        "sofa"
+      ]
+    },
+    {
+      "id": "rice-cooker",
+      "name": "饭团电锅",
+      "nameEn": "Rice maker",
+      "zone": "lounge",
+      "price": 220,
+      "minChapter": 0,
+      "seats": 0
+    },
+    {
+      "id": "cat-tree",
+      "name": "喵喵爬架",
+      "nameEn": "Cat tree",
+      "zone": "lounge",
+      "price": 220,
+      "minChapter": 0,
+      "seats": 0
+    },
+    {
+      "id": "mini-node",
+      "name": "静音边缘算力盒",
+      "nameEn": "Silent mini node",
+      "zone": "server",
+      "price": 600,
+      "minChapter": 0,
+      "seats": 0,
+      "upgradeFrom": [
+        "server"
+      ]
+    },
+    {
+      "id": "gpu-rack",
+      "name": "风冷四卡柜",
+      "nameEn": "Air-cooled GPU rack",
+      "zone": "server",
+      "price": 2800,
+      "minChapter": 1,
+      "seats": 0,
+      "upgradeFrom": [
+        "server",
+        "mini-node"
+      ]
+    },
+    {
+      "id": "liquid-rack",
+      "name": "静音液冷柜",
+      "nameEn": "Liquid-cooled rack",
+      "zone": "server",
+      "price": 7200,
+      "minChapter": 2,
+      "seats": 0,
+      "upgradeFrom": [
+        "gpu-rack"
+      ]
+    },
+    {
+      "id": "quantum-cluster",
+      "name": "超算机柜",
+      "nameEn": "Quantum cluster",
+      "zone": "server",
+      "price": 16500,
+      "minChapter": 3,
+      "seats": 0,
+      "upgradeFrom": [
+        "liquid-rack"
+      ]
+    }
+  ],
+  "harnesses": [
+    {
+      "id": "dsh",
+      "name": "DSH",
+      "alias": "省流管线",
+      "aliasEn": "Direct link",
+      "effect": "云与本地耗量 −12%",
+      "effectEn": "12% fewer tokens & compute units",
+      "rp": 4,
+      "chapter": 1,
+      "reputation": 15,
+      "requires": [],
+      "cost": 420
+    },
+    {
+      "id": "qoder",
+      "name": "Qoder",
+      "alias": "结构化拆题手账",
+      "aliasEn": "Planning notes",
+      "effect": "澄清 +10%，规划少 1 人损耗，管理软件改为产出 +4%",
+      "effectEn": "+10% clarification, one less coordination penalty or +4% output with Management",
+      "rp": 5,
+      "chapter": 1,
+      "reputation": 0,
+      "requires": [],
+      "cost": 480
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "alias": "持久沙箱执行架",
+      "aliasEn": "Persistent sandbox",
+      "effect": "续期首槽 +20%，换手免磨合，耗量 +10%",
+      "effectEn": "+20% on renewal, no handover delay, +10% usage",
+      "rp": 6,
+      "chapter": 0,
+      "reputation": 0,
+      "requires": [
+        "autotest"
+      ],
+      "cost": 650
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "alias": "宪章逐行审校夹",
+      "aliasEn": "Review folder",
+      "effect": "检出 +18%，修补 −2 WP，质量下界 +3",
+      "effectEn": "+18% detection, −2 WP repair, +3 quality floor",
+      "rp": 8,
+      "chapter": 0,
+      "reputation": 0,
+      "requires": [
+        "explain",
+        "autotest"
+      ],
+      "cost": 750
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "alias": "极光并发调度架",
+      "aliasEn": "Aurora scheduler",
+      "effect": "速度 +0.15，热点剖析加倍",
+      "effectEn": "+0.15 speed, double profiling",
+      "rp": 9,
+      "chapter": 3,
+      "reputation": 22,
+      "requires": [
+        "multiagent"
+      ],
+      "cost": 880
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "alias": "开源快刀",
+      "aliasEn": "Open tools",
+      "effect": "本地首槽产出 +18%",
+      "effectEn": "+18% first-slot local output",
+      "rp": 6,
+      "chapter": 0,
+      "reputation": 0,
+      "requires": [
+        "vllm",
+        "versioncontrol"
+      ],
+      "cost": 600
+    }
+  ],
+  "policies": [
+    {
+      "id": "weekend",
+      "pair": "time",
+      "name": "温暖双休",
+      "nameEn": "Free weekends",
+      "effect": "周末晚间不加班。周六上午前生效，周一心情 +12、压力 −15，白天产出 +10%",
+      "effectEn": "No weekend overtime. Start by Sat AM for +12 mood, −15 stress and +10% Monday daytime work."
+    },
+    {
+      "id": "sprint",
+      "pair": "time",
+      "name": "午后冲刺",
+      "nameEn": "Afternoon sprint",
+      "effect": "周一至周五下午产出 +7%，每人额外消耗 2 精力",
+      "effectEn": "+7% output on weekday afternoons, costs 2 extra energy."
+    },
+    {
+      "id": "night",
+      "pair": "power",
+      "name": "谷电错峰",
+      "nameEn": "Off-peak batch",
+      "effect": "全机房深夜共 3.5 WP，每单位 ¥0.05。有夜跑才在次晨降容 15%",
+      "effectEn": "3.5 WP shared overnight at ¥0.05 per unit. −15% capacity next morning only after use."
+    },
+    {
+      "id": "shared",
+      "pair": "power",
+      "name": "共享显存",
+      "nameEn": "Shared context",
+      "effect": "首槽耗量 −20%，热缓存取较高减免，3 人起协作损耗减半",
+      "effectEn": "−20% first-slot usage, best discount only. Halves large team penalties."
+    },
+    {
+      "id": "strict",
+      "pair": "review",
+      "name": "零缺陷门禁",
+      "nameEn": "Quality gate",
+      "effect": "接单工作量 +8%，单处修补 −1 WP，最低 1 WP",
+      "effectEn": "New jobs need 8% more work. Each repair saves 1 WP, minimum 1 WP."
+    },
+    {
+      "id": "solo",
+      "pair": "review",
+      "name": "单人快线",
+      "nameEn": "Solo lane",
+      "effect": "单执行者产出 +5%，质量 −2",
+      "effectEn": "One worker gets +5% output at −2 quality."
+    }
+  ],
+  "plugins": [
+    {
+      "id": "cat_linter",
+      "name": "猫爪查错器",
+      "nameEn": "Paw linter",
+      "skill": "code",
+      "season": 0
+    },
+    {
+      "id": "font_patcher",
+      "name": "缺字缝补包",
+      "nameEn": "Glyph patches",
+      "skill": "create",
+      "season": 1
+    },
+    {
+      "id": "markdown_tidy",
+      "name": "文档美容师",
+      "nameEn": "Markdown tidy",
+      "skill": "write",
+      "season": 2
+    },
+    {
+      "id": "offline_dict",
+      "name": "离线词典",
+      "nameEn": "Offline dictionary",
+      "skill": "recall",
+      "season": 3
+    },
+    {
+      "id": "pixel_ruler",
+      "name": "像素尺",
+      "nameEn": "Pixel ruler",
+      "skill": "media",
+      "season": 0
+    },
+    {
+      "id": "prompt_cards",
+      "name": "提示小卡",
+      "nameEn": "Prompt cards",
+      "skill": "reason",
+      "season": 1
+    },
+    {
+      "id": "tab_sleeper",
+      "name": "标签小憩",
+      "nameEn": "Tab sleeper",
+      "skill": "code",
+      "season": 2
+    },
+    {
+      "id": "tea_timer",
+      "name": "泡茶计时器",
+      "nameEn": "Tea timer",
+      "skill": "reason",
+      "season": 3
+    }
+  ]
+}

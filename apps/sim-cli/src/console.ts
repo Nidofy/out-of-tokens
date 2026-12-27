@@ -69,6 +69,20 @@ function renderView(v: ReturnType<typeof getViewModel>) {
 }
 export function explain(error: string): string {
     if(error==='INVALID_RESPONSE')return '请指定有效的事故处理方式、隐患和部署模式';
+    if(error==='KIT_LIMIT')return '同款最多两套。'
+    if(error==='KIT_CHAPTER')return '第 3 章起可以做第二套。'
+    if(error==='KIT_RECIPE')return '先取得图纸或满足制作条件。'
+    if(error==='KIT_LEVEL')return '28 XP 后可以装备。'
+    if(error==='KIT_OCCUPIED')return '该工具已经装备，请换一件。'
+    if(error==='KIT_LOCKED')return '周一可换装，周中新造只能填空位。'
+    if(error==='EXPERTISE_LOCKED')return '80 XP 后可以选择一次专精。'
+    if(error==='INVALID_POLICY')return '请核对法案和开关。'
+    if(error==='POLICY_LOCKED')return '请在下周一安排法案。'
+    if(error==='PLUGIN_LOCKED')return '请先研发版本管理并完成插件。'
+    if(error==='PLUGIN_WEEKEND')return '请在周末晚间或深夜制作。'
+    if(error==='PLUGIN_COMPLETE')return '这款插件已经发布。'
+    if(error==='FACILITY_CHAPTER')return '本章尚未开放这款设施。'
+    if(error==='WEEKEND_REST')return '本周实行双休，周末晚间禁止加班。'
     if(error==='SLA_SKILL')return '处理技能不足，可改派伙伴或请顾问';
     if(error==='OUT_OF_TOKENS')return '可用额度或本地算力不足';
     if (error.startsWith('REPLAY_COMMAND:'))return '回放中的命令被拒绝 ['+error+']';

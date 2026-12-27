@@ -1,0 +1,11 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  apps/dsh/host.test.ts > Authenticated route contract serves game and CAS while foreign namespaces fall through
+ FAIL  apps/dsh/host.test.ts > Host refuses foreign origin, malformed JSON and unsupported methods
+ FAIL  apps/dsh/host.test.ts > Host unload cancels incomplete request bodies and leaves neighboring routes usable
+ FAIL  apps/sim-cli/office-effects.test.ts > stored and unreserved standard stations never add output or energy effects
+ FAIL  apps/sim-cli/office-effects.test.ts > effects are optional for legacy content and invalid furniture effects are rejected
+ FAIL  apps/sim-cli/persistence-migration.test.ts > checks all compute levels, unpaid power, inventory, credentials, clock, and next chapter window
+-   "localCapacity": 600,
++   "localCapacity": 200,
+ Test Files  3 failed | 105 passed (108)
+      Tests  6 failed | 978 passed (984)

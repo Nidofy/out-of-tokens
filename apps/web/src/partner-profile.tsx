@@ -1,3 +1,4 @@
+import {levelOf} from 'oot-core';
 import type {ComponentChildren} from 'preact';
 import type {Command} from 'oot-core';
 import type {ActivityPreview,CapacityExplanation,ExperienceView,GameView} from 'oot-platform';
@@ -142,6 +143,16 @@ import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolve
      {notice&&<div class="ui2-profile-notice">{notice}</div>}
 
      <div class="ui2-profile-scroll">
+      {activeTab==='vitals'&&actor&&rel&&p.studio&&<section class="ui2-card m7-profile">
+       <b>Lv.{levelOf(rel.xp)} · {rel.xp} XP {rel.xp<28?tr('/ 28 开放工具箱','/ 28 for gear'):rel.xp<80?tr('/ 80 开放专精','/ 80 for expertise'):''}</b>
+       <label>{tr('常驻电脑桌','Preferred desk')} <select disabled={locked} value={rel.preferredSlot??'none'} onChange={e=>void life('pin',actor.id,e.currentTarget.value)}>
+        <option value="none">{tr('自动就座','Automatic')}</option>
+        {view.office!.slots.filter(x=>x.startsWith('work-')).map(x=><option key={x} value={x}>{tr('工位 ','Desk ')}{x.slice(5)}</option>)}
+       </select></label>
+       <small>{tr('下次派遣生效。会议席与在途任务保持原位。','Applies on the next assignment. Meetings and active seats stay in place.')}</small>
+       {rel.xp>=80&&<div class="button-row">{['builder','editor'].map((id,i)=><button key={id} aria-pressed={id===rel.expertise} disabled={locked||!!rel.expertise}
+         onClick={()=>void life('expertise',actor.id,id)}>{i?tr('审校 +5%','Review +5%'):tr('执行 +5%','Production +5%')}</button>)}<small>{tr('专精永久二选一','One permanent specialty')}</small></div>}
+      </section>}
       {activeTab==='vitals'&&actor&&rel&&(
        <div class="ui2-tab-pane">
         {view.absoluteSlot%4>=2&&!suppressVignettes&&(

@@ -1,16 +1,18 @@
 import {activeDemos} from './city/model.js';
 import type {Content,State,Member} from './model.js';
 import {activeJobDuos,effectiveVersion} from './campaign.js';
-import {stationEffects} from './office.js';
+import {stationDetail} from './office.js';
 import {balance,round,liquidCash} from './economy.js';
 import {previewPeriod} from './period-preview.js';
 export function explainCapacity(s:State,c:Content,actorId:string){
  const actor=s.actors.find(a=>a.id===actorId);if(!actor)throw Error('UNKNOWN_ACTOR');
- const context=effectiveVersion(s,c,actor).context,plan=previewPeriod(s,c);
- const stations=s.jobs.flatMap(j=>{const m=j.team.find(m=>m.character===actorId);if(!m||!['accepted','working','waiting','review'].includes(j.status))return [];const effect=stationEffects(s,c,actorId,j.id,m.role);return [{jobId:j.id,stationId:effect.station===null?null:s.campaign?.office?.reservations[actorId]?.item??null,efficiency:effect.efficiency,energyCost:effect.energyCost}];});
+ const seat=s.campaign?.office?.reservations[actorId];
+ const context=effectiveVersion(s,c,actor).context+(seat?stationDetail(s,c,actorId,seat.job,'worker').context:0),plan=previewPeriod(s,c);
+ const present=(job:string)=>new Set(plan.working.filter(f=>f.jobId===job).map(f=>f.actorId!));
+ const stations=s.jobs.flatMap(j=>{const m=j.team.find(m=>m.character===actorId);if(!m||!['accepted','working','waiting','review'].includes(j.status))return [];const effect=stationDetail(s,c,actorId,j.id,m.role,present(j.id));return [{jobId:j.id,stationId:effect.station===null?null:s.campaign?.office?.reservations[actorId]?.item??null,efficiency:effect.efficiency,energyCost:effect.energyCost}];});
  for(const {demo} of activeDemos(s)){
   if(!demo.team.some(m=>m.character===actorId))continue;
-  const effect=stationEffects(s,c,actorId,demo.id,'worker');
+  const effect=stationDetail(s,c,actorId,demo.id,'worker',present(demo.id));
   stations.push({jobId:demo.id,stationId:effect.station===null?null:s.campaign?.office?.reservations[actorId]?.item??null,efficiency:effect.efficiency,energyCost:effect.energyCost});
  }
  return {actorId,context,load:actor.load,overloaded:actor.load>context,stations,activeEfficiency:Math.max(0,...stations.filter(x=>plan.working.some(f=>f.actorId===actorId&&f.jobId===x.jobId)).map(x=>x.efficiency))};
