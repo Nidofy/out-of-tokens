@@ -1,0 +1,118 @@
+[
+  {
+    "width": 390,
+    "seed": 710011,
+    "job": "handover:0",
+    "without": 81,
+    "with": 79,
+    "mood": 10,
+    "energy": 20,
+    "bill": {
+      "slot": 78,
+      "job": "handover:0",
+      "character": "qwen",
+      "mode": "local",
+      "units": 56.56,
+      "quota": 0,
+      "purchased": 0,
+      "electricity": 5.66,
+      "role": "reviewer",
+      "scan": true,
+      "versionName": "Qwen 2.5"
+    },
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "checks": [
+      {
+        "slot": 78,
+        "commands": 213,
+        "status": "pre-review",
+        "hash": "a88c4626253ff8d7ae786a586451aeabab59bd4260853871a4a8285dc56e4c42"
+      },
+      {
+        "slot": 78,
+        "commands": 214,
+        "status": "pre-review",
+        "hash": "526e26d2646e2b09f7bd062b0e424025d3204c5d6c90d0cfe6a1d15ff883e7ef"
+      },
+      {
+        "slot": 78,
+        "commands": 214,
+        "status": "pre-review",
+        "hash": "526e26d2646e2b09f7bd062b0e424025d3204c5d6c90d0cfe6a1d15ff883e7ef"
+      },
+      {
+        "slot": 79,
+        "commands": 215,
+        "status": "review",
+        "hash": "c9d9b8d9d403c3448d36d8be8f6dd88a4a6f33507e08356eb94d22e7a92d94ea"
+      }
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "width": 1280,
+    "seed": 710011,
+    "job": "handover:0",
+    "without": 81,
+    "with": 79,
+    "mood": 10,
+    "energy": 20,
+    "bill": {
+      "slot": 78,
+      "job": "handover:0",
+      "character": "qwen",
+      "mode": "local",
+      "units": 56.56,
+      "quota": 0,
+      "purchased": 0,
+      "electricity": 5.66,
+      "role": "reviewer",
+      "scan": true,
+      "versionName": "Qwen 2.5"
+    },
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "checks": [
+      {
+        "slot": 78,
+        "commands": 213,
+        "status": "pre-review",
+        "hash": "a88c4626253ff8d7ae786a586451aeabab59bd4260853871a4a8285dc56e4c42"
+      },
+      {
+        "slot": 78,
+        "commands": 214,
+        "status": "pre-review",
+        "hash": "526e26d2646e2b09f7bd062b0e424025d3204c5d6c90d0cfe6a1d15ff883e7ef"
+      },
+      {
+        "slot": 78,
+        "commands": 214,
+        "status": "pre-review",
+        "hash": "526e26d2646e2b09f7bd062b0e424025d3204c5d6c90d0cfe6a1d15ff883e7ef"
+      },
+      {
+        "slot": 79,
+        "commands": 215,
+        "status": "review",
+        "hash": "c9d9b8d9d403c3448d36d8be8f6dd88a4a6f33507e08356eb94d22e7a92d94ea"
+      }
+    ],
+    "errors": [],
+    "warnings": []
+  }
+]

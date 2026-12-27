@@ -78,11 +78,9 @@ export class GameSession implements ExperienceSession, CityExperience {
     } {
         if (this.commandsLocked) return { error: 'SESSION_SWITCHING', events: [] };
         // Inspect all own keys before structuredClone can erase symbols or hidden fields.
-        const strict = command?.type === 'city' || command?.type === 'campaign';
-        const input = strict ? command : structuredClone(command);
-        const result = dispatchCommand(this.state, input, this.content);
+        const result = dispatchCommand(this.state, command, this.content);
         if (!result.error) {
-            const captured = strict ? structuredClone(input) : input;
+            const captured = structuredClone(command);
             this.experience.observe(this.state,result,captured,this.content);
             this.state = result.state;
             if (result.events.some(e => e.type === 'Restarted')) this.lineage = globalThis.crypto.randomUUID();

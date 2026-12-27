@@ -1,5 +1,6 @@
 import {useLayoutEffect,useRef,useState} from 'preact/hooks';
-import type {CityPublicView} from 'oot-platform';
+import {rigId} from './art/appearance.js';
+import type {GameView,CityPublicView} from 'oot-platform';
 import {resolveAvatarArt,resolveExpressionAvatarArt} from './art/portrait-resolver.js';
 import messages from '../../../content/campaign/city-i18n-v4.json';
 import {names} from './presentation.js';
@@ -13,7 +14,7 @@ export interface LeadProps {
     locked:boolean;
     respond:(choice:LeadChoice,origin:HTMLButtonElement)=>boolean|void|Promise<boolean|void>;
 }
-export function LeadMessage({note,english}:{note:LeadProps|undefined;english:boolean}){
+export function LeadMessage({view,note,english}:{view:GameView;note:LeadProps|undefined;english:boolean}){
     // Keep the slot mounted when its action removes the last button.
     const pending=useRef<LeadChoice|null>(null),inspect=useRef<HTMLButtonElement>(null),receipt=useRef<HTMLParagraphElement>(null);
     const lastLeadId=useRef<string|null>(null);
@@ -38,7 +39,7 @@ export function LeadMessage({note,english}:{note:LeadProps|undefined;english:boo
     const text=phrase('window-'+lead.actorVersion,english);
     return <aside class="metro-letter" data-message={lead.leadId} data-kept={lead.kept}>
         <div class="metro-letter-body">
-            <CrewPortrait id={lead.actorId} mood="happy"/>
+            <CrewPortrait view={view} id={lead.actorId} mood="happy"/>
             <div><b>{who(lead.actorId)} · {phrase('window-title',english)}</b>
                 {!lead.kept&&<p>{text}</p>}
                 <small>{lead.kept?tr('已保留','Saved for later'):tr('了解项目不会派人','Viewing does not assign anyone')}
@@ -55,8 +56,8 @@ export function LeadMessage({note,english}:{note:LeadProps|undefined;english:boo
 }
 
 const money=(cents:number)=>'¥'+(cents/100).toFixed(2);
-type DigestProps={city:CityPublicView;english:boolean;title:(id:string)=>string;open:(id:string,origin:HTMLButtonElement)=>void};
-export function CityDigest({city,english,title,open}:DigestProps){
+type DigestProps={view:GameView;city:CityPublicView;english:boolean;title:(id:string)=>string;open:(id:string,origin:HTMLButtonElement)=>void};
+export function CityDigest({view,city,english,title,open}:DigestProps){
     const w=city.lastWeek,assets=city.assets??[],tr=(zh:string,en:string)=>english?en:zh;
     if(!w&&!assets.length)return null;
     const h=w?.highlight,story=w?.story;
@@ -78,7 +79,7 @@ export function CityDigest({city,english,title,open}:DigestProps){
             <p>{tr('城市客户 ','City clients ')}{w.clients} · {tr('准时履约 ','On time ')}{w.onTime} · {tr('休息 ','Rest ')}{w.restSlots} · {tr('加班 ','Overtime ')}{w.overtimeSlots}{tr(' 人槽',w.overtimeSlots===1?' person-slot':' person-slots')}</p>
             {!!w.contributors.length&&<small>{tr('本周参与 · ','Contributors · ')}{w.contributors.map(who).join(' · ')}</small>}
             {story&&<div class="metro-letter-body" data-week-story={story.key}>
-                <CrewPortrait id={story.actorId} mood="happy"/>
+                <CrewPortrait view={view} id={story.actorId} mood="happy"/>
                 <div><b>{who(story.actorId)} · {tr('槽 ','Slot ')}{story.slot}</b><p>{phrase(story.key,english)}</p></div>
             </div>}
             {!!w.directions.length&&<div class="metro-tags" aria-label={tr('本周经营方向','This week’s focus')}>
@@ -99,7 +100,8 @@ export function crewPortraitChain(id:string,mood:'focused'|'flustered'|'happy'='
     return expr===base?[base]:[expr,base];
 }
 
-export function CrewPortrait({id,mood='focused'}:{id:string;mood?:'focused'|'flustered'|'happy'}){
+export function CrewPortrait({view,id:actor,mood='focused'}:{view:GameView;id:string;mood?:'focused'|'flustered'|'happy'}){
+    const id=rigId(view,actor);
     const chain=crewPortraitChain(id,mood);
     return <PortraitSources key={id+':'+mood+':'+chain.join('|')} chain={chain}/>;
 }

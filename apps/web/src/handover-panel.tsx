@@ -20,7 +20,7 @@ export function RoutePicker({job,english,locked,route,choose}:Props){
     const h=job.handover,t=copy(english);
     if(h?.kind!=='legacy'||h.route)return null;
     return <section class="handover-note" data-route={route??'none'}>
-        <h3>{t('书店交接簿','Handover ledger')} · {t('底子分','Baseline')} {h.baseline}</h3>
+        <h3>{t('书店交接簿','Handover ledger')} · {t('底子分','Baseline')} {h.baseline} · {t('悬赏池','Bounty pool')} {cash(h.bountyPool)}</h3>
         <div class="audit-grid">
             <button disabled={locked} aria-pressed={route==='audit'} onClick={()=>choose('audit')}>
                 <b>{t('审计深扫','Audit')}</b>
@@ -71,6 +71,13 @@ function ScanDesk({job,english:en,locked,send,close,closePanel,messages}:Props){
                 </option>)}
             </select>
         </label>}
+        {choice?.overtime&&<div class="audit-extra">
+            <strong>{t('今晚加班','Overtime tonight')} · {t('交付槽','Deliver at')} {choice.overtime.bill.finish} · {cash(choice.overtime.bill.base.total)}</strong>
+            <small>{t('确认即扣心情','Mood cost now')} −{choice.overtime.mood} · {t('深扫','Scan')} −{choice.overtime.energy} {t('精力','energy')} · {choice.overtime.units} {choice.mode==='cloud'?'T':'U'}</small>
+            <button data-audit-overtime disabled={locked} onClick={()=>void send({type:'overtime',character:choice.character})}>
+                {t('安排本槽加班，再预约深扫','Commit overtime, then book scan')}
+            </button>
+        </div>}
         {choice?.bill&&<small>{t('工作槽','Shift')} {choice.slot} · −{choice.energy} {t('精力','energy')} · {t('清除','Clear')} {choice.count} · {t('推理 ≥ 8 或 Claude Code 一次清完','Reason ≥ 8 or Claude Code clears all')}</small>}
         <div class="audit-grid">
             <Estimate en={en} bill={h.now!} scan={false}/>

@@ -265,12 +265,12 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
             <div class="metro-hero-meta"><b>{tr('本周','This week')} · {city.week.trendKeys.map(L).join(' · ')||'—'}</b>
             <small>{tr('下周','Next week')} · {city.week.nextWeekKeys.map(L).join(' · ')||'—'}</small></div>
         </header>
-        <LeadMessage english={english} note={city.lead?{lead:city.lead,locked,respond:(choice,origin)=>{
+        <LeadMessage view={view} english={english} note={city.lead?{lead:city.lead,locked,respond:(choice,origin)=>{
             const lead=city.lead!;
             if(lead.kept){choose(lead.tenderId,origin);return true;}
             return run({type:'city',action:'respond-lead',leadId:lead.leadId,expectedVersion:lead.leadVersion,choice},origin);
         }}:undefined}/>
-        <CityDigest city={city} english={english} title={L} open={choose}/>
+        <CityDigest view={view} city={city} english={english} title={L} open={choose}/>
         <div class="metro-grid">
             <section class="metro-sheet metro-tasks">
                 <h3><Icon name="briefcase"/><span>{tr('最近截止','Due next')}</span></h3>
@@ -457,7 +457,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                         <small>{focus==='coffee-chat'?tr('了解预算区间','Estimate the budget range'):focus==='market-research'?
                             tr('了解同行近期负载与公开履约','Check rival workload and public deliveries'):
                             tr('了解方案偏好与验收样例','Learn the preferred approach and acceptance sample')}</small>
-                        <div class="metro-pair"><CrewPortrait id={draft.scout} mood={intel.legal?'focused':'flustered'}/>{actor('scout',tr('派出伙伴','Researcher'))}</div>
+                        <div class="metro-pair"><CrewPortrait view={view} id={draft.scout} mood={intel.legal?'focused':'flustered'}/>{actor('scout',tr('派出伙伴','Researcher'))}</div>
                         {timing&&intel.legal&&<p>{tr('报告返回槽 ','Report at slot ')}{timing.reportAt} · {tr('剩余工作槽 ','Work slots left ')}{timing.remainingWorkSlots}
                             {timing.earliestReadySlot!==null&&<small>{tr('按当前安排，预计最早完成槽 ','Earliest expected completion at slot ')}{timing.earliestReadySlot}</small>}</p>}
                         {preview(intel)}
@@ -520,8 +520,8 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                                 tr('只预填可用成员与算力模式，不会派工或投标。','Fills available workers and modes only. No assignment or bid.')}
                         </small>
                     </div>}
-                    <div class="metro-pair"><CrewPortrait id={draft.first} mood={demoMood}/>{actor('first',tr('执行人','Worker'))}{mode('mode')}</div>
-                    <div class="metro-pair">{draft.second&&<CrewPortrait id={draft.second} mood={demoMood}/>}{actor('second',tr('第二位执行人','Second worker'),true)}{draft.second&&mode('otherMode')}</div>
+                    <div class="metro-pair"><CrewPortrait view={view} id={draft.first} mood={demoMood}/>{actor('first',tr('执行人','Worker'))}{mode('mode')}</div>
+                    <div class="metro-pair">{draft.second&&<CrewPortrait view={view} id={draft.second} mood={demoMood}/>}{actor('second',tr('第二位执行人','Second worker'),true)}{draft.second&&mode('otherMode')}</div>
                     {quote}
                 </section>}
                 {creating&&<section class="metro-sheet metro-estimate">
@@ -561,7 +561,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                         {row.partners&&!row.duoReply&&<p data-partners={row.partners.id}>{row.partners.actors.map(a=>person(a.actorId)).join(' + ')}
                             {' · '}{creating||bid||hearing||row.status==='submitted'?tr('共同制作。两人一起答辩可补充一次证明。','Co-created. Present together for a one-time evidence bonus.'):tr('共同制作','Co-created')}</p>}
                         {row.duoReply&&<div class="metro-letter-body" data-partner-spoke>
-                            <CrewPortrait id={row.duoReply.actorId} mood="happy"/>
+                            <CrewPortrait view={view} id={row.duoReply.actorId} mood="happy"/>
                             <div><b>{person(row.duoReply.actorId)} · {tr('第 ','Round ')}{row.duoReply.round}{tr(' 问','')} · D +1</b><p>{L(row.duoReply.key)}</p></div>
                         </div>}
                         {cost.offlineRun&&<p data-offline-run>{tr('离线运行记录已验证','Offline run verified')}</p>}
@@ -569,7 +569,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                         <p>{personSlots(cost.actorSlots)} · {money(cost.spentCents)} · {cost.quotaUsed} T</p>
                     </>}
                     <small>{tr('本地容量','Local capacity')} {view.localCapacity} U · {tr('云端余额','Cloud balance')} {view.quota} + {view.purchased} T</small>
-                    {demoStops.map((f,i)=><p class="metro-warn metro-stop-row" key={i}>{f.actorId&&<CrewPortrait id={f.actorId} mood="flustered"/>}<span>{resolveReasonCopy(f.reason,english)} · {person(f.actorId??'')} · {tr('缺少 ','Short by ')}{f.amount} {f.unit==='quota'?'T':'U'}</span></p>)}
+                    {demoStops.map((f,i)=><p class="metro-warn metro-stop-row" key={i}>{f.actorId&&<CrewPortrait view={view} id={f.actorId} mood="flustered"/>}<span>{resolveReasonCopy(f.reason,english)} · {person(f.actorId??'')} · {tr('缺少 ','Short by ')}{f.amount} {f.unit==='quota'?'T':'U'}</span></p>)}
                     {ledger.length>0&&<details><summary>{tr('近期样机流水','Recent demo usage')}</summary>{ledger.map((x,i)=><p key={i}>{slot}{x.slot} · {person(x.character)} · {x.units} {x.mode==='local'?'U':'T'} · ¥{x.electricity.toFixed(2)}</p>)}</details>}
                     {bid&&quotePlan&&<>
                         {row.submittedPricePermille!==undefined&&<p data-current-price>{tr('已投报价','Submitted quote')} · {row.submittedPricePermille}‰ · {sealed&&money(sealed.feeCents)}</p>}
@@ -584,7 +584,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                     {hearing.delta!==undefined&&<small>{tr('已累计答辩分','Hearing points so far')} {signed(hearing.delta)}</small>}
                     {hearing.attending&&<p>{tr('本槽沿用原出席人，不重复扣精力。','Same speakers this slot. No extra energy charge.')}</p>}
                     <b>{tr('自动书面回复槽 ','Automatic written reply at ')}{hearing.autoWrittenAt} · {hearing.autoWrittenAt-city.slot}{tr(' 槽后',hearing.autoWrittenAt-city.slot===1?' slot left':' slots left')}</b>
-                    <div class="metro-pair"><CrewPortrait id={draft.speaker} mood={speakerMood}/>{actor('speaker',tr('主讲','Speaker'))}{draft.lead&&<CrewPortrait id={draft.lead} mood={speakerMood}/>}{actor('lead',tr('搭档','Partner'),true)}</div>
+                    <div class="metro-pair"><CrewPortrait view={view} id={draft.speaker} mood={speakerMood}/>{actor('speaker',tr('主讲','Speaker'))}{draft.lead&&<CrewPortrait view={view} id={draft.lead} mood={speakerMood}/>}{actor('lead',tr('搭档','Partner'),true)}</div>
                     {defenseRows.map(({optionId,args,p})=><article class="metro-answer" key={optionId}>
                         <b>{L(optionId)}</b>
                         {p.signability?.speaker&&<small>{person(p.signability.speaker.actorId)} · {L(p.signability.speaker.key)}</small>}
@@ -600,7 +600,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                 {receipt&&<section class="metro-sheet metro-receipt" data-result={receipt.outcome}>
                     <div class="metro-seal-row">
                         <span class="metro-seal" data-event={receipt.eventId} data-just-signed={justSignedId===row.tenderId?'true':undefined}>{(receipt.outcome==='signed'||receipt.outcome==='fulfilled')&&<SafeImg src={stampSealCrestArt} className="metro-seal-crest" ariaHidden/>}<span>{L(receipt.outcome)}</span></span>
-                        {fulfilledActor&&<CrewPortrait id={fulfilledActor} mood="happy"/>}
+                        {fulfilledActor&&<CrewPortrait view={view} id={fulfilledActor} mood="happy"/>}
                     </div>
                     {receipt.outcome==='not-selected'&&receipt.actionableKeys[0]&&<p>{tr('下次可改进 · ','For next time · ')}{L(receipt.actionableKeys[0])}</p>}
                     <small>{tr('已投入','Spent')} · {personSlots(receipt.cost.actorSlots)} · {money(receipt.cost.spentCents)} · {receipt.cost.quotaUsed} T</small>

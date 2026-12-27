@@ -721,7 +721,7 @@ export function AlphaApp(){
      }
      return true;
     }}:undefined}
-    gptLook={rigId(view,'gpt')}
+    view={view}
     threads={livingView.threads}
     readIds={readThreadIds}
     onMarkRead={tid=>{const next=appCbRef.current.markThreadRead(uiStore,game.lineageId,tid);setReadThreadIds(new Set(next));}}
@@ -810,7 +810,7 @@ export function AlphaApp(){
       <details class="work-board" open>
        <summary>{tr('工作看板','Work board')} · {view.jobs.filter(j=>['pre-review','hotspot','accepted','working','waiting','review'].includes(j.status)).length} {tr('进行中','active')}</summary>
        <p>{tr('空闲伙伴','Available')}: {view.actors.filter(a=>!a.busy&&a.location!=='expedition').map(a=>names[a.id]).join(' · ')||'—'}</p>
-       {view.jobs.filter(j=>['pre-review','hotspot','accepted','working','waiting','review'].includes(j.status)).sort((a,b)=>Number(b.status==='review')-Number(a.status==='review')||a.deadline-b.deadline).map(j=><button key={j.id} onClick={()=>setJobId(j.id)}><b>{english?j.titleEn:j.title}</b><small>{tr(({accepted:'待派遣',working:'执行中',waiting:'等下一期',review:'待验收'} as Record<string,string>)[j.status]!,j.status)} · {j.progress}/{j.work} WP</small></button>)}
+       {view.jobs.filter(j=>['pre-review','hotspot','accepted','working','waiting','review'].includes(j.status)).sort((a,b)=>Number(b.status==='review')-Number(a.status==='review')||a.deadline-b.deadline).map(j=><button key={j.id} onClick={()=>setJobId(j.id)}><b>{english?j.titleEn:j.title}</b><small>{tr(({accepted:'待派遣',working:'执行中',waiting:'等下一期',review:'待验收','pre-review':'待封版',hotspot:'待选热点方案'} as Record<string,string>)[j.status]!,j.status)} · {j.progress}/{j.work} WP</small></button>)}
       </details>
       <Onboarding surface="drawer" isolated={!!game.lab} view={view} experience={experienceView} lineageId={game.lineageId} uiStore={uiStore} english={english} openJob={setJobId} openPanel={id=>{setPanel(id);if(id==='jobs')setJobFilter('posted');}} openFinance={()=>{setHud(null);setStudioTab('finance');setPanel('studio');}}/>
      </div>

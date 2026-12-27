@@ -7,11 +7,13 @@ type Memory=NonNullable<NonNullable<MigrationSnapshot['v2']>['memory']>;
 const nodes=['accept','assign','advance','deliver','clarify','rest','bill'] as const;
 type Node=typeof nodes[number];
 export class ExperienceProjection {
+    private worked=new Set<string>();
     private learned=new Set<Node>();
     private contributions=new Map<string,Map<string,{roles:Set<string>;names:Set<string>}>>();
     private receipts:ExperienceView['receipts']=[];
     constructor(memory?:Memory){
         if(!memory)return;
+        for(const id of memory.worked??[])this.worked.add(id);
         this.receipts=structuredClone(memory.receipts) as ExperienceView['receipts'];
         for(const receipt of this.receipts){
             if(!Number.isSafeInteger(receipt.occurrence)||typeof receipt.jobId!=='string'||
@@ -23,12 +25,25 @@ export class ExperienceProjection {
         }
     }
     capture():Memory{
-        return {learned:[...this.learned],receipts:structuredClone(this.receipts),
+        return {worked:[...this.worked],learned:[...this.learned],receipts:structuredClone(this.receipts),
             open:[...this.contributions].map(([key,list])=>[key,[...list].map(([id,r])=>[id,[...r.roles],[...r.names]])])};
     }
     observe(before:State,result:Result,command:Command,content:Content) {
         if(result.error)return;
-        if(result.events.some(e=>e.type==='Restarted')){this.learned.clear();this.contributions.clear();this.receipts=[];return;}
+        if(result.events.some(e=>e.type==='Restarted')){this.worked.clear();this.learned.clear();this.contributions.clear();this.receipts=[];return;}
+        // Frozen source engines predate the weekly roster. Include productive
+        // actions with no resource bill, as well as research and city attendance.
+        if(Math.floor(before.absoluteSlot/28)!==Math.floor(result.state.absoluteSlot/28))this.worked.clear();
+        else {
+            if(command.type==='clarify'||(command.type==='respond'&&command.method!=='vendor')){
+                if(command.character)this.worked.add(command.character);
+            }
+            if(command.type==='campaign'&&['study','train','align','expedition','develop'].includes(command.action))
+                this.worked.add(command.id);
+            for(const [id,lock] of Object.entries(result.state.campaign?.city?.attendance??{}))
+                if(lock.until>before.absoluteSlot&&lock.until!==before.campaign?.city?.attendance?.[id]?.until)
+                    this.worked.add(id);
+        }
         if(['accept','assign','advance','deliver','clarify'].includes(command.type))this.learned.add(command.type as Node);
         const resources=result.state.resources.slice(before.resources.length);
         for(const resource of resources) {

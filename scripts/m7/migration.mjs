@@ -25,6 +25,7 @@ const supervisor=[...gpt,{type:'accept',job:'76-3'},{type:'assign',job:'76-3',te
 const two=[...down,...read,next,next,next,...read,op('unlock','kimi.k2')];
 const demo=[...before,...grade('kimi','kimi.k2'),next,{type:'city',action:'start-demo',tenderId:'city:1:1',expectedVersion:1,tier:'standard',style:'local',team:[{character:'kimi',role:'worker',mode:'local'}]}];
 const scenarios=[
+    ['study-shift',prefix.slice(0,182)],['week-reset',step([...bonus],1)],
     ['unrecruited',[]],['base-only',prefix],['paid-downgrade',down],['training',train],['trained',bonus],
     ['review',step([...to74],3)],['computer',supervisor],['two-upgrades',two],['demo',demo]
 ];
@@ -61,6 +62,17 @@ await withOriginal(data.source,async (exportGame,row)=>{
         const before=versions(old),after=versions(s);
         const bonus=p=>Object.fromEntries(Object.entries(p.relations).filter(([,r])=>Object.keys(r.bonuses).length||r.training)
             .map(([id,r])=>[id,{training:r.training,bonuses:r.bonuses}]));
+        if(name==='study-shift'){
+            assert.equal(s.absoluteSlot,67);
+            assert(!s.resources.some(r=>r.character==='claude'));
+            assert(p.duty.worked.includes('claude'));
+            const cmd={type:'staff',action:'roster',front:p.duty.front.filter(id=>id!=='claude'),aides:['claude']};
+            assert.equal(dispatchCommand(s,cmd,c).error,'WEEK_CONFLICT');
+        }
+        if(name==='week-reset'){
+            assert.equal(s.absoluteSlot,85);
+            assert(!p.duty.worked.includes('claude'));
+        }
         if(name==='unrecruited'){
             assert(!after.claude&&p.unlocked.includes('claude.sonnet_35'));
             assert(!p.invitations.length);
@@ -106,7 +118,7 @@ await withOriginal(data.source,async (exportGame,row)=>{
             store('computer-source.json',text);
         }
         if(name==='review'||name==='training'||name==='two-upgrades')store(name+'-source.json',text);
-        const item={name,prefixLength:commands.length?prefix.length:0,tail:commands.slice(prefix.length),
+        const item={name,prefixLength:Math.min(commands.length,prefix.length),worked:p.duty.worked,tail:commands.slice(prefix.length),
             sourceTextHash:v.sourceTextHash,sourceStateHash:hash(old),targetStateHash:hash(s),reimport:hash(two.state),
             chapter:p.chapter,slot:s.absoluteSlot,before,after,paidBefore:old.campaign.researchedVersions,paidAfter:p.researchedVersions,
             invitations:p.invitations,roster:p.runRosterIds,front:p.duty.front,office:rooms(s),

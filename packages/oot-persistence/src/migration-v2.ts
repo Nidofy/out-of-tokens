@@ -21,7 +21,7 @@ function validateOrigin(s:State,snap:MigrationSnapshot,v:MigrationV2){
     need([v.sourceTextHash,v.sourceStateHash].every(x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x)));
     if(row.mapping===3){
         const source=v.fullState;
-        need(v.memory&&Array.isArray(v.memory.receipts)&&Array.isArray(v.memory.learned)&&Array.isArray(v.memory.open));
+        need(v.memory&&Array.isArray(v.memory.worked)&&v.memory.worked.every(id=>source?.actors.some(a=>a.id===id))&&Array.isArray(v.memory.receipts)&&Array.isArray(v.memory.learned)&&Array.isArray(v.memory.open));
         need(source?.campaign&&source.engineVersion===row.sourceEngine&&source.contentVersion===row.sourceContent&&
             source.seed===snap.seed&&source.cash===snap.cash&&source.absoluteSlot===v.sourceAbsoluteSlot&&v.resets.length===0);
         return;
@@ -71,7 +71,7 @@ function remap(c:Content,actors:{version:string}[],unlocked:string[],
     }
     for(let i=0;i<unlocked.length;i++)unlocked[i]=alias(c,unlocked[i]!);
 }
-function familyCarry(s:State,c:Content){
+function familyCarry(s:State,c:Content,worked:string[]=[]){
     const p=s.campaign!,families=c.campaign?.families;
     if(!families)return;
     const oldIds=Object.keys(families.familyId).filter(id=>families.familyId[id]===id);
@@ -95,8 +95,8 @@ function familyCarry(s:State,c:Content){
     }
     if(!p.duty){
         startDuty(s);
-        p.duty!.worked=[...new Set(s.resources.filter(r=>!r.automatic&&Math.floor(r.slot/28)===Math.floor(s.absoluteSlot/28))
-            .map(r=>r.character).filter(id=>s.actors.some(a=>a.id===id)))];
+        p.duty!.worked=[...new Set([...worked,...s.resources.filter(r=>!r.automatic&&Math.floor(r.slot/28)===Math.floor(s.absoluteSlot/28))
+            .map(r=>r.character).filter(id=>s.actors.some(a=>a.id===id))])];
     }
 }
 
@@ -216,7 +216,7 @@ function carryCampaign(c:Content,fresh:State,verified:State,memory?:MigrationV2[
         }
         migrateStudio(s);
     }
-    familyCarry(s,c);
+    familyCarry(s,c,memory?.worked);
     need(s.jobs.every(j=>c.commissions.some(t=>t.id===j.template)));
     return s;
 }

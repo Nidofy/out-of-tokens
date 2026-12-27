@@ -36,14 +36,14 @@ const ids=(xs:unknown):xs is string[]=>Array.isArray(xs)&&xs.length<=26&&
     Object.getPrototypeOf(xs)===Array.prototype&&Reflect.ownKeys(xs).length===xs.length+1&&
     Array.from({length:xs.length},(_,i)=>Object.getOwnPropertyDescriptor(xs,String(i))).every(d=>
         d?.enumerable&&'value' in d&&typeof d.value==='string'&&d.value.length>0);
-function exact(input:Record<string,unknown>,keys:string[]){
+export function exact(input:Record<string,unknown>,keys:string[],error='INVALID_ROSTER'){
     need([Object.prototype,null].includes(Object.getPrototypeOf(input))&&Reflect.ownKeys(input).length===keys.length&&
-        keys.every(k=>{const d=Object.getOwnPropertyDescriptor(input,k);return d?.enumerable&&'value' in d;}));
+        keys.every(k=>{const d=Object.getOwnPropertyDescriptor(input,k);return d?.enumerable&&'value' in d;}),error);
 }
 export function parseLesson(input:unknown):Lesson{
     need(input&&typeof input==='object'&&!Array.isArray(input),'INVALID_LESSON');
     const v=input as Record<string,unknown>;
-    exact(v,['mentor','student']);
+    exact(v,['mentor','student'],'INVALID_LESSON');
     need(typeof v.mentor==='string'&&typeof v.student==='string','INVALID_LESSON');
     return {mentor:v.mentor,student:v.student};
 }
@@ -190,6 +190,7 @@ export function mentorDelivery(s:State,c:Content,j:Job,pair:Lesson){
     need(lessonPossible(s,c,j,pair),'INVALID_LESSON');
     need(mentor.energy>=3,'TIRED');
     mentor.energy-=3;
+    s.campaign!.relations[pair.student]!.xp+=6;
     teach(s,pair);
 }
 /** The one-time conversation is presentation only. No RNG, slot or payout. */

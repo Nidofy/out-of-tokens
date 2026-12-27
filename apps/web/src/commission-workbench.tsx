@@ -374,7 +374,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
               <div class="ui2-candidate-team">
                {cand.team.map(m=>(
                 <span key={m.character} class="ui2-candidate-member">
-                 <img src={resolveExpressionAvatarArt(m.character,'focused')} alt=""/>
+                 <img src={resolveExpressionAvatarArt(rigId(view,m.character),'focused')} alt=""/>
                  <em>{names[m.character]??m.character} · {roleShort[m.role]} · {m.mode==='cloud'?tr('云端','Cloud'):tr('本地','Local')}</em>
                 </span>
                ))}
@@ -406,7 +406,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
            const m=members[idx];
            return m?(
             <div class="ui2-squad-slot is-filled" key={idx}>
-             <img src={resolveExpressionAvatarArt(m.character,'focused')} alt=""/>
+             <img src={resolveExpressionAvatarArt(rigId(view,m.character),'focused')} alt=""/>
              <span>{roleShort[m.role]}</span>
             </div>
            ):<div class="ui2-squad-slot is-empty" key={idx}><span>+</span></div>;
@@ -557,7 +557,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
         {job.settlement.tier!=='fail'&&view.staff?.practical.filter(x=>x.job===job.id).map(({mentor,student})=>
             <button key={mentor+student} data-practical={student} disabled={locked||!job.settlement.canDeliver||view.actors.find(a=>a.id===mentor)!.energy<3}
                 onClick={()=>void send({type:'deliver',job:job.id,lesson:{mentor,student}}).then(ok=>{if(ok){close();closePanel();}})}>
-                {tr('带教交付','Deliver & teach')} · {names[mentor]} −3 → {names[student]}
+                {tr('带教交付','Deliver & teach')} · {names[mentor]} −3 → {names[student]} +6 XP
             </button>)}
         <button class="primary" disabled={locked||!job.settlement.canDeliver} onClick={()=>{void send({type:'deliver',job:job.id}).then(ok=>{if(ok){close();closePanel();}});}}>{job.settlement.tier==='fail'?tr('违约结案','Settle breach'):tr('验收结算','Deliver')}</button>
        </>

@@ -5,6 +5,7 @@ import {names} from './presentation.js';
 import {EmoteBadge} from './stage-chatter.js';
 import type {EmoteKind,GiftDef} from './living-adapter.js';
 import {giftAssetSrc,giftReactionTier} from './living-adapter.js';
+import {rigId} from './art/appearance.js';
 import type {GameView,ActivityPreview} from 'oot-platform';
 import type {Command} from 'oot-core';
 import {describeActivityPreview} from './experience-adapter.js';
@@ -25,8 +26,8 @@ export function BarkOverlay({bark,view,english,inModal=false,onClose}:{bark:Bark
  const tr=(zh:string,en:string)=>english?en:zh;
  const accent=characterPosters[bark.actorId]?.themeColor??'#8b673c';
  const emotion=emotionForEmote(bark.emote);
- const art=resolveExpressionAvatarArt(bark.actorId,emotion);
- const partnerArt=bark.partnerId?resolveExpressionAvatarArt(bark.partnerId,emotion):null;
+ const art=resolveExpressionAvatarArt(rigId(view,bark.actorId),emotion);
+ const partnerArt=bark.partnerId?resolveExpressionAvatarArt(rigId(view,bark.partnerId),emotion):null;
 
  return (
   <div class="ui2-bark-card" data-in-modal={inModal?'true':'false'} role="status" aria-live="polite" style={{'--poster-color':accent}}>

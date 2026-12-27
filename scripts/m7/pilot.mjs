@@ -98,6 +98,13 @@ async function run(v,lab,mode,g){
             result.retained=await verify(page,astro);assert.deepEqual(result.retained,before);
             assert.equal(result.pre,hash(await read(page)));
             await snap('retained');
+            await css('.ui2-subtabs button').first().click();
+            await page.locator('.ui2-action-card').filter({has:page.getByText('Chat',{exact:true})}).click();
+            const bark=css('.ui2-bark-avatar').first();
+            await bark.waitFor();
+            result.starChat=await bark.evaluate(async el=>{await el.decode();return new URL(el.src).pathname;});
+            assert.match(result.starChat,/gpt_astra_star-happy\.webp$/);
+            await go({type:'campaign',action:'chat',id:'gpt'});
             lab.host.setOnline(true);await ctx.setOffline(false);
         }else{
             await snap('workshop');

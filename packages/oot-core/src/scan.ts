@@ -5,7 +5,7 @@ import {round,balance} from './economy.js';
 import {effectiveVersion} from './campaign.js';
 import {availability,challengeAllows} from './city/availability.js';
 import {planOffice,stationDetail,workEnergyCost} from './office.js';
-import {equipped,policy} from './studio.js';
+import {equipped,policy,weekendBan} from './studio.js';
 import {estimateResources} from './city/scheduler.js';
 import {availableCompute} from './m7-life.js';
 import {settlement} from './settlement.js';
@@ -95,15 +95,28 @@ export function handoverCard(s:State,c:Content,j:Job){
     const choices=halted&&residual&&!pending?s.actors.flatMap(a=>
         c.versions.find(v=>v.id===a.version)!.modes.map(mode=>{
             const character=a.id,slot=scanSlot(s,character);
+            // An evening commitment pays mood before quoting the current shift.
+            // A next-morning quote can be too late even though this slot is legal.
+            const extra=()=>{
+                if(slot===s.absoluteSlot||weekendBan(s)||!availability(s,c,a,'overtime').legal)return null;
+                const mood=s.absoluteSlot%4===3?20:10;
+                const actors=s.actors.map(x=>x.id!==character?x:{...x,mood:Math.max(0,x.mood-mood)});
+                const plan={...s,actors,overtime:[...s.overtime,character]};
+                try{
+                    const r=quote(plan,c,j,character,mode);
+                    return {...r,mood,bill:bill(plan,c,j,h,r.slot+1,h.cleared+r.count,mode==='local'?round(r.rate*r.units):0)};
+                }catch{return null;}
+            };
+            const overtime=extra();
             try{
                 const r=quote(s,c,j,character,mode);
-                return {...r,error:null,bill:bill(s,c,j,h,r.slot+1,h.cleared+r.count,mode==='local'?round(r.rate*r.units):0)};
+                return {...r,overtime,error:null,bill:bill(s,c,j,h,r.slot+1,h.cleared+r.count,mode==='local'?round(r.rate*r.units):0)};
             }catch(err){
-                return {character,mode,slot,error:err instanceof Error?err.message:'NO_SCAN',bill:null};
+                return {character,mode,slot,overtime,error:err instanceof Error?err.message:'NO_SCAN',bill:null};
             }
         })):[];
     return {kind:h.kind,baseline:h.legacyQualityBaseline,route:h.route??null,ratio:d.ratio,
-        last:last(j),bounty:bountyOf(d,h.cleared),cost,fee:restartFee,
+        last:last(j),bountyPool:bountyOf(d,d.hazards.length),bounty:bountyOf(d,h.cleared),cost,fee:restartFee,
         canReset:j.status==='working'&&audit&&!h.cleared&&!h.frozen,
         details:audit&&h.informed?{cleared:h.cleared,total:d.hazards.length,points:h.detection,
             hazards:d.hazards.slice(h.cleared).map(r=>({...r}))}:null,

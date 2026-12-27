@@ -1,4 +1,5 @@
 import {expect,it} from 'vitest';
+import {GameSession} from 'oot-platform';
 import {loadCityCandidate} from 'oot-content';
 import {createInitialState,dispatchCommand,getViewModel,teacher,dutyLimit,previewPeriod,
     type State,type Member,type Command} from 'oot-core';
@@ -53,6 +54,15 @@ it('keeps capacity, family and invitation identity independent of the active ver
     invalid(s,roster([deep,'qwen',deep]),'INVALID_ROSTER');
     const ids=[deep];Object.defineProperty(ids,'hidden',{value:1});
     invalid(s,roster(ids),'INVALID_ROSTER');
+    const session=new GameSession(c,seed),before=session.view;
+    expect(session.send(roster(ids)).error).toBe('INVALID_ROSTER');
+    const scan={type:'deep-scan',job,character:deep,mode:'local'} as const;
+    Object.defineProperty(scan,'mode',{enumerable:false});
+    expect(session.send(scan).error).toBe('INVALID_HANDOVER');
+    const delivery={type:'deliver',job,lesson} as const;
+    Object.defineProperty(delivery,'lesson',{enumerable:false});
+    expect(session.send(delivery).error).toBe('INVALID_LESSON');
+    expect(session.view).toEqual(before);
     const draft=[deep,'qwen'],aides=[flash];
     const changed=act(s,roster(draft,aides));
     draft.pop();aides.pop();
@@ -126,6 +136,7 @@ it('pays +3 once on an earned final delivery only, with both members actually wo
     const withLesson=act(s,cmd),without=act(s,{type:'deliver',job});
     expect(energy(withLesson,deep)).toBe(energy(without,deep)-3);
     expect(energy(withLesson,flash)).toBe(energy(without,flash));
+    expect(withLesson.campaign!.relations[flash]!.xp-without.campaign!.relations[flash]!.xp).toBe(6);
     expect(teacher(withLesson,flash)).toBe(deep);
     expect(teacher(without,flash)).toBeUndefined();
     expect(withLesson.ledger).toEqual(without.ledger);

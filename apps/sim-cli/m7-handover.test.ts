@@ -51,7 +51,7 @@ it('C01 · an extra job never replaces an ordinary roll or opens an earlier chap
     expect(a.jobs.some(j=>j.handover)).toBe(false);
     expect(b.jobs.filter(j=>!j.handover&&j.status==='posted')).toHaveLength(5);
     expect(a.rng.board).toBe(b.rng.board);
-    expect(card(b)).toMatchObject({baseline:74,route:null,warning:null,details:null});
+    expect(card(b)).toMatchObject({baseline:74,bountyPool:440,bounty:0,route:null,warning:null,details:null});
     const no=act(b,{type:'reject',job});
     expect(getViewModel(no,fixture).jobs.some(j=>j.id===job)).toBe(false);
     expect(no.campaign!.incidents).toEqual([]);
@@ -222,4 +222,29 @@ it('C10 · unprofiled and one-shift projects cannot earn a diagnostic swap or a 
         expect(h.kind==='rescue'&&!h.diagnosed&&h.speedup<=2.2).toBe(true);
         expect(settlement(a,fixture,find(a)).extra).toBe(0);
     }
+});
+
+it('quotes the evening opportunity before declaring overtime, including a too-late morning',()=>{
+    const s=gate(),j=book(s);
+    j.deadline=2;j.duration=2;
+    const before=structuredClone(s);
+    const q=card(s).choices.find(x=>x.character==='qwen'&&x.mode==='local')!;
+    expect(q.bill).toBeNull();expect(q.overtime?.bill.finish).toBe(3);
+    expect(q.overtime?.mood).toBe(10);
+    expect(s).toEqual(before);
+    const committed=act(s,{type:'overtime',character:'qwen'});
+    const p=card(committed).choices.find(x=>x.character==='qwen'&&x.mode==='local')!;
+    expect(p.bill).toEqual(q.overtime?.bill);
+    expect(p.overtime).toBeNull();
+    expect(p.bill&&p.units).toBe(q.overtime?.units);
+});
+it('does not charge a lone scanner for a parked dual-screen colleague',()=>{
+    const s=gate(),o=s.campaign!.office!;
+    o.items[0]!.kind='dual-coder';o.items[1]!.kind='dual-coder';
+    o.reservations.qwen={job,zone:'work',seat:0,item:o.items[0]!.id};
+    o.reservations.bluewhale={job,zone:'work',seat:0,item:o.items[1]!.id};
+    const quote=()=>card(s).choices.find(x=>x.character==='qwen'&&x.mode==='local')!;
+    const parked=quote();
+    delete o.reservations.bluewhale;
+    expect(parked.bill).toBeTruthy();expect(parked).toEqual(quote());
 });

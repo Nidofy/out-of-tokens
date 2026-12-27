@@ -1,4 +1,4 @@
-import {observeWorkshop,parseStaff,parseLesson,applyStaff,staffView,startDuty,fillDuty,creditWork,refreshDuty,assist,teacher,hiddenCost,mentorDelivery} from './staff.js';
+import {exact,observeWorkshop,parseStaff,parseLesson,applyStaff,staffView,startDuty,fillDuty,creditWork,refreshDuty,assist,teacher,hiddenCost,mentorDelivery} from './staff.js';
 import {combos} from './office.js';
 import {weekendBan,creditDelivery,phaseSwap,startPhase,startStudioWeek,closeStudioWeek,rewardProject,harnessQuote} from './studio.js';
 import {affinityStage,hungerChange,morningNotes,ordinaryIncident,resolveIncident,expireIncident,remember} from './m7-life.js';
@@ -198,13 +198,17 @@ function parse(input: unknown): Command {
     requireRule(typeof v.job === 'string', 'INVALID_JOB');
     if(t==='seal'||t==='reset-audit'||t==='deep-scan'){
         const keys=t==='deep-scan'?['type','job','character','mode']:['type','job'];
-        requireRule(Reflect.ownKeys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k)),'INVALID_HANDOVER');
+        exact(v,keys,'INVALID_HANDOVER');
         if(t!=='deep-scan')return {type:t,job:v.job};
         requireRule(typeof v.character==='string'&&(v.mode==='cloud'||v.mode==='local'),'INVALID_HANDOVER');
         return {type:t,job:v.job,character:v.character,mode:v.mode};
     }
-    if(t==='deliver'&&v.lesson!==undefined)return {type:t,job:v.job,lesson:parseLesson(v.lesson)};
-    if (t === 'accept' || t === 'reject' || t === 'deliver' || t === 'rework')
+    if(t==='deliver'){
+        const lesson='lesson' in v;
+        exact(v,lesson?['type','job','lesson']:['type','job'],'INVALID_LESSON');
+        return lesson?{type:t,job:v.job,lesson:parseLesson(v.lesson)}:{type:t,job:v.job};
+    }
+    if (t === 'accept' || t === 'reject' || t === 'rework')
         return { type: t, job: v.job };
     if(t==='respond'){
         requireRule(['hotfix','root','vendor',undefined].includes(v.method as string|undefined)&&
@@ -222,6 +226,7 @@ function parse(input: unknown): Command {
     if(t==='scope'){requireRule(typeof v.option==='string','INVALID_OPTION');return {type:t,job:v.job,option:v.option};}
     if (t === 'assign') {
         requireRule(Array.isArray(v.team) && v.team.length > 0 && v.team.length <= 6, 'INVALID_TEAM');
+        if('route' in v)exact(v,['type','job','team','route'],'INVALID_ROUTE');
         const team: Member[] = v.team.map((x: unknown) => { requireRule(typeof x === 'object' && x !== null, 'INVALID_MEMBER'); const m = x as Record<string, unknown>; requireRule(typeof m.character === 'string' && (m.role === 'worker' || m.role === 'reviewer' || m.role === 'planner' || m.role === 'tool') && (m.mode === 'cloud' || m.mode === 'local'), 'INVALID_MEMBER'); return { character: m.character, role: m.role, mode: m.mode }; });
         requireRule(v.route===undefined||v.route==='audit'||v.route==='rewrite','INVALID_ROUTE');
         return { type:t,job:v.job,team,...(v.route?{route:v.route}:{}) };

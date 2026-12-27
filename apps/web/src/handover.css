@@ -17,3 +17,6 @@
 .handover-receipt div:first-child{border-bottom:1px dashed var(--line);padding-bottom:8px}
 @media(max-width:550px){.handover-note{padding:8px}.audit-grid{gap:6px}.audit-grid button,.audit-quote{padding:7px}}
 .work-deployment>.handover-note{grid-column:1/-1}
+
+.audit-extra{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:9px;border:1px dashed var(--line);border-radius:12px}
+.audit-extra button{min-height:44px;white-space:normal}

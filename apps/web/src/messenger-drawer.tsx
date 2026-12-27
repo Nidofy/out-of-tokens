@@ -9,7 +9,8 @@ import {emotionForThreadContext,resolveExpressionAvatarArt} from './art/portrait
 import {messengerStatusCopy} from './experience-ui-copy.js';
 import {describeActivityPreview} from './experience-adapter.js';
 import {isThreadUnread} from './experience-ui-state.js';
-import type {ActivityPreview} from 'oot-platform';
+import {rigId} from './art/appearance.js';
+import type {GameView,ActivityPreview} from 'oot-platform';
 import type {Command} from 'oot-core';
 import type {LivingThreadView} from './living-adapter.js';
 
@@ -17,7 +18,7 @@ type Props={
  leadNote?:LeadProps|undefined;
  open:boolean;
  close:()=>void;
- gptLook?:string;
+ view:GameView;
  threads:readonly LivingThreadView[];
  readIds:ReadonlySet<string>;
  onMarkRead:(threadId:string)=>void;
@@ -29,7 +30,7 @@ type Props={
  returnFocus?:()=>HTMLElement|null;
 };
 
-export function MessengerDrawer({gptLook='gpt',leadNote,open,close,threads,readIds,onMarkRead,english,still,locked,previewActivity,onReply,returnFocus}:Props){
+export function MessengerDrawer({view,leadNote,open,close,threads,readIds,onMarkRead,english,still,locked,previewActivity,onReply,returnFocus}:Props){
  const tr=(zh:string,en:string)=>english?en:zh;
  const copy=messengerStatusCopy(english);
  const [selectedId,setSelectedId]=useState<string>('');
@@ -54,7 +55,7 @@ export function MessengerDrawer({gptLook='gpt',leadNote,open,close,threads,readI
  if(!open)return null;
  const active=selectedId?threads.find(t=>t.id===selectedId)??null:null;
  const chosen=active&&active.chosenReply!==null?active.replies[active.chosenReply]:null;
- const look=(id:string)=>id==='gpt'?gptLook:id;
+ const look=(id:string)=>rigId(view,id);
  const replyPreview=active&&active.replies.length>0&&active.chosenReply===null&&previewActivity
   ?describeActivityPreview(previewActivity({type:'campaign',action:'chat-reply',id:active.id,target:'0'}),english)
   :null;
@@ -68,7 +69,7 @@ export function MessengerDrawer({gptLook='gpt',leadNote,open,close,threads,readI
 
  return (
   <Dialog english={english} system className="ui2-messenger-dialog" title={tr('工坊群聊 · 工作台频道','Studio Messenger')} close={close} {...(returnFocus?{returnFocus}:{})}>
-   <LeadMessage note={leadNote} english={english}/>
+   <LeadMessage view={view} note={leadNote} english={english}/>
    <div class="ui2-messenger-layout">
     <div class="ui2-thread-list" role="tablist" aria-label={tr('群聊话题列表','Message threads')}>
      {threads.length===0&&<p class="ui2-muted-note">{tr('还没有收发过群聊动态。','No chat threads yet.')}</p>}

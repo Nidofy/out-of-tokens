@@ -2,18 +2,18 @@
   {
     "name": "computer",
     "mobile": false,
-    "expected": "8aa0d01e353022a0068aa2c29ca482cdda5a7f3948cb260c60fa1161e50f52df",
+    "expected": "3b80fab33c20b8824394f2cc952674f5afb4e28e508c9076953b79aa6ed24a25",
     "errors": [],
     "imported": [
       {
         "id": "manual-1",
-        "digest": "8aa0d01e353022a0068aa2c29ca482cdda5a7f3948cb260c60fa1161e50f52df",
-        "bytes": 182886
+        "digest": "3b80fab33c20b8824394f2cc952674f5afb4e28e508c9076953b79aa6ed24a25",
+        "bytes": 183012
       },
       {
         "id": "manual-2",
-        "digest": "8aa0d01e353022a0068aa2c29ca482cdda5a7f3948cb260c60fa1161e50f52df",
-        "bytes": 182886
+        "digest": "3b80fab33c20b8824394f2cc952674f5afb4e28e508c9076953b79aa6ed24a25",
+        "bytes": 183012
       }
     ],
     "layout": {
@@ -26,23 +26,23 @@
       ]
     },
     "rotatingUnchanged": true,
-    "live": "8aa0d01e353022a0068aa2c29ca482cdda5a7f3948cb260c60fa1161e50f52df"
+    "live": "3b80fab33c20b8824394f2cc952674f5afb4e28e508c9076953b79aa6ed24a25"
   },
   {
     "name": "training",
     "mobile": true,
-    "expected": "710055b0c7dc2444552f0dcee1c121b7215a1d42da454520f0918fd9044dee9d",
+    "expected": "a8533dfbbdb670098b18835742fcf11bb7b5c5eaf3363c7787ac4a2d7e3709b2",
     "errors": [],
     "imported": [
       {
         "id": "manual-1",
-        "digest": "710055b0c7dc2444552f0dcee1c121b7215a1d42da454520f0918fd9044dee9d",
-        "bytes": 180992
+        "digest": "a8533dfbbdb670098b18835742fcf11bb7b5c5eaf3363c7787ac4a2d7e3709b2",
+        "bytes": 181118
       },
       {
         "id": "manual-2",
-        "digest": "710055b0c7dc2444552f0dcee1c121b7215a1d42da454520f0918fd9044dee9d",
-        "bytes": 180992
+        "digest": "a8533dfbbdb670098b18835742fcf11bb7b5c5eaf3363c7787ac4a2d7e3709b2",
+        "bytes": 181118
       }
     ],
     "layout": {
@@ -55,23 +55,23 @@
       ]
     },
     "rotatingUnchanged": true,
-    "live": "710055b0c7dc2444552f0dcee1c121b7215a1d42da454520f0918fd9044dee9d"
+    "live": "a8533dfbbdb670098b18835742fcf11bb7b5c5eaf3363c7787ac4a2d7e3709b2"
   },
   {
     "name": "review",
     "mobile": false,
-    "expected": "4bc2921401890e0cfa6c06def17efa3c99fad4e34908bb14e1f4e6eef491b6b9",
+    "expected": "1a5bd7a42452d1349d3044ac1cc5ec19e445f9370c9b19b802a3480e0910dc39",
     "errors": [],
     "imported": [
       {
         "id": "manual-1",
-        "digest": "4bc2921401890e0cfa6c06def17efa3c99fad4e34908bb14e1f4e6eef491b6b9",
-        "bytes": 180857
+        "digest": "1a5bd7a42452d1349d3044ac1cc5ec19e445f9370c9b19b802a3480e0910dc39",
+        "bytes": 180983
       },
       {
         "id": "manual-2",
-        "digest": "4bc2921401890e0cfa6c06def17efa3c99fad4e34908bb14e1f4e6eef491b6b9",
-        "bytes": 180857
+        "digest": "1a5bd7a42452d1349d3044ac1cc5ec19e445f9370c9b19b802a3480e0910dc39",
+        "bytes": 180983
       }
     ],
     "layout": {
@@ -84,23 +84,23 @@
       ]
     },
     "rotatingUnchanged": true,
-    "live": "4bc2921401890e0cfa6c06def17efa3c99fad4e34908bb14e1f4e6eef491b6b9"
+    "live": "1a5bd7a42452d1349d3044ac1cc5ec19e445f9370c9b19b802a3480e0910dc39"
   },
   {
     "name": "two-upgrades",
     "mobile": true,
-    "expected": "325b0a0b0223f62368a7848eee58e3e5681809f4881c4c2f7448752791cda9a2",
+    "expected": "4d2e56d490d752256661c7ba5d43b9689f493a484fa5fa063d37682f9b5812b4",
     "errors": [],
     "imported": [
       {
         "id": "manual-1",
-        "digest": "325b0a0b0223f62368a7848eee58e3e5681809f4881c4c2f7448752791cda9a2",
-        "bytes": 181319
+        "digest": "4d2e56d490d752256661c7ba5d43b9689f493a484fa5fa063d37682f9b5812b4",
+        "bytes": 181445
       },
       {
         "id": "manual-2",
-        "digest": "325b0a0b0223f62368a7848eee58e3e5681809f4881c4c2f7448752791cda9a2",
-        "bytes": 181319
+        "digest": "4d2e56d490d752256661c7ba5d43b9689f493a484fa5fa063d37682f9b5812b4",
+        "bytes": 181445
       }
     ],
     "layout": {
@@ -113,6 +113,6 @@
       ]
     },
     "rotatingUnchanged": true,
-    "live": "325b0a0b0223f62368a7848eee58e3e5681809f4881c4c2f7448752791cda9a2"
+    "live": "4d2e56d490d752256661c7ba5d43b9689f493a484fa5fa063d37682f9b5812b4"
   }
 ]

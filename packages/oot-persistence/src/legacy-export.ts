@@ -36,7 +36,7 @@ export interface MigrationV2 extends LegacySource {
     /** Verified by the pinned source worker. Never copied from an input snapshot. */
     fullState?:State;
     // Transport only. The versioned game session owns receipt interpretation.
-    memory?:{learned:string[];receipts:unknown[];open:[string,[string,string[],string[]][]][]};
+    memory?:{worked:string[];learned:string[];receipts:unknown[];open:[string,[string,string[],string[]][]][]};
 }
 export interface LegacyResponse {
     requestId:string; snapshot:MigrationSnapshot & {v2:MigrationV2};snapshotHash:string;

@@ -88,7 +88,8 @@ export function estimateResources(s: State, c: Content, j: WorkItem, partial = f
     const pv = planner ? effectiveVersion(s, c, s.actors.find(a => a.id === planner.character)!, planner.mode) : undefined;
     const team=teamFactors(s,j,planner?.character);
     const arch=planner&&stationEffects(s,c,planner.character,j.id,'planner').arch;
-    const projectedIds=plan?new Set(plan.spent.filter(r=>r.job===j.id&&!r.automatic).map(r=>r.character)):undefined;
+    const projectedIds=plan?new Set(plan.spent.filter(r=>r.job===j.id&&!r.automatic).map(r=>r.character))
+        :new Set(j.team.filter(allowed).map(m=>m.character));
     for (const m of ordered(j.team)) {
         const a = s.actors.find(a => a.id === m.character)!;
         const v = effectiveVersion(s, c, a, m.mode);

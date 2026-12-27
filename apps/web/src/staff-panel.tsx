@@ -66,7 +66,7 @@ export function StaffPanel({view,english,locked,send}:Props){
             <button disabled={!changed} onClick={()=>edit({})}>{tr('撤销更改','Discard changes')}</button>
         </div>
         <h4>{tr('同门蒸馏','Family mentoring')}</h4>
-        <p>{tr('同班出工后交付时可选带教，导师额外消耗 3 精力。也可晚间到图书馆伴读，两人各用 10 精力和 1 槽。学徒仅激活最新一条，持续 28 槽，满 3 次可常驻。','Teach on delivery after a shared shift for 3 extra mentor energy, or read together at the library in the evening for 10 energy each and one slot. One active lesson lasts 28 slots. Three sessions make it permanent.')}</p>
+        <p>{tr('同班出工后交付时可选带教，导师额外消耗 3 精力，学徒额外 +6 XP。也可晚间到图书馆伴读，两人各用 10 精力和 1 槽。学徒仅激活最新一条，持续 28 槽，满 3 次可常驻。','Teach on delivery after a shared shift for 3 extra mentor energy and +6 student XP, or read together at the library in the evening for 10 energy each and one slot. One active lesson lasts 28 slots. Three sessions make it permanent.')}</p>
         {!staff.pairs.length&&<p>{tr('邀请同门师徒后，在此查看讲义。','Recruit a mentor and student to see lessons here.')}</p>}
         {staff.pairs.map(({mentor,student})=>{
             const r=d.lessons[student],active=staff.actors.find(a=>a.id===student)?.teacher===mentor;
