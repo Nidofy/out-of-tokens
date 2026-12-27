@@ -1,0 +1,46 @@
+{
+  "version": "0.17.0",
+  "base": "04748e11a746e3f818912776523521e9f3eba378",
+  "target": "e2ae60e8f5d31b08ffe21200a99d95d3c50e6fc1",
+  "product": "56eec4ad704bd10ec75bc2178ae6f33e7b9e2f12",
+  "reviewRecord": "e8ab1d66cdabb9821aa9d534846cf24323eb041e",
+  "scope": "local-web-tested",
+  "reviews": [
+    {
+      "name": "R53a",
+      "folder": "harness/m6/R53a/e2ae60e/t4-01/",
+      "checks": 53,
+      "report": "3676ea8888328360f28ffd4c1215a34878140fdda042162966cdc5e9df907e8e",
+      "manifestLF": "a87f0c8e3ca8937f8bbe9e09ddf8b958d7f81b506399d227c9c306a029ae3d22",
+      "originalManifest": "eefc9a3b2352c9d5e901ec5436a62eca713d5a8b03b3a6cf4ece7e3bc27bd4cc"
+    },
+    {
+      "name": "R53b",
+      "folder": "harness/m6/R53b/e2ae60e/t4-01/",
+      "checks": 54,
+      "report": "814768f4e33ed291d3d884538eeff0b8823dc79eb994757a63bce02ab61c8e6e",
+      "manifestLF": "81c77698dc961be9fd87ee30bd6c9f94f13e018d4775f842f7c95a39eddd063c",
+      "originalManifest": "89a08a4c2f4bd4dbe032bed640ae95f40bfe1cacb92c01d644c6c6e5e5369ba8"
+    }
+  ],
+  "commands": [
+    {
+      "command": "$env:VITEST_MAX_WORKERS='4'; pnpm check",
+      "exitCode": 0,
+      "log": "r53-t4-check.txt",
+      "sha256LF": "68f7ffa87f53da3e14d268f62b3584db5c3a28afa2e7535b0d4bf59e8b3c4c35"
+    },
+    {
+      "command": "$env:VITEST_MAX_WORKERS='4'; pnpm check",
+      "exitCode": 0,
+      "log": "g5-final.txt",
+      "sha256LF": "92a5d2aa082d4ec7df54e912336f6294d858b4a1ba9a6f0928c80623272d082b"
+    },
+    {
+      "command": "& './harness/m6/R53/e2ae60e/record-01/verify-web.ps1'",
+      "exitCode": 0,
+      "log": "g5-package-final.txt",
+      "sha256LF": "c8b48828063d3af65637fc77838acd777edbf68b77622193654148342b1c309f"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # 《Out of Tokens》M6 Revision 2 产品规格与阅读入口
 
+2026-12-27 **[0.17.0 算力城 · 本地 Web 交付](M6_0170_RELEASE.md)**。M6.0 至 M6.5 已完成。G5 通过范围限于已测的独立 Web。B01 复验 1,098 个共同起点，首轮 997 个按证据不足保留。真人 P01、P02 按 D082 豁免。真实移动设备、系统 200% 字号、未减弱动效对照和真实 DSH 仍待验证。 以下保留 R01 产品规格及开发阶段原记录。
+
 **2026-12-25 · [D065 契约补遗](M6_DECISIONS.md)已签收。** R10 已完成本地验证，[本轮证据](../harness/m6/R10/df87a9f/summary.md)。S6“另列二期”只保留后续商业线索，不增加本合同承诺量。按[任务卡](M6_CODEX_IMPLEMENTATION_TASKS.md)分阶段复验。
 
 **算力城 · Silicon Metro**　2026-12-15，Revision 2，R01 已冻结。原签收产品 `3f9dd43`（0.16.4 / office-2），目标为 Web 优先的 0.17.0。[原产品 2f86516 和本次 R00](M6_BASELINE.md)各自作为旧档来源。**Phase 2、R00、R01、G0 PASS。[R10 开工单](M6_CODEX_IMPLEMENTATION_TASKS.md) 已执行，开发版 0.17.0-dev.r10 仍关闭城市玩法。** [独立复审](../harness/reviews/m6-r01-8f6f6d7-t4.md)与[T0 裁决](../harness/m6/G0/8f6f6d7/evidence-24ab/summary.md)只覆盖开发准备。

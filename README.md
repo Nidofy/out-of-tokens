@@ -29,7 +29,7 @@ pnpm test:art-repro
 - 仓库内也可手动导入[第 2 章测试档](harness/m6/scenarios/metro/start.json)。这是一份合成场景，仅用于体验和验证。另有[四条可重放路线](harness/m6/scenarios/README.md)。
 - 原版 0.16.0、0.16.4 的完整战役档需进入「存档与备份」验证，再转入空手动槽。请先导出原件。早期开发版不直接兼容。
 - 在已通过全检的项目中运行 `node scripts/city/package.mjs ../artifacts/city-preview preview` 可生成预检 ZIP。输出必须是新目录。封板包使用 `frozen`，会核对候选提交、Web 逐文件摘要、规则和内容。见[玩家说明](scripts/city/README.txt)。
-- 独立 Web 的门禁、已测设备和宿主限制以[项目状态](docs/STATUS.md)为准。DSH 宿主仍使用原战役，独立验证。
+- [0.17.0 交付说明与已测范围](docs/M6_0170_RELEASE.md)列出运行方法、校验值、存档兼容和独立审查结果。DSH 仍使用原战役，真实宿主未验。
 
 ## 原战役基础（0.16.0 公开试玩冲刺基线）
 

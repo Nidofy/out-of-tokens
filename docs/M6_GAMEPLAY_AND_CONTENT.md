@@ -2,7 +2,7 @@
 
 [产品](M6_PRODUCT_SPEC.md)　[计分和价格](M6_BALANCE_PROTOCOL.md)　[玩家操作](M6_UX_FLOW.md)
 
-以下均为拟制作内容。所有新价格、权重、数值与频次是**待校准设计值**。角色 ID、版本能力与软件名依据 [现有配置](../content/campaign/versions-m2.json) 和 [研发清单](../content/campaign/m5.json)。新机构名与故事是本轮原创提案。
+以下保留设计阶段的内容范围。 当前实现与实测范围见 [0.17.0 交付判定](M6_0170_RELEASE.md)。所有新价格、权重、数值与频次是**待校准设计值**。角色 ID、版本能力与软件名依据 [现有配置](../content/campaign/versions-m2.json) 和 [研发清单](../content/campaign/m5.json)。新机构名与故事是本轮原创提案。
 
 ## 1. 第一周的可玩脚本
 
