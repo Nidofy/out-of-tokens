@@ -8,6 +8,7 @@ import {readFileSync} from 'node:fs';
 import {browserLab,manifest,c,out,store,slots,json,assertLayout,screenshot} from './lab.mjs';
 import {compareBooks} from './package-scenarios.mjs';
 import {playJob} from './package-jobs.mjs';
+import {stillBounds,fits} from './panel-bounds.mjs';
 import {verifyPackage} from './verify-package.mjs';
 import {restore,hash} from '../../packages/oot-persistence/dist/index.js';
 import {dispatchCommand} from '../../packages/oot-core/dist/index.js';
@@ -128,6 +129,8 @@ async function test({browser},url,example,index,route){
             item.score=await page.locator('[data-score]').getAttribute('data-score');
             assert.equal(item.score,result.end.home+'-'+result.end.away);
             assert.equal(result.won,true);
+            item.panels=await stillBounds(page);
+            assert.ok(fits(item.panels),JSON.stringify(item.panels));
         }
         await page.waitForLoadState('networkidle');
         item.layout=await assertLayout(page);
