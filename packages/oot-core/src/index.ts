@@ -5,7 +5,7 @@ export * from './simulation.js';
 export { liquidCash, moodFactor, fatigueFactor } from './economy.js';
 export {worlds,endingReady} from './finale.js';
 export {forecastAssignment} from './preview.js';
-export {chapterGoal} from './chapter-goal.js';
+export {chapterGoal,paidVersions} from './chapter-goal.js';
 export {settlement} from './settlement.js';
 
 export * from './office.js';
@@ -30,3 +30,5 @@ export {advanceOf,reworkOf,penaltyOf,effectiveTerms} from './city/contract.js';
 export {currentLead} from './city/leads.js';
 
 export {familyFor} from './city/assets.js';
+
+export {affinityStage,availableCompute} from './m7-life.js';

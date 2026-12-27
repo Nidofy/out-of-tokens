@@ -1198,13 +1198,13 @@ it('isolates both closed legacy graphs in deferred assets and binds every byte t
  const sha=(b:Buffer|string)=>createHash('sha256').update(b).digest('hex');
  const files=readdirSync(join(dist,'assets/legacy'),{recursive:true,withFileTypes:true}).filter(e=>e.isFile())
     .map(e=>join(e.parentPath,e.name).slice(dist.length+1).replaceAll('\\','/')).sort();
- expect(files).toHaveLength(2);
+ expect(files).toHaveLength(3);
  expect(offline.legacy.map(a=>a.path).sort()).toEqual(files);
  expect(new Set(offline.assets).size).toBe(offline.assets.length);
  expect(offline.coreAssets.filter(f=>f.startsWith('assets/legacy/'))).toEqual([]);
  expect(offline.deferredAssets.filter(f=>f.startsWith('assets/legacy/')).sort()).toEqual(files);
- expect(offline.legacy.map(a=>a.sourceEngine)).toEqual(['0.16.0','0.16.4']);
- expect(offline.legacyGraphs).toHaveLength(2);
+ expect(offline.legacy.map(a=>a.sourceEngine)).toEqual(['0.16.0','0.16.4','0.17.1']);
+ expect(offline.legacyGraphs).toHaveLength(3);
  for(const [index,a] of offline.legacy.entries()){
     const file=readFileSync(join(dist,a.path)),graph=offline.legacyGraphs[index]!;
     expect(a.path).toBe('assets/legacy/'+a.sourceSHA.slice(0,12)+'/'+sha(file)+'.js');
@@ -1219,7 +1219,9 @@ it('isolates both closed legacy graphs in deferred assets and binds every byte t
     for(const path of ['packages/oot-core/src/index.ts','packages/oot-core/src/simulation.ts','packages/oot-persistence/src/browser.ts',
         'packages/oot-content/src/browser.ts','apps/web/src/content.ts','content/campaign/m5.json'])
         expect(graph.modules[path]).toBe(pinned(path));
-    expect(Object.keys(graph.modules).some(x=>x.includes('city/')||x.includes('vectors'))).toBe(false);
+    expect(Object.keys(graph.modules).some(x=>x.includes('vectors'))).toBe(false);
+    expect(Object.keys(graph.modules).some(x=>x.includes('city/'))).toBe(a.mapping===3);
+    if(a.mapping===3)expect(graph.modules['apps/web/src/city-content.ts']).toBe(pinned('apps/web/src/city-content.ts'));
  }
  expect(offline.key).toBe('oot-alpha-'+sha(offline.assets.map(p=>p+sha(readFileSync(join(dist,p)))).join('|')).slice(0,12));
 },20000);

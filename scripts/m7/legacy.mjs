@@ -1,0 +1,37 @@
+import {createRequire} from 'node:module';
+import {Worker} from 'node:worker_threads';
+import {pathToFileURL} from 'node:url';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {compileLegacy} from '../../tools/m6-legacy-export/build.mjs';
+import {legacySources} from '../../packages/oot-persistence/dist/browser.js';
+import {convertLegacyNode,hash,restore} from '../../packages/oot-persistence/dist/index.js';
+import {loadCityCandidate} from '../../packages/oot-content/dist/index.js';
+import assert from 'node:assert/strict';
+const {build}=await import(pathToFileURL(createRequire(new URL('../../apps/web/package.json',import.meta.url)).resolve('vite')));
+const c=loadCityCandidate();
+const commands=[
+    {type:'accept',job:'0-0'},
+    {type:'assign',job:'0-0',team:[{character:'qwen',role:'worker',mode:'local'}]},
+    {type:'advance'}
+];
+for(const row of legacySources.filter(row=>row.mapping===3)){
+    const {code}=await compileLegacy(build,process.cwd(),row,true);
+    const worker=new Worker("const {parentPort}=require('node:worker_threads');globalThis.self=globalThis;"+
+        "self.postMessage=x=>parentPort.postMessage(x);parentPort.on('message',data=>self.onmessage({data}));\n"+code,{eval:true,execArgv:[]});
+    try{
+        const source=await new Promise((resolve,reject)=>{
+            worker.once('message',resolve);worker.once('error',reject);worker.postMessage({seed:730003,commands});
+        });
+        const text=JSON.stringify(JSON.parse(source));
+        const {state,baseSnapshot,converted}=await convertLegacyNode(c,text);
+        const original=baseSnapshot.v2.fullState;
+        assert.equal(hash(original),JSON.parse(text).stateHash);
+        assert.deepEqual(state.jobs,original.jobs);
+        assert.deepEqual(state.campaign.office.reservations,original.campaign.office.reservations);
+        assert.deepEqual(restore(c,converted).state,state);
+        const file='harness/m7/source-'+row.sourceEngine+'.json';
+        if(process.argv.includes('--write'))writeFileSync(file,text+'\n');
+        else assert.equal(text,readFileSync(file,'utf8').trim());
+        console.log(row.sourceEngine,'→',state.engineVersion,original.jobs[0].status,hash(state));
+    }finally{await worker.terminate()}
+}

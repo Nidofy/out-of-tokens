@@ -12,7 +12,7 @@ const errors:Record<string,[string,string]>={
     ...saveFileErrors,
     VERIFIER_UNAVAILABLE:['旧版验证组件暂不可用，原存档已保留。','The verifier is unavailable. Your original save is intact.'],
     LEGACY_INCOMPLETE:['需要带完整命令记录的原档，只有摘要无法验证。','An original save with its command history is required. A summary alone cannot be verified.'],
-    INCOMPATIBLE_SAVE:['只支持原版 0.16.0 和 0.16.4 的完整战役（不支持 0.17.0 或早期开发版跨版本继承）。','Only original 0.16.0 and 0.16.4 campaigns are supported for legacy migration.'],
+    INCOMPATIBLE_SAVE:['支持 0.16.0、0.16.4、0.17.1 原版完整战役，请核对版本和内容。','Use a complete original campaign from 0.16.0, 0.16.4 or 0.17.1.'],
     MIGRATION_STALE:['验证环境已变化，请刷新页面后重新验证。','The verifier changed. Reload the page and verify again.'],
     MIGRATION_TIMEOUT:['验证超时，请重试。','Verification timed out. Retry when ready.'],
     LEGACY_RESOURCE_MISMATCH:['验证组件与版本清单不符，请更新后重试。','The verifier does not match this build. Update and retry.'],
@@ -41,10 +41,10 @@ export function LegacyPanel({game,english}:Props){
     <h3>{tr(`原版 ${v.sourceEngine} → 算力城新版`,`Original ${v.sourceEngine} → Silicon Metro Edition`)} <small>({v.targetContent})</small></h3>
     <dl class="metro-facts">
      <div><dt>{tr('原现金','Original cash')}</dt><dd>{cash(v.cashCents)}</dd></div>
-     <div><dt>{tr('偿还贷款','Loan repaid')}</dt><dd>−{cash(v.loanCents)}</dd></div>
+     {!v.fullState&&<><div><dt>{tr('偿还贷款','Loan repaid')}</dt><dd>−{cash(v.loanCents)}</dd></div>
      <div><dt>{tr('退还预付','Advances refunded')}</dt><dd>−{cash(v.advanceCents)}</dd></div>
      <div><dt>{tr('结清电费','Power bill')}</dt><dd>−{cash(v.electricityCents)}</dd></div>
-     <div><dt>{tr('带入净额','Net carried')}</dt><dd>{cash(v.netCents)}</dd></div>
+     <div><dt>{tr('带入净额','Net carried')}</dt><dd>{cash(v.netCents)}</dd></div></>}
      <div><dt>{tr('章节 / 绝对槽','Chapter / slot')}</dt><dd>{p.chapter} / {v.sourceAbsoluteSlot}</dd></div>
      <div><dt>{tr('声望 / 伙伴','Reputation / team')}</dt><dd>{s.reputation} / {p.recruited.length}</dd></div>
      <div><dt>{tr('家具 / 已摆放','Furniture / placed')}</dt><dd>{v.office.items.length} / {v.office.items.filter(i=>i.slot!==null).length}</dd></div>
@@ -53,7 +53,7 @@ export function LegacyPanel({game,english}:Props){
      <div><dt>{tr('已核实的旧胜标','Verified legacy win')}</dt><dd>{v.legacyWin?tr('有','Yes'):tr('未证实','Unconfirmed')}</dd></div>
      <div><dt>{tr('原债务期限','Original debt due')}</dt><dd>{s.debtPaid?tr('已结清','Paid'):tr('槽 ','Slot ')+v.debtDue}</dd></div>
     </dl>
-    <p>{tr('保留以上进度。重新生成委托、市场与随机序列。未完成项目、排班、训练、外派、预约、待选事件、谈判及历史记录不延续，伙伴精力重置。','The above progress carries over. Jobs, market, random streams and energy reset. Unfinished projects, schedules, training, trips, reservations, pending events, negotiations and history do not carry over.')}</p>
+    {v.fullState?<p>{tr('整局承接。保留原现金、贷款、电费、预付、排班、训练与进行中的合同和城市样机。','Full transfer keeps cash, debts, power charges, advances, duties, training, live contracts and city demos.')}</p>:<p>{tr('保留以上进度。重新生成委托、市场与随机序列。未完成项目、排班、训练、外派、预约、待选事件、谈判及历史记录不延续，伙伴精力重置。','The above progress carries over. Jobs, market, random streams and energy reset. Unfinished projects, schedules, training, trips, reservations, pending events, negotiations and history do not carry over.')}</p>}
     {empty.length?<fieldset disabled={game.busy}>
       <legend>{tr('仅写入一个空手动槽','Choose an empty manual slot')}</legend>
       {empty.map(id=><button key={id} data-target={id} aria-pressed={selected===id} onClick={()=>select(id)}>{tr('手动档 ','Manual ')+id.slice(-1)}</button>)}

@@ -1,3 +1,4 @@
+import {availableCompute} from '../m7-life.js';
 import {archivePartners} from './partners.js';
 
 import {consumeAsset,qualifyAsset} from './assets.js';
@@ -211,7 +212,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
 
 export function scheduleWork(s:State,c:Content,execution?:Execution):WorkFrame {
     const frame:WorkFrame={
-        pool:{quota:s.quota,purchased:s.purchased,local:s.localCapacity,electricity:s.electricity},
+        pool:{quota:s.quota,purchased:s.purchased,local:availableCompute(s),electricity:s.electricity},
         spent:[],worked:new Set(),stops:[],
         ...(!execution && s.campaign?.city?{available:new Map()}:{}),
     };

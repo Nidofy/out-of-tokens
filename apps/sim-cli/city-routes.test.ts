@@ -10,7 +10,7 @@ import {parseFullLine} from './src/console.js';
 
 const c=loadCityCandidate();
 const legacy=JSON.parse(readFileSync(new URL('../../tools/m6-legacy-export/fixtures.json',import.meta.url),'utf8'))['0.16.4'];
-const fixture=(name:string)=>readFileSync(new URL('../../harness/m6/scenarios/metro/'+name+'.json',import.meta.url),'utf8');
+const fixture=(name:string)=>readFileSync(new URL('../../harness/m7/scenarios/metro/'+name+'.json',import.meta.url),'utf8');
 const advance={type:'advance'} as const;
 test.each(['inspect','keep','rest'] as const)('E05 · CLI lead %s, isolated public snapshot and both restore paths',async choice=>{
     const g=new GameSession(c,41);

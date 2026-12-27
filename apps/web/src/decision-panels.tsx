@@ -1,3 +1,4 @@
+import {scopeReply} from './m7-notes.js';
 import {names} from './presentation.js';
 import type {ExperienceView,GameSession,GameView} from 'oot-platform';
 import {experienceReceiptCopy} from './experience-copy.js';
@@ -30,7 +31,7 @@ export function DeliverySummary({job,english,settled,persona,receipt}:{job:GameV
    </div>
    <div>
     <b>{english?persona.nameEn:persona.name} · <small>{english?persona.roleEn:persona.role}</small></b>
-    <p>“{persona.quotes[quoteTier][english?1:0]}”</p>
+    <p>“{(job.status==='delivered'&&scopeReply(job,english))||persona.quotes[quoteTier][english?1:0]}”</p>
    </div>
   </div>
  );

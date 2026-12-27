@@ -28,7 +28,8 @@ export default defineConfig(async ({command})=>{
             this.emitFile({type:'asset',fileName:'assets/experience-module-graph.json',source:JSON.stringify({fixtureReachable:false,platformModules:modules.filter(id=>id.includes('/oot-platform/')).map(id=>id.slice(id.indexOf('/oot-platform/')+1)).sort()},null,2)});
         }
     },{name:'offline-build',closeBundle(){
- if(command!=='build'||workers.length!==2)return;
+ if(command!=='build')return;
+ if(!workers.length||workers.length!==legacySources.length)throw Error('LEGACY_GRAPH_COUNT');
  emitLegacy('dist',workers);
  const files=(dir:string)=>readdirSync('dist/'+dir,{recursive:true,withFileTypes:true})
     .filter(e=>e.isFile()).map(e=>(e.parentPath+'/'+e.name).replaceAll('\\','/').replace(/^dist\//,'')).sort();

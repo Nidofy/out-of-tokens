@@ -1,5 +1,6 @@
 import {readFileSync} from 'node:fs';
-import {loadCityCandidate} from 'oot-content';
+// Historical B01 commands must keep the office-2-city-v5.1 economy and RNG sequence.
+import {loadLivingCityContent} from 'oot-content';
 import {GameSession,defaultSaveEncoder} from 'oot-platform';
 import {replay} from 'oot-persistence';
 import {test,expect} from 'vitest';
@@ -35,7 +36,7 @@ test('synthetic campaign reaches chapters 0–4, expedition, ending and endless 
 
 test('T4-R01-06 · both historical alternatives replay, only the city-free log accepts the paid command',async()=>{
  const raw=JSON.parse(readFileSync(new URL('./fixtures/commission-natural-build-2.json',import.meta.url),'utf8'));
- const old=loadFullContent(),candidate=loadCityCandidate();
+ const old=loadFullContent(),candidate=loadLivingCityContent();
  const original=replay(old,raw.seed,raw.commands),s=replay(candidate,raw.seed,raw.commands);
  expect(s.campaign!.city!.lastResolvedSlot).toBe(126);
  const game=new GameSession(candidate,1);

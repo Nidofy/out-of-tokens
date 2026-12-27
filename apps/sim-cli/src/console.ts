@@ -68,6 +68,9 @@ function renderView(v: ReturnType<typeof getViewModel>) {
     return lines.join('\n');
 }
 export function explain(error: string): string {
+    if(error==='INVALID_RESPONSE')return '请指定有效的事故处理方式、隐患和部署模式';
+    if(error==='SLA_SKILL')return '处理技能不足，可改派伙伴或请顾问';
+    if(error==='OUT_OF_TOKENS')return '可用额度或本地算力不足';
     if (error.startsWith('REPLAY_COMMAND:'))return '回放中的命令被拒绝 ['+error+']';
     if (error==='EEXIST'||error.startsWith('EEXIST:'))return '输出路径已存在，请另选新文件 [EEXIST]';
     if (error === 'VERSION_MISMATCH')

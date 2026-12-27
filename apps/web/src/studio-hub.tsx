@@ -1,3 +1,5 @@
+import {useState} from 'preact/hooks';
+import {IncidentCard,morningLines} from './m7-notes.js';
 import type {Command} from 'oot-core';
 import type {ActivityPreview,FinanceExplanation,GameView} from 'oot-platform';
 import {Icon} from './icons.js';
@@ -38,6 +40,8 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
  const p=view.campaign!,catalog=view.catalog!;
  const life=(action:Extract<Command,{type:'campaign'}>['action'],id:string,target?:string)=>void send({type:'campaign',action,id,...(target?{target}:{})});
  const chapterTitles=[tr('开源车库联盟','Open-source garage'),tr('第一笔大订单','The first large order'),tr('模型更新之夜','Model release night'),tr('429危机','The 429 crisis'),tr('最后一个Token','The last token')];
+ const [confirmProject,confirm]=useState('');
+ const unfinished=view.projects.find(x=>x.chapter===p.chapter&&x.id==='night-shift'&&!x.completed);
  const activeIncidents=p.incidents.filter(i=>!i.resolved&&i.at<=view.absoluteSlot+(p.software.includes('monitor')?1:0));
  const eligibleRecruits=catalog.recruits.filter(r=>!recruitmentBlock(view,r,locked)).length;
  const hardwareItems=Object.entries(p.hardware).filter(([id])=>id!=='office'||!view.office);
@@ -86,8 +90,14 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
          subtitle={tr('确认章节目标即可解锁新舞台与后续合作机会','Confirm below to unlock the next stage & opportunities')}
         />
        )}
-       <button class="primary" disabled={locked||!view.chapterGoal.ready} onClick={()=>life('chapter','next')}>
-        {p.chapter===1?tr('举行融资路演，进入第2章','Hold pitch and enter chapter 2'):tr('确认章节目标','Complete chapter goal')}
+       {morningLines(view,english).map(line=><p key={line} class="ui2-inline-hint">{line}</p>)}
+       {unfinished&&confirmProject===unfinished.id&&<div class="ui2-inline-hint" role="alert">
+         <p>{tr('《'+unfinished.title+'》尚未归档。过章后无法再推进，工具图纸仍可通过研发取得。',unfinished.titleEn+' is unfinished. Advancing closes this project. You can still research its tool.')}</p>
+         <button onClick={()=>confirm('')}>{tr('留在本章','Stay here')}</button></div>}
+       <button class="primary" disabled={locked||!view.chapterGoal.ready} onClick={()=>unfinished&&confirmProject!==unfinished.id?confirm(unfinished.id):life('chapter','next')}>
+        {unfinished&&confirmProject===unfinished.id?tr('仍然过章','Advance anyway'):null}
+        {!(unfinished&&confirmProject===unfinished.id)&&<>
+        {p.chapter===1?tr('举行融资路演，进入第2章','Hold pitch and enter chapter 2'):tr('确认章节目标','Complete chapter goal')}</> }
        </button>
        {!view.chapterGoal.ready&&<small class="ui2-muted-note">{tr('达成上方全部目标后即可确认晋级。','Meet every requirement above to advance.')}</small>}
       </div>
@@ -120,7 +130,8 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
          subtitle={tr('在截止槽前派空闲伙伴处理，避免客户口碑与尾款受损','Assign an idle teammate before the deadline slot')}
         />
        )}
-       {activeIncidents.length===0?<p class="ui2-muted-note">{tr('当前线上运行平稳，没有待响应的维护事件。','All services steady; no pending maintenance incidents.')}</p>:activeIncidents.map(i=>(
+       {activeIncidents.length===0?<p class="ui2-muted-note">{tr('当前线上运行平稳，没有待响应的维护事件。','All services steady; no pending maintenance incidents.')}</p>:activeIncidents.map(i=>p.researchedVersions?
+        <IncidentCard key={i.job+'-'+i.hazardId} item={i} view={view} english={english} locked={locked} send={send}/>:(
         <div class="ui2-incident-row" key={i.job}>
          <b>{i.job}</b>
          <small>{tr('响应截止槽','Deadline slot')} {i.deadline}</small>

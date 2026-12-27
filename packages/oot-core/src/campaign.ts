@@ -1,3 +1,4 @@
+import {remember} from './m7-life.js';
 import { availability } from './city/availability.js';
 import { cloneCity, cloneFallback, publicCampaign } from './city/clone.js';
 import {initialOffice} from './office.js';
@@ -15,7 +16,7 @@ export function capacityForCompute(c: Content, level: number): number {
     return value;
 }
 export function initialCampaign(c: Content): CampaignState {
-    return { ...(c.campaign?.office?{office:initialOffice()}:{}), ...(c.campaign?.projects?{projects:{}}:{}), ...((c.campaign?.maxChapter??0)>=4?{finale:{ending:null,endless:false,endlessAt:0,expeditions:[],souvenirs:[],bids:[],challengeWeek:0,challengeWins:[]}}:{}), chapterStarted: 0, clarifyRng: 1, subscription: 0, incidents: [], chapter: 0, chapterZero: 'pending', completed: [], scene: 'workshop', research: 0, software: [], hardware: { office: 0, compute: 0, storage: 0, network: 0 }, unlocked: c.versions.filter((v, i, all) => all.findIndex(x => x.character === v.character) === i).map(v => v.id), relations: Object.fromEntries(c.campaign!.initial.map(id => [id, newRelation()])) };
+    return { ...(c.campaign?.expansion?{researchedVersions:[]}:{}), ...(c.campaign?.office?{office:initialOffice()}:{}), ...(c.campaign?.projects?{projects:{}}:{}), ...((c.campaign?.maxChapter??0)>=4?{finale:{ending:null,endless:false,endlessAt:0,expeditions:[],souvenirs:[],bids:[],challengeWeek:0,challengeWins:[]}}:{}), chapterStarted: 0, clarifyRng: 1, subscription: 0, incidents: [], chapter: 0, chapterZero: 'pending', completed: [], scene: 'workshop', research: 0, software: [], hardware: { office: 0, compute: 0, storage: 0, network: 0 }, unlocked: c.versions.filter((v, i, all) => all.findIndex(x => x.character === v.character) === i).map(v => v.id), relations: Object.fromEntries(c.campaign!.initial.map(id => [id, newRelation()])) };
 }
 export function cloneCampaign(p: CampaignState): CampaignState {
     return {
@@ -23,6 +24,7 @@ export function cloneCampaign(p: CampaignState): CampaignState {
         ...(p.completedProjectIds ? {completedProjectIds:[...p.completedProjectIds]} : {}),
         ...(p.inheritedDelivery ? {inheritedDelivery:{...p.inheritedDelivery}} : {}),
         clarifyRng:p.clarifyRng,
+        ...(p.incidentRng!==undefined ? {incidentRng:p.incidentRng} : {}),
         ...(p.city ? {city:cloneCity(p.city)} : {}),
         ...(p.fallback ? {fallback:cloneFallback(p.fallback)} : {}),
     };
@@ -40,7 +42,7 @@ export function effectiveVersion(s: State, c: Content, a: Actor, mode: 'cloud' |
     const p = s.campaign;
     if (!p) return v;
     const b = p.relations[a.id]?.bonuses[a.version] ?? {};
-    return { ...v, skills: Object.fromEntries(Object.entries(v.skills).map(([k, n]) => [k, Math.min(10, (n + (b[k as Skill] ?? 0)) * (k === 'reason' && mode === 'local' && owns(s, 'vllm') ? 1.3 : 1))])) as Version['skills'], context: v.context + p.hardware.storage, stability: Math.min(10, v.stability + (b.alignment ?? 0)) };
+    return { ...v, ...(p.researchedVersions&&(p.relations[a.id]?.affinity??0)>=65?{rhythm:v.rhythm.map(n=>n===.8?.95:n)}:{}), skills: Object.fromEntries(Object.entries(v.skills).map(([k, n]) => [k, Math.min(10, (n + (b[k as Skill] ?? 0)) * (k === 'reason' && mode === 'local' && owns(s, 'vllm') ? 1.3 : 1))])) as Version['skills'], context: v.context + p.hardware.storage, stability: Math.min(10, v.stability + (b.alignment ?? 0)) };
 }
 export function tickCampaign(s: State) {
     tickFinale(s);
@@ -76,10 +78,10 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
         const day = Math.floor(s.absoluteSlot / 4) + 1;
         check(p.lastTeaDay !== day, 'TEA_COOLDOWN');
         check(p.scene === 'workshop', 'WRONG_SCENE');
-        const participants = s.actors.filter(a => actorScene(s,a) !== 'expedition');
+        const participants = s.actors.filter(a => actorScene(s,a) !== 'expedition'&&(!spec.expansion||s.absoluteSlot%4<2||teaAvailable(s,c,a)));
         check(participants.some(a => teaAvailable(s,c,a)), 'ACTOR_BUSY');
         pay(80); p.lastTeaDay = day;
-        for (const a of participants) { a.energy=cap(a.energy+12); a.mood=cap(a.mood+8); const r=p.relations[a.id]!; r.stress=cap(r.stress-8); }
+        for (const a of participants) { if(spec.expansion&&s.absoluteSlot%4>=2)a.busyUntil=s.absoluteSlot+1; a.energy=cap(a.energy+12); a.mood=cap(a.mood+8); const r=p.relations[a.id]!; r.stress=cap(r.stress-8); }
         return;
     }
     if (cmd.action === 'duo') {
@@ -147,7 +149,7 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
     if (cmd.action === 'unlock') {
         const v = c.versions.find(v => v.id === cmd.id);
         check(v && s.actors.some(a => a.id === v.character) && !p.unlocked.includes(cmd.id), 'VERSION_LOCKED');
-        pay(600, 10); p.unlocked.push(cmd.id); return;
+        pay(600, 10); p.unlocked.push(cmd.id); p.researchedVersions?.push(cmd.id); return;
     }
     const a = s.actors.find(a => a.id === cmd.id); check(a, 'UNKNOWN_ACTOR');
     const r = p.relations[a!.id]!;
@@ -167,8 +169,11 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
     }
     check(availability(s,c,a!,'life').legal, 'ACTOR_BUSY');
     check(actorScene(s, a!) === p.scene || (cmd.action === 'recall' && owns(s,'remote')), 'ACTOR_ELSEWHERE');
-    if (cmd.action === 'recall') { check(actorScene(s,a!) !== 'workshop', 'ALREADY_HERE');if(owns(s,'remote') && actorScene(s,a!) !== p.scene) a!.mood=cap(a!.mood-5); r.location = 'workshop'; r.locationUntil = s.absoluteSlot + 1; r.affinity = cap(r.affinity + 1); return; }
-    if (cmd.action === 'meal') { check(p.scene === 'canteen' || p.scene === 'library', 'WRONG_SCENE'); pay(30); r.hunger=cap(r.hunger-50);r.stress=cap(r.stress-8); a!.energy = cap(a!.energy + 25); a!.mood = cap(a!.mood + 8); }
+    if (cmd.action === 'recall') { check(actorScene(s,a!) !== 'workshop', 'ALREADY_HERE');if(owns(s,'remote') && actorScene(s,a!) !== p.scene) a!.mood=cap(a!.mood-(spec.expansion&&r.affinity>=40?2:5)); r.location = 'workshop'; r.locationUntil = s.absoluteSlot + 1; r.affinity = cap(r.affinity + 1); return; }
+    if (cmd.action === 'meal') { check(p.scene === 'canteen' || p.scene === 'library', 'WRONG_SCENE'); pay(30);
+        r.hunger=cap(r.hunger-(spec.expansion?60:50));r.stress=cap(r.stress-8);
+        a!.energy = cap(a!.energy + 25); a!.mood = cap(a!.mood + (spec.expansion?10:8));
+        if(spec.expansion){r.mealAt=s.absoluteSlot;remember(s,a!.id,'meal');} }
     if (cmd.action === 'study') { check(p.scene === 'library', 'WRONG_SCENE'); check(a!.energy >= 10, 'TIRED'); a!.energy -= 10; r.xp += 10; p.research += 2; }
     if (cmd.action === 'chat') { r.stress=cap(r.stress-10); a!.mood = cap(a!.mood + 5); r.affinity = cap(r.affinity + 3); }
     if (cmd.action === 'gift') {

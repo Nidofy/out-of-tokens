@@ -1,7 +1,8 @@
 import {expect,test} from 'vitest';
 import {createInitialState,dispatchCommand} from 'oot-core';
 import type {CityCommand} from 'oot-core';
-import {loadCityCandidate} from 'oot-content';
+// Historical B01 commands must keep the office-2-city-v5.1 economy and RNG sequence.
+import {loadLivingCityContent} from 'oot-content';
 import {hash,replay} from 'oot-persistence';
 import {observeDecisions} from 'oot-platform';
 import {readFileSync} from 'node:fs';
@@ -9,7 +10,7 @@ import {gunzipSync} from 'node:zlib';
 import {chapterStarts,episode} from './src/city-episode.js';
 import {policies} from './src/city-work-policy.js';
 import {draft,prepare,policyFor} from './src/city-market-policy.js';
-const c=loadCityCandidate();
+const c=loadLivingCityContent();
 const b2=chapterStarts(c,createInitialState(c,41),2).starts.get(2)!;
 
 test('B01 · same natural start, independent teams, real public bids and obligations',()=>{

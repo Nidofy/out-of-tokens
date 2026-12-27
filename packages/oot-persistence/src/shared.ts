@@ -105,6 +105,7 @@ export function simulationContent(c: Content): unknown {
                     preferences:o.preferences,weights:o.weights
                 }))
             }} : {}),
+            ...(c.campaign.expansion?{expansion:true}:{}),
             initial: c.campaign.initial,
             maxHardware: c.campaign.maxHardware,
             maxChapter: c.campaign.maxChapter,

@@ -1,5 +1,6 @@
 import type {Content} from 'oot-core';
-import {validateCitySlice,withMetro,withNegotiations,withCityLife} from 'oot-content/browser';
+import activation from '../../../content/campaign/m7-activation.json';
+import {withExpansion,validateCitySlice,withMetro,withNegotiations,withCityLife} from 'oot-content/browser';
 import rules from '../../../content/campaign/city-v1.json';
 import templates from '../../../content/campaign/commissions-city-v1.json';
 import texts from '../../../content/campaign/city-i18n-v1.json';
@@ -15,5 +16,5 @@ import notes from '../../../content/campaign/city-i18n-v4.json';
 
 export function cityCatalog(content:Content){
     const metro=withMetro(content,validateCitySlice({rules,templates,texts},content),{data,texts:more});
-    return withCityLife(withNegotiations(metro,{data:terms,texts:options}),{data:life,texts:notes});
+    return withExpansion(withCityLife(withNegotiations(metro,{data:terms,texts:options}),{data:life,texts:notes}),activation);
 }

@@ -14,7 +14,7 @@ test('B01 · decisions before the city see the same public job board',()=>{
 });
 test('B01 · active cards, costs, history and legal public previews match standalone play',async()=>{
     for(const name of ['start','success','failure','breach','decline']){
-        const text=readFileSync(new URL('../../harness/m6/scenarios/metro/'+name+'.json',import.meta.url),'utf8');
+        const text=readFileSync(new URL('../../harness/m7/scenarios/metro/'+name+'.json',import.meta.url),'utf8');
         const game=new GameSession(c);
         await game.importSave(text);
         const s=restore(c,text).state,initial=hash(s);

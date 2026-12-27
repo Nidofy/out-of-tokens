@@ -1,0 +1,323 @@
+{
+  "versions": [
+    {
+      "id": "grok.3",
+      "character": "grok",
+      "name": "Grok 3",
+      "skills": {
+        "code": 8,
+        "write": 7,
+        "reason": 9,
+        "create": 9,
+        "media": 7,
+        "recall": 9
+      },
+      "speed": 1.08,
+      "price": 15,
+      "stability": 7,
+      "context": 10,
+      "modes": [
+        "cloud"
+      ],
+      "rhythm": [
+        1,
+        1.1,
+        1,
+        0.8
+      ]
+    },
+    {
+      "id": "glm.plus",
+      "character": "glm",
+      "name": "GLM-4 Plus",
+      "skills": {
+        "code": 9,
+        "write": 7,
+        "reason": 9,
+        "create": 6,
+        "media": 5,
+        "recall": 8
+      },
+      "speed": 0.9,
+      "price": 11,
+      "stability": 9,
+      "context": 10,
+      "modes": [
+        "cloud",
+        "local"
+      ],
+      "rhythm": [
+        1,
+        1.1,
+        1,
+        0.8
+      ]
+    },
+    {
+      "id": "minimax.01",
+      "character": "minimax",
+      "name": "MiniMax-01",
+      "skills": {
+        "code": 6,
+        "write": 9,
+        "reason": 7,
+        "create": 9,
+        "media": 10,
+        "recall": 8
+      },
+      "speed": 1,
+      "price": 13,
+      "stability": 8,
+      "context": 11,
+      "modes": [
+        "cloud"
+      ],
+      "rhythm": [
+        1,
+        1.1,
+        1,
+        0.8
+      ]
+    },
+    {
+      "id": "seedance.pro",
+      "character": "seedance",
+      "name": "Seedance Pro",
+      "skills": {
+        "code": 4,
+        "write": 6,
+        "reason": 6,
+        "create": 10,
+        "media": 10,
+        "recall": 6
+      },
+      "speed": 1.12,
+      "price": 14,
+      "stability": 8,
+      "context": 9,
+      "modes": [
+        "cloud"
+      ],
+      "rhythm": [
+        1,
+        1.1,
+        1,
+        0.8
+      ]
+    }
+  ],
+  "scopes": [
+    [
+      "website",
+      "活动报名页",
+      "an event sign-up page"
+    ],
+    [
+      "story",
+      "一个完整的结尾",
+      "a complete ending"
+    ],
+    [
+      "survey",
+      "访谈摘要",
+      "the interview summary"
+    ],
+    [
+      "bugs",
+      "登录故障修复",
+      "a login fix"
+    ],
+    [
+      "speech",
+      "开场词",
+      "opening remarks"
+    ],
+    [
+      "rivals",
+      "竞品对照表",
+      "a competitor comparison"
+    ],
+    [
+      "logo",
+      "单色标志",
+      "a monochrome mark"
+    ],
+    [
+      "icons",
+      "常用天气图标",
+      "the most used weather icons"
+    ],
+    [
+      "mascot",
+      "正面造型",
+      "a front view"
+    ],
+    [
+      "video",
+      "产品亮点片段",
+      "a short product demo"
+    ],
+    [
+      "captions",
+      "主讲字幕",
+      "the main speaker’s captions"
+    ],
+    [
+      "animation",
+      "片头主镜头",
+      "the opening shot"
+    ],
+    [
+      "chart",
+      "核心指标图",
+      "a key metrics chart"
+    ],
+    [
+      "forecast",
+      "风险区间",
+      "a risk range"
+    ],
+    [
+      "inventory",
+      "缺货清单",
+      "an out-of-stock list"
+    ],
+    [
+      "metrics",
+      "每日销售额",
+      "daily sales figures"
+    ]
+  ],
+  "project": {
+    "id": "night-shift",
+    "chapter": 2,
+    "title": "模型更新之夜 · 末班车报站台",
+    "titleEn": "Release Night · Last Bus",
+    "brief": "夜班司机只有十分钟试车。让视力不好的乘客也能认出末班车，三次验收后再点亮全线。",
+    "briefEn": "The night driver has ten minutes for a trial. Help low-vision riders catch the last bus, then roll out in three steps.",
+    "requiredForChapter": false,
+    "retryCost": 85,
+    "research": 6,
+    "routes": [
+      {
+        "id": "accessible",
+        "label": "跟一趟末班车",
+        "labelEn": "Ride the last route",
+        "description": "先理清同名站，再试读报站词，最后在断网的隧道里联调。",
+        "descriptionEn": "Disambiguate stops, test the announcements, then rehearse the tunnel outage.",
+        "steps": [
+          {
+            "template": "night-stops",
+            "quality": 60,
+            "feedback": "司机在两张站牌间画了条线。“再也不用探头问乘客了。”",
+            "feedbackEn": "The driver drew a line between the signs. “No more shouting down the aisle.”"
+          },
+          {
+            "template": "night-voice",
+            "quality": 62,
+            "feedback": "一位常客在车门打开前就收好了盲杖。“方向说得正好。”",
+            "feedbackEn": "A regular folded her cane before the doors opened. “Just the cue I needed.”"
+          },
+          {
+            "template": "night-tunnel",
+            "quality": 65,
+            "feedback": "隧道里，车厢准时响起最后一站。司机寄来了盖着零点章的车票。",
+            "feedbackEn": "The last announcement played in the tunnel. The driver sent us a ticket stamped midnight."
+          }
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "night-stops",
+      "title": "分清两座南门",
+      "titleEn": "Two South Gates",
+      "description": "把医院南门和学校南门拆成两个可检索的站点。",
+      "descriptionEn": "Make the hospital and school gates searchable separately.",
+      "category": "code",
+      "client": "normal",
+      "offerOnly": true,
+      "minChapter": 2,
+      "clarity": 100,
+      "requirements": [],
+      "workload": 24,
+      "workSlots": 6,
+      "qualityLines": [
+        60,
+        75,
+        90
+      ],
+      "reward": 1200,
+      "delivery": "oneshot",
+      "weights": {
+        "code": 0.8,
+        "write": 0,
+        "reason": 0.2,
+        "create": 0,
+        "media": 0,
+        "recall": 0
+      }
+    },
+    {
+      "id": "night-voice",
+      "title": "给站名留半拍",
+      "titleEn": "A pause between stops",
+      "description": "为换乘站写一段能听清出口方向的报站词。",
+      "descriptionEn": "Write an announcement with an audible pause before the exit direction.",
+      "category": "write",
+      "client": "normal",
+      "offerOnly": true,
+      "minChapter": 2,
+      "clarity": 100,
+      "requirements": [],
+      "workload": 28,
+      "workSlots": 6,
+      "qualityLines": [
+        62,
+        75,
+        90
+      ],
+      "reward": 1350,
+      "delivery": "oneshot",
+      "weights": {
+        "code": 0,
+        "write": 0.8,
+        "reason": 0.2,
+        "create": 0,
+        "media": 0,
+        "recall": 0
+      }
+    },
+    {
+      "id": "night-tunnel",
+      "title": "穿过最后一段隧道",
+      "titleEn": "The final tunnel",
+      "description": "在离线缓存和实时到站表之间切换，避免重复报站。",
+      "descriptionEn": "Switch between the offline and live schedules without repeating a stop.",
+      "category": "code",
+      "client": "normal",
+      "offerOnly": true,
+      "minChapter": 2,
+      "clarity": 100,
+      "requirements": [],
+      "workload": 36,
+      "workSlots": 7,
+      "qualityLines": [
+        65,
+        75,
+        90
+      ],
+      "reward": 1800,
+      "delivery": "oneshot",
+      "weights": {
+        "code": 0.8,
+        "write": 0,
+        "reason": 0.2,
+        "create": 0,
+        "media": 0,
+        "recall": 0
+      }
+    }
+  ]
+}

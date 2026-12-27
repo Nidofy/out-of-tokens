@@ -69,6 +69,7 @@ export interface ProjectDefinition {
 }
 export interface ProjectState {route: string; step: number; job: string; attempts: number; history: string[]; completed: boolean}
 export interface CampaignContent {
+    expansion?: true;
     city?: import('./city/model.js').CityContent;
     living?: LivingContent;
     office?: import('./office.js').OfficeDefinition;
@@ -92,6 +93,9 @@ export interface Relation {
     stories: string[];
     stress: number;
     hunger: number;
+    mealAt?: number;
+    remembered?: {kind:'meal'|'small'|'rescue';morning:number}[];
+    inspirationAt?: number;
 }
 export interface CampaignState {
     city?: import('./city/model.js').CityState;
@@ -113,11 +117,20 @@ export interface CampaignState {
     software: string[];
     hardware: Record<'office' | 'compute' | 'storage' | 'network', number>;
     unlocked: string[];
+    /** Explicit entitlements. Absent only in the original office-2 ruleset. */
+    researchedVersions?: string[];
+    incidentRng?: number;
     relations: Record<string, Relation>;
     chapterStarted: number;
     clarifyRng: number;
     subscription: number;
-    incidents: {job:string;at:number;deadline:number;resolved:boolean}[];
+    incidents: Incident[];
+    rewardedHazards?: string[];
+}
+export interface Incident {
+    job:string;at:number;deadline:number;resolved:boolean;
+    hazardId?:string; severity?:'ordinary'|'high-severity'; recurred?:boolean;
+    remedy?:'hotfix'|'root'|'vendor'|'penalty';
 }
 export interface Member {
     character: string;
@@ -136,6 +149,8 @@ export interface Actor {
 export interface Job {
     cityTerms?: import('./city/model.js').ContractTerms;
     rewardFactor?: number;
+    scope?: string;
+    originalTemplate?: string;
     challengeWeek?: number;
     id: string;
     template: string;
@@ -231,7 +246,14 @@ export type Command = import('./city/model.js').CityCommand | import('./office.j
     type: 'accept' | 'reject' | 'deliver' | 'rework';
     job: string;
 } | {
-    type: 'clarify' | 'respond';
+    type: 'respond';
+    job: string;
+    character: string;
+    method?: 'hotfix'|'root'|'vendor';
+    hazardId?: string;
+    mode?: Member['mode'];
+} | {
+    type: 'clarify';
     job: string;
     character: string;
 } | {

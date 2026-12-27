@@ -16,7 +16,7 @@ export function ProjectPanel({view,english,busy,send,openJob}:{view:GameView;eng
    {p.feedback&&<blockquote>{tr(p.feedback,p.feedbackEn!)}</blockquote>}
    {p.feedbackHistory.length>0&&<details><summary>{tr('此前的客户回信','Earlier client feedback')}</summary>{p.feedbackHistory.map(f=><blockquote>{tr(f.text,f.textEn)}</blockquote>)}</details>}
    <div class="button-row">{p.job&&!['expired','rejected'].includes(p.status??'')&&<button onClick={()=>openJob(p.job!)}>{tr('打开当前委托','Open current job')}</button>}
-   {p.canAdvance&&<button disabled={!!blocked} onClick={()=>send({type:'campaign',action:'project-next',id:p.id})}>{p.lastStep?`${tr('归档路演材料','Archive pitch materials')} · +${p.research} RP`:tr('确认反馈，领取下一单','Confirm feedback and get next job')}</button>}
+   {p.canAdvance&&<button disabled={!!blocked} onClick={()=>send({type:'campaign',action:'project-next',id:p.id})}>{p.lastStep?`${p.id==='night-shift'?tr('收藏零点车票','Keep the midnight ticket'):tr('归档路演材料','Archive pitch materials')} · +${p.research} RP`:tr('确认反馈，领取下一单','Confirm feedback and get next job')}</button>}
    {p.canRetry&&<button disabled={!!retryBlocked} onClick={()=>send({type:'campaign',action:'project-next',id:p.id})}>{tr('重新约单','Rebook this job')} · ¥{p.retryCost}</button>}</div>
    {(p.canRetry?retryBlocked:blocked)&&<small>{reason(p.canRetry?retryBlocked:blocked)}</small>}
    {p.canRetry&&<p>{tr('当前合同已结束但未满足项目要求。原收支与违约不撤销；重约会生成同阶段新合同。','This contract ended without meeting the project requirement. Its payments and penalties remain. Rebooking creates a new contract for this stage.')}</p>}

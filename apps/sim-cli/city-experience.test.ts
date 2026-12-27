@@ -253,7 +253,7 @@ test.each([
     ['breach',-99600,-49800,undefined]
 ] as const)('phase receipt matches actual ledger entries after %s, excluding expenses',async(name,settled,collected,adjustment)=>{
     const g=new GameSession(c,41);
-    await g.importSave(readFileSync(new URL('../../harness/m6/scenarios/metro/'+name+'.json',import.meta.url),'utf8'));
+    await g.importSave(readFileSync(new URL('../../harness/m7/scenarios/metro/'+name+'.json',import.meta.url),'utf8'));
     const contract=g.getCityView()!.contracts.find(x=>x.tenderId==='city:1:1')!;
     const phase=contract.phases[0]!;
     const ledger=g.workerSnapshot().state.ledger;
@@ -267,7 +267,7 @@ test.each([
 
 test('0.17.1 · localOnly city suggestions skip cloud teams and activityEffects clarify checks VERSION_MISMATCH',async()=>{
     const g=new GameSession(c,41);
-    await g.importSave(readFileSync(new URL('../../harness/m6/scenarios/metro/success.json',import.meta.url),'utf8'));
+    await g.importSave(readFileSync(new URL('../../harness/m7/scenarios/metro/success.json',import.meta.url),'utf8'));
     const snap=g.workerSnapshot();
     const state=snap.state;
     const cityJob=state.jobs.find(j=>j.cityTerms?.localOnly)!;

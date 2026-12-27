@@ -1,0 +1,68 @@
+import {z} from 'zod';
+import type {Content, Template} from 'oot-core';
+import {validateContent} from './browser.js';
+
+const line=z.string().trim().min(1).max(100);
+const activation=z.strictObject({
+    versions:z.array(z.unknown()).length(4),
+    project:z.unknown(),steps:z.array(z.unknown()).length(3),
+    scopes:z.array(z.tuple([line,line,line])).min(3).max(16)
+});
+
+function negotiate(c:Content, [id,focus,en]:[string,string,string]){
+    const base=c.commissions.find(t=>t.id===id);
+    if(!base?.requirements?.length||base.delivery!=='oneshot'||base.offerOnly)throw Error('INVALID_SCOPE_ORIGIN');
+    const total=base.workload+base.requirements.reduce((sum,r)=>sum+r.work,0);
+    const pass=base.qualityLines?.[0]??60;
+    const phases=base.workSlots;
+    const create=(kind:string,label:string,labelEn:string,work:number,slots:number,reward:number,delta:number,description:string,descriptionEn:string)=>{
+        const template=id+'-scope-'+kind;
+        const child:Template={...base,id:template,offerOnly:true,workload:work,workSlots:slots,reward,
+            title:base.title+' · '+label,titleEn:(base.titleEn??id)+' · '+labelEn,
+            requirements:[],clarity:100,description,descriptionEn,
+            phases:kind==='phased'?2:1,delivery:kind==='phased'?'multi':'oneshot',
+            qualityLines:[pass+delta,base.qualityLines?.[1]??75,base.qualityLines?.[2]??90]};
+        delete child.proposals;
+        c.commissions.push(child);
+        return {id:kind,label,labelEn,template};
+    };
+    base.proposals=[
+        create('original','维持原案','Keep brief',total,phases,base.reward,0,
+            '所有约定一起验收，尾款一次付清。','Deliver all agreed features together for one final payment.'),
+        create('small','缩减范围','Trim scope',Math.ceil(total*.46),Math.max(2,phases-2),Math.round(base.reward*.65),-5,
+            '只交付'+focus+'，先解决眼下的问题。','Deliver just '+en+' to solve the immediate problem.'),
+        create('phased','拆分为两期','Two phases',Math.ceil(total*.55),Math.max(3,phases-1),Math.round(base.reward*.48),-2,
+            '先验收'+focus+'，下一期补齐其余需求。','Start with '+en+' and deliver the rest after the first payment.')
+    ];
+    if(id==='website'){
+        base.description='负责人拿聊天软件作参考，最关心新人找到活动。问清两条需求后，可以保留原案、只做报名页或分两期上线。';
+        base.descriptionEn='The club cited a chat app. Newcomers need to find events. Clarify both needs to compare the full site, sign-up only and a phased launch.';
+    }
+}
+
+// Re-validate the entire expanded campaign including cross-references. The city
+// graph has already passed its independent schema and retains its own identity.
+export function withExpansion(base:Content,input:unknown):Content {
+    const data=activation.parse(input);
+    if(base.version!=='office-2-city-v5.1'||!base.campaign?.city?.rules)throw Error('INVALID_EXPANSION_BASE');
+    const c=structuredClone(base),p=c.campaign!,city=p.city!;
+    delete p.city;
+    if(new Set(data.scopes.map(([id])=>id)).size!==data.scopes.length)throw Error('DUPLICATE_SCOPE');
+    for(const item of data.scopes)negotiate(c,item);
+    const counts=new Map<string,number>();
+    for(const story of p.stories??[]){
+        const idx=counts.get(story.character)??0;
+        story.affinity=[20,40,65,75,85][idx]??85;
+        counts.set(story.character,idx+1);
+    }
+    const validated=validateContent({...c,version:'m7-activation',versions:[...c.versions,...data.versions],
+        campaign:{...p,projects:[...p.projects!,data.project]},commissions:[...c.commissions,...data.steps]});
+    const flagship=validated.campaign!.projects!.at(-1)!;
+    if(flagship.id!=='night-shift'||flagship.chapter!==2||flagship.routes.length!==1||flagship.requiredForChapter||
+        flagship.routes[0]!.steps.length!==3)throw Error('INVALID_FLAGSHIP_PROJECT');
+    if(validated.versions.slice(-4).map(v=>v.id).join()!=='grok.3,glm.plus,minimax.01,seedance.pro')
+        throw Error('INVALID_FLAGSHIPS');
+    validated.campaign!.city=city;
+    validated.campaign!.expansion=true;
+    return validated;
+}

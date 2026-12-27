@@ -19,7 +19,7 @@ test('A11 · incompatible autosave retains migration, unrelated startup errors o
     for(const e of [Error('HASH_MISMATCH'),Error('STORAGE_BLOCKED'),'INCOMPATIBLE_SAVE',null])
         expect(classifyColdStartError(e)).toMatchObject({kind:'storage-unavailable',storageUnavailable:true,migratable:false});
 });
-const fixture=(name:string)=>readFileSync(new URL('../../harness/m6/scenarios/metro/'+name+'.json',import.meta.url),'utf8');
+const fixture=(name:string)=>readFileSync(new URL('../../harness/m7/scenarios/metro/'+name+'.json',import.meta.url),'utf8');
 test('A01 · standalone browser and CLI use identical full content, original loader is isolated',async()=>{
     const c=campaignContent(),start=fixture('start');
     expect(await hashBrowser(c)).toBe(JSON.parse(start).contentHash);
@@ -221,7 +221,7 @@ test('0.17.1 · stacked dialog focus, localized city error codes, localOnly last
         } as unknown as typeof Worker;
         const enc1=createSaveEncoder();
         const text1=await enc1.encode(input);
-        expect(JSON.parse(text1).engineVersion).toBe('0.17.1');
+        expect(JSON.parse(text1).engineVersion).toBe('0.17.5');
         expect(terminated).toBe(1);
         enc1.dispose();
         await expect(enc1.encode(input)).rejects.toThrow('ENCODER_DISPOSED');

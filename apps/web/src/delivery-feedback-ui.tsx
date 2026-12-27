@@ -8,6 +8,7 @@ import {Icon} from './icons.js';
 import {resolveClientPersona} from './living-adapter.js';
 import type {ClientPersonaDef,LivingContent,LivingView} from './living-adapter.js';
 import {resolveClientAvatarArt,resolveCommissionOutcomeSlot} from './art/story-expansion-resolver.js';
+import {scopeReply} from './m7-notes.js';
 import {names} from './presentation.js';
 
 export interface DeliveryDuoStageNote {
@@ -222,7 +223,7 @@ export function DeliveryFeedbackModal({
        <div class="ui2-client-avatar">{avatarSrc&&<img src={avatarSrc} alt=""/>}</div>
        <div>
         <b>{english?persona.nameEn:persona.name} · <small>{english?persona.roleEn:persona.role}</small></b>
-        <p>“{persona.quotes[gradeTier][english?1:0]}”</p>
+        <p>“{(outcome==='passed'&&scopeReply(job,english))||persona.quotes[gradeTier][english?1:0]}”</p>
        </div>
       </div>
      )}

@@ -76,6 +76,8 @@ export async function restoreBrowser(c: Content, text: string): Promise<{
     const [contentHash, rulesHash] = await Promise.all([hashBrowser(c), hashRulesBrowser(c)]);
     const data = decode(c, text, contentHash, rulesHash);
     if(data.baseSnapshot?.v2&&await hashBrowser(data.baseSnapshot)!==data.baseSnapshotHash) throw Error('HASH_MISMATCH');
+    const v=data.baseSnapshot?.v2;
+    if(v?.fullState&&await hashBrowser(v.fullState)!==v.sourceStateHash)throw Error('HASH_MISMATCH');
     const state = replay(c, data.seed, data.commands, data.baseSnapshot);
     if (await hashBrowser(state) !== data.stateHash)
         throw Error('HASH_MISMATCH');
@@ -130,7 +132,8 @@ export async function finishLegacy(c:Content,request:LegacyRequest,reply:LegacyR
     const original=JSON.parse(text);
     if(!v||!sameOrigin(v,row)||v.sourceTextHash!==sourceTextHash||v.sourceStateHash!==original.stateHash||
         baseSnapshot.seed!==original.seed||await hashBrowser(baseSnapshot)!==reply.snapshotHash)throw Error('HASH_MISMATCH');
-    if(v.netCents<0||v.bankrupt)throw Object.assign(Error('MIGRATION_UNAVAILABLE'),{netCents:v.netCents,bankrupt:v.bankrupt});
+    if(row.mapping===3&&(!v.fullState||await hashBrowser(v.fullState)!==v.sourceStateHash))throw Error('HASH_MISMATCH');
+    if(row.mapping===2&&(v.netCents<0||v.bankrupt))throw Object.assign(Error('MIGRATION_UNAVAILABLE'),{netCents:v.netCents,bankrupt:v.bankrupt});
     const state=applyMigrationSnapshot(c,baseSnapshot);
     const converted=await saveBrowser(c,state.seed,[],state,baseSnapshot);
     return {state,baseSnapshot,converted,snapshotHash:reply.snapshotHash};

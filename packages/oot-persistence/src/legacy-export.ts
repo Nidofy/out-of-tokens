@@ -1,13 +1,19 @@
 import type {Content, State, Furniture} from 'oot-core';
 import type {MigrationSnapshot} from './shared.js';
 
-export const legacySources = [
+const previous = [
     {sourceEngine:'0.16.0',sourceSHA:'2f865162d9c7c657378afb3b7ce6739c87f127a2'},
     {sourceEngine:'0.16.4',sourceSHA:'3f9dd438aef11a2e8460ff457692a301e8172c32'}
 ].map(source=>({...source,sourceContent:'office-2',
     sourceContentHash:'6283241d09978cf0339d87eae3de32f6da34dcd95c61e3b05497010d3fcd8116',
     sourceRulesHash:'20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067',
-    protocol:1,mapping:2,targetEngine:'0.17.1',targetContent:'office-2-city-v5.1'}));
+    protocol:1,mapping:2}));
+const fullSources=[
+    {sourceEngine:'0.17.1',sourceSHA:'7886b12255f4ebd5a2592a7a4562ee3449560fa8',
+        sourceContent:'office-2-city-v5.1',sourceContentHash:'6cf6e02e6a4795d902f80c52e955e27e2c179ae9af77f46969a5f04f2e659807',
+        sourceRulesHash:'3190f955db57148b324e0057f4c72912d87fd310d4527d61b2fcf52f98337c10'}
+].map(source=>({...source,protocol:1,mapping:3}));
+export const legacySources=[...previous,...fullSources].map(source=>({...source,targetEngine:'0.17.5',targetContent:'m7-activation'}));
 
 export type LegacySource=typeof legacySources[number];
 export type LegacyAsset=LegacySource & {path:string;hash:string;bytes:number};
@@ -21,6 +27,8 @@ export interface MigrationV2 extends LegacySource {
     phase:boolean;qualified:boolean;legacyWin:boolean;majorDelivered:boolean;
     completedProjectIds:string[];chatLog:Record<string,number>;office:{items:Furniture[];nextId:number};
     resets:readonly string[];
+    /** Verified by the pinned source worker. Never copied from an input snapshot. */
+    fullState?:State;
 }
 export interface LegacyResponse {
     requestId:string; snapshot:MigrationSnapshot & {v2:MigrationV2};snapshotHash:string;
@@ -30,7 +38,7 @@ export function identifyLegacy(text:string):LegacySource {
     const row=legacySources.find(r=>v?.schemaVersion===1&&v.engineVersion===r.sourceEngine&&v.contentVersion===r.sourceContent&&
         v.contentHash===r.sourceContentHash&&(!('rulesHash' in v)||v.rulesHash===r.sourceRulesHash));
     if(!row)throw Error('INCOMPATIBLE_SAVE');
-    if(!Array.isArray(v.commands)||!v.stateHash||'baseSnapshot' in v||'migrationVersion' in v)
+    if(!Array.isArray(v.commands)||!v.stateHash||(row.mapping===2&&('baseSnapshot' in v||'migrationVersion' in v)))
         throw Error('MIGRATION_UNAVAILABLE');
     return {...row};
 }
@@ -67,5 +75,5 @@ export function progressOf(s:State,c:Content,source:LegacySource,sourceTextHash:
             (t.delivery==='multi'||t.delivery==='retainer')),
         completedProjectIds:Object.entries(p.projects!).filter(([,v])=>v.completed).map(([id])=>id),
         chatLog:{...p.chatLog},office:{items:office.items.map(({id,kind,slot})=>({id,kind,slot})),nextId:office.nextId},
-        resets:[...migrationResets]};
+        ...(source.mapping===3?{resets:[],fullState:s}:{resets:[...migrationResets]})};
 }

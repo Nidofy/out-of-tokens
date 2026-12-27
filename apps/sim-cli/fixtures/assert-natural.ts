@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs';
+import {engineVersion} from 'oot-core';
 import { expect } from 'vitest';
 import type { State } from 'oot-core';
 import { hash } from 'oot-persistence';
@@ -26,10 +28,12 @@ const patch = new Map([
 ]);
 
 export function assertNatural(name: string, state: State, original: string) {
-    expect(state.engineVersion).toBe('0.17.1');
+    expect(state.engineVersion).toBe(engineVersion);
+    const m7=JSON.parse(readFileSync(new URL('../../../harness/m7/vectors-'+engineVersion+'.json',import.meta.url),'utf8'));
     expect(hash({ ...state, engineVersion: '0.16.0' })).toBe(original);
     expect(hash({ ...state, engineVersion: '0.16.4' })).toBe(current.get(name));
     expect(hash({ ...state, engineVersion:'0.17.0-dev.r10' })).toBe(r10.get(name));
     expect(hash({ ...state, engineVersion:'0.17.0' })).toBe(release.get(name));
-    expect(hash(state)).toBe(patch.get(name));
+    expect(hash({...state,engineVersion:'0.17.1'})).toBe(patch.get(name));
+    expect(hash(state)).toBe(m7.projected[name].final);
 }

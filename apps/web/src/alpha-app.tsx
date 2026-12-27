@@ -45,6 +45,7 @@ import {readAudioPrefs,writeAudioPrefs,prepareFoley,unlockAudio,playFoley,playVo
 import {getLivingCatalog,getLivingView,giftReactionTier,pickSocialBark,pickEventQuote,pickSlotBeat,pickStageChatter} from './living-adapter.js';
 import type {DuoDef,GiftDef} from './living-adapter.js';
 import {EmoteBadge,StageChatterOverlay,PeriodBeatBanner} from './stage-chatter.js';
+import {morningLines} from './m7-notes.js';
 import {BarkOverlay} from './bark-overlay.js';
 import type {BarkPayload} from './bark-overlay.js';
 import {createBrowserUiStore,createMemoryUiStore,readThreadReadIds,markThreadRead,countUnreadThreads,readLastTeamDraft,writeLastTeamDraft} from './experience-ui-state.js';
@@ -342,7 +343,7 @@ export function AlphaApp(){
  useEffect(()=>{
   const curActors=view.actors.map(a=>a.id),curQuota=view.quota+view.purchased,curRp=p.research;
   const curVersions=Object.fromEntries(view.actors.map(a=>[a.id,a.version]));
-  const curAwakened=(['grok','glm','minimax','seedance'] as const).filter(id=>view.actors.some(a=>a.id===id)&&isFlagshipUnlocked(view,id,null));
+  const curAwakened=p.researchedVersions?[]:(['grok','glm','minimax','seedance'] as const).filter(id=>view.actors.some(a=>a.id===id)&&isFlagshipUnlocked(view,id,null));
   const snap={cash:view.cash,quota:curQuota,rp:curRp,actors:curActors,chapter:p.chapter,versions:curVersions,awakened:curAwakened};
   if(!hydrated.current||loadedLineage.current!==game.lineageId){
    if(busy)return;
@@ -513,7 +514,7 @@ export function AlphaApp(){
   const prevSlot=lastSlotRef.current;
   lastSlotRef.current=view.absoluteSlot;
   if(prevSlot!==null&&view.absoluteSlot>prevSlot){
-   if(!urgentPriorityActive)setPeriodBeat(pickSlotBeat(livingCatalog,prevSlot,view.absoluteSlot,english));
+   if(!urgentPriorityActive)setPeriodBeat(morningLines(view,english)[0]??pickSlotBeat(livingCatalog,prevSlot,view.absoluteSlot,english));
    fx('advance');
   }
  },[view.absoluteSlot,busy,english]);
@@ -664,6 +665,7 @@ export function AlphaApp(){
   </div>
  ),[arranging,hud,cameraMoved,locationsOpen,offscreen,view,p.scene,english,tracked,experienceView,game.lineageId,game.lab,uiStore]);
 
+ const activeSla=p.researchedVersions&&p.incidents.filter(i=>!i.resolved&&i.at<=view.absoluteSlot+(p.software.includes('monitor')?1:0)).sort((a,b)=>a.deadline-b.deadline)[0];
  const priorityFeedbackLayer=useMemo(()=>(
   <div class="priority-feedback">
    {showSaveBanner&&(
@@ -677,10 +679,13 @@ export function AlphaApp(){
      onDismiss={()=>setDismissedSaveKey(saveIncidentKey)}
     />
    )}
+   {activeSla&&<button class="crisis-chip" onClick={()=>{appCbRef.current.setStudioTab('overview');appCbRef.current.setPanel('studio');}}>
+    <Icon name="warning"/> {activeSla.severity==='high-severity'?tr('高危隐患','Critical risk'):tr('线上告警','Live alert')} · {tr('响应截止槽 ','Respond by slot ')}{activeSla.deadline}
+   </button>}
    {view.liquidCash<0&&<button class="crisis-chip" onClick={()=>{appCbRef.current.setStudioTab('finance');appCbRef.current.setPanel('studio');}}><Icon name="warning"/> {tr('现金流预警 · 净偿付资金','Cash-flow warning · Net solvency')} ¥{view.liquidCash.toFixed(0)} · {view.crises}/3</button>}
    {(update||reloadReady)&&<button class="update-chip" onClick={()=>appCbRef.current.openSavesModal()}>{tr('新版本可用 · 先保存进度','Update available · Save progress first')}</button>}
   </div>
- ),[showSaveBanner,saveIncidentKey,game.saveStatus,english,busy,view.liquidCash,view.crises,update,reloadReady]);
+ ),[showSaveBanner,saveIncidentKey,game.saveStatus,english,busy,view.liquidCash,view.crises,update,reloadReady,activeSla]);
 
  const messengerLayer=useMemo(()=>chatOpen?(
   secondary?(

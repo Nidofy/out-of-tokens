@@ -41,6 +41,8 @@ export function restore(c: Content, text: string): {
 } {
     const data = decode(c, text, hash(c), hashRules(c));
     if(data.baseSnapshot?.v2&&hash(data.baseSnapshot)!==data.baseSnapshotHash) throw Error('HASH_MISMATCH');
+    const v=data.baseSnapshot?.v2;
+    if(v?.fullState&&hash(v.fullState)!==v.sourceStateHash)throw Error('HASH_MISMATCH');
     const state = replay(c, data.seed, data.commands, data.baseSnapshot);
     if (hash(state) !== data.stateHash)
         throw Error('HASH_MISMATCH');

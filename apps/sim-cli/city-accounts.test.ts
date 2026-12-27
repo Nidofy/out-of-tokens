@@ -3,12 +3,13 @@ import {gunzipSync} from 'node:zlib';
 import {readFileSync} from 'node:fs';
 import type {Command} from 'oot-core';
 import {createInitialState,dispatchCommand} from 'oot-core';
-import {loadCityCandidate} from 'oot-content';
+// Historical B01 commands must keep the office-2-city-v5.1 economy and RNG sequence.
+import {loadLivingCityContent} from 'oot-content';
 import {accounts,cents} from './src/city-accounts.js';
 import {chapterStarts,episode,root} from './src/city-episode.js';
 import {policyFor} from './src/city-market-policy.js';
 import {meters} from './src/city-measures.js';
-const c=loadCityCandidate(),initial=createInitialState(c,41);
+const c=loadLivingCityContent(),initial=createInitialState(c,41);
 
 test('B01 · opening balance, FIFO split across batches, residual cost and corrupted inventory',()=>{
     const a=dispatchCommand(initial,{type:'buy',amount:7},c).state;

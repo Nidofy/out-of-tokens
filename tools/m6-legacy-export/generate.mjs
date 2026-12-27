@@ -13,7 +13,7 @@ const idle=n=>[3,[...Array.from({length:n},()=>({type:'advance'})),loan(1000)]];
 const branch=(id,win)=>[seed,[...commands,{type:'campaign',action:'bid',id,target:'budget'},...(win?[{type:'accept',job:id}]:[])]];
 const examples={win:branch('124-2',true),loss:branch('124-1',false),week:idle(27),debt:idle(55),advance:[1,[loan(5000),{type:'accept',job:'0-0'}]]};
 const fixture={},c=loadCityCandidate();
-for(const row of legacySources){
+for(const row of legacySources.filter(row=>row.mapping===2)){
     const {code}=await compileLegacy(build,process.cwd(),row,true);
     const worker=new Worker("const {parentPort}=require('node:worker_threads');globalThis.self=globalThis;"+
         "self.postMessage=x=>parentPort.postMessage(x);parentPort.on('message',data=>self.onmessage({data}));\n"+code,{eval:true,execArgv:[]});

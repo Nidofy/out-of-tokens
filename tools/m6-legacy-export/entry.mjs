@@ -18,7 +18,7 @@ self.onmessage=async ({data})=>{
         if(('snapshot' in raw||'snapshotHash' in raw)&&(!raw.snapshot||
             await hashBrowser(raw.snapshot)!==raw.snapshotHash||await hashBrowser(old)!==raw.snapshotHash))throw Error('HASH_MISMATCH');
         const v2=progressOf(state,content,source,sourceTextHash,raw.stateHash,liquidCash(state));
-        const snapshot={...old,cash:v2.netCents/100,v2};
+        const snapshot={...old,cash:v2.fullState?state.cash:v2.netCents/100,v2};
         self.postMessage({requestId,snapshot,snapshotHash:await hashBrowser(snapshot)});
     }catch(e){
         self.postMessage({requestId,error:['INCOMPATIBLE_SAVE','MIGRATION_UNAVAILABLE','HASH_MISMATCH'].includes(e.message)

@@ -1,4 +1,5 @@
 import type {Command} from 'oot-core';
+import {morningLines} from './m7-notes.js';
 import {worlds} from 'oot-core';
 import type {ActivityPreview,ExperienceView,FinanceExplanation,GameView} from 'oot-platform';
 import {Icon} from './icons.js';
@@ -39,6 +40,7 @@ type JournalHubProps={
 
 export function JournalHub({view,english,locked,tab:requested,cityActive=false,setTab,send,hideTabs,previewActivity,finance,experienceView,suppressVignettes}:JournalHubProps){
  const tr=(zh:string,en:string)=>english?en:zh;
+ const notes=morningLines(view,english,true);
  const tab=cityActive&&requested==='bids'?'chronicle':requested;
  const p=view.campaign!,f=p.finale!;
  const chapterTitles=[tr('开源车库联盟','Open-source garage'),tr('第一笔大订单','The first large order'),tr('模型更新之夜','Model release night'),tr('429危机','The 429 crisis'),tr('最后一个Token','The last token')];
@@ -61,6 +63,10 @@ export function JournalHub({view,english,locked,tab:requested,cityActive=false,s
 
    {tab==='chronicle'&&(
     <div class="ui2-chronicle">
+     {notes.length>0&&<details class="ui2-card m7-journal">
+      <summary>{tr('早会手记与最近的灵感便签','Stand-up notes & latest ideas')} · {notes.length}</summary>
+      {notes.map(line=><p key={line}>{line}</p>)}
+     </details>}
      <div class="ui2-finance-kpis">
       <div class="ui2-kpi-card"><small>{tr('运营天数','Days active')}</small><b>{view.day}</b></div>
       <div class="ui2-kpi-card"><small>{tr('创始人经验','Founder XP')}</small><b>{view.founderXP} XP</b></div>

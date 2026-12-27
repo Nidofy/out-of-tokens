@@ -51,6 +51,7 @@ export function resolveProfileTab(preferred:ProfileTab,hasActor:boolean):Profile
 export function isFlagshipUnlocked(view:Pick<GameView,'campaign'>,characterId:string,stageBVersionId:string|null):boolean{
  const p=view.campaign;
  if(!p)return false;
+ if(p.researchedVersions&&stageBVersionId)return p.researchedVersions.includes(stageBVersionId);
  if(stageBVersionId&&p.unlocked.includes(stageBVersionId))return true;
  const rel=p.relations[characterId];
  if(!rel)return false;

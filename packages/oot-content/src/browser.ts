@@ -33,7 +33,7 @@ const effect = z.object({ kind: z.enum(['work', 'quality', 'defects', 'mood', 'c
         ctx.addIssue({ code: 'custom', message: 'integer defects' });
 });
 const balanceSchema = z.object({ startingCash: positive, debt: positive, debtSlot: positive.int(), weekly: positive, dailyQuota: positive, upgradedQuota: positive, localCapacity: positive, loanLimit: positive, interest: z.number().min(0).max(1), eventChance: z.number().min(0).max(1), rewardScale: positive, crisisLength: positive.int(), bankruptcyFloor: z.number().negative() }).strict();
-const project = z.object({id:words,chapter:z.number().int().min(1).max(4),title:words,titleEn:words,brief:words,briefEn:words,requiredForChapter:z.boolean(),retryCost:z.number().finite().min(0),research:z.number().int().min(0).max(20),routes:z.array(z.object({id:words,label:words,labelEn:words,description:words,descriptionEn:words,steps:z.array(z.object({template:words,quality:z.number().min(1).max(100),feedback:words,feedbackEn:words}).strict()).min(1).max(8)}).strict()).min(2).max(3)}).strict();
+const project = z.object({id:words,chapter:z.number().int().min(1).max(4),title:words,titleEn:words,brief:words,briefEn:words,requiredForChapter:z.boolean(),retryCost:z.number().finite().min(0),research:z.number().int().min(0).max(20),routes:z.array(z.object({id:words,label:words,labelEn:words,description:words,descriptionEn:words,steps:z.array(z.object({template:words,quality:z.number().min(1).max(100),feedback:words,feedbackEn:words}).strict()).min(1).max(8)}).strict()).min(1).max(3)}).strict();
 const officeSchema=z.object({catalog:z.array(z.object({id:words,name:words,nameEn:words,zone:z.enum(['work','meeting','lounge','server']),price:z.number().int().min(0),seats:z.number().int().min(0).max(4),upgradeFrom:words.optional(),efficiency:z.number().min(0).max(.5).optional(),energyCost:z.number().int().min(-5).max(5).optional()}).strict()).min(5),computerVersions:z.array(words),computerTemplates:z.array(words)}).strict();
 const schema = z.object({ version: words,
     versions: z.array(z.object({ id: words, character: words, name: words, skills: vector(score), speed: positive.max(2), price: positive, stability: score, context: positive, modes: z.array(z.enum(['cloud', 'local'])).min(1), rhythm: z.array(positive.max(2)).length(4) }).strict()).min(1),
@@ -58,7 +58,7 @@ export function validateContent(input: unknown): Content {
         const projects=c.campaign.projects??[];
         if(new Set(projects.map(d=>d.id)).size!==projects.length)throw Error('PROJECT_REFERENCE');
         for(const d of projects){
-            if(d.chapter>(c.campaign.maxChapter??0)||new Set(d.routes.map(r=>r.id)).size!==d.routes.length)throw Error('PROJECT_REFERENCE');
+            if((d.routes.length===1&&d.id!=='night-shift')||d.chapter>(c.campaign.maxChapter??0)||new Set(d.routes.map(r=>r.id)).size!==d.routes.length)throw Error('PROJECT_REFERENCE');
             for(const r of d.routes)for(const step of r.steps){const t=c.commissions.find(t=>t.id===step.template);if(!t||!t.offerOnly||t.proposals||(t.minChapter??0)>d.chapter||step.quality!==(t.qualityLines?.[0]??60))throw Error('PROJECT_REFERENCE');}
         }
         const p = c.campaign, roster = [...p.initial, ...p.recruits.map(r => r.character)];
@@ -416,3 +416,5 @@ export function withMetro(base:Content,slice:CitySlice,input:unknown):Content{
 export {withNegotiations} from './negotiation.js';
 
 export {withCityLife} from './life.js';
+
+export {withExpansion} from './expansion.js';

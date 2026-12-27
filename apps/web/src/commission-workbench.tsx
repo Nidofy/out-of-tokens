@@ -290,8 +290,8 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
         {job.proposals.length>0&&(
          <section class="campaign-panel">
           <h3>{tr('确认真正需要的范围','Agree on the actual scope')}</h3>
-          <p>{tr('澄清全部需求后，下个时段可选择方案；选择后不能切回原方案，也不会自动接单。','After clarifying all requirements, choose a plan next period. The choice cannot be reversed and does not accept the job automatically.')}</p>
-          {job.proposals.map(o=><button key={o.id} disabled={locked||job.hidden>0||job.clarifyingUntil>view.absoluteSlot} onClick={()=>{void send({type:'scope',job:job.id,option:o.id}).then(ok=>{if(ok)requestAnimationFrame(()=>workbenchRef.current?.focus({preventScroll:true}));});}}>{english?o.labelEn:o.label} · {o.phases} {tr('期','phases')} × {o.work} WP · ¥{o.reward}/{tr('期','phase')} · {o.workSlots} {tr('工作时段/期','work periods/phase')}</button>)}
+          <p>{tr('问清需求后，下个时段可定案。无需再次澄清，确认后再接单。','Choose next period after clarifying. Your choice is final. Accept separately without clarifying again.')}</p>
+          {job.proposals.map(o=><button key={o.id} disabled={locked||job.hidden>0||job.clarifyingUntil>view.absoluteSlot} onClick={()=>{void send({type:'scope',job:job.id,option:o.id}).then(ok=>{if(ok)requestAnimationFrame(()=>workbenchRef.current?.focus({preventScroll:true}));});}}><b>{english?o.labelEn:o.label} · ¥{(o.reward*o.phases).toFixed(2)} {tr('合计','total')}</b><br/>{o.phases} × {o.work} WP · {o.workSlots} {tr('工作槽/期','slots/phase')} · {tr('验收','Pass')} ≥{o.pass} ({o.pass>job.passQuality?'+':''}{o.pass-job.passQuality})</button>)}
          </section>
         )}
         {job.hidden>0&&<p>{tr('澄清成功率：知识影响揭示；每次占1槽/15精力，失败不揭示。','Clarification success depends on knowledge. Each attempt uses one personal slot and 15 energy, even on failure.')}</p>}

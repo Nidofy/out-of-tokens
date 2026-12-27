@@ -1,12 +1,13 @@
 import {expect,test} from 'vitest';
 import {createInitialState} from 'oot-core';
-import {loadCityCandidate} from 'oot-content';
+// Historical B01 commands must keep the office-2-city-v5.1 economy and RNG sequence.
+import {loadLivingCityContent} from 'oot-content';
 import {cash,episode,root} from './src/city-episode.js';
 import {meters} from './src/city-measures.js';
 import {policyFor} from './src/city-market-policy.js';
 
 test('B01 · a report with no bid remains unresolved until the notice closes',()=>{
-    const c=loadCityCandidate(),s=createInitialState(c,41),intel=policyFor('intel');
+    const c=loadLivingCityContent(),s=createInitialState(c,41),intel=policyFor('intel');
     const meter=meters(c,s);
     const report=episode(c,root(s),90,intel,meter.audit);
     const observed=meter.finish(report).details.tenders.find(t=>t.scout)!;

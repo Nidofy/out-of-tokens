@@ -1,4 +1,4 @@
-import {capacityForCompute,createStateBase,dealInitialBoard,enterCity,officeSlots,slotZone} from 'oot-core';
+import {paidVersions,capacityForCompute,createStateBase,dealInitialBoard,enterCity,officeSlots,slotZone} from 'oot-core';
 import type {Content,State} from 'oot-core';
 import {legacySources,migrationResets} from './legacy-export.js';
 import type {LegacySource,MigrationV2} from './legacy-export.js';
@@ -19,7 +19,13 @@ function validateOrigin(s:State,snap:MigrationSnapshot,v:MigrationV2){
     if(!row||v.migrationVersion!==2||row.targetEngine!==s.engineVersion||row.targetContent!==s.contentVersion)
         throw Error('INCOMPATIBLE_SAVE');
     need([v.sourceTextHash,v.sourceStateHash].every(x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x)));
-    need(JSON.stringify(v.resets)===JSON.stringify(migrationResets));
+    if(row.mapping===3){
+        const source=v.fullState;
+        need(source?.campaign&&source.engineVersion===row.sourceEngine&&source.contentVersion===row.sourceContent&&
+            source.seed===snap.seed&&source.cash===snap.cash&&source.absoluteSlot===v.sourceAbsoluteSlot&&v.resets.length===0);
+        return;
+    }
+    need(!v.fullState&&JSON.stringify(v.resets)===JSON.stringify(migrationResets));
     need(natural(v.sourceAbsoluteSlot)&&v.debtDue===56&&(snap.debtPaid||v.sourceAbsoluteSlot<v.debtDue));
     need(v.graceWeek===null||v.graceWeek===Math.floor(v.sourceAbsoluteSlot/28));
     need([v.loanCents,v.electricityCents,v.advanceCents].every(natural)&&
@@ -53,6 +59,7 @@ export function applyV2(c:Content,snap:MigrationSnapshot):State {
     need(c.balance?.debtSlot===56&&c.balance.debt===8000&&c.balance.weekly===2300&&c.balance.localCapacity===120);
     const s=createStateBase(c,snap.seed),p=s.campaign!;
     validateOrigin(s,snap,v);
+    if(v.fullState)return carryCampaign(c,s,v.fullState);
     s.cash=snap.cash;s.debtPaid=snap.debtPaid;s.founderXP=snap.founderXP;s.runs=snap.runs;
     s.reputation=snap.reputation;s.peakReputation=snap.peakReputation;
     need(unique(snap.discovered)&&snap.discovered.every(id=>c.events.some(e=>e.id===id)));
@@ -76,6 +83,7 @@ export function applyV2(c:Content,snap:MigrationSnapshot):State {
     need(unique(sp.software)&&sp.software.every(id=>d.software.some(x=>x.id===id)));
     need(unique(sp.unlocked)&&sp.unlocked.every(id=>c.versions.some(x=>x.id===id)));
     p.software=[...sp.software];p.unlocked=[...sp.unlocked];
+    if(d.expansion)p.researchedVersions=paidVersions(c,p.unlocked);
     need(unique(sp.recruited.map(x=>x.id))&&d.initial.every(id=>sp.recruited.some(a=>a.id===id)));
     need(Object.keys(sp.relations).length===sp.recruited.length);
     s.actors=sp.recruited.map(({id,version})=>{
@@ -115,5 +123,31 @@ export function applyV2(c:Content,snap:MigrationSnapshot):State {
     if(sp.endless)f.endlessAt=v.sourceAbsoluteSlot;
     dealInitialBoard(s,c);
     enterCity(s,c,[],v.legacyWin,v.majorDelivered);
+    return s;
+}
+
+/** Extend an original, replayed city campaign. Never reinterpret its command log under new rules. */
+function carryCampaign(c:Content,fresh:State,verified:State):State {
+    const s=structuredClone(verified),p=s.campaign!;
+    need(c.campaign?.expansion&&p.office&&p.projects&&p.finale&&p.relations);
+    s.engineVersion=fresh.engineVersion;
+    s.contentVersion=c.version;
+    const ids=new Map(c.versions.map(x=>[x.id,x]));
+    need(unique(p.unlocked)&&p.unlocked.every(id=>ids.has(id)));
+    p.researchedVersions??=paidVersions(c,p.unlocked);
+    need(unique(p.researchedVersions)&&p.researchedVersions.every(id=>p.unlocked.includes(id)));
+    p.incidentRng??=fresh.campaign!.incidentRng!;
+    for(const a of s.actors){
+        const r=p.relations[a.id];
+        need(r&&ids.get(a.version)?.character===a.id&&p.unlocked.includes(a.version));
+        need(!r.training||ids.get(r.training.version)?.character===a.id);
+        need(Object.keys(r.bonuses).every(key=>ids.get(key)?.character===a.id));
+    }
+    const teams=[...s.jobs.map(j=>j.team),...Object.values(p.city?.tenders??{}).map(t=>t.demo?.team??[])];
+    for(const team of teams)for(const m of team){
+        const actor=s.actors.find(a=>a.id===m.character);
+        need(actor&&ids.get(actor.version)?.modes.includes(m.mode));
+    }
+    need(s.jobs.every(j=>c.commissions.some(t=>t.id===j.template)));
     return s;
 }

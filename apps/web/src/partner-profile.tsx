@@ -5,7 +5,7 @@ import {useEffect,useState,useRef} from 'preact/hooks';
 import {describeActivityPreview} from './experience-adapter.js';
 import {ExperienceArtSlot} from './experience-art-slot.js';
 import {experienceDuoCopy} from './experience-copy.js';
-import {content} from './content.js';
+import {campaignContent,content} from './content.js';
 import {FlavorPanel} from './flavor-panel.js';
 import {characterProfiles,characterPosters,versionDelta,recruitmentBlock,recruitmentReasons} from './character-profiles.js';
 import {resolveAvatarArt,resolveCharacterStageArt,resolveFlagshipPortraitArt} from './art/portrait-resolver.js';
@@ -51,7 +51,7 @@ type Props={
  suppressVignettes?:boolean|undefined;
 };
 
-const stageBMap:Readonly<Record<string,string>>={bluewhale:'bluewhale.r1',qwen:'qwen.qwq',llama:'llama.3.1',mistral:'mistral.large',gpt:'gpt.4o',claude:'claude.sonnet',kimi:'kimi.k2',gemini:'gemini.pro'};
+import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolver.js';
 
  export function PartnerProfile(props:Props){
  const {view,actor,characterId,english,locked,send,close,closePanel,openJob,openMap,selectCharacter,preferredTab,setPreferredTab,entryMode,onOpenGallery,notice,locate,livingView,livingCatalog,onTriggerBark,onSendGift,onUnlockDuo,previewActivity,capacity,experienceView,suppressVignettes}=props;
@@ -59,7 +59,7 @@ const stageBMap:Readonly<Record<string,string>>={bluewhale:'bluewhale.r1',qwen:'
  const {sameScene,onExpedition,activeJobs,lifeBusy,canRecall,status}=actor?partnerAvailability(view,actor,locked):{sameScene:false,onExpedition:false,activeJobs:[],lifeBusy:false,canRecall:false,status:null};
  const scene=(id:keyof typeof sceneText|'expedition')=>id==='expedition'?tr('远征中','On expedition'):sceneText[id][english?1:0],skill=(id:keyof typeof skillText)=>skillText[id][english?1:0];
  const life=(action:Extract<Command,{type:'campaign'}>['action'],id:string,target?:string)=>send({type:'campaign',action,id,...(target?{target}:{})});
- const versions=content.versions.filter(v=>v.character===characterId),base=versions.find(v=>v.id===actor?.version)??versions[0]!;
+ const versions=(catalog.expansion?campaignContent():content).versions.filter(v=>v.character===characterId),base=versions.find(v=>v.id===actor?.version)??versions[0]!;
  const [previewVersionId,setPreviewVersionId]=useState(base.id),[inverted,setInverted]=useState(false),[stageForm,setStageForm]=useState<'auto'|'standard'|'flagship'>('auto'),[giftOpen,setGiftOpen]=useState(false);
  const stageRef=useRef<HTMLDivElement>(null);
  useEffect(()=>{setPreviewVersionId(base.id);setInverted(false);setStageForm('auto');setGiftOpen(false);},[characterId,actor?.version,base.id]);
@@ -154,6 +154,15 @@ const stageBMap:Readonly<Record<string,string>>={bluewhale:'bluewhale.r1',qwen:'
           subtitle={view.absoluteSlot%4===3?tr('深夜安排互动/聚餐/加班将跳过今晚睡眠恢复','Night activity or overtime skips sleep & load clear'):tr('晚上不默认推进合同，可聊天、送礼、聚餐或加班','Contracts pause after afternoon unless overtime is scheduled')}
          />
         )}
+        {p.researchedVersions&&<div class="ui2-inline-hint"><b>{actor.affinityStage} / 5 · {[
+         tr('陌生 API','New API'),tr('熟悉 Prompt','Familiar prompt'),tr('默契搭档','In sync'),tr('深度信任','Deep trust'),tr('灵魂羁绊','Soulmates')
+        ][actor.affinityStage-1]}</b> · {[
+         tr('初次见面，今天从哪张单开始？','Nice to meet you. Which brief is first?'),
+         tr('记住第一次请客、救火和缩范围，次晨来信。','Remembers meals, incidents and smaller briefs at the next stand-up.'),
+         tr('远程召回只扣 2 心情。给我留张桌吧。','Remote recall only costs 2 mood. Save me a desk.'),
+         tr('个人低谷节律从 0.8 提至 0.95。','Personal low rhythm rises from 0.8 to 0.95.'),
+         tr('周一心情 ≥75 留灵感便签，研发 +1。','Leaves a Monday note worth 1 RP at mood ≥75.')
+        ][actor.affinityStage-1]}</div>}
         <div class="ui2-vitals-grid">
          <div class="ui2-vital-card" data-warn={actor.energy<35}><small>{tr('精力','Energy')}</small><b>{actor.energy}</b><div class="ui2-meter"><i style={{width:`${actor.energy}%`}}/></div><span>{actor.energy<35?tr('精力偏低，建议休息或用餐','Low energy: rest or eat'):tr('状态良好','Steady')}</span></div>
          <div class="ui2-vital-card"><small>{tr('心情','Mood')}</small><b>{actor.mood}</b><div class="ui2-meter"><i style={{width:`${actor.mood}%`}}/></div><span>{actor.mood<40?tr('心情低，产出下降。睡眠最多 +10，晚加班后 +3','Low mood slows work. Sleep gives up to +10, or +3 after evening work'):actor.mood<45?tr('可通过聊天/送礼提升','Boost with chat or gift'):tr('心态平稳','Positive')}</span></div>
@@ -178,7 +187,7 @@ const stageBMap:Readonly<Record<string,string>>={bluewhale:'bluewhale.r1',qwen:'
           <div class="ui2-actions-grid">
            <button class="ui2-action-card" disabled={locked||lifeBusy||!sameScene} onClick={()=>{void life('chat',actor.id).then(ok=>{if(ok)onTriggerBark({id:Date.now(),actorId:actor.id,emote:'sparkle',label:tr('日常聊天','Chat'),text:pickSocialBark(livingCatalog,actor.id,'chat',rel.affinity,english),deltas:[tr('压力 -10','Stress -10'),tr('心情 +5','Mood +5'),tr('好感 +3','Affinity +3')]});});}}><b>{tr('日常聊天','Chat')}</b><small>{tr('压力 -10 · 心情 +5 · 好感 +3','Stress -10 · Mood +5 · Affinity +3')}</small>{chatP?.legal&&<small class="ui2-act-preview" data-skip={chatP.skipsNightRecovery?'true':'false'}>{chatP.compactText}</small>}</button>
            <button class="ui2-action-card" aria-expanded={giftOpen} disabled={locked||lifeBusy||!sameScene} onClick={()=>setGiftOpen(v=>!v)}><b>{giftOpen?tr('收起好礼列表','Hide gifts'):tr('挑选心意好礼','Choose gift')}</b><small>{tr('6 种专属心意礼物 · 偏爱款额外惊喜','6 signature gifts · Bonus on loved items')}</small>{giftP?.legal&&<small class="ui2-act-preview" data-skip={giftP.skipsNightRecovery?'true':'false'}>{giftP.compactText}</small>}</button>
-           <button class="ui2-action-card" disabled={locked||lifeBusy||!sameScene||!['canteen','library'].includes(p.scene)||view.cash<30} onClick={()=>{void life('meal',actor.id).then(ok=>{if(ok)onTriggerBark({id:Date.now(),actorId:actor.id,emote:'rice',label:tr('聚餐 / 外卖','Meal / takeaway'),text:pickSocialBark(livingCatalog,actor.id,'meal',rel.affinity,english),deltas:[tr('精力 +25','Energy +25'),tr('心情 +8','Mood +8'),tr('饥饿 -50','Hunger -50'),tr('压力 -8','Stress -8')]});});}}><b>{tr('聚餐 / 外卖 ¥30','Meal / takeaway ¥30')}</b><small>{tr('精力 +25 · 饥饿 -50 · 食堂/图书馆可用','Energy +25 · Hunger -50 · Canteen/library')}</small>{mealP?.legal&&<small class="ui2-act-preview" data-skip={mealP.skipsNightRecovery?'true':'false'}>{mealP.compactText}</small>}</button>
+           <button class="ui2-action-card" disabled={locked||lifeBusy||!sameScene||!['canteen','library'].includes(p.scene)||view.cash<30} onClick={()=>{void life('meal',actor.id).then(ok=>{if(ok)onTriggerBark({id:Date.now(),actorId:actor.id,emote:'rice',label:tr('聚餐 / 外卖','Meal / takeaway'),text:pickSocialBark(livingCatalog,actor.id,'meal',rel.affinity,english),partnerId:view.actors.find(a=>a.id!==actor.id&&a.location===actor.location&&!a.busy)?.id,partnerText:view.actors.some(a=>a.id!==actor.id&&a.location===actor.location&&!a.busy)?tr('给你留了靠窗的位置，慢慢吃。','Saved you a window seat. Take your time.'):undefined,deltas:[tr('精力 +25','Energy +25'),tr('心情 +10','Mood +10'),tr('饥饿 -60','Hunger -60'),tr('压力 -8','Stress -8')]});});}}><b>{tr('聚餐 / 外卖 ¥30','Meal / takeaway ¥30')}</b><small>{tr('精力 +25 · 压力 −8 · 饥饿 −60 · 心情 +10','Energy +25 · Stress −8 · Hunger −60 · Mood +10')}</small>{mealP?.legal&&<small class="ui2-act-preview" data-skip={mealP.skipsNightRecovery?'true':'false'}>{mealP.compactText}</small>}</button>
            <button class="ui2-action-card" disabled={locked||lifeBusy||!sameScene||p.scene!=='library'||actor.energy<10} onClick={()=>{void life('study',actor.id).then(ok=>{if(ok)onTriggerBark({id:Date.now(),actorId:actor.id,emote:'idea',label:tr('共同学习','Study together'),text:pickSocialBark(livingCatalog,actor.id,'study',rel.affinity,english),deltas:[tr('研发 +2 RP','+2 RP'),tr('精力 -10','Energy -10')]});});}}><b>{tr('共同学习 +2 RP','Study together +2 RP')}</b><small>{tr('消耗 10 精力 · 仅限图书馆场景','Costs 10 energy · Library only')}</small>{studyP?.legal&&<small class="ui2-act-preview" data-skip={studyP.skipsNightRecovery?'true':'false'}>{studyP.compactText}</small>}</button>
            <button class="ui2-action-card" disabled={!canRecall} onClick={()=>void life('recall',actor.id)}><b>{tr('请回工作室','Recall to workshop')}</b><small>{p.software.includes('remote')?tr('已部署远程协作，可跨场景呼叫','Remote software active'):tr('需位于同一非工作室场景','Same non-workshop scene required')}</small>{recallP?.legal&&<small class="ui2-act-preview">{recallP.compactText}</small>}</button>
            <button class="ui2-action-card" disabled={locked||view.absoluteSlot%4<2||onExpedition||view.overtime.includes(actor.id)||actor.energy<10||actor.busyUntil>view.absoluteSlot||!activeJobs.some(j=>j.status==='working')} onClick={()=>void send({type:'overtime',character:actor.id})}><b>{tr('安排本槽加班','Overtime this slot')}</b><small>{tr('在岗且精力 ≥10。确认即扣心情，晚间 10、深夜 20。次晨节律 ×0.8','Assigned, energy ≥10. Costs 10 mood in the evening or 20 at night on confirmation. Next morning ×0.8')}</small>{otP?.legal&&<small class="ui2-act-preview" data-skip={otP.skipsNightRecovery?'true':'false'}>{otP.compactText}</small>}</button>

@@ -1,0 +1,132 @@
+ FAIL  apps/sim-cli/city-accounts.test.ts > B01 · the 28-entry news feed cannot truncate decisions or double charge operating costs
+AssertionError: expected 0 to be greater than 0
+ ❯ apps/sim-cli/city-accounts.test.ts:48:28
+     46|         expect(x.city).toBeLessThanOrEqual(x.work);
+     47|     }
+     48|     expect(summary.scouts).toBeGreaterThan(0);
+       |                            ^
+     49|     expect(d.tenders.filter(t=>t.scout)).toHaveLength(summary.scouts);
+     50|     expect(d.tenders.filter(t=>t.win)).toHaveLength(summary.wins);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  apps/sim-cli/city-accounts.test.ts > B01 · first two completed jobs on a fresh campaign include non-city deliveries
+AssertionError: expected [ 'illegal', 23 ] to deeply equal [ 'limit', 33 ]
+
+- Expected
++ Received
+
+  [
+-   "limit",
+-   33,
++   "illegal",
++   23,
+  ]
+
+ ❯ apps/sim-cli/city-accounts.test.ts:65:32
+     63|     let index=0;
+     64|     const run=episode(c,root(initial),16,()=>fixture.commands[index++]…
+     65|     expect([run.reason,index]).toEqual(['limit',33]);
+       |                                ^
+     66|     const d=m.finish(run).details;
+     67|     expect(d.completed.map(x=>[x.slot,x.kind])).toEqual([[6,'ordinary'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  apps/sim-cli/city-market-policy.test.ts > B01 · same natural start, independent teams, real public bids and obligations
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ apps/sim-cli/city-market-policy.test.ts:43:57
+     41|         else{
+     42|             expect(actions.some(x=>x.action==='submit-bid')).toBe(true…
+     43|             expect(actions.some(x=>x.action==='scout')).toBe(p==='inte…
+       |                                                         ^
+     44|         }
+     45|         if(p!=='risk')expect(run.commands.some(x=>x.type==='overtime')…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  apps/sim-cli/city-market-policy.test.ts > B01 · a four-WP demo with zero template saving is still proposed without spending a use
+Error: REPLAY_COMMAND:REWORK_AVAILABLE
+ ❯ replay packages/oot-persistence/dist/shared.js:300:19
+    298|         const r = dispatchCommand(state, command, c);
+    299|         if (r.error)
+    300|             throw Error(`REPLAY_COMMAND:${r.error}`);
+       |                   ^
+    301|         state = r.state;
+    302|     }
+ ❯ apps/sim-cli/city-market-policy.test.ts:64:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  apps/sim-cli/city-measures.test.ts > B01 · a report with no bid remains unresolved until the notice closes
+AssertionError: expected undefined to match object { closes: 101, scout: { …(2) } }
+
+- Expected:
+{
+  "closes": 101,
+  "scout": {
+    "abstained": null,
+    "repriced": null,
+  },
+}
+
++ Received:
+undefined
+
+ ❯ apps/sim-cli/city-measures.test.ts:13:22
+     11|     const report=episode(c,root(s),90,intel,meter.audit);
+     12|     const observed=meter.finish(report).details.tenders.find(t=>t.scou…
+     13|     expect(observed).toMatchObject({closes:101,scout:{abstained:null,r…
+       |                      ^
+     14|     const start={state:report.state,prefix:report.commands,inSlot:repo…
+     15|     const waiting=episode(c,start,10,cash,meter.audit);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  apps/sim-cli/finale-replay.test.ts > T4-R01-06 · both historical alternatives replay, only the city-free log accepts the paid command
+Error: REPLAY_COMMAND:NO_REWORK
+ ❯ replay packages/oot-persistence/dist/shared.js:300:19
+    298|         const r = dispatchCommand(state, command, c);
+    299|         if (r.error)
+    300|             throw Error(`REPLAY_COMMAND:${r.error}`);
+       |                   ^
+    301|         state = r.state;
+    302|     }
+ ❯ apps/sim-cli/finale-replay.test.ts:39:53
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  apps/sim-cli/review-m05.test.ts > NS-01..03 all domain errors have Chinese guidance; unknown JSON type is atomic
+AssertionError: INVALID_RESPONSE: expected 'INVALID_RESPONSE' to match /[\u4e00-\u9fff]/
+
+- Expected:
+/[\u4e00-\u9fff]/
+
++ Received:
+"INVALID_RESPONSE"
+
+ ❯ apps/sim-cli/review-m05.test.ts:163:37
+    161|     const codes = [...new Set([...source.matchAll(/'([A-Z][A-Z_]+)'/g)…
+    162|     for (const code of codes)
+    163|         expect(explain(code), code).toMatch(/[\u4e00-\u9fff]/);
+       |                                     ^
+    164|     const c = loadContent(), s = createInitialState(c);
+    165|     const before = hash(s);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  5 failed | 100 passed (105)
+      Tests  7 failed | 966 passed (973)
+   Start at  20:08:15
+   Duration  43.54s (transform 4.15s, setup 0ms, import 30.20s, tests 112.39s, environment 8ms)
+
+[ELIFECYCLE] Test failed. See above for more details.
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import type { Content } from 'oot-core';
-import { validateContent, contentVersion, withMetro, withNegotiations, withCityLife, validateCitySlice } from './browser.js';
+import { validateContent, withExpansion, contentVersion, withMetro, withNegotiations, withCityLife, validateCitySlice } from './browser.js';
 export { validateContent, validateCitySlice, cityFingerprints, type CitySlice } from './browser.js';
 export function loadContent(): Content {
     const read = (path: string): unknown => JSON.parse(readFileSync(new URL(`../../../content/${path}`, import.meta.url), 'utf8'));
@@ -32,7 +32,10 @@ export function loadCitySlice(){
     return validateCitySlice({rules:read('city'),templates:read('commissions-city'),texts:read('city-i18n')},loadFullContent());
 }
 
-export const loadCityCandidate=loadLivingCityContent;
+export function loadCityCandidate(){
+    const read=(name:string)=>JSON.parse(readFileSync(new URL('../../../content/campaign/'+name+'.json',import.meta.url),'utf8'));
+    return withExpansion(loadLivingCityContent(),read('m7-activation'));
+}
 
 export function loadMetroContent(){
     const read=(name:string):unknown=>JSON.parse(readFileSync(

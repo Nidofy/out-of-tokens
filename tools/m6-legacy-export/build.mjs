@@ -9,8 +9,8 @@ const clean=p=>p.replaceAll('\\','/');
 function sources(root,sha){
     const git=(...args)=>execFileSync('git',args,{cwd:root,maxBuffer:32<<20});
     const lock=git('show',sha+':pnpm-lock.yaml');
-    const paths=git('ls-tree','-r','--name-only',sha,'--','packages/oot-core/src','packages/oot-content/src/browser.ts',
-        'packages/oot-persistence/src','apps/web/src/content.ts','content/campaign','content/balance')
+    const paths=git('ls-tree','-r','--name-only',sha,'--','packages/oot-core/src','packages/oot-content/src',
+        'packages/oot-persistence/src','apps/web/src/content.ts','apps/web/src/city-content.ts','content/campaign','content/balance')
         .toString().trim().split(/\r?\n/).filter(p=>/\.(ts|json)$/.test(p));
     const bytes=execFileSync('git',['cat-file','--batch'],{cwd:root,input:paths.map(p=>sha+':'+p+'\n').join(''),maxBuffer:32<<20});
     const files=new Map();
@@ -37,6 +37,8 @@ export async function compileLegacy(build,root,row,vectors=false){
     const aliases=new Map([['oot-core','packages/oot-core/src/index.ts'],['oot-content/browser','packages/oot-content/src/browser.ts'],
         ['oot-persistence/browser','packages/oot-persistence/src/browser.ts'],['office-content','apps/web/src/content.ts'],
         ['adapter','adapter.ts'],['pinned-identity','identity.js']]);
+    if(row.mapping===3)files.set('apps/web/src/pinned-city.ts',"import {campaignContent} from './content.js';export const content=campaignContent();");
+    if(row.mapping===3)aliases.set('office-content','apps/web/src/pinned-city.ts');
     files.set('identity.js','export default '+JSON.stringify(row));
     files.set('adapter.ts',readFileSync(resolve(root,'packages/oot-persistence/src/legacy-export.ts'),'utf8'));
     files.set(entry,readFileSync(resolve(root,'tools/m6-legacy-export',entry),'utf8'));
