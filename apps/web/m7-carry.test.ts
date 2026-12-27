@@ -69,13 +69,18 @@ it('retains the confirmed 0.17.5 newsletter team, replaying until the first rene
     expect(session.workerSnapshot().state).toEqual(s);
 });
 
-it('checks private keys before cloning a studio command at the platform boundary',()=>{
+it('checks private keys before cloning a studio command at the platform boundary',async()=>{
     const session=new GameSession(c,730052);
     const before=session.workerSnapshot();
+    const valid=await session.exportSave();
+    const hidden=Object.defineProperty({type:'campaign',action:'visit',id:'library'} as const,'id',{enumerable:false});
+    expect(session.send(hidden).error).toBe('INVALID_CAMPAIGN_COMMAND');
+    expect(session.workerSnapshot()).toEqual(before);
     for(const key of [Symbol('extra'),'extra']){
         const cmd={type:'campaign',action:'policy',id:'night',target:'on'} as const;
         Object.defineProperty(cmd,key,{value:true});
         expect(session.send(cmd).error).toBe('INVALID_CAMPAIGN_COMMAND');
         expect(session.workerSnapshot()).toEqual(before);
     }
+    expect(await session.exportSave()).toBe(valid);
 });

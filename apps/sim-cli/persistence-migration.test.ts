@@ -318,3 +318,20 @@ it('keeps a full legacy inventory editable without raising the purchase limit',a
         expect(rejected.error).toBe('INVALID_OFFICE');expect(rejected.state).toBe(next.state);
     }
 });
+
+it('includes harness gates, policy pairs, seasons and facility chapters in the M7 rule fingerprint',()=>{
+    const original=hashRules(candidate);
+    const copy=structuredClone(candidate);
+    copy.campaign!.studio!.harnesses[0]!.effect+=' revised';
+    expect(hashRules(copy)).toBe(original);
+    for(const apply of [
+        (p:NonNullable<typeof candidate.campaign>)=>p.studio!.harnesses[0]!.rp++,
+        (p:NonNullable<typeof candidate.campaign>)=>p.studio!.policies[0]!.pair+='-changed',
+        (p:NonNullable<typeof candidate.campaign>)=>p.studio!.plugins[0]!.season++,
+        (p:NonNullable<typeof candidate.campaign>)=>p.office!.catalog[0]!.minChapter=3,
+    ]){
+        const next=structuredClone(candidate);
+        apply(next.campaign!);
+        expect(hashRules(next)).not.toBe(original);
+    }
+});

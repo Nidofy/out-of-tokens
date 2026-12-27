@@ -106,6 +106,12 @@ export function simulationContent(c: Content): unknown {
                 }))
             }} : {}),
             ...(c.campaign.expansion?{expansion:true}:{}),
+            ...(c.campaign.studio?{studio:{
+                harnesses:c.campaign.studio.harnesses.map(({id,cost,rp,chapter,reputation,requires})=>
+                    ({id,cost,rp,chapter,reputation,requires})),
+                policies:c.campaign.studio.policies.map(({id,pair})=>({id,pair})),
+                plugins:c.campaign.studio.plugins.map(({id,skill,season})=>({id,skill,season})),
+            }}:{}),
             initial: c.campaign.initial,
             maxHardware: c.campaign.maxHardware,
             maxChapter: c.campaign.maxChapter,
@@ -124,6 +130,7 @@ export function simulationContent(c: Content): unknown {
                 catalog: c.campaign.office.catalog.map(d => ({
                     id: d.id,
                     zone: d.zone,
+                    ...(c.campaign?.studio&&d.minChapter!==undefined?{minChapter:d.minChapter}:{}),
                     price: d.price,
                     seats: d.seats,
                     upgradeFrom: d.upgradeFrom,
