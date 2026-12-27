@@ -1,0 +1,100 @@
+{
+  "artSource": "ac9dac1646cb95b0019ab513b2d325993111ca58",
+  "pageSHA256": "ca1f488320f5accf77d3481d9a7aeb7e906b25c98d6ecf790f63af2b4d557040",
+  "bytes": 604079,
+  "focus": [
+    "gpt_sol",
+    "claude_opus",
+    "gemini_neon",
+    "bluewhale_flash"
+  ],
+  "groups": {
+    "17": {
+      "source": "art/art-batch-17/recognition.json",
+      "reviewer": "Codex visual review",
+      "lumaSHA256": "b7f529fa8cb9e3c4ce10ec0629703d5d427855f481ac38adaa3c4876719b62ca",
+      "tilesSHA256": "75d686b3601796bfe1e7c4f3cd813749eff64a9148c7a409e37a8ee357b1ac71",
+      "hits": [
+        8,
+        8,
+        8
+      ],
+      "perRow": 8
+    },
+    "19": {
+      "source": "art/art-batch-19/recognition.json",
+      "reviewer": "Codex visual review",
+      "lumaSHA256": "0d877b91b9234a9e59bb876316cbcdc036b4d7e2124aae444d658a3401f875e9",
+      "tilesSHA256": "67dab9388fbbcef895ed39dd29c64eeed8696a9f654090ecf8737bc2426f4a23",
+      "hits": [
+        8,
+        8,
+        8
+      ],
+      "perRow": 8
+    },
+    "all26": {
+      "source": "art/art-batch-18b/recognition-26.json",
+      "reviewer": "Codex visual review",
+      "lumaSHA256": "6d50644109f5871433adb6260a31dccf91aa6657b63ef7ea9ac8291cd32ae1c5",
+      "tilesSHA256": "7ebdda86e19457b6d2d540fe5663751bd4c2bfe72e9c96d5294fc1f26aa3f919",
+      "hits": [
+        26,
+        26,
+        26
+      ],
+      "perRow": 26
+    },
+    "18a": {
+      "source": "art/art-batch-18a/recognition.json",
+      "reviewer": "Codex visual review",
+      "lumaSHA256": "0e51237d6b2f24dcd184c1d3ac1aa0fc775dac65b6114e3c79f898bcb2a1670b",
+      "tilesSHA256": "0c95c408a577e6e53a3a368ca8eab4f8e403be593e65526ce2352fe68e9cdd03",
+      "hits": [
+        10,
+        10,
+        10
+      ],
+      "perRow": 10
+    },
+    "18b": {
+      "source": "art/art-batch-18b/recognition.json",
+      "reviewer": "Codex visual review",
+      "lumaSHA256": "314113bdd02963b0ab620c6a518ff8b303279fb712986ac839ed1268f05fbb31",
+      "tilesSHA256": "2302fe14ed7eee662db9073043222113d945dab82a9ac7e0fc276ae6e6a316f2",
+      "hits": [
+        12,
+        12,
+        12
+      ],
+      "perRow": 12
+    }
+  },
+  "independentHumans": 0,
+  "reviewed": "Read only. Offline page matches ac9dac16 template with the existing local bank. All five per-row scores and per-tile luma digests checked.",
+  "test": {
+    "browser": "Chrome 159.0.8154.113",
+    "viewports": [
+      [
+        1280,
+        720
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "network": "offline",
+    "groupCount": 5,
+    "firstQuestionPerGroup": true,
+    "display": [
+      220,
+      220
+    ],
+    "deviceScaleFactor": 1,
+    "horizontalOverflow": 0,
+    "remoteRequests": 0,
+    "errors": 0,
+    "responsesSubmitted": 0
+  }
+}
