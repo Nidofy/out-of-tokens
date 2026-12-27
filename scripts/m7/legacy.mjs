@@ -1,11 +1,13 @@
 import {createRequire} from 'node:module';
 import {Worker} from 'node:worker_threads';
 import {pathToFileURL} from 'node:url';
-import {readFileSync,writeFileSync} from 'node:fs';
+import {existsSync,readFileSync,writeFileSync} from 'node:fs';
 import {compileLegacy} from '../../tools/m6-legacy-export/build.mjs';
 import {legacySources} from '../../packages/oot-persistence/dist/browser.js';
 import {convertLegacyNode,hash,restore} from '../../packages/oot-persistence/dist/index.js';
-import {loadCityCandidate} from '../../packages/oot-content/dist/index.js';
+import {episode,cash} from '../../apps/sim-cli/dist/city-episode.js';
+import {createInitialState} from '../../packages/oot-core/dist/index.js';
+import {loadCityCandidate,loadLivingCityContent} from '../../packages/oot-content/dist/index.js';
 import assert from 'node:assert/strict';
 const {build}=await import(pathToFileURL(createRequire(new URL('../../apps/web/package.json',import.meta.url)).resolve('vite')));
 const c=loadCityCandidate();
@@ -32,6 +34,21 @@ for(const row of legacySources.filter(row=>row.mapping===3)){
         const file='harness/m7/source-'+row.sourceEngine+'.json';
         if(process.argv.includes('--write'))writeFileSync(file,text+'\n');
         else assert.equal(text,readFileSync(file,'utf8').trim());
+        if(row.sourceEngine==='0.17.1'){
+            const target='harness/m7/0175/source-review.json',seed=730007,old=loadLivingCityContent();
+            const log=existsSync(target)?JSON.parse(readFileSync(target)).commands:
+                episode(old,{state:createInitialState(old,seed),prefix:[],inSlot:0},30,cash).commands.slice(0,17);
+            const saved=await new Promise((resolve,reject)=>{
+                worker.once('message',resolve);worker.once('error',reject);worker.postMessage({seed,commands:log});
+            });
+            const {baseSnapshot}=await convertLegacyNode(c,saved);
+            const {memory}=baseSnapshot.v2;
+            assert.equal(memory.receipts.length,1);
+            assert(memory.open.some(([key])=>key==='0-3:0'));
+            if(!existsSync(target)&&process.argv.includes('--write'))writeFileSync(target,saved.trim()+'\n');
+            assert.equal(readFileSync(target,'utf8').trim(),saved.trim());
+            console.log('Restored original journal',memory.receipts[0].versionNames,JSON.stringify(memory.open));
+        }
         console.log(row.sourceEngine,'→',state.engineVersion,original.jobs[0].status,hash(state));
     }finally{await worker.terminate()}
 }

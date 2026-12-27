@@ -29,10 +29,12 @@ function play(c:Content,seed:number,option:string){
         if(s.absoluteSlot%4<2)send({type:'clarify',job,character:'llama'});
         send({type:'advance'});
     }
+    const previous=getViewModel(s,c).jobs[0]!.revealedRequirements;
     const rng=s.campaign!.clarifyRng;
     send({type:'scope',job,option});
     expect(s.campaign!.clarifyRng).toBe(rng);
     expect(first().hidden).toBe(0);
+    expect(getViewModel(s,c).jobs[0]!.revealedRequirements).toEqual(previous);
     expect(dispatchCommand(s,{type:'clarify',job,character:'llama'},c).state).toBe(s);
     const before=s.absoluteSlot;
     send({type:'accept',job});

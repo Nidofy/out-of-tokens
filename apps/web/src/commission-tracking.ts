@@ -5,7 +5,7 @@ type Job=GameView['jobs'][number];
 export const trackableStatuses=['review','accepted','working','waiting','posted'];
 export function trackingCandidates(view:Pick<GameView,'jobs'|'projects'>){
  const active=view.jobs.filter(j=>trackableStatuses.slice(0,4).includes(j.status)).sort((a,b)=>trackableStatuses.indexOf(a.status)-trackableStatuses.indexOf(b.status)||a.deadline-b.deadline);
- return [...active.map(j=>j.id),...view.projects.filter(p=>!p.completed).map(p=>`project:${p.id}`),...view.jobs.filter(j=>j.status==='posted').map(j=>j.id)];
+ return [...active.map(j=>j.id),...view.projects.filter(p=>!p.completed&&!p.closed).map(p=>`project:${p.id}`),...view.jobs.filter(j=>j.status==='posted').map(j=>j.id)];
 }
 export function resolveTrackedCommission(view:Pick<GameView,'jobs'|'projects'>,locked:string|null){const ids=trackingCandidates(view);return locked&&ids.includes(locked)?locked:ids[0]??null;}
 export function commissionGroup(job:Pick<Job,'status'|'hidden'|'proposals'>){return job.status==='posted'?(job.hidden||job.proposals.length?'unclear':'ready'):job.status==='waiting'?'working':job.status;}

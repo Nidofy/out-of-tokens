@@ -44,11 +44,12 @@ export function projectViews(s:State,c:Content){
   const p=s.campaign?.projects?.[d.id],next=p?progress(s,d,p):null;
   const ids=new Set(p?.history??[]),resources=s.resources.filter(r=>ids.has(r.job));
   const receipts=s.ledger.filter(l=>['advance:','delivery:','breach:'].some(prefix=>l.reason.startsWith(prefix)&&ids.has(l.reason.slice(prefix.length))));
-  return {id:d.id,chapter:d.chapter,title:d.title,titleEn:d.titleEn,brief:d.brief,briefEn:d.briefEn,research:d.research,retryCost:d.retryCost,
+  const closed=d.chapter!==(s.campaign?.chapter??0);
+  return {closed,id:d.id,chapter:d.chapter,title:d.title,titleEn:d.titleEn,brief:d.brief,briefEn:d.briefEn,research:d.research,retryCost:d.retryCost,
    routes:d.routes.map(r=>({id:r.id,label:r.label,labelEn:r.labelEn,description:r.description,descriptionEn:r.descriptionEn,steps:r.steps.map(step=>{const t=c.commissions.find(t=>t.id===step.template)!;return {title:t.title,titleEn:t.titleEn??t.title,quality:step.quality,phases:t.phases??1};})})),
    route:p?.route??null,step:p?.step??0,attempts:p?.attempts??0,completed:projectCompleted(s,d.id),job:p?.job??null,
    status:next?.job.status??null,quality:next?.job.quality??null,target:next?.step.quality??null,
-   canAdvance:!!next?.successful&&!p?.completed,canRetry:!!next?.retry&&!p?.completed,
+   canAdvance:!closed&&!!next?.successful&&!p?.completed,canRetry:!closed&&!!next?.retry&&!p?.completed,
    feedback:next?.successful?next.step.feedback:null,feedbackEn:next?.successful?next.step.feedbackEn:null,
    feedbackHistory:next?next.route.steps.slice(0,p!.completed?next.route.steps.length:p!.step).map(step=>({text:step.feedback,textEn:step.feedbackEn})):[],
    lastStep:!!next&&p!.step===next.route.steps.length-1,

@@ -39,6 +39,17 @@ export async function compileLegacy(build,root,row,vectors=false){
         ['adapter','adapter.ts'],['pinned-identity','identity.js']]);
     if(row.mapping===3)files.set('apps/web/src/pinned-city.ts',"import {campaignContent} from './content.js';export const content=campaignContent();");
     if(row.mapping===3)aliases.set('office-content','apps/web/src/pinned-city.ts');
+    // This observer inspects only the pinned engine's public state and model.
+    // It cannot dispatch any of the target engine's rules.
+    aliases.set('source-history','history.js');
+    files.set('history.js',row.mapping!==3?'export const historyOf=()=>undefined;':`
+        import {applyMigrationSnapshot} from 'oot-persistence/browser';
+        import {rebuildExperience} from './receipt-memory.js';
+        export function historyOf(c,{state,baseSnapshot,commands}){
+            const initial=baseSnapshot?applyMigrationSnapshot(c,baseSnapshot):undefined;
+            return rebuildExperience(c,state.seed,commands,initial,baseSnapshot?.v2?.memory).capture();
+        }`);
+    if(row.mapping===3)files.set('receipt-memory.ts',readFileSync(resolve(root,'packages/oot-platform/src/receipt-memory.ts'),'utf8'));
     files.set('identity.js','export default '+JSON.stringify(row));
     files.set('adapter.ts',readFileSync(resolve(root,'packages/oot-persistence/src/legacy-export.ts'),'utf8'));
     files.set(entry,readFileSync(resolve(root,'tools/m6-legacy-export',entry),'utf8'));

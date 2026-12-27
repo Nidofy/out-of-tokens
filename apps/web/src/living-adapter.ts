@@ -102,23 +102,24 @@ export function pickEventQuote(
  return fallbacks[fnvHash(eventId+(actorId??''))%fallbacks.length]![english?1:0];
 }
 
-export function resolveClientPersona(catalog:LivingContent,job:Pick<GameView['jobs'][number],'template'|'title'>):ClientPersonaDef{
- const spec=content.commissions.find(t=>t.id===job.template);
+export function resolveClientPersona(catalog:LivingContent,job:Pick<GameView['jobs'][number],'template'|'title'|'originalTemplate'>):ClientPersonaDef{
+ const template=job.originalTemplate??job.template;
+ const spec=content.commissions.find(t=>t.id===template);
  let id:string|undefined;
- if(job.template==='menu'||job.template.includes('menu'))id='tea-lin';
- else if(job.template.includes('book'))id='book-zhou';
- else if(spec?.client==='rush'||job.template.includes('incubator')||job.template.includes('pitch'))id='vc-lu';
+ if(template==='menu'||template.includes('menu'))id='tea-lin';
+ else if(template.includes('book'))id='book-zhou';
+ else if(spec?.client==='rush'||template.includes('incubator')||template.includes('pitch'))id='vc-lu';
  else if(spec?.category==='media'||spec?.category==='design')id=spec.client==='novice'?'tea-lin':'curator-su';
  else if(spec?.category==='code')id=spec.client==='expert'?'tech-yan':'oss-zhe';
  else if(spec?.category==='data'||spec?.category==='research')id=spec.client==='expert'?'tech-yan':'book-zhou';
  else if(spec?.category==='write')id=spec.client==='novice'?'tea-lin':'book-zhou';
  else{
-  const sig=`${job.template}|${job.title}`;
+  const sig=`${template}|${job.title}`;
   if(sig.includes('代码')||sig.includes('接口')||sig.includes('测试'))id='tech-yan';
   else if(sig.includes('视频')||sig.includes('分镜')||sig.includes('展')||sig.includes('视觉'))id='curator-su';
   else if(sig.includes('开源')||sig.includes('PR')||sig.includes('文档'))id='oss-zhe';
  }
- id??=catalog.clients[fnvHash(job.template)%catalog.clients.length]!.id;
+ id??=catalog.clients[fnvHash(template)%catalog.clients.length]!.id;
  return catalog.clients.find(c=>c.id===id)??catalog.clients[0]!;
 }
 

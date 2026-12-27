@@ -52,6 +52,7 @@ export interface ExperienceView extends RevisionIdentity {
     goal: Fact | null;
     receipts: {
         jobId: string; phase: number; occurrence: number; participants: string[]; facts: Fact[];
+        versionNames?: Record<string,string[]>;
         /** Accepted/reworked phase BEFORE the command resets it. Absent on older v1 producers. */
         assessment?: Pick<ReturnType<typeof getViewModel>['jobs'][number], 'quality' | 'passQuality' | 'qualityLines' | 'qualityBreakdown'>;
     }[];

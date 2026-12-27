@@ -128,7 +128,7 @@ export function JournalHub({view,english,locked,tab:requested,cityActive=false,s
               {copy.participants.length>0?(
                <>
                 <small>{tr('记录在案的贡献伙伴','Recorded contributors')}:</small>
-                <span>{copy.participants.map(id=>names[id]??id).join(' · ')}</span>
+                <span>{copy.participants.map(id=>r.versionNames?.[id]?.join(' / ')||names[id]||id).join(' · ')}</span>
                </>
               ):(
                <small>{tr('本条回执无单独记录在案的贡献伙伴。','No individual contributor recorded on this receipt.')}</small>

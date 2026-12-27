@@ -96,7 +96,7 @@ export class GameSession implements ExperienceSession, CityExperience {
         if (lineageId !== undefined && !lineageId.trim()) throw Error('INVALID_LINEAGE');
         const nextLineage = lineageId ?? globalThis.crypto.randomUUID();
         const initial = result.baseSnapshot ? applyMigrationSnapshot(this.content, result.baseSnapshot) : undefined;
-        const experience = rebuildExperience(this.content, result.state.seed, result.commands, initial);
+        const experience = rebuildExperience(this.content, result.state.seed, result.commands, initial, result.baseSnapshot?.v2?.memory);
         let applied = false;
         return () => {
             if (applied || this.revision !== revision) throw Error('SESSION_CHANGED');

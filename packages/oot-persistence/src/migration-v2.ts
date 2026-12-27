@@ -21,11 +21,12 @@ function validateOrigin(s:State,snap:MigrationSnapshot,v:MigrationV2){
     need([v.sourceTextHash,v.sourceStateHash].every(x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x)));
     if(row.mapping===3){
         const source=v.fullState;
+        need(v.memory&&Array.isArray(v.memory.receipts)&&Array.isArray(v.memory.learned)&&Array.isArray(v.memory.open));
         need(source?.campaign&&source.engineVersion===row.sourceEngine&&source.contentVersion===row.sourceContent&&
             source.seed===snap.seed&&source.cash===snap.cash&&source.absoluteSlot===v.sourceAbsoluteSlot&&v.resets.length===0);
         return;
     }
-    need(!v.fullState&&JSON.stringify(v.resets)===JSON.stringify(migrationResets));
+    need(!v.fullState&&!v.memory&&JSON.stringify(v.resets)===JSON.stringify(migrationResets));
     need(natural(v.sourceAbsoluteSlot)&&v.debtDue===56&&(snap.debtPaid||v.sourceAbsoluteSlot<v.debtDue));
     need(v.graceWeek===null||v.graceWeek===Math.floor(v.sourceAbsoluteSlot/28));
     need([v.loanCents,v.electricityCents,v.advanceCents].every(natural)&&
@@ -143,7 +144,8 @@ function carryCampaign(c:Content,fresh:State,verified:State):State {
         need(!r.training||ids.get(r.training.version)?.character===a.id);
         need(Object.keys(r.bonuses).every(key=>ids.get(key)?.character===a.id));
     }
-    const teams=[...s.jobs.map(j=>j.team),...Object.values(p.city?.tenders??{}).map(t=>t.demo?.team??[])];
+    const teams=[...s.jobs.filter(j=>['accepted','waiting','working','review'].includes(j.status)).map(j=>j.team),
+        ...Object.values(p.city?.tenders??{}).filter(t=>t.status==='open').map(t=>t.demo?.team??[])];
     for(const team of teams)for(const m of team){
         const actor=s.actors.find(a=>a.id===m.character);
         need(actor&&ids.get(actor.version)?.modes.includes(m.mode));
