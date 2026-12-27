@@ -9,6 +9,8 @@ export function availability(s:State,c:Content,a:Actor,intent:Intent,exceptOwner
     const slot=s.absoluteSlot, day=slot%4<2;
     const busy=(owner:string,until?:number):Availability=>({legal:false,reason:'ACTOR_BUSY',owner,
         ...(until===undefined?{}:{until})});
+    const scan=s.jobs.find(j=>j.status==='pre-review'&&j.handover?.kind==='legacy'&&j.handover.pendingDeepScan?.character===a.id);
+    if(scan)return busy(scan.id);
     const lock=s.campaign?.city?.attendance?.[a.id];
     if(lock && lock.until>slot)return busy(lock.owner,lock.until);
     if(a.busyUntil>slot)return busy(s.campaign?.office?.reservations[a.id]?.job??'personal',a.busyUntil);
@@ -19,10 +21,10 @@ export function availability(s:State,c:Content,a:Actor,intent:Intent,exceptOwner
         for(const t of activeDemos(s)){
             if(t.demo.team.some(m=>m.character===a.id))return busy(t.demo.id,t.closeSlot);
         }
-        const job=s.jobs.find(j=>['accepted','working','waiting','review'].includes(j.status)
+        const job=s.jobs.find(j=>['pre-review','hotspot','accepted','working','waiting','review'].includes(j.status)
             && j.team.some(m=>m.character===a.id)
-            && !(intent==='assign' && j.id===exceptOwner && (j.status==='accepted'||j.status==='working')));
-        if(job && !(intent==='overtime' && job.status==='working'))
+            && !(intent==='assign' && j.id===exceptOwner && (j.status==='accepted'||j.status==='working'||j.status==='hotspot'||j.status==='pre-review')));
+        if(job && !(intent==='overtime' && (job.status==='working'||job.status==='pre-review'&&job.handover?.kind==='legacy'&&!job.handover.pendingDeepScan)))
             return busy(job.id);
         if(intent==='overtime' && !job)return {legal:false,reason:'NO_ACTIVE_ACTOR'};
     }

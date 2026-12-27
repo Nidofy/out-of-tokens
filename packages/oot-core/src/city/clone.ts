@@ -25,6 +25,7 @@ export const cloneFallback = (fallback: CampaignFallback) => copyTree(fallback);
 export function cloneJob(job: Job): Job {
     return {
         ...job,
+        ...(job.handover?{handover:copyTree(job.handover)}:{}),
         ...(job.previousCrew?{previousCrew:[...job.previousCrew]}:{}),
         ...(job.changedCrew?{changedCrew:[...job.changedCrew]}:{}),
         ...(job.credits?{credits:[...job.credits]}:{}),team:job.team.length?job.team.map(member=>({...member})):[],
@@ -46,6 +47,7 @@ function record<T,U>(source:Record<string,T>, copy:(v:T)=>U): Record<string,U> {
 export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng'|'incidentRng'|'city'|'fallback'> {
     const f=p.finale, office=p.office;
     return {
+        ...(p.libraryStamp?{libraryStamp:{...p.libraryStamp}}:{}),
         ...(p.studio?{studio:copyTree(p.studio)}:{}),
         ...(p.researchedVersions ? {researchedVersions:[...p.researchedVersions]} : {}),
         ...fields(p,'chapter','chapterZero','scene','research','chapterStarted','subscription','lastTeaDay'),
@@ -80,7 +82,7 @@ export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng
     };
 }
 
-export function publicJob(j: Job): Omit<Job,'cityTerms'> {
+export function publicJob(j: Job): Omit<Job,'cityTerms'|'handover'> {
     return {
         ...fields(j,'strictGate','scope','originalTemplate','rewardFactor','challengeWeek','id','template','status','posted','deadline','duration',
             'hidden','work','progress','weighted','review','defects','reworked','advance','quality','phase',

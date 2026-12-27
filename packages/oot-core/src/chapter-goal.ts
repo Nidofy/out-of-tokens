@@ -42,7 +42,7 @@ export function hasMajorCooperation(s:State,c:Content){
     s.jobs.some(j=>j.status==='delivered'&&qualifies(s,c,j));
 }
 function inHand(s:State,c:Content){
- return s.jobs.some(j=>['accepted','working','waiting','review'].includes(j.status)&&
+ return s.jobs.some(j=>['pre-review','hotspot','accepted','working','waiting','review'].includes(j.status)&&
     s.absoluteSlot<=j.deadline+Math.floor(j.duration/2)&&qualifies(s,c,j));
 }
 export function observeFallback(s:State,c:Content,resolved:boolean){

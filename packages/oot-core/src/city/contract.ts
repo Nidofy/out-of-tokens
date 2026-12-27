@@ -115,7 +115,7 @@ export function activate(s:State,c:Content,j:Job,t:Template,pay:Pay){
         j.advance=advanceOf(j.cityTerms.phases[0]!,j.cityTerms.advancePermille)/100;
     }else{
         effectiveTerms(j,0,c);
-        j.deadline=deadlineAfterWorkSlots(s.absoluteSlot,t.workSlots);
+        j.deadline=deadlineAfterWorkSlots(s.absoluteSlot,j.handover?.kind==='legacy'?j.handover.workSlots:t.workSlots);
         j.duration=t.workSlots*2;
         j.advance=round(t.reward*(j.rewardFactor??1)*balance(c).rewardScale*(s.campaign?.software.includes('contract')?.5:.3));
     }

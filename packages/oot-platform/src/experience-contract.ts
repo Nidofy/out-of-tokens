@@ -10,10 +10,10 @@ export type Fact<R extends string = string> = Certainty & {
 };
 export interface NextPeriodPreview extends RevisionIdentity {
     slot: number; nextSlot: number;
-    working: Fact<'contract-work' | 'demo-work' | 'overtime' | 'night-batch'>[];
+    working: Fact<'contract-work' | 'demo-work' | 'overtime' | 'night-batch' | 'deep-scan'>[];
     resting: Fact<'idle-recover' | 'night-sleep'>[];
     recoverySkipped: Fact<'sleep-skipped-by-activity'>[];
-    waiting: Fact<'next-work-slot' | 'clarify-pending' | 'review-pending'>[];
+    waiting: Fact<'next-work-slot' | 'clarify-pending' | 'review-pending' | 'pre-review' | 'hotspot'>[];
     stops: Fact<'cloud-quota' | 'local-capacity'>[];
     deadlines: Fact<'due-this-slot' | 'due-next-day'>[];
     bills: Fact<'weekly-bill' | 'debt-due' | 'electricity'>[];
@@ -27,7 +27,7 @@ export interface ActivityPreview extends RevisionIdentity {
     legal: boolean; error?: string; cash: number; research: number;
     actors: ActorActivity[]; gains: Fact[]; losses: Fact[];
 }
-export interface Draft { team: Member[]; draftKey: string }
+export interface Draft { route?:'audit'|'rewrite'; team: Member[]; draftKey: string }
 export interface AssignmentSuggestion {
     id: string; kind: 'save-resources' | 'stable-quality' | 'fast-delivery'; team: Member[];
     forecast: ReturnType<typeof forecastAssignment>; advantages: Fact[]; costs: Fact[];

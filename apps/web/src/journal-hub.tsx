@@ -63,6 +63,11 @@ export function JournalHub({view,english,locked,tab:requested,cityActive=false,s
 
    {tab==='chronicle'&&(
     <div class="ui2-chronicle">
+     {view.campaign?.libraryStamp&&<article class="ui2-card m7-journal">
+      <b>▧ {tr('盖歪的借书日期章','A crooked date stamp')} · {view.campaign.libraryStamp.slot}</b>
+      <p>{view.campaign.libraryStamp.remedy?tr('补好借阅系统后，孩子终于借到了那本书。','After the repair, the child finally borrowed the book.'):tr('关门前最后一分钟，她借到了人生第一本科幻书。','One minute before closing, she borrowed her first science fiction book.')}</p>
+      <small>{tr('店长在回信里夹了一枚盖歪的日期章。','The shopkeeper tucked a crooked date stamp into the thank-you note.')}</small>
+     </article>}
      {notes.length>0&&<details class="ui2-card m7-journal">
       <summary>{tr('早会手记与最近的灵感便签','Stand-up notes & latest ideas')} · {notes.length}</summary>
       {notes.map(line=><p key={line}>{line}</p>)}

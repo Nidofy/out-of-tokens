@@ -39,7 +39,7 @@ export class ExperienceProjection {
             const version=before.actors.find(a=>a.id===resource.character)?.version;
             const label=content.versions.find(v=>v.id===version)?.name;
             if(label)who.names.add(label);
-            const role=job.team.find(m=>m.character===resource.character)?.role;
+            const role=resource.role??job.team.find(m=>m.character===resource.character)?.role;
             if(role)who.roles.add(role);actors.set(resource.character,who);this.contributions.set(key,actors);
         }
         if(result.state.absoluteSlot>before.absoluteSlot){

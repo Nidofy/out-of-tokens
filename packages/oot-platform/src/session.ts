@@ -61,11 +61,11 @@ export class GameSession implements ExperienceSession, CityExperience {
             ...(result.error?{error:result.error}:{}), cash:result.cash, research:result.research,
             actors:result.actors.map(({actorId,occupiedSlots,occupiesUntil,skipsNightRecovery,joinsOvertime,relocatesTo})=>({actorId,occupiedSlots,occupiesUntil,skipsNightRecovery,joinsOvertime,relocatesTo})), gains, losses};
     }
-    previewAssignment(job: string, team: Member[]) {
+    previewAssignment(job: string, team: Member[],route?:'audit'|'rewrite') {
         // Hypothetical acceptance stays on a detached command result; never enters the save log.
         const posted = this.state.jobs.find(j=>j.id===job)?.status==='posted';
         const accepted = posted ? dispatchCommand(this.state,{type:'accept',job},this.content) : null;
-        const result = accepted?.error ? accepted : dispatchCommand(accepted?.state??this.state, { type: 'assign', job, team }, this.content);
+        const result = accepted?.error ? accepted : dispatchCommand(accepted?.state??this.state, { type: 'assign', job, team,...(route?{route}:{}) }, this.content);
         return { error: result.error, estimate: result.error ? null : getViewModel(result.state, this.content).jobs.find(j => j.id === job)!.resourceEstimate, forecast: result.error ? null : forecastAssignment(result.state,this.content,result.state.jobs.find(j=>j.id===job)!) };
     }
     weekConflict(){return weekConflict(this.state,this.content);}

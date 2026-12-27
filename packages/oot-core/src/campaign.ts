@@ -60,6 +60,8 @@ export function tickCampaign(s: State) {
 const actions = ['craft','equip','pin','fan','policy','develop','feature','expertise','tea', 'duo', 'chat-reply', 'project-start', 'project-next', 'visit', 'chat', 'gift', 'meal', 'study', 'recall', 'recruit', 'unlock', 'switch', 'train', 'align', 'software', 'hardware', 'chapter', 'story', 'subscribe', 'expedition', 'ending', 'endless', 'bid', 'challenge', 'accept-fallback', 'decline-fallback'];
 export function parseCampaign(v: Record<string, unknown>): Extract<Command, { type: 'campaign' }> {
     // Only data fields which survive a round trip through a command log.
+    const proto=Object.getPrototypeOf(v);
+    check(proto===Object.prototype||proto===null,'INVALID_CAMPAIGN_COMMAND');
     const keys=Reflect.ownKeys(v);
     const plain=keys.every(k=>{
         const p=Object.getOwnPropertyDescriptor(v,k);

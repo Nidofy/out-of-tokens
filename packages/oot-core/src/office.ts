@@ -21,7 +21,11 @@ type Request={actor:string;job:string;zone:OfficeZone;until?:number};
 export function planOffice(s:State,c:Content,additional:Request[]=[]):OfficeState['reservations'] {
  const o=s.campaign?.office,d=c.campaign?.office;if(!o||!d)throw Error('NO_OFFICE');
  const wanted:Request[]=[];
- for(const j of s.jobs.filter(j=>['accepted','working','waiting','review'].includes(j.status)))for(const m of j.team){const a=s.actors.find(a=>a.id===m.character)!;wanted.push({actor:m.character,job:j.id,zone:requiredFacility(c,a.version,m.role,j.template)});}
+ for(const j of s.jobs.filter(j=>['pre-review','hotspot','accepted','working','waiting','review'].includes(j.status)))for(const m of j.team){const a=s.actors.find(a=>a.id===m.character)!;wanted.push({actor:m.character,job:j.id,zone:requiredFacility(c,a.version,m.role,j.template)});}
+ for(const j of s.jobs){
+  const scan=j.status==='pre-review'&&j.handover?.kind==='legacy'&&j.handover.pendingDeepScan;
+  if(scan&&!j.team.some(m=>m.character===scan.character))wanted.push({actor:scan.character,job:j.id,zone:'work'});
+ }
  for(const {demo} of activeDemos(s))for(const m of demo.team)wanted.push({actor:m.character,job:demo.id,zone:'work'});
  wanted.push(...additional);
  check(new Set(wanted.map(w=>w.actor)).size===wanted.length,'ACTOR_BUSY');

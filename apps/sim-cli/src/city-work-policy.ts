@@ -224,7 +224,7 @@ function takeJob(v:View,policy:Policy):Command|undefined{
     if(v.fallbackOffer?.legal&&v.liquidCash>=0&&crew.length>=2)
         return campaign('accept-fallback',v.fallbackOffer.id);
     const retainer=busy.some(j=>j.delivery==='retainer');
-    const offers=v.jobs.filter(j=>j.status==='posted'&&
+    const offers=v.jobs.filter(j=>j.status==='posted'&&!j.id.startsWith('handover:')&&
         (j.delivery!=='retainer'||!retainer&&needed(v,'retainer'))&&
         (v.liquidCash>=0||!j.hidden&&j.work*j.phases<=40));
     const ranked=offers.flatMap(j=>{

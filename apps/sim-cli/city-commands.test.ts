@@ -39,8 +39,8 @@ test('A01 all original activities and settlements retain their exact classificat
     const groups = (items:Record<string,string>) => Object.fromEntries(Object.entries(items)
         .flatMap(([group,keys])=>keys.split(' ').map(key=>[key,group])));
     expect(coverage.commandCoverage).toEqual(groups({
-        activity:'campaign office scope overtime loan repay accept reject rework clarify respond assign buy',
-        settlement:'restart advance choose deliver', disabled:'city',
+        activity:'campaign office scope overtime loan repay accept reject rework clarify respond assign buy deep-scan reset-audit',
+        settlement:'restart advance choose deliver seal', disabled:'city',
     }));
     expect(coverage.campaignCoverage).toEqual(groups({
         'occupancy-or-location':'train align chat gift meal study recall story expedition develop',

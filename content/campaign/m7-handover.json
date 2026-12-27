@@ -1,0 +1,84 @@
+{
+  "fridayWorkSlots": 3,
+  "ratio": 0.65,
+  "legacyQualityBaseline": [
+    74,
+    52
+  ],
+  "hazards": [
+    {
+      "id": "access",
+      "name": "新卡无法借阅",
+      "nameEn": "New cards refused",
+      "bounty": 220
+    },
+    {
+      "id": "renew",
+      "name": "跨夜续借失效",
+      "nameEn": "Overnight renewals lost",
+      "bounty": 220
+    }
+  ],
+  "briefs": [
+    {
+      "offerOnly": true,
+      "minChapter": 2,
+      "category": "code",
+      "client": "expert",
+      "phases": 1,
+      "qualityLines": [
+        60,
+        75,
+        90
+      ],
+      "weights": {
+        "code": 0.48,
+        "write": 0,
+        "reason": 0.48,
+        "create": 0,
+        "media": 0,
+        "recall": 0.04
+      },
+      "workload": 52,
+      "workSlots": 4,
+      "reward": 2400,
+      "clarity": 100,
+      "delivery": "oneshot",
+      "id": "m7-book",
+      "title": "社区书店 · 关门前的最后一张借书证",
+      "titleEn": "The last library card before closing",
+      "description": "老读者的卡都能刷，唯独昨天办卡的小学生借不了书。店长在交接簿上圈了两行字，提醒你别漏掉跨夜续借。",
+      "descriptionEn": "Old cards work, but a child who signed up yesterday cannot borrow a book. The owner circled two lines in the ledger and asked you to check overnight renewals."
+    },
+    {
+      "offerOnly": true,
+      "minChapter": 2,
+      "category": "code",
+      "client": "expert",
+      "phases": 1,
+      "qualityLines": [
+        60,
+        75,
+        90
+      ],
+      "weights": {
+        "code": 0.48,
+        "write": 0,
+        "reason": 0.48,
+        "create": 0,
+        "media": 0,
+        "recall": 0.04
+      },
+      "workload": 72,
+      "workSlots": 6,
+      "reward": 2150,
+      "clarity": 100,
+      "delivery": "oneshot",
+      "id": "m7-rescue",
+      "title": "性能抢救 · 末班车的千人队列",
+      "titleEn": "Performance rescue · A thousand in line",
+      "description": "每晚放票，满屏都是转圈的候车人。售票员无法分辨是计算太慢还是重试太多。先定位热点，再决定换人还是交给原班人马。",
+      "descriptionEn": "The ticket booth freezes every night. Is a slow loop to blame, or a storm of retries? Trace the fault, then decide who finishes the repair."
+    }
+  ]
+}

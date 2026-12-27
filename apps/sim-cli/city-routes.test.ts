@@ -110,7 +110,7 @@ test('E06 · +27/+28/+32/+55/+56, no extra board draw and one open offer after t
     const a=chapter(true),b=chapter(true);
     a.to(155);expect(a.view().fallbackOffer).toBeNull();
     a.to(156);const first=a.view().fallbackOffer!.id;
-    expect(a.s().jobs.filter(j=>j.status==='posted')).toHaveLength(5);
+    expect(a.s().jobs.filter(j=>j.status==='posted'&&!j.handover)).toHaveLength(5);
     expect(a.view().fallbackOffer).toMatchObject({totalWP:40,phaseCount:2,offerUntil:184});
     b.to(156);b.send({type:'campaign',action:'decline-fallback',id:first});
     for(const slot of [160,183]){
@@ -123,7 +123,7 @@ test('E06 · +27/+28/+32/+55/+56, no extra board draw and one open offer after t
     for(const run of [a,b]){
         expect(run.view().fallbackOffer).toMatchObject({id:'fallback:1:156',issuedAt:184});
         run.send({type:'campaign',action:'accept-fallback',id:first},'UNKNOWN_FALLBACK');
-        expect(run.s().jobs.filter(j=>j.status==='posted')).toHaveLength(5);
+        expect(run.s().jobs.filter(j=>j.status==='posted'&&!j.handover)).toHaveLength(5);
     }
 });
 
@@ -147,7 +147,7 @@ test('E06 · v2 snapshot replays before and after timeout without double-posting
         expect(hash(other.state)).toBe(hash(state));
         const offer=getViewModel(state,controlled).fallbackOffer;
         expect(offer?.id).toBe(k<28?undefined:k<56?'fallback:1:126':'fallback:1:154');
-        expect(state.jobs.filter(j=>j.status==='posted')).toHaveLength(5);
+        expect(state.jobs.filter(j=>j.status==='posted'&&!j.handover)).toHaveLength(5);
     }
 },20000);
 test('E06 · a live multi-phase job suppresses another invitation and the active one cannot be accepted twice',()=>{

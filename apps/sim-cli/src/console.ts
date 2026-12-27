@@ -83,6 +83,14 @@ export function explain(error: string): string {
     if(error==='PLUGIN_COMPLETE')return '这款插件已经发布。'
     if(error==='FACILITY_CHAPTER')return '本章尚未开放这款设施。'
     if(error==='WEEKEND_REST')return '本周实行双休，周末晚间禁止加班。'
+    if(error==='INVALID_ROUTE')return '这份委托不支持该路线'
+    if(error==='ROUTE_LOCKED')return '已锁定路线与团队'
+    if(error==='CHOOSE_ROUTE')return '先选择审计或重写'
+    if(error==='NOT_SEALABLE')return '尚不能封版，先完成预约'
+    if(error==='NO_SCAN')return '没有可深扫的隐患'
+    if(error==='SCAN_TOO_LATE')return '深扫将导致超时违约，不可选'
+    if(error==='INVALID_HANDOVER')return '交接委托数据异常'
+    if(error==='INVALID_HAZARDS')return '隐患定义重复'
     if(error==='SLA_SKILL')return '处理技能不足，可改派伙伴或请顾问';
     if(error==='OUT_OF_TOKENS')return '可用额度或本地算力不足';
     if (error.startsWith('REPLAY_COMMAND:'))return '回放中的命令被拒绝 ['+error+']';

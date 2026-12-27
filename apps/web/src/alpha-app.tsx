@@ -500,7 +500,7 @@ export function AlphaApp(){
  const saveIncidentKey=saveBannerIncidentKey(game.saveStatus);
  const showSaveBanner=!!saveIncidentKey&&dismissedSaveKey!==saveIncidentKey;
  useEffect(()=>{if(!saveIncidentKey&&dismissedSaveKey!==null)setDismissedSaveKey(null);},[saveIncidentKey,dismissedSaveKey]);
- const imminentBreach=view.jobs.some(j=>['accepted','working','review'].includes(j.status)&&j.deadline-view.absoluteSlot<=1);
+ const imminentBreach=view.jobs.some(j=>['pre-review','hotspot','accepted','working','review'].includes(j.status)&&j.deadline-view.absoluteSlot<=1);
  const urgentPriorityActive=(showSaveBanner&&(game.saveStatus.kind==='paused'||game.saveStatus.kind==='error'))||!!view.pending||imminentBreach;
 
  useEffect(()=>{
@@ -798,9 +798,9 @@ export function AlphaApp(){
      <header class="drawer-head"><h2>{tr('工作看板','Work board')}</h2><button aria-label={tr('关闭面板','Close panel')} onClick={()=>setHud(null)}><Icon name="close"/></button></header>
      <div class="drawer-content">
       <details class="work-board" open>
-       <summary>{tr('工作看板','Work board')} · {view.jobs.filter(j=>['accepted','working','waiting','review'].includes(j.status)).length} {tr('进行中','active')}</summary>
+       <summary>{tr('工作看板','Work board')} · {view.jobs.filter(j=>['pre-review','hotspot','accepted','working','waiting','review'].includes(j.status)).length} {tr('进行中','active')}</summary>
        <p>{tr('空闲伙伴','Available')}: {view.actors.filter(a=>!a.busy&&a.location!=='expedition').map(a=>names[a.id]).join(' · ')||'—'}</p>
-       {view.jobs.filter(j=>['accepted','working','waiting','review'].includes(j.status)).sort((a,b)=>Number(b.status==='review')-Number(a.status==='review')||a.deadline-b.deadline).map(j=><button key={j.id} onClick={()=>setJobId(j.id)}><b>{english?j.titleEn:j.title}</b><small>{tr(({accepted:'待派遣',working:'执行中',waiting:'等下一期',review:'待验收'} as Record<string,string>)[j.status]!,j.status)} · {j.progress}/{j.work} WP</small></button>)}
+       {view.jobs.filter(j=>['pre-review','hotspot','accepted','working','waiting','review'].includes(j.status)).sort((a,b)=>Number(b.status==='review')-Number(a.status==='review')||a.deadline-b.deadline).map(j=><button key={j.id} onClick={()=>setJobId(j.id)}><b>{english?j.titleEn:j.title}</b><small>{tr(({accepted:'待派遣',working:'执行中',waiting:'等下一期',review:'待验收'} as Record<string,string>)[j.status]!,j.status)} · {j.progress}/{j.work} WP</small></button>)}
       </details>
       <Onboarding surface="drawer" isolated={!!game.lab} view={view} experience={experienceView} lineageId={game.lineageId} uiStore={uiStore} english={english} openJob={setJobId} openPanel={id=>{setPanel(id);if(id==='jobs')setJobFilter('posted');}} openFinance={()=>{setHud(null);setStudioTab('finance');setPanel('studio');}}/>
      </div>
@@ -904,7 +904,7 @@ export function AlphaApp(){
         }
         return ok;
        }}
-       previewAssignment={(id,members)=>game.session.previewAssignment(id,members)}
+       previewAssignment={(id,members,route)=>game.session.previewAssignment(id,members,route)}
        explainTeamDuos={(id,draft)=>game.session.explainTeamDuos(id,draft)}
        requestSuggestions={(id,draft)=>game.requestSuggestions(id,draft)}
        experienceView={experienceView}

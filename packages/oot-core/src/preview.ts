@@ -50,7 +50,7 @@ export function forecastAssignment(s: State, c: Content, job: Job) {
 // market or incident draws. Stop at the end of the current phase or its grace.
 function studioForecast(s:State,c:Content,job:Job){
     const state=cloneForPlanning({...s,ledger:[],resources:s.resources.filter(r=>r.slot===s.absoluteSlot),jobs:s.jobs.map(x=>x.id===job.id?job:x)
-        .filter(x=>x.id===job.id||['working','waiting','accepted','review'].includes(x.status))});
+        .filter(x=>x.id===job.id||['pre-review','hotspot','working','waiting','accepted','review'].includes(x.status))});
     const j=state.jobs.find(x=>x.id===job.id)!;
     const horizon=Math.max(0,Math.min(112,j.deadline+Math.floor(j.duration/2)-s.absoluteSlot));
     const plan=scheduleWork(state,c);

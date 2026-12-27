@@ -22,6 +22,8 @@ import { availability, restEligible } from './city/availability.js';
 import { settlement } from './settlement.js';
 import {challengeAllows} from './finale.js';
 import {postedJob} from './jobs.js';
+import {postHandover,lockRoute,seal,handoverDelivery,resetAudit} from './handover.js';
+import {requestScan,checkScans,handoverCard} from './scan.js';
 import {projectViews} from './projects.js';
 import {chapterGoal} from './chapter-goal.js';
 import type { Actor, Command, Content, DomainEvent, Job, Member, Result, State, Version } from './model.js';
@@ -75,7 +77,7 @@ export function createStateBase(c: Content, seed: number): State {
         if(c.campaign.expansion)state.campaign.incidentRng=mix(seed ^ 0x7151a001);}
     return state;
 }
-const active = (j: Job) => j.status === 'working' || j.status === 'accepted' || j.status === 'review' || j.status === 'waiting';
+const active = (j: Job) => j.status==='pre-review'||j.status==='hotspot'||j.status === 'working' || j.status === 'accepted' || j.status === 'review' || j.status === 'waiting';
 function version(c: Content, a: Actor, s?: State, mode?: Member['mode']): Version { return s ? effectiveVersion(s, c, a, mode) : c.versions.find(v => v.id === a.version)!; }
 function breach(s: State, c: Content, j: Job) { const p=effectiveTerms(j,j.phase,c); money(s, -j.advance - (p?penaltyOf(p)/100:c.commissions.find(t => t.id === j.template)!.reward * balance(c).rewardScale * 0.3), `breach:${j.id}`); j.status = 'breached'; s.reputation = Math.max(0, s.reputation - 8); }
 function finishCrewSlot(s:State,c:Content,worked:Set<string>){
@@ -159,6 +161,7 @@ function resolve(s: State, c: Content, events: DomainEvent[], multiplier = 1, ta
         money(s, -balance(c).debt, 'inherited-debt');
         s.debtPaid = true;
     }
+    postHandover(s,c);
     morningNotes(s);
     resolveMarket(s,c,events);
     events.push({ type: 'SlotResolved', message: `进入时段 ${s.absoluteSlot}` });
@@ -168,7 +171,7 @@ function parse(input: unknown): Command {
     const v = input as Record<string, unknown>;
     const t = v.type;
     if (t === 'city') return parseCity(v);
-    requireRule(typeof t === 'string' && ['office', 'scope', 'campaign', 'overtime', 'restart', 'loan', 'repay', 'advance', 'choose', 'buy', 'accept', 'reject', 'deliver', 'rework', 'clarify', 'respond', 'assign'].includes(t), 'UNSUPPORTED_COMMAND');
+    requireRule(typeof t === 'string' && ['seal','reset-audit','deep-scan','office', 'scope', 'campaign', 'overtime', 'restart', 'loan', 'repay', 'advance', 'choose', 'buy', 'accept', 'reject', 'deliver', 'rework', 'clarify', 'respond', 'assign'].includes(t), 'UNSUPPORTED_COMMAND');
     if (t === 'campaign') return parseCampaign(v);
     if (t === 'office') return parseOffice(v);
     if (t === 'overtime') {
@@ -189,6 +192,13 @@ function parse(input: unknown): Command {
         return t === 'choose' ? { type: t, index: n } : { type: t, amount: n };
     }
     requireRule(typeof v.job === 'string', 'INVALID_JOB');
+    if(t==='seal'||t==='reset-audit'||t==='deep-scan'){
+        const keys=t==='deep-scan'?['type','job','character','mode']:['type','job'];
+        requireRule(Reflect.ownKeys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k)),'INVALID_HANDOVER');
+        if(t!=='deep-scan')return {type:t,job:v.job};
+        requireRule(typeof v.character==='string'&&(v.mode==='cloud'||v.mode==='local'),'INVALID_HANDOVER');
+        return {type:t,job:v.job,character:v.character,mode:v.mode};
+    }
     if (t === 'accept' || t === 'reject' || t === 'deliver' || t === 'rework')
         return { type: t, job: v.job };
     if(t==='respond'){
@@ -208,7 +218,8 @@ function parse(input: unknown): Command {
     if (t === 'assign') {
         requireRule(Array.isArray(v.team) && v.team.length > 0 && v.team.length <= 6, 'INVALID_TEAM');
         const team: Member[] = v.team.map((x: unknown) => { requireRule(typeof x === 'object' && x !== null, 'INVALID_MEMBER'); const m = x as Record<string, unknown>; requireRule(typeof m.character === 'string' && (m.role === 'worker' || m.role === 'reviewer' || m.role === 'planner' || m.role === 'tool') && (m.mode === 'cloud' || m.mode === 'local'), 'INVALID_MEMBER'); return { character: m.character, role: m.role, mode: m.mode }; });
-        return { type: t, job: v.job, team };
+        requireRule(v.route===undefined||v.route==='audit'||v.route==='rewrite','INVALID_ROUTE');
+        return { type:t,job:v.job,team,...(v.route?{route:v.route}:{}) };
     }
     throw Error('UNSUPPORTED_COMMAND');
 }
@@ -265,7 +276,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
             if(cmd.action==='accept-fallback'||cmd.action==='decline-fallback')
                 respondFallback(s,c,cmd.id,cmd.action==='accept-fallback',money);
             else applyCampaign(s,c,cmd);
-            if(cmd.action==='chapter')enterCity(s,c,events);
+            if(cmd.action==='chapter'){enterCity(s,c,events);postHandover(s,c);}
         }
         else if (cmd.type === 'advance') {
             const cards = c.events.map(source => source.trigger === 'bluewhale-cloud' && s.campaign ? {...source,weight:(source.weight ?? 1) * .9 ** s.campaign.hardware.network} : source).map(card => ({ card, jobs: s.jobs.filter(j => eligible(s, c, card, j)) })).filter(x => x.jobs.length);
@@ -339,7 +350,10 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
             const j = s.jobs.find(j => j.id === cmd.job);
             requireRule(j, 'UNKNOWN_JOB');
             const t = c.commissions.find(t => t.id === j.template)!;
-            if(cmd.type==='scope'){
+            if(cmd.type==='seal')seal(j,()=>draw(s,'quality'));
+            else if(cmd.type==='reset-audit')resetAudit(s,j,money);
+            else if(cmd.type==='deep-scan')requestScan(s,c,j,cmd);
+            else if(cmd.type==='scope'){
                 requireRule(j.status==='posted','NOT_POSTED');
                 requireRule(j.hidden===0 && j.clarifyingUntil<=s.absoluteSlot,'SCOPE_NOT_CLARIFIED');
                 const offer=t.proposals?.find(p=>p.id===cmd.option),replacement=c.commissions.find(x=>x.id===offer?.template);
@@ -370,7 +384,8 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
                 requireRule(a&&incident,'NO_INCIDENT');requireRule(availability(s,c,a,'team').legal&&a.energy>=15,'ACTOR_BUSY');a.energy-=15;a.busyUntil=s.absoluteSlot+1;incident.resolved=true;
             }
             else if (cmd.type === 'assign') {
-                requireRule(j.status === 'accepted' || j.status === 'working', 'NOT_ASSIGNABLE');
+                requireRule(j.status === 'accepted' || j.status === 'working'||j.status==='hotspot', 'NOT_ASSIGNABLE');
+                lockRoute(s,c,j,cmd.team,cmd.route);
                 checkDeployment(j,cmd.team);
                 requireRule(cmd.team.length <= (owns(s,'multiagent') ? 6 : 4), 'INVALID_TEAM');
                 requireRule(new Set(cmd.team.map(m => m.character)).size === cmd.team.length, 'DUPLICATE_ACTOR');
@@ -390,7 +405,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
             }
             else if (cmd.type === 'deliver') {
                 requireRule(j.status === 'review', 'NOT_READY');
-                if (j.quality < (t.qualityLines?.[0] ?? 60)) {
+                if (settlement(s,c,j).tier==='fail') {
                     requireRule(j.reworked || s.absoluteSlot > j.deadline, 'REWORK_AVAILABLE');
                     breach(s, c, j);
                 }
@@ -399,6 +414,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
                     money(s, outcome.net, `delivery:${j.id}`);
                     s.reputation += outcome.reputation;
                     creditDelivery(s,c,j);
+                    if(j.handover)handoverDelivery(s,c,j);
                     if(s.campaign?.researchedVersions){
                         ordinaryIncident(s,j,t.delivery==='retainer');
                         if(j.scope==='small')for(const m of j.team)remember(s,m.character,'small');
@@ -428,7 +444,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
                 }
             }
             else if (cmd.type === 'rework') {
-                requireRule(j.status === 'review' && j.quality < (t.qualityLines?.[0] ?? 60) && !j.reworked && s.absoluteSlot <= j.deadline, 'NO_REWORK');
+                requireRule(settlement(s,c,j).canRework, 'NO_REWORK');
                 j.reworked = true;
                 j.hidden = 0;
                 j.defects = 0;
@@ -442,6 +458,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
         tickCampaign(s);
         rewardProject(s);
         reserveOffice(s,c);
+        if(c.campaign?.handover)checkScans(s,c);
         crisis(s, c);
         observeFallback(s,c,s.absoluteSlot!==original.absoluteSlot);
         if ('job' in cmd)
@@ -473,8 +490,9 @@ export function getViewModel(s: State, c: Content, directory:'all'|'active'='all
             // An unaccepted ordinary board post has no private agreement in a legacy campaign.
             const j:Job=source.status==='posted'&&!c.campaign?.city?.rules&&!source.id.startsWith('job:')?publicJob(source):source;
             const t = c.commissions.find(t => t.id === j.template)!; return { ...publicJob(j),
+            handover:j.handover?handoverCard(s,c,j):null,
             proposals:(t.proposals??[]).map(p=>{const target=c.commissions.find(x=>x.id===p.template)!;return {id:p.id, label:p.label, labelEn:p.labelEn, template:p.template, work:target.workload+(target.requirements??[]).reduce((n,r)=>n+r.work,0),pass:target.qualityLines?.[0]??60,phases:target.phases??1,reward:round(target.reward*balance(c).rewardScale),workSlots:target.workSlots};}), title: t.title, titleEn: t.titleEn ?? t.title, description: t.description, descriptionEn: t.descriptionEn ?? t.description,
-            revealedRequirements: (j.originalTemplate?c.commissions.find(x=>x.id===j.originalTemplate)?.requirements??[]:(t.requirements ?? []).slice(0,j.revealed ?? 0)).map(({label,labelEn,work})=>({label,labelEn,work})), weights: publicSkills(t.weights), reward: j.cityTerms ? effectiveTerms(j,j.status==='delivered'?j.phase-1:j.phase,c)!.feeCents/100 : round(t.reward * (j.rewardFactor??1) * balance(c).rewardScale), delivery: t.delivery, phases: j.cityTerms?.phases.length ?? t.phases ?? 1, workSlots: j.cityTerms ? j.duration/2 : t.workSlots, clarity: t.clarity, passQuality: t.qualityLines?.[0] ?? 60, qualityLines: [...(t.qualityLines ?? [60, 75, 90])], resourceEstimate: estimateResources(s,c,j,false,plan), settlement: settlement(s,c,j), qualityBreakdown: { base: round(100 * j.weighted / Math.max(1, j.progress)), review: j.review, event: j.qualityBonus, hiddenPenalty: 8 * j.hidden, defectPenalty: 6 * j.defects }, overdue: active(j) && s.absoluteSlot > j.deadline,
+            revealedRequirements: (j.originalTemplate?c.commissions.find(x=>x.id===j.originalTemplate)?.requirements??[]:(t.requirements ?? []).slice(0,j.revealed ?? 0)).map(({label,labelEn,work})=>({label,labelEn,work})), weights: publicSkills(t.weights), reward: j.cityTerms ? effectiveTerms(j,j.status==='delivered'?j.phase-1:j.phase,c)!.feeCents/100 : round(t.reward * (j.rewardFactor??1) * balance(c).rewardScale), delivery: t.delivery, phases: j.cityTerms?.phases.length ?? t.phases ?? 1, workSlots: j.handover?.kind==='legacy'?j.handover.workSlots:j.cityTerms ? j.duration/2 : t.workSlots, clarity: t.clarity, passQuality: t.qualityLines?.[0] ?? 60, qualityLines: [...(t.qualityLines ?? [60, 75, 90])], resourceEstimate: estimateResources(s,c,j,false,plan), settlement: settlement(s,c,j), qualityBreakdown: { base: round(100 * j.weighted / Math.max(1, j.progress)), review: j.review, event: j.qualityBonus, hiddenPenalty: 8 * j.hidden, defectPenalty: 6 * j.defects }, overdue: active(j) && s.absoluteSlot > j.deadline,
         }; }),
         pending: card ? { ...card, actors:s.jobs.find(j=>j.id===s.pending?.job)?.team.map(m=>m.character)??[], choices: card.choices.map(x => ({ ...x, ...(x.effects ? { effects: x.effects.map(e => ({ ...e })) } : {}) })) } : null,
         ledger: s.ledger.slice(-10).map(x => ({ ...x })),

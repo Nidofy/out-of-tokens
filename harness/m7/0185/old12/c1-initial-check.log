@@ -1,0 +1,74 @@
+warning: in the working copy of 'harness/m6/openings/formal.json', LF will be replaced by CRLF the next time Git touches it
+ ❯ apps/sim-cli/city-routes.test.ts (9 tests | 2 failed) 1428ms
+   × E06 · +27/+28/+32/+55/+56, no extra board draw and one open offer after the deadline 153ms
+   × E06 · v2 snapshot replays before and after timeout without double-posting or feeding board RNG 309ms
+ ❯ apps/sim-cli/review-m05.test.ts (12 tests | 1 failed) 200ms
+   × NS-01..03 all domain errors have Chinese guidance; unknown JSON type is atomic 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/sim-cli/city-routes.test.ts > E06 · +27/+28/+32/+55/+56, no extra board draw and one open offer after the deadline
+AssertionError: expected [ { id: 'handover:2', …(21) }, …(5) ] to have a length of 5 but got 6
+
+- Expected
++ Received
+
+- 5
++ 6
+
+ ❯ apps/sim-cli/city-routes.test.ts:113:55
+    111|     a.to(155);expect(a.view().fallbackOffer).toBeNull();
+    112|     a.to(156);const first=a.view().fallbackOffer!.id;
+    113|     expect(a.s().jobs.filter(j=>j.status==='posted')).toHaveLength(5);
+       |                                                       ^
+    114|     expect(a.view().fallbackOffer).toMatchObject({totalWP:40,phaseCoun…
+    115|     b.to(156);b.send({type:'campaign',action:'decline-fallback',id:fir…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  apps/sim-cli/city-routes.test.ts > E06 · v2 snapshot replays before and after timeout without double-posting or feeding board RNG
+AssertionError: expected [ { id: 'handover:2', …(21) }, …(5) ] to have a length of 5 but got 6
+
+- Expected
++ Received
+
+- 5
++ 6
+
+ ❯ apps/sim-cli/city-routes.test.ts:150:59
+    148|         const offer=getViewModel(state,controlled).fallbackOffer;
+    149|         expect(offer?.id).toBe(k<28?undefined:k<56?'fallback:1:126':'f…
+    150|         expect(state.jobs.filter(j=>j.status==='posted')).toHaveLength…
+       |                                                           ^
+    151|     }
+    152| },20000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  apps/sim-cli/review-m05.test.ts > NS-01..03 all domain errors have Chinese guidance; unknown JSON type is atomic
+AssertionError: INVALID_HANDOVER: expected 'INVALID_HANDOVER' to match /[\u4e00-\u9fff]/
+
+- Expected:
+/[\u4e00-\u9fff]/
+
++ Received:
+"INVALID_HANDOVER"
+
+ ❯ apps/sim-cli/review-m05.test.ts:163:37
+    161|     const codes = [...new Set([...source.matchAll(/'([A-Z][A-Z_]+)'/g)…
+    162|     for (const code of codes)
+    163|         expect(explain(code), code).toMatch(/[\u4e00-\u9fff]/);
+       |                                     ^
+    164|     const c = loadContent(), s = createInitialState(c);
+    165|     const before = hash(s);
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  2 failed | 108 passed (110)
+      Tests  3 failed | 1011 passed (1014)
+   Start at  22:04:09
+   Duration  55.96s (transform 5.02s, setup 0ms, import 41.16s, tests 145.58s, environment 11ms)
+
+[ELIFECYCLE] Test failed. See above for more details.
+[ELIFECYCLE] Command failed with exit code 1.

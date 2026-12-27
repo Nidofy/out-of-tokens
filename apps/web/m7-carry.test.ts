@@ -74,6 +74,7 @@ it('checks private keys before cloning a studio command at the platform boundary
     const before=session.workerSnapshot();
     const valid=await session.exportSave();
     const hidden=Object.defineProperty({type:'campaign',action:'visit',id:'library'} as const,'id',{enumerable:false});
+    expect(session.send(Object.assign(new Date(0),{type:'campaign',action:'visit',id:'library'} as const)).error).toBe('INVALID_CAMPAIGN_COMMAND');
     expect(session.send(hidden).error).toBe('INVALID_CAMPAIGN_COMMAND');
     expect(session.workerSnapshot()).toEqual(before);
     for(const key of [Symbol('extra'),'extra']){

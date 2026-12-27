@@ -69,6 +69,7 @@ export interface ProjectDefinition {
 }
 export interface ProjectState {route: string; step: number; job: string; attempts: number; history: string[]; completed: boolean}
 export interface CampaignContent {
+    handover?:import('./handover.js').HandoverContent;
     expansion?: true;
     studio?:import('./studio.js').StudioContent;
     city?: import('./city/model.js').CityContent;
@@ -101,6 +102,7 @@ export interface Relation {
     inspirationAt?: number;
 }
 export interface CampaignState {
+    libraryStamp?:{job:string;slot:number;remedy:boolean};
     studio?:import('./studio.js').StudioState;
     city?: import('./city/model.js').CityState;
     fallback?: import('./city/model.js').CampaignFallback;
@@ -151,6 +153,8 @@ export interface Actor {
     lastOvertimeSlot?: number;
 }
 export interface Job {
+    closedSlot?:number;
+    handover?: import('./handover.js').Handover;
     cityTerms?: import('./city/model.js').ContractTerms;
     rewardFactor?: number;
     scope?: string;
@@ -163,7 +167,7 @@ export interface Job {
     challengeWeek?: number;
     id: string;
     template: string;
-    status: 'posted' | 'accepted' | 'working' | 'review' | 'waiting' | 'delivered' | 'breached' | 'rejected' | 'expired';
+    status: 'posted' | 'accepted' | 'working' | 'hotspot' | 'pre-review' | 'review' | 'waiting' | 'delivered' | 'breached' | 'rejected' | 'expired';
     posted: number;
     deadline: number;
     duration: number;
@@ -230,7 +234,7 @@ export interface State {
     loanGraceWeek?: number;
     campaign?: CampaignState;
 }
-export type Command = import('./city/model.js').CityCommand | import('./office.js').OfficeCommand | {type:'scope';job:string;option:string} | {
+export type Command = import('./handover.js').HandoverCommand | import('./city/model.js').CityCommand | import('./office.js').OfficeCommand | {type:'scope';job:string;option:string} | {
     type: 'campaign';
     action: 'craft' | 'equip' | 'pin' | 'fan' | 'policy' | 'develop' | 'feature' | 'expertise' | 'tea' | 'duo' | 'chat-reply' | 'project-start' | 'project-next' | 'visit' | 'chat' | 'gift' | 'meal' | 'study' | 'recall' | 'recruit' | 'unlock' | 'switch' | 'train' | 'align' | 'software' | 'hardware' | 'chapter' | 'story' | 'subscribe' | 'expedition' | 'ending' | 'endless' | 'bid' | 'challenge' | 'accept-fallback' | 'decline-fallback';
     id: string;
@@ -267,6 +271,7 @@ export type Command = import('./city/model.js').CityCommand | import('./office.j
     character: string;
 } | {
     type: 'assign';
+    route?: import('./handover.js').AuditRoute;
     job: string;
     team: Member[];
 } | {
@@ -283,6 +288,7 @@ export interface Result {
     error: string | null;
 }
 export interface ResourceEntry {
+    scan?:true;
     automatic?:true;
     versionName?:string;
     templateId?: string;

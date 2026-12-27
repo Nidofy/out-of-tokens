@@ -1199,13 +1199,13 @@ it('isolates both closed legacy graphs in deferred assets and binds every byte t
  const sha=(b:Buffer|string)=>createHash('sha256').update(b).digest('hex');
  const files=readdirSync(join(dist,'assets/legacy'),{recursive:true,withFileTypes:true}).filter(e=>e.isFile())
     .map(e=>join(e.parentPath,e.name).slice(dist.length+1).replaceAll('\\','/')).sort();
- expect(files).toHaveLength(4);
+ expect(files).toHaveLength(5);
  expect(offline.legacy.map(a=>a.path).sort()).toEqual(files);
  expect(new Set(offline.assets).size).toBe(offline.assets.length);
  expect(offline.coreAssets.filter(f=>f.startsWith('assets/legacy/'))).toEqual([]);
  expect(offline.deferredAssets.filter(f=>f.startsWith('assets/legacy/')).sort()).toEqual(files);
- expect(offline.legacy.map(a=>a.sourceEngine)).toEqual(['0.16.0','0.16.4','0.17.1','0.17.5']);
- expect(offline.legacyGraphs).toHaveLength(4);
+ expect(offline.legacy.map(a=>a.sourceEngine)).toEqual(['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0']);
+ expect(offline.legacyGraphs).toHaveLength(5);
  for(const [index,a] of offline.legacy.entries()){
     const file=readFileSync(join(dist,a.path)),graph=offline.legacyGraphs[index]!;
     expect(a.path).toBe('assets/legacy/'+a.sourceSHA.slice(0,12)+'/'+sha(file)+'.js');

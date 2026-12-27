@@ -8,10 +8,10 @@ type Certainty = {certainty:'certain'} | {certainty:'conditional';conditions:rea
 type Fact<R extends string> = Certainty & {reason:R;actorId?:string;jobId?:string;amount?:number;electricity?:number;until?:number;title?:string;titleEn?:string;templateId?:string;unit?:'energy'|'cash'|'quota'|'capacity'};
 export interface PeriodFacts {
     slot:number;nextSlot:number;
-    working:Fact<'contract-work'|'demo-work'|'overtime'|'night-batch'>[];
+    working:Fact<'contract-work'|'demo-work'|'overtime'|'night-batch'|'deep-scan'>[];
     resting:Fact<'idle-recover'|'night-sleep'>[];
     recoverySkipped:Fact<'sleep-skipped-by-activity'>[];
-    waiting:Fact<'next-work-slot'|'clarify-pending'|'review-pending'>[];
+    waiting:Fact<'next-work-slot'|'clarify-pending'|'review-pending'|'hotspot'|'pre-review'>[];
     stops:Fact<'cloud-quota'|'local-capacity'>[];
     deadlines:Fact<'due-this-slot'|'due-next-day'>[];
     bills:Fact<'weekly-bill'|'debt-due'|'electricity'>[];
@@ -38,7 +38,7 @@ export function previewPeriod(s:State,c:Content):PeriodFacts {
         return demoTitles(c,t?.templateId);
     };
     for(const r of spent)if(r.automatic)working.push({...certainty,reason:'night-batch',jobId:r.job,amount:r.units,electricity:r.electricity,unit:'capacity'});
-    else working.push({...certainty,reason:r.job.startsWith('demo:')?'demo-work':'contract-work',
+    else working.push({...certainty,reason:r.scan?'deep-scan':r.job.startsWith('demo:')?'demo-work':'contract-work',
         actorId:r.character,jobId:r.job,...title(r.job)});
     for(const r of blocked)stops.push({...certainty,actorId:r.character,jobId:r.job,...title(r.job),
         ...(s.campaign?.city?{amount:r.shortage,...(r.until===null?{}:{until:r.until}),unit:r.mode==='cloud'?'quota' as const:'capacity' as const}:{}),
@@ -49,10 +49,11 @@ export function previewPeriod(s:State,c:Content):PeriodFacts {
         if(restEligible(s,a,worked))resting.push({...certainty,reason:s.absoluteSlot%4===3?'night-sleep':'idle-recover',actorId:a.id,amount:Math.min(100-a.energy,s.absoluteSlot%4===3?(a.lastOvertimeSlot===s.absoluteSlot-1?30:60):15),unit:'energy'});
     }
     for(const j of s.jobs) {
+        if((j.status==='pre-review'&&j.handover?.kind==='legacy'&&!j.handover.pendingDeepScan)||j.status==='hotspot')waiting.push({certainty:'certain',reason:j.status,jobId:j.id});
         if(j.status==='review')waiting.push({certainty:'certain',reason:'review-pending',jobId:j.id});
         if(j.status==='posted'&&j.clarifyingUntil>s.absoluteSlot)waiting.push({certainty:'certain',reason:'clarify-pending',jobId:j.id});
         if((j.status==='waiting'&&j.resumeAt>s.absoluteSlot)||(j.status==='working'&&s.absoluteSlot%4>=2&&!spent.some(e=>e.job===j.id&&e.automatic)&&!j.team.some(m=>s.overtime.includes(m.character))))waiting.push({certainty:'certain',reason:'next-work-slot',jobId:j.id});
-        if(['accepted','working','review','waiting'].includes(j.status)) {
+        if(['pre-review','hotspot','accepted','working','review','waiting'].includes(j.status)) {
             if(j.deadline===s.absoluteSlot)deadlines.push({certainty:'certain',reason:'due-this-slot',jobId:j.id});
             else if(Math.floor(j.deadline/4)===Math.floor(s.absoluteSlot/4)+1)deadlines.push({certainty:'certain',reason:'due-next-day',jobId:j.id});
         }

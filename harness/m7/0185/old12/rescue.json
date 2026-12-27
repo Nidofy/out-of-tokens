@@ -1,0 +1,592 @@
+{
+  "browser": "159.0.8154.113",
+  "seed": 710011,
+  "prefix": "commands.json",
+  "team": [
+    {
+      "character": "kimi",
+      "role": "worker",
+      "mode": "local"
+    },
+    {
+      "character": "bluewhale",
+      "role": "worker",
+      "mode": "local"
+    },
+    {
+      "character": "qwen",
+      "role": "reviewer",
+      "mode": "local"
+    }
+  ],
+  "rows": [
+    {
+      "job": "handover:1",
+      "kind": "loop",
+      "at": 89,
+      "progress": 29.51,
+      "weighted": 22.07,
+      "stopHash": "a02af169b12e4ea3b4ff25ebf302e7d69163613521ec13dc0410badff2958bc9",
+      "log": [
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "accept",
+          "job": "handover:1"
+        },
+        {
+          "type": "assign",
+          "job": "handover:1",
+          "team": [
+            {
+              "character": "kimi",
+              "role": "worker",
+              "mode": "local"
+            },
+            {
+              "character": "bluewhale",
+              "role": "worker",
+              "mode": "local"
+            },
+            {
+              "character": "qwen",
+              "role": "reviewer",
+              "mode": "local"
+            }
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        }
+      ],
+      "measures": [
+        {
+          "swap": false,
+          "quality": 80.61,
+          "speedup": 2.67,
+          "gross": 2052.17,
+          "net": 1994.6,
+          "multiplier": 1.15,
+          "contributors": [
+            "bluewhale",
+            "kimi",
+            "qwen"
+          ],
+          "commands": [
+            {
+              "type": "assign",
+              "job": "handover:1",
+              "team": [
+                {
+                  "character": "kimi",
+                  "role": "worker",
+                  "mode": "local"
+                },
+                {
+                  "character": "bluewhale",
+                  "role": "worker",
+                  "mode": "local"
+                },
+                {
+                  "character": "qwen",
+                  "role": "reviewer",
+                  "mode": "local"
+                }
+              ]
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "choose",
+              "index": 0
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "deliver",
+              "job": "handover:1"
+            }
+          ],
+          "hash": "a33f685d8e97e0662af8f0f6086a872fe43c7d89b0ae42c5a48b4814989104d0"
+        },
+        {
+          "swap": true,
+          "quality": 75.75,
+          "speedup": 3.03,
+          "gross": 2409.08,
+          "net": 2362.44,
+          "multiplier": 1.35,
+          "contributors": [
+            "bluewhale",
+            "kimi",
+            "qwen",
+            "mistral"
+          ],
+          "commands": [
+            {
+              "type": "assign",
+              "job": "handover:1",
+              "team": [
+                {
+                  "character": "mistral",
+                  "role": "worker",
+                  "mode": "local"
+                },
+                {
+                  "character": "bluewhale",
+                  "role": "worker",
+                  "mode": "local"
+                },
+                {
+                  "character": "qwen",
+                  "role": "reviewer",
+                  "mode": "local"
+                }
+              ]
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "choose",
+              "index": 0
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "deliver",
+              "job": "handover:1"
+            }
+          ],
+          "hash": "b201e1ba6db3f7a021555de5a966ce7d6300856f6665165ac48c8124ff924766"
+        }
+      ],
+      "phone": {
+        "change": {
+          "type": "assign",
+          "job": "handover:1",
+          "team": [
+            {
+              "character": "bluewhale",
+              "role": "worker",
+              "mode": "local"
+            },
+            {
+              "character": "qwen",
+              "role": "reviewer",
+              "mode": "local"
+            },
+            {
+              "character": "mistral",
+              "role": "worker",
+              "mode": "local"
+            }
+          ]
+        },
+        "amount": 2409.08,
+        "layout": {
+          "width": 390,
+          "overflow": 0,
+          "broken": [],
+          "dialogs": [
+            0
+          ]
+        },
+        "errors": []
+      }
+    },
+    {
+      "job": "handover:3",
+      "kind": "retry",
+      "at": 113,
+      "progress": 29.51,
+      "weighted": 22.07,
+      "stopHash": "617f1b538fead79196ea04155bb352402e54b2782b920512ccb74439b1bf5df4",
+      "log": [
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "accept",
+          "job": "handover:3"
+        },
+        {
+          "type": "assign",
+          "job": "handover:3",
+          "team": [
+            {
+              "character": "kimi",
+              "role": "worker",
+              "mode": "local"
+            },
+            {
+              "character": "bluewhale",
+              "role": "worker",
+              "mode": "local"
+            },
+            {
+              "character": "qwen",
+              "role": "reviewer",
+              "mode": "local"
+            }
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        }
+      ],
+      "measures": [
+        {
+          "swap": false,
+          "quality": 80.61,
+          "speedup": 3.88,
+          "gross": 2409.08,
+          "net": 2351.51,
+          "multiplier": 1.35,
+          "contributors": [
+            "bluewhale",
+            "kimi",
+            "qwen"
+          ],
+          "commands": [
+            {
+              "type": "assign",
+              "job": "handover:3",
+              "team": [
+                {
+                  "character": "kimi",
+                  "role": "worker",
+                  "mode": "local"
+                },
+                {
+                  "character": "bluewhale",
+                  "role": "worker",
+                  "mode": "local"
+                },
+                {
+                  "character": "qwen",
+                  "role": "reviewer",
+                  "mode": "local"
+                }
+              ]
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "choose",
+              "index": 0
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "deliver",
+              "job": "handover:3"
+            }
+          ],
+          "hash": "dc20e79dc7dc46b08336c5c4d800c3002f5d17845a9945b59a1f14b3f23618da"
+        },
+        {
+          "swap": true,
+          "quality": 75.75,
+          "speedup": 2.7,
+          "gross": 2052.17,
+          "net": 2005.53,
+          "multiplier": 1.15,
+          "contributors": [
+            "bluewhale",
+            "kimi",
+            "qwen",
+            "mistral"
+          ],
+          "commands": [
+            {
+              "type": "assign",
+              "job": "handover:3",
+              "team": [
+                {
+                  "character": "mistral",
+                  "role": "worker",
+                  "mode": "local"
+                },
+                {
+                  "character": "bluewhale",
+                  "role": "worker",
+                  "mode": "local"
+                },
+                {
+                  "character": "qwen",
+                  "role": "reviewer",
+                  "mode": "local"
+                }
+              ]
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "choose",
+              "index": 0
+            },
+            {
+              "type": "advance"
+            },
+            {
+              "type": "deliver",
+              "job": "handover:3"
+            }
+          ],
+          "hash": "0972bba13321b85aba29c9ef860680be85592d898bc379bd2146cb20905615fc"
+        }
+      ],
+      "phone": {
+        "change": {
+          "type": "assign",
+          "job": "handover:3",
+          "team": [
+            {
+              "character": "kimi",
+              "role": "worker",
+              "mode": "local"
+            },
+            {
+              "character": "bluewhale",
+              "role": "worker",
+              "mode": "local"
+            },
+            {
+              "character": "qwen",
+              "role": "reviewer",
+              "mode": "local"
+            }
+          ]
+        },
+        "amount": 2409.08,
+        "layout": {
+          "width": 390,
+          "overflow": 0,
+          "broken": [],
+          "dialogs": [
+            0
+          ]
+        },
+        "errors": []
+      }
+    }
+  ]
+}

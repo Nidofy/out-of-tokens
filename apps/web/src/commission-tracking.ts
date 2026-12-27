@@ -2,9 +2,9 @@ import type {UiFeedback} from './presentation-events.js';
 import {names} from './presentation.js';
 import type {GameView} from 'oot-platform';
 type Job=GameView['jobs'][number];
-export const trackableStatuses=['review','accepted','working','waiting','posted'];
+export const trackableStatuses=['pre-review','hotspot','review','accepted','working','waiting','posted'];
 export function trackingCandidates(view:Pick<GameView,'jobs'|'projects'>){
- const active=view.jobs.filter(j=>trackableStatuses.slice(0,4).includes(j.status)).sort((a,b)=>trackableStatuses.indexOf(a.status)-trackableStatuses.indexOf(b.status)||a.deadline-b.deadline);
+ const active=view.jobs.filter(j=>trackableStatuses.slice(0,-1).includes(j.status)).sort((a,b)=>trackableStatuses.indexOf(a.status)-trackableStatuses.indexOf(b.status)||a.deadline-b.deadline);
  return [...active.map(j=>j.id),...view.projects.filter(p=>!p.completed&&!p.closed).map(p=>`project:${p.id}`),...view.jobs.filter(j=>j.status==='posted').map(j=>j.id)];
 }
 export function resolveTrackedCommission(view:Pick<GameView,'jobs'|'projects'>,locked:string|null){const ids=trackingCandidates(view);return locked&&ids.includes(locked)?locked:ids[0]??null;}
@@ -13,6 +13,9 @@ export function commissionObjective(job:Job,slot:number,english:boolean){
  const tr=(zh:string,en:string)=>english?en:zh;
  if(job.status==='posted')return job.clarifyingUntil>slot?tr('等待客户回复，请推进下一时段','Awaiting the client; advance one period'):job.hidden?tr(`还有 ${job.hidden} 项隐藏需求，可在白天派空闲伙伴澄清`,`Clarify ${job.hidden} hidden requirements with an available teammate during daytime`):job.proposals.length?tr('对比并选择执行范围','Compare and choose a scope'):tr('需求明确，核对合同后即可接取','Brief ready. Review the contract and accept');
  if(job.status==='accepted')return tr('配置至少一位执行者并确认派遣','Choose at least one worker and confirm deployment');
+ if(job.status==='pre-review')return job.handover?.kind==='legacy'&&job.handover.pending?tr('深扫已预约，推进到完成时段','Scan booked. Advance to completion'):tr('核对隐患与逾期账单，再决定是否封版','Compare the hazard and delay before sealing');
+ if(job.status==='hotspot')return tr('火焰图已出，继续或换人','Profile ready. Keep or swap the crew');
+ if(job.status==='working'&&job.handover)return tr('团队执行中，推进时段','Crew at work. Advance time')+' · '+job.progress+'/'+job.work+' WP';
  if(job.status==='working')return tr(`团队执行中 · ${job.progress}/${job.work} WP，可调整分工`,`In progress · ${job.progress}/${job.work} WP. Adjust the team if needed`);
  if(job.status==='review')return tr(`待验收 · 评分 ${job.quality} / 及格线 ${job.passQuality}，结算或返工`,`Review · Score ${job.quality} / pass ${job.passQuality}. Deliver or rework`);
  if(job.status==='waiting')return waitingText(job,english);
@@ -36,6 +39,7 @@ export function commissionNotice(feedback:UiFeedback|null,selected:string|null){
 export function trackerText(view:GameView,id:string,english:boolean){
  const tr=(zh:string,en:string)=>english?en:zh,j=view.jobs.find(j=>j.id===id);
  if(j){
+  if(j.status==='pre-review'||j.status==='hotspot')return commissionObjective(j,view.absoluteSlot,english);
   if(j.status==='review')return tr(`待验收 · 评分 ${j.quality} · ¥${j.reward}`,`Review · Score ${j.quality} · ¥${j.reward}`);
   if(j.status==='posted')return `${tr('待接委托','Available')} · ¥${j.reward} · ${j.hidden?tr(`${j.hidden} 项待澄清`,`${j.hidden} unclear`):tr('需求已明确','Brief clear')}`;
   if(j.status==='waiting')return waitingText(j,english);

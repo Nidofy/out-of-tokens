@@ -1,3 +1,4 @@
+import {pauseAudit,handoverShift,clearHazards,seal} from '../handover.js';
 import {adjustQuality,policy,repairOf,kitFactors,teamFactors} from '../studio.js';
 import {availableCompute} from '../m7-life.js';
 import {archivePartners} from './partners.js';
@@ -274,6 +275,7 @@ function finishPhase(s:State,j:Job,execution:Execution,duo:number) {
     j.status='review';
     if(execution.projection)return;
     const base=100*j.weighted/Math.max(1,j.progress)+j.review+j.qualityBonus+duo-8*j.hidden-6*j.defects;
+    if(pauseAudit(s,j,base,execution.events))return;
     j.quality=clamp(adjustQuality(s,j,base,execution.quality()*10-5));
     execution.events.push({type:'Ready',message:j.id+' 待交付，质量 '+j.quality});
 }
@@ -305,10 +307,42 @@ function batchRun(s:State,c:Content,frame:WorkFrame,execution?:Execution){
         s.campaign!.studio!.batchAt=s.absoluteSlot;
         if(!execution.projection)s.resources.push(entry);
         s.tokensUsed=round(s.tokensUsed+cost);
+        const before=j.progress;
         j.progress=round(j.progress+take);
+        if(j.handover&&!execution.projection)handoverShift(s,c,j,[entry],before,execution.events);
         j.weighted=round(j.weighted+take*matching);
         j.review=round(j.reviewCoverage/Math.max(1,j.progress));
         if(j.progress>=j.work)finishPhase(s,j,execution,0);
+    }
+}
+
+function scanBookings(s:State,c:Content,frame:WorkFrame,execution?:Execution){
+    for(const j of s.jobs){
+        if(j.status!=='pre-review'||j.handover?.kind!=='legacy')continue;
+        const r=j.handover.pendingDeepScan;
+        if(!r||r.slot!==s.absoluteSlot)continue;
+        if(round(remaining(frame.pool,r.mode))<r.units)throw Error('OUT_OF_TOKENS');
+        const a=s.actors.find(a=>a.id===r.character)!;
+        const entry=spend(frame.pool,r.slot,j.id,{mode:r.mode,character:a.id,role:'reviewer'},r.units,r.rate);
+        entry.role='reviewer';
+        entry.scan=true;
+        entry.versionName=effectiveVersion(s,c,a,r.mode).name;
+        frame.spent.push(entry);frame.worked.add(a.id);
+        if(!execution)continue;
+        a.energy=clamp(a.energy-r.energy);
+        if(r.slot%4<2)a.mood=clamp(a.mood-1);
+        a.load++;
+        delete j.handover.pendingDeepScan;
+        const relation=s.campaign!.relations[a.id]!;
+        relation.stress=clamp(relation.stress+4);
+        s.tokensUsed=round(s.tokensUsed+r.units);
+        if(execution.projection)continue;
+        if(!j.credits?.includes(a.id))(j.credits??=[]).push(a.id);
+        relation.xp+=2;
+        s.resources.push(entry);
+        clearHazards(s,c,j,r.count,a.id);
+        execution.events.push({type:'DeepScan',message:j.id});
+        if(j.handover.cleared===c.campaign!.handover!.hazards.length)seal(j,execution.quality);
     }
 }
 
@@ -327,6 +361,7 @@ export function scheduleWork(s:State,c:Content,execution?:Execution):WorkFrame {
     // Only scalar fields change in preview. The original jobs remain untouched.
     if(!execution&&policy(s,'night')&&s.absoluteSlot%4===3)
         s={...s,jobs:s.jobs.map(j=>j.status==='working'?{...j}:j)};
+    if(c.campaign?.handover)scanBookings(s,c,frame,execution);
     const personal=s.absoluteSlot%4<2||s.overtime.length>0;
     if(!personal&&!policy(s,'night'))return frame;
     if(personal)for(const j of s.jobs) {
@@ -337,8 +372,10 @@ export function scheduleWork(s:State,c:Content,execution?:Execution):WorkFrame {
         }
         frame.available?.set(j.id,{cloud:round(remaining(frame.pool,'cloud')),local:frame.pool.local});
         const previewBatch=!execution&&policy(s,'night')&&s.absoluteSlot%4===3&&j.status==='working';
+        const before=j.progress;
         const duos=runItem(s,c,execution||previewBatch?j:{...j},frame,execution);
         if(!execution)continue;
+        if(j.handover&&!execution.projection)handoverShift(s,c,j,frame.spent,before,execution.events);
         j.review = round(j.reviewCoverage / Math.max(1, j.progress));
         if (j.progress >= j.work) {
             finishPhase(s,j,execution,duoValue(duos,'quality'));

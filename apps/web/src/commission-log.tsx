@@ -25,7 +25,7 @@ export function CommissionLog(props:Props){
  const offer=view.fallbackOffer;
  const [category,setCategory]=useState<JobFilter|'projects'>(commissionCategory(view,selected,props.initialGroup)),[search,setSearch]=useState(''),[detail,setDetail]=useState(!!selected);
  const jobs=category==='projects'?[]:filterJobs(view.jobs,category,search,english),job=view.jobs.find(j=>j.id===selected&&category!=='projects'),project=view.projects.find(p=>`project:${p.id}`===selected);
- const labels:Record<string,string>={review:tr('待验收结算','Ready for review'),accepted:tr('待派遣团队','Needs a team'),working:tr('执行与推进中','In progress'),ready:tr('可直接接取','Ready to accept'),unclear:tr('待澄清或待定范围','Clarify or scope'),delivered:tr('已交付','Delivered'),breached:tr('已违约','Breached')};
+ const labels:Record<string,string>={'pre-review':tr('检查隐患','Check hazards'),hotspot:tr('分析热点','See bottleneck'),review:tr('待验收结算','Ready for review'),accepted:tr('待派遣团队','Needs a team'),working:tr('执行与推进中','In progress'),ready:tr('可直接接取','Ready to accept'),unclear:tr('待澄清或待定范围','Clarify or scope'),delivered:tr('已交付','Delivered'),breached:tr('已违约','Breached')};
  const lastCard=useRef<HTMLButtonElement|null>(null);
 
  useEffect(()=>{
@@ -54,7 +54,7 @@ export function CommissionLog(props:Props){
      <button key={id} role="tab" aria-selected={category===id} aria-pressed={category===id} onClick={()=>{props.clearLocal();setCategory(id);select(null);setDetail(false);props.onDetailStateChange?.(false);setSearch('');}}>
       <CommissionEmblem kind={id==='projects'?'project':id}/>
       <span>{categoryNames[id]} <small>{count(id)}</small></span>
-      {id==='active'&&view.jobs.some(j=>['accepted','review'].includes(j.status))&&<i class="commission-attention" aria-label={tr('需要处理','Needs attention')}/>}
+      {id==='active'&&view.jobs.some(j=>['pre-review','hotspot','accepted','review'].includes(j.status))&&<i class="commission-attention" aria-label={tr('需要处理','Needs attention')}/>}
      </button>
     ))}
    </div>
@@ -83,8 +83,8 @@ export function CommissionLog(props:Props){
        <summary>◇ {label} ({rows.length})</summary>
        {rows.map(j=>{
         const pct=Math.min(100,Math.round((j.progress/Math.max(1,j.work))*100));
-        return <button key={j.id} class="commission-card" data-selected={selected===j.id} aria-current={selected===j.id} data-tone={j.status} onClick={()=>choose(j.id,true)}>
-         <b>{selected===j.id?'▸ ':''}{tr(j.title,j.titleEn)} {tracked===j.id?'◈':''}</b>
+        return <button key={j.id} class="commission-card" data-job={j.id} data-selected={selected===j.id} aria-current={selected===j.id} data-tone={j.status} onClick={()=>choose(j.id,true)}>
+         <b>{selected===j.id?'▸ ':''}{j.handover&&(j.handover.kind==='legacy'?tr('✦ 排雷 · ','✦ Audit · '):tr('✦ 抢救 · ','✦ Rescue · '))}{tr(j.title,j.titleEn)} {tracked===j.id?'◈':''}</b>
          <small>{['delivered','breached'].includes(j.status)?`${j.status==='delivered'?tr('已交付','Delivered'):tr('已违约','Breached')} · ${tr('评分','Score')} ${j.quality} · ¥${j.reward}`:j.status==='posted'?`¥${j.reward} · ${j.work} WP · ${j.hidden} ${tr('待澄清','unclear')}`:`${j.progress}/${j.work} WP · ${tr('剩余','Remaining')} ${Math.max(0,j.deadline-view.absoluteSlot)}`}</small>
          {['working','waiting'].includes(j.status)&&<span class="ui2-card-progress" aria-hidden="true"><i style={{width:`${pct}%`}}/></span>}
         </button>;

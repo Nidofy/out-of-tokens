@@ -34,7 +34,7 @@ export function loadCitySlice(){
 
 export function loadCityCandidate(){
     const read=(name:string)=>JSON.parse(readFileSync(new URL('../../../content/campaign/'+name+'.json',import.meta.url),'utf8'));
-    return withExpansion(loadLivingCityContent(),read('m7-activation'),read('m7-studio'));
+    return withExpansion(loadLivingCityContent(),read('m7-activation'),read('m7-studio'),read('m7-handover'));
 }
 
 export function loadMetroContent(){

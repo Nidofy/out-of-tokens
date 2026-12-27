@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "engineVersion": "0.18.0",
-  "contentVersion": "m7-studio",
-  "contentHash": "433bd94d1f7c682a717b5bd9e842053526dcd9beaaf178f07d3ab26fef3ab21e",
-  "rulesHash": "8dabd6125f3d22a0e96ffa0f6a1badec79ebb57ff3463dc43690c6f6125748ca",
+  "engineVersion": "0.18.5",
+  "contentVersion": "m7-handover",
+  "contentHash": "1f7a42d4fd8f49958cf9b4f1e5b8eee0438d4ee022274356861cd3d25b7938cc",
+  "rulesHash": "41c0565b9783994f6cfdb49ed904cd5f87b13ab6a51778fdb852953266b420ad",
   "seed": 2,
   "migrationVersion": 2,
-  "baseSnapshotHash": "19a9f16000104c1f6270b517e591440e6bececdf327341efa6c052e49a42aefb",
+  "baseSnapshotHash": "1fb1a0e96a8520dfb229c29abdc233d9f5612cdf318ffd5b78e08fe4d95541af",
   "baseSnapshot": {
     "seed": 2,
     "cash": 5440.52,
@@ -128,8 +128,8 @@
       "sourceRulesHash": "20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067",
       "protocol": 1,
       "mapping": 2,
-      "targetEngine": "0.18.0",
-      "targetContent": "m7-studio",
+      "targetEngine": "0.18.5",
+      "targetContent": "m7-handover",
       "migrationVersion": 2,
       "sourceTextHash": "38f4481b23f147f4caae63a7f80002a2212c744dadf89c3c844f2bccad0af2a0",
       "sourceStateHash": "6c37dab29565a15f6286a7c66256d897d15c7d24f0eca6a816bce6e9bc3bf8f4",
@@ -381,7 +381,7 @@
       "type": "advance"
     }
   ],
-  "stateHash": "0cdc92f1617ab1f4fe05c10ee33a391d479e9c5a4ad84f5f1589e4678a2d9605",
+  "stateHash": "7f5d7f6cd6690c293084f63311fb72c5b42f145a538f68c94e5c78fc6b582420",
   "snapshot": {
     "seed": 2,
     "cash": 2636.91,

@@ -1,3 +1,4 @@
+import {HandoverPanel,RoutePicker} from './handover-panel.js';
 import type {CityContractSummary} from 'oot-platform';
 import {useState,useEffect,useRef,useLayoutEffect} from 'preact/hooks';
 import type {ComponentChildren} from 'preact';
@@ -31,7 +32,7 @@ export function defaultMemberMode(actorModes:readonly Member['mode'][],localOnly
  return actorModes[0]??'local';
 }
 
-export function jobMatchesGroup(status:string,filter:JobFilter){return (filter==='active'?['accepted','working','waiting','review']:filter==='posted'?['posted']:['delivered','breached']).includes(status);}
+export function jobMatchesGroup(status:string,filter:JobFilter){return (filter==='active'?['pre-review','hotspot','accepted','working','waiting','review']:filter==='posted'?['posted']:['delivered','breached']).includes(status);}
 export function filterJobs<T extends {status:string;title:string;titleEn:string}>(jobs:T[],filter:JobFilter,search:string,english:boolean){return jobs.filter(j=>jobMatchesGroup(j.status,filter)&&(english?j.titleEn:j.title).toLowerCase().includes(search.trim().toLowerCase()));}
 export function clarificationWait(job:{status:string;clarifyingUntil:number},slot:number){return job.status==='posted'&&job.clarifyingUntil>slot;}
 
@@ -70,6 +71,9 @@ export type WorkbenchProps={
 export function CommissionWorkbench({view,job,cityContracts,english,locked,send,previewAssignment,close,closePanel,messages,notice,locate,trackControl,onAccepted,onRejected,savedDraft,lastTeam,onSaveDraft,onJumpToOffice,onJumpToFinance,onJumpToActor,onOpenMap,livingView,livingCatalog,onWorkBark,previewActivity,explainTeamDuos,requestSuggestions,experienceView}:WorkbenchProps){
  const tr=(zh:string,en:string)=>english?en:zh,p=view.campaign!,skill=(id:keyof typeof skillText)=>skillText[id][english?1:0];
  const [workStep,setWorkStep]=useState(['accepted','working'].includes(job.status)?'team':'brief');
+ const [route,choose]=useState<'audit'|'rewrite'>();
+ const dispatchRoute=job.handover?.kind==='legacy'&&!job.handover.route&&route?{route}:{};
+ const handoverProps={job,english,locked,send,close,closePanel,route,choose,messages};
  const contract=cityContracts?.find(c=>c.jobId===job.id);
  const localOnly=contract?.localOnly;
  const [team,setTeam]=useState<DraftTeam>(()=>savedDraft??Object.fromEntries(view.actors.map(a=>{const m=job.team.find(m=>m.character===a.id);return[a.id,{role:m?.role??'none',mode:m?.mode??defaultMemberMode(a.modes,localOnly)}];})));
@@ -108,11 +112,11 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
  const focusTeam=()=>{setWorkStep('team');requestAnimationFrame(()=>{if(matchMedia('(max-height:479px)').matches)workbenchRef.current?.querySelector('.work-deployment')?.scrollIntoView({block:'start'});workbenchRef.current?.querySelector<HTMLSelectElement>('.work-team select')?.focus({preventScroll:true});});};
  useLayoutEffect(()=>{if(['accepted','working'].includes(job.status)&&matchMedia('(max-height:479px)').matches)workbenchRef.current?.querySelector('.work-deployment')?.scrollIntoView({block:'start'});},[]);
 
- const workLayout=['posted','accepted','working'].includes(job.status)?'tri':'single';
+ const workLayout=(['posted','accepted','hotspot'].includes(job.status)||job.status==='working'&&!job.handover)?'tri':'single';
  const members=Object.entries(team).filter(([,v])=>v.role!=='none').map(([character,v])=>({character,role:v.role as Member['role'],mode:v.mode}));
- const draftKey=stableDraftKey(job.id,members);
- const draftObj:Draft={team:members,draftKey};
- const preview=workLayout==='tri'?previewAssignment(job.id,members):null;
+ const draftKey=stableDraftKey(job.id,members)+(route?'/'+route:'');
+ const draftObj:Draft={team:members,draftKey,...dispatchRoute};
+ const preview=workLayout==='tri'?previewAssignment(job.id,members,dispatchRoute.route):null;
  const topSkills=topJobSkillWeights(job.weights,2);
  const maxTeamSlots=p.chapter<=2?4:6;
  const roleShort:Record<Member['role'],string>={worker:tr('执行','Worker'),planner:tr('负责','Planner'),reviewer:tr('审查','Review'),tool:tr('工具','Tool')};
@@ -132,7 +136,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
  const lateRisk=!!preview?.forecast?.risks.late;
  const canJumpOffice=!!view.office&&p.scene==='workshop'&&!locked;
  const liveFit=workLayout==='tri'?explainLiveTeamFit(view,job,members,preview,english):null;
- const canOfferCandidates=workLayout==='tri'&&['posted','accepted','working'].includes(job.status);
+ const canOfferCandidates=workLayout==='tri'&&(job.handover?.kind!=='legacy'||!!route)&&job.status!=='hotspot';
 
  const searchSignature=`${job.id}:${view.absoluteSlot}:${job.status}:${job.hidden}:${job.work}:${view.cash}:${view.quota+view.purchased}:${view.localCapacity}:${view.actors.map(a=>`${a.id}@${a.version}:${a.energy}:${a.busy?1:0}`).join(',')}:${draftKey}`;
  useEffect(()=>{
@@ -190,7 +194,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
     <header class="commission-heading">
      <h2>{english?job.titleEn:job.title}</h2>
      <div class="commission-meta">
-      <span>{tr(({posted:'待接委托',accepted:'待派遣',working:'执行中',waiting:'阶段已交付',review:'待验收',delivered:'已交付',breached:'已违约'} as Record<string,string>)[job.status]??job.status,job.status)}</span>
+      <span>{tr(({'pre-review':'封版检查',hotspot:'热点停驻',posted:'待接委托',accepted:'待派遣',working:'执行中',waiting:'阶段已交付',review:'待验收',delivered:'已交付',breached:'已违约'} as Record<string,string>)[job.status]??job.status,job.status)}</span>
       <span>{job.phases>1?`${tr('阶段','Phase')} ${Math.min(job.phase+1,job.phases)}/${job.phases}`:tr('单期委托','One phase')}</span>
       <span>{job.status==='posted'?`${job.workSlots} ${tr('工作时段','work periods')}`:periodText(job.deadline,english)}</span>
       {locate&&<button onClick={locate}>{tr('定位工位','Locate workstation')}</button>}
@@ -202,6 +206,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
      {workLayout==='tri'&&<nav class="work-steps" aria-label={tr('委托视图','Commission view')}>{(['brief','team'] as const).map(id=><button key={id} aria-pressed={workStep===id} onClick={()=>id==='team'?focusTeam():setWorkStep(id)}>{id==='brief'?tr('委托简报','Brief'):tr('团队派遣与预估','Team & forecast')}</button>)}</nav>}
 
      <section class="work-brief">
+      {job.handover&&<HandoverPanel {...handoverProps}/>}
       {job.status==='review'&&!job.settlement.canRework&&<small class="work-disabled-reason">{job.settlement.tier!=='fail'?tr('已达到验收线，无需返工。','Quality meets the pass line; no rework needed.'):job.settlement.late>0?tr('已逾期，不能返工；结算将按违约扣款。','Deadline passed; rework unavailable. Settlement incurs a breach charge.'):tr('已使用返工机会；结算将按违约扣款。','Rework already used. Settlement incurs a breach charge.')}</small>}
       {job.status==='review'&&!job.settlement.canDeliver&&<small>{tr('未达验收线，请先返工；当前不能结算。','Below the pass line. Rework before settlement.')}</small>}
       {job.status==='waiting'&&<p class="waiting-notice">{waitingText(job,english)}</p>}
@@ -212,7 +217,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
        const displayQuality=job.status==='review'?job.quality:histAssessment?.quality??null;
        const displayPass=job.status==='review'?job.passQuality:histAssessment?.passQuality??null;
        const displayBreakdown=job.status==='review'?job.qualityBreakdown:histAssessment?.qualityBreakdown??null;
-       const displayTier=job.status==='review'
+       const displayTier=job.handover?job.settlement.tier:job.status==='review'
         ?sealTier
         :histAssessment
          ?(histAssessment.quality>=(histAssessment.qualityLines[2]??90)?'excellent':histAssessment.quality>=(histAssessment.qualityLines[1]??75)?'good':histAssessment.quality>=histAssessment.passQuality?'pass':'fail')
@@ -305,8 +310,10 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
       {job.status==='posted'&&<div class="contract-cards">{[[tr('合同报酬','Reward'),`¥${job.reward}`],[tr('工作总量','Work'),`${job.work} WP`],[tr('交付窗口','Window'),`${job.workSlots} ${tr('时段','periods')}`],[tr('质量红线','Quality'),`≥ ${job.passQuality}`]].map(([label,value])=><div key={label}><span>◇ {label}</span><b>{value}</b></div>)}</div>}
      </section>
 
-     {['posted','accepted','working'].includes(job.status)&&(
+     {workLayout==='tri'&&(
       <div class="work-deployment">
+       {job.handover?.kind==='legacy'&&<RoutePicker {...handoverProps}/>}
+       {job.status==='hotspot'&&<HandoverPanel {...handoverProps}/>}
        {canOfferCandidates&&(
         <section class="ui2-candidates-section" aria-label={tr('推荐候选方案对比','Suggested team comparisons')}>
          <div class="ui2-candidates-head">
@@ -480,7 +487,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
         {job.status==='posted'&&members.length===0&&<p>{tr('接单后需安排至少一位执行者；也可现在先试选伙伴预览工期与预算。','Assign at least one worker after accepting, or try a team now to preview time and budget.')}</p>}
         {preview?.error&&!(job.status==='posted'&&members.length===0)&&(
          <div class="ui2-error-box">
-          <p role="alert" class="assignment-error">{tr(...(messages[preview.error]??[preview.error,preview.error]))}</p>
+          <p role="alert" class="assignment-error">{tr(...(messages[preview.error]??[resolveReasonCopy(preview.error,false),resolveReasonCopy(preview.error,true)]))}</p>
           {stationError&&view.office&&(
            <button disabled={!canJumpOffice} onClick={()=>{if(canJumpOffice)onJumpToOffice?.(team);}}><Icon name="decor"/><span>{canJumpOffice?tr('前往布置补购并保留草稿 →','Arrange office (keep draft) →'):p.scene!=='workshop'?tr('先切回工作室才能布置','Return to workshop to arrange'):tr('当前锁定暂不可布置','Unavailable while locked')}</span></button>
           )}
@@ -535,13 +542,14 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
     ):workLayout==='tri'?(
      <>
       <span>{notice}<b>{members.length} {tr('位伙伴','teammates')}</b>
-       <small>{preview?.error?tr(...(messages[preview.error]??[preview.error,preview.error])):tr('确认派遣后提交方案。','Confirm to submit this assignment.')}</small>
+       <small>{preview?.error?tr(...(messages[preview.error]??[resolveReasonCopy(preview.error,false),resolveReasonCopy(preview.error,true)])):tr('确认派遣后提交方案。','Confirm to submit this assignment.')}</small>
       </span>
-      <button class="primary" disabled={locked||!!preview?.error} onClick={()=>{void send({type:'assign',job:job.id,team:members}).then(ok=>{if(ok){close();closePanel();}});}}>{tr('确认派遣','Assign team')}</button>
+      <button class="primary" disabled={locked||!!preview?.error} onClick={()=>{void send({type:'assign',job:job.id,team:members,...dispatchRoute}).then(ok=>{if(ok){close();closePanel();}});}}>{tr('确认派遣','Assign team')}</button>
      </>
     ):(
      <>
-      <span>{notice}<b>{job.status==='review'?tr('核对结算后交付','Check settlement before delivery'):job.status==='waiting'?tr('等待下一阶段','Waiting for the next phase'):tr('委托已结束','Commission closed')}</b></span>
+      <span>{notice}<b>{['working','pre-review'].includes(job.status)?tr('返回工作室推进时段','Advance time in the studio'):job.status==='review'?tr('核对结算后交付','Check settlement before delivery'):job.status==='waiting'?tr('等待下一阶段','Waiting for the next phase'):tr('委托已结束','Commission closed')}</b></span>
+      {['working','pre-review'].includes(job.status)&&<button onClick={()=>{close();closePanel();}}>{tr('返回工作室','Return to studio')}</button>}
       {job.status==='review'&&(
        <>
         <button disabled={locked||!job.settlement.canRework} onClick={()=>{void send({type:'rework',job:job.id}).then(ok=>{if(ok)focusTeam();});}}>{tr('返工','Rework')}</button>

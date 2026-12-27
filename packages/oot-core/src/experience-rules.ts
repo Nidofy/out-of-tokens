@@ -12,7 +12,7 @@ export function explainCapacity(s:State,c:Content,actorId:string){
  const effectFor=(job:string,role:Member['role'])=>
   working&&plan.spent.some(r=>r.job===job&&r.character===actorId&&!r.automatic)&&plan.stations?.get(actorId)||
   stationDetail(s,c,actorId,job,role,new Set());
- const stations=s.jobs.flatMap(j=>{const m=j.team.find(m=>m.character===actorId);if(!m||!['accepted','working','waiting','review'].includes(j.status))return [];const effect=effectFor(j.id,m.role);return [{jobId:j.id,stationId:effect.station===null?null:s.campaign?.office?.reservations[actorId]?.item??null,efficiency:effect.efficiency,energyCost:effect.energyCost}];});
+ const stations=s.jobs.flatMap(j=>{const m=j.team.find(m=>m.character===actorId);if(!m||!['pre-review','hotspot','accepted','working','waiting','review'].includes(j.status))return [];const effect=effectFor(j.id,m.role);return [{jobId:j.id,stationId:effect.station===null?null:s.campaign?.office?.reservations[actorId]?.item??null,efficiency:effect.efficiency,energyCost:effect.energyCost}];});
  for(const {demo} of activeDemos(s)){
   if(!demo.team.some(m=>m.character===actorId))continue;
   const effect=effectFor(demo.id,'worker');
@@ -31,7 +31,7 @@ export function explainDuos(s:State,c:Content,jobId:string,team:Member[]){
  });
 }
 export function explainMoney(s:State,c:Content){
- const unfinishedAdvances=round(s.jobs.filter(j=>['accepted','working','review','waiting'].includes(j.status)).reduce((n,j)=>n+j.advance,0));
+ const unfinishedAdvances=round(s.jobs.filter(j=>['pre-review','hotspot','accepted','working','review','waiting'].includes(j.status)).reduce((n,j)=>n+j.advance,0));
  const ledger=s.ledger.slice(-10),inflow=round(ledger.filter(l=>l.amount>=0).reduce((n,l)=>n+l.amount,0)),outflow=round(-ledger.filter(l=>l.amount<0).reduce((n,l)=>n+l.amount,0));
  return {cash:s.cash,loan:s.loan,unfinishedAdvances,netSolvency:liquidCash(s),recentLedgerSummary:{count:ledger.length,inflow,outflow,net:round(inflow-outflow)},
   bills:[{certainty:'certain' as const,reason:'next-weekly-base',amount:balance(c).weekly+[0,120,420][s.campaign?.subscription??0]!+round(s.loan*balance(c).interest),unit:'cash' as const},

@@ -23,7 +23,7 @@ export function suggestAssignmentsFromSnapshot(c:Content,snapshot:WorkerSnapshot
  function evaluate(team:Member[]){
   const id=key(team);if(seen.has(id))return true;seen.add(id);
   if(evaluated===256){truncated=true;return false;}evaluated++;
-  const r=dispatchCommand(state,{type:'assign',job:jobId,team},c);if(r.error)return true;
+  const r=dispatchCommand(state,{type:'assign',job:jobId,team,...(draft.route?{route:draft.route}:{})},c);if(r.error)return true;
   const assigned=r.state.jobs.find(j=>j.id===jobId)!;const forecast=forecastAssignment(r.state,c,assigned);
   // Token purchases are half a cash unit each, and only current-slot shortfall is immediate cash demand.
   const {cloud,available}=forecast.firstSlot;

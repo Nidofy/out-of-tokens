@@ -10,6 +10,7 @@ export {settlement} from './settlement.js';
 
 export * from './office.js';
 export * from './studio.js';
+export type {HandoverContent,Handover,AuditRoute,Hotspot,Scan} from './handover.js';
 export { activityEffects } from './activity-preview.js';
 export { previewPeriod } from './period-preview.js';
 export type { PeriodFacts } from './period-preview.js';

@@ -14,9 +14,12 @@ const fullSources=[
         sourceRulesHash:'3190f955db57148b324e0057f4c72912d87fd310d4527d61b2fcf52f98337c10'},
     {sourceEngine:'0.17.5',sourceSHA:'4676bf9abdf49d491d5d823d78b681dfa11be448',
         sourceContent:'m7-activation',sourceContentHash:'86afb0610940e8a875770a0b7b590ff0c82bc0e3deb82c1fd22b7ad2beadb430',
-        sourceRulesHash:'7d27493771a127528fb5a08b3af4add2f33f4dd3b68cdf8083c84a332b9a283f'}
+        sourceRulesHash:'7d27493771a127528fb5a08b3af4add2f33f4dd3b68cdf8083c84a332b9a283f'},
+    {sourceEngine:'0.18.0',sourceSHA:'1887726b005af61dac513c8d0190e0145885d0b2',
+        sourceContent:'m7-studio',sourceContentHash:'433bd94d1f7c682a717b5bd9e842053526dcd9beaaf178f07d3ab26fef3ab21e',
+        sourceRulesHash:'8dabd6125f3d22a0e96ffa0f6a1badec79ebb57ff3463dc43690c6f6125748ca'}
 ].map(source=>({...source,protocol:1,mapping:3}));
-export const legacySources=[...previous,...fullSources].map(source=>({...source,targetEngine:'0.18.0',targetContent:'m7-studio'}));
+export const legacySources=[...previous,...fullSources].map(source=>({...source,targetEngine:'0.18.5',targetContent:'m7-handover'}));
 
 export type LegacySource=typeof legacySources[number];
 export type LegacyAsset=LegacySource & {path:string;hash:string;bytes:number};

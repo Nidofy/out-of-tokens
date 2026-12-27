@@ -1,0 +1,846 @@
+{
+  "seed": 710011,
+  "characters": [
+    "bluewhale",
+    "qwen",
+    "llama",
+    "mistral",
+    "gpt",
+    "claude",
+    "kimi",
+    "gemini",
+    "grok",
+    "glm",
+    "minimax",
+    "seedance"
+  ],
+  "job": "handover:0",
+  "team": [
+    {
+      "character": "bluewhale",
+      "mode": "local",
+      "role": "worker"
+    },
+    {
+      "character": "qwen",
+      "mode": "local",
+      "role": "worker"
+    },
+    {
+      "character": "kimi",
+      "mode": "local",
+      "role": "reviewer"
+    }
+  ],
+  "prefix": 210,
+  "changed": {
+    "file": "assets/content-DC4H8EtW.js",
+    "delta": "fridayWorkSlots 3 → 4",
+    "control": "205ca84abc4e4de2820138e792d4631bdd7bc427c4bf2c50080d903fcecf673b",
+    "wide": "619edef1e0b15eca5e472a485c084a1e3992997d62c7b98c52b71cb3b8ed3680"
+  },
+  "rows": [
+    {
+      "label": "tight-audit",
+      "route": "audit",
+      "workSlots": 3,
+      "due": 78,
+      "finish": 78,
+      "grace": 4,
+      "inheritedWP": 33.8,
+      "initialWeight": 25.01,
+      "quality": 79.69,
+      "settlement": {
+        "tier": "good",
+        "multiplier": 1.15,
+        "rating": 1.15,
+        "extra": 0,
+        "late": 0,
+        "lateFactor": 1,
+        "contract": 1992,
+        "gross": 2290.8,
+        "advance": 597.6,
+        "net": 1693.2,
+        "penalty": 597.6,
+        "canRework": false,
+        "canDeliver": true,
+        "reputation": 2
+      },
+      "bounty": 440,
+      "power": 18.18,
+      "net": 2712.62,
+      "ledger": [
+        {
+          "slot": 73,
+          "reason": "advance:handover:0",
+          "amount": 597.6
+        },
+        {
+          "slot": 76,
+          "reason": "hazard:handover:0:access",
+          "amount": 220
+        },
+        {
+          "slot": 77,
+          "reason": "hazard:handover:0:renew",
+          "amount": 220
+        },
+        {
+          "slot": 78,
+          "reason": "delivery:handover:0",
+          "amount": 1693.2
+        }
+      ],
+      "cursor": 3138118015,
+      "start": "30fc6e20599eac2feecc63decf9ee8828480ed1189483d01cfb222fdf9b10f25",
+      "normalizedReview": "06bf7da70bb9ecaeec6dfe3abafac4fb96b8be0257fd337f2e82f0c9d2643a06",
+      "contentHash": "1f7a42d4fd8f49958cf9b4f1e5b8eee0438d4ee022274356861cd3d25b7938cc",
+      "rulesHash": "41c0565b9783994f6cfdb49ed904cd5f87b13ab6a51778fdb852953266b420ad",
+      "stateHash": "66ecdf5e0375d405f6d42ca8fa3a3bc024faa3454a26528f31190456ccdabda4",
+      "commands": [
+        {
+          "type": "accept",
+          "job": "handover:0"
+        },
+        {
+          "type": "assign",
+          "job": "handover:0",
+          "team": [
+            {
+              "character": "bluewhale",
+              "mode": "local",
+              "role": "worker"
+            },
+            {
+              "character": "qwen",
+              "mode": "local",
+              "role": "worker"
+            },
+            {
+              "character": "kimi",
+              "mode": "local",
+              "role": "reviewer"
+            }
+          ],
+          "route": "audit"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "deep-scan",
+          "job": "handover:0",
+          "character": "bluewhale",
+          "mode": "local"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "deliver",
+          "job": "handover:0"
+        }
+      ],
+      "checks": [
+        {
+          "after": 211,
+          "slot": 73,
+          "gate": "accepted",
+          "qualityCursor": 2959067260,
+          "stateHash": "dd9d1bd6e675b6d39a60982d9eb6897bc3d47fa1f1f02379b06a2779e2772e3d",
+          "normalizedHash": "0fc8411339c7165c8a9668a3b39835c785cfb6e054103733f053a9c7850b898a"
+        },
+        {
+          "after": 212,
+          "slot": 73,
+          "gate": "working",
+          "qualityCursor": 2959067260,
+          "stateHash": "c3a4f2a8cc3188755f71e5f0c648d04aaedcb523e991080213386be3945098e1",
+          "normalizedHash": "c65d7fd421e5c23cc3ca09c5b80021ccdf45d83aa032feac11e9868b61fef91d"
+        },
+        {
+          "after": 213,
+          "slot": 74,
+          "gate": "working",
+          "qualityCursor": 3404132613,
+          "stateHash": "e90695dafda06322fbe32dabfd46ffeec78874ebcd562cd43bdb6d921440ea1d",
+          "normalizedHash": "1c06f0e7c9b6a6fc2c61eabfccc8576cea7c7794335f051b6b463357918c4439"
+        },
+        {
+          "after": 214,
+          "slot": 75,
+          "gate": "working",
+          "qualityCursor": 3404132613,
+          "stateHash": "7d2d330697db070afbe04771f40a7b082214815a5f09b844770e1541140e80b8",
+          "normalizedHash": "e309a0c7b932146c7731b0859591d475e9d0dfcae0876a6b8aee3c8d80970100"
+        },
+        {
+          "after": 215,
+          "slot": 76,
+          "gate": "working",
+          "qualityCursor": 3404132613,
+          "stateHash": "cfe5ed82f5cbdee7d3ede7f22864625be6b54cc3ecfdfe74c13415231ff152fc",
+          "normalizedHash": "8ef7c268d5dd12b9a0391edebb2883ee98bf9f9258776d45c53597ff5731dee3"
+        },
+        {
+          "after": 216,
+          "slot": 77,
+          "gate": "pre-review",
+          "qualityCursor": 2619704513,
+          "stateHash": "7ac0189347e3f66641923a5c5ade7168feadb04d140cee3cada5f190c702953e",
+          "normalizedHash": "66878e657767830040dedf392673db434cc565143b957b3447af674e0f84888c"
+        },
+        {
+          "after": 217,
+          "slot": 77,
+          "gate": "pre-review",
+          "qualityCursor": 2619704513,
+          "stateHash": "dc308042b42621387be13ad48e2e9d3e982e3a5d2aed67984a52f5372ecba7e4",
+          "normalizedHash": "74fa7ead5e3e139882d2418f77c619fd2378752aa8d185d8706ed8537e078b20"
+        },
+        {
+          "after": 217,
+          "slot": 77,
+          "gate": "pre-review",
+          "qualityCursor": 2619704513,
+          "stateHash": "dc308042b42621387be13ad48e2e9d3e982e3a5d2aed67984a52f5372ecba7e4",
+          "normalizedHash": "74fa7ead5e3e139882d2418f77c619fd2378752aa8d185d8706ed8537e078b20"
+        },
+        {
+          "after": 218,
+          "slot": 78,
+          "gate": "review",
+          "qualityCursor": 3138118015,
+          "stateHash": "759db79bccd6ff678f6306193320b2c7023c938db5dbef341e6825799b956663",
+          "normalizedHash": "06bf7da70bb9ecaeec6dfe3abafac4fb96b8be0257fd337f2e82f0c9d2643a06"
+        },
+        {
+          "after": 219,
+          "slot": 78,
+          "gate": "delivered",
+          "qualityCursor": 3138118015,
+          "stateHash": "66ecdf5e0375d405f6d42ca8fa3a3bc024faa3454a26528f31190456ccdabda4",
+          "normalizedHash": "e209d157ee86d669d364068b149dfdb976e2dc2b0eda01077ce85bf6f51f1c1a"
+        }
+      ],
+      "errors": [],
+      "warnings": [
+        "Service Worker registration blocked by Playwright",
+        "Service Worker registration blocked by Playwright"
+      ],
+      "overrides": 0
+    },
+    {
+      "label": "tight-rewrite",
+      "route": "rewrite",
+      "workSlots": 3,
+      "due": 78,
+      "finish": 81,
+      "grace": 4,
+      "inheritedWP": 0,
+      "initialWeight": 0,
+      "quality": 81.05,
+      "settlement": {
+        "tier": "good",
+        "multiplier": 1.15,
+        "rating": 1.15,
+        "extra": 0,
+        "late": 3,
+        "lateFactor": 0.7,
+        "contract": 1992,
+        "gross": 1603.56,
+        "advance": 597.6,
+        "net": 1005.96,
+        "penalty": 597.6,
+        "canRework": false,
+        "canDeliver": true,
+        "reputation": 2
+      },
+      "bounty": 0,
+      "power": 39.54,
+      "net": 1564.02,
+      "ledger": [
+        {
+          "slot": 73,
+          "reason": "advance:handover:0",
+          "amount": 597.6
+        },
+        {
+          "slot": 81,
+          "reason": "delivery:handover:0",
+          "amount": 1005.96
+        }
+      ],
+      "cursor": 1227469933,
+      "start": "30fc6e20599eac2feecc63decf9ee8828480ed1189483d01cfb222fdf9b10f25",
+      "normalizedReview": "fc52a5e5e23f189606b83904b96f56a759389e63dcfc099e0219da019d2f508a",
+      "contentHash": "1f7a42d4fd8f49958cf9b4f1e5b8eee0438d4ee022274356861cd3d25b7938cc",
+      "rulesHash": "41c0565b9783994f6cfdb49ed904cd5f87b13ab6a51778fdb852953266b420ad",
+      "stateHash": "9b0083796b17319aaaae3db2898215eea43058725f49805780735b07a8a5756e",
+      "commands": [
+        {
+          "type": "accept",
+          "job": "handover:0"
+        },
+        {
+          "type": "assign",
+          "job": "handover:0",
+          "team": [
+            {
+              "character": "bluewhale",
+              "mode": "local",
+              "role": "worker"
+            },
+            {
+              "character": "qwen",
+              "mode": "local",
+              "role": "worker"
+            },
+            {
+              "character": "kimi",
+              "mode": "local",
+              "role": "reviewer"
+            }
+          ],
+          "route": "rewrite"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "deliver",
+          "job": "handover:0"
+        }
+      ],
+      "checks": [
+        {
+          "after": 211,
+          "slot": 73,
+          "gate": "accepted",
+          "qualityCursor": 2959067260,
+          "stateHash": "dd9d1bd6e675b6d39a60982d9eb6897bc3d47fa1f1f02379b06a2779e2772e3d",
+          "normalizedHash": "0fc8411339c7165c8a9668a3b39835c785cfb6e054103733f053a9c7850b898a"
+        },
+        {
+          "after": 212,
+          "slot": 73,
+          "gate": "working",
+          "qualityCursor": 2959067260,
+          "stateHash": "186e9165d15a9db60059a00e01cb9ae6f455af926d0b01e1e698bc6528949c5e",
+          "normalizedHash": "291e227ec20b68c4cfc08f381aa66b1f3c207688cd6de66390bb4610a18654d2"
+        },
+        {
+          "after": 213,
+          "slot": 74,
+          "gate": "working",
+          "qualityCursor": 3404132613,
+          "stateHash": "0b3e86cf05a120aa579d40f68ebc03d3a8474d976f70ef0fd7a1c04fc39308c8",
+          "normalizedHash": "28667da9caccd68ae50205bf3152bebc3726149ea9127f91232742d41a2db14c"
+        },
+        {
+          "after": 214,
+          "slot": 75,
+          "gate": "working",
+          "qualityCursor": 3404132613,
+          "stateHash": "da8f81139743bcdc505532b5ad5c93627151b9a9ac98181eaf2d6eee97a91756",
+          "normalizedHash": "b49011146e3a894a3d2e3c370562945bd4ee18b926ee20054632fc7a95294647"
+        },
+        {
+          "after": 215,
+          "slot": 76,
+          "gate": "working",
+          "qualityCursor": 3404132613,
+          "stateHash": "5d3dded4f763c844d4075555f91c44559c193b1c68e8b4acaed4791bd6f9ea77",
+          "normalizedHash": "f974551f3d8cc405977ae6f4a13cfefe3cced20f6cc2230081de9d8e8048798b"
+        },
+        {
+          "after": 216,
+          "slot": 77,
+          "gate": "working",
+          "qualityCursor": 3138118015,
+          "stateHash": "d8ed7c43f6afdc23946fa2815f6d4ca12841697d23fcad02d640b670e22d6a16",
+          "normalizedHash": "7fd3ff64120792d9cc1e70f286105e0a3608a2277089fa03c6b55e4766d54eb7"
+        },
+        {
+          "after": 217,
+          "slot": 78,
+          "gate": "working",
+          "qualityCursor": 2893029581,
+          "stateHash": "c82abfbb2e6990481496e12530043d16dd5ebf0a51a3a581971af901a7d2f7ec",
+          "normalizedHash": "ead75655c90b469fc60a66f41d472c1a9a7a404d5715072dc7aac224f2a2fafd"
+        },
+        {
+          "after": 218,
+          "slot": 79,
+          "gate": "working",
+          "qualityCursor": 2893029581,
+          "stateHash": "51388aa432387417b24e75fee6989a4a2848b86ee2046708b3e2d2560c156866",
+          "normalizedHash": "b63981500434a929181861fa612b2add3297789b3ffcd5050ec8ca0b823e6003"
+        },
+        {
+          "after": 219,
+          "slot": 80,
+          "gate": "working",
+          "qualityCursor": 2893029581,
+          "stateHash": "3bef426422839b7fbdc5a6d19df3c92bc05c3d4d38f73a43b88100d9fd0f02c5",
+          "normalizedHash": "8cf8b9447f4ce0fad1c86777b433f5bfa863468375836019f9a89f06de9f2fe2"
+        },
+        {
+          "after": 220,
+          "slot": 81,
+          "gate": "review",
+          "qualityCursor": 1227469933,
+          "stateHash": "bedcf1369f54ebeae0a73a5717fe933f52910cae67076a756226d24ea783d96b",
+          "normalizedHash": "fc52a5e5e23f189606b83904b96f56a759389e63dcfc099e0219da019d2f508a"
+        },
+        {
+          "after": 221,
+          "slot": 81,
+          "gate": "delivered",
+          "qualityCursor": 1227469933,
+          "stateHash": "9b0083796b17319aaaae3db2898215eea43058725f49805780735b07a8a5756e",
+          "normalizedHash": "bfdafac81be8d2d10d08f7c0f5ed63b59a1b0b0d0e9f018a58394d14a75ea539"
+        }
+      ],
+      "errors": [],
+      "warnings": [
+        "Service Worker registration blocked by Playwright"
+      ],
+      "overrides": 0
+    },
+    {
+      "label": "wide-audit",
+      "route": "audit",
+      "workSlots": 4,
+      "due": 81,
+      "finish": 78,
+      "grace": 4,
+      "inheritedWP": 33.8,
+      "initialWeight": 25.01,
+      "quality": 79.69,
+      "settlement": {
+        "tier": "good",
+        "multiplier": 1.15,
+        "rating": 1.15,
+        "extra": 0,
+        "late": 0,
+        "lateFactor": 1,
+        "contract": 1992,
+        "gross": 2290.8,
+        "advance": 597.6,
+        "net": 1693.2,
+        "penalty": 597.6,
+        "canRework": false,
+        "canDeliver": true,
+        "reputation": 2
+      },
+      "bounty": 440,
+      "power": 18.18,
+      "net": 2712.62,
+      "ledger": [
+        {
+          "slot": 73,
+          "reason": "advance:handover:0",
+          "amount": 597.6
+        },
+        {
+          "slot": 76,
+          "reason": "hazard:handover:0:access",
+          "amount": 220
+        },
+        {
+          "slot": 77,
+          "reason": "hazard:handover:0:renew",
+          "amount": 220
+        },
+        {
+          "slot": 78,
+          "reason": "delivery:handover:0",
+          "amount": 1693.2
+        }
+      ],
+      "cursor": 3138118015,
+      "start": "30fc6e20599eac2feecc63decf9ee8828480ed1189483d01cfb222fdf9b10f25",
+      "normalizedReview": "06bf7da70bb9ecaeec6dfe3abafac4fb96b8be0257fd337f2e82f0c9d2643a06",
+      "contentHash": "59cd755b0532d59d63d2b85433a5bbcfc190de3ebe0a58c5df2fb177e7bd356a",
+      "rulesHash": "1fc36cf7dcf2ece6c322819f0b3aa3c4afcc0c2062397612f20fbeab17e10400",
+      "stateHash": "9a689e6dd3b10d49e035ca5d5504837ef4358687e46d6522d48b0e283a13b1e9",
+      "commands": [
+        {
+          "type": "accept",
+          "job": "handover:0"
+        },
+        {
+          "type": "assign",
+          "job": "handover:0",
+          "team": [
+            {
+              "character": "bluewhale",
+              "mode": "local",
+              "role": "worker"
+            },
+            {
+              "character": "qwen",
+              "mode": "local",
+              "role": "worker"
+            },
+            {
+              "character": "kimi",
+              "mode": "local",
+              "role": "reviewer"
+            }
+          ],
+          "route": "audit"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "deep-scan",
+          "job": "handover:0",
+          "character": "bluewhale",
+          "mode": "local"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "deliver",
+          "job": "handover:0"
+        }
+      ],
+      "checks": [
+        {
+          "after": 211,
+          "slot": 73,
+          "gate": "accepted",
+          "qualityCursor": 2959067260,
+          "stateHash": "c43a38e610d1e23d8a2da3eec26ff8c0b791bfa5c91e7087615680e1019de534",
+          "normalizedHash": "0fc8411339c7165c8a9668a3b39835c785cfb6e054103733f053a9c7850b898a"
+        },
+        {
+          "after": 212,
+          "slot": 73,
+          "gate": "working",
+          "qualityCursor": 2959067260,
+          "stateHash": "7625575992489cd484926f7bd0061946eeed3a2f779e98622bf03160ad17683b",
+          "normalizedHash": "c65d7fd421e5c23cc3ca09c5b80021ccdf45d83aa032feac11e9868b61fef91d"
+        },
+        {
+          "after": 213,
+          "slot": 74,
+          "gate": "working",
+          "qualityCursor": 3404132613,
+          "stateHash": "f23b5b1dead6a1203da0aa8ea02813c702086f277f4b7f342974d0b067e710bc",
+          "normalizedHash": "1c06f0e7c9b6a6fc2c61eabfccc8576cea7c7794335f051b6b463357918c4439"
+        },
+        {
+          "after": 214,
+          "slot": 75,
+          "gate": "working",
+          "qualityCursor": 3404132613,
+          "stateHash": "e003d108f55d6e16cb7e9e95e6c053808b8d0c17d3e94c481f70079dce0adfe3",
+          "normalizedHash": "e309a0c7b932146c7731b0859591d475e9d0dfcae0876a6b8aee3c8d80970100"
+        },
+        {
+          "after": 215,
+          "slot": 76,
+          "gate": "working",
+          "qualityCursor": 3404132613,
+          "stateHash": "0e246d334296f414887d68d83a00adcbe25e1a1052f99d352c20a0f29c2e0e11",
+          "normalizedHash": "8ef7c268d5dd12b9a0391edebb2883ee98bf9f9258776d45c53597ff5731dee3"
+        },
+        {
+          "after": 216,
+          "slot": 77,
+          "gate": "pre-review",
+          "qualityCursor": 2619704513,
+          "stateHash": "384cf56ae475a2768b4e7322fdea9cd182bc4787ad49a77bcaf1d9c0187d4122",
+          "normalizedHash": "66878e657767830040dedf392673db434cc565143b957b3447af674e0f84888c"
+        },
+        {
+          "after": 217,
+          "slot": 77,
+          "gate": "pre-review",
+          "qualityCursor": 2619704513,
+          "stateHash": "3917eb6861e8b3893b315bda33cab51cc881e8a662c9b4b11c49e55d3f3001a0",
+          "normalizedHash": "74fa7ead5e3e139882d2418f77c619fd2378752aa8d185d8706ed8537e078b20"
+        },
+        {
+          "after": 217,
+          "slot": 77,
+          "gate": "pre-review",
+          "qualityCursor": 2619704513,
+          "stateHash": "3917eb6861e8b3893b315bda33cab51cc881e8a662c9b4b11c49e55d3f3001a0",
+          "normalizedHash": "74fa7ead5e3e139882d2418f77c619fd2378752aa8d185d8706ed8537e078b20"
+        },
+        {
+          "after": 218,
+          "slot": 78,
+          "gate": "review",
+          "qualityCursor": 3138118015,
+          "stateHash": "a2fd62f9c1df3001fd13dc9ebf3b3432ee922ae0875feea012625d64be006470",
+          "normalizedHash": "06bf7da70bb9ecaeec6dfe3abafac4fb96b8be0257fd337f2e82f0c9d2643a06"
+        },
+        {
+          "after": 219,
+          "slot": 78,
+          "gate": "delivered",
+          "qualityCursor": 3138118015,
+          "stateHash": "9a689e6dd3b10d49e035ca5d5504837ef4358687e46d6522d48b0e283a13b1e9",
+          "normalizedHash": "e209d157ee86d669d364068b149dfdb976e2dc2b0eda01077ce85bf6f51f1c1a"
+        }
+      ],
+      "errors": [],
+      "warnings": [
+        "Service Worker registration blocked by Playwright",
+        "Service Worker registration blocked by Playwright"
+      ],
+      "overrides": 3
+    },
+    {
+      "label": "wide-rewrite",
+      "route": "rewrite",
+      "workSlots": 4,
+      "due": 81,
+      "finish": 81,
+      "grace": 4,
+      "inheritedWP": 0,
+      "initialWeight": 0,
+      "quality": 81.05,
+      "settlement": {
+        "tier": "good",
+        "multiplier": 1.4,
+        "rating": 1.15,
+        "extra": 0.25,
+        "late": 0,
+        "lateFactor": 1,
+        "contract": 1992,
+        "gross": 2788.8,
+        "advance": 597.6,
+        "net": 2191.2,
+        "penalty": 597.6,
+        "canRework": false,
+        "canDeliver": true,
+        "reputation": 2
+      },
+      "bounty": 0,
+      "power": 39.54,
+      "net": 2749.26,
+      "ledger": [
+        {
+          "slot": 73,
+          "reason": "advance:handover:0",
+          "amount": 597.6
+        },
+        {
+          "slot": 81,
+          "reason": "delivery:handover:0",
+          "amount": 2191.2
+        }
+      ],
+      "cursor": 1227469933,
+      "start": "30fc6e20599eac2feecc63decf9ee8828480ed1189483d01cfb222fdf9b10f25",
+      "normalizedReview": "fc52a5e5e23f189606b83904b96f56a759389e63dcfc099e0219da019d2f508a",
+      "contentHash": "59cd755b0532d59d63d2b85433a5bbcfc190de3ebe0a58c5df2fb177e7bd356a",
+      "rulesHash": "1fc36cf7dcf2ece6c322819f0b3aa3c4afcc0c2062397612f20fbeab17e10400",
+      "stateHash": "a3556d82fd5ab23ba273f02cd7bd054512be04c42ed60be14d8753454c60373b",
+      "commands": [
+        {
+          "type": "accept",
+          "job": "handover:0"
+        },
+        {
+          "type": "assign",
+          "job": "handover:0",
+          "team": [
+            {
+              "character": "bluewhale",
+              "mode": "local",
+              "role": "worker"
+            },
+            {
+              "character": "qwen",
+              "mode": "local",
+              "role": "worker"
+            },
+            {
+              "character": "kimi",
+              "mode": "local",
+              "role": "reviewer"
+            }
+          ],
+          "route": "rewrite"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "deliver",
+          "job": "handover:0"
+        }
+      ],
+      "checks": [
+        {
+          "after": 211,
+          "slot": 73,
+          "gate": "accepted",
+          "qualityCursor": 2959067260,
+          "stateHash": "c43a38e610d1e23d8a2da3eec26ff8c0b791bfa5c91e7087615680e1019de534",
+          "normalizedHash": "0fc8411339c7165c8a9668a3b39835c785cfb6e054103733f053a9c7850b898a"
+        },
+        {
+          "after": 212,
+          "slot": 73,
+          "gate": "working",
+          "qualityCursor": 2959067260,
+          "stateHash": "f82f491221207cdad19ada94acd5e1554c6efd9c714b68be635af3b2bb77f430",
+          "normalizedHash": "291e227ec20b68c4cfc08f381aa66b1f3c207688cd6de66390bb4610a18654d2"
+        },
+        {
+          "after": 213,
+          "slot": 74,
+          "gate": "working",
+          "qualityCursor": 3404132613,
+          "stateHash": "259c92faab775617601c1d6ada19224522484143ff14b97e4b8cd9f3f648b6b8",
+          "normalizedHash": "28667da9caccd68ae50205bf3152bebc3726149ea9127f91232742d41a2db14c"
+        },
+        {
+          "after": 214,
+          "slot": 75,
+          "gate": "working",
+          "qualityCursor": 3404132613,
+          "stateHash": "3faf9f97953e6542a4f42eead4cedae865ec48ad7a94907e064f4dd58fbf00ca",
+          "normalizedHash": "b49011146e3a894a3d2e3c370562945bd4ee18b926ee20054632fc7a95294647"
+        },
+        {
+          "after": 215,
+          "slot": 76,
+          "gate": "working",
+          "qualityCursor": 3404132613,
+          "stateHash": "f09d8114f559db40e9916d2ee62fcb02a2d9ba0ffb6b909794f5e32e78ce9558",
+          "normalizedHash": "f974551f3d8cc405977ae6f4a13cfefe3cced20f6cc2230081de9d8e8048798b"
+        },
+        {
+          "after": 216,
+          "slot": 77,
+          "gate": "working",
+          "qualityCursor": 3138118015,
+          "stateHash": "18bb3ead58bf3c5ec6e73cb0f2451b6d54c883199bc0e3ba7659ebde52b5dc49",
+          "normalizedHash": "7fd3ff64120792d9cc1e70f286105e0a3608a2277089fa03c6b55e4766d54eb7"
+        },
+        {
+          "after": 217,
+          "slot": 78,
+          "gate": "working",
+          "qualityCursor": 2893029581,
+          "stateHash": "cce17e5ee7e111bdb568fe5a1848fe25fd8c6672ef6032e4436c0eac9bcb1aa7",
+          "normalizedHash": "ead75655c90b469fc60a66f41d472c1a9a7a404d5715072dc7aac224f2a2fafd"
+        },
+        {
+          "after": 218,
+          "slot": 79,
+          "gate": "working",
+          "qualityCursor": 2893029581,
+          "stateHash": "849a846de68935935af1b930566e92e1536281620193ac8959a317eea50a6f9c",
+          "normalizedHash": "b63981500434a929181861fa612b2add3297789b3ffcd5050ec8ca0b823e6003"
+        },
+        {
+          "after": 219,
+          "slot": 80,
+          "gate": "working",
+          "qualityCursor": 2893029581,
+          "stateHash": "7bc6eee8f2744dd498b14f1b02abace37bf25929b4aea9b2acd34fb93e8e3341",
+          "normalizedHash": "8cf8b9447f4ce0fad1c86777b433f5bfa863468375836019f9a89f06de9f2fe2"
+        },
+        {
+          "after": 220,
+          "slot": 81,
+          "gate": "review",
+          "qualityCursor": 1227469933,
+          "stateHash": "0251f7bfb2c5fff2b43777b2f93a928bdd4e32cd1ecaa81c9e78da4471b1ca26",
+          "normalizedHash": "fc52a5e5e23f189606b83904b96f56a759389e63dcfc099e0219da019d2f508a"
+        },
+        {
+          "after": 221,
+          "slot": 81,
+          "gate": "delivered",
+          "qualityCursor": 1227469933,
+          "stateHash": "a3556d82fd5ab23ba273f02cd7bd054512be04c42ed60be14d8753454c60373b",
+          "normalizedHash": "7ee95f5dfe9df51c495292251505c317f8cf7c3f547f1d48b9cd8d297c7ba3db"
+        }
+      ],
+      "errors": [],
+      "warnings": [
+        "Service Worker registration blocked by Playwright"
+      ],
+      "overrides": 2
+    }
+  ],
+  "subjective": "unmeasured",
+  "browser": "159.0.8154.113",
+  "auditMinusRewrite": [
+    1148.6,
+    -36.64
+  ]
+}

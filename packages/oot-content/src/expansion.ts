@@ -10,6 +10,12 @@ const activation=z.strictObject({
 });
 
 const cost=z.number().int().min(0);
+const handoverData=z.strictObject({
+    fridayWorkSlots:z.number().int().min(2).max(4),ratio:z.number().min(.5).max(.8),
+    legacyQualityBaseline:z.tuple([z.number().min(72).max(76),z.number().min(50).max(56)]),
+    hazards:z.array(z.strictObject({id:line,name:line,nameEn:line,bounty:cost.min(1).max(300)})).length(2),
+    briefs:z.array(z.unknown()).length(2)
+});
 const studioData=z.strictObject({
     furniture:z.array(z.unknown()).length(12),
     harnesses:z.array(z.strictObject({id:line,name:line,alias:line,aliasEn:line,effect:line,effectEn:line,
@@ -50,7 +56,7 @@ function negotiate(c:Content, [id,focus,en]:[string,string,string]){
 
 // Re-validate the entire expanded campaign including cross-references. The city
 // graph has already passed its independent schema and retains its own identity.
-export function withExpansion(base:Content,input:unknown,studio:unknown):Content {
+export function withExpansion(base:Content,input:unknown,studio:unknown,handover:unknown):Content {
     const data=activation.parse(input);
     if(base.version!=='office-2-city-v5.1'||!base.campaign?.city?.rules)throw Error('INVALID_EXPANSION_BASE');
     const c=structuredClone(base),p=c.campaign!,city=p.city!;
@@ -68,13 +74,18 @@ export function withExpansion(base:Content,input:unknown,studio:unknown):Content
         tools.harnesses.map(h=>h.id).join()!=='dsh,qoder,codex,claude-code,antigravity,opencode'||
         tools.policies.map(h=>h.id).join()!=='weekend,sprint,night,shared,strict,solo'||
         new Set(tools.plugins.map(x=>x.id)).size!==8)throw Error('INVALID_STUDIO');
-    const validated=validateContent({...c,version:'m7-studio',versions:[...c.versions,...data.versions],
-        campaign:{...p,office:{...p.office,catalog:[...p.office!.catalog,...furniture]},projects:[...p.projects!,data.project]},commissions:[...c.commissions,...data.steps]});
+    const {briefs,...inherited}=handoverData.parse(handover);
+    if(new Set(inherited.hazards.map(h=>h.id)).size!==inherited.hazards.length)throw Error('INVALID_HAZARDS');
+    const validated=validateContent({...c,version:'m7-handover',versions:[...c.versions,...data.versions],
+        campaign:{...p,office:{...p.office,catalog:[...p.office!.catalog,...furniture]},projects:[...p.projects!,data.project]},commissions:[...c.commissions,...data.steps,...briefs]});
     const flagship=validated.campaign!.projects!.at(-1)!;
     if(flagship.id!=='night-shift'||flagship.chapter!==2||flagship.routes.length!==1||flagship.requiredForChapter||
         flagship.routes[0]!.steps.length!==3)throw Error('INVALID_FLAGSHIP_PROJECT');
     if(validated.versions.slice(-4).map(v=>v.id).join()!=='grok.3,glm.plus,minimax.01,seedance.pro')
         throw Error('INVALID_FLAGSHIPS');
+    if(!validated.commissions.slice(-2).every((t,i)=>t.id===(i?'m7-rescue':'m7-book')&&t.offerOnly&&
+        t.delivery==='oneshot'&&t.minChapter===2&&!t.requirements?.length))throw Error('INVALID_HANDOVER');
+    validated.campaign!.handover=inherited;
     validated.campaign!.studio=tools;
     validated.campaign!.city=city;
     validated.campaign!.expansion=true;

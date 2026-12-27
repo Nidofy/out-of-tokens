@@ -106,6 +106,8 @@ export function simulationContent(c: Content): unknown {
                 }))
             }} : {}),
             ...(c.campaign.expansion?{expansion:true}:{}),
+            ...(c.campaign.handover?{handover:{...c.campaign.handover,
+                hazards:c.campaign.handover.hazards.map(({id,bounty})=>({id,bounty}))}}:{}),
             ...(c.campaign.studio?{studio:{
                 harnesses:c.campaign.studio.harnesses.map(({id,cost,rp,chapter,reputation,requires})=>
                     ({id,cost,rp,chapter,reputation,requires})),
