@@ -1,3 +1,4 @@
+import {parseArena,applyArena,arenaView} from './arena/state.js';
 import {exact,observeWorkshop,parseStaff,parseLesson,applyStaff,staffView,startDuty,fillDuty,creditWork,refreshDuty,assist,teacher,hiddenCost,mentorDelivery} from './staff.js';
 import {combos} from './office.js';
 import {weekendBan,creditDelivery,phaseSwap,startPhase,startStudioWeek,closeStudioWeek,rewardProject,harnessQuote} from './studio.js';
@@ -206,6 +207,7 @@ function parse(input: unknown): Command {
     const tag=Object.getOwnPropertyDescriptor(v,'type');
     requireRule(tag?.enumerable&&'value' in tag,'INVALID_COMMAND');
     const t:unknown = tag.value;
+    if(t==='arena')return parseArena(v);
     if(t==='career')return parseCareer(v);
     if(t==='staff')return parseStaff(v);
     if (t === 'city') return parseCity(v);
@@ -295,6 +297,7 @@ export function checkCommandState(original:State,cmd:Command|{type:'city'},c:Con
     requireRule(!original.campaign?.finale?.ending || original.campaign.finale.endless || cmd.type==='career' || (cmd.type==='campaign' && ['endless','visit'].includes(cmd.action)), 'ENDING_FINISHED');
     requireRule(original.engineVersion === engineVersion && original.contentVersion === c.version, 'VERSION_MISMATCH');
     requireRule(!original.pending || cmd.type === 'choose', 'PENDING_CHOICE');
+    requireRule(!original.campaign?.arena?.active||cmd.type==='arena'&&cmd.action==='play','ARENA_HALFTIME');
     if(cmd.type==='career')requireRule(c.campaign?.origins && original.campaign?.career,'CAREER_LOCKED');
 }
 export function dispatchCommand(original: State, input: unknown, c: Content): Result {
@@ -324,6 +327,11 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
             crises:[...original.crises], discovered:[...original.discovered], eventLast:{...original.eventLast},
             eventHistory:original.eventHistory.map(row=>({...row})),
         };
+        if(cmd.type==='arena'){
+            applyArena(s,c,cmd,money);
+            if(c.campaign?.handover)checkScans(s,c);
+            return {state:s,events:[{type:'CommandApplied',message:'arena '+cmd.action}],error:null};
+        }
         if(cmd.type==='staff')applyStaff(s,c,cmd);
         else if (cmd.type === 'office') {applyOffice(s,c,cmd);events.push({type:'OfficeArranged',message:'Office layout saved'});}
         else if(cmd.type==='city')dispatchCity(s,c,cmd,events,money);
@@ -546,7 +554,7 @@ export function getViewModel(s: State, c: Content, directory:'all'|'active'='all
         ...chapterOffers(s,c),
         living:livingView(s,c), office:officeView(s,c), projects:projectViews(s,c), chapterGoal:chapterGoal(s,c), possibleStops,
         endingChoices:s.campaign?.finale?['independent','acquired','open-source','warm-shop','paperclip'].filter(id=>endingReady(s,c,id)):[],
-        staff:staffView(s,c),career:careerView(s,c),loanLimit:s.campaign?.career?.iron?0:balance(c).loanLimit,
+        arena:arenaView(s,c),staff:staffView(s,c),career:careerView(s,c),loanLimit:s.campaign?.career?.iron?0:balance(c).loanLimit,
         campaign:s.campaign ? publicCampaign(s.campaign) : null,
         harnessQuotes:c.campaign?.studio?.harnesses.map(h=>harnessQuote(s,h))??[],
         catalog:c.campaign ? publicCatalog(c.campaign,c.versions) : null,

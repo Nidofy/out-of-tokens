@@ -101,6 +101,15 @@ export function explain(error: string): string {
     if(error==='INVALID_CAREER')return '请选择有效的起源和难度'
     if(error==='CAREER_LOCKED')return '先达成结局或完成破产清算'
     if(error==='ORIGIN_LOCKED')return '所选起源或铁人挑战尚未解锁'
+    if(error==='INVALID_ARENA')return '赛事报名或锦囊无效。'
+    if(error==='ARENA_LOCKED')return '本战役未开放擂台。'
+    if(error==='ARENA_CLOSED')return '双数周的周六、周日傍晚开赛。'
+    if(error==='ARENA_PLAYED')return '这周末已完赛，可以回看录像。'
+    if(error==='ARENA_TEAM')return '请按赛制选出不同的一线成员。'
+    if(error==='ARENA_HALFTIME')return '正在中场休息。请先回到擂台选择锦囊。'
+    if(error==='ARENA_EXPIRED')return '这个中场已结束。'
+    if(error==='ARENA_TICKET')return '第 2 章起每季有一张 TPU 券。'
+    if(error==='ARENA_CASH')return '周一预计余额不足。可选免费闪电档或跳过。'
     if(error==='SLA_SKILL')return '处理技能不足，可改派伙伴或请顾问';
     if(error==='OUT_OF_TOKENS')return '可用额度或本地算力不足';
     if (error.startsWith('REPLAY_COMMAND:'))return '回放中的命令被拒绝 ['+error+']';

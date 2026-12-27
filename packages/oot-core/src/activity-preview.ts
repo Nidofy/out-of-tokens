@@ -6,13 +6,14 @@ import { dispatchCommand, prepareClarification } from './simulation.js';
 /** No advance, event choice, delivery or restart is executed to predict a future random result. */
 export function activityEffects(s: State, c: Content, command: Command) {
     let next = s, error: string | null = null;
-    if (['advance', 'choose', 'deliver', 'restart', 'career'].includes(command.type)) error = 'ACTIVITY_NOT_SUPPORTED';
+    if (['advance', 'choose', 'deliver', 'restart', 'career', 'arena'].includes(command.type)) error = 'ACTIVITY_NOT_SUPPORTED';
     else if (command.type === 'clarify') {
         try {
             if (s.contentVersion !== c.version) throw Error('VERSION_MISMATCH');
             if (s.bankrupt) throw Error('BANKRUPT');
             if (s.campaign?.finale?.ending && !s.campaign.finale.endless) throw Error('ENDING_FINISHED');
             if (s.pending) throw Error('PENDING_CHOICE');
+            if(s.campaign?.arena?.active)throw Error('ARENA_HALFTIME');
             // JSON-compatible domain data only; no clock or randomness.
             next = JSON.parse(JSON.stringify(s)) as State;
             prepareClarification(next, c, command);

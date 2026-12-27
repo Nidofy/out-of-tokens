@@ -1,4 +1,4 @@
-import {lessonOutput,creditWork} from './staff.js';
+import {lessonOutput,creditWork,markEvening} from './staff.js';
 import type {Command,State,Skill,Job,Member,Content} from './model.js';
 import {round} from './economy.js';
 import {availability} from './city/availability.js';
@@ -184,7 +184,7 @@ export function applyStudio(s:State,c:Content,cmd:Extract<Command,{type:'campaig
         t.progress+=work;t.weighted+=work*score*10;
         if(!t.by.includes(id))t.by.push(id);
         if(t.progress===15)t.quality=round(t.weighted/15);
-        creditWork(s,a.id);a.energy-=10;a.busyUntil=s.absoluteSlot+1;
+        markEvening(s,a.id,'plugin');creditWork(s,a.id);a.energy-=10;a.busyUntil=s.absoluteSlot+1;
     }
     if(action==='feature'){
         check(d.plugins.some(x=>x.id===id)&&b.plugins[id]?.quality!==undefined,'PLUGIN_LOCKED');

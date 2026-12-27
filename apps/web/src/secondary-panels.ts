@@ -1,3 +1,4 @@
+export {ArenaHub} from './arena/hub.js';
 export {CityDesk} from './city-desk.js';
 export {OfficeEditor} from './office-editor.js';
 export {CommissionLog} from './commission-log.js';

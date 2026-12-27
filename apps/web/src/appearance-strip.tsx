@@ -8,8 +8,8 @@ import {names} from './presentation.js';
 
 // Crop and anchor values are authored in a 200×224 preview coordinate system.
 // avatarCropPx is [left, top, right, bottom], not a width / height pair.
-export function Pawn({view,id,expression}:{view:GameView;id:string;expression?:string}){
-    const {spec,advanced}=outfit(view,id);
+export function Pawn({view,id,expression,snapshot}:{view:GameView;id:string;expression?:string|undefined;snapshot?:{look:string;advanced:boolean}}){
+    const {spec,advanced}=snapshot?{spec:appearances[snapshot.look]!,advanced:snapshot.advanced}:outfit(view,id);
     const [x,y,r,b]=spec.avatarCropPx as [number,number,number,number];
     const [ax,ay]=spec.topperAnchorPx??[0,0];
     return <span class="m7-pawn" data-appearance={spec.appearanceId} data-advanced={advanced} aria-label={names[id]}>

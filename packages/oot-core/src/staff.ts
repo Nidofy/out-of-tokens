@@ -34,7 +34,7 @@ export type StaffCommand=
     |{type:'staff';action:'academy';character:string;enabled:boolean}
     |{type:'staff';action:'reflect'|'appearance';enabled:boolean};
 function need(ok:unknown,error='INVALID_ROSTER'):asserts ok {if(!ok)throw Error(error);}
-const ids=(xs:unknown):xs is string[]=>Array.isArray(xs)&&xs.length<=26&&
+export const isIdList=(xs:unknown):xs is string[]=>Array.isArray(xs)&&xs.length<=26&&
     Object.getPrototypeOf(xs)===Array.prototype&&Reflect.ownKeys(xs).length===xs.length+1&&
     Array.from({length:xs.length},(_,i)=>Object.getOwnPropertyDescriptor(xs,String(i))).every(d=>
         d?.enumerable&&'value' in d&&typeof d.value==='string'&&d.value.length>0);
@@ -55,7 +55,7 @@ export function parseStaff(v:Record<string,unknown>):StaffCommand{
     const type='staff',action:unknown=descriptor.value;
     if(action==='roster'){
         exact(v,['type','action','front','aides']);
-        need(ids(v.front)&&ids(v.aides));
+        need(isIdList(v.front)&&isIdList(v.aides));
         return {type,action,front:[...v.front],aides:[...v.aides]};
     }
     if(action==='academy'){
@@ -114,6 +114,12 @@ export function fillDuty(s:State){
         if(d.front.length>=dutyLimit(p.chapter))return;
         if(!d.front.includes(a.id)&&!d.aides.includes(a.id)&&!d.helped.includes(a.id))d.front.push(a.id);
     }
+}
+export function markEvening(s:State,id:string,kind:'tea'|'plugin'|'class'){
+    const p=s.campaign;
+    if(!p?.career||s.absoluteSlot%4<2)return;
+    if(p.evening?.slot!==s.absoluteSlot)p.evening={slot:s.absoluteSlot,uses:{}};
+    p.evening.uses[id]=kind;
 }
 export function creditWork(s:State,id:string){
     const d=s.campaign?.duty;
@@ -184,6 +190,7 @@ export function applyStaff(s:State,c:Content,cmd:StaffCommand){
             need(actor.energy>=10,'TIRED');
         }
         for(const actor of pair){
+            markEvening(s,actor.id,'class');
             actor.energy-=10;actor.busyUntil=s.absoluteSlot+1;
             const r=p.relations[actor.id]!;
             r.location='library';r.locationUntil=s.absoluteSlot+1;

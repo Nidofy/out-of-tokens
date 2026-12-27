@@ -61,7 +61,7 @@ export function availableCompute(s:State){
     for(let i=s.resources.length-1;i>=0;i--){
         const r=s.resources[i]!;
         if(r.slot!==s.absoluteSlot)break;
-        if(r.mode==='local'&&r.job.startsWith('sla:'))value-=r.units;
+        if(r.mode==='local'&&(r.job.startsWith('sla:')||r.job.startsWith('arena:')))value-=r.units;
     }
     return round(value);
 }

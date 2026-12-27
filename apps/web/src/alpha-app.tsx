@@ -192,6 +192,9 @@ export function AlphaApp(){
  const cityActive=cityView!=null;
  const cityAttention=cityView?.todos.some(x=>x.kind==='hearing'||x.kind==='sign')??false;
  const [metro,setMetro]=useState(false);
+ const [arenaOpen,setArenaOpen]=useState(false);
+ const halftime=view.arena?.halftime;
+ useEffect(()=>{if(halftime)setArenaOpen(true);},[halftime?.id,game.lineageId]);
  const [metroTarget,setMetroTarget]=useState<{lineageId:string;id:string}|null>(null);
  const metroTrigger=useRef<HTMLElement|null>(null);
  const journalTab=cityActive&&requestedJournalTab==='bids'?'chronicle':requestedJournalTab;
@@ -262,7 +265,7 @@ export function AlphaApp(){
  const tracking=trackingState(view,trackedJobId),tracked=tracking.id;
  useEffect(()=>{if(trackedJobId&&!tracking.pinned)setTrackedJobId(null);},[tracking.pinned,trackedJobId]);
 
- const clearTransientState=()=>{setMetro(false);setSaves(false);setRitual(null);setDeltas([]);prevSnap.current=null;seenRituals.current.clear();lastSlotRef.current=null;setTrackedJobId(null);setDraftTeams({});setReturnTo(null);setActiveBark(null);setPeriodBeat(null);setDeliveryFeedback(null);setDismissedSaveKey(null);};
+ const clearTransientState=()=>{setArenaOpen(false);setMetro(false);setSaves(false);setRitual(null);setDeltas([]);prevSnap.current=null;seenRituals.current.clear();lastSlotRef.current=null;setTrackedJobId(null);setDraftTeams({});setReturnTo(null);setActiveBark(null);setPeriodBeat(null);setDeliveryFeedback(null);setDismissedSaveKey(null);};
  const commissionReturnFocus=()=>[commissionTrigger.current,jobsTrigger.current,boardTrigger.current].find(e=>e?.isConnected&&!e.closest('dialog,.studio-drawer,.priority-rail'))??boardTrigger.current;
  const selectCommission=(id:string|null)=>{if(jobId!==id&&jobId)game.dismissLocalFeedback({surface:'job',id:jobId});updateJobId(id);setJobInDetail(!!id);};
  const setJobId=(id:string|null)=>{if(id){if(panel!=='jobs')commissionTrigger.current=document.activeElement as HTMLElement;setHud(null);setActorId(null);updatePanel('jobs');}selectCommission(id);};
@@ -325,7 +328,7 @@ export function AlphaApp(){
  useEffect(()=>{if(panel){setHud(null);setLocationsOpen(false);}},[panel]);
  useEffect(()=>{if(!hud)return;const previous=document.activeElement as HTMLElement|null;document.querySelector<HTMLButtonElement>(hud==='view'?'.office-camera button':'.hud-popover button,.priority-rail button')?.focus({preventScroll:true});return()=>{if(previous?.isConnected)previous.focus({preventScroll:true});};},[hud]);
 
- const tr:Tr=(zh,en)=>english?en:zh,p=view.campaign!,catalog=view.catalog!,locked=busy||!!view.pending||view.bankrupt;
+ const tr:Tr=(zh,en)=>english?en:zh,p=view.campaign!,catalog=view.catalog!,locked=busy||!!view.pending||view.bankrupt||!!halftime;
  const job=view.jobs.find(j=>j.id===jobId),actor=view.actors.find(a=>a.id===actorId);
  const closeActor=()=>{if(actorId)game.dismissLocalFeedback({surface:'actor',id:actorId});setActorId(null);};
  const closeJob=()=>{if(jobId)game.dismissLocalFeedback({surface:'job',id:jobId});selectCommission(null);};
@@ -339,7 +342,7 @@ export function AlphaApp(){
   cameraDispatch({type:'zoom',zoom:next.zoom,pan:next.pan});
  };
 
- const modalOpen=!!(metro||panel||mapOpen||saves||settings||arranging||chatOpen||view.pending||view.bankrupt||ritual||deliveryFeedback||game.pendingSwitch);
+ const modalOpen=!!(arenaOpen||metro||panel||mapOpen||saves||settings||arranging||chatOpen||view.pending||view.bankrupt||ritual||deliveryFeedback||game.pendingSwitch);
  const closeLocations=(reason:'escape'|'close'|'modal')=>{const next=dismissPresence(locationsOpen,reason,modalOpen);setLocationsOpen(next.open);if(next.restoreFocus)locationsTrigger.current?.focus({preventScroll:true});};
  useEffect(()=>{if(modalOpen)closeLocations('modal');},[modalOpen]);
  const entering=useRef(true);
@@ -412,7 +415,7 @@ export function AlphaApp(){
 
  useEffect(()=>{
   const onKey=(e:KeyboardEvent)=>{
-   if(metro)return;
+   if(metro||arenaOpen)return;
    const el=e.target as HTMLElement|null;
    const cmd=resolveGlobalShortcut({key:e.key,ctrlKey:e.ctrlKey,metaKey:e.metaKey,altKey:e.altKey,isComposing:e.isComposing,repeat:e.repeat,targetTag:el?.tagName,targetEditable:el?.isContentEditable},{blockedModal:!!(view.pending||view.bankrupt||arranging||saves||settings||mapOpen||ritual||deliveryFeedback||game.pendingSwitch),actorOpen:panel==='actors'&&!!actorId});
    if(!cmd)return;
@@ -428,7 +431,7 @@ export function AlphaApp(){
   };
   window.addEventListener('keydown',onKey);
   return()=>window.removeEventListener('keydown',onKey);
- },[metro,view.pending,view.bankrupt,arranging,saves,settings,mapOpen,ritual,deliveryFeedback,game.pendingSwitch,panel,actorId]);
+ },[metro,arenaOpen,view.pending,view.bankrupt,arranging,saves,settings,mapOpen,ritual,deliveryFeedback,game.pendingSwitch,panel,actorId]);
 
  const code=game.feedback?.code??'',shownMessage=code.startsWith('REPLAY_')?'HASH_MISMATCH':code;
  const message=shownMessage.startsWith('DELIVERED:')?tr('本阶段已结算，现金变动 ¥','Phase settled. Cash change ¥')+shownMessage.slice(10):shownMessage?(messages[shownMessage]?.[english?1:0]??tr('操作提示：','Action: ')+code):tr('读一张委托，再安排合适的伙伴。','Read a commission, then choose the right team.');
@@ -465,7 +468,7 @@ export function AlphaApp(){
  const showPortraits=activeHub==='actors'&&!actorId&&hubOpen;
  useEffect(()=>{if(hubOpen&&!portraitsWarm)setPortraitsWarm(true);},[hubOpen,portraitsWarm]);
  useEffect(()=>secondaryLoader.subscribe(setSecondaryState),[]);
- const needSecondary=!!(metro||arranging||chatOpen||saves||settings||mapOpen||view.pending||view.bankrupt||ritual||deliveryFeedback||(hubOpen&&(activeHub!=='actors'||!!actorId)));
+ const needSecondary=!!(arenaOpen||metro||arranging||chatOpen||saves||settings||mapOpen||view.pending||view.bankrupt||ritual||deliveryFeedback||(hubOpen&&(activeHub!=='actors'||!!actorId)));
  useEffect(()=>{if(needSecondary&&secondaryState.status==='idle')void secondaryLoader.ensure();},[needSecondary,secondaryState.status]);
  useEffect(()=>{
   if(!secondary)return;
@@ -691,6 +694,11 @@ export function AlphaApp(){
      onDismiss={()=>setDismissedSaveKey(saveIncidentKey)}
     />
    )}
+   {view.arena?.info.open&&!!view.arena.cups.length&&!view.pending&&!view.bankrupt&&(!p.finale?.ending||p.finale.endless)&&<button data-arena-chip class="m7-monday arena-chip"
+     onClick={()=>{setHud(null);setArenaOpen(true);}}>
+     <Icon name="decor"/>{halftime?tr('中场休息 · 选锦囊','Halftime · Pick a tactic'):
+       view.arena.info.played?tr('擂台 · 回看录像','Arena · Replay'):tr('喵喵擂台 · 今晚开赛','Meow Arena · Tonight')}
+    </button>}
    {p.studio&&!activeSla&&!showSaveBanner&&view.liquidCash>=0&&(scheduleRisk||view.absoluteSlot%28===0&&view.absoluteSlot>0)&&<button class="m7-monday" data-risk={!!scheduleRisk} onClick={()=>{appCbRef.current.setStudioTab('tech');appCbRef.current.setPanel('studio');}}>
     <Icon name={scheduleRisk?'warning':'decor'}/>{scheduleRisk?tr('周计划 · ','This week · ')+(english?scheduleRisk.titleEn:scheduleRisk.title)+(scheduleRisk.late===null?tr(' · 排期不足',' · overbooked'):tr(' · 预计晚 '+scheduleRisk.late+' 槽',' · '+scheduleRisk.late+' periods late')):tr('周一 · 沿用上周计划','Monday · Keeping last week’s plan')}
    </button>}
@@ -700,7 +708,7 @@ export function AlphaApp(){
    {view.liquidCash<0&&<button class="crisis-chip" onClick={()=>{appCbRef.current.setStudioTab('finance');appCbRef.current.setPanel('studio');}}><Icon name="warning"/> {tr('现金流预警 · 净偿付资金','Cash-flow warning · Net solvency')} ¥{view.liquidCash.toFixed(0)} · {view.crises}/3</button>}
    {(update||reloadReady)&&<button class="update-chip" onClick={()=>appCbRef.current.openSavesModal()}>{tr('新版本可用 · 先保存进度','Update available · Save progress first')}</button>}
   </div>
- ),[showSaveBanner,saveIncidentKey,game.saveStatus,english,busy,view.liquidCash,view.crises,update,reloadReady,activeSla,scheduleRisk,p.studio,view.absoluteSlot]);
+ ),[showSaveBanner,saveIncidentKey,game.saveStatus,english,busy,view.liquidCash,view.crises,update,reloadReady,activeSla,scheduleRisk,p.studio,view.absoluteSlot,view.arena,view.pending,view.bankrupt,p.finale]);
 
  const messengerLayer=useMemo(()=>chatOpen?(
   secondary?(
@@ -751,7 +759,7 @@ export function AlphaApp(){
   />
  ),[game.pendingSwitch,english,busy,game.exportedInSwitchModal,game.cancelPendingSwitch]);
 
- const dialogOpen=!!(metro||hubOpen||mapOpen||saves||settings||chatOpen||(arranging&&!secondary)||view.pending||view.bankrupt||ritual||deliveryFeedback||game.pendingSwitch);
+ const dialogOpen=!!(arenaOpen||metro||hubOpen||mapOpen||saves||settings||chatOpen||(arranging&&!secondary)||view.pending||view.bankrupt||ritual||deliveryFeedback||game.pendingSwitch);
  return (
   <div class="studio-app" data-outfits-ready={offline.prepared} onKeyDown={e=>{if(e.key==='Escape'&&!modalOpen){if(locationsOpen){closeLocations('escape');e.preventDefault();e.stopPropagation();}else if(hud){setHud(null);e.stopPropagation();}}}} data-panel={panel??'closed'} data-modal={dialogOpen?'open':'closed'} data-view-open={hud==='view'} data-overlay={hud??'closed'} data-mode={arranging&&!!secondary?'layout':'office'}>
    {game.lab&&<div class="office-lab-badge">LAB · {game.lab} · isolated memory saves</div>}
@@ -947,13 +955,20 @@ export function AlphaApp(){
       />:<SecondaryFallbackSurface status={secondaryState.status} english={english} onRetry={retrySecondary} onCancel={closeHub} cancelLabel={tr('关闭面板','Close panel')}/>
      ):(
       secondary?<secondary.JournalHub cityActive={cityActive} view={view} english={english} locked={locked} tab={journalTab} setTab={setJournalTab}
-       openActor={openDirectActor} send={cmd=>cmd.type==='career'?game.requestRestart(()=>{clearTransientState();setJournalTab('chronicle');closeHub();},cmd):
+       openArena={()=>{closeHub();setArenaOpen(true);}} openActor={openDirectActor} send={cmd=>cmd.type==='career'?game.requestRestart(()=>{clearTransientState();setJournalTab('chronicle');closeHub();},cmd):
         cmd.type==='campaign'&&cmd.action==='bid'&&hasActiveCity()?Promise.resolve(false):send(cmd)}
        hideTabs previewActivity={previewAct} finance={financeExplanation??game.session.explainFinance()} experienceView={experienceView} suppressVignettes={urgentPriorityActive}/>:<SecondaryFallbackSurface status={secondaryState.status} english={english} onRetry={retrySecondary} onCancel={closeHub} cancelLabel={tr('关闭面板','Close panel')}/>
      )}
     </StageHubShell>
    )}
 
+   {arenaOpen&&!saves&&!game.pendingSwitch&&view.arena&&(secondary?
+     <secondary.ArenaHub view={view} key={game.lineageId} english={english} still={still} busy={busy}
+       send={send} durable={game.saveStatus.kind==='saved'&&!game.held} message={game.lastError()?message:''} close={()=>setArenaOpen(false)}
+       save={()=>{setArenaOpen(false);openSavesModal();}}/>:
+     <Dialog system english={english} title={tr('喵喵算法擂台','Meow Arena')} close={()=>setArenaOpen(false)}>
+       <SecondaryFallbackSurface status={secondaryState.status} english={english} onRetry={retrySecondary} onCancel={()=>setArenaOpen(false)}/>
+     </Dialog>)}
    {metro&&cityView&&(secondary?<secondary.CityDesk initialTenderId={metroTarget?.lineageId===game.lineageId?metroTarget.id:null} key={game.lineageId} api={game.session} city={cityView} view={view} english={english} busy={locked} next={nextPeriod}
     send={async cmd=>{const ok=await send(cmd);if(cmd.type==='city')game.dismissFeedback();return ok}}
     lastError={game.lastError}

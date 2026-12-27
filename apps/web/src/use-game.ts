@@ -539,7 +539,10 @@ export function useGame(){
      :{kind:'error',revision:snap.revision,lineageId:snap.lineageId,code:'STORAGE_UNAVAILABLE',exportable:true,storageUnavailable:true});
     return;
    }
-   coordinatorRef.current?.enqueue(r.events.some(e=>e.type==='DayEnd')?'day-end':'command');
+   const coord=coordinatorRef.current;
+   coord?.enqueue(r.events.some(e=>e.type==='DayEnd')?'day-end':'command');
+   // A paid entry and the corresponding decision each own one durable snapshot.
+   if(cmd.type==='arena'&&coord)await coord.drain();
   },target);
  };
 

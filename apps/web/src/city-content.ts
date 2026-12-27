@@ -1,4 +1,5 @@
 import type {Content} from 'oot-core';
+import arena from '../../../content/campaign/m7-arena.json';
 import origins from '../../../content/campaign/m7-origins.json';
 import families from '../../../content/campaign/m7-families.json';
 import handover from '../../../content/campaign/m7-handover.json';
@@ -20,5 +21,5 @@ import notes from '../../../content/campaign/city-i18n-v4.json';
 
 export function cityCatalog(content:Content){
     const metro=withMetro(content,validateCitySlice({rules,templates,texts},content),{data,texts:more});
-    return withExpansion(withCityLife(withNegotiations(metro,{data:terms,texts:options}),{data:life,texts:notes}),activation,studio,handover,families,origins);
+    return withExpansion(withCityLife(withNegotiations(metro,{data:terms,texts:options}),{data:life,texts:notes}),activation,studio,handover,families,origins,arena);
 }

@@ -33,6 +33,7 @@ type JournalHubProps={
  setTab:(next:JournalTab)=>void;
  send:(cmd:Command)=>Promise<boolean>;
  hideTabs?:boolean;
+ openArena?:()=>void;
  openActor?:((id:string)=>void)|undefined;
  previewActivity?:(cmd:Command)=>ActivityPreview;
  finance:FinanceExplanation;
@@ -40,7 +41,7 @@ type JournalHubProps={
  suppressVignettes?:boolean|undefined;
 };
 
-export function JournalHub({view,english,locked,openActor,tab:requested,cityActive=false,setTab,send,hideTabs,previewActivity,finance,experienceView,suppressVignettes}:JournalHubProps){
+export function JournalHub({view,english,locked,openActor,openArena,tab:requested,cityActive=false,setTab,send,hideTabs,previewActivity,finance,experienceView,suppressVignettes}:JournalHubProps){
  const tr=(zh:string,en:string)=>english?en:zh;
  const notes=morningLines(view,english,true);
  const tab=cityActive&&requested==='bids'?'chronicle':requested;
@@ -65,6 +66,10 @@ export function JournalHub({view,english,locked,openActor,tab:requested,cityActi
 
    {tab==='chronicle'&&(
     <div class="ui2-chronicle">
+     {openArena&&view.arena&&<button class="arena-invite" data-arena-journal onClick={openArena}>
+        <strong>{tr('喵喵算法擂台','Meow Arena')}</strong>
+        <span>{tr('荣誉柜','Honors')} · {view.arena.rating} BT　›</span>
+     </button>}
      <CareerBook view={view} english={english} open={openActor}/>
      {view.campaign?.libraryStamp&&<article class="ui2-card m7-journal">
       <b>▧ {tr('盖歪的借书日期章','A crooked date stamp')} · {view.campaign.libraryStamp.slot}</b>

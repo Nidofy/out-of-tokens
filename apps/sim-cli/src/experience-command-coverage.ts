@@ -3,7 +3,7 @@ import type {Command, CityAction} from 'oot-core';
 export const commandCoverage:Record<Command['type'],'activity'|'settlement'|'disabled'>={
     city:'disabled',staff:'activity',seal:'settlement','deep-scan':'activity','reset-audit':'activity',
     campaign:'activity',office:'activity',scope:'activity',overtime:'activity',loan:'activity',repay:'activity',
-    career:'settlement',restart:'settlement',advance:'settlement',choose:'settlement',accept:'activity',reject:'activity',
+    arena:'settlement',career:'settlement',restart:'settlement',advance:'settlement',choose:'settlement',accept:'activity',reject:'activity',
     deliver:'settlement',rework:'activity',clarify:'activity',respond:'activity',assign:'activity',buy:'activity',
 };
 export const campaignCoverage:Record<Extract<Command,{type:'campaign'}>['action'],'occupancy-or-location'|'gain-only'|'other'|'disabled'>={

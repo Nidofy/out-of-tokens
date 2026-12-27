@@ -1,0 +1,62 @@
+{
+  "revision": 1,
+  "cups": [
+    {
+      "id": "bridge",
+      "min": 1,
+      "max": 2,
+      "moves": [
+        "strip",
+        "guard",
+        "cable"
+      ]
+    },
+    {
+      "id": "soccer",
+      "min": 2,
+      "max": 2,
+      "moves": [
+        "wall",
+        "wing",
+        "link"
+      ]
+    }
+  ],
+  "fees": [
+    {
+      "id": "quick",
+      "energy": 8,
+      "tokens": 0,
+      "cash": 0,
+      "power": 0
+    },
+    {
+      "id": "standard",
+      "energy": 12,
+      "tokens": 60,
+      "cash": 0,
+      "power": 1
+    },
+    {
+      "id": "local",
+      "energy": 12,
+      "tokens": 60,
+      "cash": 0,
+      "power": 1
+    },
+    {
+      "id": "full",
+      "energy": 16,
+      "tokens": 180,
+      "cash": 150,
+      "power": 2
+    },
+    {
+      "id": "ticket",
+      "energy": 16,
+      "tokens": 0,
+      "cash": 0,
+      "power": 2
+    }
+  ]
+}

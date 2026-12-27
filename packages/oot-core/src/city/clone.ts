@@ -3,7 +3,7 @@ import type { CampaignFallback, CityState, ContractTerms } from './model.js';
 
 // Private state is an acyclic data tree. Copy every branch, including archived
 // reports and optional terms. This copier must never decide public visibility.
-function copyTree<T>(value: T): T {
+export function copyTree<T>(value: T): T {
     if (value === null || typeof value !== 'object') return value;
     if (Array.isArray(value)) {
         const a=new Array(value.length);
@@ -44,7 +44,7 @@ function record<T,U>(source:Record<string,T>, copy:(v:T)=>U): Record<string,U> {
     return Object.fromEntries(Object.entries(source).map(([key,value])=>[key,copy(value)]));
 }
 
-export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng'|'lessonRng'|'incidentRng'|'city'|'fallback'> {
+export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng'|'lessonRng'|'incidentRng'|'city'|'fallback'|'arena'|'evening'> {
     const f=p.finale, office=p.office;
     return {
         ...(p.career?{career:copyTree(p.career)}:{}),

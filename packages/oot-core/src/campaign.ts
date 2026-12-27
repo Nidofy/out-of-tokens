@@ -2,9 +2,9 @@ import {combos} from './office.js';
 import {applyStudio,equipped,freshStudio,syncGrid} from './studio.js';
 import {remember} from './m7-life.js';
 import {canInvite} from './career.js';
-import {onDuty,helper,teacher,fillDuty,creditWork} from './staff.js';
+import {onDuty,helper,teacher,fillDuty,creditWork,markEvening} from './staff.js';
 import { availability } from './city/availability.js';
-import { cloneCity, cloneFallback, publicCampaign } from './city/clone.js';
+import { copyTree, cloneCity, cloneFallback, publicCampaign } from './city/clone.js';
 import {initialOffice} from './office.js';
 import type { Actor, CampaignState, Command, Content, Relation, Scene, Skill, State, Version, DuoDef, Job, ChatThreadDef, LivingView } from './model.js';
 import {applyFinale,tickFinale} from './finale.js';
@@ -25,6 +25,8 @@ export function initialCampaign(c: Content): CampaignState {
 export function cloneCampaign(p: CampaignState): CampaignState {
     return {
         ...publicCampaign(p),
+        ...(p.arena?{arena:copyTree(p.arena)}:{}),
+        ...(p.evening?{evening:copyTree(p.evening)}:{}),
         ...(p.completedProjectIds ? {completedProjectIds:[...p.completedProjectIds]} : {}),
         ...(p.inheritedDelivery ? {inheritedDelivery:{...p.inheritedDelivery}} : {}),
         clarifyRng:p.clarifyRng,
@@ -98,7 +100,7 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
         check(participants.some(a => teaAvailable(s,c,a)), 'ACTOR_BUSY');
         pay(80); p.lastTeaDay = day;
         const extra=p.studio&&combos(p.office!.items,p.chapter).tea?3:0;
-        for (const a of participants) { if(spec.expansion&&s.absoluteSlot%4>=2)a.busyUntil=s.absoluteSlot+1; a.energy=cap(a.energy+12); a.mood=cap(a.mood+8+extra); const r=p.relations[a.id]!; r.stress=cap(r.stress-8); }
+        for (const a of participants) { markEvening(s,a.id,'tea'); if(spec.expansion&&s.absoluteSlot%4>=2)a.busyUntil=s.absoluteSlot+1; a.energy=cap(a.energy+12); a.mood=cap(a.mood+8+extra); const r=p.relations[a.id]!; r.stress=cap(r.stress-8); }
         return;
     }
     if (cmd.action === 'duo') {

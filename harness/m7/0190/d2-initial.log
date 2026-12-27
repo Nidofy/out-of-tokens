@@ -1,0 +1,30 @@
+Prototype, before adjusting cable threshold and compact-lane space
+Seed | weather | formation | rival | bridge strip/guard/cable | football wall/wing/link
+730071 gale compact 1 3960-7211L|7628-7211W|3960-7211L 1-1=|2-1W|1-1=
+730072 breeze compact 1 5228-8243L|7628-8243L|6135-8243L 1-1=|2-1W|1-1=
+730073 sun press 0 9033-8243W|7628-8243L|8313-8243W 0-1L|2-1W|0-1L
+730074 sun compact 1 9033-8243W|7628-8243L|8313-8243W 1-1=|2-1W|1-1=
+730075 breeze press 2 5228-8243L|7628-8243L|6135-8243L 0-1L|2-1W|0-1L
+730076 sun block 1 9033-8243W|7628-8243L|8313-8243W 1-0W|1-1=|1-1=
+
+Chrome session script first run (after receipt UI already closed the workbench, removed redundant close)
+{"key":"oot-alpha-b9462f39da09","checkpoints":[{"label":"monday","slot":140,"state":"a728523f0474a84b9d62fe266fc8b56ad3e650e7a7b66c22f240222a25a334af","revision":1,"raw":"d9d7f6d37fa69152c1783962a65ed13e68a608fa555a6cf4756079af05e0c4b7","cursor":null,"click":0,"change":0,"keys":0,"ms":109},{"label":"signed","slot":141,"state":"02668fcd6243553a6059dc20993a784252ecf4399afc4b0717fae0ca1a817abb","revision":4,"raw":"e5cd55bc70e4c77050a4aebe53dc5a316ee0089fbb1c10a7916ca6bf10f9f3f5","cursor":null,"click":7,"change":1,"keys":0,"ms":1201},{"label":"fulfilled","slot":145,"state":"176a110dd9a361484a5795e6b074052b3fac064a06474c94e6e32eaaecfc5b0f","revision":11,"raw":"157f850785a7849d0d2b835d470d8c686c821cee19a2aaf9b588908ceabd720e","cursor":null,"click":16,"change":4,"keys":1,"ms":2942}],"error":"TimeoutError: locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.stage-hub-close').first()\u001b[22m\n\u001b[2m    - locator resolved to <button aria-label=\"关闭面板\" class=\"stage-hub-close\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <canvas width=\"1280\" height=\"720\" aria-hidden=\"true\"></canvas> from <div data-period=\"1\" class=\"scene-stage\" data-background=\"day\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <canvas width=\"1280\" height=\"720\" aria-hidden=\"true\"></canvas> from <div data-period=\"1\" class=\"scene-stage\" data-background=\"day\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    19 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <canvas width=\"1280\" height=\"720\" aria-hidden=\"true\"></canvas> from <div data-period=\"1\" class=\"scene-stage\" data-background=\"day\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n","errors":[],"warnings":[]}
+$ pnpm typecheck && node apps/sim-cli/dist/city.js seeds && pnpm lint && pnpm test && pnpm build
+$ tsc -b --pretty false
+legacy 7001..8000 closed
+train 260001..260300 open
+validation 261001..261200 open
+formal 270001..271000 closed
+replication 280001..281100 closed
+$ eslint packages apps
+
+D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\apps\sim-cli\m7-arena.test.ts
+  144:15  error  '_' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\packages\oot-core\src\arena\state.ts
+  76:37  error  'secret' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 2 problems (2 errors, 0 warnings)
+
+[ELIFECYCLE] Command failed with exit code 1.
+[ELIFECYCLE] Command failed with exit code 1.
