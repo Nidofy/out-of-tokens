@@ -44,7 +44,9 @@ export function tickFinale(s:State){
 export function applyFinale(s:State,c:Content,cmd:Extract<Command,{type:'campaign'}>):boolean{
  if(!['expedition','ending','endless','bid','challenge'].includes(cmd.action))return false;
  const p=s.campaign!,f=p.finale;check(f&&(c.campaign?.maxChapter??0)>=4,'FINALE_LOCKED');
- if(cmd.action==='ending'){check(endingReady(s,c,cmd.id),'ENDING_LOCKED');f!.ending=cmd.id as Ending;return true;}
+ if(cmd.action==='ending'){check(endingReady(s,c,cmd.id),'ENDING_LOCKED');f!.ending=cmd.id as Ending;
+  if(p.career)p.career.graduationPeak=s.peakReputation;
+  return true;}
  if(cmd.action==='endless'){check(f!.ending&&!f!.endless,'ENDLESS_LOCKED');f!.endless=true;f!.endlessAt=s.absoluteSlot;return true;}
  check(!f!.ending||f!.endless,'ENDING_FINISHED');
  if(cmd.action==='expedition'){

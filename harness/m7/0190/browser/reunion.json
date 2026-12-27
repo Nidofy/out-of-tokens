@@ -1,0 +1,606 @@
+{
+  "seed": 710011,
+  "key": "oot-alpha-a1611bfedc73",
+  "slot": 225,
+  "actors": [
+    "bluewhale",
+    "qwen",
+    "llama",
+    "mistral",
+    "gpt",
+    "kimi",
+    "claude",
+    "gemini",
+    "minimax",
+    "seedance",
+    "glm",
+    "grok",
+    "gpt_sol",
+    "claude_opus",
+    "gemini_neon",
+    "bluewhale_flash",
+    "gpt_luna",
+    "gpt_terra",
+    "claude_fable",
+    "claude_haiku",
+    "gemini_helium",
+    "gemini_hydrogen",
+    "qwen_coder",
+    "kimi_k2",
+    "glm_air",
+    "mistral_large"
+  ],
+  "cash": 32399.77,
+  "academy": {
+    "grok": {
+      "before": [
+        [
+          "./art/portraits/avatars/grok.webp",
+          256,
+          256
+        ],
+        [
+          "./art/portraits/base/grok.webp",
+          768,
+          1024
+        ],
+        [
+          "./art/portraits/avatars/grok.webp",
+          256,
+          256
+        ],
+        [
+          "./art/arena/toppers/dango-top-grok_crown.webp",
+          128,
+          128
+        ],
+        [
+          "./art/portraits/base/grok.webp",
+          768,
+          1024
+        ]
+      ],
+      "hash": "388bf2d9f19ccf3c619bd0583b141cce431bb4cdb125cac64dab4602d1fe801d",
+      "after": [
+        [
+          "./art/portraits/academy/grok-avatar.webp",
+          256,
+          256
+        ],
+        [
+          "./art/portraits/academy/grok-base.webp",
+          768,
+          1024
+        ],
+        [
+          "./art/portraits/academy/grok-avatar.webp",
+          256,
+          256
+        ],
+        [
+          "./art/arena/toppers/dango-top-grok_crown.webp",
+          128,
+          128
+        ],
+        [
+          "./art/portraits/academy/grok-base.webp",
+          768,
+          1024
+        ]
+      ]
+    },
+    "qwen": {
+      "before": [
+        [
+          "./art/portraits/avatars/qwen.webp",
+          256,
+          256
+        ],
+        [
+          "./art/portraits/flagship/qwen.webp",
+          768,
+          1024
+        ],
+        [
+          "./art/portraits/avatars/qwen.webp",
+          256,
+          256
+        ],
+        [
+          "./art/arena/toppers/dango-top-qwen_beret.webp",
+          128,
+          128
+        ],
+        [
+          "./art/portraits/flagship/qwen.webp",
+          768,
+          1024
+        ]
+      ],
+      "hash": "85c3e5cf13c3218aa6622e4d3b42d14b74bcc542c000be6031e6dd39410babce",
+      "after": [
+        [
+          "./art/portraits/academy/qwen-avatar.webp",
+          256,
+          256
+        ],
+        [
+          "./art/portraits/academy/qwen-base.webp",
+          768,
+          1024
+        ],
+        [
+          "./art/portraits/academy/qwen-avatar.webp",
+          256,
+          256
+        ],
+        [
+          "./art/arena/toppers/dango-top-qwen_beret.webp",
+          128,
+          128
+        ],
+        [
+          "./art/portraits/academy/qwen-base.webp",
+          768,
+          1024
+        ]
+      ]
+    },
+    "glm": {
+      "before": [
+        [
+          "./art/portraits/avatars/glm.webp",
+          256,
+          256
+        ],
+        [
+          "./art/portraits/base/glm.webp",
+          768,
+          1024
+        ],
+        [
+          "./art/portraits/avatars/glm.webp",
+          256,
+          256
+        ],
+        [
+          "./art/arena/toppers/dango-top-glm_tassel.webp",
+          128,
+          128
+        ],
+        [
+          "./art/portraits/base/glm.webp",
+          768,
+          1024
+        ]
+      ],
+      "hash": "cab84ed354afbe840e2e973326cca6fea852685d7a42a7358d24ffc8175899e3",
+      "after": [
+        [
+          "./art/portraits/academy/glm-avatar.webp",
+          256,
+          256
+        ],
+        [
+          "./art/portraits/academy/glm-base.webp",
+          768,
+          1024
+        ],
+        [
+          "./art/portraits/academy/glm-avatar.webp",
+          256,
+          256
+        ],
+        [
+          "./art/arena/toppers/dango-top-glm_tassel.webp",
+          128,
+          128
+        ],
+        [
+          "./art/portraits/academy/glm-base.webp",
+          768,
+          1024
+        ]
+      ]
+    },
+    "claude": {
+      "before": [
+        [
+          "./art/portraits/avatars/claude.webp",
+          256,
+          256
+        ],
+        [
+          "./art/portraits/flagship/claude.webp",
+          768,
+          1024
+        ],
+        [
+          "./art/portraits/avatars/claude.webp",
+          256,
+          256
+        ],
+        [
+          "./art/arena/toppers/dango-top-claude_daisy.webp",
+          128,
+          128
+        ],
+        [
+          "./art/portraits/flagship/claude.webp",
+          768,
+          1024
+        ]
+      ],
+      "hash": "2f2f8abfd47326a0759e960c67661d91c08fc0665eb3221aeb15928d3b105166",
+      "after": [
+        [
+          "./art/portraits/academy/claude-avatar.webp",
+          256,
+          256
+        ],
+        [
+          "./art/portraits/academy/claude-base.webp",
+          768,
+          1024
+        ],
+        [
+          "./art/portraits/academy/claude-avatar.webp",
+          256,
+          256
+        ],
+        [
+          "./art/arena/toppers/dango-top-claude_daisy.webp",
+          128,
+          128
+        ],
+        [
+          "./art/portraits/academy/claude-base.webp",
+          768,
+          1024
+        ]
+      ]
+    },
+    "gemini": {
+      "before": [
+        [
+          "./art/portraits/avatars/gemini.webp",
+          256,
+          256
+        ],
+        [
+          "./art/portraits/flagship/gemini.webp",
+          768,
+          1024
+        ],
+        [
+          "./art/portraits/avatars/gemini.webp",
+          256,
+          256
+        ],
+        [
+          "./art/portraits/flagship/gemini.webp",
+          768,
+          1024
+        ]
+      ],
+      "hash": "0af5124275a5a4496b38a50ed227dd4ca60b1d43a021493dc230461b0681a265",
+      "after": [
+        [
+          "./art/portraits/academy/gemini-avatar.webp",
+          256,
+          256
+        ],
+        [
+          "./art/portraits/academy/gemini-base.webp",
+          768,
+          1024
+        ],
+        [
+          "./art/portraits/academy/gemini-avatar.webp",
+          256,
+          256
+        ],
+        [
+          "./art/portraits/academy/gemini-base.webp",
+          768,
+          1024
+        ]
+      ]
+    }
+  },
+  "portraits": {
+    "gpt_luna": [
+      [
+        "./art/portraits/avatars/gpt_luna.webp",
+        256,
+        256
+      ],
+      [
+        "./art/portraits/base/gpt_luna.webp",
+        768,
+        1024
+      ],
+      [
+        "./art/portraits/avatars/gpt_luna.webp",
+        256,
+        256
+      ],
+      [
+        "./art/arena/toppers/dango-top-star_knot.webp",
+        128,
+        128
+      ],
+      [
+        "./art/portraits/base/gpt_luna.webp",
+        768,
+        1024
+      ]
+    ],
+    "gpt_terra": [
+      [
+        "./art/portraits/avatars/gpt_terra.webp",
+        256,
+        256
+      ],
+      [
+        "./art/portraits/base/gpt_terra.webp",
+        768,
+        1024
+      ],
+      [
+        "./art/portraits/avatars/gpt_terra.webp",
+        256,
+        256
+      ],
+      [
+        "./art/arena/toppers/dango-top-star_knot.webp",
+        128,
+        128
+      ],
+      [
+        "./art/portraits/base/gpt_terra.webp",
+        768,
+        1024
+      ]
+    ],
+    "claude_fable": [
+      [
+        "./art/portraits/avatars/claude_fable.webp",
+        256,
+        256
+      ],
+      [
+        "./art/portraits/base/claude_fable.webp",
+        768,
+        1024
+      ],
+      [
+        "./art/portraits/avatars/claude_fable.webp",
+        256,
+        256
+      ],
+      [
+        "./art/arena/toppers/dango-top-claude_daisy.webp",
+        128,
+        128
+      ],
+      [
+        "./art/portraits/base/claude_fable.webp",
+        768,
+        1024
+      ]
+    ],
+    "claude_haiku": [
+      [
+        "./art/portraits/avatars/claude_haiku.webp",
+        256,
+        256
+      ],
+      [
+        "./art/portraits/base/claude_haiku.webp",
+        768,
+        1024
+      ],
+      [
+        "./art/portraits/avatars/claude_haiku.webp",
+        256,
+        256
+      ],
+      [
+        "./art/arena/toppers/dango-top-claude_daisy.webp",
+        128,
+        128
+      ],
+      [
+        "./art/portraits/base/claude_haiku.webp",
+        768,
+        1024
+      ]
+    ],
+    "gemini_helium": [
+      [
+        "./art/portraits/avatars/gemini_helium.webp",
+        256,
+        256
+      ],
+      [
+        "./art/portraits/base/gemini_helium.webp",
+        768,
+        1024
+      ],
+      [
+        "./art/portraits/avatars/gemini_helium.webp",
+        256,
+        256
+      ],
+      [
+        "./art/portraits/base/gemini_helium.webp",
+        768,
+        1024
+      ]
+    ],
+    "gemini_hydrogen": [
+      [
+        "./art/portraits/avatars/gemini_hydrogen.webp",
+        256,
+        256
+      ],
+      [
+        "./art/portraits/base/gemini_hydrogen.webp",
+        768,
+        1024
+      ],
+      [
+        "./art/portraits/avatars/gemini_hydrogen.webp",
+        256,
+        256
+      ],
+      [
+        "./art/portraits/base/gemini_hydrogen.webp",
+        768,
+        1024
+      ]
+    ],
+    "qwen_coder": [
+      [
+        "./art/portraits/avatars/qwen_coder.webp",
+        256,
+        256
+      ],
+      [
+        "./art/portraits/base/qwen_coder.webp",
+        768,
+        1024
+      ],
+      [
+        "./art/portraits/avatars/qwen_coder.webp",
+        256,
+        256
+      ],
+      [
+        "./art/arena/toppers/dango-top-qwen_beret.webp",
+        128,
+        128
+      ],
+      [
+        "./art/portraits/base/qwen_coder.webp",
+        768,
+        1024
+      ]
+    ],
+    "kimi_k2": [
+      [
+        "./art/portraits/avatars/kimi_k2.webp",
+        256,
+        256
+      ],
+      [
+        "./art/portraits/base/kimi_k2.webp",
+        768,
+        1024
+      ],
+      [
+        "./art/portraits/avatars/kimi_k2.webp",
+        256,
+        256
+      ],
+      [
+        "./art/arena/toppers/dango-top-kimi_star.webp",
+        128,
+        128
+      ],
+      [
+        "./art/portraits/base/kimi_k2.webp",
+        768,
+        1024
+      ]
+    ],
+    "glm_air": [
+      [
+        "./art/portraits/avatars/glm_air.webp",
+        256,
+        256
+      ],
+      [
+        "./art/portraits/base/glm_air.webp",
+        768,
+        1024
+      ],
+      [
+        "./art/portraits/avatars/glm_air.webp",
+        256,
+        256
+      ],
+      [
+        "./art/arena/toppers/dango-top-glm_tassel.webp",
+        128,
+        128
+      ],
+      [
+        "./art/portraits/base/glm_air.webp",
+        768,
+        1024
+      ]
+    ],
+    "mistral_large": [
+      [
+        "./art/portraits/avatars/mistral_large.webp",
+        256,
+        256
+      ],
+      [
+        "./art/portraits/base/mistral_large.webp",
+        768,
+        1024
+      ],
+      [
+        "./art/portraits/avatars/mistral_large.webp",
+        256,
+        256
+      ],
+      [
+        "./art/arena/toppers/dango-top-mistral_hat.webp",
+        128,
+        128
+      ],
+      [
+        "./art/portraits/base/mistral_large.webp",
+        768,
+        1024
+      ]
+    ]
+  },
+  "stored": 765,
+  "terraLayout": {
+    "width": 390,
+    "overflow": 0,
+    "broken": [],
+    "dialogs": [
+      0
+    ]
+  },
+  "academyLayout": {
+    "width": 390,
+    "overflow": 0,
+    "broken": [],
+    "dialogs": [
+      0
+    ]
+  },
+  "reloaded": "0af5124275a5a4496b38a50ed227dd4ca60b1d43a021493dc230461b0681a265",
+  "cg": [
+    1280,
+    720,
+    "./art/m7-expansion/cg/cg-endless-26-reunion.webp"
+  ],
+  "reunionLayout": {
+    "width": 390,
+    "overflow": 0,
+    "broken": [],
+    "dialogs": [
+      0
+    ]
+  },
+  "errors": [],
+  "warnings": []
+}

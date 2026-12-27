@@ -1,4 +1,4 @@
-import {startDuty,migrateStudio,activeDemos,paidVersions,capacityForCompute,createStateBase,dealInitialBoard,enterCity,officeSlots,slotZone} from 'oot-core';
+import {freshCareer,startDuty,migrateStudio,activeDemos,paidVersions,capacityForCompute,createStateBase,dealInitialBoard,enterCity,officeSlots,slotZone} from 'oot-core';
 import type {Content,State} from 'oot-core';
 import {legacySources,migrationResets} from './legacy-export.js';
 import type {LegacySource,MigrationV2} from './legacy-export.js';
@@ -74,6 +74,10 @@ function remap(c:Content,actors:{version:string}[],unlocked:string[],
 function familyCarry(s:State,c:Content,worked:string[]=[]){
     const p=s.campaign!,families=c.campaign?.families;
     if(!families)return;
+    if(c.campaign?.origins){
+        p.career=freshCareer(s);
+        if(p.finale?.ending)p.career.graduationPeak=s.peakReputation;
+    }
     const oldIds=Object.keys(families.familyId).filter(id=>families.familyId[id]===id);
     const invited=new Set(p.invitations??[]);
     if(!p.runRosterIds){

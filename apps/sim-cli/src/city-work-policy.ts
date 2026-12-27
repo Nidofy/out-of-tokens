@@ -141,10 +141,10 @@ function upgrade(v:View):Command|undefined{
     if(cash<180)return;
     if(p.chapter>=2&&p.hardware.network<2&&cash>=[600,1800][p.hardware.network]!)
         return campaign('hardware','network');
-    for(const id of ['gpt','kimi','claude','gemini','grok','minimax','seedance','glm']){
-        if(v.actors.some(a=>a.id===id))continue;
+    for(const id of ['gpt','kimi','claude','gemini','grok','minimax','seedance','glm','bluewhale','qwen','llama','mistral']){
+        if(v.actors.some(a=>a.id===id)||p.runRosterIds&&!p.runRosterIds.includes(id))continue;
         const r=cat.recruits.find(x=>x.character===id)!;
-        if(r.cost<=cash&&p.chapter>=(r.minChapter??0)&&v.reputation>=r.reputation)
+        if(r&&r.cost<=cash&&p.chapter>=(r.minChapter??0)&&v.reputation>=r.reputation)
             return campaign('recruit',id);
     }
     const office=furnish(v,cash);
@@ -162,6 +162,8 @@ function upgrade(v:View):Command|undefined{
     }
     if(!p.studio&&p.hardware.compute<(p.chapter===0?1:2)&&cash>=[600,1800][p.hardware.compute]!)
         return campaign('hardware','compute');
+    // Reserve the next 10 RP for the chapter gate before optional tooling.
+    if(p.career&&p.chapter===2&&(p.researchedVersions?.length??0)<2)return;
     for(const id of tools){
         const u=cat.software.find(s=>s.id===id)!;
         if(!p.software.includes(id)&&u.requires.every(x=>p.software.includes(x))&&
@@ -217,7 +219,10 @@ function takeJob(v:View,policy:Policy):Command|undefined{
     if(busy.length>=(policy==='warm'&&v.liquidCash>7000&&!busy.some(j=>j.delivery==='retainer')?1:2)||!crew.length||!seats(v,'work'))return;
     const project=v.projects.find(d=>d.id==='incubator'&&!d.completed&&p.chapter===d.chapter);
     if(project){
-        if(!project.route)return campaign('project-start',project.id,'guide');
+        if(!project.route){
+            const developerStart=p.career?.origin==='rescue';
+            return campaign('project-start',project.id,developerStart?'build':'guide');
+        }
         if(project.canAdvance||project.canRetry&&spendable(v)>=project.retryCost)
             return campaign('project-next',project.id);
     }

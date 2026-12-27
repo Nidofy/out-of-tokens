@@ -3,6 +3,7 @@ export {OfficeEditor} from './office-editor.js';
 export {CommissionLog} from './commission-log.js';
 export {PartnerProfile} from './partner-profile.js';
 export {StudioHub} from './studio-hub.js';
+export {Graduate} from './career.js';
 export {JournalHub} from './journal-hub.js';
 export {MessengerDrawer} from './messenger-drawer.js';
 export {DeliveryFeedbackModal,buildDeliveryFeedbackPayload} from './delivery-feedback-ui.js';

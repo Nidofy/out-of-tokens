@@ -31,7 +31,14 @@ export function CutIn({view,id,src}:{view:GameView;id:string;src?:string}){
     </span>;
 }
 
-async function prepare(dragon:boolean){
+async function prepare(id:string,enabled:boolean){
+    if(id!=='gpt'){
+        const spec=appearances[id+(enabled?'_academy':'_base')]!;
+        const paths=['./art/'+spec.avatar,...(spec.topper?['./art/'+spec.topper]:[]),
+            ...(enabled?['./art/portraits/academy/'+id+'-base.webp']:['base','flagship'].map(t=>'./art/portraits/'+t+'/'+id+'.webp'))];
+        return (await Promise.all(paths.map(ensureArt))).every(Boolean);
+    }
+    const dragon=enabled;
     const look=dragon?'gpt':'gpt_astra_star';
     const spec=appearances[dragon?'gpt_astra_dragon':'gpt_astra_star']!;
     const base='./art/chibi/characters/'+look+'/';
@@ -47,24 +54,26 @@ async function prepare(dragon:boolean){
 
 type Props={view:GameView;id:string;english:boolean;send:(cmd:Command)=>Promise<boolean>;locked:boolean};
 export function AppearanceStrip({view,id,english,send,locked}:Props){
-    const d=view.campaign!.duty!,dragon=!!d.dragon;
+    const d=view.campaign!.duty!,dragon=!!d.dragon,academy=!!d.academy?.includes(id);
+    const canDress=!!view.career&&!!appearances[id+'_academy'];
     const [status,set]=useState<'idle'|'wait'|'missing'>('idle');
     const live=useRef(true);
     useEffect(()=>{live.current=true;return ()=>{live.current=false;};},[]);
     const change=async()=>{
         set('wait');
-        const ok=await prepare(!dragon);
+        const enabled=id==='gpt'?!dragon:!academy;
+        const ok=await prepare(id,enabled);
         if(!live.current)return;
-        if(ok)await send({type:'staff',action:'appearance',enabled:!dragon});
+        if(ok)await send(id==='gpt'?{type:'staff',action:'appearance',enabled}:{type:'staff',action:'academy',character:id,enabled});
         if(live.current)set(ok?'idle':'missing');
     };
     const tr=(zh:string,en:string)=>english?en:zh;
     return <section class="m7-looks">
         <Pawn view={view} id={id}/><CutIn view={view} id={id}/>
-        <small>{tr('上场外观','On duty')}<br/>{id==='gpt'?(dragon?tr('白玉龙角','Jade horns'):tr('薄荷星结','Star knot')):view.actors.find(a=>a.id===id)?.version}</small>
-        {id==='gpt'&&<>
+        <small>{tr('上场外观','On duty')}<br/>{id==='gpt'?(dragon?tr('白玉龙角','Jade horns'):tr('薄荷星结','Star knot')):academy?tr('幻想学院','Academy'):view.actors.find(a=>a.id===id)?.version}</small>
+        {(id==='gpt'||canDress)&&<>
             <button type="button" data-outfit disabled={locked||status==='wait'} onClick={()=>void change()}>
-                {status==='wait'?tr('准备中…','Loading…'):dragon?tr('换星结','Use star knot'):tr('换龙角','Use horns')}
+                {status==='wait'?tr('准备中…','Loading…'):canDress?(academy?tr('换常服','Use original'):tr('换学院装','Use academy')):dragon?tr('换星结','Use star knot'):tr('换龙角','Use horns')}
             </button>
             {status==='missing'&&<small role="status">{tr('外观包未到齐，已保留当前外观。联网后再试。','Kept current outfit. Reconnect to finish loading the set.')}</small>}
         </>}

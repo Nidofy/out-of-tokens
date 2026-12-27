@@ -12,7 +12,7 @@ const errors:Record<string,[string,string]>={
     ...saveFileErrors,
     VERIFIER_UNAVAILABLE:['旧版验证组件暂不可用，原存档已保留。','The verifier is unavailable. Your original save is intact.'],
     LEGACY_INCOMPLETE:['需要带完整命令记录的原档，只有摘要无法验证。','An original save with its command history is required. A summary alone cannot be verified.'],
-    INCOMPATIBLE_SAVE:['支持 0.16.0、0.16.4、0.17.1、0.17.5、0.18.0 原版完整战役，请核对版本和内容。','Use a complete original campaign from 0.16.0, 0.16.4, 0.17.1, 0.17.5 or 0.18.0.'],
+    INCOMPATIBLE_SAVE:['支持 0.16.0、0.16.4、0.17.1、0.17.5、0.18.0、0.18.5 原版完整战役，请核对版本和内容。','Use a complete original campaign from 0.16.0, 0.16.4, 0.17.1, 0.17.5, 0.18.0 or 0.18.5.'],
     MIGRATION_STALE:['验证环境已变化，请刷新页面后重新验证。','The verifier changed. Reload the page and verify again.'],
     MIGRATION_TIMEOUT:['验证超时，请重试。','Verification timed out. Retry when ready.'],
     LEGACY_RESOURCE_MISMATCH:['验证组件与版本清单不符，请更新后重试。','The verifier does not match this build. Update and retry.'],

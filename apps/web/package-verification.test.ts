@@ -154,7 +154,7 @@ const batch10ACharacters = ['qwen', 'llama', 'mistral', 'gpt', 'claude'] as cons
 const batch10BCharacters = ['kimi', 'gemini', 'grok', 'glm', 'minimax', 'seedance'] as const;
 // Exact additional delivery manifest pinned from ac9dac16. Never filter away
 // unexpected files in legacy directories: compare to the union of both waves.
-const expansionFiles=(JSON.parse(readFileSync('harness/m7/0185/extra-sha.json','utf8')) as {file:string;sha256:string;bytes:number}[]);
+const expansionFiles=(JSON.parse(readFileSync('harness/m7/0190/extra-sha.json','utf8')) as {file:string;sha256:string;bytes:number}[]);
 const addedPaths=expansionFiles.map(x=>'art/'+x.file);
 it('re-verifies SHA-256 for each M7 newcomer and appearance in both distribution trees',()=>{
  for(const {file,sha256,bytes} of expansionFiles){
@@ -1212,13 +1212,13 @@ it('isolates both closed legacy graphs in deferred assets and binds every byte t
  const sha=(b:Buffer|string)=>createHash('sha256').update(b).digest('hex');
  const files=readdirSync(join(dist,'assets/legacy'),{recursive:true,withFileTypes:true}).filter(e=>e.isFile())
     .map(e=>join(e.parentPath,e.name).slice(dist.length+1).replaceAll('\\','/')).sort();
- expect(files).toHaveLength(5);
+ expect(files).toHaveLength(6);
  expect(offline.legacy.map(a=>a.path).sort()).toEqual(files);
  expect(new Set(offline.assets).size).toBe(offline.assets.length);
  expect(offline.coreAssets.filter(f=>f.startsWith('assets/legacy/'))).toEqual([]);
  expect(offline.deferredAssets.filter(f=>f.startsWith('assets/legacy/')).sort()).toEqual(files);
- expect(offline.legacy.map(a=>a.sourceEngine)).toEqual(['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0']);
- expect(offline.legacyGraphs).toHaveLength(5);
+ expect(offline.legacy.map(a=>a.sourceEngine)).toEqual(['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0','0.18.5']);
+ expect(offline.legacyGraphs).toHaveLength(6);
  for(const [index,a] of offline.legacy.entries()){
     const file=readFileSync(join(dist,a.path)),graph=offline.legacyGraphs[index]!;
     expect(a.path).toBe('assets/legacy/'+a.sourceSHA.slice(0,12)+'/'+sha(file)+'.js');

@@ -98,6 +98,9 @@ export function explain(error: string): string {
     if(error==='OFF_DUTY')return '该伙伴本周未值班，请先调整排班。'
     if(error==='READ_AT_NIGHT')return '请在晚间前往图书馆伴读。'
     if(error==='INVALID_FAMILY')return '家族成员或版本引用错误'
+    if(error==='INVALID_CAREER')return '请选择有效的起源和难度'
+    if(error==='CAREER_LOCKED')return '先达成结局或完成破产清算'
+    if(error==='ORIGIN_LOCKED')return '所选起源或铁人挑战尚未解锁'
     if(error==='SLA_SKILL')return '处理技能不足，可改派伙伴或请顾问';
     if(error==='OUT_OF_TOKENS')return '可用额度或本地算力不足';
     if (error.startsWith('REPLAY_COMMAND:'))return '回放中的命令被拒绝 ['+error+']';

@@ -42,7 +42,7 @@ it('recounts the three disjoint offline tiers and rejects prefetch creep',()=>{
  expect(bytes(index.assets)).toBe(index.fullBytes);
  expect(index.largestWarm).toBeLessThanOrEqual(4500000);
  expect(CORE.filter((p:string)=>p.includes('/portraits/avatars/')&&p.endsWith('.webp'))).toHaveLength(4);
- expect(WARM_DEFERRED.every((p:string)=>/^art\/(scenes|arena\/toppers|chibi\/characters|portraits\/(avatars|base|flagship))\//.test(p))).toBe(true);
+ expect(WARM_DEFERRED.every((p:string)=>/^art\/(scenes|arena\/toppers|chibi\/characters|portraits\/(avatars|base|flagship|academy))\//.test(p))).toBe(true);
  expect(WARM_DEFERRED.filter((p:string)=>p.startsWith('art/scenes/'))).toHaveLength(8);
  expect(ON_DEMAND_PACKS).toContain('art/furniture/arch-board-back.webp');
 });
@@ -127,4 +127,40 @@ it('integrates only pinned pilot looks, resolves the exact socket and rejects un
   }
  }
  expect(new Set(['llama','grok','minimax','seedance','mistral'].map(id=>t[id+'_base'].topperId)).size).toBe(5);
+});
+
+it('covers ten more rigs, five academy switches and every distinct tournament socket',()=>{
+ const index=readJson('apps/web/dist/offline-assets.json');
+ const specs=readJson(join(root,'arena/appearance-toppers.json')).byAppearanceId;
+ expect(Object.keys(specs)).toHaveLength(32);
+ for(const key of Object.keys(specs)){
+   const look=specs[key];
+   for(const asset of [look.avatar,look.topper].filter(Boolean)){
+      expect(index.assets).toContain('art/'+asset);
+      expect(statSync(join(root,asset)).size).toBeGreaterThan(500);
+   }
+ }
+ for(const id of ['gpt_luna','gpt_terra','claude_fable','claude_haiku','gemini_helium','gemini_hydrogen','qwen_coder','kimi_k2','glm_air','mistral_large']){
+    const rig='chibi/characters/'+id+'/rig.json';
+    const {id:actor,poses}=readJson(join(root,rig));
+    expect(actor).toBe(id);
+    expect(poses.work_front.anchors.deskClipY).toBe(370);
+    expect(index.warmAssets).toContain('art/'+rig);
+    expect(index.warmAssets).toContain('art/'+specs[id+'_base'].avatar);
+    for(const pose of ['stand_3q','walk_3q','work_front','rest_3q','back_3q'])
+        expect(index.warmAssets).toContain('art/chibi/characters/'+id+'/'+pose+'.webp');
+    expect(index.onDemandAssets).toContain('art/portraits/expressions/'+id+'-focused.webp');
+ }
+ for(const id of ['claude','qwen','gemini','glm','grok']){
+    const key=id+'_academy';
+    expect(specs[key].avatar).not.toBe(specs[id+'_base'].avatar);
+    expect(index.warmAssets).toContain('art/'+specs[key].avatar);
+    expect(index.warmAssets).toContain('art/portraits/academy/'+id+'-base.webp');
+ }
+ expect(index.onDemandAssets).toContain('art/m7-expansion/cg/cg-endless-26-reunion.webp');
+ for(const dir of ['bosses','stages','npcs','trophies']){
+    const rows=readdirSync(join(root,'arena',dir));
+    expect(rows).toHaveLength(dir==='bosses'?2:dir==='npcs'?6:5);
+    for(const file of rows)expect(index.onDemandAssets).toContain('art/arena/'+dir+'/'+file);
+ }
 });

@@ -69,6 +69,7 @@ export interface ProjectDefinition {
 }
 export interface ProjectState {route: string; step: number; job: string; attempts: number; history: string[]; completed: boolean}
 export interface CampaignContent {
+    origins?:import('./career.js').Origin[];
     families?:import('./staff.js').Families;
     handover?:import('./handover.js').HandoverContent;
     expansion?: true;
@@ -103,6 +104,7 @@ export interface Relation {
     inspirationAt?: number;
 }
 export interface CampaignState {
+    career?:import('./career.js').Career;
     duty?:import('./staff.js').Duty;
     lessonRng?:number;
     invitations?:string[];
@@ -245,7 +247,7 @@ export interface State {
     loanGraceWeek?: number;
     campaign?: CampaignState;
 }
-export type Command = import('./staff.js').StaffCommand | import('./handover.js').HandoverCommand | import('./city/model.js').CityCommand | import('./office.js').OfficeCommand | {type:'scope';job:string;option:string} | {
+export type Command = import('./career.js').CareerCommand | import('./staff.js').StaffCommand | import('./handover.js').HandoverCommand | import('./city/model.js').CityCommand | import('./office.js').OfficeCommand | {type:'scope';job:string;option:string} | {
     type: 'campaign';
     action: 'craft' | 'equip' | 'pin' | 'fan' | 'policy' | 'develop' | 'feature' | 'expertise' | 'tea' | 'duo' | 'chat-reply' | 'project-start' | 'project-next' | 'visit' | 'chat' | 'gift' | 'meal' | 'study' | 'recall' | 'recruit' | 'unlock' | 'switch' | 'train' | 'align' | 'software' | 'hardware' | 'chapter' | 'story' | 'subscribe' | 'expedition' | 'ending' | 'endless' | 'bid' | 'challenge' | 'accept-fallback' | 'decline-fallback';
     id: string;

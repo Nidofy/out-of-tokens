@@ -1,0 +1,1736 @@
+{
+  "engineVersion": "0.19.0",
+  "seed": 710011,
+  "prelude": {
+    "slot": 225,
+    "cash": 45249.77,
+    "reputation": 170,
+    "chapter": 4,
+    "debtPaid": true,
+    "loans": 0,
+    "peak": 170,
+    "founderXP": 0,
+    "hash": "be4f9349cee828c4cbee910225fbc77d204c3c9fc056b7a8c10dbc11733ba24c"
+  },
+  "entryHash": "c316fe441a55a82d95c6fced0fdd7b7a7d99a403011d9bb7a55908835a699d82",
+  "lines": [
+    {
+      "origin": "garage",
+      "iron": false,
+      "opening": {
+        "slot": 0,
+        "cash": 5000,
+        "reputation": 0,
+        "chapter": 0,
+        "debtPaid": false,
+        "loans": 0,
+        "peak": 0,
+        "founderXP": 28,
+        "hash": "6bd2b50bea2a1155e849b6353d2b8e03c282850dc2336791ec621832dc1ad50c"
+      },
+      "members": [
+        "bluewhale",
+        "qwen",
+        "llama",
+        "mistral",
+        "gpt",
+        "kimi",
+        "claude",
+        "gemini",
+        "gemini_neon",
+        "minimax",
+        "seedance",
+        "glm",
+        "gpt_sol",
+        "claude_opus",
+        "bluewhale_flash",
+        "qwen_coder"
+      ],
+      "local": [
+        "bluewhale",
+        "qwen",
+        "llama",
+        "mistral",
+        "kimi",
+        "glm",
+        "bluewhale_flash",
+        "qwen_coder"
+      ],
+      "debt": {
+        "slot": 56,
+        "cash": 1984.06,
+        "reputation": 20,
+        "chapter": 0,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 21,
+        "founderXP": 28,
+        "hash": "7822dd2740b4a8e35be827a64d50d2b4344220e6eb61e93138d23f7a1801f501",
+        "bills": [
+          {
+            "slot": 28,
+            "reason": "weekly",
+            "amount": -2403.26
+          },
+          {
+            "slot": 56,
+            "reason": "weekly",
+            "amount": -2429.55
+          },
+          {
+            "slot": 56,
+            "reason": "inherited-debt",
+            "amount": -8000
+          }
+        ],
+        "prefixLength": 923
+      },
+      "milestones": {
+        "2": 89,
+        "3": 150,
+        "4": 157
+      },
+      "chapter4": {
+        "slot": 186,
+        "cash": 28241.73,
+        "reputation": 124,
+        "chapter": 4,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 124,
+        "founderXP": 28,
+        "hash": "fec25692848251eb24afd56d0f333669630ddb9589c41717d996d29701f87c4f"
+      },
+      "endings": {
+        "independent": {
+          "slot": 186,
+          "cash": 28241.73,
+          "reputation": 124,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 124,
+          "founderXP": 28,
+          "hash": "fc818b59ffdfc299398647b7590299c52f372ab00267e7182f44bc53dfc5826e",
+          "commands": 1424,
+          "logHash": "a3a5e6b2e3f8ce042ef17884fb479d8ead3dc5a31878784ec31edf00bb1c1a78",
+          "ending": "independent",
+          "actors": 11,
+          "awardedOnGraduation": 28
+        },
+        "acquired": {
+          "slot": 186,
+          "cash": 28241.73,
+          "reputation": 124,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 124,
+          "founderXP": 28,
+          "hash": "0a142caee13cbb48ea2d16a43cf34d7f27208bb8f014e2d0d4b06a810b42fd6e",
+          "commands": 1424,
+          "logHash": "4a3dacc13565a089d6f92b0070759eff86a6e6e9b76d4c2ee98f33e64810e56f",
+          "ending": "acquired",
+          "actors": 11,
+          "awardedOnGraduation": 28
+        },
+        "open-source": {
+          "slot": 202,
+          "cash": 20685.12,
+          "reputation": 118,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 124,
+          "founderXP": 28,
+          "hash": "19f34abc192ce3fbe2d08405382e691699693f5b24d97268973cbc3ae2a5d6a8",
+          "commands": 1533,
+          "logHash": "17d967569475df81a3502840cdfdff111662f2277c2bc747eda90ce3a152a833",
+          "ending": "open-source",
+          "actors": 13,
+          "awardedOnGraduation": 28,
+          "minAffinity": 86
+        },
+        "warm-shop": {
+          "slot": 198,
+          "cash": 15385.12,
+          "reputation": 118,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 124,
+          "founderXP": 28,
+          "hash": "4fc007272f839f7b7a2bccfb4ac207045857e51d291a5610a978bc7083fb026f",
+          "commands": 1568,
+          "logHash": "b2e8f6f736884e9b2fa938e9ea2c7b12e3d429eb76bc347c412f4399634ae31c",
+          "ending": "warm-shop",
+          "actors": 16,
+          "awardedOnGraduation": 28,
+          "minAffinity": 66
+        },
+        "paperclip": {
+          "slot": 186,
+          "cash": 28241.73,
+          "reputation": 124,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 124,
+          "founderXP": 28,
+          "hash": "5b56f35d1b6c1bfc691837260e2b728005ccea67591e927a23dfab38953c2a35",
+          "commands": 1424,
+          "logHash": "518afe0e9b3c92f6f8e5b9355e48d9709c6915666e05ac67c00f883770615099",
+          "ending": "paperclip",
+          "actors": 11,
+          "awardedOnGraduation": 28,
+          "deliveries": 54,
+          "maxAffinity": 6
+        }
+      }
+    },
+    {
+      "origin": "garage",
+      "iron": true,
+      "opening": {
+        "slot": 0,
+        "cash": 3600,
+        "reputation": 0,
+        "chapter": 0,
+        "debtPaid": false,
+        "loans": 0,
+        "peak": 0,
+        "founderXP": 28,
+        "hash": "249f63597951833e4ace25482e07d6293c6c3bbd7a0c04e0257dea3cd1828e1d"
+      },
+      "members": [
+        "bluewhale",
+        "qwen",
+        "llama",
+        "mistral",
+        "gpt",
+        "kimi",
+        "claude",
+        "gemini",
+        "gemini_neon",
+        "minimax",
+        "seedance",
+        "glm",
+        "gpt_sol",
+        "claude_opus",
+        "bluewhale_flash",
+        "qwen_coder"
+      ],
+      "local": [
+        "bluewhale",
+        "qwen",
+        "llama",
+        "mistral",
+        "kimi",
+        "glm",
+        "bluewhale_flash",
+        "qwen_coder"
+      ],
+      "debt": {
+        "slot": 56,
+        "cash": 1865.78,
+        "reputation": 18,
+        "chapter": 0,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 19,
+        "founderXP": 28,
+        "hash": "d069245304a547ca6cd0ff9cf9cb97bfabf912fc430fdf73f99ec5d0953f739a",
+        "bills": [
+          {
+            "slot": 28,
+            "reason": "weekly",
+            "amount": -2403.26
+          },
+          {
+            "slot": 56,
+            "reason": "weekly",
+            "amount": -2414.68
+          },
+          {
+            "slot": 56,
+            "reason": "inherited-debt",
+            "amount": -8000
+          }
+        ],
+        "prefixLength": 914
+      },
+      "milestones": {
+        "2": 97,
+        "3": 173,
+        "4": 186
+      },
+      "chapter4": {
+        "slot": 202,
+        "cash": 34081.06,
+        "reputation": 150,
+        "chapter": 4,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 150,
+        "founderXP": 28,
+        "hash": "e0abf2d361a966288f9fc0d27fa93f4182ede9f1e223751d890309ca717271a8"
+      },
+      "endings": {
+        "independent": {
+          "slot": 202,
+          "cash": 34081.06,
+          "reputation": 150,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 150,
+          "founderXP": 28,
+          "hash": "0faade9e888f0e301210b2c4acaa8f768ba520898e586112da6c4b3cb985165d",
+          "commands": 1468,
+          "logHash": "3c8de6887869df347947289f4e4eae5b4d2e1f4aa129b1dbdc492ef4e74e8567",
+          "ending": "independent",
+          "actors": 11,
+          "awardedOnGraduation": 28
+        },
+        "acquired": {
+          "slot": 202,
+          "cash": 34081.06,
+          "reputation": 150,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 150,
+          "founderXP": 28,
+          "hash": "fbe077a8f7c9aa46ea2355b0e052ea6a6d70f8a68dd6c356f1f862fa77dd4be1",
+          "commands": 1468,
+          "logHash": "16a7d8e81abbc412deab403615372d2f3c3933bd1db9beba4900a6a125646ff8",
+          "ending": "acquired",
+          "actors": 11,
+          "awardedOnGraduation": 28
+        },
+        "open-source": {
+          "slot": 210,
+          "cash": 29071.06,
+          "reputation": 150,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 150,
+          "founderXP": 28,
+          "hash": "d9d9d6e260a688535b47384f4d93739602678d8d5946d742f556720b792d5c09",
+          "commands": 1561,
+          "logHash": "74c76378401760d047c6bbe062f33db59c357eae138e3cca814a1f3bdbc90c80",
+          "ending": "open-source",
+          "actors": 13,
+          "awardedOnGraduation": 28,
+          "minAffinity": 90
+        },
+        "warm-shop": {
+          "slot": 208,
+          "cash": 23771.06,
+          "reputation": 150,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 150,
+          "founderXP": 28,
+          "hash": "1b200ed075f7100030f0f237d9cf6472a0d79fc354de94e4bc593d949094bd92",
+          "commands": 1600,
+          "logHash": "4b1420f2b84249ec46ec7abcd381c85f573f94745c25b5473bac27fd4a36dfd8",
+          "ending": "warm-shop",
+          "actors": 16,
+          "awardedOnGraduation": 28,
+          "minAffinity": 70
+        },
+        "paperclip": {
+          "slot": 202,
+          "cash": 34081.06,
+          "reputation": 150,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 150,
+          "founderXP": 28,
+          "hash": "9d83701622883917d25cbe7cc0c4449997139710cb6fe9dce13beb5be05d6a01",
+          "commands": 1468,
+          "logHash": "909df39663e92ab013094ee22cdc730134a5f3a5d8fb5ac375567852238c9eda",
+          "ending": "paperclip",
+          "actors": 11,
+          "awardedOnGraduation": 28,
+          "deliveries": 56,
+          "maxAffinity": 3
+        }
+      }
+    },
+    {
+      "origin": "star",
+      "iron": false,
+      "opening": {
+        "slot": 0,
+        "cash": 5000,
+        "reputation": 0,
+        "chapter": 0,
+        "debtPaid": false,
+        "loans": 0,
+        "peak": 0,
+        "founderXP": 28,
+        "hash": "4f2ffbeb5336dff55aafe226c21786039a131fc7f4f5c81f84f9473185996a4f"
+      },
+      "members": [
+        "gpt",
+        "gpt_sol",
+        "bluewhale_flash",
+        "qwen_coder",
+        "bluewhale",
+        "qwen",
+        "kimi",
+        "gpt_luna",
+        "gpt_terra",
+        "claude",
+        "claude_haiku",
+        "claude_opus",
+        "gemini",
+        "gemini_neon",
+        "minimax",
+        "seedance"
+      ],
+      "local": [
+        "bluewhale_flash",
+        "qwen_coder",
+        "bluewhale",
+        "qwen",
+        "kimi"
+      ],
+      "debt": {
+        "slot": 56,
+        "cash": 6570.13,
+        "reputation": 20,
+        "chapter": 0,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 21,
+        "founderXP": 28,
+        "hash": "da8ee579356c7cf101ce858bc004e976ca696a14a445dc453260a4bd3b74f95d",
+        "bills": [
+          {
+            "slot": 28,
+            "reason": "weekly",
+            "amount": -2370.92
+          },
+          {
+            "slot": 56,
+            "reason": "weekly",
+            "amount": -2366.85
+          },
+          {
+            "slot": 56,
+            "reason": "inherited-debt",
+            "amount": -8000
+          }
+        ],
+        "prefixLength": 897
+      },
+      "milestones": {
+        "2": 81,
+        "3": 157,
+        "4": 162
+      },
+      "chapter4": {
+        "slot": 190,
+        "cash": 41615.5,
+        "reputation": 126,
+        "chapter": 4,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 126,
+        "founderXP": 28,
+        "hash": "578a34fc521ac5c1bc3cd175e98ab055be50e5df9e60f737ffdbdda040118cbc"
+      },
+      "endings": {
+        "independent": {
+          "slot": 190,
+          "cash": 41615.5,
+          "reputation": 126,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 126,
+          "founderXP": 28,
+          "hash": "c50ce244414503c058455f3d3f1cd4646015e1575548e836ef1ff91b8fc8932c",
+          "commands": 1412,
+          "logHash": "5072d2b3a50f4092d657f0456bd8e1ea5bc1155d38df337910a99542a4d01cb8",
+          "ending": "independent",
+          "actors": 11,
+          "awardedOnGraduation": 28
+        },
+        "acquired": {
+          "slot": 190,
+          "cash": 41615.5,
+          "reputation": 126,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 126,
+          "founderXP": 28,
+          "hash": "d05ba2f12eebff4b1f5662d52220571a7b934ad4dda2243cddedc16dcad1c7ef",
+          "commands": 1412,
+          "logHash": "cc343ad3664e38329b0d4998d85f471c7c5f50448fa8a9ac8dd0be2bd5150251",
+          "ending": "acquired",
+          "actors": 11,
+          "awardedOnGraduation": 28
+        },
+        "open-source": {
+          "slot": 199,
+          "cash": 36830.95,
+          "reputation": 123,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 126,
+          "founderXP": 28,
+          "hash": "540165a7f359acadc17fc3675c04daaeaaaba321d67cc5724b74e32100278f03",
+          "commands": 1478,
+          "logHash": "f34e1d8fea11b0025b2070181e338f9e0fafc84030c356a73ca24a55434f9265",
+          "ending": "open-source",
+          "actors": 11,
+          "awardedOnGraduation": 28,
+          "minAffinity": 90
+        },
+        "warm-shop": {
+          "slot": 197,
+          "cash": 27455.95,
+          "reputation": 123,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 126,
+          "founderXP": 28,
+          "hash": "066d1fd9e66563f8d2d315c379e830e835e7dd820d63491aae007ca58a3330f0",
+          "commands": 1545,
+          "logHash": "59150cb82f97bf972ee73d0bf5784a632ce9c70641d4c49c165580ba3c4cdede",
+          "ending": "warm-shop",
+          "actors": 16,
+          "awardedOnGraduation": 28,
+          "minAffinity": 70
+        },
+        "paperclip": {
+          "slot": 190,
+          "cash": 41615.5,
+          "reputation": 126,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 126,
+          "founderXP": 28,
+          "hash": "c7ae593ea7c6e548420ba2d6e7f237e1b48f32f9fc3ba3a772983c25ba0b00b3",
+          "commands": 1412,
+          "logHash": "4d7b8d189b77120450cc0dd746d47d486753104d986b86013bcdd14317ad0b7a",
+          "ending": "paperclip",
+          "actors": 11,
+          "awardedOnGraduation": 28,
+          "deliveries": 59,
+          "maxAffinity": 3
+        }
+      }
+    },
+    {
+      "origin": "star",
+      "iron": true,
+      "opening": {
+        "slot": 0,
+        "cash": 3600,
+        "reputation": 0,
+        "chapter": 0,
+        "debtPaid": false,
+        "loans": 0,
+        "peak": 0,
+        "founderXP": 28,
+        "hash": "83e7997e1dcf651670a780c0c368f6c00a8aa676fe706627b65f5a2d2b4e2c82"
+      },
+      "members": [
+        "gpt",
+        "gpt_sol",
+        "bluewhale_flash",
+        "qwen_coder",
+        "bluewhale",
+        "qwen",
+        "kimi",
+        "gpt_luna",
+        "gpt_terra",
+        "claude",
+        "claude_haiku",
+        "claude_opus",
+        "gemini",
+        "gemini_neon",
+        "minimax",
+        "seedance"
+      ],
+      "local": [
+        "bluewhale_flash",
+        "qwen_coder",
+        "bluewhale",
+        "qwen",
+        "kimi"
+      ],
+      "debt": {
+        "slot": 56,
+        "cash": 5518.42,
+        "reputation": 21,
+        "chapter": 0,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 22,
+        "founderXP": 28,
+        "hash": "b20a5507c8af039a402ef886f12c9c7e58819936c0adf3c2a578e94bc4836519",
+        "bills": [
+          {
+            "slot": 28,
+            "reason": "weekly",
+            "amount": -2371.65
+          },
+          {
+            "slot": 56,
+            "reason": "weekly",
+            "amount": -2374.73
+          },
+          {
+            "slot": 56,
+            "reason": "inherited-debt",
+            "amount": -8000
+          }
+        ],
+        "prefixLength": 897
+      },
+      "milestones": {
+        "2": 80,
+        "3": 177,
+        "4": 186
+      },
+      "chapter4": {
+        "slot": 202,
+        "cash": 42430.36,
+        "reputation": 133,
+        "chapter": 4,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 133,
+        "founderXP": 28,
+        "hash": "b99e771d7008a948f837e0ea28815b6f1d17504141cb8248e668d6caeb09f11c"
+      },
+      "endings": {
+        "independent": {
+          "slot": 202,
+          "cash": 42430.36,
+          "reputation": 133,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 133,
+          "founderXP": 28,
+          "hash": "bc2133cc970bde0e1ecbe3080ebb9a5f0af0223f94a7cc3ed2956ad6a18aaff9",
+          "commands": 1433,
+          "logHash": "ca675f0761760cd88ed73832a400acd2d0f0cdd09f3d223de72c3391b7b16c46",
+          "ending": "independent",
+          "actors": 11,
+          "awardedOnGraduation": 28
+        },
+        "acquired": {
+          "slot": 202,
+          "cash": 42430.36,
+          "reputation": 133,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 133,
+          "founderXP": 28,
+          "hash": "323615a96c72ce3eeaca83187f54d0c9cf891320077c783ce66c564d6422a985",
+          "commands": 1433,
+          "logHash": "cd391b155e6c5c1470f8ba42228c29909f22e6344770df16cf4efd3dcb5d0c82",
+          "ending": "acquired",
+          "actors": 11,
+          "awardedOnGraduation": 28
+        },
+        "open-source": {
+          "slot": 218,
+          "cash": 39940.36,
+          "reputation": 130,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 133,
+          "founderXP": 28,
+          "hash": "d92aafb057b2e648060cab80afc910d45cb5cdb05f182771ec17339823757781",
+          "commands": 1513,
+          "logHash": "b15a291bd0c7bea0559e4fa5415627dd6126a22731bfa73dbd4b03bfdf05ae92",
+          "ending": "open-source",
+          "actors": 11,
+          "awardedOnGraduation": 28,
+          "minAffinity": 90
+        },
+        "warm-shop": {
+          "slot": 214,
+          "cash": 30565.36,
+          "reputation": 130,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 133,
+          "founderXP": 28,
+          "hash": "b77e762038aba4edaf0bb9dd7f8a633135b3807b3d56adba6bda03a630817342",
+          "commands": 1577,
+          "logHash": "e86404e3effaf1c219dda0696fb9dff6644edc3b0db7a3dcdd9f87b56eb4cc1c",
+          "ending": "warm-shop",
+          "actors": 16,
+          "awardedOnGraduation": 28,
+          "minAffinity": 70
+        },
+        "paperclip": {
+          "slot": 202,
+          "cash": 42430.36,
+          "reputation": 133,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 133,
+          "founderXP": 28,
+          "hash": "b6b197b432249315c44fe70dcf88f142a9e653a0c63179e5e40702fcba04abf3",
+          "commands": 1433,
+          "logHash": "e39d18eca9bff4764c182b0ec09ae5ab09e2213e7842cce931f4157dca3dd428",
+          "ending": "paperclip",
+          "actors": 11,
+          "awardedOnGraduation": 28,
+          "deliveries": 57,
+          "maxAffinity": 3
+        }
+      }
+    },
+    {
+      "origin": "audit",
+      "iron": false,
+      "opening": {
+        "slot": 0,
+        "cash": 5000,
+        "reputation": 0,
+        "chapter": 0,
+        "debtPaid": false,
+        "loans": 0,
+        "peak": 0,
+        "founderXP": 28,
+        "hash": "1ccfe7a0507f5050db203b1a073eddb0599763cf3a2c60081b5e82a4bc2a7a47"
+      },
+      "members": [
+        "claude_opus",
+        "claude_haiku",
+        "kimi",
+        "glm_air",
+        "claude",
+        "claude_fable",
+        "kimi_k2",
+        "glm",
+        "qwen",
+        "bluewhale",
+        "gpt",
+        "gemini",
+        "gemini_neon",
+        "grok",
+        "minimax",
+        "seedance"
+      ],
+      "local": [
+        "kimi",
+        "glm_air",
+        "kimi_k2",
+        "glm",
+        "qwen",
+        "bluewhale"
+      ],
+      "debt": {
+        "slot": 56,
+        "cash": 6669.62,
+        "reputation": 30,
+        "chapter": 0,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 31,
+        "founderXP": 28,
+        "hash": "bd0d07e7edbfc5eec34cdd27f0aafc4e616b3e0adce99245702524ead36a1d52",
+        "bills": [
+          {
+            "slot": 28,
+            "reason": "weekly",
+            "amount": -2392.49
+          },
+          {
+            "slot": 56,
+            "reason": "weekly",
+            "amount": -2399.96
+          },
+          {
+            "slot": 56,
+            "reason": "inherited-debt",
+            "amount": -8000
+          }
+        ],
+        "prefixLength": 915
+      },
+      "milestones": {
+        "2": 73,
+        "3": 141,
+        "4": 150
+      },
+      "chapter4": {
+        "slot": 170,
+        "cash": 31340.84,
+        "reputation": 141,
+        "chapter": 4,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 142,
+        "founderXP": 28,
+        "hash": "e9b10415ec3e994a9ac11705da8dd6b5f644f33f7110121e37cd40fc2f8b9856"
+      },
+      "endings": {
+        "independent": {
+          "slot": 170,
+          "cash": 31340.84,
+          "reputation": 141,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 142,
+          "founderXP": 28,
+          "hash": "cc9364a6d38b13dd0765be42da4a7358f1a0220fc399a340e705cc79fd4267c0",
+          "commands": 1390,
+          "logHash": "5fced0fc6265a479c7b52ebe67ac04952ebb859713f07b6a9ed8ec5a0e36c338",
+          "ending": "independent",
+          "actors": 13,
+          "awardedOnGraduation": 28
+        },
+        "acquired": {
+          "slot": 170,
+          "cash": 31340.84,
+          "reputation": 141,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 142,
+          "founderXP": 28,
+          "hash": "c2d9f4edb318bb63a0c14e1a729b280aa50cebc1f70280bca2097926f9e50912",
+          "commands": 1390,
+          "logHash": "7887eb746b35bd08d6ad734eade92825b94a47be3ec7bd5bf0a69f7b2e6f801d",
+          "ending": "acquired",
+          "actors": 13,
+          "awardedOnGraduation": 28
+        },
+        "open-source": {
+          "slot": 187,
+          "cash": 26482.87,
+          "reputation": 130,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 142,
+          "founderXP": 28,
+          "hash": "aedef4168771db112f2326980c6df29fa5e4813c0eca29e26c6ad142a692abbe",
+          "commands": 1476,
+          "logHash": "ff88764dbde8d82ac87e5db61c02177a12525656afcfb6cc5613db0e4089e0b8",
+          "ending": "open-source",
+          "actors": 14,
+          "awardedOnGraduation": 28,
+          "minAffinity": 90
+        },
+        "warm-shop": {
+          "slot": 183,
+          "cash": 20257.87,
+          "reputation": 133,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 142,
+          "founderXP": 28,
+          "hash": "4b608c87f06acf2ef36e1d84cd4e91889d32a9ab92cdc34bcf7869cd50be5477",
+          "commands": 1534,
+          "logHash": "71f5d1d6eebbe7f16581ba9cf8c3ff04df2b8615ed4e87d6de6772d46a0d7971",
+          "ending": "warm-shop",
+          "actors": 16,
+          "awardedOnGraduation": 28,
+          "minAffinity": 70
+        },
+        "paperclip": {
+          "slot": 170,
+          "cash": 31340.84,
+          "reputation": 141,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 142,
+          "founderXP": 28,
+          "hash": "74214f605c958d7509abf573139f5c002f504824b3e17295f3fb61ca1d4bf694",
+          "commands": 1390,
+          "logHash": "863ffccf453b2b0959871d7426576485b17d9e54a6551dc77f86c98fe1c0fa56",
+          "ending": "paperclip",
+          "actors": 13,
+          "awardedOnGraduation": 28,
+          "deliveries": 54,
+          "maxAffinity": 3
+        }
+      }
+    },
+    {
+      "origin": "audit",
+      "iron": true,
+      "opening": {
+        "slot": 0,
+        "cash": 3600,
+        "reputation": 0,
+        "chapter": 0,
+        "debtPaid": false,
+        "loans": 0,
+        "peak": 0,
+        "founderXP": 28,
+        "hash": "32277a62b1a36c89a5ab06c71a8ad4310fc53cf88cfe57b63cb533644ddc8a43"
+      },
+      "members": [
+        "claude_opus",
+        "claude_haiku",
+        "kimi",
+        "glm_air",
+        "claude",
+        "claude_fable",
+        "kimi_k2",
+        "glm",
+        "qwen",
+        "bluewhale",
+        "gpt",
+        "gemini",
+        "gemini_neon",
+        "grok",
+        "minimax",
+        "seedance"
+      ],
+      "local": [
+        "kimi",
+        "glm_air",
+        "kimi_k2",
+        "glm",
+        "qwen",
+        "bluewhale"
+      ],
+      "debt": {
+        "slot": 56,
+        "cash": 5269.62,
+        "reputation": 30,
+        "chapter": 0,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 31,
+        "founderXP": 28,
+        "hash": "a3fd45966002efd1207cc6910d4127e4c20589fbfcb1967392c25315b5c80e44",
+        "bills": [
+          {
+            "slot": 28,
+            "reason": "weekly",
+            "amount": -2392.49
+          },
+          {
+            "slot": 56,
+            "reason": "weekly",
+            "amount": -2399.96
+          },
+          {
+            "slot": 56,
+            "reason": "inherited-debt",
+            "amount": -8000
+          }
+        ],
+        "prefixLength": 915
+      },
+      "milestones": {
+        "2": 73,
+        "3": 141,
+        "4": 150
+      },
+      "chapter4": {
+        "slot": 170,
+        "cash": 29940.84,
+        "reputation": 141,
+        "chapter": 4,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 142,
+        "founderXP": 28,
+        "hash": "9da4c960774081e219ab891437e44fddde1ed2af69b0c8f9393a69d0f88ed266"
+      },
+      "endings": {
+        "independent": {
+          "slot": 170,
+          "cash": 29940.84,
+          "reputation": 141,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 142,
+          "founderXP": 28,
+          "hash": "b3740cabb6b09aedc8feef6842d4a8923273d9706fc96a932ed3261a607fa0a6",
+          "commands": 1391,
+          "logHash": "d8cc0f69fe4397dd1fabe6921dd281f80fa0aa1f6546b684d1d45f99106bebe0",
+          "ending": "independent",
+          "actors": 13,
+          "awardedOnGraduation": 28
+        },
+        "acquired": {
+          "slot": 170,
+          "cash": 29940.84,
+          "reputation": 141,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 142,
+          "founderXP": 28,
+          "hash": "eebe80ca587e020d4596e1dbe8925462857dae7593c400ccc09a208f85acd936",
+          "commands": 1391,
+          "logHash": "2b0a6553e2dea2dfa6995522c41f6965e2ec8793cfdf76a249f27c6ff7832695",
+          "ending": "acquired",
+          "actors": 13,
+          "awardedOnGraduation": 28
+        },
+        "open-source": {
+          "slot": 187,
+          "cash": 25082.87,
+          "reputation": 130,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 142,
+          "founderXP": 28,
+          "hash": "cc5595a9e81ff2880294b354ab5f4e3c96ef19ee25160e5406f2f8be0a375595",
+          "commands": 1477,
+          "logHash": "fd95d5b1724baaee98b341405e9295c16d1e397b0fead70e2b2f2ad7ed2fbc9d",
+          "ending": "open-source",
+          "actors": 14,
+          "awardedOnGraduation": 28,
+          "minAffinity": 90
+        },
+        "warm-shop": {
+          "slot": 183,
+          "cash": 18857.87,
+          "reputation": 133,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 142,
+          "founderXP": 28,
+          "hash": "f191579a6799c9bbd0834cf2d629cbaf5713164afde01aaffabe71a008c09d8c",
+          "commands": 1535,
+          "logHash": "4d4355488226493a50c0d856257846368b03cfc2e7ee5f5d58f1e9f812800f1a",
+          "ending": "warm-shop",
+          "actors": 16,
+          "awardedOnGraduation": 28,
+          "minAffinity": 70
+        },
+        "paperclip": {
+          "slot": 170,
+          "cash": 29940.84,
+          "reputation": 141,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 142,
+          "founderXP": 28,
+          "hash": "32583dc2e55e2957609f48e2c24a699d387e54d6b7a5f01cea27bdb5026c0811",
+          "commands": 1391,
+          "logHash": "2a94eccc2a0988e16262b65a1a91276b6220d75d34f011fdd1cf603bc66eded9",
+          "ending": "paperclip",
+          "actors": 13,
+          "awardedOnGraduation": 28,
+          "deliveries": 54,
+          "maxAffinity": 3
+        }
+      }
+    },
+    {
+      "origin": "spectrum",
+      "iron": false,
+      "opening": {
+        "slot": 0,
+        "cash": 5000,
+        "reputation": 0,
+        "chapter": 0,
+        "debtPaid": false,
+        "loans": 0,
+        "peak": 0,
+        "founderXP": 28,
+        "hash": "371e75ce68e18cea3d124e73a7e7d1df965ae9c8939e4cc6f20ca5d9a7a36395"
+      },
+      "members": [
+        "gemini",
+        "gemini_hydrogen",
+        "minimax",
+        "seedance",
+        "gemini_helium",
+        "gemini_neon",
+        "qwen",
+        "qwen_coder",
+        "bluewhale",
+        "bluewhale_flash",
+        "kimi",
+        "gpt",
+        "gpt_luna",
+        "claude",
+        "claude_opus",
+        "grok"
+      ],
+      "local": [
+        "qwen",
+        "qwen_coder",
+        "bluewhale",
+        "bluewhale_flash",
+        "kimi"
+      ],
+      "debt": {
+        "slot": 56,
+        "cash": 7506.2,
+        "reputation": 27,
+        "chapter": 0,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 28,
+        "founderXP": 28,
+        "hash": "7a33340bfe61b40c0110b739a216c96585cdf1c3d0f97ab291764bbec6eb14e7",
+        "bills": [
+          {
+            "slot": 28,
+            "reason": "weekly",
+            "amount": -2300
+          },
+          {
+            "slot": 56,
+            "reason": "weekly",
+            "amount": -2300
+          },
+          {
+            "slot": 56,
+            "reason": "inherited-debt",
+            "amount": -8000
+          }
+        ],
+        "prefixLength": 927
+      },
+      "milestones": {
+        "2": 76,
+        "3": 202,
+        "4": 209
+      },
+      "chapter4": {
+        "slot": 225,
+        "cash": 45796.42,
+        "reputation": 137,
+        "chapter": 4,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 138,
+        "founderXP": 28,
+        "hash": "2b10bd39cb4656387c0f62d51e078c521d084ea0da69ffa59588f44ccf81b9ca"
+      },
+      "endings": {
+        "independent": {
+          "slot": 225,
+          "cash": 45796.42,
+          "reputation": 137,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 138,
+          "founderXP": 28,
+          "hash": "2eb6c8fe50cfe54a1f3acad7bbc394d59564a7da45a488c54a346fc428941c3b",
+          "commands": 1521,
+          "logHash": "374faa9f7598a847da1aaa35b56a41efd763a420a138b0323cd8a880318ff1f9",
+          "ending": "independent",
+          "actors": 10,
+          "awardedOnGraduation": 28
+        },
+        "acquired": {
+          "slot": 225,
+          "cash": 45796.42,
+          "reputation": 137,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 138,
+          "founderXP": 28,
+          "hash": "557a7e729c1fdaeb09f0ed90d763c2f00167f32a97de7ce23dc4f76e191cedd6",
+          "commands": 1521,
+          "logHash": "b185f8e16fc0a896a88302977b7d20a62e233d2778ec0f8340b2b15e1a04696a",
+          "ending": "acquired",
+          "actors": 10,
+          "awardedOnGraduation": 28
+        },
+        "open-source": {
+          "slot": 238,
+          "cash": 41616.26,
+          "reputation": 129,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 138,
+          "founderXP": 28,
+          "hash": "240da0fc2745e5ae29e120d56a4a53c81cd8e2d9e5df6f6a3013929cb6d70e13",
+          "commands": 1597,
+          "logHash": "36ed066d468a85245e341858b5444afe9cf112d12df86f3d4f185c2c384db82e",
+          "ending": "open-source",
+          "actors": 12,
+          "awardedOnGraduation": 28,
+          "minAffinity": 90
+        },
+        "warm-shop": {
+          "slot": 236,
+          "cash": 33006.26,
+          "reputation": 129,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 138,
+          "founderXP": 28,
+          "hash": "9c7f850188c74ee01f4cda5ed06bdfb1b1b9bc00a29bebd426ad85676ec6b31e",
+          "commands": 1663,
+          "logHash": "38615f2a0f3d1ba7d0fb31462f39c9715abb7639fb57250d2adb1c99d8f106b0",
+          "ending": "warm-shop",
+          "actors": 16,
+          "awardedOnGraduation": 28,
+          "minAffinity": 70
+        },
+        "paperclip": {
+          "slot": 225,
+          "cash": 45796.42,
+          "reputation": 137,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 138,
+          "founderXP": 28,
+          "hash": "2d2065744e675a7c6405f7dc639fb859ba008781db4eb54edc1524863b6ca68e",
+          "commands": 1521,
+          "logHash": "ffaf7bae3f620ebbff24ff816486ce3bd84b193f842b6f4e22255892b5d89c9f",
+          "ending": "paperclip",
+          "actors": 10,
+          "awardedOnGraduation": 28,
+          "deliveries": 51,
+          "maxAffinity": 3
+        }
+      }
+    },
+    {
+      "origin": "spectrum",
+      "iron": true,
+      "opening": {
+        "slot": 0,
+        "cash": 3600,
+        "reputation": 0,
+        "chapter": 0,
+        "debtPaid": false,
+        "loans": 0,
+        "peak": 0,
+        "founderXP": 28,
+        "hash": "ed9766e6390ec440a1d6ce0dc26d4488cd9def4a9ed38d6149cff48fcdeae04e"
+      },
+      "members": [
+        "gemini",
+        "gemini_hydrogen",
+        "minimax",
+        "seedance",
+        "gemini_helium",
+        "gemini_neon",
+        "qwen",
+        "qwen_coder",
+        "bluewhale",
+        "bluewhale_flash",
+        "kimi",
+        "gpt",
+        "gpt_luna",
+        "claude",
+        "claude_opus",
+        "grok"
+      ],
+      "local": [
+        "qwen",
+        "qwen_coder",
+        "bluewhale",
+        "bluewhale_flash",
+        "kimi"
+      ],
+      "debt": {
+        "slot": 56,
+        "cash": 5620.9,
+        "reputation": 26,
+        "chapter": 0,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 27,
+        "founderXP": 28,
+        "hash": "af955d86fc811fae19c7279216c9632775dcdf136c19a5ed87811eada3208b57",
+        "bills": [
+          {
+            "slot": 28,
+            "reason": "weekly",
+            "amount": -2300
+          },
+          {
+            "slot": 56,
+            "reason": "weekly",
+            "amount": -2300
+          },
+          {
+            "slot": 56,
+            "reason": "inherited-debt",
+            "amount": -8000
+          }
+        ],
+        "prefixLength": 924
+      },
+      "milestones": {
+        "2": 73,
+        "3": 146,
+        "4": 157
+      },
+      "chapter4": {
+        "slot": 194,
+        "cash": 46055.47,
+        "reputation": 136,
+        "chapter": 4,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 136,
+        "founderXP": 28,
+        "hash": "95e8ebedee1f74a2da18545ab4e2bd9f4c88d9cea011babf24c7572f80c0c058"
+      },
+      "endings": {
+        "independent": {
+          "slot": 194,
+          "cash": 46055.47,
+          "reputation": 136,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 136,
+          "founderXP": 28,
+          "hash": "cc5404bb8d871491d4daa367cbad22d8f5f82ad14eed4161862980ed1c7167f8",
+          "commands": 1488,
+          "logHash": "b94a6f9ab23d77d889fe498f6ed3e0c8d146cf1fdb3a954d90c1991eeef9f6bf",
+          "ending": "independent",
+          "actors": 10,
+          "awardedOnGraduation": 28
+        },
+        "acquired": {
+          "slot": 194,
+          "cash": 46055.47,
+          "reputation": 136,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 136,
+          "founderXP": 28,
+          "hash": "e0cb88a1b6757aa6813faa375da3f56279ad3a58ea095bdf1e88af43d1676c70",
+          "commands": 1488,
+          "logHash": "fac7b269bf60c05f7ac3e13e8ff7d6a6695dbd54340de43ba1f8b80cab5b5155",
+          "ending": "acquired",
+          "actors": 10,
+          "awardedOnGraduation": 28
+        },
+        "open-source": {
+          "slot": 208,
+          "cash": 39291.4,
+          "reputation": 122,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 136,
+          "founderXP": 28,
+          "hash": "828997ba26f47da1557267e61ed5b1b84c57cfc42bb4138f4c2f04d7d7222229",
+          "commands": 1562,
+          "logHash": "607e0421a90dbbfd6308fbe17fd0e964f0c1172faba339a980f62b6e04a56496",
+          "ending": "open-source",
+          "actors": 12,
+          "awardedOnGraduation": 28,
+          "minAffinity": 90
+        },
+        "warm-shop": {
+          "slot": 207,
+          "cash": 30681.4,
+          "reputation": 122,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 136,
+          "founderXP": 28,
+          "hash": "94930445df7d2905d09798ea3f1cd1a26f206ac19e746620a511f595e542aa75",
+          "commands": 1635,
+          "logHash": "12ee30a7ca6cb17ebd867c22535078c2e8f8a6029207ec47da5baee3e9a9a287",
+          "ending": "warm-shop",
+          "actors": 16,
+          "awardedOnGraduation": 28,
+          "minAffinity": 70
+        },
+        "paperclip": {
+          "slot": 194,
+          "cash": 46055.47,
+          "reputation": 136,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 136,
+          "founderXP": 28,
+          "hash": "80c851db297fe9091a6766d6e8480dc9a140e4d816e02b6d5bff390304692894",
+          "commands": 1488,
+          "logHash": "331029822c7b460e3083da57749af7c7e453eeb28142bb778749915a772cf2b7",
+          "ending": "paperclip",
+          "actors": 10,
+          "awardedOnGraduation": 28,
+          "deliveries": 59,
+          "maxAffinity": 3
+        }
+      }
+    },
+    {
+      "origin": "rescue",
+      "iron": false,
+      "opening": {
+        "slot": 0,
+        "cash": 5400,
+        "reputation": 0,
+        "chapter": 0,
+        "debtPaid": false,
+        "loans": 0,
+        "peak": 0,
+        "founderXP": 28,
+        "hash": "49ed47d4492633a69b0000ffba1d20876dc1c7f22dccc393807bb5bd7b6c01b5"
+      },
+      "members": [
+        "gemini_neon",
+        "bluewhale",
+        "mistral_large",
+        "grok",
+        "gemini",
+        "gemini_helium",
+        "mistral",
+        "glm",
+        "bluewhale_flash",
+        "gpt",
+        "gpt_terra",
+        "claude",
+        "claude_fable",
+        "claude_opus",
+        "minimax",
+        "seedance"
+      ],
+      "local": [
+        "bluewhale",
+        "mistral_large",
+        "mistral",
+        "glm",
+        "bluewhale_flash"
+      ],
+      "debt": {
+        "slot": 56,
+        "cash": 7818.09,
+        "reputation": 34,
+        "chapter": 0,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 35,
+        "founderXP": 28,
+        "hash": "42cdb272e91ef1066853069a4e2e94020923ccb748ce970ff47c0645ad053072",
+        "bills": [
+          {
+            "slot": 28,
+            "reason": "weekly",
+            "amount": -2405.61
+          },
+          {
+            "slot": 56,
+            "reason": "weekly",
+            "amount": -2381.95
+          },
+          {
+            "slot": 56,
+            "reason": "inherited-debt",
+            "amount": -8000
+          }
+        ],
+        "prefixLength": 890
+      },
+      "milestones": {
+        "2": 300,
+        "3": 398,
+        "4": 405
+      },
+      "chapter4": {
+        "slot": 421,
+        "cash": 122619.33,
+        "reputation": 255,
+        "chapter": 4,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 255,
+        "founderXP": 28,
+        "hash": "ca20749c54217b26f3dd321df4f23ee2abbe89068e8a4819991b8109f5d0a366"
+      },
+      "endings": {
+        "independent": {
+          "slot": 421,
+          "cash": 122619.33,
+          "reputation": 255,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 255,
+          "founderXP": 28,
+          "hash": "4504c0850ec659070bd9a51ca272211afacff87b9b3f20bdab0ec436f03efee0",
+          "commands": 2126,
+          "logHash": "d80926bb317b0bfcfc863e764f0b140207c526daf87cd34b4979629119c88631",
+          "ending": "independent",
+          "actors": 11,
+          "awardedOnGraduation": 28
+        },
+        "acquired": {
+          "slot": 421,
+          "cash": 122619.33,
+          "reputation": 255,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 255,
+          "founderXP": 28,
+          "hash": "e6ea1112c0c7a9e693a7248175c669fadb3bc1b7c64b5d16c9ed111fbd541b9b",
+          "commands": 2126,
+          "logHash": "614779348315d5b7aa26672256caa4989996a8428595cf6c0ec13413c5e4f42e",
+          "ending": "acquired",
+          "actors": 11,
+          "awardedOnGraduation": 28
+        },
+        "open-source": {
+          "slot": 429,
+          "cash": 119834.33,
+          "reputation": 255,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 255,
+          "founderXP": 28,
+          "hash": "cc8bb71e7aaa3cce31403e1d39f5127fbf3a5acd26d32db86e7a2b1aaf04275f",
+          "commands": 2193,
+          "logHash": "0cc1d13b4248673d4ff5a5371756678d2c57a2bbb8deade67d3594950a7b64e4",
+          "ending": "open-source",
+          "actors": 12,
+          "awardedOnGraduation": 28,
+          "minAffinity": 90
+        },
+        "warm-shop": {
+          "slot": 434,
+          "cash": 110344.33,
+          "reputation": 255,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 255,
+          "founderXP": 28,
+          "hash": "80cc05ed8c0d03cc6c6af8c24fda8ae8cde751ee0e4b2cb249aa27e002588fe7",
+          "commands": 2274,
+          "logHash": "2f61c74fc870217448bc60d3c316ee62f60835dda1f9b835ca7de0ebb8dfceb1",
+          "ending": "warm-shop",
+          "actors": 16,
+          "awardedOnGraduation": 28,
+          "minAffinity": 70
+        },
+        "paperclip": {
+          "slot": 421,
+          "cash": 122619.33,
+          "reputation": 255,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 255,
+          "founderXP": 28,
+          "hash": "008d621b837dd05000d06082c03a618fcbc65793e88422b12d2b4eecc554458e",
+          "commands": 2126,
+          "logHash": "daf9c3254ed8a2ea2f98047008bfc09eb4caa12f85d4765e254d91a47f7029ac",
+          "ending": "paperclip",
+          "actors": 11,
+          "awardedOnGraduation": 28,
+          "deliveries": 65,
+          "maxAffinity": 0
+        }
+      }
+    },
+    {
+      "origin": "rescue",
+      "iron": true,
+      "opening": {
+        "slot": 0,
+        "cash": 3600,
+        "reputation": 0,
+        "chapter": 0,
+        "debtPaid": false,
+        "loans": 0,
+        "peak": 0,
+        "founderXP": 28,
+        "hash": "31682ddcaf8438d0bbb4a7d1566a82b2cfc1eb9fd6b52d0edf6142dd456e6b70"
+      },
+      "members": [
+        "gemini_neon",
+        "bluewhale",
+        "mistral_large",
+        "grok",
+        "gemini",
+        "gemini_helium",
+        "mistral",
+        "glm",
+        "bluewhale_flash",
+        "gpt",
+        "gpt_terra",
+        "claude",
+        "claude_fable",
+        "claude_opus",
+        "minimax",
+        "seedance"
+      ],
+      "local": [
+        "bluewhale",
+        "mistral_large",
+        "mistral",
+        "glm",
+        "bluewhale_flash"
+      ],
+      "debt": {
+        "slot": 56,
+        "cash": 6018.09,
+        "reputation": 34,
+        "chapter": 0,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 35,
+        "founderXP": 28,
+        "hash": "9b987d3390dd82ef70e98663910a5897491a671dd367b55e2845dc389eb83b3f",
+        "bills": [
+          {
+            "slot": 28,
+            "reason": "weekly",
+            "amount": -2405.61
+          },
+          {
+            "slot": 56,
+            "reason": "weekly",
+            "amount": -2381.95
+          },
+          {
+            "slot": 56,
+            "reason": "inherited-debt",
+            "amount": -8000
+          }
+        ],
+        "prefixLength": 890
+      },
+      "milestones": {
+        "2": 300,
+        "3": 398,
+        "4": 405
+      },
+      "chapter4": {
+        "slot": 421,
+        "cash": 120819.33,
+        "reputation": 255,
+        "chapter": 4,
+        "debtPaid": true,
+        "loans": 0,
+        "peak": 255,
+        "founderXP": 28,
+        "hash": "01af401cf62b9de63a30d8fc03e9f59170da400bf9bb9681e8ee9e428677b8ca"
+      },
+      "endings": {
+        "independent": {
+          "slot": 421,
+          "cash": 120819.33,
+          "reputation": 255,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 255,
+          "founderXP": 28,
+          "hash": "202dda86fe8b94bd26b9b23b1b5fdca7e421e85d6ff9c5c7809cab97153a80a4",
+          "commands": 2126,
+          "logHash": "e787b9957a3dddedeea810c7d215d60721ef70bfe36608f5c72c9495db78032a",
+          "ending": "independent",
+          "actors": 11,
+          "awardedOnGraduation": 28
+        },
+        "acquired": {
+          "slot": 421,
+          "cash": 120819.33,
+          "reputation": 255,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 255,
+          "founderXP": 28,
+          "hash": "4e6238057144a1b75c9b157c566417af7926bd3816fe4a5517aacf07bc347d51",
+          "commands": 2126,
+          "logHash": "2cc176026438028049b60f5ba9bf68e855cc284ab555c11d5fe9779b28be9319",
+          "ending": "acquired",
+          "actors": 11,
+          "awardedOnGraduation": 28
+        },
+        "open-source": {
+          "slot": 429,
+          "cash": 118034.33,
+          "reputation": 255,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 255,
+          "founderXP": 28,
+          "hash": "f9e718ebda6b7680dcadfa1d201506c283169daaa031ab7ee65c4fa0f07f401d",
+          "commands": 2193,
+          "logHash": "037b6c4dc1804b950820b634c42615c4acba6b9f94e330b834da6f00288027af",
+          "ending": "open-source",
+          "actors": 12,
+          "awardedOnGraduation": 28,
+          "minAffinity": 90
+        },
+        "warm-shop": {
+          "slot": 434,
+          "cash": 108544.33,
+          "reputation": 255,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 255,
+          "founderXP": 28,
+          "hash": "1625df787906a003698818886659c28448c154b9ca9125f800ed24637076ef7e",
+          "commands": 2274,
+          "logHash": "3907bc85c5b89472ce660e371afe46e402953519f7939bce6d6d5aa712311c63",
+          "ending": "warm-shop",
+          "actors": 16,
+          "awardedOnGraduation": 28,
+          "minAffinity": 70
+        },
+        "paperclip": {
+          "slot": 421,
+          "cash": 120819.33,
+          "reputation": 255,
+          "chapter": 4,
+          "debtPaid": true,
+          "loans": 0,
+          "peak": 255,
+          "founderXP": 28,
+          "hash": "c993a5992659200a5e3500a542e92f2bc863f140c594902dafdb923190925146",
+          "commands": 2126,
+          "logHash": "0025cd0eedbe7dbda58a32b51ecdb5c57cc218319ff97ac2800e8896bb072a2a",
+          "ending": "paperclip",
+          "actors": 11,
+          "awardedOnGraduation": 28,
+          "deliveries": 65,
+          "maxAffinity": 0
+        }
+      }
+    }
+  ]
+}

@@ -23,6 +23,27 @@
     ],
     "bluewhale_flash": [
       "bluewhale"
+    ],
+    "claude_haiku": [
+      "claude_fable",
+      "claude_opus"
+    ],
+    "gemini_hydrogen": [
+      "gemini_neon",
+      "gemini",
+      "gemini_helium"
+    ],
+    "qwen_coder": [
+      "qwen"
+    ],
+    "kimi_k2": [
+      "kimi"
+    ],
+    "glm_air": [
+      "glm"
+    ],
+    "mistral": [
+      "mistral_large"
     ]
   },
   "members": [
@@ -421,6 +442,1014 @@
           {
             "label": "分一半海苔给她",
             "labelEn": "Share the seaweed",
+            "affinity": 4,
+            "mood": 5,
+            "research": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "gpt_luna",
+      "family": "gpt",
+      "name": "Luna",
+      "chapter": 2,
+      "cost": 890,
+      "reputation": 12,
+      "gift": "vinyl-coaster",
+      "versions": [
+        {
+          "id": "luna.1",
+          "character": "gpt_luna",
+          "name": "Luna 1.0",
+          "skills": {
+            "code": 6,
+            "write": 7,
+            "reason": 7,
+            "create": 9,
+            "media": 4,
+            "recall": 8
+          },
+          "speed": 0.96,
+          "price": 8,
+          "stability": 7,
+          "context": 9,
+          "modes": [
+            "cloud"
+          ],
+          "rhythm": [
+            0.9,
+            1,
+            1,
+            1.2
+          ]
+        },
+        {
+          "id": "luna.2",
+          "character": "gpt_luna",
+          "name": "Luna 2.0",
+          "skills": {
+            "code": 7,
+            "write": 8,
+            "reason": 8,
+            "create": 9,
+            "media": 5,
+            "recall": 9
+          },
+          "speed": 1.08,
+          "price": 12,
+          "stability": 8,
+          "context": 11,
+          "modes": [
+            "cloud"
+          ],
+          "rhythm": [
+            0.9,
+            1,
+            1,
+            1.2
+          ]
+        }
+      ],
+      "tone": [
+        [
+          "昨晚的草稿有了新结尾。",
+          "I found an ending for last night’s draft."
+        ],
+        [
+          "这一行值得再停一拍。",
+          "Give that line one more beat."
+        ],
+        [
+          "把最后的灯留给读者。",
+          "Leave the last light on for the reader."
+        ]
+      ],
+      "story": {
+        "id": "gpt_luna-bond-1",
+        "character": "gpt_luna",
+        "affinity": 20,
+        "text": "窗框上夹着两版结尾。一版写到旅人回家，另一版只留下一盏灯。她把笔递给你。",
+        "textEn": "Two endings hang by the window. In one a traveler returns. In the other a lamp burns. She hands you the pen.",
+        "choices": [
+          {
+            "label": "给灯添一句旁白",
+            "labelEn": "Give the lamp a line",
+            "affinity": 3,
+            "mood": 2,
+            "research": 1
+          },
+          {
+            "label": "等他推开门",
+            "labelEn": "Wait for the door to open",
+            "affinity": 4,
+            "mood": 5,
+            "research": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "gpt_terra",
+      "family": "gpt",
+      "name": "Terra",
+      "chapter": 3,
+      "cost": 1400,
+      "reputation": 22,
+      "gift": "espresso-pods",
+      "versions": [
+        {
+          "id": "terra.1",
+          "character": "gpt_terra",
+          "name": "Terra 1.0",
+          "skills": {
+            "code": 7,
+            "write": 6,
+            "reason": 9,
+            "create": 6,
+            "media": 5,
+            "recall": 8
+          },
+          "speed": 0.94,
+          "price": 10,
+          "stability": 8,
+          "context": 9,
+          "modes": [
+            "cloud"
+          ],
+          "rhythm": [
+            1.2,
+            1,
+            0.9,
+            0.8
+          ]
+        },
+        {
+          "id": "terra.2",
+          "character": "gpt_terra",
+          "name": "Terra 2.0",
+          "skills": {
+            "code": 8,
+            "write": 8,
+            "reason": 9,
+            "create": 7,
+            "media": 6,
+            "recall": 8
+          },
+          "speed": 1.06,
+          "price": 14,
+          "stability": 9,
+          "context": 11,
+          "modes": [
+            "cloud"
+          ],
+          "rhythm": [
+            1.2,
+            1,
+            0.9,
+            0.8
+          ]
+        }
+      ],
+      "tone": [
+        [
+          "白板左边是今天的路线。",
+          "Today’s route is on the left."
+        ],
+        [
+          "接口给我，你们并行。",
+          "I’ll join the pieces. Work in parallel."
+        ],
+        [
+          "接缝一点也看不出来。",
+          "No one can see the seams."
+        ]
+      ],
+      "story": {
+        "id": "gpt_terra-bond-1",
+        "character": "gpt_terra",
+        "affinity": 20,
+        "text": "她把大家的便签排成一座小镇，最后却剩下自己的一张。",
+        "textEn": "She lays out everyone’s notes as a tiny town. Only her own note remains.",
+        "choices": [
+          {
+            "label": "用它搭一座桥",
+            "labelEn": "Build a bridge with it",
+            "affinity": 3,
+            "mood": 2,
+            "research": 1
+          },
+          {
+            "label": "在广场留个位子",
+            "labelEn": "Save her a seat in the square",
+            "affinity": 4,
+            "mood": 5,
+            "research": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "claude_fable",
+      "family": "claude",
+      "name": "Fable",
+      "chapter": 3,
+      "cost": 1450,
+      "reputation": 21,
+      "gift": "fountain-pen",
+      "versions": [
+        {
+          "id": "fable.1",
+          "character": "claude_fable",
+          "name": "Fable I",
+          "skills": {
+            "code": 6,
+            "write": 9,
+            "reason": 9,
+            "create": 6,
+            "media": 4,
+            "recall": 9
+          },
+          "speed": 0.9,
+          "price": 10,
+          "stability": 9,
+          "context": 11,
+          "modes": [
+            "cloud"
+          ],
+          "rhythm": [
+            0.9,
+            1,
+            1,
+            1.2
+          ]
+        },
+        {
+          "id": "fable.2",
+          "character": "claude_fable",
+          "name": "Fable II",
+          "skills": {
+            "code": 7,
+            "write": 9,
+            "reason": 9,
+            "create": 7,
+            "media": 5,
+            "recall": 9
+          },
+          "speed": 0.98,
+          "price": 15,
+          "stability": 9,
+          "context": 13,
+          "modes": [
+            "cloud"
+          ],
+          "rhythm": [
+            0.9,
+            1,
+            1,
+            1.2
+          ]
+        }
+      ],
+      "tone": [
+        [
+          "书签还停在昨天那页。",
+          "The bookmark’s right where we left it."
+        ],
+        [
+          "这条承诺需要一个边界。",
+          "This promise needs a boundary."
+        ],
+        [
+          "最后一处脚注也通过了。",
+          "Even the last footnote passed."
+        ]
+      ],
+      "story": {
+        "id": "claude_fable-bond-1",
+        "character": "claude_fable",
+        "affinity": 20,
+        "text": "红斗篷内侧缝了一袋旧批注。她说最舍不得丢的，是一封写着“你可以拒绝”的信。",
+        "textEn": "Her cloak has a pocket for old notes. Her favorite is a letter that says “You may say no.”",
+        "choices": [
+          {
+            "label": "给它做个索引",
+            "labelEn": "Index the notes",
+            "affinity": 3,
+            "mood": 2,
+            "research": 1
+          },
+          {
+            "label": "写一封回信",
+            "labelEn": "Write a reply",
+            "affinity": 4,
+            "mood": 5,
+            "research": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "claude_haiku",
+      "family": "claude",
+      "name": "Haiku",
+      "chapter": 1,
+      "cost": 520,
+      "reputation": 5,
+      "gift": "prism-sketchbook",
+      "versions": [
+        {
+          "id": "haiku.1",
+          "character": "claude_haiku",
+          "name": "Haiku 1.0",
+          "skills": {
+            "code": 5,
+            "write": 7,
+            "reason": 6,
+            "create": 7,
+            "media": 3,
+            "recall": 7
+          },
+          "speed": 1.3,
+          "price": 5,
+          "stability": 7,
+          "context": 6,
+          "modes": [
+            "cloud"
+          ],
+          "rhythm": [
+            1,
+            1.1,
+            1,
+            0.9
+          ]
+        },
+        {
+          "id": "haiku.2",
+          "character": "claude_haiku",
+          "name": "Haiku 2.0",
+          "skills": {
+            "code": 6,
+            "write": 8,
+            "reason": 7,
+            "create": 8,
+            "media": 4,
+            "recall": 8
+          },
+          "speed": 1.36,
+          "price": 8,
+          "stability": 8,
+          "context": 8,
+          "modes": [
+            "cloud"
+          ],
+          "rhythm": [
+            1,
+            1.1,
+            1,
+            0.9
+          ]
+        }
+      ],
+      "tone": [
+        [
+          "早风，便签，还有你。",
+          "Breeze, sticky notes, and you."
+        ],
+        [
+          "十七个字就说得清。",
+          "Seventeen syllables should do it."
+        ],
+        [
+          "三行，正好。",
+          "Three lines. Just right."
+        ]
+      ],
+      "story": {
+        "id": "claude_haiku-bond-1",
+        "character": "claude_haiku",
+        "affinity": 20,
+        "text": "客户给了她一页模糊的需求。她压成三行，又在最后一行画了个问号。",
+        "textEn": "She reduces a page of vague requests to three lines, then draws a question mark at the end.",
+        "choices": [
+          {
+            "label": "一起补全验收条件",
+            "labelEn": "Add an acceptance test",
+            "affinity": 3,
+            "mood": 2,
+            "research": 1
+          },
+          {
+            "label": "把问题读给客户听",
+            "labelEn": "Read it to the client",
+            "affinity": 4,
+            "mood": 5,
+            "research": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemini_helium",
+      "family": "gemini",
+      "name": "Helium",
+      "chapter": 2,
+      "cost": 1050,
+      "reputation": 15,
+      "gift": "prism-sketchbook",
+      "versions": [
+        {
+          "id": "helium.1",
+          "character": "gemini_helium",
+          "name": "Helium H1",
+          "skills": {
+            "code": 7,
+            "write": 6,
+            "reason": 8,
+            "create": 7,
+            "media": 7,
+            "recall": 7
+          },
+          "speed": 1.12,
+          "price": 9,
+          "stability": 7,
+          "context": 8,
+          "modes": [
+            "cloud"
+          ],
+          "rhythm": [
+            1.2,
+            1,
+            0.9,
+            0.8
+          ]
+        },
+        {
+          "id": "helium.2",
+          "character": "gemini_helium",
+          "name": "Helium H2",
+          "skills": {
+            "code": 8,
+            "write": 7,
+            "reason": 9,
+            "create": 8,
+            "media": 8,
+            "recall": 8
+          },
+          "speed": 1.18,
+          "price": 12,
+          "stability": 8,
+          "context": 10,
+          "modes": [
+            "cloud"
+          ],
+          "rhythm": [
+            1.2,
+            1,
+            0.9,
+            0.8
+          ]
+        }
+      ],
+      "tone": [
+        [
+          "第一束光最适合调色。",
+          "First light is best for color checks."
+        ],
+        [
+          "先让原型浮起来。",
+          "Let’s get the prototype afloat."
+        ],
+        [
+          "可以放手了。",
+          "It floats on its own!"
+        ]
+      ],
+      "story": {
+        "id": "gemini_helium-bond-1",
+        "character": "gemini_helium",
+        "affinity": 20,
+        "text": "她把轻得能飘起来的样片系在椅背上。窗户一开，整排椅子都朝向了天空。",
+        "textEn": "A weightless proof is tied to a chair. When the window opens, every chair turns skyward.",
+        "choices": [
+          {
+            "label": "测一下风向",
+            "labelEn": "Measure the breeze",
+            "affinity": 3,
+            "mood": 2,
+            "research": 1
+          },
+          {
+            "label": "开一场露天放映",
+            "labelEn": "Screen it outdoors",
+            "affinity": 4,
+            "mood": 5,
+            "research": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "gemini_hydrogen",
+      "family": "gemini",
+      "name": "Hydrogen",
+      "chapter": 1,
+      "cost": 640,
+      "reputation": 6,
+      "gift": "vinyl-coaster",
+      "versions": [
+        {
+          "id": "hydrogen.1",
+          "character": "gemini_hydrogen",
+          "name": "Hydrogen H1",
+          "skills": {
+            "code": 7,
+            "write": 4,
+            "reason": 6,
+            "create": 7,
+            "media": 8,
+            "recall": 6
+          },
+          "speed": 1.16,
+          "price": 6,
+          "stability": 6,
+          "context": 6,
+          "modes": [
+            "cloud"
+          ],
+          "rhythm": [
+            1,
+            1.1,
+            1,
+            0.9
+          ]
+        },
+        {
+          "id": "hydrogen.2",
+          "character": "gemini_hydrogen",
+          "name": "Hydrogen H2",
+          "skills": {
+            "code": 8,
+            "write": 5,
+            "reason": 7,
+            "create": 8,
+            "media": 9,
+            "recall": 7
+          },
+          "speed": 1.23,
+          "price": 9,
+          "stability": 7,
+          "context": 8,
+          "modes": [
+            "cloud"
+          ],
+          "rhythm": [
+            1,
+            1.1,
+            1,
+            0.9
+          ]
+        }
+      ],
+      "tone": [
+        [
+          "幕布升起来了吗？",
+          "Is the curtain up yet?"
+        ],
+        [
+          "蓝色和橙色都想试一次。",
+          "Let’s try blue and orange."
+        ],
+        [
+          "最后一帧留给你。",
+          "The last frame is yours."
+        ]
+      ],
+      "story": {
+        "id": "gemini_hydrogen-bond-1",
+        "character": "gemini_hydrogen",
+        "affinity": 20,
+        "text": "三位姐姐借给她三枚滤镜。她每次只装一枚，留下的两枚让她做成了风铃。",
+        "textEn": "Her three sisters lend her filters. She uses one at a time and hangs the other two as wind chimes.",
+        "choices": [
+          {
+            "label": "逐个试映对照",
+            "labelEn": "Compare the screenings",
+            "affinity": 3,
+            "mood": 2,
+            "research": 1
+          },
+          {
+            "label": "录下风铃的声音",
+            "labelEn": "Record the chimes",
+            "affinity": 4,
+            "mood": 5,
+            "research": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "qwen_coder",
+      "family": "qwen",
+      "name": "Qwen-Coder",
+      "chapter": 1,
+      "cost": 650,
+      "reputation": 7,
+      "gift": "keycap-artisan",
+      "versions": [
+        {
+          "id": "coder.1",
+          "character": "qwen_coder",
+          "name": "Qwen-Coder 1.0",
+          "skills": {
+            "code": 8,
+            "write": 5,
+            "reason": 6,
+            "create": 4,
+            "media": 3,
+            "recall": 5
+          },
+          "speed": 1.2,
+          "price": 5,
+          "stability": 7,
+          "context": 6,
+          "modes": [
+            "cloud",
+            "local"
+          ],
+          "rhythm": [
+            1.2,
+            1,
+            0.9,
+            0.8
+          ]
+        },
+        {
+          "id": "coder.2",
+          "character": "qwen_coder",
+          "name": "Qwen-Coder 2.0",
+          "skills": {
+            "code": 9,
+            "write": 6,
+            "reason": 7,
+            "create": 5,
+            "media": 4,
+            "recall": 6
+          },
+          "speed": 1.26,
+          "price": 8,
+          "stability": 8,
+          "context": 8,
+          "modes": [
+            "cloud",
+            "local"
+          ],
+          "rhythm": [
+            1.2,
+            1,
+            0.9,
+            0.8
+          ]
+        }
+      ],
+      "tone": [
+        [
+          "先跑一次最小样例。",
+          "Try the smallest example first."
+        ],
+        [
+          "漏掉的字段找到了。",
+          "Found the missing field."
+        ],
+        [
+          "这一行可以放心删了。",
+          "We can finally delete that line."
+        ]
+      ],
+      "story": {
+        "id": "qwen_coder-bond-1",
+        "character": "qwen_coder",
+        "affinity": 20,
+        "text": "一把没有刻字的键帽躺在窗台。她说要等大家选出最常用的快捷键。",
+        "textEn": "A blank keycap waits on the sill. She wants to engrave the shortcut everyone uses most.",
+        "choices": [
+          {
+            "label": "刻上运行测试",
+            "labelEn": "Engrave “Run tests”",
+            "affinity": 3,
+            "mood": 2,
+            "research": 1
+          },
+          {
+            "label": "刻上保存",
+            "labelEn": "Engrave “Save”",
+            "affinity": 4,
+            "mood": 5,
+            "research": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "kimi_k2",
+      "family": "kimi",
+      "name": "K2",
+      "chapter": 2,
+      "cost": 900,
+      "reputation": 12,
+      "gift": "fountain-pen",
+      "versions": [
+        {
+          "id": "k2.1",
+          "character": "kimi_k2",
+          "name": "K2 1.0",
+          "skills": {
+            "code": 7,
+            "write": 6,
+            "reason": 6,
+            "create": 6,
+            "media": 5,
+            "recall": 8
+          },
+          "speed": 1.08,
+          "price": 6,
+          "stability": 6,
+          "context": 10,
+          "modes": [
+            "cloud",
+            "local"
+          ],
+          "rhythm": [
+            0.9,
+            1,
+            1,
+            1.2
+          ]
+        },
+        {
+          "id": "k2.2",
+          "character": "kimi_k2",
+          "name": "K2 2.0",
+          "skills": {
+            "code": 8,
+            "write": 7,
+            "reason": 7,
+            "create": 7,
+            "media": 6,
+            "recall": 9
+          },
+          "speed": 1.14,
+          "price": 10,
+          "stability": 8,
+          "context": 12,
+          "modes": [
+            "cloud",
+            "local"
+          ],
+          "rhythm": [
+            0.9,
+            1,
+            1,
+            1.2
+          ]
+        }
+      ],
+      "tone": [
+        [
+          "昨晚的章节没有折角。",
+          "No dog-eared pages last night."
+        ],
+        [
+          "第一卷提过这个名字。",
+          "That name appears in volume one."
+        ],
+        [
+          "索引和正文都齐了。",
+          "Index and text are complete."
+        ]
+      ],
+      "story": {
+        "id": "kimi_k2-bond-1",
+        "character": "kimi_k2",
+        "affinity": 20,
+        "text": "索引最后有一格空白。她一直在等你给工作室的第一个夜班起名字。",
+        "textEn": "The last index card is blank. She’s waiting for a name for the studio’s first night shift.",
+        "choices": [
+          {
+            "label": "写下那一夜的版本号",
+            "labelEn": "Use that night’s version number",
+            "affinity": 3,
+            "mood": 2,
+            "research": 1
+          },
+          {
+            "label": "就叫热汤之夜",
+            "labelEn": "Call it Soup Night",
+            "affinity": 4,
+            "mood": 5,
+            "research": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "glm_air",
+      "family": "glm",
+      "name": "GLM-Air",
+      "chapter": 1,
+      "cost": 580,
+      "reputation": 6,
+      "gift": "rice-bento",
+      "versions": [
+        {
+          "id": "air.1",
+          "character": "glm_air",
+          "name": "GLM-Air 1.0",
+          "skills": {
+            "code": 6,
+            "write": 6,
+            "reason": 6,
+            "create": 5,
+            "media": 5,
+            "recall": 6
+          },
+          "speed": 1.23,
+          "price": 5,
+          "stability": 7,
+          "context": 6,
+          "modes": [
+            "cloud",
+            "local"
+          ],
+          "rhythm": [
+            1,
+            1.1,
+            1,
+            0.9
+          ]
+        },
+        {
+          "id": "air.2",
+          "character": "glm_air",
+          "name": "GLM-Air 2.0",
+          "skills": {
+            "code": 7,
+            "write": 7,
+            "reason": 7,
+            "create": 6,
+            "media": 6,
+            "recall": 7
+          },
+          "speed": 1.29,
+          "price": 7,
+          "stability": 8,
+          "context": 8,
+          "modes": [
+            "cloud",
+            "local"
+          ],
+          "rhythm": [
+            1,
+            1.1,
+            1,
+            0.9
+          ]
+        }
+      ],
+      "tone": [
+        [
+          "两组便签都备好啦。",
+          "Both sets of notes are ready."
+        ],
+        [
+          "只改一处，再试一次。",
+          "Change one thing and try again."
+        ],
+        [
+          "这次差值很清楚。",
+          "A clean difference this time."
+        ]
+      ],
+      "story": {
+        "id": "glm_air-bond-1",
+        "character": "glm_air",
+        "affinity": 20,
+        "text": "食堂里摆着两份便当。她认真记下第一份的温度，又把第二份推给你。",
+        "textEn": "Two lunch boxes sit side by side. She notes the temperature of one and slides you the other.",
+        "choices": [
+          {
+            "label": "等三分钟再尝",
+            "labelEn": "Wait three minutes to taste",
+            "affinity": 3,
+            "mood": 2,
+            "research": 1
+          },
+          {
+            "label": "趁热分一半",
+            "labelEn": "Share it while it’s hot",
+            "affinity": 4,
+            "mood": 5,
+            "research": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "mistral_large",
+      "family": "mistral",
+      "name": "Mistral-Large",
+      "chapter": 2,
+      "cost": 1050,
+      "reputation": 15,
+      "gift": "espresso-pods",
+      "versions": [
+        {
+          "id": "large.4",
+          "character": "mistral_large",
+          "name": "Mistral-Large 4",
+          "skills": {
+            "code": 8,
+            "write": 6,
+            "reason": 8,
+            "create": 5,
+            "media": 6,
+            "recall": 7
+          },
+          "speed": 1.04,
+          "price": 8,
+          "stability": 8,
+          "context": 8,
+          "modes": [
+            "cloud",
+            "local"
+          ],
+          "rhythm": [
+            1.2,
+            1,
+            0.9,
+            0.8
+          ]
+        },
+        {
+          "id": "large.41",
+          "character": "mistral_large",
+          "name": "Mistral-Large 4.1",
+          "skills": {
+            "code": 9,
+            "write": 7,
+            "reason": 9,
+            "create": 6,
+            "media": 7,
+            "recall": 8
+          },
+          "speed": 1.12,
+          "price": 11,
+          "stability": 9,
+          "context": 10,
+          "modes": [
+            "cloud",
+            "local"
+          ],
+          "rhythm": [
+            1.2,
+            1,
+            0.9,
+            0.8
+          ]
+        }
+      ],
+      "tone": [
+        [
+          "晨风刚好适合练剑。",
+          "Perfect morning for fencing."
+        ],
+        [
+          "稳住，等她露出空隙。",
+          "Steady. Wait for the opening."
+        ],
+        [
+          "收剑，吃早饭。",
+          "Foil down. Breakfast time."
+        ]
+      ],
+      "story": {
+        "id": "mistral_large-bond-1",
+        "character": "mistral_large",
+        "affinity": 20,
+        "text": "早班铃响前，她和妹妹已经练完了七轮突刺。地板上只留下一串整齐的鞋印。",
+        "textEn": "Before the bell she and her sister finish seven rounds of lunges. An even line of footprints remains.",
+        "choices": [
+          {
+            "label": "量一量步幅",
+            "labelEn": "Measure the strides",
+            "affinity": 3,
+            "mood": 2,
+            "research": 1
+          },
+          {
+            "label": "一起去吃早饭",
+            "labelEn": "Join them for breakfast",
             "affinity": 4,
             "mood": 5,
             "research": 0

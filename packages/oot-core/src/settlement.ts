@@ -16,9 +16,9 @@ export function settlement(s:State,c:Content,j:Job){
  const contract=p?cityGrossCents(p,'pass',0,crm)/100:t.reward*(j.rewardFactor??1)*balance(c).rewardScale*(crm?1.2:1);
  const grossCents=p?cityGrossCents(p,tier,late,crm):0;
  const gross=p?grossCents/100:round(contract*multiplier*lateFactor);
- const penalty=p?penaltyOf(p)/100:round(t.reward*balance(c).rewardScale*.3);
+ const penalty=p?penaltyOf(p)/100:round(t.reward*balance(c).rewardScale*(j.handover?.kind==='legacy'&&j.handover.practice ? .1 : .3));
  const net=p?((tier==='fail'?-penaltyOf(p):grossCents)-Math.round(j.advance*100))/100:
-     tier==='fail'?round(-j.advance-t.reward*balance(c).rewardScale*.3):round(gross-j.advance);
+     tier==='fail'?round(-j.advance-penalty):round(gross-j.advance);
  const canRework=j.status==='review'&&tier==='fail'&&!j.reworked&&s.absoluteSlot<=j.deadline;
  return {tier,multiplier,...(j.handover?{rating,extra}:{}),late,lateFactor,contract:p?contract:round(contract),gross,advance:j.advance,net,penalty,canRework,
   canDeliver:j.status==='review'&&!canRework,reputation:tier==='excellent'?4:tier==='good'?2:tier==='pass'?1:-8};

@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "batch": "18b",
+  "wave": "0.19.0",
+  "assets": [
+    {
+      "file": "chibi/characters/gemini_hydrogen/back_3q.webp",
+      "bytes": 27474,
+      "sha256": "9bce97a37cd711c4910169c2c57ccdc3bf908df0271299aa6cf50aaaac0716e3",
+      "warmGroup": "actor:gemini_hydrogen"
+    },
+    {
+      "file": "chibi/characters/gemini_hydrogen/rest_3q.webp",
+      "bytes": 30954,
+      "sha256": "abb5f00e5f384d923d72095a893b63b491e3450a5394acfef492b821c68d1f82",
+      "warmGroup": "actor:gemini_hydrogen"
+    },
+    {
+      "file": "chibi/characters/gemini_hydrogen/rig.json",
+      "bytes": 3781,
+      "sha256": "2b9df5dfeebeee424e0a6d2235d718a5417c249b92914a0dd78bbc99836860a5",
+      "warmGroup": "actor:gemini_hydrogen"
+    },
+    {
+      "file": "chibi/characters/gemini_hydrogen/stand_3q.webp",
+      "bytes": 31974,
+      "sha256": "83d6acddf94b098758ad3ed6cdcef2cf558c77ab59b2c51b83d4d191f9c01e1f",
+      "warmGroup": "actor:gemini_hydrogen"
+    },
+    {
+      "file": "chibi/characters/gemini_hydrogen/walk_3q.webp",
+      "bytes": 33994,
+      "sha256": "4a549c1e47aab7fa96f2d1dc1c8bce0e1caac5f22e052fc6e3d3e9af9ceda054",
+      "warmGroup": "actor:gemini_hydrogen"
+    },
+    {
+      "file": "chibi/characters/gemini_hydrogen/work_front.webp",
+      "bytes": 31546,
+      "sha256": "af61dedffc9982584cbc86461ac0a4fa86e11f6f20c7f9e8aa762eca7773692c",
+      "warmGroup": "actor:gemini_hydrogen"
+    },
+    {
+      "file": "chibi/characters/glm_air/back_3q.webp",
+      "bytes": 34710,
+      "sha256": "5c20d72886a2bbb9e328454b0edb03830f01234b91cee06628528f02488af647",
+      "warmGroup": "actor:glm_air"
+    },
+    {
+      "file": "chibi/characters/glm_air/rest_3q.webp",
+      "bytes": 30774,
+      "sha256": "b23cc98e64c4f1f4593ca8cdb49a899763a56bc9707df2c0af589812a0e0519c",
+      "warmGroup": "actor:glm_air"
+    },
+    {
+      "file": "chibi/characters/glm_air/rig.json",
+      "bytes": 3761,
+      "sha256": "7fa3f142b7da731a1a19c77173f0b93b7593c7d9d1b9b3afce979472466303e1",
+      "warmGroup": "actor:glm_air"
+    },
+    {
+      "file": "chibi/characters/glm_air/stand_3q.webp",
+      "bytes": 34848,
+      "sha256": "a85e267a5aa98db303685b411d8a57d0fdbeaf013040bacea4d47802154ed05a",
+      "warmGroup": "actor:glm_air"
+    },
+    {
+      "file": "chibi/characters/glm_air/walk_3q.webp",
+      "bytes": 38742,
+      "sha256": "7f91fc65e0b7fcb69a33fc89d76bb7c093a3032d2878881b29f4478372766e43",
+      "warmGroup": "actor:glm_air"
+    },
+    {
+      "file": "chibi/characters/glm_air/work_front.webp",
+      "bytes": 35662,
+      "sha256": "f8e6d099ff74641443f98865176dacbcaa9560cfe73ca3f9cdaa73bf1002576c",
+      "warmGroup": "actor:glm_air"
+    },
+    {
+      "file": "chibi/characters/kimi_k2/back_3q.webp",
+      "bytes": 19108,
+      "sha256": "0b78267263568872f734213e5cdd8f409fdd12e3c48629d434cd502c2ad8085a",
+      "warmGroup": "actor:kimi_k2"
+    },
+    {
+      "file": "chibi/characters/kimi_k2/rest_3q.webp",
+      "bytes": 24856,
+      "sha256": "b65617f04aa2c74127ac813883e69bcace4442ad0dafb84986b09b403f38807f",
+      "warmGroup": "actor:kimi_k2"
+    },
+    {
+      "file": "chibi/characters/kimi_k2/rig.json",
+      "bytes": 3759,
+      "sha256": "f399548fe20b82c6b143d9aa1b5b143ead09177739b923242ebef5c37fd8a651",
+      "warmGroup": "actor:kimi_k2"
+    },
+    {
+      "file": "chibi/characters/kimi_k2/stand_3q.webp",
+      "bytes": 25462,
+      "sha256": "94e0d8b1afb32c04933ddf219b529b1fd4ef24b254e1d8de1acf610fb53ab925",
+      "warmGroup": "actor:kimi_k2"
+    },
+    {
+      "file": "chibi/characters/kimi_k2/walk_3q.webp",
+      "bytes": 27616,
+      "sha256": "615ada302d17ad9b3b6efab3c6da04a07246c3a45dcf0f700dff67afcb3f09c7",
+      "warmGroup": "actor:kimi_k2"
+    },
+    {
+      "file": "chibi/characters/kimi_k2/work_front.webp",
+      "bytes": 27868,
+      "sha256": "2e19d185c75a32d55fbc9bf4b49cb51b9ae5f8c78ade1b9078feda6e39610277",
+      "warmGroup": "actor:kimi_k2"
+    },
+    {
+      "file": "chibi/characters/mistral_large/back_3q.webp",
+      "bytes": 35254,
+      "sha256": "c6896c1d4a0b26d468075eae06995927ac36ca63c3250d4d3aef41d804be3310",
+      "warmGroup": "actor:mistral_large"
+    },
+    {
+      "file": "chibi/characters/mistral_large/rest_3q.webp",
+      "bytes": 42318,
+      "sha256": "0444b88c15dd340c48233df7e991a1f04b3ada91ab49ed4a10fe738676b12c9f",
+      "warmGroup": "actor:mistral_large"
+    },
+    {
+      "file": "chibi/characters/mistral_large/rig.json",
+      "bytes": 3763,
+      "sha256": "4bd2ffd4ae7787df28730007420720ce78e7e18b63f6944a7ac5ee38e913827b",
+      "warmGroup": "actor:mistral_large"
+    },
+    {
+      "file": "chibi/characters/mistral_large/stand_3q.webp",
+      "bytes": 44082,
+      "sha256": "be6f7fed829d5912214f65b5878b18abb58413029231b0fd31197f6f5636b4fd",
+      "warmGroup": "actor:mistral_large"
+    },
+    {
+      "file": "chibi/characters/mistral_large/walk_3q.webp",
+      "bytes": 45056,
+      "sha256": "fc196197e9529fcd65dfa28e4499f14e41ba06e722702dba8dec53b093bdf7fe",
+      "warmGroup": "actor:mistral_large"
+    },
+    {
+      "file": "chibi/characters/mistral_large/work_front.webp",
+      "bytes": 45380,
+      "sha256": "628eebb9a1a42a239d51792c65120693d1d5ee825d3948645f6f785eb875f981",
+      "warmGroup": "actor:mistral_large"
+    },
+    {
+      "file": "chibi/characters/qwen_coder/back_3q.webp",
+      "bytes": 23080,
+      "sha256": "8eb060e39562d2f51e51952ed6804eeb2560b7e07c992fcb21c7452a2c127d1f",
+      "warmGroup": "actor:qwen_coder"
+    },
+    {
+      "file": "chibi/characters/qwen_coder/rest_3q.webp",
+      "bytes": 23930,
+      "sha256": "3822ca6454f1585091cecd1764e0fd03a924abf717ef80a1e4658f8b7af0faf2",
+      "warmGroup": "actor:qwen_coder"
+    },
+    {
+      "file": "chibi/characters/qwen_coder/rig.json",
+      "bytes": 3762,
+      "sha256": "2252c7f7e43f9e680750d8721f8f5a87d3bc587afa1e401b0700b64ff5212124",
+      "warmGroup": "actor:qwen_coder"
+    },
+    {
+      "file": "chibi/characters/qwen_coder/stand_3q.webp",
+      "bytes": 26656,
+      "sha256": "6900d022b3285f73a3d377c74b3c5bb530676592edb986b8a5d837fa92da6619",
+      "warmGroup": "actor:qwen_coder"
+    },
+    {
+      "file": "chibi/characters/qwen_coder/walk_3q.webp",
+      "bytes": 29532,
+      "sha256": "7d73402e84a4ae1130fc117953bb499a7cf02ed93124167aabe6bbff8678fbb6",
+      "warmGroup": "actor:qwen_coder"
+    },
+    {
+      "file": "chibi/characters/qwen_coder/work_front.webp",
+      "bytes": 27498,
+      "sha256": "1815649e3e37a1c400816c0f5f1aa3617a20cb998efc8218e82b960153e227df",
+      "warmGroup": "actor:qwen_coder"
+    },
+    {
+      "file": "portraits/avatars/gemini_hydrogen.webp",
+      "bytes": 18696,
+      "sha256": "ccecc5844d6a9c439ea2ca5f033c9a24dcaec377bdaa8ae9606a35edea875a5a",
+      "warmGroup": "actor:gemini_hydrogen"
+    },
+    {
+      "file": "portraits/avatars/glm_air.webp",
+      "bytes": 20582,
+      "sha256": "43ab03471465b542ffd58cc2b7525ac167e84efbcad8ff3426862fd38a3b6841",
+      "warmGroup": "actor:glm_air"
+    },
+    {
+      "file": "portraits/avatars/kimi_k2.webp",
+      "bytes": 11988,
+      "sha256": "610b9cc66507c2a6b5f2a0968b239be43e53656dd1d1f5347fa6c385028146b0",
+      "warmGroup": "actor:kimi_k2"
+    },
+    {
+      "file": "portraits/avatars/mistral_large.webp",
+      "bytes": 21944,
+      "sha256": "63cfb9f39a53903a99533b86050a2403d84313bc840987470760737ffd8d1b34",
+      "warmGroup": "actor:mistral_large"
+    },
+    {
+      "file": "portraits/avatars/qwen_coder.webp",
+      "bytes": 14212,
+      "sha256": "0bb679ee12006c05a55dc2614e926f7d8a91cb54e5ee40ddd4d38a76f1aa82bd",
+      "warmGroup": "actor:qwen_coder"
+    },
+    {
+      "file": "portraits/base/gemini_hydrogen.webp",
+      "bytes": 79506,
+      "sha256": "54c463a26b69574ea303b4ba46eedcccce5aa1a394b0fb8515d21c20e0e22a21",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/base/glm_air.webp",
+      "bytes": 65926,
+      "sha256": "1a4afcd2f60c71ea35ec8731aefa7d2637567af97fe86c9d161a725ec95b7b33",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/base/kimi_k2.webp",
+      "bytes": 51996,
+      "sha256": "23a38c5d7de647e98de7a66cf6d6645e5762d6dd9204f4691546705aae843e6c",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/base/mistral_large.webp",
+      "bytes": 96800,
+      "sha256": "94dd2620eb685c3e2698171fa48f16be934ea87586e7d35a957fabb1803f8ec7",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/base/qwen_coder.webp",
+      "bytes": 44600,
+      "sha256": "d2ebfef09b7d34c912352acb43fe9427405bb23997615215259c1f82259b9c2b",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_hydrogen-drool.webp",
+      "bytes": 18990,
+      "sha256": "b2dd4d9934406b43ebea74675f9d0ab230154eebd249a6e1c1f12eebeb28946c",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_hydrogen-flustered.webp",
+      "bytes": 19052,
+      "sha256": "44224803aafa29f9da516213cbf39ba289cd0524bd2b03c5e080e2db75be4e4f",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_hydrogen-focused.webp",
+      "bytes": 19032,
+      "sha256": "33a9b727acf3b54c71d6e3b50d7c0443912c7da64d44fd50a16879514ecb55c8",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_hydrogen-happy.webp",
+      "bytes": 18752,
+      "sha256": "d7b90122fa8eb0f990f85e025931fe23d6ee1d02258ecdcacdcefaec2938a969",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_hydrogen-iron_basin.webp",
+      "bytes": 19448,
+      "sha256": "bb282748ba138f6c4246df4292703fb0ca129cf96b25b4d577250a6021c7e94f",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_hydrogen-smug.webp",
+      "bytes": 19872,
+      "sha256": "777a3e7c3301a6d1bda9eb78558d312287b539bcbe5136eedcdedd66e5a23fe3",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_hydrogen-speechless.webp",
+      "bytes": 18620,
+      "sha256": "37e672f2996c6a2e1b63b1a07c289f6378b179d2c1473a12739bf0f765c27f6a",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/glm_air-drool.webp",
+      "bytes": 20626,
+      "sha256": "63bb49130835a3716e0c05d12a8965d1a4e2b637829620e061ce2355ee1573ff",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/glm_air-flustered.webp",
+      "bytes": 20672,
+      "sha256": "d59ba58c49b09ee357bd295e6964f3e76e8aa5a6331cc71526af502fcab37407",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/glm_air-focused.webp",
+      "bytes": 20676,
+      "sha256": "f6f32ee35d8c7b2d880d2201fdbb59e02ef9789b80094da8deae105230d4465f",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/glm_air-happy.webp",
+      "bytes": 20352,
+      "sha256": "2891cac55ba762bf1cac36842c39db396c586bebe2d099e5b4af5a1d85214cbd",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/glm_air-iron_basin.webp",
+      "bytes": 20810,
+      "sha256": "0906536f011cb3630030b603434b0a88f30896a7b87f455b17484fd0c0a03dfc",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/glm_air-smug.webp",
+      "bytes": 20978,
+      "sha256": "3de59257185b407676e2c14418834020b9346b61c162ad750c457a8bc179ddd9",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/glm_air-speechless.webp",
+      "bytes": 20556,
+      "sha256": "3d8d393ad64d4f69f5b48e3ad6b3fe55662606e3fe8bb820600eb48ad1641dbc",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/kimi_k2-drool.webp",
+      "bytes": 12082,
+      "sha256": "e86bc36d49eb127653cef089d754b1d605ef6cf4998424732d0e2e8a3ed847ba",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/kimi_k2-flustered.webp",
+      "bytes": 12346,
+      "sha256": "3db4dd60e361dad4216719ca3b0725f93b72bbf174f5b1f66fc109d6cf41b88c",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/kimi_k2-focused.webp",
+      "bytes": 11758,
+      "sha256": "34fef246ac07599fed13934a7e1ab4bd0c7e65519e2df2e89b341e0839867df9",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/kimi_k2-happy.webp",
+      "bytes": 11614,
+      "sha256": "1f15bd692617e64d11188624c65211a6b37f1d1235abe2bb41fc71c8989bca45",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/kimi_k2-iron_basin.webp",
+      "bytes": 12602,
+      "sha256": "1fe941b828c426d12b3423635d3352c5acd994c108ce98c260873da8500fac3b",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/kimi_k2-smug.webp",
+      "bytes": 12046,
+      "sha256": "793c12a36f2e8233d6c05b03ba76d8d05f2d9226ece5866ea5ef2c281b8dba71",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/kimi_k2-speechless.webp",
+      "bytes": 11978,
+      "sha256": "22746a583c6f96f31797d30202ea421be469bc3d4f304eb8a609643a95253c14",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/mistral_large-drool.webp",
+      "bytes": 22236,
+      "sha256": "2ce16560ab2db9bf3ce14a68c3fe58e9982551a628a866fa7dc53d1a005935ee",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/mistral_large-flustered.webp",
+      "bytes": 21858,
+      "sha256": "3bdc827c64f265530971329d133973178579e4335dce4893225f5d8e1830c7d2",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/mistral_large-focused.webp",
+      "bytes": 21746,
+      "sha256": "900f0e38289f773684de77f5cbb605717a7dc1f28a62a75b9ba04d2fb64eb77e",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/mistral_large-happy.webp",
+      "bytes": 22090,
+      "sha256": "421fef18d36bbfa4c230a221512ede68ce1e9b01a6a5d8987ed0d821a24de05e",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/mistral_large-iron_basin.webp",
+      "bytes": 21840,
+      "sha256": "58dcc4ecedabefc7e0452335feb10f9508c290bf91ca0918052227610af5520a",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/mistral_large-smug.webp",
+      "bytes": 22052,
+      "sha256": "69940fb3b52a9f750112427252b9a6bee8f72d8f92cda50cbb6010abde659595",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/mistral_large-speechless.webp",
+      "bytes": 21674,
+      "sha256": "5be117a3b6f7dd85bf939dc025ec27ec77c53e73ec75b5a1ca5d006de13b3839",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/qwen_coder-drool.webp",
+      "bytes": 14436,
+      "sha256": "6cdf0009fa51a0d6e7ae1130a2d25a484f1ab2f2d97d92a5ab8b846f1d1f7fce",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/qwen_coder-flustered.webp",
+      "bytes": 14004,
+      "sha256": "735bceb20a71c8d4d44069500dd5879481afbbd816b39654c600e2a6a752e479",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/qwen_coder-focused.webp",
+      "bytes": 13976,
+      "sha256": "ab3707014ad8d9572966b31cbd42bcb229f12e79e84ab92b75e2bf1db538b362",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/qwen_coder-happy.webp",
+      "bytes": 14000,
+      "sha256": "ecddda2f6cb470112273809b1ccd077babe9b8f8737f8b4c9c5e7019767c5674",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/qwen_coder-iron_basin.webp",
+      "bytes": 14668,
+      "sha256": "7d6584c4f4a8ba0902c983c4fd505cc98714280019367a3e4fced4e2d937e6f7",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/qwen_coder-smug.webp",
+      "bytes": 14204,
+      "sha256": "c71317d893d740b7acc54423481d622068de6df4deac17f994912de6ae97c36b",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/qwen_coder-speechless.webp",
+      "bytes": 14138,
+      "sha256": "74392c922bda1173dac7ed755594fcfad80ddbeca6a337436ed825db0fe4b407",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/flagship/gemini_hydrogen.webp",
+      "bytes": 106432,
+      "sha256": "fca809f3f6e657f64b45fa33cf9f3c6b618f436f26ef963e47dee2d57d0cd5e5",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/flagship/glm_air.webp",
+      "bytes": 95290,
+      "sha256": "91005e044fd075bf71b3b3cf68328a2dc4c85bec10af61de3abfeed98d3657bf",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/flagship/kimi_k2.webp",
+      "bytes": 86718,
+      "sha256": "62788ff4f3c19a7f5b4abf405f3c03054261a85363c41af0b0e535fbfd15de02",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/flagship/mistral_large.webp",
+      "bytes": 131926,
+      "sha256": "1c61ba1b5ccb85d85e1d0a7acbb804432f24219995d53a069da1b5b3bb905823",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/flagship/qwen_coder.webp",
+      "bytes": 73800,
+      "sha256": "0d4b0b85334e845ef079c97815412215d6223d32a7506da64d609701bd868052",
+      "warmGroup": null
+    }
+  ],
+  "appearances": {
+    "gemini_hydrogen": {
+      "stand_3q": "chibi/characters/gemini_hydrogen/stand_3q.webp",
+      "walk_3q": "chibi/characters/gemini_hydrogen/walk_3q.webp",
+      "back_3q": "chibi/characters/gemini_hydrogen/back_3q.webp",
+      "work_front": "chibi/characters/gemini_hydrogen/work_front.webp",
+      "rest_3q": "chibi/characters/gemini_hydrogen/rest_3q.webp",
+      "base": "portraits/base/gemini_hydrogen.webp",
+      "flagship": "portraits/flagship/gemini_hydrogen.webp",
+      "avatar": "portraits/avatars/gemini_hydrogen.webp",
+      "happy": "portraits/expressions/gemini_hydrogen-happy.webp",
+      "flustered": "portraits/expressions/gemini_hydrogen-flustered.webp",
+      "focused": "portraits/expressions/gemini_hydrogen-focused.webp",
+      "smug": "portraits/expressions/gemini_hydrogen-smug.webp",
+      "speechless": "portraits/expressions/gemini_hydrogen-speechless.webp",
+      "iron_basin": "portraits/expressions/gemini_hydrogen-iron_basin.webp",
+      "drool": "portraits/expressions/gemini_hydrogen-drool.webp",
+      "rig": "chibi/characters/gemini_hydrogen/rig.json"
+    },
+    "qwen_coder": {
+      "stand_3q": "chibi/characters/qwen_coder/stand_3q.webp",
+      "walk_3q": "chibi/characters/qwen_coder/walk_3q.webp",
+      "back_3q": "chibi/characters/qwen_coder/back_3q.webp",
+      "work_front": "chibi/characters/qwen_coder/work_front.webp",
+      "rest_3q": "chibi/characters/qwen_coder/rest_3q.webp",
+      "base": "portraits/base/qwen_coder.webp",
+      "flagship": "portraits/flagship/qwen_coder.webp",
+      "avatar": "portraits/avatars/qwen_coder.webp",
+      "happy": "portraits/expressions/qwen_coder-happy.webp",
+      "flustered": "portraits/expressions/qwen_coder-flustered.webp",
+      "focused": "portraits/expressions/qwen_coder-focused.webp",
+      "smug": "portraits/expressions/qwen_coder-smug.webp",
+      "speechless": "portraits/expressions/qwen_coder-speechless.webp",
+      "iron_basin": "portraits/expressions/qwen_coder-iron_basin.webp",
+      "drool": "portraits/expressions/qwen_coder-drool.webp",
+      "rig": "chibi/characters/qwen_coder/rig.json"
+    },
+    "kimi_k2": {
+      "stand_3q": "chibi/characters/kimi_k2/stand_3q.webp",
+      "walk_3q": "chibi/characters/kimi_k2/walk_3q.webp",
+      "back_3q": "chibi/characters/kimi_k2/back_3q.webp",
+      "work_front": "chibi/characters/kimi_k2/work_front.webp",
+      "rest_3q": "chibi/characters/kimi_k2/rest_3q.webp",
+      "base": "portraits/base/kimi_k2.webp",
+      "flagship": "portraits/flagship/kimi_k2.webp",
+      "avatar": "portraits/avatars/kimi_k2.webp",
+      "happy": "portraits/expressions/kimi_k2-happy.webp",
+      "flustered": "portraits/expressions/kimi_k2-flustered.webp",
+      "focused": "portraits/expressions/kimi_k2-focused.webp",
+      "smug": "portraits/expressions/kimi_k2-smug.webp",
+      "speechless": "portraits/expressions/kimi_k2-speechless.webp",
+      "iron_basin": "portraits/expressions/kimi_k2-iron_basin.webp",
+      "drool": "portraits/expressions/kimi_k2-drool.webp",
+      "rig": "chibi/characters/kimi_k2/rig.json"
+    },
+    "glm_air": {
+      "stand_3q": "chibi/characters/glm_air/stand_3q.webp",
+      "walk_3q": "chibi/characters/glm_air/walk_3q.webp",
+      "back_3q": "chibi/characters/glm_air/back_3q.webp",
+      "work_front": "chibi/characters/glm_air/work_front.webp",
+      "rest_3q": "chibi/characters/glm_air/rest_3q.webp",
+      "base": "portraits/base/glm_air.webp",
+      "flagship": "portraits/flagship/glm_air.webp",
+      "avatar": "portraits/avatars/glm_air.webp",
+      "happy": "portraits/expressions/glm_air-happy.webp",
+      "flustered": "portraits/expressions/glm_air-flustered.webp",
+      "focused": "portraits/expressions/glm_air-focused.webp",
+      "smug": "portraits/expressions/glm_air-smug.webp",
+      "speechless": "portraits/expressions/glm_air-speechless.webp",
+      "iron_basin": "portraits/expressions/glm_air-iron_basin.webp",
+      "drool": "portraits/expressions/glm_air-drool.webp",
+      "rig": "chibi/characters/glm_air/rig.json"
+    },
+    "mistral_large": {
+      "stand_3q": "chibi/characters/mistral_large/stand_3q.webp",
+      "walk_3q": "chibi/characters/mistral_large/walk_3q.webp",
+      "back_3q": "chibi/characters/mistral_large/back_3q.webp",
+      "work_front": "chibi/characters/mistral_large/work_front.webp",
+      "rest_3q": "chibi/characters/mistral_large/rest_3q.webp",
+      "base": "portraits/base/mistral_large.webp",
+      "flagship": "portraits/flagship/mistral_large.webp",
+      "avatar": "portraits/avatars/mistral_large.webp",
+      "happy": "portraits/expressions/mistral_large-happy.webp",
+      "flustered": "portraits/expressions/mistral_large-flustered.webp",
+      "focused": "portraits/expressions/mistral_large-focused.webp",
+      "smug": "portraits/expressions/mistral_large-smug.webp",
+      "speechless": "portraits/expressions/mistral_large-speechless.webp",
+      "iron_basin": "portraits/expressions/mistral_large-iron_basin.webp",
+      "drool": "portraits/expressions/mistral_large-drool.webp",
+      "rig": "chibi/characters/mistral_large/rig.json"
+    }
+  },
+  "states": [
+    "avatar",
+    "happy",
+    "flustered",
+    "focused",
+    "smug",
+    "speechless",
+    "iron_basin",
+    "drool"
+  ],
+  "poses": [
+    "stand_3q",
+    "walk_3q",
+    "back_3q",
+    "work_front",
+    "rest_3q"
+  ],
+  "deskCalibration": {
+    "pose": "work_front",
+    "desks": [
+      "dual-coder",
+      "ergo-creative",
+      "focus-pod"
+    ],
+    "coordinateSystem": "furniture-texture-px",
+    "texturePixelsPerWorldUnit": 2,
+    "originPx": [
+      280,
+      400
+    ],
+    "alignActorRowPx": 370,
+    "toFurnitureRowPx": 224,
+    "actorCenterX": 280,
+    "extraXByDeskAndLook": {}
+  }
+}

@@ -4,7 +4,7 @@ import {weekendBan,creditDelivery,phaseSwap,startPhase,startStudioWeek,closeStud
 import {affinityStage,hungerChange,morningNotes,ordinaryIncident,resolveIncident,expireIncident,remember} from './m7-life.js';
 import {observeRest} from './city/weekly.js';
 
-import {activate,effectiveTerms,reworkOf,penaltyOf,applyPhaseTerms,checkDeployment} from './city/contract.js';
+import {activate,effectiveTerms,reworkOf,applyPhaseTerms,checkDeployment} from './city/contract.js';
 import {dispatchCity} from './city/tender.js';
 import {enterCity,resolveMarket,finishDelivery} from './city/market.js';
 import {observeFallback,respondFallback,chapterOffers} from './chapter-goal.js';
@@ -13,7 +13,8 @@ import { mix, xorshift32 } from './city/rng.js';
 import { cloneJob, publicCampaign, publicCatalog, publicJob, publicSkills } from './city/clone.js';
 import { parseCity } from './city/preview.js';
 import {parseOffice,applyOffice,reserveOffice,reserveClarification,officeView} from './office.js';
-import { initialCampaign, cloneCampaign, effectiveVersion, parseCampaign, applyCampaign, tickCampaign, actorScene, owns, clarifyChance, clarifyRoll, livingView } from './campaign.js';
+import {beginCareer,careerView,parseCareer,starTokens,type CareerCommand} from './career.js';
+import { initialCampaign,newRelation, cloneCampaign, effectiveVersion, parseCampaign, applyCampaign, tickCampaign, actorScene, owns, clarifyChance, clarifyRoll, livingView } from './campaign.js';
 import { deadlineAfterWorkSlots } from './clock.js';
 import { balance, crisis, liquidCash, moodAfterSleep, fatigueFactor } from './economy.js';
 import { eligible, applyEffects } from './events.js';
@@ -21,7 +22,7 @@ import { engineVersion } from './version.js';
 import { estimateResources, scheduleWork, releaseSlot } from './city/scheduler.js';
 import { availability, restEligible } from './city/availability.js';
 import { settlement } from './settlement.js';
-import {challengeAllows} from './finale.js';
+import {challengeAllows,endingReady} from './finale.js';
 import {postedJob} from './jobs.js';
 import {postHandover,lockRoute,seal,handoverDelivery,resetAudit} from './handover.js';
 import {requestScan,checkScans,handoverCard} from './scan.js';
@@ -52,7 +53,8 @@ function refill(s: State, c: Content) {
         const starters=c.campaign?.starterJobs;
         const pool=c.commissions.filter(t=>!t.offerOnly&&(t.minChapter??0)<=(s.campaign?.chapter??0)&&(!(starters&&(s.campaign?.chapter??0)===0)||starters.includes(t.id)));
         const roll=draw(s,'board');
-        const opening=s.absoluteSlot===0&&(s.campaign?.chapter??0)===0?c.campaign?.openingJobs?.[n]:undefined;
+        const media=s.campaign?.career?.origin==='spectrum'?['video','poster'][n]:undefined;
+        const opening=s.absoluteSlot===0&&(s.campaign?.chapter??0)===0?media??c.campaign?.openingJobs?.[n]:undefined;
         const t = opening?c.commissions.find(t=>t.id===opening)!:pool[Math.floor(roll * pool.length)]!;
         s.jobs.push(postedJob(t,`${s.absoluteSlot}-${n}`,s.absoluteSlot));
     }
@@ -65,9 +67,15 @@ export function createInitialState(c: Content, seed = 1): State {
 
 /** A migration restores the clock and chapter before spending the five opening draws. */
 export function dealInitialBoard(s: State, c: Content) {
-    if (s.jobs.length === 0) refill(s, c);
+    if (s.jobs.length === 0){
+        refill(s,c);
+        if(s.campaign?.career&&s.absoluteSlot===0)postHandover(s,c);
+    }
 }
 export function createStateBase(c: Content, seed: number): State {
+    return buildState(c,seed);
+}
+function buildState(c:Content,seed:number,previous?:State,cmd?:CareerCommand):State {
     requireRule(Number.isSafeInteger(seed) && seed >= 0 && seed <= 0xffffffff, 'INVALID_SEED');
     requireRule(c.versions.length > 0 && c.commissions.length > 0, 'EMPTY_CONTENT');
     const b = balance(c);
@@ -75,13 +83,19 @@ export function createStateBase(c: Content, seed: number): State {
     for (const stream of ['board', 'event', 'quality'] as const)
         state.rng[stream] = mix(state.rng[stream]);
     if (c.campaign) {state.campaign = initialCampaign(c);state.campaign.clarifyRng=mix(seed ^ 0x49feab21);
-        if(c.campaign.families){state.campaign.runRosterIds=Object.keys(c.campaign.families.familyId);startDuty(state);}
+        if(c.campaign.origins)beginCareer(state,c,newRelation,previous,cmd);
+        else if(c.campaign.families)state.campaign.runRosterIds=Object.keys(c.campaign.families.familyId);
+        if(c.campaign.families)startDuty(state);
         if(c.campaign.expansion)state.campaign.incidentRng=mix(seed ^ 0x7151a001);}
     return state;
 }
 const active = (j: Job) => j.status==='pre-review'||j.status==='hotspot'||j.status === 'working' || j.status === 'accepted' || j.status === 'review' || j.status === 'waiting';
 function version(c: Content, a: Actor, s?: State, mode?: Member['mode']): Version { return s ? effectiveVersion(s, c, a, mode) : c.versions.find(v => v.id === a.version)!; }
-function breach(s: State, c: Content, j: Job) { const p=effectiveTerms(j,j.phase,c); money(s, -j.advance - (p?penaltyOf(p)/100:c.commissions.find(t => t.id === j.template)!.reward * balance(c).rewardScale * 0.3), `breach:${j.id}`); j.status = 'breached'; s.reputation = Math.max(0, s.reputation - 8); }
+function breach(s: State, c: Content, j: Job) {
+    money(s, -j.advance - settlement(s,c,j).penalty, `breach:${j.id}`);
+    j.status = 'breached';
+    s.reputation = Math.max(0, s.reputation - 8);
+}
 function finishCrewSlot(s:State,c:Content,worked:Set<string>){
     for (const id of s.overtime) {
         const a = s.actors.find(a => a.id === id)!;
@@ -122,7 +136,7 @@ function finishCrewSlot(s:State,c:Content,worked:Set<string>){
     s.pending = null;
 }
 function refreshQuota(s:State,c:Content){
-        s.quota = (s.absoluteSlot >= 8 ? balance(c).upgradedQuota : balance(c).dailyQuota) + (owns(s,'tokenbank') ? Math.floor(s.quota*.2) : 0) + [0,120,300][s.campaign?.subscription ?? 0]!;
+        s.quota = starTokens(s) + (s.absoluteSlot >= 8 ? balance(c).upgradedQuota : balance(c).dailyQuota) + (owns(s,'tokenbank') ? Math.floor(s.quota*.2) : 0) + [0,120,300][s.campaign?.subscription ?? 0]!;
 }
 /** For a detached planning copy only. No quality, event, board, or market draws. */
 export function projectCrewSlot(s:State,c:Content){
@@ -192,6 +206,7 @@ function parse(input: unknown): Command {
     const tag=Object.getOwnPropertyDescriptor(v,'type');
     requireRule(tag?.enumerable&&'value' in tag,'INVALID_COMMAND');
     const t:unknown = tag.value;
+    if(t==='career')return parseCareer(v);
     if(t==='staff')return parseStaff(v);
     if (t === 'city') return parseCity(v);
     requireRule(typeof t === 'string' && ['seal','reset-audit','deep-scan','office', 'scope', 'campaign', 'overtime', 'restart', 'loan', 'repay', 'advance', 'choose', 'buy', 'accept', 'reject', 'deliver', 'rework', 'clarify', 'respond', 'assign'].includes(t), 'UNSUPPORTED_COMMAND');
@@ -276,8 +291,8 @@ export function checkedCommand(original:State,input:unknown,c:Content){
 }
 // Incomplete drafts use the same gates without synthesizing a dispatchable command.
 export function checkCommandState(original:State,cmd:Command|{type:'city'},c:Content){
-    requireRule(!original.bankrupt || cmd.type === 'restart', 'BANKRUPT');
-    requireRule(!original.campaign?.finale?.ending || original.campaign.finale.endless || (cmd.type==='campaign' && ['endless','visit'].includes(cmd.action)), 'ENDING_FINISHED');
+    requireRule(!original.bankrupt || cmd.type === 'restart' || cmd.type==='career', 'BANKRUPT');
+    requireRule(!original.campaign?.finale?.ending || original.campaign.finale.endless || cmd.type==='career' || (cmd.type==='campaign' && ['endless','visit'].includes(cmd.action)), 'ENDING_FINISHED');
     requireRule(original.engineVersion === engineVersion && original.contentVersion === c.version, 'VERSION_MISMATCH');
     requireRule(!original.pending || cmd.type === 'choose', 'PENDING_CHOICE');
 }
@@ -285,6 +300,12 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
     const events: DomainEvent[] = [];
     try {
         const cmd = checkedCommand(original,input,c);
+        if(cmd.type==='career'||(cmd.type==='restart'&&c.campaign?.origins)){
+            if(cmd.type==='restart')requireRule(original.bankrupt,'NOT_BANKRUPT');
+            const fresh=buildState(c,original.seed,original,cmd.type==='career'?cmd:undefined);
+            dealInitialBoard(fresh,c);
+            return {state:fresh,events:[{type:'Restarted',message:'周目已记入编年史，新工坊开张'}],error:null};
+        }
         if (cmd.type === 'restart') {
             requireRule(original.bankrupt, 'NOT_BANKRUPT');
             const fresh = createInitialState(c, original.seed);
@@ -359,7 +380,7 @@ export function dispatchCommand(original: State, input: unknown, c: Content): Re
             s.overtime.push(cmd.character);
         }
         else if (cmd.type === 'loan') {
-            requireRule(s.loan + cmd.amount <= balance(c).loanLimit, 'LOAN_LIMIT');
+            requireRule(s.loan + cmd.amount <= (s.campaign?.career?.iron?0:balance(c).loanLimit), 'LOAN_LIMIT');
             s.loan += cmd.amount;
             money(s, cmd.amount, 'loan');
             const week = Math.floor(s.absoluteSlot / 28);
@@ -523,7 +544,8 @@ export function getViewModel(s: State, c: Content, directory:'all'|'active'='all
     return {
         ...chapterOffers(s,c),
         living:livingView(s,c), office:officeView(s,c), projects:projectViews(s,c), chapterGoal:chapterGoal(s,c), possibleStops,
-        staff:staffView(s,c),
+        endingChoices:s.campaign?.finale?['independent','acquired','open-source','warm-shop','paperclip'].filter(id=>endingReady(s,c,id)):[],
+        staff:staffView(s,c),career:careerView(s,c),loanLimit:s.campaign?.career?.iron?0:balance(c).loanLimit,
         campaign:s.campaign ? publicCampaign(s.campaign) : null,
         harnessQuotes:c.campaign?.studio?.harnesses.map(h=>harnessQuote(s,h))??[],
         catalog:c.campaign ? publicCatalog(c.campaign,c.versions) : null,

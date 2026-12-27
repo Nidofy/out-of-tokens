@@ -15,10 +15,11 @@ export interface AppearanceVisualSpec {
 export const appearances:Record<string,AppearanceVisualSpec>=table.byAppearanceId;
 export function appearanceId(view:GameView,id:string){
     if(id==='gpt')return view.campaign?.duty&&!view.campaign.duty.dragon?'gpt_astra_star':'gpt_astra_dragon';
-    return id+'_base';
+    return id+(view.campaign?.duty?.academy?.includes(id)?'_academy':'_base');
 }
 export function rigId(view:GameView,id:string){
-    return appearanceId(view,id)==='gpt_astra_star'?'gpt_astra_star':id;
+    const key=appearanceId(view,id);
+    return key==='gpt_astra_star'||key.endsWith('_academy')?key:id;
 }
 export function outfit(view:GameView,id:string){
     const version=view.actors.find(a=>a.id===id)?.version;

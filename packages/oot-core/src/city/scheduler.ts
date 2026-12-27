@@ -252,7 +252,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
             const delivered = Math.min(units, Math.max(0, j.work - j.progress));
             j.progress = round(j.progress + delivered);
             j.weighted = round(j.weighted + delivered * matching);
-            if (execution && !execution.projection && m.role === 'worker' && execution.quality() < 0.25 * (demo?1:defectStudy(s,a.id)) * (owns(s, 'rag') ? 1 - .25 * (toolReady ? 2 : 1) : 1) * (owns(s, 'search') && tRecall(c, j) ? 1 - .2 * (toolReady ? 2 : 1) : 1) * (1 - v.stability / 10) * (energy === 0.6 ? 1.5 : 1) * (overloaded ? 1.5 : 1) * (station.station==='ergo-creative'&&['media','design','write'].includes(c.commissions.find(x=>x.id===j.template)!.category??'')?.85:1))
+            if (execution && !execution.projection && m.role === 'worker' && execution.quality() < 0.25 * (demo?1:defectStudy(s,a.id,c.commissions.find(x=>x.id===j.template)?.category)) * (owns(s, 'rag') ? 1 - .25 * (toolReady ? 2 : 1) : 1) * (owns(s, 'search') && tRecall(c, j) ? 1 - .2 * (toolReady ? 2 : 1) : 1) * (1 - v.stability / 10) * (energy === 0.6 ? 1.5 : 1) * (overloaded ? 1.5 : 1) * (station.station==='ergo-creative'&&['media','design','write'].includes(c.commissions.find(x=>x.id===j.template)!.category??'')?.85:1))
                 { if(defectGuard>0)defectGuard--;else j.defects++; }
         }
         if ((execution||quote) && m.role === 'reviewer') {

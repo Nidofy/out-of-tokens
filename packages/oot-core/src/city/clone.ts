@@ -47,6 +47,7 @@ function record<T,U>(source:Record<string,T>, copy:(v:T)=>U): Record<string,U> {
 export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng'|'lessonRng'|'incidentRng'|'city'|'fallback'> {
     const f=p.finale, office=p.office;
     return {
+        ...(p.career?{career:copyTree(p.career)}:{}),
         ...(p.duty?{duty:copyTree(p.duty)}:{}),
         ...(p.runRosterIds?{runRosterIds:[...p.runRosterIds]}:{}),
         ...(p.invitations?{invitations:[...p.invitations]}:{}),

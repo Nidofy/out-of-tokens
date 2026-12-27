@@ -1,4 +1,5 @@
 import type {GameView} from 'oot-platform';
+import {canInvite} from 'oot-core';
 import type {Version} from 'oot-core';
 export const characterPosters:Record<string,{sWord:string;themeColor:string;tagline:[string,string];mirror:boolean;invertedGag?:boolean}>={
  bluewhale:{sWord:'Smile',themeColor:'#3B6EA8',tagline:['开源车库的解题担当','A little code, a little logic.'],mirror:false},
@@ -16,6 +17,16 @@ export const characterPosters:Record<string,{sWord:string;themeColor:string;tagl
 };
 export const castPosters:typeof characterPosters={
  ...characterPosters,
+ gpt_luna:{"sWord":"Moonrise","themeColor":"#725998","tagline":["为长夜故事留一盏灯","A light for late-night stories."],"mirror":false},
+ gpt_terra:{"sWord":"Compass","themeColor":"#516c4c","tagline":["把整组人的工期画在白板上","Maps the whole team’s schedule."],"mirror":false},
+ claude_fable:{"sWord":"Folio","themeColor":"#a46040","tagline":["逐字核对故事里的每句承诺","Checks every promise in the story."],"mirror":false},
+ claude_haiku:{"sWord":"Verse","themeColor":"#985d63","tagline":["短句也能问到关键","A short question gets to the point."],"mirror":false},
+ gemini_helium:{"sWord":"Lift","themeColor":"#437f95","tagline":["用一束晨光点亮首帧","First light for the first frame."],"mirror":false},
+ gemini_hydrogen:{"sWord":"Prism","themeColor":"#5d62ac","tagline":["三位姐姐，三种解题思路","Three sisters, three approaches."],"mirror":false},
+ qwen_coder:{"sWord":"Check","themeColor":"#5257ac","tagline":["把接口逐项勾掉","Checks each interface field."],"mirror":false},
+ kimi_k2:{"sWord":"Index","themeColor":"#566694","tagline":["记得旧书里的每个名字","Never loses a name in the margins."],"mirror":false},
+ glm_air:{"sWord":"Control","themeColor":"#347b74","tagline":["两张便签做一组对照","One change per experiment."],"mirror":false},
+ mistral_large:{"sWord":"Parry","themeColor":"#92544a","tagline":["等待最好的出剑时机","Waits for an opening."],"mirror":false},
  gpt_sol:{sWord:'Sunny',themeColor:'#278469',tagline:['一口气做完小订单','Small briefs, quick turnarounds.'],mirror:false},
  claude_opus:{sWord:'Source',themeColor:'#994f39',tagline:['结论要追得到出处','Trace every claim to its source.'],mirror:false},
  gemini_neon:{sWord:'Spectrum',themeColor:'#5754aa',tagline:['深蓝幕布后的剪辑师','An editor behind a midnight curtain.'],mirror:false},
@@ -36,11 +47,21 @@ export function versionDelta(preview:Version,baseline:Version){
  return {price:delta(preview.price,baseline.price),speed:delta(preview.speed,baseline.speed),stability:delta(preview.stability,baseline.stability),context:delta(preview.context,baseline.context),skills:Object.fromEntries(Object.keys(baseline.skills).map(k=>[k,delta(preview.skills[k as keyof Version['skills']],baseline.skills[k as keyof Version['skills']])])) as Version['skills']};
 }
 export function recruitmentBlock(view:Pick<GameView,'actors'|'cash'|'reputation'|'campaign'>,recruit:{character:string;minChapter?:number;cost:number;reputation:number},locked=false){
- return view.actors.some(a=>a.id===recruit.character)?'recruited':locked?'locked':(view.campaign?.chapter??0)<(recruit.minChapter??0)?'chapter':view.cash<recruit.cost?'cash':view.reputation<recruit.reputation&&!view.campaign?.invitations?.includes(recruit.character)?'reputation':null;
+ return view.actors.some(a=>a.id===recruit.character)?'recruited':view.campaign&&!canInvite(view.campaign,recruit.character)?'roster':locked?'locked':(view.campaign?.chapter??0)<(recruit.minChapter??0)?'chapter':view.cash<recruit.cost?'cash':view.reputation<recruit.reputation&&!(view.campaign?.career&&view.campaign.chapter>=3)&&!view.campaign?.invitations?.includes(recruit.character)?'reputation':null;
 }
-export const recruitmentReasons={recruited:['已入驻','Recruited'],locked:['请先处理当前状态','Resolve the current state first'],chapter:['章节未开放','Chapter not unlocked'],cash:['现金不足','Not enough cash'],reputation:['声望不足','Not enough reputation']} as const;
+export const recruitmentReasons={roster:['本局名册外，进入无尽后可邀','Outside this roster. Available in Endless.'],recruited:['已入驻','Recruited'],locked:['请先处理当前状态','Resolve the current state first'],chapter:['章节未开放','Chapter not unlocked'],cash:['现金不足','Not enough cash'],reputation:['声望不足','Not enough reputation']} as const;
 // Editorial copy based on GDD §5.4; traits here do not grant mechanical bonuses.
 export const characterProfiles:Record<string,[string,string]>={
+ gpt_luna:["她总在夜深时给结尾换一个动词。需要安静推敲的文案，可以留给 Luna。","Luna rewrites the last verb after dark. Leave her a brief that rewards a patient second draft."],
+ gpt_terra:["她让家人各守一块白板。带另一位 GPT 同门一起规划大单，可少算一人的沟通负担。","When Terra plans a job with another GPT teammate, one person is exempt from coordination overhead."],
+ claude_fable:["她把审批意见写成寓言，最后一页留给 Haiku 练习把模糊的要求问清。","She writes review notes as fables. Haiku uses the final page to practice asking clients the right questions."],
+ claude_haiku:["她总带着十七字便签。跟着 Opus 或 Fable 学习后，问错一次还有机会省点力气。","Her notes are seventeen syllables long. A lesson from Opus or Fable helps her recover energy after a missed question."],
+ gemini_helium:["一张草稿也能让她搭出小舞台。她教 Hydrogen 在开场的第一槽加快进度。","She builds tiny stages from sketches. Hydrogen learns how to give the opening shift an extra burst of speed."],
+ gemini_hydrogen:["她把镜头对准三位老师。Neon 教她排错，Carbon 打磨成片，Helium 教她抢先开工。","She studies debugging with Neon, media polish with Carbon and fast starts with Helium."],
+ qwen_coder:["她用彩笔标出客户没说完的话。跟 Qwen 同班学习后，开发单少吃一条遗漏的扣分。","She highlights the gaps in client briefs. A lesson from Qwen offsets one missing requirement in development work."],
+ kimi_k2:["她把每个长卷编上索引。和 Kimi 共同研读能多记住两格上下文。","She indexes every volume. Reading with Kimi adds two points of context."],
+ glm_air:["她在图书馆把昨天和今天的笔记并排放好。跟 GLM 学过后，每周两次自习有额外收获。","She studies yesterday’s and today’s notes side by side. GLM’s lesson rewards her first two study sessions each week."],
+ mistral_large:["她习惯清晨试剑。和 Flash 一起训练，可以把更快的起手式传给妹妹。","She practices at dawn. Training with Mistral Flash passes on a faster opening move."],
  gpt_sol:['她把短单记在手腕的便签上。姐姐教她先把交付物念一遍，跑得再快也能记得终点。','She keeps quick jobs on her wrist. Her sister taught her to read the deliverables aloud before sprinting.'],
  claude_opus:['她的书签按论据排列。审校到最后一行，才肯在报告上签字。','Her bookmarks are indexed by evidence. She signs a report only after checking its last line.'],
  gemini_neon:['预演中最安静的那一个，能从一帧跳动里发现素材的破绽。','Quiet in rehearsal, she can spot a broken transition in a single frame.'],

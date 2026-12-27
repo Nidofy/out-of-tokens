@@ -10,6 +10,7 @@ export {settlement} from './settlement.js';
 
 export * from './office.js';
 export * from './studio.js';
+export * from './career.js';
 export {startDuty,dutyLimit,staffView,teacher,onDuty} from './staff.js';
 export type {Families,Lesson,Duty,StaffCommand} from './staff.js';
 export type {HandoverContent,Handover,AuditRoute,Hotspot,Scan} from './handover.js';

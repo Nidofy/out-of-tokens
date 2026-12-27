@@ -947,7 +947,8 @@ export function AlphaApp(){
       />:<SecondaryFallbackSurface status={secondaryState.status} english={english} onRetry={retrySecondary} onCancel={closeHub} cancelLabel={tr('关闭面板','Close panel')}/>
      ):(
       secondary?<secondary.JournalHub cityActive={cityActive} view={view} english={english} locked={locked} tab={journalTab} setTab={setJournalTab}
-       send={cmd=>cmd.type==='campaign'&&cmd.action==='bid'&&hasActiveCity()?Promise.resolve(false):send(cmd)}
+       openActor={openDirectActor} send={cmd=>cmd.type==='career'?game.requestRestart(()=>{clearTransientState();setJournalTab('chronicle');closeHub();},cmd):
+        cmd.type==='campaign'&&cmd.action==='bid'&&hasActiveCity()?Promise.resolve(false):send(cmd)}
        hideTabs previewActivity={previewAct} finance={financeExplanation??game.session.explainFinance()} experienceView={experienceView} suppressVignettes={urgentPriorityActive}/>:<SecondaryFallbackSurface status={secondaryState.status} english={english} onRetry={retrySecondary} onCancel={closeHub} cancelLabel={tr('关闭面板','Close panel')}/>
      )}
     </StageHubShell>
@@ -1114,8 +1115,9 @@ export function AlphaApp(){
     {secondary?(
      <>
       <p>{tr('工作室资金已低于破产底线。你可以保留部分创始人经验并开启新的一轮经营，或者载入更早期的手动存档调整策略。','Studio funds dropped below the bankruptcy floor. Restart with founder experience or load an earlier manual save.')}</p>
+      {view.career&&<secondary.Graduate view={view} english={english} locked={busy} send={cmd=>game.requestRestart(clearTransientState,cmd)}/>}
       <div class="button-row">
-       <button class="primary" disabled={busy} onClick={()=>game.requestRestart(clearTransientState)}>{tr('继承经验重开','Restart with founder experience')}</button>
+       <button class="primary" disabled={busy} onClick={()=>void game.requestRestart(clearTransientState)}>{tr('继承经验重开','Restart with founder experience')}</button>
        <button disabled={busy} onClick={()=>openSavesModal()}>{tr('打开存档列表','Open saves')}</button>
       </div>
      </>

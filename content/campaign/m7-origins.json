@@ -1,0 +1,167 @@
+[
+  {
+    "id": "garage",
+    "name": "开源车库联盟",
+    "nameEn": "Open Garage",
+    "xp": 0,
+    "cash": 5000,
+    "initial": [
+      "bluewhale",
+      "qwen",
+      "llama",
+      "mistral"
+    ],
+    "roster": [
+      "bluewhale",
+      "qwen",
+      "llama",
+      "mistral",
+      "gpt",
+      "kimi",
+      "claude",
+      "gemini",
+      "gemini_neon",
+      "minimax",
+      "seedance",
+      "glm",
+      "gpt_sol",
+      "claude_opus",
+      "bluewhale_flash",
+      "qwen_coder"
+    ],
+    "hook": "本地算力 120。先分配电脑桌，再决定是否添置静音节点。",
+    "hookEn": "120 local compute. Assign desks before deciding on a quiet node."
+  },
+  {
+    "id": "star",
+    "name": "星结先锋分部",
+    "nameEn": "Star Knot Studio",
+    "xp": 12,
+    "cash": 5000,
+    "initial": [
+      "gpt",
+      "gpt_sol",
+      "bluewhale_flash",
+      "qwen_coder"
+    ],
+    "roster": [
+      "gpt",
+      "gpt_sol",
+      "bluewhale_flash",
+      "qwen_coder",
+      "bluewhale",
+      "qwen",
+      "kimi",
+      "gpt_luna",
+      "gpt_terra",
+      "claude",
+      "claude_haiku",
+      "claude_opus",
+      "gemini",
+      "gemini_neon",
+      "minimax",
+      "seedance"
+    ],
+    "hook": "Sol 预装 DSH 省流管线。每天免费额度额外 +120 T。",
+    "hookEn": "Sol starts with DSH. Receive 120 extra cloud tokens daily."
+  },
+  {
+    "id": "audit",
+    "name": "古典星芒审计所",
+    "nameEn": "Starlight Auditors",
+    "xp": 15,
+    "cash": 5000,
+    "initial": [
+      "claude_opus",
+      "claude_haiku",
+      "kimi",
+      "glm_air"
+    ],
+    "roster": [
+      "claude_opus",
+      "claude_haiku",
+      "kimi",
+      "glm_air",
+      "claude",
+      "claude_fable",
+      "kimi_k2",
+      "glm",
+      "qwen",
+      "bluewhale",
+      "gpt",
+      "gemini",
+      "gemini_neon",
+      "grok",
+      "minimax",
+      "seedance"
+    ],
+    "hook": "自带解释器。首日排雷练习享受宽限，违约金仅收三分之一。",
+    "hookEn": "Interpreter included. The first audit allows extra time and cuts the breach penalty by two thirds."
+  },
+  {
+    "id": "spectrum",
+    "name": "光谱多模态创意坊",
+    "nameEn": "Spectrum Studio",
+    "xp": 15,
+    "cash": 5000,
+    "initial": [
+      "gemini",
+      "gemini_hydrogen",
+      "minimax",
+      "seedance"
+    ],
+    "roster": [
+      "gemini",
+      "gemini_hydrogen",
+      "minimax",
+      "seedance",
+      "gemini_helium",
+      "gemini_neon",
+      "qwen",
+      "qwen_coder",
+      "bluewhale",
+      "bluewhale_flash",
+      "kimi",
+      "gpt",
+      "gpt_luna",
+      "claude",
+      "claude_opus",
+      "grok"
+    ],
+    "hook": "一张数位台，两份媒体短单。第 1 章起可招开源成员。",
+    "hookEn": "One creative desk and two media briefs. Recruit local partners in chapter 1."
+  },
+  {
+    "id": "rescue",
+    "name": "逆境接盘侠事务所",
+    "nameEn": "Turnaround Works",
+    "xp": 20,
+    "cash": 5400,
+    "initial": [
+      "gemini_neon",
+      "bluewhale",
+      "mistral_large",
+      "grok"
+    ],
+    "roster": [
+      "gemini_neon",
+      "bluewhale",
+      "mistral_large",
+      "grok",
+      "gemini",
+      "gemini_helium",
+      "mistral",
+      "glm",
+      "bluewhale_flash",
+      "gpt",
+      "gpt_terra",
+      "claude",
+      "claude_fable",
+      "claude_opus",
+      "minimax",
+      "seedance"
+    ],
+    "hook": "预装沙箱。排雷和性能抢救单出现频率翻倍。",
+    "hookEn": "Sandbox installed. Audit and rescue offers appear twice as often."
+  }
+]

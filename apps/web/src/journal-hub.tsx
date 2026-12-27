@@ -1,4 +1,5 @@
 import type {Command} from 'oot-core';
+import {CareerBook,Graduate,endingHint,Reunion} from './career.js';
 import {morningLines} from './m7-notes.js';
 import {worlds} from 'oot-core';
 import type {ActivityPreview,ExperienceView,FinanceExplanation,GameView} from 'oot-platform';
@@ -32,13 +33,14 @@ type JournalHubProps={
  setTab:(next:JournalTab)=>void;
  send:(cmd:Command)=>Promise<boolean>;
  hideTabs?:boolean;
+ openActor?:((id:string)=>void)|undefined;
  previewActivity?:(cmd:Command)=>ActivityPreview;
  finance:FinanceExplanation;
  experienceView?:ExperienceView|undefined;
  suppressVignettes?:boolean|undefined;
 };
 
-export function JournalHub({view,english,locked,tab:requested,cityActive=false,setTab,send,hideTabs,previewActivity,finance,experienceView,suppressVignettes}:JournalHubProps){
+export function JournalHub({view,english,locked,openActor,tab:requested,cityActive=false,setTab,send,hideTabs,previewActivity,finance,experienceView,suppressVignettes}:JournalHubProps){
  const tr=(zh:string,en:string)=>english?en:zh;
  const notes=morningLines(view,english,true);
  const tab=cityActive&&requested==='bids'?'chronicle':requested;
@@ -63,6 +65,7 @@ export function JournalHub({view,english,locked,tab:requested,cityActive=false,s
 
    {tab==='chronicle'&&(
     <div class="ui2-chronicle">
+     <CareerBook view={view} english={english} open={openActor}/>
      {view.campaign?.libraryStamp&&<article class="ui2-card m7-journal">
       <b>▧ {tr('盖歪的借书日期章','A crooked date stamp')} · {view.campaign.libraryStamp.slot}</b>
       <p>{view.campaign.libraryStamp.remedy?tr('补好借阅系统后，孩子终于借到了那本书。','After the repair, the child finally borrowed the book.'):tr('关门前最后一分钟，她借到了人生第一本科幻书。','One minute before closing, she borrowed her first science fiction book.')}</p>
@@ -249,7 +252,21 @@ export function JournalHub({view,english,locked,tab:requested,cityActive=false,s
       </section>
      )}
      <div class="ui2-exp-grid">
-      <section class="ui2-card">
+      <div class="career-left" data-ending-active={!!f.ending}>
+       {f.ending&&<section class="ui2-card career-finish">
+         <small>{tr('第 '+(view.career?.run??1)+' 周目 · 第 '+view.day+' 天','Run '+(view.career?.run??1)+' · Day '+view.day)}</small>
+         <img class="ending-art" src={resolveEndingArt(f.ending)} alt=""/>
+         <b>{endings.find(e=>e[0]===f.ending)?.[english?2:1]}</b>
+         <p>{endings.find(e=>e[0]===f.ending)?.[english?6:5]}</p>
+         {view.campaign?.career?.iron&&<span class="career-gold">{tr('铁人金匾','Ironman gold')}</span>}
+         {view.career?.reunion&&<Reunion english={english}/>}
+         <div class="career-score">
+            <span>{tr('最高声望','Peak reputation')} <b>{view.career?.record?.peak??view.reputation}</b></span>
+            <span>{tr('伙伴','Team')} <b>{view.actors.length}</b></span>
+            <span>{tr('净资金','Net funds')} <b>¥{Math.floor(view.liquidCash)}</b></span>
+         </div>
+       </section>}
+       {(!f.ending||f.endless)&&<section class="ui2-card">
        <h4>{tr('异世界远征','Otherworld expeditions')}</h4>
        <div class="ui2-world-list">
         {worlds.map(w=><article class="ui2-world-item" key={w.id}>
@@ -267,8 +284,8 @@ export function JournalHub({view,english,locked,tab:requested,cityActive=false,s
         </article>)}
        </div>
        {f.expeditions.filter(x=>!x.claimed).map((x,i)=><p class="ui2-inline-hint" key={i}><Icon name="spark"/> {names[x.actor]??x.actor} → {worlds.find(w=>w.id===x.world)?.[english?'en':'zh']??x.world} · {tr('返程槽位','Return slot')} {x.until}</p>)}
-      </section>
-
+      </section>}
+      </div>
       <section class="ui2-card">
        <h4>{tr('羊皮纸纪念物陈列架','Souvenir shelf')}</h4>
        <ul class="ui2-souvenir-shelf">
@@ -282,13 +299,11 @@ export function JournalHub({view,english,locked,tab:requested,cityActive=false,s
         })}
        </ul>
 
-       <h4>{tr('事务所终局画册','Studio endings gallery')}</h4>
+       <h4>{f.ending?tr('下一步','Your next step'):tr('事务所终局画册','Studio endings gallery')}</h4>
        {f.ending?(
         <div class="ui2-ending-active">
-         <img class="ending-art" src={resolveEndingArt(f.ending)} alt=""/>
-         <b>{endings.find(e=>e[0]===f.ending)?.[english?2:1]}</b>
-         <p>{endings.find(e=>e[0]===f.ending)?.[english?6:5]}</p>
-         <button class="primary" disabled={locked||f.endless} onClick={()=>act('endless','continue')}>{tr('开启无尽经营模式','Continue in endless mode')}</button>
+         <button class="primary" data-endless disabled={locked||f.endless} onClick={()=>act('endless','continue')}>{tr('继续无尽经营','Continue in endless mode')}</button>
+         <Graduate view={view} english={english} locked={locked} send={send}/>
         </div>
        ):null}
        {f.endless&&(
@@ -304,8 +319,8 @@ export function JournalHub({view,english,locked,tab:requested,cityActive=false,s
           <img src={resolveEndingArt(e[0])} alt=""/>
           <div>
            <b>{e[english?2:1]}</b>
-           <small>{e[english?4:3]}</small>
-           <button disabled={locked||!p.completed.includes(4)} onClick={()=>act('ending',e[0])}>{tr('选定结局','Select')}</button>
+           <small>{endingHint(view,e[0],english,e[english?4:3])}</small>
+           <button data-ending={e[0]} disabled={locked||!view.endingChoices.includes(e[0])} onClick={()=>act('ending',e[0])}>{tr('选定结局','Select')}</button>
           </div>
          </div>)}
         </div>

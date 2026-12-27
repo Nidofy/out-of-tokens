@@ -18,7 +18,7 @@ export interface Scan {
     character:string; mode:Member['mode'];slot:number;units:number;energy:number;count:number;rate:number;
 }
 export interface Inherited {
-    kind:'legacy'; legacyQualityBaseline:number; workSlots:number;
+    kind:'legacy'; practice?:true; legacyQualityBaseline:number; workSlots:number;
     route?:AuditRoute;
     informed:boolean;
     cleared:number;
@@ -38,20 +38,22 @@ export type HandoverCommand={type:'seal'|'reset-audit';job:string}|{type:'deep-s
 /** A separate, deterministic client queue never consumes one of the five board rolls. */
 export function postHandover(s:State,c:Content){
     const p=s.campaign,d=c.campaign?.handover;
-    if(!d||!p||p.chapter<2)return;
+    const opening=s.absoluteSlot===0&&p?.career?.origin==='audit';
+    const rescue=p?.career?.origin==='rescue';
+    if(!d||!p||(p.chapter<2&&!opening&&!rescue))return;
     const previous=s.jobs.filter(j=>j.handover);
     const last=previous.at(-1),n=previous.length;
     if(last){
         const age=s.absoluteSlot-last.posted;
         if(age>=4&&last.status==='posted')last.status='expired';
-        if(age<12)return;
+        if(age<(rescue?6:12))return;
     }
     const legacy=n%2===0,variant=Math.floor(n/2)%2;
     const t=c.commissions.find(t=>t.id===(legacy?'m7-book':'m7-rescue'))!;
     const j=postedJob(t,'handover:'+n,s.absoluteSlot);
     j.handover=legacy?{
-        kind:'legacy',legacyQualityBaseline:d.legacyQualityBaseline[variant]!,
-        workSlots:Math.floor(s.absoluteSlot/4)%7===4?d.fridayWorkSlots:t.workSlots,
+        kind:'legacy',...(opening?{practice:true as const}:{}),legacyQualityBaseline:d.legacyQualityBaseline[variant]!,
+        workSlots:opening?7:Math.floor(s.absoluteSlot/4)%7===4?d.fridayWorkSlots:t.workSlots,
         informed:false,cleared:0,detection:0
     }:{kind:'rescue',hotspot:variant?'retry':'loop',diagnosed:false,passed:false,originalCrew:[],
         profile:0,speedup:1,weighted:0,wp:0};

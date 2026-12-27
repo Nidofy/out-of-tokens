@@ -106,6 +106,7 @@ export function simulationContent(c: Content): unknown {
                 }))
             }} : {}),
             ...(c.campaign.expansion?{expansion:true}:{}),
+            ...(c.campaign.origins?{origins:c.campaign.origins.map(({id,xp,cash,initial,roster})=>({id,xp,cash,initial,roster})),careerRules:1}:{}),
             ...(c.campaign.families?{families:c.campaign.families,staffRules:2}:{}),
             ...(c.campaign.handover?{handover:{...c.campaign.handover,
                 hazards:c.campaign.handover.hazards.map(({id,bounty})=>({id,bounty}))}}:{}),

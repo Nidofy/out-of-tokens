@@ -1,5 +1,6 @@
 import type {Content,Job,Member,State} from './model.js';
 import type {Inherited,Scan} from './handover.js';
+import {starTokens} from './career.js';
 import {bountyOf,restartFee,sealedGrade} from './handover.js';
 import {round,balance} from './economy.js';
 import {effectiveVersion} from './campaign.js';
@@ -25,7 +26,7 @@ export function checkScans(s:State,c:Content,extra?:Scan){
         const free=used.get(r.slot)??{
             local:now?availableCompute(s):Math.floor(s.localCapacity*(policy(s,'night')?.85:1)),
             cloud:now?round(s.quota+s.purchased):
-                (r.slot<8?balance(c).dailyQuota:balance(c).upgradedQuota)+[0,120,300][s.campaign?.subscription??0]!
+                starTokens(s)+(r.slot<8?balance(c).dailyQuota:balance(c).upgradedQuota)+[0,120,300][s.campaign?.subscription??0]!
         };
         free[r.mode]=round(free[r.mode]-r.units);
         if(free[r.mode]<0)throw Error('OUT_OF_TOKENS');
@@ -115,7 +116,7 @@ export function handoverCard(s:State,c:Content,j:Job){
                 return {character,mode,slot,overtime,error:err instanceof Error?err.message:'NO_SCAN',bill:null};
             }
         })):[];
-    return {kind:h.kind,baseline:h.legacyQualityBaseline,route:h.route??null,ratio:d.ratio,
+    return {kind:h.kind,baseline:h.legacyQualityBaseline,practice:!!h.practice,route:h.route??null,ratio:d.ratio,
         last:last(j),bountyPool:bountyOf(d,d.hazards.length),bounty:bountyOf(d,h.cleared),cost,fee:restartFee,
         canReset:j.status==='working'&&audit&&!h.cleared&&!h.frozen,
         details:audit&&h.informed?{cleared:h.cleared,total:d.hazards.length,points:h.detection,

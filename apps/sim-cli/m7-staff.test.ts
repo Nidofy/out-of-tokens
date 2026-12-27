@@ -47,6 +47,8 @@ it('rejects lossy session commands without contaminating a later export or repla
     }
     expect(session.checkpointSnapshot().input.commands).toEqual([]);
     expect(session.send(accept).error).toBeNull();
+    const badAction=Object.defineProperty({type:'staff'},'action',{enumerable:true,get(){throw Error('probe');}});
+    expect(session.send(badAction as Command).error).toBe('INVALID_ROSTER');
     const worker=m('qwen');
     const bad=[Object.defineProperty({...worker},'mode',{enumerable:false}),
         Object.assign(Object.create({mode:'local'}),{character:'qwen',role:'worker'})];

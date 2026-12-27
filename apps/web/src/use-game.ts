@@ -483,7 +483,7 @@ export function useGame(){
   return()=>window.removeEventListener('message',receive);
  },[hosted]);
 
- const performRestart=(confirmed=false)=>run(async()=>{
+ const performRestart=(confirmed=false,cmd:Extract<Command,{type:'career'|'restart'}>={type:'restart'})=>run(async()=>{
   if(held.current)throw Error('INCOMPATIBLE_SAVE');
   cancelMigration();
   const coord=coordinatorRef.current;
@@ -499,7 +499,7 @@ export function useGame(){
    }
   }finally{unlock();}
 
-  const r=session.send({type:'restart'});
+  const r=session.send(cmd);
   if(r.error)throw Error(r.error);
 
   let autoRev=0;
@@ -523,7 +523,7 @@ export function useGame(){
  });
 
  const send=(cmd:Command,target:FeedbackTarget=commandFeedbackTarget(cmd))=>{
-  if(cmd.type==='restart')return performRestart(false);
+  if(cmd.type==='restart'||cmd.type==='career')return performRestart(false,cmd);
   return run(async()=>{
    const cashBefore=session.view.cash;
    const r=session.send(cmd);
@@ -809,14 +809,14 @@ export function useGame(){
   void execute(false);
  };
 
- const requestRestart=(afterSwitch?:()=>void)=>{
-  const execute=async(confirmed:boolean)=>{const ok=await performRestart(confirmed);if(ok)afterSwitch?.();return ok;};
+ const requestRestart=(afterSwitch?:()=>void,cmd?:Extract<Command,{type:'career'}>)=>{
+  const execute=async(confirmed:boolean)=>{const ok=await performRestart(confirmed,cmd);if(ok)afterSwitch?.();return ok;};
   if(needsSwitchConfirmation()){
    setExportedInSwitchModal(false);
-   setPendingSwitch({kind:'restart',targetLabelZh:'继承经验重开',targetLabelEn:'Restart with founder XP',reason:switchReasonFromSaveStatus(saveStatus),execute:()=>execute(true)});
-   return;
+   setPendingSwitch({kind:'restart',targetLabelZh:cmd?'封存并进入下一周目':'继承经验重开',targetLabelEn:cmd?'Archive and start the next run':'Restart with founder XP',reason:switchReasonFromSaveStatus(saveStatus),execute:()=>execute(true)});
+   return Promise.resolve(false);
   }
-  void execute(false);
+  return execute(false);
  };
 
  const confirmPendingSwitch=async()=>{

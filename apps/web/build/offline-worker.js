@@ -127,7 +127,11 @@ function selectWarm(data) {
     if (!Number.isInteger(data.chapter) || !rooms[data.chapter] || !Array.isArray(data.actors) ||
         data.actors.length > 12 || data.actors.some(id=>typeof id !== 'string' || !/^[a-z0-9_]{1,50}$/.test(id))) return null;
     if (data.actors.some(id=>!Object.hasOwn(looks,id)) || new Set(data.actors.map(id=>owner[id])).size!==data.actors.length) return null;
-    const paths = [...new Set([...rooms[data.chapter],...data.actors.flatMap(id=>Object.hasOwn(looks,id)?looks[id]:[])])];
+    // Reserve workshop poses, face and topper for all twelve first. A full
+    // roster may load its last large profile portrait on first inspection.
+    const large=new Set(WARM_DEFERRED.large??[]);
+    const all=[...new Set([...rooms[data.chapter],...data.actors.flatMap(id=>looks[id])])];
+    const paths=[...all.filter(f=>!large.has(f)),...all.filter(f=>large.has(f)).slice(0,WARM_DEFERRED.largeLimit??12)];
     const bytes = paths.reduce((n,f)=>n+sizes[f],0);
     return Number.isSafeInteger(bytes) && bytes<=maxBytes ? {paths,bytes} : null;
 }
@@ -176,6 +180,11 @@ async function standIn(cache,url) {
         return new Response('{}',{headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
     if (!path.endsWith('.webp')) return;
     const room = /\/(incubator|office|campus|lab)(-night)?\.webp$/.test(path);
+    const academy=path.match(/^art\/portraits\/academy\/([a-z0-9_]+)-base\.webp$/);
+    if(academy){
+        const icon=await cache.match(new URL('art/portraits/academy/'+academy[1]+'-avatar.webp',scope).href,{ignoreVary:true});
+        if(icon)return icon;
+    }
     const face = path.match(/^art\/portraits\/(?:base|flagship|expressions)\/([a-z0-9_]+)[-\.]/);
     if (face) {
         const avatar = await cache.match(new URL('art/portraits/avatars/'+face[1]+'.webp',scope).href,{ignoreVary:true});
@@ -233,7 +242,7 @@ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE)
     .then(c=>c.addAll(CORE.map(f=>new URL(f,scope).href)))));
 self.addEventListener('message',e=>{if(e.data?.type==='ACTIVATE')self.skipWaiting();
     if(e.data?.type==='CHECK_ART')e.waitUntil((async()=>{
-        const f=e.data.file,valid=typeof f==='string'&&f.startsWith('art/')&&f.endsWith('.webp')&&DEFERRED.includes(f);
+        const f=e.data.file,valid=typeof f==='string'&&f.startsWith('art/')&&f.endsWith('.webp')&&(DEFERRED.includes(f)||CORE.includes(f));
         const ok=valid&&await fill(await caches.open(CACHE),f);
         e.ports?.[0]?.postMessage({ok,key:CACHE});
     })());

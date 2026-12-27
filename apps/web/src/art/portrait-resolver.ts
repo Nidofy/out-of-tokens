@@ -43,9 +43,11 @@ export function isLegacyPortraitsFallbackActive():boolean{
 
 const currentForms:Readonly<Record<string,string>>={
  gpt:'gpt.astra_63',gpt_astra_star:'gpt.astra_63',claude:'claude.sonnet_55',kimi:'kimi.long',mistral:'mistral.rapid',
+ gpt_luna:'luna.2',gpt_terra:'terra.2',claude_fable:'fable.2',claude_haiku:'haiku.2',gemini_helium:'helium.2',gemini_hydrogen:'hydrogen.2',qwen_coder:'coder.2',kimi_k2:'k2.2',glm_air:'air.2',mistral_large:'large.41',
  gpt_sol:'sol.2',claude_opus:'opus.56',gemini_neon:'neon.n2',bluewhale_flash:'flash.v2'
 };
 export function isFlagshipVersion(characterId:string,versionId?:string|undefined):boolean{
+ characterId=characterId.replace(/_academy$/,'');
  return !!versionId&&(currentForms[characterId]===versionId||FLAGSHIP_VERSION_BY_CHARACTER[characterId]===versionId);
 }
 

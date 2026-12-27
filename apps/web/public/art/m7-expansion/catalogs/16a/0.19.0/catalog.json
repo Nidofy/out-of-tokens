@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "batch": "16a",
+  "wave": "0.19.0",
+  "assets": [
+    {
+      "file": "arena/npcs/npc_masked_challenger-avatar.webp",
+      "bytes": 21656,
+      "sha256": "3b74749fc2d9e3e0379d7df4d29869a0e835fdfdd9ed14b2bd3340adcbb685b6",
+      "warmGroup": null
+    },
+    {
+      "file": "arena/npcs/npc_masked_challenger-base.webp",
+      "bytes": 132978,
+      "sha256": "8fa6bc984ba5cce32005df488cb058d015595c07b6eb35712e4b5d5e270f4735",
+      "warmGroup": null
+    },
+    {
+      "file": "arena/npcs/npc_masked_challenger-glint.webp",
+      "bytes": 22156,
+      "sha256": "deab265ec509cb1119c19a0dfa6744bcf2e65ab5de36755e60ef5668623d2efb",
+      "warmGroup": null
+    },
+    {
+      "file": "arena/npcs/npc_quartermaster-avatar.webp",
+      "bytes": 19684,
+      "sha256": "3f06a072dd4cde116e99d4f12f7e21e1f34634b3a7759badb664aae6c7f00f54",
+      "warmGroup": null
+    },
+    {
+      "file": "arena/npcs/npc_quartermaster-base.webp",
+      "bytes": 101954,
+      "sha256": "f235e66cc635a716f255de575b2ec1068b413b3007dd0e3a6d1d789b14c10a83",
+      "warmGroup": null
+    },
+    {
+      "file": "arena/npcs/npc_quartermaster-cheer.webp",
+      "bytes": 19378,
+      "sha256": "b38ea1c42bd6cd45d34f28fe6f8874167d84c13d376f8ef2e2ca5d9329c55250",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/bluewhale-drool.webp",
+      "bytes": 20702,
+      "sha256": "2eb53bde43963990af93ff11a4c98728525e02457b5e8abfc2cd144a063d4d9d",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/bluewhale-iron_basin.webp",
+      "bytes": 20210,
+      "sha256": "9d58ab9bf206005a81240e92a004cdd656db9212db008e36c8e134ff8d2481c7",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/bluewhale-smug.webp",
+      "bytes": 20628,
+      "sha256": "d0a9c7ef92e2689738ac9edd3a98477a30441dc9165e3472e183437ed8f4b9a3",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/bluewhale-speechless.webp",
+      "bytes": 20418,
+      "sha256": "dbfeacd2520c7aecde5ff2883cf01c40cb0bb841c8ef8b574544ff0a6372fef2",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude-drool.webp",
+      "bytes": 21664,
+      "sha256": "f1d8584d32e32d9d06e0e9b1a13fcca16826dfeff0b4c65fc24467eaeaff5397",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude-iron_basin.webp",
+      "bytes": 21564,
+      "sha256": "6ec2f694612deef7395244cb5f2df181a32069756e800db05565d64da6a470b1",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude-smug.webp",
+      "bytes": 21470,
+      "sha256": "fd15b1e3f02271ff20a2990b94e9f3c492af27b878ce07a0ae1a74d70c7c5da2",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude-speechless.webp",
+      "bytes": 21288,
+      "sha256": "a7670eb8c89dbad4cc5197d1d3aa28e158d01797bc8c9be218ba1dc314de1279",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini-drool.webp",
+      "bytes": 24508,
+      "sha256": "22a5f11a5fa9e7d52648053164513e1ed5343ccb64dcd4541a4e73bce49e44a4",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini-iron_basin.webp",
+      "bytes": 24640,
+      "sha256": "031b1761dd49e92a209b871154ccbcd679075476db748b5ad112d94a4a02142d",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini-smug.webp",
+      "bytes": 23996,
+      "sha256": "d1e781bfc463bc78a3865e43a3972a1f7361b15238e283f6e976c9322aa6ca18",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini-speechless.webp",
+      "bytes": 24480,
+      "sha256": "df6cf0d669994d8e7421bbe12240b3a8573efedec5791ac976515507fff9e764",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/glm-drool.webp",
+      "bytes": 23712,
+      "sha256": "927fca96b1bfe6c8bf2466e274f826b5bb02c6138d3943546050d555ade72b41",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/glm-iron_basin.webp",
+      "bytes": 23480,
+      "sha256": "5b430c62b655bddfd0ed78f505a97cc96178a89b2a69fc39fd1510bc53afb9fa",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/glm-smug.webp",
+      "bytes": 22990,
+      "sha256": "358ad21c039855e863d1bdc8a11bfbd41e62c19df98192aa3050438977210a8c",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/glm-speechless.webp",
+      "bytes": 22942,
+      "sha256": "820f82454a2db6065e60a8f429e6888d4c3c8fac2e8e3f6a83bf7fb116bf8f2c",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt-drool.webp",
+      "bytes": 23028,
+      "sha256": "eeb54c7e8047474f6756dc2423b8faf71af9f3bfc9d4d772b462719918826f58",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt-iron_basin.webp",
+      "bytes": 22888,
+      "sha256": "8771792b212e3c12a33ad8aa73c1589e7cb377db4337e63d758081213ee30ba8",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt-smug.webp",
+      "bytes": 22452,
+      "sha256": "1161b3adc962e80553977a161959f6c03d330d6fef18a41f044f8d0077e561bd",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt-speechless.webp",
+      "bytes": 22944,
+      "sha256": "45a788cf3857fa46e3aa73e2f236ac6eafeb81da06bfabaca48c0b9cb0b0cc31",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/grok-drool.webp",
+      "bytes": 28280,
+      "sha256": "48ffa8808c2aed28a700bf60e59d44d14f474d3af0f3337bb477950791a5d64f",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/grok-iron_basin.webp",
+      "bytes": 27206,
+      "sha256": "88aabce57527ca71a7b8ff9c43235422dce144f157fd9f2571dd7c3c5edf9400",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/grok-smug.webp",
+      "bytes": 27664,
+      "sha256": "d77eab0c5228e05f6c8d597c45a1917e048f687de03c6f16ce714632c221ff1f",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/grok-speechless.webp",
+      "bytes": 27642,
+      "sha256": "ec09ae075f0c06b77587931e0ec766a4a25bbf4f98eb8c6708e64e747b8cd3fb",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/kimi-drool.webp",
+      "bytes": 22366,
+      "sha256": "a45654188be7646d01e2687400c5b04bdefffa3e486b4303fddc40ad4731c022",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/kimi-iron_basin.webp",
+      "bytes": 22110,
+      "sha256": "c15cfd970ba53cedbfe6d920f17d867e876d8f0707f91c9afa792ff7479256d2",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/kimi-smug.webp",
+      "bytes": 21952,
+      "sha256": "256352127a7b11a37919b2a8f9a20d88549459196ead31452146504b243bed9e",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/kimi-speechless.webp",
+      "bytes": 21912,
+      "sha256": "6c061578596b81fbb3c3c64458f4604c9283395083256487b66169e0cf0803be",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/llama-drool.webp",
+      "bytes": 22178,
+      "sha256": "01582291d70c57817911d76c324cc8e27aadaf33082ea6e00324d7f9900286c4",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/llama-iron_basin.webp",
+      "bytes": 22872,
+      "sha256": "60095b1702cfd21eb4d17973de1f2e007ca9e3af25599735cbf7a9eca6a7eb1a",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/llama-smug.webp",
+      "bytes": 22324,
+      "sha256": "aa7d57022f18d017dea7b93a002f6791449752e9df148049bdd741812e794621",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/llama-speechless.webp",
+      "bytes": 21784,
+      "sha256": "81901e0d19f9bf2cd36bae648f3a871d18df8b8280829004b4ab281630bb963a",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/minimax-drool.webp",
+      "bytes": 21736,
+      "sha256": "b6c1c3faa940608db70247ebd34bcec7869c608bd45266d2b7e837c4b8fdd31d",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/minimax-iron_basin.webp",
+      "bytes": 21204,
+      "sha256": "2695c238e26e26ac8a1ea594012bc95c2cab07b1fd01390efe963af0d6b0d58b",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/minimax-smug.webp",
+      "bytes": 21620,
+      "sha256": "716eef7630ca72a268cf7b87fb874b2f7f6442273426d7a4ad3b08256aba5243",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/minimax-speechless.webp",
+      "bytes": 21532,
+      "sha256": "ea29279359deaa3b68493d6d07e9b71d3d025d69b4b4771c802bc7c343c58b64",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/mistral-drool.webp",
+      "bytes": 26538,
+      "sha256": "78df22902ef895ec6b62cd9f4ad733e6ca84f1cc0a6262d011b2eecf5bc5f40d",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/mistral-iron_basin.webp",
+      "bytes": 25740,
+      "sha256": "48431dc141e64bcaadd1d421a6ebcdc565b585435bc570d74ce4287c33c22ee4",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/mistral-smug.webp",
+      "bytes": 26514,
+      "sha256": "39637037518782910f51c22c4f4706156146e1606470d594d805b1c57f78b006",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/mistral-speechless.webp",
+      "bytes": 26482,
+      "sha256": "5880c228aaf3ecd1d64340e93c4b5f778b2ec7ec674094f0729d0b2c2b5acb92",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/qwen-drool.webp",
+      "bytes": 20460,
+      "sha256": "820e7ea84dc0eeaaf0a8707c4a8c38c9c5b90c4516bbccea81a907f306980a5b",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/qwen-iron_basin.webp",
+      "bytes": 21088,
+      "sha256": "d964cfd685587f316d4de24a92b788c52940456a03aa829c6274aff57f5d5880",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/qwen-smug.webp",
+      "bytes": 20330,
+      "sha256": "0e094b0d1cbb7e3d6c66f5a6bb6851d0202df4ca1701e53faf34d9bf40e0492b",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/qwen-speechless.webp",
+      "bytes": 20492,
+      "sha256": "1cda9cba1038d2eba0345769c47eeacd1782ed0c6af1b54f36dc99692fb35405",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/seedance-drool.webp",
+      "bytes": 20588,
+      "sha256": "e7bb24b7ec14d6fcba6f557952f305aea439d7b60e488ef249891f3277171fde",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/seedance-iron_basin.webp",
+      "bytes": 20916,
+      "sha256": "44f1e5aaac3f7bf722ac5598c2a62ce5ba1ba98512b3dd1fd7ba2ccef0550f78",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/seedance-smug.webp",
+      "bytes": 20470,
+      "sha256": "cce45470c1313814cc7ae6d94a135fa2db03936bf7e5a8fdfbb23dd1feb8dec7",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/seedance-speechless.webp",
+      "bytes": 20580,
+      "sha256": "950444848d98273ee1fcbeb4af4da363c7d8bf56874bc12223cbf038abaec26d",
+      "warmGroup": null
+    }
+  ],
+  "states": [
+    "smug",
+    "speechless",
+    "iron_basin",
+    "drool"
+  ],
+  "characters": [
+    "bluewhale",
+    "qwen",
+    "llama",
+    "mistral",
+    "gpt",
+    "claude",
+    "kimi",
+    "gemini",
+    "grok",
+    "glm",
+    "minimax",
+    "seedance"
+  ],
+  "npcAlternates": {
+    "npc_quartermaster": "cheer",
+    "npc_masked_challenger": "glint"
+  }
+}

@@ -1,1 +1,1 @@
-export const engineVersion = '0.18.5';
+export const engineVersion = '0.19.0';

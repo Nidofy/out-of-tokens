@@ -8,7 +8,7 @@ const schema=z.strictObject({
     members:z.array(z.strictObject({
         id:word,family:word,name:word,chapter:whole.max(3),cost:whole,reputation:whole,gift:word,
         versions:z.tuple([z.unknown(),z.unknown()]),tone:z.tuple([line,line,line]),story:z.unknown()
-    })).length(4)
+    })).length(14)
 });
 type Pack=z.infer<typeof schema>['members'][number];
 function barks(m:Pack):CharacterBarkSet{
@@ -43,6 +43,8 @@ export function addFamilies(c:Content,input:unknown):Families{
         v.id=rename(v.id);
         if(Object.hasOwn(data.titles,v.id))v.name=data.titles[v.id]!;
     }
+    const twins=l.duos.find(d=>d.id==='minimax-seedance')!;
+    twins.title='双人舞台';twins.titleEn='Stage for Two';
     const familyIds=Object.keys(familyId);
     for(const m of data.members){
         if(!familyIds.includes(m.family)||!m.id.startsWith(m.family+'_')||Object.hasOwn(familyId,m.id)||

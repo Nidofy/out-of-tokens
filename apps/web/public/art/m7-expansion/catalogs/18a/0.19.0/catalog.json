@@ -1,0 +1,596 @@
+{
+  "schemaVersion": 1,
+  "batch": "18a",
+  "wave": "0.19.0",
+  "assets": [
+    {
+      "file": "chibi/characters/claude_fable/back_3q.webp",
+      "bytes": 25272,
+      "sha256": "c51567f9fbcf856583bf387273f7c25ae03d954033b3deb98a6e634214a9500d",
+      "warmGroup": "actor:claude_fable"
+    },
+    {
+      "file": "chibi/characters/claude_fable/rest_3q.webp",
+      "bytes": 32502,
+      "sha256": "e504561de8cfc72a637e4c74d168165200731846cd3aaa79aa4ef4fc08473b77",
+      "warmGroup": "actor:claude_fable"
+    },
+    {
+      "file": "chibi/characters/claude_fable/rig.json",
+      "bytes": 3771,
+      "sha256": "c530fab5ed3e3cbc247d063ff29907050c34e2dbb1b9564822b50f584c3f9cd4",
+      "warmGroup": "actor:claude_fable"
+    },
+    {
+      "file": "chibi/characters/claude_fable/stand_3q.webp",
+      "bytes": 34892,
+      "sha256": "b38f8330424e58f8be66629b4dce411eae94413d6a2ee17ad5a94e91ed2629cb",
+      "warmGroup": "actor:claude_fable"
+    },
+    {
+      "file": "chibi/characters/claude_fable/walk_3q.webp",
+      "bytes": 36388,
+      "sha256": "67233759b6f0886098978faa62ae4f14a74f57c44cbf1f0353440345a6eadf32",
+      "warmGroup": "actor:claude_fable"
+    },
+    {
+      "file": "chibi/characters/claude_fable/work_front.webp",
+      "bytes": 33052,
+      "sha256": "d4b0b97e0d55b6a6f0cb10eabcce7c55929308fca9c20dc8e1a32b115f64d200",
+      "warmGroup": "actor:claude_fable"
+    },
+    {
+      "file": "chibi/characters/claude_haiku/back_3q.webp",
+      "bytes": 22538,
+      "sha256": "b71f1408270aa2e563938cb751015886e04f943964e2535bb5f1d9d59cbcbb8d",
+      "warmGroup": "actor:claude_haiku"
+    },
+    {
+      "file": "chibi/characters/claude_haiku/rest_3q.webp",
+      "bytes": 24288,
+      "sha256": "9981fa93fe44fdf00c0733fea0404a6457a5f46eb1e9c77a0422f66e22e5db18",
+      "warmGroup": "actor:claude_haiku"
+    },
+    {
+      "file": "chibi/characters/claude_haiku/rig.json",
+      "bytes": 3774,
+      "sha256": "667ca5b644e2ee0ba77ccef3e1718fb10eb0d11477d5a4dc9905b8d83bb677d7",
+      "warmGroup": "actor:claude_haiku"
+    },
+    {
+      "file": "chibi/characters/claude_haiku/stand_3q.webp",
+      "bytes": 26078,
+      "sha256": "c3296db0240ea9038f4e1b66ea959be3f186f8cca098cd6dc369700946bf6543",
+      "warmGroup": "actor:claude_haiku"
+    },
+    {
+      "file": "chibi/characters/claude_haiku/walk_3q.webp",
+      "bytes": 27948,
+      "sha256": "c895836a9b5350e106d4cd9fa308d1bb209b277e5db2259c9300d8d63f8b7a4a",
+      "warmGroup": "actor:claude_haiku"
+    },
+    {
+      "file": "chibi/characters/claude_haiku/work_front.webp",
+      "bytes": 26406,
+      "sha256": "c21cc0d4467687841b01f47c3bb2e8cf3cc1c1e1d3b93b2506ce309580196287",
+      "warmGroup": "actor:claude_haiku"
+    },
+    {
+      "file": "chibi/characters/gemini_helium/back_3q.webp",
+      "bytes": 25146,
+      "sha256": "3795fd90c494e1042e3d3a67f4d254f632c52f92190bb10bab3d221e3c37abb9",
+      "warmGroup": "actor:gemini_helium"
+    },
+    {
+      "file": "chibi/characters/gemini_helium/rest_3q.webp",
+      "bytes": 26724,
+      "sha256": "1c81405079e3368f59e2523f1ac60ba2cdca507fba60ced019015cff8379ddc9",
+      "warmGroup": "actor:gemini_helium"
+    },
+    {
+      "file": "chibi/characters/gemini_helium/rig.json",
+      "bytes": 3769,
+      "sha256": "bd208894d52f5f82b4e666ab26b89985da5fba90068f8ab23ff6895a58a7ca19",
+      "warmGroup": "actor:gemini_helium"
+    },
+    {
+      "file": "chibi/characters/gemini_helium/stand_3q.webp",
+      "bytes": 29196,
+      "sha256": "af21690be22db91db762905a7c9fbf48487a077b7b9849e5ec657fee91ee2bf7",
+      "warmGroup": "actor:gemini_helium"
+    },
+    {
+      "file": "chibi/characters/gemini_helium/walk_3q.webp",
+      "bytes": 31424,
+      "sha256": "20be9cb2dbd1246efdef196c04e4526f98f9ff3b1504c851c890647ab2174ea4",
+      "warmGroup": "actor:gemini_helium"
+    },
+    {
+      "file": "chibi/characters/gemini_helium/work_front.webp",
+      "bytes": 28268,
+      "sha256": "264a9ae96d09158204d5b2fa9f4b3b9b2835623b887b8dbaf6f93970288bac99",
+      "warmGroup": "actor:gemini_helium"
+    },
+    {
+      "file": "chibi/characters/gpt_luna/back_3q.webp",
+      "bytes": 25446,
+      "sha256": "8040f523d77c8bb315837e376271c2139bd30cd0b1549219918ed353229acfed",
+      "warmGroup": "actor:gpt_luna"
+    },
+    {
+      "file": "chibi/characters/gpt_luna/rest_3q.webp",
+      "bytes": 27876,
+      "sha256": "489b9f3180bf4a85150f30a51d8e82c3898affc4269495df68d4c258b8309632",
+      "warmGroup": "actor:gpt_luna"
+    },
+    {
+      "file": "chibi/characters/gpt_luna/rig.json",
+      "bytes": 3761,
+      "sha256": "f7fcd439c9459d1ac3a412ba9226f51cdc39e4e3ef17f2fbe83cefe2dfda48c1",
+      "warmGroup": "actor:gpt_luna"
+    },
+    {
+      "file": "chibi/characters/gpt_luna/stand_3q.webp",
+      "bytes": 29204,
+      "sha256": "25cce1b2eb9614ca5bc92bb998857173f3d047b55eda00d640a05251114da94c",
+      "warmGroup": "actor:gpt_luna"
+    },
+    {
+      "file": "chibi/characters/gpt_luna/walk_3q.webp",
+      "bytes": 32752,
+      "sha256": "781cc033a3408d8d8091f2b74661d7e841025d5b9e4f649ee90ddbb7e0327076",
+      "warmGroup": "actor:gpt_luna"
+    },
+    {
+      "file": "chibi/characters/gpt_luna/work_front.webp",
+      "bytes": 29138,
+      "sha256": "7c70f6dd62e6d54c95a3f7321b93f1c391e499d4c51acbc1cb9325c7d9c51976",
+      "warmGroup": "actor:gpt_luna"
+    },
+    {
+      "file": "chibi/characters/gpt_terra/back_3q.webp",
+      "bytes": 28372,
+      "sha256": "e0f2569e57ba411654238f4278b364c9e050cc248249df3e68e9338fbed2fc4a",
+      "warmGroup": "actor:gpt_terra"
+    },
+    {
+      "file": "chibi/characters/gpt_terra/rest_3q.webp",
+      "bytes": 30054,
+      "sha256": "d5844a3746c2c043f65ff9edb71befd055ff24bdce999262e2d82e107b74169d",
+      "warmGroup": "actor:gpt_terra"
+    },
+    {
+      "file": "chibi/characters/gpt_terra/rig.json",
+      "bytes": 3760,
+      "sha256": "ee24e61726360a44dddedb576561066412fc04d8026650af69c6810d0266a449",
+      "warmGroup": "actor:gpt_terra"
+    },
+    {
+      "file": "chibi/characters/gpt_terra/stand_3q.webp",
+      "bytes": 31450,
+      "sha256": "ca056752980064265fbb1a1a13d9ca94e62860277f32cf3b829c74ad61c7a415",
+      "warmGroup": "actor:gpt_terra"
+    },
+    {
+      "file": "chibi/characters/gpt_terra/walk_3q.webp",
+      "bytes": 32572,
+      "sha256": "487b320e141619d837956afb26a78d3e66526194834f5c53953c079028cd6c8c",
+      "warmGroup": "actor:gpt_terra"
+    },
+    {
+      "file": "chibi/characters/gpt_terra/work_front.webp",
+      "bytes": 30016,
+      "sha256": "c0e2430e29180ff2a1787bd2b388616ba46229656baca50591a3726391ab9d33",
+      "warmGroup": "actor:gpt_terra"
+    },
+    {
+      "file": "portraits/avatars/claude_fable.webp",
+      "bytes": 16844,
+      "sha256": "4df82963a5de51c50e7134192c25ea38979423cd7bbeeaecbe4ad5076112b028",
+      "warmGroup": "actor:claude_fable"
+    },
+    {
+      "file": "portraits/avatars/claude_haiku.webp",
+      "bytes": 14242,
+      "sha256": "b0a32dcf32ba0b6f05d037f0436ce060d605d99b64b6d7e1de55b3814f8104bd",
+      "warmGroup": "actor:claude_haiku"
+    },
+    {
+      "file": "portraits/avatars/gemini_helium.webp",
+      "bytes": 15228,
+      "sha256": "15580a0c7a2d10f479c9058c052e8af61813c75b95753ad2800cc4b491217b99",
+      "warmGroup": "actor:gemini_helium"
+    },
+    {
+      "file": "portraits/avatars/gpt_luna.webp",
+      "bytes": 14738,
+      "sha256": "ba67635cefe037f438103e0e348b2281152604a8df4b0ede0ba1cbffc5a764a1",
+      "warmGroup": "actor:gpt_luna"
+    },
+    {
+      "file": "portraits/avatars/gpt_terra.webp",
+      "bytes": 17040,
+      "sha256": "09705d0b09323ab7d1b632b24315cd2ceb7de78c95b741c016f95522a5d7c2e6",
+      "warmGroup": "actor:gpt_terra"
+    },
+    {
+      "file": "portraits/base/claude_fable.webp",
+      "bytes": 76788,
+      "sha256": "424d6ea604a8d9d60014a0a3f10728ab37d8ffc8ba78d88b18084adbbeb82eff",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/base/claude_haiku.webp",
+      "bytes": 61338,
+      "sha256": "fcb7ae3bfb0239ff6991a21deff6b829353f765afa109614899c837cbc50003f",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/base/gemini_helium.webp",
+      "bytes": 54730,
+      "sha256": "95515ab5a9f37e2aec26aaa2f387925f6903c5a0f4fd3e31c03dac917c02b834",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/base/gpt_luna.webp",
+      "bytes": 49494,
+      "sha256": "054f2027090d0727035ed6fd5b6d8f283966affc72a32eca2cc72a06273102e0",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/base/gpt_terra.webp",
+      "bytes": 48710,
+      "sha256": "c6f2724fadac69fabd3f96a202d501d712e4257b89dc7cd65f97a581e842ff8f",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_fable-drool.webp",
+      "bytes": 16898,
+      "sha256": "fa9561ba579c030daf1c3b1d3bec559716454f64a1d5c55eaa5e88a769437433",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_fable-flustered.webp",
+      "bytes": 17010,
+      "sha256": "1e79e7f7c528bea9acb7129d675b7a470b7333b23afa32b00bbcfa625fb3b1ca",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_fable-focused.webp",
+      "bytes": 16746,
+      "sha256": "7a4387261dc2154a5069b445c53ca255f1504ee74cd057b21f37529f598c9f6d",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_fable-happy.webp",
+      "bytes": 16780,
+      "sha256": "150b6e3023e1069378ba10e0e99aa09e4bfbc2d8d0b7225ac51247bd337bd004",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_fable-iron_basin.webp",
+      "bytes": 16758,
+      "sha256": "058ad73dec43c1b84e85ce10326ee7219110c786cde4f263d584826a88e9f073",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_fable-smug.webp",
+      "bytes": 16918,
+      "sha256": "66320412842bbee03a0d9b77206e354743fca25cdcdcfaa2541f6b3bea8e0175",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_fable-speechless.webp",
+      "bytes": 16942,
+      "sha256": "efb9cc9b8fcf6ebc5d763751c9516ac9b855c56445de5f76bd5a9aca7f6008e9",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_haiku-drool.webp",
+      "bytes": 14398,
+      "sha256": "e2235971cc4f707efa6519a4f8df3d4334be05a3289e1c1c27ed8df224bea294",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_haiku-flustered.webp",
+      "bytes": 14392,
+      "sha256": "7607962e157b15ee4106f99433fc73a38a943001340a93f681f4da7ce216eaa9",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_haiku-focused.webp",
+      "bytes": 14386,
+      "sha256": "becf78144669b3f79e8b6da96a384e7ba937c5b92fbb9f656004960df3bbbf9c",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_haiku-happy.webp",
+      "bytes": 14290,
+      "sha256": "4983b256558e0e2507945e9fee2e1d5003939e62c80013ac49b340effd569ce6",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_haiku-iron_basin.webp",
+      "bytes": 14398,
+      "sha256": "77b4a583adc849fb63b73b1a1f92467a128c6c42fee59a2c138222e4f1591835",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_haiku-smug.webp",
+      "bytes": 14168,
+      "sha256": "4dcdb15400f3edf07fd6c42b2868f4051283942ee5b338cf0b0ecd279fee88d8",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/claude_haiku-speechless.webp",
+      "bytes": 14332,
+      "sha256": "bfb2466ebab5336da967f3626f52d2e721c77a30aa2da6772fab9e9b617c0174",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_helium-drool.webp",
+      "bytes": 15308,
+      "sha256": "16f99779a12ccf84aad15cb68fdec62105747b65df77327bec12250cca857757",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_helium-flustered.webp",
+      "bytes": 15454,
+      "sha256": "637afac288d88875e27655732169009d0e4153f9aa6c638bf01fb98c089482f0",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_helium-focused.webp",
+      "bytes": 15090,
+      "sha256": "fcc0042643925af70b45caa7b271ffbb0da9851b37af76ddf188bf1206764857",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_helium-happy.webp",
+      "bytes": 14820,
+      "sha256": "81e7c34e0734a7e4dbe670929bac816ebc2f1b34b4572471ddd3f8543e43d33d",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_helium-iron_basin.webp",
+      "bytes": 16330,
+      "sha256": "cebd64805eb377e16e1aeffe732081f28329f8a028d9f2a9048c316b59f61097",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_helium-smug.webp",
+      "bytes": 14876,
+      "sha256": "394f5eea056e840ee8bd49ed382478fd3d32a06cfa5bc35aa194680a2030f06e",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gemini_helium-speechless.webp",
+      "bytes": 15224,
+      "sha256": "40e8eb107da5d41caefb9e5ce5dadb30abf98f4b4d35265f217f56dd0a7d281d",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_luna-drool.webp",
+      "bytes": 14722,
+      "sha256": "5144aa237cbd195b3474c6b5525483d3fe618c0b1618d9bf93a9487a4c40e7a0",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_luna-flustered.webp",
+      "bytes": 14632,
+      "sha256": "9a02b22fd59ac7867f0b7ac9a76b37a65ca1a8992bc80eeba73e74d9d475fd3c",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_luna-focused.webp",
+      "bytes": 14620,
+      "sha256": "8a126e4aa4aebda955d44dcda879eeb74b5dd05e5a0a1e2f3467ee8f1f64ce85",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_luna-happy.webp",
+      "bytes": 14692,
+      "sha256": "32f01540bf57c5dd08036ef1d5989c3ba56cf3b409883ca7bf2bf4d50a1a2e98",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_luna-iron_basin.webp",
+      "bytes": 15644,
+      "sha256": "40b0b8f23a625c42ca303706a926370b753850e19f7461e410015029b19ee2f6",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_luna-smug.webp",
+      "bytes": 14958,
+      "sha256": "4c458edf80b41d87bdca432584704ea889d01878a5e32bf7dffe428e46deb711",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_luna-speechless.webp",
+      "bytes": 14552,
+      "sha256": "ea94ee883d9658311391e27105f3454bb17cb8dbd7165ac5c34b593d76eaa24f",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_terra-drool.webp",
+      "bytes": 16780,
+      "sha256": "dcb14ecc0975c167d76b03c600b9b76b1dc9e72a7c2c40d6ede59955050bd6a7",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_terra-flustered.webp",
+      "bytes": 16770,
+      "sha256": "a1347d3616073c4b74d692f54e1dad217f09fa7dc081a66c724b1920bba57caa",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_terra-focused.webp",
+      "bytes": 16776,
+      "sha256": "dee03cfc26574f3e4f370edf4d453a66e4539d431c86e6e7e04d778e430033b0",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_terra-happy.webp",
+      "bytes": 16746,
+      "sha256": "83fe0000a3947aa82ad533ae531d924a0f89d2ba73eaff392e9382fa200836cc",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_terra-iron_basin.webp",
+      "bytes": 16940,
+      "sha256": "8ae1a64896e5b206f8ffafabff4a8bf492b534e3ed0a8fc05a1c1d7fe18bf976",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_terra-smug.webp",
+      "bytes": 16832,
+      "sha256": "de4be6bae0f66f3425a44ee701b6b0aba3b7c940781eada754dfb4ecbd1ff2b4",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_terra-speechless.webp",
+      "bytes": 16580,
+      "sha256": "264bd97a0dbb397456311d05a50803ec016a5f01873712eec06a70b800bbfb97",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/flagship/claude_fable.webp",
+      "bytes": 90502,
+      "sha256": "a9a423560e7af6a5aee764a09f7f17c22e2408aade26a7982f879397633e1e00",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/flagship/claude_haiku.webp",
+      "bytes": 75172,
+      "sha256": "4d459f376f94f262b2f476dc098289fba3bdc153677c24304fba240a2c998676",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/flagship/gemini_helium.webp",
+      "bytes": 74102,
+      "sha256": "90b5a030d8ffbb1f71ba1f00113f700ca4e21ab1fc4c95b19274c550990d2691",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/flagship/gpt_luna.webp",
+      "bytes": 86500,
+      "sha256": "664ccb557a67b8cf356c5179070e032590251c346aea0bbfc3529b38c90c7bc3",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/flagship/gpt_terra.webp",
+      "bytes": 83298,
+      "sha256": "815ddae54cc4da11ab649165d7cb5ea2d0173381ebf97add4be247b8d74ffe8d",
+      "warmGroup": null
+    }
+  ],
+  "appearances": {
+    "gpt_luna": {
+      "stand_3q": "chibi/characters/gpt_luna/stand_3q.webp",
+      "walk_3q": "chibi/characters/gpt_luna/walk_3q.webp",
+      "back_3q": "chibi/characters/gpt_luna/back_3q.webp",
+      "work_front": "chibi/characters/gpt_luna/work_front.webp",
+      "rest_3q": "chibi/characters/gpt_luna/rest_3q.webp",
+      "base": "portraits/base/gpt_luna.webp",
+      "flagship": "portraits/flagship/gpt_luna.webp",
+      "avatar": "portraits/avatars/gpt_luna.webp",
+      "happy": "portraits/expressions/gpt_luna-happy.webp",
+      "flustered": "portraits/expressions/gpt_luna-flustered.webp",
+      "focused": "portraits/expressions/gpt_luna-focused.webp",
+      "smug": "portraits/expressions/gpt_luna-smug.webp",
+      "speechless": "portraits/expressions/gpt_luna-speechless.webp",
+      "iron_basin": "portraits/expressions/gpt_luna-iron_basin.webp",
+      "drool": "portraits/expressions/gpt_luna-drool.webp",
+      "rig": "chibi/characters/gpt_luna/rig.json"
+    },
+    "gpt_terra": {
+      "stand_3q": "chibi/characters/gpt_terra/stand_3q.webp",
+      "walk_3q": "chibi/characters/gpt_terra/walk_3q.webp",
+      "back_3q": "chibi/characters/gpt_terra/back_3q.webp",
+      "work_front": "chibi/characters/gpt_terra/work_front.webp",
+      "rest_3q": "chibi/characters/gpt_terra/rest_3q.webp",
+      "base": "portraits/base/gpt_terra.webp",
+      "flagship": "portraits/flagship/gpt_terra.webp",
+      "avatar": "portraits/avatars/gpt_terra.webp",
+      "happy": "portraits/expressions/gpt_terra-happy.webp",
+      "flustered": "portraits/expressions/gpt_terra-flustered.webp",
+      "focused": "portraits/expressions/gpt_terra-focused.webp",
+      "smug": "portraits/expressions/gpt_terra-smug.webp",
+      "speechless": "portraits/expressions/gpt_terra-speechless.webp",
+      "iron_basin": "portraits/expressions/gpt_terra-iron_basin.webp",
+      "drool": "portraits/expressions/gpt_terra-drool.webp",
+      "rig": "chibi/characters/gpt_terra/rig.json"
+    },
+    "claude_fable": {
+      "stand_3q": "chibi/characters/claude_fable/stand_3q.webp",
+      "walk_3q": "chibi/characters/claude_fable/walk_3q.webp",
+      "back_3q": "chibi/characters/claude_fable/back_3q.webp",
+      "work_front": "chibi/characters/claude_fable/work_front.webp",
+      "rest_3q": "chibi/characters/claude_fable/rest_3q.webp",
+      "base": "portraits/base/claude_fable.webp",
+      "flagship": "portraits/flagship/claude_fable.webp",
+      "avatar": "portraits/avatars/claude_fable.webp",
+      "happy": "portraits/expressions/claude_fable-happy.webp",
+      "flustered": "portraits/expressions/claude_fable-flustered.webp",
+      "focused": "portraits/expressions/claude_fable-focused.webp",
+      "smug": "portraits/expressions/claude_fable-smug.webp",
+      "speechless": "portraits/expressions/claude_fable-speechless.webp",
+      "iron_basin": "portraits/expressions/claude_fable-iron_basin.webp",
+      "drool": "portraits/expressions/claude_fable-drool.webp",
+      "rig": "chibi/characters/claude_fable/rig.json"
+    },
+    "claude_haiku": {
+      "stand_3q": "chibi/characters/claude_haiku/stand_3q.webp",
+      "walk_3q": "chibi/characters/claude_haiku/walk_3q.webp",
+      "back_3q": "chibi/characters/claude_haiku/back_3q.webp",
+      "work_front": "chibi/characters/claude_haiku/work_front.webp",
+      "rest_3q": "chibi/characters/claude_haiku/rest_3q.webp",
+      "base": "portraits/base/claude_haiku.webp",
+      "flagship": "portraits/flagship/claude_haiku.webp",
+      "avatar": "portraits/avatars/claude_haiku.webp",
+      "happy": "portraits/expressions/claude_haiku-happy.webp",
+      "flustered": "portraits/expressions/claude_haiku-flustered.webp",
+      "focused": "portraits/expressions/claude_haiku-focused.webp",
+      "smug": "portraits/expressions/claude_haiku-smug.webp",
+      "speechless": "portraits/expressions/claude_haiku-speechless.webp",
+      "iron_basin": "portraits/expressions/claude_haiku-iron_basin.webp",
+      "drool": "portraits/expressions/claude_haiku-drool.webp",
+      "rig": "chibi/characters/claude_haiku/rig.json"
+    },
+    "gemini_helium": {
+      "stand_3q": "chibi/characters/gemini_helium/stand_3q.webp",
+      "walk_3q": "chibi/characters/gemini_helium/walk_3q.webp",
+      "back_3q": "chibi/characters/gemini_helium/back_3q.webp",
+      "work_front": "chibi/characters/gemini_helium/work_front.webp",
+      "rest_3q": "chibi/characters/gemini_helium/rest_3q.webp",
+      "base": "portraits/base/gemini_helium.webp",
+      "flagship": "portraits/flagship/gemini_helium.webp",
+      "avatar": "portraits/avatars/gemini_helium.webp",
+      "happy": "portraits/expressions/gemini_helium-happy.webp",
+      "flustered": "portraits/expressions/gemini_helium-flustered.webp",
+      "focused": "portraits/expressions/gemini_helium-focused.webp",
+      "smug": "portraits/expressions/gemini_helium-smug.webp",
+      "speechless": "portraits/expressions/gemini_helium-speechless.webp",
+      "iron_basin": "portraits/expressions/gemini_helium-iron_basin.webp",
+      "drool": "portraits/expressions/gemini_helium-drool.webp",
+      "rig": "chibi/characters/gemini_helium/rig.json"
+    }
+  },
+  "states": [
+    "avatar",
+    "happy",
+    "flustered",
+    "focused",
+    "smug",
+    "speechless",
+    "iron_basin",
+    "drool"
+  ],
+  "poses": [
+    "stand_3q",
+    "walk_3q",
+    "back_3q",
+    "work_front",
+    "rest_3q"
+  ]
+}

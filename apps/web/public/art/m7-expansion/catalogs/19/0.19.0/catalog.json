@@ -1,0 +1,3452 @@
+{
+  "schemaVersion": 1,
+  "batch": "19",
+  "wave": "0.19.0",
+  "assets": [
+    {
+      "file": "chibi/characters/gpt_astra_star/back_3q.webp",
+      "bytes": 28668,
+      "sha256": "b77de5fef0c758a6fa9b130a732cb820ef19718bea985d32b3ca7a53adeb290a",
+      "warmGroup": "actor:gpt_astra_star"
+    },
+    {
+      "file": "chibi/characters/gpt_astra_star/rest_3q.webp",
+      "bytes": 34120,
+      "sha256": "da1ea0479853c81f1c46e70367a1f286e4ca79ecd303579284907ddcf963f5f6",
+      "warmGroup": "actor:gpt_astra_star"
+    },
+    {
+      "file": "chibi/characters/gpt_astra_star/rig.json",
+      "bytes": 3765,
+      "sha256": "5f32346abd61605974bc741f511d52a6990a33c13dd1dc27efbe81f2b1f1b736",
+      "warmGroup": "actor:gpt_astra_star"
+    },
+    {
+      "file": "chibi/characters/gpt_astra_star/stand_3q.webp",
+      "bytes": 35702,
+      "sha256": "bcf42205d518cc63b5d6dd806dc049572a183224fa4e96cc26028ebfbc299bd9",
+      "warmGroup": "actor:gpt_astra_star"
+    },
+    {
+      "file": "chibi/characters/gpt_astra_star/walk_3q.webp",
+      "bytes": 38524,
+      "sha256": "8bef12c5c94611857dcf83096d21a684ae0860ef76cf9161108069bb0924d697",
+      "warmGroup": "actor:gpt_astra_star"
+    },
+    {
+      "file": "chibi/characters/gpt_astra_star/work_front.webp",
+      "bytes": 35398,
+      "sha256": "bea9289f738490e53db4a060f69fa9a496b3f93622d652ce02ac635c14c1bdc7",
+      "warmGroup": "actor:gpt_astra_star"
+    },
+    {
+      "file": "m7-expansion/cg/cg-endless-26-reunion.webp",
+      "bytes": 217716,
+      "sha256": "14de5a6b3328e116b9df290828965792e1ac2bffd19d74fbe1ae15cad2c6db8d",
+      "warmGroup": null
+    },
+    {
+      "file": "m7-expansion/souvenirs/souvenir-iron_basin.webp",
+      "bytes": 4862,
+      "sha256": "89dfc5f256f3598959dfa03d67376dbfe857caefa64926c2ef1b592069f85e9d",
+      "warmGroup": null
+    },
+    {
+      "file": "m7-expansion/souvenirs/souvenir-ironman_plaque.webp",
+      "bytes": 6468,
+      "sha256": "96d30af43b44c4069917b669eadc9007a6c43547371bd60a90caf3158cf86617",
+      "warmGroup": null
+    },
+    {
+      "file": "m7-expansion/vignettes/vignette-arena-halftime.webp",
+      "bytes": 56602,
+      "sha256": "6abad0c77438c90c376ad88be4d5717c54e7feb0e6eb9a289c7ce586fde25202",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/academy/claude-avatar.webp",
+      "bytes": 18770,
+      "sha256": "78245f46a1b9a077b16d60c3cc165b0004b582541867772d0e696f78ce464003",
+      "warmGroup": "actor:claude_academy"
+    },
+    {
+      "file": "portraits/academy/claude-base.webp",
+      "bytes": 80422,
+      "sha256": "93224ba60f8c1124487066a2c97856c61c4e6a8c49a1fcde5e4411fa31cae0a5",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/academy/gemini-avatar.webp",
+      "bytes": 19812,
+      "sha256": "4acf569a9ae73d5a74f7ce01705f3eaf8b800a23e6e2b43760fa8ee973bfb857",
+      "warmGroup": "actor:gemini_academy"
+    },
+    {
+      "file": "portraits/academy/gemini-base.webp",
+      "bytes": 99350,
+      "sha256": "278296129f5c9acf6bec9f80cfe17aff1802ff2e9ba9af943a83513c4bff3241",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/academy/glm-avatar.webp",
+      "bytes": 14240,
+      "sha256": "8283e451285c4cefb3701a1b7460f6ec5533dec313759e129b612e15505257ac",
+      "warmGroup": "actor:glm_academy"
+    },
+    {
+      "file": "portraits/academy/glm-base.webp",
+      "bytes": 56218,
+      "sha256": "01b92aeb6e9838535df57765d7b046699bf3317ba444d5ab4dda97917930016f",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/academy/grok-avatar.webp",
+      "bytes": 22334,
+      "sha256": "c4b2f7ea43f115c8466d8a45d769fa9d858c5b33218267191b854417c8437d60",
+      "warmGroup": "actor:grok_academy"
+    },
+    {
+      "file": "portraits/academy/grok-base.webp",
+      "bytes": 94852,
+      "sha256": "18d7e5ccd09cde2bc00da16354f896011a33224ea7e9e8db83efab093b224963",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/academy/qwen-avatar.webp",
+      "bytes": 17470,
+      "sha256": "b33722b9eaebdab64965fb03a6bdd9bfd5b9d6cebfff6e244293b2329b347b08",
+      "warmGroup": "actor:qwen_academy"
+    },
+    {
+      "file": "portraits/academy/qwen-base.webp",
+      "bytes": 70988,
+      "sha256": "5284e4f3a57124162fbaea28054e46a075a938fa40fe0eb34099610ddb5327a8",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/avatars/gpt_astra_star.webp",
+      "bytes": 18894,
+      "sha256": "f5e71b13de2eff35a6d8e0b9c096856f875cc164f076dd8f9160f17ba980ad8a",
+      "warmGroup": "actor:gpt_astra_star"
+    },
+    {
+      "file": "portraits/base/gpt_astra_star.webp",
+      "bytes": 88874,
+      "sha256": "0a3264867c4a3bcdccbb59b5525a4d587cde61c922ea7d05606b3d15a54da186",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_astra_star-drool.webp",
+      "bytes": 19130,
+      "sha256": "31847c9f78f8fbb39fb099f8a98b3598b82ff39a410c44af7c816ca08dae212e",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_astra_star-flustered.webp",
+      "bytes": 18982,
+      "sha256": "bcfe3db2e25fafd77d0bd1b9e094e9d5aa2e468491556be2b8759c61f5466ffb",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_astra_star-focused.webp",
+      "bytes": 18968,
+      "sha256": "5e06175f4da308ffebc74bb019dd40645c118ee2c7d7ca9585ef9d165a7fba2f",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_astra_star-happy.webp",
+      "bytes": 19050,
+      "sha256": "be7e702cc5e1dfb9062c020adeb015e0813db2703d63c74883c4ecb4a1d1d931",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_astra_star-iron_basin.webp",
+      "bytes": 20158,
+      "sha256": "2aae61c724dc86a51f22809c8cbc4ca26b58cfbe761e7891324c6b0a5ced0672",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_astra_star-smug.webp",
+      "bytes": 19200,
+      "sha256": "277e354f385941c790208cb7603792c9d071b6eaa29e38d282a4a8cd2f927981",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/expressions/gpt_astra_star-speechless.webp",
+      "bytes": 19176,
+      "sha256": "21aee1c5085a71529b612e01e07a2445b92958e7a09b186111eb4746f041d800",
+      "warmGroup": null
+    },
+    {
+      "file": "portraits/flagship/gpt_astra_star.webp",
+      "bytes": 125842,
+      "sha256": "ee2b0c98652cf73b07098140a9ccd617c74b0f6d14b4d05191dcd9f5e3ef568d",
+      "warmGroup": null
+    }
+  ],
+  "appearances": {
+    "gpt_astra_star": {
+      "stand_3q": "chibi/characters/gpt_astra_star/stand_3q.webp",
+      "walk_3q": "chibi/characters/gpt_astra_star/walk_3q.webp",
+      "back_3q": "chibi/characters/gpt_astra_star/back_3q.webp",
+      "work_front": "chibi/characters/gpt_astra_star/work_front.webp",
+      "rest_3q": "chibi/characters/gpt_astra_star/rest_3q.webp",
+      "base": "portraits/base/gpt_astra_star.webp",
+      "flagship": "portraits/flagship/gpt_astra_star.webp",
+      "avatar": "portraits/avatars/gpt_astra_star.webp",
+      "happy": "portraits/expressions/gpt_astra_star-happy.webp",
+      "flustered": "portraits/expressions/gpt_astra_star-flustered.webp",
+      "focused": "portraits/expressions/gpt_astra_star-focused.webp",
+      "smug": "portraits/expressions/gpt_astra_star-smug.webp",
+      "speechless": "portraits/expressions/gpt_astra_star-speechless.webp",
+      "iron_basin": "portraits/expressions/gpt_astra_star-iron_basin.webp",
+      "drool": "portraits/expressions/gpt_astra_star-drool.webp",
+      "rig": "chibi/characters/gpt_astra_star/rig.json"
+    }
+  },
+  "poses": [
+    "stand_3q",
+    "walk_3q",
+    "back_3q",
+    "work_front",
+    "rest_3q"
+  ],
+  "states": [
+    "avatar",
+    "happy",
+    "flustered",
+    "focused",
+    "smug",
+    "speechless",
+    "iron_basin",
+    "drool"
+  ],
+  "activeLooks": {
+    "defaultAstra": "gpt_astra_star",
+    "onMissingAsset": "keepLastReadyAppearance",
+    "framing": {
+      "sourcePx": [
+        768,
+        1024
+      ],
+      "rect": "left-top-right-bottom-exclusive",
+      "draw": "crop-scale-offset-clip"
+    },
+    "byAppearanceId": {
+      "gpt_astra_star": {
+        "characterId": "gpt",
+        "dossier": "portraits/base/gpt_astra_star.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/gpt_astra_star/stand_3q.webp",
+          "walk_3q": "chibi/characters/gpt_astra_star/walk_3q.webp",
+          "back_3q": "chibi/characters/gpt_astra_star/back_3q.webp",
+          "work_front": "chibi/characters/gpt_astra_star/work_front.webp",
+          "rest_3q": "chibi/characters/gpt_astra_star/rest_3q.webp",
+          "rig": "chibi/characters/gpt_astra_star/rig.json"
+        },
+        "avatar40": "portraits/avatars/gpt_astra_star.webp",
+        "dango": {
+          "appearanceId": "gpt_astra_star",
+          "characterId": "gpt",
+          "avatar": "portraits/avatars/gpt_astra_star.webp",
+          "avatarCropPx": [
+            85,
+            68,
+            163,
+            146
+          ],
+          "topperId": "star_knot",
+          "topper": "arena/toppers/dango-top-star_knot.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "cutIn": "portraits/base/gpt_astra_star.webp",
+        "flagship": "portraits/flagship/gpt_astra_star.webp",
+        "dossierFraming": {
+          "cropPx": [
+            196,
+            0,
+            588,
+            481
+          ],
+          "scale": 1.965023,
+          "offsetPx": [
+            -1,
+            80
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            191,
+            0,
+            593,
+            276
+          ],
+          "scale": 1.046588,
+          "offsetPx": [
+            0,
+            12
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            190,
+            0,
+            589,
+            483
+          ],
+          "scale": 1.926306,
+          "offsetPx": [
+            0,
+            95
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            184,
+            0,
+            595,
+            273
+          ],
+          "scale": 1.025967,
+          "offsetPx": [
+            -1,
+            20
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "gpt_astra_dragon": {
+        "characterId": "gpt",
+        "dossier": "portraits/base/gpt.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/gpt/stand_3q.webp",
+          "walk_3q": "chibi/characters/gpt/walk_3q.webp",
+          "back_3q": "chibi/characters/gpt/back_3q.webp",
+          "work_front": "chibi/characters/gpt/work_front.webp",
+          "rest_3q": "chibi/characters/gpt/rest_3q.webp",
+          "rig": "chibi/characters/gpt/rig.json"
+        },
+        "avatar40": "portraits/avatars/gpt.webp",
+        "dango": {
+          "appearanceId": "gpt_astra_dragon",
+          "characterId": "gpt",
+          "avatar": "portraits/avatars/gpt.webp",
+          "avatarCropPx": [
+            72,
+            63,
+            184,
+            175
+          ],
+          "topperId": "dragon_horn",
+          "topper": "arena/toppers/dango-top-dragon_horn.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "cutIn": "portraits/base/gpt.webp",
+        "flagship": "portraits/flagship/gpt.webp",
+        "dossierFraming": {
+          "cropPx": [
+            78,
+            3,
+            715,
+            854
+          ],
+          "scale": 1.205838,
+          "offsetPx": [
+            0,
+            -1
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            69,
+            51,
+            724,
+            519
+          ],
+          "scale": 0.64224,
+          "offsetPx": [
+            0,
+            -1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            93,
+            5,
+            694,
+            806
+          ],
+          "scale": 1.280622,
+          "offsetPx": [
+            -1,
+            -1
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            85,
+            51,
+            702,
+            491
+          ],
+          "scale": 0.68207,
+          "offsetPx": [
+            0,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "gpt_sol_base": {
+        "characterId": "gpt_sol",
+        "dossier": "portraits/base/gpt_sol.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/gpt_sol/stand_3q.webp",
+          "walk_3q": "chibi/characters/gpt_sol/walk_3q.webp",
+          "back_3q": "chibi/characters/gpt_sol/back_3q.webp",
+          "work_front": "chibi/characters/gpt_sol/work_front.webp",
+          "rest_3q": "chibi/characters/gpt_sol/rest_3q.webp",
+          "rig": "chibi/characters/gpt_sol/rig.json"
+        },
+        "avatar40": "portraits/avatars/gpt_sol.webp",
+        "dango": {
+          "appearanceId": "gpt_sol_base",
+          "characterId": "gpt_sol",
+          "avatar": "portraits/avatars/gpt_sol.webp",
+          "avatarCropPx": [
+            77,
+            85,
+            179,
+            187
+          ],
+          "topperId": "star_knot",
+          "topper": "arena/toppers/dango-top-star_knot.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "cutIn": "portraits/base/gpt_sol.webp",
+        "flagship": "portraits/flagship/gpt_sol.webp",
+        "dossierFraming": {
+          "cropPx": [
+            171,
+            0,
+            586,
+            535
+          ],
+          "scale": 1.853017,
+          "offsetPx": [
+            -1,
+            34
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            165,
+            12,
+            592,
+            317
+          ],
+          "scale": 0.986933,
+          "offsetPx": [
+            -1,
+            -1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            193,
+            0,
+            608,
+            535
+          ],
+          "scale": 1.853017,
+          "offsetPx": [
+            -1,
+            34
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            187,
+            12,
+            614,
+            317
+          ],
+          "scale": 0.986933,
+          "offsetPx": [
+            -1,
+            -1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "gpt_luna_base": {
+        "characterId": "gpt_luna",
+        "dossier": "portraits/base/gpt_luna.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/gpt_luna/stand_3q.webp",
+          "walk_3q": "chibi/characters/gpt_luna/walk_3q.webp",
+          "back_3q": "chibi/characters/gpt_luna/back_3q.webp",
+          "work_front": "chibi/characters/gpt_luna/work_front.webp",
+          "rest_3q": "chibi/characters/gpt_luna/rest_3q.webp",
+          "rig": "chibi/characters/gpt_luna/rig.json"
+        },
+        "avatar40": "portraits/avatars/gpt_luna.webp",
+        "dango": {
+          "appearanceId": "gpt_luna_base",
+          "characterId": "gpt_luna",
+          "avatar": "portraits/avatars/gpt_luna.webp",
+          "avatarCropPx": [
+            74,
+            48,
+            186,
+            160
+          ],
+          "topperId": "star_knot",
+          "topper": "arena/toppers/dango-top-star_knot.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "cutIn": "portraits/base/gpt_luna.webp",
+        "flagship": "portraits/flagship/gpt_luna.webp",
+        "dossierFraming": {
+          "cropPx": [
+            211,
+            0,
+            592,
+            442
+          ],
+          "scale": 2.020149,
+          "offsetPx": [
+            -1,
+            132
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            206,
+            0,
+            597,
+            242
+          ],
+          "scale": 1.075949,
+          "offsetPx": [
+            0,
+            40
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            190,
+            0,
+            580,
+            449
+          ],
+          "scale": 1.977238,
+          "offsetPx": [
+            -2,
+            138
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            185,
+            0,
+            585,
+            245
+          ],
+          "scale": 1.053094,
+          "offsetPx": [
+            -1,
+            43
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "gpt_terra_base": {
+        "characterId": "gpt_terra",
+        "dossier": "portraits/base/gpt_terra.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/gpt_terra/stand_3q.webp",
+          "walk_3q": "chibi/characters/gpt_terra/walk_3q.webp",
+          "back_3q": "chibi/characters/gpt_terra/back_3q.webp",
+          "work_front": "chibi/characters/gpt_terra/work_front.webp",
+          "rest_3q": "chibi/characters/gpt_terra/rest_3q.webp",
+          "rig": "chibi/characters/gpt_terra/rig.json"
+        },
+        "avatar40": "portraits/avatars/gpt_terra.webp",
+        "dango": {
+          "appearanceId": "gpt_terra_base",
+          "characterId": "gpt_terra",
+          "avatar": "portraits/avatars/gpt_terra.webp",
+          "avatarCropPx": [
+            72,
+            63,
+            184,
+            175
+          ],
+          "topperId": "star_knot",
+          "topper": "arena/toppers/dango-top-star_knot.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "cutIn": "portraits/base/gpt_terra.webp",
+        "flagship": "portraits/flagship/gpt_terra.webp",
+        "dossierFraming": {
+          "cropPx": [
+            191,
+            0,
+            607,
+            505
+          ],
+          "scale": 1.850017,
+          "offsetPx": [
+            -1,
+            91
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            185,
+            0,
+            613,
+            287
+          ],
+          "scale": 0.985335,
+          "offsetPx": [
+            -1,
+            18
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            196,
+            0,
+            594,
+            492
+          ],
+          "scale": 1.935235,
+          "offsetPx": [
+            -1,
+            73
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            191,
+            0,
+            599,
+            284
+          ],
+          "scale": 1.030723,
+          "offsetPx": [
+            0,
+            8
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "claude_base": {
+        "characterId": "claude",
+        "dossier": "portraits/base/claude.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/claude/stand_3q.webp",
+          "walk_3q": "chibi/characters/claude/walk_3q.webp",
+          "back_3q": "chibi/characters/claude/back_3q.webp",
+          "work_front": "chibi/characters/claude/work_front.webp",
+          "rest_3q": "chibi/characters/claude/rest_3q.webp",
+          "rig": "chibi/characters/claude/rig.json"
+        },
+        "avatar40": "portraits/avatars/claude.webp",
+        "dango": {
+          "appearanceId": "claude_base",
+          "characterId": "claude",
+          "avatar": "portraits/avatars/claude.webp",
+          "avatarCropPx": [
+            78,
+            72,
+            176,
+            170
+          ],
+          "topperId": "claude_daisy",
+          "topper": "arena/toppers/dango-top-claude_daisy.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "cutIn": "portraits/base/claude.webp",
+        "flagship": "portraits/flagship/claude.webp",
+        "dossierFraming": {
+          "cropPx": [
+            53,
+            0,
+            733,
+            857
+          ],
+          "scale": 1.130303,
+          "offsetPx": [
+            0,
+            56
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            44,
+            1,
+            742,
+            501
+          ],
+          "scale": 0.602009,
+          "offsetPx": [
+            0,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            135,
+            0,
+            708,
+            750
+          ],
+          "scale": 1.344104,
+          "offsetPx": [
+            -1,
+            17
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            128,
+            30,
+            715,
+            450
+          ],
+          "scale": 0.715882,
+          "offsetPx": [
+            0,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "claude_fable_base": {
+        "characterId": "claude_fable",
+        "dossier": "portraits/base/claude_fable.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/claude_fable/stand_3q.webp",
+          "walk_3q": "chibi/characters/claude_fable/walk_3q.webp",
+          "back_3q": "chibi/characters/claude_fable/back_3q.webp",
+          "work_front": "chibi/characters/claude_fable/work_front.webp",
+          "rest_3q": "chibi/characters/claude_fable/rest_3q.webp",
+          "rig": "chibi/characters/claude_fable/rig.json"
+        },
+        "avatar40": "portraits/avatars/claude_fable.webp",
+        "dango": {
+          "appearanceId": "claude_fable_base",
+          "characterId": "claude_fable",
+          "avatar": "portraits/avatars/claude_fable.webp",
+          "avatarCropPx": [
+            74,
+            51,
+            186,
+            163
+          ],
+          "topperId": "claude_daisy",
+          "topper": "arena/toppers/dango-top-claude_daisy.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "cutIn": "portraits/base/claude_fable.webp",
+        "flagship": "portraits/flagship/claude_fable.webp",
+        "dossierFraming": {
+          "cropPx": [
+            193,
+            0,
+            577,
+            458
+          ],
+          "scale": 2.005219,
+          "offsetPx": [
+            -1,
+            106
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            188,
+            0,
+            582,
+            257
+          ],
+          "scale": 1.067997,
+          "offsetPx": [
+            0,
+            26
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            211,
+            0,
+            568,
+            435
+          ],
+          "scale": 2.153557,
+          "offsetPx": [
+            0,
+            88
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            206,
+            0,
+            573,
+            248
+          ],
+          "scale": 1.147003,
+          "offsetPx": [
+            0,
+            16
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "claude_haiku_base": {
+        "characterId": "claude_haiku",
+        "dossier": "portraits/base/claude_haiku.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/claude_haiku/stand_3q.webp",
+          "walk_3q": "chibi/characters/claude_haiku/walk_3q.webp",
+          "back_3q": "chibi/characters/claude_haiku/back_3q.webp",
+          "work_front": "chibi/characters/claude_haiku/work_front.webp",
+          "rest_3q": "chibi/characters/claude_haiku/rest_3q.webp",
+          "rig": "chibi/characters/claude_haiku/rig.json"
+        },
+        "avatar40": "portraits/avatars/claude_haiku.webp",
+        "dango": {
+          "appearanceId": "claude_haiku_base",
+          "characterId": "claude_haiku",
+          "avatar": "portraits/avatars/claude_haiku.webp",
+          "avatarCropPx": [
+            77,
+            75,
+            189,
+            187
+          ],
+          "topperId": "claude_daisy",
+          "topper": "arena/toppers/dango-top-claude_daisy.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "cutIn": "portraits/base/claude_haiku.webp",
+        "flagship": "portraits/flagship/claude_haiku.webp",
+        "dossierFraming": {
+          "cropPx": [
+            199,
+            0,
+            592,
+            521
+          ],
+          "scale": 1.964127,
+          "offsetPx": [
+            -2,
+            2
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            194,
+            28,
+            597,
+            316
+          ],
+          "scale": 1.046111,
+          "offsetPx": [
+            -1,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            169,
+            0,
+            554,
+            509
+          ],
+          "scale": 2.004743,
+          "offsetPx": [
+            -2,
+            4
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            164,
+            26,
+            559,
+            308
+          ],
+          "scale": 1.067743,
+          "offsetPx": [
+            -1,
+            -1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "claude_opus_base": {
+        "characterId": "claude_opus",
+        "dossier": "portraits/base/claude_opus.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/claude_opus/stand_3q.webp",
+          "walk_3q": "chibi/characters/claude_opus/walk_3q.webp",
+          "back_3q": "chibi/characters/claude_opus/back_3q.webp",
+          "work_front": "chibi/characters/claude_opus/work_front.webp",
+          "rest_3q": "chibi/characters/claude_opus/rest_3q.webp",
+          "rig": "chibi/characters/claude_opus/rig.json"
+        },
+        "avatar40": "portraits/avatars/claude_opus.webp",
+        "dango": {
+          "appearanceId": "claude_opus_base",
+          "characterId": "claude_opus",
+          "avatar": "portraits/avatars/claude_opus.webp",
+          "avatarCropPx": [
+            72,
+            63,
+            184,
+            175
+          ],
+          "topperId": "claude_lapis",
+          "topper": "arena/toppers/dango-top-claude_lapis.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "cutIn": "portraits/base/claude_opus.webp",
+        "flagship": "portraits/flagship/claude_opus.webp",
+        "dossierFraming": {
+          "cropPx": [
+            196,
+            0,
+            577,
+            468
+          ],
+          "scale": 2.020149,
+          "offsetPx": [
+            -1,
+            80
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            191,
+            0,
+            582,
+            268
+          ],
+          "scale": 1.075949,
+          "offsetPx": [
+            0,
+            12
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            198,
+            0,
+            579,
+            467
+          ],
+          "scale": 2.020149,
+          "offsetPx": [
+            -1,
+            82
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            193,
+            0,
+            584,
+            267
+          ],
+          "scale": 1.075949,
+          "offsetPx": [
+            0,
+            13
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "bluewhale_base": {
+        "characterId": "bluewhale",
+        "dossier": "portraits/base/bluewhale.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/bluewhale/stand_3q.webp",
+          "walk_3q": "chibi/characters/bluewhale/walk_3q.webp",
+          "back_3q": "chibi/characters/bluewhale/back_3q.webp",
+          "work_front": "chibi/characters/bluewhale/work_front.webp",
+          "rest_3q": "chibi/characters/bluewhale/rest_3q.webp",
+          "rig": "chibi/characters/bluewhale/rig.json"
+        },
+        "avatar40": "portraits/avatars/bluewhale.webp",
+        "dango": {
+          "appearanceId": "bluewhale_base",
+          "characterId": "bluewhale",
+          "avatar": "portraits/avatars/bluewhale.webp",
+          "avatarCropPx": [
+            72,
+            63,
+            184,
+            175
+          ],
+          "topperId": "bluewhale_fin",
+          "topper": "arena/toppers/dango-top-bluewhale_fin.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            104
+          ]
+        },
+        "cutIn": "portraits/base/bluewhale.webp",
+        "flagship": "portraits/flagship/bluewhale.webp",
+        "dossierFraming": {
+          "cropPx": [
+            13,
+            0,
+            724,
+            909
+          ],
+          "scale": 1.081455,
+          "offsetPx": [
+            0,
+            42
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            3,
+            14,
+            734,
+            536
+          ],
+          "scale": 0.575992,
+          "offsetPx": [
+            -1,
+            -1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            84,
+            6,
+            701,
+            829
+          ],
+          "scale": 1.246205,
+          "offsetPx": [
+            0,
+            -1
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            76,
+            53,
+            709,
+            506
+          ],
+          "scale": 0.66374,
+          "offsetPx": [
+            0,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "bluewhale_flash_base": {
+        "characterId": "bluewhale_flash",
+        "dossier": "portraits/base/bluewhale_flash.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/bluewhale_flash/stand_3q.webp",
+          "walk_3q": "chibi/characters/bluewhale_flash/walk_3q.webp",
+          "back_3q": "chibi/characters/bluewhale_flash/back_3q.webp",
+          "work_front": "chibi/characters/bluewhale_flash/work_front.webp",
+          "rest_3q": "chibi/characters/bluewhale_flash/rest_3q.webp",
+          "rig": "chibi/characters/bluewhale_flash/rig.json"
+        },
+        "avatar40": "portraits/avatars/bluewhale_flash.webp",
+        "dango": {
+          "appearanceId": "bluewhale_flash_base",
+          "characterId": "bluewhale_flash",
+          "avatar": "portraits/avatars/bluewhale_flash.webp",
+          "avatarCropPx": [
+            75,
+            53,
+            187,
+            165
+          ],
+          "topperId": "bluewhale_fin",
+          "topper": "arena/toppers/dango-top-bluewhale_fin.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            104
+          ]
+        },
+        "cutIn": "portraits/base/bluewhale_flash.webp",
+        "flagship": "portraits/flagship/bluewhale_flash.webp",
+        "dossierFraming": {
+          "cropPx": [
+            135,
+            0,
+            625,
+            553
+          ],
+          "scale": 1.572018,
+          "offsetPx": [
+            -1,
+            155
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            129,
+            0,
+            631,
+            297
+          ],
+          "scale": 0.837271,
+          "offsetPx": [
+            0,
+            52
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            152,
+            0,
+            626,
+            539
+          ],
+          "scale": 1.625077,
+          "offsetPx": [
+            -1,
+            149
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            146,
+            0,
+            632,
+            291
+          ],
+          "scale": 0.86553,
+          "offsetPx": [
+            0,
+            49
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "gemini_base": {
+        "characterId": "gemini",
+        "dossier": "portraits/base/gemini.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/gemini/stand_3q.webp",
+          "walk_3q": "chibi/characters/gemini/walk_3q.webp",
+          "back_3q": "chibi/characters/gemini/back_3q.webp",
+          "work_front": "chibi/characters/gemini/work_front.webp",
+          "rest_3q": "chibi/characters/gemini/rest_3q.webp",
+          "rig": "chibi/characters/gemini/rig.json"
+        },
+        "avatar40": "portraits/avatars/gemini.webp",
+        "dango": {
+          "appearanceId": "gemini_base",
+          "characterId": "gemini",
+          "avatar": "portraits/avatars/gemini.webp",
+          "avatarCropPx": [
+            23,
+            0,
+            233,
+            210
+          ],
+          "topperId": null,
+          "topper": null,
+          "suppressTopEarPatch": true,
+          "topperAnchorPx": null
+        },
+        "cutIn": "portraits/base/gemini.webp",
+        "flagship": "portraits/flagship/gemini.webp",
+        "dossierFraming": {
+          "cropPx": [
+            36,
+            0,
+            754,
+            945
+          ],
+          "scale": 1.070926,
+          "offsetPx": [
+            0,
+            13
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            26,
+            41,
+            764,
+            568
+          ],
+          "scale": 0.570385,
+          "offsetPx": [
+            0,
+            -1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            53,
+            0,
+            750,
+            924
+          ],
+          "scale": 1.102686,
+          "offsetPx": [
+            0,
+            6
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            43,
+            46,
+            760,
+            558
+          ],
+          "scale": 0.5873,
+          "offsetPx": [
+            -1,
+            -1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "gemini_neon_base": {
+        "characterId": "gemini_neon",
+        "dossier": "portraits/base/gemini_neon.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/gemini_neon/stand_3q.webp",
+          "walk_3q": "chibi/characters/gemini_neon/walk_3q.webp",
+          "back_3q": "chibi/characters/gemini_neon/back_3q.webp",
+          "work_front": "chibi/characters/gemini_neon/work_front.webp",
+          "rest_3q": "chibi/characters/gemini_neon/rest_3q.webp",
+          "rig": "chibi/characters/gemini_neon/rig.json"
+        },
+        "avatar40": "portraits/avatars/gemini_neon.webp",
+        "dango": {
+          "appearanceId": "gemini_neon_base",
+          "characterId": "gemini_neon",
+          "avatar": "portraits/avatars/gemini_neon.webp",
+          "avatarCropPx": [
+            48,
+            17,
+            238,
+            207
+          ],
+          "topperId": null,
+          "topper": null,
+          "suppressTopEarPatch": true,
+          "topperAnchorPx": null
+        },
+        "cutIn": "portraits/base/gemini_neon.webp",
+        "flagship": "portraits/flagship/gemini_neon.webp",
+        "dossierFraming": {
+          "cropPx": [
+            198,
+            0,
+            608,
+            505
+          ],
+          "scale": 1.876379,
+          "offsetPx": [
+            -1,
+            77
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            192,
+            0,
+            614,
+            291
+          ],
+          "scale": 0.999376,
+          "offsetPx": [
+            -1,
+            10
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            213,
+            0,
+            614,
+            494
+          ],
+          "scale": 1.922517,
+          "offsetPx": [
+            -1,
+            76
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            208,
+            0,
+            619,
+            284
+          ],
+          "scale": 1.023949,
+          "offsetPx": [
+            0,
+            10
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "gemini_helium_base": {
+        "characterId": "gemini_helium",
+        "dossier": "portraits/base/gemini_helium.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/gemini_helium/stand_3q.webp",
+          "walk_3q": "chibi/characters/gemini_helium/walk_3q.webp",
+          "back_3q": "chibi/characters/gemini_helium/back_3q.webp",
+          "work_front": "chibi/characters/gemini_helium/work_front.webp",
+          "rest_3q": "chibi/characters/gemini_helium/rest_3q.webp",
+          "rig": "chibi/characters/gemini_helium/rig.json"
+        },
+        "avatar40": "portraits/avatars/gemini_helium.webp",
+        "dango": {
+          "appearanceId": "gemini_helium_base",
+          "characterId": "gemini_helium",
+          "avatar": "portraits/avatars/gemini_helium.webp",
+          "avatarCropPx": [
+            23,
+            0,
+            233,
+            210
+          ],
+          "topperId": null,
+          "topper": null,
+          "suppressTopEarPatch": true,
+          "topperAnchorPx": null
+        },
+        "cutIn": "portraits/base/gemini_helium.webp",
+        "flagship": "portraits/flagship/gemini_helium.webp",
+        "dossierFraming": {
+          "cropPx": [
+            179,
+            0,
+            588,
+            504
+          ],
+          "scale": 1.886609,
+          "offsetPx": [
+            -2,
+            74
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            174,
+            0,
+            593,
+            290
+          ],
+          "scale": 1.004824,
+          "offsetPx": [
+            -1,
+            9
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            207,
+            0,
+            596,
+            485
+          ],
+          "scale": 1.975414,
+          "offsetPx": [
+            0,
+            66
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            201,
+            0,
+            602,
+            281
+          ],
+          "scale": 1.052122,
+          "offsetPx": [
+            -1,
+            4
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "gemini_hydrogen_base": {
+        "characterId": "gemini_hydrogen",
+        "dossier": "portraits/base/gemini_hydrogen.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/gemini_hydrogen/stand_3q.webp",
+          "walk_3q": "chibi/characters/gemini_hydrogen/walk_3q.webp",
+          "back_3q": "chibi/characters/gemini_hydrogen/back_3q.webp",
+          "work_front": "chibi/characters/gemini_hydrogen/work_front.webp",
+          "rest_3q": "chibi/characters/gemini_hydrogen/rest_3q.webp",
+          "rig": "chibi/characters/gemini_hydrogen/rig.json"
+        },
+        "avatar40": "portraits/avatars/gemini_hydrogen.webp",
+        "dango": {
+          "appearanceId": "gemini_hydrogen_base",
+          "characterId": "gemini_hydrogen",
+          "avatar": "portraits/avatars/gemini_hydrogen.webp",
+          "avatarCropPx": [
+            23,
+            0,
+            233,
+            210
+          ],
+          "topperId": null,
+          "topper": null,
+          "suppressTopEarPatch": true,
+          "topperAnchorPx": null
+        },
+        "cutIn": "portraits/base/gemini_hydrogen.webp",
+        "flagship": "portraits/flagship/gemini_hydrogen.webp",
+        "dossierFraming": {
+          "cropPx": [
+            164,
+            0,
+            608,
+            528
+          ],
+          "scale": 1.730926,
+          "offsetPx": [
+            0,
+            111
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            158,
+            0,
+            614,
+            295
+          ],
+          "scale": 0.921906,
+          "offsetPx": [
+            0,
+            28
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            177,
+            0,
+            621,
+            526
+          ],
+          "scale": 1.730926,
+          "offsetPx": [
+            0,
+            114
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            171,
+            0,
+            627,
+            293
+          ],
+          "scale": 0.921906,
+          "offsetPx": [
+            0,
+            30
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "llama_base": {
+        "characterId": "llama",
+        "dossier": "portraits/base/llama.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/llama/stand_3q.webp",
+          "walk_3q": "chibi/characters/llama/walk_3q.webp",
+          "back_3q": "chibi/characters/llama/back_3q.webp",
+          "work_front": "chibi/characters/llama/work_front.webp",
+          "rest_3q": "chibi/characters/llama/rest_3q.webp",
+          "rig": "chibi/characters/llama/rig.json"
+        },
+        "avatar40": "portraits/avatars/llama.webp",
+        "dango": {
+          "appearanceId": "llama_base",
+          "characterId": "llama",
+          "avatar": "portraits/avatars/llama.webp",
+          "avatarCropPx": [
+            23,
+            0,
+            233,
+            210
+          ],
+          "topperId": null,
+          "topper": null,
+          "suppressTopEarPatch": true,
+          "topperAnchorPx": null
+        },
+        "cutIn": "portraits/base/llama.webp",
+        "flagship": "portraits/flagship/llama.webp",
+        "dossierFraming": {
+          "cropPx": [
+            71,
+            8,
+            716,
+            867
+          ],
+          "scale": 1.192795,
+          "offsetPx": [
+            -1,
+            0
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            62,
+            56,
+            725,
+            530
+          ],
+          "scale": 0.635293,
+          "offsetPx": [
+            -1,
+            -1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            87,
+            24,
+            688,
+            825
+          ],
+          "scale": 1.280622,
+          "offsetPx": [
+            -1,
+            -1
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            79,
+            70,
+            696,
+            510
+          ],
+          "scale": 0.68207,
+          "offsetPx": [
+            0,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "qwen_base": {
+        "characterId": "qwen",
+        "dossier": "portraits/base/qwen.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/qwen/stand_3q.webp",
+          "walk_3q": "chibi/characters/qwen/walk_3q.webp",
+          "back_3q": "chibi/characters/qwen/back_3q.webp",
+          "work_front": "chibi/characters/qwen/work_front.webp",
+          "rest_3q": "chibi/characters/qwen/rest_3q.webp",
+          "rig": "chibi/characters/qwen/rig.json"
+        },
+        "avatar40": "portraits/avatars/qwen.webp",
+        "dango": {
+          "appearanceId": "qwen_base",
+          "characterId": "qwen",
+          "avatar": "portraits/avatars/qwen.webp",
+          "avatarCropPx": [
+            76,
+            72,
+            180,
+            176
+          ],
+          "topperId": "qwen_beret",
+          "topper": "arena/toppers/dango-top-qwen_beret.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            100
+          ]
+        },
+        "cutIn": "portraits/base/qwen.webp",
+        "flagship": "portraits/flagship/qwen.webp",
+        "dossierFraming": {
+          "cropPx": [
+            92,
+            0,
+            716,
+            817
+          ],
+          "scale": 1.231162,
+          "offsetPx": [
+            0,
+            19
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            83,
+            31,
+            725,
+            490
+          ],
+          "scale": 0.655727,
+          "offsetPx": [
+            0,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            103,
+            3,
+            661,
+            747
+          ],
+          "scale": 1.378055,
+          "offsetPx": [
+            0,
+            0
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            95,
+            44,
+            669,
+            454
+          ],
+          "scale": 0.733964,
+          "offsetPx": [
+            -1,
+            -1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "qwen_coder_base": {
+        "characterId": "qwen_coder",
+        "dossier": "portraits/base/qwen_coder.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/qwen_coder/stand_3q.webp",
+          "walk_3q": "chibi/characters/qwen_coder/walk_3q.webp",
+          "back_3q": "chibi/characters/qwen_coder/back_3q.webp",
+          "work_front": "chibi/characters/qwen_coder/work_front.webp",
+          "rest_3q": "chibi/characters/qwen_coder/rest_3q.webp",
+          "rig": "chibi/characters/qwen_coder/rig.json"
+        },
+        "avatar40": "portraits/avatars/qwen_coder.webp",
+        "dango": {
+          "appearanceId": "qwen_coder_base",
+          "characterId": "qwen_coder",
+          "avatar": "portraits/avatars/qwen_coder.webp",
+          "avatarCropPx": [
+            72,
+            63,
+            184,
+            175
+          ],
+          "topperId": "qwen_beret",
+          "topper": "arena/toppers/dango-top-qwen_beret.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            100
+          ]
+        },
+        "cutIn": "portraits/base/qwen_coder.webp",
+        "flagship": "portraits/flagship/qwen_coder.webp",
+        "dossierFraming": {
+          "cropPx": [
+            200,
+            0,
+            581,
+            465
+          ],
+          "scale": 2.020149,
+          "offsetPx": [
+            -1,
+            86
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            195,
+            0,
+            586,
+            265
+          ],
+          "scale": 1.075949,
+          "offsetPx": [
+            0,
+            15
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            194,
+            0,
+            584,
+            469
+          ],
+          "scale": 1.979067,
+          "offsetPx": [
+            -2,
+            96
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            189,
+            0,
+            589,
+            266
+          ],
+          "scale": 1.054068,
+          "offsetPx": [
+            -1,
+            20
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "kimi_base": {
+        "characterId": "kimi",
+        "dossier": "portraits/base/kimi.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/kimi/stand_3q.webp",
+          "walk_3q": "chibi/characters/kimi/walk_3q.webp",
+          "back_3q": "chibi/characters/kimi/back_3q.webp",
+          "work_front": "chibi/characters/kimi/work_front.webp",
+          "rest_3q": "chibi/characters/kimi/rest_3q.webp",
+          "rig": "chibi/characters/kimi/rig.json"
+        },
+        "avatar40": "portraits/avatars/kimi.webp",
+        "dango": {
+          "appearanceId": "kimi_base",
+          "characterId": "kimi",
+          "avatar": "portraits/avatars/kimi.webp",
+          "avatarCropPx": [
+            72,
+            63,
+            184,
+            175
+          ],
+          "topperId": "kimi_star",
+          "topper": "arena/toppers/dango-top-kimi_star.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            96
+          ]
+        },
+        "cutIn": "portraits/base/kimi.webp",
+        "flagship": "portraits/flagship/kimi.webp",
+        "dossierFraming": {
+          "cropPx": [
+            38,
+            0,
+            752,
+            907
+          ],
+          "scale": 1.076779,
+          "offsetPx": [
+            0,
+            47
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            28,
+            9,
+            762,
+            533
+          ],
+          "scale": 0.573502,
+          "offsetPx": [
+            0,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            56,
+            0,
+            743,
+            879
+          ],
+          "scale": 1.118133,
+          "offsetPx": [
+            0,
+            41
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            46,
+            14,
+            753,
+            519
+          ],
+          "scale": 0.595527,
+          "offsetPx": [
+            -1,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "kimi_k2_base": {
+        "characterId": "kimi_k2",
+        "dossier": "portraits/base/kimi_k2.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/kimi_k2/stand_3q.webp",
+          "walk_3q": "chibi/characters/kimi_k2/walk_3q.webp",
+          "back_3q": "chibi/characters/kimi_k2/back_3q.webp",
+          "work_front": "chibi/characters/kimi_k2/work_front.webp",
+          "rest_3q": "chibi/characters/kimi_k2/rest_3q.webp",
+          "rig": "chibi/characters/kimi_k2/rig.json"
+        },
+        "avatar40": "portraits/avatars/kimi_k2.webp",
+        "dango": {
+          "appearanceId": "kimi_k2_base",
+          "characterId": "kimi_k2",
+          "avatar": "portraits/avatars/kimi_k2.webp",
+          "avatarCropPx": [
+            73,
+            52,
+            185,
+            164
+          ],
+          "topperId": "kimi_star",
+          "topper": "arena/toppers/dango-top-kimi_star.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            96
+          ]
+        },
+        "cutIn": "portraits/base/kimi_k2.webp",
+        "flagship": "portraits/flagship/kimi_k2.webp",
+        "dossierFraming": {
+          "cropPx": [
+            158,
+            0,
+            613,
+            519
+          ],
+          "scale": 1.692997,
+          "offsetPx": [
+            -1,
+            147
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            152,
+            0,
+            619,
+            281
+          ],
+          "scale": 0.901705,
+          "offsetPx": [
+            -1,
+            47
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            168,
+            0,
+            605,
+            498
+          ],
+          "scale": 1.763371,
+          "offsetPx": [
+            -1,
+            146
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            162,
+            0,
+            611,
+            270
+          ],
+          "scale": 0.939187,
+          "offsetPx": [
+            -1,
+            47
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "mistral_base": {
+        "characterId": "mistral",
+        "dossier": "portraits/base/mistral.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/mistral/stand_3q.webp",
+          "walk_3q": "chibi/characters/mistral/walk_3q.webp",
+          "back_3q": "chibi/characters/mistral/back_3q.webp",
+          "work_front": "chibi/characters/mistral/work_front.webp",
+          "rest_3q": "chibi/characters/mistral/rest_3q.webp",
+          "rig": "chibi/characters/mistral/rig.json"
+        },
+        "avatar40": "portraits/avatars/mistral.webp",
+        "dango": {
+          "appearanceId": "mistral_base",
+          "characterId": "mistral",
+          "avatar": "portraits/avatars/mistral.webp",
+          "avatarCropPx": [
+            72,
+            63,
+            184,
+            175
+          ],
+          "topperId": "mistral_hat",
+          "topper": "arena/toppers/dango-top-mistral_hat.webp",
+          "suppressTopEarPatch": true,
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "cutIn": "portraits/base/mistral.webp",
+        "flagship": "portraits/flagship/mistral.webp",
+        "dossierFraming": {
+          "cropPx": [
+            96,
+            27,
+            751,
+            901
+          ],
+          "scale": 1.17276,
+          "offsetPx": [
+            0,
+            0
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            87,
+            76,
+            760,
+            557
+          ],
+          "scale": 0.624622,
+          "offsetPx": [
+            0,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            123,
+            32,
+            731,
+            844
+          ],
+          "scale": 1.263717,
+          "offsetPx": [
+            0,
+            -1
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            114,
+            78,
+            740,
+            525
+          ],
+          "scale": 0.673067,
+          "offsetPx": [
+            -1,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "mistral_large_base": {
+        "characterId": "mistral_large",
+        "dossier": "portraits/base/mistral_large.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/mistral_large/stand_3q.webp",
+          "walk_3q": "chibi/characters/mistral_large/walk_3q.webp",
+          "back_3q": "chibi/characters/mistral_large/back_3q.webp",
+          "work_front": "chibi/characters/mistral_large/work_front.webp",
+          "rest_3q": "chibi/characters/mistral_large/rest_3q.webp",
+          "rig": "chibi/characters/mistral_large/rig.json"
+        },
+        "avatar40": "portraits/avatars/mistral_large.webp",
+        "dango": {
+          "appearanceId": "mistral_large_base",
+          "characterId": "mistral_large",
+          "avatar": "portraits/avatars/mistral_large.webp",
+          "avatarCropPx": [
+            75,
+            76,
+            187,
+            188
+          ],
+          "topperId": "mistral_hat",
+          "topper": "arena/toppers/dango-top-mistral_hat.webp",
+          "suppressTopEarPatch": true,
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "cutIn": "portraits/base/mistral_large.webp",
+        "flagship": "portraits/flagship/mistral_large.webp",
+        "dossierFraming": {
+          "cropPx": [
+            242,
+            23,
+            586,
+            481
+          ],
+          "scale": 2.243902,
+          "offsetPx": [
+            -2,
+            -2
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            238,
+            49,
+            590,
+            301
+          ],
+          "scale": 1.195122,
+          "offsetPx": [
+            0,
+            -1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            226,
+            15,
+            577,
+            483
+          ],
+          "scale": 2.191719,
+          "offsetPx": [
+            -1,
+            -1
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            221,
+            42,
+            582,
+            300
+          ],
+          "scale": 1.167329,
+          "offsetPx": [
+            -1,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "grok_base": {
+        "characterId": "grok",
+        "dossier": "portraits/base/grok.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/grok/stand_3q.webp",
+          "walk_3q": "chibi/characters/grok/walk_3q.webp",
+          "back_3q": "chibi/characters/grok/back_3q.webp",
+          "work_front": "chibi/characters/grok/work_front.webp",
+          "rest_3q": "chibi/characters/grok/rest_3q.webp",
+          "rig": "chibi/characters/grok/rig.json"
+        },
+        "avatar40": "portraits/avatars/grok.webp",
+        "dango": {
+          "appearanceId": "grok_base",
+          "characterId": "grok",
+          "avatar": "portraits/avatars/grok.webp",
+          "avatarCropPx": [
+            72,
+            63,
+            184,
+            175
+          ],
+          "topperId": "grok_crown",
+          "topper": "arena/toppers/dango-top-grok_crown.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "cutIn": "portraits/base/grok.webp",
+        "flagship": "portraits/flagship/grok.webp",
+        "dossierFraming": {
+          "cropPx": [
+            55,
+            28,
+            706,
+            895
+          ],
+          "scale": 1.181333,
+          "offsetPx": [
+            -1,
+            0
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            46,
+            77,
+            715,
+            554
+          ],
+          "scale": 0.629188,
+          "offsetPx": [
+            0,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            61,
+            32,
+            684,
+            862
+          ],
+          "scale": 1.235484,
+          "offsetPx": [
+            -1,
+            -1
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            53,
+            79,
+            692,
+            536
+          ],
+          "scale": 0.658029,
+          "offsetPx": [
+            0,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "minimax_base": {
+        "characterId": "minimax",
+        "dossier": "portraits/base/minimax.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/minimax/stand_3q.webp",
+          "walk_3q": "chibi/characters/minimax/walk_3q.webp",
+          "back_3q": "chibi/characters/minimax/back_3q.webp",
+          "work_front": "chibi/characters/minimax/work_front.webp",
+          "rest_3q": "chibi/characters/minimax/rest_3q.webp",
+          "rig": "chibi/characters/minimax/rig.json"
+        },
+        "avatar40": "portraits/avatars/minimax.webp",
+        "dango": {
+          "appearanceId": "minimax_base",
+          "characterId": "minimax",
+          "avatar": "portraits/avatars/minimax.webp",
+          "avatarCropPx": [
+            72,
+            63,
+            184,
+            175
+          ],
+          "topperId": "minimax_clef",
+          "topper": "arena/toppers/dango-top-minimax_clef.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "cutIn": "portraits/base/minimax.webp",
+        "flagship": "portraits/flagship/minimax.webp",
+        "dossierFraming": {
+          "cropPx": [
+            67,
+            0,
+            721,
+            861
+          ],
+          "scale": 1.174383,
+          "offsetPx": [
+            0,
+            13
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            58,
+            37,
+            730,
+            518
+          ],
+          "scale": 0.625487,
+          "offsetPx": [
+            0,
+            -1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            57,
+            0,
+            660,
+            791
+          ],
+          "scale": 1.275565,
+          "offsetPx": [
+            -1,
+            15
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            49,
+            33,
+            668,
+            476
+          ],
+          "scale": 0.679377,
+          "offsetPx": [
+            0,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "seedance_base": {
+        "characterId": "seedance",
+        "dossier": "portraits/base/seedance.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/seedance/stand_3q.webp",
+          "walk_3q": "chibi/characters/seedance/walk_3q.webp",
+          "back_3q": "chibi/characters/seedance/back_3q.webp",
+          "work_front": "chibi/characters/seedance/work_front.webp",
+          "rest_3q": "chibi/characters/seedance/rest_3q.webp",
+          "rig": "chibi/characters/seedance/rig.json"
+        },
+        "avatar40": "portraits/avatars/seedance.webp",
+        "dango": {
+          "appearanceId": "seedance_base",
+          "characterId": "seedance",
+          "avatar": "portraits/avatars/seedance.webp",
+          "avatarCropPx": [
+            72,
+            63,
+            184,
+            175
+          ],
+          "topperId": "seedance_halo",
+          "topper": "arena/toppers/dango-top-seedance_halo.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "cutIn": "portraits/base/seedance.webp",
+        "flagship": "portraits/flagship/seedance.webp",
+        "dossierFraming": {
+          "cropPx": [
+            32,
+            0,
+            728,
+            857
+          ],
+          "scale": 1.10523,
+          "offsetPx": [
+            -1,
+            78
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            23,
+            0,
+            737,
+            492
+          ],
+          "scale": 0.588655,
+          "offsetPx": [
+            0,
+            11
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            75,
+            0,
+            715,
+            805
+          ],
+          "scale": 1.200182,
+          "offsetPx": [
+            0,
+            58
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            66,
+            0,
+            724,
+            469
+          ],
+          "scale": 0.639227,
+          "offsetPx": [
+            0,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "glm_base": {
+        "characterId": "glm",
+        "dossier": "portraits/base/glm.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/glm/stand_3q.webp",
+          "walk_3q": "chibi/characters/glm/walk_3q.webp",
+          "back_3q": "chibi/characters/glm/back_3q.webp",
+          "work_front": "chibi/characters/glm/work_front.webp",
+          "rest_3q": "chibi/characters/glm/rest_3q.webp",
+          "rig": "chibi/characters/glm/rig.json"
+        },
+        "avatar40": "portraits/avatars/glm.webp",
+        "dango": {
+          "appearanceId": "glm_base",
+          "characterId": "glm",
+          "avatar": "portraits/avatars/glm.webp",
+          "avatarCropPx": [
+            72,
+            63,
+            184,
+            175
+          ],
+          "topperId": "glm_tassel",
+          "topper": "arena/toppers/dango-top-glm_tassel.webp",
+          "suppressTopEarPatch": true,
+          "topperAnchorPx": [
+            64,
+            82
+          ]
+        },
+        "cutIn": "portraits/base/glm.webp",
+        "flagship": "portraits/flagship/glm.webp",
+        "dossierFraming": {
+          "cropPx": [
+            70,
+            0,
+            710,
+            843
+          ],
+          "scale": 1.200182,
+          "offsetPx": [
+            0,
+            13
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            61,
+            37,
+            719,
+            507
+          ],
+          "scale": 0.639227,
+          "offsetPx": [
+            0,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            85,
+            0,
+            670,
+            776
+          ],
+          "scale": 1.315763,
+          "offsetPx": [
+            -1,
+            4
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            77,
+            40,
+            678,
+            470
+          ],
+          "scale": 0.700787,
+          "offsetPx": [
+            -1,
+            -1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "glm_air_base": {
+        "characterId": "glm_air",
+        "dossier": "portraits/base/glm_air.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/glm_air/stand_3q.webp",
+          "walk_3q": "chibi/characters/glm_air/walk_3q.webp",
+          "back_3q": "chibi/characters/glm_air/back_3q.webp",
+          "work_front": "chibi/characters/glm_air/work_front.webp",
+          "rest_3q": "chibi/characters/glm_air/rest_3q.webp",
+          "rig": "chibi/characters/glm_air/rig.json"
+        },
+        "avatar40": "portraits/avatars/glm_air.webp",
+        "dango": {
+          "appearanceId": "glm_air_base",
+          "characterId": "glm_air",
+          "avatar": "portraits/avatars/glm_air.webp",
+          "avatarCropPx": [
+            105,
+            61,
+            217,
+            173
+          ],
+          "topperId": "glm_tassel",
+          "topper": "arena/toppers/dango-top-glm_tassel.webp",
+          "suppressTopEarPatch": true,
+          "topperAnchorPx": [
+            64,
+            82
+          ]
+        },
+        "cutIn": "portraits/base/glm_air.webp",
+        "flagship": "portraits/flagship/glm_air.webp",
+        "dossierFraming": {
+          "cropPx": [
+            218,
+            0,
+            603,
+            481
+          ],
+          "scale": 2.004743,
+          "offsetPx": [
+            -2,
+            60
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            213,
+            0,
+            608,
+            280
+          ],
+          "scale": 1.067743,
+          "offsetPx": [
+            -1,
+            1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            220,
+            0,
+            603,
+            479
+          ],
+          "scale": 2.012883,
+          "offsetPx": [
+            -1,
+            60
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            215,
+            0,
+            608,
+            279
+          ],
+          "scale": 1.072079,
+          "offsetPx": [
+            -1,
+            1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "claude_academy": {
+        "characterId": "claude",
+        "dossier": "portraits/academy/claude-base.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/claude/stand_3q.webp",
+          "walk_3q": "chibi/characters/claude/walk_3q.webp",
+          "back_3q": "chibi/characters/claude/back_3q.webp",
+          "work_front": "chibi/characters/claude/work_front.webp",
+          "rest_3q": "chibi/characters/claude/rest_3q.webp",
+          "rig": "chibi/characters/claude/rig.json"
+        },
+        "avatar40": "portraits/academy/claude-avatar.webp",
+        "dango": {
+          "appearanceId": "claude_academy",
+          "characterId": "claude",
+          "avatar": "portraits/academy/claude-avatar.webp",
+          "avatarCropPx": [
+            82,
+            66,
+            180,
+            164
+          ],
+          "topperId": "claude_daisy",
+          "topper": "arena/toppers/dango-top-claude_daisy.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "cutIn": "portraits/academy/claude-base.webp",
+        "flagship": "portraits/flagship/claude.webp",
+        "dossierFraming": {
+          "cropPx": [
+            180,
+            0,
+            586,
+            492
+          ],
+          "scale": 1.896605,
+          "offsetPx": [
+            -1,
+            91
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            175,
+            0,
+            591,
+            280
+          ],
+          "scale": 1.010148,
+          "offsetPx": [
+            0,
+            18
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            135,
+            0,
+            708,
+            750
+          ],
+          "scale": 1.344104,
+          "offsetPx": [
+            -1,
+            17
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            128,
+            30,
+            715,
+            450
+          ],
+          "scale": 0.715882,
+          "offsetPx": [
+            0,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "qwen_academy": {
+        "characterId": "qwen",
+        "dossier": "portraits/academy/qwen-base.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/qwen/stand_3q.webp",
+          "walk_3q": "chibi/characters/qwen/walk_3q.webp",
+          "back_3q": "chibi/characters/qwen/back_3q.webp",
+          "work_front": "chibi/characters/qwen/work_front.webp",
+          "rest_3q": "chibi/characters/qwen/rest_3q.webp",
+          "rig": "chibi/characters/qwen/rig.json"
+        },
+        "avatar40": "portraits/academy/qwen-avatar.webp",
+        "dango": {
+          "appearanceId": "qwen_academy",
+          "characterId": "qwen",
+          "avatar": "portraits/academy/qwen-avatar.webp",
+          "avatarCropPx": [
+            83,
+            70,
+            183,
+            170
+          ],
+          "topperId": "qwen_beret",
+          "topper": "arena/toppers/dango-top-qwen_beret.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            100
+          ]
+        },
+        "cutIn": "portraits/academy/qwen-base.webp",
+        "flagship": "portraits/flagship/qwen.webp",
+        "dossierFraming": {
+          "cropPx": [
+            188,
+            0,
+            593,
+            499
+          ],
+          "scale": 1.896605,
+          "offsetPx": [
+            0,
+            79
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            182,
+            0,
+            599,
+            286
+          ],
+          "scale": 1.010148,
+          "offsetPx": [
+            -1,
+            11
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            103,
+            3,
+            661,
+            747
+          ],
+          "scale": 1.378055,
+          "offsetPx": [
+            0,
+            0
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            95,
+            44,
+            669,
+            454
+          ],
+          "scale": 0.733964,
+          "offsetPx": [
+            -1,
+            -1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "gemini_academy": {
+        "characterId": "gemini",
+        "dossier": "portraits/academy/gemini-base.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/gemini/stand_3q.webp",
+          "walk_3q": "chibi/characters/gemini/walk_3q.webp",
+          "back_3q": "chibi/characters/gemini/back_3q.webp",
+          "work_front": "chibi/characters/gemini/work_front.webp",
+          "rest_3q": "chibi/characters/gemini/rest_3q.webp",
+          "rig": "chibi/characters/gemini/rig.json"
+        },
+        "avatar40": "portraits/academy/gemini-avatar.webp",
+        "dango": {
+          "appearanceId": "gemini_academy",
+          "characterId": "gemini",
+          "avatar": "portraits/academy/gemini-avatar.webp",
+          "avatarCropPx": [
+            23,
+            0,
+            233,
+            210
+          ],
+          "topperId": null,
+          "topper": null,
+          "suppressTopEarPatch": true,
+          "topperAnchorPx": null
+        },
+        "cutIn": "portraits/academy/gemini-base.webp",
+        "flagship": "portraits/flagship/gemini.webp",
+        "dossierFraming": {
+          "cropPx": [
+            158,
+            0,
+            625,
+            592
+          ],
+          "scale": 1.645746,
+          "offsetPx": [
+            0,
+            51
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            151,
+            3,
+            632,
+            347
+          ],
+          "scale": 0.876539,
+          "offsetPx": [
+            -1,
+            -1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            53,
+            0,
+            750,
+            924
+          ],
+          "scale": 1.102686,
+          "offsetPx": [
+            0,
+            6
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            43,
+            46,
+            760,
+            558
+          ],
+          "scale": 0.5873,
+          "offsetPx": [
+            -1,
+            -1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "glm_academy": {
+        "characterId": "glm",
+        "dossier": "portraits/academy/glm-base.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/glm/stand_3q.webp",
+          "walk_3q": "chibi/characters/glm/walk_3q.webp",
+          "back_3q": "chibi/characters/glm/back_3q.webp",
+          "work_front": "chibi/characters/glm/work_front.webp",
+          "rest_3q": "chibi/characters/glm/rest_3q.webp",
+          "rig": "chibi/characters/glm/rig.json"
+        },
+        "avatar40": "portraits/academy/glm-avatar.webp",
+        "dango": {
+          "appearanceId": "glm_academy",
+          "characterId": "glm",
+          "avatar": "portraits/academy/glm-avatar.webp",
+          "avatarCropPx": [
+            81,
+            53,
+            193,
+            165
+          ],
+          "topperId": "glm_tassel",
+          "topper": "arena/toppers/dango-top-glm_tassel.webp",
+          "suppressTopEarPatch": true,
+          "topperAnchorPx": [
+            64,
+            82
+          ]
+        },
+        "cutIn": "portraits/academy/glm-base.webp",
+        "flagship": "portraits/flagship/glm.webp",
+        "dossierFraming": {
+          "cropPx": [
+            191,
+            0,
+            596,
+            496
+          ],
+          "scale": 1.896605,
+          "offsetPx": [
+            0,
+            85
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            185,
+            0,
+            602,
+            283
+          ],
+          "scale": 1.010148,
+          "offsetPx": [
+            -1,
+            14
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            85,
+            0,
+            670,
+            776
+          ],
+          "scale": 1.315763,
+          "offsetPx": [
+            -1,
+            4
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            77,
+            40,
+            678,
+            470
+          ],
+          "scale": 0.700787,
+          "offsetPx": [
+            -1,
+            -1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      },
+      "grok_academy": {
+        "characterId": "grok",
+        "dossier": "portraits/academy/grok-base.webp",
+        "workshop": {
+          "stand_3q": "chibi/characters/grok/stand_3q.webp",
+          "walk_3q": "chibi/characters/grok/walk_3q.webp",
+          "back_3q": "chibi/characters/grok/back_3q.webp",
+          "work_front": "chibi/characters/grok/work_front.webp",
+          "rest_3q": "chibi/characters/grok/rest_3q.webp",
+          "rig": "chibi/characters/grok/rig.json"
+        },
+        "avatar40": "portraits/academy/grok-avatar.webp",
+        "dango": {
+          "appearanceId": "grok_academy",
+          "characterId": "grok",
+          "avatar": "portraits/academy/grok-avatar.webp",
+          "avatarCropPx": [
+            72,
+            63,
+            184,
+            175
+          ],
+          "topperId": "grok_crown",
+          "topper": "arena/toppers/dango-top-grok_crown.webp",
+          "suppressTopEarPatch": false,
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "cutIn": "portraits/academy/grok-base.webp",
+        "flagship": "portraits/flagship/grok.webp",
+        "dossierFraming": {
+          "cropPx": [
+            183,
+            0,
+            582,
+            524
+          ],
+          "scale": 1.926306,
+          "offsetPx": [
+            0,
+            16
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "cutInCrop": {
+          "cropPx": [
+            177,
+            21,
+            588,
+            314
+          ],
+          "scale": 1.025967,
+          "offsetPx": [
+            -1,
+            -1
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        },
+        "flagshipFraming": {
+          "cropPx": [
+            61,
+            32,
+            684,
+            862
+          ],
+          "scale": 1.235484,
+          "offsetPx": [
+            -1,
+            -1
+          ],
+          "outputPx": [
+            768,
+            1024
+          ]
+        },
+        "flagshipCutInCrop": {
+          "cropPx": [
+            53,
+            79,
+            692,
+            536
+          ],
+          "scale": 0.658029,
+          "offsetPx": [
+            0,
+            0
+          ],
+          "outputPx": [
+            420,
+            300
+          ]
+        }
+      }
+    }
+  }
+}

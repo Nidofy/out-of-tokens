@@ -1,3 +1,4 @@
+import {addOrigins} from './origins.js';
 import {addFamilies} from './families.js';
 import {z} from 'zod';
 import type {Content, Template} from 'oot-core';
@@ -57,7 +58,7 @@ function negotiate(c:Content, [id,focus,en]:[string,string,string]){
 
 // Re-validate the entire expanded campaign including cross-references. The city
 // graph has already passed its independent schema and retains its own identity.
-export function withExpansion(base:Content,input:unknown,studio:unknown,handover:unknown,families:unknown):Content {
+export function withExpansion(base:Content,input:unknown,studio:unknown,handover:unknown,families:unknown,origins:unknown):Content {
     const data=activation.parse(input);
     if(base.version!=='office-2-city-v5.1'||!base.campaign?.city?.rules)throw Error('INVALID_EXPANSION_BASE');
     const c=structuredClone(base),p=c.campaign!,city=p.city!;
@@ -78,7 +79,7 @@ export function withExpansion(base:Content,input:unknown,studio:unknown,handover
     const {briefs,...inherited}=handoverData.parse(handover);
     if(new Set(inherited.hazards.map(h=>h.id)).size!==inherited.hazards.length)throw Error('INVALID_HAZARDS');
     const family=addFamilies(c,families);
-    const validated=validateContent({...c,version:'m7-handover',versions:[...c.versions,...data.versions],
+    const validated=validateContent({...c,version:'m7-seasons',versions:[...c.versions,...data.versions],
         campaign:{...p,office:{...p.office,catalog:[...p.office!.catalog,...furniture]},projects:[...p.projects!,data.project]},commissions:[...c.commissions,...data.steps,...briefs]});
     const flagship=validated.campaign!.projects!.at(-1)!;
     if(flagship.id!=='night-shift'||flagship.chapter!==2||flagship.routes.length!==1||flagship.requiredForChapter||
@@ -92,5 +93,6 @@ export function withExpansion(base:Content,input:unknown,studio:unknown,handover
     validated.campaign!.studio=tools;
     validated.campaign!.city=city;
     validated.campaign!.expansion=true;
+    addOrigins(validated,origins);
     return validated;
 }

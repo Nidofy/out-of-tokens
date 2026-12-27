@@ -24,12 +24,14 @@ export interface Duty {
     lessons:Record<string,Study>;
     extraStudy:number;
     reflective:boolean;
+    academy?:string[];
     dragon?:boolean;
     dragonChat?:string;
 }
 export type StaffCommand=
     |{type:'staff';action:'roster';front:string[];aides:string[]}
     |({type:'staff';action:'read'|'focus'}&Lesson)
+    |{type:'staff';action:'academy';character:string;enabled:boolean}
     |{type:'staff';action:'reflect'|'appearance';enabled:boolean};
 function need(ok:unknown,error='INVALID_ROSTER'):asserts ok {if(!ok)throw Error(error);}
 const ids=(xs:unknown):xs is string[]=>Array.isArray(xs)&&xs.length<=26&&
@@ -48,11 +50,18 @@ export function parseLesson(input:unknown):Lesson{
     return {mentor:v.mentor,student:v.student};
 }
 export function parseStaff(v:Record<string,unknown>):StaffCommand{
-    const type='staff',action=v.action;
+    const descriptor=Object.getOwnPropertyDescriptor(v,'action');
+    need(descriptor?.enumerable&&'value' in descriptor);
+    const type='staff',action:unknown=descriptor.value;
     if(action==='roster'){
         exact(v,['type','action','front','aides']);
         need(ids(v.front)&&ids(v.aides));
         return {type,action,front:[...v.front],aides:[...v.aides]};
+    }
+    if(action==='academy'){
+        exact(v,['type','action','character','enabled']);
+        need(typeof v.character==='string'&&typeof v.enabled==='boolean');
+        return {type,action,character:v.character,enabled:v.enabled};
     }
     if(action==='reflect'||action==='appearance'){
         exact(v,['type','action','enabled']);need(typeof v.enabled==='boolean');
@@ -152,6 +161,11 @@ export function applyStaff(s:State,c:Content,cmd:StaffCommand){
     if(cmd.action==='roster'){
         validateRoster(s,cmd.front,cmd.aides);
         d.front=cmd.front;d.aides=cmd.aides;
+    }else if(cmd.action==='academy'){
+        need(c.campaign?.origins&&['grok','claude','glm','gemini','qwen'].includes(cmd.character)&&s.actors.some(a=>a.id===cmd.character));
+        const next=(d.academy??[]).filter(id=>id!==cmd.character);
+        if(cmd.enabled)next.push(cmd.character);
+        d.academy=next;
     }else if(cmd.action==='appearance'){
         need(s.actors.some(a=>a.id==='gpt'));
         d.dragon=cmd.enabled;
@@ -222,8 +236,8 @@ export function lessonOutput(s:State,id:string,progress:number){
     if(id==='mistral'&&s.absoluteSlot%4===0&&teacher(s,id)==='mistral_large')return 1.28/1.2;
     return 1;
 }
-export function defectStudy(s:State,id:string){
-    return id==='gemini_hydrogen'&&teacher(s,id)==='gemini_neon'?.8:1;
+export function defectStudy(s:State,id:string,category:string|undefined){
+    return category==='code'&&id==='gemini_hydrogen'&&teacher(s,id)==='gemini_neon'?.8:1;
 }
 export function lessonWork(s:State,c:Content,j:Job,m:Member,projection=false){
     const p=s.campaign!,id=m.character;

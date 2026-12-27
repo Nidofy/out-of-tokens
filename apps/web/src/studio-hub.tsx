@@ -224,11 +224,11 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
        <img class="art-icon" src={financeArt('ledger-loan')} alt=""/>
        <div>
         <h4>{tr('经营周转信贷','Studio working loan')}</h4>
-        <p class="ui2-muted-note">{tr('每笔借入 ¥1000（周息 5%），现金宽裕时可随时分批偿还以降低周结利息。','Borrow ¥1000 at 5% weekly interest; repay in chunks anytime.')}</p>
+        <p class="ui2-muted-note">{view.loanLimit===0?tr('铁人挑战中，银行贷款上限为零。','Ironman is active. No borrowing.'):tr('每笔借入 ¥1000（周息 5%），现金宽裕时可随时分批偿还以降低周结利息。','Borrow ¥1000 at 5% weekly interest; repay in chunks anytime.')}</p>
        </div>
       </div>
       <div class="button-row">
-       <button disabled={locked} onClick={()=>void send({type:'loan',amount:1000})}>{tr('借入 ¥1000','Borrow ¥1000')}</button>
+       <button disabled={locked||view.loan+1000>view.loanLimit} onClick={()=>void send({type:'loan',amount:1000})}>{tr('借入 ¥1000','Borrow ¥1000')}</button>
        <button disabled={locked||view.loan<=0} onClick={()=>void send({type:'repay',amount:Math.min(1000,view.loan)})}>{tr('偿还','Repay')} ¥{Math.min(1000,view.loan)}</button>
       </div>
      </section>

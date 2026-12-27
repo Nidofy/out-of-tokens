@@ -63,12 +63,15 @@ export default defineConfig(async ({command})=>{
    if(id)(looks[id[1]??id[2]!]??=[]).push(f);
  }
  const owner:Record<string,string>={};
- const byActor=new Map<string,number>();
+ const byActor=new Map<string,{regular:number;compact:number}>();
+ const isLarge=(f:string)=>/^art\/portraits\/(?:(?:base|flagship)\/[^/]+|academy\/[^/]+-base)\.webp$/.test(f);
  const addLook=(key:string,id:string,files:string[])=>{
     looks[key]=[...new Set(files.filter(f=>deferredAssets.includes(f)))];
     if(id==='gpt_astra_star')id='gpt';
     owner[key]=id;
-    byActor.set(id,Math.max(byActor.get(id)??0,bytes(looks[key]!)));
+    const prev=byActor.get(id);
+    byActor.set(id,{regular:Math.max(prev?.regular??0,bytes(looks[key]!)),
+        compact:Math.max(prev?.compact??0,bytes(looks[key]!.filter(f=>!isLarge(f))))});
  };
  for(const f of deferredAssets){
    const match=f.match(/^art\/portraits\/base\/([a-z0-9_]+)\.webp$/);
@@ -79,18 +82,45 @@ export default defineConfig(async ({command})=>{
    addLook(id,id,[...shared,f]);
    const extra=f.replace('/base/','/flagship/');
    if(deferredAssets.includes(extra))addLook(id+'_flagship',id,[...shared,extra]);
+   const alternate=sockets[id+'_academy'];
+   if(alternate){
+       const files=shared.filter(f=>f.startsWith('art/chibi/'));
+       files.push('art/portraits/academy/'+id+'-avatar.webp','art/portraits/academy/'+id+'-base.webp');
+       if(alternate.topper)files.push('art/'+alternate.topper);
+       if(files.some(f=>!assets.includes(f)))throw Error('UNKNOWN_APPEARANCE '+id);
+       addLook(id+'_academy',id,files);
+   }
  }
  for(const [id,paths] of Object.entries(looks))if(!owner[id])addLook(id,id,paths);
  const warmAssets=[...new Set([...rooms.flat(),...Object.values(looks).flat()])].sort();
  const eligible=new Set(warmAssets);
  const onDemandAssets=deferredAssets.filter(f=>!eligible.has(f));
- const largestWarm=Math.max(...rooms.map(bytes))+[...byActor.values()].sort((a,b)=>b-a).slice(0,12).reduce((s,n)=>s+n,0);
+ // Max over all distinct owners and forms. Reserve all five poses, rig,
+ // avatar and topper for every actor before allocating any large portraits.
+ function worst(limit:number){
+    let states=new Map([[0,0]]);
+    for(const {regular,compact} of byActor.values()){
+        const next=new Map(states);
+        for(const [index,cost] of states){
+            if(Math.floor(index/13)>=12)continue;
+            next.set(index+13,Math.max(next.get(index+13)??0,cost+compact));
+            if(index%13<limit)next.set(index+14,Math.max(next.get(index+14)??0,cost+regular));
+        }
+        states=next;
+    }
+    return Math.max(...rooms.map(bytes))+Math.max(...states.values());
+ }
+ const unlimitedWarm=worst(12);
+ let largeLimit=12;
+ while(largeLimit>0&&worst(largeLimit)>4_500_000)largeLimit--;
+ const large=warmAssets.filter(isLarge);
+ const largestWarm=worst(largeLimit);
  if(largestWarm>4_500_000)throw Error('WARM_BUDGET '+largestWarm);
- const warm={rooms,looks,owner,maxBytes:4_500_000,largestWarm,sizes:Object.fromEntries(warmAssets.map(f=>[f,sizes[f]]))};
+ const warm={rooms,looks,owner,large,largeLimit,maxBytes:4_500_000,largestWarm,sizes:Object.fromEntries(warmAssets.map(f=>[f,sizes[f]]))};
  const key='oot-alpha-'+createHash('sha256').update(assets.map(f=>f+createHash('sha256').update(readFileSync('dist/'+f)).digest('hex')).join('|')).digest('hex').slice(0,12);
  const script=`const CACHE=${JSON.stringify(key)},CORE=${JSON.stringify(coreAssets)},DEFERRED=${JSON.stringify(deferredAssets)},WARM_DEFERRED=${JSON.stringify(warm)},OFFLINE_BYTES=${fullBytes};
 `+readFileSync('build/offline-worker.js','utf8').replaceAll('\r\n','\n');
- writeFileSync('dist/sw.js',script);writeFileSync('dist/offline-assets.json',JSON.stringify({key,assets,coreAssets,deferredAssets,warmAssets,onDemandAssets,coreBytes,fullBytes,largestWarm,tiers:{CORE:coreAssets,WARM_DEFERRED:warmAssets,ON_DEMAND_PACKS:onDemandAssets},legacy,legacyGraphs:workers.map(w=>w.graph)},null,2));
+ writeFileSync('dist/sw.js',script);writeFileSync('dist/offline-assets.json',JSON.stringify({key,assets,coreAssets,deferredAssets,warmAssets,onDemandAssets,coreBytes,fullBytes,largestWarm,largeLimit,unlimitedWarm,tiers:{CORE:coreAssets,WARM_DEFERRED:warmAssets,ON_DEMAND_PACKS:onDemandAssets},legacy,legacyGraphs:workers.map(w=>w.graph)},null,2));
  }},{ name: 'browser-only-boundary', enforce: 'pre', resolveId(id) {
                 if (id.startsWith('node:'))
                     throw Error('NODE_IMPORT_IN_BROWSER:' + id);

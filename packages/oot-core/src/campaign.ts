@@ -1,6 +1,7 @@
 import {combos} from './office.js';
 import {applyStudio,equipped,freshStudio,syncGrid} from './studio.js';
 import {remember} from './m7-life.js';
+import {canInvite} from './career.js';
 import {onDuty,helper,teacher,fillDuty,creditWork} from './staff.js';
 import { availability } from './city/availability.js';
 import { cloneCity, cloneFallback, publicCampaign } from './city/clone.js';
@@ -39,6 +40,7 @@ export function actorScene(s: State, a: Actor): Scene | 'expedition' {
     const r = s.campaign?.relations[a.id];
     if (r?.location && r.locationUntil > s.absoluteSlot) return r.location;
     if (s.absoluteSlot % 4 < 2 || s.overtime.includes(a.id)) return 'workshop';
+    if(s.campaign?.career&&['claude_fable','claude_haiku','claude_opus','qwen_coder','glm_air','kimi_k2','gemini_neon','gpt_luna'].includes(a.id))return 'library';
     return ['qwen', 'claude', 'kimi', 'glm'].includes(a.id) ? 'library' : 'canteen';
 }
 export function effectiveVersion(s: State, c: Content, a: Actor, mode: 'cloud' | 'local' = 'cloud'): Version {
@@ -118,7 +120,7 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
     if (cmd.action === 'visit') { check(['workshop', 'canteen', 'library'].includes(cmd.id), 'UNKNOWN_SCENE'); p.scene = cmd.id as Scene; return; }
     if (cmd.action === 'recruit') {
         const recruit = spec.recruits.find(x => x.character === cmd.id);
-        check(recruit && p.chapter >= (recruit.minChapter??0) && !s.actors.some(a => a.id === cmd.id) && (s.reputation >= recruit.reputation||!!p.invitations?.includes(cmd.id)), 'RECRUIT_LOCKED');
+        check(recruit && canInvite(p,cmd.id) && p.chapter >= (recruit.minChapter??0) && !s.actors.some(a => a.id === cmd.id) && (s.reputation >= recruit.reputation||!!p.invitations?.includes(cmd.id)||!!p.career&&p.chapter>=3), 'RECRUIT_LOCKED');
         pay(recruit!.cost);
         s.actors.push({ id: cmd.id, version: c.versions.find(v => v.character === cmd.id)!.id, energy: 100, mood: 70, load: 0, busyUntil: 0 });
         p.relations[cmd.id] = newRelation(); fillDuty(s);return;

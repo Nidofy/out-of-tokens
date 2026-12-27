@@ -76,6 +76,8 @@ it('four additional flagship rights survive downgrade and a larger global catalo
     const large=structuredClone(base);
     for(let i=0;i<14;i++)large.versions.push({...base.versions[0]!,id:'later.'+i,character:'later'+i});
     expect(count(s,large)).toBe(0);
+    // A migrated original roster retains these four recruitment rights.
+    s.campaign!.runRosterIds=Object.keys(base.campaign!.families!.familyId).filter(id=>base.campaign!.families!.familyId[id]===id);
     s.reputation=99;s.cash=30000;s.campaign!.research=80;
     const act=(action:'unlock'|'switch'|'recruit',id:string,target?:string)=>{
         const r=dispatchCommand(s,{type:'campaign',action,id,target},base);

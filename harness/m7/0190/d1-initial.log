@@ -1,0 +1,19 @@
+ FAIL  apps/web/m7-art-preprod.test.ts > recounts the three disjoint offline tiers and rejects prefetch creep
+AssertionError: expected false to be true // Object.is equality
+ FAIL  apps/web/package-verification.test.ts > re-verifies SHA-256 for each M7 newcomer and appearance in both distribution trees
+Error: ENOENT: no such file or directory, open 'D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\apps\dsh\dist\web\art\portraits\academy\claude-avatar.webp'
+ FAIL  apps/web/package-verification.test.ts > decodes all 36 partner portraits and verifies both art batches, the catalog and both offline packages
+AssertionError: expected [ …(52) ] to deeply equal [ …(92) ]
+ FAIL  apps/web/package-verification.test.ts > verifies every expression, its identity reference, geometry, whitelist and both offline copies
+AssertionError: expected [ …(72) ] to deeply equal [ …(190) ]
+ FAIL  apps/sim-cli/m7-scope.test.ts > four additional flagship rights survive downgrade and a larger global catalog
+AssertionError: expected 'RECRUIT_LOCKED' to be null
+ Test Files  3 failed | 8 passed (11)
+      Tests  5 failed | 115 passed (120)
+ FAIL  apps/sim-cli/city-commands.test.ts > A01 all original activities and settlements retain their exact classifications
+AssertionError: expected { city: 'disabled', …(22) } to deeply equal { campaign: 'activity', …(21) }
++   "career": "settlement",
+ FAIL  apps/sim-cli/experience-activity.test.ts > all current command variants are reviewed; recall and free chat have successful reverse-delta coverage
+AssertionError: expected [ 'city', 'staff', 'seal', …(20) ] to have a length of 22 but got 23
+ Test Files  2 failed | 111 passed (113)
+      Tests  2 failed | 1038 passed (1040)

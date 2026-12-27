@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "engineVersion": "0.18.5",
-  "contentVersion": "m7-handover",
-  "contentHash": "0380bf4589d6f630e9f17b3ec7cd92e22234440c1b1af4c47981ee7c73aea530",
-  "rulesHash": "44d7a9f821bf7a10c908cf35607af32cfe9e47e173625f64bc08322bfc08062f",
+  "engineVersion": "0.19.0",
+  "contentVersion": "m7-seasons",
+  "contentHash": "51c3f426ea24434e4c1ab5ad80fda58a528e0f1300f1b88f8466e311ce9ae5ce",
+  "rulesHash": "195ca69c1b6a501380634d8660c03552afb5716a4cd9e7be07c527a167e3bdb3",
   "seed": 2,
   "migrationVersion": 2,
-  "baseSnapshotHash": "1fb1a0e96a8520dfb229c29abdc233d9f5612cdf318ffd5b78e08fe4d95541af",
+  "baseSnapshotHash": "b3f71e94de11fba93a20c666bf31528362b71d3566825c869d8b90656943a9b2",
   "baseSnapshot": {
     "seed": 2,
     "cash": 5440.52,
@@ -128,8 +128,8 @@
       "sourceRulesHash": "20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067",
       "protocol": 1,
       "mapping": 2,
-      "targetEngine": "0.18.5",
-      "targetContent": "m7-handover",
+      "targetEngine": "0.19.0",
+      "targetContent": "m7-seasons",
       "migrationVersion": 2,
       "sourceTextHash": "38f4481b23f147f4caae63a7f80002a2212c744dadf89c3c844f2bccad0af2a0",
       "sourceStateHash": "6c37dab29565a15f6286a7c66256d897d15c7d24f0eca6a816bce6e9bc3bf8f4",
@@ -216,7 +216,7 @@
     }
   },
   "commands": [],
-  "stateHash": "e84335c55e2826a9b14392e148bed4b4f9e37b4bcf7585ba886c93430fa34e26",
+  "stateHash": "be2aaa2a2da9bb3b09af25363cdc8910db691611ff4d42bbc5df964ab6298039",
   "snapshot": {
     "seed": 2,
     "cash": 5440.52,
@@ -296,7 +296,17 @@
         "sol.1",
         "opus.55",
         "neon.n1",
-        "flash.v1"
+        "flash.v1",
+        "luna.1",
+        "terra.1",
+        "fable.1",
+        "haiku.1",
+        "helium.1",
+        "hydrogen.1",
+        "coder.1",
+        "k2.1",
+        "air.1",
+        "large.4"
       ],
       "relations": {
         "bluewhale": {
@@ -335,5 +345,5 @@
       "endless": false
     }
   },
-  "snapshotHash": "501b058f87c8bb48b60d42f9bc66c4dbed87b21c9d6c766ec8993673d7bf436d"
+  "snapshotHash": "f6dedeebacfbc2aa67701b6408235d30f1a3504e63a05a5fa362f3d14f3a07e0"
 }
