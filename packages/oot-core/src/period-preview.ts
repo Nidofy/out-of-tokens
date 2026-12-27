@@ -5,7 +5,7 @@ import { restEligible } from './city/availability.js';
 import { eligible } from './events.js';
 
 type Certainty = {certainty:'certain'} | {certainty:'conditional';conditions:readonly ['no-event-interference']};
-type Fact<R extends string> = Certainty & {reason:R;actorId?:string;jobId?:string;amount?:number;until?:number;title?:string;titleEn?:string;templateId?:string;unit?:'energy'|'cash'|'quota'|'capacity'};
+type Fact<R extends string> = Certainty & {reason:R;actorId?:string;jobId?:string;amount?:number;electricity?:number;until?:number;title?:string;titleEn?:string;templateId?:string;unit?:'energy'|'cash'|'quota'|'capacity'};
 export interface PeriodFacts {
     slot:number;nextSlot:number;
     working:Fact<'contract-work'|'demo-work'|'overtime'|'night-batch'>[];
@@ -37,7 +37,7 @@ export function previewPeriod(s:State,c:Content):PeriodFacts {
         const t=job.startsWith('demo:')?s.campaign?.city?.tenders?.[job.slice(5)]:undefined;
         return demoTitles(c,t?.templateId);
     };
-    for(const r of spent)if(r.automatic)working.push({...certainty,reason:'night-batch',jobId:r.job,amount:r.units,unit:'capacity'});
+    for(const r of spent)if(r.automatic)working.push({...certainty,reason:'night-batch',jobId:r.job,amount:r.units,electricity:r.electricity,unit:'capacity'});
     else working.push({...certainty,reason:r.job.startsWith('demo:')?'demo-work':'contract-work',
         actorId:r.character,jobId:r.job,...title(r.job)});
     for(const r of blocked)stops.push({...certainty,actorId:r.character,jobId:r.job,...title(r.job),

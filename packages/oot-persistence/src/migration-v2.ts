@@ -159,6 +159,10 @@ function carryCampaign(c:Content,fresh:State,verified:State,memory?:MigrationV2[
             need(unique(j.credits)&&j.credits.every(id=>Object.hasOwn(p.relations,id)));
             const order=s.ledger.findIndex(row=>row.reason==='advance:'+j.id);
             if(order>=0)j.acceptedOrder=order;
+            // Waiting is immutable between phases. A working team could have
+            // been swapped after delivery, so it is not proof of retention.
+            if(j.status==='waiting'&&j.phase>0&&j.progress===0)
+                j.previousCrew=j.team.map(m=>m.character);
         }
         migrateStudio(s);
     }

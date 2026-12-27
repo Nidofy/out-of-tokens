@@ -44,7 +44,7 @@ export function accounts(s:State,end:State){
         paid+=debit;free+=q;power+=cost;
         if(/^(demo|job):city:/.test(r.job)){
             const p=owner(r.job.slice(r.job.indexOf(':')+1));
-            p.quota+=q;p.power+=cost;p.purchased+=debit;p.actorSlots++;
+            p.quota+=q;p.power+=cost;p.purchased+=debit;if(!r.automatic)p.actorSlots++;
             if(r.job.startsWith('demo:'))p.demoSlots++;
         }
         while(debit>0){

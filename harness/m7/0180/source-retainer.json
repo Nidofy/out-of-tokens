@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "0.17.5",
+  "contentVersion": "m7-activation",
+  "contentHash": "86afb0610940e8a875770a0b7b590ff0c82bc0e3deb82c1fd22b7ad2beadb430",
+  "rulesHash": "7d27493771a127528fb5a08b3af4add2f33f4dd3b68cdf8083c84a332b9a283f",
+  "seed": 730050,
+  "commands": [
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "clarify",
+      "job": "4-4",
+      "character": "mistral"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "4-4"
+    },
+    {
+      "type": "assign",
+      "job": "4-4",
+      "team": [
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "llama",
+          "role": "reviewer",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "4-4"
+    }
+  ],
+  "stateHash": "a3c679a056fc76b8b9b966624ebf20e7298e3db5b0a6f695b42896875747be24",
+  "snapshot": {
+    "seed": 730050,
+    "cash": 6049.95,
+    "debtPaid": false,
+    "reputation": 2,
+    "peakReputation": 2,
+    "founderXP": 0,
+    "runs": 1,
+    "discovered": [
+      "format"
+    ],
+    "campaign": {
+      "chapter": 0,
+      "chapterZero": "pending",
+      "completed": [],
+      "research": 0,
+      "software": [],
+      "hardware": {
+        "office": 0,
+        "compute": 0,
+        "storage": 0,
+        "network": 0
+      },
+      "subscription": 0,
+      "recruited": [
+        {
+          "id": "bluewhale",
+          "version": "bluewhale.v3"
+        },
+        {
+          "id": "qwen",
+          "version": "qwen.2.5"
+        },
+        {
+          "id": "llama",
+          "version": "llama.3"
+        },
+        {
+          "id": "mistral",
+          "version": "mistral.7b"
+        }
+      ],
+      "unlocked": [
+        "bluewhale.v3",
+        "qwen.2.5",
+        "llama.3",
+        "mistral.7b",
+        "gpt.3.5",
+        "claude.haiku",
+        "kimi.1.5",
+        "gemini.flash",
+        "grok.base",
+        "glm.base",
+        "minimax.base",
+        "seedance.base"
+      ],
+      "relations": {
+        "bluewhale": {
+          "xp": 3,
+          "affinity": 0,
+          "bonuses": {},
+          "stories": []
+        },
+        "qwen": {
+          "xp": 3,
+          "affinity": 0,
+          "bonuses": {},
+          "stories": []
+        },
+        "llama": {
+          "xp": 3,
+          "affinity": 0,
+          "bonuses": {},
+          "stories": []
+        },
+        "mistral": {
+          "xp": 0,
+          "affinity": 0,
+          "bonuses": {},
+          "stories": []
+        }
+      },
+      "souvenirs": [],
+      "ending": null,
+      "endless": false
+    }
+  },
+  "snapshotHash": "8910ea98a8831134f99f4c1569ff50adb51062495f075d1c905cd6ac4355c433"
+}

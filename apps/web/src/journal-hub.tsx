@@ -195,7 +195,7 @@ export function JournalHub({view,english,locked,tab:requested,cityActive=false,s
        {view.resources.length===0?(
         <p class="ui2-muted-note">{tr('还没有算力消耗记录。','No compute usage recorded yet.')}</p>
        ):(
-        <ul class="ui2-ledger-list">{[...view.resources].reverse().map((r,i)=><li key={i} data-kind={r.job.startsWith('demo:')?'demo':'job'}><span><b>{r.job.startsWith('demo:')&&tr('样机 · ','Demo · ')}{names[r.character]??r.character} · {r.mode==='cloud'?tr('云端','Cloud'):tr('本地','Local')}</b><details><summary>{periodText(r.slot,english)} · {workLabel(view.jobs,r.job,english,r)}</summary><small>ID · {r.job}</small></details></span><b>{r.units.toFixed(1)} {r.mode==='cloud'?'T':'U'}</b></li>)}</ul>
+        <ul class="ui2-ledger-list">{[...view.resources].reverse().map((r,i)=><li key={i} data-kind={r.job.startsWith('demo:')?'demo':'job'}><span><b>{r.job.startsWith('demo:')&&tr('样机 · ','Demo · ')}{r.automatic?tr('谷电批处理','Off-peak batch'):names[r.character]??r.character} · {r.mode==='cloud'?tr('云端','Cloud'):tr('本地','Local')}</b><details><summary>{periodText(r.slot,english)} · {workLabel(view.jobs,r.job,english,r)}</summary><small>ID · {r.job}</small></details></span><b>{r.units.toFixed(2)} {r.mode==='cloud'?'T':'U'}</b></li>)}</ul>
        )}
       </section>
      </div>

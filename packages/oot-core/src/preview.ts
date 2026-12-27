@@ -61,7 +61,7 @@ function studioForecast(s:State,c:Content,job:Job){
         const def=state.campaign!.office!.items.find(i=>i.slot===x.slot)?.kind;
         const cat=c.campaign!.office!.catalog.find(d=>d.id===def);
         return {...x,seatName:cat?.name,seatNameEn:cat?.nameEn,active:actual.has(x.id),
-            ...stationDetail(state,c,x.id,j.id,m.role,actual),contextSaving:kitFactors(state,j,m).context};
+            ...(plan.stations?.get(x.id)??stationDetail(state,c,x.id,j.id,m.role,new Set())),contextSaving:kitFactors(state,j,m).context};
     });
     const conditions=j.team.map(m=>{
         const a=state.actors.find(a=>a.id===m.character)!;

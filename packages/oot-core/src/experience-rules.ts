@@ -3,19 +3,22 @@ import type {Content,State,Member} from './model.js';
 import {activeJobDuos,effectiveVersion} from './campaign.js';
 import {stationDetail} from './office.js';
 import {balance,round,liquidCash} from './economy.js';
-import {previewPeriod} from './period-preview.js';
+import {scheduleWork} from './city/scheduler.js';
 export function explainCapacity(s:State,c:Content,actorId:string){
  const actor=s.actors.find(a=>a.id===actorId);if(!actor)throw Error('UNKNOWN_ACTOR');
  const seat=s.campaign?.office?.reservations[actorId];
- const context=effectiveVersion(s,c,actor).context+(seat?stationDetail(s,c,actorId,seat.job,'worker').context:0),plan=previewPeriod(s,c);
- const present=(job:string)=>new Set(plan.working.filter(f=>f.jobId===job).map(f=>f.actorId!));
- const stations=s.jobs.flatMap(j=>{const m=j.team.find(m=>m.character===actorId);if(!m||!['accepted','working','waiting','review'].includes(j.status))return [];const effect=stationDetail(s,c,actorId,j.id,m.role,present(j.id));return [{jobId:j.id,stationId:effect.station===null?null:s.campaign?.office?.reservations[actorId]?.item??null,efficiency:effect.efficiency,energyCost:effect.energyCost}];});
+ const context=effectiveVersion(s,c,actor).context+(seat?stationDetail(s,c,actorId,seat.job,'worker').context:0),plan=scheduleWork(s,c);
+ const working=!s.pending&&!s.bankrupt&&(!s.campaign?.finale?.ending||s.campaign.finale.endless);
+ const effectFor=(job:string,role:Member['role'])=>
+  working&&plan.spent.some(r=>r.job===job&&r.character===actorId&&!r.automatic)&&plan.stations?.get(actorId)||
+  stationDetail(s,c,actorId,job,role,new Set());
+ const stations=s.jobs.flatMap(j=>{const m=j.team.find(m=>m.character===actorId);if(!m||!['accepted','working','waiting','review'].includes(j.status))return [];const effect=effectFor(j.id,m.role);return [{jobId:j.id,stationId:effect.station===null?null:s.campaign?.office?.reservations[actorId]?.item??null,efficiency:effect.efficiency,energyCost:effect.energyCost}];});
  for(const {demo} of activeDemos(s)){
   if(!demo.team.some(m=>m.character===actorId))continue;
-  const effect=stationDetail(s,c,actorId,demo.id,'worker',present(demo.id));
+  const effect=effectFor(demo.id,'worker');
   stations.push({jobId:demo.id,stationId:effect.station===null?null:s.campaign?.office?.reservations[actorId]?.item??null,efficiency:effect.efficiency,energyCost:effect.energyCost});
  }
- return {actorId,context,load:actor.load,overloaded:actor.load>context,stations,activeEfficiency:Math.max(0,...stations.filter(x=>plan.working.some(f=>f.actorId===actorId&&f.jobId===x.jobId)).map(x=>x.efficiency))};
+ return {actorId,context,load:actor.load,overloaded:actor.load>context,stations,activeEfficiency:Math.max(0,...stations.filter(x=>working&&plan.spent.some(f=>!f.automatic&&f.character===actorId&&f.job===x.jobId)).map(x=>x.efficiency))};
 }
 export function explainDuos(s:State,c:Content,jobId:string,team:Member[]){
  const job=s.jobs.find(j=>j.id===jobId);if(!job)throw Error('UNKNOWN_JOB');

@@ -457,7 +457,7 @@ export const advanceSlot = (s: State, c: Content) => dispatchCommand(s, { type: 
 export function getViewModel(s: State, c: Content, directory:'all'|'active'='all') {
     let cloudBudget=s.quota+s.purchased,localBudget=s.localCapacity;
     const possibleStops:string[]=[];
-    const plan=s.campaign?.city?scheduleWork(s,c):undefined;
+    const plan=s.campaign?.city||s.campaign?.studio?scheduleWork(s,c):undefined;
     if(plan)possibleStops.push(...plan.stops.map(r=>r.character));
     else for(const j of s.jobs.filter(j=>j.status==='working'))for(const m of estimateResources(s,c,j).members){if(m.mode==='cloud'){if(cloudBudget<m.cost)possibleStops.push(m.character);else cloudBudget-=m.cost;}else{if(localBudget<m.cost)possibleStops.push(m.character);else localBudget-=m.cost;}}
     const card = s.pending ? c.events.find(e => e.id === s.pending!.card) : null;

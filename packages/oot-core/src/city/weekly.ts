@@ -48,7 +48,7 @@ export function closeCityWeek(s:State,c:Content,events:DomainEvent[]){
     // A returning client can span several weeks and different crews.
     // Attribute this week's story only to someone who worked on that item this week.
     const contributors=new Map<string,string>();
-    for(const row of s.resources)if(inside(row.slot)&&row.units>0){
+    for(const row of s.resources)if(!row.automatic&&inside(row.slot)&&row.units>0){
         crew.add(row.character);
         if(!contributors.has(row.job))contributors.set(row.job,row.character);
     }

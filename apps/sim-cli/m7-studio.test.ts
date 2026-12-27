@@ -1,6 +1,6 @@
 import {expect,it} from 'vitest';
 import {loadCityCandidate} from 'oot-content';
-import {createInitialState,previewPeriod,dispatchCommand,forecastAssignment,weekConflict,compareOffice,
+import {createInitialState,enterCity,explainCapacity,getViewModel,previewPeriod,dispatchCommand,forecastAssignment,weekConflict,compareOffice,
     gridFor,levelOf,migrateStudio,syncGrid,planOffice,seating,stationDetail,combos,officeCommand,
     availableCompute,repairCost,kitFactors,teamFactors,rewardProject,starsOf,closeStudioWeek,
     type State,type Command,type Member} from 'oot-core';
@@ -258,14 +258,25 @@ it('eight repositories all grow, only the featured seasonal one earns tips, Star
         s=go(s,life('develop',a,id));
     }
     expect(s.campaign!.studio!.plugins[id]!.quality).toBeGreaterThan(0);
-    for(const x of plugins.slice(1))s.campaign!.studio!.plugins[x.id]={stars:0,quality:80,progress:15,weighted:1200,by:['qwen']};
+    for(const x of plugins.slice(1)){
+        s.absoluteSlot=22+28*(1+plugins.indexOf(x));
+        for(let i=0;i<4&&s.campaign!.studio!.plugins[x.id]?.quality===undefined;i++){
+            for(const a of s.actors){
+                if(s.campaign!.studio!.plugins[x.id]?.quality!==undefined)break;
+                s=go(s,life('develop',a.id,x.id));
+            }
+            if(s.campaign!.studio!.plugins[x.id]?.quality===undefined)s=run(s);
+        }
+        expect(s.campaign!.studio!.plugins[x.id]!.quality).toBeGreaterThan(0);
+    }
     s=go(s,...plugins.map(x=>life('feature',x.id)),life('feature',id));
-    s.absoluteSlot=27;s=run(s);
+    s.absoluteSlot=475;s=run(s);
     expect(s.ledger.filter(r=>r.reason.startsWith('plugin:')).map(r=>r.amount)).toEqual([240]);
-    expect(s.campaign!.studio!.plugins[plugins[1]!.id]!.stars).toBe(29);
+    const other=s.campaign!.studio!.plugins[plugins[1]!.id]!;
+    expect(other.stars).toBe(Math.round(other.quality!*.25+9));
     expect(starsOf(s.campaign!.studio!)).toBeGreaterThanOrEqual(100);
     const free=go(s,life('craft','opencode'));expect(free.cash).toBe(s.cash);
-    s.absoluteSlot=140;
+    s.absoluteSlot=588;
     const tips:number[]=[];closeStudioWeek(s,c,(_,n)=>tips.push(n));expect(tips).toEqual([120]);
 });
 
@@ -311,10 +322,16 @@ it('Sunday night bills count machine work once and never impersonate workers',()
         const before=structuredClone(x);
         const f=previewPeriod(x,c);
         expect(before).toEqual(x);
+        const card=getViewModel(x,c).jobs[0]!;
+        expect(card.resourceEstimate.local).toBeGreaterThan(0);
         const n=run(x),cost=f.bills.find(r=>r.reason==='electricity')!.amount!;
         expect(cost).toBeCloseTo(-n.ledger.find(r=>r.reason==='weekly')!.amount-2300,2);
         expect(cost).toBeGreaterThan(0);
         expect(n.jobs[0]!.status).toBe('review');
+        if(!x.overtime.length){
+            expect(card.resourceEstimate.local).toBe(n.resources[0]!.units);
+            expect(card.resourceEstimate.electricity).toBe(cost);
+        }
         const batch=f.working.filter(r=>r.reason==='night-batch');
         expect(batch).toHaveLength(x.overtime.length?0:1);
         expect(batch.every(r=>r.actorId===undefined&&r.jobId==='0-0')).toBe(true);
@@ -346,4 +363,38 @@ it('retains fractional quality near a grade threshold and rejects unpriced craft
     for(const cmd of [life('craft','dsh','free'),life('feature','x','yes'),{...life('craft','dsh'),count:3},life('equip','qwen')]){
         fail(s,cmd,'INVALID_CAMPAIGN_COMMAND');
     }
+});
+
+it('quotes the actual desk eligibility for the last hundredth of work and the exact member spend',()=>{
+    const s=fresh();s.campaign!.chapter=1;
+    for(const i of s.campaign!.office!.items.slice(0,2))i.kind='dual-coder';
+    const x=job(s,0,worker('qwen'),worker('bluewhale','worker','cloud'));
+    x.jobs[0]!.work=6.74;
+    const f=forecastAssignment(x,c,x.jobs[0]!);
+    expect(f.studio!.desks.every(d=>d.active&&!d.pair)).toBe(true);
+    expect(explainCapacity(x,c,'qwen').activeEfficiency).toBe(.18);
+    expect(f.firstSlot).toMatchObject({local:.07,cloud:40.38,progress:6.74});
+    expect(getViewModel(x,c).jobs[0]!.resourceEstimate).toEqual(f.firstSlot);
+    const n=run(x);
+    expect(n.resources.map(r=>r.units)).toEqual([40.38,.07]);
+    expect(f.firstSlot.members.map(m=>m.cost)).toEqual(n.resources.map(r=>r.units));
+});
+
+it('off-peak compute rounds integer cents, never lends a name and respects an endless challenge change',()=>{
+    const s=go(fresh(),life('policy','night','on'));s.absoluteSlot=3;
+    const x=job(s,0,worker('qwen'));x.jobs[0]!.work=.1;
+    expect(previewPeriod(x,c).working[0]).toMatchObject({amount:.7,electricity:.04,reason:'night-batch'});
+    expect(run(x).resources[0]).toMatchObject({automatic:true,units:.7,electricity:.04,character:'@batch'});
+    const b=structuredClone(x);
+    b.absoluteSlot=27;b.jobs[0]!.deadline=31;
+    b.campaign!.chapter=2;enterCity(b,c,[]);
+    const weekly=run(b);
+    expect(weekly.resources[0]).toMatchObject({automatic:true,electricity:.04});
+    expect(weekly.campaign!.city!.lastWeek!.contributors).toEqual([]);
+    const y=job(s,0,worker('llama'));y.absoluteSlot=59;y.debtPaid=true;
+    y.campaign!.finale!.endless=true;
+    y.actors.find(a=>a.id==='llama')!.version='llama.3.1';
+    y.jobs[0]!.deadline=69;
+    expect(previewPeriod(y,c).working).toEqual([]);
+    expect(run(y).jobs[0]!.progress).toBe(0);
 });

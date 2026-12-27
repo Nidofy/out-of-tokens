@@ -91,7 +91,7 @@ export function formatAdvanceDisplay(
  }
 
  const working=preview.working.map(f=>{
-  if(f.reason==='night-batch')return toFactRow(f,workLabel(jobs,f.jobId!,english,f)+' · '+resolveReasonCopy(f.reason,english)+' '+f.amount+' U · ¥'+(Math.round(f.amount!*5)/100).toFixed(2));
+  if(f.reason==='night-batch')return toFactRow(f,workLabel(jobs,f.jobId!,english,f)+' · '+resolveReasonCopy(f.reason,english)+' '+f.amount+' U · ¥'+f.electricity!.toFixed(2));
   const who=actorName(f.actorId);
   const j=f.jobId?` · ${workLabel(jobs,f.jobId,english,f)}`:'';
   return toFactRow(f,`${who}${j} · ${resolveReasonCopy(f.reason,english)}`);

@@ -40,6 +40,22 @@ for(const row of legacySources.filter(row=>row.mapping===3)){
         const file='harness/m7/source-'+row.sourceEngine+'.json';
         if(process.argv.includes('--write'))writeFileSync(file,text+'\n');
         else assert.equal(text,readFileSync(file,'utf8').trim());
+        if(row.sourceEngine==='0.17.5'){
+            const step={type:'advance'},job='4-4',target='harness/m7/0180/source-retainer.json';
+            const team=['qwen','bluewhale','llama'].map((character,i)=>({character,role:i<2?'worker':'reviewer',mode:'cloud'}));
+            const log=[step,step,step,step,{type:'clarify',job,character:'mistral'},step,{type:'accept',job},
+                {type:'assign',job,team},step,{type:'choose',index:0},step,step,step,step,{type:'deliver',job}];
+            const saved=await new Promise((resolve,reject)=>{
+                worker.once('message',resolve);worker.once('error',reject);worker.postMessage({seed:730050,commands:log});
+            });
+            const {state}=await convertLegacyNode(c,saved);
+            const renewal=state.jobs.find(j=>j.id===job);
+            assert.equal(renewal.status,'waiting');
+            assert.deepEqual(renewal.previousCrew,team.map(m=>m.character));
+            if(!existsSync(target)&&process.argv.includes('--write'))writeFileSync(target,saved.trim()+'\n');
+            assert.equal(readFileSync(target,'utf8').trim(),saved.trim());
+            console.log('Renewal',renewal.template,renewal.phase,renewal.resumeAt,renewal.previousCrew);
+        }
         if(row.sourceEngine==='0.17.1'){
             const target='harness/m7/0175/source-review.json',seed=730007,old=loadLivingCityContent();
             const log=existsSync(target)?JSON.parse(readFileSync(target)).commands:

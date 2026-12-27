@@ -133,7 +133,7 @@ export function pickFulfilledActor(
     ledger:readonly Pick<GameView['resources'][number],'character'>[]=[]
 ):string|null{
     const job=contract?.jobId?view.jobs.find(j=>j.id===contract.jobId):undefined;
-    const jobLog=contract?.jobId?view.resources.find(r=>r.job===contract.jobId):undefined;
+    const jobLog=contract?.jobId?view.resources.find(r=>!r.automatic&&r.job===contract.jobId):undefined;
     return job?.team[0]?.character??jobLog?.character??ledger[0]?.character??view.actors[0]?.id??null;
 }
 

@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {expect,it} from 'vitest';
-import {createInitialState,getViewModel} from 'oot-core';
+import {createInitialState,getViewModel,kitFactors} from 'oot-core';
 import {loadCityCandidate} from 'oot-content';
 import {GameSession} from 'oot-platform';
 import {convertLegacyNode} from 'oot-persistence';
@@ -51,4 +51,31 @@ it('T4 0175: all negotiated routes retain the original client, closed projects r
     expect(trackingCandidates(getViewModel(s,c))).toContain('project:night-shift');
     s.campaign!.chapter=3;
     expect(trackingCandidates(getViewModel(s,c))).not.toContain('project:night-shift');
+});
+
+it('retains the confirmed 0.17.5 newsletter team, replaying until the first renewal shift',async()=>{
+    const source=readFileSync(new URL('../../harness/m7/0180/source-retainer.json',import.meta.url),'utf8');
+    const {converted}=await convertLegacyNode(c,source);
+    const session=new GameSession(c,730050);
+    await session.importSave(converted);
+    while(session.view.absoluteSlot<28)expect(session.send({type:'advance'}).error).toBeNull();
+    expect(session.send({type:'campaign',action:'policy',id:'shared',target:'on'}).error).toBeNull();
+    while(session.view.absoluteSlot<33)expect(session.send({type:'advance'}).error).toBeNull();
+    const s=session.workerSnapshot().state,j=s.jobs.find(j=>j.id==='4-4')!;
+    expect(j.previousCrew).toEqual(['qwen','bluewhale','llama']);
+    expect(j.phase).toBe(1);expect(j.status).toBe('working');
+    for(const m of j.team)expect(kitFactors(s,j,m).context).toBe(.25);
+    await session.importSave(await session.exportSave());
+    expect(session.workerSnapshot().state).toEqual(s);
+});
+
+it('checks private keys before cloning a studio command at the platform boundary',()=>{
+    const session=new GameSession(c,730052);
+    const before=session.workerSnapshot();
+    for(const key of [Symbol('extra'),'extra']){
+        const cmd={type:'campaign',action:'policy',id:'night',target:'on'} as const;
+        Object.defineProperty(cmd,key,{value:true});
+        expect(session.send(cmd).error).toBe('INVALID_CAMPAIGN_COMMAND');
+        expect(session.workerSnapshot()).toEqual(before);
+    }
 });

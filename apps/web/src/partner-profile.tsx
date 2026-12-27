@@ -71,20 +71,35 @@ import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolve
  const stageBId=stageBMap[characterId]??null;
  const flagshipSrc=resolveFlagshipPortraitArt(characterId);
  const flagshipReady=isFlagshipUnlocked(view,characterId,stageBId);
- const isFlagshipShown=!!flagshipSrc&&(stageForm==='flagship'?true:stageForm==='standard'?false:stageBId?v.id===stageBId:flagshipReady);
- const stageVisual=resolveCharacterStageArt(characterId,{versionId:v.id,forceForm:isFlagshipShown?'flagship':'base'});
+ const wantsFlagship=!!flagshipSrc&&(stageForm==='auto'?(stageBId?v.id===stageBId:flagshipReady):stageForm==='flagship');
+ const requested=resolveCharacterStageArt(characterId,{versionId:v.id,forceForm:wantsFlagship?'flagship':'base'});
+ // A missing portrait cannot veto a version, a research payment, or a live switch.
+ // Preserve the last usable look on this character, including after a cold start.
+ const [shown,setShown]=useState<{id:string;flagship:boolean}|null>(null);
  const [artUnavailable,explainArt]=useState(false);
- const serial=useRef(0);
- useEffect(()=>{serial.current++;explainArt(false);},[characterId,actor?.version]);
- const tryForm=async(form:'standard'|'flagship'|'auto',versionId=v.id)=>{
-  const n=++serial.current;
-  const needed=form==='flagship'||form==='auto'&&versionId===stageBId;
-  const choice=resolveCharacterStageArt(characterId,{versionId,forceForm:needed?'flagship':'base'});
-  const ok=choice.src===stageVisual.src||await ensureArt(choice.src);
-  if(serial.current!==n)return;
-  explainArt(!ok);
-  if(ok){setPreviewVersionId(versionId);setStageForm(form);}
+ const [attempt,retry]=useState(0);
+ const isFlagshipShown=shown?.id===characterId?shown.flagship:wantsFlagship;
+ const stageVisual=resolveCharacterStageArt(characterId,{versionId:v.id,forceForm:isFlagshipShown?'flagship':'base'});
+ const tryForm=(form:'standard'|'flagship'|'auto',versionId=v.id)=>{
+  setPreviewVersionId(versionId);setStageForm(form);retry(n=>n+1);
  };
+ useEffect(()=>{
+  let live=true;
+  const refresh=()=>retry(n=>n+1);
+  const request=async()=>{
+   const ok=await ensureArt(requested.src);
+   if(!live)return;
+   if(ok)setShown({id:characterId,flagship:wantsFlagship});
+   else if(shown?.id!==characterId&&(wantsFlagship||flagshipReady)){
+    const fallback=resolveCharacterStageArt(characterId,{forceForm:wantsFlagship?'base':'flagship'});
+    if(await ensureArt(fallback.src)&&live)setShown({id:characterId,flagship:!wantsFlagship});
+   }
+   if(live)explainArt(!ok);
+  };
+  void request();
+  window.addEventListener('online',refresh);
+  return ()=>{live=false;window.removeEventListener('online',refresh);};
+ },[characterId,requested.src,wantsFlagship,attempt,flagshipReady]);
  const stageArtSrc=stageVisual.src;
  const stageWatermark=stageVisual.versionBadge;
  const silhouetteLock=isFlagshipShown&&!flagshipReady;
@@ -135,7 +150,7 @@ import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolve
       </div>
       <OrnamentDivider/>
       <p class="ui2-stage-bio">{characterProfiles[characterId]?.[english?1:0]}</p>
-      {artUnavailable&&<p role="status" class="ui2-card m7-art-note">{tr('离线中，联网后可加载该礼装。已保留当前外观。','Outfit unavailable offline. Keeping the current look until you reconnect.')}</p>}
+      {artUnavailable&&<p role="status" class="ui2-card m7-art-note">{tr('立绘暂未缓存。可正常研发、切换模型，联网后再加载新外观。','Portrait unavailable offline. Research and model changes still work. The new look will load on reconnect.')}</p>}
       <div class="ui2-stage-controls">
        {flagshipSrc&&<button aria-pressed={isFlagshipShown} onClick={()=>void tryForm(isFlagshipShown?'standard':'flagship')}><Icon name="spark"/><span>{isFlagshipShown?tr('标准形态','Standard form'):tr('旗舰形态','Flagship form')}</span></button>}
        {characterId==='claude'&&<button aria-pressed={inverted} onClick={()=>setInverted(!inverted)}><Icon name="refresh"/><span>{tr('封号倒置视角','Inverted view')}</span></button>}

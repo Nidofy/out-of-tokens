@@ -87,7 +87,7 @@ export function finishDelivery(s:State,c:Content,events:DomainEvent[]){
         }
         if(done){
             org.lastDelivery=s.absoluteSlot;
-            const workers=new Set(s.resources.filter(x=>x.job===job.id&&x.units>0).map(x=>x.character));
+            const workers=new Set(s.resources.filter(x=>!x.automatic&&x.job===job.id&&x.units>0).map(x=>x.character));
             for(const id of workers)org.familiarityByActor[id]=Math.min(100,(org.familiarityByActor[id]??0)+1);
             if(t.major)city.achievements.majorDelivered=true;
             if(onTime){

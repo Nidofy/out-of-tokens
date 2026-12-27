@@ -61,7 +61,7 @@ export function OfficeEditor({view,session,english,send,onPreview,close}:{view:G
 
    <div class="office-plan">
     <div class="office-plan-toolbar">
-     <b>{tr('点选下方家具后，点击高亮相容槽位即可放置或交换','Select furniture below, then tap a highlighted matching slot to place or swap')}</b>
+     <b>{tr('空格选中家具，回车或点按相容槽位放置或交换','Space selects furniture. Enter or tap a matching slot to place or swap.')}</b>
      <button onClick={()=>preset(false)}>{tr('标准预设','Standard preset')}</button>
      <button onClick={()=>preset(true)}>{tr('镜像预设','Mirrored preset')}</button>
     </div>
@@ -70,7 +70,11 @@ export function OfficeEditor({view,session,english,send,onPreview,close}:{view:G
       const p=slotPoint(slot,view.campaign!.chapter),occupant=items.find(i=>i.slot===slot),d=original.catalog.find(d=>d.id===occupant?.kind),active=occupant?.id===selected;
       const compatible=!def||slotZone(slot)===def.zone;
       const tier=occupant?.kind==='standard'?' ✦+10%':occupant?.kind==='basic'?' · Ⅰ':'';
-      return <g key={slot} class={quote.moves.some(x=>x.improved&&x.desks.some(d=>d.slot===slot))?'m7-gain-seat':''} onFocus={()=>inspect(slot)} role="button" {...{tabindex:0}} opacity={compatible?1:0.32} aria-label={`${readableSlotLabel(slot,english)} ${d?tr(d.name,d.nameEn):tr('空位','Empty')}`} onClick={e=>{e.currentTarget.focus();if(compatible)move(slot);else inspect(slot);}} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();move(slot);}}}>
+      return <g key={slot} class={quote.moves.some(x=>x.improved&&x.desks.some(d=>d.slot===slot))?'m7-gain-seat':''} onFocus={()=>inspect(slot)} role="button" {...{tabindex:0}} opacity={compatible?1:0.32} aria-label={`${readableSlotLabel(slot,english)} ${d?tr(d.name,d.nameEn):tr('空位','Empty')}`} onClick={e=>{e.currentTarget.focus();if(compatible)move(slot);else inspect(slot);}} onKeyDown={e=>{
+       if(e.key===' '&&occupant){e.preventDefault();setSelected(occupant.id);setToolsOpen(true);setError('');
+        requestAnimationFrame(()=>root.current?.querySelector<HTMLButtonElement>('.m7-selected-item')?.focus());}
+       else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(compatible)move(slot);}
+      }}>
        <rect x={p.x-98} y={p.y-102} width="196" height="100" rx="14" fill={active?'#f7d58e66':compatible?'#fff4dc33':'#2b211a18'} stroke={active?'#f5cf82':compatible?'#e2b96e':'#7a6854'} stroke-width={active?'3.2':'2'} stroke-dasharray={occupant?'none':'7 5'}/>
        <rect x={p.x-95} y={p.y-28} width="190" height="24" rx="12" fill="#2e231be6" stroke={active?'#f5cf82':'#b8955e'} stroke-width="1.2"/>
        <text x={p.x} y={p.y-11} text-anchor="middle" font-size="14" font-weight="600" fill="#fff7ea">{readableSlotLabel(slot,english)}{tier}{occupant&&reserved(occupant.id)?tr(' [锁]',' [Locked]'):''}</text>
@@ -93,7 +97,11 @@ export function OfficeEditor({view,session,english,send,onPreview,close}:{view:G
       {item&&<button class="m7-selected-item" onClick={()=>inspect(item.slot??'')}>{tr('操作对象 ','Editing ')}{item.slot?readableSlotLabel(item.slot,english):tr('仓库','Inventory')}</button>}
       {inspecting&&items.some(i=>i.slot===inspecting&&i.id!==selected)&&<button onClick={()=>setSelected(items.find(i=>i.slot===inspecting)!.id)}>{tr('选中 ','Select ')}{readableSlotLabel(inspecting,english)}</button>}
       <button disabled={!item||reserved(item.id)} onClick={()=>move(null)}>{tr('收回选中','Store selected')}</button>
-      {item&&original.catalog.filter(d=>upgradeAllowed(d,item.kind)&&upgradeAllowed(d,original.items.find(x=>x.id===item.id)?.kind??item.kind)).map(d=><button key={d.id} class="primary" disabled={(reserved(item.id)&&!(view.campaign?.studio&&d.zone==='work'))||view.campaign!.chapter<(d.minChapter??0)} onClick={()=>setItems(prev=>prev.map(i=>i.id===item.id?{...i,kind:d.id}:i))}>{tr('升级为','Upgrade to')} {tr(d.name,d.nameEn)} +¥{d.price-def!.price}</button>)}
+      {item&&original.catalog.filter(d=>upgradeAllowed(d,item.kind)&&upgradeAllowed(d,original.items.find(x=>x.id===item.id)?.kind??item.kind)).map(d=><button key={d.id} class="primary" disabled={(reserved(item.id)&&!(view.campaign?.studio&&d.zone==='work'))||view.campaign!.chapter<(d.minChapter??0)} onClick={()=>{
+         setItems(prev=>prev.map(i=>i.id===item.id?{...i,kind:d.id}:i));
+         inspect(item.slot??'');
+         requestAnimationFrame(()=>root.current?.querySelector<HTMLButtonElement>('.m7-selected-item')?.focus());
+        }}>{tr('升级为','Upgrade to')} {tr(d.name,d.nameEn)} +¥{d.price-def!.price}</button>)}
       {item?.id.startsWith('new:')&&<button onClick={()=>{setItems(prev=>prev.filter(i=>i.id!==item.id));setSelected(original.items[0]!.id);requestAnimationFrame(()=>root.current?.querySelector<HTMLButtonElement>('.office-inventory button')?.focus({preventScroll:true}));}}>{tr('撤销采购','Remove')}</button>}
      </div>
     </div>

@@ -34,7 +34,11 @@ export interface WorkStop {
     shortage:number;
     until:number|null;
 }
+type SlotMember={character:string;mode:string;cost:number;energyCost:number;efficiency:number;station:string|null};
+type SlotQuote={progress:number;weighted:number;coverage:number;members:SlotMember[]};
 interface WorkFrame {
+    quotes?:Map<string,SlotQuote>;
+    stations?:Map<string,ReturnType<typeof stationEffects>>;
     pool:ResourcePool;
     spent:ResourceEntry[];
     available?:Map<string,{cloud:number;local:number}>;
@@ -49,7 +53,7 @@ const remaining=(pool:ResourcePool,mode:Member['mode'])=>mode==='cloud'?pool.quo
 function spend(pool:ResourcePool,slot:number,job:string,m:Member,units:number,rate=.1):ResourceEntry {
     const quota=m.mode==='cloud'?Math.min(pool.quota,units):0;
     const purchased=m.mode==='cloud'?round(units-quota):0;
-    const electricity=m.mode==='local'?round(units*rate):0;
+    const electricity=m.mode==='local'?(rate===.05?Math.round(Math.round(units*100)*5/100)/100:round(units*rate)):0;
     if(m.mode==='local'){
         pool.local=round(pool.local-units);
         pool.electricity=round(pool.electricity+electricity);
@@ -64,10 +68,18 @@ function tRecall(c: Content, j: WorkItem) { return c.commissions.find(t => t.id 
 
 // A conservative per-slot estimate: final partial work, events and outages can lower actual spend.
 export function estimateResources(s: State, c: Content, j: WorkItem, partial = false, plan?:WorkFrame) {
+    const exact=plan?.quotes?.get(j.id);
+    if(exact&&plan){
+        const rows=plan.spent.filter(r=>r.job===j.id);
+        const sum=(mode:string)=>round(rows.reduce((n,r)=>n+(r.mode===mode?r.units:0),0));
+        const available=plan.available?.get(j.id);
+        return {...exact,stops:plan.stops.filter(r=>r.job===j.id).map(r=>({...r})),
+            ...(available?{available}:{}),electricity:round(rows.reduce((n,r)=>n+r.electricity,0)),local:sum('local'),cloud:sum('cloud')};
+    }
     const duos=activeJobDuos(s,c,j);
     let cloud = 0, local = 0, electricity=0;
     let progress = j.progress, weighted = 0, coverage = 0;
-    const members: {character:string;mode:string;cost:number;energyCost:number;efficiency:number;station:string|null}[]=[];
+    const members:SlotMember[]=[];
     const attending = (id:string)=>canAttend(s,id);
     const allowed = (m: Job['team'][number]) => attending(m.character) && challengeAllows(s,c,s.actors.find(a=>a.id===m.character)!.version,m.mode);
     const planner = j.team.find(m => m.role === 'planner' && allowed(m));
@@ -110,6 +122,8 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
     const {pool,worked,stops,spent}=frame;
     const {multiplier=1,target,eventJob,tokenRate=1}=event??{};
     const progressBefore = j.progress;
+    const quote=frame.quotes?.get(j.id);
+    const weightedBefore=j.weighted,coverageBefore=j.reviewCoverage;
     // Never award a paired desk bonus for an absentee, an unfunded worker,
     // or somebody whose teammate finished all work before their turn.
     if(!working&&s.campaign?.studio&&j.team.length>1&&s.campaign.office?.items.some(i=>i.kind==='dual-coder')){
@@ -205,6 +219,9 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
         if(demo)entry.templateId=j.template;
         spent.push(entry);
         worked.add(a.id);
+        frame.stations?.set(a.id,station);
+        quote?.members.push({character:a.id,mode:m.mode,cost,energyCost:Math.min(a.energy,
+            duoEnergyCost(workEnergyCost(s.absoluteSlot,station.energyCost),duos,a.id)),efficiency:station.efficiency,station:station.station});
         if (execution) {
             if(!execution.projection)s.resources.push(entry);
             if(!execution.projection)execution.events.push({ type: 'ResourceSpent', message: `${a.id}: ${cost} ${m.mode === 'cloud' ? 'T' : '本地算力'}，${demo?'样机':'委托'} ${j.id}` });
@@ -233,9 +250,9 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
             if (execution && !execution.projection && m.role === 'worker' && execution.quality() < 0.25 * (owns(s, 'rag') ? 1 - .25 * (toolReady ? 2 : 1) : 1) * (owns(s, 'search') && tRecall(c, j) ? 1 - .2 * (toolReady ? 2 : 1) : 1) * (1 - v.stability / 10) * (energy === 0.6 ? 1.5 : 1) * (overloaded ? 1.5 : 1) * (station.station==='ergo-creative'&&['media','design','write'].includes(c.commissions.find(x=>x.id===j.template)!.category??'')?.85:1))
                 { if(defectGuard>0)defectGuard--;else j.defects++; }
         }
-        if (execution && m.role === 'reviewer') {
+        if ((execution||quote) && m.role === 'reviewer') {
             j.reviewCoverage = round(j.reviewCoverage + (j.progress - progressBefore) * matching * 10 * kit.coverage);
-            if(execution.projection)continue;
+            if(!execution||execution.projection)continue;
             const defects = j.defects;
             for (let n = 0; n < defects; n++)
                 if (execution.quality() < Math.min(1, 0.4 + 0.05 * v.skills.reason + (owns(s, 'autotest') ? .15 : 0))) {
@@ -244,6 +261,11 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
                     j.work=j.cityTerms?round(j.work+incidentalWorkDelta({phase:j.phase!,cityTerms:j.cityTerms},work)):j.work+work;
                 }
         }
+    }
+    if(quote){
+        quote.progress=j.progress;
+        quote.weighted=round(j.weighted-weightedBefore);
+        quote.coverage=round(j.reviewCoverage-coverageBefore);
     }
     return duos;
 }
@@ -264,7 +286,7 @@ function batchRun(s:State,c:Content,frame:WorkFrame,execution?:Execution){
     const queue=s.jobs.filter(j=>j.status==='working'&&j.deadline>s.absoluteSlot&&j.team.every(m=>m.mode==='local'))
         .sort((a,b)=>(a.acceptedOrder??a.posted)-(b.acceptedOrder??b.posted));
     for(const j of queue){
-        const workers=ordered(j.team.filter(m=>m.role==='worker'));
+        const workers=ordered(j.team.filter(m=>m.role==='worker'&&challengeAllows(s,c,s.actors.find(a=>a.id===m.character)!.version,m.mode)));
         if(!workers.length||budget<=0||j.progress>=j.work)continue;
         const versions=workers.map(m=>c.versions.find(v=>v.id===s.actors.find(a=>a.id===m.character)!.version)!);
         const matching=versions.reduce((sum,v)=>sum+matchingScore(c,j,v),0)/workers.length;
@@ -274,7 +296,10 @@ function batchRun(s:State,c:Content,frame:WorkFrame,execution?:Execution){
         const cost=round(take*price);
         const entry=spend(frame.pool,s.absoluteSlot,j.id,workers[0]!,cost,.05);
         entry.automatic=true;
+        entry.character='@batch';
         frame.spent.push(entry);
+        const quote=frame.quotes?.get(j.id);
+        if(quote){quote.progress=round(quote.progress+take);quote.weighted=round(quote.weighted+take*matching);}
         budget=round(budget-take);
         if(!execution)continue;
         s.campaign!.studio!.batchAt=s.absoluteSlot;
@@ -292,6 +317,11 @@ export function scheduleWork(s:State,c:Content,execution?:Execution):WorkFrame {
         pool:{quota:s.quota,purchased:s.purchased,local:availableCompute(s),electricity:s.electricity},
         spent:[],worked:new Set(),stops:[],
         ...(!execution && s.campaign?.city?{available:new Map()}:{}),
+        // Read the exact qualified crew and charges, including a fractional
+        // last worker. Attendance alone cannot reconstruct the applied bonus.
+        ...(!execution&&s.campaign?.studio?{stations:new Map(),quotes:new Map(s.jobs
+            .filter(j=>j.status==='working'||j.status==='waiting'&&j.resumeAt<=s.absoluteSlot)
+            .map(j=>[j.id,{progress:j.progress,weighted:0,coverage:0,members:[]}]))}:{}),
     };
     // For the slot quote, overtime and off-peak automation must share progress.
     // Only scalar fields change in preview. The original jobs remain untouched.

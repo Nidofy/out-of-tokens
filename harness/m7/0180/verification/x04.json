@@ -1,0 +1,114 @@
+{
+  "key": "oot-alpha-15928f0495f3",
+  "core": 5343383,
+  "full": 20946080,
+  "worstWarm": 3739162,
+  "browser": "159.0.8154.113",
+  "install": {
+    "bytes": 5382332,
+    "calls": 162,
+    "files": 162,
+    "failed": []
+  },
+  "beforeWarmOffline": {
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": []
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "reconnected": {
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": []
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "firstPlay": {
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": []
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "first": {
+    "bytes": 8795523,
+    "calls": 243,
+    "files": 170,
+    "failed": [],
+    "warm": [
+      "art/portraits/base/bluewhale.webp",
+      "art/portraits/base/qwen.webp",
+      "art/portraits/base/llama.webp",
+      "art/portraits/base/mistral.webp"
+    ]
+  },
+  "saveSwitch": {
+    "warm": {
+      "ok": true,
+      "fetched": 30,
+      "total": 30,
+      "bytes": 1819369,
+      "key": "oot-alpha-15928f0495f3",
+      "fullBytes": 20946080
+    },
+    "ids": [
+      "bluewhale",
+      "qwen",
+      "llama",
+      "mistral",
+      "gpt",
+      "kimi",
+      "claude"
+    ],
+    "room": "office",
+    "unrelated": 0
+  },
+  "fill": {
+    "bytes": 13757108,
+    "calls": 224,
+    "files": 224,
+    "failed": []
+  },
+  "allPacks": {
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "cold": {
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "bridge": {
+    "previous": "oot-alpha-b33f73776f7e",
+    "old": "assets/secondary-panels-dLTzNyjH.js",
+    "oldWindows": 2,
+    "newWindowDenied": true,
+    "retired": true,
+    "canImport": true
+  }
+}

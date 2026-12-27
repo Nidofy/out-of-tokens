@@ -144,7 +144,7 @@ export function runBot(c: Content, seed: number, strategy: Strategy, days: numbe
     track();
     const accepted = s.jobs.filter(j => j.advance > 0 || j.phase > 0);
     const delivered = accepted.filter(j => j.status === 'delivered').length, breached = accepted.filter(j => j.status === 'breached').length;
-    const participation = Object.fromEntries(s.actors.map(a => [a.id, s.resources.filter(r => r.character === a.id).length]));
+    const participation = Object.fromEntries(s.actors.map(a => [a.id, s.resources.filter(r => !r.automatic && r.character === a.id).length]));
     const participantTotal = Object.values(participation).reduce((a, b) => a + b, 0);
     const moneyByJob = new Map<string, number>();
     for (const l of s.ledger) {
