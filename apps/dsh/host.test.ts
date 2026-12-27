@@ -11,6 +11,7 @@ import{HostSaves}from'oot-platform';
 import{FileSaves}from'./src/store.js';
 import{apply}from'./src/index.js';
 import type{Handler}from'./src/index.js';
+import{apply as applyClient}from'./src/client.js';
 const content=loadFullContent(),text=save(content,11,[],createInitialState(content,11));
 test('Host fetch adapter preserves the browser receiver',async()=>{const original=globalThis.fetch;globalThis.fetch=function(this:unknown){if(this!==globalThis)throw Error('Illegal invocation');return Promise.resolve(new Response(JSON.stringify({records:Array(9).fill(null)})));} as typeof fetch;const client=new HostSaves();try{expect(await client.list()).toHaveLength(9);}finally{await client.close();globalThis.fetch=original;}});
 async function profile(){return mkdtemp(join(tmpdir(),'oot-m3-test-'));}
@@ -24,3 +25,84 @@ async function host(){const dir=await profile();let handler:Handler=async(_q,r)=
 test('Authenticated route contract serves game and CAS while foreign namespaces fall through',async()=>{const h=await host();try{const client=new HostSaves(fetch,h.base+'/out-of-tokens/api/saves');expect(await client.list()).toHaveLength(9);expect(await client.write('manual-1',text,0)).toBe(1);await expect(client.write('manual-1',text,0)).rejects.toThrow('SAVE_CONFLICT');expect((await client.read('manual-1'))?.text).toBe(text);const web=await fetch(h.base+'/out-of-tokens/web/index.html?dsh=1');expect(web.status).toBe(200);expect(web.headers.get('content-security-policy')).toContain("frame-ancestors 'self'");expect(await(await fetch(h.base+'/nidofy/ai-village/')).text()).toBe('neighbor');expect((await fetch(h.base+'/out-of-tokens/web/%2e%2e%2fcontent.json')).status).toBe(404);await client.close();}finally{await h.close();}});
 test('Host refuses foreign origin, malformed JSON and unsupported methods',async()=>{const h=await host();try{expect((await fetch(h.base+'/out-of-tokens/api/saves',{headers:{Origin:'https://foreign.invalid'}})).status).toBe(403);expect((await fetch(h.base+'/out-of-tokens/api/saves',{method:'POST',headers:{'Content-Type':'application/json'},body:'{'})).status).toBe(400);expect((await fetch(h.base+'/out-of-tokens/api/saves',{method:'DELETE'})).status).toBe(404);}finally{await h.close();}});
 test('Host unload cancels incomplete request bodies and leaves neighboring routes usable',async()=>{const h=await host();try{const req=request(h.base+'/out-of-tokens/api/saves',{method:'POST',headers:{'Content-Type':'application/json','Content-Length':'999'}},res=>res.resume());const ended=new Promise<void>(r=>{req.once('error',()=>r());req.once('close',()=>r());});req.write('{');await new Promise(r=>setTimeout(r,20));await h.dispose();await ended;expect(await(await fetch(h.base+'/nidofy/ai-village/')).text()).toBe('neighbor');expect((await fetch(h.base+'/out-of-tokens/api/saves')).status).toBe(503);}finally{await h.close();}},15000);
+
+test('0.17.1 · DSH client displays disconnected state visibly and exposes force-close after failed checkpoint',async()=>{
+ const listeners=new Map<string,Set<(...args:unknown[])=>void>>();
+ const emit=(map:Map<string,Set<(...args:unknown[])=>void>>,type:string,ev:unknown={})=>{for(const fn of map.get(type)??[])fn(ev);};
+ class FakeEl {
+  tag:string;textContent='';type='';src='';title='';referrerPolicy='';hidden=false;disabled=false;open=false;
+  dataset:Record<string,string>={};style:Record<string,string>={};
+  sandbox={add:()=>{}};children:FakeEl[]=[];parentNode:FakeEl|null=null;focused=false;
+  events=new Map<string,Set<(...args:unknown[])=>void>>();
+  contentWindow={postMessage:(()=>{}) as (msg:unknown)=>void};
+  constructor(tag:string){this.tag=tag;}
+  get isConnected(){return this.parentNode!==null;}
+  append(...nodes:FakeEl[]){for(const n of nodes){n.parentNode=this;this.children.push(n);}}
+  remove(){if(this.parentNode){this.parentNode.children=this.parentNode.children.filter(c=>c!==this);this.parentNode=null;}}
+  setAttribute(){}
+  addEventListener(type:string,fn:(...args:unknown[])=>void){if(!this.events.has(type))this.events.set(type,new Set());this.events.get(type)!.add(fn);}
+  click(){emit(this.events,'click',{preventDefault(){},stopPropagation(){}});}
+  showModal(){this.open=true;}
+  close(){this.open=false;}
+  focus(){this.focused=true;}
+ }
+ const body=new FakeEl('body');
+ const orig={document:globalThis.document,window:globalThis.window,location:globalThis.location,MutationObserver:globalThis.MutationObserver};
+ let connState='disconnected';
+ let cleanup:(()=>Promise<void>|void)|undefined;
+ try{
+  Object.assign(globalThis,{
+   location:{origin:'http://localhost:3000'},
+   MutationObserver:class{observe(){}disconnect(){}},
+   window:{
+    addEventListener(type:string,fn:(...args:unknown[])=>void){if(!listeners.has(type))listeners.set(type,new Set());listeners.get(type)!.add(fn);},
+    removeEventListener(type:string,fn:(...args:unknown[])=>void){listeners.get(type)?.delete(fn);}
+   },
+   document:{
+    body,
+    createElement:(tag:string)=>new FakeEl(tag),
+    querySelector:()=>null,
+    addEventListener(){},
+    removeEventListener(){}
+   }
+  });
+  applyClient({
+   get:()=>({state:{getSnapshot:()=>connState,subscribe:()=>()=>{}}}),
+   effect:(factory)=>{cleanup=factory();},
+   on(){}
+  });
+  const launch=body.children.find(c=>c.dataset.ootLauncher==='true')!;
+  const panel=body.children.find(c=>c.dataset.ootPanel==='true')!;
+  const [closeBtn,forceBtn,statusEl,frame]=panel.children as [FakeEl,FakeEl,FakeEl,FakeEl];
+
+  // Disconnected open must visibly show the panel with disconnected status instead of silent failure.
+  launch.click();
+  expect(panel.open).toBe(true);
+  expect(frame.hidden).toBe(true);
+  expect(statusEl.textContent).toContain('Disconnected');
+  closeBtn.click();
+  expect(panel.open).toBe(false);
+
+  // Connected open + ready frame + failed checkpoint must show force-close escape button so user is never trapped.
+  connState='connected';
+  launch.click();
+  expect(panel.open).toBe(true);
+  expect(frame.hidden).toBe(false);
+  emit(listeners,'message',{origin:'http://localhost:3000',source:frame.contentWindow,data:{type:'oot:ready'}});
+  let sentId=0;
+  frame.contentWindow.postMessage=(msg:unknown)=>{sentId=(msg as {id:number}).id;};
+  closeBtn.click();
+  expect(sentId).toBeGreaterThan(0);
+  emit(listeners,'message',{origin:'http://localhost:3000',source:frame.contentWindow,data:{type:'oot:checkpoint-result',id:sentId,ok:false}});
+  await new Promise(r=>setTimeout(r,10));
+  expect(panel.open).toBe(true);
+  expect(forceBtn.hidden).toBe(false);
+  forceBtn.click();
+  expect(panel.open).toBe(false);
+  expect(forceBtn.hidden).toBe(true);
+  frame.contentWindow.postMessage=(msg:unknown)=>{emit(listeners,'message',{origin:'http://localhost:3000',source:frame.contentWindow,data:{type:'oot:checkpoint-result',id:(msg as {id:number}).id,ok:true}});};
+ }finally{
+  await cleanup?.();
+  Object.assign(globalThis,orig);
+ }
+});

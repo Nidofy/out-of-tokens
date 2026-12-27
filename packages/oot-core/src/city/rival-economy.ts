@@ -29,7 +29,7 @@ export function context(c:Content,city:CityState,t:TenderState,id:string):RivalD
             rank:def.major?r.evaluation.rank.major:r.evaluation.rank.ordinary,rewardCents:Math.round(job.reward*100),
             scale:r.evaluation.rewardScalePermille,prices:[...r.pricesPermille],maxPrice:def.maxPermille,
             low:publicPricing(c,t).low,streakBonus:r.evaluation.lowStreakBonus,loadCap:r.evaluation.loadCapPercent},
-        market:{prices:city.market.publicOutcomes.filter(x=>x.priceBandPermille&&city.tenders[x.tenderId]?.templateId===t.templateId)
+        market:{prices:city.market.publicOutcomes.filter(x=>x.priceBandPermille&&city.tenders[x.tenderId]?.kind==='public'&&city.tenders[x.tenderId]?.templateId===t.templateId)
             .map(x=>x.priceBandPermille![0])}
     };
 }

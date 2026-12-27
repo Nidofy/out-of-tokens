@@ -11,13 +11,17 @@ export type LeadChoice='inspect'|'keep'|'rest';
 export interface LeadProps {
     lead:NonNullable<CityPublicView['lead']>;
     locked:boolean;
-    respond:(choice:LeadChoice,origin:HTMLButtonElement)=>void;
+    respond:(choice:LeadChoice,origin:HTMLButtonElement)=>boolean|void|Promise<boolean|void>;
 }
 export function LeadMessage({note,english}:{note:LeadProps|undefined;english:boolean}){
     // Keep the slot mounted when its action removes the last button.
     const pending=useRef<LeadChoice|null>(null),inspect=useRef<HTMLButtonElement>(null),receipt=useRef<HTMLParagraphElement>(null);
+    const lastLeadId=useRef<string|null>(null);
     const [skipped,setSkipped]=useState(false);
     useLayoutEffect(()=>{
+        const currentId=note?.lead.leadId??null;
+        if(currentId&&lastLeadId.current&&currentId!==lastLeadId.current)pending.current=null;
+        lastLeadId.current=currentId;
         if(note&&skipped)setSkipped(false);
         if(!note&&pending.current==='rest'&&!skipped){setSkipped(true);return}
         const target=pending.current==='keep'&&note?.lead.kept&&!note.locked?inspect.current:
@@ -45,7 +49,7 @@ export function LeadMessage({note,english}:{note:LeadProps|undefined;english:boo
             {(['inspect','keep','rest'] as const).map(k=>k==='inspect'||!lead.kept?
                 <button type="button" class={k==='inspect'?'primary':''} key={k} data-lead-answer={k}
                     ref={k==='inspect'?inspect:null} disabled={locked}
-                    onClick={e=>{pending.current=k;respond(k,e.currentTarget)}}>{phrase(k,english)}</button>:null)}
+                    onClick={e=>{pending.current=k;void Promise.resolve(respond(k,e.currentTarget)).then(ok=>{if(ok===false&&pending.current===k)pending.current=null;},()=>{if(pending.current===k)pending.current=null;});}}>{phrase(k,english)}</button>:null)}
         </div>
     </aside>;
 }
@@ -67,11 +71,11 @@ export function CityDigest({city,english,title,open}:DigestProps){
                 <span>{title(project.templateId)}</span><b>{title(h.kind==='lost'?'not-selected':h.kind==='selection'?'selected':h.kind)} ›</b>
             </button>}
             <div class="metro-cash" data-week-cash>
-                <span>{tr('普通委托','Regular jobs')}<b>{money(w.ordinaryCents)}</b>{w.ordinaryPhases}{tr(' 期交付',' phases delivered')}</span>
-                <span>{tr('城市合同','City contracts')}<b>{money(w.cityCents)}</b>{w.cityPhases}{tr(' 期交付',' phases delivered')}</span>
+                <span>{tr('普通委托','Regular jobs')}<b>{money(w.ordinaryCents)}</b>{w.ordinaryPhases}{tr(' 期交付',w.ordinaryPhases===1?' phase delivered':' phases delivered')}</span>
+                <span>{tr('城市合同','City contracts')}<b>{money(w.cityCents)}</b>{w.cityPhases}{tr(' 期交付',w.cityPhases===1?' phase delivered':' phases delivered')}</span>
             </div>
             <small>{tr('合同现金流含预付、结款和违约扣款，未扣经营费用。','Cash flow includes advances, settlements and breaches, before operating costs.')}</small>
-            <p>{tr('城市客户 ','City clients ')}{w.clients} · {tr('准时履约 ','On time ')}{w.onTime} · {tr('休息 ','Rest ')}{w.restSlots} · {tr('加班 ','Overtime ')}{w.overtimeSlots}{tr(' 人槽',' person-slots')}</p>
+            <p>{tr('城市客户 ','City clients ')}{w.clients} · {tr('准时履约 ','On time ')}{w.onTime} · {tr('休息 ','Rest ')}{w.restSlots} · {tr('加班 ','Overtime ')}{w.overtimeSlots}{tr(' 人槽',w.overtimeSlots===1?' person-slot':' person-slots')}</p>
             {!!w.contributors.length&&<small>{tr('本周参与 · ','Contributors · ')}{w.contributors.map(who).join(' · ')}</small>}
             {story&&<div class="metro-letter-body" data-week-story={story.key}>
                 <CrewPortrait id={story.actorId} mood="happy"/>

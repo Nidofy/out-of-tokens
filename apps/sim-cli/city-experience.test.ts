@@ -1,10 +1,11 @@
 import {readFileSync} from 'node:fs';
 import {test,expect} from 'vitest';
 import {GameSession,defaultSaveEncoder} from 'oot-platform';
+import {suggestAssignmentsFromSnapshot} from 'oot-platform/worker';
 import {loadCityCandidate} from 'oot-content';
 import {convertLegacyNode,hash,restore} from 'oot-persistence';
 import {restoreBrowser} from 'oot-persistence/browser';
-import {dispatchCommand,getViewModel,planCity} from 'oot-core';
+import {activityEffects,dispatchCommand,getViewModel,planCity} from 'oot-core';
 import type {Command} from 'oot-core';
 import {coverageFor} from './src/experience-command-coverage.js';
 
@@ -177,8 +178,13 @@ test('T4 · tech-dd only discloses the archived findings while valid and never s
     until(133);
     expect(t().status).toBe('open');
     const expired=view().reports[0]!;
-    expect(expired).toMatchObject({expired:true,ranges:[]});
-    for(const key of ['tags','constraints','riskKeys','evidenceId'])expect(expired).not.toHaveProperty(key);
+    expect(expired).toMatchObject({expired:true,ranges:[],evidenceId:'dedup',
+        constraints:['local-only','max-1100'],riskKeys:['book-offline.risk']});
+    expect(expired).not.toHaveProperty('tags');
+    until(138);
+    const archived=view().reports[0]!;
+    expect(archived).toMatchObject({expired:true,ranges:[]});
+    for(const key of ['tags','constraints','riskKeys','evidenceId'])expect(archived).not.toHaveProperty(key);
 });
 test('T4 · public brief and weighted contributions retain the original total and defense bonus',async()=>{
     const {t,city,view,until}=await setup();
@@ -257,4 +263,23 @@ test.each([
     expect(phase.collectedCents).toBe(collected);
     expect(phase.collectedCents).toBe(payments.reduce((sum,x)=>sum+Math.round(100*x.amount),0));
     expect(phase.adjustmentCents).toBe(adjustment);
+});
+
+test('0.17.1 · localOnly city suggestions skip cloud teams and activityEffects clarify checks VERSION_MISMATCH',async()=>{
+    const g=new GameSession(c,41);
+    await g.importSave(readFileSync(new URL('../../harness/m6/scenarios/metro/success.json',import.meta.url),'utf8'));
+    const snap=g.workerSnapshot();
+    const state=snap.state;
+    const cityJob=state.jobs.find(j=>j.cityTerms?.localOnly)!;
+    cityJob.status='accepted';cityJob.phase=0;cityJob.progress=0;cityJob.team=[];
+    for(const a of state.actors)a.busyUntil=0;
+    const res=suggestAssignmentsFromSnapshot(c,snap,cityJob.id,{draftKey:'local-only-check',team:[]});
+    expect(res.suggestions.length).toBeGreaterThan(0);
+    expect(res.evaluated).toBeLessThan(256);
+    for(const s of res.suggestions){
+        expect(s.team.every(m=>m.mode==='local')).toBe(true);
+    }
+    const staleContent={...c,version:'wrong-content'};
+    expect(activityEffects(state,staleContent,{type:'clarify',job:state.jobs[0]!.id,character:state.actors[0]!.id}).error)
+        .toBe('VERSION_MISMATCH');
 });

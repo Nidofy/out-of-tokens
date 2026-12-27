@@ -266,11 +266,13 @@ export function projectCity(s:State,c:Content,identity:RevisionIdentity):CityPub
         }),
         deployments:trips.map(x=>({id:x.id,actorId:x.actor,tenderId:x.tenderId,focus:x.focus,until:x.until})),
         reports:Object.values(city.intelligence).sort(byId).map(x=>{
-            const expired=slot>=x.expiresAtSlot,budget=x.payload.budgetCents;
+            const tender=city.tenders[x.tenderId];
+            const expired=slot>=x.expiresAtSlot,closed=tender?slot>=tender.closeSlot:expired,budget=x.payload.budgetCents;
             return {id:x.id,orgId:x.orgId,tenderId:x.tenderId,kind:x.kind,observedAtSlot:x.observedAtSlot,expiresAtSlot:x.expiresAtSlot,
                 sourceActorId:x.sourceActorId,confidencePermille:x.confidencePermille,expired,
-                ...(!expired?{evidenceId:x.evidenceId,tags:[...x.payload.tags],constraints:[...x.payload.constraints],
-                    riskKeys:[...x.payload.riskKeys]}:{}),
+                ...(!expired?{tags:[...x.payload.tags]}:{}),
+                ...(!closed?{constraints:[...x.payload.constraints],riskKeys:[...x.payload.riskKeys],
+                    ...((!expired||x.kind==='tech-dd')?{evidenceId:x.evidenceId}:{})}:{}),
                 ranges:!expired&&budget?
                     [{key:'budget',unit:'cents',perPhase:true as const,low:budget[0],high:budget[1],basis:x.kind}]:[]};
         }),

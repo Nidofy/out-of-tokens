@@ -20,10 +20,16 @@ const release = new Map([
     ['guide-1', '3d84d407ba6a4ad0e1577d768291e4ea5bf2a65733d7c5db1b5ce2825d5466ff'],
 ]);
 
+const patch = new Map([
+    ['build-2', 'c5dc2a4a2624aca1d32fedc24d3ce032fbc5112fb426d10aab6478a86c435ce8'],
+    ['guide-1', 'b2a16f2166047754410d56fd12fc1c66ed75d17a48bfd3cd00440f76de45a24a'],
+]);
+
 export function assertNatural(name: string, state: State, original: string) {
-    expect(state.engineVersion).toBe('0.17.0');
+    expect(state.engineVersion).toBe('0.17.1');
     expect(hash({ ...state, engineVersion: '0.16.0' })).toBe(original);
     expect(hash({ ...state, engineVersion: '0.16.4' })).toBe(current.get(name));
     expect(hash({ ...state, engineVersion:'0.17.0-dev.r10' })).toBe(r10.get(name));
-    expect(hash(state)).toBe(release.get(name));
+    expect(hash({ ...state, engineVersion:'0.17.0' })).toBe(release.get(name));
+    expect(hash(state)).toBe(patch.get(name));
 }

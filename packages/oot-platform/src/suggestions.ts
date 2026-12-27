@@ -13,8 +13,11 @@ export function suggestAssignmentsFromSnapshot(c:Content,snapshot:WorkerSnapshot
  const acceptance=job.status==='posted'?dispatchCommand(source,{type:'accept',job:jobId},c):null;
  if(acceptance?.error)return empty(acceptance.error);
  const state:State=acceptance?.state??source;
+ const localOnly=!!job.cityTerms?.localOnly;
  const members:Member[]=state.actors.filter(a=>availability(state,c,a,'assign',jobId).legal)
-  .sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0).flatMap(a=>c.versions.find(v=>v.id===a.version)!.modes.slice().sort().map(mode=>({character:a.id,role:'worker' as const,mode})));
+  .sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0).flatMap(a=>c.versions.find(v=>v.id===a.version)!.modes.slice().sort()
+   .filter(mode=>!localOnly||mode==='local').map(mode=>({character:a.id,role:'worker' as const,mode})));
+ const pairRoles=state.campaign?.software.includes('mcp')?(['worker','planner','reviewer','tool'] as const):(['worker','planner','reviewer'] as const);
  const seen=new Set<string>(),valid:{id:string;team:Member[];forecast:ReturnType<typeof forecastAssignment>;cash:number}[]=[];
  let evaluated=0,truncated=false;
  function evaluate(team:Member[]){
@@ -30,7 +33,7 @@ export function suggestAssignmentsFromSnapshot(c:Content,snapshot:WorkerSnapshot
  }
  if(draft.team.length)evaluate(draft.team);
  for(const m of members)if(!evaluate([m]))break;
- outer:for(const worker of members)for(const partner of members){if(worker.character===partner.character)continue;for(const role of ['worker','planner','reviewer','tool'] as const)if(!evaluate([worker,{...partner,role}]))break outer;}
+ outer:for(const worker of members)for(const partner of members){if(worker.character===partner.character)continue;for(const role of pairRoles)if(!evaluate([worker,{...partner,role}]))break outer;}
  // Extend real current drafts where capacity allows; search is intentionally bounded, not globally optimal.
  if(!truncated&&draft.team.length>=2)for(const m of members)if(!draft.team.some(a=>a.character===m.character)&&!evaluate([...draft.team,m]))break;
  const stable=(a:typeof valid[number],b:typeof valid[number])=>a.id<b.id?-1:a.id>b.id?1:0;

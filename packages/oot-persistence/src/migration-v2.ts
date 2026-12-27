@@ -111,6 +111,8 @@ export function applyV2(c:Content,snap:MigrationSnapshot):State {
     need(sp.souvenirs&&unique(sp.souvenirs)&&sp.souvenirs.every(id=>['slime','castle','paper'].includes(id)));
     need(typeof sp.endless==='boolean'&&(sp.ending===null||['independent','acquired','open-source','warm-shop','paperclip'].includes(sp.ending!)));
     f.souvenirs=[...sp.souvenirs];f.ending=sp.ending as typeof f.ending;f.endless=sp.endless;
+    f.challengeWeek=Math.floor(v.sourceAbsoluteSlot/28);
+    if(sp.endless)f.endlessAt=v.sourceAbsoluteSlot;
     dealInitialBoard(s,c);
     enterCity(s,c,[],v.legacyWin,v.majorDelivered);
     return s;

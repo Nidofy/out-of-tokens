@@ -91,16 +91,18 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
   else if(job.clarifyingUntil!==pending.until){clarifyAttemptRef.current=null;emitWorkBark(pending.actorId,'clarifyMiss');}
  },[job.hidden,job.clarifyingUntil]);
 
+ const teamRef=useRef(team);
+ teamRef.current=team;
  const updateTeam=(updater:(prev:DraftTeam)=>DraftTeam)=>{
-  setTeam(prev=>{
-   const next=updater(prev);
-   // Keep a city's manually selected workers in dispatch order across preview, save and replay.
-   if(contract)for(const [id,row] of Object.entries(next)){
-    if(prev[id]?.role==='none'&&row.role!=='none'){delete next[id];next[id]=row}
-   }
-   onSaveDraft?.(job.id,next);
-   return next;
-  });
+  const prev=teamRef.current;
+  const next=updater(prev);
+  // Keep a city's manually selected workers in dispatch order across preview, save and replay.
+  if(contract)for(const [id,row] of Object.entries(next)){
+   if(prev[id]?.role==='none'&&row.role!=='none'){delete next[id];next[id]=row}
+  }
+  teamRef.current=next;
+  setTeam(next);
+  onSaveDraft?.(job.id,next);
  };
 
  const focusTeam=()=>{setWorkStep('team');requestAnimationFrame(()=>{if(matchMedia('(max-height:479px)').matches)workbenchRef.current?.querySelector('.work-deployment')?.scrollIntoView({block:'start'});workbenchRef.current?.querySelector<HTMLSelectElement>('.work-team select')?.focus({preventScroll:true});});};
@@ -154,7 +156,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
    `Loaded "${kindLabel}" into editable draft. Adjust freely—never auto-accepts, buys, or assigns.`
   ));
   updateTeam(()=>{
-   const blank:DraftTeam=Object.fromEntries(view.actors.map(a=>[a.id,{role:'none',mode:a.modes.includes('cloud')?'cloud':a.modes[0]!}]));
+   const blank:DraftTeam=Object.fromEntries(view.actors.map(a=>[a.id,{role:'none',mode:defaultMemberMode(a.modes,localOnly)}]));
    for(const m of suggestedMembers)blank[m.character]={role:m.role,mode:m.mode};
    return blank;
   });
@@ -162,9 +164,9 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
 
  const applyLastTeamDraft=()=>{
   if(!lastTeam||lastTeam.length===0)return;
-  const {valid,dropped}=filterValidLastTeamMembers(lastTeam,view);
+  const {valid,dropped}=filterValidLastTeamMembers(lastTeam,view,!!localOnly);
   updateTeam(()=>{
-   const blank:DraftTeam=Object.fromEntries(view.actors.map(a=>[a.id,{role:'none',mode:a.modes.includes('cloud')?'cloud':a.modes[0]!}]));
+   const blank:DraftTeam=Object.fromEntries(view.actors.map(a=>[a.id,{role:'none',mode:defaultMemberMode(a.modes,localOnly)}]));
    for(const m of valid)blank[m.character]={role:m.role,mode:m.mode};
    return blank;
   });
@@ -243,7 +245,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
         <div>
          <small>{tr('做什么','Scope')}</small>
          <b>{english?job.descriptionEn:job.description}</b>
-         {contract&&<small>{contract.localOnly&&tr('要求全本地 · ','Local only · ')}{tr('至少 ','Minimum ')}{contract.minTeamSize}{tr(' 人',' people')}</small>}
+         {contract&&<small>{contract.localOnly&&tr('要求全本地 · ','Local only · ')}{tr('至少 ','Minimum ')}{contract.minTeamSize}{tr(' 人',contract.minTeamSize===1?' person':' people')}</small>}
         </div>
         <div>
          <small>{tr('何时交','Window')}</small>

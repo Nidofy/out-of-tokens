@@ -1,8 +1,16 @@
 // CACHE, CORE and DEFERRED are generated together from the production files.
 const scope = self.registration.scope;
+const scopeRoot = new URL(scope);
+const indexUrl = new URL('index.html',scope).href;
 const manifestUrls = new Set([...CORE,...DEFERRED].map(path => new URL(path,scope).href));
 const previous = 'oot-previous-' + CACHE;
 const marker = new URL('__active_windows__',scope).href;
+const stripRetry = url => {
+    if (!url.searchParams.has('vcr4Retry')) return url.href;
+    const clean = new URL(url.href);
+    clean.searchParams.delete('vcr4Retry');
+    return clean.href;
+};
 const moduleUrl = href => href.startsWith(scope) &&
     /^assets\/[\w-]+-[\w-]{8,}\.(?:js|css)$/.test(href.slice(scope.length));
 // Include already-running dedicated module workers in a subsequent cutover.
@@ -115,20 +123,24 @@ async function activate() {
         try {
             if (await cache.match(url,{ignoreVary:true})) continue;
             const r = await fetch(url);
-            if (r.ok) await cache.put(url,r);
+            if (r.ok && r.status === 200) await cache.put(url,r);
         } catch { /* Optional. The user can reconnect to retry. */ }
     }
 }
 async function respond(e,url) {
     const req = e.request,cache = await caches.open(CACHE);
-    const repair = req.cache === 'reload' && req.integrity && url.href.startsWith(scope+'assets/legacy/');
+    const lookupHref = stripRetry(url);
+    const isScopeRootNav = req.mode === 'navigate' && url.origin === scopeRoot.origin && url.pathname === scopeRoot.pathname;
+    const repair = req.cache === 'reload' && req.integrity && lookupHref.startsWith(scope+'assets/legacy/');
     if (!repair) {
-        const hit = await cache.match(req,{ignoreVary:true});
+        const hit = await cache.match(req,{ignoreVary:true}) ??
+            (lookupHref !== url.href ? await cache.match(lookupHref,{ignoreVary:true}) : undefined) ??
+            (isScopeRootNav ? await cache.match(indexUrl,{ignoreVary:true}) : undefined);
         if (hit) return hit;
-        if (moduleUrl(url.href) && !manifestUrls.has(url.href) && e.clientId &&
-            (await oldClients()).some(g => g.ids.includes(e.clientId) && g.urls.includes(url.href))) {
+        if (moduleUrl(lookupHref) && !manifestUrls.has(lookupHref) && e.clientId &&
+            (await oldClients()).some(g => g.ids.includes(e.clientId) && g.urls.includes(lookupHref))) {
             const bridge = await caches.open(previous);
-            const fallback = await bridge.match(req,{ignoreVary:true});
+            const fallback = await bridge.match(lookupHref,{ignoreVary:true});
             if (fallback) {
                 // The worker entry uses its creator's ID. Its static imports
                 // use the browser-issued resulting ID, even on a cold start.
@@ -140,12 +152,13 @@ async function respond(e,url) {
     }
     try {
         const res = await fetch(req);
-        if (manifestUrls.has(url.href) && res.ok && res.status === 200 && typeof cache.put === 'function') {
-            try {await cache.put(req,res.clone())} catch { /* A full cache must not break online play. */ }
+        const cacheKey = isScopeRootNav ? indexUrl : lookupHref;
+        if (manifestUrls.has(cacheKey) && res.ok && res.status === 200 && typeof cache.put === 'function') {
+            try {await cache.put(cacheKey === url.href ? req : cacheKey,res.clone())} catch { /* A full cache must not break online play. */ }
         }
         return res;
     } catch (error) {
-        if (req.mode === 'navigate') return cache.match(new URL('index.html',scope).href,{ignoreVary:true});
+        if (req.mode === 'navigate') return cache.match(indexUrl,{ignoreVary:true});
         throw error;
     }
 }
@@ -156,6 +169,7 @@ self.addEventListener('activate',e=>e.waitUntil(activate()));
 self.addEventListener('fetch',e=>{
     const url = new URL(e.request.url);
     if (e.request.method!=='GET'||!url.href.startsWith(scope)||url.pathname.includes('/api/')) return;
-    if (moduleUrl(url.href) && manifestUrls.has(url.href) && e.waitUntil) e.waitUntil(retire());
+    const lookupHref = stripRetry(url);
+    if (moduleUrl(lookupHref) && manifestUrls.has(lookupHref) && e.waitUntil) e.waitUntil(retire());
     e.respondWith(respond(e,url));
 });

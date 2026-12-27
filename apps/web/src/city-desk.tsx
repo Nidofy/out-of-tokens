@@ -24,7 +24,7 @@ type Mode='local'|'cloud';
 type Draft={filled?:{count:number;skipped:string[];slot:number};useKit?:boolean;tier:DemoTier;focus?:'tech-dd'|'coffee-chat'|'market-research';style:DemoStyle;first:string;second:string;mode:Mode;otherMode:Mode;scout:string;price:number;speaker:string;lead:string};
 type Props={
     initialTenderId?:string|null;api:CityExperience;city:CityPublicView;view:GameView;english:boolean;busy:boolean;
-    next:NextPeriodPreview;send:(cmd:Command)=>Promise<boolean>;close:()=>void;
+    next:NextPeriodPreview;send:(cmd:Command)=>Promise<boolean>;lastError?:()=>string|null;close:()=>void;
     campus:()=>void;assign:(job:string)=>void;toggleLanguage:()=>void;returnFocus:()=>HTMLElement|null;
     warning?:string|undefined;openSaves:()=>void;onStamp?:()=>void;
 };
@@ -157,8 +157,10 @@ function OrgEmblem({id,size='sm'}:{id:string;size?:'sm'|'md'}){
     return <SafeImg src={orgEmblemArt(id)} className={`metro-org-emblem is-${size}`}/>;
 }
 
-export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,close,campus,assign,toggleLanguage,returnFocus,warning,openSaves,onStamp}:Props){
+export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastError,next,close,campus,assign,toggleLanguage,returnFocus,warning,openSaves,onStamp}:Props){
     const tr=(a:string,b:string)=>english?b:a,L=(key:string)=>cityTitle(key,english);
+    const personSlots=(n:number)=>String(n)+tr(' 人槽',n===1?' person-slot':' person-slots');
+    const slotsLeft=(n:number)=>tr('剩余 ','')+String(n)+tr(' 槽',n===1?' slot left':' slots left');
     const [mode,setMode]=useState<'list'|'districts'>(()=>window.matchMedia('(max-width:619px), (max-height:500px)').matches?'list':'districts');
     const [selected,setSelected]=useState<string|null>(()=>city.tenders.find(t=>t.tenderId===initialTenderId)?.tenderId??null);
     const [drafts,setDrafts]=useState<Record<string,Draft>>({});
@@ -218,35 +220,46 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
         if(back)back.scrollIntoView({block:'center'});
         (back??root.querySelector<HTMLElement>(confirm?'[data-cancel]':'[data-heading]'))?.focus({preventScroll:true});
     },[selected,t?.status,t?.hearing?.round,confirm]);
-    const run=async(cmd:Command,origin?:HTMLElement)=>{
-        if(posting.current||locked)return;
+    const run=async(cmd:Command,origin?:HTMLElement):Promise<boolean>=>{
+        if(posting.current||locked)return false;
         const latest=api.getCityView();
         if(!latest||latest.revision!==city.revision||latest.lineageId!==city.lineageId||latest.contentVersion!==city.contentVersion||
             (cmd.type==='city'&&'tenderId' in cmd&&!latest.tenders.some(o=>o.tenderId===cmd.tenderId&&o.tenderVersion===cmd.expectedVersion))){
-            fail(L('STALE_TENDER'));return;
+            fail(L('STALE_TENDER'));return false;
         }
         posting.current=true;
         try{
             ask(null);setChangedBid(null);fail('');
-            if(!await send(cmd))fail(tr('操作未完成，请重新核对当前状态。','Action not applied. Review the current status.'));
-            else if(cmd.type==='city'&&cmd.action==='respond-lead'&&city.lead&&cmd.choice==='inspect')choose(city.lead.tenderId,origin);
+            const ok=await send(cmd);
+            if(!ok){
+                const code=lastError?.();
+                fail(code?L(code):tr('操作未完成，请重新核对当前状态。','Action not applied. Review the current status.'));
+                return false;
+            }
+            if(cmd.type==='city'&&'tenderId' in cmd){
+                const clearedId=cmd.tenderId;
+                setDrafts(prev=>{if(!(clearedId in prev))return prev;const next={...prev};delete next[clearedId];return next;});
+            }
+            if(cmd.type==='city'&&cmd.action==='respond-lead'&&city.lead&&cmd.choice==='inspect')choose(city.lead.tenderId,origin);
             else if(cmd.type==='city'&&cmd.action==='revise-bid')setChangedBid(cmd.tenderId);
             else if(cmd.type==='city'&&cmd.action==='confirm-contract'){setJustSignedId(cmd.tenderId);onStamp?.();}
+            return true;
         }finally{posting.current=false}
     };
-    const goBack=()=>{if(confirm)cancel();else if(selected)choose(null);else if(Object.keys(drafts).length)request('close');else close()};
     const hasAction=(row:CityTenderView)=>['open','building','ready','submitted','hearing','offered','signed'].includes(row.status);
     const deadlines=new Map<string,typeof city.todos>();
     for(const todo of city.todos)deadlines.set(todo.tenderId,[...(deadlines.get(todo.tenderId)??[]),todo]);
     const openRows=city.tenders.filter(hasAction),archive=city.tenders.filter(x=>!hasAction(x));
+    const hasUnsentDrafts=Object.keys(drafts).some(id=>openRows.some(r=>r.tenderId===id));
+    const goBack=()=>{if(confirm)cancel();else if(selected)choose(null);else if(hasUnsentDrafts)request('close');else close()};
     const rowButton=(row:CityTenderView)=><button key={row.tenderId} class="metro-row" data-tender={row.tenderId} onClick={e=>choose(row.tenderId,e.currentTarget)}>
-        <span class="metro-row-lead"><OrgEmblem id={row.orgId}/><span><small>{L(row.orgId)}</small><b>{L(row.templateId)}</b></span></span><span>{L(row.status)} ›</span>
+        <span class="metro-row-lead"><OrgEmblem id={row.orgId}/><span><small>{L(row.orgId)}{!hasAction(row)&&' · '+slot+row.postedAt}</small><b>{L(row.templateId)}</b></span></span><span>{L(row.status)} ›</span>
     </button>;
     const clients=city.orgs.filter(x=>x.role==='client').length;
     const districts=[...new Set(city.orgs.map(o=>o.districtId))];
     const news=city.news.filter(x=>x.orgId&&x.slot>=city.week.start).slice(-5).reverse();
     const directory=<>
-        <CampusSwitch english={english} metro open={()=>Object.keys(drafts).length?request('campus'):campus()}/>
+        <CampusSwitch english={english} metro open={()=>hasUnsentDrafts?request('campus'):campus()}/>
         <header class="metro-hero">
             <div class="metro-hero-title"><h2 data-heading tabIndex={-1}>{tr('机构名册','Directory')}</h2><small>{clients}{tr(' 家客户 · ',' clients · ')}{city.orgs.length-clients}{tr(' 家同行',' rival studios')}</small></div>
             <div class="metro-hero-meta"><b>{tr('本周','This week')} · {city.week.trendKeys.map(L).join(' · ')||'—'}</b>
@@ -254,8 +267,8 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
         </header>
         <LeadMessage english={english} note={city.lead?{lead:city.lead,locked,respond:(choice,origin)=>{
             const lead=city.lead!;
-            if(lead.kept)choose(lead.tenderId,origin);
-            else void run({type:'city',action:'respond-lead',leadId:lead.leadId,expectedVersion:lead.leadVersion,choice},origin);
+            if(lead.kept){choose(lead.tenderId,origin);return true;}
+            return run({type:'city',action:'respond-lead',leadId:lead.leadId,expectedVersion:lead.leadVersion,choice},origin);
         }}:undefined}/>
         <CityDigest city={city} english={english} title={L} open={choose}/>
         <div class="metro-grid">
@@ -268,7 +281,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
                         <span class="metro-row-lead"><OrgEmblem id={row.orgId}/><span><small>{L(row.orgId)}</small><b>{L(row.templateId)}</b></span></span>
                         <span>{items.map(todo=><span key={todo.kind} class="metro-due">
                             {todo.kind==='scout-return'&&trip?person(trip.actorId)+' · '+L(trip.focus)+tr('返回',' returns'):L(todo.kind)}
-                            {' · '}{slot}{todo.dueSlot}<small>{tr('剩余 ','')}{todo.dueSlot-city.slot}{tr(' 槽',' slots left')} ›</small>
+                            {' · '}{slot}{todo.dueSlot}<small>{slotsLeft(todo.dueSlot-city.slot)} ›</small>
                         </span>)}</span>
                     </button>;
                 })}
@@ -396,7 +409,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
         const two=creating&&pair?api.previewDemoBid({...plan,...demo,team:[team[0]!,member(pair,pairMode)],pricePermille:draft.price}):null;
         const current=draft.second?two:one;
         const skippedMember=draft.second&&two?.legal?preemptedPairMember(draft.first,draft.second,two.opportunity?.actorSlots):null;
-        const forecast=(p:CityPreview|null)=>p?.opportunity?String(p.opportunity.actorSlots)+tr(' 人槽',' person-slots'):p?.error?L(p.error):'—';
+        const forecast=(p:CityPreview|null)=>p?.opportunity?personSlots(p.opportunity.actorSlots):p?.error?L(p.error):'—';
         const quotePlan=bid?api.previewDemoBid({...plan,pricePermille:draft.price}):null;
         const submitted=row.submittedPricePermille;
         const sealed=bid&&submitted!==undefined?submitted===draft.price?quotePlan?.quote:
@@ -452,16 +465,24 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
                         <small>{tr('也可跳过尽调，直接制作样机。','Or skip research and build the demo directly.')}</small>
                     </div>}
                     {city.deployments.filter(x=>x.tenderId===id).map(x=><p key={x.id}>{person(x.actorId)} · {L(x.focus)} · {tr('返回槽 ','Returns at ')}{x.until}</p>)}
-                    {reports.map(report=><aside key={report.id} data-report={report.kind} class={report.expired?'metro-old':'metro-report'}>
-                        <h3>{L(report.kind)} · {person(report.sourceActorId??'')}</h3>
-                        <small>{slot}{report.observedAtSlot} – {report.expiresAtSlot} · {tr('置信度','Confidence')} {report.confidencePermille}‰</small>
-                        {report.expired?<p>{tr('已归档，不计入本轮。','Archived. No longer valid.')}</p>:<>
-                            <b>{report.tags?.map(L).join(' · ')}{report.kind==='tech-dd'&&' · '+L(report.evidenceId??'')}</b>
-                            {report.ranges.map(x=><p key={x.key}>{x.key==='budget'?(x.perPhase&&row.phaseWP.length>1?tr('每期预算','Budget per phase'):tr('预算区间','Budget range')):L(x.key)} · {x.unit==='cents'?money(x.low)+' – '+money(x.high):x.low+' – '+x.high}</p>)}
-                            <p>{report.constraints?.map(L).join(' · ')}</p>
-                            {report.riskKeys?.map(k=><p key={k}>{L(k)}</p>)}
-                        </>}
-                    </aside>)}
+                    {reports.map(report=>{
+                        const hasVerified=!!(report.constraints?.length||report.riskKeys?.length||report.evidenceId);
+                        return <aside key={report.id} data-report={report.kind} class={report.expired?'metro-old':'metro-report'}>
+                            <h3>{L(report.kind)} · {person(report.sourceActorId??'')}</h3>
+                            <small>{slot}{report.observedAtSlot} – {report.expiresAtSlot} · {tr('置信度','Confidence')} {report.confidencePermille}‰</small>
+                            {report.expired?<>
+                                <p>{hasVerified?tr('倾向与时效信息已过；以下已核实约束仍随本标有效。','Preference and timing have expired; verified constraints remain valid until close.'):tr('已归档，不计入本轮。','Archived. No longer valid.')}</p>
+                                {report.kind==='tech-dd'&&report.evidenceId&&<b>{L(report.evidenceId)}</b>}
+                                {report.constraints?.length?<p>{report.constraints.map(L).join(' · ')}</p>:null}
+                                {report.riskKeys?.map(k=><p key={k}>{L(k)}</p>)}
+                            </>:<>
+                                <b>{report.tags?.map(L).join(' · ')}{report.kind==='tech-dd'&&' · '+L(report.evidenceId??'')}</b>
+                                {report.ranges.map(x=><p key={x.key}>{x.key==='budget'?(x.perPhase&&row.phaseWP.length>1?tr('每期预算','Budget per phase'):tr('预算区间','Budget range')):L(x.key)} · {x.unit==='cents'?money(x.low)+' – '+money(x.high):x.low+' – '+x.high}</p>)}
+                                <p>{report.constraints?.map(L).join(' · ')}</p>
+                                {report.riskKeys?.map(k=><p key={k}>{L(k)}</p>)}
+                            </>}
+                        </aside>;
+                    })}
                 </section>
                 {creating&&<section class="metro-sheet">
                     <h3><Icon name="sliders"/><span>{tr('筹备样机','Prepare demo')}</span></h3>
@@ -526,8 +547,15 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
                     <h3><Icon name="bolt"/><span>{tr('投入与报价','Investment and bid')}</span></h3>
                     {cost&&<>
                         {cost.demoTargetWP!==undefined&&<p>{row.tier&&L(row.tier)+' · '}{cost.demoProgressWP} / {cost.demoTargetWP} WP · {cost.evidence==='verified'?tr('专长已验证','Specialty verified'):cost.evidence==='pending'?tr('预计可取得证明','Evidence pending'):tr('无专长证明','No specialty proof')}</p>}
-                        {hint?.rawQuality!==undefined&&<small data-kit-grade data-qualified={String(hint.qualified)}>{L(hint.id)} · {tr('原始质量','Raw quality')} {hint.rawQuality} / {hint.pass}
-                            {' · '}{hint.qualified?tr('符合留存条件','Eligible for retention'):tr('未满足研发、专长或质量要求','Research, proof or quality requirement unmet')}</small>}
+                        {hint?.rawQuality!==undefined&&(()=>{
+                            const unmet=[
+                                !hint.researched?tr('未研发 '+software,'Needs '+software):null,
+                                cost.evidence!=='verified'?tr('缺专长证明','No specialty proof'):null,
+                                hint.rawQuality<hint.pass?tr('质量未达标','Below quality line'):null
+                            ].filter((x):x is string=>!!x);
+                            return <small data-kit-grade data-qualified={String(hint.qualified)}>{L(hint.id)} · {tr('原始质量','Raw quality')} {hint.rawQuality} / {hint.pass}
+                                {' · '}{hint.qualified?tr('符合留存条件','Eligible for retention'):unmet.join(' · ')||tr('未满足研发、专长或质量要求','Research, proof or quality requirement unmet')}</small>;
+                        })()}
                         {row.asset?.savedWP&&<p data-kit-debit>{L(row.asset.id)} · −{row.asset.savedWP} WP · {row.asset.usedAt===undefined?
                             tr('尚未扣次','Not yet used'):tr('扣次槽 ','Used at slot ')+row.asset.usedAt} · {tr('余 ','Left ')}{row.asset.remaining}</p>}
                         {row.partners&&!row.duoReply&&<p data-partners={row.partners.id}>{row.partners.actors.map(a=>person(a.actorId)).join(' + ')}
@@ -538,7 +566,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
                         </div>}
                         {cost.offlineRun&&<p data-offline-run>{tr('离线运行记录已验证','Offline run verified')}</p>}
                         {cost.localCommitment&&!localOnly&&<small>{tr('已承诺全程本地履约','All phases committed to local execution')}</small>}
-                        <p>{cost.actorSlots}{tr(' 人槽',' person-slots')} · {money(cost.spentCents)} · {cost.quotaUsed} T</p>
+                        <p>{personSlots(cost.actorSlots)} · {money(cost.spentCents)} · {cost.quotaUsed} T</p>
                     </>}
                     <small>{tr('本地容量','Local capacity')} {view.localCapacity} U · {tr('云端余额','Cloud balance')} {view.quota} + {view.purchased} T</small>
                     {demoStops.map((f,i)=><p class="metro-warn metro-stop-row" key={i}>{f.actorId&&<CrewPortrait id={f.actorId} mood="flustered"/>}<span>{resolveReasonCopy(f.reason,english)} · {person(f.actorId??'')} · {tr('缺少 ','Short by ')}{f.amount} {f.unit==='quota'?'T':'U'}</span></p>)}
@@ -555,7 +583,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
                     <p data-prompt={hearing.promptId}>{L(hearing.promptId)}</p>
                     {hearing.delta!==undefined&&<small>{tr('已累计答辩分','Hearing points so far')} {signed(hearing.delta)}</small>}
                     {hearing.attending&&<p>{tr('本槽沿用原出席人，不重复扣精力。','Same speakers this slot. No extra energy charge.')}</p>}
-                    <b>{tr('自动书面回复槽 ','Automatic written reply at ')}{hearing.autoWrittenAt} · {hearing.autoWrittenAt-city.slot}{tr(' 槽后',' slots left')}</b>
+                    <b>{tr('自动书面回复槽 ','Automatic written reply at ')}{hearing.autoWrittenAt} · {hearing.autoWrittenAt-city.slot}{tr(' 槽后',hearing.autoWrittenAt-city.slot===1?' slot left':' slots left')}</b>
                     <div class="metro-pair"><CrewPortrait id={draft.speaker} mood={speakerMood}/>{actor('speaker',tr('主讲','Speaker'))}{draft.lead&&<CrewPortrait id={draft.lead} mood={speakerMood}/>}{actor('lead',tr('搭档','Partner'),true)}</div>
                     {defenseRows.map(({optionId,args,p})=><article class="metro-answer" key={optionId}>
                         <b>{L(optionId)}</b>
@@ -575,7 +603,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
                         {fulfilledActor&&<CrewPortrait id={fulfilledActor} mood="happy"/>}
                     </div>
                     {receipt.outcome==='not-selected'&&receipt.actionableKeys[0]&&<p>{tr('下次可改进 · ','For next time · ')}{L(receipt.actionableKeys[0])}</p>}
-                    <small>{tr('已投入','Spent')} · {receipt.cost.actorSlots}{tr(' 人槽',' person-slots')} · {money(receipt.cost.spentCents)} · {receipt.cost.quotaUsed} T</small>
+                    <small>{tr('已投入','Spent')} · {personSlots(receipt.cost.actorSlots)} · {money(receipt.cost.spentCents)} · {receipt.cost.quotaUsed} T</small>
                     {receipt.outcome==='selected'&&<p>{tr('尚未签约，已收预付 ¥0。','No contract yet. Advance received ¥0.')}</p>}
                     {receipt.outcome==='signed'&&<p>{tr('实收预付','Advance received')} {money(receipt.advanceCents)}</p>}
                     {receipt.trustDelta!==undefined&&<p>{L('T')} {signed(receipt.trustDelta)}</p>}
@@ -640,9 +668,9 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,next,c
             {confirm?<section class="metro-sheet">
                 <h3>{(confirm==='close'||confirm==='campus')?tr('关闭将清空未提交的选择。','Closing clears your unsent selections.'):
                     tr('确认放弃这次机会？已消耗的时间与费用不会退还。','Give up this opportunity? Time and costs already spent are not refunded.')}</h3>
-                {confirm!=='close'&&t?.investment&&<p>{tr('已消耗','Spent')} · {t.investment.actorSlots}{tr(' 人槽',' person-slots')} · {money(t.investment.spentCents)} · {t.investment.quotaUsed} T</p>}
+                {confirm!=='close'&&t?.investment&&<p>{tr('已消耗','Spent')} · {personSlots(t.investment.actorSlots)} · {money(t.investment.spentCents)} · {t.investment.quotaUsed} T</p>}
                 <button data-cancel onClick={cancel}>{tr('返回','Go back')}</button>
-                <button disabled={busy} data-confirm={confirm} onClick={()=>{
+                <button class="metro-danger-btn" disabled={busy} data-confirm={confirm} onClick={()=>{
                     if(confirm==='close')close();
                     else if(confirm==='campus')campus();
                     else if(t)void run({type:'city',action:confirm,tenderId:t.tenderId,expectedVersion:t.tenderVersion});

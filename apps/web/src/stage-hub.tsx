@@ -76,7 +76,7 @@ type StageHubProps={
     return;
    }
    if(e.key==='Tab'&&node){
-    const list=Array.from(node.querySelectorAll<HTMLElement>('button:not(:disabled),[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex="-1"])')).filter(el=>el.offsetParent!==null);
+    const list=Array.from(node.querySelectorAll<HTMLElement>('button:not(:disabled),[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),summary,[tabindex]:not([tabindex="-1"])')).filter(el=>el.offsetParent!==null);
     if(!list.length)return;
     if(e.shiftKey){
      if(document.activeElement===list[0]||document.activeElement===node){

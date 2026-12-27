@@ -12,7 +12,7 @@ const errors:Record<string,[string,string]>={
     ...saveFileErrors,
     VERIFIER_UNAVAILABLE:['旧版验证组件暂不可用，原存档已保留。','The verifier is unavailable. Your original save is intact.'],
     LEGACY_INCOMPLETE:['需要带完整命令记录的原档，只有摘要无法验证。','An original save with its command history is required. A summary alone cannot be verified.'],
-    INCOMPATIBLE_SAVE:['只支持原版 0.16.0 和 0.16.4 的完整战役。','Only original 0.16.0 and 0.16.4 campaigns are supported.'],
+    INCOMPATIBLE_SAVE:['只支持原版 0.16.0 和 0.16.4 的完整战役（不支持 0.17.0 或早期开发版跨版本继承）。','Only original 0.16.0 and 0.16.4 campaigns are supported for legacy migration.'],
     MIGRATION_STALE:['验证环境已变化，请刷新页面后重新验证。','The verifier changed. Reload the page and verify again.'],
     MIGRATION_TIMEOUT:['验证超时，请重试。','Verification timed out. Retry when ready.'],
     LEGACY_RESOURCE_MISMATCH:['验证组件与版本清单不符，请更新后重试。','The verifier does not match this build. Update and retry.'],
@@ -70,17 +70,23 @@ export function LegacyPanel({game,english}:Props){
 
 export function ProtectOriginal({protection:q,english}:{protection:Protection;english:boolean}){
  const tr=(a:string,b:string)=>english?b:a;
- const [again,setAgain]=useState(false),first=useRef<HTMLButtonElement>(null),last=useRef<HTMLButtonElement>(null);
- useEffect(()=>{(again?last:first).current?.focus()},[q,again]);
+ const [again,setAgain]=useState(false),[submitting,setSubmitting]=useState(false),first=useRef<HTMLButtonElement>(null),last=useRef<HTMLButtonElement>(null);
+ useEffect(()=>{setAgain(false);setSubmitting(false);first.current?.focus();},[q]);
+ useEffect(()=>{if(again)last.current?.focus();},[again]);
  const fresh=q.kind==='new';
+ let sourceEngine='';
+ try{const parsed=JSON.parse(q.source.text);if(typeof parsed?.engineVersion==='string')sourceEngine=parsed.engineVersion;}catch{/* Non-JSON source keeps generic export label. */}
+ const is016=sourceEngine.startsWith('0.16');
+ const exportName=is016?'out-of-tokens-0.16-original.json':sourceEngine?`out-of-tokens-${sourceEngine}-original.json`:'out-of-tokens-original.json';
+ const exportLabel=is016?tr('导出 0.16 原档 JSON','Export original 0.16 JSON'):sourceEngine?tr(`导出 ${sourceEngine} 原档 JSON`,`Export original ${sourceEngine} JSON`):tr('导出原档 JSON','Export original JSON');
  return <Dialog system className="legacy-protection" title={tr('先保留原自动档','Protect your original save')} english={english} close={q.cancel}>
   <div class="migration-flow">
    <p>{tr('原档仍在自动档或五份轮换备份中。继续后可能被覆盖，请先下载原文。','The original is in autosave or a rotating backup. Continuing can overwrite it. Download the original first.')}</p>
-   <button ref={first} class="primary" data-export-original onClick={()=>exportText(q.source.text,'out-of-tokens-0.16-original.json')}>{tr('导出 0.16 原档 JSON','Export original 0.16 JSON')}</button>
+   <button ref={first} class="primary" data-export-original onClick={()=>exportText(q.source.text,exportName)}>{exportLabel}</button>
    {!again?<button class="metro-danger-btn" data-protect-next onClick={()=>setAgain(true)}>{fresh?tr('放弃旧自动档并新开','Give up old autosave and start over'):tr('我已导出或放弃原自动档，继续载入','I exported or waive the original. Continue loading')}</button>:
     <div role="alert"><p>{tr('再次确认。当前未保存的进度也将丢失。','Confirm once more. Unsaved progress will also be lost.')}</p>
-     <button ref={last} class="metro-danger-btn" data-protect-confirm onClick={()=>void q.confirm()}>{fresh?tr('确认新开','Confirm new game'):tr('确认载入新槽','Confirm load')}</button></div>}
-   <button data-protect-cancel onClick={q.cancel}>{tr('取消','Cancel')}</button>
+     <button ref={last} class="metro-danger-btn" data-protect-confirm disabled={submitting} onClick={()=>{if(submitting)return;setSubmitting(true);void q.confirm().finally(()=>setSubmitting(false));}}>{fresh?tr('确认新开','Confirm new game'):tr('确认载入新槽','Confirm load')}</button></div>}
+   <button data-protect-cancel disabled={submitting} onClick={q.cancel}>{tr('取消','Cancel')}</button>
   </div>
  </Dialog>;
 }

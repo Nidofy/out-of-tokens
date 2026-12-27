@@ -12,6 +12,37 @@ export interface NonDismissibleDialogLike {
  querySelector:<E extends HTMLElement=HTMLElement>(selectors:string)=>E|null;
 }
 
+export interface FocusableElementLike {
+ isConnected:boolean;
+ focus:(options?:FocusOptions)=>void;
+ closest:(selector:string)=>unknown;
+ getClientRects?:()=>ArrayLike<unknown>;
+}
+
+export interface OpenDialogLike extends FocusableElementLike {
+ contains:(node:Node|null)=>boolean;
+ querySelector:<E extends FocusableElementLike=FocusableElementLike>(selector:string)=>E|null;
+}
+
+export function restoreDialogFocus(
+ previous:FocusableElementLike|null,
+ activeElement:Node|null,
+ openDialogs:readonly OpenDialogLike[]
+):FocusableElementLike|null{
+ // A replacement modal already holds focus; restoring an old trigger would steal it.
+ if(openDialogs.some(el=>el.contains(activeElement)))return null;
+ if(previous?.isConnected&&!previous.closest('[inert],[hidden],dialog:not([open])')){
+  previous.focus({preventScroll:true});
+  return previous;
+ }
+ const top=openDialogs.at(-1);
+ if(!top)return null;
+ const heading=top.querySelector('.dialog-head h2,[data-heading]');
+ const target=heading&&(heading.getClientRects?.().length??1)>0?heading:top;
+ target.focus({preventScroll:true});
+ return target;
+}
+
 /** Re-opens mandatory modal dialogs when Chromium CloseWatcher forces native Escape dismissal without prior user activation. */
 export function guardNonDismissibleDialog(dialog:NonDismissibleDialogLike|null,mounted:boolean,dismissible:boolean):boolean{
  if(!mounted||dismissible||!dialog?.isConnected||dialog.open)return false;
@@ -36,9 +67,11 @@ export function Dialog({english,title,close,children,dismissible=true,className=
   const start=heading.current;
   (start?.getClientRects().length?start:dialog).focus({preventScroll:true});
   return()=>{mountedRef.current=false;if(dialog.open)dialog.close();queueMicrotask(()=>{
-   // A replacement modal owns focus; restoring an old trigger would steal it.
-   if(document.querySelector('dialog[open],[role="dialog"][aria-modal="true"]'))return;
-   if(previous?.isConnected)previous.focus({preventScroll:true});
+   restoreDialogFocus(
+    previous,
+    document.activeElement,
+    Array.from(document.querySelectorAll<HTMLElement>('dialog[open],[role="dialog"][aria-modal="true"]'))
+   );
   });};
  },[]);
  return <dialog data-layout={layout} class={`${className}${system?' system-dialog':''}`} ref={ref} tabIndex={-1} aria-label={title} onKeyDown={e=>{

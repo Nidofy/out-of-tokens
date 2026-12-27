@@ -45,6 +45,16 @@ export function createSaveEncoder():ManagedSaveEncoder{
  const pending=new Map<number,{resolve:(text:string)=>void;reject:(err:Error)=>void;startedAt:number}>();
  const stats:SaveEncoderStats={lastPostMs:0,lastTotalMs:0,usedWorker:false,sampleCount:0};
 
+ const failWorker=(dead?:Worker|null)=>{
+  workerDisabled=true;
+  const target=dead??worker;
+  if(worker===target)worker=null;
+  try{target?.terminate();}catch{/* Ignore termination errors on already-failed workers. */}
+  const queued=[...pending.entries()];
+  pending.clear();
+  for(const [,item] of queued)item.reject(Error('SAVE_WORKER_ERROR'));
+ };
+
  const ensureWorker=():Worker|null=>{
   if(disposed||workerDisabled)return null;
   if(worker)return worker;
@@ -59,13 +69,8 @@ export function createSaveEncoder():ManagedSaveEncoder{
     if(typeof e.data.error==='string'){item.reject(Error(e.data.error));return;}
     item.resolve(e.data.text??'');
    };
-   w.onerror=()=>{
-    workerDisabled=true;
-    worker=null;
-    const queued=[...pending.entries()];
-    pending.clear();
-    for(const [,item] of queued)item.reject(Error('SAVE_WORKER_ERROR'));
-   };
+   w.onerror=()=>failWorker(w);
+   w.onmessageerror=()=>failWorker(w);
    worker=w;
    return w;
   }catch{
@@ -75,6 +80,7 @@ export function createSaveEncoder():ManagedSaveEncoder{
  };
 
  const encodeFallback=async(input:SaveInput):Promise<string>=>{
+  if(disposed)throw Error('ENCODER_DISPOSED');
   const t0=performance.now();
   const text=await defaultSaveEncoder.encode(input);
   stats.lastPostMs=0;
@@ -87,6 +93,7 @@ export function createSaveEncoder():ManagedSaveEncoder{
  return {
   stats,
   async encode(input:SaveInput):Promise<string>{
+   if(disposed)throw Error('ENCODER_DISPOSED');
    const w=ensureWorker();
    if(!w)return encodeFallback(input);
    const id=++seq;
@@ -98,12 +105,12 @@ export function createSaveEncoder():ManagedSaveEncoder{
       w.postMessage({id,input} satisfies SaveEncoderWorkerRequest);
       stats.lastPostMs=performance.now()-t0;
       stats.usedWorker=true;
-     }catch(err){
-      pending.delete(id);
-      reject(err instanceof Error?err:Error(String(err)));
+     }catch{
+      failWorker(w);
      }
     });
    }catch(err){
+    if(disposed)throw Error('ENCODER_DISPOSED');
     if(err instanceof Error&&err.message==='INVALID_CHECKPOINT_PREFIX')throw err;
     if(!workerDisabled)throw err;
     return encodeFallback(input);

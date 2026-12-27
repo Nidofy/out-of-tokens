@@ -23,7 +23,7 @@ const c=loadCityCandidate(),preview=mode==='preview';
 const stamp=preview?null:get('harness/m6/frozen-candidate.json');
 const subject=stamp?.subject,candidate=preview?git('rev-parse','HEAD'):subject.candidate;
 assert.match(candidate,/^[0-9a-f]{40}$/);
-assert.equal(engineVersion,'0.17.0');
+assert.equal(engineVersion,'0.17.1');
 const contentHash=hash(c),rulesHash=hashRules(c);
 const verifySource=()=>{
     if(preview)return;
@@ -107,7 +107,7 @@ for(const [label,text,chapter] of [['chapter-2',regular,2],['chapter-4',full,4],
 }
 add('start.mjs',readFileSync(join(here,'start.mjs')));
 add('start.cmd',['@echo off','setlocal','if /i "%~1"=="--check" goto check',
-    'node "%~dp0start.mjs" --open','if errorlevel 1 pause','exit /b %errorlevel%',
+    'node "%~dp0start.mjs" --open','set "EXITCODE=%errorlevel%"','if not "%EXITCODE%"=="0" pause','exit /b %EXITCODE%',
     ':check','node "%~dp0start.mjs" --check','exit /b %errorlevel%',''].join('\r\n'));
 const guide=readFileSync(join(here,'README.txt'),'utf8').replaceAll('\r','').trimEnd();
 add('README.txt','\uFEFF'+guide.replaceAll('\n','\r\n')+'\r\n\r\n'+

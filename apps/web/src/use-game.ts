@@ -233,12 +233,14 @@ export function useGame(){
  const lastExternalReportRevRef=useRef<number|null>(null);
 
  const active=useRef<Promise<unknown>>(Promise.resolve());
- const gate=useRef(true),revisions=useRef<Partial<Record<WritableSlot,number>>>({}),paused=useRef(false),storageUnavailableRef=useRef(false);
+ const gate=useRef(true),loadGate=useRef(false),revisions=useRef<Partial<Record<WritableSlot,number>>>({}),paused=useRef(false),storageUnavailableRef=useRef(false);
+ const lastErrorRef=useRef<string|null>(null);
 
  const dismissFeedback=()=>setFeedback(null);
  // Read the latest state even when visit's async close callback predates its DONE report.
  const dismissLocalFeedback=(target:{surface:'job'|'actor';id:string})=>setFeedback(current=>clearLocalFeedback(current,target));
  const report=(code:string,target:FeedbackTarget={surface:'global'},error=false,receipt:PresentationEvent|null=null)=>{
+  lastErrorRef.current=error?code:null;
   const next={id:++feedbackId.current,code,target,error,receipt};
   setFeedback(previous=>nextFeedback(previous,next,paused.current));
  };
@@ -373,7 +375,7 @@ export function useGame(){
 
  const run=(work:()=>Promise<void>,target:FeedbackTarget={surface:'global'})=>{
   if(gate.current)return Promise.resolve(false);
-  gate.current=true;setBusy(true);
+  gate.current=true;lastErrorRef.current=null;setBusy(true);
   const task=(async()=>{
    try{await work();return true;}
    catch(e){report(e instanceof SyntaxError?'BAD_JSON':e instanceof Error?e.message:String(e),e instanceof StorageFeedbackError?{surface:'global'}:target,true);return false;}
@@ -735,7 +737,8 @@ export function useGame(){
  },{surface:'saves'});
 
  const requestLoad=async(id:SaveSlot,afterSwitch?:()=>void)=>{
-  if(gate.current)return;
+  if(gate.current||loadGate.current)return;
+  loadGate.current=true;
   cancelMigration();
   const [zh,en]=slotLabel(id);
   try{
@@ -756,20 +759,26 @@ export function useGame(){
     return ok;
    };
    if(source){
+    let confirming=false;
     setProtection({kind:'load',source,cancel:()=>setProtection(null),confirm:async()=>{
-     setProtection(null);
-     const fresh=await storage.list().catch(()=>null);
-     if(!fresh||!sameRecord(fresh.find(r=>r?.id===id),selected)||!sameRecord(fresh.find(r=>r?.id===source.id),source)
-        ||!sameRecord(fresh.find(r=>r?.id==='auto'),auto)){
-      report('SAVE_CONFLICT',{surface:'saves'},true);return false;
-     }
-     return execute(true);
+     if(confirming||gate.current)return false;
+     confirming=true;
+     try{
+      setProtection(null);
+      const fresh=await storage.list().catch(()=>null);
+      if(!fresh||!sameRecord(fresh.find(r=>r?.id===id),selected)||!sameRecord(fresh.find(r=>r?.id===source.id),source)
+         ||!sameRecord(fresh.find(r=>r?.id==='auto'),auto)){
+       report('SAVE_CONFLICT',{surface:'saves'},true);return false;
+      }
+      return await execute(true);
+     }finally{confirming=false;}
     }});
    }else if(needsSwitchConfirmation()){
     setExportedInSwitchModal(false);
     setPendingSwitch({kind:'load',targetLabelZh:zh,targetLabelEn:en,reason:switchReasonFromSaveStatus(saveStatus),execute:()=>execute(true)});
    }else await execute(false);
-  }catch(e){report(e instanceof Error?e.message:'STORAGE_UNAVAILABLE',{surface:'saves'},true)}
+  }catch(e){report(e instanceof SyntaxError?'BAD_JSON':e instanceof Error?e.message:'STORAGE_UNAVAILABLE',{surface:'saves'},true)}
+  finally{loadGate.current=false;}
  };
 
  const requestFresh=(afterSwitch:()=>void)=>run(async()=>{
@@ -844,7 +853,7 @@ export function useGame(){
  };
 
  return{
-  lab,feedback,dismissFeedback,dismissLocalFeedback,reconcile,reconcileEmpty,hosted,session,view,busy,records,
+  lab,feedback,lastError:()=>lastErrorRef.current,dismissFeedback,dismissLocalFeedback,reconcile,reconcileEmpty,hosted,session,view,busy,records,
   lineageId,saveStatus,pendingSwitch,exportedInSwitchModal,
   send,save,exportFile,retrySave,requestSuggestions,exportSlot,requestFresh,
   held:held.current,canMigrate:storage instanceof BrowserSaves&&!storageUnavailableRef.current,

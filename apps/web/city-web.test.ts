@@ -4,8 +4,11 @@ import {classifyColdStartError} from './src/use-game.js';
 import {protectedSource,readSaveFile,readLegacyFile,shouldReleaseHeldAuto} from './src/legacy-transfer.js';
 import {cityTitle,crewPortraitChain,orgEmblemArt,pickFulfilledActor,preemptedPairMember,resolveHearingMood,showOnTimeThanks} from './src/city-desk.js';
 import {defaultMemberMode} from './src/commission-workbench.js';
-import {saveSlotRows} from './src/dialog.js';
+import {restoreDialogFocus,saveSlotRows} from './src/dialog.js';
 import {nextFeedback} from './src/presentation-events.js';
+import {resolveReasonCopy} from './src/experience-ui-copy.js';
+import {filterValidLastTeamMembers} from './src/experience-ui-state.js';
+import {createSaveEncoder} from './src/save-encoder-host.js';
 import {campaignContent,content} from './src/content.js';
 import {digestText,hashBrowser,restoreBrowser} from 'oot-persistence/browser';
 import type {CityPreview,CityPublicView,GameView,StoredSave} from 'oot-platform';
@@ -151,4 +154,91 @@ test('R16 · zero-byte existing org emblem mapping, portrait fallback chain, pre
 test('R20-F01 · old development rules are rejected before any command is replayed',async()=>{
     const text=readFileSync(new URL('../../harness/m6/R20fix/91ab3f4/t4-01/8d38153-u154.json',import.meta.url),'utf8');
     await expect(restoreBrowser(campaignContent(),text)).rejects.toThrow('INCOMPATIBLE_SAVE');
+});
+
+test('0.17.1 · stacked dialog focus, localized city error codes, localOnly last-team reuse, and save encoder fallback',async()=>{
+    // M6-REV-03: closing nested dialog restores focus to parent trigger or parent dialog heading, never stranding on body.
+    const focused:string[]=[];
+    const makeEl=(id:string,opts:{connected?:boolean;blocked?:boolean;containsActive?:boolean;heading?:{id:string}}={})=>{
+        const heading=opts.heading?{isConnected:true,closest:()=>null,focus:()=>focused.push(opts.heading!.id),getClientRects:()=>[1]}:null;
+        return {
+            isConnected:opts.connected??true,
+            closest:()=>opts.blocked?{}:null,
+            focus:()=>focused.push(id),
+            contains:()=>!!opts.containsActive,
+            querySelector:()=>heading
+        };
+    };
+    const parentTrigger=makeEl('parent-trigger');
+    const parentDialog=makeEl('parent-dialog',{heading:{id:'parent-heading'}});
+    expect(restoreDialogFocus(parentTrigger,null,[parentDialog])).toBe(parentTrigger);
+    expect(focused).toEqual(['parent-trigger']);
+    // If previous trigger is detached or inside inert/closed dialog, focus topmost open dialog heading instead.
+    const inertTrigger=makeEl('inert-trigger',{blocked:true});
+    restoreDialogFocus(inertTrigger,null,[parentDialog]);
+    expect(focused.at(-1)).toBe('parent-heading');
+    // If a replacement modal already owns focus, do not steal it.
+    const replacement=makeEl('replacement',{containsActive:true});
+    expect(restoreDialogFocus(parentTrigger,null,[replacement])).toBeNull();
+    expect(focused).toHaveLength(2);
+
+    // M6-REV-12: every city error code resolves to localized ZH and EN copy.
+    for(const code of ['STALE_TENDER','ALREADY_SCOUTED','INVALID_PRICE','INVALID_OPTION','SPEAKER_REQUIRED',
+        'CONTRACT_EXISTS','INVALID_CONTRACT','LEGACY_BID_DISABLED','ASSET_MISMATCH','ASSET_NO_SAVING','ASSET_EMPTY',
+        'ASSET_ALREADY_USED','EVIDENCE_REQUIRED','ALREADY_VERIFIED','ADVANCE_LIMIT','STALE_LEAD','UNKNOWN_LEAD',
+        'LEAD_CLOSED','INSUFFICIENT_ENERGY','NOT_ENOUGH_ENERGY','NO_OFFICE']){
+        expect(resolveReasonCopy(code,false)).not.toBe(code);
+        expect(resolveReasonCopy(code,true)).not.toBe(code);
+    }
+
+    // M6-REV-13: localOnly last-team reuse converts dual-mode members to local and drops cloud-only members.
+    const mockView={
+        campaign:{chapter:2,software:[]},
+        actors:[
+            {id:'qwen',busy:false,location:'workshop',modes:['local','cloud']},
+            {id:'claude',busy:false,location:'workshop',modes:['cloud']}
+        ]
+    } as unknown as GameView;
+    const reused=filterValidLastTeamMembers([
+        {character:'qwen',role:'worker',mode:'cloud'},
+        {character:'claude',role:'reviewer',mode:'cloud'}
+    ],mockView,true);
+    expect(reused.valid).toEqual([{character:'qwen',role:'worker',mode:'local'}]);
+    expect(reused.dropped).toEqual(['claude']);
+
+    // M6-REV-15: save encoder terminates failed worker on onmessageerror / postMessage throw and rejects after dispose.
+    const origWorker=globalThis.Worker;
+    let terminated=0;
+    const saved=JSON.parse(fixture('start'));
+    const input={content:campaignContent(),seed:saved.seed,commands:[],state:(await restoreBrowser(campaignContent(),fixture('start'))).state,baseSnapshot:saved.baseSnapshot};
+    try{
+        globalThis.Worker=class FakeWorker{
+            onmessage:((e:MessageEvent)=>void)|null=null;
+            onerror:((e:Event)=>void)|null=null;
+            onmessageerror:((e:MessageEvent)=>void)|null=null;
+            postMessage(){queueMicrotask(()=>this.onmessageerror?.({} as MessageEvent));}
+            terminate(){terminated++;}
+        } as unknown as typeof Worker;
+        const enc1=createSaveEncoder();
+        const text1=await enc1.encode(input);
+        expect(JSON.parse(text1).engineVersion).toBe('0.17.1');
+        expect(terminated).toBe(1);
+        enc1.dispose();
+        await expect(enc1.encode(input)).rejects.toThrow('ENCODER_DISPOSED');
+
+        globalThis.Worker=class ThrowingWorker{
+            onmessage:((e:MessageEvent)=>void)|null=null;
+            onerror:((e:Event)=>void)|null=null;
+            onmessageerror:((e:MessageEvent)=>void)|null=null;
+            postMessage(){throw Error('DATA_CLONE_ERROR');}
+            terminate(){terminated++;}
+        } as unknown as typeof Worker;
+        const enc2=createSaveEncoder();
+        const text2=await enc2.encode(input);
+        expect(text2).toBe(text1);
+        expect(terminated).toBe(2);
+        enc2.dispose();
+    }finally{
+        globalThis.Worker=origWorker;
+    }
 });

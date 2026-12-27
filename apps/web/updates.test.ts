@@ -13,4 +13,7 @@ test('PWA activation subscribes before posting and reloads on takeover',()=>{
  activateUpdate(worker,service as unknown as ServiceWorkerContainer,()=>reloads++);
  service.dispatchEvent(new Event('controllerchange'));expect(reloads).toBe(1);
  activateUpdate({state:'activated'} as ServiceWorker,service as unknown as ServiceWorkerContainer,()=>reloads++);expect(reloads).toBe(2);
+ const redundant={state:'redundant',postMessage(){throw Error('SHOULD_NOT_POST');}} as unknown as ServiceWorker;
+ activateUpdate(redundant,service as unknown as ServiceWorkerContainer,()=>reloads++);
+ expect(reloads).toBe(2);
 });

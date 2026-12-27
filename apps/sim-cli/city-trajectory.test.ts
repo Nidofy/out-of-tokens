@@ -8,16 +8,17 @@ import { hash, hashRules, save, restore } from 'oot-persistence';
 const c=loadFullContent();
 const old=JSON.parse(readFileSync(new URL('../../harness/m6/R01/b43179d/contract-24ab/before/traces.json',import.meta.url),'utf8'));
 const release=JSON.parse(readFileSync(new URL('../../harness/m6/R51a/30f0373/vectors-01/expected.json',import.meta.url),'utf8'));
+const patch=JSON.parse(readFileSync(new URL('../../harness/m6/scenarios/vectors-0.17.1.json',import.meta.url),'utf8'));
 const expected=JSON.parse(readFileSync(new URL('../../harness/m6/R10/df87a9f/precomputed.json',import.meta.url),'utf8'));
 
 test('A02 same-version save roundtrip, reject previous and development engines',()=>{
     const s=createInitialState(c,41), text=save(c,41,[],s);
     expect(restore(c,text).state).toEqual(s);
-    for(const engineVersion of ['0.16.0','0.16.4','0.17.0-dev.r10']) {
+    for(const engineVersion of ['0.16.0','0.16.4','0.17.0-dev.r10','0.17.0']) {
         const legacy=JSON.stringify({...JSON.parse(text),engineVersion});
         expect(()=>restore(c,legacy)).toThrow('INCOMPATIBLE_SAVE');
     }
-    expect(engineVersion).toBe('0.17.0');
+    expect(engineVersion).toBe('0.17.1');
 });
 
 test('A01 unchanged complete campaign and rule fingerprints',()=>{
@@ -29,7 +30,7 @@ test('A01 unchanged complete campaign and rule fingerprints',()=>{
 
 for(const id of ['build-2','guide-1','restart']) {
     test('A02 exact version-only projection, first divergent prefix: '+id,()=>{
-        const trace=old.traces[id], actual:string[]=[],dev:string[]=[];
+        const trace=old.traces[id], actual:string[]=[],prev:string[]=[],dev:string[]=[];
         const verify=(s:State,i:number)=>{
             if(hash({...s,engineVersion:old.engineVersion})!==trace.steps[i].state) throw Error(id+' prefix '+i);
         };
@@ -47,9 +48,11 @@ for(const id of ['build-2','guide-1','restart']) {
                 expect(()=>verify(drift,i)).toThrow(id+' prefix 1');
             }
             dev.push(hash({...s,engineVersion:'0.17.0-dev.r10'}));
+            prev.push(hash({...s,engineVersion:'0.17.0'}));
             actual.push(hash(s));
         }
         expect({length:dev.length,digest:hash(dev),final:dev.at(-1)}).toEqual(expected.projected[id]);
-        expect({length:actual.length,digest:hash(actual),final:actual.at(-1)}).toEqual(release.projected[id]);
+        expect({length:prev.length,digest:hash(prev),final:prev.at(-1)}).toEqual(release.projected[id]);
+        expect({length:actual.length,digest:hash(actual),final:actual.at(-1)}).toEqual(patch.projected[id]);
     },30000);
 }

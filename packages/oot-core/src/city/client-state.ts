@@ -99,8 +99,8 @@ export function openWeek(s:State,c:Content,events:DomainEvent[],initial=false){
             org.nextInviteSlot>slot||!org.lastSourceId)continue;
         const source=city.tenders[org.lastSourceId]!;
         if(source.status!=='fulfilled'||source.kind==='direct'||source.directIssued)continue;
-        source.directIssued=true;
-        m.scheduledOpportunities.push({slot,expires:slot+28,kind:'direct',orgId:org.orgId,
+        if(m.scheduledOpportunities.some(o=>o.kind==='direct'&&o.sourceId===source.id))continue;
+        m.scheduledOpportunities.push({slot,expires:slot+56,kind:'direct',orgId:org.orgId,
             templateId:source.templateId,sourceId:source.id});
     }
 }
@@ -129,7 +129,7 @@ export function studioOutcome(s:State,c:Content,events:DomainEvent[],id:string,p
 function issue(s:State,c:Content,events:DomainEvent[],o:MarketOpportunity){
     const city=s.campaign!.city!,r=rules(c),source=city.tenders[o.sourceId!],org=city.organizations[o.orgId]!;
     check(source&&source.orgId===o.orgId&&source.templateId===o.templateId&&
-        (o.kind==='direct'?source.kind!=='direct'&&source.status==='fulfilled'&&source.directIssued:source.kind==='public')&&
+        (o.kind==='direct'?source.kind!=='direct'&&source.status==='fulfilled'&&!source.directIssued:source.kind==='public')&&
         !ordered(city).some(t=>t.offer?.terms.sourceId===source.id),'INVALID_CONTRACT');
     const d=definition(c,source),slot=s.absoluteSlot;
     const parent=c.commissions.find(j=>j.id===d.templateId)!;
@@ -149,7 +149,7 @@ function issue(s:State,c:Content,events:DomainEvent[],o:MarketOpportunity){
                 ...pricePhase(Math.round(parent.reward*100),cents,w,direct?w:source.phaseWP[o.phaseIndex??i]!,price,r.evaluation.rewardScalePermille)}))}}};
     city.tenders[id]=t;
     city.market.posted++;city.market.extraIssued=true;
-    if(direct)org.nextInviteSlot=slot+r.market!.cooldown;
+    if(direct){source.directIssued=true;org.nextInviteSlot=slot+r.market!.cooldown;}
     record(s,events,'TenderPosted',t);
 }
 export function issueFollowUps(s:State,c:Content,events:DomainEvent[]){

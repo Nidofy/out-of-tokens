@@ -245,3 +245,43 @@ test('R20-T4-05 · hidden studio names are absent from public domain events',()=
     enterCity(s,c,events);
     expect(JSON.stringify(events)).not.toMatch(/wrapper|collective/);
 });
+
+test('0.17.1 · deferred direct invite survives week-boundary preemption and consumes source only when issued',()=>{
+    const g=game(140,3);
+    const first=g.city().tenders['city:1:1']!,org=g.city().organizations[first.orgId]!;
+    first.status='fulfilled';first.marketResolved=true;first.trustDelta=8;
+    org.trust=70;org.onTimeCount=2;org.lastSourceId=first.id;
+    // Advance to slot 167 so a second public tender (city:1:2) exists as a distinct rescue source.
+    g.until(167);
+    const other=Object.values(g.city().tenders).find(t=>t.id!==first.id&&t.kind==='public')??first;
+    // Preempt week 6 (slot 168) with a higher-priority rescue opportunity from a separate source at the exact week boundary.
+    const rescueSource=other===first?{...structuredClone(first),id:'city:1:99',orgId:'tea-chain',templateId:'tea-window',kind:'public' as const,status:'expired' as const,publicWinner:'budget',relayScheduled:true}:other;
+    if(other===first)g.city().tenders[rescueSource.id]=rescueSource;
+    else{rescueSource.publicWinner='budget';rescueSource.relayScheduled=true;}
+    g.city().market.scheduledOpportunities.push({
+        slot:168,expires:172,kind:'rescue',orgId:rescueSource.orgId,templateId:rescueSource.templateId,
+        sourceId:rescueSource.id,missingWP:1000,phaseIndex:0,studioId:'budget'
+    });
+    g.until(168);
+    expect(Object.values(g.city().tenders).some(t=>t.kind==='rescue'&&t.postedAt===168)).toBe(true);
+    expect(Object.values(g.city().tenders).some(t=>t.kind==='direct')).toBe(false);
+    expect(g.city().tenders[first.id]!.directIssued).toBeFalsy();
+    // Week 7 (slot 196) has a free extra-opportunity slot: the deferred direct invite issues cleanly and only once.
+    g.until(196);
+    const invites=Object.values(g.city().tenders).filter(t=>t.kind==='direct');
+    expect(invites).toHaveLength(1);
+    expect(invites[0]!.postedAt).toBe(196);
+    expect(g.city().tenders[first.id]!.directIssued).toBe(true);
+    g.until(224);
+    expect(Object.values(g.city().tenders).filter(t=>t.kind==='direct')).toHaveLength(1);
+});
+
+test('0.17.1 · unowned research software does not add research sample evidence and building preview reports DEMO_CLOSED',()=>{
+    const g=game(128,2);
+    const t=g.city().tenders['city:1:1']!;
+    g.send({type:'city',action:'start-demo',tenderId:t.id,expectedVersion:t.version,style:'technical',tier:'standard',
+        team:[{character:'qwen',role:'worker',mode:'local'}]});
+    expect(planCity(g.state(),c,'demo',{tenderId:t.id,expectedVersion:g.city().tenders[t.id]!.version})).toEqual({error:'DEMO_CLOSED'});
+    g.until(134);
+    expect(g.city().tenders[t.id]!.demo!.evidenceIds).not.toContain('retrieval');
+});

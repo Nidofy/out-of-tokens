@@ -184,6 +184,11 @@ export function planCity(original:State,c:Content,kind:PlanKind,input:Plan):Prev
         if(!city||!c.campaign?.city?.rules)return {error:'CITY_LOCKED'};
         if(!Object.hasOwn(city.tenders,input.tenderId))return {error:'UNKNOWN_TENDER'};
         const t=city.tenders[input.tenderId]!;
+        if(kind==='demo'&&t.status==='building'&&(input.style===undefined||input.tier===undefined||input.team===undefined)){
+            checkCommandState(s,{type:'city'},c);
+            if(t.version!==input.expectedVersion)return {error:'STALE_TENDER'};
+            return {error:'DEMO_CLOSED'};
+        }
         const cmd=action(input,kind,t);
         const missing=kind==='demo'?missingChoices(input,t):[];
         if(missing.length)checkCommandState(s,{type:'city'},c);
@@ -236,10 +241,14 @@ export function planCity(original:State,c:Content,kind:PlanKind,input:Plan):Prev
         }else if(kind==='defense')result.actorSlots=result.energy.length;
     }catch(e){
         result.error=reason(e);
-        if(result.terms&&kind==='contract'&&result.terms.canSignNow)
-            result.terms={...result.terms,canSignNow:false,reason:
-                result.error==='ASSET_EMPTY'||result.error==='ASSET_MISMATCH'||result.error==='ASSET_ALREADY_USED'?
-                    result.error:'OFFER_CLOSED'};
+        if(result.terms&&result.terms.canSignNow){
+            if(kind==='contract')
+                result.terms={...result.terms,canSignNow:false,reason:
+                    result.error==='ASSET_EMPTY'||result.error==='ASSET_MISMATCH'||result.error==='ASSET_ALREADY_USED'?
+                        result.error:'OFFER_CLOSED'};
+            else if(kind==='defense'&&result.error==='STALE_ROUND')
+                result.terms={...result.terms,canSignNow:false,reason:'OFFER_CLOSED'};
+        }
     }
     return result;
 }

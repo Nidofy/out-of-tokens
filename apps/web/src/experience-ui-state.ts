@@ -157,7 +157,7 @@ export function readLastTeamDraft(store:UiKeyValueStore,lineageId:string):Member
  }catch{return [];}
 }
 
-export function filterValidLastTeamMembers(saved:readonly Member[],view:GameView):{valid:Member[];dropped:string[]}{
+export function filterValidLastTeamMembers(saved:readonly Member[],view:GameView,localOnly=false):{valid:Member[];dropped:string[]}{
  const maxTeam=(view.campaign?.chapter??0)<=2?4:6;
  const hasToolUpgrade=!!view.campaign?.software.includes('mcp');
  const valid:Member[]=[];
@@ -166,7 +166,8 @@ export function filterValidLastTeamMembers(saved:readonly Member[],view:GameView
  for(const m of saved){
   const actor=view.actors.find(a=>a.id===m.character);
   if(!actor||actor.busy||actor.location==='expedition'){dropped.push(m.character);continue;}
-  if(!actor.modes.includes(m.mode)){dropped.push(m.character);continue;}
+  const mode=localOnly?'local':m.mode;
+  if(!actor.modes.includes(mode)){dropped.push(m.character);continue;}
   if(m.role==='tool'&&(!hasToolUpgrade||toolCount>=1)){dropped.push(m.character);continue;}
   if(m.role==='planner'&&plannerCount>=1){dropped.push(m.character);continue;}
   if(m.role==='reviewer'&&reviewerCount>=1){dropped.push(m.character);continue;}
@@ -174,7 +175,7 @@ export function filterValidLastTeamMembers(saved:readonly Member[],view:GameView
   if(m.role==='tool')toolCount++;
   if(m.role==='planner')plannerCount++;
   if(m.role==='reviewer')reviewerCount++;
-  valid.push({...m});
+  valid.push({...m,mode});
  }
  return {valid,dropped};
 }

@@ -258,6 +258,35 @@ it('checks all compute levels, unpaid power, inventory, credentials, clock, and 
     expect(s.rng.board).toBe(createInitialState(candidate,s.seed).rng.board);
 });
 
+it('0.17.1 · BrowserSaves.list reads all slots in one readonly transaction and applyV2 syncs endless challenge fields',async()=>{
+    const factory=new IDBFactory();
+    const db=new BrowserSaves('single-tx-list',factory);
+    try{
+        const raw=JSON.stringify(originals['0.16.4'].advance);
+        const {converted,baseSnapshot}=await convertLegacyNode(candidate,raw);
+        await db.write('manual-1',converted,0);
+        const inner=(db as unknown as {db:Promise<IDBDatabase>}).db;
+        const handle=await inner;
+        let txCalls=0;
+        const origTx=handle.transaction.bind(handle);
+        handle.transaction=((...args:Parameters<IDBDatabase['transaction']>)=>{
+            txCalls++;
+            return origTx(...args);
+        }) as IDBDatabase['transaction'];
+        const rows=await db.list();
+        expect(txCalls).toBe(1);
+        expect(rows).toHaveLength(9);
+        expect(rows.find(r=>r?.id==='manual-1')?.text).toBe(converted);
+
+        const endlessSnap=structuredClone(baseSnapshot);
+        endlessSnap.campaign!.ending='independent';
+        endlessSnap.campaign!.endless=true;
+        const endlessState=applyMigrationSnapshot(candidate,endlessSnap);
+        expect(endlessState.campaign!.finale!.challengeWeek).toBe(Math.floor(endlessSnap.v2.sourceAbsoluteSlot/28));
+        expect(endlessState.campaign!.finale!.endlessAt).toBe(endlessSnap.v2.sourceAbsoluteSlot);
+    }finally{await db.close();}
+});
+
 it('keeps city prose outside rules and seals rules, content versions and actual parameters',async()=>{
     const edited=structuredClone(candidate);
     edited.campaign!.city!.organizations[0]!.name+=' revised';

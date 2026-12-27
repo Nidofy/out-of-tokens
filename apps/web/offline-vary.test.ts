@@ -200,3 +200,43 @@ test('X04 · only an old entry fetched by its own tab can pass the module list t
     expect(await after.get(chunk,'advice','worker')).toBe('missing');
     expect(stores.has('oot-previous-oot-alpha-current')).toBe(false);
 });
+
+test('0.17.1 · root navigation hits cached index.html online and ?vcr4Retry hits current and bridge caches',async()=>{
+    const scope='https://example.test/game/';
+    const source=readFileSync(new URL('./build/offline-worker.js',import.meta.url),'utf8');
+    const currentChunk='assets/secondary-panels-12345678.js';
+    const oldChunk='assets/secondary-panels-abcdefgh.js';
+    const script='const CORE=["index.html",'+JSON.stringify(currentChunk)+'],DEFERRED=["assets/partial-12345678.js"],CACHE="oot-alpha-v2";\n'+source;
+    const windows=['old'];
+    const {stores,caches}=windowLab(scope,()=>windows);
+    await (await caches.open('oot-alpha-v1')).put(scope+oldChunk,new Response('old-module'));
+    const cur=await caches.open('oot-alpha-v2');
+    await cur.put(scope+'index.html',new Response('cached-shell'));
+    await cur.put(scope+currentChunk,new Response('current-module'));
+    let networkCalls=0;
+    const events:Record<string,(e:unknown)=>void>={};
+    const self={registration:{scope},clients:{claim:async()=>{},matchAll:async()=>windows.map(id=>({id,url:scope,type:'window'}))},
+        addEventListener:(name:string,fn:(e:unknown)=>void)=>events[name]=fn};
+    runInNewContext(script,{URL,self,Response,caches,fetch:async()=>{networkCalls++;return new Response('partial',{status:206});}});
+    let ready:Promise<unknown>|undefined;
+    events.activate!({waitUntil:(p:Promise<unknown>)=>ready=p});
+    await ready;
+    // Non-200 (206 Partial Content) deferred warmup response must not be cached.
+    expect(stores.get('oot-alpha-v2')?.has(scope+'assets/partial-12345678.js')).toBe(false);
+    const beforeNavCalls=networkCalls;
+    const req=(url:string,mode:RequestMode='cors',clientId='old')=>{
+        let result:Promise<Response>|undefined;
+        const pending:Promise<unknown>[]=[];
+        const request=Object.defineProperty(new Request(url),'mode',{value:mode});
+        events.fetch!({request,clientId,resultingClientId:'',respondWith:(p:Promise<Response>)=>result=p,
+            waitUntil:(p:Promise<unknown>)=>pending.push(p)});
+        return Promise.all(pending).then(()=>result!.then(r=>r.text()));
+    };
+    // Root '/' navigation must hit cached index.html without hitting the network.
+    expect(await req(scope,'navigate','new')).toBe('cached-shell');
+    expect(networkCalls).toBe(beforeNavCalls);
+    // ?vcr4Retry=1 must hit both the current cache and the cross-generation bridge cache.
+    expect(await req(scope+currentChunk+'?vcr4Retry=1','cors','new')).toBe('current-module');
+    expect(await req(scope+oldChunk+'?vcr4Retry=2','cors','old')).toBe('old-module');
+    expect(networkCalls).toBe(beforeNavCalls);
+});

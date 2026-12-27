@@ -201,6 +201,15 @@ export function AlphaApp(){
  const [returnTo,setReturnTo]=useState<ReturnContext|null>(null);
 
  const [mapOpen,setMapOpen]=useState(false),[settings,setSettings]=useState(false),[saves,setSaves]=useState(false);
+ const [narrowHub,setNarrowHub]=useState(()=>typeof matchMedia==='function'?matchMedia('(max-width:679px)').matches:false);
+ useEffect(()=>{
+  if(typeof matchMedia!=='function')return;
+  const mq=matchMedia('(max-width:679px)');
+  const sync=()=>setNarrowHub(mq.matches);
+  sync();
+  mq.addEventListener('change',sync);
+  return()=>mq.removeEventListener('change',sync);
+ },[]);
  const [dark,setDark]=useState(()=>{
   if(visualReviewEnabled&&new URLSearchParams(location.search).has('theme'))return new URLSearchParams(location.search).get('theme')==='dark';
   try{return localStorage.getItem('oot-display-theme')==='1';}catch{return false;}
@@ -263,7 +272,7 @@ export function AlphaApp(){
  const closeHub=()=>{
   if(actorId)game.dismissLocalFeedback({surface:'actor',id:actorId});
   if(jobId)game.dismissLocalFeedback({surface:'job',id:jobId});
-  setActiveBark(null);setActorId(null);selectCommission(null);updatePanel(null);
+  setDraftTeams({});setActiveBark(null);setActorId(null);selectCommission(null);updatePanel(null);
   requestAnimationFrame(()=>{if(!document.querySelector('dialog[open]'))(managementTrigger.current??moreTrigger.current)?.focus({preventScroll:true});});
  };
 
@@ -285,7 +294,7 @@ export function AlphaApp(){
  const openMetro=()=>{
   if(!hasActiveCity())return;
   setMetroTarget(null);
-  metroTrigger.current=mapOpen?mapTrigger.current:commissionTrigger.current;
+  metroTrigger.current=mapOpen?mapTrigger.current:commissionReturnFocus();
   setMapOpen(false);setActiveBark(null);setHud(null);setChatOpen(false);updatePanel(null);setMetro(true);
  };
  const openMapModal=(fallback:HTMLElement|null=moreTrigger.current)=>{
@@ -607,7 +616,7 @@ export function AlphaApp(){
  },[dark,still]);
 
  const hubTitle={actors:actorId&&activeHub==='actors'?`${names[actorId]} · ${tr('伙伴档案','Profile')}`:tr('工作室伙伴','Our teammates'),jobs:tr('委托日志','Commission log'),studio:tr('经营工作室','Studio hub'),journal:tr('事务所手账','Studio journal')}[activeHub];
- const hubBack=activeHub==='actors'&&actorId&&actorEntry==='gallery'?{label:tr('返回画廊','Back to gallery'),onClick:closeActor}:activeHub==='jobs'&&jobInDetail&&matchMedia('(max-width:679px)').matches?{label:tr('返回列表','Back to list'),onClick:()=>selectCommission(null)}:null;
+ const hubBack=activeHub==='actors'&&actorId&&actorEntry==='gallery'?{label:tr('返回画廊','Back to gallery'),onClick:closeActor}:activeHub==='jobs'&&jobInDetail&&narrowHub?{label:tr('返回列表','Back to list'),onClick:()=>selectCommission(null)}:null;
  const rawHubNotice=hideGenericDone?null:activeHub==='actors'&&actorId&&feedbackChannel==='actor'?notice:activeHub==='jobs'&&commissionNotice(game.feedback,jobId)?notice:null;
  const saveAlertNotice=useMemo(()=>showSaveBanner
   ?<SaveAlertBanner status={game.saveStatus} english={english} busy={busy} onExport={()=>void game.exportFile()} onOpenSaves={()=>openSavesModal()} onRetry={()=>{setDismissedSaveKey(null);void game.retrySave();}} onDismiss={()=>setDismissedSaveKey(saveIncidentKey)}/>
@@ -680,16 +689,17 @@ export function AlphaApp(){
     close={()=>setChatOpen(false)}
     leadNote={cityView?.lead?{lead:cityView.lead,locked:locked||!!nextPeriod.blocked,respond:async choice=>{
      const lead=cityView.lead!,latest=game.session.getCityView();
-     if(!latest||latest.lineageId!==cityView.lineageId||latest.revision!==cityView.revision)return;
+     if(!latest||latest.lineageId!==cityView.lineageId||latest.revision!==cityView.revision)return false;
      if(!lead.kept){
       const ok=await send({type:'city',action:'respond-lead',leadId:lead.leadId,expectedVersion:lead.leadVersion,choice});
-      if(!ok)return;
       game.dismissFeedback();
+      if(!ok)return false;
      }
      if(choice==='inspect'&&game.session.lineageId===cityView.lineageId){
       openMetro();metroTrigger.current=chatTrigger.current;
       setMetroTarget({id:lead.tenderId,lineageId:cityView.lineageId});
      }
+     return true;
     }}:undefined}
     threads={livingView.threads}
     readIds={readThreadIds}
@@ -809,7 +819,7 @@ export function AlphaApp(){
      overlay={hubOpen&&activeBark?<BarkOverlay bark={activeBark} view={view} english={english} inModal onClose={dismissBark}/>:null}
      onCancel={()=>{
       if(activeHub==='actors'&&actorId&&actorEntry==='gallery'){closeActor();return true;}
-      if(activeHub==='jobs'&&jobInDetail&&matchMedia('(max-width:679px)').matches){selectCommission(null);return true;}
+      if(activeHub==='jobs'&&jobInDetail&&narrowHub){selectCommission(null);return true;}
       return false;
      }}
     >
@@ -872,6 +882,9 @@ export function AlphaApp(){
         setActiveBark(null);
         const beforeCash=game.session.view.cash;
         const ok=await send(cmd);
+        if(ok&&(cmd.type==='assign'||cmd.type==='reject')){
+         setDraftTeams(prev=>{if(!(cmd.job in prev))return prev;const next={...prev};delete next[cmd.job];return next;});
+        }
         if(ok&&cmd.type==='assign'){writeLastTeamDraft(uiStore,game.lineageId,cmd.team);setLastTeam(cmd.team);}
         if(ok&&(cmd.type==='deliver'||cmd.type==='rework')&&!game.session.view.pending&&!game.session.view.bankrupt){
          const afterView=game.session.view;
@@ -920,7 +933,8 @@ export function AlphaApp(){
    )}
 
    {metro&&cityView&&(secondary?<secondary.CityDesk initialTenderId={metroTarget?.lineageId===game.lineageId?metroTarget.id:null} key={game.lineageId} api={game.session} city={cityView} view={view} english={english} busy={locked} next={nextPeriod}
-    send={async cmd=>{const ok=await send(cmd);if(ok&&cmd.type==='city')game.dismissFeedback();return ok}}
+    send={async cmd=>{const ok=await send(cmd);if(cmd.type==='city')game.dismissFeedback();return ok}}
+    lastError={game.lastError}
     campus={()=>{mapTrigger.current=metroTrigger.current;setMetro(false);setMapOpen(true)}} close={()=>setMetro(false)} assign={id=>{setMetro(false);setJobFilter('active');setJobId(id);commissionTrigger.current=metroTrigger.current}}
     toggleLanguage={()=>setEnglish(!english)} returnFocus={()=>metroTrigger.current??moreTrigger.current}
     warning={showSaveBanner?'save':undefined} openSaves={()=>openSavesModal()} onStamp={()=>fx('stamp')}/>:
@@ -1016,7 +1030,7 @@ export function AlphaApp(){
        <button aria-pressed={audioPrefs.ambience} onClick={toggleAmbience}><span>{tr('场景环境底噪','Scene ambience')}</span><b>{audioPrefs.ambience?tr('开启','On'):tr('关闭','Off')}</b></button>
        <button onClick={()=>{setSettings(false);openSavesModal(moreTrigger.current);}}>{tr('存档与备份','Saves and backups')}</button>
       </div>
-      <footer class="system-footer"><p>{tr('独立本机存档 · 无真实模型调用','Local independent saves · No real model calls')}</p><a href="./PAPER-DOLL-LICENSE.txt">PaperDoll · MIT</a> · <a href="./art/ai-village/LICENSE.txt" target="_blank" rel="noreferrer">AI Village Q版角色</a></footer>
+      <footer class="system-footer"><p>{tr('独立本机存档 · 无真实模型调用','Local independent saves · No real model calls')}</p><a href="./PAPER-DOLL-LICENSE.txt">PaperDoll · MIT</a> · <a href="./art/ai-village/LICENSE.txt" target="_blank" rel="noreferrer">{tr('AI Village Q版角色','AI Village Chibi Art')}</a></footer>
      </>
     ):(
      <SecondaryFallbackSurface status={secondaryState.status} english={english} onRetry={retrySecondary} onCancel={()=>setSettings(false)}/>

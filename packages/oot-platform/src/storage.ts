@@ -44,7 +44,20 @@ export class BrowserSaves {
         const db = await this.db;
         return new Promise((resolve, reject) => { const req = db.transaction('slots', 'readonly').objectStore('slots').get(id); req.onsuccess = () => resolve((req.result as StoredSave | undefined) ?? null); req.onerror = () => reject(req.error); });
     }
-    async list(): Promise<(StoredSave | null)[]> { return Promise.all(saveSlots.map(id => this.read(id))); }
+    async list(): Promise<(StoredSave | null)[]> {
+        const db = await this.db;
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction('slots', 'readonly'), store = tx.objectStore('slots');
+            const rows: (StoredSave | null)[] = Array(saveSlots.length).fill(null);
+            tx.oncomplete = () => resolve(rows);
+            tx.onerror = () => reject(tx.error ?? Error('STORAGE_UNAVAILABLE'));
+            tx.onabort = () => reject(tx.error ?? Error('STORAGE_UNAVAILABLE'));
+            saveSlots.forEach((id, index) => {
+                const req = store.get(id);
+                req.onsuccess = () => { rows[index] = (req.result as StoredSave | undefined) ?? null; };
+            });
+        });
+    }
     async write(id: WritableSlot, text: string, expectedRevision: number, policy: WritePolicy = 'boundary', meta?: SaveMeta): Promise<number> {
         if (policy !== 'checkpoint' && policy !== 'boundary') throw Error('INVALID_WRITE_POLICY');
         if (meta && (typeof meta.lineageId !== 'string' || !meta.lineageId.trim())) throw Error('INVALID_LINEAGE');

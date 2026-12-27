@@ -15,7 +15,7 @@ export function finishProof(s:State,c:Content,t:TenderState){
     if(c.campaign?.city?.rules?.negotiation&&d.contributors.length&&d.team.every(m=>m.mode==='local'))
         d.evidenceIds.push('offline-run');
     const research=proof.anyOf.find(x=>x.when==='research'&&x.styles.includes(d.style));
-    if(research?.when==='research')d.evidenceIds.push(research.sample);
+    if(d.contributors.length&&research?.when==='research'&&owns(s,research.softwareId))d.evidenceIds.push(research.sample);
     if(d.contributors.length&&(d.proofMatched||(research?.when==='research'&&owns(s,research.softwareId))))
         d.evidenceIds.push(proof.id);
 }

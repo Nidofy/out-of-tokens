@@ -245,9 +245,9 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   const sitOffsets=new Map<string,number>();
   const outside:string[]=[];for(const w of walkers.values()){if(!w.root.visible)continue;
    if(w.stage==='idle'){
-    if(still||paused||layout||Number.isFinite(fixed)){
+    if(still||layout||Number.isFinite(fixed)){
      w.path=[];w.poiId=null;w.poiKind=null;w.socialPartnerId=null;w.tx=w.bx;w.ty=w.by;w.facing='right';w.walkingBack=false;
-    }else{
+    }else if(!paused){
      if(w.path.length>0){
       while(w.path.length>1&&Math.hypot(w.path[0]!.x-w.x,w.path[0]!.y-w.y)<=8)w.path.shift();
       const head=w.path[0]!;w.tx=head.x;w.ty=head.y;
@@ -367,6 +367,8 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  window.addEventListener('blur',()=>{pointers.clear();pinchDist=0;gestureMoved=false;},sig);
  // The application ticker also has a low-priority render callback. Skipping
  // the simulation tick alone still submits every identical frame behind a panel.
+ const syncTicker=()=>{if(dead)return;if(paused||document.hidden)app.stop();else app.start();};
+ document.addEventListener('visibilitychange',syncTicker,sig);
  app.renderer.on('resize',()=>{if(paused)queueSync();});
  app.canvas.addEventListener('webglcontextrestored',()=>{if(paused)queueSync();},sig);
  app.ticker.add(t=>{if(dead||document.hidden||paused)return;const current=`${app.screen.width}/${app.screen.height}/${host.closest('[data-mode="layout"]')!==null}`;if(current!==size){size=current;camBypass=true;sync();}elapsed+=Math.min(t.deltaMS,50)/1000;tick(Math.min(t.deltaMS,50));});
@@ -385,7 +387,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    layoutFocus=previewFocus;zone=cameraZone;zoom=nextZoom;pan=nextPan;latest=view;latestCapacity=capacityByActor;english=nextEnglish;
    if(paused!==isPaused){
     paused=isPaused;
-    if(paused)app.stop();else app.start();
+    syncTicker();
    }
    camBypass=instantDrag||paused;
    if(focusChanged&&previewFocus){pulseTarget={x:previewFocus.x,y:previewFocus.y};pulseTimer=1000;}

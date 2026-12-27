@@ -9,6 +9,7 @@ export function activityEffects(s: State, c: Content, command: Command) {
     if (['advance', 'choose', 'deliver', 'restart'].includes(command.type)) error = 'ACTIVITY_NOT_SUPPORTED';
     else if (command.type === 'clarify') {
         try {
+            if (s.contentVersion !== c.version) throw Error('VERSION_MISMATCH');
             if (s.bankrupt) throw Error('BANKRUPT');
             if (s.campaign?.finale?.ending && !s.campaign.finale.endless) throw Error('ENDING_FINISHED');
             if (s.pending) throw Error('PENDING_CHOICE');

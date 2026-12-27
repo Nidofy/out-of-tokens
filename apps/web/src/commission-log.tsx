@@ -1,4 +1,4 @@
-import {useState,useRef} from 'preact/hooks';
+import {useEffect,useState,useRef} from 'preact/hooks';
 import {CommissionEmblem} from './commission-tracker.js';
 import {CommissionWorkbench,filterJobs,jobMatchesGroup} from './commission-workbench.js';
 import type {WorkbenchProps,JobFilter,DraftTeam} from './commission-workbench.js';
@@ -28,7 +28,19 @@ export function CommissionLog(props:Props){
  const labels:Record<string,string>={review:tr('待验收结算','Ready for review'),accepted:tr('待派遣团队','Needs a team'),working:tr('执行与推进中','In progress'),ready:tr('可直接接取','Ready to accept'),unclear:tr('待澄清或待定范围','Clarify or scope'),delivered:tr('已交付','Delivered'),breached:tr('已违约','Breached')};
  const lastCard=useRef<HTMLButtonElement|null>(null);
 
- const back=()=>{props.clearLocal();setDetail(false);props.onDetailStateChange?.(false);requestAnimationFrame(()=>lastCard.current?.focus({preventScroll:true}));};
+ useEffect(()=>{
+  if(!selected){
+   setDetail(false);
+   props.onDetailStateChange?.(false);
+   return;
+  }
+  const nextCategory=commissionCategory(view,selected,category==='projects'?'active':category);
+  if(nextCategory!==category)setCategory(nextCategory);
+  setDetail(true);
+  props.onDetailStateChange?.(true);
+ },[selected]);
+
+ const back=()=>{props.clearLocal();select(null);setDetail(false);props.onDetailStateChange?.(false);requestAnimationFrame(()=>lastCard.current?.focus({preventScroll:true}));};
  const choose=(id:string,fromList=false)=>{props.clearLocal();if(fromList)lastCard.current=document.activeElement as HTMLButtonElement;select(id);setDetail(true);props.onDetailStateChange?.(true);};
  const categoryNames={active:tr('进行中','Active'),posted:tr('待接委托','Available'),projects:tr('客户项目','Projects'),history:tr('历史归档','History')};
  const count=(id:typeof category)=>id==='projects'?`${view.projects.filter(p=>!p.completed).length}/${view.projects.length}`:view.jobs.filter(j=>jobMatchesGroup(j.status,id)).length;
