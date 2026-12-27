@@ -1,0 +1,84 @@
+{
+  "base": "04748e11a746e3f818912776523521e9f3eba378",
+  "target": "e2ae60e8f5d31b08ffe21200a99d95d3c50e6fc1",
+  "baseTree": "add876ca63d9c6848f69b99e4b130af7cbff4929",
+  "targetTree": "0913d81647edfe4d13cab11f6c62f21579b49eb2",
+  "commitCount": 217,
+  "web": "56eec4ad704bd10ec75bc2178ae6f33e7b9e2f12",
+  "replication": "bfdcc760efb5905677b207a93efb49228dfd0b83",
+  "scopes": [
+    "apps",
+    "packages",
+    "scripts",
+    "content",
+    "package.json",
+    "pnpm-lock.yaml"
+  ],
+  "changesSinceWeb": [
+    "apps/sim-cli/city-freeze.test.ts",
+    "apps/sim-cli/city-seeds.test.ts",
+    "apps/sim-cli/src/city-batch.ts",
+    "apps/sim-cli/src/city-freeze.ts",
+    "apps/sim-cli/src/city-seeds.ts"
+  ],
+  "changesSinceReplication": [],
+  "common": [
+    {
+      "base": "apps/web",
+      "files": 366,
+      "sum": "d4c2b6a06e7c9730f9326aa6eff25465901a39920a5086b935a0520dc1f89081"
+    },
+    {
+      "base": "apps/dsh",
+      "files": 369,
+      "sum": "056943e162888708893ce350a71a965d92170444b75ee2a817ff0073cdbe6836"
+    },
+    {
+      "base": "packages/oot-core",
+      "files": 78,
+      "sum": "543be8deb19746268308d0d45854ea6d864f2ea0ce8d6c7a56f838575ab5ace1"
+    },
+    {
+      "base": "packages/oot-content",
+      "files": 10,
+      "sum": "eedb3f27a528738d801ad29f9875fe86b5e5dfad6ffe844a043fafcfc69871d4"
+    },
+    {
+      "base": "packages/oot-persistence",
+      "files": 10,
+      "sum": "b94a6c0f34b44b58c6d914693b9f4bc3bb999ee72c3cf27a93007d78d65eb3bd"
+    },
+    {
+      "base": "packages/oot-platform",
+      "files": 28,
+      "sum": "1992fb8c7ee4c839276c5f12be403a6f1c33874b0e7d16e4795446214558830e"
+    }
+  ],
+  "zip": {
+    "zip": "Out-of-Tokens-0.17.0-web.zip",
+    "bytes": 15769518,
+    "sha256": "188a24f6b069cd30e8f0b71a2b354276bd47e15ebf06f92471ec6a81066d6d2e"
+  },
+  "diff": "2032 files changed, 372424 insertions(+), 413 deletions(-)",
+  "numstat": {
+    "command": "git -c core.quotepath=false diff --no-renames --numstat 04748e11a746e3f818912776523521e9f3eba378 e2ae60e8f5d31b08ffe21200a99d95d3c50e6fc1",
+    "paths": 2032,
+    "groups": {
+      ".": 2,
+      "apps": 61,
+      "content": 6,
+      "docs": 6,
+      "harness": 1903,
+      "packages": 48,
+      "scripts": 6
+    },
+    "sha256": "aaa2552a2b5a6f0902c82aa1fd0bf4d7f704f0591b101fa716be8567e2215638",
+    "compressed": "f681f2e16d4847bdcba6554065cac4b0aaaca191f918aefe314a4979a0ecac7d"
+  },
+  "logs": {
+    "x01": "node harness/m6/qualification/replay-audit.mjs harness/m6/R51/56eec4a/x01-01/replay harness/m6/R50/56eec4a/formal-01 ../artifacts/m6-017-x01-node",
+    "x02": "node harness/m6/R51/56eec4a/x02-01/verify.mjs",
+    "vf5": "node harness/m6/qualification/vf5-recalc.mjs harness/m6/R51/56eec4a/vf5-build-01 harness/m6/R51/56eec4a/vf5-322b641cb35068ea311a",
+    "control": "node harness/m6/R51/56eec4a/vf5-exception-01/recheck.mjs verify 827cb6d39a0204005e45010a9356c8cf8b7664547869777950e2f7ccf2d7a41a"
+  }
+}
