@@ -126,3 +126,52 @@ it('restores the same weekly work, actual credit roles, names, grades and cash a
     await expect(imported.importSave(JSON.stringify(wrong))).rejects.toThrow('HASH_MISMATCH');
     expect(imported.getExperienceView()).toEqual(now);
 });
+it('retains exact bonus insertion order on completion, the next command and day-end backups',async()=>{
+    const worker=createWorkerSaveEncoder();
+    let state=initial();
+    const commands:Command[]=[];
+    function send(cmd:Command){state=run(state,cmd);commands.push(cmd);}
+    function until(n:number){while(state.absoluteSlot<n)send({type:'advance'});}
+    send({type:'campaign',action:'visit',id:'library'});
+    for(const n of [2,3,6,7,10]){
+        until(n);
+        send({type:'campaign',action:'study',id:'qwen'});
+    }
+    send({type:'campaign',action:'align',id:'bluewhale'});
+    until(14);
+    send({type:'campaign',action:'train',id:'bluewhale',target:'code'});
+    for(const slot of [21,22,23,24]){
+        until(slot);
+        const expected=save(c,seed,commands,state);
+        const input={content:c,state,seed,commands};
+        const boundary={...input,throughCommand:commands.length};
+        const keys=Object.keys(state.campaign!.relations.bluewhale!.bonuses['bluewhale.v3']!);
+        expect(keys).toEqual(slot===21?['alignment']:slot===22?['alignment','code']:['code','alignment']);
+        expect(await worker.encode(boundary)).toBe(expected);
+        expect(await worker.encode(input)).toBe(expected);
+        expect(await defaultSaveEncoder.encode(boundary)).toBe(expected);
+        const back=restore(c,expected);
+        expect(save(c,seed,commands,back.state)).toBe(expected);
+        const session=new GameSession(c,seed);
+        await session.importSave(expected);
+        expect(await session.exportSave()).toBe(expected);
+    }
+    // An earlier boundary encoded while the day-end state is already present
+    // must neither read that newer state nor reuse the longer cached prefix.
+    for(let offset=1;offset<=3;offset++){
+        const prefix=commands.slice(0,-offset);
+        const expected=save(c,seed,prefix,prefix.reduce(run,initial()));
+        expect(await worker.encode({content:c,seed,state,commands,throughCommand:prefix.length})).toBe(expected);
+    }
+});
+it('matches the original copy order on carried hardware without touching supplied state',()=>{
+    const input=initial();
+    const h=input.campaign!.hardware;
+    input.campaign!.hardware={network:h.network,storage:h.storage,compute:h.compute,office:h.office};
+    const before=JSON.stringify(input);
+    const advance={type:'advance'} as const;
+    const expected=extractMigrationSnapshot(run(input,advance));
+    const replayed=extractMigrationSnapshot(replayCommands(input,[advance],c));
+    expect(JSON.stringify(replayed)).toBe(JSON.stringify(expected));
+    expect(JSON.stringify(input)).toBe(before);
+});

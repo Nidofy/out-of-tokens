@@ -1,4 +1,4 @@
-import type { CampaignContent, CampaignState, Content, Job, LivingContent, Member, Skill } from '../model.js';
+import type { CampaignContent, CampaignState, Content, Job, LivingContent, Member, Relation, Skill } from '../model.js';
 import type { CampaignFallback, CityState, ContractTerms } from './model.js';
 
 // Private state is an acyclic data tree. Copy every branch, including archived
@@ -44,6 +44,19 @@ function record<T,U>(source:Record<string,T>, copy:(v:T)=>U): Record<string,U> {
     return Object.fromEntries(Object.entries(source).map(([key,value])=>[key,copy(value)]));
 }
 
+const hardwareFields=(h:CampaignState['hardware'])=>fields(h,'office','compute','storage','network');
+const bonusFields=(b:Relation['bonuses'][string])=>fields(b,'code','write','reason','create','media','recall','alignment');
+
+// The JSON migration snapshot includes these two maps verbatim. Live dispatch
+// orders their fields on the next command, including the command AFTER training
+// finishes. Match that boundary without copying closed jobs or the whole city.
+export function orderReplayFields(p:CampaignState){
+    p.hardware=hardwareFields(p.hardware);
+    for(const r of Object.values(p.relations)){
+        for(const key of Object.keys(r.bonuses))r.bonuses[key]=bonusFields(r.bonuses[key]!);
+    }
+}
+
 export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng'|'lessonRng'|'incidentRng'|'city'|'fallback'|'arena'|'evening'> {
     const f=p.finale, office=p.office;
     return {
@@ -57,7 +70,7 @@ export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng
         ...(p.researchedVersions ? {researchedVersions:[...p.researchedVersions]} : {}),
         ...fields(p,'chapter','chapterZero','scene','research','chapterStarted','subscription','lastTeaDay'),
         completed:[...p.completed], software:[...p.software], unlocked:[...p.unlocked],
-        hardware:fields(p.hardware,'office','compute','storage','network'),
+        hardware:hardwareFields(p.hardware),
         incidents:p.incidents.map(x=>fields(x,'job','at','deadline','resolved','hazardId','severity','recurred','remedy')),
         ...(p.rewardedHazards?{rewardedHazards:[...p.rewardedHazards]}:{}),
         relations:record(p.relations,r=>({
@@ -65,7 +78,7 @@ export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng
             ...(r.remembered?{remembered:r.remembered.map(m=>fields(m,'kind','morning'))}:{}),
             stories:[...r.stories],
             training:r.training ? fields(r.training,'until','version','skill') : null,
-            bonuses:record(r.bonuses,b=>fields(b,'code','write','reason','create','media','recall','alignment')),
+            bonuses:record(r.bonuses,bonusFields),
         })),
         ...(p.gifted ? {gifted:record(p.gifted,a=>[...a])} : {}),
         ...(p.duos ? {duos:[...p.duos]} : {}),

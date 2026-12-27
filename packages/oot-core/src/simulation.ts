@@ -12,7 +12,7 @@ import {observeFallback,respondFallback,chapterOffers} from './chapter-goal.js';
 import { demoTitles } from './period-preview.js';
 import { mix, xorshift32 } from './city/rng.js';
 import {activeJob as active,assessmentOf,beginReceipt,type ReceiptStep} from './receipt.js';
-import { cloneJob, copyTree, publicCampaign, publicCatalog, publicJob, publicSkills } from './city/clone.js';
+import { cloneJob, copyTree, orderReplayFields, publicCampaign, publicCatalog, publicJob, publicSkills } from './city/clone.js';
 import { parseCity } from './city/preview.js';
 import {parseOffice,applyOffice,reserveOffice,reserveClarification,officeView} from './office.js';
 import {beginCareer,careerView,parseCareer,starTokens,type CareerCommand} from './career.js';
@@ -351,6 +351,7 @@ function step(original: State, input: unknown, c: Content, ownership:'borrowed'|
             if (fresh.campaign) fresh.campaign.research = fresh.founderXP;
             return done(fresh,[{type:'Restarted',message:'保留图鉴和创始人经验，工作室重新开张'}]);
         }
+        if(ownership==='exclusive'&&original.campaign)orderReplayFields(original.campaign);
         const previousSlot=original.absoluteSlot;
         const s: State = ownership==='exclusive'?original:{
             ...original, ...(original.campaign ? { campaign: cloneCampaign(original.campaign) } : {}),
