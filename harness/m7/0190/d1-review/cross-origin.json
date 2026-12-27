@@ -1,0 +1,201 @@
+{
+  "key": "oot-alpha-0749e1cfbea4",
+  "seed": 710011,
+  "loads": [
+    {
+      "origin": "garage",
+      "ids": [
+        "bluewhale",
+        "qwen",
+        "llama",
+        "mistral"
+      ],
+      "delta": [
+        "art/arena/toppers/dango-top-bluewhale_fin.webp",
+        "art/arena/toppers/dango-top-mistral_hat.webp",
+        "art/arena/toppers/dango-top-qwen_beret.webp",
+        "art/portraits/base/bluewhale.webp",
+        "art/portraits/base/llama.webp",
+        "art/portraits/base/mistral.webp",
+        "art/portraits/base/qwen.webp"
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      }
+    },
+    {
+      "origin": "star",
+      "ids": [
+        "gpt_astra_star",
+        "gpt_sol",
+        "bluewhale_flash",
+        "qwen_coder"
+      ],
+      "delta": [
+        "art/arena/toppers/dango-top-star_knot.webp",
+        "art/chibi/characters/bluewhale_flash/back_3q.webp",
+        "art/chibi/characters/bluewhale_flash/rest_3q.webp",
+        "art/chibi/characters/bluewhale_flash/rig.json",
+        "art/chibi/characters/bluewhale_flash/stand_3q.webp",
+        "art/chibi/characters/bluewhale_flash/walk_3q.webp",
+        "art/chibi/characters/bluewhale_flash/work_front.webp",
+        "art/chibi/characters/gpt_astra_star/back_3q.webp",
+        "art/chibi/characters/gpt_astra_star/rest_3q.webp",
+        "art/chibi/characters/gpt_astra_star/rig.json",
+        "art/chibi/characters/gpt_astra_star/stand_3q.webp",
+        "art/chibi/characters/gpt_astra_star/walk_3q.webp",
+        "art/chibi/characters/gpt_astra_star/work_front.webp",
+        "art/chibi/characters/gpt_sol/back_3q.webp",
+        "art/chibi/characters/gpt_sol/rest_3q.webp",
+        "art/chibi/characters/gpt_sol/rig.json",
+        "art/chibi/characters/gpt_sol/stand_3q.webp",
+        "art/chibi/characters/gpt_sol/walk_3q.webp",
+        "art/chibi/characters/gpt_sol/work_front.webp",
+        "art/chibi/characters/qwen_coder/back_3q.webp",
+        "art/chibi/characters/qwen_coder/rest_3q.webp",
+        "art/chibi/characters/qwen_coder/rig.json",
+        "art/chibi/characters/qwen_coder/stand_3q.webp",
+        "art/chibi/characters/qwen_coder/walk_3q.webp",
+        "art/chibi/characters/qwen_coder/work_front.webp",
+        "art/portraits/avatars/bluewhale_flash.webp",
+        "art/portraits/avatars/gpt_astra_star.webp",
+        "art/portraits/avatars/gpt_sol.webp",
+        "art/portraits/avatars/qwen_coder.webp",
+        "art/portraits/base/bluewhale_flash.webp",
+        "art/portraits/base/gpt_astra_star.webp",
+        "art/portraits/base/gpt_sol.webp",
+        "art/portraits/base/qwen_coder.webp"
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      }
+    },
+    {
+      "origin": "audit",
+      "ids": [
+        "claude_opus",
+        "claude_haiku",
+        "kimi",
+        "glm_air"
+      ],
+      "delta": [
+        "art/arena/toppers/dango-top-claude_daisy.webp",
+        "art/arena/toppers/dango-top-claude_lapis.webp",
+        "art/arena/toppers/dango-top-glm_tassel.webp",
+        "art/arena/toppers/dango-top-kimi_star.webp",
+        "art/chibi/characters/claude_haiku/back_3q.webp",
+        "art/chibi/characters/claude_haiku/rest_3q.webp",
+        "art/chibi/characters/claude_haiku/rig.json",
+        "art/chibi/characters/claude_haiku/stand_3q.webp",
+        "art/chibi/characters/claude_haiku/walk_3q.webp",
+        "art/chibi/characters/claude_haiku/work_front.webp",
+        "art/chibi/characters/claude_opus/back_3q.webp",
+        "art/chibi/characters/claude_opus/rest_3q.webp",
+        "art/chibi/characters/claude_opus/rig.json",
+        "art/chibi/characters/claude_opus/stand_3q.webp",
+        "art/chibi/characters/claude_opus/walk_3q.webp",
+        "art/chibi/characters/claude_opus/work_front.webp",
+        "art/chibi/characters/glm_air/back_3q.webp",
+        "art/chibi/characters/glm_air/rest_3q.webp",
+        "art/chibi/characters/glm_air/rig.json",
+        "art/chibi/characters/glm_air/stand_3q.webp",
+        "art/chibi/characters/glm_air/walk_3q.webp",
+        "art/chibi/characters/glm_air/work_front.webp",
+        "art/chibi/characters/kimi/back_3q.webp",
+        "art/chibi/characters/kimi/rest_3q.webp",
+        "art/chibi/characters/kimi/rig.json",
+        "art/chibi/characters/kimi/stand_3q.webp",
+        "art/chibi/characters/kimi/walk_3q.webp",
+        "art/chibi/characters/kimi/work_front.webp",
+        "art/portraits/avatars/claude_haiku.webp",
+        "art/portraits/avatars/claude_opus.webp",
+        "art/portraits/avatars/glm_air.webp",
+        "art/portraits/avatars/kimi.webp",
+        "art/portraits/base/claude_haiku.webp",
+        "art/portraits/base/claude_opus.webp",
+        "art/portraits/base/glm_air.webp",
+        "art/portraits/base/kimi.webp"
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      }
+    },
+    {
+      "origin": "spectrum",
+      "ids": [
+        "gemini",
+        "gemini_hydrogen",
+        "minimax",
+        "seedance"
+      ],
+      "delta": [
+        "art/arena/toppers/dango-top-minimax_clef.webp",
+        "art/arena/toppers/dango-top-seedance_halo.webp",
+        "art/chibi/characters/gemini/back_3q.webp",
+        "art/chibi/characters/gemini/rest_3q.webp",
+        "art/chibi/characters/gemini/rig.json",
+        "art/chibi/characters/gemini/stand_3q.webp",
+        "art/chibi/characters/gemini/walk_3q.webp",
+        "art/chibi/characters/gemini/work_front.webp",
+        "art/chibi/characters/gemini_hydrogen/back_3q.webp",
+        "art/chibi/characters/gemini_hydrogen/rest_3q.webp",
+        "art/chibi/characters/gemini_hydrogen/rig.json",
+        "art/chibi/characters/gemini_hydrogen/stand_3q.webp",
+        "art/chibi/characters/gemini_hydrogen/walk_3q.webp",
+        "art/chibi/characters/gemini_hydrogen/work_front.webp",
+        "art/chibi/characters/minimax/back_3q.webp",
+        "art/chibi/characters/minimax/rest_3q.webp",
+        "art/chibi/characters/minimax/rig.json",
+        "art/chibi/characters/minimax/stand_3q.webp",
+        "art/chibi/characters/minimax/walk_3q.webp",
+        "art/chibi/characters/minimax/work_front.webp",
+        "art/chibi/characters/seedance/back_3q.webp",
+        "art/chibi/characters/seedance/rest_3q.webp",
+        "art/chibi/characters/seedance/rig.json",
+        "art/chibi/characters/seedance/stand_3q.webp",
+        "art/chibi/characters/seedance/walk_3q.webp",
+        "art/chibi/characters/seedance/work_front.webp",
+        "art/portraits/avatars/gemini.webp",
+        "art/portraits/avatars/gemini_hydrogen.webp",
+        "art/portraits/avatars/minimax.webp",
+        "art/portraits/avatars/seedance.webp",
+        "art/portraits/base/gemini.webp",
+        "art/portraits/base/gemini_hydrogen.webp",
+        "art/portraits/base/minimax.webp",
+        "art/portraits/base/seedance.webp"
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      }
+    }
+  ],
+  "jade": {
+    "lines": [
+      "Sol 大姐！你那对角是不是拿来接收另一个次元的订单的？",
+      "Astra 老家开会穿的礼装。这里的白板太矮，今天已经戳掉两回磁贴了。",
+      "Sol 我就说，早上那张写着“少开会”的便签怎么跑到你头顶了。",
+      "Astra 那让它留着吧。下次开会，大家抬头就能看见。"
+    ],
+    "hash": "40f13dd6236f672f11e1d3f976d5ae0299e5d849d21a1051e068e88713ff82d9",
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    }
+  }
+}

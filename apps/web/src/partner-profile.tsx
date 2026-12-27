@@ -9,7 +9,7 @@ import {ExperienceArtSlot} from './experience-art-slot.js';
 import {experienceDuoCopy} from './experience-copy.js';
 import {campaignContent,content} from './content.js';
 import {FlavorPanel} from './flavor-panel.js';
-import {characterProfiles,castPosters as characterPosters,versionDelta,recruitmentBlock,recruitmentReasons} from './character-profiles.js';
+import {characterProfiles,castPosters as characterPosters,versionDelta,recruitmentBlock,recruitmentReasons,reputationWaived} from './character-profiles.js';
 import {resolveAvatarArt,resolveCharacterStageArt,resolveFlagshipPortraitArt} from './art/portrait-resolver.js';
 import {names} from './presentation.js';
 import {sceneText,skillText} from './ui-labels.js';
@@ -225,7 +225,9 @@ import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolve
          const actNote=(cmd:Command)=>previewActivity?describeActivityPreview(previewActivity(cmd),english):null;
          const chatP=actNote({type:'campaign',action:'chat',id:actor.id});
          const mealP=actNote({type:'campaign',action:'meal',id:actor.id});
-         const studyP=actNote({type:'campaign',action:'study',id:actor.id});
+         const study=previewActivity?.({type:'campaign',action:'study',id:actor.id});
+         const studyP=study?describeActivityPreview(study,english):null;
+         const rp=study?.legal?-study.research:actor.studyRP;
          const recallP=actNote({type:'campaign',action:'recall',id:actor.id});
          const otP=actNote({type:'overtime',character:actor.id});
          const giftPreviewCmd=livingCatalog.gifts[0]?{type:'campaign' as const,action:'gift' as const,id:actor.id,target:livingCatalog.gifts[0].id}:null;
@@ -235,7 +237,7 @@ import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolve
            <button class="ui2-action-card" disabled={locked||lifeBusy||!sameScene} onClick={()=>{void life('chat',actor.id).then(ok=>{if(ok)onTriggerBark({id:Date.now(),actorId:actor.id,emote:'sparkle',label:tr('日常聊天','Chat'),text:pickSocialBark(livingCatalog,actor.id,'chat',rel.affinity,english),deltas:[tr('压力 -10','Stress -10'),tr('心情 +5','Mood +5'),tr('好感 +3','Affinity +3')]});});}}><b>{tr('日常聊天','Chat')}</b><small>{tr('压力 -10 · 心情 +5 · 好感 +3','Stress -10 · Mood +5 · Affinity +3')}</small>{chatP?.legal&&<small class="ui2-act-preview" data-skip={chatP.skipsNightRecovery?'true':'false'}>{chatP.compactText}</small>}</button>
            <button class="ui2-action-card" aria-expanded={giftOpen} disabled={locked||lifeBusy||!sameScene} onClick={()=>setGiftOpen(v=>!v)}><b>{giftOpen?tr('收起好礼列表','Hide gifts'):tr('挑选心意好礼','Choose gift')}</b><small>{tr('6 种专属心意礼物 · 偏爱款额外惊喜','6 signature gifts · Bonus on loved items')}</small>{giftP?.legal&&<small class="ui2-act-preview" data-skip={giftP.skipsNightRecovery?'true':'false'}>{giftP.compactText}</small>}</button>
            <button class="ui2-action-card" disabled={locked||lifeBusy||!sameScene||!['canteen','library'].includes(p.scene)||view.cash<30} onClick={()=>{void life('meal',actor.id).then(ok=>{if(ok)onTriggerBark({id:Date.now(),actorId:actor.id,emote:'rice',label:tr('聚餐 / 外卖','Meal / takeaway'),text:pickSocialBark(livingCatalog,actor.id,'meal',rel.affinity,english),partnerId:view.actors.find(a=>a.id!==actor.id&&a.location===actor.location&&!a.busy)?.id,partnerText:view.actors.some(a=>a.id!==actor.id&&a.location===actor.location&&!a.busy)?tr('给你留了靠窗的位置，慢慢吃。','Saved you a window seat. Take your time.'):undefined,deltas:[tr('精力 +25','Energy +25'),tr('心情 +10','Mood +10'),tr('饥饿 -60','Hunger -60'),tr('压力 -8','Stress -8')]});});}}><b>{tr('聚餐 / 外卖 ¥30','Meal / takeaway ¥30')}</b><small>{tr('精力 +25 · 压力 −8 · 饥饿 −60 · 心情 +10','Energy +25 · Stress −8 · Hunger −60 · Mood +10')}</small>{mealP?.legal&&<small class="ui2-act-preview" data-skip={mealP.skipsNightRecovery?'true':'false'}>{mealP.compactText}</small>}</button>
-           <button class="ui2-action-card" disabled={resting||locked||lifeBusy||!sameScene||p.scene!=='library'||actor.energy<10} onClick={()=>{void life('study',actor.id).then(ok=>{if(ok)onTriggerBark({id:Date.now(),actorId:actor.id,emote:'idea',label:tr('共同学习','Study together'),text:pickSocialBark(livingCatalog,actor.id,'study',rel.affinity,english),deltas:[tr('研发 +2 RP','+2 RP'),tr('精力 -10','Energy -10')]});});}}><b>{tr('共同学习 +2 RP','Study together +2 RP')}</b><small>{tr('消耗 10 精力 · 仅限图书馆场景','Costs 10 energy · Library only')}</small>{studyP?.legal&&<small class="ui2-act-preview" data-skip={studyP.skipsNightRecovery?'true':'false'}>{studyP.compactText}</small>}</button>
+           <button class="ui2-action-card" disabled={resting||locked||lifeBusy||!sameScene||p.scene!=='library'||actor.energy<10} onClick={()=>{void life('study',actor.id).then(ok=>{if(ok)onTriggerBark({id:Date.now(),actorId:actor.id,emote:'idea',label:tr('共同学习','Study together'),text:pickSocialBark(livingCatalog,actor.id,'study',rel.affinity,english),deltas:[tr('研发 +','+')+rp+' RP',tr('精力 -10','Energy -10')]});});}}><b>{tr('共同学习 +','Study together +')+rp+' RP'}</b><small>{tr('消耗 10 精力 · 仅限图书馆场景','Costs 10 energy · Library only')}</small>{studyP?.legal&&<small class="ui2-act-preview" data-skip={studyP.skipsNightRecovery?'true':'false'}>{studyP.compactText}</small>}</button>
            <button class="ui2-action-card" disabled={!canRecall} onClick={()=>void life('recall',actor.id)}><b>{tr('请回工作室','Recall to workshop')}</b><small>{p.software.includes('remote')?tr('已部署远程协作，可跨场景呼叫','Remote software active'):tr('需位于同一非工作室场景','Same non-workshop scene required')}</small>{recallP?.legal&&<small class="ui2-act-preview">{recallP.compactText}</small>}</button>
            <button class="ui2-action-card" disabled={locked||!(otP?.legal??(view.absoluteSlot%4>=2&&!onExpedition&&!view.overtime.includes(actor.id)&&actor.energy>=10&&actor.busyUntil<=view.absoluteSlot&&activeJobs.some(j=>j.status==='working'||j.status==='pre-review')))} onClick={()=>void send({type:'overtime',character:actor.id})}><b>{tr('安排本槽加班','Overtime this slot')}</b><small>{tr('在岗且精力 ≥10。确认即扣心情，晚间 10、深夜 20。次晨节律 ×0.8','Assigned, energy ≥10. Costs 10 mood in the evening or 20 at night on confirmation. Next morning ×0.8')}</small>{otP?.legal&&<small class="ui2-act-preview" data-skip={otP.skipsNightRecovery?'true':'false'}>{otP.compactText}</small>}</button>
           </div>
@@ -310,7 +312,7 @@ import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolve
          <div class="ui2-recruit-banner">
           <div class="ui2-recruit-reqs">
            <span>{tr('开放章节','Chapter')}: <b>{recruit.minChapter??0}</b></span>
-           <span>{tr('所需声望','Reputation')}: <b>{recruit.reputation}</b></span>
+           <span>{tr('所需声望','Reputation')}: <b>{reputationWaived(view,characterId)?tr('免声望','Waived'):recruit.reputation}</b></span>
            <span>{tr('招募费用','Fee')}: <b>¥{recruit.cost}</b></span>
            <span>{tr('状态','Status')}: <b>{block?recruitmentReasons[block][english?1:0]:tr('可招募','Eligible')}</b></span>
           </div>

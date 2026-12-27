@@ -13,7 +13,7 @@ import type {CameraPan,OfficeFocus,CameraZone} from './office-scene-spec.js';
 import type {Furniture} from 'oot-core';
 import {Onboarding} from './onboarding.js';
 import {rigId} from './art/appearance.js';
-import {castPosters as characterPosters,recruitmentBlock,recruitmentReasons} from './character-profiles.js';
+import {castPosters as characterPosters,recruitmentBlock,recruitmentReasons,reputationWaived} from './character-profiles.js';
 import {isFlagshipVersion,resolveBasePortraitArt,resolveCharacterStageArt,resolveExpressionAvatarArt,resolveFlagshipPortraitArt} from './art/portrait-resolver.js';
 import {TOWN_MAP_PINS,resolveTownMapBackdropArt} from './art/story-expansion-resolver.js';
 import {effectLabel} from './player-labels.js';
@@ -499,7 +499,7 @@ export function AlphaApp(){
       <span class="poster-title"><strong class="poster-word">{poster.sWord}</strong><b>{names[id]}</b><span>{poster.tagline[english?1:0]}</span><small>{v.name}</small></span>
       <img loading="lazy" class="poster-art" src={showPortraits?visual.src:undefined} alt="" decoding="async"/>
       <span class="poster-check-strip"><span class="poster-stamp">STUDIO O.T.</span>{(['code','write','reason','create','media'] as const).map(k=><span key={k}>{top.includes(k)?'☑':'□'} {skillText[k][english?1:0]}</span>)}</span>
-      <span class="poster-status-bar">{a?`${a.location==='expedition'?(english?'On expedition':'远征中'):sceneText[a.location][english?1:0]} · ${english?'Energy':'精力'} ${a.energy} · ${english?'Mood':'心情'} ${a.mood} · ${english?'Load':'负载'} ${a.load}/${capacityByActor[a.id]?.context??''}`:r?<>{english?'Not recruited':'待招募'} · ¥{r.cost} · {english?'Reputation':'声望'} {r.reputation} · {english?'Chapter':'开放章节'} {r.minChapter??0}<br/>{reason?reason[english?1:0]:(english?'Eligible · View profile':'可招募 · 点击查看档案')}</>:null}</span>
+      <span class="poster-status-bar">{a?`${a.location==='expedition'?(english?'On expedition':'远征中'):sceneText[a.location][english?1:0]} · ${english?'Energy':'精力'} ${a.energy} · ${english?'Mood':'心情'} ${a.mood} · ${english?'Load':'负载'} ${a.load}/${capacityByActor[a.id]?.context??''}`:r?<>{english?'Not recruited':'待招募'} · ¥{r.cost} · {reputationWaived(view,id)?tr('免声望','No reputation gate'):tr('声望 ','Reputation ')+r.reputation} · {english?'Chapter':'开放章节'} {r.minChapter??0}<br/>{reason?reason[english?1:0]:(english?'Eligible · View profile':'可招募 · 点击查看档案')}</>:null}</span>
      </button>
     ))}
    </div>

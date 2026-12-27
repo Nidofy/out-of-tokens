@@ -14,7 +14,7 @@ import { cloneJob, publicCampaign, publicCatalog, publicJob, publicSkills } from
 import { parseCity } from './city/preview.js';
 import {parseOffice,applyOffice,reserveOffice,reserveClarification,officeView} from './office.js';
 import {beginCareer,careerView,parseCareer,starTokens,type CareerCommand} from './career.js';
-import { initialCampaign,newRelation, cloneCampaign, effectiveVersion, parseCampaign, applyCampaign, tickCampaign, actorScene, owns, clarifyChance, clarifyRoll, livingView } from './campaign.js';
+import { initialCampaign,newRelation, cloneCampaign, effectiveVersion, parseCampaign, applyCampaign, tickCampaign, actorScene, studyRP, owns, clarifyChance, clarifyRoll, livingView } from './campaign.js';
 import { deadlineAfterWorkSlots } from './clock.js';
 import { balance, crisis, liquidCash, moodAfterSleep, fatigueFactor } from './economy.js';
 import { eligible, applyEffects } from './events.js';
@@ -295,6 +295,7 @@ export function checkCommandState(original:State,cmd:Command|{type:'city'},c:Con
     requireRule(!original.campaign?.finale?.ending || original.campaign.finale.endless || cmd.type==='career' || (cmd.type==='campaign' && ['endless','visit'].includes(cmd.action)), 'ENDING_FINISHED');
     requireRule(original.engineVersion === engineVersion && original.contentVersion === c.version, 'VERSION_MISMATCH');
     requireRule(!original.pending || cmd.type === 'choose', 'PENDING_CHOICE');
+    if(cmd.type==='career')requireRule(c.campaign?.origins && original.campaign?.career,'CAREER_LOCKED');
 }
 export function dispatchCommand(original: State, input: unknown, c: Content): Result {
     const events: DomainEvent[] = [];
@@ -550,7 +551,7 @@ export function getViewModel(s: State, c: Content, directory:'all'|'active'='all
         harnessQuotes:c.campaign?.studio?.harnesses.map(h=>harnessQuote(s,h))??[],
         catalog:c.campaign ? publicCatalog(c.campaign,c.versions) : null,
         liquidCash: liquidCash(s), overtime: [...s.overtime], loanGraceUntil: s.loanGraceUntil ?? 0, crisisLength: balance(c).crisisLength, absoluteSlot: s.absoluteSlot, day: Math.floor(s.absoluteSlot / 4) + 1, slot: ['上午', '下午', '晚上', '深夜'][s.absoluteSlot % 4], cash: s.cash, quota: s.quota, purchased: s.purchased, localCapacity: s.localCapacity, electricity: s.electricity, loan: s.loan, crises: s.crises.length, reputation: s.reputation, founderXP: s.founderXP, nextWeeklyBill: balance(c).weekly + [0,120,420][s.campaign?.subscription ?? 0]! + s.electricity + round(s.loan * balance(c).interest), debtDue: s.debtPaid ? 0 : balance(c).debt, debtSlot: balance(c).debtSlot, bankrupt: s.bankrupt, crisisSince: s.crisisSince,
-        actors: s.actors.map(a => ({ ...a, affinityStage:affinityStage(s.campaign?.relations[a.id]?.affinity??0), morningTrough: fatigueFactor(a, s.absoluteSlot) < 1, clarifyChance: (c.campaign?.maxChapter??0)>=2 ? clarifyChance(s,c,a) : 1, location: actorScene(s, a), busy: !availability(s,c,a,'assign').legal, skills: publicSkills(version(c, a, s).skills), price: version(c, a, s).price, modes: [...version(c, a, s).modes] })),
+        actors: s.actors.map(a => ({ ...a, studyRP:studyRP(s,a.id), affinityStage:affinityStage(s.campaign?.relations[a.id]?.affinity??0), morningTrough: fatigueFactor(a, s.absoluteSlot) < 1, clarifyChance: (c.campaign?.maxChapter??0)>=2 ? clarifyChance(s,c,a) : 1, location: actorScene(s, a), busy: !availability(s,c,a,'assign').legal, skills: publicSkills(version(c, a, s).skills), price: version(c, a, s).price, modes: [...version(c, a, s).modes] })),
         jobs: s.jobs.filter(j => directory==='active'?j.status==='posted'||active(j):!['expired', 'rejected'].includes(j.status)).map(source => {
             // An unaccepted ordinary board post has no private agreement in a legacy campaign.
             const j:Job=source.status==='posted'&&!c.campaign?.city?.rules&&!source.id.startsWith('job:')?publicJob(source):source;

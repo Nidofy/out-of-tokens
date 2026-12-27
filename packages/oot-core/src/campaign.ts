@@ -35,6 +35,9 @@ export function cloneCampaign(p: CampaignState): CampaignState {
     };
 }
 export const owns = (s: State, id: string) => s.campaign?.software.includes(id) ?? false;
+export function studyRP(s:State,id:string){
+    return id==='glm_air'&&teacher(s,id)&&(s.campaign?.duty?.extraStudy??2)<2?3:2;
+}
 export function actorScene(s: State, a: Actor): Scene | 'expedition' {
     if (s.campaign?.finale?.expeditions.some(x=>x.actor===a.id && x.until>s.absoluteSlot)) return 'expedition';
     const r = s.campaign?.relations[a.id];
@@ -191,8 +194,9 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
     if (cmd.action === 'study') {
         check(onDuty(s,a!.id),'OFF_DUTY');
         creditWork(s,a!.id);
-        if(a!.id==='glm_air'&&teacher(s,a!.id)&&p.duty!.extraStudy<2){p.research++;p.duty!.extraStudy++;}
-        check(p.scene === 'library', 'WRONG_SCENE'); check(a!.energy >= 10, 'TIRED'); a!.energy -= 10; r.xp += p.studio?6:10; p.research += 2; }
+        const rp=studyRP(s,a!.id);
+        if(rp===3)p.duty!.extraStudy++;
+        check(p.scene === 'library', 'WRONG_SCENE'); check(a!.energy >= 10, 'TIRED'); a!.energy -= 10; r.xp += p.studio?6:10; p.research += rp; }
     if (cmd.action === 'chat') { r.stress=cap(r.stress-10); a!.mood = cap(a!.mood + 5); r.affinity = cap(r.affinity + 3); }
     if (cmd.action === 'gift') {
         if(cmd.target===undefined || !spec.living){pay(60); a!.mood = cap(a!.mood + 10); r.affinity = cap(r.affinity + 5);}

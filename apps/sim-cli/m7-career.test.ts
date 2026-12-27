@@ -1,6 +1,6 @@
 import {expect,it} from 'vitest';
-import {loadCityCandidate} from 'oot-content';
-import {createInitialState,dispatchCommand,getViewModel,endingReady,conclusion,canInvite,
+import {loadCityCandidate,loadFullContent,loadContent,loadLivingCityContent} from 'oot-content';
+import {activityEffects,createInitialState,dispatchCommand,getViewModel,endingReady,conclusion,canInvite,
     type OriginId,type CareerCommand,type State,type Command} from 'oot-core';
 import {hash,hashRules} from 'oot-persistence';
 
@@ -25,6 +25,16 @@ function illegal(s:State,cmd:unknown,expected:string){
     expect(r.error).toBe(expected);expect(r.events).toEqual([]);
     expect(r.state).toBe(s);expect(hash(s)).toBe(before);
 }
+it('refuses to graduate a vanilla, pre-expansion or city save before constructing a fresh state',()=>{
+    for(const old of [loadContent(),loadFullContent(),loadLivingCityContent()]){
+        const state=dispatchCommand(createInitialState(old,seed),{type:'advance'},old).state;
+        const before=hash(state);
+        const r=dispatchCommand(state,graduate('rescue',true),old);
+        expect(r.error).toBe('CAREER_LOCKED');
+        expect(r.events).toEqual([]);expect(r.state).toBe(state);
+        expect(hash(state)).toBe(before);expect(state.absoluteSlot).toBe(1);
+    }
+});
 function complete(peak=40){
     const s=fresh();s.peakReputation=peak;
     const p=s.campaign!;p.chapter=4;p.completed=[0,1,2,3,4];
@@ -106,6 +116,17 @@ it('applies each studio identity on top of its own ordinary and iron opening',()
         expect(next(garage,12).jobs.some(j=>j.handover)).toBe(false);
     }
 });
+it('blocks cross-roster settlement previews and merges imported projects once into the permanent gallery',()=>{
+    const won=complete(),p=won.campaign!;
+    p.completedProjectIds=['incubator','inherited'];
+    p.career!.gallery.projects=['incubator'];
+    const cmd=graduate('star',true),before=hash(won);
+    expect(activityEffects(won,c,cmd)).toMatchObject({error:'ACTIVITY_NOT_SUPPORTED',actors:[]});
+    const again=act(won,cmd);
+    expect(again.campaign!.career!.gallery.projects).toEqual(['incubator','inherited']);
+    expect(act(won,cmd)).toEqual(again);
+    expect(hash(won)).toBe(before);
+});
 it('freezes achievement XP, archives once and unlocks the four regular origins on an ordinary first win',()=>{
     const s=fresh();
     illegal(s,graduate('garage'),'CAREER_LOCKED');
@@ -141,6 +162,7 @@ it('freezes achievement XP, archives once and unlocks the four regular origins o
 it('opens all 26 after entering endless and carries the gallery without carrying equipment or grants',()=>{
     const s=act(complete(),camp('endless','continue'));
     const p=s.campaign!;s.cash=50000;
+    p.duty!.dragonChat='gpt_sol';p.duty!.dragon=false;
     p.finale!.souvenirs=['paper'];p.duos=['qwen-kimi'];p.libraryStamp={slot:0,job:'job',remedy:true};
     s.discovered.push('kept');
     p.studio!.plugins.test={progress:15,weighted:1000,quality:75,stars:122,by:['qwen']};
@@ -151,7 +173,7 @@ it('opens all 26 after entering endless and carries the gallery without carrying
     expect(t.campaign!.duty!.front).toHaveLength(12);
     const u=act(t,graduate('garage'));
     expect(view(u).career!.reunion).toBe(true);expect(u.discovered).toContain('kept');
-    expect(u.campaign!.career!.gallery).toMatchObject({duos:['qwen-kimi'],stamp:true,souvenirs:['paper'],plugins:{test:122}});
+    expect(u.campaign!.career!.gallery).toMatchObject({duos:['qwen-kimi'],jadeSpeakers:['gpt_sol'],messages:expect.arrayContaining(['jade-and-mint']),stamp:true,souvenirs:['paper'],plugins:{test:122}});
     expect(u.campaign!.studio!.plugins).toEqual({});expect(u.campaign!.finale!.souvenirs).toEqual([]);
     expect(u.actors).toHaveLength(4);expect(u.founderXP).toBe(28);expect(u.campaign!.research).toBe(4);
 });
@@ -184,6 +206,7 @@ it('lets GLM-Air walk to the library in the evening and caps bonus research at t
     s=act(s,{type:'staff',action:'read',student,mentor});
     for(const [slot,amount] of [[3,3],[6,3],[7,2]] as const){
         s=next(s,slot-s.absoluteSlot);
+        expect(view(s).actors.find(a=>a.id===student)?.studyRP).toBe(amount);
         const before=s.campaign!.research;
         s=act(s,camp('study',student));
         expect(s.campaign!.research-before).toBe(amount);

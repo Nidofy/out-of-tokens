@@ -14,7 +14,7 @@ export interface Graduation {
 export interface Career {
     runId:string;origin:OriginId;iron:boolean;graduationPeak?:number;chronicle:Graduation[];
     gallery:{cast:string[];stories:string[];souvenirs:string[];projects:string[];
-        versions:string[];duos:string[];messages:string[];plugins:Record<string,number>;outfits:string[];trophies:string[];stamp:boolean};
+        versions:string[];duos:string[];messages:string[];jadeSpeakers?:string[];plugins:Record<string,number>;outfits:string[];trophies:string[];stamp:boolean};
 }
 export type CareerCommand={type:'career';action:'graduate';origin:OriginId;iron:boolean};
 
@@ -66,10 +66,13 @@ function collect(s:State){
         cast:union(old.cast,s.actors.map(a=>a.id)),
         stories:union(old.stories,Object.values(p.relations).flatMap(r=>r.stories)),
         souvenirs:union(old.souvenirs,p.finale?.souvenirs??[]),
-        projects:union(old.projects,Object.entries(p.projects??{}).filter(([,r])=>r.completed).map(([id])=>id)),
+        projects:union(old.projects,[...(p.completedProjectIds??[]),
+            ...Object.entries(p.projects??{}).filter(([,r])=>r.completed).map(([id])=>id)]),
         versions:union(old.versions,p.researchedVersions??[]),
         duos:union(old.duos,p.duos??[]),
-        messages:union(old.messages,Object.keys(p.chatLog??{})),
+        messages:union(old.messages,[...Object.keys(p.chatLog??{}),...(p.duty?.dragonChat?['jade-and-mint']:[])]),
+        ...(p.duty?.dragonChat||old.jadeSpeakers?{jadeSpeakers:union(old.jadeSpeakers??[],
+            p.duty?.dragonChat?[p.duty.dragonChat]:[])}:{}),
         stamp:old.stamp||!!p.libraryStamp,plugins,
         outfits:union(old.outfits,[...(p.duty?.dragon||p.duty?.dragonChat?['gpt_astra_dragon']:[]),...(p.duty?.academy??[]).map(id=>id+'_academy')]),
         trophies:union(old.trophies,p.finale?.challengeWins.map(week=>'week-'+week)??[])

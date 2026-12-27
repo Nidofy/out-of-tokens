@@ -46,8 +46,11 @@ export function versionDelta(preview:Version,baseline:Version){
  const delta=(a:number,b:number)=>Number((a-b).toFixed(4));
  return {price:delta(preview.price,baseline.price),speed:delta(preview.speed,baseline.speed),stability:delta(preview.stability,baseline.stability),context:delta(preview.context,baseline.context),skills:Object.fromEntries(Object.keys(baseline.skills).map(k=>[k,delta(preview.skills[k as keyof Version['skills']],baseline.skills[k as keyof Version['skills']])])) as Version['skills']};
 }
+export function reputationWaived(view:Pick<GameView,'campaign'>,id:string){
+ return !!(view.campaign?.career&&view.campaign.chapter>=3||view.campaign?.invitations?.includes(id));
+}
 export function recruitmentBlock(view:Pick<GameView,'actors'|'cash'|'reputation'|'campaign'>,recruit:{character:string;minChapter?:number;cost:number;reputation:number},locked=false){
- return view.actors.some(a=>a.id===recruit.character)?'recruited':view.campaign&&!canInvite(view.campaign,recruit.character)?'roster':locked?'locked':(view.campaign?.chapter??0)<(recruit.minChapter??0)?'chapter':view.cash<recruit.cost?'cash':view.reputation<recruit.reputation&&!(view.campaign?.career&&view.campaign.chapter>=3)&&!view.campaign?.invitations?.includes(recruit.character)?'reputation':null;
+ return view.actors.some(a=>a.id===recruit.character)?'recruited':view.campaign&&!canInvite(view.campaign,recruit.character)?'roster':locked?'locked':(view.campaign?.chapter??0)<(recruit.minChapter??0)?'chapter':view.cash<recruit.cost?'cash':view.reputation<recruit.reputation&&!reputationWaived(view,recruit.character)?'reputation':null;
 }
 export const recruitmentReasons={roster:['本局名册外，进入无尽后可邀','Outside this roster. Available in Endless.'],recruited:['已入驻','Recruited'],locked:['请先处理当前状态','Resolve the current state first'],chapter:['章节未开放','Chapter not unlocked'],cash:['现金不足','Not enough cash'],reputation:['声望不足','Not enough reputation']} as const;
 // Editorial copy based on GDD §5.4; traits here do not grant mechanical bonuses.

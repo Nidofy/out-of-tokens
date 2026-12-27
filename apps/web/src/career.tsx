@@ -4,6 +4,7 @@ import type {GameView} from 'oot-platform';
 import {names} from './presentation.js';
 import {rigId} from './art/appearance.js';
 import {resolveAvatarArt} from './art/portrait-resolver.js';
+import {jadeAndMint} from './living-adapter.js';
 import {Icon} from './icons.js';
 import './career.css';
 
@@ -74,6 +75,13 @@ export function CareerBook({view,english,open}:{open?:((id:string)=>void)|undefi
             </div>)}
             <b>{tr('历届陈列馆','Permanent collection')}</b>
             <p>{tr('曾入驻','Alumni')} {old.cast.length} · {tr('故事','Stories')} {old.stories.length} · {tr('已研版本','Versions')} {old.versions.length} · {tr('远征纪念物','Souvenirs')} {old.souvenirs.length} · {tr('项目','Projects')} {old.projects.length}</p>
+            {old.jadeSpeakers?.map(who=>{
+                const story=jadeAndMint(who);
+                return <details key={who} class="career-memory" data-memory={story.id}>
+                    <summary>{english?story.titleEn:story.title} · {callSign(who)}</summary>
+                    {story.messages.map((m,i)=><p key={i}><b>{callSign(m.speaker)}</b> {english?m.en:m.zh}</p>)}
+                </details>;
+            })}
             {old.stamp&&<p>{tr('盖歪的借书日期章','A crooked date stamp')}</p>}
             {Object.entries(old.plugins).map(([id,n])=><p key={id}>★ {n} · {id}</p>)}
             <small>{old.cast.map(callSign).join(' · ')}</small>

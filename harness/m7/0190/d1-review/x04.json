@@ -1,0 +1,117 @@
+{
+  "key": "oot-alpha-0749e1cfbea4",
+  "core": 5464544,
+  "full": 31925598,
+  "worstWarm": 4449349,
+  "browser": "159.0.8154.113",
+  "install": {
+    "bytes": 5547662,
+    "calls": 164,
+    "files": 164,
+    "failed": []
+  },
+  "beforeWarmOffline": {
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": []
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "reconnected": {
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": []
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "firstPlay": {
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": []
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "first": {
+    "bytes": 9054162,
+    "calls": 249,
+    "files": 175,
+    "failed": [],
+    "warm": [
+      "art/arena/toppers/dango-top-bluewhale_fin.webp",
+      "art/arena/toppers/dango-top-qwen_beret.webp",
+      "art/arena/toppers/dango-top-mistral_hat.webp",
+      "art/portraits/base/bluewhale.webp",
+      "art/portraits/base/qwen.webp",
+      "art/portraits/base/llama.webp",
+      "art/portraits/base/mistral.webp"
+    ]
+  },
+  "saveSwitch": {
+    "warm": {
+      "ok": true,
+      "fetched": 36,
+      "total": 36,
+      "bytes": 1787409,
+      "key": "oot-alpha-0749e1cfbea4",
+      "fullBytes": 31925598
+    },
+    "ids": [
+      "bluewhale",
+      "qwen",
+      "llama",
+      "mistral",
+      "gpt_astra_star",
+      "kimi",
+      "claude"
+    ],
+    "room": "office",
+    "unrelated": 0
+  },
+  "fill": {
+    "bytes": 24647425,
+    "calls": 564,
+    "files": 564,
+    "failed": []
+  },
+  "allPacks": {
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "cold": {
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "bridge": {
+    "previous": "oot-alpha-b33f73776f7e",
+    "old": "assets/secondary-panels-dLTzNyjH.js",
+    "oldWindows": 2,
+    "newWindowDenied": true,
+    "retired": true,
+    "canImport": true
+  }
+}

@@ -6,7 +6,7 @@ import { dispatchCommand, prepareClarification } from './simulation.js';
 /** No advance, event choice, delivery or restart is executed to predict a future random result. */
 export function activityEffects(s: State, c: Content, command: Command) {
     let next = s, error: string | null = null;
-    if (['advance', 'choose', 'deliver', 'restart'].includes(command.type)) error = 'ACTIVITY_NOT_SUPPORTED';
+    if (['advance', 'choose', 'deliver', 'restart', 'career'].includes(command.type)) error = 'ACTIVITY_NOT_SUPPORTED';
     else if (command.type === 'clarify') {
         try {
             if (s.contentVersion !== c.version) throw Error('VERSION_MISMATCH');

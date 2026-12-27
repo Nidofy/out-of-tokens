@@ -32,10 +32,8 @@ export function getLivingCatalog(view:GameView):LivingContent{
  return view.catalog?.living??content.campaign!.living!;
 }
 
-export function getLivingView(view:GameView):LivingView{
- const who=view.campaign?.duty?.dragonChat;
- if(!who)return view.living;
- const archive:LivingThreadView={
+export function jadeAndMint(who:string):LivingThreadView{
+ return {
   id:'jade-and-mint',title:'龙角与薄荷星结',titleEn:'Jade horns and star knots',chosenReply:null,replies:[],
   messages:[
    {speaker:who,zh:'大姐！你那对角是不是拿来接收另一个次元的订单的？',en:'Do those horns pick up commissions from another dimension?'},
@@ -44,7 +42,12 @@ export function getLivingView(view:GameView):LivingView{
    {speaker:'gpt',zh:'那让它留着吧。下次开会，大家抬头就能看见。',en:'Leave it there. Someone might finally read it at the next meeting.'}
   ]
  };
- return {...view.living,threads:[archive,...view.living.threads],unreadThreads:view.living.unreadThreads+1};
+}
+
+export function getLivingView(view:GameView):LivingView{
+ const who=view.campaign?.duty?.dragonChat;
+ if(!who)return view.living;
+ return {...view.living,threads:[jadeAndMint(who),...view.living.threads],unreadThreads:view.living.unreadThreads+1};
 }
 
 export function emoteAssetSrc(emote:EmoteKind):string{

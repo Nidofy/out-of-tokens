@@ -1,0 +1,11 @@
+6e6e60d51e422ab9c400dbfadd7b8e27b75aedef · T4 compatibility reproducer, 730061
+loadContent 1 null 0 Restarted
+loadFullContent 1 null 0 Restarted
+loadLivingCityContent 1 null 0 Restarted
+Cross-origin first trial (load audit -> spectrum, asynchronous auto commit not yet complete)
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
++ '1ccfe7a0507f5050db203b1a073eddb0599763cf3a2c60081b5e82a4bc2a7a47'
+- '371e75ce68e18cea3d124e73a7e7d1df965ae9c8939e4cc6f20ca5d9a7a36395'
+X04 started during final Vite rebuild. Retry on stable dist.
+Error: ENOENT: no such file or directory, open 'D:\Documents\FeiyangChen\devApps\ai-game\out-of-tokens\apps\web\dist\art\scenes\office.webp'
