@@ -123,9 +123,10 @@ async function activate() {
 const warming = new Map();
 const inflight = new Map();
 function selectWarm(data) {
-    const {rooms,looks,sizes,maxBytes} = WARM_DEFERRED;
+    const {rooms,looks,owner,sizes,maxBytes} = WARM_DEFERRED;
     if (!Number.isInteger(data.chapter) || !rooms[data.chapter] || !Array.isArray(data.actors) ||
         data.actors.length > 12 || data.actors.some(id=>typeof id !== 'string' || !/^[a-z0-9_]{1,50}$/.test(id))) return null;
+    if (data.actors.some(id=>!Object.hasOwn(looks,id)) || new Set(data.actors.map(id=>owner[id])).size!==data.actors.length) return null;
     const paths = [...new Set([...rooms[data.chapter],...data.actors.flatMap(id=>Object.hasOwn(looks,id)?looks[id]:[])])];
     const bytes = paths.reduce((n,f)=>n+sizes[f],0);
     return Number.isSafeInteger(bytes) && bytes<=maxBytes ? {paths,bytes} : null;
@@ -231,6 +232,11 @@ async function respond(e,url) {
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE)
     .then(c=>c.addAll(CORE.map(f=>new URL(f,scope).href)))));
 self.addEventListener('message',e=>{if(e.data?.type==='ACTIVATE')self.skipWaiting();
+    if(e.data?.type==='CHECK_ART')e.waitUntil((async()=>{
+        const f=e.data.file,valid=typeof f==='string'&&f.startsWith('art/')&&f.endsWith('.webp')&&DEFERRED.includes(f);
+        const ok=valid&&await fill(await caches.open(CACHE),f);
+        e.ports?.[0]?.postMessage({ok,key:CACHE});
+    })());
     if(['WARM_MANIFEST','DOWNLOAD_ALL'].includes(e.data?.type))e.waitUntil(prepare(e));});
 self.addEventListener('activate',e=>e.waitUntil(activate()));
 self.addEventListener('fetch',e=>{

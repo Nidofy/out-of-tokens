@@ -8,7 +8,7 @@ type Certainty = {certainty:'certain'} | {certainty:'conditional';conditions:rea
 type Fact<R extends string> = Certainty & {reason:R;actorId?:string;jobId?:string;amount?:number;until?:number;title?:string;titleEn?:string;templateId?:string;unit?:'energy'|'cash'|'quota'|'capacity'};
 export interface PeriodFacts {
     slot:number;nextSlot:number;
-    working:Fact<'contract-work'|'demo-work'|'overtime'>[];
+    working:Fact<'contract-work'|'demo-work'|'overtime'|'night-batch'>[];
     resting:Fact<'idle-recover'|'night-sleep'>[];
     recoverySkipped:Fact<'sleep-skipped-by-activity'>[];
     waiting:Fact<'next-work-slot'|'clarify-pending'|'review-pending'>[];
@@ -37,7 +37,8 @@ export function previewPeriod(s:State,c:Content):PeriodFacts {
         const t=job.startsWith('demo:')?s.campaign?.city?.tenders?.[job.slice(5)]:undefined;
         return demoTitles(c,t?.templateId);
     };
-    for(const r of spent)if(!r.automatic)working.push({...certainty,reason:r.job.startsWith('demo:')?'demo-work':'contract-work',
+    for(const r of spent)if(r.automatic)working.push({...certainty,reason:'night-batch',jobId:r.job,amount:r.units,unit:'capacity'});
+    else working.push({...certainty,reason:r.job.startsWith('demo:')?'demo-work':'contract-work',
         actorId:r.character,jobId:r.job,...title(r.job)});
     for(const r of blocked)stops.push({...certainty,actorId:r.character,jobId:r.job,...title(r.job),
         ...(s.campaign?.city?{amount:r.shortage,...(r.until===null?{}:{until:r.until}),unit:r.mode==='cloud'?'quota' as const:'capacity' as const}:{}),
@@ -50,7 +51,7 @@ export function previewPeriod(s:State,c:Content):PeriodFacts {
     for(const j of s.jobs) {
         if(j.status==='review')waiting.push({certainty:'certain',reason:'review-pending',jobId:j.id});
         if(j.status==='posted'&&j.clarifyingUntil>s.absoluteSlot)waiting.push({certainty:'certain',reason:'clarify-pending',jobId:j.id});
-        if((j.status==='waiting'&&j.resumeAt>s.absoluteSlot)||(j.status==='working'&&s.absoluteSlot%4>=2&&!j.team.some(m=>s.overtime.includes(m.character))))waiting.push({certainty:'certain',reason:'next-work-slot',jobId:j.id});
+        if((j.status==='waiting'&&j.resumeAt>s.absoluteSlot)||(j.status==='working'&&s.absoluteSlot%4>=2&&!spent.some(e=>e.job===j.id&&e.automatic)&&!j.team.some(m=>s.overtime.includes(m.character))))waiting.push({certainty:'certain',reason:'next-work-slot',jobId:j.id});
         if(['accepted','working','review','waiting'].includes(j.status)) {
             if(j.deadline===s.absoluteSlot)deadlines.push({certainty:'certain',reason:'due-this-slot',jobId:j.id});
             else if(Math.floor(j.deadline/4)===Math.floor(s.absoluteSlot/4)+1)deadlines.push({certainty:'certain',reason:'due-next-day',jobId:j.id});

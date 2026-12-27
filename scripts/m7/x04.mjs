@@ -10,7 +10,7 @@ const ids=current.state.actors.map(a=>a.id);
 const tracks=['garage','incubator','office','campus','lab'];
 const prefix=m.assets.includes('art/scenes/office.webp')?'art/scenes/':'art/';
 const rooms=[prefix+'office.webp',prefix+'office-night.webp'];
-const expected=m.warmAssets.filter(f=>rooms.includes(f)||ids.some(id=>f.startsWith('art/chibi/characters/'+id+'/')||f==='art/portraits/avatars/'+id+'.webp'));
+const expected=m.warmAssets.filter(f=>rooms.includes(f)||ids.some(id=>f.startsWith('art/chibi/characters/'+id+'/')||f==='art/portraits/avatars/'+id+'.webp'||f==='art/portraits/base/'+id+'.webp'));
 const loaded=async(page,key=root)=>page.evaluate(async key=>Array.from(await (await caches.open(key)).keys(),r=>new URL(r.url).pathname.slice(1)),key);
 const measure=req=>({bytes:req.reduce((s,x)=>s+x.bytes,0),calls:req.length,files:new Set(req.map(x=>x.file)).size,failed:req.filter(r=>r.status!==200)});
 async function until(page,condition,label,limit=200){
@@ -73,7 +73,7 @@ async function initial(lab){
         const first=lab.host.requests.slice(start);
         report.first=measure(first);
         report.first.warm=first.filter(r=>m.warmAssets.includes(r.file)).map(r=>r.file);
-        assert.deepEqual(report.first.warm,[]);
+        assert(report.first.warm.every(f=>/^art\/portraits\/base\/(qwen|bluewhale|mistral|llama)\.webp$/.test(f)));
         assert(!first.some(r=>r.file.startsWith('assets/legacy/')));
         const cached=await loaded(page);
         assert(m.coreAssets.every(f=>cached.includes(f)));
@@ -82,6 +82,7 @@ async function initial(lab){
         await until(page,async()=>{const list=await loaded(page);return expected.every(f=>list.includes(f));},'load manual 1');
         const list=await loaded(page);
         assert.deepEqual(list.filter(f=>m.warmAssets.includes(f)).sort(),expected.slice().sort());
+        assert.equal((await call(page,{type:'WARM_MANIFEST',chapter:1,actors:['qwen','qwen_flagship']})).ok,false);
         const warm=await call(page,{type:'WARM_MANIFEST',chapter:2,actors:ids});
         assert(warm.ok&&warm.total===expected.length&&warm.bytes<=4500000);
         assert.equal((await call(page,{type:'WARM_MANIFEST',chapter:5,actors:ids})).ok,false);

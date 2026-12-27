@@ -476,7 +476,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
           {liveFit.costNote&&<small class="ui2-fit-cost">{liveFit.costNote}</small>}
          </div>
         )}
-        <p>{tr('本槽无事件资源上限估计（未加班的夜间为0）','Current-slot resource estimate, excluding events (zero at night without overtime)')}: {preview?.estimate?`${preview.estimate.cloud}T / ${preview.estimate.local} ${tr('本地','local')}`:'—'}</p>
+        <p>{tr('本槽资源估计（含夜跑，不含随机事件）','Current period incl. batch, excluding random events')}: {preview?.estimate?`${preview.estimate.cloud}T / ${preview.estimate.local} ${tr('本地','local')}`:'—'}</p>
         {job.status==='posted'&&members.length===0&&<p>{tr('接单后需安排至少一位执行者；也可现在先试选伙伴预览工期与预算。','Assign at least one worker after accepting, or try a team now to preview time and budget.')}</p>}
         {preview?.error&&!(job.status==='posted'&&members.length===0)&&(
          <div class="ui2-error-box">

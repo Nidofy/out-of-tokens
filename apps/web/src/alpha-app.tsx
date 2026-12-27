@@ -332,8 +332,8 @@ export function AlphaApp(){
  const cameraMoved=!!(sceneFocus||cameraZone!=='overview'||cameraZoom!==1||Math.abs(cameraPan.x)>=1||Math.abs(cameraPan.y)>=1);
  const stepZoom=(delta:number)=>{
   const stage=document.querySelector<HTMLElement>('.workshop'),w=stage?.clientWidth||innerWidth,h=stage?.clientHeight||innerHeight;
-  if(sceneFocus&&cameraZoom===1&&delta<0){cameraDispatch({type:'zoom',zoom:1.3,pan:clampOfficePan(w,h,cameraZone,null,1.3,defaultCameraPan),clearFocus:true});return;}
-  const next=zoomOfficeCamera(w,h,cameraZone,sceneFocus,cameraZoom,cameraPan,cameraZoom+delta);
+  if(sceneFocus&&cameraZoom===1&&delta<0){cameraDispatch({type:'zoom',zoom:1.3,pan:clampOfficePan(w,h,cameraZone,null,1.3,defaultCameraPan,p.chapter),clearFocus:true});return;}
+  const next=zoomOfficeCamera(w,h,cameraZone,sceneFocus,cameraZoom,cameraPan,cameraZoom+delta,undefined,p.chapter);
   cameraDispatch({type:'zoom',zoom:next.zoom,pan:next.pan});
  };
 

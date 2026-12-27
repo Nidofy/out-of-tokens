@@ -189,7 +189,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  function sync(){if(!latest||dead)return;const v=latest,scene=v.campaign?.scene??'workshop',chapter=v.campaign?.chapter??0;layout=host.closest('[data-mode="layout"]')!==null;
   const still=isSceneStill();
   if(scene!==lastScene){for(const a of walkers.values()){a.x=100;a.y=980;a.bx=100;a.by=980;a.tx=100;a.ty=980;a.stage='idle';a.station=null;a.arrived=0;a.path=[];a.poiId=null;a.poiKind=null;a.socialPartnerId=null;a.facing='right';a.walkingBack=false;a.nextRoamAt=0;}lastScene=scene;anchorDirty=true;}
-  const targetCam=officeCamera(app.screen.width,app.screen.height,layout?'overview':zone,layoutFocus,layout?1:zoom,layout?defaultCameraPan:pan);
+  const targetCam=officeCamera(app.screen.width,app.screen.height,layout?'overview':zone,layoutFocus,layout?1:zoom,layout?defaultCameraPan:pan,latest.campaign?.chapter);
   if(!camDisplay||camBypass||still||layout)camDisplay={x:targetCam.x,y:targetCam.y,scale:targetCam.scale};
   presentCamera(camDisplay);
   background.set(sceneArt(scene,chapter,v.absoluteSlot%4>=2),v.absoluteSlot%4>=2);
@@ -230,7 +230,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   if(paused)app.render();
  }
 
- function tick(ms:number){if(!latest)return;const still=isSceneStill();const targetCam=officeCamera(app.screen.width,app.screen.height,layout?'overview':zone,layoutFocus,layout?1:zoom,layout?defaultCameraPan:pan);
+ function tick(ms:number){if(!latest)return;const still=isSceneStill();const targetCam=officeCamera(app.screen.width,app.screen.height,layout?'overview':zone,layoutFocus,layout?1:zoom,layout?defaultCameraPan:pan,latest.campaign?.chapter);
   if(ms>0){
    const damped=stepDampedCamera(camDisplay??{x:targetCam.x,y:targetCam.y,scale:targetCam.scale},{x:targetCam.x,y:targetCam.y,scale:targetCam.scale},ms,still||camBypass||pointers.size>0);
    camDisplay=damped.values;
@@ -307,7 +307,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
     if(w.poiKind&&!deskSeated)w.facing=w.poiFacing;
    }
    const atBoard=w.zone==='meeting'&&Math.hypot(w.x-w.bx,w.y-w.by)<2;
-   w.height=atBoard?80:characterHeight(w.id,step.scaleY);w.root.position.set(w.x,w.y);w.root.zIndex=atBoard?step.zIndex+48:step.zIndex;w.root.hitArea=atBoard?meetingHitArea(activeCam.scale):actorHitArea(deskSeated);w.shadow.visible=!deskSeated;
+   w.height=atBoard?80:characterHeight(w.id,step.scaleY);w.root.position.set(w.x,w.y);w.root.zIndex=atBoard?step.zIndex+48:step.zIndex;w.root.hitArea=atBoard?meetingHitArea(activeCam.scale,w.bx):actorHitArea(deskSeated);w.shadow.visible=!deskSeated;
    if(w.rig){
     const overloaded=!!latestCapacity?.[w.id]?.overloaded;
     if(overloaded)anyOverloaded=true;
@@ -326,7 +326,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
     if(atBoard&&objects.get(reservedItem??'')?.kind==='arch-board')brain.poseKey='stand_3q';
     w.rig.update({elapsed:animTime,dtMs:ms,height:w.height,sitOffset:sit,deskSeated,walking:step.walking,walkingBack:w.walkingBack,facing:w.facing,activity:w.activity,reaction,brain,still});
    }
-   if(actorOutsideFrame(w.x,w.y,w.height+(deskSeated?48:0),activeCam.scale,targetCam,app.screen.width,app.screen.height))outside.push(w.id);
+   if(actorOutsideFrame(w.x,w.y,w.height+(deskSeated?48:0),activeCam.scale,targetCam,app.screen.width,app.screen.height,atBoard?40:48))outside.push(w.id);
    const tagOffset=step.tagOffset;w.badge.position.set(activeCam.x+w.x*activeCam.scale,Math.min(targetCam.clip.y+targetCam.clip.height-w.badge.height-4,activeCam.y+(w.y+tagOffset)*activeCam.scale+(w.zone==='meeting'&&activeCam.scale<1&&Math.round((w.x-96)/84)%2===1?23:0)));if(!outside.includes(w.id))w.badge.x=Math.max(targetCam.clip.x+w.badge.width/2,Math.min(targetCam.clip.x+targetCam.clip.width-w.badge.width/2,w.badge.x));w.badge.visible=!layout&&w.root.visible&&w.root.renderable&&w.badge.x-w.badge.width/2>=targetCam.clip.x&&w.badge.x+w.badge.width/2<=targetCam.clip.x+targetCam.clip.width;
   }
   const furnTint=furnitureTintFor(night);
@@ -358,10 +358,14 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   if(onAnchors&&(anchorDirty||ms===0||elapsed-lastAnchorEmit>=0.08)){
    anchorDirty=false;lastAnchorEmit=elapsed;
    const anchors:Record<string,ActorHeadAnchor>={};
+   // Clear the whole row when one of six closely seated speakers talks.
+   const boardTop=Math.min(Infinity,...[...walkers.values()]
+    .filter(x=>x.zone==='meeting'&&x.badge.visible)
+    .map(x=>Math.min(x.badge.y-3,x.rig?.getFaceBounds()?.y??Infinity,activeCam.y+(x.y-48)*activeCam.scale-22)-6));
    for(const w of walkers.values()){
     const sitY=sitOffsets.get(w.id)??(w.zone==='work'?-48*w.arrived:0);
     const head=w.rig?w.rig.getHeadAnchorOffset(w.height,sitY):{x:0,y:sitY-w.height};
-    anchors[w.id]={x:Math.round(activeCam.x+(w.x+head.x)*activeCam.scale),y:Math.round(activeCam.y+(w.y+head.y)*activeCam.scale),visible:!layout&&w.root.visible&&w.root.renderable&&!outside.includes(w.id)};
+    anchors[w.id]={x:Math.round(activeCam.x+(w.x+head.x)*activeCam.scale),y:Math.round(Math.min(w.zone==='meeting'?boardTop:Infinity,activeCam.y+(w.y+head.y)*activeCam.scale)),visible:!layout&&w.root.visible&&w.root.renderable&&!outside.includes(w.id)};
    }
    onAnchors(anchors);
   }
@@ -370,11 +374,11 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  const localPt=(clientX:number,clientY:number)=>{const r=app.canvas.getBoundingClientRect();return {x:clientX-r.left,y:clientY-r.top};};
  const endPointer=(id:number)=>{if(!pointers.has(id))return;if(gestureMoved)suppressTapUntil=performance.now()+140;pointers.delete(id);if(pointers.size<2)pinchDist=0;if(pointers.size===1){const rem=[...pointers.values()][0]!;rem.startX=rem.x;rem.startY=rem.y;}try{if(app.canvas.hasPointerCapture(id))app.canvas.releasePointerCapture(id);}catch{}};
  app.canvas.addEventListener('pointerdown',e=>{if(dead||layout||paused||(e.pointerType==='mouse'&&e.button!==0&&e.button!==1))return;const pt=localPt(e.clientX,e.clientY);pointers.set(e.pointerId,{startX:pt.x,startY:pt.y,x:pt.x,y:pt.y});if(pointers.size===1){gestureMoved=false;pinchDist=0;}else if(pointers.size===2){gestureMoved=true;suppressTapUntil=performance.now()+180;const [a,b]=[...pointers.values()];pinchDist=Math.hypot(b!.x-a!.x,b!.y-a!.y);}try{app.canvas.setPointerCapture(e.pointerId);}catch{}},sig);
- app.canvas.addEventListener('pointermove',e=>{const cur=pointers.get(e.pointerId);if(!cur||dead||layout||paused)return;const pt=localPt(e.clientX,e.clientY);if(pointers.size===1){const dx=pt.x-cur.x,dy=pt.y-cur.y;if(!gestureMoved&&Math.hypot(pt.x-cur.startX,pt.y-cur.startY)>=5)gestureMoved=true;cur.x=pt.x;cur.y=pt.y;if(gestureMoved&&(dx!==0||dy!==0)){suppressTapUntil=performance.now()+150;camBypass=true;pan=clampOfficePan(app.screen.width,app.screen.height,zone,layoutFocus,zoom,{x:pan.x+dx,y:pan.y+dy});sync();onCamera?.({zoom,pan});}}else if(pointers.size>=2){const prev=[...pointers.values()],prevMid={x:(prev[0]!.x+prev[1]!.x)/2,y:(prev[0]!.y+prev[1]!.y)/2};cur.x=pt.x;cur.y=pt.y;const next=[...pointers.values()],nextMid={x:(next[0]!.x+next[1]!.x)/2,y:(next[0]!.y+next[1]!.y)/2},nextDist=Math.hypot(next[1]!.x-next[0]!.x,next[1]!.y-next[0]!.y);suppressTapUntil=performance.now()+180;const rawZoom=pinchDist>12&&nextDist>12?zoom*(nextDist/pinchDist):zoom;pinchDist=nextDist;const clearFocus=!!(layoutFocus&&rawZoom<zoom&&zoom<=1),effFocus=clearFocus?null:layoutFocus,targetZoom=clearFocus?1.3:rawZoom;const zed=zoomOfficeCamera(app.screen.width,app.screen.height,zone,effFocus,zoom,pan,targetZoom,nextMid);zoom=zed.zoom;pan=clampOfficePan(app.screen.width,app.screen.height,zone,effFocus,zoom,{x:zed.pan.x+(nextMid.x-prevMid.x),y:zed.pan.y+(nextMid.y-prevMid.y)});if(clearFocus)layoutFocus=null;camBypass=true;sync();onCamera?.({zoom,pan,clearFocus});}},sig);
+ app.canvas.addEventListener('pointermove',e=>{const cur=pointers.get(e.pointerId);if(!cur||dead||layout||paused)return;const pt=localPt(e.clientX,e.clientY);if(pointers.size===1){const dx=pt.x-cur.x,dy=pt.y-cur.y;if(!gestureMoved&&Math.hypot(pt.x-cur.startX,pt.y-cur.startY)>=5)gestureMoved=true;cur.x=pt.x;cur.y=pt.y;if(gestureMoved&&(dx!==0||dy!==0)){suppressTapUntil=performance.now()+150;camBypass=true;pan=clampOfficePan(app.screen.width,app.screen.height,zone,layoutFocus,zoom,{x:pan.x+dx,y:pan.y+dy},latest?.campaign?.chapter);sync();onCamera?.({zoom,pan});}}else if(pointers.size>=2){const prev=[...pointers.values()],prevMid={x:(prev[0]!.x+prev[1]!.x)/2,y:(prev[0]!.y+prev[1]!.y)/2};cur.x=pt.x;cur.y=pt.y;const next=[...pointers.values()],nextMid={x:(next[0]!.x+next[1]!.x)/2,y:(next[0]!.y+next[1]!.y)/2},nextDist=Math.hypot(next[1]!.x-next[0]!.x,next[1]!.y-next[0]!.y);suppressTapUntil=performance.now()+180;const rawZoom=pinchDist>12&&nextDist>12?zoom*(nextDist/pinchDist):zoom;pinchDist=nextDist;const clearFocus=!!(layoutFocus&&rawZoom<zoom&&zoom<=1),effFocus=clearFocus?null:layoutFocus,targetZoom=clearFocus?1.3:rawZoom;const zed=zoomOfficeCamera(app.screen.width,app.screen.height,zone,effFocus,zoom,pan,targetZoom,nextMid,latest?.campaign?.chapter);zoom=zed.zoom;pan=clampOfficePan(app.screen.width,app.screen.height,zone,effFocus,zoom,{x:zed.pan.x+(nextMid.x-prevMid.x),y:zed.pan.y+(nextMid.y-prevMid.y)},latest?.campaign?.chapter);if(clearFocus)layoutFocus=null;camBypass=true;sync();onCamera?.({zoom,pan,clearFocus});}},sig);
  app.canvas.addEventListener('pointerup',e=>endPointer(e.pointerId),sig);
  app.canvas.addEventListener('pointercancel',e=>endPointer(e.pointerId),sig);
  app.canvas.addEventListener('lostpointercapture',e=>endPointer(e.pointerId),sig);
- app.canvas.addEventListener('wheel',e=>{if(dead||layout||paused||e.ctrlKey||e.metaKey)return;e.preventDefault();const pt=localPt(e.clientX,e.clientY),delta=Math.max(-100,Math.min(100,e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?app.screen.height:1))),rawZoom=zoom-delta*.002,clearFocus=!!(layoutFocus&&rawZoom<zoom&&zoom<=1),effFocus=clearFocus?null:layoutFocus,targetZoom=clearFocus?1.3:rawZoom;const zed=zoomOfficeCamera(app.screen.width,app.screen.height,zone,effFocus,zoom,pan,targetZoom,pt);zoom=zed.zoom;pan=zed.pan;if(clearFocus)layoutFocus=null;camBypass=true;sync();onCamera?.({zoom,pan,clearFocus});},{...sig,passive:false});
+ app.canvas.addEventListener('wheel',e=>{if(dead||layout||paused||e.ctrlKey||e.metaKey)return;e.preventDefault();const pt=localPt(e.clientX,e.clientY),delta=Math.max(-100,Math.min(100,e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?app.screen.height:1))),rawZoom=zoom-delta*.002,clearFocus=!!(layoutFocus&&rawZoom<zoom&&zoom<=1),effFocus=clearFocus?null:layoutFocus,targetZoom=clearFocus?1.3:rawZoom;const zed=zoomOfficeCamera(app.screen.width,app.screen.height,zone,effFocus,zoom,pan,targetZoom,pt,latest?.campaign?.chapter);zoom=zed.zoom;pan=zed.pan;if(clearFocus)layoutFocus=null;camBypass=true;sync();onCamera?.({zoom,pan,clearFocus});},{...sig,passive:false});
  for(const evt of ['gesturestart','gesturechange'] as const)app.canvas.addEventListener(evt,e=>e.preventDefault(),{...sig,passive:false});
  window.addEventListener('blur',()=>{pointers.clear();pinchDist=0;gestureMoved=false;},sig);
  // The application ticker also has a low-priority render callback. Skipping

@@ -1,3 +1,4 @@
+import {isFlagshipVersion} from './art/portrait-resolver.js';
 import {useEffect,useState} from 'preact/hooks';
 import type {GameView} from 'oot-platform';
 
@@ -27,7 +28,7 @@ export function useOffline(view:GameView,started:boolean,enabled:boolean){
     const [progress,setProgress]=useState('');
     const [size,setSize]=useState<number>();
     const chapter=view.campaign!.chapter;
-    const actors=view.actors.slice(0,12).map(a=>a.id).join(',');
+    const actors=view.actors.slice(0,12).map(a=>a.id+(isFlagshipVersion(a.id,a.version)?'_flagship':'')).join(',');
     useEffect(()=>{if(started)setReady(true);},[started]);
     useEffect(()=>{
         if(!enabled||!ready||!('serviceWorker' in navigator))return;
@@ -73,4 +74,16 @@ export function OfflineButton({state,english}:{state:ReturnType<typeof useOfflin
             partial:tr('部分资源未就绪，请检查网络或浏览器空间后重试。','Check the network or storage and retry for missing files.')
         }[state.status]} {state.progress}</p>
     </section>;
+}
+
+/** Never treat the worker's temporary offline stand-in as a successful outfit switch. */
+export async function ensureArt(src:string){
+    try{
+        if(!navigator.serviceWorker?.controller){
+            if(!navigator.onLine)return false;
+            const image=new Image();image.src=src;await image.decode();return true;
+        }
+        const report=await request({type:'CHECK_ART',file:src.replace(/^\.\//,'')});
+        return report.ok;
+    }catch{return false;}
 }

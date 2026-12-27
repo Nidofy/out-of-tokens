@@ -1,0 +1,56 @@
+{
+  "product": "8cfd057cca27b9230fe706242ab0b01336fbf4ce",
+  "initial": {
+    "63": {
+      "after": 65,
+      "upgrade": "INVALID_OFFICE"
+    },
+    "64": {
+      "after": 66,
+      "upgrade": "INVALID_OFFICE"
+    },
+    "pair": {
+      "error": null,
+      "progress": 10.97,
+      "worked": [
+        "qwen"
+      ]
+    },
+    "apart": {
+      "error": null,
+      "progress": 10.44,
+      "worked": [
+        "qwen"
+      ]
+    }
+  },
+  "fixed": {
+    "63": {
+      "after": 65,
+      "upgrade": null
+    },
+    "64": {
+      "after": 66,
+      "upgrade": null
+    },
+    "pair": {
+      "error": null,
+      "progress": 10.44,
+      "worked": [
+        "qwen"
+      ]
+    },
+    "apart": {
+      "error": null,
+      "progress": 10.44,
+      "worked": [
+        "qwen"
+      ]
+    }
+  },
+  "otherFailures": [
+    "legacy.mjs: deepStrictEqual with original.jobs failed after carry gained credits and acceptedOrder. Compared original plus explicit expected fields.",
+    "1024x576: former 70-unit hitbox at 0.5333 scale has width 37.33 CSS px.",
+    "layout.mjs:129:65 locator.boundingBox: Timeout 10000ms exceeded waiting for locator('.ui2-stage-bubble') at 390x844. First and last speakers outside old 48-unit presence cutoff. Restored with 40-unit board radius."
+  ]
+}

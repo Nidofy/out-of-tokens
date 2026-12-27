@@ -1,3 +1,4 @@
+import {stationDetail} from './office.js';
 import {incidentalWorkDelta} from './city/contract.js';
 import {canAttend} from './city/availability.js';
 import type { Card, Content, Job, State, Effect } from './model.js';
@@ -25,7 +26,7 @@ export function eligible(s: State, c: Content, card: Card, j: Job): boolean {
         case 'research': return t.category === card.trigger;
         case 'multi': return t.delivery !== 'oneshot';
         case 'novice': return t.client === 'novice';
-        case 'overload': return j.team.some(m => { const a = s.actors.find(a => a.id === m.character)!; return resourced(m) && a.load > effectiveVersion(s,c,a,m.mode).context; });
+        case 'overload': return j.team.some(m => { const a = s.actors.find(a => a.id === m.character)!; return resourced(m) && a.load > effectiveVersion(s,c,a,m.mode).context+stationDetail(s,c,a.id,j.id,m.role).context; });
         default: return true;
     }
 }

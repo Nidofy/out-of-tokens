@@ -299,3 +299,22 @@ it('keeps city prose outside rules and seals rules, content versions and actual 
     expect(()=>restore(edited,text)).toThrow('INCOMPATIBLE_SAVE');
     await expect(restoreBrowser(candidate,JSON.stringify({...JSON.parse(text),rulesHash:'0'.repeat(64)}))).rejects.toThrow('INCOMPATIBLE_SAVE');
 });
+
+it('keeps a full legacy inventory editable without raising the purchase limit',async()=>{
+    const {baseSnapshot}=await convertLegacyNode(candidate,JSON.stringify(originals['0.16.4'].advance));
+    for(const n of [62,63,64]){
+        const snap=structuredClone(baseSnapshot),office=snap.v2.office;
+        snap.campaign!.hardware.compute=1;
+        while(office.items.length<n)office.items.push({id:'f'+office.nextId++,kind:'basic',slot:null});
+        const s=applyMigrationSnapshot(candidate,snap),o=s.campaign!.office!;
+        expect(o.items).toHaveLength(n+2);
+        const upgrade={type:'office',revision:o.revision,items:o.items.map(i=>i.slot==='work-1'?{...i,kind:'standard'}:i)};
+        const next=dispatchCommand(s,upgrade,candidate);expect(next.error).toBeNull();
+        const text=save(candidate,s.seed,[upgrade],next.state,snap);
+        expect(hash(restore(candidate,text).state)).toBe(hash(next.state));
+        expect(hash((await restoreBrowser(candidate,text)).state)).toBe(hash(next.state));
+        const buy={...upgrade,revision:o.revision+1,items:[...upgrade.items,{id:'new:1',kind:'basic',slot:null}]};
+        const rejected=dispatchCommand(next.state,buy,candidate);
+        expect(rejected.error).toBe('INVALID_OFFICE');expect(rejected.state).toBe(next.state);
+    }
+});

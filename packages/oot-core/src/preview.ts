@@ -90,7 +90,7 @@ function studioForecast(s:State,c:Content,job:Job){
         for(const other of state.jobs)if(other.status==='working'&&state.absoluteSlot>other.deadline+Math.floor(other.duration/2))other.status='breached';
     }
     const base=100*j.weighted/Math.max(1,j.progress)+j.review+j.qualityBonus+duo-8*j.hidden-6*j.defects;
-    const quality=completion===null?null:[-5,5].map(x=>Math.round(Math.max(0,Math.min(100,adjustQuality(state,j,base,x)))));
+    const quality=completion===null?null:[-5,5].map(x=>round(Math.max(0,Math.min(100,adjustQuality(state,j,base,x)))));
     const gateWP=job.strictGate?round(job.work-job.work/1.08):0;
     return {studio:{desks,firstWP,gateWP},stops:plan.stops,firstSlot,completion,workSlots,horizon,cloud:round(cloud),
         local:round(local),electricity:round(electricity),quality,conditions,risks:{noProgress:completion===null,

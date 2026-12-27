@@ -88,7 +88,7 @@ export function estimateResources(s: State, c: Content, j: WorkItem, partial = f
         if (partial && m.role === 'reviewer' && progress === j.progress && j.defects === 0) continue;
         const output = partial && m.role !== 'reviewer' ? Math.min(Math.round(units * 100) / 100, Math.max(0, Math.round((j.work - progress) * 100) / 100)) : Math.round(units * 100) / 100;
         if (partial && (m.role === 'worker' || m.role === 'planner')) { progress = Math.round((progress + output) * 100) / 100; weighted += output * match; }
-        if (partial && m.role === 'reviewer' && output > 0) coverage += (progress - j.progress) * match * 10;
+        if (partial && m.role === 'reviewer' && output > 0) coverage += (progress - j.progress) * match * 10 * kit.coverage;
         const cost = Math.round(output * v.price * kit.price * 100) / 100;
         if(m.mode==='local')electricity+=round(cost*(.1*station.electricity));
         members.push({character:a.id,mode:m.mode,cost:Math.round(cost*100)/100,energyCost:output>0?Math.min(a.energy,duoEnergyCost(workEnergyCost(s.absoluteSlot,station.energyCost),duos,a.id)):0,efficiency:station.efficiency,station:station.station});
@@ -97,6 +97,8 @@ export function estimateResources(s: State, c: Content, j: WorkItem, partial = f
         else
             local += cost;
     }
+    const batch=plan?.spent.find(r=>r.job===j.id&&r.automatic);
+    if(batch){local+=batch.units;electricity+=batch.electricity;}
     const available=plan?.available?.get(j.id);
     return { ...(plan?{stops:plan.stops.filter(r=>r.job===j.id).map(r=>({...r}))}:{}),
         ...(available?{available}:{}), members, electricity:round(electricity),cloud: Math.round(cloud * 100) / 100, local: Math.round(local * 100) / 100, progress, weighted, coverage };
@@ -104,16 +106,23 @@ export function estimateResources(s: State, c: Content, j: WorkItem, partial = f
 
 // A projection mutates only the temporary pool and the scalar copy of each item.
 // Execution receives the transaction's detached state and an explicit quality sampler.
-function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Execution,demo?:DemoRun,working?:Set<string>) :ReturnType<typeof activeJobDuos> {
+function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Execution,demo?:DemoRun,working?:Set<string>,event:Pick<Execution,'multiplier'|'target'|'eventJob'|'tokenRate'>|undefined=execution) :ReturnType<typeof activeJobDuos> {
     const {pool,worked,stops,spent}=frame;
-    const {multiplier=1,target,eventJob,tokenRate=1}=execution??{};
+    const {multiplier=1,target,eventJob,tokenRate=1}=event??{};
     const progressBefore = j.progress;
     // Never award a paired desk bonus for an absentee, an unfunded worker,
     // or somebody whose teammate finished all work before their turn.
     if(!working&&s.campaign?.studio&&j.team.length>1&&s.campaign.office?.items.some(i=>i.kind==='dual-coder')){
-        const test:WorkFrame={pool:{...pool},spent:[],stops:[],worked:new Set()};
-        runItem(s,c,{...j},test,undefined,demo,new Set(j.team.map(m=>m.character)));
-        working=test.worked;
+        // A teammate who cannot fund boosted output must not enable the bonus.
+        // Use the actual event costs and multipliers without mutating or drawing.
+        working=new Set(j.team.map(m=>m.character));
+        while(working.size>1){
+            const test:WorkFrame={pool:{...pool},spent:[],stops:[],worked:new Set()};
+            runItem(s,c,{...j},test,undefined,demo,working,event);
+            const qualified:Set<string>=new Set([...working].filter(id=>test.worked.has(id)));
+            if(qualified.size===working.size)break;
+            working=qualified;
+        }
     }
     const duos=activeJobDuos(s,c,j);
     let defectGuard=duoValue(duos,'defectGuard');
@@ -225,7 +234,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
                 { if(defectGuard>0)defectGuard--;else j.defects++; }
         }
         if (execution && m.role === 'reviewer') {
-            j.reviewCoverage = round(j.reviewCoverage + (j.progress - progressBefore) * matching * 10);
+            j.reviewCoverage = round(j.reviewCoverage + (j.progress - progressBefore) * matching * 10 * kit.coverage);
             if(execution.projection)continue;
             const defects = j.defects;
             for (let n = 0; n < defects; n++)
@@ -284,6 +293,10 @@ export function scheduleWork(s:State,c:Content,execution?:Execution):WorkFrame {
         spent:[],worked:new Set(),stops:[],
         ...(!execution && s.campaign?.city?{available:new Map()}:{}),
     };
+    // For the slot quote, overtime and off-peak automation must share progress.
+    // Only scalar fields change in preview. The original jobs remain untouched.
+    if(!execution&&policy(s,'night')&&s.absoluteSlot%4===3)
+        s={...s,jobs:s.jobs.map(j=>j.status==='working'?{...j}:j)};
     const personal=s.absoluteSlot%4<2||s.overtime.length>0;
     if(!personal&&!policy(s,'night'))return frame;
     if(personal)for(const j of s.jobs) {
@@ -293,7 +306,8 @@ export function scheduleWork(s:State,c:Content,execution?:Execution):WorkFrame {
             checkDeployment(j,j.team);
         }
         frame.available?.set(j.id,{cloud:round(remaining(frame.pool,'cloud')),local:frame.pool.local});
-        const duos=runItem(s,c,execution?j:{...j},frame,execution);
+        const previewBatch=!execution&&policy(s,'night')&&s.absoluteSlot%4===3&&j.status==='working';
+        const duos=runItem(s,c,execution||previewBatch?j:{...j},frame,execution);
         if(!execution)continue;
         j.review = round(j.reviewCoverage / Math.max(1, j.progress));
         if (j.progress >= j.work) {

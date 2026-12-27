@@ -60,7 +60,7 @@ export function applyV2(c:Content,snap:MigrationSnapshot):State {
     need(c.balance?.debtSlot===56&&c.balance.debt===8000&&c.balance.weekly===2300&&c.balance.localCapacity===120);
     const s=createStateBase(c,snap.seed),p=s.campaign!;
     validateOrigin(s,snap,v);
-    if(v.fullState)return carryCampaign(c,s,v.fullState);
+    if(v.fullState)return carryCampaign(c,s,v.fullState,v.memory);
     s.cash=snap.cash;s.debtPaid=snap.debtPaid;s.founderXP=snap.founderXP;s.runs=snap.runs;
     s.reputation=snap.reputation;s.peakReputation=snap.peakReputation;
     need(unique(snap.discovered)&&snap.discovered.every(id=>c.events.some(e=>e.id===id)));
@@ -130,7 +130,7 @@ export function applyV2(c:Content,snap:MigrationSnapshot):State {
 }
 
 /** Extend an original, replayed city campaign. Never reinterpret its command log under new rules. */
-function carryCampaign(c:Content,fresh:State,verified:State):State {
+function carryCampaign(c:Content,fresh:State,verified:State,memory?:MigrationV2['memory']):State {
     const s=structuredClone(verified),p=s.campaign!;
     need(c.campaign?.expansion&&p.office&&p.projects&&p.finale&&p.relations);
     s.engineVersion=fresh.engineVersion;
@@ -152,7 +152,16 @@ function carryCampaign(c:Content,fresh:State,verified:State):State {
         const actor=s.actors.find(a=>a.id===m.character);
         need(actor&&ids.get(actor.version)?.modes.includes(m.mode));
     }
-    if(c.campaign.studio)migrateStudio(s);
+    if(c.campaign.studio&&!p.studio){
+        const open=new Map(memory?.open??[]);
+        for(const j of s.jobs.filter(j=>['accepted','working','review','waiting'].includes(j.status))){
+            j.credits=(open.get(j.id+':'+j.phase)??[]).map(row=>row[0]);
+            need(unique(j.credits)&&j.credits.every(id=>Object.hasOwn(p.relations,id)));
+            const order=s.ledger.findIndex(row=>row.reason==='advance:'+j.id);
+            if(order>=0)j.acceptedOrder=order;
+        }
+        migrateStudio(s);
+    }
     need(s.jobs.every(j=>c.commissions.some(t=>t.id===j.template)));
     return s;
 }

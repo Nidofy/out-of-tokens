@@ -69,12 +69,13 @@ export function reserveClarification(s:State,c:Content,actor:string,job:string){
  o.reservations[actor]={item:'',seat:0,zone:requiredFacility(c,a.version,'planner',j.template),job:`clarify:${job}`,until:s.absoluteSlot+1};reserveOffice(s,c);
 }
 export function parseOffice(v:Record<string,unknown>):OfficeCommand{
- check(Number.isSafeInteger(v.revision)&&Number(v.revision)>=0&&Array.isArray(v.items)&&v.items.length<=64,'INVALID_OFFICE');
+ check(Number.isSafeInteger(v.revision)&&Number(v.revision)>=0&&Array.isArray(v.items)&&v.items.length<=66,'INVALID_OFFICE');
  const items=(v.items as unknown[]).map(x=>{check(x&&typeof x==='object','INVALID_OFFICE');const i=x as Record<string,unknown>;check(typeof i.id==='string'&&/^(f[1-9]\d*|new:[0-9]+)$/.test(i.id)&&typeof i.kind==='string'&&(i.slot===null||typeof i.slot==='string'),'INVALID_OFFICE');return {id:i.id as string,kind:i.kind as string,slot:i.slot as string|null};});
  return {type:'office',revision:v.revision as number,items};
 }
 export function applyOffice(s:State,c:Content,cmd:OfficeCommand){
  const p=s.campaign,o=p?.office,d=c.campaign?.office;check(o&&p&&d,'NO_OFFICE');
+ check(cmd.items.length<=Math.max(64,o!.items.length),'INVALID_OFFICE');
  check(o!.revision===cmd.revision,'OFFICE_CONFLICT');check(new Set(cmd.items.map(i=>i.id)).size===cmd.items.length,'DUPLICATE_FURNITURE');
  check(o!.items.every(old=>cmd.items.some(i=>i.id===old.id)),'FURNITURE_MISSING');
  const slots=officeSlots(p!.chapter),occupied=new Set<string>();let cost=0;
@@ -120,7 +121,8 @@ export function seating(s:State){
  return Object.entries(o.reservations).map(([id,r])=>{
   const slot=o.items.find(i=>i.id===r.item)?.slot??null;
   const preferred=r.zone==='work'?p.relations[id]?.preferredSlot:undefined;
-  const fallback=preferred&&slot!==preferred?(o.items.some(i=>i.slot===preferred)?'reserved':'empty'):null;
+  const wanted=o.items.find(i=>i.slot===preferred);
+  const fallback=preferred&&slot!==preferred?(!wanted?'empty':Object.values(o.reservations).some(x=>x.item===wanted.id)?'reserved':'locked'):null;
   return {id,job:r.job,slot,preferred,fallback};
  });
 }
@@ -134,7 +136,7 @@ export function stationDetail(s:State,c:Content,actor:string,job:string,role:Mem
  const stress=source?.kind==='gpu-rack'&&!white?3:0;
  const arch=r?.job===job&&item?.kind==='arch-board'&&!!item.slot;
  const seats=Object.entries(o?.reservations??{});
- const buddy=studio&&d?.id==='dual-coder'&&seats.find(([id,x])=>x.job===job&&id!==actor&&(!working||working.has(id))
+ const buddy=studio&&d?.id==='dual-coder'&&(!working||working.has(actor))&&seats.find(([id,x])=>x.job===job&&id!==actor&&(!working||working.has(id))
     &&o!.items.some(other=>other.id===x.item&&other.kind==='dual-coder'&&other.slot&&adjacent(other.slot,item!.slot!)));
  const efficiency=(role==='worker'||role==='planner'?d?.efficiency??0:0)+(buddy?.06:0)+(white?.05:0);
  return {efficiency:Math.round(efficiency*100)/100,energyCost:(d?.energyCost??0)+(afternoon(s)?2:0),station:d?.id??null,

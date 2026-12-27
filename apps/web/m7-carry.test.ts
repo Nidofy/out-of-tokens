@@ -19,7 +19,14 @@ it('T4 0175: migration keeps prior receipts and in-progress contributions in the
     expect(prior.receipts[0]).toMatchObject({jobId:'0-0',occurrence:0,participants:['bluewhale','mistral','qwen'],
         versionNames:{bluewhale:['DeepSeek V3'],qwen:['Qwen 2.5'],mistral:['Mistral 7B']}});
     expect(prior.receipts[0]!.assessment!.quality).toBeGreaterThanOrEqual(60);
+    const s=session.workerSnapshot().state,j=s.jobs.find(j=>j.id==='0-3')!;
+    expect(j.credits?.slice().sort()).toEqual(['bluewhale','llama','qwen']);
+    expect(s.ledger[j.acceptedOrder!]!.reason).toBe('advance:0-3');
+    const top=c.commissions.find(t=>t.id===j.template)!.qualityLines![2];
     expect(session.send({type:'deliver',job:'0-3'}).error).toBeNull();
+    for(const [id,r] of Object.entries(s.campaign!.relations)){
+        expect(session.view.campaign!.relations[id]!.xp-r.xp).toBe(j.credits!.includes(id)?j.quality>=top?7:5:0);
+    }
     const next=session.getExperienceView();
     expect(next.receipts).toHaveLength(2);
     expect(next.receipts[1]).toMatchObject({occurrence:1,jobId:'0-3',participants:['bluewhale','llama','qwen'],versionNames:{llama:['Llama 3']}});

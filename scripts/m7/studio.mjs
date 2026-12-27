@@ -42,7 +42,20 @@ await browserLab(async lab=>{
       await svg.nth(3).focus();await page.keyboard.press('Tab');
       assert.match(await page.locator('.m7-inspector').innerText(),/工位 5|Station 5/);
       await shot('layout');
-      await page.locator('.ui2-editor-head button').nth(1).click();
+      const activate=async button=>{
+         if(mobile)await button.tap();
+         else{await button.focus();await page.keyboard.press('Enter');}
+      };
+      await activate(page.getByRole('button',{name:/^选中 工位 5|^Select Station 5/}));
+      await page.locator('.m7-selected-item').filter({hasText:/工位 5|Station 5/}).waitFor();
+      await activate(page.locator('.ui2-editor-tabs button.primary').filter({hasText:/标准桌|Standard desk/}));
+      await page.locator('.ui2-editor-head button.primary:enabled').waitFor();
+      await shot('upgrade');
+      const o=s.state.campaign.office;
+      s.send({type:'office',revision:o.revision,items:o.items.map(i=>i.slot==='work-5'?{...i,kind:'standard'}:i)});
+      item.saved=s.state.campaign.office.items.find(i=>i.slot==='work-5');
+      await activate(page.locator('.ui2-editor-head button.primary'));
+      await page.locator('.m7-inspector').waitFor({state:'detached'});
       await page.waitForFunction(async()=>!(document.querySelector('.ui2-hud-save-pill[aria-busy=true]')));
       for(let i=0;i<30;i++){
          const rec=(await slots(page)).auto;

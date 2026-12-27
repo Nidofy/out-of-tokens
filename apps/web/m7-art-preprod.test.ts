@@ -42,7 +42,7 @@ it('recounts the three disjoint offline tiers and rejects prefetch creep',()=>{
  expect(bytes(index.assets)).toBe(index.fullBytes);
  expect(index.largestWarm).toBeLessThanOrEqual(4500000);
  expect(CORE.filter((p:string)=>p.includes('/portraits/avatars/')&&p.endsWith('.webp'))).toHaveLength(4);
- expect(WARM_DEFERRED.every((p:string)=>/^art\/(scenes|chibi\/characters|portraits\/avatars)\//.test(p))).toBe(true);
+ expect(WARM_DEFERRED.every((p:string)=>/^art\/(scenes|chibi\/characters|portraits\/(avatars|base|flagship))\//.test(p))).toBe(true);
  expect(WARM_DEFERRED.filter((p:string)=>p.startsWith('art/scenes/'))).toHaveLength(8);
  expect(ON_DEMAND_PACKS).toContain('art/furniture/arch-board-back.webp');
 });
@@ -61,6 +61,13 @@ it('uses real chapter slot positions and checks six 44px hit areas and the label
   const centers = [1, 2].flatMap(n =>
     (board.seatOffsets as number[]).map(dx => slotPoint('meeting-' + n, 4).x + dx));
   expect(centers).toEqual([96, 180, 264, 336, 420, 504]);
+  for(const scale of [1024/1920,2/3,844/1080,1]){
+    const areas=centers.map(x=>{const b=meetingHitBox(scale,x);return {left:(x+b.x)*scale,right:(x+b.x+b.width)*scale};});
+    areas.forEach((a,i)=>{
+      expect(a.right-a.left).toBeGreaterThanOrEqual(43.9999);
+      if(i)expect(a.left).toBeGreaterThan(areas[i-1]!.right);
+    });
+  }
   for (const zoom of [1, 2/3]) {
     expect(meetingHitBox(zoom).width*zoom).toBeGreaterThanOrEqual(44);
     const labels = separateOfficeLabels(centers.map((x, i) =>

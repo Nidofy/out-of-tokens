@@ -1,6 +1,6 @@
 import {expect,it} from 'vitest';
 import {loadCityCandidate} from 'oot-content';
-import {createInitialState,dispatchCommand,forecastAssignment,weekConflict,compareOffice,
+import {createInitialState,previewPeriod,dispatchCommand,forecastAssignment,weekConflict,compareOffice,
     gridFor,levelOf,migrateStudio,syncGrid,planOffice,seating,stationDetail,combos,officeCommand,
     availableCompute,repairCost,kitFactors,teamFactors,rewardProject,starsOf,closeStudioWeek,
     type State,type Command,type Member} from 'oot-core';
@@ -93,6 +93,7 @@ it('preserves locked jobs, honors work-only preferences and reports empty and oc
     const seat=(id:string)=>seating(s).find(x=>x.id===id)!;
     expect(seat('llama').slot).toBe('work-3');expect(seat('mistral')).toMatchObject({slot:'meeting-1',fallback:null});
     s=go(s,life('pin','bluewhale','work-3'),life('pin','llama','work-2'));
+    expect(seat('llama').fallback).toBe('locked');
     s=job(s,1,worker('qwen'),worker('bluewhale'));
     expect(seat('llama').slot).toBe('work-3');expect(seat('bluewhale').fallback).toBe('reserved');
     expect(seat('qwen').fallback).toBe('empty');
@@ -266,4 +267,83 @@ it('eight repositories all grow, only the featured seasonal one earns tips, Star
     const free=go(s,life('craft','opencode'));expect(free.cash).toBe(s.cash);
     s.absoluteSlot=140;
     const tips:number[]=[];closeStudioWeek(s,c,(_,n)=>tips.push(n));expect(tips).toEqual([120]);
+});
+
+it('a server-busy wait cannot donate a paired-desk boost to an attending local worker',()=>{
+    let s=fresh();
+    s.campaign!.chapter=1;
+    for(const i of s.campaign!.office!.items.slice(0,2))i.kind='dual-coder';
+    s=job(s,0,worker('qwen'),worker('bluewhale','worker','cloud'));
+    const evt=structuredClone(c);
+    evt.balance!.eventChance=1;evt.events=evt.events.filter(t=>t.id==='busy');
+    const pending=dispatchCommand(s,{type:'advance'},evt).state;
+    expect(pending.pending?.card).toBe('busy');
+    const apart=structuredClone(pending);
+    apart.campaign!.office!.items[1]!.slot='work-4';
+    const a=go(pending,{type:'choose',index:0}),b=go(apart,{type:'choose',index:0});
+    expect(a.resources.map(r=>r.character)).toEqual(['qwen']);
+    expect(a.jobs[0]!.progress).toBe(b.jobs[0]!.progress);
+    expect(a.resources).toEqual(b.resources);
+    expect(a.rng).toEqual(b.rng);
+});
+
+it('a permanent editor earns coverage without paying extra for the same period',()=>{
+    const s=fresh();s.campaign!.relations.llama!.xp=80;
+    const compare=(x:State)=>{
+        const a=job(x,0,worker('qwen','worker','cloud'),worker('llama','reviewer','cloud'));
+        const f=forecastAssignment(a,c,a.jobs[0]!);
+        const b=run(a);
+        return {plan:f.firstSlot.coverage,actual:b.jobs[0]!.reviewCoverage,rows:b.resources};
+    };
+    const off=compare(s),on=compare(go(s,life('expertise','llama','editor')));
+    expect(on.rows).toEqual(off.rows);
+    expect(on.actual).toBeGreaterThan(off.actual);
+    expect(on.plan).toBeCloseTo(off.plan*1.05,3);
+    expect(on.actual).toBeCloseTo(on.plan,2);
+});
+
+it('Sunday night bills count machine work once and never impersonate workers',()=>{
+    const s=go(fresh(),life('policy','night','on'));
+    s.absoluteSlot=27;
+    const normal=job(s,0,worker('qwen'));
+    normal.jobs[0]!.work=1;
+    for(const x of [normal,go(normal,{type:'overtime',character:'qwen'})]){
+        const before=structuredClone(x);
+        const f=previewPeriod(x,c);
+        expect(before).toEqual(x);
+        const n=run(x),cost=f.bills.find(r=>r.reason==='electricity')!.amount!;
+        expect(cost).toBeCloseTo(-n.ledger.find(r=>r.reason==='weekly')!.amount-2300,2);
+        expect(cost).toBeGreaterThan(0);
+        expect(n.jobs[0]!.status).toBe('review');
+        const batch=f.working.filter(r=>r.reason==='night-batch');
+        expect(batch).toHaveLength(x.overtime.length?0:1);
+        expect(batch.every(r=>r.actorId===undefined&&r.jobId==='0-0')).toBe(true);
+        expect(f.waiting).toEqual([]);
+    }
+});
+
+it('dual-screen context prevents overload events up to the advertised boundary',()=>{
+    const s=fresh();s.campaign!.chapter=1;
+    s.campaign!.office!.items[0]!.kind='dual-coder';
+    const x=job(s,0,worker('qwen'));
+    const a=x.actors.find(r=>r.id==='qwen')!;
+    const limit=c.versions.find(v=>v.id===a.version)!.context;
+    const evt=structuredClone(c);
+    evt.balance!.eventChance=1;evt.events=evt.events.filter(v=>v.trigger==='overload');
+    for(const n of [1,2]){
+        a.load=limit+n;
+        const f=forecastAssignment(x,evt,x.jobs[0]!);
+        expect(f.conditions[0]!.overloaded).toBe(n===2);
+        expect(dispatchCommand(x,{type:'advance'},evt).state.pending?.card).toBe(n===2?'context':undefined);
+    }
+});
+
+it('retains fractional quality near a grade threshold and rejects unpriced craft options',()=>{
+    const s=job(studio(),0,worker('qwen')),j=s.jobs[0]!;
+    const lower=()=>forecastAssignment(s,c,j).quality![0]!;
+    j.qualityBonus+=59.6-lower();
+    expect(lower()).toBe(59.6);
+    for(const cmd of [life('craft','dsh','free'),life('feature','x','yes'),{...life('craft','dsh'),count:3},life('equip','qwen')]){
+        fail(s,cmd,'INVALID_CAMPAIGN_COMMAND');
+    }
 });

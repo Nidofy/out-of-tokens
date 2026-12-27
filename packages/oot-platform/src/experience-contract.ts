@@ -10,7 +10,7 @@ export type Fact<R extends string = string> = Certainty & {
 };
 export interface NextPeriodPreview extends RevisionIdentity {
     slot: number; nextSlot: number;
-    working: Fact<'contract-work' | 'demo-work' | 'overtime'>[];
+    working: Fact<'contract-work' | 'demo-work' | 'overtime' | 'night-batch'>[];
     resting: Fact<'idle-recover' | 'night-sleep'>[];
     recoverySkipped: Fact<'sleep-skipped-by-activity'>[];
     waiting: Fact<'next-work-slot' | 'clarify-pending' | 'review-pending'>[];

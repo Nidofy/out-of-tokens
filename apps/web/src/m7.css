@@ -59,3 +59,6 @@
  .studio-app .office-editor .ui2-editor-tabs .button-row button{flex:1 1 115px;padding:4px;min-height:44px}
  .studio-app .stage-hub-tabs>[aria-label="Studio sections"] button{min-width:0;flex:1 1 0;line-height:1.2;white-space:normal;padding:2px}
 }
+
+.studio-app .ui2-profile-stage .m7-art-note{background:#fff4dd;color:#4d341b;border-color:#a66529;line-height:1.5}
+.studio-app .m7-selected-item{font-weight:700;color:var(--ink);border:1px solid var(--selected-indicator)}

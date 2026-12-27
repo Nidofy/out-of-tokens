@@ -61,12 +61,28 @@ export default defineConfig(async ({command})=>{
    const id=f.match(/^art\/(?:chibi\/characters\/([a-z0-9_]+)\/[^/]+\.(?:json|webp)|portraits\/avatars\/([a-z0-9_]+)\.webp)$/);
    if(id)(looks[id[1]??id[2]!]??=[]).push(f);
  }
- const warmAssets=[...rooms.flat(),...Object.values(looks).flat()].sort();
+ const owner:Record<string,string>={};
+ const byActor=new Map<string,number>();
+ const addLook=(key:string,id:string,files:string[])=>{
+    looks[key]=[...new Set(files.filter(f=>deferredAssets.includes(f)))];
+    owner[key]=id;
+    byActor.set(id,Math.max(byActor.get(id)??0,bytes(looks[key]!)));
+ };
+ for(const f of deferredAssets){
+   const match=f.match(/^art\/portraits\/base\/([a-z0-9_]+)\.webp$/);
+   if(!match)continue;
+   const id=match[1]!,shared=looks[id]??[];
+   addLook(id,id,[...shared,f]);
+   const extra=f.replace('/base/','/flagship/');
+   if(deferredAssets.includes(extra))addLook(id+'_flagship',id,[...shared,extra]);
+ }
+ for(const [id,paths] of Object.entries(looks))if(!owner[id])addLook(id,id,paths);
+ const warmAssets=[...new Set([...rooms.flat(),...Object.values(looks).flat()])].sort();
  const eligible=new Set(warmAssets);
  const onDemandAssets=deferredAssets.filter(f=>!eligible.has(f));
- const largestWarm=Math.max(...rooms.map(bytes))+Object.values(looks).map(bytes).sort((a,b)=>b-a).slice(0,12).reduce((s,n)=>s+n,0);
+ const largestWarm=Math.max(...rooms.map(bytes))+[...byActor.values()].sort((a,b)=>b-a).slice(0,12).reduce((s,n)=>s+n,0);
  if(largestWarm>4_500_000)throw Error('WARM_BUDGET '+largestWarm);
- const warm={rooms,looks,maxBytes:4_500_000,largestWarm,sizes:Object.fromEntries(warmAssets.map(f=>[f,sizes[f]]))};
+ const warm={rooms,looks,owner,maxBytes:4_500_000,largestWarm,sizes:Object.fromEntries(warmAssets.map(f=>[f,sizes[f]]))};
  const key='oot-alpha-'+createHash('sha256').update(assets.map(f=>f+createHash('sha256').update(readFileSync('dist/'+f)).digest('hex')).join('|')).digest('hex').slice(0,12);
  const script=`const CACHE=${JSON.stringify(key)},CORE=${JSON.stringify(coreAssets)},DEFERRED=${JSON.stringify(deferredAssets)},WARM_DEFERRED=${JSON.stringify(warm)},OFFLINE_BYTES=${fullBytes};
 `+readFileSync('build/offline-worker.js','utf8').replaceAll('\r\n','\n');

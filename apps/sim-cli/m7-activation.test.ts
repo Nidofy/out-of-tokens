@@ -32,7 +32,9 @@ it('verifies the original city game in its own worker, including seats, RNG and 
     expect(a.state.campaign!.researchedVersions).toEqual([]);
     expect(a.state.rng).toEqual(old.rng);
     expect(a.state.cash).toBe(old.cash);
-    expect(a.state.jobs).toEqual(old.jobs);
+    expect(a.state.jobs).toEqual([
+        {...old.jobs[0],acceptedOrder:0,credits:['qwen']},...old.jobs.slice(1)
+    ]);
     expect(a.state.campaign!.office!.reservations).toEqual(old.campaign!.office!.reservations);
     expect(a.converted).toBe(b.converted);
     const command={type:'advance'} as const;

@@ -1,3 +1,4 @@
+import {ensureArt} from './offline.js';
 import {levelOf} from 'oot-core';
 import type {ComponentChildren} from 'preact';
 import type {Command} from 'oot-core';
@@ -72,6 +73,18 @@ import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolve
  const flagshipReady=isFlagshipUnlocked(view,characterId,stageBId);
  const isFlagshipShown=!!flagshipSrc&&(stageForm==='flagship'?true:stageForm==='standard'?false:stageBId?v.id===stageBId:flagshipReady);
  const stageVisual=resolveCharacterStageArt(characterId,{versionId:v.id,forceForm:isFlagshipShown?'flagship':'base'});
+ const [artUnavailable,explainArt]=useState(false);
+ const serial=useRef(0);
+ useEffect(()=>{serial.current++;explainArt(false);},[characterId,actor?.version]);
+ const tryForm=async(form:'standard'|'flagship'|'auto',versionId=v.id)=>{
+  const n=++serial.current;
+  const needed=form==='flagship'||form==='auto'&&versionId===stageBId;
+  const choice=resolveCharacterStageArt(characterId,{versionId,forceForm:needed?'flagship':'base'});
+  const ok=choice.src===stageVisual.src||await ensureArt(choice.src);
+  if(serial.current!==n)return;
+  explainArt(!ok);
+  if(ok){setPreviewVersionId(versionId);setStageForm(form);}
+ };
  const stageArtSrc=stageVisual.src;
  const stageWatermark=stageVisual.versionBadge;
  const silhouetteLock=isFlagshipShown&&!flagshipReady;
@@ -122,8 +135,9 @@ import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolve
       </div>
       <OrnamentDivider/>
       <p class="ui2-stage-bio">{characterProfiles[characterId]?.[english?1:0]}</p>
+      {artUnavailable&&<p role="status" class="ui2-card m7-art-note">{tr('离线中，联网后可加载该礼装。已保留当前外观。','Outfit unavailable offline. Keeping the current look until you reconnect.')}</p>}
       <div class="ui2-stage-controls">
-       {flagshipSrc&&<button aria-pressed={isFlagshipShown} onClick={()=>setStageForm(isFlagshipShown?'standard':'flagship')}><Icon name="spark"/><span>{isFlagshipShown?tr('标准形态','Standard form'):tr('旗舰形态','Flagship form')}</span></button>}
+       {flagshipSrc&&<button aria-pressed={isFlagshipShown} onClick={()=>void tryForm(isFlagshipShown?'standard':'flagship')}><Icon name="spark"/><span>{isFlagshipShown?tr('标准形态','Standard form'):tr('旗舰形态','Flagship form')}</span></button>}
        {characterId==='claude'&&<button aria-pressed={inverted} onClick={()=>setInverted(!inverted)}><Icon name="refresh"/><span>{tr('封号倒置视角','Inverted view')}</span></button>}
        {actor&&locate&&<button onClick={locate}><Icon name="pin"/><span>{tr('定位到场景','Locate')}</span></button>}
        {actor&&!sameScene&&!onExpedition&&<button class="primary" disabled={locked} onClick={()=>{void send({type:'campaign',action:'visit',id:actor.location}).then(ok=>{if(ok){close();closePanel();}});}}><Icon name="map"/><span>{tr(`前往${scene(actor.location)}`,`Visit ${scene(actor.location)}`)}</span></button>}
@@ -151,7 +165,7 @@ import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolve
        </select></label>
        <small>{tr('下次派遣生效。会议席与在途任务保持原位。','Applies on the next assignment. Meetings and active seats stay in place.')}</small>
        {rel.xp>=80&&<div class="button-row">{['builder','editor'].map((id,i)=><button key={id} aria-pressed={id===rel.expertise} disabled={locked||!!rel.expertise}
-         onClick={()=>void life('expertise',actor.id,id)}>{i?tr('审校 +5%','Review +5%'):tr('执行 +5%','Production +5%')}</button>)}<small>{tr('专精永久二选一','One permanent specialty')}</small></div>}
+         onClick={()=>void life('expertise',actor.id,id)}>{i?tr('审校覆盖 +5%','Review coverage +5%'):tr('执行 +5%','Production +5%')}</button>)}<small>{tr('专精永久二选一','One permanent specialty')}</small></div>}
       </section>}
       {activeTab==='vitals'&&actor&&rel&&(
        <div class="ui2-tab-pane">
@@ -283,7 +297,7 @@ import {FLAGSHIP_VERSION_BY_CHARACTER as stageBMap} from './art/portrait-resolve
         )}
 
         <div class="ui2-version-tabs" role="tablist" aria-label={tr('模型版本','Model versions')}>
-         {versions.map((item,i)=><button key={item.id} role="tab" aria-selected={v.id===item.id} onClick={()=>{setPreviewVersionId(item.id);setStageForm('auto');}}>
+         {versions.map((item,i)=><button key={item.id} role="tab" aria-selected={v.id===item.id} onClick={()=>void tryForm('auto',item.id)}>
           <b>{item.name}</b>
           <small>{actor?.version===item.id?tr('当前启用','Current'):p.unlocked.includes(item.id)?tr('已解锁','Unlocked'):i===0?tr('初始版本','Base'):tr('待研发','Research')}</small>
          </button>)}

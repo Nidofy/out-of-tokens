@@ -13,12 +13,17 @@ export function furnitureHitArea(kind:string,layer:'front'|'back'){
  return {contains(x:number,y:number){return boxes.some(([bx,by,w,h])=>x>=bx!&&x<=bx!+w!&&y>=by!&&y<=by!+h!);}};
 }
 
-/** Meeting neighbors can be 72 world units apart, including between two boards. */
-export function meetingHitBox(scale:number){
- const size=Math.min(70,Math.max(48,44/scale));
- return {x:-size/2,y:-48-size/2,width:size,height:size};
+/** Expand only the hit boxes at small scales. Move their centres away from
+ * the 72-unit seam between boards, leaving the illustrated seats untouched. */
+export function meetingHitBox(scale:number,worldX=0){
+ const size=Math.max(48,44/scale);
+ const edge=Math.abs(worldX-300),index=(edge-36)/84;
+ const pad=size+.6/scale;
+ const extra=Number.isInteger(index)&&index>=0&&index<=2?
+   Math.max(0,pad/2-36)+index*Math.max(0,pad-84):0;
+ return {x:Math.sign(worldX-300)*extra-size/2,y:-48-size/2,width:size,height:size};
 }
-export function meetingHitArea(scale:number){
- const b=meetingHitBox(scale);
- return actorBounds(b.x,b.y,b.width,b.height);
+export function meetingHitArea(scale:number,worldX:number){
+ const b=meetingHitBox(scale,worldX);
+ return {...actorBounds(b.x,b.y,b.width,b.height),bounds:b};
 }

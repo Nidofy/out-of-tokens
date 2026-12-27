@@ -83,6 +83,7 @@ export const actionErrors:Record<string,[string,string]>={
 
 const REASON_MAP:Record<string,readonly [string,string]>={
  ...actionErrors, ...officeErrors,
+ 'night-batch':['谷电批处理','Off-peak batch'],
  'demo-work':['制作样机','Building demo'],
  'contract-work':['执行合同工作','Working on commission'],
  'overtime':['夜间加班推进','Night overtime work'],

@@ -91,6 +91,7 @@ export function formatAdvanceDisplay(
  }
 
  const working=preview.working.map(f=>{
+  if(f.reason==='night-batch')return toFactRow(f,workLabel(jobs,f.jobId!,english,f)+' · '+resolveReasonCopy(f.reason,english)+' '+f.amount+' U · ¥'+(Math.round(f.amount!*5)/100).toFixed(2));
   const who=actorName(f.actorId);
   const j=f.jobId?` · ${workLabel(jobs,f.jobId,english,f)}`:'';
   return toFactRow(f,`${who}${j} · ${resolveReasonCopy(f.reason,english)}`);
@@ -161,6 +162,8 @@ export function formatAdvanceDisplay(
   subtitle=tr(`${preview.stops.length} 处算力预警停工`,`${preview.stops.length} capacity/quota stall`);
  }else if(reviewPendingIds.size>0){
   subtitle=tr(`${reviewPendingIds.size} 单待验收结算`,`${reviewPendingIds.size} ready for review`);
+ }else if(preview.working.some(f=>f.reason==='night-batch')){
+  subtitle=tr('机房深夜批处理','Off-peak batch');
  }else if(preview.working.length>0){
   subtitle=tr(`${preview.working.length} 项执行推进中`,`${preview.working.length} active worker pass`);
  }else if(preview.slot%4>=2){

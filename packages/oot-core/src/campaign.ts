@@ -59,13 +59,14 @@ export function tickCampaign(s: State) {
 }
 const actions = ['craft','equip','pin','fan','policy','develop','feature','expertise','tea', 'duo', 'chat-reply', 'project-start', 'project-next', 'visit', 'chat', 'gift', 'meal', 'study', 'recall', 'recruit', 'unlock', 'switch', 'train', 'align', 'software', 'hardware', 'chapter', 'story', 'subscribe', 'expedition', 'ending', 'endless', 'bid', 'challenge', 'accept-fallback', 'decline-fallback'];
 export function parseCampaign(v: Record<string, unknown>): Extract<Command, { type: 'campaign' }> {
-    if (v.action === 'accept-fallback' || v.action === 'decline-fallback') {
-        const valid = Reflect.ownKeys(v).length === 3 && ['type','action','id'].every(key => {
+    if (typeof v.action==='string' && ['pin','fan','policy','develop','equip','expertise','craft','feature','accept-fallback','decline-fallback'].includes(v.action)) {
+        const keys=['type','action','id'];
+        if(!['craft','feature','accept-fallback','decline-fallback'].includes(v.action))keys.push('target');
+        const valid = Reflect.ownKeys(v).length === keys.length && keys.every(key => {
             const prop = Object.getOwnPropertyDescriptor(v,key);
             return prop?.enumerable && 'value' in prop;
         });
-        if (!valid || typeof v.id !== 'string' || !v.id.trim()) throw Error('INVALID_CAMPAIGN_COMMAND');
-        return {type:'campaign',action:v.action,id:v.id};
+        if (!valid || typeof v.id !== 'string' || !v.id.trim() || keys.includes('target')&&(typeof v.target!=='string'||!v.target.trim())) throw Error('INVALID_CAMPAIGN_COMMAND');
     }
     check(typeof v.action === 'string' && actions.includes(v.action) && typeof v.id === 'string' && (v.target === undefined || typeof v.target === 'string'), 'INVALID_CAMPAIGN_COMMAND');
     return { type: 'campaign', action: v.action as Extract<Command, { type: 'campaign' }>['action'], id: v.id as string, ...(v.target === undefined ? {} : { target: v.target as string }) };

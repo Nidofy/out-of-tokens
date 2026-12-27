@@ -94,10 +94,10 @@ export function slotPoint(slot:string,chapter=0){const n=Number(slot.split('-')[
  if(slot.startsWith('server'))return {x:1740,y:635+n*200};
  return {x:215+n%2*245,y:(chapter===0?635:780)+Math.floor(n/2)*180};
 }
-export function officeCamera(width:number,height:number,zone:CameraZone,focus:OfficeFocus=null,zoom=1,pan:CameraPan=defaultCameraPan){
+export function officeCamera(width:number,height:number,zone:CameraZone,focus:OfficeFocus=null,zoom=1,pan:CameraPan=defaultCameraPan,chapter=0){
  // AI Village contract: overlays never reserve world space or move the camera.
  // Cover the entire viewport with the same transform for background and entities.
- const centers={overview:[960,540],'work-left':[770,730],'work-right':[1350,730],meeting:[1090,590],lounge:[330,700]} as const;
+ const centers={overview:[960,540],'work-left':[770,730],'work-right':[1350,730],meeting:chapter>0?[300,580] as const:[1090,590],lounge:[330,700]} as const;
  const z=clampZoom(zoom),base=focus?1.6:zone==='overview'||width<900?1:1.25;
  const scale=Math.max(width/1920,height/1080)*base*z,[cx,cy]=focus?[focus.x,focus.y]:centers[zone];
  const clamp=(n:number,min:number)=>Math.max(min,Math.min(0,n));
@@ -105,14 +105,14 @@ export function officeCamera(width:number,height:number,zone:CameraZone,focus:Of
  const px=Number.isFinite(pan?.x)?pan.x:0,py=Number.isFinite(pan?.y)?pan.y:0;
  return {scale,x:clamp(baseX+px,width-1920*scale),y:clamp(baseY+py,height-1080*scale),clip:{x:0,y:0,width,height}};
 }
-export function clampOfficePan(width:number,height:number,zone:CameraZone,focus:OfficeFocus,zoom:number,pan:CameraPan):CameraPan{
- const zero=officeCamera(width,height,zone,focus,zoom,defaultCameraPan),clamped=officeCamera(width,height,zone,focus,zoom,pan);
+export function clampOfficePan(width:number,height:number,zone:CameraZone,focus:OfficeFocus,zoom:number,pan:CameraPan,chapter=0):CameraPan{
+ const zero=officeCamera(width,height,zone,focus,zoom,defaultCameraPan,chapter),clamped=officeCamera(width,height,zone,focus,zoom,pan,chapter);
  return {x:clamped.x-zero.x,y:clamped.y-zero.y};
 }
-export function zoomOfficeCamera(width:number,height:number,zone:CameraZone,focus:OfficeFocus,zoom:number,pan:CameraPan,nextZoom:number,point={x:width/2,y:height/2}):{zoom:number;pan:CameraPan}{
- const z=clampZoom(nextZoom),old=officeCamera(width,height,zone,focus,zoom,pan),zero=officeCamera(width,height,zone,focus,z,defaultCameraPan);
+export function zoomOfficeCamera(width:number,height:number,zone:CameraZone,focus:OfficeFocus,zoom:number,pan:CameraPan,nextZoom:number,point={x:width/2,y:height/2},chapter=0):{zoom:number;pan:CameraPan}{
+ const z=clampZoom(nextZoom),old=officeCamera(width,height,zone,focus,zoom,pan,chapter),zero=officeCamera(width,height,zone,focus,z,defaultCameraPan,chapter);
  const wx=(point.x-old.x)/old.scale,wy=(point.y-old.y)/old.scale;
- return {zoom:z,pan:clampOfficePan(width,height,zone,focus,z,{x:point.x-wx*zero.scale-zero.x,y:point.y-wy*zero.scale-zero.y})};
+ return {zoom:z,pan:clampOfficePan(width,height,zone,focus,z,{x:point.x-wx*zero.scale-zero.x,y:point.y-wy*zero.scale-zero.y},chapter)};
 }
 export function idlePoint(index:number,count=4){
  if(count<=4){const pts=[{x:335,y:655},{x:490,y:655},{x:215,y:900},{x:430,y:900}] as const;return pts[index%4]!;}
@@ -165,9 +165,9 @@ export function jobFocus(view:GameView,id:string):OfficeFocus{
  const r=Object.values(view.office?.reservations??{}).find(r=>r.job===id),item=r&&view.office?.items.find(i=>i.id===r.item);
  if(!item?.slot)return null;const p=slotPoint(item.slot,view.campaign.chapter);return {x:p.x,y:p.y-110};
 }
-export function actorOutsideFrame(x:number,y:number,height:number,scale:number,offset:{x:number;y:number},width:number,viewportHeight:number){
+export function actorOutsideFrame(x:number,y:number,height:number,scale:number,offset:{x:number;y:number},width:number,viewportHeight:number,halfWidth=48){
  const cx=offset.x+x*scale,foot=offset.y+y*scale;
- return cx-48*scale<0||cx+48*scale>width||foot-height*scale<0||foot+26>viewportHeight;
+ return cx-halfWidth*scale<0||cx+halfWidth*scale>width||foot-height*scale<0||foot+26>viewportHeight;
 }
 
 export type WorkstationStage='idle'|'approach'|'seat'|'work'|'stand'|'depart';

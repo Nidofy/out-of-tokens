@@ -28,7 +28,13 @@ for(const row of legacySources.filter(row=>row.mapping===3)){
         const {state,baseSnapshot,converted}=await convertLegacyNode(c,text);
         const original=baseSnapshot.v2.fullState;
         assert.equal(hash(original),JSON.parse(text).stateHash);
-        assert.deepEqual(state.jobs,original.jobs);
+        const expected=structuredClone(original.jobs);
+        if(c.campaign.studio&&!original.campaign.studio){
+            const order=original.ledger.findIndex(r=>r.reason==='advance:0-0');
+            assert(order>=0);
+            Object.assign(expected[0],{credits:['qwen'],acceptedOrder:order});
+        }
+        assert.deepEqual(state.jobs,expected);
         assert.deepEqual(state.campaign.office.reservations,original.campaign.office.reservations);
         assert.deepEqual(restore(c,converted).state,state);
         const file='harness/m7/source-'+row.sourceEngine+'.json';

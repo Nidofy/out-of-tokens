@@ -1,0 +1,44 @@
+ ❯ apps/sim-cli/m7-activation.test.ts (8 tests | 1 failed) 463ms
+   × verifies the original city game in its own worker, including seats, RNG and unpaid advances 393ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/sim-cli/m7-activation.test.ts > verifies the original city game in its own worker, including seats, RNG and unpaid advances
+AssertionError: expected [ { id: '0-0', …(22) }, …(4) ] to deeply equal [ { id: '0-0', …(20) }, …(4) ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,13 @@
+  [
+    {
++     "acceptedOrder": 0,
+      "advance": 273.9,
+      "clarifyingUntil": 0,
++     "credits": [
++       "qwen",
++     ],
+      "deadline": 6,
+      "defects": 0,
+      "duration": 8,
+      "hidden": 0,
+      "id": "0-0",
+
+ ❯ apps/sim-cli/m7-activation.test.ts:35:26
+     33|     expect(a.state.rng).toEqual(old.rng);
+     34|     expect(a.state.cash).toBe(old.cash);
+     35|     expect(a.state.jobs).toEqual(old.jobs);
+       |                          ^
+     36|     expect(a.state.campaign!.office!.reservations).toEqual(old.campaig…
+     37|     expect(a.converted).toBe(b.converted);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 109 passed (110)
+      Tests  1 failed | 1008 passed (1009)
+   Start at  21:22:23
+   Duration  46.47s (transform 4.59s, setup 0ms, import 31.73s, tests 130.27s, environment 8ms)
+
+[ELIFECYCLE] Test failed. See above for more details.
+[ELIFECYCLE] Command failed with exit code 1.

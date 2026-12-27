@@ -258,9 +258,10 @@ export function kitFactors(s:State,j:JobFrame,m:Member){
     const rest=p?.studio?.restMonday!==undefined&&s.absoluteSlot-p.studio.restMonday<2;
     const single=policy(s,'solo')&&m.role==='worker'&&j.team.filter(m=>m.role==='worker').length===1;
     const expert=p?.relations[m.character]?.expertise;
-    const expertise=(m.role==='worker'&&expert==='builder')||(m.role==='reviewer'&&expert==='editor');
+    const expertise=m.role==='worker'&&expert==='builder';
+    const coverage=m.role==='reviewer'&&expert==='editor'?1.05:1;
     const output=(warm?1.2:fast?1.18:1)*(onboarding?.85:1)*(rest?1.1:1)*(afternoon(s)?1.07:1)*(single?1.05:1)*(expertise?1.05:1);
-    return {kit,context,output,price:(1-context)*(kit==='dsh'?.88:kit==='codex'?1.1:1),speed:kit==='antigravity'?.15:0};
+    return {kit,context,output,coverage,price:(1-context)*(kit==='dsh'?.88:kit==='codex'?1.1:1),speed:kit==='antigravity'?.15:0};
 }
 export function teamFactors(s:State,j:JobFrame,planner?:string){
     const management=!!s.campaign?.software.includes('management');
