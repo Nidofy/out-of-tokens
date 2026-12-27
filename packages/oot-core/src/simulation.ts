@@ -169,14 +169,36 @@ function resolve(s: State, c: Content, events: DomainEvent[], multiplier = 1, ta
     resolveMarket(s,c,events);
     events.push({ type: 'SlotResolved', message: `进入时段 ${s.absoluteSlot}` });
 }
+// Legacy commands also have to survive the JSON log. Inspect descriptors, never
+// execute getters. A team or office layout is at most two levels below the root.
+function dataFields(value:unknown,depth=0):boolean {
+    if(value===null||value===undefined||typeof value==='string'||typeof value==='boolean')return true;
+    if(typeof value==='number')return Number.isFinite(value);
+    if(typeof value!=='object'||depth>3)return false;
+    const list=Array.isArray(value),keys=Reflect.ownKeys(value),proto=Object.getPrototypeOf(value);
+    if(list){
+        if(proto!==Array.prototype||keys.length!==value.length+1||
+            keys.some((k,i)=>k!==(i===value.length?'length':String(i))))return false;
+    }else if(proto!==null&&proto!==Object.prototype)return false;
+    return keys.every(k=>{
+        if(list&&k==='length')return true;
+        const d=Object.getOwnPropertyDescriptor(value,k);
+        return typeof k==='string'&&!!d?.enumerable&&'value' in d&&dataFields(d.value,depth+1);
+    });
+}
 function parse(input: unknown): Command {
     requireRule(typeof input === 'object' && input !== null && !Array.isArray(input), 'INVALID_COMMAND');
     const v = input as Record<string, unknown>;
-    const t = v.type;
+    const tag=Object.getOwnPropertyDescriptor(v,'type');
+    requireRule(tag?.enumerable&&'value' in tag,'INVALID_COMMAND');
+    const t:unknown = tag.value;
     if(t==='staff')return parseStaff(v);
     if (t === 'city') return parseCity(v);
     requireRule(typeof t === 'string' && ['seal','reset-audit','deep-scan','office', 'scope', 'campaign', 'overtime', 'restart', 'loan', 'repay', 'advance', 'choose', 'buy', 'accept', 'reject', 'deliver', 'rework', 'clarify', 'respond', 'assign'].includes(t), 'UNSUPPORTED_COMMAND');
     if (t === 'campaign') return parseCampaign(v);
+    const malformed=t==='deep-scan'||t==='seal'||t==='reset-audit'?'INVALID_HANDOVER':
+        t==='deliver'?'INVALID_LESSON':t==='assign'?'INVALID_MEMBER':t==='office'?'INVALID_OFFICE':'INVALID_COMMAND';
+    requireRule(dataFields(v),malformed);
     if (t === 'office') return parseOffice(v);
     if (t === 'overtime') {
         requireRule(typeof v.character === 'string', 'INVALID_ACTOR');

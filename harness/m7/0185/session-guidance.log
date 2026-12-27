@@ -1,0 +1,26 @@
+AssertionError: INVALID_OFFICE: expected 'INVALID_OFFICE' to match /[\u4e00-\u9fff]/
+
+- Expected:
+/[\u4e00-\u9fff]/
+
++ Received:
+"INVALID_OFFICE"
+
+ ❯ apps/sim-cli/review-m05.test.ts:163:37
+    161|     const codes = [...new Set([...source.matchAll(/'([A-Z][A-Z_]+)'/g)…
+    162|     for (const code of codes)
+    163|         expect(explain(code), code).toMatch(/[\u4e00-\u9fff]/);
+       |                                     ^
+    164|     const c = loadContent(), s = createInitialState(c);
+    165|     const before = hash(s);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 111 passed (112)
+      Tests  1 failed | 1035 passed (1036)
+   Start at  23:24:50
+   Duration  50.11s (transform 4.02s, setup 0ms, import 33.70s, tests 140.08s, environment 9ms)
+
+[ELIFECYCLE] Test failed. See above for more details.
+[ELIFECYCLE] Command failed with exit code 1.

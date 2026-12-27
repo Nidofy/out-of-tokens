@@ -1,6 +1,6 @@
 import { suggestAssignmentsFromSnapshot } from './suggestions.js';
 import { projectCity, previewCity, ExperienceProjection, rebuildExperience } from './experience-projection.js';
-import { createInitialState, dispatchCommand, getViewModel, weekConflict, compareOffice, forecastAssignment, activityEffects, previewPeriod, explainCapacity, explainDuos, explainMoney } from 'oot-core';
+import { createInitialState, checkedCommand, dispatchCommand, getViewModel, weekConflict, compareOffice, forecastAssignment, activityEffects, previewPeriod, explainCapacity, explainDuos, explainMoney } from 'oot-core';
 import type { Command, Content, DomainEvent, State, Member } from 'oot-core';
 import { saveBrowser, restoreBrowser, migrateSaveBrowser, applyMigrationSnapshot } from 'oot-persistence/browser';
 import type { MigrationSnapshot } from 'oot-persistence/browser';
@@ -77,10 +77,13 @@ export class GameSession implements ExperienceSession, CityExperience {
         events: DomainEvent[];
     } {
         if (this.commandsLocked) return { error: 'SESSION_SWITCHING', events: [] };
-        // Inspect all own keys before structuredClone can erase symbols or hidden fields.
-        const result = dispatchCommand(this.state, command, this.content);
+        // Store exactly the detached, validated command that we dispatch. A second
+        // read of caller-owned fields can change or erase part of the replay.
+        let captured:Command;
+        try { captured=checkedCommand(this.state,command,this.content); }
+        catch(error){return {events:[],error:error instanceof Error?error.message:'INVALID_COMMAND'};}
+        const result = dispatchCommand(this.state, captured, this.content);
         if (!result.error) {
-            const captured = structuredClone(command);
             this.experience.observe(this.state,result,captured,this.content);
             this.state = result.state;
             if (result.events.some(e => e.type === 'Restarted')) this.lineage = globalThis.crypto.randomUUID();

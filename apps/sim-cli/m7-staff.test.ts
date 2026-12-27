@@ -38,6 +38,28 @@ function base(...others:string[]){
 const energy=(s:State,id:string)=>s.actors.find(a=>a.id===id)!.energy;
 const duty=(s:State)=>s.campaign!.duty!;
 
+it('rejects lossy session commands without contaminating a later export or replay',async()=>{
+    const session=new GameSession(c,seed);
+    const hidden=(field:string,cmd:Command)=>Object.defineProperty(cmd,field,{enumerable:false});
+    const getter=Object.defineProperty({},'type',{get:()=>{throw Error('should not read the getter');},enumerable:true});
+    for(const cmd of [hidden('type',{type:'advance'}),Object.create({type:'advance'}),getter]){
+        expect(session.send(cmd).error).toBe('INVALID_COMMAND');
+    }
+    expect(session.checkpointSnapshot().input.commands).toEqual([]);
+    expect(session.send(accept).error).toBeNull();
+    const worker=m('qwen');
+    const bad=[Object.defineProperty({...worker},'mode',{enumerable:false}),
+        Object.assign(Object.create({mode:'local'}),{character:'qwen',role:'worker'})];
+    for(const item of bad)expect(session.send({...assign,team:[item]}).error).toBe('INVALID_MEMBER');
+    expect(session.send({...assign,team:[worker]}).error).toBeNull();
+    worker.mode='cloud';
+    expect(session.send({type:'advance'}).error).toBeNull();
+    const raw=await session.exportSave(),restored=new GameSession(c);
+    await restored.importSave(raw);
+    expect(restored.view).toEqual(session.view);
+    expect(restore(c,raw).state).toEqual(session.workerSnapshot().state);
+    expect(JSON.parse(raw).commands).toEqual([accept,{...assign,team:[m('qwen')]},{type:'advance'}]);
+});
 it('keeps capacity, family and invitation identity independent of the active version and desk count',()=>{
     const s=base('gpt',sol,'claude_opus','gemini_neon','claude','minimax','seedance');
     expect([0,1,2,3,4].map(dutyLimit)).toEqual([4,6,9,12,12]);
