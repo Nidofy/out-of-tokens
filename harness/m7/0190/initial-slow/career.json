@@ -1,0 +1,64 @@
+{
+  "seed": 710011,
+  "gear": {
+    "cmd": {
+      "type": "campaign",
+      "action": "equip",
+      "id": "gpt_sol",
+      "target": "none"
+    },
+    "xp": 0,
+    "error": "KIT_LEVEL"
+  },
+  "proofs": [
+    {
+      "match": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "boss",
+        "tier": "quick",
+        "team": [
+          "bluewhale",
+          "llama",
+          "mistral"
+        ]
+      },
+      "play": {
+        "type": "arena",
+        "action": "play",
+        "id": "710011-1-cup-2",
+        "move": "greed"
+      },
+      "wipe": true,
+      "after": [
+        "710011-1-cup-2"
+      ]
+    },
+    {
+      "match": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "boss",
+        "tier": "quick",
+        "team": [
+          "bluewhale",
+          "llama",
+          "mistral"
+        ]
+      },
+      "play": {
+        "type": "arena",
+        "action": "play",
+        "id": "710011-2-cup-2",
+        "move": "greed"
+      },
+      "wipe": true,
+      "after": [
+        "710011-2-cup-2"
+      ]
+    }
+  ],
+  "album": [
+    "710011-1-cup-2"
+  ]
+}
