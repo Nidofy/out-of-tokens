@@ -34,8 +34,7 @@ const next=async(page,slot,g)=>{
     }
     throw Error('Auto slot not updated for '+g.state.campaign.career.origin);
 };
-async function testSwitch(lab){
-    const deck=[game(seed),draft('star'),draft('audit'),draft('spectrum')];
+async function testSwitch(lab,deck=[game(seed),draft('star'),draft('audit'),draft('spectrum')]){
     const rows=deck.map((g,i)=>row(i?'manual-'+i:'auto',g.snapshot()));
     const v=await tab(lab,{rows});
     const {page,errors,warnings}=v;
@@ -81,6 +80,6 @@ async function archive(lab){
         assert.deepEqual(errors,[]);assert.deepEqual(warnings,[]);
     }finally{await v.close();}
 }
-await browserLab(async lab=>{await testSwitch(lab);await archive(lab);});
+await browserLab(async lab=>{await testSwitch(lab);await testSwitch(lab,[draft('spectrum'),draft('rescue')]);await archive(lab);});
 store(out+'/cross-origin.json',report);
 console.log(report.loads.map(x=>[x.origin,x.delta.length]),report.jade.hash);

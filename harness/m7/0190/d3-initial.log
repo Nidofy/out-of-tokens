@@ -1,0 +1,31 @@
+First route scan, before extending the diagonal and moving the intercept exit.
+Name / starting place / cut / edge / dash. Values are home,opponent,rank.
+pincer.four.b.2 52/72/3 96/98/2 57/98/3
+pincer.four.m.2 57/74/2 98/98/2 81/98/2
+pincer.duel.b.2 57/76/2 96/103/2 57/103/2
+pincer.duel.m.2 61/78/2 98/103/2 104/103/1
+lanes.four.b.2 53/79/4 83/93/2 70/93/3
+lanes.four.m.2 56/78/4 85/93/2 112/93/1
+lanes.duel.b.2 64/75/2 83/100/2 90/100/2
+lanes.duel.m.2 67/78/2 85/100/2 135/100/1
+bowl.four.b.1 54/88/4 83/80/1 63/80/4
+bowl.four.m.1 58/88/4 85/80/1 93/80/1
+bowl.duel.b.1 56/71/2 83/88/2 69/88/2
+bowl.duel.m.1 59/74/2 85/88/2 116/88/1
+
+First narrow-screen result, rotation extended beyond the group width.
+boss-390 [] [] Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'arena-faces'
++ ]
+- []
+
+Vertical overflow before compacting the award panel.
+machine-greed-390-still 17 0 10 0 0 0
+partners-combo-1280-full 15345 500 0 209 0 0
+machine-greed-1280-full 15343 0 10 209 0 0
+
+First two-season attempt, before checking the final evening roster.
+AssertionError [ERR_ASSERTION]: [{"type":"campaign","action":"meal","id":"qwen"},106,"ACTOR_BUSY"]

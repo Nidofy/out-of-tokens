@@ -38,5 +38,5 @@ export {currentLead} from './city/leads.js';
 export {familyFor} from './city/assets.js';
 
 export {affinityStage,availableCompute} from './m7-life.js';
-export type {ArenaCommand,ArenaRules,ArenaState,CupRules,Rider,Cup,Tier,Match,Move,Outcome,Replay as ArenaReplay,Team as ArenaTeam,Player as ArenaPlayer,Bridge,BridgeEnd,Soccer,SoccerEnd,Shape,Weather,Bill as ArenaBill} from './arena/types.js';
+export type {ArenaCommand,ArenaRules,ArenaState,CupRules,Rider,Cup,Tier,Match,Move,Outcome,Replay as ArenaReplay,Team as ArenaTeam,Player as ArenaPlayer,Bridge,BridgeEnd,Soccer,SoccerEnd,Shape,Weather,Tron,TronEnd,Circuit,RaceFormat,Formation,Tactics,TacticsEnd,Boss,BossEnd,RaidBeat,Bill as ArenaBill} from './arena/types.js';
 export {arenaView} from './arena/state.js';

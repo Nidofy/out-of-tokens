@@ -2,6 +2,8 @@ import type {Content,State} from '../model.js';
 import {balance,liquidCash} from '../economy.js';
 import {availableCompute} from '../m7-life.js';
 import {availability} from '../city/availability.js';
+import {equipped} from '../studio.js';
+import {effectiveVersion} from '../campaign.js';
 import {onDuty} from '../staff.js';
 import type {Bill,Fee,Rider} from './types.js';
 const round=(n:number)=>Math.round(n*100)/100;
@@ -33,6 +35,9 @@ export function feeBill(s:State,c:Content,fee:Fee,ticket:boolean):Bill {
         purchased>s.purchased?'cloud':local>availableCompute(s)?'local':null;
     return {...fee,cost,quota,purchased,local,electricity,monday,blocked};
 }
+export const leads=(s:State,id:string,reason:number)=>reason>=8||s.jobs.some(j=>
+    ['working','pre-review','hotspot','waiting','review'].includes(j.status)&&
+    j.team.some(m=>m.character===id&&m.role==='planner'));
 export function players(s:State,c:Content):Rider[]{
     return s.actors.filter(a=>onDuty(s,a.id)).map(a=>{
         // A daytime assignment keeps its desk and roster lock. At dusk only
@@ -41,7 +46,8 @@ export function players(s:State,c:Content):Rider[]{
         const activity=s.campaign?.evening;
         const owner=activity?.slot===s.absoluteSlot?activity.uses[a.id]:null;
         const trip=s.campaign?.finale?.expeditions.some(t=>t.actor===a.id&&t.until>s.absoluteSlot);
-        return {id:a.id,energy:a.energy,busy:trip?'expedition':check.legal?null:check.reason,
+        return {id:a.id,energy:a.energy,kit:equipped(s,a.id)??null,
+            planner:leads(s,a.id,effectiveVersion(s,c,a).skills.reason),busy:trip?'expedition':check.legal?null:check.reason,
             owner:trip?'expedition':owner??check.owner??null};
     });
 }

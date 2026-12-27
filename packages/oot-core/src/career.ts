@@ -1,4 +1,6 @@
 import type {Content,State,CampaignState,Relation} from './model.js';
+import {copyTree} from './city/clone.js';
+import type {HallAlbum} from './arena/types.js';
 import type {Ending} from './finale.js';
 import {exact} from './staff.js';
 
@@ -14,7 +16,7 @@ export interface Graduation {
 export interface Career {
     runId:string;origin:OriginId;iron:boolean;graduationPeak?:number;chronicle:Graduation[];
     gallery:{cast:string[];stories:string[];souvenirs:string[];projects:string[];
-        versions:string[];duos:string[];messages:string[];jadeSpeakers?:string[];plugins:Record<string,number>;outfits:string[];trophies:string[];stamp:boolean};
+        versions:string[];duos:string[];messages:string[];jadeSpeakers?:string[];plugins:Record<string,number>;outfits:string[];trophies:string[];album?:HallAlbum;stamp:boolean};
 }
 export type CareerCommand={type:'career';action:'graduate';origin:OriginId;iron:boolean};
 
@@ -75,6 +77,7 @@ function collect(s:State){
             p.duty?.dragonChat?[p.duty.dragonChat]:[])}:{}),
         stamp:old.stamp||!!p.libraryStamp,plugins,
         outfits:union(old.outfits,[...(p.duty?.dragon||p.duty?.dragonChat?['gpt_astra_dragon']:[]),...(p.duty?.academy??[]).map(id=>id+'_academy')]),
+        ...(p.arena||old.album?{album:copyTree({...p.arena?.album,...old.album})}:{}),
         trophies:union(old.trophies,[...(p.finale?.challengeWins.map(week=>'week-'+week)??[]),...(p.arena?.prizes??[])])
     };
 }

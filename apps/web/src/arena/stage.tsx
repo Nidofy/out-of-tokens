@@ -2,9 +2,14 @@ import {useEffect,useState} from 'preact/hooks';
 import type {ArenaReplay,Match} from 'oot-core';
 import type {GameView} from 'oot-platform';
 import {BridgeBoard} from './bridge.js';
+import {CircuitBoard} from './circuit.js';
+import {PaperBoard} from './paper.js';
+import {RaidBoard} from './raid.js';
 import {Football} from './soccer.js';
 import {MedalFace,portrait,Token} from './look.js';
-import {alertLine,label,outcome,receipt,rivalName,sign,title,type T} from './copy.js';
+import {Unmask} from './season.js';
+import {runningScore} from './timeline.js';
+import {alertLine,tacticName,outcome,receipt,rivalName,sign,title,type T} from './copy.js';
 import {callSign} from '../career.js';
 
 export type BoardProps={match:Match;view:GameView;t:T;seconds?:number;result?:ArenaReplay};
@@ -23,23 +28,31 @@ export function Field({match,view,t,seconds=0,result:r}:BoardProps){
                 face={done&&r.won?'happy':done?'flustered':'focused'}/>)}</div>
         </>}
         {b.cup==='soccer'&&<Football board={b} match={match} end={end?.cup==='soccer'?end:undefined} seconds={seconds} view={view}/>}
+        {b.cup==='tron'&&<CircuitBoard board={b} match={match} end={end?.cup==='tron'?end:undefined} seconds={seconds} view={view}/>}
+        {b.cup==='tactics'&&<PaperBoard board={b} match={match} end={end?.cup==='tactics'?end:undefined} seconds={seconds} view={view}/>}
+        {b.cup==='boss'&&<RaidBoard board={b} match={match} end={end?.cup==='boss'?end:undefined} seconds={seconds} view={view}/>}
         {cheering&&<div class="arena-cheer" style={{transform:'translateX('+(42-seconds*15)+'%)'}}>
             <span>{t('稳住！','Steady!')}</span>
             {seconds>=1.3&&<span>{t('看好右边！','Watch the right!')}</span>}
         </div>}
         {cut&&<div class="arena-cut" style={{transform:'translateX('+(-112*(1-Math.min(1,(seconds-4)*5)))+'%)'}}>
             <img src={portrait(lead)} alt=""/>
-            <div><small>{callSign(lead.id)}</small><strong>{label(r.end.move,t)}</strong></div>
+            <div><small>{callSign(lead.id)}</small><strong>{tacticName(r.end.move,r.match.board,t)}</strong></div>
         </div>}
         {done&&<span class="arena-stamp" data-win={r.won}>{outcome(r,t)}</span>}
     </div>;
 }
-export function Score({match,result,t}:{match:Match;result?:ArenaReplay|undefined;t:T}){
-    const b=match.board,m=result?.end??b;
-    return <div class="arena-score">
+export function Score({match,result,t,seconds=0}:{match:Match;result?:ArenaReplay|undefined;t:T;seconds?:number}){
+    const b=match.board,m=runningScore(match,result,seconds);
+    const other=b.cup==='boss'?t('首领','Boss'):b.cup==='tron'?t('最强对手','Best rival'):rivalName(match.rival,t);
+    const detail=b.cup==='tron'&&result&&seconds>=5?
+        (m.home===m.away?t('同分','Tied'):m.home>m.away?t('领先 ','Lead ')+ (m.home-m.away):t('距榜首 ','Gap ')+(m.away-m.home)):
+        b.cup==='tactics'&&result?.end.cup==='tactics'&&seconds>=5?
+            (result.end.swapped?t('敌方换阵','They switched'):t('敌方未换阵','Formation held')):alertLine(match,t);
+    return <div class="arena-score" data-score={m.home+'-'+m.away}>
         <span><small>{t('本队','Studio')}</small><strong>{m.home}</strong></span>
-        <div><b>{title(b.cup,t)}</b><small>{alertLine(match,t)}</small></div>
-        <span><small>{rivalName(match.rival,t)}</small><strong>{m.away}</strong></span>
+        <div><b>{title(b.cup,t)}</b><small>{detail}</small></div>
+        <span><small>{other}</small><strong>{m.away}</strong></span>
     </div>;
 }
 export function CausalLine({r,t}:{r:ArenaReplay;t:T}){
@@ -71,13 +84,13 @@ export function FrameStory({r,t,view,still,exit}:{r:ArenaReplay;t:T;view:GameVie
     const step=seconds<4?0:seconds<5?1:seconds<12?2:3;
     const names=[t('开局','Opening'),t('变招','Tactic'),t('执行','Play'),t('定格','Finish')];
     const options={match,t,view,result:r};
-    return <div class="arena-film" data-stage={still?'still':step}>
-        <Score match={match} t={t} result={done?r:undefined}/>
-        {still?<div class="arena-strip">{[1.6,4.6,14].map((ms,i)=>
+    return <div class="arena-film" data-finished={seconds>=15} data-match={match.board.cup} data-stage={still?'still':step}>
+        <Score match={match} t={t} result={r} seconds={seconds}/>
+        {still?<div class="arena-strip">{[3.9,4.6,14].map((ms,i)=>
             <figure key={i}>
                 <Field {...options} seconds={ms}/>
                 <figcaption><b>0{i+1}　{names[i===2?3:i]}</b>
-                    <span>{i===0?match.board.home+' – '+match.board.away:i===1?label(r.end.move,t):r.end.home+' – '+r.end.away}</span>
+                    <span>{i===0?match.board.home+' – '+match.board.away:i===1?tacticName(r.end.move,r.match.board,t):r.end.home+' – '+r.end.away}</span>
                 </figcaption>
             </figure>)}</div>:
             <div class="arena-theater">
@@ -89,7 +102,7 @@ export function FrameStory({r,t,view,still,exit}:{r:ArenaReplay;t:T;view:GameVie
             </div>}
         <div class="arena-film-foot">
             {done?<CausalLine r={r} t={t}/>:<p class="arena-comment">
-                <b>{names[step]}</b> · {step===0?alertLine(match,t):label(r.end.move,t)}
+                <b>{names[step]}</b> · {step===0?alertLine(match,t):tacticName(r.end.move,r.match.board,t)}
             </p>}
             {!still&&seconds<15&&<button type="button" data-skip-arena onClick={()=>setSkip(true)}>{t('跳过','Skip')}</button>}
             {seconds>=15&&<div class="arena-foot-actions">
@@ -97,5 +110,6 @@ export function FrameStory({r,t,view,still,exit}:{r:ArenaReplay;t:T;view:GameVie
                 <button class="primary" type="button" data-arena-finish onClick={exit}>{t('荣誉柜','Honors')}</button>
             </div>}
         </div>
+        {seconds>=15&&r.end.cup==='boss'&&<Unmask r={r} view={view} t={t}/>}
     </div>;
 }

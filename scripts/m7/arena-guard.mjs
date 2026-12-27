@@ -34,6 +34,7 @@ async function debt(lab){
         assert(await advanceBtn.isDisabled());
         const why=await advanceBtn.innerText();
         assert.match(why,/返回擂台/);
+        await page.getByText('已报名，经营时钟暂停。',{exact:true}).first().waitFor();
         await screenshot(page,'halftime-lock');
         await page.locator('[data-arena-chip]').click();
         await halfReady(page);
@@ -87,7 +88,9 @@ async function goals(lab,pair){
             const tally=i===0?(pair?'1-0':'0-1'):pair?'1-1':'0-2';
             await svg.locator('[data-tally="'+tally+'"]').waitFor();
             assert.equal(shot,i===0&&pair?'home':'away');
-            shots.push({shot,tally});
+            const hud=await page.locator('.arena-score').getAttribute('data-score');
+            assert.equal(hud,pair?(i===0?'2-0':'2-1'):(i===0?'1-1':'1-2'));
+            shots.push({shot,tally,hud});
             await screenshot(page,key+'-goal-'+i);
         }
         await page.locator('[data-arena-finish]').waitFor();

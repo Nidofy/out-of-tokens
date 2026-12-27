@@ -114,7 +114,7 @@
  transform:rotate(7deg);border-radius:8px;background:#fff4ceea;color:#9a321f;font-weight:900;letter-spacing:.06em;font-size:4.4cqw;line-height:1.36;padding:0 1.5cqw}
 .arena-stamp[data-win=true]{color:#146451}
 .arena-film{display:grid;gap:10px}
-.arena-theater{width:min(100%,calc((100dvh - 298px)*16/9));min-width:min(100%,480px);margin:0 auto}
+.arena-theater{width:min(100%,calc((100dvh - 314px)*16/9));min-width:min(100%,480px);margin:0 auto}
 .arena-timeline{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px;position:relative;margin-top:7px;padding-top:5px;text-align:center}
 .arena-timeline span[data-at=true]{color:var(--mint);font-weight:800}
 .arena-timeline::before,.arena-timeline i{position:absolute;left:0;top:0;height:4px;background:var(--line);border-radius:8px;width:100%}
@@ -221,3 +221,90 @@
  .arena-account small{font-size:11.5px}
 }
 .studio-app .arena-shell .arena-score>span>small{color:#fff6dd}
+
+/* Seasonal play, hall and post-match photographs */
+.arena-cups[data-one=true]{grid-template-columns:1fr}
+.arena-format,.arena-info,.arena-quarter,.arena-portrait-row,.arena-unmask-top,.arena-aurora{display:flex;align-items:center;gap:10px}
+.arena-format button{flex:1 1 0}
+.arena-info{background:var(--veil);padding:10px 12px;border-radius:12px;flex-wrap:wrap;gap:6px 12px;justify-content:space-between}
+.arena-info small{flex:1 0 100%}
+.arena-info b,.arena-info span{font-size:13px}
+.arena-info b{color:var(--mint)}
+.arena-quarter,.arena-unmask-top{background:radial-gradient(circle at 80% 105%,#99543d,transparent 55%),linear-gradient(125deg,#1c3940,#3e2d49);
+ border:2px solid #d5a760;color:#ffedc5;border-radius:14px;overflow:hidden;padding:0 10px}
+.arena-quarter img,.arena-host{width:20%;max-width:111px;height:100px;object-fit:contain;align-self:flex-end;object-position:center bottom}
+.arena-quarter div,.arena-unmask-top div,.arena-photo span,.arena-portrait-row p{display:grid;gap:4px}
+.studio-app .arena-quarter small,.studio-app .arena-unmask-top small{color:#fff5dc}
+.arena-quarter b,.arena-unmask-top b{font-size:18px;color:#ffdf93}
+.arena-unmask{max-width:710px;width:100%;margin:auto;border-radius:15px;background:var(--veil);overflow:hidden}
+.arena-unmask-top{justify-content:space-evenly}
+.arena-unmask-top .arena-reveal{width:20%;height:118px;object-fit:cover;object-position:center 13%;margin:0 -3% 0 0;align-self:flex-end}
+.arena-unmask-top div{max-width:46%;line-height:1.2}
+.arena-portrait-row{justify-content:space-evenly;padding:10px}
+.arena-portrait-row .arena-faces{flex:none}
+.arena-portrait-row p{line-height:1.2;text-align:right}
+.arena-portrait-row p b{color:var(--mint)}
+.arena-unmask[data-wipe=true] .m7-pawn:nth-child(1){transform:rotate(-14deg)}
+.arena-unmask[data-wipe=true] .m7-pawn:nth-child(3){transform:rotate(12deg)}
+.studio-app .arena-room button.arena-photo{justify-content:flex-start;gap:10px;text-align:left;background:var(--veil)}
+.arena-photo img,.arena-aurora img{width:58px;height:58px;object-fit:contain}
+.arena-aurora img,.studio-app .m7-grid article img[data-aurora=true]{border:3px solid #da9e36;border-radius:13px;outline:1px solid #86561a;
+ background:linear-gradient(150deg,#fef6c6,#72d2bc,#9264cb);box-shadow:inset 0 0 0 2px #ffed99,0 1px 7px #b56c21a1}
+.arena-shelf{grid-template-columns:repeat(3,1fr)}
+.arena-shelf img{height:82px}
+.arena-shelf>div b{font-size:13px}
+.arena-room .arena-field .arena-car,.arena-room .arena-field .arena-car .m7-pawn{width:11cqw}
+.arena-room .arena-field .banner-token,.arena-room .arena-field .banner-token .m7-pawn{width:13cqw}
+.arena-room .arena-field .raid-pin,.arena-room .arena-field .raid-pin .m7-pawn{width:13cqw}
+.arena-field .arena-automaton{position:absolute;transform:translate(-50%,-50%);width:39cqw;height:37cqw;object-fit:contain}
+.arena-field .arena-automaton.fallen{transform:translate(-50%,-50%) rotate(17deg)}
+.arena-field .raid-pin.fallen{transform:translate(-50%,-65%) rotate(-37deg)}
+.arena-field[data-cup=boss] .arena-cut{top:21%;left:20%;height:18%;width:45%}
+.arena-field[data-cup=boss] .arena-cut strong{font-size:2.7cqw}
+.arena-field[data-cup=boss] .arena-cut small{font-size:2.2cqw}
+.arena-room .arena-monogram{display:grid;place-items:center;aspect-ratio:1;border:2px solid #ddb875;border-radius:50%;color:#ffe2a0;
+ font-weight:bold;min-width:54px;margin:0 8px;background:#2e2e48;text-transform:uppercase}
+.arena-portrait-row .arena-faces{padding:0 10px 0 16px}
+.arena-portrait-row .arena-faces .m7-pawn{margin-top:-7px}
+.arena-field[data-cup=boss] .arena-cheer{top:74%;left:25%}
+.arena-field[data-cup=boss] .arena-stamp{top:auto;bottom:8%;right:41%;font-size:4cqw}
+.arena-field[data-cup=tron] .arena-cut{top:40%}
+.arena-field[data-cup=tron] .arena-stamp{top:39%;right:29%;font-size:4cqw}
+.arena-field[data-cup=tactics] .arena-cut{width:54%}
+.arena-field[data-cup=tactics] .arena-stamp{right:36%;top:9%}
+@media(max-width:730px){
+ .arena-quarter,.arena-unmask-top{gap:5px;padding:5px}
+ .arena-quarter img,.arena-host{height:72px}
+ .arena-quarter b,.arena-unmask-top b{font-size:15px}
+ .arena-unmask-top .arena-reveal{height:88px;width:26%}
+ .arena-unmask-top .arena-host:last-child{display:none}
+ .arena-unmask-top div{max-width:50%}
+ .arena-room .arena-portrait-row .m7-pawn{width:44px;margin-top:0}
+ .arena-portrait-row{padding:5px 9px 7px}
+ .arena-portrait-row p{font-size:12px;text-wrap:balance}
+ .arena-shelf{padding:9px}
+ .arena-shelf img{height:71px}
+ .arena-info{padding:6px 9px;gap:3px 9px}
+ .arena-info b,.arena-info span,.arena-room .arena-info small{font-size:12px}
+}
+@media(max-width:540px){
+ .arena-film[data-match=boss] .arena-strip figure{grid-template-columns:minmax(0,60%) minmax(0,40%)}
+ .arena-film[data-match=boss] .arena-strip figcaption{padding-inline:11px}
+}
+
+@media(min-width:840px){
+ .arena-film[data-finished=true][data-match=boss][data-stage="3"]{
+   grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);
+   grid-template-areas:"head head" "fight prize" "receipt receipt";
+   gap:16px;align-items:center
+ }
+ .arena-film[data-finished=true][data-match=boss][data-stage="3"]>.arena-score{grid-area:head}
+ .arena-film[data-finished=true][data-match=boss][data-stage="3"]>.arena-theater{grid-area:fight;min-width:0}
+ .arena-film[data-finished=true][data-match=boss][data-stage="3"]>.arena-unmask{grid-area:prize}
+ .arena-film[data-finished=true][data-match=boss][data-stage="3"]>.arena-film-foot{grid-area:receipt}
+ .arena-film[data-stage="3"] .arena-unmask-top{min-height:164px;padding:6px}
+ .arena-film[data-stage="3"] .arena-unmask .arena-host:last-child{display:none}
+ .arena-film[data-stage="3"] .arena-unmask .arena-reveal{width:29%;height:138px}
+ .arena-film[data-stage="3"] .arena-portrait-row{flex-direction:column;margin:10px 0}
+ .arena-film[data-stage="3"] .arena-portrait-row p{text-align:center}
+}

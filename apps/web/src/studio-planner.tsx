@@ -61,7 +61,7 @@ export function StudioPlanner({view,send,english,locked,openOffice}:Props){
    <div class="m7-grid">{spec.harnesses.map(h=>{
      const q=view.harnessQuotes.find(q=>q.id===h.id)!;
      return <article key={h.id}>
-      <img src={icon('harness',h.id)} alt="" width={52} height={52}/>
+      <img data-aurora={h.id==='antigravity'&&(view.arena?.prizes.includes('aurora')||p.career?.gallery.trophies.includes('aurora'))} src={icon('harness',h.id)} alt="" width={52} height={52}/>
       <b>{label(h)} · {tr(h.effect,h.effectEn)}</b>
       <small>{recipe(h)} · {tr('已有 ','Owned ')}{q.count}/2</small>
       <button disabled={locked||!!q.error} onClick={()=>handle('craft',h.id)}>{q.count===2?tr('已造满','Complete'):q.price?tr('制作 ','Build ')+'¥'+q.price+' + '+q.rp+' RP':tr('领取','Claim')}</button>

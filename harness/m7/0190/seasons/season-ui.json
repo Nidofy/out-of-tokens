@@ -1,0 +1,2021 @@
+{
+  "key": "oot-alpha-5cedefbe0c78",
+  "browser": "159.0.8154.113",
+  "rows": [
+    {
+      "key": "machine-greed-390-still",
+      "story": "machine",
+      "cmd": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "boss",
+        "tier": "ticket",
+        "team": [
+          "bluewhale",
+          "qwen",
+          "llama"
+        ]
+      },
+      "width": 390,
+      "mode": "still",
+      "locale": "en",
+      "dark": true,
+      "disconnected": true,
+      "seed": 730071,
+      "checks": {
+        "enter": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 102,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "half": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "receipt": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "revealed": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "honors": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 82,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        }
+      },
+      "half": {
+        "state": "c341049c9d75cb66494061b28002bba6c4ae331ed4894bad48895f8c5f9637b9",
+        "revision": 2,
+        "raw": "da6cd8fb6ee934a67c6b7cbd7171d0526942f35b124f438c27cf696803eff99c",
+        "cursor": 2551837763
+      },
+      "reloaded": {
+        "state": "c341049c9d75cb66494061b28002bba6c4ae331ed4894bad48895f8c5f9637b9",
+        "revision": 2,
+        "raw": "da6cd8fb6ee934a67c6b7cbd7171d0526942f35b124f438c27cf696803eff99c",
+        "cursor": 2551837763
+      },
+      "film": {
+        "ms": 99,
+        "frames": [
+          {
+            "beat": "still",
+            "at": 0,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 2,
+            "cut": false
+          }
+        ],
+        "receipt": "Wipe · -16 BT · Mood +1\n\nAll-out flurry → Friendly 528 → Wipe · kept stage I"
+      },
+      "finished": {
+        "state": "473f39ea96efe6c96ffed2f380cd6c90b680de59efcbefef743faf0c5f14f10d",
+        "revision": 3,
+        "raw": "2160aca107e090d8464cfb13fe50cdc3860092412a7a26a3be3d0f9a529d6f7d",
+        "cursor": 2551837763
+      },
+      "expected": {
+        "cup": "boss",
+        "move": "greed",
+        "home": 0,
+        "away": 10,
+        "won": false,
+        "basin": true
+      },
+      "guest": "bluewhale_flash",
+      "offlineName": "DeepSeek-Flash",
+      "offlinePortrait": false,
+      "errors": [],
+      "warnings": [],
+      "stages": [
+        "stages/arena-stage-boss.webp"
+      ]
+    },
+    {
+      "key": "partners-combo-1280-full",
+      "story": "partners",
+      "cmd": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "boss",
+        "tier": "ticket",
+        "team": [
+          "qwen",
+          "kimi",
+          "gpt"
+        ]
+      },
+      "width": 1280,
+      "mode": "full",
+      "locale": "zh",
+      "dark": false,
+      "disconnected": false,
+      "seed": 730072,
+      "checks": {
+        "enter": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 4,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "half": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "receipt": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "honors": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        }
+      },
+      "half": {
+        "state": "c1e02f683011b74184cb6dd09b93545fa0142e97c068ac4fc34c55cd65ebecbd",
+        "revision": 2,
+        "raw": "a3c1fcba6474b8a0925c144d5cc9c9b117836deceb1de3c30f3554fa62ea10e6",
+        "cursor": 4052894579
+      },
+      "film": {
+        "ms": 15416,
+        "frames": [
+          {
+            "beat": "0",
+            "at": 0,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 1,
+            "cut": false
+          },
+          {
+            "beat": "1",
+            "at": 4019,
+            "layers": [
+              "brightness(0.44)",
+              "none"
+            ],
+            "cheers": 0,
+            "cut": true
+          },
+          {
+            "beat": "2",
+            "at": 5018,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 0,
+            "cut": false
+          },
+          {
+            "beat": "3",
+            "at": 12018,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 0,
+            "cut": false
+          }
+        ],
+        "receipt": "全通 · +18 BT · 全员心情 +1\n\n破绽合击 → 友伤 36 → 击破满血二关"
+      },
+      "finished": {
+        "state": "b302a38ba685d9c891babcab13cb4b01466bd5101b81f2de07bc367416dbc700",
+        "revision": 3,
+        "raw": "624217a4778a24cfe5b6fa70a47743693926ed4625313448b3584993108f43e1",
+        "cursor": 4052894579
+      },
+      "expected": {
+        "cup": "boss",
+        "move": "combo",
+        "home": 500,
+        "away": 0,
+        "won": true,
+        "basin": false
+      },
+      "guest": "seedance",
+      "errors": [],
+      "warnings": [],
+      "stages": [
+        "stages/arena-stage-boss.webp"
+      ]
+    },
+    {
+      "key": "machine-greed-1280-full",
+      "story": "machine",
+      "cmd": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "boss",
+        "tier": "ticket",
+        "team": [
+          "bluewhale",
+          "qwen",
+          "llama"
+        ]
+      },
+      "width": 1280,
+      "mode": "full",
+      "locale": "zh",
+      "dark": true,
+      "disconnected": false,
+      "seed": 730071,
+      "checks": {
+        "enter": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 4,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "half": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "receipt": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "honors": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        }
+      },
+      "half": {
+        "state": "c341049c9d75cb66494061b28002bba6c4ae331ed4894bad48895f8c5f9637b9",
+        "revision": 2,
+        "raw": "da6cd8fb6ee934a67c6b7cbd7171d0526942f35b124f438c27cf696803eff99c",
+        "cursor": 2551837763
+      },
+      "film": {
+        "ms": 15332,
+        "frames": [
+          {
+            "beat": "0",
+            "at": 0,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 1,
+            "cut": false
+          },
+          {
+            "beat": "1",
+            "at": 4009,
+            "layers": [
+              "brightness(0.44)",
+              "none"
+            ],
+            "cheers": 0,
+            "cut": true
+          },
+          {
+            "beat": "2",
+            "at": 5007,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 0,
+            "cut": false
+          },
+          {
+            "beat": "3",
+            "at": 12007,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 0,
+            "cut": false
+          }
+        ],
+        "receipt": "团灭 · -16 BT · 全员心情 +1\n\n取消后摇贪刀 → 友伤 528 → 二关团灭，保留首关奖励"
+      },
+      "finished": {
+        "state": "473f39ea96efe6c96ffed2f380cd6c90b680de59efcbefef743faf0c5f14f10d",
+        "revision": 3,
+        "raw": "2160aca107e090d8464cfb13fe50cdc3860092412a7a26a3be3d0f9a529d6f7d",
+        "cursor": 2551837763
+      },
+      "expected": {
+        "cup": "boss",
+        "move": "greed",
+        "home": 0,
+        "away": 10,
+        "won": false,
+        "basin": true
+      },
+      "guest": "bluewhale_flash",
+      "errors": [],
+      "warnings": [],
+      "stages": [
+        "stages/arena-stage-boss.webp"
+      ]
+    },
+    {
+      "key": "machine-greed-390-skip",
+      "story": "machine",
+      "cmd": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "boss",
+        "tier": "ticket",
+        "team": [
+          "bluewhale",
+          "qwen",
+          "llama"
+        ]
+      },
+      "width": 390,
+      "mode": "skip",
+      "locale": "zh",
+      "dark": false,
+      "disconnected": false,
+      "seed": 730071,
+      "checks": {
+        "enter": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 98,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "half": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "receipt": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "honors": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 63,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        }
+      },
+      "half": {
+        "state": "c341049c9d75cb66494061b28002bba6c4ae331ed4894bad48895f8c5f9637b9",
+        "revision": 2,
+        "raw": "da6cd8fb6ee934a67c6b7cbd7171d0526942f35b124f438c27cf696803eff99c",
+        "cursor": 2551837763
+      },
+      "film": {
+        "ms": 84,
+        "frames": [
+          {
+            "beat": "0",
+            "at": 0,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 1,
+            "cut": false
+          },
+          {
+            "beat": "3",
+            "at": 67,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 0,
+            "cut": false
+          }
+        ],
+        "receipt": "团灭 · -16 BT · 全员心情 +1\n\n取消后摇贪刀 → 友伤 528 → 二关团灭，保留首关奖励"
+      },
+      "finished": {
+        "state": "473f39ea96efe6c96ffed2f380cd6c90b680de59efcbefef743faf0c5f14f10d",
+        "revision": 3,
+        "raw": "2160aca107e090d8464cfb13fe50cdc3860092412a7a26a3be3d0f9a529d6f7d",
+        "cursor": 2551837763
+      },
+      "expected": {
+        "cup": "boss",
+        "move": "greed",
+        "home": 0,
+        "away": 10,
+        "won": false,
+        "basin": true
+      },
+      "guest": "bluewhale_flash",
+      "errors": [],
+      "warnings": [],
+      "stages": [
+        "stages/arena-stage-boss.webp"
+      ]
+    },
+    {
+      "key": "machine-ward-390-still",
+      "story": "machine",
+      "cmd": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "boss",
+        "tier": "ticket",
+        "team": [
+          "bluewhale",
+          "qwen",
+          "llama"
+        ]
+      },
+      "width": 390,
+      "mode": "still",
+      "locale": "zh",
+      "dark": true,
+      "disconnected": false,
+      "seed": 730071,
+      "checks": {
+        "enter": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 98,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "half": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "receipt": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "honors": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        }
+      },
+      "half": {
+        "state": "c341049c9d75cb66494061b28002bba6c4ae331ed4894bad48895f8c5f9637b9",
+        "revision": 2,
+        "raw": "da6cd8fb6ee934a67c6b7cbd7171d0526942f35b124f438c27cf696803eff99c",
+        "cursor": 2551837763
+      },
+      "film": {
+        "ms": 27,
+        "frames": [
+          {
+            "beat": "still",
+            "at": 0,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 2,
+            "cut": false
+          }
+        ],
+        "receipt": "首关胜 · 0 BT · 全员心情 +1\n\n开启友伤保护阵 → 友伤 0 → 二关余 834 血，保留首关奖励"
+      },
+      "finished": {
+        "state": "13e93934de4f498442e93fa41cfcfb437a0488c9a4135d83b87f651e570a5ac4",
+        "revision": 3,
+        "raw": "08b85ed2cfa4db17bb2ceca5710e7dbeff4709b0256edb94a702a1febb0a9d95",
+        "cursor": 2551837763
+      },
+      "expected": {
+        "cup": "boss",
+        "move": "ward",
+        "home": 348,
+        "away": 834,
+        "won": false,
+        "basin": false
+      },
+      "guest": "bluewhale_flash",
+      "errors": [],
+      "warnings": [],
+      "stages": [
+        "stages/arena-stage-boss.webp"
+      ]
+    },
+    {
+      "key": "moon-greed-390-still",
+      "story": "moon",
+      "cmd": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "boss",
+        "tier": "ticket",
+        "team": [
+          "bluewhale",
+          "qwen",
+          "llama"
+        ]
+      },
+      "width": 390,
+      "mode": "still",
+      "locale": "en",
+      "dark": false,
+      "disconnected": false,
+      "seed": 730072,
+      "checks": {
+        "enter": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 102,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "half": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "receipt": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "honors": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        }
+      },
+      "half": {
+        "state": "28b09d50d75c985f72eeeda050fb270558179fd1fc486cb67cf52bc7aa0a2495",
+        "revision": 2,
+        "raw": "fde24b9980a29af825d4c92888cbfec18d3954d65f18c25d6454575aa0a8c850",
+        "cursor": 4052894579
+      },
+      "film": {
+        "ms": 33,
+        "frames": [
+          {
+            "beat": "still",
+            "at": 0,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 2,
+            "cut": false
+          }
+        ],
+        "receipt": "Cleared · +18 BT · Mood +1\n\nAll-out flurry → Friendly 402 → 3,000 HP down"
+      },
+      "finished": {
+        "state": "b9caf09623910dd684856e25b5944e4b3812bff71ac52516e1f46c0f832f1b6c",
+        "revision": 3,
+        "raw": "006adfc34335349b324e05409afd2ff2965d5fd413e27be70a8180e1394f8f93",
+        "cursor": 4052894579
+      },
+      "expected": {
+        "cup": "boss",
+        "move": "greed",
+        "home": 84,
+        "away": 0,
+        "won": true,
+        "basin": false
+      },
+      "guest": "seedance",
+      "errors": [],
+      "warnings": [],
+      "stages": [
+        "stages/arena-stage-boss.webp"
+      ]
+    },
+    {
+      "key": "swap-switch-390-full",
+      "story": "swap",
+      "cmd": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "tactics",
+        "tier": "quick",
+        "team": [
+          "bluewhale",
+          "qwen"
+        ]
+      },
+      "width": 390,
+      "mode": "full",
+      "locale": "en",
+      "dark": true,
+      "disconnected": false,
+      "seed": 730072,
+      "checks": {
+        "enter": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 86,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "half": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "receipt": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        }
+      },
+      "half": {
+        "state": "3b399be15550e79a014a3b2b534d7c44e40d555421ae2e6759edeabe06615e69",
+        "revision": 2,
+        "raw": "e2a33cd5d314bc967986e8bff78bccfe4ab1dc4ec9b0d7d0c99e66eddcebcbc0",
+        "cursor": 1622910502
+      },
+      "reloaded": {
+        "state": "3b399be15550e79a014a3b2b534d7c44e40d555421ae2e6759edeabe06615e69",
+        "revision": 2,
+        "raw": "e2a33cd5d314bc967986e8bff78bccfe4ab1dc4ec9b0d7d0c99e66eddcebcbc0",
+        "cursor": 1622910502
+      },
+      "film": {
+        "ms": 15278,
+        "frames": [
+          {
+            "beat": "0",
+            "at": 0,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 1,
+            "cut": false
+          },
+          {
+            "beat": "1",
+            "at": 4009,
+            "layers": [
+              "brightness(0.44)",
+              "none"
+            ],
+            "cheers": 0,
+            "cut": true
+          },
+          {
+            "beat": "2",
+            "at": 5009,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 0,
+            "cut": false
+          },
+          {
+            "beat": "3",
+            "at": 12009,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 0,
+            "cut": false
+          }
+        ],
+        "receipt": "Champion · +16 BT · Mood +1\n\nSwap the front line → Swap to Light flank · 51/40 → Flag captured"
+      },
+      "finished": {
+        "state": "3fd3a5b47715c3b58d45e25a83c4af6d7a4a202c20f961362b955b526976fd8f",
+        "revision": 3,
+        "raw": "22186bee207107be1d0a37ecc05de29c1e163c8ff5925236bfe51fbf8c9911c7",
+        "cursor": 1622910502
+      },
+      "expected": {
+        "cup": "tactics",
+        "move": "switch",
+        "home": 1,
+        "away": 0,
+        "won": true,
+        "basin": false
+      },
+      "errors": [],
+      "warnings": [],
+      "stages": [
+        "stages/arena-stage-tactics.webp"
+      ]
+    },
+    {
+      "key": "swap-bait-1280-still",
+      "story": "swap",
+      "cmd": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "tactics",
+        "tier": "quick",
+        "team": [
+          "bluewhale",
+          "qwen"
+        ]
+      },
+      "width": 1280,
+      "mode": "still",
+      "locale": "zh",
+      "dark": true,
+      "disconnected": false,
+      "seed": 730072,
+      "checks": {
+        "enter": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "half": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "receipt": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        }
+      },
+      "half": {
+        "state": "3b399be15550e79a014a3b2b534d7c44e40d555421ae2e6759edeabe06615e69",
+        "revision": 2,
+        "raw": "e2a33cd5d314bc967986e8bff78bccfe4ab1dc4ec9b0d7d0c99e66eddcebcbc0",
+        "cursor": 1622910502
+      },
+      "film": {
+        "ms": 20,
+        "frames": [
+          {
+            "beat": "still",
+            "at": 0,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 2,
+            "cut": false
+          }
+        ],
+        "receipt": "惜败 · -16 BT\n\n设伏诱敌刺王 → 敌换 轻骑绕后 → 扑空失旗"
+      },
+      "finished": {
+        "state": "20d1829c59049a5f56ce5953cbaa3ed943791c1a7a94d9e464a357030f3b938e",
+        "revision": 3,
+        "raw": "fda9fa58997e3395ec34e6c2f34b2400ab5879f682f94c2f8fb1e9acdea746ce",
+        "cursor": 1622910502
+      },
+      "expected": {
+        "cup": "tactics",
+        "move": "bait",
+        "home": 0,
+        "away": 1,
+        "won": false,
+        "basin": true
+      },
+      "errors": [],
+      "warnings": [],
+      "stages": [
+        "stages/arena-stage-tactics.webp"
+      ]
+    },
+    {
+      "key": "bait-bait-390-still",
+      "story": "bait",
+      "cmd": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "tactics",
+        "tier": "quick",
+        "team": [
+          "bluewhale",
+          "qwen"
+        ]
+      },
+      "width": 390,
+      "mode": "still",
+      "locale": "zh",
+      "dark": false,
+      "disconnected": false,
+      "seed": 730078,
+      "checks": {
+        "enter": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 75,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "half": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "receipt": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        }
+      },
+      "half": {
+        "state": "1978fa8399abeca7b193fc8e778349e7631120203cdbdf86484f8a6267b37bc4",
+        "revision": 2,
+        "raw": "1d9f6407235432f9940886c136844640a5f54efd81f14bd7d8c56ca58dfb5482",
+        "cursor": 3711781787
+      },
+      "film": {
+        "ms": 15,
+        "frames": [
+          {
+            "beat": "still",
+            "at": 0,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 2,
+            "cut": false
+          }
+        ],
+        "receipt": "夺冠 · +18 BT · 全员心情 +1\n\n设伏诱敌刺王 → 敌守 重甲推中 · 48/48 → 破旗"
+      },
+      "finished": {
+        "state": "e5ac1b7a670c1d40538111b65f49f97e3ce66e08449abbf3b2da0d3c6c376504",
+        "revision": 3,
+        "raw": "c1b7c246bfbf62442c040611c146e1beb34681a875c6948a6f9d9641bdf7ba13",
+        "cursor": 3711781787
+      },
+      "expected": {
+        "cup": "tactics",
+        "move": "bait",
+        "home": 1,
+        "away": 0,
+        "won": true,
+        "basin": false
+      },
+      "errors": [],
+      "warnings": [],
+      "stages": [
+        "stages/arena-stage-tactics.webp"
+      ]
+    },
+    {
+      "key": "hold-fort-1280-still",
+      "story": "hold",
+      "cmd": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "tactics",
+        "tier": "quick",
+        "team": [
+          "bluewhale",
+          "qwen"
+        ]
+      },
+      "width": 1280,
+      "mode": "still",
+      "locale": "en",
+      "dark": false,
+      "disconnected": false,
+      "seed": 730071,
+      "checks": {
+        "enter": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "half": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "receipt": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        }
+      },
+      "half": {
+        "state": "a379e32a35678e55b41510a0b19948c0c2003d2f7588bf5d646146659207e0b8",
+        "revision": 2,
+        "raw": "bf8d66362e9d923a1dbb716510ca165c11b3fcb19c5f715c4b5bc555bb9152bc",
+        "cursor": 1724213825
+      },
+      "film": {
+        "ms": 13,
+        "frames": [
+          {
+            "beat": "still",
+            "at": 0,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 2,
+            "cut": false
+          }
+        ],
+        "receipt": "Champion · +16 BT · Mood +1\n\nHold the flag → Held Light flank · 48/48 → Flag captured"
+      },
+      "finished": {
+        "state": "c999f46e1cb0fa280f9161b4a4eb182117d21a16d18da1d7e47303ce3b794a42",
+        "revision": 3,
+        "raw": "72f113d67ca14d8e31e128623bb941d599d707b5c8fd2b14f93c3d4bf5ba38d1",
+        "cursor": 1724213825
+      },
+      "expected": {
+        "cup": "tactics",
+        "move": "fort",
+        "home": 1,
+        "away": 0,
+        "won": true,
+        "basin": false
+      },
+      "errors": [],
+      "warnings": [],
+      "stages": [
+        "stages/arena-stage-tactics.webp"
+      ]
+    },
+    {
+      "key": "cut-cut-1280-full",
+      "story": "cut",
+      "cmd": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "tron",
+        "tier": "quick",
+        "team": [
+          "bluewhale"
+        ],
+        "format": "four"
+      },
+      "width": 1280,
+      "mode": "full",
+      "locale": "en",
+      "dark": false,
+      "disconnected": false,
+      "seed": 730072,
+      "checks": {
+        "enter": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 9,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "half": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "receipt": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        }
+      },
+      "half": {
+        "state": "a9a5538b2099af3c9ef1e6bff5315f508df90be6b5aa439cf804cacdbfeee712",
+        "revision": 2,
+        "raw": "2b4083117457be6f6302c7f8d3eb349b568596ee72dfb02e095d2da3d2f44fd6",
+        "cursor": 1622910502
+      },
+      "film": {
+        "ms": 15291,
+        "frames": [
+          {
+            "beat": "0",
+            "at": 0,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 1,
+            "cut": false
+          },
+          {
+            "beat": "1",
+            "at": 4011,
+            "layers": [
+              "brightness(0.44)",
+              "none"
+            ],
+            "cheers": 0,
+            "cut": true
+          },
+          {
+            "beat": "2",
+            "at": 5011,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 0,
+            "cut": false
+          },
+          {
+            "beat": "3",
+            "at": 12011,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 0,
+            "cut": false
+          }
+        ],
+        "receipt": "Champion · +16 BT · Mood +1\n\nCut off the leader → Painted 15.3% → #1 · Gold +12 stars"
+      },
+      "finished": {
+        "state": "42adaa9e2d70a58c7608c19c52ebd8b8cdcf7eb1d1dfa749f916fc7b1c152926",
+        "revision": 3,
+        "raw": "98d395802736d304960afe9fbd8a31292ec224a980c2d50bc6b8befec2152154",
+        "cursor": 1622910502
+      },
+      "expected": {
+        "cup": "tron",
+        "move": "cut",
+        "home": 88,
+        "away": 79,
+        "won": true,
+        "basin": false
+      },
+      "errors": [],
+      "warnings": [],
+      "stages": [
+        "stages/arena-stage-tron.webp"
+      ]
+    },
+    {
+      "key": "diagonal-cut-390-still",
+      "story": "diagonal",
+      "cmd": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "tron",
+        "tier": "quick",
+        "team": [
+          "bluewhale"
+        ],
+        "format": "four"
+      },
+      "width": 390,
+      "mode": "still",
+      "locale": "en",
+      "dark": true,
+      "disconnected": false,
+      "seed": 730074,
+      "checks": {
+        "enter": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 109,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "half": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "receipt": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        }
+      },
+      "half": {
+        "state": "dac421962a76878d89749f12fa165e4920dcd0c8fd6a195d09a62ac5e55c355c",
+        "revision": 2,
+        "raw": "d484954b8ee916bcdb02e74bc3d804c6bbad963c72c2d9454b23e839a62b421c",
+        "cursor": 1859308110
+      },
+      "film": {
+        "ms": 17,
+        "frames": [
+          {
+            "beat": "still",
+            "at": 0,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 2,
+            "cut": false
+          }
+        ],
+        "receipt": "Champion · +16 BT · Mood +1\n\nSplit the diagonal → Painted 16.5% → #1 · Gold +12 stars"
+      },
+      "finished": {
+        "state": "f58be6a8f813955e21840e9d3787198e31ddddb775ef3e89ecfd8e13991b2df5",
+        "revision": 3,
+        "raw": "0d02a1a2e4a725e13ad6bf0728a6cf2c19b9270b1d9025defe0c9f71f94de63b",
+        "cursor": 1859308110
+      },
+      "expected": {
+        "cup": "tron",
+        "move": "cut",
+        "home": 95,
+        "away": 77,
+        "won": true,
+        "basin": false
+      },
+      "errors": [],
+      "warnings": [],
+      "stages": [
+        "stages/arena-stage-tron.webp"
+      ]
+    },
+    {
+      "key": "corner-edge-390-still",
+      "story": "corner",
+      "cmd": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "tron",
+        "tier": "quick",
+        "team": [
+          "bluewhale"
+        ],
+        "format": "four"
+      },
+      "width": 390,
+      "mode": "still",
+      "locale": "zh",
+      "dark": true,
+      "disconnected": false,
+      "seed": 730071,
+      "checks": {
+        "enter": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 98,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "half": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "receipt": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        }
+      },
+      "half": {
+        "state": "49f7a311cf24a662c219845b45c5611fe83780ee256d5aa4a2a5dbaf17f9a300",
+        "revision": 2,
+        "raw": "4d7c4180610de82c1eb1530753bb58c11395ce860e81f376d45884afa66b12fa",
+        "cursor": 1724213825
+      },
+      "film": {
+        "ms": 17,
+        "frames": [
+          {
+            "beat": "still",
+            "at": 0,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 2,
+            "cut": false
+          }
+        ],
+        "receipt": "夺冠 · +16 BT · 全员心情 +1\n\n边角吃残局 → 涂满 18.9% → #1 · 金杯 +12 星"
+      },
+      "finished": {
+        "state": "f4785ba3933753ee9448c46c3eaf5607f3e617a3f8d9ead206c2f4407541f049",
+        "revision": 3,
+        "raw": "28fd3a503432d599bd5e556a98abcc5a4a057a9b873570ceabdd7a82a8beb54e",
+        "cursor": 1724213825
+      },
+      "expected": {
+        "cup": "tron",
+        "move": "edge",
+        "home": 109,
+        "away": 98,
+        "won": true,
+        "basin": false
+      },
+      "errors": [],
+      "warnings": [],
+      "stages": [
+        "stages/arena-stage-tron.webp"
+      ]
+    },
+    {
+      "key": "sprint-dash-1280-still",
+      "story": "sprint",
+      "cmd": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "tron",
+        "tier": "quick",
+        "team": [
+          "mistral"
+        ],
+        "format": "four"
+      },
+      "width": 1280,
+      "mode": "still",
+      "locale": "zh",
+      "dark": false,
+      "disconnected": false,
+      "seed": 730072,
+      "checks": {
+        "enter": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 9,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "half": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "receipt": {
+          "layout": {
+            "width": 1280,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        }
+      },
+      "half": {
+        "state": "90bf2a6338b997d0e90ae22154c3b828d70cc3646e21c4f3206957ae6c8c81fb",
+        "revision": 2,
+        "raw": "6a6ff0da391b3d83c55ff085743d1f7a9bea4be4bafbaf79ce8aa61656bc8681",
+        "cursor": 1622910502
+      },
+      "film": {
+        "ms": 19,
+        "frames": [
+          {
+            "beat": "still",
+            "at": 0,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 2,
+            "cut": false
+          }
+        ],
+        "receipt": "夺冠 · +16 BT · 全员心情 +1\n\n贴墙极限冲刺 → 涂满 19.4% → #1 · 金杯 +12 星"
+      },
+      "finished": {
+        "state": "4bbd9663ffd4f415a34c4e6023c043a29ce9c9ae3817b4a7b38d5e1112416815",
+        "revision": 3,
+        "raw": "60517cb0b8e8e4fca738f96628c6390c2d7b77ccc901a359bab5909f512f1cb5",
+        "cursor": 1622910502
+      },
+      "expected": {
+        "cup": "tron",
+        "move": "dash",
+        "home": 112,
+        "away": 93,
+        "won": true,
+        "basin": false
+      },
+      "errors": [],
+      "warnings": [],
+      "stages": [
+        "stages/arena-stage-tron.webp"
+      ]
+    },
+    {
+      "key": "knockout-dash-390-full",
+      "story": "knockout",
+      "cmd": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "tron",
+        "tier": "quick",
+        "team": [
+          "mistral"
+        ],
+        "format": "duel"
+      },
+      "width": 390,
+      "mode": "full",
+      "locale": "zh",
+      "dark": false,
+      "disconnected": false,
+      "seed": 730072,
+      "checks": {
+        "enter": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 87,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "half": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        },
+        "receipt": {
+          "layout": {
+            "width": 390,
+            "overflow": 0,
+            "broken": [],
+            "dialogs": [
+              0
+            ]
+          },
+          "hud": {
+            "scroll": 0,
+            "overflow": 0,
+            "errors": [],
+            "minActionHeight": 44,
+            "minActionWidth": 44
+          }
+        }
+      },
+      "half": {
+        "state": "87c346e0f315a3a4fd9273ef8af60319935f199984bd5117ab8a0231b9259035",
+        "revision": 2,
+        "raw": "1c3740f19a02cd77f006608a76dcad8aad4f918d0d14d47455ab95d973a8a9bd",
+        "cursor": 1622910502
+      },
+      "film": {
+        "ms": 15415,
+        "frames": [
+          {
+            "beat": "0",
+            "at": 0,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 1,
+            "cut": false
+          },
+          {
+            "beat": "1",
+            "at": 4011,
+            "layers": [
+              "brightness(0.44)",
+              "none"
+            ],
+            "cheers": 0,
+            "cut": true
+          },
+          {
+            "beat": "2",
+            "at": 5011,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 0,
+            "cut": false
+          },
+          {
+            "beat": "3",
+            "at": 12012,
+            "layers": [
+              "none",
+              "none"
+            ],
+            "cheers": 0,
+            "cut": false
+          }
+        ],
+        "receipt": "夺冠 · +16 BT · 全员心情 +1\n\n贴墙极限冲刺 → 涂满 23.4% → #1 · 金杯 +12 星"
+      },
+      "finished": {
+        "state": "7f7a64c134daadf9223799b3273aafdc4601db860379d2848a5697ea21ca5142",
+        "revision": 3,
+        "raw": "edec49e3752b776c95b36d7fdd31dcb0acb83095ee107af5e289061bde78a029",
+        "cursor": 1622910502
+      },
+      "expected": {
+        "cup": "tron",
+        "move": "dash",
+        "home": 135,
+        "away": 100,
+        "won": true,
+        "basin": false
+      },
+      "errors": [],
+      "warnings": [],
+      "stages": [
+        "stages/arena-stage-tron.webp"
+      ]
+    }
+  ]
+}

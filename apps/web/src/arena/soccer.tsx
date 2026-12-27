@@ -1,5 +1,6 @@
 import type {Soccer,SoccerEnd,Match} from 'oot-core';
 import type {GameView} from 'oot-platform';
+import {kick} from './timeline.js';
 import {Token} from './look.js';
 type Point=[number,number];
 const ease=(x:number)=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t);};
@@ -12,17 +13,8 @@ const position=([x,y]:Point)=>({left:(x/8)+'%',top:(y/4.5)+'%'});
 export function Football({board,end,seconds,match,view}:{board:Soccer;end?:SoccerEnd|undefined;seconds:number;match:Match;view:GameView}){
     const meet=board.depth;
     const shoot=end?.move==='wing',wall=end?.move==='wall';
-    const progress=Math.max(0,Math.min(1,(seconds-5)/6.75));
-    const press=board.shape==='press';
-    const goals=end?.goals??0,conceded=end?.conceded??0;
-    // Play every scoring drive once before the final freeze. If neither
-    // side scored, the replay still shows the save or the failed pass.
-    const count=Math.max(1,goals+conceded);
-    const drive=Math.min(count-1,Math.floor(progress*count));
-    const phase=progress*count-drive;
-    const attacking=progress>0;
-    const goal=drive<goals;
-    const receives=conceded>0&&!goal;
+    const {progress,goal,receives,drive,motion,scored,lost}=kick(end,seconds);
+    const press=board.shape==='press',attacking=progress>0;
     const defended=wall&&progress>.5;
     const x=622-meet*3;
     const time=seconds<4?seconds:0;
@@ -32,8 +24,6 @@ export function Football({board,end,seconds,match,view}:{board:Soccer;end?:Socce
     const counter:Point[]=[[263,295],[527,172],[571,223],[451,243],[225,174],[31,223]];
     const route=wall?save:receives?counter:shoot?wide:pair;
     const attempt:Point[]=drive%2===0?route:route.map(([a,b])=>[a,450-b]);
-    const stopped=!receives&&!goal&&!wall;
-    const motion=Math.min(1,phase*1.14)*(stopped?.58:1);
     const ball=attacking?path(attempt,motion):[263+Math.sin(time*2)*8,295] as Point;
     const dash=ease(motion*1.65);
     const offense:Point[]=[
@@ -45,8 +35,6 @@ export function Football({board,end,seconds,match,view}:{board:Soccer;end?:Socce
         between([x+76,291+Math.cos(time*2)*6],wall?[347,275]:receives?[368,282]:press?[369,233]:[647,264],dash)
     ];
     const trace=attempt.slice(0,Math.floor(motion*(attempt.length-1))+1);
-    const completed=drive+Number(motion>.94);
-    const scored=Math.min(completed,goals),lost=Math.min(conceded,Math.max(0,completed-goals));
     return <>
         <svg viewBox="0 0 800 450" class="arena-track" aria-hidden="true">
             <path d="M60 223H735" stroke="#f6f0cf" stroke-dasharray="8 16" stroke-width="2" fill="none" opacity=".75"/>

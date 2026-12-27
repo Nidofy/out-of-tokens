@@ -10,10 +10,13 @@ const cup=<T extends string,A extends string,B extends string,C extends string>
         moves:z.tuple([z.literal(a),z.literal(b),z.literal(c)])
     });
 const arena=z.strictObject({
-    revision:z.literal(2),
+    revision:z.literal(3),
     cups:z.tuple([
         cup('bridge',1,2,'strip','guard','cable'),
-        cup('soccer',2,2,'wall','wing','link')
+        cup('soccer',2,2,'wall','wing','link'),
+        cup('tron',1,1,'cut','edge','dash'),
+        cup('tactics',2,2,'bait','fort','switch'),
+        cup('boss',3,3,'ward','combo','greed')
     ]),
     fees:z.tuple([
         tier('quick',8,0,0,0),tier('standard',12,60,0,1),tier('local',12,60,0,1),

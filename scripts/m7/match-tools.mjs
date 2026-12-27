@@ -41,6 +41,7 @@ export async function enroll(page,cmd){
     await ready(page);
     await page.locator('[data-arena-chip]').click();
     await page.locator('.arena-cups [data-cup='+cmd.cup+']').click();
+    if(cmd.cup==='tron')await page.locator('[data-format='+(cmd.format??'four')+']').click();
     const selected=await page.locator('[data-rider][aria-pressed=true]').evaluateAll(xs=>xs.map(x=>x.dataset.rider));
     const choose=async id=>page.locator('[data-rider="'+id+'"]').click();
     if(cmd.team.join()!==selected.join()){

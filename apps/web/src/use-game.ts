@@ -530,7 +530,7 @@ export function useGame(){
    if(r.error)throw Error(r.error);
    const nextView=session.view;
    setView(nextView);
-   report(cmd.type==='deliver'?'DELIVERED:'+(nextView.cash-cashBefore).toFixed(2):cmd.type==='accept'?'ACCEPTED':cmd.type==='assign'?'ASSIGNED':cmd.type==='scope'?'ScopeAgreed':r.events.filter(e=>e.type!=='CommandApplied').at(-1)?.type??r.events.at(-1)?.type??'DONE',target,false,presentationEvent(cmd,feedbackId.current+1,nextView.cash-cashBefore));
+   report(cmd.type==='arena'?(cmd.action==='enter'?'ARENA_JOINED':'ARENA_FINISHED'):cmd.type==='deliver'?'DELIVERED:'+(nextView.cash-cashBefore).toFixed(2):cmd.type==='accept'?'ACCEPTED':cmd.type==='assign'?'ASSIGNED':cmd.type==='scope'?'ScopeAgreed':r.events.filter(e=>e.type!=='CommandApplied').at(-1)?.type??r.events.at(-1)?.type??'DONE',target,false,presentationEvent(cmd,feedbackId.current+1,nextView.cash-cashBefore));
    if(held.current)return;
    const snap=session.workerSnapshot();
    if(storageUnavailableRef.current){

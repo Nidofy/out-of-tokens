@@ -1,7 +1,7 @@
 // Natural ending proofs. All decisions are legal player commands on one content
 // graph. Forks share their actual prefix, never a constructed snapshot.
 import {loadCityCandidate} from '../../packages/oot-content/dist/index.js';
-import {createInitialState,dispatchCommand,getViewModel,engineVersion,endingReady} from '../../packages/oot-core/dist/index.js';
+import {liquidCash,createInitialState,dispatchCommand,getViewModel,engineVersion,endingReady} from '../../packages/oot-core/dist/index.js';
 import {hash,hashRules,save,restore} from '../../packages/oot-persistence/dist/index.js';
 import {observeDecisions} from '../../packages/oot-platform/dist/index.js';
 import {chapterStarts,cash} from '../../apps/sim-cli/dist/city-episode.js';
@@ -120,11 +120,12 @@ function generate(seed,dest){
             if(iron)assert(s.loan===0&&cmd.type!=='loan');
             if(s.absoluteSlot===56&&cmd.type==='advance'){
                 assert(s.debtPaid&&s.cash>=0&&!s.bankrupt);
+                assert(liquidCash(s)>=0&&s.crisisSince===null);
                 const bills=s.ledger.filter(l=>['weekly','inherited-debt'].includes(l.reason));
                 assert.deepEqual(bills.map(l=>[l.slot,l.reason]),[[28,'weekly'],[56,'weekly'],[56,'inherited-debt']]);
                 assert.equal(bills[2].amount,-8000);
                 assert(bills[0].amount<=-2300&&bills[1].amount<=-2300);
-                debt={...report(s),bills,prefixLength:i+1};
+                debt={...report(s),liquidCash:liquidCash(s),bills,prefixLength:i+1};
             }
         });
         assert(debt);
@@ -172,6 +173,10 @@ export function verify(dir){
         const debt=replay(raw.seed,shared.slice(0,line.debt.prefixLength));
         assert.equal(debt.absoluteSlot,56);assert(debt.debtPaid);
         assert.equal(hash(debt),line.debt.hash);
+        assert.equal(liquidCash(debt),line.debt.liquidCash);
+        assert(liquidCash(debt)>=0&&debt.crisisSince===null);
+        assert.equal(debt.cash,line.debt.cash);
+        assert.deepEqual(debt.ledger.filter(l=>['weekly','inherited-debt'].includes(l.reason)),line.debt.bills);
         for(const id of ends){
             const log=route(raw,row,id);
             const state=replay(raw.seed,log);

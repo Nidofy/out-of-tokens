@@ -1,14 +1,15 @@
 import {useEffect,useRef,useState} from 'preact/hooks';
-import type {ArenaCommand,ArenaBill,Cup,Match,Move,Tier} from 'oot-core';
+import type {ArenaCommand,ArenaBill,Cup,Match,Move,Tier,RaceFormat} from 'oot-core';
 import type {GameView} from 'oot-platform';
 import {callSign} from '../career.js';
 import {Dialog} from '../dialog.js';
 import {Pawn} from '../appearance-strip.js';
 import {Token,expression,portrait} from './look.js';
+import {Invitation,Keepsake,Telltales,trophy} from './season.js';
 import {ensureArt} from '../offline.js';
 import {FrameStory,Field,Score} from './stage.js';
 import {
-    briefing,copy,feeTitle,forecast,label,outcome,receipt,rivalName,sign,tacticInfo,title,yen,
+    briefing,copy,feeTitle,forecast,tacticName,outcome,receipt,rivalName,sign,tacticInfo,title,yen,
     type PublicArena,type T
 } from './copy.js';
 import './arena.css';
@@ -44,6 +45,7 @@ function occupied(owner:string|null,t:T){
 type Common={a:PublicArena;t:T;view:GameView};
 function Enroll({a,t,view,busy,join}:{busy:boolean;join:(c:ArenaCommand)=>void}&Common){
     const [cup,setCup]=useState<Cup>(a.cups[0]!.id);
+    const [format,setFormat]=useState<RaceFormat>('four');
     const [tier,selectTier]=useState<Tier>('quick');
     const rule=a.cups.find(d=>d.id===cup)??a.cups[0]!;
     const fee=a.fees.find(f=>f.id===tier)!;
@@ -57,23 +59,28 @@ function Enroll({a,t,view,busy,join}:{busy:boolean;join:(c:ArenaCommand)=>void}&
         setTeam(current=>current.slice(0,max));
     };
     const pick=(id:string)=>setTeam(prev=>prev.includes(id)?prev.filter(p=>p!==id):[...prev.slice(0,rule.max-1),id]);
-    const entry=()=>join({type:'arena',action:'enter',team,cup,tier});
+    const entry=()=>join({type:'arena',action:'enter',team,cup,tier,...(cup==='tron'?{format}:{})});
     const cash=a.cash;
     return <div class="arena-entry">
         <section class="arena-selection">
-            <div class="arena-fact">
+            {cup==='boss'?<Invitation t={t}/>:<div class="arena-fact">
                 <img src="./art/arena/npcs/npc_quartermaster-avatar.webp" alt=""/>
                 <div><b>{t('军需官 · 今晚的情报','Quartermaster · Tonight')}</b>
                     <p>{rivalName(a.info.rival,t)}　{forecast(a,cup,t)}</p>
                 </div>
-            </div>
-            <div class="arena-cups">
+            </div>}
+            <div class="arena-cups" data-one={a.cups.length===1}>
                 {a.cups.map(d=><button type="button" data-cup={d.id} key={d.id} aria-pressed={cup===d.id} onClick={()=>choose(d.id)}>
-                    <img src={'./art/arena/trophies/trophy-'+d.id+'.webp'} alt=""/>
+                    <img src={trophy(d.id)} alt=""/>
                     <strong>{title(d.id,t)}</strong>
-                    <small>{d.min===d.max?d.min:d.min+'–'+d.max} {t('人','players')} · {forecast(a,d.id,t)}</small>
+                    <small>{d.min===d.max?d.min:d.min+'–'+d.max} {t('人',d.max===1?'player':'players')} · {forecast(a,d.id,t)}</small>
                 </button>)}
             </div>
+            {cup==='tron'&&<div class="arena-format">
+                {(['four','duel'] as const).map(key=><button key={key} type="button" data-format={key} aria-pressed={format===key}
+                    onClick={()=>setFormat(key)}>{key==='duel'?t('1 对 1 淘汰赛','1v1 knockout'):t('四人混战','Four-way race')}</button>)}
+            </div>}
+            {cup==='tactics'&&<p>{t('第一位是主帅，第二位是先锋。','Choose the commander first, then the vanguard.')}</p>}
             <div class="arena-row"><h3>{t('上场伙伴','Lineup')}　{team.length}/{rule.max}</h3>
                 <small>{t('每人精力 −','Each −')+fee.energy}</small>
             </div>
@@ -83,11 +90,13 @@ function Enroll({a,t,view,busy,join}:{busy:boolean;join:(c:ArenaCommand)=>void}&
                     return <button type="button" key={r.id} class="arena-person" data-rider={r.id}
                         aria-pressed={selected>=0} disabled={!!r.busy||r.energy<8} onClick={()=>pick(r.id)}>
                         <Pawn id={r.id} view={view}/>
-                        <span><b>{callSign(r.id)}</b><small>{r.busy?occupied(r.owner,t):t('精力 ','Energy ')+r.energy}</small></span>
+                        <span><b>{callSign(r.id)}</b>{cup==='boss'&&r.planner&&<small>{t('统帅','Planner')}</small>}<small>{r.busy?occupied(r.owner,t):t('精力 ','Energy ')+r.energy}</small></span>
                         {selected>=0&&<sup>{selected+1}</sup>}
                     </button>;
                 })}
             </div>
+            {team.some(id=>a.roster.find(r=>r.id===id)?.kit==='codex')&&<p>{t('持久沙箱 · 装备者满血档发挥 +8%','Codex · Wearer gains 8% at full power')}</p>}
+            {cup==='boss'&&<small>{t('推理 8 级或正在担任规划师可带队合击。','Reasoning 8 or an active planning role enables linked strikes.')}</small>}
             <small>{t('点选可换人。队满时替换最后一位，点击已选成员可移除。','Tap to select or remove. A full team swaps the last player.')}</small>
         </section>
         <section class="arena-fees">
@@ -129,12 +138,20 @@ function Intermission({a,t,view,match,busy,save,play,durable}:Common&{
         const first=match.team.players[0]!;
         const paths=[portrait(first),expression(first,'speechless'),expression(first,'iron_basin'),
             ...match.team.players.flatMap(p=>[expression(p,'happy'),expression(p,'flustered')])];
+        for(const p of match.team.players){
+            paths.push(expression(p,'smug'),expression(p,'speechless'),expression(p,'iron_basin'));
+        }
+        if(b.cup==='boss'){
+            paths.push('./art/arena/bosses/arena-boss-stage2.webp','./art/arena/npcs/npc_masked_challenger-glint.webp',
+                './art/arena/npcs/npc_quartermaster-cheer.webp');
+        }
         for(const path of new Set(paths))void ensureArt(path);
     },[match.id]);
     return <div class="arena-half" data-halftime={match.id}>
         <div class="arena-stop">
             <Score match={match} t={t}/>
             <Field match={match} view={view} t={t}/>
+            <Telltales match={match} t={t}/>
             {b.cup==='bridge'&&<div class="span-records">
                 {b.trials.map((r,i)=><span key={i}>
                     <small>{t('第 '+(i+1)+' 关','Span '+(i+1))} · {r.cost<=r.rivalCost?'#1':'#2'}</small>
@@ -152,7 +169,7 @@ function Intermission({a,t,view,match,busy,save,play,durable}:Common&{
             </div>
             <p>{briefing(match,t)}</p>
             {a.moves.map(m=><button type="button" data-move={m.move} key={m.move} disabled={busy} onClick={()=>play(m.move)}>
-                <b>{label(m.move,t)}</b><small>{tacticInfo(m,match,t)}</small>
+                <b>{tacticName(m.move,b,t)}</b><small>{tacticInfo(m,match,t)}</small>
             </button>)}
             <div class="arena-pause">
                 <span>{t('经营暂停 · 已扣费','Clock paused · Fee paid')} · {feeCost(match.bill,t)}</span>
@@ -164,24 +181,29 @@ function Intermission({a,t,view,match,busy,save,play,durable}:Common&{
 
 function Honors({a,t,view,watch}:Common&{watch:(id:string)=>void}){
     const prizes=new Set([...(view.campaign?.career?.gallery.trophies??[]),...a.prizes]);
-    const cups:Cup[]=['bridge','soccer'];
+    const cups:Cup[]=['bridge','tron','soccer','tactics','boss'];
     return <div class="arena-hall">
         <section>
             <h3>{t('工坊荣誉柜','Studio honors')}</h3>
-            <p>{t('本局出赛 ','Entries ')+a.entries} · {t('季度种子顺位 ','Season seed ')}#{a.info.seedRank}</p>
+            <p>{t('本局出赛 ','Entries ')+a.entries} · {t('季度种子顺位 ','Season seed ')}#{a.info.seedRank} · {t('金杯星 ','Gold stars ')}{a.stars}</p>
             <div class="arena-shelf">
                 {cups.map(id=><div key={id} data-earned={prizes.has(id)}>
-                    <img src={'./art/arena/trophies/trophy-'+id+'.webp'} alt=""/>
+                    <img src={trophy(id)} alt=""/>
                     <b>{title(id,t)}</b>
                     <small>{a.prizes.includes(id)?t('本届夺冠','Won this run'):prizes.has(id)?t('历届收藏','Archive'):t('待点亮','Unclaimed')}</small>
                 </div>)}
             </div>
+            {prizes.has('aurora')&&<div class="arena-aurora">
+                <img src="./art/m7-expansion/harnesses/harness-antigravity.webp" alt=""/>
+                <b>{t('首关纪念 · 极光金框','First gate · Aurora gold trim')}</b>
+            </div>}
             {prizes.has('iron_basin')&&<p class="arena-keepsake"><img alt="" src="./art/m7-expansion/souvenirs/souvenir-iron_basin.webp"/>
                 {t('铁盆留念 · 下回再战','Iron basin · Until next time')}</p>}
             <small>{t('本局首次捧起每座奖杯时全员心情 +1。评级只决定种子顺位，所有工具均可独立研发。','Each new cup gives +1 mood once per run. Rating determines seeding. All gear is researchable.')}</small>
         </section>
         <section>
             <h3>{t('名场面回看','Highlights')}</h3>
+            {Object.values(a.album).map(r=><Keepsake key={r.match.id} r={r} t={t} watch={watch}/>)}
             {!a.history.length&&<p>{t('每逢双数周的周六或周日傍晚可打一场。错过不扣分。','Play once on Saturday or Sunday at dusk in even weeks. No penalty for missing a cup.')}</p>}
             {[...a.history].reverse().map(r=><button type="button" data-replay={r.match.id} key={r.match.id} onClick={()=>watch(r.match.id)}>
                 <b>{title(r.end.cup,t)} · {outcome(r,t)} {sign(r.delta)} BT</b>
@@ -205,13 +227,16 @@ export function ArenaHub({view,english,still,busy,message,durable,send,close,sav
         return ()=>media.removeEventListener('change',change);
     },[]);
     const h=a.halftime;
-    const r=a.history.find(x=>x.match.id===tape);
+    const r=a.history.find(x=>x.match.id===tape)??Object.values(a.album).find(x=>x.match.id===tape);
     const registration=a.info.open&&!a.info.played&&!!a.cups.length&&(!view.campaign?.finale?.ending||view.campaign.finale.endless);
     const honors=!registration||hall;
     useEffect(()=>{
         const root=frame.current;
-        if(root?.parentElement)root.parentElement.scrollTop=0;
-        if(root&&document.activeElement===document.body)root.focus({preventScroll:true});
+        if(!root)return;
+        const shell=root.closest('dialog');
+        if(root.parentElement)root.parentElement.scrollTop=0;
+        if(shell)shell.scrollTop=0;
+        if(document.activeElement===document.body||root.contains(document.activeElement))root.focus({preventScroll:true});
     },[!!h,!!r,honors]);
     const dispatch=async(cmd:ArenaCommand)=>{
         setFailed(false);

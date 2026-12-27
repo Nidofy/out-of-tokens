@@ -1,0 +1,4766 @@
+{
+  "browser": "159.0.8154.113",
+  "key": "oot-alpha-5cedefbe0c78",
+  "seed": 710011,
+  "before": "46746e7acd40014f46a530ea1dc3ffd10a8f2c46b25655f26c37c7fd4a9dafd3",
+  "commands": [
+    {
+      "type": "accept",
+      "job": "0-0"
+    },
+    {
+      "type": "assign",
+      "job": "0-0",
+      "team": [
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "bluewhale",
+          "role": "reviewer",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "clarify",
+      "job": "0-3",
+      "character": "llama"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "clarify",
+      "job": "0-2",
+      "character": "llama"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "campaign",
+      "action": "visit",
+      "id": "library"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "clarify",
+      "job": "4-0",
+      "character": "llama"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "deliver",
+      "job": "0-0"
+    },
+    {
+      "type": "accept",
+      "job": "4-0"
+    },
+    {
+      "type": "assign",
+      "job": "4-0",
+      "team": [
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "bluewhale",
+          "role": "reviewer",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "clarify",
+      "job": "4-2",
+      "character": "mistral"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "clarify",
+      "job": "8-2",
+      "character": "mistral"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "clarify",
+      "job": "8-2",
+      "character": "mistral"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "clarify",
+      "job": "12-0",
+      "character": "mistral"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "deliver",
+      "job": "4-0"
+    },
+    {
+      "type": "accept",
+      "job": "8-2"
+    },
+    {
+      "type": "assign",
+      "job": "8-2",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "llama",
+          "role": "reviewer",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "clarify",
+      "job": "12-0",
+      "character": "mistral"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "campaign",
+      "action": "software",
+      "id": "vllm"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "16-4"
+    },
+    {
+      "type": "assign",
+      "job": "16-4",
+      "team": [
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "deliver",
+      "job": "8-2"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "deliver",
+      "job": "16-4"
+    },
+    {
+      "type": "deliver",
+      "job": "8-2"
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "24-3"
+    },
+    {
+      "type": "assign",
+      "job": "24-3",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "accept",
+      "job": "24-1"
+    },
+    {
+      "type": "assign",
+      "job": "24-1",
+      "team": [
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "24-1"
+    },
+    {
+      "type": "accept",
+      "job": "28-0"
+    },
+    {
+      "type": "assign",
+      "job": "28-0",
+      "team": [
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "24-3"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "32-3"
+    },
+    {
+      "type": "assign",
+      "job": "32-3",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "llama",
+          "role": "reviewer",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "28-0"
+    },
+    {
+      "type": "deliver",
+      "job": "32-3"
+    },
+    {
+      "type": "clarify",
+      "job": "36-3",
+      "character": "mistral"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "clarify",
+      "job": "36-3",
+      "character": "mistral"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "clarify",
+      "job": "36-3",
+      "character": "mistral"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "clarify",
+      "job": "36-3",
+      "character": "mistral"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "32-3"
+    },
+    {
+      "type": "accept",
+      "job": "36-3"
+    },
+    {
+      "type": "assign",
+      "job": "36-3",
+      "team": [
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "bluewhale",
+          "role": "reviewer",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "clarify",
+      "job": "44-0",
+      "character": "mistral"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "48-1"
+    },
+    {
+      "type": "assign",
+      "job": "48-1",
+      "team": [
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "36-3"
+    },
+    {
+      "type": "office",
+      "revision": 0,
+      "items": [
+        {
+          "id": "f1",
+          "kind": "basic",
+          "slot": "work-1"
+        },
+        {
+          "id": "f2",
+          "kind": "basic",
+          "slot": "work-2"
+        },
+        {
+          "id": "f3",
+          "kind": "basic",
+          "slot": "work-3"
+        },
+        {
+          "id": "f4",
+          "kind": "whiteboard",
+          "slot": "meeting-1"
+        },
+        {
+          "id": "f5",
+          "kind": "coffee",
+          "slot": "lounge-1"
+        },
+        {
+          "id": "new:1",
+          "kind": "basic",
+          "slot": "work-4"
+        },
+        {
+          "id": "new:2",
+          "kind": "whiteboard",
+          "slot": "meeting-2"
+        }
+      ]
+    },
+    {
+      "type": "office",
+      "revision": 1,
+      "items": [
+        {
+          "id": "f1",
+          "kind": "basic",
+          "slot": "work-1"
+        },
+        {
+          "id": "f2",
+          "kind": "basic",
+          "slot": "work-2"
+        },
+        {
+          "id": "f3",
+          "kind": "basic",
+          "slot": "work-3"
+        },
+        {
+          "id": "f4",
+          "kind": "whiteboard",
+          "slot": "meeting-1"
+        },
+        {
+          "id": "f5",
+          "kind": "coffee",
+          "slot": "lounge-1"
+        },
+        {
+          "id": "f6",
+          "kind": "basic",
+          "slot": "work-4"
+        },
+        {
+          "id": "f7",
+          "kind": "whiteboard",
+          "slot": "meeting-2"
+        },
+        {
+          "id": "new:0",
+          "slot": "server-1",
+          "kind": "mini-node"
+        }
+      ]
+    },
+    {
+      "type": "campaign",
+      "action": "software",
+      "id": "search"
+    },
+    {
+      "type": "accept",
+      "job": "48-2"
+    },
+    {
+      "type": "assign",
+      "job": "48-2",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "48-1"
+    },
+    {
+      "type": "campaign",
+      "action": "software",
+      "id": "rag"
+    },
+    {
+      "type": "accept",
+      "job": "52-2"
+    },
+    {
+      "type": "assign",
+      "job": "52-2",
+      "team": [
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "48-2"
+    },
+    {
+      "type": "campaign",
+      "action": "software",
+      "id": "prompt"
+    },
+    {
+      "type": "campaign",
+      "action": "software",
+      "id": "explain"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "campaign",
+      "action": "chapter",
+      "id": "next"
+    },
+    {
+      "type": "campaign",
+      "action": "project-start",
+      "id": "incubator",
+      "target": "guide"
+    },
+    {
+      "type": "clarify",
+      "job": "project:incubator:0",
+      "character": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "52-2"
+    },
+    {
+      "type": "accept",
+      "job": "project:incubator:0"
+    },
+    {
+      "type": "assign",
+      "job": "project:incubator:0",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "mistral",
+          "role": "reviewer",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "project:incubator:0"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "campaign",
+      "action": "project-next",
+      "id": "incubator"
+    },
+    {
+      "type": "clarify",
+      "job": "60-2",
+      "character": "qwen"
+    },
+    {
+      "type": "accept",
+      "job": "60-1"
+    },
+    {
+      "type": "assign",
+      "job": "60-1",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "llama",
+          "role": "reviewer",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "clarify",
+      "job": "60-0",
+      "character": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "60-1"
+    },
+    {
+      "type": "campaign",
+      "action": "recruit",
+      "id": "gpt"
+    },
+    {
+      "type": "campaign",
+      "action": "recruit",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "qwen"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "campaign",
+      "action": "project-next",
+      "id": "incubator"
+    },
+    {
+      "type": "accept",
+      "job": "project:incubator:2"
+    },
+    {
+      "type": "assign",
+      "job": "project:incubator:2",
+      "team": [
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "bluewhale",
+          "role": "reviewer",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "clarify",
+      "job": "64-2",
+      "character": "llama"
+    },
+    {
+      "type": "clarify",
+      "job": "64-2",
+      "character": "mistral"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "clarify",
+      "job": "64-1",
+      "character": "llama"
+    },
+    {
+      "type": "clarify",
+      "job": "64-1",
+      "character": "mistral"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "project:incubator:2"
+    },
+    {
+      "type": "campaign",
+      "action": "recruit",
+      "id": "claude"
+    },
+    {
+      "type": "office",
+      "revision": 2,
+      "items": [
+        {
+          "id": "f1",
+          "kind": "basic",
+          "slot": "work-1"
+        },
+        {
+          "id": "f2",
+          "kind": "basic",
+          "slot": "work-2"
+        },
+        {
+          "id": "f3",
+          "kind": "basic",
+          "slot": "work-3"
+        },
+        {
+          "id": "f4",
+          "kind": "whiteboard",
+          "slot": "meeting-1"
+        },
+        {
+          "id": "f5",
+          "kind": "coffee",
+          "slot": "lounge-1"
+        },
+        {
+          "id": "f6",
+          "kind": "basic",
+          "slot": "work-4"
+        },
+        {
+          "id": "f7",
+          "kind": "whiteboard",
+          "slot": "meeting-2"
+        },
+        {
+          "id": "f8",
+          "kind": "mini-node",
+          "slot": "server-1"
+        },
+        {
+          "id": "new:1",
+          "kind": "basic",
+          "slot": "work-5"
+        },
+        {
+          "id": "new:2",
+          "kind": "basic",
+          "slot": "work-6"
+        }
+      ]
+    },
+    {
+      "type": "campaign",
+      "action": "software",
+      "id": "compact"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "clarify",
+      "job": "64-1",
+      "character": "llama"
+    },
+    {
+      "type": "clarify",
+      "job": "68-2",
+      "character": "mistral"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "clarify",
+      "job": "68-2",
+      "character": "llama"
+    },
+    {
+      "type": "clarify",
+      "job": "68-2",
+      "character": "mistral"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "project:incubator:2"
+    },
+    {
+      "type": "campaign",
+      "action": "software",
+      "id": "sandbox"
+    },
+    {
+      "type": "campaign",
+      "action": "software",
+      "id": "versioncontrol"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "campaign",
+      "action": "project-next",
+      "id": "incubator"
+    },
+    {
+      "type": "accept",
+      "job": "project:incubator:3"
+    },
+    {
+      "type": "assign",
+      "job": "project:incubator:3",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "reviewer",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "accept",
+      "job": "72-3"
+    },
+    {
+      "type": "assign",
+      "job": "72-3",
+      "team": [
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "llama",
+          "role": "reviewer",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "deliver",
+      "job": "project:incubator:3"
+    },
+    {
+      "type": "campaign",
+      "action": "project-next",
+      "id": "incubator"
+    },
+    {
+      "type": "campaign",
+      "action": "chapter",
+      "id": "next"
+    },
+    {
+      "type": "campaign",
+      "action": "hardware",
+      "id": "network"
+    },
+    {
+      "type": "office",
+      "revision": 3,
+      "items": [
+        {
+          "id": "f1",
+          "kind": "basic",
+          "slot": "work-1"
+        },
+        {
+          "id": "f2",
+          "kind": "basic",
+          "slot": "work-2"
+        },
+        {
+          "id": "f3",
+          "kind": "basic",
+          "slot": "work-3"
+        },
+        {
+          "id": "f4",
+          "kind": "whiteboard",
+          "slot": "meeting-1"
+        },
+        {
+          "id": "f5",
+          "kind": "coffee",
+          "slot": "lounge-1"
+        },
+        {
+          "id": "f6",
+          "kind": "basic",
+          "slot": "work-4"
+        },
+        {
+          "id": "f7",
+          "kind": "whiteboard",
+          "slot": "meeting-2"
+        },
+        {
+          "id": "f8",
+          "kind": "mini-node",
+          "slot": "server-1"
+        },
+        {
+          "id": "f9",
+          "kind": "basic",
+          "slot": "work-5"
+        },
+        {
+          "id": "f10",
+          "kind": "basic",
+          "slot": "work-6"
+        },
+        {
+          "id": "new:1",
+          "kind": "basic",
+          "slot": "work-7"
+        }
+      ]
+    },
+    {
+      "type": "accept",
+      "job": "72-4"
+    },
+    {
+      "type": "assign",
+      "job": "72-4",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "72-3"
+    },
+    {
+      "type": "deliver",
+      "job": "72-4"
+    },
+    {
+      "type": "campaign",
+      "action": "hardware",
+      "id": "network"
+    },
+    {
+      "type": "campaign",
+      "action": "recruit",
+      "id": "gemini"
+    },
+    {
+      "type": "accept",
+      "job": "76-3"
+    },
+    {
+      "type": "assign",
+      "job": "76-3",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gemini",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "clarify",
+      "job": "76-1",
+      "character": "claude"
+    },
+    {
+      "type": "clarify",
+      "job": "76-1",
+      "character": "gpt"
+    },
+    {
+      "type": "clarify",
+      "job": "76-0",
+      "character": "llama"
+    },
+    {
+      "type": "clarify",
+      "job": "76-0",
+      "character": "mistral"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "76-3"
+    },
+    {
+      "type": "campaign",
+      "action": "duo",
+      "id": "qwen-kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "recruit",
+      "id": "minimax"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "80-3"
+    },
+    {
+      "type": "assign",
+      "job": "80-3",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gemini",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "minimax",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "qwen",
+          "role": "reviewer",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "accept",
+      "job": "80-0"
+    },
+    {
+      "type": "assign",
+      "job": "80-0",
+      "team": [
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "80-0"
+    },
+    {
+      "type": "deliver",
+      "job": "80-3"
+    },
+    {
+      "type": "campaign",
+      "action": "recruit",
+      "id": "seedance"
+    },
+    {
+      "type": "office",
+      "revision": 4,
+      "items": [
+        {
+          "id": "f1",
+          "kind": "basic",
+          "slot": "work-1"
+        },
+        {
+          "id": "f2",
+          "kind": "basic",
+          "slot": "work-2"
+        },
+        {
+          "id": "f3",
+          "kind": "basic",
+          "slot": "work-3"
+        },
+        {
+          "id": "f4",
+          "kind": "whiteboard",
+          "slot": "meeting-1"
+        },
+        {
+          "id": "f5",
+          "kind": "coffee",
+          "slot": "lounge-1"
+        },
+        {
+          "id": "f6",
+          "kind": "basic",
+          "slot": "work-4"
+        },
+        {
+          "id": "f7",
+          "kind": "whiteboard",
+          "slot": "meeting-2"
+        },
+        {
+          "id": "f8",
+          "kind": "mini-node",
+          "slot": "server-1"
+        },
+        {
+          "id": "f9",
+          "kind": "basic",
+          "slot": "work-5"
+        },
+        {
+          "id": "f10",
+          "kind": "basic",
+          "slot": "work-6"
+        },
+        {
+          "id": "f11",
+          "kind": "basic",
+          "slot": "work-7"
+        },
+        {
+          "id": "new:1",
+          "kind": "basic",
+          "slot": "work-8"
+        },
+        {
+          "id": "new:2",
+          "kind": "basic",
+          "slot": "work-9"
+        }
+      ]
+    },
+    {
+      "type": "accept",
+      "job": "76-0"
+    },
+    {
+      "type": "assign",
+      "job": "76-0",
+      "team": [
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "76-0"
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "qwen"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "88-3"
+    },
+    {
+      "type": "assign",
+      "job": "88-3",
+      "team": [
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "88-3"
+    },
+    {
+      "type": "accept",
+      "job": "88-0"
+    },
+    {
+      "type": "assign",
+      "job": "88-0",
+      "team": [
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "llama",
+          "role": "reviewer",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "deliver",
+      "job": "88-0"
+    },
+    {
+      "type": "campaign",
+      "action": "unlock",
+      "id": "gpt.astra_63"
+    },
+    {
+      "type": "campaign",
+      "action": "switch",
+      "id": "gpt",
+      "target": "gpt.astra_63"
+    },
+    {
+      "type": "accept",
+      "job": "92-2"
+    },
+    {
+      "type": "assign",
+      "job": "92-2",
+      "team": [
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "92-2"
+    },
+    {
+      "type": "campaign",
+      "action": "unlock",
+      "id": "kimi.long"
+    },
+    {
+      "type": "campaign",
+      "action": "software",
+      "id": "filter"
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "92-2"
+    },
+    {
+      "type": "campaign",
+      "action": "switch",
+      "id": "kimi",
+      "target": "kimi.long"
+    },
+    {
+      "type": "campaign",
+      "action": "unlock",
+      "id": "gemini.pro"
+    },
+    {
+      "type": "accept",
+      "job": "96-0"
+    },
+    {
+      "type": "assign",
+      "job": "96-0",
+      "team": [
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "96-0"
+    },
+    {
+      "type": "campaign",
+      "action": "software",
+      "id": "autotest"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "96-0"
+    },
+    {
+      "type": "campaign",
+      "action": "software",
+      "id": "ci"
+    },
+    {
+      "type": "accept",
+      "job": "100-3"
+    },
+    {
+      "type": "assign",
+      "job": "100-3",
+      "team": [
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "100-3"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "104-3"
+    },
+    {
+      "type": "assign",
+      "job": "104-3",
+      "team": [
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "deliver",
+      "job": "104-3"
+    },
+    {
+      "type": "office",
+      "revision": 5,
+      "items": [
+        {
+          "id": "f1",
+          "kind": "basic",
+          "slot": "work-1"
+        },
+        {
+          "id": "f2",
+          "kind": "basic",
+          "slot": "work-2"
+        },
+        {
+          "id": "f3",
+          "kind": "basic",
+          "slot": "work-3"
+        },
+        {
+          "id": "f4",
+          "kind": "whiteboard",
+          "slot": "meeting-1"
+        },
+        {
+          "id": "f5",
+          "kind": "coffee",
+          "slot": "lounge-1"
+        },
+        {
+          "id": "f6",
+          "kind": "basic",
+          "slot": "work-4"
+        },
+        {
+          "id": "f7",
+          "kind": "whiteboard",
+          "slot": "meeting-2"
+        },
+        {
+          "id": "f8",
+          "kind": "gpu-rack",
+          "slot": "server-1"
+        },
+        {
+          "id": "f9",
+          "kind": "basic",
+          "slot": "work-5"
+        },
+        {
+          "id": "f10",
+          "kind": "basic",
+          "slot": "work-6"
+        },
+        {
+          "id": "f11",
+          "kind": "basic",
+          "slot": "work-7"
+        },
+        {
+          "id": "f12",
+          "kind": "basic",
+          "slot": "work-8"
+        },
+        {
+          "id": "f13",
+          "kind": "basic",
+          "slot": "work-9"
+        }
+      ]
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "qwen"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "arena",
+      "action": "enter",
+      "cup": "boss",
+      "tier": "quick",
+      "team": [
+        "bluewhale",
+        "llama",
+        "mistral"
+      ]
+    },
+    {
+      "type": "arena",
+      "action": "play",
+      "id": "710011-1-cup-2",
+      "move": "greed"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "108-4"
+    },
+    {
+      "type": "assign",
+      "job": "108-4",
+      "team": [
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "deliver",
+      "job": "80-3"
+    },
+    {
+      "type": "campaign",
+      "action": "software",
+      "id": "analyst"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "deliver",
+      "job": "108-4"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "112-3"
+    },
+    {
+      "type": "assign",
+      "job": "112-3",
+      "team": [
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "112-3"
+    },
+    {
+      "type": "accept",
+      "job": "112-2"
+    },
+    {
+      "type": "assign",
+      "job": "112-2",
+      "team": [
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "112-2"
+    },
+    {
+      "type": "campaign",
+      "action": "unlock",
+      "id": "claude.sonnet_55"
+    },
+    {
+      "type": "campaign",
+      "action": "switch",
+      "id": "claude",
+      "target": "claude.sonnet_55"
+    },
+    {
+      "type": "accept",
+      "job": "116-2"
+    },
+    {
+      "type": "assign",
+      "job": "116-2",
+      "team": [
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "116-2"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "120-1"
+    },
+    {
+      "type": "assign",
+      "job": "120-1",
+      "team": [
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "120-1"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "software",
+      "id": "management"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "124-4"
+    },
+    {
+      "type": "assign",
+      "job": "124-4",
+      "team": [
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "124-4"
+    },
+    {
+      "type": "accept",
+      "job": "124-1"
+    },
+    {
+      "type": "assign",
+      "job": "124-1",
+      "team": [
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "deliver",
+      "job": "124-1"
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "qwen"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "software",
+      "id": "crm"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "128-4"
+    },
+    {
+      "type": "assign",
+      "job": "128-4",
+      "team": [
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "128-4"
+    },
+    {
+      "type": "accept",
+      "job": "128-1"
+    },
+    {
+      "type": "assign",
+      "job": "128-1",
+      "team": [
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "128-1"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "campaign",
+      "action": "software",
+      "id": "contract"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "132-3"
+    },
+    {
+      "type": "assign",
+      "job": "132-3",
+      "team": [
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "132-3"
+    },
+    {
+      "type": "accept",
+      "job": "132-4"
+    },
+    {
+      "type": "assign",
+      "job": "132-4",
+      "team": [
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "deliver",
+      "job": "132-4"
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "136-0"
+    },
+    {
+      "type": "assign",
+      "job": "136-0",
+      "team": [
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "136-0"
+    },
+    {
+      "type": "accept",
+      "job": "136-3"
+    },
+    {
+      "type": "assign",
+      "job": "136-3",
+      "team": [
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "deliver",
+      "job": "136-3"
+    },
+    {
+      "type": "deliver",
+      "job": "80-3"
+    },
+    {
+      "type": "campaign",
+      "action": "switch",
+      "id": "gemini",
+      "target": "gemini.pro"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "software",
+      "id": "monitor"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "140-1"
+    },
+    {
+      "type": "assign",
+      "job": "140-1",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gemini",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "accept",
+      "job": "140-3"
+    },
+    {
+      "type": "assign",
+      "job": "140-3",
+      "team": [
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "minimax",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "140-3"
+    },
+    {
+      "type": "deliver",
+      "job": "140-1"
+    },
+    {
+      "type": "accept",
+      "job": "140-4"
+    },
+    {
+      "type": "assign",
+      "job": "140-4",
+      "team": [
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "140-3"
+    },
+    {
+      "type": "deliver",
+      "job": "140-4"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "software",
+      "id": "tokenbank"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "144-1"
+    },
+    {
+      "type": "assign",
+      "job": "144-1",
+      "team": [
+        {
+          "character": "gemini",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "accept",
+      "job": "144-3"
+    },
+    {
+      "type": "assign",
+      "job": "144-3",
+      "team": [
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "minimax",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "144-3"
+    },
+    {
+      "type": "accept",
+      "job": "144-4"
+    },
+    {
+      "type": "assign",
+      "job": "144-4",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "144-4"
+    },
+    {
+      "type": "deliver",
+      "job": "144-1"
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "qwen"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "148-2"
+    },
+    {
+      "type": "assign",
+      "job": "148-2",
+      "team": [
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "deliver",
+      "job": "148-2"
+    },
+    {
+      "type": "accept",
+      "job": "148-0"
+    },
+    {
+      "type": "assign",
+      "job": "148-0",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "campaign",
+      "action": "unlock",
+      "id": "llama.3.1"
+    },
+    {
+      "type": "campaign",
+      "action": "switch",
+      "id": "llama",
+      "target": "llama.3.1"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "148-0"
+    },
+    {
+      "type": "accept",
+      "job": "152-1"
+    },
+    {
+      "type": "assign",
+      "job": "152-1",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "minimax",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "152-1"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "campaign",
+      "action": "unlock",
+      "id": "mistral.rapid"
+    },
+    {
+      "type": "campaign",
+      "action": "switch",
+      "id": "mistral",
+      "target": "mistral.rapid"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "160-2"
+    },
+    {
+      "type": "assign",
+      "job": "160-2",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "deliver",
+      "job": "160-2"
+    },
+    {
+      "type": "accept",
+      "job": "160-0"
+    },
+    {
+      "type": "assign",
+      "job": "160-0",
+      "team": [
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "minimax",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "160-0"
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "campaign",
+      "action": "unlock",
+      "id": "bluewhale.r1"
+    },
+    {
+      "type": "campaign",
+      "action": "switch",
+      "id": "bluewhale",
+      "target": "bluewhale.r1"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "168-3"
+    },
+    {
+      "type": "assign",
+      "job": "168-3",
+      "team": [
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "168-3"
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "168-3"
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "qwen"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "172-0"
+    },
+    {
+      "type": "assign",
+      "job": "172-0",
+      "team": [
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "minimax",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "144-1"
+    },
+    {
+      "type": "deliver",
+      "job": "172-0"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "campaign",
+      "action": "unlock",
+      "id": "qwen.qwq"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "campaign",
+      "action": "switch",
+      "id": "qwen",
+      "target": "qwen.qwq"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "176-2"
+    },
+    {
+      "type": "assign",
+      "job": "176-2",
+      "team": [
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "176-2"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "deliver",
+      "job": "176-2"
+    },
+    {
+      "type": "respond",
+      "job": "120-1",
+      "character": "bluewhale"
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "180-1"
+    },
+    {
+      "type": "assign",
+      "job": "180-1",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "180-1"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "184-1"
+    },
+    {
+      "type": "assign",
+      "job": "184-1",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "deliver",
+      "job": "184-1"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "188-2"
+    },
+    {
+      "type": "assign",
+      "job": "188-2",
+      "team": [
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "minimax",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "188-2"
+    },
+    {
+      "type": "respond",
+      "job": "132-4",
+      "character": "bluewhale"
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "qwen"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "192-2"
+    },
+    {
+      "type": "assign",
+      "job": "192-2",
+      "team": [
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "minimax",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "192-2"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "196-2"
+    },
+    {
+      "type": "assign",
+      "job": "196-2",
+      "team": [
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "196-2"
+    },
+    {
+      "type": "accept",
+      "job": "196-1"
+    },
+    {
+      "type": "assign",
+      "job": "196-1",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "196-1"
+    },
+    {
+      "type": "campaign",
+      "action": "meal",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "196-1"
+    },
+    {
+      "type": "accept",
+      "job": "200-3"
+    },
+    {
+      "type": "assign",
+      "job": "200-3",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "144-1"
+    },
+    {
+      "type": "deliver",
+      "job": "200-3"
+    },
+    {
+      "type": "campaign",
+      "action": "chapter",
+      "id": "next"
+    },
+    {
+      "type": "campaign",
+      "action": "recruit",
+      "id": "glm"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "claude"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "glm"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "kimi"
+    },
+    {
+      "type": "campaign",
+      "action": "study",
+      "id": "qwen"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "clarify",
+      "job": "204-0",
+      "character": "kimi"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "200-3"
+    },
+    {
+      "type": "accept",
+      "job": "204-0"
+    },
+    {
+      "type": "assign",
+      "job": "204-0",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "accept",
+      "job": "204-3"
+    },
+    {
+      "type": "assign",
+      "job": "204-3",
+      "team": [
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "seedance",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "204-0"
+    },
+    {
+      "type": "respond",
+      "job": "120-1",
+      "character": "gemini"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "204-0"
+    },
+    {
+      "type": "campaign",
+      "action": "chapter",
+      "id": "next"
+    },
+    {
+      "type": "campaign",
+      "action": "expedition",
+      "id": "glm",
+      "target": "paper"
+    },
+    {
+      "type": "campaign",
+      "action": "expedition",
+      "id": "minimax",
+      "target": "slime"
+    },
+    {
+      "type": "accept",
+      "job": "208-0"
+    },
+    {
+      "type": "assign",
+      "job": "208-0",
+      "team": [
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "204-3"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "212-2"
+    },
+    {
+      "type": "assign",
+      "job": "212-2",
+      "team": [
+        {
+          "character": "gemini",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "seedance",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "208-0"
+    },
+    {
+      "type": "accept",
+      "job": "212-0"
+    },
+    {
+      "type": "assign",
+      "job": "212-0",
+      "team": [
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "212-2"
+    },
+    {
+      "type": "respond",
+      "job": "152-1",
+      "character": "bluewhale"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "216-0"
+    },
+    {
+      "type": "assign",
+      "job": "216-0",
+      "team": [
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "212-0"
+    },
+    {
+      "type": "deliver",
+      "job": "216-0"
+    },
+    {
+      "type": "accept",
+      "job": "216-4"
+    },
+    {
+      "type": "assign",
+      "job": "216-4",
+      "team": [
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "accept",
+      "job": "216-1"
+    },
+    {
+      "type": "assign",
+      "job": "216-1",
+      "team": [
+        {
+          "character": "gemini",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "deliver",
+      "job": "216-1"
+    },
+    {
+      "type": "arena",
+      "action": "enter",
+      "cup": "boss",
+      "tier": "ticket",
+      "team": [
+        "minimax",
+        "mistral",
+        "seedance"
+      ]
+    },
+    {
+      "type": "arena",
+      "action": "play",
+      "id": "710011-1-cup-4",
+      "move": "greed"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "216-4"
+    },
+    {
+      "type": "deliver",
+      "job": "216-1"
+    },
+    {
+      "type": "accept",
+      "job": "220-3"
+    },
+    {
+      "type": "assign",
+      "job": "220-3",
+      "team": [
+        {
+          "character": "claude",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "kimi",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "mistral",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "accept",
+      "job": "220-2"
+    },
+    {
+      "type": "assign",
+      "job": "220-2",
+      "team": [
+        {
+          "character": "llama",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "gemini",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "220-3"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "accept",
+      "job": "224-2"
+    },
+    {
+      "type": "assign",
+      "job": "224-2",
+      "team": [
+        {
+          "character": "gpt",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "seedance",
+          "role": "worker",
+          "mode": "cloud"
+        },
+        {
+          "character": "minimax",
+          "role": "worker",
+          "mode": "cloud"
+        }
+      ]
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "buy",
+      "amount": 120
+    },
+    {
+      "type": "advance"
+    },
+    {
+      "type": "deliver",
+      "job": "224-2"
+    },
+    {
+      "type": "deliver",
+      "job": "220-2"
+    },
+    {
+      "type": "campaign",
+      "action": "chapter",
+      "id": "next"
+    },
+    {
+      "type": "campaign",
+      "action": "ending",
+      "id": "independent"
+    },
+    {
+      "type": "career",
+      "action": "graduate",
+      "origin": "spectrum",
+      "iron": false
+    }
+  ],
+  "ending": "independent",
+  "graduatedAt": 225,
+  "origin": "spectrum",
+  "proofs": [
+    {
+      "slot": 106,
+      "season": 1,
+      "rating": 986,
+      "seedRank": 5,
+      "wipe": true,
+      "won": false,
+      "guest": "qwen",
+      "prizes": [
+        "gate-1",
+        "aurora",
+        "team-photo",
+        "iron_basin"
+      ],
+      "actors": [
+        "bluewhale_base",
+        "llama_base",
+        "mistral_base"
+      ],
+      "replay": {
+        "state": "c2b46f88365c7c752c2de1aa328e9f2537b32c731d1c2f0272ceb6ec8cdf13f0",
+        "revision": 1,
+        "raw": "fdb771162cb20ccca7c67bef26faf8476d2c4435510aa63fd3c2aeffb3aeb216",
+        "cursor": null
+      }
+    },
+    {
+      "slot": 218,
+      "season": 2,
+      "rating": 1002,
+      "seedRank": 6,
+      "wipe": false,
+      "won": true,
+      "guest": "gemini_hydrogen",
+      "prizes": [
+        "boss",
+        "gate-1",
+        "aurora",
+        "full-moon"
+      ],
+      "actors": [
+        "minimax_base",
+        "mistral_base",
+        "seedance_base"
+      ],
+      "replay": {
+        "state": "c2b46f88365c7c752c2de1aa328e9f2537b32c731d1c2f0272ceb6ec8cdf13f0",
+        "revision": 1,
+        "raw": "fdb771162cb20ccca7c67bef26faf8476d2c4435510aa63fd3c2aeffb3aeb216",
+        "cursor": null
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

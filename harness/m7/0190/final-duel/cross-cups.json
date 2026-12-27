@@ -1,0 +1,3452 @@
+{
+  "rules": "8603b3adbd38de8a73e2f97f5fb09c9099fc034cfd1a793a6769682b9ac9e55f",
+  "content": "1ae8d9348115d68469ad3879d52a59af3f5b72bcb2213196424a7dcba77fb830",
+  "prefix": {
+    "repeat": 50,
+    "command": {
+      "type": "advance"
+    }
+  },
+  "matches": [
+    {
+      "name": "sun",
+      "seed": 730074,
+      "cup": "bridge",
+      "best": "strip",
+      "enter": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "bridge",
+        "tier": "quick",
+        "team": [
+          "bluewhale",
+          "qwen"
+        ]
+      },
+      "match": {
+        "id": "730074-1-cup-1",
+        "slot": 50,
+        "season": 1,
+        "weekend": 1,
+        "rival": 1,
+        "seedRank": 5,
+        "team": {
+          "players": [
+            {
+              "id": "bluewhale",
+              "look": "bluewhale_base",
+              "version": "bluewhale.v3",
+              "boosted": false,
+              "reason": 7,
+              "create": 5,
+              "code": 7,
+              "speed": 1,
+              "stability": 6,
+              "recall": 5,
+              "planner": false
+            },
+            {
+              "id": "qwen",
+              "look": "qwen_base",
+              "version": "qwen.2.5",
+              "boosted": false,
+              "reason": 6,
+              "create": 6,
+              "code": 7,
+              "speed": 1.1,
+              "stability": 6,
+              "recall": 6,
+              "planner": false
+            }
+          ],
+          "kin": false,
+          "duo": false,
+          "power": 0
+        },
+        "bill": {
+          "id": "quick",
+          "energy": 8,
+          "tokens": 0,
+          "cash": 0,
+          "power": 0,
+          "cost": 0,
+          "quota": 0,
+          "purchased": 0,
+          "local": 0,
+          "electricity": 0,
+          "monday": -7600,
+          "blocked": null
+        },
+        "board": {
+          "cup": "bridge",
+          "weather": "sun",
+          "limit": 13,
+          "cost": 101,
+          "required": [
+            7,
+            8,
+            9,
+            8
+          ],
+          "trials": [
+            {
+              "load": 6,
+              "cost": 81,
+              "limit": 13,
+              "points": 988,
+              "rivalCost": 78,
+              "rivalLimit": 14,
+              "rivalPoints": 1026
+            },
+            {
+              "load": 7,
+              "cost": 96,
+              "limit": 13,
+              "points": 990,
+              "rivalCost": 92,
+              "rivalLimit": 14,
+              "rivalPoints": 1033
+            },
+            {
+              "load": 8,
+              "cost": 106,
+              "limit": 13,
+              "points": 991,
+              "rivalCost": 102,
+              "rivalLimit": 14,
+              "rivalPoints": 1029
+            },
+            {
+              "load": 9,
+              "cost": 111,
+              "limit": 13,
+              "points": 991,
+              "rivalCost": 107,
+              "rivalLimit": 14,
+              "rivalPoints": 1028
+            }
+          ],
+          "home": 3960,
+          "away": 4116
+        }
+      },
+      "info": {
+        "weekend": 1,
+        "season": 1,
+        "open": true,
+        "played": false,
+        "next": 50,
+        "ticket": false,
+        "qualifier": false,
+        "seedRank": 5,
+        "weather": "sun",
+        "shape": "compact",
+        "rival": 1,
+        "circuit": "bowl",
+        "tell": "riders",
+        "swapCost": 3,
+        "weakness": 0
+      },
+      "before": {
+        "slot": 50,
+        "cash": 2700,
+        "liquidCash": 2700,
+        "quota": 180,
+        "purchased": 0,
+        "tokens": 0,
+        "rng": {
+          "board": 2352456654,
+          "event": 3721043287,
+          "quality": 1535923769
+        },
+        "arenaCursor": null,
+        "entries": 0,
+        "energy": [
+          [
+            "bluewhale",
+            100
+          ],
+          [
+            "qwen",
+            100
+          ],
+          [
+            "llama",
+            100
+          ],
+          [
+            "mistral",
+            100
+          ]
+        ],
+        "hash": "7607e79f1b8eca659ac0fc19b76ce06f13b5b062cf7257c20e118f3a7f822f5a"
+      },
+      "half": {
+        "slot": 50,
+        "cash": 2700,
+        "liquidCash": 2700,
+        "quota": 180,
+        "purchased": 0,
+        "tokens": 0,
+        "rng": {
+          "board": 2352456654,
+          "event": 3721043287,
+          "quality": 1535923769
+        },
+        "arenaCursor": 1859308110,
+        "entries": 1,
+        "energy": [
+          [
+            "bluewhale",
+            92
+          ],
+          [
+            "qwen",
+            92
+          ],
+          [
+            "llama",
+            100
+          ],
+          [
+            "mistral",
+            100
+          ]
+        ],
+        "hash": "7ecb2d8d913da1e0c9a6bed8390e33def8cba6c63712c0c884a594c5f038f815"
+      },
+      "results": [
+        {
+          "cmd": {
+            "type": "arena",
+            "action": "play",
+            "id": "730074-1-cup-1",
+            "move": "strip"
+          },
+          "report": {
+            "end": {
+              "cup": "bridge",
+              "move": "strip",
+              "percent": -22,
+              "limit": 9,
+              "failed": [],
+              "trials": [
+                {
+                  "load": 6,
+                  "cost": 81,
+                  "limit": 13,
+                  "points": 988,
+                  "rivalCost": 78,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1026
+                },
+                {
+                  "load": 7,
+                  "cost": 96,
+                  "limit": 13,
+                  "points": 990,
+                  "rivalCost": 92,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1033
+                },
+                {
+                  "load": 8,
+                  "cost": 106,
+                  "limit": 13,
+                  "points": 991,
+                  "rivalCost": 102,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1029
+                },
+                {
+                  "load": 9,
+                  "cost": 111,
+                  "limit": 13,
+                  "points": 991,
+                  "rivalCost": 107,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1028
+                },
+                {
+                  "load": 7,
+                  "cost": 71,
+                  "limit": 9,
+                  "points": 1268,
+                  "rivalCost": 87,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1034
+                },
+                {
+                  "load": 8,
+                  "cost": 90,
+                  "limit": 9,
+                  "points": 1267,
+                  "rivalCost": 111,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1027
+                },
+                {
+                  "load": 9,
+                  "cost": 102,
+                  "limit": 9,
+                  "points": 1275,
+                  "rivalCost": 126,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1032
+                },
+                {
+                  "load": 8,
+                  "cost": 95,
+                  "limit": 9,
+                  "points": 1263,
+                  "rivalCost": 116,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1034
+                }
+              ],
+              "home": 9033,
+              "away": 8243
+            },
+            "won": true,
+            "draw": false,
+            "basin": false,
+            "delta": 16,
+            "rating": 1016,
+            "prizes": [
+              "bridge"
+            ],
+            "mood": 1
+          },
+          "result": {
+            "slot": 50,
+            "cash": 2700,
+            "liquidCash": 2700,
+            "quota": 180,
+            "purchased": 0,
+            "tokens": 0,
+            "rng": {
+              "board": 2352456654,
+              "event": 3721043287,
+              "quality": 1535923769
+            },
+            "arenaCursor": 1859308110,
+            "entries": 1,
+            "energy": [
+              [
+                "bluewhale",
+                92
+              ],
+              [
+                "qwen",
+                92
+              ],
+              [
+                "llama",
+                100
+              ],
+              [
+                "mistral",
+                100
+              ]
+            ],
+            "hash": "b06f8680fda05510606424a7f4a612d057a376b6d7a2d1a8c78b65812e45ec11"
+          },
+          "margin": 790
+        },
+        {
+          "cmd": {
+            "type": "arena",
+            "action": "play",
+            "id": "730074-1-cup-1",
+            "move": "guard"
+          },
+          "report": {
+            "end": {
+              "cup": "bridge",
+              "move": "guard",
+              "percent": 8,
+              "limit": 16,
+              "failed": [],
+              "trials": [
+                {
+                  "load": 6,
+                  "cost": 81,
+                  "limit": 13,
+                  "points": 988,
+                  "rivalCost": 78,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1026
+                },
+                {
+                  "load": 7,
+                  "cost": 96,
+                  "limit": 13,
+                  "points": 990,
+                  "rivalCost": 92,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1033
+                },
+                {
+                  "load": 8,
+                  "cost": 106,
+                  "limit": 13,
+                  "points": 991,
+                  "rivalCost": 102,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1029
+                },
+                {
+                  "load": 9,
+                  "cost": 111,
+                  "limit": 13,
+                  "points": 991,
+                  "rivalCost": 107,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1028
+                },
+                {
+                  "load": 7,
+                  "cost": 98,
+                  "limit": 16,
+                  "points": 918,
+                  "rivalCost": 87,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1034
+                },
+                {
+                  "load": 8,
+                  "cost": 124,
+                  "limit": 16,
+                  "points": 919,
+                  "rivalCost": 111,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1027
+                },
+                {
+                  "load": 9,
+                  "cost": 142,
+                  "limit": 16,
+                  "points": 915,
+                  "rivalCost": 126,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1032
+                },
+                {
+                  "load": 8,
+                  "cost": 131,
+                  "limit": 16,
+                  "points": 916,
+                  "rivalCost": 116,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1034
+                }
+              ],
+              "home": 7628,
+              "away": 8243
+            },
+            "won": false,
+            "draw": false,
+            "basin": false,
+            "delta": -16,
+            "rating": 984,
+            "prizes": [],
+            "mood": 0
+          },
+          "result": {
+            "slot": 50,
+            "cash": 2700,
+            "liquidCash": 2700,
+            "quota": 180,
+            "purchased": 0,
+            "tokens": 0,
+            "rng": {
+              "board": 2352456654,
+              "event": 3721043287,
+              "quality": 1535923769
+            },
+            "arenaCursor": 1859308110,
+            "entries": 1,
+            "energy": [
+              [
+                "bluewhale",
+                92
+              ],
+              [
+                "qwen",
+                92
+              ],
+              [
+                "llama",
+                100
+              ],
+              [
+                "mistral",
+                100
+              ]
+            ],
+            "hash": "f895cd5214f4ab4bde9cad9191d7bef9d0990974752a4c89dc5d7dd318878954"
+          },
+          "margin": -615
+        },
+        {
+          "cmd": {
+            "type": "arena",
+            "action": "play",
+            "id": "730074-1-cup-1",
+            "move": "cable"
+          },
+          "report": {
+            "end": {
+              "cup": "bridge",
+              "move": "cable",
+              "percent": -9,
+              "limit": 12,
+              "failed": [],
+              "trials": [
+                {
+                  "load": 6,
+                  "cost": 81,
+                  "limit": 13,
+                  "points": 988,
+                  "rivalCost": 78,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1026
+                },
+                {
+                  "load": 7,
+                  "cost": 96,
+                  "limit": 13,
+                  "points": 990,
+                  "rivalCost": 92,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1033
+                },
+                {
+                  "load": 8,
+                  "cost": 106,
+                  "limit": 13,
+                  "points": 991,
+                  "rivalCost": 102,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1029
+                },
+                {
+                  "load": 9,
+                  "cost": 111,
+                  "limit": 13,
+                  "points": 991,
+                  "rivalCost": 107,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1028
+                },
+                {
+                  "load": 7,
+                  "cost": 83,
+                  "limit": 12,
+                  "points": 1084,
+                  "rivalCost": 87,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1034
+                },
+                {
+                  "load": 8,
+                  "cost": 105,
+                  "limit": 12,
+                  "points": 1086,
+                  "rivalCost": 111,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1027
+                },
+                {
+                  "load": 9,
+                  "cost": 119,
+                  "limit": 12,
+                  "points": 1092,
+                  "rivalCost": 126,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1032
+                },
+                {
+                  "load": 8,
+                  "cost": 110,
+                  "limit": 12,
+                  "points": 1091,
+                  "rivalCost": 116,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1034
+                }
+              ],
+              "home": 8313,
+              "away": 8243
+            },
+            "won": true,
+            "draw": false,
+            "basin": false,
+            "delta": 16,
+            "rating": 1016,
+            "prizes": [
+              "bridge"
+            ],
+            "mood": 1
+          },
+          "result": {
+            "slot": 50,
+            "cash": 2700,
+            "liquidCash": 2700,
+            "quota": 180,
+            "purchased": 0,
+            "tokens": 0,
+            "rng": {
+              "board": 2352456654,
+              "event": 3721043287,
+              "quality": 1535923769
+            },
+            "arenaCursor": 1859308110,
+            "entries": 1,
+            "energy": [
+              [
+                "bluewhale",
+                92
+              ],
+              [
+                "qwen",
+                92
+              ],
+              [
+                "llama",
+                100
+              ],
+              [
+                "mistral",
+                100
+              ]
+            ],
+            "hash": "ce94335c32f8b3e9e6630c9713206038e17ab50fa01346051d09193dd3c9bdc8"
+          },
+          "margin": 70
+        }
+      ]
+    },
+    {
+      "name": "gale",
+      "seed": 730071,
+      "cup": "bridge",
+      "best": "guard",
+      "enter": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "bridge",
+        "tier": "quick",
+        "team": [
+          "bluewhale",
+          "qwen"
+        ]
+      },
+      "match": {
+        "id": "730071-1-cup-1",
+        "slot": 50,
+        "season": 1,
+        "weekend": 1,
+        "rival": 1,
+        "seedRank": 5,
+        "team": {
+          "players": [
+            {
+              "id": "bluewhale",
+              "look": "bluewhale_base",
+              "version": "bluewhale.v3",
+              "boosted": false,
+              "reason": 7,
+              "create": 5,
+              "code": 7,
+              "speed": 1,
+              "stability": 6,
+              "recall": 5,
+              "planner": false
+            },
+            {
+              "id": "qwen",
+              "look": "qwen_base",
+              "version": "qwen.2.5",
+              "boosted": false,
+              "reason": 6,
+              "create": 6,
+              "code": 7,
+              "speed": 1.1,
+              "stability": 6,
+              "recall": 6,
+              "planner": false
+            }
+          ],
+          "kin": false,
+          "duo": false,
+          "power": 0
+        },
+        "bill": {
+          "id": "quick",
+          "energy": 8,
+          "tokens": 0,
+          "cash": 0,
+          "power": 0,
+          "cost": 0,
+          "quota": 0,
+          "purchased": 0,
+          "local": 0,
+          "electricity": 0,
+          "monday": -7600,
+          "blocked": null
+        },
+        "board": {
+          "cup": "bridge",
+          "weather": "gale",
+          "limit": 13,
+          "cost": 101,
+          "required": [
+            12,
+            13,
+            15,
+            13
+          ],
+          "trials": [
+            {
+              "load": 6,
+              "cost": 81,
+              "limit": 13,
+              "points": 988,
+              "rivalCost": 78,
+              "rivalLimit": 14,
+              "rivalPoints": 1026
+            },
+            {
+              "load": 7,
+              "cost": 96,
+              "limit": 13,
+              "points": 990,
+              "rivalCost": 92,
+              "rivalLimit": 14,
+              "rivalPoints": 1033
+            },
+            {
+              "load": 8,
+              "cost": 106,
+              "limit": 13,
+              "points": 991,
+              "rivalCost": 102,
+              "rivalLimit": 14,
+              "rivalPoints": 1029
+            },
+            {
+              "load": 9,
+              "cost": 111,
+              "limit": 13,
+              "points": 991,
+              "rivalCost": 107,
+              "rivalLimit": 14,
+              "rivalPoints": 1028
+            }
+          ],
+          "home": 3960,
+          "away": 4116
+        }
+      },
+      "info": {
+        "weekend": 1,
+        "season": 1,
+        "open": true,
+        "played": false,
+        "next": 50,
+        "ticket": false,
+        "qualifier": false,
+        "seedRank": 5,
+        "weather": "gale",
+        "shape": "compact",
+        "rival": 1,
+        "circuit": "pincer",
+        "tell": "riders",
+        "swapCost": 2,
+        "weakness": 1
+      },
+      "before": {
+        "slot": 50,
+        "cash": 2700,
+        "liquidCash": 2700,
+        "quota": 180,
+        "purchased": 0,
+        "tokens": 0,
+        "rng": {
+          "board": 3889845122,
+          "event": 703995010,
+          "quality": 2769486156
+        },
+        "arenaCursor": null,
+        "entries": 0,
+        "energy": [
+          [
+            "bluewhale",
+            100
+          ],
+          [
+            "qwen",
+            100
+          ],
+          [
+            "llama",
+            100
+          ],
+          [
+            "mistral",
+            100
+          ]
+        ],
+        "hash": "776fd270789300eab302c125141aab5c6f687349c28a937a0a57551364a18e35"
+      },
+      "half": {
+        "slot": 50,
+        "cash": 2700,
+        "liquidCash": 2700,
+        "quota": 180,
+        "purchased": 0,
+        "tokens": 0,
+        "rng": {
+          "board": 3889845122,
+          "event": 703995010,
+          "quality": 2769486156
+        },
+        "arenaCursor": 1724213825,
+        "entries": 1,
+        "energy": [
+          [
+            "bluewhale",
+            92
+          ],
+          [
+            "qwen",
+            92
+          ],
+          [
+            "llama",
+            100
+          ],
+          [
+            "mistral",
+            100
+          ]
+        ],
+        "hash": "85f3d0812d0b95808ce0148bef1a0e4a1cd2c86538414e49cb8268d7332af284"
+      },
+      "results": [
+        {
+          "cmd": {
+            "type": "arena",
+            "action": "play",
+            "id": "730071-1-cup-1",
+            "move": "strip"
+          },
+          "report": {
+            "end": {
+              "cup": "bridge",
+              "move": "strip",
+              "percent": -22,
+              "limit": 9,
+              "failed": [
+                5,
+                6,
+                7,
+                8
+              ],
+              "trials": [
+                {
+                  "load": 6,
+                  "cost": 81,
+                  "limit": 13,
+                  "points": 988,
+                  "rivalCost": 78,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1026
+                },
+                {
+                  "load": 7,
+                  "cost": 96,
+                  "limit": 13,
+                  "points": 990,
+                  "rivalCost": 92,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1033
+                },
+                {
+                  "load": 8,
+                  "cost": 106,
+                  "limit": 13,
+                  "points": 991,
+                  "rivalCost": 102,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1029
+                },
+                {
+                  "load": 9,
+                  "cost": 111,
+                  "limit": 13,
+                  "points": 991,
+                  "rivalCost": 107,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1028
+                },
+                {
+                  "load": 12,
+                  "cost": 71,
+                  "limit": 9,
+                  "points": 0,
+                  "rivalCost": 87,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1034
+                },
+                {
+                  "load": 13,
+                  "cost": 90,
+                  "limit": 9,
+                  "points": 0,
+                  "rivalCost": 111,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1027
+                },
+                {
+                  "load": 15,
+                  "cost": 102,
+                  "limit": 9,
+                  "points": 0,
+                  "rivalCost": 126,
+                  "rivalLimit": 14,
+                  "rivalPoints": 0
+                },
+                {
+                  "load": 13,
+                  "cost": 95,
+                  "limit": 9,
+                  "points": 0,
+                  "rivalCost": 116,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1034
+                }
+              ],
+              "home": 3960,
+              "away": 7211
+            },
+            "won": false,
+            "draw": false,
+            "basin": true,
+            "delta": -16,
+            "rating": 984,
+            "prizes": [
+              "iron_basin"
+            ],
+            "mood": 0
+          },
+          "result": {
+            "slot": 50,
+            "cash": 2700,
+            "liquidCash": 2700,
+            "quota": 180,
+            "purchased": 0,
+            "tokens": 0,
+            "rng": {
+              "board": 3889845122,
+              "event": 703995010,
+              "quality": 2769486156
+            },
+            "arenaCursor": 1724213825,
+            "entries": 1,
+            "energy": [
+              [
+                "bluewhale",
+                92
+              ],
+              [
+                "qwen",
+                92
+              ],
+              [
+                "llama",
+                100
+              ],
+              [
+                "mistral",
+                100
+              ]
+            ],
+            "hash": "4b31fd26c70dde36458870722e7a7c3ec0bd7543b8e73de9677d3bf85c4937ba"
+          },
+          "margin": -3251
+        },
+        {
+          "cmd": {
+            "type": "arena",
+            "action": "play",
+            "id": "730071-1-cup-1",
+            "move": "guard"
+          },
+          "report": {
+            "end": {
+              "cup": "bridge",
+              "move": "guard",
+              "percent": 8,
+              "limit": 16,
+              "failed": [],
+              "trials": [
+                {
+                  "load": 6,
+                  "cost": 81,
+                  "limit": 13,
+                  "points": 988,
+                  "rivalCost": 78,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1026
+                },
+                {
+                  "load": 7,
+                  "cost": 96,
+                  "limit": 13,
+                  "points": 990,
+                  "rivalCost": 92,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1033
+                },
+                {
+                  "load": 8,
+                  "cost": 106,
+                  "limit": 13,
+                  "points": 991,
+                  "rivalCost": 102,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1029
+                },
+                {
+                  "load": 9,
+                  "cost": 111,
+                  "limit": 13,
+                  "points": 991,
+                  "rivalCost": 107,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1028
+                },
+                {
+                  "load": 12,
+                  "cost": 98,
+                  "limit": 16,
+                  "points": 918,
+                  "rivalCost": 87,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1034
+                },
+                {
+                  "load": 13,
+                  "cost": 124,
+                  "limit": 16,
+                  "points": 919,
+                  "rivalCost": 111,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1027
+                },
+                {
+                  "load": 15,
+                  "cost": 142,
+                  "limit": 16,
+                  "points": 915,
+                  "rivalCost": 126,
+                  "rivalLimit": 14,
+                  "rivalPoints": 0
+                },
+                {
+                  "load": 13,
+                  "cost": 131,
+                  "limit": 16,
+                  "points": 916,
+                  "rivalCost": 116,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1034
+                }
+              ],
+              "home": 7628,
+              "away": 7211
+            },
+            "won": true,
+            "draw": false,
+            "basin": false,
+            "delta": 16,
+            "rating": 1016,
+            "prizes": [
+              "bridge"
+            ],
+            "mood": 1
+          },
+          "result": {
+            "slot": 50,
+            "cash": 2700,
+            "liquidCash": 2700,
+            "quota": 180,
+            "purchased": 0,
+            "tokens": 0,
+            "rng": {
+              "board": 3889845122,
+              "event": 703995010,
+              "quality": 2769486156
+            },
+            "arenaCursor": 1724213825,
+            "entries": 1,
+            "energy": [
+              [
+                "bluewhale",
+                92
+              ],
+              [
+                "qwen",
+                92
+              ],
+              [
+                "llama",
+                100
+              ],
+              [
+                "mistral",
+                100
+              ]
+            ],
+            "hash": "5d7e9f7383dce6ee5502307806743286b323f0d80cb70726b588a05e43c14a7f"
+          },
+          "margin": 417
+        },
+        {
+          "cmd": {
+            "type": "arena",
+            "action": "play",
+            "id": "730071-1-cup-1",
+            "move": "cable"
+          },
+          "report": {
+            "end": {
+              "cup": "bridge",
+              "move": "cable",
+              "percent": -9,
+              "limit": 12,
+              "failed": [
+                6,
+                7,
+                8
+              ],
+              "trials": [
+                {
+                  "load": 6,
+                  "cost": 81,
+                  "limit": 13,
+                  "points": 988,
+                  "rivalCost": 78,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1026
+                },
+                {
+                  "load": 7,
+                  "cost": 96,
+                  "limit": 13,
+                  "points": 990,
+                  "rivalCost": 92,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1033
+                },
+                {
+                  "load": 8,
+                  "cost": 106,
+                  "limit": 13,
+                  "points": 991,
+                  "rivalCost": 102,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1029
+                },
+                {
+                  "load": 9,
+                  "cost": 111,
+                  "limit": 13,
+                  "points": 991,
+                  "rivalCost": 107,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1028
+                },
+                {
+                  "load": 12,
+                  "cost": 83,
+                  "limit": 12,
+                  "points": 1084,
+                  "rivalCost": 87,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1034
+                },
+                {
+                  "load": 13,
+                  "cost": 105,
+                  "limit": 12,
+                  "points": 0,
+                  "rivalCost": 111,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1027
+                },
+                {
+                  "load": 15,
+                  "cost": 119,
+                  "limit": 12,
+                  "points": 0,
+                  "rivalCost": 126,
+                  "rivalLimit": 14,
+                  "rivalPoints": 0
+                },
+                {
+                  "load": 13,
+                  "cost": 110,
+                  "limit": 12,
+                  "points": 0,
+                  "rivalCost": 116,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1034
+                }
+              ],
+              "home": 5044,
+              "away": 7211
+            },
+            "won": false,
+            "draw": false,
+            "basin": true,
+            "delta": -16,
+            "rating": 984,
+            "prizes": [
+              "iron_basin"
+            ],
+            "mood": 0
+          },
+          "result": {
+            "slot": 50,
+            "cash": 2700,
+            "liquidCash": 2700,
+            "quota": 180,
+            "purchased": 0,
+            "tokens": 0,
+            "rng": {
+              "board": 3889845122,
+              "event": 703995010,
+              "quality": 2769486156
+            },
+            "arenaCursor": 1724213825,
+            "entries": 1,
+            "energy": [
+              [
+                "bluewhale",
+                92
+              ],
+              [
+                "qwen",
+                92
+              ],
+              [
+                "llama",
+                100
+              ],
+              [
+                "mistral",
+                100
+              ]
+            ],
+            "hash": "d1b4644d9e62f0eeafd9d967e63a0b74508bb3165c8e96b3e8361b18dd325df0"
+          },
+          "margin": -2167
+        }
+      ]
+    },
+    {
+      "name": "breeze",
+      "seed": 730072,
+      "cup": "bridge",
+      "best": "cable",
+      "enter": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "bridge",
+        "tier": "quick",
+        "team": [
+          "bluewhale",
+          "qwen"
+        ]
+      },
+      "match": {
+        "id": "730072-1-cup-1",
+        "slot": 50,
+        "season": 1,
+        "weekend": 1,
+        "rival": 1,
+        "seedRank": 5,
+        "team": {
+          "players": [
+            {
+              "id": "bluewhale",
+              "look": "bluewhale_base",
+              "version": "bluewhale.v3",
+              "boosted": false,
+              "reason": 7,
+              "create": 5,
+              "code": 7,
+              "speed": 1,
+              "stability": 6,
+              "recall": 5,
+              "planner": false
+            },
+            {
+              "id": "qwen",
+              "look": "qwen_base",
+              "version": "qwen.2.5",
+              "boosted": false,
+              "reason": 6,
+              "create": 6,
+              "code": 7,
+              "speed": 1.1,
+              "stability": 6,
+              "recall": 6,
+              "planner": false
+            }
+          ],
+          "kin": false,
+          "duo": false,
+          "power": 0
+        },
+        "bill": {
+          "id": "quick",
+          "energy": 8,
+          "tokens": 0,
+          "cash": 0,
+          "power": 0,
+          "cost": 0,
+          "quota": 0,
+          "purchased": 0,
+          "local": 0,
+          "electricity": 0,
+          "monday": -7600,
+          "blocked": null
+        },
+        "board": {
+          "cup": "bridge",
+          "weather": "breeze",
+          "limit": 13,
+          "cost": 101,
+          "required": [
+            9,
+            11,
+            12,
+            10
+          ],
+          "trials": [
+            {
+              "load": 6,
+              "cost": 81,
+              "limit": 13,
+              "points": 988,
+              "rivalCost": 78,
+              "rivalLimit": 14,
+              "rivalPoints": 1026
+            },
+            {
+              "load": 7,
+              "cost": 96,
+              "limit": 13,
+              "points": 990,
+              "rivalCost": 92,
+              "rivalLimit": 14,
+              "rivalPoints": 1033
+            },
+            {
+              "load": 8,
+              "cost": 106,
+              "limit": 13,
+              "points": 991,
+              "rivalCost": 102,
+              "rivalLimit": 14,
+              "rivalPoints": 1029
+            },
+            {
+              "load": 9,
+              "cost": 111,
+              "limit": 13,
+              "points": 991,
+              "rivalCost": 107,
+              "rivalLimit": 14,
+              "rivalPoints": 1028
+            }
+          ],
+          "home": 3960,
+          "away": 4116
+        }
+      },
+      "info": {
+        "weekend": 1,
+        "season": 1,
+        "open": true,
+        "played": false,
+        "next": 50,
+        "ticket": false,
+        "qualifier": false,
+        "seedRank": 5,
+        "weather": "breeze",
+        "shape": "compact",
+        "rival": 1,
+        "circuit": "lanes",
+        "tell": "armor",
+        "swapCost": 2,
+        "weakness": 0
+      },
+      "before": {
+        "slot": 50,
+        "cash": 2700,
+        "liquidCash": 2700,
+        "quota": 180,
+        "purchased": 0,
+        "tokens": 0,
+        "rng": {
+          "board": 1730555152,
+          "event": 3262932453,
+          "quality": 1445694287
+        },
+        "arenaCursor": null,
+        "entries": 0,
+        "energy": [
+          [
+            "bluewhale",
+            100
+          ],
+          [
+            "qwen",
+            100
+          ],
+          [
+            "llama",
+            100
+          ],
+          [
+            "mistral",
+            100
+          ]
+        ],
+        "hash": "0806464f48609736d4312f3a07fb87f5153b52a29b8f60946a7758cccee8c68c"
+      },
+      "half": {
+        "slot": 50,
+        "cash": 2700,
+        "liquidCash": 2700,
+        "quota": 180,
+        "purchased": 0,
+        "tokens": 0,
+        "rng": {
+          "board": 1730555152,
+          "event": 3262932453,
+          "quality": 1445694287
+        },
+        "arenaCursor": 1622910502,
+        "entries": 1,
+        "energy": [
+          [
+            "bluewhale",
+            92
+          ],
+          [
+            "qwen",
+            92
+          ],
+          [
+            "llama",
+            100
+          ],
+          [
+            "mistral",
+            100
+          ]
+        ],
+        "hash": "9456cb74ec5025ea2559a15a4461a9e8f79213f1371f5a29afda8f1e61d9eee2"
+      },
+      "results": [
+        {
+          "cmd": {
+            "type": "arena",
+            "action": "play",
+            "id": "730072-1-cup-1",
+            "move": "strip"
+          },
+          "report": {
+            "end": {
+              "cup": "bridge",
+              "move": "strip",
+              "percent": -22,
+              "limit": 9,
+              "failed": [
+                6,
+                7,
+                8
+              ],
+              "trials": [
+                {
+                  "load": 6,
+                  "cost": 81,
+                  "limit": 13,
+                  "points": 988,
+                  "rivalCost": 78,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1026
+                },
+                {
+                  "load": 7,
+                  "cost": 96,
+                  "limit": 13,
+                  "points": 990,
+                  "rivalCost": 92,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1033
+                },
+                {
+                  "load": 8,
+                  "cost": 106,
+                  "limit": 13,
+                  "points": 991,
+                  "rivalCost": 102,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1029
+                },
+                {
+                  "load": 9,
+                  "cost": 111,
+                  "limit": 13,
+                  "points": 991,
+                  "rivalCost": 107,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1028
+                },
+                {
+                  "load": 9,
+                  "cost": 71,
+                  "limit": 9,
+                  "points": 1268,
+                  "rivalCost": 87,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1034
+                },
+                {
+                  "load": 11,
+                  "cost": 90,
+                  "limit": 9,
+                  "points": 0,
+                  "rivalCost": 111,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1027
+                },
+                {
+                  "load": 12,
+                  "cost": 102,
+                  "limit": 9,
+                  "points": 0,
+                  "rivalCost": 126,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1032
+                },
+                {
+                  "load": 10,
+                  "cost": 95,
+                  "limit": 9,
+                  "points": 0,
+                  "rivalCost": 116,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1034
+                }
+              ],
+              "home": 5228,
+              "away": 8243
+            },
+            "won": false,
+            "draw": false,
+            "basin": true,
+            "delta": -16,
+            "rating": 984,
+            "prizes": [
+              "iron_basin"
+            ],
+            "mood": 0
+          },
+          "result": {
+            "slot": 50,
+            "cash": 2700,
+            "liquidCash": 2700,
+            "quota": 180,
+            "purchased": 0,
+            "tokens": 0,
+            "rng": {
+              "board": 1730555152,
+              "event": 3262932453,
+              "quality": 1445694287
+            },
+            "arenaCursor": 1622910502,
+            "entries": 1,
+            "energy": [
+              [
+                "bluewhale",
+                92
+              ],
+              [
+                "qwen",
+                92
+              ],
+              [
+                "llama",
+                100
+              ],
+              [
+                "mistral",
+                100
+              ]
+            ],
+            "hash": "9a6e4ae2f005151e8103791666457baa2c87978ead54e13cbba1001f35c75523"
+          },
+          "margin": -3015
+        },
+        {
+          "cmd": {
+            "type": "arena",
+            "action": "play",
+            "id": "730072-1-cup-1",
+            "move": "guard"
+          },
+          "report": {
+            "end": {
+              "cup": "bridge",
+              "move": "guard",
+              "percent": 8,
+              "limit": 16,
+              "failed": [],
+              "trials": [
+                {
+                  "load": 6,
+                  "cost": 81,
+                  "limit": 13,
+                  "points": 988,
+                  "rivalCost": 78,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1026
+                },
+                {
+                  "load": 7,
+                  "cost": 96,
+                  "limit": 13,
+                  "points": 990,
+                  "rivalCost": 92,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1033
+                },
+                {
+                  "load": 8,
+                  "cost": 106,
+                  "limit": 13,
+                  "points": 991,
+                  "rivalCost": 102,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1029
+                },
+                {
+                  "load": 9,
+                  "cost": 111,
+                  "limit": 13,
+                  "points": 991,
+                  "rivalCost": 107,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1028
+                },
+                {
+                  "load": 9,
+                  "cost": 98,
+                  "limit": 16,
+                  "points": 918,
+                  "rivalCost": 87,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1034
+                },
+                {
+                  "load": 11,
+                  "cost": 124,
+                  "limit": 16,
+                  "points": 919,
+                  "rivalCost": 111,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1027
+                },
+                {
+                  "load": 12,
+                  "cost": 142,
+                  "limit": 16,
+                  "points": 915,
+                  "rivalCost": 126,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1032
+                },
+                {
+                  "load": 10,
+                  "cost": 131,
+                  "limit": 16,
+                  "points": 916,
+                  "rivalCost": 116,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1034
+                }
+              ],
+              "home": 7628,
+              "away": 8243
+            },
+            "won": false,
+            "draw": false,
+            "basin": false,
+            "delta": -16,
+            "rating": 984,
+            "prizes": [],
+            "mood": 0
+          },
+          "result": {
+            "slot": 50,
+            "cash": 2700,
+            "liquidCash": 2700,
+            "quota": 180,
+            "purchased": 0,
+            "tokens": 0,
+            "rng": {
+              "board": 1730555152,
+              "event": 3262932453,
+              "quality": 1445694287
+            },
+            "arenaCursor": 1622910502,
+            "entries": 1,
+            "energy": [
+              [
+                "bluewhale",
+                92
+              ],
+              [
+                "qwen",
+                92
+              ],
+              [
+                "llama",
+                100
+              ],
+              [
+                "mistral",
+                100
+              ]
+            ],
+            "hash": "d657d4e12610384072785dcbb4a9f1513fcfbec0fb8e91a5eb180a05777467b3"
+          },
+          "margin": -615
+        },
+        {
+          "cmd": {
+            "type": "arena",
+            "action": "play",
+            "id": "730072-1-cup-1",
+            "move": "cable"
+          },
+          "report": {
+            "end": {
+              "cup": "bridge",
+              "move": "cable",
+              "percent": -9,
+              "limit": 12,
+              "failed": [],
+              "trials": [
+                {
+                  "load": 6,
+                  "cost": 81,
+                  "limit": 13,
+                  "points": 988,
+                  "rivalCost": 78,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1026
+                },
+                {
+                  "load": 7,
+                  "cost": 96,
+                  "limit": 13,
+                  "points": 990,
+                  "rivalCost": 92,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1033
+                },
+                {
+                  "load": 8,
+                  "cost": 106,
+                  "limit": 13,
+                  "points": 991,
+                  "rivalCost": 102,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1029
+                },
+                {
+                  "load": 9,
+                  "cost": 111,
+                  "limit": 13,
+                  "points": 991,
+                  "rivalCost": 107,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1028
+                },
+                {
+                  "load": 9,
+                  "cost": 83,
+                  "limit": 12,
+                  "points": 1084,
+                  "rivalCost": 87,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1034
+                },
+                {
+                  "load": 11,
+                  "cost": 105,
+                  "limit": 12,
+                  "points": 1086,
+                  "rivalCost": 111,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1027
+                },
+                {
+                  "load": 12,
+                  "cost": 119,
+                  "limit": 12,
+                  "points": 1092,
+                  "rivalCost": 126,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1032
+                },
+                {
+                  "load": 10,
+                  "cost": 110,
+                  "limit": 12,
+                  "points": 1091,
+                  "rivalCost": 116,
+                  "rivalLimit": 14,
+                  "rivalPoints": 1034
+                }
+              ],
+              "home": 8313,
+              "away": 8243
+            },
+            "won": true,
+            "draw": false,
+            "basin": false,
+            "delta": 16,
+            "rating": 1016,
+            "prizes": [
+              "bridge"
+            ],
+            "mood": 1
+          },
+          "result": {
+            "slot": 50,
+            "cash": 2700,
+            "liquidCash": 2700,
+            "quota": 180,
+            "purchased": 0,
+            "tokens": 0,
+            "rng": {
+              "board": 1730555152,
+              "event": 3262932453,
+              "quality": 1445694287
+            },
+            "arenaCursor": 1622910502,
+            "entries": 1,
+            "energy": [
+              [
+                "bluewhale",
+                92
+              ],
+              [
+                "qwen",
+                92
+              ],
+              [
+                "llama",
+                100
+              ],
+              [
+                "mistral",
+                100
+              ]
+            ],
+            "hash": "ee84703650365639bd3a6f777e2ecac63ff832783a9a952c063a471d255d90eb"
+          },
+          "margin": 70
+        }
+      ]
+    },
+    {
+      "name": "press",
+      "seed": 730073,
+      "cup": "soccer",
+      "best": "wing",
+      "enter": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "soccer",
+        "tier": "quick",
+        "team": [
+          "mistral",
+          "llama"
+        ]
+      },
+      "match": {
+        "id": "730073-1-cup-1",
+        "slot": 50,
+        "season": 1,
+        "weekend": 1,
+        "rival": 0,
+        "seedRank": 5,
+        "team": {
+          "players": [
+            {
+              "id": "mistral",
+              "look": "mistral_base",
+              "version": "mistral.7b",
+              "boosted": false,
+              "reason": 5,
+              "create": 5,
+              "code": 5,
+              "speed": 1.5,
+              "stability": 5,
+              "recall": 4,
+              "planner": false
+            },
+            {
+              "id": "llama",
+              "look": "llama_base",
+              "version": "llama.3",
+              "boosted": false,
+              "reason": 5,
+              "create": 6,
+              "code": 5,
+              "speed": 1.2,
+              "stability": 5,
+              "recall": 5,
+              "planner": false
+            }
+          ],
+          "kin": false,
+          "duo": false,
+          "power": 0
+        },
+        "bill": {
+          "id": "quick",
+          "energy": 8,
+          "tokens": 0,
+          "cash": 0,
+          "power": 0,
+          "cost": 0,
+          "quota": 0,
+          "purchased": 0,
+          "local": 0,
+          "electricity": 0,
+          "monday": -7600,
+          "blocked": null
+        },
+        "board": {
+          "cup": "soccer",
+          "shape": "press",
+          "pace": 68,
+          "coordination": 50,
+          "home": 0,
+          "away": 1,
+          "depth": 86,
+          "space": 34,
+          "table": 3,
+          "opponent": 4
+        }
+      },
+      "info": {
+        "weekend": 1,
+        "season": 1,
+        "open": true,
+        "played": false,
+        "next": 50,
+        "ticket": false,
+        "qualifier": false,
+        "seedRank": 5,
+        "weather": "sun",
+        "shape": "press",
+        "rival": 0,
+        "circuit": "lanes",
+        "tell": "armor",
+        "swapCost": 1,
+        "weakness": 0
+      },
+      "before": {
+        "slot": 50,
+        "cash": 2700,
+        "liquidCash": 2700,
+        "quota": 180,
+        "purchased": 0,
+        "tokens": 0,
+        "rng": {
+          "board": 3839187814,
+          "event": 2861793423,
+          "quality": 2544519501
+        },
+        "arenaCursor": null,
+        "entries": 0,
+        "energy": [
+          [
+            "bluewhale",
+            100
+          ],
+          [
+            "qwen",
+            100
+          ],
+          [
+            "llama",
+            100
+          ],
+          [
+            "mistral",
+            100
+          ]
+        ],
+        "hash": "76f4a6ea35353e42f00da760cafe66dcc17219f4e9dceb38fda5b86edf061563"
+      },
+      "half": {
+        "slot": 50,
+        "cash": 2700,
+        "liquidCash": 2700,
+        "quota": 180,
+        "purchased": 0,
+        "tokens": 0,
+        "rng": {
+          "board": 3839187814,
+          "event": 2861793423,
+          "quality": 2544519501
+        },
+        "arenaCursor": 1060503657,
+        "entries": 1,
+        "energy": [
+          [
+            "bluewhale",
+            100
+          ],
+          [
+            "qwen",
+            100
+          ],
+          [
+            "llama",
+            92
+          ],
+          [
+            "mistral",
+            92
+          ]
+        ],
+        "hash": "03e344fa3e8c722f5302c22f37e381d17c64ec02e55c707d5e15627d34cecbe2"
+      },
+      "results": [
+        {
+          "cmd": {
+            "type": "arena",
+            "action": "play",
+            "id": "730073-1-cup-1",
+            "move": "wall"
+          },
+          "report": {
+            "end": {
+              "cup": "soccer",
+              "move": "wall",
+              "attack": 0,
+              "target": 0,
+              "goals": 0,
+              "conceded": 0,
+              "home": 0,
+              "away": 1,
+              "table": 3,
+              "opponent": 7
+            },
+            "won": false,
+            "draw": false,
+            "basin": true,
+            "delta": -18,
+            "rating": 982,
+            "prizes": [
+              "iron_basin"
+            ],
+            "mood": 0
+          },
+          "result": {
+            "slot": 50,
+            "cash": 2700,
+            "liquidCash": 2700,
+            "quota": 180,
+            "purchased": 0,
+            "tokens": 0,
+            "rng": {
+              "board": 3839187814,
+              "event": 2861793423,
+              "quality": 2544519501
+            },
+            "arenaCursor": 1060503657,
+            "entries": 1,
+            "energy": [
+              [
+                "bluewhale",
+                100
+              ],
+              [
+                "qwen",
+                100
+              ],
+              [
+                "llama",
+                92
+              ],
+              [
+                "mistral",
+                92
+              ]
+            ],
+            "hash": "c0dea0cced65c94b363cc457665fd4c8f35650b77e7d8008065ebcd120c335ab"
+          },
+          "margin": -1
+        },
+        {
+          "cmd": {
+            "type": "arena",
+            "action": "play",
+            "id": "730073-1-cup-1",
+            "move": "wing"
+          },
+          "report": {
+            "end": {
+              "cup": "soccer",
+              "move": "wing",
+              "attack": 102,
+              "target": 79,
+              "goals": 2,
+              "conceded": 0,
+              "home": 2,
+              "away": 1,
+              "table": 6,
+              "opponent": 4
+            },
+            "won": true,
+            "draw": false,
+            "basin": false,
+            "delta": 14,
+            "rating": 1014,
+            "prizes": [
+              "soccer"
+            ],
+            "mood": 1
+          },
+          "result": {
+            "slot": 50,
+            "cash": 2700,
+            "liquidCash": 2700,
+            "quota": 180,
+            "purchased": 0,
+            "tokens": 0,
+            "rng": {
+              "board": 3839187814,
+              "event": 2861793423,
+              "quality": 2544519501
+            },
+            "arenaCursor": 1060503657,
+            "entries": 1,
+            "energy": [
+              [
+                "bluewhale",
+                100
+              ],
+              [
+                "qwen",
+                100
+              ],
+              [
+                "llama",
+                92
+              ],
+              [
+                "mistral",
+                92
+              ]
+            ],
+            "hash": "71f7b26000c49ed100e61c2209a0488475b9b443ce681a4f9a3b2791c783c024"
+          },
+          "margin": 1
+        },
+        {
+          "cmd": {
+            "type": "arena",
+            "action": "play",
+            "id": "730073-1-cup-1",
+            "move": "link"
+          },
+          "report": {
+            "end": {
+              "cup": "soccer",
+              "move": "link",
+              "attack": 50,
+              "target": 64,
+              "goals": 0,
+              "conceded": 0,
+              "home": 0,
+              "away": 1,
+              "table": 3,
+              "opponent": 7
+            },
+            "won": false,
+            "draw": false,
+            "basin": true,
+            "delta": -18,
+            "rating": 982,
+            "prizes": [
+              "iron_basin"
+            ],
+            "mood": 0
+          },
+          "result": {
+            "slot": 50,
+            "cash": 2700,
+            "liquidCash": 2700,
+            "quota": 180,
+            "purchased": 0,
+            "tokens": 0,
+            "rng": {
+              "board": 3839187814,
+              "event": 2861793423,
+              "quality": 2544519501
+            },
+            "arenaCursor": 1060503657,
+            "entries": 1,
+            "energy": [
+              [
+                "bluewhale",
+                100
+              ],
+              [
+                "qwen",
+                100
+              ],
+              [
+                "llama",
+                92
+              ],
+              [
+                "mistral",
+                92
+              ]
+            ],
+            "hash": "3beede5dc0b9bfbf9e6163f339a127fe49a6a8cbe31708cc1ca5b8c1fbbd7a71"
+          },
+          "margin": -1
+        }
+      ]
+    },
+    {
+      "name": "block",
+      "seed": 730108,
+      "cup": "soccer",
+      "best": "wall",
+      "enter": {
+        "type": "arena",
+        "action": "enter",
+        "cup": "soccer",
+        "tier": "quick",
+        "team": [
+          "mistral",
+          "llama"
+        ]
+      },
+      "match": {
+        "id": "730108-1-cup-1",
+        "slot": 50,
+        "season": 1,
+        "weekend": 1,
+        "rival": 0,
+        "seedRank": 5,
+        "team": {
+          "players": [
+            {
+              "id": "mistral",
+              "look": "mistral_base",
+              "version": "mistral.7b",
+              "boosted": false,
+              "reason": 5,
+              "create": 5,
+              "code": 5,
+              "speed": 1.5,
+              "stability": 5,
+              "recall": 4,
+              "planner": false
+            },
+            {
+              "id": "llama",
+              "look": "llama_base",
+              "version": "llama.3",
+              "boosted": false,
+              "reason": 5,
+              "create": 6,
+              "code": 5,
+              "speed": 1.2,
+              "stability": 5,
+              "recall": 5,
+              "planner": false
+            }
+          ],
+          "kin": false,
+          "duo": false,
+          "power": 0
+        },
+        "bill": {
+          "id": "quick",
+          "energy": 8,
+          "tokens": 0,
+          "cash": 0,
+          "power": 0,
+          "cost": 0,
+          "quota": 0,
+          "purchased": 0,
+          "local": 0,
+          "electricity": 0,
+          "monday": -7600,
+          "blocked": null
+        },
+        "board": {
+          "cup": "soccer",
+          "shape": "block",
+          "pace": 68,
+          "coordination": 50,
+          "home": 1,
+          "away": 0,
+          "depth": 25,
+          "space": 4,
+          "table": 4,
+          "opponent": 4
+        }
+      },
+      "info": {
+        "weekend": 1,
+        "season": 1,
+        "open": true,
+        "played": false,
+        "next": 50,
+        "ticket": false,
+        "qualifier": false,
+        "seedRank": 5,
+        "weather": "sun",
+        "shape": "block",
+        "rival": 0,
+        "circuit": "bowl",
+        "tell": "riders",
+        "swapCost": 1,
+        "weakness": 2
+      },
+      "before": {
+        "slot": 50,
+        "cash": 2700,
+        "liquidCash": 2700,
+        "quota": 180,
+        "purchased": 0,
+        "tokens": 0,
+        "rng": {
+          "board": 2800413016,
+          "event": 1885220658,
+          "quality": 548901629
+        },
+        "arenaCursor": null,
+        "entries": 0,
+        "energy": [
+          [
+            "bluewhale",
+            100
+          ],
+          [
+            "qwen",
+            100
+          ],
+          [
+            "llama",
+            100
+          ],
+          [
+            "mistral",
+            100
+          ]
+        ],
+        "hash": "f6420ee992f76aa928cf174d2e3a82a1f45ade2d93001d1e3e623d205eba9030"
+      },
+      "half": {
+        "slot": 50,
+        "cash": 2700,
+        "liquidCash": 2700,
+        "quota": 180,
+        "purchased": 0,
+        "tokens": 0,
+        "rng": {
+          "board": 2800413016,
+          "event": 1885220658,
+          "quality": 548901629
+        },
+        "arenaCursor": 3201738474,
+        "entries": 1,
+        "energy": [
+          [
+            "bluewhale",
+            100
+          ],
+          [
+            "qwen",
+            100
+          ],
+          [
+            "llama",
+            92
+          ],
+          [
+            "mistral",
+            92
+          ]
+        ],
+        "hash": "082cdce4f33bee7288b67055417b6cfd2cdd026077024559c8d0d68e198d6940"
+      },
+      "results": [
+        {
+          "cmd": {
+            "type": "arena",
+            "action": "play",
+            "id": "730108-1-cup-1",
+            "move": "wall"
+          },
+          "report": {
+            "end": {
+              "cup": "soccer",
+              "move": "wall",
+              "attack": 0,
+              "target": 0,
+              "goals": 0,
+              "conceded": 0,
+              "home": 1,
+              "away": 0,
+              "table": 7,
+              "opponent": 4
+            },
+            "won": true,
+            "draw": false,
+            "basin": false,
+            "delta": 14,
+            "rating": 1014,
+            "prizes": [
+              "soccer"
+            ],
+            "mood": 1
+          },
+          "result": {
+            "slot": 50,
+            "cash": 2700,
+            "liquidCash": 2700,
+            "quota": 180,
+            "purchased": 0,
+            "tokens": 0,
+            "rng": {
+              "board": 2800413016,
+              "event": 1885220658,
+              "quality": 548901629
+            },
+            "arenaCursor": 3201738474,
+            "entries": 1,
+            "energy": [
+              [
+                "bluewhale",
+                100
+              ],
+              [
+                "qwen",
+                100
+              ],
+              [
+                "llama",
+                92
+              ],
+              [
+                "mistral",
+                92
+              ]
+            ],
+            "hash": "2d5184fb398f816827b955917274e379222fb06834d3647fa90191ed1e8f2e38"
+          },
+          "margin": 1
+        },
+        {
+          "cmd": {
+            "type": "arena",
+            "action": "play",
+            "id": "730108-1-cup-1",
+            "move": "wing"
+          },
+          "report": {
+            "end": {
+              "cup": "soccer",
+              "move": "wing",
+              "attack": 72,
+              "target": 79,
+              "goals": 0,
+              "conceded": 2,
+              "home": 1,
+              "away": 2,
+              "table": 4,
+              "opponent": 7
+            },
+            "won": false,
+            "draw": false,
+            "basin": true,
+            "delta": -18,
+            "rating": 982,
+            "prizes": [
+              "iron_basin"
+            ],
+            "mood": 0
+          },
+          "result": {
+            "slot": 50,
+            "cash": 2700,
+            "liquidCash": 2700,
+            "quota": 180,
+            "purchased": 0,
+            "tokens": 0,
+            "rng": {
+              "board": 2800413016,
+              "event": 1885220658,
+              "quality": 548901629
+            },
+            "arenaCursor": 3201738474,
+            "entries": 1,
+            "energy": [
+              [
+                "bluewhale",
+                100
+              ],
+              [
+                "qwen",
+                100
+              ],
+              [
+                "llama",
+                92
+              ],
+              [
+                "mistral",
+                92
+              ]
+            ],
+            "hash": "9dfbb3153c5d7b04de224f39b9c15d5fb6d94bc671377740fafeacecdb8f18f3"
+          },
+          "margin": -1
+        },
+        {
+          "cmd": {
+            "type": "arena",
+            "action": "play",
+            "id": "730108-1-cup-1",
+            "move": "link"
+          },
+          "report": {
+            "end": {
+              "cup": "soccer",
+              "move": "link",
+              "attack": 50,
+              "target": 82,
+              "goals": 0,
+              "conceded": 2,
+              "home": 1,
+              "away": 2,
+              "table": 4,
+              "opponent": 7
+            },
+            "won": false,
+            "draw": false,
+            "basin": true,
+            "delta": -18,
+            "rating": 982,
+            "prizes": [
+              "iron_basin"
+            ],
+            "mood": 0
+          },
+          "result": {
+            "slot": 50,
+            "cash": 2700,
+            "liquidCash": 2700,
+            "quota": 180,
+            "purchased": 0,
+            "tokens": 0,
+            "rng": {
+              "board": 2800413016,
+              "event": 1885220658,
+              "quality": 548901629
+            },
+            "arenaCursor": 3201738474,
+            "entries": 1,
+            "energy": [
+              [
+                "bluewhale",
+                100
+              ],
+              [
+                "qwen",
+                100
+              ],
+              [
+                "llama",
+                92
+              ],
+              [
+                "mistral",
+                92
+              ]
+            ],
+            "hash": "127c67427d67f88321993dc34bb0cea75b95f33821328d61fcde5e89a67ffb3b"
+          },
+          "margin": -1
+        }
+      ]
+    }
+  ],
+  "fees": {
+    "before": {
+      "slot": 54,
+      "cash": 11196.52,
+      "liquidCash": 10959.97,
+      "quota": 180,
+      "purchased": 0,
+      "tokens": 2201.4,
+      "rng": {
+        "board": 2196744112,
+        "event": 1170321124,
+        "quality": 3455429206
+      },
+      "arenaCursor": null,
+      "entries": 0,
+      "energy": [
+        [
+          "bluewhale",
+          70
+        ],
+        [
+          "qwen",
+          100
+        ],
+        [
+          "llama",
+          66
+        ],
+        [
+          "mistral",
+          66
+        ]
+      ],
+      "hash": "ae1cc1dde46453f6dfbc540e690f67891696905407276d516c63a28df7a4b9b4"
+    },
+    "forecast": {
+      "slot": 56,
+      "subscription": 0,
+      "weekly": 2410.56,
+      "interest": 0,
+      "debt": 8000,
+      "liquid": 10959.97,
+      "principal": 0,
+      "advances": 236.55,
+      "net": 549.41
+    },
+    "charge": {
+      "id": "full",
+      "energy": 16,
+      "tokens": 180,
+      "cash": 150,
+      "power": 2,
+      "cost": 150,
+      "quota": 180,
+      "purchased": 0,
+      "local": 0,
+      "electricity": 0,
+      "monday": 399.41,
+      "blocked": null
+    },
+    "half": {
+      "slot": 54,
+      "cash": 11046.52,
+      "liquidCash": 10809.97,
+      "quota": 0,
+      "purchased": 0,
+      "tokens": 2381.4,
+      "rng": {
+        "board": 2196744112,
+        "event": 1170321124,
+        "quality": 3455429206
+      },
+      "arenaCursor": 1724213825,
+      "entries": 1,
+      "energy": [
+        [
+          "bluewhale",
+          54
+        ],
+        [
+          "qwen",
+          84
+        ],
+        [
+          "llama",
+          66
+        ],
+        [
+          "mistral",
+          66
+        ]
+      ],
+      "hash": "9cd6844945e2e923e041496b9ec2ff4f984b0eb5eedda7ef7caf05c4b7ec6195"
+    },
+    "finished": {
+      "slot": 54,
+      "cash": 11046.52,
+      "liquidCash": 10809.97,
+      "quota": 0,
+      "purchased": 0,
+      "tokens": 2381.4,
+      "rng": {
+        "board": 2196744112,
+        "event": 1170321124,
+        "quality": 3455429206
+      },
+      "arenaCursor": 1724213825,
+      "entries": 1,
+      "energy": [
+        [
+          "bluewhale",
+          54
+        ],
+        [
+          "qwen",
+          84
+        ],
+        [
+          "llama",
+          66
+        ],
+        [
+          "mistral",
+          66
+        ]
+      ],
+      "hash": "792d7dff4af1bc6631544952ec20864fd90f265a11b10e262b34a0768655b3ea"
+    },
+    "monday": {
+      "slot": 56,
+      "cash": 635.96,
+      "liquidCash": 399.41,
+      "quota": 180,
+      "purchased": 0,
+      "tokens": 2381.4,
+      "rng": {
+        "board": 1772452827,
+        "event": 1170321124,
+        "quality": 3455429206
+      },
+      "arenaCursor": 1724213825,
+      "entries": 1,
+      "energy": [
+        [
+          "bluewhale",
+          100
+        ],
+        [
+          "qwen",
+          100
+        ],
+        [
+          "llama",
+          100
+        ],
+        [
+          "mistral",
+          100
+        ]
+      ],
+      "hash": "396ed25fc544081cc5bd5c80d15ea041483ee5eb15264b16751804e0cf3d6344"
+    },
+    "ledger": [
+      {
+        "slot": 54,
+        "reason": "arena:bridge",
+        "amount": -150
+      },
+      {
+        "slot": 56,
+        "reason": "weekly",
+        "amount": -2410.56
+      },
+      {
+        "slot": 56,
+        "reason": "inherited-debt",
+        "amount": -8000
+      }
+    ],
+    "seed": 730071,
+    "commands": [
+      {
+        "type": "accept",
+        "job": "0-0"
+      },
+      {
+        "type": "assign",
+        "job": "0-0",
+        "team": [
+          {
+            "character": "mistral",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "bluewhale",
+            "role": "reviewer",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "clarify",
+        "job": "0-3",
+        "character": "llama"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "clarify",
+        "job": "0-3",
+        "character": "llama"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "deliver",
+        "job": "0-0"
+      },
+      {
+        "type": "campaign",
+        "action": "visit",
+        "id": "library"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "accept",
+        "job": "4-0"
+      },
+      {
+        "type": "assign",
+        "job": "4-0",
+        "team": [
+          {
+            "character": "mistral",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "bluewhale",
+            "role": "reviewer",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "clarify",
+        "job": "4-1",
+        "character": "llama"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "choose",
+        "index": 0
+      },
+      {
+        "type": "clarify",
+        "job": "0-3",
+        "character": "llama"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "deliver",
+        "job": "4-0"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "accept",
+        "job": "4-1"
+      },
+      {
+        "type": "assign",
+        "job": "4-1",
+        "team": [
+          {
+            "character": "llama",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "bluewhale",
+            "role": "reviewer",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "clarify",
+        "job": "0-3",
+        "character": "mistral"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "clarify",
+        "job": "0-3",
+        "character": "mistral"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "choose",
+        "index": 1
+      },
+      {
+        "type": "deliver",
+        "job": "4-1"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "accept",
+        "job": "0-3"
+      },
+      {
+        "type": "assign",
+        "job": "0-3",
+        "team": [
+          {
+            "character": "bluewhale",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "llama",
+            "role": "reviewer",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "accept",
+        "job": "12-2"
+      },
+      {
+        "type": "assign",
+        "job": "12-2",
+        "team": [
+          {
+            "character": "mistral",
+            "role": "worker",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "choose",
+        "index": 0
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "campaign",
+        "action": "software",
+        "id": "vllm"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "deliver",
+        "job": "0-3"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "campaign",
+        "action": "meal",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "clarify",
+        "job": "24-2",
+        "character": "mistral"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "deliver",
+        "job": "0-3"
+      },
+      {
+        "type": "accept",
+        "job": "24-1"
+      },
+      {
+        "type": "assign",
+        "job": "24-1",
+        "team": [
+          {
+            "character": "bluewhale",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "llama",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "mistral",
+            "role": "reviewer",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "choose",
+        "index": 0
+      },
+      {
+        "type": "deliver",
+        "job": "24-1"
+      },
+      {
+        "type": "accept",
+        "job": "28-0"
+      },
+      {
+        "type": "assign",
+        "job": "28-0",
+        "team": [
+          {
+            "character": "bluewhale",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "accept",
+        "job": "28-1"
+      },
+      {
+        "type": "assign",
+        "job": "28-1",
+        "team": [
+          {
+            "character": "mistral",
+            "role": "worker",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "deliver",
+        "job": "28-0"
+      },
+      {
+        "type": "accept",
+        "job": "32-0"
+      },
+      {
+        "type": "assign",
+        "job": "32-0",
+        "team": [
+          {
+            "character": "bluewhale",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "choose",
+        "index": 0
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "deliver",
+        "job": "28-1"
+      },
+      {
+        "type": "deliver",
+        "job": "32-0"
+      },
+      {
+        "type": "accept",
+        "job": "40-2"
+      },
+      {
+        "type": "assign",
+        "job": "40-2",
+        "team": [
+          {
+            "character": "bluewhale",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "clarify",
+        "job": "40-0",
+        "character": "llama"
+      },
+      {
+        "type": "clarify",
+        "job": "40-3",
+        "character": "mistral"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "campaign",
+        "action": "meal",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "clarify",
+        "job": "44-1",
+        "character": "llama"
+      },
+      {
+        "type": "clarify",
+        "job": "44-1",
+        "character": "mistral"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "deliver",
+        "job": "40-2"
+      },
+      {
+        "type": "accept",
+        "job": "44-1"
+      },
+      {
+        "type": "assign",
+        "job": "44-1",
+        "team": [
+          {
+            "character": "llama",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "local"
+          },
+          {
+            "character": "bluewhale",
+            "role": "reviewer",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "clarify",
+        "job": "44-0",
+        "character": "mistral"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "clarify",
+        "job": "48-2",
+        "character": "mistral"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "clarify",
+        "job": "48-2",
+        "character": "mistral"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "campaign",
+        "action": "study",
+        "id": "qwen"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "accept",
+        "job": "52-4"
+      },
+      {
+        "type": "assign",
+        "job": "52-4",
+        "team": [
+          {
+            "character": "mistral",
+            "role": "worker",
+            "mode": "local"
+          }
+        ]
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "arena",
+        "action": "enter",
+        "cup": "bridge",
+        "tier": "full",
+        "team": [
+          "bluewhale",
+          "qwen"
+        ]
+      },
+      {
+        "type": "arena",
+        "action": "play",
+        "id": "730071-1-cup-1",
+        "move": "guard"
+      },
+      {
+        "type": "advance"
+      },
+      {
+        "type": "advance"
+      }
+    ]
+  }
+}

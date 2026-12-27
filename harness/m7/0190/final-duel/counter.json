@@ -1,0 +1,128 @@
+{
+  "key": "oot-alpha-5cedefbe0c78",
+  "browser": "159.0.8154.113",
+  "row": {
+    "seed": 720001,
+    "cmd": {
+      "type": "arena",
+      "action": "enter",
+      "cup": "soccer",
+      "tier": "quick",
+      "team": [
+        "claude_opus",
+        "claude_haiku"
+      ]
+    },
+    "move": "link",
+    "shots": [
+      {
+        "shot": "home",
+        "tally": "1-0",
+        "hud": "2-0"
+      },
+      {
+        "shot": "away",
+        "tally": "1-1",
+        "hud": "2-1"
+      }
+    ],
+    "finished": {
+      "state": "bd52ba5edf7066ceaf8009136470ac97a2aeaa8ffa7d2ed65b58c554f8aaee8c",
+      "revision": 3,
+      "raw": "a300a3e7a2ddd7bf3878f5ebd02601e3aedb7a39fc78fd3d494988f85b45edac",
+      "cursor": 1032074347
+    },
+    "report": {
+      "match": {
+        "id": "720001-2-cup-1",
+        "slot": 50,
+        "season": 1,
+        "weekend": 1,
+        "rival": 0,
+        "seedRank": 5,
+        "team": {
+          "players": [
+            {
+              "id": "claude_opus",
+              "look": "claude_opus_base",
+              "version": "opus.55",
+              "boosted": false,
+              "reason": 8,
+              "create": 6,
+              "code": 8,
+              "speed": 0.93,
+              "stability": 9,
+              "recall": 8,
+              "planner": true
+            },
+            {
+              "id": "claude_haiku",
+              "look": "claude_haiku_base",
+              "version": "haiku.1",
+              "boosted": false,
+              "reason": 6,
+              "create": 7,
+              "code": 5,
+              "speed": 1.3,
+              "stability": 7,
+              "recall": 7,
+              "planner": false
+            }
+          ],
+          "kin": true,
+          "duo": false,
+          "power": 0
+        },
+        "bill": {
+          "id": "quick",
+          "energy": 8,
+          "tokens": 0,
+          "cash": 0,
+          "power": 0,
+          "cost": 0,
+          "quota": 0,
+          "purchased": 0,
+          "local": 0,
+          "electricity": 0,
+          "monday": -7600,
+          "blocked": null
+        },
+        "board": {
+          "cup": "soccer",
+          "shape": "block",
+          "pace": 56,
+          "coordination": 82,
+          "home": 1,
+          "away": 0,
+          "depth": 25,
+          "space": 4,
+          "table": 4,
+          "opponent": 4
+        }
+      },
+      "end": {
+        "cup": "soccer",
+        "move": "link",
+        "attack": 82,
+        "target": 82,
+        "goals": 1,
+        "conceded": 1,
+        "home": 2,
+        "away": 1,
+        "table": 7,
+        "opponent": 4
+      },
+      "won": true,
+      "draw": false,
+      "basin": false,
+      "delta": 14,
+      "rating": 1014,
+      "prizes": [
+        "soccer"
+      ],
+      "mood": 1
+    },
+    "errors": [],
+    "warnings": []
+  }
+}
