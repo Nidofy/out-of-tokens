@@ -82,6 +82,20 @@ it('publishes a fixed, complete invitation list before any hires and separates t
     x.campaign!.origins![0]!.roster.reverse();
     expect(hashRules(x)).not.toBe(hashRules(c));
 });
+it('opens only the gifted DSH socket without raising XP or bypassing Monday swaps',()=>{
+    const equip=(id:string,target:string):Command=>({type:'campaign',action:'equip',id,target});
+    for(const iron of [false,true]){
+        const s=act(complete(),graduate('star',iron));
+        expect(s.campaign!.relations.gpt_sol!.xp).toBe(0);
+        const blank=act(s,equip('gpt_sol','none'));
+        expect(blank.campaign!.studio!.kits[0]!.actor).toBeUndefined();
+        illegal(blank,equip('gpt','dsh-1'),'KIT_LEVEL');
+        const refit=act(blank,equip('gpt_sol','dsh-1'));
+        expect(refit.campaign!.studio!.kits).toEqual(s.campaign!.studio!.kits);
+        expect(refit.campaign!.relations.gpt_sol!.xp).toBe(0);
+        illegal(next(refit,1),equip('gpt_sol','none'),'KIT_LOCKED');
+    }
+});
 it('applies each studio identity on top of its own ordinary and iron opening',()=>{
     for(const iron of [false,true]){
         const begin=(id:OriginId)=>act(complete(),graduate(id,iron));

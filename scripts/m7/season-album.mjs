@@ -30,8 +30,7 @@ assert.equal(g.state.campaign.studio.kits.filter(k=>k.id==='antigravity').length
 const before=hash(g.state);
 g.send({type:'career',action:'graduate',origin:'spectrum',iron:false});
 const a=arenaView(g.state,c);
-assert.deepEqual(a.album.wipe,filmed[0]);
-assert.deepEqual(a.album.clear,filmed[1]);
+assert.deepEqual(Object.values(a.album),filmed);
 assert.equal(a.history.length,0);assert.equal(a.entries,0);assert.equal(a.rating,1000);
 assert.equal(g.state.campaign.studio.kits.filter(k=>k.id==='antigravity').length,0);
 const proofs=[];

@@ -190,10 +190,7 @@ export function applyArena(s:State,c:Content,cmd:ArenaCommand,pay:Pay){
         const {match,secret}=active;
         const end=play(match,cmd.move,secret,c);
         const result=settle(s,a,match,end);
-        if(end.cup==='boss'){
-            const key=end.second?'clear':end.wipe?'wipe':'gate';
-            a.album[key]??=copyTree(result);
-        }
+        if(end.cup==='boss')a.album[match.id]=copyTree(result);
         a.history.push(result);
         if(a.history.length>12)a.history.shift();
         delete a.active;
@@ -218,7 +215,7 @@ export function applyArena(s:State,c:Content,cmd:ArenaCommand,pay:Pay){
     const bill=feeBill(s,c,fee,info.ticket);
     check(!bill.blocked,bill.blocked==='cash'?'ARENA_CASH':bill.blocked==='ticket'?'ARENA_TICKET':'OUT_OF_TOKENS');
     const team=side(s,c,ids,bill);
-    const match:Match={id:p.career.runId+'-cup-'+info.weekend,slot:s.absoluteSlot,season:info.season,
+    const match:Match={id:p.career.runId+'-cup-'+info.weekend,run:s.runs,slot:s.absoluteSlot,season:info.season,
         weekend:info.weekend,rival:info.rival,seedRank:info.seedRank,team,bill,board:startBoard(cup.id,team,info,a,cmd.format)};
     debit(s,match,pay);
     if(bill.id==='ticket')a.ticketSeason=info.season;

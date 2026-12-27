@@ -77,14 +77,15 @@ export type SoccerEnd={
 };
 export type Outcome=BridgeEnd|SoccerEnd|TronEnd|TacticsEnd|BossEnd;
 export interface Match {
-    id:string; slot:number; season:number; weekend:number; rival:number; seedRank:number;
+    id:string; run:number; slot:number; season:number; weekend:number; rival:number; seedRank:number;
     team:Team; bill:Bill; board:Board
 }
 export type Replay={
     match:Match;end:Outcome;won:boolean;draw:boolean;basin:boolean;
     delta:number;rating:number;prizes:string[];mood:number
 };
-export type HallAlbum={wipe?:Replay;clear?:Replay;gate?:Replay};
+// One entry per quarterly raid, keyed by run and weekend like the match.
+export type HallAlbum=Record<string,Replay>;
 export type ArenaState={
     rng:number;entries:number;ratingBT:number;ticketSeason:number;
     prizes:string[];history:Replay[];stars:number;best:Record<RaceFormat,number>;album:HallAlbum;

@@ -77,7 +77,7 @@ function collect(s:State){
             p.duty?.dragonChat?[p.duty.dragonChat]:[])}:{}),
         stamp:old.stamp||!!p.libraryStamp,plugins,
         outfits:union(old.outfits,[...(p.duty?.dragon||p.duty?.dragonChat?['gpt_astra_dragon']:[]),...(p.duty?.academy??[]).map(id=>id+'_academy')]),
-        ...(p.arena||old.album?{album:copyTree({...p.arena?.album,...old.album})}:{}),
+        ...(p.arena||old.album?{album:copyTree({...old.album,...p.arena?.album})}:{}),
         trophies:union(old.trophies,[...(p.finale?.challengeWins.map(week=>'week-'+week)??[]),...(p.arena?.prizes??[])])
     };
 }

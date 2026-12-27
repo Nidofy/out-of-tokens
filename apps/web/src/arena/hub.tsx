@@ -203,7 +203,7 @@ function Honors({a,t,view,watch}:Common&{watch:(id:string)=>void}){
         </section>
         <section>
             <h3>{t('名场面回看','Highlights')}</h3>
-            {Object.values(a.album).map(r=><Keepsake key={r.match.id} r={r} t={t} watch={watch}/>)}
+            {Object.values(a.album).reverse().map(r=><Keepsake key={r.match.id} r={r} t={t} watch={watch}/>)}
             {!a.history.length&&<p>{t('每逢双数周的周六或周日傍晚可打一场。错过不扣分。','Play once on Saturday or Sunday at dusk in even weeks. No penalty for missing a cup.')}</p>}
             {[...a.history].reverse().map(r=><button type="button" data-replay={r.match.id} key={r.match.id} onClick={()=>watch(r.match.id)}>
                 <b>{title(r.end.cup,t)} · {outcome(r,t)} {sign(r.delta)} BT</b>
@@ -240,9 +240,13 @@ export function ArenaHub({view,english,still,busy,message,durable,send,close,sav
     },[!!h,!!r,honors]);
     const dispatch=async(cmd:ArenaCommand)=>{
         setFailed(false);
-        const ok=await send(cmd);
-        if(ok&&cmd.action==='play')setTape(cmd.id);
-        if(!ok)setFailed(true);
+        // send may publish the new view well before its save finishes. Route
+        // straight to the film so the hall cannot reveal the result first.
+        if(cmd.action==='play')setTape(cmd.id);
+        if(!await send(cmd)){
+            if(cmd.action==='play')setTape(null);
+            setFailed(true);
+        }
     };
     const common={view,t,a};
     return <Dialog system english={english} title={t('喵喵算法擂台','Meow Arena')} close={close} className="arena-shell">

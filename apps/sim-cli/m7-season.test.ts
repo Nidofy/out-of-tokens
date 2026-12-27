@@ -138,12 +138,13 @@ it('saves the exact redacted raid at halftime and retains first-stage rewards th
     const result=apply(back,play);
     expect(result).toEqual(apply(h,play));
     const a=view(result);
-    expect(a.album.wipe).toMatchObject({won:false,basin:true,end:{first:true,second:false,wipe:true,grant:true}});
-    expect(a.album.wipe).toEqual(a.history[0]);
+    const photo=a.history[0]!.match.id;
+    expect(a.album[photo]).toMatchObject({won:false,basin:true,end:{first:true,second:false,wipe:true,grant:true}});
+    expect(a.album[photo]).toEqual(a.history[0]);
     expect(a.prizes).toEqual(expect.arrayContaining(['team-photo','gate-1','aurora','iron_basin']));
     expect(a.prizes).not.toContain('boss');
-    expect(a.album.wipe!.end).toMatchObject({guest:(safe.end as {guest:string}).guest});
-    expect(a.album.wipe!.match.team).toEqual(view(h).halftime!.team);
+    expect(a.album[photo]!.end).toMatchObject({guest:(safe.end as {guest:string}).guest});
+    expect(a.album[photo]!.match.team).toEqual(view(h).halftime!.team);
     expect(result.campaign!.studio!.kits.filter(k=>k.id==='antigravity')).toHaveLength(1);
     expect(result.absoluteSlot).toBe(106);expect(result.rng).toEqual(s.rng);
     const newer={...result,absoluteSlot:218};
@@ -151,7 +152,7 @@ it('saves the exact redacted raid at halftime and retains first-stage rewards th
     const next=apply(again,decide(again,'ward'));
     expect(view(next).history.at(-1)!.end).toMatchObject({first:true,grant:false});
     expect(next.campaign!.studio!.kits.filter(k=>k.id==='antigravity')).toHaveLength(1);
-    expect(view(next).album.wipe).toEqual(a.album.wipe);
+    expect(view(next).album[photo]).toEqual(a.album[photo]);
     const roundtrip=restore(c,save(c,seed,[...run.commands,cmd,play],result));
     expect(roundtrip.state).toEqual(result);
 });

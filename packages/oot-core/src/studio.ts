@@ -32,6 +32,8 @@ export interface StudioState {
 const cap=(n:number)=>Math.max(0,Math.min(100,round(n)));
 function check(ok:unknown,code:string):asserts ok{if(!ok)throw Error(code)}
 export const freshStudio=():StudioState=>({kits:[],policies:[],plugins:{},whiteNoise:[]});
+// The starter DSH opens Sol’s socket only. XP and expertise still require work.
+export const kitSlotOpen=(xp:number,id:string,origin?:string)=>xp>=28||origin==='star'&&id==='gpt_sol';
 export const levelOf=(xp:number)=>xp>=80?3:xp>=28?2:1;
 export const policy=(s:State,id:string)=>!!s.campaign?.studio?.policies.includes(id);
 export const equipped=(s:State,id:string)=>s.campaign?.studio?.kits.find(k=>k.actor===id)?.id;
@@ -144,7 +146,7 @@ export function applyStudio(s:State,c:Content,cmd:Extract<Command,{type:'campaig
     }
     if(action==='equip'){
         getActor();
-        check(p.relations[id]!.xp>=28,'KIT_LEVEL');
+        check(kitSlotOpen(p.relations[id]!.xp,id,p.career?.origin),'KIT_LEVEL');
         const kit=b.kits.find(k=>k.serial===target);
         const old=b.kits.find(k=>k.actor===id);
         check(target==='none'||kit&&!kit.actor,'KIT_OCCUPIED');

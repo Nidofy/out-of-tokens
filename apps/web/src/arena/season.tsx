@@ -84,7 +84,7 @@ export function Keepsake({r,t,watch}:{r:ArenaReplay;t:T;watch:(id:string)=>void}
     return <button type="button" class="arena-photo" data-keepsake={r.match.id} onClick={()=>watch(r.match.id)}>
         <img src={r.end.wipe?'./art/m7-expansion/souvenirs/souvenir-iron_basin.webp':trophy('boss')} alt=""/>
         <span><b>{r.end.wipe?t('铁盆三人照','Wipe photo'):r.end.second?t('满月纪念章','Full Moon medal'):outcome(r,t)}</b>
-            <small>{callSign(r.end.guest)}　▶</small>
+            <small>{t('周目 ','Run ')}{r.match.run} · {t('赛季 ','Season ')}{r.match.season} · {callSign(r.end.guest)}　▶</small>
         </span>
     </button>;
 }

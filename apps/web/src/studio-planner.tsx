@@ -1,5 +1,5 @@
 import {useState} from 'preact/hooks';
-import {isLiquid,levelOf,seasonAt,starsOf} from 'oot-core';
+import {isLiquid,kitSlotOpen,levelOf,seasonAt,starsOf} from 'oot-core';
 import type {Command,Harness} from 'oot-core';
 import type {GameView} from 'oot-platform';
 import {names} from './presentation.js';
@@ -48,9 +48,10 @@ export function StudioPlanner({view,send,english,locked,openOffice}:Props){
    <p>{tr('28 XP 开放插槽。周中仅可将本周新造的工具箱装入空槽。第 3 章可造第 2 套。','Sockets open at 28 XP. Only newly built gear can fill empty slots midweek. Copies from Ch. 3.')}</p>
    <div class="m7-equip">{view.actors.map(a=>{
      const xp=p.relations[a.id]!.xp,old=b.kits.find(k=>k.actor===a.id);
-     return <label key={a.id}><b>{name(a.id)} · Lv.{levelOf(xp)}</b>
-       <select value={old?.serial??'none'} disabled={locked||xp<28||day!==0&&!!old} onChange={e=>handle('equip',a.id,e.currentTarget.value)}>
-        <option value="none">{xp<28?xp+' / 28 XP':tr('空槽','Empty')}</option>
+     const open=kitSlotOpen(xp,a.id,p.career?.origin);
+     return <label key={a.id}><b>{name(a.id)} · Lv.{levelOf(xp)} {open&&xp<28&&tr('· 起源插槽','· Origin slot')}</b>
+       <select value={old?.serial??'none'} disabled={locked||!open||day!==0&&!!old} onChange={e=>handle('equip',a.id,e.currentTarget.value)}>
+        <option value="none">{!open?xp+' / 28 XP':tr('空槽','Empty')}</option>
         {b.kits.filter(k=>k===old||!k.actor&&k.created>=slot-day||day===0&&!k.actor).map(k=>{
          const h=spec.harnesses.find(h=>h.id===k.id)!;
          return <option key={k.serial} value={k.serial}>{label(h)} #{k.serial.split('-').at(-1)} · {tr(h.effect,h.effectEn)}</option>;
