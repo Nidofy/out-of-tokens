@@ -12,7 +12,31 @@ export function PeriodDots({slot}:{slot:number}){
 }
 
 export function OrnamentDivider({label}:{label?:string}){
- return <div class="ui2-divider" aria-hidden={!label}><span/><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M10 2 18 10 10 18 2 10Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 6 14 10 10 14 6 10Z" fill="currentColor"/></svg>{label&&<b>{label}</b>}<span/></div>;
+ return <div class="ui2-divider ui4-ornament-divider" aria-hidden={!label}><span/><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M10 2 18 10 10 18 2 10Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 6 14 10 10 14 6 10Z" fill="currentColor"/></svg>{label&&<b>{label}</b>}<span/></div>;
+}
+
+export function BrassCornerOrnament({position}:{position:'tl'|'tr'|'bl'|'br'}){
+ const path=
+  position==='tl'?'M1 15V1h14M4 7V4h3'
+  :position==='tr'?'M15 15V1H1M12 7V4H9'
+  :position==='bl'?'M1 1v14h14M4 9v3h3'
+  :'M15 1v14H1M12 9v3H9';
+ return (
+  <svg class={`ui4-brass-corner is-${position}`} viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+   <path d={path}/>
+  </svg>
+ );
+}
+
+export function BrassCornerFrame(){
+ return (
+  <>
+   <BrassCornerOrnament position="tl"/>
+   <BrassCornerOrnament position="tr"/>
+   <BrassCornerOrnament position="bl"/>
+   <BrassCornerOrnament position="br"/>
+  </>
+ );
 }
 
 export function RhythmChart({rhythm,english}:{rhythm:readonly number[];english:boolean}){

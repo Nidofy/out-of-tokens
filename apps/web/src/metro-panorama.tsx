@@ -1,7 +1,13 @@
 import type { CityPublicView, CityTenderView, GameView } from 'oot-platform';
 import { rigId } from './art/appearance.js';
 import { resolveAvatarArt } from './art/portrait-resolver.js';
-import { resolveTownMapBackdropArt } from './art/story-expansion-resolver.js';
+import {
+ SILICON_METRO_MAP_PINS,
+ resolveSiliconMetroBackdropArt
+} from './art/story-expansion-resolver.js';
+import { hasChibiRig } from './chibi-art.js';
+import { resolveComicExpressionArt } from './cutscene-scripts.js';
+import { GameGlyph } from './game-glyphs.js';
 import { names } from './presentation.js';
 import {
  buildTipText,
@@ -15,25 +21,34 @@ interface LandmarkAnchor {
  roofColor: string;
 }
 
-const ORG_LANDMARKS: Readonly<Record<string, LandmarkAnchor>> = {
- 'book-house': { xPct: 18, yPct: 30, roofColor: '#B45309' },
- 'tea-chain': { xPct: 34, yPct: 58, roofColor: '#15803D' },
- museum: { xPct: 20, yPct: 72, roofColor: '#6D28D9' },
- infra: { xPct: 76, yPct: 26, roofColor: '#0369A1' },
- commons: { xPct: 54, yPct: 28, roofColor: '#0F766E' },
- launch: { xPct: 80, yPct: 54, roofColor: '#4338CA' },
- boutique: { xPct: 52, yPct: 68, roofColor: '#9A3412' },
- budget: { xPct: 74, yPct: 76, roofColor: '#B91C1C' },
- wrapper: { xPct: 38, yPct: 82, roofColor: '#92400E' }
-};
+const ORG_LANDMARKS: Readonly<Record<string, LandmarkAnchor>> = Object.fromEntries(
+ Object.entries(SILICON_METRO_MAP_PINS).map(([id, pin]) => [
+  id,
+  { xPct: Math.round(pin.x * 100), yPct: Math.round(pin.y * 100), roofColor: pin.roofColor }
+ ])
+);
 
 /**
- * UI 3.1 Silicon Metro S4 3/4 Hand-Painted Watercolor Panorama (`MetroPanorama`).
- * Reuses shipped watercolor town backdrop + crisp district SVG diorama (`CORE +0 B`),
- * with live architectural affordances:
- * - Floating `✉️` envelope on open-tender rooftops
- * - Scouting teammate circular avatar hanging under eaves
- * - Rival studio red chimney smoke & `🔥` capacity load indicator
+ * Resolves the live standing/working Chibi sprite for a teammate deployed on field scouting in Silicon Metro.
+ */
+export function resolveMetroScoutChibiArt(
+ view: GameView,
+ actorId: string,
+ focus?: string
+): string {
+ const cleanRig = rigId(view, actorId).replace(/_academy$/, '');
+ if (hasChibiRig(cleanRig)) {
+  const pose = focus === 'tech-dd' ? 'work_front' : 'stand_3q';
+  return `./art/chibi/characters/${cleanRig}/${pose}.webp`;
+ }
+ return resolveComicExpressionArt(cleanRig, 'focused');
+}
+
+/**
+ * UI 3.1.1 / UI 4.0 Craft 5 Silicon Metro S4 3/4 Hand-Painted Watercolor Panorama (`MetroPanorama`).
+ * Never reuses the Campus 4-building lawn/pond backdrop (`world-town-map.webp`).
+ * Renders a bespoke 3-district warm watercolor & brass architectural SVG diorama (`CORE +0 B`)
+ * and automatically layers `world-silicon-metro-map.webp` once shipped.
  */
 export function MetroPanorama({
  city,
@@ -53,7 +68,8 @@ export function MetroPanorama({
  onSwitchToList: () => void;
 }) {
  const tr = (zh: string, en: string) => (english ? en : zh);
- const mapSrc = resolveTownMapBackdropArt();
+ const mapSrc = resolveSiliconMetroBackdropArt();
+ const isNight = city.slot % 4 >= 2;
  const activeStatuses = new Set(['open', 'building', 'ready', 'submitted', 'hearing', 'offered', 'signed']);
  const openTenders = city.tenders.filter(t => activeStatuses.has(t.status));
 
@@ -61,26 +77,101 @@ export function MetroPanorama({
  const nextWeekText = city.week.nextWeekKeys.map(labelFor).join(' · ') || tr('常态轮转', 'Normal cycle');
 
  return (
-  <section class="ui3-metro-panorama" aria-label={tr('算力城三大街区水彩沙盘', 'Silicon Metro watercolor district panorama')}>
+  <section
+   class="ui3-metro-panorama"
+   data-night={isNight ? 'true' : 'false'}
+   aria-label={tr('算力城三大街区水彩沙盘', 'Silicon Metro watercolor district panorama')}
+  >
    {mapSrc && <img class="ui3-metro-bg" src={mapSrc} alt="" decoding="async" onError={e => { e.currentTarget.style.display = 'none'; }} />}
+   {isNight && <div class="ui4-metro-night-veil" aria-hidden="true" />}
 
-   {/* Vector watercolor district diorama fallback & road overlay */}
-   <svg class="ui3-metro-diorama-svg" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+   {/* Bespoke 3-District Watercolor-Palette Architectural Diorama (Old Street / Cloud Valley / Maker Alley) */}
+   <svg class="ui3-metro-diorama-svg" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
-     <radialGradient id="metroSun" cx="45%" cy="38%" r="65%">
-      <stop offset="0%" stop-color="rgba(255,246,222,0.34)" />
-      <stop offset="100%" stop-color="rgba(32,24,18,0.46)" />
+     <linearGradient id="metroPaperBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8d8bc" />
+      <stop offset="48%" stop-color="#dfd2ba" />
+      <stop offset="100%" stop-color="#cbb899" />
+     </linearGradient>
+     <radialGradient id="metroOldStreetWash" cx="22%" cy="52%" r="36%">
+      <stop offset="0%" stop-color="rgba(196, 114, 64, 0.28)" />
+      <stop offset="100%" stop-color="rgba(196, 114, 64, 0)" />
      </radialGradient>
+     <radialGradient id="metroCloudValleyWash" cx="72%" cy="32%" r="38%">
+      <stop offset="0%" stop-color="rgba(56, 134, 152, 0.28)" />
+      <stop offset="100%" stop-color="rgba(56, 134, 152, 0)" />
+     </radialGradient>
+     <radialGradient id="metroMakerAlleyWash" cx="62%" cy="78%" r="35%">
+      <stop offset="0%" stop-color="rgba(168, 92, 46, 0.30)" />
+      <stop offset="100%" stop-color="rgba(168, 92, 46, 0)" />
+     </radialGradient>
+     <linearGradient id="metroCanal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7fa9a3" />
+      <stop offset="55%" stop-color="#699592" />
+      <stop offset="100%" stop-color="#537c7b" />
+     </linearGradient>
     </defs>
-    <rect width="1000" height="520" fill="url(#metroSun)" />
+
+    <rect width="1000" height="520" fill="url(#metroPaperBase)" />
+    <rect width="1000" height="520" fill="url(#metroOldStreetWash)" />
+    <rect width="1000" height="520" fill="url(#metroCloudValleyWash)" />
+    <rect width="1000" height="520" fill="url(#metroMakerAlleyWash)" />
+
+    {/* Jade Canal meandering between Old Street (west bank) and Cloud Valley / Maker Alley (east bank) */}
     <path
-     d="M 120 180 Q 340 240 530 160 T 860 220 M 230 340 Q 480 390 760 385"
+     d="M 410 -10 C 375 110, 445 215, 395 315 C 350 405, 290 465, 245 535"
      fill="none"
-     stroke="rgba(245, 224, 186, 0.45)"
-     stroke-width="8"
-     stroke-dasharray="12 8"
+     stroke="url(#metroCanal)"
+     stroke-width="46"
      stroke-linecap="round"
     />
+    <path
+     d="M 410 -10 C 375 110, 445 215, 395 315 C 350 405, 290 465, 245 535"
+     fill="none"
+     stroke="rgba(255,250,238,0.42)"
+     stroke-width="3"
+     stroke-dasharray="18 14"
+    />
+
+    {/* Cobble & avenue road network + two arched stone canal bridges */}
+    <path
+     d="M 150 155 Q 290 205 402 195 Q 540 185 775 140 M 195 365 Q 345 345 520 355 Q 655 365 765 395 M 545 150 L 530 355 M 780 145 L 805 280 L 745 395"
+     fill="none"
+     stroke="rgba(110, 79, 49, 0.34)"
+     stroke-width="14"
+     stroke-linecap="round"
+    />
+    <path
+     d="M 150 155 Q 290 205 402 195 Q 540 185 775 140 M 195 365 Q 345 345 520 355 Q 655 365 765 395"
+     fill="none"
+     stroke="rgba(253, 245, 226, 0.65)"
+     stroke-width="3"
+     stroke-dasharray="9 7"
+     stroke-linecap="round"
+    />
+    {/* Stone bridges */}
+    <rect x="380" y="182" width="46" height="22" rx="6" fill="#d9c39e" stroke="#6e4f31" stroke-width="2" />
+    <rect x="352" y="336" width="48" height="22" rx="6" fill="#d9c39e" stroke="#6e4f31" stroke-width="2" />
+
+    {/* Architectural block silhouettes for the 3 urban districts */}
+    {/* West Bank: Old Street red-brick gables & courtyard eaves */}
+    <g fill="#c98a5b" stroke="#6b442a" stroke-width="1.8" opacity="0.62">
+     <polygon points="135,145 180,118 225,145 225,178 135,178" />
+     <polygon points="295,285 340,258 382,285 382,318 295,318" fill="#84a97c" />
+     <polygon points="150,362 200,332 248,362 248,398 150,398" fill="#a88db8" />
+    </g>
+    {/* North-East: Cloud Valley glass atrium domes & pine terrace */}
+    <g fill="#8ab6c4" stroke="#3b5f6e" stroke-width="1.8" opacity="0.62">
+     <path d="M 495 152 A 42 32 0 0 1 579 152 L 579 172 L 495 172 Z" />
+     <path d="M 718 142 A 48 36 0 0 1 814 142 L 814 166 L 718 166 Z" />
+     <rect x="760" y="255" width="84" height="44" rx="10" fill="#9ba8d4" />
+    </g>
+    {/* South-East: Maker Alley sawtooth workshop skylights & copper pipes */}
+    <g fill="#c79265" stroke="#6b4226" stroke-width="1.8" opacity="0.64">
+     <polygon points="478,368 505,342 532,368 558,342 585,368 585,396 478,396" />
+     <polygon points="695,395 724,368 752,395 780,368 806,395 806,422 695,422" fill="#cb7e72" />
+     <rect x="348" y="412" width="76" height="36" rx="6" fill="#ba9468" />
+    </g>
    </svg>
 
    {/* Top bar: Weekly Newspaper Pill + [简表] accessible toggle */}
@@ -95,7 +186,9 @@ export function MetroPanorama({
       ]
      })}
     >
-     <span class="ui3-news-tag">📰 {tr('早报', 'Gazette')}</span>
+     <span class="ui3-news-tag">
+      <GameGlyph name="gazette" size={14} /> {tr('早报', 'Gazette')}
+     </span>
      <b>{trendHead}</b>
     </div>
 
@@ -109,7 +202,7 @@ export function MetroPanorama({
      })}
      onClick={onSwitchToList}
     >
-     📋 {tr('简表', 'Compact list')}
+     <GameGlyph name="board" size={15} /> {tr('简表', 'Compact list')}
     </button>
    </div>
 
@@ -117,7 +210,7 @@ export function MetroPanorama({
    <div class="ui3-metro-district-tags" aria-hidden="true">
     <span style={{ left: '16%', top: '14%' }}>{labelFor('old-street')}</span>
     <span style={{ left: '66%', top: '13%' }}>{labelFor('cloud-valley')}</span>
-    <span style={{ left: '54%', top: '88%' }}>{labelFor('workshop-row')}</span>
+    <span style={{ left: '54%', top: '89%' }}>{labelFor('workshop-row')}</span>
    </div>
 
    {/* Landmarks */}
@@ -142,7 +235,7 @@ export function MetroPanorama({
      ];
      if (primaryTender) {
       tipLines.push(
-       `📜 ${labelFor(primaryTender.templateId)} (${primaryTender.phaseWP.join('+')} WP)`,
+       `◈ ${labelFor(primaryTender.templateId)} (${primaryTender.phaseWP.join('+')} WP)`,
        primaryTender.kind === 'public'
         ? `${tr('软预算', 'Budget range')}: ${formatDiscountRangePermille(primaryTender.priceRangePermille[0], primaryTender.priceRangePermille[1], english)}`
         : null,
@@ -150,10 +243,10 @@ export function MetroPanorama({
       );
      }
      if (scout) {
-      tipLines.push(`🔍 ${names[scout.actorId] ?? scout.actorId} ${labelFor(scout.focus)} (${formatCalendarSlot(scout.until, english, city.slot, { compact: true })})`);
+      tipLines.push(`◈ ${names[scout.actorId] ?? scout.actorId} ${labelFor(scout.focus)} (${formatCalendarSlot(scout.until, english, city.slot, { compact: true })})`);
      }
      if (isRival && org.publicLoad === 'full') {
-      tipLines.push(tr('🔥 排期满载，下周可能流出救火分包机会！', '🔥 Fully booked—may spill over a rescue subcontract!'));
+      tipLines.push(tr('✦ 排期满载，下周可能流出救火分包机会！', '✦ Fully booked—may spill over a rescue subcontract!'));
      }
 
      return (
@@ -175,14 +268,38 @@ export function MetroPanorama({
          })}
          onClick={e => onSelectTender(primaryTender.tenderId, e.currentTarget)}
         >
-         ✉️ {labelFor(primaryTender.status)}
+         <GameGlyph name="envelope" size={15} /> {labelFor(primaryTender.status)}
         </button>
        )}
 
        {hotRival && (
         <span class="ui3-chimney-smoke" aria-hidden="true">
-         <i>💨</i>
+         <GameGlyph name="smoke" size={16} />
         </span>
+       )}
+
+       {isNight && (primaryTender || hotRival) && (
+        <span class="ui4-metro-warm-windows" aria-hidden="true">
+         <i />
+         <i />
+        </span>
+       )}
+
+       {scout && (
+        <div
+         class="ui4-porch-chibi"
+         data-scout-chibi={scout.actorId}
+         data-tip={buildTipText({
+          title: `${names[scout.actorId] ?? scout.actorId} · ${labelFor(scout.focus)}`,
+          tag: formatCalendarSlot(scout.until, english, city.slot, { compact: true })
+         })}
+        >
+         <i class="ui4-chibi-shadow" aria-hidden="true" />
+         <img
+          src={resolveMetroScoutChibiArt(view, scout.actorId, scout.focus)}
+          alt={names[scout.actorId] ?? scout.actorId}
+         />
+        </div>
        )}
 
        <button
@@ -213,7 +330,9 @@ export function MetroPanorama({
             {names[scout.actorId] ?? scout.actorId}
            </span>
           ) : hotRival ? (
-           <span class="ui3-rival-hot">🔥 {org.publicLoad === 'full' ? '3/3' : '2/3'}</span>
+           <span class="ui3-rival-hot">
+            <GameGlyph name="flame" size={13} /> {org.publicLoad === 'full' ? '3/3' : '2/3'}
+           </span>
           ) : org.trust ? (
            <span>♥ {org.trust.value}</span>
           ) : (

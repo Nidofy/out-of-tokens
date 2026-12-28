@@ -43,7 +43,8 @@ import type {JournalTab} from './journal-hub.js';
 import {isFlagshipUnlocked,resolveGlobalShortcut} from './ui2-logic.js';
 import type {HubPanel,ProfileTab} from './ui2-logic.js';
 import {formatAdvanceDisplay} from './experience-adapter.js';
-import type {ActorHeadAnchor} from './office-scene.js';
+import type {ActorHeadAnchor,StageOverlayMeta} from './office-scene.js';
+import {GameGlyph} from './game-glyphs.js';
 import {readAudioPrefs,writeAudioPrefs,prepareFoley,unlockAudio,playFoley,playVoiceBlip,syncAmbience} from './audio-foley.js';
 import {getLivingCatalog,getLivingView,giftReactionTier,pickSocialBark,pickEventQuote,pickSlotBeat,pickStageChatter} from './living-adapter.js';
 import type {DuoDef,GiftDef} from './living-adapter.js';
@@ -163,7 +164,7 @@ function SecondaryFallbackSurface({
 }
 
 function Scene({
- view,english,select,furniture,camera,zone,zoom,pan,onCamera,presence,anchors,paused,capacityByActor,drawerOpen=false,highlightActorId=null
+ view,english,select,furniture,camera,zone,zoom,pan,onCamera,presence,anchors,stageMeta,paused,capacityByActor,drawerOpen=false,highlightActorId=null,radialActorId=null,alwaysShowNameplates=false
 }:{
  paused:boolean;
  zone:CameraZone;
@@ -172,6 +173,7 @@ function Scene({
  onCamera:(next:{zoom:number;pan:CameraPan;clearFocus?:boolean|undefined})=>void;
  presence:(ids:string[])=>void;
  anchors?:(next:Record<string,ActorHeadAnchor>)=>void;
+ stageMeta?:(next:StageOverlayMeta)=>void;
  camera:OfficeFocus;
  view:GameView;
  english:boolean;
@@ -180,30 +182,32 @@ function Scene({
  capacityByActor?:Readonly<Record<string,CapacityExplanation>>;
  drawerOpen?:boolean;
  highlightActorId?:string|null;
+ radialActorId?:string|null;
+ alwaysShowNameplates?:boolean;
 }){
  const host=useRef<HTMLDivElement>(null),scene=useRef<Awaited<ReturnType<typeof import('./scene.js')['createWorkshop']>>|null>(null);
- const latest=useRef({view,english,camera,zone,zoom,pan,paused,capacityByActor,drawerOpen,highlightActorId});
- const presenceRef=useRef(presence),anchorsRef=useRef(anchors),cameraRef=useRef(onCamera),click=useRef(select),furnitureClick=useRef(furniture);
+ const latest=useRef({view,english,camera,zone,zoom,pan,paused,capacityByActor,drawerOpen,highlightActorId,radialActorId,alwaysShowNameplates});
+ const presenceRef=useRef(presence),anchorsRef=useRef(anchors),stageMetaRef=useRef(stageMeta),cameraRef=useRef(onCamera),click=useRef(select),furnitureClick=useRef(furniture);
  furnitureClick.current=furniture;
- latest.current={view,english,camera,zone,zoom,pan,paused,capacityByActor,drawerOpen,highlightActorId};
- presenceRef.current=presence;anchorsRef.current=anchors;cameraRef.current=onCamera;click.current=select;
+ latest.current={view,english,camera,zone,zoom,pan,paused,capacityByActor,drawerOpen,highlightActorId,radialActorId,alwaysShowNameplates};
+ presenceRef.current=presence;anchorsRef.current=anchors;stageMetaRef.current=stageMeta;cameraRef.current=onCamera;click.current=select;
  const[failed,setFailed]=useState(false);
  useEffect(()=>{
   let dead=false;
   void loadScene()
    .then(m=>{if(import.meta.env.DEV&&new URLSearchParams(location.search).get('test-fault')==='renderer')throw Error('TEST_RENDER_FAILURE');return m;})
-   .then(m=>m.createWorkshop(host.current!,id=>click.current(id),id=>furnitureClick.current(id),ids=>presenceRef.current(ids),next=>cameraRef.current(next),next=>anchorsRef.current?.(next),latest.current.view))
+   .then(m=>m.createWorkshop(host.current!,id=>click.current(id),id=>furnitureClick.current(id),ids=>presenceRef.current(ids),next=>cameraRef.current(next),next=>anchorsRef.current?.(next),latest.current.view,next=>stageMetaRef.current?.(next)))
    .then(s=>{
     if(dead){s.destroy();return;}
     scene.current=s;
-    s.update(latest.current.view,latest.current.english?'en':'zh',latest.current.camera,latest.current.zone,latest.current.zoom,latest.current.pan,latest.current.paused,latest.current.capacityByActor,latest.current.drawerOpen,latest.current.highlightActorId);
+    s.update(latest.current.view,latest.current.english?'en':'zh',latest.current.camera,latest.current.zone,latest.current.zoom,latest.current.pan,latest.current.paused,latest.current.capacityByActor,latest.current.drawerOpen,latest.current.highlightActorId,latest.current.radialActorId,latest.current.alwaysShowNameplates);
    })
    .catch(()=>{if(!dead)setFailed(true);});
   return()=>{dead=true;scene.current?.destroy();scene.current=null;};
  },[]);
  useEffect(
-  ()=>scene.current?.update(view,english?'en':'zh',camera,zone,zoom,pan,paused,capacityByActor,drawerOpen,highlightActorId),
-  [view,english,camera,zone,zoom,pan,paused,capacityByActor,drawerOpen,highlightActorId]
+  ()=>scene.current?.update(view,english?'en':'zh',camera,zone,zoom,pan,paused,capacityByActor,drawerOpen,highlightActorId,radialActorId,alwaysShowNameplates),
+  [view,english,camera,zone,zoom,pan,paused,capacityByActor,drawerOpen,highlightActorId,radialActorId,alwaysShowNameplates]
  );
  return <div class="workshop" ref={host} aria-label={english?'Current scene; use the navigation below':'当前场景；可通过下方导航操作'}>{failed&&<p class="scene-fallback">{english?'Scene unavailable. All controls below still work.':'场景暂不可用，下方操作仍可使用。'}</p>}</div>;
 }
@@ -307,6 +311,9 @@ export function AlphaApp(){
   if(visualReviewEnabled&&new URLSearchParams(location.search).has('locale'))return new URLSearchParams(location.search).get('locale')==='en';
   try{return localStorage.getItem('oot-display-locale')==='1';}catch{return false;}
  });
+ const [alwaysShowNameplates,setAlwaysShowNameplates]=useState(()=>{
+  try{return localStorage.getItem('oot-display-nameplates')==='1';}catch{return false;}
+ });
  const [reloadReady,setReloadReady]=useState(false),[update,setUpdate]=useState<ServiceWorker|null>(null);
  const [hud,setHud]=useState<'board'|'view'|'more'|null>(null);
  const [ritual,setRitual]=useState<RitualCard|null>(null),[ritualReady,setRitualReady]=useState(false);
@@ -317,6 +324,7 @@ export function AlphaApp(){
  const [chatOpen,setChatOpen]=useState(false);
  const [periodBeat,setPeriodBeat]=useState<string|null>(null);
  const [anchors]=useState(createActorAnchors);
+ const [stageMeta,setStageMeta]=useState<StageOverlayMeta>({board:null,synergies:[]});
  const [chatterStep,setChatterStep]=useState(0),[banterPhase,setBanterPhase]=useState<0|1>(0);
  const [dismissedSaveKey,setDismissedSaveKey]=useState<string|null>(null);
  const [uiStore]=useState(()=>game.lab?createMemoryUiStore():createBrowserUiStore());
@@ -600,12 +608,12 @@ export function AlphaApp(){
       <span class="poster-title"><strong class="poster-word">{poster.sWord}</strong><b>{names[id]}</b><span>{poster.tagline[english?1:0]}</span><small>{v.name}</small></span>
       <img loading="lazy" class="poster-art" src={showPortraits?visual.src:undefined} alt="" decoding="async"/>
       <span class="poster-check-strip"><span class="poster-stamp">STUDIO O.T.</span>{(['code','write','reason','create','media'] as const).map(k=><span key={k}>{top.includes(k)?'☑':'□'} {skillText[k][english?1:0]}</span>)}</span>
-      <span class="poster-status-bar">{a?`${a.location==='expedition'?(english?'On expedition':'远征中'):sceneText[a.location][english?1:0]} · ⚡${a.energy} · 😊${a.mood} · 🧠${a.load}/${capacityByActor[a.id]?.context??''}`:r?<>{english?'Not recruited':'待招募'} · ¥{r.cost} · {reputationWaived(view,id)?tr('免声望','Waived'):tr('声望 ','Rep ')+r.reputation} · Ch.{r.minChapter??0}<br/>{reason?reason[english?1:0]:(english?'Eligible · View profile':'可招募 · 点击查看档案')}</>:null}</span>
+      <span class="poster-status-bar">{a?`${a.location==='expedition'?(english?'On expedition':'远征中'):sceneText[a.location][english?1:0]} · ✦${a.energy} · ♥${a.mood} · ◈${a.load}/${capacityByActor[a.id]?.context??''}`:r?<>{english?'Not recruited':'待招募'} · ¥{r.cost} · {reputationWaived(view,id)?tr('免声望','Waived'):tr('声望 ','Rep ')+r.reputation} · Ch.{r.minChapter??0}<br/>{reason?reason[english?1:0]:(english?'Eligible · View profile':'可招募 · 点击查看档案')}</>:null}</span>
      </button>
     ))}
    </div>
    {view.possibleStops.length>0&&(
-    <div class="ui2-card"><small class="ui2-muted-note">💦 {english?'May stall this period':'本时段可能算力受限'}: {view.possibleStops.map(id=>names[id]).join(', ')}</small></div>
+    <div class="ui2-card"><small class="ui2-muted-note"><GameGlyph name="warning" size={14}/> {english?'May stall this period':'本时段可能算力受限'}: {view.possibleStops.map(id=>names[id]).join(', ')}</small></div>
    )}
   </div>
  ),[posterCards,english,view.possibleStops,capacityByActor,showPortraits]);
@@ -616,12 +624,15 @@ export function AlphaApp(){
  const imminentBreach=view.jobs.some(j=>['pre-review','hotspot','accepted','working','review'].includes(j.status)&&j.deadline-view.absoluteSlot<=1);
  const urgentPriorityActive=(showSaveBanner&&(game.saveStatus.kind==='paused'||game.saveStatus.kind==='error'))||!!view.pending||imminentBreach;
 
- const triggerPolaroidSnapshot=(entry:PolaroidSnapshotEntry,shots:[PolaroidShotSpec,PolaroidShotSpec])=>{
+ const triggerPolaroidSnapshot=(entry:PolaroidSnapshotEntry,shots:[PolaroidShotSpec,PolaroidShotSpec]):boolean=>{
   const nextAlbum=appendPolaroidEntry(uiStore,game.lineageId,entry);
   setPolaroidAlbum(nextAlbum);
   if(!urgentPriorityActive&&!visualReviewEnabled&&!game.lab){
+   setActiveBark(null);
    setActivePolaroid({kind:'polaroid',entryId:entry.id,shots});
+   return true;
   }
+  return false;
  };
 
  const playActorSignature=(targetId:string)=>{
@@ -704,19 +715,19 @@ export function AlphaApp(){
   return()=>clearTimeout(t);
  },[chatterBubble?.id,blockingModalOpen,arranging,still]);
 
- const recordMealPolaroid=(targetActorId:string)=>{
+ const recordMealPolaroid=(targetActorId:string,quoteZh?:string,quoteEn?:string):boolean=>{
   const targetActor=view.actors.find(a=>a.id===targetActorId);
   const partnerId=view.actors.find(a=>a.id!==targetActorId&&a.location===(targetActor?.location??p.scene)&&!a.busy)?.id;
   const actorName=names[targetActorId]??targetActorId;
-  triggerPolaroidSnapshot(
+  return triggerPolaroidSnapshot(
    {
     id:`meal:${view.absoluteSlot}:${targetActorId}`,
     kind:'meal',
     slot:view.absoluteSlot,
     actorId:targetActorId,
     partnerId,
-    stickerZh:'🍱 招牌热餐',
-    stickerEn:'🍱 Hot Meal',
+    stickerZh:'✦ 招牌热餐',
+    stickerEn:'✦ Hot Meal',
     tagZh:`${actorName} · 饱餐满血复活`,
     tagEn:`${actorName} · Refueled & happy`
    },
@@ -724,18 +735,20 @@ export function AlphaApp(){
     {
      rot:'-4deg',
      imgSrc:resolveComicExpressionArt(rigId(view,targetActorId),'drool'),
-     stickerZh:'🍱 开动啦!',
-     stickerEn:'🍱 Digging in!',
+     stickerZh:'✦ 开动啦!',
+     stickerEn:'✦ Digging in!',
      tagZh:`${actorName} 两眼放光`,
      tagEn:`${actorName} eyes sparkling`
     },
     {
      rot:'4deg',
      imgSrc:resolveComicExpressionArt(rigId(view,partnerId??targetActorId),'happy'),
-     stickerZh:'⚡+25 · 😊+10',
-     stickerEn:'⚡+25 · 😊+10',
+     stickerZh:'✦+25 · ♥+10',
+     stickerEn:'✦+25 · ♥+10',
      tagZh:partnerId?`${names[partnerId]??partnerId} 拼桌干杯`:'元气满满回工坊！',
-     tagEn:partnerId?`${names[partnerId]??partnerId} joins in`:'Ready for the next shift!'
+     tagEn:partnerId?`${names[partnerId]??partnerId} joins in`:'Ready for the next shift!',
+     quoteZh,
+     quoteEn
     }
    ]
   );
@@ -761,15 +774,19 @@ export function AlphaApp(){
   const rel=p.relations[targetActorId];
   const ok=await send({type:'campaign',action:'meal',id:targetActorId},{surface:'actor',id:targetActorId});
   if(!ok)return;
-  recordMealPolaroid(targetActorId);
-  triggerBark({
-   id:Date.now(),
-   actorId:targetActorId,
-   emote:'rice',
-   label:tr('聚餐 / 外卖','Meal / takeaway'),
-   text:pickSocialBark(livingCatalog,targetActorId,'meal',rel?.affinity??0,english),
-   deltas:[tr('精力 +25','Energy +25'),tr('心情 +10','Mood +10'),tr('饥饿 -60','Hunger -60'),tr('压力 -8','Stress -8')]
-  });
+  const qZh=pickSocialBark(livingCatalog,targetActorId,'meal',rel?.affinity??0,false);
+  const qEn=pickSocialBark(livingCatalog,targetActorId,'meal',rel?.affinity??0,true);
+  const snapped=recordMealPolaroid(targetActorId,qZh,qEn);
+  if(!snapped){
+   triggerBark({
+    id:Date.now(),
+    actorId:targetActorId,
+    emote:'rice',
+    label:tr('聚餐 / 外卖','Meal / takeaway'),
+    text:english?qEn:qZh,
+    deltas:[tr('精力 +25','Energy +25'),tr('心情 +10','Mood +10'),tr('饥饿 -60','Hunger -60'),tr('压力 -8','Stress -8')]
+   });
+  }
  };
 
  const handleSendGift=async(targetActorId:string,gift:GiftDef,okCb?:()=>void)=>{
@@ -780,14 +797,16 @@ export function AlphaApp(){
   if(!ok)return;
   okCb?.();
   const actorName=names[targetActorId]??targetActorId;
-  triggerPolaroidSnapshot(
+  const qZh=pickSocialBark(livingCatalog,targetActorId,tier==='love'?'giftLove':'giftNormal',rel?.affinity??0,false);
+  const qEn=pickSocialBark(livingCatalog,targetActorId,tier==='love'?'giftLove':'giftNormal',rel?.affinity??0,true);
+  const snapped=triggerPolaroidSnapshot(
    {
     id:`gift:${view.absoluteSlot}:${targetActorId}:${gift.id}`,
     kind:'gift',
     slot:view.absoluteSlot,
     actorId:targetActorId,
-    stickerZh:tier==='love'?'💝 命中偏爱!':'🎁 心意送达',
-    stickerEn:tier==='love'?'💝 Loved Gift!':'🎁 Gift Sent',
+    stickerZh:tier==='love'?'♥ 命中偏爱!':'✦ 心意送达',
+    stickerEn:tier==='love'?'♥ Loved Gift!':'✦ Gift Sent',
     tagZh:`${actorName} · ${gift.name}`,
     tagEn:`${actorName} · ${gift.nameEn}`
    },
@@ -795,33 +814,37 @@ export function AlphaApp(){
     {
      rot:'-5deg',
      imgSrc:resolveComicExpressionArt(rigId(view,targetActorId),tier==='love'?'flustered':'happy'),
-     stickerZh:'🎁 拆开包装',
-     stickerEn:'🎁 Unwrapping',
+     stickerZh:'✦ 拆开包装',
+     stickerEn:'✦ Unwrapping',
      tagZh:gift.name,
      tagEn:gift.nameEn
     },
     {
      rot:'3deg',
      imgSrc:resolveComicExpressionArt(rigId(view,targetActorId),'happy'),
-     stickerZh:tier==='love'?'♥ +10 · 😊 +16':'♥ 心意珍藏',
-     stickerEn:tier==='love'?'♥ +10 · 😊 +16':'♥ Treasured',
+     stickerZh:tier==='love'?'♥ +10 · ✦ +16':'♥ 心意珍藏',
+     stickerEn:tier==='love'?'♥ +10 · ✦ +16':'♥ Treasured',
      tagZh:`${actorName} 妥善摆上桌面`,
-     tagEn:`${actorName} puts it right on the desk`
+     tagEn:`${actorName} puts it right on the desk`,
+     quoteZh:qZh,
+     quoteEn:qEn
     }
    ]
   );
-  triggerBark({
-   id:Date.now(),
-   actorId:targetActorId,
-   emote:tier==='love'?'sparkle':'coffee',
-   label:tr(gift.name,gift.nameEn),
-   text:pickSocialBark(livingCatalog,targetActorId,tier==='love'?'giftLove':'giftNormal',rel?.affinity??0,english),
-   deltas:tier==='love'
-    ?[tr('偏爱礼物','Loved gift'),tr('心情 +16','Mood +16'),tr('好感 +10','Affinity +10'),tr('压力 -10','Stress -10')]
-    :tier==='like'
-     ?[tr('喜欢礼物','Liked gift'),tr('心情 +12','Mood +12'),tr('好感 +7','Affinity +7'),tr('压力 -5','Stress -5')]
-     :[tr('心意送达','Gift received'),tr('心情 +8','Mood +8'),tr('好感 +4','Affinity +4')]
-  });
+  if(!snapped){
+   triggerBark({
+    id:Date.now(),
+    actorId:targetActorId,
+    emote:tier==='love'?'sparkle':'coffee',
+    label:tr(gift.name,gift.nameEn),
+    text:english?qEn:qZh,
+    deltas:tier==='love'
+     ?[tr('偏爱礼物','Loved gift'),tr('心情 +16','Mood +16'),tr('好感 +10','Affinity +10'),tr('压力 -10','Stress -10')]
+     :tier==='like'
+      ?[tr('喜欢礼物','Liked gift'),tr('心情 +12','Mood +12'),tr('好感 +7','Affinity +7'),tr('压力 -5','Stress -5')]
+      :[tr('心意送达','Gift received'),tr('心情 +8','Mood +8'),tr('好感 +4','Affinity +4')]
+   });
+  }
  };
 
  const handleTeaBreak=async()=>{
@@ -832,15 +855,17 @@ export function AlphaApp(){
   const here=view.actors.filter(a=>a.location===p.scene);
   const speaker=here[0]?.id??view.actors[0]?.id??'bluewhale';
   const buddy=here[1]?.id;
-  triggerPolaroidSnapshot(
+  const teaQuoteZh='茶歇点心端上桌啦，大家先充会儿电，下半程继续冲刺！';
+  const teaQuoteEn='Tea and pastries are served—take a breather before the next sprint!';
+  const snapped=triggerPolaroidSnapshot(
    {
     id:`tea:${view.absoluteSlot}:${speaker}`,
     kind:'tea',
     slot:view.absoluteSlot,
     actorId:speaker,
     partnerId:buddy,
-    stickerZh:'☕ 工坊茶歇',
-    stickerEn:'☕ Tea Break',
+    stickerZh:'✦ 工坊茶歇',
+    stickerEn:'✦ Tea Break',
     tagZh:'全员茶歇点心时刻',
     tagEn:'Studio pastry & tea break'
    },
@@ -848,29 +873,33 @@ export function AlphaApp(){
     {
      rot:'-3deg',
      imgSrc:resolveComicExpressionArt(rigId(view,speaker),'happy'),
-     stickerZh:'☕ 下午茶到!',
-     stickerEn:'☕ Tea served!',
+     stickerZh:'✦ 下午茶到!',
+     stickerEn:'✦ Tea served!',
      tagZh:`${names[speaker]??speaker} 招呼大家休息`,
      tagEn:`${names[speaker]??speaker} calls everyone over`
     },
     {
      rot:'5deg',
      imgSrc:resolveComicExpressionArt(rigId(view,buddy??speaker),'smug'),
-     stickerZh:'⚡+12 · 😊+8',
-     stickerEn:'⚡+12 · 😊+8',
+     stickerZh:'✦+12 · ♥+8',
+     stickerEn:'✦+12 · ♥+8',
      tagZh:'满电迎接下半场冲刺',
-     tagEn:'Recharged for the afternoon sprint'
+     tagEn:'Recharged for the afternoon sprint',
+     quoteZh:teaQuoteZh,
+     quoteEn:teaQuoteEn
     }
    ]
   );
-  triggerBark({
-   id:Date.now(),
-   actorId:speaker,
-   emote:'coffee',
-   label:tr('工坊下午茶','Studio tea break'),
-   text:tr('茶歇点心端上桌啦，大家先放慢节奏充会儿电，下半程继续冲刺！','Tea and pastries are served—everyone take a breather before the next sprint!'),
-   deltas:[tr('在场精力 +12','Team Energy +12'),tr('心情 +8','Mood +8'),tr('压力 -8','Stress -8')]
-  });
+  if(!snapped){
+   triggerBark({
+    id:Date.now(),
+    actorId:speaker,
+    emote:'coffee',
+    label:tr('工坊下午茶','Studio tea break'),
+    text:tr(teaQuoteZh,teaQuoteEn),
+    deltas:[tr('在场精力 +12','Team Energy +12'),tr('心情 +8','Mood +8'),tr('压力 -8','Stress -8')]
+   });
+  }
  };
 
  const handleUnlockDuo=async(duo:DuoDef)=>{
@@ -880,15 +909,15 @@ export function AlphaApp(){
   if(!ok)return;
   const first=duo.banter[0],second=duo.banter[1];
   const a1=duo.actors[0]!,a2=duo.actors[1]!;
-  triggerPolaroidSnapshot(
+  const snapped=triggerPolaroidSnapshot(
    {
     id:`duo:${view.absoluteSlot}:${duo.id}`,
     kind:'duo',
     slot:view.absoluteSlot,
     actorId:a1,
     partnerId:a2,
-    stickerZh:'🤝 默契觉醒',
-    stickerEn:'🤝 Duo Synergy',
+    stickerZh:'★ 默契觉醒',
+    stickerEn:'★ Duo Synergy',
     tagZh:duo.title,
     tagEn:duo.titleEn
    },
@@ -896,31 +925,37 @@ export function AlphaApp(){
     {
      rot:'-4deg',
      imgSrc:resolveComicExpressionArt(rigId(view,a1),'happy'),
-     stickerZh:'🍵 搭档茶会',
-     stickerEn:'🍵 Duo Tea',
+     stickerZh:'✦ 搭档茶会',
+     stickerEn:'✦ Duo Tea',
      tagZh:duo.title,
-     tagEn:duo.titleEn
+     tagEn:duo.titleEn,
+     quoteZh:first?.zh,
+     quoteEn:first?.en
     },
     {
      rot:'4deg',
      imgSrc:resolveComicExpressionArt(rigId(view,a2),'smug'),
-     stickerZh:'🧪 +2 RP',
-     stickerEn:'🧪 +2 RP',
+     stickerZh:'✦ +2 RP',
+     stickerEn:'✦ +2 RP',
      tagZh:`${names[a1]??a1} × ${names[a2]??a2}`,
-     tagEn:`${names[a1]??a1} × ${names[a2]??a2}`
+     tagEn:`${names[a1]??a1} × ${names[a2]??a2}`,
+     quoteZh:second?.zh,
+     quoteEn:second?.en
     }
    ]
   );
-  triggerBark({
-   id:Date.now(),
-   actorId:first?.speaker??a1,
-   partnerId:second?.speaker??a2,
-   emote:'sparkle',
-   label:tr(duo.title,duo.titleEn),
-   text:first?(english?first.en:first.zh):tr(duo.desc,duo.descEn),
-   partnerText:second?(english?second.en:second.zh):undefined,
-   deltas:[tr('搭档默契已激活','Duo Synergy unlocked'),tr('双方好感 +3 · 心情 +6','+3 Affinity · +6 Mood'),'+2 RP']
-  });
+  if(!snapped){
+   triggerBark({
+    id:Date.now(),
+    actorId:first?.speaker??a1,
+    partnerId:second?.speaker??a2,
+    emote:'sparkle',
+    label:tr(duo.title,duo.titleEn),
+    text:first?(english?first.en:first.zh):tr(duo.desc,duo.descEn),
+    partnerText:second?(english?second.en:second.zh):undefined,
+    deltas:[tr('搭档默契已激活','Duo Synergy unlocked'),tr('双方好感 +3 · 心情 +6','+3 Affinity · +6 Mood'),'+2 RP']
+   });
+  }
  };
 
  const handleContractSignedPolaroid=(orgId:string,signerId:string)=>{
@@ -933,8 +968,8 @@ export function AlphaApp(){
     slot:view.absoluteSlot,
     actorId:signerId,
     clientOrgId:orgId,
-    stickerZh:'🏛️ 算力城签约',
-    stickerEn:'🏛️ Metro Signed',
+    stickerZh:'★ 算力城签约',
+    stickerEn:'★ Metro Signed',
     tagZh:`${signerName} · 商业中标握手`,
     tagEn:`${signerName} · Contract sealed`
    },
@@ -942,16 +977,16 @@ export function AlphaApp(){
     {
      rot:'-4deg',
      imgSrc:storyClientArt(storyKey)??resolveComicExpressionArt(rigId(view,signerId),'happy'),
-     stickerZh:'🏛️ 中标落印',
-     stickerEn:'🏛️ Selected!',
+     stickerZh:'★ 中标落印',
+     stickerEn:'★ Selected!',
      tagZh:'甲方签署正式委托书',
      tagEn:'Client seals the formal contract'
     },
     {
      rot:'4deg',
      imgSrc:resolveComicExpressionArt(rigId(view,signerId),'smug'),
-     stickerZh:'🖋️ 履约启动',
-     stickerEn:'🖋️ Deal Live',
+     stickerZh:'✦ 履约启动',
+     stickerEn:'✦ Deal Live',
      tagZh:`${signerName} 代表工坊揭榜`,
      tagEn:`${signerName} brings the brief home`
     }
@@ -988,6 +1023,9 @@ export function AlphaApp(){
    try{localStorage.setItem('oot-display-motion',still?'1':'0');}catch{/* Storage denied is harmless. */}
   }
  },[dark,still]);
+ useEffect(()=>{
+  try{localStorage.setItem('oot-display-nameplates',alwaysShowNameplates?'1':'0');}catch{/* Storage denied is harmless. */}
+ },[alwaysShowNameplates]);
 
  const hubTitle={actors:actorId&&activeHub==='actors'?`${names[actorId]} · ${tr('伙伴档案','Profile')}`:tr('工作室伙伴','Our teammates'),jobs:tr('委托日志','Commission log'),studio:tr('经营工作室','Studio hub'),journal:tr('事务所手账','Studio journal')}[activeHub];
  const hubBack=activeHub==='actors'&&actorId&&actorEntry==='gallery'?{label:tr('返回画廊','Back to gallery'),onClick:closeActor}:null;
@@ -1034,6 +1072,8 @@ export function AlphaApp(){
     paused={blockingModalOpen&&!arranging}
     drawerOpen={tacticalOpen}
     highlightActorId={hoveredSquadActor}
+    radialActorId={radialActorId}
+    alwaysShowNameplates={alwaysShowNameplates}
     camera={arranging?editorFocus:sceneFocus}
     zone={arranging?'overview':cameraZone}
     zoom={arranging?1:cameraZoom}
@@ -1042,6 +1082,7 @@ export function AlphaApp(){
     onCamera={next=>appCbRef.current.cameraDispatch({type:'zoom',zoom:next.zoom,pan:next.pan,clearFocus:next.clearFocus})}
     presence={ids=>appCbRef.current.setOffscreen(ids)}
     anchors={anchors.publish}
+    stageMeta={setStageMeta}
     view={sceneView}
     english={english}
     select={id=>{
@@ -1077,10 +1118,29 @@ export function AlphaApp(){
    />
    <StageChatterOverlay lineage={game.lineageId} english={english} still={still} bubble={chatterBubble} step={banterPhase} anchors={anchors} view={sceneView} hidden={blockingModalOpen||arranging||urgentPriorityActive||!!radialActorId} onInspectActor={id=>{appCbRef.current.unlockAudio();appCbRef.current.fx('tap',id);appCbRef.current.setRadialActorId(id);}}/>
    <StageTurnMontageOverlay beats={montageBeats} anchors={anchors} still={still}/>
+   {!blockingModalOpen&&!arranging&&p.scene==='workshop'&&stageMeta.synergies.length>0&&(
+    <div class="ui3-synergy-layer" aria-label={tr('工位与机柜空间协同','Spatial floor synergies')}>
+     {stageMeta.synergies.map(syn=>(
+      <span
+       key={syn.id}
+       class={`ui3-synergy-badge is-${syn.kind}${syn.active?' is-active':''}`}
+       style={{left:`${syn.x}px`,top:`${syn.y}px`}}
+       data-tip={buildTipText({
+        title:english?syn.titleEn:syn.titleZh,
+        tag:english?syn.labelEn:syn.labelZh,
+        lines:[english?syn.detailEn:syn.detailZh]
+       })}
+      >
+       {english?syn.labelEn:syn.labelZh}
+      </span>
+     ))}
+    </div>
+   )}
    {urgentStageEnvelopeJob&&!tacticalOpen&&(
     <button
      type="button"
      class="ui3-diegetic-envelope"
+     style={stageMeta.board?.visible?{left:`${stageMeta.board.x}px`,top:`${stageMeta.board.y}px`}:undefined}
      aria-label={`${tr('待处理委托','Pending commission')}: ${english?urgentStageEnvelopeJob.titleEn:urgentStageEnvelopeJob.title}`}
      data-tip={buildTipText({
       title:english?urgentStageEnvelopeJob.titleEn:urgentStageEnvelopeJob.title,
@@ -1089,12 +1149,12 @@ export function AlphaApp(){
      })}
      onClick={()=>appCbRef.current.setJobId(urgentStageEnvelopeJob.id)}
     >
-     ✉️
+     <GameGlyph name="envelope" size={24}/>
     </button>
    )}
    {hud==='view'&&<nav class="office-camera" aria-label={tr('场景视角','Scene camera')}><div class="camera-zones">{(Object.keys(zoneNames) as CameraZone[]).map(id=><button type="button" key={id} aria-pressed={!sceneFocus&&cameraZone===id&&Math.abs(cameraPan.x)<1&&Math.abs(cameraPan.y)<1} onClick={()=>{appCbRef.current.cameraDispatch({type:'zone',zone:id});}}>{zoneNames[id][english?1:0]}</button>)}</div><div class="camera-zoom-row" role="group" aria-label={tr('镜头缩放','Camera zoom')}><button type="button" aria-label={tr('缩小','Zoom out')} disabled={!sceneFocus&&cameraZoom<=1} onClick={()=>appCbRef.current.stepZoom(-.1)}>−</button><output aria-label={tr('当前缩放','Current zoom')}>{Math.round((sceneFocus?1.6*cameraZoom:cameraZoom)*100)}%</output><button type="button" aria-label={tr('放大','Zoom in')} disabled={cameraZoom>=1.5} onClick={()=>appCbRef.current.stepZoom(.1)}>+</button><button type="button" disabled={!cameraMoved} onClick={()=>appCbRef.current.resetCamera()}>{tr('恢复全景','Reset view')}</button></div><small class="camera-hint">{tr('单指拖动平移 · 双指或滚轮缩放','Drag to pan · Pinch or wheel to zoom')}</small></nav>}
   </div>
- ),[view.absoluteSlot,blockingModalOpen,tacticalOpen,hoveredSquadActor,arranging,editorFocus,sceneFocus,cameraZone,cameraZoom,cameraPan,capacityByActor,sceneView,english,chatterBubble,banterPhase,anchors,urgentPriorityActive,radialActorId,montageBeats,urgentStageEnvelopeJob,hud,locked,cameraMoved,livingView.teaReady]);
+ ),[view.absoluteSlot,blockingModalOpen,tacticalOpen,hoveredSquadActor,alwaysShowNameplates,arranging,editorFocus,sceneFocus,cameraZone,cameraZoom,cameraPan,capacityByActor,sceneView,english,chatterBubble,banterPhase,anchors,stageMeta,urgentPriorityActive,radialActorId,montageBeats,urgentStageEnvelopeJob,hud,locked,cameraMoved,livingView.teaReady]);
 
  const sceneLeftStack=useMemo(()=>(
   <div class="scene-left-stack">
@@ -1395,7 +1455,14 @@ export function AlphaApp(){
        send={async cmd=>{
         if(cmd.type!=='campaign'||!['chat','gift','meal','study','tea','duo'].includes(cmd.action))setActiveBark(null);
         const ok=await send(cmd,{surface:'actor',id:actorId});
-        if(ok&&cmd.type==='campaign'&&cmd.action==='meal')recordMealPolaroid(cmd.id);
+        if(ok&&cmd.type==='campaign'&&cmd.action==='meal'){
+         const mRel=p.relations[cmd.id];
+         recordMealPolaroid(
+          cmd.id,
+          pickSocialBark(livingCatalog,cmd.id,'meal',mRel?.affinity??0,false),
+          pickSocialBark(livingCatalog,cmd.id,'meal',mRel?.affinity??0,true)
+         );
+        }
         return ok;
        }}
        close={closeActor}
@@ -1573,6 +1640,7 @@ export function AlphaApp(){
        <button type="button" aria-pressed={english} onClick={()=>setEnglish(!english)}><span>{tr('界面语言','Interface language')}</span><b>{english?'English':'中文'}</b></button>
        <button type="button" aria-pressed={dark} onClick={()=>setDark(!dark)}><span>{tr('深色界面','Dark interface')}</span><b>{dark?tr('开启','On'):tr('关闭','Off')}</b></button>
        <button type="button" aria-pressed={still} onClick={()=>setStill(!still)}><span>{tr('减少动态效果','Reduce motion')}</span><b>{still?tr('开启','On'):tr('关闭','Off')}</b></button>
+       <button type="button" data-setting="always-show-nameplates" aria-pressed={alwaysShowNameplates} onClick={()=>setAlwaysShowNameplates(!alwaysShowNameplates)}><span>{tr('常驻显示角色名牌','Always show character nameplates')}</span><b>{alwaysShowNameplates?tr('开启','On'):tr('关闭','Off')}</b></button>
        <button type="button" aria-pressed={audioPrefs.sfx} onClick={toggleSfx}><span>{tr('界面与气泡音效','UI & voice blips')}</span><b>{audioPrefs.sfx?tr('开启','On'):tr('关闭','Off')}</b></button>
        <button type="button" aria-pressed={audioPrefs.ambience} onClick={toggleAmbience}><span>{tr('场景环境底噪','Scene ambience')}</span><b>{audioPrefs.ambience?tr('开启','On'):tr('关闭','Off')}</b></button>
        <button type="button" onClick={()=>{setSettings(false);openSavesModal(moreTrigger.current);}}>{tr('存档与备份','Saves and backups')}</button>
@@ -1593,50 +1661,53 @@ export function AlphaApp(){
     const evActor=pendingActor??(taggedId?view.actors.find(a=>a.id===taggedId):undefined)??view.actors.find(a=>a.location===p.scene)??view.actors[0];
     const secondActor=view.actors.find(a=>a.id!==evActor?.id&&(view.pending!.actors.includes(a.id)||a.location===p.scene));
     const coverSrc=eventArt(view.pending.id);
-    return (
-     <Dialog english={english} className="pending-choice ui2-event-dialog" system={!secondary} title={english?view.pending.titleEn??view.pending.title:view.pending.title} close={()=>{}} dismissible={false}>
-      {secondary?(
-       <NegotiationTheater
-        view={view}
-        english={english}
-        backdropSrc={coverSrc}
-        leftAvatarSrc={coverSrc}
-        leftSpeakerName={tr('突发事件','Studio Event')}
-        leftRoleBadge={tr('待拍板','Decision')}
-        leftPromptText={evActor?`“${pickEventQuote(livingCatalog,view.pending.id,evActor.id,english)}”`:(english?view.pending.titleEn??view.pending.title:view.pending.title)}
-        primaryActorId={evActor?.id??'qwen'}
-        partnerActorId={secondActor?.id??null}
-        baseMood="flustered"
-        baseMoodLabel={tr('等待决策','Awaiting call')}
-        options={view.pending.choices.map((c,index)=>{
-         const tags=[
-          c.cost!==0?`${tr('现金','Cash')} −¥${c.cost}`:null,
-          c.multiplier!==1?`${tr('速度','Speed')} ×${c.multiplier}`:null,
-          ...(c.effects?.map(e=>effectLabel(e.kind,e.value,english))??[])
-         ].filter((x):x is string=>!!x);
-         return {
-          id:String(index),
-          dialogue:english?c.labelEn??c.label:c.label,
-          mood:c.cost>0?'focused':c.multiplier>1?'happy':'focused',
-          moodLabel:c.cost>0?tr('投入排险','Invest'):c.multiplier>1?tr('全力提速','Accelerate'):tr('稳妥处置','Steady'),
-          badgeText:tags.slice(0,2).join(' · ')||tr('平稳应对','Steady'),
-          badgeTone:c.cost>0?'warn':c.multiplier>1?'good':'info',
-          disabled:busy,
-          tipTitle:english?c.labelEn??c.label:c.label,
-          tipLines:tags.length>0?tags:[tr('无直接数值扣减','No direct stat cost')],
-          onSelect:()=>void send({type:'choose',index})
-         };
-        })}
-       />
-      ):(
-       <SecondaryFallbackSurface
-        status={secondaryState.status}
-        english={english}
-        onRetry={retrySecondary}
-        mandatoryNote={tr('当前有待决策事件，恢复加载界面模块后即可查看选项并继续推进。','A pending studio event requires your decision. Retry loading the interface module to view choices and continue.')}
-        extraAction={{label:tr('导出当前进度','Export current progress'),disabled:busy,onClick:()=>void game.exportFile()}}
-       />
-      )}
+    const pendingTitle=english?view.pending.titleEn??view.pending.title:view.pending.title;
+    return secondary?(
+     <NegotiationTheater
+      view={view}
+      english={english}
+      variant="cinematic"
+      eyebrow={tr('突发事件 · 待拍板','STUDIO EVENT · DECISION REQUIRED')}
+      title={pendingTitle}
+      backdropSrc={coverSrc}
+      leftAvatarSrc={null}
+      leftEmblem="event-crest"
+      leftSpeakerName={tr('突发事件','Studio Event')}
+      leftRoleBadge={tr('待拍板','Decision')}
+      leftPromptText={evActor?`“${pickEventQuote(livingCatalog,view.pending.id,evActor.id,english)}”`:pendingTitle}
+      primaryActorId={evActor?.id??'qwen'}
+      partnerActorId={secondActor?.id??null}
+      baseMood="flustered"
+      baseMoodLabel={tr('等待决策','Awaiting call')}
+      options={view.pending.choices.map((c,index)=>{
+       const tags=[
+        c.cost!==0?`${tr('现金','Cash')} −¥${c.cost}`:null,
+        c.multiplier!==1?`${tr('速度','Speed')} ×${c.multiplier}`:null,
+        ...(c.effects?.map(e=>effectLabel(e.kind,e.value,english))??[])
+       ].filter((x):x is string=>!!x);
+       return {
+        id:String(index),
+        dialogue:english?c.labelEn??c.label:c.label,
+        mood:c.cost>0?'focused':c.multiplier>1?'happy':'focused',
+        moodLabel:c.cost>0?tr('投入排险','Invest'):c.multiplier>1?tr('全力提速','Accelerate'):tr('稳妥处置','Steady'),
+        badgeText:tags.slice(0,2).join(' · ')||tr('平稳应对','Steady'),
+        badgeTone:c.cost>0?'warn':c.multiplier>1?'good':'info',
+        disabled:busy,
+        tipTitle:english?c.labelEn??c.label:c.label,
+        tipLines:tags.length>0?tags:[tr('无直接数值扣减','No direct stat cost')],
+        onSelect:()=>void send({type:'choose',index})
+       };
+      })}
+     />
+    ):(
+     <Dialog english={english} className="pending-choice ui2-event-dialog" system title={pendingTitle} close={()=>{}} dismissible={false}>
+      <SecondaryFallbackSurface
+       status={secondaryState.status}
+       english={english}
+       onRetry={retrySecondary}
+       mandatoryNote={tr('当前有待决策事件，恢复加载界面模块后即可查看选项并继续推进。','A pending studio event requires your decision. Retry loading the interface module to view choices and continue.')}
+       extraAction={{label:tr('导出当前进度','Export current progress'),disabled:busy,onClick:()=>void game.exportFile()}}
+      />
      </Dialog>
     );
    })()}

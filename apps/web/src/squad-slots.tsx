@@ -1,22 +1,53 @@
 import type { Member, Skill } from 'oot-core';
 import type { GameView } from 'oot-platform';
 import { rigId } from './art/appearance.js';
-import { resolveAvatarArt, resolveExpressionAvatarArt } from './art/portrait-resolver.js';
+import {
+ isFlagshipVersion,
+ resolveAvatarArt,
+ resolveCharacterStageArt,
+ resolveExpressionAvatarArt
+} from './art/portrait-resolver.js';
+import { castPosters as characterPosters } from './character-profiles.js';
 import { names } from './presentation.js';
 import { skillText } from './ui-labels.js';
 import { buildTipText } from './tooltip-copy.js';
+import { GameGlyph } from './game-glyphs.js';
+import type { GameGlyphName } from './game-glyphs.js';
 
 export type SquadDraftMap = Record<string, { role: 'none' | Member['role']; mode: Member['mode'] }>;
 
 const ROLE_ORDER: readonly Member['role'][] = ['worker', 'reviewer', 'planner', 'tool'];
 
-const ROLE_ICON: Record<Member['role'], string> = {
- worker: '⚒️',
- reviewer: '🔍',
- planner: '🧭',
- tool: '🔧'
+const ROLE_GLYPH: Record<Member['role'], GameGlyphName> = {
+ worker: 'role-worker',
+ reviewer: 'role-reviewer',
+ planner: 'role-planner',
+ tool: 'role-tool'
 };
 
+const ROLE_SHORT_ZH: Record<Member['role'], string> = {
+ worker: '执行',
+ reviewer: '审校',
+ planner: '统筹',
+ tool: '工具'
+};
+
+const ROLE_SHORT_EN: Record<Member['role'], string> = {
+ worker: 'Work',
+ reviewer: 'Review',
+ planner: 'Lead',
+ tool: 'Tool'
+};
+
+function hexGlow(hex: string, alphaHex = '4d'): string {
+ return /^#[0-9a-fA-F]{6}$/.test(hex) ? `${hex}${alphaHex}` : 'rgba(212, 163, 89, 0.30)';
+}
+
+/**
+ * UI 4.0 Craft 1: `-5°` Skewed Break-Frame Bust Standee Squad Grid (`SquadSlotsGrid`).
+ * Replaces small 42px circular avatar boxes with high-res portrait bust standees whose
+ * hair/horns/ears break 14px above the top edge over a character-themed brass & walnut plate.
+ */
 export function SquadSlotsGrid({
  view,
  job,
@@ -93,10 +124,10 @@ export function SquadSlotsGrid({
  const meetingUsed = selectedEntries.length - stationUsed;
 
  return (
-  <div class="ui3-squad-widget" aria-label={tr('编队卡槽与候选伙伴', 'Squad slots & roster')}>
+  <div class="ui3-squad-widget ui4-squad-widget" aria-label={tr('编队立牌与候选伙伴', 'Squad standees & roster')}>
    <div class="ui3-squad-header">
     <span
-     class="ui3-seat-pill"
+     class="ui3-seat-pill ui4-enamel-pill"
      data-tip={buildTipText({
       title: tr('编队席位上限', 'Squad capacity'),
       lines: [
@@ -104,33 +135,35 @@ export function SquadSlotsGrid({
        view.office ? `${tr('电脑工位占用', 'Workstations')}: ${stationUsed} / ${view.office.capacity.work}` : null,
        view.office ? `${tr('白板会议席占用', 'Meeting seats')}: ${meetingUsed} / ${view.office.capacity.meeting}` : null
       ],
-      note: tr('点击卡槽内图标切换职责与本地/云端，点击下方头像一键上下阵', 'Tap icons to switch role or cloud/local; tap avatars below to add/remove')
+      note: tr('点击立牌下方黄铜拨片切换职责与本地/云端，点击下方头像一键上下阵', 'Tap brass paddles to switch role or cloud/local; tap avatars below to add/remove')
      })}
     >
-     👥 {selectedEntries.length}/{maxSlots}
+     <GameGlyph name="team" size={14} /> {selectedEntries.length}/{maxSlots}
      {view.office && (
       <>
-       {' · '}🖥️ {stationUsed}/{view.office.capacity.work}
-       {' · '}📋 {meetingUsed}/{view.office.capacity.meeting}
+       {' · '}<GameGlyph name="mode-local" size={14} /> {stationUsed}/{view.office.capacity.work}
+       {' · '}<GameGlyph name="board" size={14} /> {meetingUsed}/{view.office.capacity.meeting}
       </>
      )}
     </span>
    </div>
 
-   <div class="ui3-squad-slots-grid" style={{ '--slot-cols': Math.min(maxSlots, 3) } as Record<string, number>}>
+   <div class="ui3-squad-slots-grid ui4-standee-grid" style={{ '--slot-cols': Math.min(maxSlots, 3) } as Record<string, number>}>
     {Array.from({ length: maxSlots }, (_, idx) => {
      const entry = selectedEntries[idx];
      if (!entry) {
       return (
        <div
         key={`empty-${idx}`}
-        class="ui3-squad-card is-empty"
+        class="ui4-standee-slot is-empty"
         data-tip={buildTipText({
-         title: tr(`空编队席位 #${idx + 1}`, `Empty slot #${idx + 1}`),
-         note: tr('点选下方空闲伙伴头像即可入列', 'Tap an available teammate below to assign')
+         title: tr(`空编队立牌席 #${idx + 1}`, `Empty standee slot #${idx + 1}`),
+         note: tr('点选下方空闲伙伴头像即可破框落位', 'Tap an available teammate below to place standee')
         })}
        >
-        <span class="ui3-empty-plus">+</span>
+        <div class="ui3-squad-card ui4-standee-card is-empty">
+         <span class="ui3-empty-plus">+</span>
+        </div>
        </div>
       );
      }
@@ -140,45 +173,75 @@ export function SquadSlotsGrid({
       !!view.office?.requirements.find(r => r.actor === entry.character)?.computerSupport ||
       !!view.office?.computerTemplates.includes(job.template) ||
       ['worker', 'tool'].includes(entry.role);
+     const rig = rigId(view, entry.character);
+     const stageArt = resolveCharacterStageArt(rig, {
+      versionId: actor?.version,
+      forceForm: isFlagshipVersion(entry.character, actor?.version) ? 'flagship' : 'base'
+     });
+     const fallbackExpr = resolveExpressionAvatarArt(rig, actor && actor.energy < 35 ? 'flustered' : 'focused');
+     const themeColor = characterPosters[entry.character]?.themeColor ?? '#d4a359';
+     const shortName =
+      (entry.character === 'bluewhale_flash' ? 'Flash' : names[entry.character] ?? entry.character) +
+      (isFlagshipVersion(entry.character, actor?.version) ? ' ★' : '');
+     const roleTag = english ? ROLE_SHORT_EN[entry.role] : ROLE_SHORT_ZH[entry.role];
+
      return (
       <div
        key={entry.character}
-       class="ui3-squad-card is-filled"
+       class="ui4-standee-slot is-filled"
        data-squad-actor={entry.character}
        onPointerEnter={() => onHoverActor?.(entry.character)}
        onPointerLeave={() => onHoverActor?.(null)}
       >
-       <button
-        type="button"
-        class="ui3-squad-remove"
-        disabled={locked}
-        aria-label={`${tr('移除', 'Remove')} ${names[entry.character] ?? entry.character}`}
+       <div
+        class="ui3-squad-card ui4-standee-card is-filled"
+        style={{
+         '--standee-color': themeColor,
+         '--standee-glow': hexGlow(themeColor)
+        } as Record<string, string>}
         data-tip={buildTipText({
-         title: `${tr('撤下', 'Remove')} ${names[entry.character] ?? entry.character}`,
-         note: tr('仅修改当前派遣草稿', 'Edits current draft only')
-        })}
-        onClick={() => onUpdateMember(entry.character, { role: 'none', mode: entry.mode })}
-       >
-        ×
-       </button>
-       <img
-        class="ui3-squad-avatar"
-        src={resolveExpressionAvatarArt(rigId(view, entry.character), actor && actor.energy < 35 ? 'flustered' : 'focused')}
-        alt=""
-        data-tip={buildTipText({
-         title: names[entry.character] ?? entry.character,
+         title: `${names[entry.character] ?? entry.character} · ${roleTag}`,
          tag: needsDesk ? tr('电脑席', 'Desk') : tr('白板席', 'Board'),
          lines: actor
           ? [
-             `⚡ ${tr('精力', 'Energy')}: ${actor.energy} · 😊 ${tr('心情', 'Mood')}: ${actor.mood}`,
-             `🧠 ${tr('负载', 'Load')}: ${actor.load} · 算力单价: ${actor.price} T/WP`,
+             `✦ ${tr('精力', 'Energy')}: ${actor.energy} · ${tr('心情', 'Mood')}: ${actor.mood}`,
+             `${tr('负载', 'Load')}: ${actor.load} · ${tr('单价', 'Cost')}: ${actor.price} T/WP`,
              ...topSkills.map(t => `${skillText[t.skill][english ? 1 : 0]}: ${actor.skills[t.skill]}`)
             ]
           : []
         })}
-       />
-       <b class="ui3-squad-name">{entry.character === 'bluewhale_flash' ? 'Flash' : names[entry.character] ?? entry.character}</b>
-       <div class="ui3-squad-paddles">
+       >
+        <button
+         type="button"
+         class="ui3-squad-remove"
+         disabled={locked}
+         aria-label={`${tr('移除', 'Remove')} ${names[entry.character] ?? entry.character}`}
+         data-tip={buildTipText({
+          title: `${tr('撤下', 'Remove')} ${names[entry.character] ?? entry.character}`,
+          note: tr('仅修改当前派遣草稿', 'Edits current draft only')
+         })}
+         onClick={() => onUpdateMember(entry.character, { role: 'none', mode: entry.mode })}
+        >
+         <span class="ui3-squad-remove-pill">×</span>
+        </button>
+
+        <div class="ui4-standee-bust">
+         <img
+          src={stageArt.src}
+          alt=""
+          onError={e => {
+           if (e.currentTarget.src !== fallbackExpr) e.currentTarget.src = fallbackExpr;
+          }}
+         />
+        </div>
+
+        <div class="ui4-standee-plate">
+         <b class="ui3-squad-name">{shortName}</b>
+         <span class="ui4-standee-role-tag">{roleTag}</span>
+        </div>
+       </div>
+
+       <div class="ui3-squad-paddles ui4-standee-paddles">
         <button
          type="button"
          class="ui3-paddle-btn"
@@ -186,13 +249,13 @@ export function SquadSlotsGrid({
          aria-label={`${names[entry.character] ?? entry.character} ${tr('切换岗位', 'Cycle role')}`}
          data-tip={buildTipText({
           title: tr('切换岗位职责', 'Switch role'),
-          tag: ROLE_ICON[entry.role],
+          tag: roleTag,
           lines: [roleFullText(entry.role)],
-          note: tr('点击轮换：执行 ⚒️ → 审查 🔍 → 负责 🧭', 'Tap to cycle role')
+          note: tr('点击轮换：执行 → 审校 → 统筹', 'Tap to cycle role')
          })}
          onClick={() => cycleRole(entry.character, entry.role, entry.mode)}
         >
-         {ROLE_ICON[entry.role]}
+         <GameGlyph name={ROLE_GLYPH[entry.role]} size={17} />
         </button>
         <button
          type="button"
@@ -200,7 +263,7 @@ export function SquadSlotsGrid({
          disabled={locked || !canFlipMode}
          aria-label={`${names[entry.character] ?? entry.character} ${tr('切换部署模式', 'Switch deployment mode')}`}
          data-tip={buildTipText({
-          title: entry.mode === 'local' ? tr('🖥️ 本地机房部署', '🖥️ Local compute') : tr('☁️ 云端配额部署', '☁️ Cloud quota'),
+          title: entry.mode === 'local' ? tr('本地机房部署', 'Local compute') : tr('云端配额部署', 'Cloud quota'),
           lines: [
            entry.mode === 'local'
             ? tr('消耗本地单槽算力 (U)，0 云配额扣费', 'Uses local rack capacity (U), 0 cloud tokens')
@@ -210,11 +273,11 @@ export function SquadSlotsGrid({
            ? localOnly
              ? tr('本合同要求全程本地部署', 'Contract requires local deployment')
              : tr('当前模型版本仅支持单一部署方式', 'Current model supports one mode only')
-           : tr('点击切换本地 🖥️ / 云端 ☁️', 'Tap to toggle Local / Cloud')
+           : tr('点击切换本地 / 云端', 'Tap to toggle Local / Cloud')
          })}
          onClick={() => actor && toggleMode(actor, entry.role, entry.mode)}
         >
-         {entry.mode === 'local' ? '🖥️' : '☁️'}
+         <GameGlyph name={entry.mode === 'local' ? 'mode-local' : 'mode-cloud'} size={17} />
         </button>
        </div>
       </div>
@@ -250,7 +313,7 @@ export function SquadSlotsGrid({
         title: `${names[a.id] ?? a.id}`,
         tag: statusTag,
         lines: [
-         `⚡ ${tr('精力', 'Energy')}: ${a.energy} · 🧠 ${tr('负载', 'Load')}: ${a.load}`,
+         `✦ ${tr('精力', 'Energy')}: ${a.energy} · ${tr('负载', 'Load')}: ${a.load}`,
          `${tr('单价', 'Cost')}: ${a.price} T/WP · ${a.modes.map(m => (m === 'local' ? tr('本地', 'Local') : tr('云端', 'Cloud'))).join('/')}`,
          ...topSkills.map(t => `${skillText[t.skill][english ? 1 : 0]} (${t.pct}%): ${a.skills[t.skill]}`)
         ],
@@ -260,7 +323,7 @@ export function SquadSlotsGrid({
           ? tr('点击从草稿撤下', 'Tap to remove from squad')
           : full
            ? tr('编队席位已满，请先撤下一名成员', 'Squad full — remove a member first')
-           : tr('点击加入编队', 'Tap to add to squad')
+           : tr('点击破框加入编队', 'Tap to place standee')
        })}
        onClick={() => {
         const mode = row?.mode ?? defaultModeFor(a.modes, localOnly);

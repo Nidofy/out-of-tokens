@@ -73,7 +73,7 @@ export function StaffPanel({view,english,locked,send}:Props){
                         helped?tr('本周已生效助教','Assisted this week'):worked?tr('本周已出勤一线','Worked this week'):null
                     ]
                 })}>
-                    <b>{id==='bluewhale_flash'?'Flash':names[id]}</b> · ⚡{energy(id)}
+                    <b>{id==='bluewhale_flash'?'Flash':names[id]}</b> · ✦{energy(id)}
                     <small>{curRole==='front'&&aid?`+10% ← ${names[aid]}`:lock?locks[lock.kind]:teacher?`★ ${names[teacher]}`:familyId}</small>
                 </span>
                 <div class="ui3-seg-pills" data-person={id} role="group" aria-label={names[id]}>
@@ -125,7 +125,7 @@ export function StaffPanel({view,english,locked,send}:Props){
                 <span>{effects[mentor]?.[english?1:0]}</span>
                 {active&&<strong>{permanent?tr('✦ 常驻生效','✦ Permanent'):`${tr('有效至 ','Until ')}${formatCalendarSlot(r!.until,english,slot,{compact:true})}`}</strong>}
                 {permanent?<button type="button" disabled={locked} onClick={()=>void send({type:'staff',action:'focus',mentor:active?'':mentor,student})}>{active?tr('暂停','Pause'):tr('设为常驻','Activate')}</button>:
-                <button type="button" data-read={student} disabled={locked||!canRead||!ready} onClick={()=>void send({type:'staff',action:'read',mentor,student})}>{!canRead?tr('晚间去图书馆','Library at dusk'):ready?tr('伴读讲义 · 各 −10⚡','Study · −10⚡'):tr('需两人空闲且 ≥10⚡','Need free & ≥10⚡')}</button>}
+                <button type="button" data-read={student} disabled={locked||!canRead||!ready} onClick={()=>void send({type:'staff',action:'read',mentor,student})}>{!canRead?tr('晚间去图书馆','Library at dusk'):ready?tr('伴读讲义 · 各 −10 精力','Study · −10 energy'):tr('需两人空闲且 ≥10 精力','Need free & ≥10 energy')}</button>}
             </div>;
         })}
         {view.actors.some(a=>a.id==='bluewhale_flash')&&<button type="button" data-reflect aria-pressed={d.reflective} disabled={locked} onClick={()=>void send({type:'staff',action:'reflect',enabled:!d.reflective})}>

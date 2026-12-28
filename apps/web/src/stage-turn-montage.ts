@@ -1,19 +1,22 @@
 import { h } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import type { GameView } from 'oot-platform';
+import { GameGlyph } from './game-glyphs.js';
+import type { GameGlyphName } from './game-glyphs.js';
 import type { ActorHeadAnchor } from './office-scene.js';
 
 export interface StagePopupBeat {
  id: string;
  actorId: string;
  text: string;
+ glyph?: GameGlyphName | undefined;
  tone: 'wp' | 'bounty' | 'synergy' | 'stall';
  delayMs: number;
 }
 
 /**
  * Pure presentation diff for the 0.85s MapleStory-style workshop turn montage.
- * Never mutates state or consumes RNG.
+ * Never mutates state or consumes RNG. Zero OS system emojis.
  */
 export function computeTurnMontage(
  prevView: GameView,
@@ -37,7 +40,7 @@ export function computeTurnMontage(
     beats.push({
      id: `wp:${nextView.absoluteSlot}:${nextJob.id}:${m.character}:${seq}`,
      actorId: m.character,
-     text: `+${share.toFixed(1)} WP ✨`,
+     text: `+${share.toFixed(1)} WP ✦`,
      tone: 'wp',
      delayMs: Math.min(260, seq * 95)
     });
@@ -57,7 +60,8 @@ export function computeTurnMontage(
     beats.push({
      id: `bounty:${nextView.absoluteSlot}:${nextJob.id}:${reviewer}`,
      actorId: reviewer,
-     text: `💣 +¥${bountyDelta}`,
+     glyph: 'hazard',
+     text: `+¥${bountyDelta}`,
      tone: 'bounty',
      delayMs: 120
     });
@@ -84,7 +88,8 @@ export function computeTurnMontage(
    beats.push({
     id: `stall:${nextView.absoluteSlot}:${stalledId}`,
     actorId: stalledId,
-    text: tr('💦 算力受限', '💦 Stalled'),
+    glyph: 'warning',
+    text: tr('算力受限', 'Stalled'),
     tone: 'stall',
     delayMs: 60
    });
@@ -118,14 +123,15 @@ export function StageTurnMontageOverlay({
     'span',
     {
      key: b.id,
-     class: `ui3-stage-popup is-${b.tone}`,
+     class: `ui3-stage-popup is-${b.tone}${b.tone === 'wp' || b.tone === 'bounty' ? ' ui4-display-numeral' : ''}`,
      style: {
       left: `${pt.x}px`,
       top: `${Math.max(54, pt.y - 12)}px`,
       animationDelay: `${b.delayMs}ms`
      }
     },
-    b.text
+    b.glyph ? h(GameGlyph, { name: b.glyph, size: 13 }) : null,
+    b.glyph ? ` ${b.text}` : b.text
    );
   })
  );

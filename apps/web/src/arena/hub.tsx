@@ -3,7 +3,8 @@ import type {ArenaCommand,ArenaBill,Cup,Match,Move,Tier,RaceFormat} from 'oot-co
 import type {GameView} from 'oot-platform';
 import {callSign} from '../career.js';
 import {Dialog} from '../dialog.js';
-import {formatCalendarSlot} from '../tooltip-copy.js';
+import {GameGlyph} from '../game-glyphs.js';
+import {buildTipText,formatCalendarSlot} from '../tooltip-copy.js';
 import {Pawn} from '../appearance-strip.js';
 import {Token,expression,portrait} from './look.js';
 import {Invitation,Keepsake,Telltales,trophy} from './season.js';
@@ -41,6 +42,32 @@ function occupied(owner:string|null,t:T){
         case 'personal':return t('当晚已安排','Occupied');
         default:return owner??t('忙碌','Busy');
     }
+}
+
+function SolvencyDialSvg({monday}:{monday:number}){
+    const clamped=Math.max(-600,Math.min(1600,monday));
+    const angle=clamped<0
+        ?-18+(clamped/600)*44
+        :clamped<=800
+            ?-18+(clamped/800)*36
+            :18+((clamped-800)/800)*44;
+    const zone=monday<0?'danger':monday<=800?'caution':'safe';
+    return (
+        <svg class="ui4-solvency-dial" data-solvency-zone={zone} data-needle-angle={Math.round(angle)} viewBox="0 0 88 52" width="84" height="50" aria-hidden="true">
+            <path d="M 10 44 A 34 34 0 0 1 78 44" fill="none" stroke="rgba(45,32,20,0.28)" stroke-width="8" stroke-linecap="round"/>
+            {/* Danger (< ¥0) */}
+            <path d="M 10 44 A 34 34 0 0 1 31 12.6" fill="none" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round"/>
+            {/* Caution (¥0 ~ ¥800) */}
+            <path d="M 33.5 11.7 A 34 34 0 0 1 54.5 11.7" fill="none" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round"/>
+            {/* Safe (> ¥800) */}
+            <path d="M 57 12.6 A 34 34 0 0 1 78 44" fill="none" stroke="#10b981" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="44" cy="44" r="37" fill="none" stroke="#c89b54" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.65"/>
+            <g class="ui4-solvency-needle" transform={`rotate(${angle.toFixed(1)} 44 44)`}>
+                <polygon points="44,13 41.6,44 46.4,44" fill="#fef3c7" stroke="#78350f" stroke-width="1.1"/>
+            </g>
+            <circle cx="44" cy="44" r="4.5" fill="#d9a452" stroke="#451a03" stroke-width="1.4"/>
+        </svg>
+    );
 }
 
 type Common={a:PublicArena;t:T;view:GameView};
@@ -81,8 +108,17 @@ function Enroll({a,t,view,busy,join}:{busy:boolean;join:(c:ArenaCommand)=>void}&
                 {(['four','duel'] as const).map(key=><button key={key} type="button" data-format={key} aria-pressed={format===key}
                     onClick={()=>setFormat(key)}>{key==='duel'?t('1 对 1 淘汰赛','1v1 knockout'):t('四人混战','Four-way race')}</button>)}
             </div>}
-            {cup==='tactics'&&<p>{t('第一位是主帅，第二位是先锋。','Choose the commander first, then the vanguard.')}</p>}
-            <div class="arena-row"><h3>{t('上场伙伴','Lineup')}　{team.length}/{rule.max}</h3>
+            <div class="arena-row"
+                data-tip={buildTipText({
+                    title:t('擂台编队规则','Lineup Rules'),
+                    lines:[
+                        t('点选伙伴上下阵；队满时自动替换最后一位','Tap to toggle; full lineup replaces last slot'),
+                        cup==='boss'?t('推理 8 级或规划师可带队触发合击','Reasoning 8 or active planner enables linked strikes'):null,
+                        cup==='tactics'?t('第 1 位为主帅，第 2 位为先锋','Slot 1 is Commander, Slot 2 is Vanguard'):null,
+                        team.some(id=>a.roster.find(r=>r.id===id)?.kit==='codex')?t('持久沙箱：满血档发挥 +8%','Codex: +8% at full power'):null
+                    ]
+                })}>
+                <h3>{t('上场伙伴','Lineup')}　{team.length}/{rule.max} ⓘ</h3>
                 <small>{t('每人精力 −','Each −')+fee.energy}</small>
             </div>
             <div class="arena-team">
@@ -96,9 +132,6 @@ function Enroll({a,t,view,busy,join}:{busy:boolean;join:(c:ArenaCommand)=>void}&
                     </button>;
                 })}
             </div>
-            {team.some(id=>a.roster.find(r=>r.id===id)?.kit==='codex')&&<p>{t('持久沙箱 · 装备者满血档发挥 +8%','Codex · Wearer gains 8% at full power')}</p>}
-            {cup==='boss'&&<small>{t('推理 8 级或正在担任规划师可带队合击。','Reasoning 8 or an active planning role enables linked strikes.')}</small>}
-            <small>{t('点选可换人。队满时替换最后一位，点击已选成员可移除。','Tap to select or remove. A full team swaps the last player.')}</small>
         </section>
         <section class="arena-fees">
             <div class="arena-row"><h3>{t('整队一次扣费','One fee per team')}</h3><small>{t('周一预计净偿付资金','Monday net cash')}</small></div>
@@ -109,17 +142,28 @@ function Enroll({a,t,view,busy,join}:{busy:boolean;join:(c:ArenaCommand)=>void}&
                 <span><b data-negative={f.monday<0}>{yen(f.monday)}</b>
                     <small>{block(f,t)||t('强度 +','Power +')+f.power}</small></span>
             </button>)}
-            <div class="arena-account" data-warn={a.fees.some(f=>f.blocked==='cash')}>
-                <b>{formatCalendarSlot(cash.slot,view.campaign!==undefined&&t('zh','en')==='en',view.absoluteSlot)} · {t('周结账日','Settlement')}</b>
-                <p>{t('账面 ','Cash ')}{yen(view.cash)}
-                    {cash.principal?' − '+t('贷款本金 ','Principal ')+yen(cash.principal):''}
-                    {cash.advances?' − '+t('未结预付款 ','Open advances ')+yen(cash.advances):''}
-                    {' = '+t('净偿付资金 ','Net cash ')+yen(cash.liquid)}</p>
-                <p>{yen(cash.liquid)} − {t('周费与电费','Weekly costs')} {yen(cash.weekly)}
-                    {cash.interest?' − '+t('利息 ','Interest ')+yen(cash.interest):''}
-                    {cash.debt?' − '+t('旧债 ','Old debt ')+yen(cash.debt):''}</p>
-                <small>{t('含订阅，不计未交付收入和后续开支。','Includes subscriptions, excludes future income and spending.')}</small>
-                {a.fees.some(f=>f.blocked==='cash')&&<strong>{t('留足还款资金。推荐免费闪电档，也可跳过。','Keep cash for Monday. Play for free or skip.')}</strong>}
+            <div class="arena-account ui3-solvency-gauge" data-warn={a.fees.some(f=>f.blocked==='cash')}
+                data-tip={buildTipText({
+                    title:`${formatCalendarSlot(cash.slot,view.campaign!==undefined&&t('zh','en')==='en',view.absoluteSlot)} · ${t('周结偿付拆解','Monday Solvency Breakdown')}`,
+                    lines:[
+                        `${t('账面现金','Cash')}: ${yen(view.cash)}`,
+                        cash.principal?`${t('贷款本金','Loan principal')}: −${yen(cash.principal)}`:null,
+                        cash.advances?`${t('未结预付款','Open advances')}: −${yen(cash.advances)}`:null,
+                        `${t('当前净偿付','Net solvency')}: ${yen(cash.liquid)}`,
+                        `${t('预计周费与电费','Weekly bills & power')}: −${yen(cash.weekly)}`,
+                        cash.interest?`${t('周息','Interest')}: −${yen(cash.interest)}`:null,
+                        cash.debt?`${t('旧债','Old debt')}: −${yen(cash.debt)}`:null
+                    ],
+                    note:t('含当前周订阅，不计未交付收入与后续新开支','Includes subscriptions; excludes undelivered income')
+                })}>
+                <div class="ui3-solvency-head">
+                    <SolvencyDialSvg monday={fee.monday}/>
+                    <div class="ui4-solvency-copy">
+                        <span><GameGlyph name="coin" size={14}/> {formatCalendarSlot(cash.slot,view.campaign!==undefined&&t('zh','en')==='en',view.absoluteSlot,{compact:true})} ⓘ</span>
+                        <b>{yen(view.cash)} ➔ {yen(fee.monday)}</b>
+                    </div>
+                </div>
+                {a.fees.some(f=>f.blocked==='cash')&&<strong>{t('! 建议选免费闪电档留足周结资金','! Pick free Quick tier to preserve Monday cash')}</strong>}
             </div>
             <button type="button" class="primary arena-start" disabled={busy||blocked} data-enter-arena onClick={entry}>
                 {shortage?t('请选足 '+rule.min+' 人','Pick '+rule.min+' players'):tired.length?t('精力不足','Low energy'):
@@ -186,7 +230,7 @@ function Honors({a,t,view,watch}:Common&{watch:(id:string)=>void}){
     return <div class="arena-hall">
         <section>
             <h3>{t('工坊荣誉柜','Studio honors')}</h3>
-            <p>{t('本局出赛 ','Entries ')+a.entries} · {t('季度种子顺位 ','Season seed ')}#{a.info.seedRank} · {t('🏅 赛场金章 ','🏅 Arena medals ')}{a.stars}</p>
+            <p>{t('本局出赛 ','Entries ')+a.entries} · {t('季度种子顺位 ','Season seed ')}#{a.info.seedRank} · <GameGlyph name="medal" size={14}/> {t('赛场金章 ','Arena medals ')}{a.stars}</p>
             <div class="arena-shelf">
                 {cups.map(id=><div key={id} data-earned={prizes.has(id)}>
                     <img src={trophy(id)} alt=""/>

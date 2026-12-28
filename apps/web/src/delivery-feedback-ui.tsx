@@ -1,10 +1,13 @@
-import {useEffect,useRef} from 'preact/hooks';
+import {useEffect,useRef,useState} from 'preact/hooks';
 import type {ExperienceView,GameView} from 'oot-platform';
 import {findLatestJobReceipt} from './experience-adapter.js';
 import {ExperienceArtSlot} from './experience-art-slot.js';
 import {experienceDuoCopy,experienceReceiptCopy} from './experience-copy.js';
 import {Dialog} from './dialog.js';
 import {Icon} from './icons.js';
+import {BrassCornerFrame} from './ornaments.js';
+import {GameNumeral,WaxStarBurst} from './game-numerals.js';
+import {playFoley,readAudioPrefs} from './audio-foley.js';
 import {resolveClientPersona} from './living-adapter.js';
 import type {ClientPersonaDef,LivingContent,LivingView} from './living-adapter.js';
 import {resolveExpressionAvatarArt} from './art/portrait-resolver.js';
@@ -54,7 +57,6 @@ export function buildDeliveryFeedbackPayload(
     qualityBreakdown:{...receipt.assessment.qualityBreakdown}
    }
   :null;
- // Multi-phase deliver and rework reset afterView.jobs[]; bind display fields to pre-command receipt.assessment.
  const job:GameView['jobs'][number]=assessment
   ?{
     ...rawJob,
@@ -96,6 +98,7 @@ export function buildDeliveryFeedbackPayload(
 }
 
 function prefersReducedMotionNow():boolean{
+ if(typeof document!=='undefined'&&document.documentElement.dataset.motion==='still')return true;
  if(typeof window==='undefined'||typeof window.matchMedia!=='function')return false;
  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
@@ -116,10 +119,26 @@ export function DeliveryFeedbackModal({
  const tr=(zh:string,en:string)=>english?en:zh;
  const instantStatic=still||prefersReducedMotionNow();
  const continueBtnRef=useRef<HTMLButtonElement>(null);
+ const [hitStopPhase,setHitStopPhase]=useState<'slam'|'freeze'|'burst'>(instantStatic?'burst':'slam');
 
  useEffect(()=>{
   requestAnimationFrame(()=>continueBtnRef.current?.focus({preventScroll:true}));
- },[payload]);
+  if(instantStatic){
+   setHitStopPhase('burst');
+   return;
+  }
+  setHitStopPhase('slam');
+  // 140ms wax-seal impact -> 45ms Hit-Stop freeze -> radial star burst & card micro-shake
+  const tFreeze=window.setTimeout(()=>{
+   setHitStopPhase('freeze');
+   playFoley('stamp',readAudioPrefs().sfx);
+  },140);
+  const tBurst=window.setTimeout(()=>setHitStopPhase('burst'),185);
+  return()=>{
+   window.clearTimeout(tFreeze);
+   window.clearTimeout(tBurst);
+  };
+ },[payload,instantStatic]);
 
  const {job,assessment,cashDelta,action,outcome,persona,receipt,duoStages}=payload;
  const receiptCopy=experienceReceiptCopy(receipt,job);
@@ -157,6 +176,8 @@ export function DeliveryFeedbackModal({
  const cashSigned=`${cashDelta>=0?'+':'−'}¥${Math.abs(cashDelta).toFixed(2)}`;
  const avatarSrc=persona?resolveClientAvatarArt(persona.id):null;
  const crewEmotion=outcome==='passed'?'happy':'flustered';
+ const showStars=!instantStatic&&outcome==='passed'&&hitStopPhase==='burst';
+ const shakingCard=!instantStatic&&hitStopPhase==='burst';
 
  return (
   <Dialog
@@ -167,7 +188,13 @@ export function DeliveryFeedbackModal({
    close={close}
    {...(returnFocus?{returnFocus}:{})}
   >
-   <div class="ui3-payoff-card" data-still={instantStatic?'true':'false'} data-outcome={outcome}>
+   <div
+    class={`ui3-payoff-card ui4-cold-press-paper${shakingCard?' is-hitstop-shake':''}`}
+    data-still={instantStatic?'true':'false'}
+    data-hitstop={hitStopPhase}
+    data-outcome={outcome}
+   >
+    <BrassCornerFrame/>
     <div class="ui3-payoff-art-frame">
      <ExperienceArtSlot
       slotId={slotId}
@@ -178,20 +205,29 @@ export function DeliveryFeedbackModal({
       title={outcomeTitle}
       subtitle={scoreSummaryText}
      />
-     <div
-      class={`ui3-wax-seal-stamp ${gradeTier==='fail'?'is-fail':''}`}
-      data-tip={buildTipText({
-       title:`${sealBadge} · ${scoreSummaryText}`,
-       lines:[
-        english?receiptCopy.en:receiptCopy.zh,
-        receiptCopy.review?(english?receiptCopy.review.en:receiptCopy.review.zh):null,
-        assessment?`${tr('未澄清扣分','Hidden penalty')}: -${assessment.qualityBreakdown.hiddenPenalty} · ${tr('缺陷扣分','Defect penalty')}: -${assessment.qualityBreakdown.defectPenalty}`:null
-       ]
-      })}
-     >
-      <img src={stampSealCrestArt} alt="" aria-hidden="true"/>
-      <span>{sealBadge}</span>
-      <strong>{assessment!==null?assessment.quality:outcome==='passed'?'✓':'!'}</strong>
+     <div class="ui4-wax-seal-anchor">
+      <WaxStarBurst active={showStars}/>
+      <div
+       class={`ui3-wax-seal-stamp ${gradeTier==='fail'?'is-fail':''}${hitStopPhase==='freeze'&&!instantStatic?' is-hitstop-freeze':''}`}
+       data-tip={buildTipText({
+        title:`${sealBadge} · ${scoreSummaryText}`,
+        lines:[
+         english?receiptCopy.en:receiptCopy.zh,
+         receiptCopy.review?(english?receiptCopy.review.en:receiptCopy.review.zh):null,
+         assessment?`${tr('未澄清扣分','Hidden penalty')}: -${assessment.qualityBreakdown.hiddenPenalty} · ${tr('缺陷扣分','Defect penalty')}: -${assessment.qualityBreakdown.defectPenalty}`:null
+        ]
+       })}
+      >
+       <img src={stampSealCrestArt} alt="" aria-hidden="true"/>
+       <span>{sealBadge}</span>
+       <strong>
+        {assessment!==null?(
+         <GameNumeral value={assessment.quality} tone="gold" roll still={instantStatic}/>
+        ):(
+         outcome==='passed'?'✓':'!'
+        )}
+       </strong>
+      </div>
      </div>
     </div>
 
@@ -217,7 +253,7 @@ export function DeliveryFeedbackModal({
          lines:duo.lines.map(l=>`${names[l.speaker]??l.speaker}: “${english?l.en:l.zh}”`)
         })}
        >
-        <Icon name="link"/> 🤝 {tr(duo.titleZh,duo.titleEn)}
+        <Icon name="link"/> {tr(duo.titleZh,duo.titleEn)}
        </span>
       ))}
      </div>
@@ -246,7 +282,14 @@ export function DeliveryFeedbackModal({
          :tr('入账为合同尾款净额（非经营利润）；已消耗云配额与周结电费不重复扣款','Net contract settlement (not operating profit); prior quota & electricity are not double-charged')
        })}
       >
-       {cashSigned}
+       <GameNumeral
+        value={Math.abs(cashDelta)}
+        prefix={cashDelta>=0?'+¥':'−¥'}
+        decimals={2}
+        tone={cashDelta>=0?'emerald':'crimson'}
+        roll
+        still={instantStatic}
+       />
       </b>
      </div>
      <button

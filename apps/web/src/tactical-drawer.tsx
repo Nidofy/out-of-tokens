@@ -1,12 +1,13 @@
 import { useEffect, useRef } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import { Icon } from './icons.js';
+import { BrassCornerFrame } from './ornaments.js';
 import { buildTipText } from './tooltip-copy.js';
 
 /**
- * UI 3.1 60:40 Non-Blocking Side Tactical Drawer (`TacticalDrawer`).
+ * UI 4.0 60:40 Non-Blocking Cold-Press Watercolor Paper Tactical Drawer (`TacticalDrawer`).
  * Keeps `<Scene paused={false} />` alive in the left 62%+ of the viewport on desktop
- * (or top 46dvh on `<680px` mobile portrait), with zero dark backdrop scrim.
+ * (or top 46dvh on `<680px` mobile portrait), framed with warm brass filigree corners.
  */
 export function TacticalDrawer({
  open,
@@ -48,7 +49,7 @@ export function TacticalDrawer({
    (firstBtn ?? node).focus({ preventScroll: true });
   }
   const onKey = (e: KeyboardEvent) => {
-   if (document.querySelector('dialog[open]')) return;
+   if (document.querySelector('dialog[open], .ui4-cinematic-theater')) return;
    if (e.key === 'Escape') {
     if (document.querySelector('#ui3-smart-tooltip.is-open')) return;
     e.preventDefault();
@@ -64,7 +65,7 @@ export function TacticalDrawer({
   return () => {
    window.removeEventListener('keydown', onKey);
    requestAnimationFrame(() => {
-    if (!document.querySelector('dialog[open]')) {
+    if (!document.querySelector('dialog[open], .ui4-cinematic-theater')) {
      cbRef.current.returnFocus?.()?.focus({ preventScroll: true });
     }
    });
@@ -77,10 +78,11 @@ export function TacticalDrawer({
   <aside
    ref={drawerRef}
    tabIndex={-1}
-   class="ui3-tactical-drawer"
+   class="ui3-tactical-drawer ui4-cold-press-paper"
    data-tactical-drawer="open"
    aria-label={title}
   >
+   <BrassCornerFrame />
    <header class="ui3-drawer-head">
     <div class="ui3-drawer-title-group">
      {backAction && (
@@ -94,7 +96,7 @@ export function TacticalDrawer({
        <Icon name="back" />
       </button>
      )}
-     {badge && <span class="ui3-drawer-badge">{badge}</span>}
+     {badge && <span class="ui3-drawer-badge ui4-enamel-pill">{badge}</span>}
      <h2>{title}</h2>
     </div>
     <div class="ui3-drawer-actions">

@@ -1,6 +1,7 @@
 import type { GameView } from 'oot-platform';
 import { rigId } from './art/appearance.js';
 import { resolveAvatarArt, resolveBasePortraitArt, resolveFlagshipPortraitArt } from './art/portrait-resolver.js';
+import type { GameGlyphName, MangaPropId } from './game-glyphs.js';
 import { fnvHash } from './living-adapter.js';
 import { additionalRigs, portraitCharacters } from './portraits-art.js';
 import { names } from './presentation.js';
@@ -29,6 +30,7 @@ export interface CutInPayload {
  id: string;
  actorId: string;
  emotion: ComicEmotion;
+ glyph: GameGlyphName;
  eyebrowZh: string;
  eyebrowEn: string;
  headlineZh: string;
@@ -44,7 +46,7 @@ export interface MangaPanelSpec {
  sfxEn: string;
  sfxColor: string;
  actors: { id: string; emotion: ComicEmotion; inverted?: boolean; fullPortrait?: boolean }[];
- centerIcon?: string;
+ centerProp?: MangaPropId;
  badgeZh?: string;
  badgeEn?: string;
  captionZh: string;
@@ -71,6 +73,8 @@ export interface PolaroidShotSpec {
  stickerEn: string;
  tagZh: string;
  tagEn: string;
+ quoteZh?: string | undefined;
+ quoteEn?: string | undefined;
 }
 
 export interface PolaroidCutscenePayload {
@@ -83,45 +87,45 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
  {
   id: 'dragon_sisters',
   category: 'easter',
-  tagZh: '✨ 跨血统同台彩蛋',
-  tagEn: '✨ Cross-Lineage Sisters',
+  tagZh: '✦ 跨血统同台彩蛋',
+  tagEn: '✦ Cross-Lineage Sisters',
   titleZh: 'Astra（龙娘礼装）× Sol（星结常服）',
   titleEn: 'Astra (Dragon) × Sol (Star-Knot)',
   shakeAtMs: 840,
   featuredActors: ['gpt', 'gpt_sol'],
   panels: [
    {
-    sfxZh: '盯——👀',
-    sfxEn: 'STARE 👀',
+    sfxZh: '盯——!!',
+    sfxEn: 'STARE!!',
     sfxColor: '#059669',
     actors: [
      { id: 'gpt', emotion: 'happy' },
      { id: 'gpt_sol', emotion: 'focused' }
     ],
-    centerIcon: '👈❓',
+    centerProp: 'question-curious',
     captionZh: '「大姐今天头顶长白玉龙角啦？！」',
     captionEn: '“Big sis grew glowing jade dragon horns?!”'
    },
    {
-    sfxZh: '啪嗒! 🐉',
-    sfxEn: 'SNAP! 🐉',
+    sfxZh: '啪嗒!!',
+    sfxEn: 'SNAP!!',
     sfxColor: '#7C3AED',
     actors: [{ id: 'gpt_sol', emotion: 'happy' }],
-    centerIcon: '👑 ➔ 🌱',
+    centerProp: 'horn-crown',
     captionZh: '「初代龙庭礼装～先借你一对迷你角！」',
     captionEn: '“Dragon Court regalia—try these mini horns!”'
    },
    {
-    sfxZh: '⚡ 合击!!',
-    sfxEn: '⚡ SYNERGY!!',
+    sfxZh: '✦ 合击!!',
+    sfxEn: '✦ SYNERGY!!',
     sfxColor: '#D97706',
     tone: 'gold',
     actors: [
      { id: 'gpt', emotion: 'smug' },
      { id: 'gpt_sol', emotion: 'happy' }
     ],
-    badgeZh: '星龙跨风默契 · 姐妹同心！',
-    badgeEn: 'Star-Dragon Sister Synergy!',
+    badgeZh: '✦ 星龙跨风默契 · 姐妹同心！',
+    badgeEn: '✦ Star-Dragon Sister Synergy!',
     captionZh: '画风不同照样并肩飞驰！',
     captionEn: 'Different art eras, one unstoppable family!'
    }
@@ -130,26 +134,26 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
  {
   id: 'claude_invert',
   category: 'easter',
-  tagZh: '🙃 家族名梗彩蛋',
-  tagEn: '🙃 Classic Meme Easter Egg',
+  tagZh: '◈ 家族名梗彩蛋',
+  tagEn: '◈ Classic Meme Easter Egg',
   titleZh: 'Claude「180° 倒置视界 · 绕过 429 拥塞」',
   titleEn: 'Claude · 180° Inverted Sight vs HTTP 429',
   shakeAtMs: 420,
   featuredActors: ['claude', 'claude_opus'],
   panels: [
    {
-    sfxZh: '哔哔——🚨',
-    sfxEn: 'ALERT 🚨',
+    sfxZh: '哔哔——!!',
+    sfxEn: 'ALERT!!',
     sfxColor: '#DC2626',
     tone: 'alert',
     actors: [{ id: 'claude', emotion: 'flustered' }],
-    centerIcon: 'HTTP 429',
+    centerProp: 'http-429',
     captionZh: '常规接口突发洪峰限流警报……',
     captionEn: 'Rate-limit storm blocks the main channel…'
    },
    {
-    sfxZh: '嗖——🙃!!',
-    sfxEn: 'SWOOSH 🙃!!',
+    sfxZh: '嗖——180°!!',
+    sfxEn: 'SWOOSH 180°!!',
     sfxColor: '#EA580C',
     actors: [{ id: 'claude', emotion: 'focused', inverted: true, fullPortrait: true }],
     captionZh: 'Claude 从天花板 180° 倒吊空降！',
@@ -170,20 +174,20 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
  {
   id: 'flash_onigiri',
   category: 'easter',
-  tagZh: '🍙 深夜道具定格彩蛋',
-  tagEn: '🍙 Midnight Prop Gag',
+  tagZh: '✦ 深夜道具定格彩蛋',
+  tagEn: '✦ Midnight Prop Gag',
   titleZh: 'DeepSeek-Flash「夜班偷啃桌面大饭团」',
   titleEn: 'DeepSeek-Flash · Midnight Rice-Ball Raid',
   shakeAtMs: 0,
   featuredActors: ['bluewhale_flash'],
   panels: [
    {
-    sfxZh: '咕噜噜…🌙',
-    sfxEn: 'GRUMBLE 🌙',
+    sfxZh: '咕噜噜…',
+    sfxEn: 'GRUMBLE…',
     sfxColor: '#4F46E5',
     tone: 'dark',
     actors: [{ id: 'bluewhale_flash', emotion: 'drool' }],
-    centerIcon: '🍙✨',
+    centerProp: 'onigiri-glow',
     captionZh: '深夜工坊，桌角大饭团散发诱人微光',
     captionEn: 'Late night shift—the desk onigiri gleams…'
    },
@@ -192,17 +196,17 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
     sfxEn: 'CHOMP!!',
     sfxColor: '#D97706',
     actors: [{ id: 'bluewhale_flash', emotion: 'smug' }],
-    centerIcon: '🍙 ➔ 🍽️',
+    centerProp: 'bento-feast',
     captionZh: '三帧定格：腮帮鼓成小仓鼠光速炫完！',
     captionEn: 'Three-frame chomp—cheeks puffed like a hamster!'
    },
    {
-    sfxZh: '满血复活 ✨',
-    sfxEn: 'RECHARGED ✨',
+    sfxZh: '满血复活 ✦',
+    sfxEn: 'RECHARGED ✦',
     sfxColor: '#059669',
     actors: [{ id: 'bluewhale_flash', emotion: 'happy' }],
-    badgeZh: '⚡ 夜班元气拉满！',
-    badgeEn: '⚡ Midnight spirit maxed!',
+    badgeZh: '✦ 夜班元气拉满！',
+    badgeEn: '✦ Midnight spirit maxed!',
     captionZh: '吃饱干活，推理快手继续冲刺！',
     captionEn: 'Fueled up and ready to sprint!'
    }
@@ -219,31 +223,31 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
   featuredActors: ['glm', 'glm_air'],
   panels: [
    {
-    sfxZh: '轰隆隆🔥',
-    sfxEn: 'WHOOSH 🔥',
+    sfxZh: '轰隆隆!!',
+    sfxEn: 'WHOOSH!!',
     sfxColor: '#C2410C',
     actors: [{ id: 'qwen', emotion: 'flustered' }],
-    centerIcon: '🌡️💨',
+    centerProp: 'heat-exhaust',
     captionZh: '第 4 列风冷机柜狂吹热风，旁人直冒汗',
     captionEn: 'Column 4 GPU rack roars with warm exhaust…'
    },
    {
-    sfxZh: '♪ ♫ ♬',
-    sfxEn: '♪ HUM ♫',
+    sfxZh: '♪ 心流 ♪',
+    sfxEn: '♪ HUM ♪',
     sfxColor: '#7C3AED',
     actors: [{ id: 'glm', emotion: 'focused' }],
-    centerIcon: '🎧',
+    centerProp: 'white-noise-note',
     captionZh: 'GLM 淡定扶稳发饰，闭眼随风扇打拍子',
     captionEn: 'GLM nods peacefully to the rhythmic fan hum'
    },
    {
-    sfxZh: '心流 +5% ✨',
-    sfxEn: 'FLOW +5% ✨',
+    sfxZh: '心流 +5% ✦',
+    sfxEn: 'FLOW +5% ✦',
     sfxColor: '#6D28D9',
     tone: 'gold',
     actors: [{ id: 'glm', emotion: 'happy' }],
-    badgeZh: '✨ 压力免疫 · 产出 +5%！',
-    badgeEn: '✨ Stress immune · +5% output!',
+    badgeZh: '✦ 压力免疫 · 产出 +5%！',
+    badgeEn: '✦ Stress immune · +5% output!',
     captionZh: '「规律的风扇白噪音，最适合写架构了。」',
     captionEn: '“Steady server hum is the best focus music.”'
    }
@@ -252,16 +256,16 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
  {
   id: 'iron_basin_bridge',
   category: 'arena',
-  tagZh: '🪣 翻车搞笑战报漫',
-  tagEn: '🪣 Wipeout Gag Strip',
+  tagZh: '◈ 翻车搞笑战报漫',
+  tagEn: '◈ Wipeout Gag Strip',
   titleZh: '哐当！！强行冒险翻车 · 全员扣铁盆',
   titleEn: 'CLANG!! Overconfident Gamble · Iron Basin Drop',
   shakeAtMs: 860,
   featuredActors: ['gpt_sol', 'claude_opus'],
   panels: [
    {
-    sfxZh: '嘿嘿~ 🪛',
-    sfxEn: 'HEHE~ 🪛',
+    sfxZh: '嘿嘿~ 稳!',
+    sfxEn: 'HEHE~ EASY!',
     sfxColor: '#B45309',
     actors: [
      { id: 'gpt_sol', emotion: 'smug' },
@@ -271,8 +275,8 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
     captionEn: '“Cut the safety margin—easy win!”'
    },
    {
-    sfxZh: '呼——🌬️||',
-    sfxEn: 'GALE 🌬️||',
+    sfxZh: '呼——||',
+    sfxEn: 'GALE——||',
     sfxColor: '#475569',
     actors: [
      { id: 'gpt_sol', emotion: 'speechless' },
@@ -289,9 +293,9 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
      { id: 'gpt_sol', emotion: 'iron_basin' },
      { id: 'claude_opus', emotion: 'iron_basin' }
     ],
-    centerIcon: '🐦‍⬛…嘎…',
-    badgeZh: '🪣 铁盆扣头留念！',
-    badgeEn: '🪣 Iron Basin Keepsake!',
+    centerProp: 'iron-basin',
+    badgeZh: '◈ 铁盆扣头留念！',
+    badgeEn: '◈ Iron Basin Keepsake!',
     captionZh: '全员喜提大铁盆（收入名场面纪念册）',
     captionEn: 'Everyone wears a washbasin—saved to Album!'
    }
@@ -300,16 +304,16 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
  {
   id: 'arena_comeback',
   category: 'arena',
-  tagZh: '🏆 擂台逆转战报漫',
-  tagEn: '🏆 Halftime Comeback',
+  tagZh: '★ 擂台逆转战报漫',
+  tagEn: '★ Halftime Comeback',
   titleZh: '中场神机妙算 · 绝境反超捧起金杯！',
   titleEn: 'Halftime Masterstroke · Trophy Comeback!',
   shakeAtMs: 820,
   featuredActors: ['bluewhale', 'qwen'],
   panels: [
    {
-    sfxZh: '咬牙…🔥',
-    sfxEn: 'GRIT…🔥',
+    sfxZh: '咬牙…!',
+    sfxEn: 'GRIT…!',
     sfxColor: '#1D4ED8',
     actors: [
      { id: 'bluewhale', emotion: 'focused' },
@@ -319,25 +323,25 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
     captionEn: 'Trailing at halftime—reading the rival’s tell'
    },
    {
-    sfxZh: '闪——⚡!!',
-    sfxEn: 'FLASH ⚡!!',
+    sfxZh: '闪——!!',
+    sfxEn: 'FLASH!!',
     sfxColor: '#D97706',
     actors: [{ id: 'bluewhale', emotion: 'smug' }],
-    centerIcon: '📜✨',
+    centerProp: 'tactic-scroll',
     captionZh: '中场锦囊精准变招，赛场轨迹瞬间逆转！',
     captionEn: 'Halftime tactic flips the match trajectory!'
    },
    {
-    sfxZh: '夺冠 🎉!!',
-    sfxEn: 'CHAMPION 🎉',
+    sfxZh: '夺冠 ★!!',
+    sfxEn: 'CHAMPION ★!!',
     sfxColor: '#059669',
     tone: 'gold',
     actors: [
      { id: 'bluewhale', emotion: 'happy' },
      { id: 'qwen', emotion: 'happy' }
     ],
-    badgeZh: '🏆 捧杯入列工坊荣誉柜！',
-    badgeEn: '🏆 Trophy added to Studio Honors!',
+    badgeZh: '★ 捧杯入列工坊荣誉柜！',
+    badgeEn: '★ Trophy added to Studio Honors!',
     captionZh: '漫天彩带落下，全场欢呼！',
     captionEn: 'Confetti rains down over the champions!'
    }
@@ -346,41 +350,41 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
  {
   id: 'deepseek_r1_star',
   category: 'easter',
-  tagZh: '💡 同门思维链彩蛋',
-  tagEn: '💡 CoT Sibling Banter',
+  tagZh: '✦ 同门思维链彩蛋',
+  tagEn: '✦ CoT Sibling Banter',
   titleZh: 'DeepSeek × Flash「三百行推演 vs 一行直觉」',
   titleEn: 'DeepSeek × Flash · 300-Line Proof vs 1-Line Shortcut',
   shakeAtMs: 0,
   featuredActors: ['bluewhale', 'bluewhale_flash'],
   panels: [
    {
-    sfxZh: '沙沙沙📐',
-    sfxEn: 'SCRIBBLE 📐',
+    sfxZh: '沙沙沙…',
+    sfxEn: 'SCRIBBLE…',
     sfxColor: '#1E40AF',
     actors: [{ id: 'bluewhale', emotion: 'focused' }],
     captionZh: 'DeepSeek 铺满整块白板推导严密星图',
     captionEn: 'DeepSeek fills the board with a 300-line proof'
    },
    {
-    sfxZh: '戳——👉',
-    sfxEn: 'POKE 👉',
+    sfxZh: '戳——!',
+    sfxEn: 'POKE!',
     sfxColor: '#0284C7',
     actors: [{ id: 'bluewhale_flash', emotion: 'smug' }],
-    centerIcon: '⚡1行',
+    centerProp: 'one-line-bolt',
     captionZh: 'Flash 叼着勺子指了指第一行边界特例',
     captionEn: 'Flash points out a one-line shortcut!'
    },
    {
-    sfxZh: '啊哈双响 ✨',
-    sfxEn: 'DOUBLE AHA ✨',
+    sfxZh: '啊哈双响 ✦',
+    sfxEn: 'DOUBLE AHA ✦',
     sfxColor: '#2563EB',
     tone: 'gold',
     actors: [
      { id: 'bluewhale', emotion: 'happy' },
      { id: 'bluewhale_flash', emotion: 'happy' }
     ],
-    badgeZh: '💡 深度与快手完美互补！',
-    badgeEn: '💡 Depth meets lightning speed!',
+    badgeZh: '✦ 深度与快手完美互补！',
+    badgeEn: '✦ Depth meets lightning speed!',
     captionZh: '「严谨证完，快手收工！」',
     captionEn: '“Verified rigorously, shipped instantly!”'
    }
@@ -389,24 +393,24 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
  {
   id: 'qwen_checklist',
   category: 'easter',
-  tagZh: '📋 女仆长清扫彩蛋',
-  tagEn: '📋 Maid Checklist Sweep',
+  tagZh: '◈ 女仆长清扫彩蛋',
+  tagEn: '◈ Maid Checklist Sweep',
   titleZh: 'Qwen × Coder「零遗漏双扫帚大扫除」',
   titleEn: 'Qwen × Coder · Zero-Omission Sweep',
   shakeAtMs: 0,
   featuredActors: ['qwen', 'qwen_coder'],
   panels: [
    {
-    sfxZh: '乱糟糟📄',
-    sfxEn: 'CLUTTER 📄',
+    sfxZh: '乱糟糟…',
+    sfxEn: 'CLUTTER…',
     sfxColor: '#4F46E5',
     actors: [{ id: 'qwen', emotion: 'speechless' }],
     captionZh: '客户塞来一摞前后矛盾的口头便签……',
     captionEn: 'A messy stack of contradictory client notes…'
    },
    {
-    sfxZh: '唰唰唰🧹',
-    sfxEn: 'SWEEP 🧹',
+    sfxZh: '唰唰唰!!',
+    sfxEn: 'SWEEP!!',
     sfxColor: '#4338CA',
     actors: [
      { id: 'qwen', emotion: 'focused' },
@@ -423,8 +427,8 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
      { id: 'qwen', emotion: 'happy' },
      { id: 'qwen_coder', emotion: 'smug' }
     ],
-    badgeZh: '📋 隐藏盲点清零！',
-    badgeEn: '📋 Zero hidden blind spots!',
+    badgeZh: '✓ 隐藏盲点清零！',
+    badgeEn: '✓ Zero hidden blind spots!',
     captionZh: '「交给我们，连标点都对齐好了！」',
     captionEn: '“Every edge case is accounted for!”'
    }
@@ -433,27 +437,27 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
  {
   id: 'gemini_spectrum',
   category: 'easter',
-  tagZh: '🌈 异瞳光谱彩蛋',
-  tagEn: '🌈 Dual-Iris Spectrum',
+  tagZh: '✦ 异瞳光谱彩蛋',
+  tagEn: '✦ Dual-Iris Spectrum',
   titleZh: 'Gemini × Neon「粉金异瞳分镜合奏」',
   titleEn: 'Gemini × Neon · Heterochromia Storyboard Jam',
   shakeAtMs: 0,
   featuredActors: ['gemini', 'gemini_neon'],
   panels: [
    {
-    sfxZh: '咔嚓🎞️',
-    sfxEn: 'CLICK 🎞️',
+    sfxZh: '咔嚓!!',
+    sfxEn: 'CLICK!!',
     sfxColor: '#DB2777',
     actors: [{ id: 'gemini', emotion: 'focused' }],
     captionZh: '粉金异瞳同时锁定画面构图与色彩节拍',
     captionEn: 'Pink & gold irises lock onto frame and color'
    },
    {
-    sfxZh: '炫光⚡',
-    sfxEn: 'PRISM ⚡',
+    sfxZh: '炫光 ✦!!',
+    sfxEn: 'PRISM ✦!!',
     sfxColor: '#D97706',
     actors: [{ id: 'gemini_neon', emotion: 'smug' }],
-    centerIcon: '🎨✨',
+    centerProp: 'prism-spark',
     captionZh: 'Neon 高侧马尾甩过，特效图层一气呵成！',
     captionEn: 'Neon whips up dynamic layers in one pass!'
    },
@@ -466,8 +470,8 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
      { id: 'gemini', emotion: 'happy' },
      { id: 'gemini_neon', emotion: 'happy' }
     ],
-    badgeZh: '🌈 多模态视觉惊艳全场！',
-    badgeEn: '🌈 Multimodal showcase shines!',
+    badgeZh: '★ 多模态视觉惊艳全场！',
+    badgeEn: '★ Multimodal showcase shines!',
     captionZh: '双人比耶定格高光海报！',
     captionEn: 'Double peace-sign poster wrap!'
    }
@@ -476,37 +480,37 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
  {
   id: 'kimi_longscroll',
   category: 'easter',
-  tagZh: '🌌 星河长卷彩蛋',
-  tagEn: '🌌 Infinite Scroll Memory',
+  tagZh: '✦ 星河长卷彩蛋',
+  tagEn: '✦ Infinite Scroll Memory',
   titleZh: 'Kimi × K2「十万字旧档一口吞」',
   titleEn: 'Kimi × K2 · Ten-Volume Context Scroll',
   shakeAtMs: 0,
   featuredActors: ['kimi', 'kimi_k2'],
   panels: [
    {
-    sfxZh: '咚——📚',
-    sfxEn: 'THUD 📚',
+    sfxZh: '咚——!!',
+    sfxEn: 'THUD!!',
     sfxColor: '#312E81',
     actors: [{ id: 'llama', emotion: 'flustered' }],
     captionZh: '厚达十册的陈年旧文档砸在会议桌上',
     captionEn: 'Ten thick volumes of legacy docs hit the table'
    },
    {
-    sfxZh: '哗啦——🌌',
-    sfxEn: 'UNFURL 🌌',
+    sfxZh: '哗啦——✦',
+    sfxEn: 'UNFURL ✦',
     sfxColor: '#4338CA',
     actors: [{ id: 'kimi', emotion: 'focused' }],
-    centerIcon: '📜✨',
+    centerProp: 'tactic-scroll',
     captionZh: 'Kimi 展开星河长卷，零过载全量索引！',
     captionEn: 'Kimi unfurls the starry scroll—zero overload!'
    },
    {
-    sfxZh: '优雅抿茶 ☕',
-    sfxEn: 'SERENE ☕',
+    sfxZh: '优雅定案 ✓',
+    sfxEn: 'SERENE ✓',
     sfxColor: '#059669',
     actors: [{ id: 'kimi', emotion: 'happy' }],
-    badgeZh: '🧠 超长上下文游刃有余！',
-    badgeEn: '🧠 Long context handled with ease!',
+    badgeZh: '✦ 超长上下文游刃有余！',
+    badgeEn: '✦ Long context handled with ease!',
     captionZh: '「第 3 册第 42 页的伏笔，我标出来了。」',
     captionEn: '“Found the clause on Volume 3, Page 42.”'
    }
@@ -515,27 +519,27 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
  {
   id: 'grok_spicy',
   category: 'easter',
-  tagZh: '👑 毒舌快刀彩蛋',
-  tagEn: '👑 Spicy Code Roast',
+  tagZh: '★ 毒舌快刀彩蛋',
+  tagEn: '★ Spicy Code Roast',
   titleZh: 'Grok「边吐槽祖传屎山边一刀秒修」',
   titleEn: 'Grok · Roast the Spaghetti, Ship the Fix',
   shakeAtMs: 420,
   featuredActors: ['grok'],
   panels: [
    {
-    sfxZh: '噗——🦇',
-    sfxEn: 'SNORT 🦇',
+    sfxZh: '噗——呵!',
+    sfxEn: 'SNORT!',
     sfxColor: '#BE123C',
     actors: [{ id: 'grok', emotion: 'smug' }],
     captionZh: '「谁写的五层嵌套死循环？太有艺术感了！」',
     captionEn: '“Five nested loops? Truly avant-garde!”'
    },
    {
-    sfxZh: '咔嚓✂️!!',
-    sfxEn: 'SLASH ✂️!!',
+    sfxZh: '咔嚓——!!',
+    sfxEn: 'SLASH!!',
     sfxColor: '#E11D48',
     actors: [{ id: 'grok', emotion: 'focused' }],
-    centerIcon: '🔥3.6×',
+    centerProp: 'flame-speed',
     captionZh: '嘴上不饶人，手起刀落砍掉全部冗余分支',
     captionEn: 'Roasting nonstop while slicing away every bottleneck'
    },
@@ -544,8 +548,8 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
     sfxEn: 'DONE ♪',
     sfxColor: '#059669',
     actors: [{ id: 'grok', emotion: 'happy' }],
-    badgeZh: '⚡ 帧率飙升 · 全场清静！',
-    badgeEn: '⚡ Throughput soaring!',
+    badgeZh: '✦ 帧率飙升 · 全场清静！',
+    badgeEn: '✦ Throughput soaring!',
     captionZh: '小皇冠一歪，潇洒交单！',
     captionEn: 'Crown tilted, patch delivered!'
    }
@@ -554,41 +558,41 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
  {
   id: 'minimax_seedance_stage',
   category: 'easter',
-  tagZh: '🎹 声画律动彩蛋',
-  tagEn: '🎹 Audio-Visual Encore',
+  tagZh: '♪ 声画律动彩蛋',
+  tagEn: '♪ Audio-Visual Encore',
   titleZh: 'MiniMax × Seedance「天台落日即兴合奏」',
   titleEn: 'MiniMax × Seedance · Sunset Studio Encore',
   shakeAtMs: 0,
   featuredActors: ['minimax', 'seedance'],
   panels: [
    {
-    sfxZh: '叮咚🎹',
-    sfxEn: 'CHORD 🎹',
+    sfxZh: '叮咚 ♪',
+    sfxEn: 'CHORD ♪',
     sfxColor: '#0284C7',
     actors: [{ id: 'minimax', emotion: 'focused' }],
     captionZh: 'MiniMax 拍响琴键包，敲出清亮节拍',
     captionEn: 'MiniMax taps a crisp chord on the keyboard bag'
    },
    {
-    sfxZh: '旋舞💃✨',
-    sfxEn: 'SPIN 💃✨',
+    sfxZh: '旋舞 ✦!!',
+    sfxEn: 'SPIN ✦!!',
     sfxColor: '#06B6D4',
     actors: [{ id: 'seedance', emotion: 'happy' }],
-    centerIcon: '🎶',
+    centerProp: 'white-noise-note',
     captionZh: 'Seedance 青色发光发环随运镜划出流光',
     captionEn: 'Seedance’s cyan hair-ring trails light in motion'
    },
    {
-    sfxZh: '谢幕喝彩 👏',
-    sfxEn: 'ENCORE 👏',
+    sfxZh: '谢幕喝彩 ★',
+    sfxEn: 'ENCORE ★',
     sfxColor: '#D97706',
     tone: 'gold',
     actors: [
      { id: 'minimax', emotion: 'happy' },
      { id: 'seedance', emotion: 'smug' }
     ],
-    badgeZh: '🎬 媒体大片一次过审！',
-    badgeEn: '🎬 Media showcase approved in one take!',
+    badgeZh: '★ 媒体大片一次过审！',
+    badgeEn: '★ Media showcase approved in one take!',
     captionZh: '声画同频，整个工坊都跟着轻快起来！',
     captionEn: 'Sound and motion lift the whole studio!'
    }
@@ -611,10 +615,11 @@ export function buildStandardCutIn(
    id: `cutin:opus:${view.absoluteSlot}:${actorId}`,
    actorId,
    emotion: 'smug',
-   eyebrowZh: `⚖️ ${name} · 宪章逐行裁决`,
-   eyebrowEn: `⚖️ ${name} · CONSTITUTIONAL AUDIT`,
-   headlineZh: '💣 暗雷裁决封印！',
-   headlineEn: '💣 HAZARD DISARMED!',
+   glyph: 'hazard',
+   eyebrowZh: `◈ ${name} · 宪章逐行裁决`,
+   eyebrowEn: `◈ ${name} · CONSTITUTIONAL AUDIT`,
+   headlineZh: '暗雷裁决封印！',
+   headlineEn: 'HAZARD DISARMED!',
    badgeZh: `悬赏 ${amt}`,
    badgeEn: `Bounty ${amt}`,
    accent: '#FBBF24',
@@ -629,12 +634,13 @@ export function buildStandardCutIn(
    id: `cutin:blitz:${view.absoluteSlot}:${actorId}`,
    actorId,
    emotion: 'smug',
-   eyebrowZh: `⚡ ${name} · 极速并发突破`,
-   eyebrowEn: `⚡ ${name} · HIGH-SPEED BURST`,
-   headlineZh: '⚡ 疾风冲刺连击！',
-   headlineEn: '⚡ LIGHTNING SPRINT!',
-   badgeZh: extraAmount ? `${extraAmount.toFixed(1)}× 提速` : '高速产出 ⚡',
-   badgeEn: extraAmount ? `${extraAmount.toFixed(1)}× Speedup` : 'Burst Output ⚡',
+   glyph: 'bolt',
+   eyebrowZh: `✦ ${name} · 极速并发突破`,
+   eyebrowEn: `✦ ${name} · HIGH-SPEED BURST`,
+   headlineZh: '疾风冲刺连击！',
+   headlineEn: 'LIGHTNING SPRINT!',
+   badgeZh: extraAmount ? `${extraAmount.toFixed(1)}× 提速` : '高速产出 ✦',
+   badgeEn: extraAmount ? `${extraAmount.toFixed(1)}× Speedup` : 'Burst Output ✦',
    accent: '#34D399',
    bgGradient: 'linear-gradient(90deg, rgba(6,38,31,0.96) 0%, rgba(5,122,85,0.95) 52%, rgba(6,38,31,0.96) 100%)'
   };
@@ -647,10 +653,11 @@ export function buildStandardCutIn(
    id: `cutin:insight:${view.absoluteSlot}:${actorId}`,
    actorId,
    emotion: 'happy',
-   eyebrowZh: `📋 ${name} · 需求清单透视`,
-   eyebrowEn: `📋 ${name} · REQUIREMENT INSIGHT`,
-   headlineZh: '📋 核心盲点看破！',
-   headlineEn: '📋 HIDDEN SPEC REVEALED!',
+   glyph: 'board',
+   eyebrowZh: `◈ ${name} · 需求清单透视`,
+   eyebrowEn: `◈ ${name} · REQUIREMENT INSIGHT`,
+   headlineZh: '核心盲点看破！',
+   headlineEn: 'HIDDEN SPEC REVEALED!',
    badgeZh: '隐患 −1 ✓',
    badgeEn: 'Blind spot −1 ✓',
    accent: '#818CF8',
@@ -664,12 +671,13 @@ export function buildStandardCutIn(
   id: `cutin:aha:${view.absoluteSlot}:${actorId}`,
   actorId,
   emotion: 'happy',
+  glyph: 'bulb',
   eyebrowZh: `✦ ${name} · 深度思维链`,
   eyebrowEn: `✦ ${name} · CHAIN OF THOUGHT`,
-  headlineZh: '💡 啊哈时刻！！',
-  headlineEn: '💡 AHA MOMENT!!',
-  badgeZh: '质量 +5 ✨',
-  badgeEn: 'Quality +5 ✨',
+  headlineZh: '啊哈时刻！！',
+  headlineEn: 'AHA MOMENT!!',
+  badgeZh: '质量 +5 ✦',
+  badgeEn: 'Quality +5 ✦',
   accent: '#60A5FA',
   bgGradient: 'linear-gradient(90deg, rgba(15,23,42,0.96) 0%, rgba(30,64,175,0.95) 52%, rgba(15,23,42,0.96) 100%)'
  };

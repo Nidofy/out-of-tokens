@@ -25,7 +25,7 @@ export function Telltales({match,t}:{match:Match;t:T}){
         return <div class="arena-info">
             <b>{t('本队第 '+b.rank+' 名','Rank #'+b.rank)} · {gap}</b>
             <span>{b.format==='four'?(b.rank===4?t('距安全线 ','Safety gap ')+(-b.cut):t('高出第四名 ','Above #4 ')+b.cut):t('单挑淘汰赛','1v1 knockout')}</span>
-            <span>{t('夺冠额外 +','Champion bonus +')+b.bonus+t(' 枚金章 🏅',' medals 🏅')}</span>
+            <span>{t('夺冠额外 +','Champion bonus +')+b.bonus+t(' 枚金章 ★',' medals ★')}</span>
             <small>{t('本局最高 ','Run best ')}{b.record} · {t('车号与占地','Cars and land')}　{b.order.map(i=>'#'+(i+1)+' × '+b.sides[i]!.claims.length).join('　')}</small>
         </div>;
     }

@@ -151,15 +151,39 @@ export function playFoley(kind:'flip'|'tap'|'stamp'|'coin'|'message'|'advance'|'
    src.start(now);
    return;
   }
-  const tones=kind==='coin'?[587.33,880]:kind==='stamp'?[146.83,220]:kind==='message'?[440,587.33]:kind==='advance'?[392,493.88]:[460];
+  if(kind==='stamp'){
+   // UI 4.0 dual-layer wax-seal impact: 145Hz -> 42Hz deep walnut thump + 55ms crisp brass overtone
+   const thump=ac.createOscillator(),thumpGain=ac.createGain();
+   thump.type='triangle';
+   thump.frequency.setValueAtTime(145,now);
+   thump.frequency.exponentialRampToValueAtTime(42,now+0.095);
+   thumpGain.gain.setValueAtTime(0.001,now);
+   thumpGain.gain.linearRampToValueAtTime(0.072,now+0.007);
+   thumpGain.gain.exponentialRampToValueAtTime(0.0008,now+0.11);
+   thump.connect(thumpGain);thumpGain.connect(ac.destination);
+   thump.start(now);thump.stop(now+0.12);
+
+   const chime=ac.createOscillator(),chimeGain=ac.createGain();
+   const tChime=now+0.055;
+   chime.type='sine';
+   chime.frequency.setValueAtTime(523.25,tChime);
+   chime.frequency.exponentialRampToValueAtTime(783.99,tChime+0.07);
+   chimeGain.gain.setValueAtTime(0.001,tChime);
+   chimeGain.gain.linearRampToValueAtTime(0.032,tChime+0.006);
+   chimeGain.gain.exponentialRampToValueAtTime(0.0008,tChime+0.095);
+   chime.connect(chimeGain);chimeGain.connect(ac.destination);
+   chime.start(tChime);chime.stop(tChime+0.105);
+   return;
+  }
+  const tones=kind==='coin'?[587.33,880]:kind==='message'?[440,587.33]:kind==='advance'?[392,493.88]:[460];
   tones.forEach((freq,i)=>{
    const osc=ac.createOscillator(),gain=ac.createGain();
-   osc.type=kind==='stamp'?'triangle':'sine';
+   osc.type='sine';
    const t=now+i*0.055;
    osc.frequency.setValueAtTime(freq,t);
    gain.gain.setValueAtTime(0.001,t);
-   gain.gain.linearRampToValueAtTime(kind==='stamp'?0.05:0.034,t+0.008);
-   gain.gain.exponentialRampToValueAtTime(0.0008,t+(kind==='stamp'?0.09:0.075));
+   gain.gain.linearRampToValueAtTime(0.034,t+0.008);
+   gain.gain.exponentialRampToValueAtTime(0.0008,t+0.075);
    osc.connect(gain);gain.connect(ac.destination);
    osc.start(t);osc.stop(t+0.11);
   });

@@ -5,17 +5,18 @@ import type {GameView} from 'oot-platform';
 import {rigId} from './art/appearance.js';
 import {resolveAvatarArt} from './art/portrait-resolver.js';
 import {names} from './presentation.js';
+import {GameGlyph} from './game-glyphs.js';
 import {buildTipText} from './tooltip-copy.js';
 import {StaffPanel} from './staff-panel.js';
 
-type Props={view:GameView;send:(cmd:Command)=>Promise<boolean>;english:boolean;locked:boolean;openOffice:()=>void};
+type Props={view:GameView;send:(cmd:Command)=>Promise<boolean>;english:boolean;locked:boolean;openOffice:()=>void;initialPanel?:string|undefined};
 const name=(id:string)=>names[id]??id;
 const icon=(kind:'harness'|'plugin',id:string)=>'./art/m7-expansion/'+(kind==='plugin'?'plugins':'harnesses')+'/'+kind+'-'+id+'.webp';
 
-export function StudioPlanner({view,send,english,locked,openOffice}:Props){
+export function StudioPlanner({view,send,english,locked,openOffice,initialPanel='policy'}:Props){
  const p=view.campaign!,c=view.catalog!,spec=c.studio!,b=p.studio!;
  const tr=(zh:string,en:string)=>english?en:zh,slot=view.absoluteSlot,day=slot%28;
- const [panel,setPanel]=useState('policy'),[selected,select]=useState('');
+ const [panel,setPanel]=useState(initialPanel),[selected,select]=useState('');
  const label=(h:Harness)=>import.meta.env.MODE==='commercial'?tr(h.alias,h.aliasEn):h.name;
  const handle=(action:Extract<Command,{type:'campaign'}>['action'],id:string,target?:string)=>void send({type:'campaign',action,id,...(target?{target}:{})});
  const recipe=(h:Harness)=>{
@@ -43,7 +44,7 @@ export function StudioPlanner({view,send,english,locked,openOffice}:Props){
      ],
      note:day?tr('已装备工具锁定至下周一早会解锁','Equipped gear locks until Monday morning'):tr('周一早会可自由调整法案与全队工具卡匣','Monday morning: freely swap policies and gear')
     })}>
-    🧰 {b.kits.filter(k=>k.actor).length}/{b.kits.length} · ★ {starsOf(b)}
+    <GameGlyph name="role-tool" size={14}/> {b.kits.filter(k=>k.actor).length}/{b.kits.length} · ★ {starsOf(b)}
    </span>
   </div>
   <div class="m7-tabs">{tabs.filter(([id])=>id!=='duty'||view.staff).map(([id,text])=><button type="button" key={id} aria-pressed={panel===id} onClick={()=>setPanel(id)}>{text}</button>)}</div>
@@ -94,7 +95,7 @@ export function StudioPlanner({view,send,english,locked,openOffice}:Props){
       <div class="ui3-seg-pills" role="group" aria-label={`${name(a.id)} ${tr('工具卡匣','Harness')}`}>
        <button type="button" aria-pressed={!old} disabled={slotLocked||!old}
         onClick={()=>handle('equip',a.id,'none')}>
-        {!open?'🔒':tr('空','None')}
+        {!open?'◈':tr('空','None')}
        </button>
        {availKits.map(k=>{
         const h=spec.harnesses.find(item=>item.id===k.id)!;
@@ -107,7 +108,7 @@ export function StudioPlanner({view,send,english,locked,openOffice}:Props){
           lines:[tr(h.effect,h.effectEn)]
          })}
          onClick={()=>{if(!active)handle('equip',a.id,k.serial);}}>
-         🧰 {label(h)}
+         <GameGlyph name="role-tool" size={13}/> {label(h)}
         </button>;
        })}
       </div>
@@ -115,17 +116,29 @@ export function StudioPlanner({view,send,english,locked,openOffice}:Props){
     })}
    </div>
 
-   <div class="m7-grid">{spec.harnesses.map(h=>{
+   <div class="m7-grid ui4-walnut-pegboard" data-pegboard="harnesses">{spec.harnesses.map(h=>{
     const q=view.harnessQuotes.find(item=>item.id===h.id)!;
+    const equippedActors=b.kits.filter(k=>k.id===h.id&&k.actor).map(k=>k.actor!);
     return <article key={h.id}
+     class="ui4-pegboard-slot"
+     data-harness-slot={h.id}
+     data-equipped-count={equippedActors.length}
      data-tip={buildTipText({
       title:label(h),
       tag:`${q.count}/2`,
       lines:[tr(h.effect,h.effectEn),recipe(h)]
      })}>
+     <i class="ui4-peg-hook" aria-hidden="true"/>
      <img data-aurora={h.id==='antigravity'&&(view.arena?.prizes.includes('aurora')||p.career?.gallery.trophies.includes('aurora'))} src={icon('harness',h.id)} alt="" width={52} height={52}/>
      <b>{label(h)}</b>
      <small>{tr('库存','Owned')} {q.count}/2</small>
+     {equippedActors.length>0&&(
+      <div class="ui4-equipped-tags" aria-label={tr('已挂载伙伴','Equipped by')}>
+       {equippedActors.map(aid=>(
+        <img key={aid} class="ui4-equipped-tag" src={resolveAvatarArt(rigId(view,aid))} alt={name(aid)}/>
+       ))}
+      </div>
+     )}
      <button type="button" disabled={locked||!!q.error} onClick={()=>handle('craft',h.id)}>{q.count===2?tr('已满','Max'):q.price?`¥${q.price} + ${q.rp} RP`:tr('免费领取','Claim')}</button>
     </article>;
    })}</div>
@@ -133,23 +146,23 @@ export function StudioPlanner({view,send,english,locked,openOffice}:Props){
 
   {panel==='plugin'&&<>
    <div class="ui3-avatar-picker" role="group" aria-label={tr('空闲制作者','Free maker')}>
-    {ready.length===0&&<span class="ui3-kpi-pill">{tr('当前无空闲伙伴（周末晚间 ≥10⚡ 可共创）','No free maker (weekend eve/night ≥10⚡)')}</span>}
+    {ready.length===0&&<span class="ui3-kpi-pill">{tr('当前无空闲伙伴（周末晚间 ≥10 精力可共创）','No free maker (weekend eve/night ≥10 energy)')}</span>}
     {ready.map(a=>(
      <button type="button" key={a.id} class="ui3-actor-chip"
       aria-pressed={maker===a.id}
       data-tip={buildTipText({
        title:name(a.id),
-       tag:`⚡ ${a.energy}`,
+       tag:`✦ ${a.energy}`,
        note:tr('周末晚间/深夜消耗 10 精力推进开源插件','Spends 10 energy on weekend evening/night')
       })}
       onClick={()=>select(a.id)}>
       <img src={resolveAvatarArt(rigId(view,a.id))} alt=""/>
       <span>{a.id==='bluewhale_flash'?'Flash':name(a.id)}</span>
-      <small>⚡{a.energy}</small>
+      <small>✦{a.energy}</small>
      </button>
     ))}
    </div>
-   {b.latestTips&&<small class="ui3-kpi-pill is-reward">💰 {tr('上周赞赏','Last payout')} ¥{b.latestTips.amount} · ★ +{b.latestTips.stars}</small>}
+   {b.latestTips&&<small class="ui3-kpi-pill is-reward"><GameGlyph name="coin" size={13}/> {tr('上周赞赏','Last payout')} ¥{b.latestTips.amount} · ★ +{b.latestTips.stars}</small>}
    <div class="m7-grid">{spec.plugins.map(x=>{
     const r=b.plugins[x.id],on=b.featured===x.id,inSeason=x.season===seasonAt(slot);
     return <article key={x.id}
@@ -163,7 +176,7 @@ export function StudioPlanner({view,send,english,locked,openOffice}:Props){
       note:tr('需研发「版本控制」；每周仅 1 款精选插件产生赞赏金与开源星','Requires Version Control; 1 featured plugin earns weekly tips & ★ stars')
      })}>
      <img src={icon('plugin',x.id)} alt="" width={48} height={48}/>
-     <b>{tr(x.name,x.nameEn)}{inSeason&&' 🌸'}</b>
+     <b>{tr(x.name,x.nameEn)}{inSeason&&' ✦'}</b>
      <small>{r?.progress??0}/15 WP {r?.quality!==undefined?`· ★ ${r.stars}`:''}</small>
      {r?.quality===undefined?<button type="button" disabled={locked||!maker||!p.software.includes('versioncontrol')||!weekend} onClick={()=>handle('develop',maker!,x.id)}>{tr('共创 +WP','Build')}</button>:
       <button type="button" aria-pressed={on} disabled={locked||on} onClick={()=>handle('feature',x.id)}>{on?tr('★ 当前精选','★ Featured'):tr('设为精选','Feature')}</button>}
@@ -173,7 +186,7 @@ export function StudioPlanner({view,send,english,locked,openOffice}:Props){
 
   {panel==='grid'&&<>
    <div class="m7-week-title">
-    <h4>🖥️ {tr('额定本地算力','Installed capacity')} · {view.localCapacity} U</h4>
+    <h4><GameGlyph name="mode-local" size={16}/> {tr('额定本地算力','Installed capacity')} · {view.localCapacity} U</h4>
     <span class="ui3-kpi-pill"
      data-tip={buildTipText({
       title:tr('机房热噪与 GLM 白噪音机制','Rack noise & GLM flow'),

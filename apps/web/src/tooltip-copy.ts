@@ -144,15 +144,65 @@ export interface StructuredTipInput {
  note?: string | undefined;
 }
 
+const EMOJI_TO_MONO: Readonly<Record<string, string>> = {
+ '⚡': '✦',
+ '😊': '♥',
+ '❤️': '♥',
+ '💝': '♥',
+ '⚠️': '!',
+ '📸': '◈',
+ '🔍': '◈',
+ '🖥️': '▪',
+ '☁️': '◌',
+ '🧪': '✦',
+ '🔒': '◈',
+ '🧠': '◈',
+ '📍': '◈',
+ '💣': '✦',
+ '🔥': '✦',
+ '🛡️': '◈',
+ '🧰': '◈',
+ '⚒️': '✦',
+ '🧭': '◈',
+ '🔧': '◈',
+ '💡': '✦',
+ '📜': '◈',
+ '📋': '◈',
+ '✉️': '◈',
+ '🎁': '◈',
+ '🍱': '◈',
+ '☕': '◈',
+ '✨': '✦',
+ '🎬': '▸',
+ '🏆': '★',
+ '🏅': '★'
+};
+
+/**
+ * Strips multi-color OS emoji codepoints & VS16 (`\uFE0F`) inside tooltip strings
+ * so `SmartTooltip` renders 100% unified monochrome game typography.
+ */
+export function sanitizeGameTypography(text: string): string {
+ let out = text;
+ for (const [emoji, mono] of Object.entries(EMOJI_TO_MONO)) {
+  if (out.includes(emoji)) out = out.split(emoji).join(mono);
+ }
+ return out.replace(/\uFE0F/g, '').replace(/[\u{1F300}-\u{1FAFF}]/gu, '◈');
+}
+
 /**
  * Serializes a structured RPG tooltip into `data-tip="Title[Tag]|line1\nline2\n---\nnote"`
  * consumed by `SmartTooltipHost`.
  */
 export function buildTipText(input: StructuredTipInput): string {
- const head = input.tag ? `${input.title}〔${input.tag}〕` : input.title;
- const bodyLines = (input.lines ?? []).filter((x): x is string => typeof x === 'string' && x.trim().length > 0);
+ const cleanTitle = sanitizeGameTypography(input.title);
+ const cleanTag = input.tag ? sanitizeGameTypography(input.tag) : undefined;
+ const head = cleanTag ? `${cleanTitle}〔${cleanTag}〕` : cleanTitle;
+ const bodyLines = (input.lines ?? [])
+  .filter((x): x is string => typeof x === 'string' && x.trim().length > 0)
+  .map(sanitizeGameTypography);
  if (input.note && input.note.trim().length > 0) {
-  bodyLines.push(`— ${input.note.trim()}`);
+  bodyLines.push(`— ${sanitizeGameTypography(input.note.trim())}`);
  }
  return bodyLines.length > 0 ? `${head}|${bodyLines.join('\n')}` : head;
 }

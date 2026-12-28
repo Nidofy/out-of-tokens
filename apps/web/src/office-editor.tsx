@@ -7,6 +7,7 @@ import type {GameView,GameSession} from 'oot-platform';
 import {slotPoint,officeCamera} from './office-scene-spec.js';
 import {resolveFurniturePreviewUrl} from './art/furniture-rig.js';
 import {Icon} from './icons.js';
+import {GameGlyph} from './game-glyphs.js';
 import {officeErrors} from './experience-ui-copy.js';
 import {buildTipText,formatCalendarSlot} from './tooltip-copy.js';
 
@@ -50,8 +51,8 @@ export function OfficeEditor({view,session,english,send,onPreview,close}:{view:G
      <h2><Icon name="decor"/> {tr('布置办公室','Arrange office')}</h2>
     </div>
     <div class="ui2-editor-meters">
-     <span>🖥️ {workCount}/{workMax}</span>
-     <span>📋 {meetCount}/{meetMax}</span>
+     <span><GameGlyph name="mode-local" size={15}/> {workCount}/{workMax}</span>
+     <span><GameGlyph name="board" size={15}/> {meetCount}/{meetMax}</span>
      <strong>¥{view.cash} − ¥{cost} = ¥{view.cash-cost}</strong>
     </div>
     <div class="button-row">
@@ -81,7 +82,7 @@ export function OfficeEditor({view,session,english,send,onPreview,close}:{view:G
        {jumpMove&&jumpMove.after!==null&&(
         <g>
          <rect x={p.x-92} y={p.y-134} width="184" height="24" rx="12" fill="#065f46" stroke="#6ee7b7" stroke-width="1.5"/>
-         <text x={p.x} y={p.y-117} text-anchor="middle" font-size="13" font-weight="800" fill="#ecfdf5">⚡ {formatCalendarSlot(jumpMove.after,english,view.absoluteSlot,{compact:true})}</text>
+         <text x={p.x} y={p.y-117} text-anchor="middle" font-size="13" font-weight="800" fill="#ecfdf5">✦ {formatCalendarSlot(jumpMove.after,english,view.absoluteSlot,{compact:true})}</text>
         </g>
        )}
        <rect x={p.x-95} y={p.y-28} width="190" height="24" rx="12" fill="#2e231be6" stroke={active?'#f5cf82':'#b8955e'} stroke-width="1.2"/>

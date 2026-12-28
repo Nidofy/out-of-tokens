@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "world-silicon-metro-map",
+      "category": "world",
+      "file": "world-silicon-metro-map.webp",
+      "width": 1280,
+      "height": 720,
+      "mode": "RGB",
+      "bytes": 167486,
+      "sha256": "d5d7e76742ec1636443e0d57d24aa1b3d01a3b9a3c7bc2ab65b87e740c473373",
+      "visiblePureBlackPixels": 0,
+      "mapPins": {
+        "book-house": {
+          "x": 0.18,
+          "y": 0.3,
+          "roofColor": "#B45309"
+        },
+        "tea-chain": {
+          "x": 0.34,
+          "y": 0.58,
+          "roofColor": "#15803D"
+        },
+        "museum": {
+          "x": 0.2,
+          "y": 0.74,
+          "roofColor": "#6D28D9"
+        },
+        "commons": {
+          "x": 0.54,
+          "y": 0.27,
+          "roofColor": "#0F766E"
+        },
+        "infra": {
+          "x": 0.77,
+          "y": 0.25,
+          "roofColor": "#0369A1"
+        },
+        "launch": {
+          "x": 0.81,
+          "y": 0.53,
+          "roofColor": "#4338CA"
+        },
+        "boutique": {
+          "x": 0.52,
+          "y": 0.7,
+          "roofColor": "#9A3412"
+        },
+        "budget": {
+          "x": 0.74,
+          "y": 0.77,
+          "roofColor": "#B91C1C"
+        },
+        "wrapper": {
+          "x": 0.39,
+          "y": 0.83,
+          "roofColor": "#92400E"
+        }
+      }
+    }
+  ]
+}

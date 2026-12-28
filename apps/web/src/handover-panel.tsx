@@ -5,6 +5,8 @@ import {resolveAvatarArt} from './art/portrait-resolver.js';
 import {names} from './presentation.js';
 import {resolveReasonCopy} from './experience-ui-copy.js';
 import {buildTipText,formatCalendarSlot} from './tooltip-copy.js';
+import {GameGlyph} from './game-glyphs.js';
+import type {GameGlyphName} from './game-glyphs.js';
 import type {WorkbenchProps} from './commission-workbench.js';
 import './handover.css';
 
@@ -34,17 +36,17 @@ export function RoutePicker({job,english,locked,route,choose}:Props){
                     `${t('拆雷悬赏池','Bounty pool')}: ${cashExact(h.bountyPool)}`
                 ],
                 note:t('首次确认派遣即锁定路线与队伍','First dispatch locks route and squad')
-            })}>📐 {Math.round(h.ratio*100)}% · {t('底子','Base')} {h.baseline}</span>
+            })}><GameGlyph name="ruler" size={14}/> {Math.round(h.ratio*100)}% · {t('底子','Base')} {h.baseline}</span>
             <span class="ui3-kpi-pill is-reward" data-tip={buildTipText({
                 title:t('拆雷额外悬赏','Hazard disarm bounty'),
                 lines:[`${t('悬赏上限','Total bounty')}: +${cashExact(h.bountyPool)}`],
                 note:t('安排审校或封版前深扫即可拆雷领赏','Assign a reviewer or run a pre-seal deep scan to claim')
-            })}>💣 +{cash(h.bountyPool)}</span>
+            })}><GameGlyph name="hazard" size={14}/> +{cash(h.bountyPool)}</span>
         </div>
         <div class="audit-grid">
             <button type="button" disabled={locked} aria-pressed={route==='audit'}
                 data-tip={buildTipText({
-                    title:t('🛡️ 审计并继承进度','🛡️ Audit & inherit'),
+                    title:t('审计并继承进度','Audit & inherit'),
                     tag:`${Math.round(h.ratio*100)}%`,
                     lines:[
                         `${t('仅需补完','Remaining work')}: ${Math.max(1,Math.round(job.work*(1-h.ratio)))} WP`,
@@ -53,12 +55,12 @@ export function RoutePicker({job,english,locked,route,choose}:Props){
                     note:t('带审校可边做边拆雷；完工封版前还可留 1 时段停机深扫','Reviewer disarms during work; optional 1-period deep scan before sealing')
                 })}
                 onClick={()=>choose('audit')}>
-                <b>🛡️ {t('审计深扫','Audit')}</b>
+                <b><GameGlyph name="shield" size={15}/> {t('审计深扫','Audit')}</b>
                 <span>{t('继承','Inherit')} {Math.round(h.ratio*100)}%</span>
             </button>
             <button type="button" disabled={locked} aria-pressed={route==='rewrite'}
                 data-tip={buildTipText({
-                    title:t('✨ 从零干净重写','✨ Clean rewrite'),
+                    title:t('从零干净重写','Clean rewrite'),
                     tag:`${job.work} WP`,
                     lines:[
                         t('彻底清除一切前任暗雷与历史包袱','Eliminates all inherited hazards & tech debt'),
@@ -66,7 +68,7 @@ export function RoutePicker({job,english,locked,route,choose}:Props){
                     ]
                 })}
                 onClick={()=>choose('rewrite')}>
-                <b>✨ {t('干净重写','Rewrite')}</b>
+                <b><GameGlyph name="stage-prism" size={15}/> {t('干净重写','Rewrite')}</b>
                 <span>{job.work} WP · +25%</span>
             </button>
         </div>
@@ -81,7 +83,7 @@ function TicketStub({
     const t=copy(en);
     const finishLabel=formatCalendarSlot(bill.finish,en,currentSlot,{compact:true});
     return <button type="button" disabled={disabled} onClick={onClick}
-        class={`ui3-ticket-card ${bill.residual?'is-risk':'is-safe'}`}
+        class={`ui3-ticket-card ui4-perforated-ticket ${bill.residual?'is-risk':'is-safe'}`}
         data-alert={bill.residual}
         data-tip={buildTipText({
             title:scan?t('🛡️ 停机深扫 1 时段后交单','🛡️ Deep scan 1 period & deliver'):t('⚠️ 立即封版直交','⚠️ Seal & ship immediately'),
@@ -97,7 +99,7 @@ function TicketStub({
                 ?t('! 残留未拆暗雷，1–1.5 周内 100% 引爆高危 SLA 抢修事故','! Uncleaned hazard guarantees a critical SLA incident in 1–1.5 weeks')
                 :t('✓ 隐患 100% 肃清，无后续爆雷风险','✓ All hazards cleared — zero post-delivery incident risk')
         })}>
-        <span>{scan?`🛡️ ${t('深扫交单','Deep scan')}`:`⚠️ ${t('现在直交','Seal now')}`}</span>
+        <span><GameGlyph name={scan?'shield':'warning'} size={15}/> {scan?t('深扫交单','Deep scan'):t('现在直交','Seal now')}</span>
         <strong>{cash(bill.base.total)}</strong>
         <small>{finishLabel} · {bill.residual?t('! 必爆雷','! Hazard'):t('✓ 已清雷','✓ Safe')}</small>
     </button>;
@@ -116,7 +118,7 @@ function ScanDesk({view,job,english:en,locked,send,close,closePanel,messages}:Pr
     if(h.pending){
         const scanWhen=formatCalendarSlot(h.pending.slot,en,curSlot,{compact:true});
         const doneWhen=formatCalendarSlot(h.pending.bill.finish,en,curSlot,{compact:true});
-        return <p class="audit-booked">🛡️ {t('已约深扫','Scan booked')} · {names[h.pending.character]} · {scanWhen} ➔ {doneWhen}</p>;
+        return <p class="audit-booked"><GameGlyph name="shield" size={15}/> {t('已约深扫','Scan booked')} · {names[h.pending.character]} · {scanWhen} ➔ {doneWhen}</p>;
     }
     return <>
         <div class="ui3-operator-strip" role="radiogroup" aria-label={t('深扫人选','Scan operator')}>
@@ -138,7 +140,7 @@ function ScanDesk({view,job,english:en,locked,send,close,closePanel,messages}:Pr
                     })}>
                     <img src={resolveAvatarArt(artId)} alt=""/>
                     <span>{r.character==='bluewhale_flash'?'Flash':names[r.character]??r.character}</span>
-                    <small>{r.mode==='local'?'🖥️':'☁️'} {r.bill?`${r.units}${r.mode==='local'?'U':'T'}`:'✕'}</small>
+                    <small><GameGlyph name={r.mode==='local'?'mode-local':'mode-cloud'} size={13}/> {r.bill?`${r.units}${r.mode==='local'?'U':'T'}`:'✕'}</small>
                 </button>;
             })}
         </div>
@@ -155,7 +157,7 @@ function ScanDesk({view,job,english:en,locked,send,close,closePanel,messages}:Pr
                     ]
                 })}
                 onClick={()=>void send({type:'overtime',character:choice.character})}>
-                🌙 {t('今晚加班深扫','Overtime scan')} · {formatCalendarSlot(choice.overtime.bill.finish,en,curSlot,{compact:true})} ({cash(choice.overtime.bill.base.total)})
+                <GameGlyph name="moon" size={14}/> {t('今晚加班深扫','Overtime scan')} · {formatCalendarSlot(choice.overtime.bill.finish,en,curSlot,{compact:true})} ({cash(choice.overtime.bill.base.total)})
             </button>
         </div>}
 
@@ -172,7 +174,7 @@ function ScanDesk({view,job,english:en,locked,send,close,closePanel,messages}:Pr
                             `${t('最晚宽限期','Grace limit')}: ${formatCalendarSlot(h.last,en,curSlot,{compact:true})}`
                         ]
                     })}>
-                    <span>🛡️ {t('深扫受限','Scan blocked')}</span>
+                    <span><GameGlyph name="shield" size={14}/> {t('深扫受限','Scan blocked')}</span>
                     <small>{choice?reason(choice.error):'—'}</small>
                     <small>{formatCalendarSlot(h.last,en,curSlot,{compact:true})}</small>
                 </div>
@@ -186,6 +188,7 @@ function Receipt({job,english}:{job:Job;english:boolean}){
     if(!['review','delivered'].includes(job.status))return null;
     const bounty=h.kind==='legacy'?h.bounty:0;
     const netTotal=b.net+b.advance+bounty-h.cost.electricity-h.cost.fee;
+    const receiptGlyph:GameGlyphName=h.kind==='legacy'?(h.route==='audit'?'shield':'stage-prism'):'flame';
     return <article class="handover-receipt" data-tier={b.tier}
         data-tip={buildTipText({
             title:t('专项结算流水拆解','Handover net breakdown'),
@@ -199,7 +202,7 @@ function Receipt({job,english}:{job:Job;english:boolean}){
             ]
         })}>
         <div>
-            <b>{h.kind==='legacy'?h.route==='audit'?t('🛡️ 审计结案','🛡️ Audited'):t('✨ 重写结案','✨ Rewritten'):t('🔥 抢救结案','🔥 Rescued')} · {job.quality}</b>
+            <b><GameGlyph name={receiptGlyph} size={15}/> {h.kind==='legacy'?h.route==='audit'?t('审计结案','Audited'):t('重写结案','Rewritten'):t('抢救结案','Rescued')} · {job.quality}</b>
             <strong>{t('净得','Net')} {cashExact(netTotal)}</strong>
         </div>
     </article>;
@@ -212,7 +215,7 @@ export function HandoverPanel(props:Props){
     const stay=()=>void send({type:'assign',job:job.id,team:job.team}).then(ok=>{if(ok){close();closePanel();}});
 
     if(h.kind==='rescue'){
-        const icon=h.hotspot==='loop'?'⚙️':h.hotspot==='retry'?'⚡':'🔥';
+        const rescueGlyph:GameGlyphName=h.hotspot==='loop'?'role-worker':h.hotspot==='retry'?'bolt':'flame';
         const titleText=h.hotspot==='loop'
             ?t('紧密死循环（宜换快手冲刺）','Tight loop (swap fast coder)')
             :h.hotspot==='retry'
@@ -224,7 +227,7 @@ export function HandoverPanel(props:Props){
             <Receipt job={job} english={english}/>
             <div class="ui3-flame-gauge"
                 data-tip={buildTipText({
-                    title:t('🔥 25% 火焰图提速码表','🔥 25% Flame-Graph Speedometer'),
+                    title:t('25% 火焰图提速码表','25% Flame-Graph Speedometer'),
                     tag:`${h.speedup}×`,
                     lines:[
                         `${t('< 1.8×', '< 1.8×')}: ${t('不及格违约','Fails inspection')}`,
@@ -238,11 +241,11 @@ export function HandoverPanel(props:Props){
                             :t('跨过 25% 进度停驻揭晓瓶颈；未带负责人/审校/监控封顶 2.2×','Pauses at 25% to reveal bottleneck; untraced runs cap at 2.2×')
                 })}>
                 <div>
-                    <b>{icon} {titleText}</b>
+                    <b><GameGlyph name={rescueGlyph} size={16}/> {titleText}</b>
                 </div>
                 <span class="ui3-flame-dial">{h.speedup}×</span>
             </div>
-            {job.status==='hotspot'&&<button type="button" class="primary" disabled={locked} onClick={stay}>🛡️ {t('原班继续推进','Keep current crew')}</button>}
+            {job.status==='hotspot'&&<button type="button" class="primary" disabled={locked} onClick={stay}><GameGlyph name="shield" size={15}/> {t('原班继续推进','Keep current crew')}</button>}
         </section>;
     }
 
@@ -257,18 +260,18 @@ export function HandoverPanel(props:Props){
         <Receipt job={job} english={english}/>
         <div class="ui3-blueprint-wrap">
             <div class="ui3-blueprint-head">
-                <span>📐 {totalPct}% · {h.route==='audit'?`${t('底子','Base')} ${h.baseline}`:t('全新重写','Clean rewrite')}</span>
+                <span><GameGlyph name="ruler" size={14}/> {totalPct}% · {h.route==='audit'?`${t('底子','Base')} ${h.baseline}`:t('全新重写','Clean rewrite')}</span>
                 <span class={`ui3-kpi-pill ${h.warning?'is-mine':'is-safe'}`}
                     data-tip={buildTipText({
-                        title:h.warning?t('⚠️ 仍有交接暗雷未拆','⚠️ Uncleaned legacy hazard'):t('✓ 隐患状态安全','✓ No active hazards'),
+                        title:h.warning?t('仍有交接暗雷未拆','Uncleaned legacy hazard'):t('✓ 隐患状态安全','✓ No active hazards'),
                         lines:[
                             h.details?`${t('拆雷进度','Disarmed')}: ${h.details.cleared} / ${h.details.total}`:null,
                             h.bounty>0?`${t('已获悬赏','Earned bounty')}: +${cashExact(h.bounty)}`:null,
-                            ...(h.details?.hazards.map(r=>`💣 ${t(r.name,r.nameEn)} (+${cashExact(r.bounty)})`)??[])
+                            ...(h.details?.hazards.map(r=>`✦ ${t(r.name,r.nameEn)} (+${cashExact(r.bounty)})`)??[])
                         ],
                         note:h.warning?t('若带雷强行交单，1–1.5 周内必爆高危 SLA 事故','Shipping with active mines triggers a critical SLA outage in 1–1.5 weeks'):undefined
                     })}>
-                    {h.warning?`💣 ×${Math.max(1,remainMines)}`:`🛡️ ${t('安全','Clear')}`}
+                    {h.warning?<><GameGlyph name="hazard" size={14}/> ×{Math.max(1,remainMines)}</>:<><GameGlyph name="shield" size={14}/> {t('安全','Clear')}</>}
                 </span>
             </div>
             <div class="ui3-blueprint-track">
@@ -284,7 +287,7 @@ export function HandoverPanel(props:Props){
                     </div>
                 )}
                 <div class="ui3-blueprint-ours" style={{width:`${ourPct}%`}}/>
-                {h.warning&&<span class="ui3-mine-pin" style={{left:`${Math.min(92,Math.max(18,legacyPct-6))}%`}}>💣</span>}
+                {h.warning&&<span class="ui3-mine-pin" style={{left:`${Math.min(92,Math.max(18,legacyPct-6))}%`}}><GameGlyph name="hazard" size={13}/></span>}
             </div>
         </div>
 

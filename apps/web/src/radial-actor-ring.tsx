@@ -7,9 +7,10 @@ import { partnerAvailability } from './partner-state.js';
 import { names } from './presentation.js';
 import { buildTipText } from './tooltip-copy.js';
 import { describeActivityPreview } from './experience-adapter.js';
+import { GameGlyph } from './game-glyphs.js';
 
 /**
- * Petit Planet / 星布谷地–inspired 3-icon in-place Radial Actor Ring (`💬 / 🍱 / ✨`).
+ * Petit Planet / 星布谷地–inspired 3-icon in-place Radial Actor Ring (Chat / Bento / Stage).
  * Zero permanent button text — full cost & gain breakdown lives inside `SmartTooltip`.
  */
 export function RadialActorRing({
@@ -116,7 +117,7 @@ export function RadialActorRing({
       onChat(actorId);
      }}
     >
-     💬
+     <GameGlyph name="chat-letter" size={22} />
     </button>
 
     <button
@@ -160,7 +161,7 @@ export function RadialActorRing({
       else if (quickGift) onGift(actorId, quickGift);
      }}
     >
-     🍱
+     <GameGlyph name="bento" size={22} />
     </button>
 
     <button
@@ -179,7 +180,7 @@ export function RadialActorRing({
       onOpenStage(actorId);
      }}
     >
-     ✨
+     <GameGlyph name="stage-prism" size={22} />
     </button>
    </div>
   </div>

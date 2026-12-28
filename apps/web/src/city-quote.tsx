@@ -1,4 +1,5 @@
 import type {CityPreview,CityTenderView} from 'oot-platform';
+import {GameGlyph} from './game-glyphs.js';
 import {buildTipText,formatDiscountPermille,formatDiscountRangePermille} from './tooltip-copy.js';
 
 type Props={
@@ -62,7 +63,7 @@ export function QuoteControls({english,row,price,locked,quote,onChange}:Props){
                 <b data-price-output>{formatDiscountPermille(price,english)}</b>
                 <strong>{money(quote.feeCents)}</strong>
             </div>
-            {quote.belowLow&&<small class="metro-warn">⚠️ {tr('低于参考线，折损可信度','Below low line — lowers credibility')}</small>}
+            {quote.belowLow&&<small class="metro-warn"><GameGlyph name="warning" size={13}/> {tr('低于参考线，折损可信度','Below low line — lowers credibility')}</small>}
         </div>}
     </fieldset>;
 }

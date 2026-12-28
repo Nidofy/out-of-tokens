@@ -7,6 +7,7 @@ import {resolveAvatarArt} from './art/portrait-resolver.js';
 import {storyClientArt} from './story-art.js';
 import {stampSealCrestArt} from './generated-art.js';
 import {Icon} from './icons.js';
+import {GameGlyph} from './game-glyphs.js';
 import {hasReasonCopy,resolveReasonCopy} from './experience-ui-copy.js';
 import {
     buildTipText,
@@ -181,6 +182,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
     const [error,fail]=useState('');
     const [changedBid,setChangedBid]=useState<string|null>(null);
     const [justSignedId,setJustSignedId]=useState<string|null>(null);
+    const [hearingBriefPeek,setHearingBriefPeek]=useState(false);
     const region=useRef<HTMLDivElement>(null),posting=useRef(false),last=useRef(initialTenderId??'');
     const t=city.tenders.find(row=>row.tenderId===selected);
     const when=(s:number,includeDelta=false)=>formatCalendarSlot(s,english,city.slot,{compact:true,includeDelta});
@@ -203,7 +205,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                 origin?.hasAttribute('data-highlight')?'highlight':origin?.hasAttribute('data-lead-answer')?'lead':'tasks';
             rememberDirectory();
         }
-        ask(null);setChangedBid(null);setJustSignedId(null);setSelected(id);fail('');
+        ask(null);setChangedBid(null);setJustSignedId(null);setHearingBriefPeek(false);setSelected(id);fail('');
     };
     const cancel=()=>{restoreConfirm.current=confirm;ask(null);};
     const request=(action:NonNullable<typeof confirm>)=>{rememberDirectory();ask(action);};
@@ -326,7 +328,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                 <header class="metro-hero">
                     <div class="metro-hero-title"><h2 data-heading tabIndex={-1}>{tr('机构名册简表','Compact Directory')}</h2></div>
                     <button type="button" class="ui3-metro-list-switch" data-directory-mode="panorama" onClick={()=>setMode('panorama')}>
-                        🗺️ {tr('水彩沙盘','Panorama')}
+                        <GameGlyph name="map" size={15}/> {tr('水彩沙盘','Panorama')}
                     </button>
                 </header>
                 <CityDigest view={view} city={city} english={english} title={L} open={choose}/>
@@ -455,14 +457,14 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                         aria-pressed={draft[field]===m}
                         disabled={locked||(localOnly&&m==='cloud')}
                         onClick={()=>change({[field]:m})}>
-                        {m==='local'?`🖥️ ${tr('本地','Local')}`:`☁️ ${tr('云端','Cloud')}`}
+                        <GameGlyph name={m==='local'?'mode-local':'mode-cloud'} size={14}/> {m==='local'?tr('本地','Local'):tr('云端','Cloud')}
                     </button>
                 ))}
             </div>
         );
 
         const preview=(p:CityPreview)=><div class="metro-plan">
-            {p.costs.map(x=><small key={x.actorId}>{person(x.actorId??'')} · ⚡−{x.amount}</small>)}
+            {p.costs.map(x=><small key={x.actorId}>{person(x.actorId??'')} · ✦−{x.amount}</small>)}
             {p.constraints.map((f,i)=><small class="metro-warn" key={i}>{L(f.reason)} {f.actorId&&person(f.actorId)} {f.amount}{f.unit==='quota'?' T':f.unit==='capacity'?' U':''}</small>)}
         </div>;
 
@@ -539,17 +541,23 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
             <header class="metro-hero">
                 <div class="metro-hero-lead"><OrgEmblem id={row.orgId} size="md"/><div><small>{L(row.orgId)} · {L(row.kind)}{!receipt&&' · '+L(row.status)}</small><h2 tabIndex={-1} data-heading>{L(row.templateId)}</h2></div></div>
                 <div class="metro-hero-meta">
-                    <b>📐 {heroWP} WP</b>
-                    {hearing?<small>🕒 {when(hearing.autoWrittenAt,true)}</small>:contract?.status==='offered'&&contract.offerUntil!==undefined?<small>🕒 {when(contract.offerUntil,true)}</small>:!receipt&&<small>🕒 {when(row.lastSubmitSlot,true)}</small>}
+                    <b><GameGlyph name="ruler" size={14}/> {heroWP} WP</b>
+                    {hearing?<small><GameGlyph name="clock" size={13}/> {when(hearing.autoWrittenAt,true)}</small>:contract?.status==='offered'&&contract.offerUntil!==undefined?<small><GameGlyph name="clock" size={13}/> {when(contract.offerUntil,true)}</small>:!receipt&&<small><GameGlyph name="clock" size={13}/> {when(row.lastSubmitSlot,true)}</small>}
                 </div>
             </header>
 
-            {/* Module 6.1: Full Dual-Portrait S6 Hearing Negotiation Theater */}
+            {/* Module 6.1 & UI 4.0 Craft 4: Frameless Widescreen 60% Dual-Portrait S6 Hearing Theater */}
             {hearing&&(
                 <section class="metro-sheet metro-main">
                     <NegotiationTheater
                         view={view}
                         english={english}
+                        variant={hearingBriefPeek?'embedded':'cinematic'}
+                        eyebrow={`${tr('算力城路演答辩','SILICON METRO HEARING')} · ${hearing.round}/${hearing.maxRounds}`}
+                        title={`${L(row.orgId)} · ${L(row.templateId)}`}
+                        onClose={!hearingBriefPeek?()=>setHearingBriefPeek(true):undefined}
+                        closeLabel={tr('查看标书明细 (Esc)','Inspect brief (Esc)')}
+                        onExpandCinematic={hearingBriefPeek?()=>setHearingBriefPeek(false):undefined}
                         leftAvatarSrc={seal}
                         leftSpeakerName={L(row.orgId)}
                         leftRoleBadge={`${tr('答辩','Round')} ${hearing.round}/${hearing.maxRounds} · ${when(hearing.autoWrittenAt,true)}`}
@@ -582,12 +590,12 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                                         ?'happy'
                                         :'focused';
                             const badge=s
-                                ?`${s.totalWP} WP · D ${signed(s.scoreDelta??0)}${s.canSignNow===false?' ⚠️':' ✓'}`
+                                ?`${s.totalWP} WP · D ${signed(s.scoreDelta??0)}${s.canSignNow===false?' !':' ✓'}`
                                 :optionId==='written'?tr('维持原约','Keep terms'):'—';
                             return {
                                 id:optionId,
                                 dataAnswer:optionId,
-                                dialogue:`💬 「${L(optionId)}」`,
+                                dialogue:`「${L(optionId)}」`,
                                 mood:optMood,
                                 moodLabel:optMood==='happy'?tr('胸有成竹','Strong'):optMood==='flustered'?tr('超载劝阻','Risky'):tr('稳妥陈述','Steady'),
                                 badgeText:badge,
@@ -626,16 +634,16 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                                     row.kind==='public'?`${tr('意向报价带','Soft range')}: ${formatDiscountRangePermille(row.priceRangePermille[0],row.priceRangePermille[1],english)}`:null
                                 ]
                             })}>
-                            💰 {money(Math.round(row.rawRewardCents*row.ruleFactorPermille/1000))} ({formatDiscountPermille(row.ruleFactorPermille,english)})
+                            <GameGlyph name="coin" size={14}/> {money(Math.round(row.rawRewardCents*row.ruleFactorPermille/1000))} ({formatDiscountPermille(row.ruleFactorPermille,english)})
                         </span>
                         {row.kind==='public'&&(
                             <span class="ui3-kpi-pill">
-                                📊 {formatDiscountRangePermille(row.priceRangePermille[0],row.priceRangePermille[1],english)}
+                                <GameGlyph name="board" size={14}/> {formatDiscountRangePermille(row.priceRangePermille[0],row.priceRangePermille[1],english)}
                             </span>
                         )}
                         {row.workSlots!==undefined&&(
                             <span class="ui3-kpi-pill">
-                                🕒 {row.phaseWP.length}×{formatSlotDuration(row.workSlots,english)}
+                                <GameGlyph name="clock" size={14}/> {row.phaseWP.length}×{formatSlotDuration(row.workSlots,english)}
                             </span>
                         )}
                     </div>
@@ -661,17 +669,17 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                         {actorPicker('scout',tr('派出伙伴','Researcher'))}
                         {timing&&intel.legal&&(
                             <small class="ui3-kpi-pill">
-                                🔍 {when(timing.reportAt)} · {tr('余','Left')} {formatSlotDuration(timing.remainingWorkSlots,english)}
+                                <GameGlyph name="role-reviewer" size={13}/> {when(timing.reportAt)} · {tr('余','Left')} {formatSlotDuration(timing.remainingWorkSlots,english)}
                                 {timing.earliestReadySlot!==null&&` ➔ ${when(timing.earliestReadySlot)}`}
                             </small>
                         )}
                         {preview(intel)}
                         <button type="button" data-act="scout" disabled={locked||!intel.legal} onClick={()=>void run({...cmd,action:'scout',...scoutArgs})}>
-                            🔍 {focus==='tech-dd'?tr('派出尽调','Send scout'):L(focus)}
+                            <GameGlyph name="role-reviewer" size={14}/> {focus==='tech-dd'?tr('派出尽调','Send scout'):L(focus)}
                         </button>
                     </div>}
 
-                    {city.deployments.filter(x=>x.tenderId===id).map(x=><p key={x.id}>🔍 {person(x.actorId)} · {L(x.focus)} · {when(x.until,true)}</p>)}
+                    {city.deployments.filter(x=>x.tenderId===id).map(x=><p key={x.id}><GameGlyph name="role-reviewer" size={13}/> {person(x.actorId)} · {L(x.focus)} · {when(x.until,true)}</p>)}
                     {reports.map(report=>(
                         <aside key={report.id} data-report={report.kind} class={report.expired?'metro-old':'metro-report'}>
                             <h3>{L(report.kind)} · {person(report.sourceActorId??'')}</h3>
@@ -742,15 +750,15 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                                 hint?`${L(hint.id)}: ${software} (${hint.researched?tr('已研发','Ready'):tr('待研发','Needed')}) · Q ≥ ${hint.pass}`:null
                             ]
                         })}>
-                        <span class="ui3-kpi-pill">🖥️ {view.localCapacity}U · ☁️ {view.quota+view.purchased}T</span>
-                        {current?.targetWP!==undefined&&<span class="ui3-kpi-pill" data-demo-target>📐 {current.targetWP} WP</span>}
+                        <span class="ui3-kpi-pill"><GameGlyph name="mode-local" size={14}/> {view.localCapacity}U · <GameGlyph name="mode-cloud" size={14}/> {view.quota+view.purchased}T</span>
+                        {current?.targetWP!==undefined&&<span class="ui3-kpi-pill" data-demo-target><GameGlyph name="ruler" size={14}/> {current.targetWP} WP</span>}
                         {current?.savedWP&&<span class="ui3-kpi-pill is-safe" data-saved-wp>−{current.savedWP} WP</span>}
                     </div>
                     <div class="metro-work-summary" aria-live="polite">
                         <p>{tr('单人','Solo')} · {forecast(one)}</p>
                         {pair&&<p>{tr('双人','Pair')} (+{person(pair)}) · {forecast(two)}</p>}
                     </div>
-                    {skippedMember&&<p class="metro-warn" data-preempt-warn={skippedMember}>⚠️ {person(skippedMember)} {tr('单时段可完，后顺位可能 0 产出','may contribute 0 WP in 1-period sprint')}</p>}
+                    {skippedMember&&<p class="metro-warn" data-preempt-warn={skippedMember}><GameGlyph name="warning" size={13}/> {person(skippedMember)} {tr('单时段可完，后顺位可能 0 产出','may contribute 0 WP in 1-period sprint')}</p>}
                     {current&&preview(current)}
                     <button type="button" class="primary" data-act="start-demo" disabled={locked||!current?.legal} onClick={()=>void run({...cmd,action:'start-demo',...demo})}>▷ {tr('确认制作样机','Start demo')}</button>
                 </section>}
@@ -768,7 +776,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                             return <small data-kit-grade data-qualified={String(hint.qualified)}>{L(hint.id)} · Q {hint.rawQuality}/{hint.pass} · {hint.qualified?tr('✓ 可留存','✓ Retainable'):unmet.join(' · ')}</small>;
                         })()}
                         {row.asset?.savedWP&&<p data-kit-debit>{L(row.asset.id)} · −{row.asset.savedWP} WP · {row.asset.usedAt===undefined?tr('未扣次','Unused'):when(row.asset.usedAt)} · {tr('余 ','Left ')}{row.asset.remaining}</p>}
-                        {row.partners&&!row.duoReply&&<p data-partners={row.partners.id}>🔗 {row.partners.actors.map(a=>person(a.actorId)).join(' + ')}</p>}
+                        {row.partners&&!row.duoReply&&<p data-partners={row.partners.id}><GameGlyph name="link" size={13}/> {row.partners.actors.map(a=>person(a.actorId)).join(' + ')}</p>}
                         {row.duoReply&&<div class="metro-letter-body" data-partner-spoke>
                             <CrewPortrait view={view} id={row.duoReply.actorId} mood="happy"/>
                             <div><b>{person(row.duoReply.actorId)} · #{row.duoReply.round} · D +1</b><p>{L(row.duoReply.key)}</p></div>
@@ -794,7 +802,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                     </div>
                     {receipt.outcome==='not-selected'&&receipt.actionableKeys[0]&&<p>{tr('复盘建议 · ','Next time · ')}{L(receipt.actionableKeys[0])}</p>}
                     <small>{personSlots(receipt.cost.actorSlots)} · {money(receipt.cost.spentCents)} · {receipt.cost.quotaUsed} T</small>
-                    {receipt.outcome==='signed'&&<p>💰 {tr('实收预付','Advance received')} {money(receipt.advanceCents)}</p>}
+                    {receipt.outcome==='signed'&&<p><GameGlyph name="coin" size={14}/> {tr('实收预付','Advance received')} {money(receipt.advanceCents)}</p>}
                     {receipt.trustDelta!==undefined&&<p>♥ {L('T')} {signed(receipt.trustDelta)}</p>}
                     {receipt.reusable.map(x=><small key={x.id} data-earned={x.id}>✦ {x.kind==='evidence'?tr('能力证明','Verified proof'):L(x.id)}</small>)}
                     {receipt.outcome==='failed'&&<p>{L(letter+'.failed')}</p>}
@@ -814,10 +822,10 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                     {row.sourceStudio&&<p>{tr('接力来源','Hand-off')} · {L(row.sourceStudio)} ({contract.shareWP.taken}/{contract.shareWP.total} WP)</p>}
                     <p>{L(contract.orgId)} · {L(contract.sourceKind)} · {formatDiscountPermille(contract.pricePermille,english)}</p>
                     {source&&<p>{L(source.templateId)}{contract.sourcePhase!==undefined&&` · #${contract.sourcePhase+1}`}</p>}
-                    <p>{tr('签约预付','Deposit')} {formatRatioPermille(contract.advancePermille)}{contract.localOnly?` · 🔒 ${tr('全程本地','Local only')}`:''}</p>
-                    {contract.offerUntil!==undefined&&contract.status==='offered'&&<b>🕒 {tr('签约截止 · ','Sign by ')}{when(contract.offerUntil,true)}</b>}
+                    <p>{tr('签约预付','Deposit')} {formatRatioPermille(contract.advancePermille)}{contract.localOnly?` · ◈ ${tr('全程本地','Local only')}`:''}</p>
+                    {contract.offerUntil!==undefined&&contract.status==='offered'&&<b><GameGlyph name="clock" size={13}/> {tr('签约截止 · ','Sign by ')}{when(contract.offerUntil,true)}</b>}
                     {contract.scopeAssetId&&contract.status!=='offered'&&<p data-kit-signed>{L(contract.scopeAssetId)}</p>}
-                    {contract.deadline!==undefined&&<p>🕒 {tr('交付截止 · ','Due ')}{when(contract.deadline,true)}</p>}
+                    {contract.deadline!==undefined&&<p><GameGlyph name="clock" size={13}/> {tr('交付截止 · ','Due ')}{when(contract.deadline,true)}</p>}
                     {contract.phases.map(p=><section key={p.index} class="metro-phase" data-phase={p.index} data-status={p.status}
                         data-tip={buildTipText({
                             title:`${tr('第','Phase ')}${p.index+1}${tr('期条款',' terms')}`,
@@ -842,7 +850,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                     </section>)}
                     {signPlan&&<>{terms(signPlan)}
                         <div class="button-row">
-                            <button type="button" class="primary" data-act="confirm-contract" disabled={locked||!signPlan.legal||!signPlan.signability?.canSignNow} onClick={()=>void run({...cmd,action:'confirm-contract'})}>💮 {tr('落印签约','Sign contract')}</button>
+                            <button type="button" class="primary" data-act="confirm-contract" disabled={locked||!signPlan.legal||!signPlan.signability?.canSignNow} onClick={()=>void run({...cmd,action:'confirm-contract'})}><GameGlyph name="seal" size={15}/> {tr('落印签约','Sign contract')}</button>
                             <button type="button" disabled={locked} data-request="decline-contract" onClick={()=>request('decline-contract')}>{tr('拒签','Decline')}</button>
                         </div>
                     </>}
@@ -883,7 +891,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                         data-tip={urgentReviewId?buildTipText({title:tr('有即将逾期待验收委托','Urgent review pending'),note:tr('直接推进将触发违约结算','Advancing now breaches due review job')}):undefined}
                         disabled={locked} onClick={()=>void run({type:'advance'})}><Icon name="play"/><span>{tr('下一时段','Next')}</span></button>
                 </nav>
-                {urgentReviewId&&<div class="metro-urgent-review" role="alert"><span>⚠️ {tr('有待验收委托即将逾期','Review job due now')}</span><button type="button" class="primary" onClick={()=>assign(urgentReviewId)}>{tr('先验收','Review')}</button></div>}
+                {urgentReviewId&&<div class="metro-urgent-review" role="alert"><span><GameGlyph name="warning" size={14}/> {tr('有待验收委托即将逾期','Review job due now')}</span><button type="button" class="primary" onClick={()=>assign(urgentReviewId)}>{tr('先验收','Review')}</button></div>}
                 <div role="status" aria-live="polite">{error||(changedBid?tr('✓ 报价已更新','✓ Bid updated'):'')}</div>
                 {warning&&<button type="button" class="metro-warn" onClick={openSaves}>{tr('保存告警 · 查看存档','Save alert · Open saves')}</button>}
                 {t?detail(t):directory}

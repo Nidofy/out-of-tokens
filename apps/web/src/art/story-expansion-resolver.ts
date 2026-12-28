@@ -70,6 +70,24 @@ export function resolveTownMapBackdropArt(legacyOverride?:boolean):string|null{
  return isLegacy?null:worldTownMapArt;
 }
 
+export const SILICON_METRO_MAP_PINS:Readonly<Record<string,{x:number;y:number;roofColor:string}>>={
+ 'book-house':{x:0.18,y:0.30,roofColor:'#B45309'},
+ 'tea-chain':{x:0.34,y:0.58,roofColor:'#15803D'},
+ museum:{x:0.20,y:0.74,roofColor:'#6D28D9'},
+ commons:{x:0.54,y:0.27,roofColor:'#0F766E'},
+ infra:{x:0.77,y:0.25,roofColor:'#0369A1'},
+ launch:{x:0.81,y:0.53,roofColor:'#4338CA'},
+ boutique:{x:0.52,y:0.70,roofColor:'#9A3412'},
+ budget:{x:0.74,y:0.77,roofColor:'#B91C1C'},
+ wrapper:{x:0.39,y:0.83,roofColor:'#92400E'}
+};
+
+/** Art-Batch 20 is on demand. Legacy mode keeps the built-in district diorama. */
+export function resolveSiliconMetroBackdropArt(legacyOverride?:boolean):string|null{
+ const isLegacy=legacyOverride??isLegacyStoryFallbackActive();
+ return isLegacy?null:'./art/ui4/world-silicon-metro-map.webp';
+}
+
 /**
  * Resolves either frozen Art-Batch 7 experience slots or Art-Batch 14 expansion outcome/vignette slots.
  */

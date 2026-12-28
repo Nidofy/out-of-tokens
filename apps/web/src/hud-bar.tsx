@@ -2,6 +2,7 @@ import type {RefObject} from 'preact';
 import {useLayoutEffect,useMemo,useRef,useState} from 'preact/hooks';
 import type {GameView} from 'oot-platform';
 import {Icon} from './icons.js';
+import {GameGlyph} from './game-glyphs.js';
 import {PeriodClockIcon,PeriodDots} from './ornaments.js';
 import type {HubPanel} from './ui2-logic.js';
 import type {FormattedAdvanceInfo} from './experience-adapter.js';
@@ -142,7 +143,7 @@ export function HudBar(props:HudBarProps){
       onClick={()=>cbRef.current.onOpenStudioFinance()}
      >
       {view.liquidCash<0?<Icon name="warning"/>:<Icon name="wallet"/>}
-      <span>¥{view.cash.toFixed(0)}</span>
+      <span class="ui4-display-numeral is-gold">¥{view.cash.toFixed(0)}</span>
      </button>
 
      <button
@@ -211,12 +212,12 @@ export function HudBar(props:HudBarProps){
       aria-label={tr('名场面漫画与拍立得纪念册','Manga & Polaroid Album')}
       data-tip={buildTipText({
        title:tr('名场面漫画 & 拍立得纪念册','Manga & Polaroid Album'),
-       tag:`📸 ${polaroidCount}`,
+       tag:`◈ ${polaroidCount}`,
        note:tr('重温 12 幕角色三格漫画、必杀特写与工坊拍立得合照','Replay 12 3-panel manga strips, slash cut-ins & Polaroid snapshots')
       })}
       onClick={()=>cbRef.current.onOpenAlbum?.()}
      >
-      📸
+      <GameGlyph name="camera" size={20}/>
      </button>
     )}
     <button ref={cbRef.current.chatTrigger} type="button" class="ui2-hud-icon" aria-label={tr('工坊群聊 (C)','Team chat (C)')}
@@ -264,7 +265,7 @@ export function HudBar(props:HudBarProps){
        <button type="button" onClick={()=>cbRef.current.onOpenSaves()}><Icon name="save"/><span>{tr('存档与备份','Saves')}</span></button>
        <button type="button" onClick={()=>cbRef.current.onOpenSettings()}><Icon name="settings"/><span>{tr('系统设置','Settings')}</span></button>
        <button type="button" onClick={()=>cbRef.current.onOpenPanel('journal')}><Icon name="book"/><span>{tr('事务所手账','Journal')}</span></button>
-       {cbRef.current.onOpenAlbum&&<button type="button" onClick={()=>{cbRef.current.onOpenHud('more');cbRef.current.onOpenAlbum?.();}}><span>📸 {tr('漫画纪念册','Manga Album')}</span></button>}
+       {cbRef.current.onOpenAlbum&&<button type="button" onClick={()=>{cbRef.current.onOpenHud('more');cbRef.current.onOpenAlbum?.();}}><GameGlyph name="camera" size={18}/><span>{tr('漫画纪念册','Manga Album')}</span></button>}
       </div>
       <div class="ui2-terminal-toggles">
        <button type="button" aria-pressed={english} onClick={()=>cbRef.current.onToggleLocale()}><Icon name="locale"/><span>{english?'English':'中文'}</span></button>
@@ -318,7 +319,7 @@ export function HudBar(props:HudBarProps){
      data-urgent={advance.urgentReviewIds.length>0}
      data-tip={buildTipText({
       title:advance.label,
-      tag:reviewCount>0?`✉️ ${reviewCount}`:workingCount>0?`⚒️ ${workingCount}`:undefined,
+      tag:reviewCount>0?`待验收 ${reviewCount}`:workingCount>0?`在途 ${workingCount}`:undefined,
       lines:[advance.disabledReason??advance.subtitle]
      })}
      onClick={handleAdvance}
@@ -327,7 +328,7 @@ export function HudBar(props:HudBarProps){
      <span class="ui2-advance-copy">
       <b>{advance.label}</b>
       {(reviewCount>0||workingCount>0)&&(
-       <small>{reviewCount>0?`✉️ ${reviewCount}`:`⚒️ ${workingCount}`}</small>
+       <small>{reviewCount>0?<><GameGlyph name="envelope" size={13}/> {reviewCount}</>:<><GameGlyph name="role-worker" size={13}/> {workingCount}</>}</small>
       )}
      </span>
     </button>

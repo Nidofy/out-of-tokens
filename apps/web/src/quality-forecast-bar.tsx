@@ -1,6 +1,7 @@
 import type { GameSession, GameView } from 'oot-platform';
 import { names } from './presentation.js';
 import { buildTipText, formatCalendarSlot } from './tooltip-copy.js';
+import { GameGlyph } from './game-glyphs.js';
 
 type Forecast = NonNullable<ReturnType<GameSession['previewAssignment']>['forecast']>;
 
@@ -12,11 +13,13 @@ export function QualityForecastBar({
  job,
  view,
  forecast,
+ draftMembers,
  english
 }: {
  job: GameView['jobs'][number];
  view: GameView['jobs'][number] extends never ? never : GameView;
  forecast: Forecast | null | undefined;
+ draftMembers?: readonly { role: string }[] | undefined;
  english: boolean;
 }) {
  const tr = (zh: string, en: string) => (english ? en : zh);
@@ -28,7 +31,8 @@ export function QualityForecastBar({
  const qHigh = forecast?.quality?.[1] ?? 0;
  const qMid = forecast?.quality ? Math.round((qLow + qHigh) / 2) : 0;
 
- const hasReview = job.team.some(m => m.role === 'reviewer') || (forecast?.firstSlot.members.length ?? 0) > 1;
+ const activeTeam = draftMembers ?? job.team;
+ const hasReview = activeTeam.some(m => m.role === 'reviewer') || (forecast?.firstSlot.members.length ?? 0) > 1;
  const bonusSpan = forecast?.quality ? Math.max(0, Math.min(24, Math.round((qHigh - qLow) * 0.6) + (hasReview ? 6 : 0))) : 0;
  const baseSpan = Math.max(0, Math.min(100, qMid - bonusSpan));
  const clampedBonus = Math.max(0, Math.min(100 - baseSpan, bonusSpan));
@@ -42,14 +46,15 @@ export function QualityForecastBar({
     : qLow >= passLine
      ? { label: `✓ ${qMid} ${tr('及格', 'Pass')}`, tone: 'pass' }
      : qHigh >= passLine
-      ? { label: `⚠️ ${qLow}–${qHigh}`, tone: 'risk' }
+      ? { label: `! ${qLow}–${qHigh}`, tone: 'risk' }
       : { label: `✕ ${qHigh} < ${passLine}`, tone: 'fail' };
 
+ const etaWarn = !!forecast && (forecast.completion === null || forecast.risks.late);
  const etaLabel = !forecast
   ? '—'
   : forecast.completion === null
-   ? tr('⚠️ 宽限期难完', '⚠️ Beyond window')
-   : `${forecast.risks.late ? '⚠️ ' : '⚡ '}${formatCalendarSlot(forecast.completion, english, view.absoluteSlot, { compact: true })}${forecast.risks.late ? '' : ' ✓'}`;
+   ? tr('宽限期难完', 'Beyond window')
+   : `${formatCalendarSlot(forecast.completion, english, view.absoluteSlot, { compact: true })}${forecast.risks.late ? '' : ' ✓'}`;
 
  const riskEntries = forecast
   ? (Object.entries(forecast.risks).filter(([, on]) => on) as [keyof Forecast['risks'], boolean][])
@@ -82,7 +87,7 @@ export function QualityForecastBar({
       note: tr('含在途休息、算力排队与已排加班推算', 'Includes rest cycles, compute queues & scheduled overtime')
      })}
     >
-     {etaLabel}
+     {forecast && <GameGlyph name={etaWarn ? 'warning' : 'bolt'} size={14} />} {etaLabel}
     </span>
 
     <div class="ui3-forecast-badges">
@@ -91,10 +96,10 @@ export function QualityForecastBar({
        class="ui3-risk-dot"
        data-tip={buildTipText({
         title: tr('当前方案风险提示', 'Forecast warnings'),
-        lines: riskEntries.map(([k]) => `⚠️ ${riskNames[k]}`)
+        lines: riskEntries.map(([k]) => `! ${riskNames[k]}`)
        })}
       >
-       ⚠️ ×{riskEntries.length}
+       <GameGlyph name="warning" size={13} /> ×{riskEntries.length}
       </span>
      )}
      <span

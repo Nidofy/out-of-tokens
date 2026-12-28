@@ -24,6 +24,7 @@ import {AppearanceStrip} from './appearance-strip.js';
 import {rigId,appearanceId} from './art/appearance.js';
 import {castIds} from './studio-ui.js';
 import {Icon} from './icons.js';
+import {GameGlyph} from './game-glyphs.js';
 import {OrnamentDivider,RhythmChart,PipTrack} from './ornaments.js';
 import {isFlagshipUnlocked,resolveProfileTab} from './ui2-logic.js';
 import type {ProfileTab} from './ui2-logic.js';
@@ -203,7 +204,7 @@ export function PartnerProfile(props:Props){
         <div style={{minWidth:0}}>
          <small style={{display:'block',opacity:0.78,fontSize:'11px'}}>Agent Harness</small>
          <b style={{display:'block',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>
-          {!socketOpen?`🔒 ${rel.xp}/28 XP`:equippedDef?harnessLabel(equippedDef):tr('◇ 空插槽','◇ Empty')}
+          {!socketOpen?`◈ ${rel.xp}/28 XP`:equippedDef?harnessLabel(equippedDef):tr('◇ 空插槽','◇ Empty')}
          </b>
         </div>
        </div>
@@ -235,7 +236,7 @@ export function PartnerProfile(props:Props){
        >
         ⓘ {tr('人设','Bio')}
        </span>
-       {resting&&<span class="ui3-kpi-pill">{tr('🛋️ 轮休中','🛋️ Lounge')}</span>}
+       {resting&&<span class="ui3-kpi-pill">{tr('◇ 轮休中','◇ Lounge')}</span>}
       </div>
       <OrnamentDivider/>
       {actor&&p.duty&&<AppearanceStrip key={characterId} view={view} id={characterId} english={english} send={send} locked={locked}/>}
@@ -250,7 +251,7 @@ export function PartnerProfile(props:Props){
          })}
          onClick={()=>onPlaySignature(characterId)}
         >
-         🎬 <span>{tr('专属演出','Signature')}</span>
+         <GameGlyph name="clapper" size={16}/> <span>{tr('专属演出','Signature')}</span>
         </button>
        )}
        {flagshipSrc&&<button type="button" aria-pressed={isFlagshipShown} onClick={()=>void tryForm(isFlagshipShown?'standard':'flagship')}><Icon name="spark"/><span>{isFlagshipShown?tr('标准形态','Standard'):tr('旗舰形态','Flagship')}</span></button>}
@@ -288,7 +289,7 @@ export function PartnerProfile(props:Props){
            ]
           })}
          >
-          <span>⚡ {tr('精力','Energy')}</span>
+          <span><GameGlyph name="bolt" size={13}/> {tr('精力','Energy')}</span>
           <b>{actor.energy}</b>
          </div>
          <div
@@ -302,7 +303,7 @@ export function PartnerProfile(props:Props){
            ]
           })}
          >
-          <span>😊 {tr('心情','Mood')}</span>
+          <span>♥ {tr('心情','Mood')}</span>
           <b>{actor.mood}</b>
          </div>
          <div
@@ -316,7 +317,7 @@ export function PartnerProfile(props:Props){
            ]
           })}
          >
-          <span>🧠 {tr('负载','Load')}</span>
+          <span>◈ {tr('负载','Load')}</span>
           <b>{actor.load}/{effCtx}</b>
          </div>
          <div
@@ -324,14 +325,14 @@ export function PartnerProfile(props:Props){
            title:`Lv.${levelOf(rel.xp)} · ${affinityTitles[Math.max(0,actor.affinityStage-1)]??''}`,
            tag:`${rel.xp} XP`,
            lines:[
-            `❤️ ${tr('好感','Affinity')}: ${rel.affinity} (${actor.affinityStage}/5)`,
-            `📍 ${tr('当前位置','Location')}: ${scene(actor.location)}`,
+            `♥ ${tr('好感','Affinity')}: ${rel.affinity} (${actor.affinityStage}/5)`,
+            `◈ ${tr('当前位置','Location')}: ${scene(actor.location)}`,
             affinityPerks[Math.max(0,actor.affinityStage-1)]??null,
             rel.xp<28?`${rel.xp}/28 XP ${tr('解锁工具卡槽','for harness socket')}`:rel.xp<80?`${rel.xp}/80 XP ${tr('解锁永久专精','for specialty')}`:null
            ]
           })}
          >
-          <span>❤️ Lv.{levelOf(rel.xp)}</span>
+          <span>★ Lv.{levelOf(rel.xp)}</span>
           <b>♥ {rel.affinity}</b>
          </div>
         </div>
@@ -346,7 +347,7 @@ export function PartnerProfile(props:Props){
              note:tr('下次派遣自动落座该桌；在途委托与会议席位不受影响','Applies on next assignment; active jobs & meeting seats stay put')
             })}
            >
-            🪑 {tr('常驻工位','Desk Pin')}
+            <GameGlyph name="pin" size={14}/> {tr('常驻工位','Desk Pin')}
            </b>
            {rel.xp>=80&&(
             <div class="ui3-seg-pills" role="group" aria-label={tr('永久专精','Permanent specialty')}>
@@ -362,7 +363,7 @@ export function PartnerProfile(props:Props){
                })}
                onClick={()=>void life('expertise',actor.id,id)}
               >
-               {i?tr('🔍 审校+5%','🔍 Review+5%'):tr('⚒️ 执行+5%','⚒️ Build+5%')}
+               <GameGlyph name={i?'role-reviewer':'role-worker'} size={14}/> {i?tr('审校+5%','Review+5%'):tr('执行+5%','Build+5%')}
               </button>
              ))}
             </div>
@@ -405,7 +406,7 @@ export function PartnerProfile(props:Props){
             })}
             onClick={()=>void life('equip',actor.id,'none')}
            >
-            <span>{!socketOpen?'🔒':tr('◇ 空槽','◇ Empty')}</span>
+            <span>{!socketOpen?'◈':tr('◇ 空槽','◇ Empty')}</span>
             <small>{!socketOpen?`${rel.xp}/28`:tr('卸下','Off')}</small>
            </button>
            {availKits.map(k=>{
@@ -469,8 +470,8 @@ export function PartnerProfile(props:Props){
             })}
             onClick={()=>{void life('chat',actor.id).then(ok=>{if(ok)onTriggerBark({id:Date.now(),actorId:actor.id,emote:'sparkle',label:tr('日常聊天','Chat'),text:pickSocialBark(livingCatalog,actor.id,'chat',rel.affinity,english),deltas:[tr('压力 -10','Stress -10'),tr('心情 +5','Mood +5'),tr('好感 +3','Affinity +3')]});});}}
            >
-            <b>💬 {tr('日常聊天','Chat')}</b>
-            <small>😊+5 · ♥+3</small>
+            <b><GameGlyph name="chat-letter" size={15}/> {tr('日常聊天','Chat')}</b>
+            <small>♥+5 · ★+3</small>
            </button>
 
            <button
@@ -486,8 +487,8 @@ export function PartnerProfile(props:Props){
             })}
             onClick={()=>setGiftOpen(val=>!val)}
            >
-            <b>🎁 {giftOpen?tr('收起好礼','Hide gifts'):tr('心意好礼','Send gift')}</b>
-            <small>📸 {tr('6 款可选','6 items')}</small>
+            <b><GameGlyph name="gift" size={15}/> {giftOpen?tr('收起好礼','Hide gifts'):tr('心意好礼','Send gift')}</b>
+            <small><GameGlyph name="camera" size={12}/> {tr('6 款可选','6 items')}</small>
            </button>
 
            <button
@@ -503,10 +504,10 @@ export function PartnerProfile(props:Props){
               mealP?.skipsNightRecovery?tr('⚠️ 深夜聚餐将跳过睡眠恢复','⚠️ Night meal skips sleep'):null
              ]
             })}
-            onClick={()=>{void life('meal',actor.id).then(ok=>{if(ok)onTriggerBark({id:Date.now(),actorId:actor.id,emote:'rice',label:tr('聚餐 / 外卖','Meal / takeaway'),text:pickSocialBark(livingCatalog,actor.id,'meal',rel.affinity,english),partnerId:view.actors.find(a=>a.id!==actor.id&&a.location===actor.location&&!a.busy)?.id,partnerText:view.actors.some(a=>a.id!==actor.id&&a.location===actor.location&&!a.busy)?tr('给你留了靠窗的位置，慢慢吃。','Saved you a window seat. Take your time.'):undefined,deltas:[tr('精力 +25','Energy +25'),tr('心情 +10','Mood +10'),tr('饥饿 -60','Hunger -60'),tr('压力 -8','Stress -8')]});});}}
+            onClick={()=>{void life('meal',actor.id);}}
            >
-            <b>🍱 {tr('请客聚餐','Treat meal')}</b>
-            <small>¥30 · ⚡+25</small>
+            <b><GameGlyph name="bento" size={15}/> {tr('请客聚餐','Treat meal')}</b>
+            <small>¥30 · ✦+25</small>
            </button>
 
            <button
@@ -523,8 +524,8 @@ export function PartnerProfile(props:Props){
             })}
             onClick={()=>{void life('study',actor.id).then(ok=>{if(ok)onTriggerBark({id:Date.now(),actorId:actor.id,emote:'idea',label:tr('共同学习','Study together'),text:pickSocialBark(livingCatalog,actor.id,'study',rel.affinity,english),deltas:[tr('研发 +','+')+rp+' RP',tr('精力 -10','Energy -10')]});});}}
            >
-            <b>📚 {tr('共同研习','Co-study')}</b>
-            <small>+{rp} RP · ⚡-10</small>
+            <b><GameGlyph name="book" size={15}/> {tr('共同研习','Co-study')}</b>
+            <small>+{rp} RP · ✦-10</small>
            </button>
 
            <button
@@ -539,7 +540,7 @@ export function PartnerProfile(props:Props){
             })}
             onClick={()=>void life('recall',actor.id)}
            >
-            <b>🏠 {tr('请回工坊','Recall')}</b>
+            <b><GameGlyph name="home" size={15}/> {tr('请回工坊','Recall')}</b>
             <small>{p.software.includes('remote')?tr('远程就绪','Remote'):tr('同场当面','In person')}</small>
            </button>
 
@@ -556,8 +557,8 @@ export function PartnerProfile(props:Props){
             })}
             onClick={()=>void send({type:'overtime',character:actor.id})}
            >
-            <b>🌙 {tr('夜间加班','Overtime')}</b>
-            <small>{view.absoluteSlot%4===3?'😊-20':'😊-10'}</small>
+            <b><GameGlyph name="moon" size={15}/> {tr('夜间加班','Overtime')}</b>
+            <small>{view.absoluteSlot%4===3?'♥-20':'♥-10'}</small>
            </button>
           </div>
          );
@@ -738,7 +739,7 @@ export function PartnerProfile(props:Props){
             })}
             onClick={()=>life('align',actor.id)}
            >
-            <b>🛡️ {tr('安全对齐','Alignment')}</b>
+            <b><GameGlyph name="shield" size={15}/> {tr('安全对齐','Alignment')}</b>
             <small>¥300 · 5 RP · {formatSlotDuration(4,english)}</small>
            </button>
           </div>

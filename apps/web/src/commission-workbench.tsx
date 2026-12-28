@@ -15,7 +15,9 @@ import {DeliverySummary} from './decision-panels.js';
 import {names} from './presentation.js';
 import {skillText} from './ui-labels.js';
 import {Icon} from './icons.js';
-import {QualitySealSvg} from './ornaments.js';
+import {GameGlyph} from './game-glyphs.js';
+import type {GameGlyphName} from './game-glyphs.js';
+import {OrnamentDivider,QualitySealSvg} from './ornaments.js';
 import {topJobSkillWeights} from './ui2-logic.js';
 import {resolveReasonCopy} from './experience-ui-copy.js';
 import {filterValidLastTeamMembers} from './experience-ui-state.js';
@@ -81,6 +83,8 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
  const localOnly=contract?.localOnly;
  const [team,setTeam]=useState<DraftTeam>(()=>savedDraft??Object.fromEntries(view.actors.map(a=>{const m=job.team.find(m=>m.character===a.id);return[a.id,{role:m?.role??'none',mode:m?.mode??defaultMemberMode(a.modes,localOnly)}];})));
  const [workBark,setWorkBark]=useState<{actorId:string;text:string}|null>(null);
+ const [cinematicScope,setCinematicScope]=useState(false);
+ useEffect(()=>{setCinematicScope(false);},[job.id]);
  const [candidateState,setCandidateState]=useState<{status:'idle'|'loading'|'ready'|'error';result?:SuggestResult;timing?:SuggestionTimingSample;error?:string}>({status:'idle'});
  const clarifyAttemptRef=useRef<{actorId:string;hidden:number;until:number}|null>(null);
  const workbenchRef=useRef<HTMLDivElement>(null);
@@ -174,7 +178,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
   <div class="commission-workspace">
    <div class="commission-scroll">
     {/* Single-row zero-prose KPI icon header (replaces 4× duplicated brief summary blocks) */}
-    <header class="commission-heading">
+    <header class="commission-heading ui4-perforated-ticket">
      <div class="ui3-job-kpi-bar">
       <span class="ui3-kpi-pill is-reward"
        data-tip={buildTipText({
@@ -187,7 +191,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
          contract?`${tr('最少人数','Min crew')}: ${contract.minTeamSize}`:null
         ]
        })}>
-       💰 ¥{job.reward}
+       <GameGlyph name="coin" size={14}/> ¥{job.reward}
       </span>
 
       <span class="ui3-kpi-pill"
@@ -199,7 +203,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
          ...job.revealedRequirements.map(r=>`+ ${english?r.labelEn:r.label} (+${r.work} WP)`)
         ]
        })}>
-       📐 {job.status==='posted'?`${job.work} WP`:`${job.progress}/${job.work} WP`}
+       <GameGlyph name="ruler" size={14}/> {job.status==='posted'?`${job.work} WP`:`${job.progress}/${job.work} WP`}
       </span>
 
       <span class="ui3-kpi-pill"
@@ -212,7 +216,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
          `${tr('及格 / 优良 / 出色','Pass / Good / Exc')}: ${job.passQuality} / ${job.qualityLines[1]??75} / ${job.qualityLines[2]??90}`
         ]
        })}>
-       🕒 {job.status==='posted'?formatSlotDuration(job.workSlots,english):formatCalendarSlot(job.deadline,english,view.absoluteSlot,{compact:true})} · 🎯≥{job.passQuality}
+       <GameGlyph name="clock" size={14}/> {job.status==='posted'?formatSlotDuration(job.workSlots,english):formatCalendarSlot(job.deadline,english,view.absoluteSlot,{compact:true})} · <GameGlyph name="target" size={14}/>≥{job.passQuality}
       </span>
 
       {job.hidden>0&&(
@@ -225,7 +229,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
           tr('白天派空闲伙伴澄清：耗 1 个人时段与 15 精力（知识越高越易命中）','Daytime clarify: costs 1 personal period & 15 energy (scales with Recall/Knowledge)')
          ]
         })}>
-        ❓ ×{job.hidden}
+        <GameGlyph name="question" size={14}/> ×{job.hidden}
        </span>
       )}
 
@@ -234,7 +238,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
         aria-label={tr('定位工位','Locate workstation')}
         data-tip={buildTipText({title:tr('镜头定位至在岗工位','Focus camera on workstation')})}
         onClick={locate}>
-        📍
+        <GameGlyph name="pin" size={16}/>
        </button>
       )}
      </div>
@@ -258,7 +262,45 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
         :histAssessment
          ?(histAssessment.quality>=(histAssessment.qualityLines[2]??90)?'excellent':histAssessment.quality>=(histAssessment.qualityLines[1]??75)?'good':histAssessment.quality>=histAssessment.passQuality?'pass':'fail')
          :'pass';
-       return (
+       return job.status==='review'?(
+        <div class="commission-settlement ui2-settlement ui3-review-seal-card"
+         data-tip={buildTipText({
+          title:tr('待盖章验收明细','Delivery seal breakdown'),
+          tag:displayQuality!==null?`Q ${displayQuality}`:undefined,
+          lines:displayBreakdown?[
+           `${tr('基础产出','Base')}: ${displayBreakdown.base}`,
+           `${tr('审校加成','Review')}: +${displayBreakdown.review}`,
+           `${tr('事件修正','Events')}: ${displayBreakdown.event>=0?`+${displayBreakdown.event}`:displayBreakdown.event}`,
+           `${tr('隐藏未清扣分','Unclear')}: -${displayBreakdown.hiddenPenalty}`,
+           `${tr('缺陷扣分','Defects')}: -${displayBreakdown.defectPenalty}`,
+           `${tr('预计净回款','Net settlement')}: ${netCash!==null?`${netCash>=0?'+':''}¥${netCash.toFixed(2)}`:'—'}`
+          ]:undefined,
+          note:tr('点击下方「盖章验收」立即完成交付结算并展示火漆回执卡','Click Deliver below to stamp & settle this commission')
+         })}>
+         {displayQuality!==null&&displayPass!==null&&<QualitySealSvg score={displayQuality} passLine={displayPass} tier={displayTier} english={english}/>}
+         <div class="ui3-review-seal-meta">
+          <div class="ui3-review-client-chip">
+           <img src={resolveClientAvatarArt(persona.id)} alt=""/>
+           <span>{english?persona.nameEn:persona.name}</span>
+          </div>
+          <b class="ui3-review-payout ui4-display-numeral is-gold">
+           <GameGlyph name="coin" size={16}/> {netCash!==null?`${netCash>=0?'+':''}¥${netCash.toFixed(2)}`:'—'}
+          </b>
+          {job.team.length>0&&(
+           <div class="ui3-review-crew">
+            {job.team.map(m=>(
+             <img
+              key={m.character}
+              src={resolveExpressionAvatarArt(rigId(view,m.character),displayTier==='fail'?'flustered':'happy')}
+              alt={names[m.character]??m.character}
+              data-tip={buildTipText({title:names[m.character]??m.character})}
+             />
+            ))}
+           </div>
+          )}
+         </div>
+        </div>
+       ):(
         <div class="commission-settlement ui2-settlement"
          data-tip={displayBreakdown?buildTipText({
           title:tr('验收质量构成明细','Quality score breakdown'),
@@ -273,7 +315,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
          }):undefined}>
          {displayQuality!==null&&displayPass!==null&&<QualitySealSvg score={displayQuality} passLine={displayPass} tier={displayTier} english={english}/>}
          <div class="commission-payment">
-          <b>💰 {netCash!==null?`${netCash>=0?'+':''}¥${netCash.toFixed(2)}`:'—'}</b>
+          <b><GameGlyph name="coin" size={15}/> {netCash!==null?`${netCash>=0?'+':''}¥${netCash.toFixed(2)}`:'—'}</b>
           <DeliverySummary job={job} english={english} settled={settledEntry} persona={persona} view={view} receipt={latestReceipt}/>
          </div>
         </div>
@@ -289,6 +331,12 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
         <NegotiationTheater
          view={view}
          english={english}
+         variant={cinematicScope?'cinematic':'embedded'}
+         eyebrow={tr('范围磋商 · 合同定案','SCOPE NEGOTIATION')}
+         title={english?job.titleEn:job.title}
+         onExpandCinematic={()=>setCinematicScope(true)}
+         onClose={cinematicScope?()=>setCinematicScope(false):undefined}
+         closeLabel={tr('返回工作台 (Esc)','Back to workbench (Esc)')}
          leftAvatarSrc={resolveClientAvatarArt(persona.id)}
          leftSpeakerName={english?persona.nameEn:persona.name}
          leftRoleBadge={english?persona.roleEn:persona.role}
@@ -299,7 +347,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
          baseMoodLabel={job.hidden>0?tr('待问清','Clarify first'):tr('定案就绪','Ready')}
          options={job.proposals.map((o,idx)=>({
           id:o.id,
-          dialogue:`💬 「${english?o.labelEn:o.label}」`,
+          dialogue:`「${english?o.labelEn:o.label}」`,
           mood:idx===0?'happy':'focused',
           moodLabel:idx===0?tr('稳健推荐','Recommended'):tr('专业规划','Scoped'),
           badgeText:`¥${(o.reward*o.phases).toFixed(0)} · ${o.phases}×${o.work}WP`,
@@ -364,7 +412,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
            }}
           >
            <img src={resolveAvatarArt(rigId(view,a.id))} alt=""/>
-           <span>🔍 {Math.round(a.clarifyChance*100)}%</span>
+           <span><GameGlyph name="role-reviewer" size={14}/> {Math.round(a.clarifyChance*100)}%</span>
           </button>
          );
         })}
@@ -398,7 +446,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
        {canOfferCandidates&&(
         <div class="ui3-job-kpi-bar" aria-label={tr('一键方案草稿','Preset team drafts')}>
          {candidateState.result?.suggestions.map(cand=>{
-          const icon=cand.kind==='save-resources'?'💡':cand.kind==='stable-quality'?'🛡️':'⚡';
+          const glyphName:GameGlyphName=cand.kind==='save-resources'?'bulb':cand.kind==='stable-quality'?'shield':'bolt';
           const kindTitle=cand.kind==='save-resources'?tr('省流','Thrifty'):cand.kind==='stable-quality'?tr('稳质','Quality'):tr('极速','Fast');
           const delta=computeCandidateDelta(cand,preview?.forecast??null);
           const qRange=cand.forecast.quality?`${cand.forecast.quality[0]}–${cand.forecast.quality[1]}`:'—';
@@ -412,7 +460,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
             disabled={locked||sameAsDraft}
             data-kind={cand.kind}
             data-tip={buildTipText({
-             title:`${icon} ${kindTitle} (${cand.team.map(m=>names[m.character]??m.character).join(' + ')})`,
+             title:`${kindTitle} (${cand.team.map(m=>names[m.character]??m.character).join(' + ')})`,
              tag:`Q ${qRange}`,
              lines:[
               `${tr('预计工期','Periods')}: ${formatSlotDuration(cand.forecast.workSlots,english)}`,
@@ -423,7 +471,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
             })}
             onClick={()=>applySuggestedDraft(cand.team)}
            >
-            {icon} {kindTitle}
+            <GameGlyph name={glyphName} size={15}/> {kindTitle}
            </button>
           );
          })}
@@ -460,6 +508,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
        )}
 
        {/* Zero-<select> Squad Slots + Teammate Roster Chips */}
+       <OrnamentDivider/>
        <section class="work-team">
         <SquadSlotsGrid
          view={view}
@@ -495,7 +544,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
               lines:[tr(item.reasonZh,item.reasonEn)]
              })}
             >
-             🔗 {tr(item.duo.title,item.duo.titleEn)}
+             <GameGlyph name="link" size={13}/> {tr(item.duo.title,item.duo.titleEn)}
             </span>
            ))}
           </div>
@@ -511,8 +560,9 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
        </section>
 
        {/* Fire Emblem Segmented Quality Forecast Bar + Compact Remedy Icon Pills */}
+       <OrnamentDivider/>
        <section class="work-result">
-        <QualityForecastBar job={job} view={view} forecast={preview?.forecast} english={english}/>
+        <QualityForecastBar job={job} view={view} forecast={preview?.forecast} draftMembers={members} english={english}/>
 
         {preview?.error&&!(job.status==='posted'&&members.length===0)&&(
          <div class="ui2-error-box">
@@ -615,12 +665,12 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
            lines:[`${names[mentor]}: ⚡-3`, `${names[student]}: +6 XP`]
           })}
           onClick={()=>void send({type:'deliver',job:job.id,lesson:{mentor,student}}).then(ok=>{if(ok){close();closePanel();}})}>
-          🎓 {names[student]} +6XP
+          <GameGlyph name="mentor" size={15}/> {names[student]} +6XP
          </button>
         ))}
         <button type="button" class="primary" disabled={locked||!job.settlement.canDeliver}
          onClick={()=>{void send({type:'deliver',job:job.id}).then(ok=>{if(ok){close();closePanel();}});}}>
-         💮 {job.settlement.tier==='fail'?tr('违约结案','Settle breach'):tr('盖章验收','Deliver')}
+         <GameGlyph name="seal" size={16}/> {job.settlement.tier==='fail'?tr('违约结案','Settle breach'):tr('盖章验收','Deliver')}
         </button>
        </>
       )}

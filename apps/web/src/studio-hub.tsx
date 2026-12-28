@@ -6,6 +6,7 @@ import type {ActivityPreview,FinanceExplanation,GameView} from 'oot-platform';
 import {Icon} from './icons.js';
 import {describeActivityPreview,formatFactLine} from './experience-adapter.js';
 import {financeNetSolvencyNote} from './experience-ui-copy.js';
+import {buildTipText} from './tooltip-copy.js';
 import {PipTrack} from './ornaments.js';
 import {chapterBannerArt,financeArt} from './generated-art.js';
 import {ExperienceArtSlot} from './experience-art-slot.js';
@@ -187,11 +188,16 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
     <div class="ui2-studio-finance">
      <div class="ui2-finance-kpis">
       <div class="ui2-kpi-card"><small>{tr('账面现金','Cash on hand')}</small><b>¥{finance.cash.toFixed(2)}</b></div>
-      <div class="ui2-kpi-card" data-crisis={finance.netSolvency<0}><small>{tr('净偿付资金（非利润）','Net solvency (not profit)')}</small><b>¥{finance.netSolvency.toFixed(2)}</b></div>
+      <div class="ui2-kpi-card" data-crisis={finance.netSolvency<0}
+       data-tip={buildTipText({
+        title:tr('净偿付资金口径','Net Solvency Note'),
+        note:financeNetSolvencyNote(english)
+       })}>
+       <small>{tr('净偿付资金 ⓘ','Net solvency ⓘ')}</small><b>¥{finance.netSolvency.toFixed(2)}</b>
+      </div>
       <div class="ui2-kpi-card"><small>{tr('未完结合同预付款','Unfinished advances')}</small><b>¥{finance.unfinishedAdvances.toFixed(2)}</b></div>
       <div class="ui2-kpi-card"><small>{tr('贷款本金','Loan principal')}</small><b>¥{finance.loan}</b></div>
      </div>
-     <p class="ui2-inline-hint"><Icon name="info"/> {financeNetSolvencyNote(english)}</p>
      {finance.bills.length>0&&(
       <section class="ui2-card" aria-label={tr('已知账单拆分','Known bills breakdown')}>
        <h4>{tr('已知待付账单与周结拆解','Known upcoming liabilities')}</h4>
@@ -202,8 +208,17 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
      )}
 
      <section class="ui2-card">
-      <h4>{tr('算力额度补给与周订阅方案','Compute quota & subscriptions')}</h4>
-      <p class="ui2-muted-note">{tr('临购 ¥0.5/T 跨日保留；订阅按日追加额度，升级按剩余周比例补差；本地算力由硬件提供，电费 ¥0.1/单位随周结扣除。','Purchased quota costs ¥0.5/T and carries over. Subscriptions add daily quota; upgrades prepay remaining week diff.')}</p>
+      <h4
+       data-tip={buildTipText({
+        title:tr('算力补给与订阅计费规则','Quota & Subscription Rules'),
+        lines:[
+         tr('临购算力包 ¥0.5/T 跨日永久保留','Spot pack ¥0.5/T carries over across days'),
+         tr('周订阅按日追加配额，升级按本周剩余比例补差','Subscriptions add daily quota; upgrades pro-rate remaining week'),
+         tr('本地机房算力免扣云配额，电费 ¥0.1/U 随周一结算','Local racks cost 0 cloud tokens; ¥0.1/U power settles Monday')
+        ]
+       })}>
+       {tr('算力额度补给与周订阅方案 ⓘ','Compute quota & subscriptions ⓘ')}
+      </h4>
       <div class="ui2-plan-grid">
        <article class="ui2-plan-card">
         <img class="art-icon" src={financeArt('quota-pack')} alt=""/>
@@ -223,9 +238,13 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
      <section class="ui2-card ui2-loan-card">
       <div class="ui2-card-head">
        <img class="art-icon" src={financeArt('ledger-loan')} alt=""/>
-       <div>
-        <h4>{tr('经营周转信贷','Studio working loan')}</h4>
-        <p class="ui2-muted-note">{view.loanLimit===0?tr('铁人挑战中，银行贷款上限为零。','Ironman is active. No borrowing.'):tr('每笔借入 ¥1000（周息 5%），现金宽裕时可随时分批偿还以降低周结利息。','Borrow ¥1000 at 5% weekly interest; repay in chunks anytime.')}</p>
+       <div
+        data-tip={buildTipText({
+         title:tr('经营周转信贷规则','Working Loan Terms'),
+         note:view.loanLimit===0?tr('铁人挑战已锁定贷款上限为 ¥0','Ironman locks loan limit to ¥0'):tr('每笔借入 ¥1000（周息 5%），可随时分批偿还降低周结利息','Borrow ¥1000 at 5% weekly interest; repay anytime')
+        })}>
+        <h4>{tr('经营周转信贷 ⓘ','Studio working loan ⓘ')}</h4>
+        <small>{view.loanLimit===0?tr('铁人挑战禁贷','Ironman: no loans'):tr('周息 5% · 随借随还','5% weekly · Repay anytime')}</small>
        </div>
       </div>
       <div class="button-row">
@@ -263,6 +282,65 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
 
      <section>
       <h4>{tr('软件模块与自动化研发','Software modules & tooling')}</h4>
+      {catalog.software.length>0&&(()=>{
+       const cols=Math.max(2,Math.ceil(catalog.software.length/2));
+       const coords=Object.fromEntries(catalog.software.map((u,idx)=>{
+        const col=Math.floor(idx/2);
+        const x=Math.round(11+(col/(cols-1))*78);
+        const y=idx%2===0?28:72;
+        return [u.id,{x,y}];
+       }));
+       return (
+        <div class="ui4-tech-constellation" aria-label={tr('黄铜软件星轨图','Brass software constellation')}>
+         <svg class="ui4-constellation-rails" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {catalog.software.flatMap(u=>u.requires.map(req=>{
+           const from=coords[req],to=coords[u.id];
+           if(!from||!to)return null;
+           const lit=p.software.includes(req);
+           return (
+            <line
+             key={`${req}->${u.id}`}
+             x1={from.x}
+             y1={from.y}
+             x2={to.x}
+             y2={to.y}
+             class={lit?'is-lit':'is-locked'}
+            />
+           );
+          }))}
+         </svg>
+         <div class="ui4-constellation-nodes">
+          {catalog.software.map(u=>{
+           const pt=coords[u.id]!;
+           const owned=p.software.includes(u.id);
+           const missingPre=u.requires.filter(req=>!p.software.includes(req));
+           const canBuy=!locked&&!owned&&missingPre.length===0&&view.cash>=u.cost&&p.research>=u.research;
+           return (
+            <button
+             key={u.id}
+             type="button"
+             class={`ui4-constellation-node${owned?' is-owned':canBuy?' is-ready':''}`}
+             style={{left:`${pt.x}%`,top:`${pt.y}%`}}
+             aria-label={english?u.nameEn:u.name}
+             aria-pressed={owned}
+             disabled={!canBuy&&!owned}
+             data-tip={buildTipText({
+              title:english?u.nameEn:u.name,
+              tag:owned?tr('已点亮','Active'):`¥${u.cost} · ${u.research} RP`,
+              lines:u.requires.length?[
+               `${tr('前置节点','Prerequisites')}: ${u.requires.map(r=>{const sw=catalog.software.find(s=>s.id===r);return sw?(english?sw.nameEn:sw.name):r;}).join(' · ')}`
+              ]:undefined
+             })}
+             onClick={()=>{if(canBuy)life('software',u.id);}}
+            >
+             <img src={resolveSoftwareIconArt(u.id)} alt=""/>
+            </button>
+           );
+          })}
+         </div>
+        </div>
+       );
+      })()}
       <div class="ui2-sw-grid">
        {catalog.software.map(u=>{
         const owned=p.software.includes(u.id),missingPre=u.requires.filter(req=>!p.software.includes(req)),rpShort=Math.max(0,u.research-p.research);

@@ -10,6 +10,7 @@ import type {
  MangaScriptDef,
  PolaroidCutscenePayload
 } from './cutscene-scripts.js';
+import { GameGlyph, MangaCenterProp, MangaSfxBurst } from './game-glyphs.js';
 
 function prefersReducedMotion(): boolean {
  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
@@ -158,6 +159,7 @@ export function CutsceneDirector({
          {tr(activeCutIn.eyebrowZh, activeCutIn.eyebrowEn)}
         </span>
         <strong class="ui3-cutin-headline">
+         <GameGlyph name={activeCutIn.glyph} size={24} />{' '}
          {tr(activeCutIn.headlineZh, activeCutIn.headlineEn)}
         </strong>
        </div>
@@ -202,12 +204,35 @@ export function CutsceneDirector({
          >
           <div class="ui3-manga-panel-top">
            <span class="ui3-manga-step-num">{idx + 1}</span>
-           <span class="ui3-manga-sfx" style={{ background: panel.sfxColor }}>
-            {tr(panel.sfxZh, panel.sfxEn)}
-           </span>
+           <MangaSfxBurst text={tr(panel.sfxZh, panel.sfxEn)} color={panel.sfxColor} />
           </div>
 
           <div class="ui3-manga-frame">
+           <svg class="ui4-manga-speedlines" viewBox="0 0 240 160" preserveAspectRatio="none" aria-hidden="true">
+            {panel.tone === 'gold' ? (
+             <g stroke="rgba(217,119,6,0.22)" stroke-width="2">
+              <line x1="120" y1="80" x2="0" y2="0" /><line x1="120" y1="80" x2="60" y2="0" /><line x1="120" y1="80" x2="120" y2="0" /><line x1="120" y1="80" x2="180" y2="0" /><line x1="120" y1="80" x2="240" y2="0" />
+              <line x1="120" y1="80" x2="0" y2="80" /><line x1="120" y1="80" x2="240" y2="80" />
+              <line x1="120" y1="80" x2="0" y2="160" /><line x1="120" y1="80" x2="60" y2="160" /><line x1="120" y1="80" x2="120" y2="160" /><line x1="120" y1="80" x2="180" y2="160" /><line x1="120" y1="80" x2="240" y2="160" />
+             </g>
+            ) : panel.tone === 'alert' ? (
+             <g stroke="rgba(251,113,133,0.24)" stroke-width="2.2">
+              <line x1="120" y1="80" x2="0" y2="12" /><line x1="120" y1="80" x2="36" y2="0" /><line x1="120" y1="80" x2="204" y2="0" /><line x1="120" y1="80" x2="240" y2="12" />
+              <line x1="120" y1="80" x2="0" y2="54" /><line x1="120" y1="80" x2="240" y2="54" />
+              <line x1="120" y1="80" x2="0" y2="108" /><line x1="120" y1="80" x2="240" y2="108" />
+              <line x1="120" y1="80" x2="0" y2="148" /><line x1="120" y1="80" x2="40" y2="160" /><line x1="120" y1="80" x2="200" y2="160" /><line x1="120" y1="80" x2="240" y2="148" />
+             </g>
+            ) : panel.tone === 'dark' ? (
+             <g fill="rgba(254,243,199,0.22)">
+              <circle cx="26" cy="24" r="1.8" /><circle cx="212" cy="28" r="2.2" /><circle cx="44" cy="132" r="1.5" /><circle cx="196" cy="126" r="2" /><circle cx="120" cy="18" r="1.6" />
+             </g>
+            ) : (
+             <g stroke="rgba(120,86,48,0.11)" stroke-width="1.5">
+              <line x1="0" y1="18" x2="42" y2="48" /><line x1="240" y1="18" x2="198" y2="48" />
+              <line x1="0" y1="142" x2="42" y2="112" /><line x1="240" y1="142" x2="198" y2="112" />
+             </g>
+            )}
+           </svg>
            <div class="ui3-manga-actors">
             {panel.actors.map((act, ai) => {
              const src = act.fullPortrait
@@ -223,7 +248,7 @@ export function CutsceneDirector({
              );
             })}
            </div>
-           {panel.centerIcon && <span class="ui3-manga-center-fx">{panel.centerIcon}</span>}
+           {panel.centerProp && <MangaCenterProp id={panel.centerProp} english={english} />}
            {(panel.badgeZh || panel.badgeEn) && (
             <span class="ui3-manga-effect-pill">
              {tr(panel.badgeZh ?? '', panel.badgeEn ?? '')}
@@ -256,13 +281,17 @@ export function CutsceneDirector({
          class="ui3-polaroid-card"
          style={{ '--polaroid-rot': shot.rot } as Record<string, string>}
         >
+         <i class="ui4-washi-tape" aria-hidden="true" />
          <div class="ui3-polaroid-photo">
           <img src={shot.imgSrc} alt="" />
           <span class="ui3-polaroid-sticker">{tr(shot.stickerZh, shot.stickerEn)}</span>
          </div>
          <figcaption>
           <b>{tr(shot.tagZh, shot.tagEn)}</b>
-          <small>📸 {tr('已收入手账纪念册', 'Saved to Journal Album')}</small>
+          {(shot.quoteZh || shot.quoteEn) && (
+           <span class="ui3-polaroid-quote">“{tr(shot.quoteZh ?? '', shot.quoteEn ?? '')}”</span>
+          )}
+          <small><GameGlyph name="camera" size={13} /> {tr('已收入手账纪念册', 'Saved to Journal Album')}</small>
          </figcaption>
         </figure>
        );
@@ -281,7 +310,7 @@ export function CutsceneDirector({
       onOpenMangaFromToast(miniToast);
      }}
     >
-     <span>🎬 {tr(miniToast.titleZh, miniToast.titleEn)}</span>
+     <span><GameGlyph name="clapper" size={15} /> {tr(miniToast.titleZh, miniToast.titleEn)}</span>
      <small>{tr('回看 ▶', 'Replay ▶')}</small>
     </button>
    )}

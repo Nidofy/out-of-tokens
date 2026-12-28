@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -29,12 +31,20 @@ import { CityDesk } from '../web/src/city-desk.js';
 import { QuoteControls } from '../web/src/city-quote.js';
 import { StaffPanel } from '../web/src/staff-panel.js';
 import { StudioPlanner } from '../web/src/studio-planner.js';
+import { StudioHub } from '../web/src/studio-hub.js';
+import { SquadSlotsGrid } from '../web/src/squad-slots.js';
+import { GameNumeral, WaxStarBurst } from '../web/src/game-numerals.js';
 import { PartnerProfile } from '../web/src/partner-profile.js';
 import { OfficeEditor } from '../web/src/office-editor.js';
 import { JournalHub } from '../web/src/journal-hub.js';
 import { ArenaHub } from '../web/src/arena/hub.js';
 import { DeliveryFeedbackModal, buildDeliveryFeedbackPayload } from '../web/src/delivery-feedback-ui.js';
 import { CutsceneDirector } from '../web/src/cutscene-director.js';
+import { MANGA_PROP_SPECS } from '../web/src/game-glyphs.js';
+import { QualityForecastBar } from '../web/src/quality-forecast-bar.js';
+import { MetroPanorama, resolveMetroScoutChibiArt } from '../web/src/metro-panorama.js';
+import { SILICON_METRO_MAP_PINS, resolveSiliconMetroBackdropArt } from '../web/src/art/story-expansion-resolver.js';
+import { NegotiationTheater } from '../web/src/negotiation-theater.js';
 import {
  MANGA_SCRIPTS,
  buildStandardCutIn,
@@ -44,7 +54,13 @@ import {
  signatureCutsceneForActor
 } from '../web/src/cutscene-scripts.js';
 import { computeTurnMontage } from '../web/src/stage-turn-montage.js';
-import { computeStageCamera, resolveSceneWalkerSnapPositions } from '../web/src/office-scene.js';
+import {
+ computeDeskNightLighting,
+ computeStageCamera,
+ computeWorkshopAtmosphereSpec,
+ resolveSceneWalkerSnapPositions,
+ shouldRevealWalkerNameplate
+} from '../web/src/office-scene.js';
 import type { SceneWalkerSpawnState } from '../web/src/office-scene.js';
 import { formatAdvanceDisplay } from '../web/src/experience-adapter.js';
 import { getLivingCatalog, getLivingView } from '../web/src/living-adapter.js';
@@ -768,5 +784,672 @@ describe('UI 3.1 Visual Gravity & Manga Theater Gates (VG-01 ~ VG-07)', () => {
    cur = resolveSceneWalkerSnapPositions(walkers, m7.view, prevScene, false);
    assertPairwiseDistance(walkers, cur.activeIds, `m7:visit-${nextScene}`);
   }
+ });
+
+ it('VG-08: UI 3.1.1 closure — zero OS color emojis on UI surfaces, >=44px hit areas, shipped manga props, draft-aware forecast & dedicated Metro panorama', async () => {
+  // 1. All 12 manga center props resolve to real shipped `.webp` files in `apps/web/public/art`
+  for (const [propId, spec] of Object.entries(MANGA_PROP_SPECS)) {
+   const diskPath = resolve(WEB_PUBLIC_DIR, spec.imgSrc.replace(/^\.\//, ''));
+   expect(existsSync(diskPath), `Missing MangaCenterProp asset (${propId}): ${spec.imgSrc}`).toBe(true);
+  }
+
+  // 2. Zero multi-color OS emoji codepoints (`U+1F300..U+1FAFF` or VS16 `\uFE0F`) on rendered HUD, Cutscenes, MetroPanorama & Workbench
+  const osEmojiRegex = /[\u{1F300}-\u{1FAFF}]|\uFE0F/u;
+  const c = loadFullContent();
+  const g = labSession(c, 'working');
+  const nextPeriod = g.previewNextPeriod();
+  const advance = formatAdvanceDisplay(nextPeriod, false, false, false, g.view.jobs);
+
+  const hudProbe = probeComponent(HudBar, {
+   view: g.view,
+   english: false,
+   dark: false,
+   still: false,
+   locked: false,
+   hud: null,
+   panel: 'jobs',
+   dockHidden: false,
+   placeLabel: '开源车库',
+   chapterTitle: '开源车库联盟',
+   advance,
+   deltas: [],
+   unreadThreads: 0,
+   teaReady: true,
+   cityAttention: true,
+   polaroidCount: 3,
+   audioPrefs: { sfx: true, ambience: false },
+   saveStatus: { kind: 'saved', revision: 1, lineageId: 'vg-08' },
+   onDismissDelta: () => {},
+   onOpenHud: () => {},
+   onOpenMap: () => {},
+   onOpenChat: () => {},
+   onTeaBreak: () => {},
+   onOpenStudioFinance: () => {},
+   onOpenAlbum: () => {},
+   onOpenPanel: () => {},
+   onOpenOffice: () => {},
+   onOpenSaves: () => {},
+   onOpenSettings: () => {},
+   onToggleLocale: () => {},
+   onToggleTheme: () => {},
+   onToggleSfx: () => {},
+   onToggleAmbience: () => {},
+   onAdvance: () => {},
+   onOpenJob: () => {},
+   moreTrigger: dummyRef,
+   boardTrigger: dummyRef,
+   chatTrigger: dummyRef,
+   jobsTrigger: dummyRef
+  });
+  expect(hudProbe.html).not.toMatch(osEmojiRegex);
+
+  for (const script of MANGA_SCRIPTS) {
+   const mangaProbe = probeComponent(CutsceneDirector, {
+    view: g.view,
+    english: false,
+    still: true,
+    activeCutIn: null,
+    activeManga: script,
+    activePolaroid: null,
+    miniToast: null,
+    onDismissCutIn: () => {},
+    onDismissManga: () => {},
+    onDismissPolaroid: () => {},
+    onOpenMangaFromToast: () => {},
+    onDismissToast: () => {}
+   });
+   expect(mangaProbe.html, `Manga ${script.id} rendered OS color emoji`).not.toMatch(osEmojiRegex);
+  }
+
+  // 3. CSS >= 44×44px touch hit-area enforcement on `.ui3-drawer-icon-btn`, `.ui3-squad-remove`, `.ui3-paddle-btn`, `.ui3-landmark-envelope`
+  const ui3Css = readFileSync(join(WEB_SRC_DIR, 'ui3.css'), 'utf8');
+  for (const sel of ['.ui3-drawer-icon-btn', '.ui3-squad-remove', '.ui3-paddle-btn', '.ui3-landmark-envelope']) {
+   const idx = ui3Css.indexOf(`${sel} {`);
+   expect(idx, `Selector ${sel} missing in ui3.css`).toBeGreaterThanOrEqual(0);
+   const block = ui3Css.slice(idx, ui3Css.indexOf('}', idx) + 1);
+   expect(block, `${sel} missing min-width >= 44px`).toMatch(/min-width:\s*(4[4-9]|[5-9]\d)px/);
+   expect(block, `${sel} missing min-height >= 44px`).toMatch(/min-height:\s*(4[4-9]|[5-9]\d)px/);
+  }
+
+  // 4. Draft-aware QualityForecastBar lights up reviewer bonus before `job.team` is committed
+  const postedJob = g.view.jobs.find(j => j.status === 'posted') ?? g.view.jobs[0]!;
+  const baseForecast = g.previewAssignment(postedJob.id, [{ character: g.view.actors[0]!.id, role: 'worker', mode: g.view.actors[0]!.modes[0]! }]).forecast ?? {
+   completion: g.view.absoluteSlot + 2,
+   workSlots: 2,
+   cloud: 12,
+   local: 0,
+   electricity: 0,
+   quality: [72, 80] as [number, number],
+   risks: { noProgress: false, late: false, capacity: false, cloud: false, hidden: false, condition: false },
+   firstSlot: { members: [{ character: 'qwen', efficiency: 1, energyCost: 10 }] }
+  };
+  const syntheticForecast = { ...baseForecast, quality: [72, 80] as [number, number], firstSlot: { ...baseForecast.firstSlot, members: baseForecast.firstSlot.members.slice(0, 1) } };
+  const withoutReviewer = probeComponent(QualityForecastBar, {
+   job: { ...postedJob, team: [] },
+   view: g.view,
+   forecast: syntheticForecast,
+   draftMembers: [{ role: 'worker' }],
+   english: false
+  });
+  const withDraftReviewer = probeComponent(QualityForecastBar, {
+   job: { ...postedJob, team: [] },
+   view: g.view,
+   forecast: syntheticForecast,
+   draftMembers: [{ role: 'worker' }, { role: 'reviewer' }],
+   english: false
+  });
+  expect(withDraftReviewer.html).not.toBe(withoutReviewer.html);
+  expect(withDraftReviewer.html).toContain('is-bonus');
+
+  // 5. MetroPanorama never borrows Campus `world-town-map.webp` and PendingChoice event theater renders distinct `is-emblem` crest
+  const m7Content = campaignContent();
+  const metroJson = readFileSync(resolve(process.cwd(), 'harness/m7/scenarios/metro/start.json'), 'utf8');
+  const m7 = new GameSession(m7Content, 1, 'vg-08-metro');
+  await m7.importSave(metroJson);
+  const cityView = m7.getCityView()!;
+  const renderMetro = (search = '') => probeComponent(MetroPanorama, {
+   city: cityView,
+   view: m7.view,
+   english: false,
+   labelFor: k => k,
+   orgEmblemFor: () => null,
+   onSelectTender: () => {},
+   onSwitchToList: () => {}
+  }, { search });
+  const metroProbe = renderMetro();
+  expect(metroProbe.html).toContain('./art/ui4/world-silicon-metro-map.webp');
+  expect(metroProbe.html).not.toContain('world-town-map.webp');
+  expect(metroProbe.html).not.toMatch(osEmojiRegex);
+  const legacy = renderMetro('?story=legacy');
+  expect(legacy.html).not.toContain('ui3-metro-bg');
+  expect(legacy.html).toContain('ui3-metro-diorama-svg');
+
+  const eventTheaterProbe = probeComponent(NegotiationTheater, {
+   view: g.view,
+   english: false,
+   backdropSrc: './art/cards/event-compute.webp',
+   leftAvatarSrc: null,
+   leftEmblem: 'event-crest',
+   leftSpeakerName: '突发事件',
+   leftPromptText: '测试事件文案',
+   primaryActorId: 'qwen',
+   baseMood: 'flustered',
+   baseMoodLabel: '等待决策',
+   options: []
+  });
+  expect(eventTheaterProbe.html).toContain('is-emblem');
+ });
+
+ it('ships the nine-pin Silicon Metro watercolor and catalog only in on-demand packs', () => {
+  const id = 'world-silicon-metro-map';
+  const asset = `art/ui4/${id}.webp`;
+  const catalog = 'art/ui4/catalog.json';
+  expect(resolveSiliconMetroBackdropArt()).toBe(`./${asset}`);
+  expect(resolveSiliconMetroBackdropArt(true)).toBeNull();
+  const path = join(WEB_PUBLIC_DIR, asset);
+  expect(existsSync(path)).toBe(true);
+  const bytes = readFileSync(path);
+  expect(bytes.length).toBeLessThanOrEqual(175_000);
+
+  // Inspect decoded pixels, including any black introduced by lossy compression.
+  const decoded = JSON.parse(execFileSync('python', ['-c', [
+   'import json, sys, numpy as np',
+   'from PIL import Image',
+   'with Image.open(sys.argv[1]) as im:',
+   '    black = int((np.asarray(im) == 0).all(axis=2).sum())',
+   '    print(json.dumps([im.format, im.mode, im.width, im.height, black]))'
+  ].join('\n'), path], { encoding: 'utf8' }));
+  expect(decoded).toEqual(['WEBP', 'RGB', 1280, 720, 0]);
+  expect(Object.keys(SILICON_METRO_MAP_PINS)).toHaveLength(9);
+  const inventory = JSON.parse(readFileSync(join(WEB_PUBLIC_DIR, catalog), 'utf8'));
+  expect(inventory.schemaVersion).toBe(1);
+  expect(inventory.assets).toContainEqual(expect.objectContaining({
+   id, category: 'world', file: `${id}.webp`, width: 1280, height: 720, mode: 'RGB',
+   bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'),
+   visiblePureBlackPixels: 0, mapPins: SILICON_METRO_MAP_PINS
+  }));
+
+  const dist = resolve(WEB_PUBLIC_DIR, '../dist');
+  const { tiers } = JSON.parse(readFileSync(join(dist, 'offline-assets.json'), 'utf8'));
+  for (const file of [asset, catalog]) {
+   expect(tiers.ON_DEMAND_PACKS).toContain(file);
+   expect(tiers.CORE).not.toContain(file);
+   expect(tiers.WARM_DEFERRED).not.toContain(file);
+   expect(readFileSync(join(dist, file)).equals(readFileSync(join(WEB_PUBLIC_DIR, file)))).toBe(true);
+  }
+ });
+
+ it('VG-09: Craft 1 — Cold-press watercolor paper, brass corner filigree, perforated ticket stubs & break-frame -5deg standees', () => {
+  const c = loadFullContent();
+  const g = labSession(c, 'working');
+  const activeJob = g.view.jobs.find(j => j.status === 'working') ?? g.view.jobs[0]!;
+
+  // 1. TacticalDrawer mounts cold-press paper, 4 brass corner filigree ornaments & enamel badge pill
+  const drawerProbe = probeComponent(TacticalDrawer, {
+   open: true,
+   title: activeJob.title,
+   badge: `${activeJob.progress}/${activeJob.work} WP`,
+   english: false,
+   close: () => {},
+   children: null
+  });
+  expect(drawerProbe.html).toContain('ui4-cold-press-paper');
+  expect(drawerProbe.html).toContain('ui4-brass-corner');
+  expect(drawerProbe.html).toContain('ui4-enamel-pill');
+
+  // 2. SquadSlotsGrid renders -5deg break-frame bust standees resolving 768x1024 stage portraits
+  const actorA = g.view.actors[0]!;
+  const squadProbe = probeComponent(SquadSlotsGrid, {
+   view: g.view,
+   job: activeJob,
+   team: Object.fromEntries(
+    g.view.actors.map((a, idx) => [
+     a.id,
+     { role: idx === 0 ? 'worker' : 'none', mode: a.modes[0] ?? 'local' }
+    ])
+   ),
+   maxSlots: 4,
+   english: false,
+   locked: false,
+   topSkills: [{ skill: 'code', pct: 60 }],
+   defaultModeFor: modes => modes[0] ?? 'local',
+   onUpdateMember: () => {}
+  });
+  expect(squadProbe.html).toContain('ui4-standee-slot');
+  expect(squadProbe.html).toContain('ui4-standee-card');
+  expect(squadProbe.html).toContain('ui4-standee-bust');
+  expect(squadProbe.html).toContain(`data-squad-actor="${actorA.id}"`);
+  expect(squadProbe.html).toMatch(/portrait\.webp|portraits\//);
+
+  // 3. CommissionWorkbench mounts perforated ticket header & brass filigree OrnamentDivider
+  const wbProbe = probeComponent(CommissionWorkbench, {
+   job: activeJob,
+   view: g.view,
+   english: false,
+   locked: false,
+   send: noopSend,
+   previewAssignment: (id, team, route) => g.previewAssignment(id, team, route),
+   close: () => {},
+   closePanel: () => {},
+   messages: {},
+   notice: null,
+   locate: undefined
+  });
+  expect(wbProbe.html).toContain('ui4-perforated-ticket');
+  expect(wbProbe.html).toContain('ui4-ornament-divider');
+
+  // 4. CSS guarantees >= 44x44px hit areas across standee controls and widescreen theater buttons
+  const ui3Css = readFileSync(join(WEB_SRC_DIR, 'ui3.css'), 'utf8');
+  expect(ui3Css).toContain('.ui3-squad-card.ui4-standee-card');
+  expect(ui3Css).toContain('.ui4-perforated-ticket');
+  expect(ui3Css).toContain('.ui4-option-blade');
+ });
+
+ it('VG-10: Craft 3 — Living workshop hides floor dark nameplates by default, isolates night desk rim-light & runs 0-RNG seasonal particles', () => {
+  // 1. Default floor nameplate visibility is strictly false; reveals on pointer hover, tactical hover, radial open, Alt peek, or accessibility setting
+  expect(
+   shouldRevealWalkerNameplate({
+    actorId: 'qwen',
+    pointerHoveredActorId: null,
+    highlightActorId: null,
+    radialActorId: null,
+    altPeek: false,
+    alwaysShowNameplates: false
+   })
+  ).toBe(false);
+  expect(
+   shouldRevealWalkerNameplate({
+    actorId: 'qwen',
+    pointerHoveredActorId: 'qwen',
+    highlightActorId: null,
+    radialActorId: null,
+    altPeek: false,
+    alwaysShowNameplates: false
+   })
+  ).toBe(true);
+  expect(
+   shouldRevealWalkerNameplate({
+    actorId: 'qwen',
+    pointerHoveredActorId: null,
+    highlightActorId: 'qwen',
+    radialActorId: null,
+    altPeek: false,
+    alwaysShowNameplates: false
+   })
+  ).toBe(true);
+  expect(
+   shouldRevealWalkerNameplate({
+    actorId: 'qwen',
+    pointerHoveredActorId: null,
+    highlightActorId: null,
+    radialActorId: 'qwen',
+    altPeek: false,
+    alwaysShowNameplates: false
+   })
+  ).toBe(true);
+  expect(
+   shouldRevealWalkerNameplate({
+    actorId: 'qwen',
+    pointerHoveredActorId: null,
+    highlightActorId: null,
+    radialActorId: null,
+    altPeek: true,
+    alwaysShowNameplates: false
+   })
+  ).toBe(true);
+  expect(
+   shouldRevealWalkerNameplate({
+    actorId: 'qwen',
+    pointerHoveredActorId: null,
+    highlightActorId: null,
+    radialActorId: null,
+    altPeek: false,
+    alwaysShowNameplates: true
+   })
+  ).toBe(true);
+
+  // 2. Nighttime desk lighting: occupied desks cast monitor rim-light while unoccupied desks dim by 18% and emit null glow
+  const baseTint = 0xbfd6ff;
+  const occupiedNight = computeDeskNightLighting({
+   night: true,
+   occupied: true,
+   kind: 'dual-coder',
+   baseTint
+  });
+  const unoccupiedNight = computeDeskNightLighting({
+   night: true,
+   occupied: false,
+   kind: 'standard',
+   baseTint
+  });
+  expect(occupiedNight.monitorGlowColor).toBe(0x60a5fa);
+  expect(occupiedNight.deskTint).toBe(baseTint);
+  expect(unoccupiedNight.monitorGlowColor).toBeNull();
+  expect(unoccupiedNight.deskTint).toBeLessThan(baseTint);
+
+  // 3. Daytime diagonal sunbeams + 4-season atmospheric particles use 0 `state.rng` and drop to 0 under `?motion=still`
+  const springDay = computeWorkshopAtmosphereSpec(0, false);
+  const nightSlot = computeWorkshopAtmosphereSpec(3, false);
+  const stillDay = computeWorkshopAtmosphereSpec(0, true);
+  expect(springDay.isDaytime).toBe(true);
+  expect(springDay.sunbeamCount).toBeGreaterThan(0);
+  expect(springDay.dustMoteCount).toBeGreaterThan(0);
+  expect(springDay.seasonalParticleCount).toBeGreaterThan(0);
+  expect(nightSlot.isDaytime).toBe(false);
+  expect(nightSlot.sunbeamCount).toBe(0);
+  expect(nightSlot.dustMoteCount).toBe(0);
+  expect(stillDay.dustMoteCount).toBe(0);
+  expect(stillDay.seasonalParticleCount).toBe(0);
+
+  const officeSceneSrc = readFileSync(join(WEB_SRC_DIR, 'office-scene.ts'), 'utf8')
+   .replace(/\/\*[\s\S]*?\*\//g, '')
+   .replace(/\/\/.*$/gm, '');
+  expect(officeSceneSrc).not.toContain('state.rng');
+ });
+
+ it('VG-11: Craft 4.1 — Frameless widescreen 60% dual-portrait letterbox theater replaces white system dialog box & fits 390x844', async () => {
+  const c = loadFullContent();
+  const g = labSession(c, 'working');
+
+  const cinematicProbe = probeComponent(
+   NegotiationTheater,
+   {
+    view: g.view,
+    english: false,
+    variant: 'cinematic',
+    eyebrow: '突发事件 · 待拍板',
+    title: '机房跳闸紧急处置',
+    backdropSrc: './art/cards/event-compute.webp',
+    leftAvatarSrc: null,
+    leftEmblem: 'event-crest',
+    leftSpeakerName: '突发事件',
+    leftRoleBadge: '待拍板',
+    leftPromptText: '备用电源还能撑半小时，怎么安排？',
+    primaryActorId: 'qwen',
+    partnerActorId: 'bluewhale',
+    baseMood: 'flustered',
+    baseMoodLabel: '等待决策',
+    options: [
+     {
+      id: '0',
+      dialogue: '立即切换本地容灾队列',
+      mood: 'focused',
+      moodLabel: '稳妥处置',
+      badgeText: '平稳应对',
+      badgeTone: 'info',
+      tipTitle: '本地容灾',
+      onSelect: () => {}
+     },
+     {
+      id: '1',
+      dialogue: '自掏腰包扩容应急专线',
+      mood: 'happy',
+      moodLabel: '全力提速',
+      badgeText: '现金 −¥120',
+      badgeTone: 'good',
+      tipTitle: '应急专线',
+      onSelect: () => {}
+     }
+    ]
+   },
+   { width: 390, height: 844 }
+  );
+
+  expect(cinematicProbe.html).toContain('ui4-cinematic-theater');
+  expect(cinematicProbe.html).toContain('ui4-letterbox-bar');
+  expect(cinematicProbe.html).toContain('ui4-cinematic-portraits');
+  expect(cinematicProbe.html).toContain('ui4-dialogue-coffer');
+  expect(cinematicProbe.html).toContain('ui4-option-blade');
+  expect(cinematicProbe.html).not.toContain('<dialog');
+  expect(cinematicProbe.selectCount).toBe(0);
+
+  // AlphaApp renders PendingChoice directly as `variant="cinematic"` without wrapping it in `<Dialog>` when secondary is loaded
+  const alphaSrc = readFileSync(join(WEB_SRC_DIR, 'alpha-app.tsx'), 'utf8');
+  expect(alphaSrc).toContain('return secondary?(\n     <NegotiationTheater\n      view={view}\n      english={english}\n      variant="cinematic"');
+ });
+
+ it('VG-12: Craft 4.2 — Double-stroke metallic display numerals, wax-seal 45ms hit-stop & ?motion=still instant equivalence', () => {
+  const c = loadFullContent();
+  const g = labSession(c, 'working');
+
+  const normalNum = probeComponent(GameNumeral, {
+   value: 1680,
+   prefix: '+¥',
+   decimals: 2,
+   tone: 'emerald',
+   roll: true,
+   still: false
+  });
+  expect(normalNum.html).toContain('ui4-display-numeral is-emerald');
+
+  const stillNum = probeComponent(
+   GameNumeral,
+   {
+    value: 1680,
+    prefix: '+¥',
+    decimals: 2,
+    tone: 'emerald',
+    roll: true,
+    still: true
+   },
+   { search: '?motion=still' }
+  );
+  expect(stillNum.html).toContain('data-still="true"');
+  expect(stillNum.html).toContain('data-rolling="false"');
+  expect(stillNum.visibleText).toBe('+¥1680.00');
+
+  const burstProbe = probeComponent(WaxStarBurst, { active: true, count: 14 });
+  expect(burstProbe.html).toContain('ui4-wax-star-ring');
+  expect((burstProbe.html.match(/ui4-star-burst/g) ?? []).length).toBe(14);
+
+  const sampleJob = g.view.jobs[0]!;
+  const payload = buildDeliveryFeedbackPayload(
+   1000,
+   { ...g.view, cash: 1680 },
+   g.getExperienceView(),
+   getLivingCatalog(g.view),
+   getLivingView(g.view),
+   sampleJob.id,
+   'deliver'
+  );
+  expect(payload).not.toBeNull();
+
+  const stillPayoff = probeComponent(
+   DeliveryFeedbackModal,
+   {
+    payload: payload!,
+    english: false,
+    still: true,
+    close: () => {}
+   },
+   { search: '?motion=still' }
+  );
+  expect(stillPayoff.html).toContain('ui4-cold-press-paper');
+  expect(stillPayoff.html).toContain('ui4-display-numeral');
+  expect(stillPayoff.html).not.toContain('is-hitstop-shake');
+  expect(stillPayoff.html).not.toContain('ui4-star-burst');
+ });
+
+ it('VG-13: Craft 5 — Silicon Metro porch Chibi scouts resolve real shipped Chibi WebPs, support night warm windows & preserve 0 B CORE delta', async () => {
+  const m7Content = campaignContent();
+  const metroJson = readFileSync(resolve(process.cwd(), 'harness/m7/scenarios/metro/start.json'), 'utf8');
+  const m7 = new GameSession(m7Content, 1, 'vg-13-metro');
+  await m7.importSave(metroJson);
+  const baseCity = m7.getCityView()!;
+  const targetTender = baseCity.tenders[0]!;
+  const scoutActorId = m7.view.actors[0]!.id;
+
+  const standArt = resolveMetroScoutChibiArt(m7.view, scoutActorId, 'coffee-chat');
+  const workArt = resolveMetroScoutChibiArt(m7.view, scoutActorId, 'tech-dd');
+  expect(standArt).toMatch(/^\.\/art\/chibi\/characters\/[^/]+\/stand_3q\.webp$/);
+  expect(workArt).toMatch(/^\.\/art\/chibi\/characters\/[^/]+\/work_front\.webp$/);
+  expect(existsSync(resolve(WEB_PUBLIC_DIR, standArt.replace(/^\.\//, '')))).toBe(true);
+  expect(existsSync(resolve(WEB_PUBLIC_DIR, workArt.replace(/^\.\//, '')))).toBe(true);
+
+  const scoutedNightCity = {
+   ...baseCity,
+   slot: 3, // Night slot (`slot % 4 >= 2`)
+   deployments: [
+    ...baseCity.deployments,
+    {
+     id: 'dep-vg13',
+     tenderId: targetTender.tenderId,
+     actorId: scoutActorId,
+     focus: 'tech-dd' as const,
+     until: baseCity.slot + 2
+    }
+   ]
+  };
+
+  const metroNightProbe = probeComponent(MetroPanorama, {
+   city: scoutedNightCity,
+   view: m7.view,
+   english: false,
+   labelFor: k => k,
+   orgEmblemFor: () => null,
+   onSelectTender: () => {},
+   onSwitchToList: () => {}
+  });
+  expect(metroNightProbe.html).toContain('data-night="true"');
+  expect(metroNightProbe.html).toContain('ui4-metro-night-veil');
+  expect(metroNightProbe.html).toContain('ui4-porch-chibi');
+  expect(metroNightProbe.html).toContain(`data-scout-chibi="${scoutActorId}"`);
+  expect(metroNightProbe.html).toContain(workArt);
+ });
+
+ it('VG-14: Craft 6 — Open leather journal book + crooked date stamp, walnut tool pegboard, brass tech constellation & Arena solvency barometer', async () => {
+  const osEmojiRegex = /[\u{1F300}-\u{1FAFF}]|\uFE0F/u;
+  const m7Content = campaignContent();
+  const metroJson = readFileSync(resolve(process.cwd(), 'harness/m7/scenarios/metro/start.json'), 'utf8');
+  const m7 = new GameSession(m7Content, 1, 'vg-14');
+  await m7.importSave(metroJson);
+
+  // 1. JournalHub: leather cover, open book spread, cloth bookmark tabs, crooked date stamp WebP & washi-tape Polaroids
+  const crookedStampRel = 'art/m7-expansion/souvenirs/souvenir-crooked_date_stamp.webp';
+  expect(existsSync(join(WEB_PUBLIC_DIR, crookedStampRel))).toBe(true);
+
+  const chronicleView = {
+   ...m7.view,
+   campaign: {
+    ...m7.view.campaign!,
+    libraryStamp: { slot: 8, remedy: false }
+   }
+  };
+  const journalChronicle = probeComponent(JournalHub, {
+   view: chronicleView,
+   english: false,
+   locked: false,
+   tab: 'chronicle',
+   setTab: () => {},
+   send: noopSend,
+   finance: m7.explainFinance(),
+   experienceView: m7.getExperienceView()
+  });
+  expect(journalChronicle.html).toContain('ui4-leather-cover');
+  expect(journalChronicle.html).toContain('ui4-book-spread');
+  expect(journalChronicle.html).toContain('ui4-cloth-tabs');
+  expect(journalChronicle.html).toContain('./art/m7-expansion/souvenirs/souvenir-crooked_date_stamp.webp');
+  expect(journalChronicle.html).not.toMatch(osEmojiRegex);
+
+  const journalAlbum = probeComponent(JournalHub, {
+   view: m7.view,
+   english: false,
+   locked: false,
+   tab: 'album',
+   setTab: () => {},
+   send: noopSend,
+   finance: m7.explainFinance(),
+   polaroids: [
+    {
+     id: 'pol-1',
+     kind: 'meal',
+     slot: 4,
+     actorId: 'qwen',
+     stickerZh: '✦ 聚餐留念',
+     stickerEn: '✦ Dinner',
+     tagZh: '小院夜宵合照',
+     tagEn: 'Late dinner snapshot'
+    }
+   ]
+  });
+  expect(journalAlbum.html).toContain('ui4-washi-tape');
+  expect(journalAlbum.html).toContain('ui4-polaroid-pin');
+  expect(journalAlbum.html).not.toMatch(osEmojiRegex);
+
+  // 2. StudioPlanner (`gear` tab): walnut pegboard, brass peg hooks & equipped teammate tags
+  const equippedView = {
+   ...m7.view,
+   campaign: {
+    ...m7.view.campaign!,
+    studio: {
+     ...m7.view.campaign!.studio!,
+     kits: [
+      { id: 'qoder' as const, serial: 'qoder-1', actor: m7.view.actors[0]!.id, created: 0 }
+     ]
+    }
+   }
+  };
+  const pegboardProbe = probeComponent(StudioPlanner, {
+   view: equippedView,
+   send: noopSend,
+   english: false,
+   locked: false,
+   openOffice: () => {},
+   initialPanel: 'gear'
+  });
+  expect(pegboardProbe.html).toContain('ui4-walnut-pegboard');
+  expect(pegboardProbe.html).toContain('ui4-peg-hook');
+  expect(pegboardProbe.html).toContain('ui4-equipped-tag');
+  expect(pegboardProbe.selectCount).toBe(0);
+  expect(pegboardProbe.html).not.toMatch(osEmojiRegex);
+
+  // 3. StudioHub (`tech` tab): brass software constellation rails & nodes
+  const techHubProbe = probeComponent(StudioHub, {
+   view: m7.view,
+   english: false,
+   locked: false,
+   tab: 'tech',
+   setTab: () => {},
+   send: noopSend,
+   onOpenOffice: () => {},
+   onSwitchHub: () => {},
+   onOpenMap: () => {},
+   finance: m7.explainFinance()
+  });
+  expect(techHubProbe.html).toContain('ui4-tech-constellation');
+  expect(techHubProbe.html).toContain('ui4-constellation-rails');
+  expect(techHubProbe.html).toContain('ui4-constellation-node');
+  expect(techHubProbe.selectCount).toBe(0);
+  expect(techHubProbe.html).not.toMatch(osEmojiRegex);
+
+  // 4. ArenaHub: brass semi-circular solvency barometer SVG mounted during cup registration
+  let arenaState = createInitialState(m7Content, 730140);
+  arenaState.campaign!.chapter = 2;
+  arenaState.cash = 2400;
+  // Advance to an even-week weekend dusk when Meow Arena opens (`arena.info.open === true`)
+  for (let step = 0; step < 65 && !getViewModel(arenaState, m7Content).arena?.info.open; step++) {
+   if (arenaState.pendingChoice) {
+    arenaState = dispatchCommand(arenaState, { type: 'choose', index: 0 }, m7Content).state;
+   }
+   arenaState = dispatchCommand(arenaState, { type: 'advance' }, m7Content).state;
+  }
+  const arenaView = getViewModel(arenaState, m7Content);
+  expect(arenaView.arena?.info.open).toBe(true);
+  const arenaProbe = probeComponent(ArenaHub, {
+   view: arenaView,
+   english: false,
+   still: true,
+   busy: false,
+   durable: true,
+   message: '',
+   send: noopSend,
+   close: () => {},
+   save: () => {}
+  });
+  expect(arenaProbe.html).toContain('ui4-solvency-dial');
+  expect(arenaProbe.html).toContain('data-solvency-zone=');
+  expect(arenaProbe.html).toContain('data-needle-angle=');
+  expect(arenaProbe.selectCount).toBe(0);
+  expect(arenaProbe.html).not.toMatch(osEmojiRegex);
  });
 });

@@ -1,5 +1,6 @@
 import {useEffect,useState,useRef} from 'preact/hooks';
 import {CommissionEmblem} from './commission-tracker.js';
+import {GameGlyph} from './game-glyphs.js';
 import {CommissionWorkbench,filterJobs,jobMatchesGroup} from './commission-workbench.js';
 import type {WorkbenchProps,JobFilter,DraftTeam} from './commission-workbench.js';
 import {ProjectPanel} from './project-panel.js';
@@ -68,7 +69,7 @@ export function CommissionLog(props:Props){
 
    <div class="commission-columns" data-detail={detail}>
     <aside class="commission-directory">
-     {props.openCity&&<button type="button" class="metro-entry" data-open-city onClick={props.openCity}>🗺️ {tr('算力城街区','Silicon Metro')} ›</button>}
+     {props.openCity&&<button type="button" class="metro-entry" data-open-city onClick={props.openCity}><GameGlyph name="map" size={16}/> {tr('算力城街区','Silicon Metro')} ›</button>}
      {offer?<section class="metro-invite">
       <h3>{offer.legal?tr('直签邀请','Direct invite'):`${tr('暂不可接','Unavailable')} · ${offer.totalWP} WP`}</h3>
       <p>{offer.phaseCount} {tr('期','ph')} · {offer.totalWP} WP · {formatCalendarSlot(offer.offerUntil,english,view.absoluteSlot,{compact:true})}</p>
@@ -79,8 +80,8 @@ export function CommissionLog(props:Props){
        })}>{tr('接取','Accept')}</button>
        <button type="button" data-fallback="decline" disabled={props.locked||!offer.legal} onClick={()=>void props.send({type:'campaign',action:'decline-fallback',id:offer.id})}>{tr('婉拒','Decline')}</button>
       </div>
-     </section>:view.nextFallbackCheckSlot!=null&&<small class="ui3-kpi-pill" data-tip={buildTipText({title:tr('下次直签评估窗口','Next direct-invite window')})}>✉️ {formatCalendarSlot(view.nextFallbackCheckSlot,english,view.absoluteSlot,{compact:true})}</small>}
-     {jobs.length>4&&<input type="search" aria-label={tr('搜索委托','Search commissions')} placeholder={tr('🔍 搜索…','🔍 Search…')} value={search} onInput={e=>setSearch(e.currentTarget.value)}/>}
+     </section>:view.nextFallbackCheckSlot!=null&&<small class="ui3-kpi-pill" data-tip={buildTipText({title:tr('下次直签评估窗口','Next direct-invite window')})}><GameGlyph name="envelope" size={13}/> {formatCalendarSlot(view.nextFallbackCheckSlot,english,view.absoluteSlot,{compact:true})}</small>}
+     {jobs.length>4&&<input type="search" aria-label={tr('搜索委托','Search commissions')} placeholder={tr('搜索…','Search…')} value={search} onInput={e=>setSearch(e.currentTarget.value)}/>}
      {category==='projects'?view.projects.filter(p=>tr(p.title,p.titleEn).toLowerCase().includes(search.toLowerCase())).map(p=>(
       <button type="button" key={p.id} class="commission-card" data-selected={selected===`project:${p.id}`} aria-current={selected===`project:${p.id}`} data-tone={p.completed?'delivered':'review'} onClick={()=>choose(`project:${p.id}`,true)}>
        <b>{selected===`project:${p.id}`?'▸ ':''}{tr(p.title,p.titleEn)} {tracked===`project:${p.id}`?'◈':''}</b>
@@ -93,8 +94,8 @@ export function CommissionLog(props:Props){
        {rows.map(j=>{
         const pct=Math.min(100,Math.round((j.progress/Math.max(1,j.work))*100));
         return <button type="button" key={j.id} class="commission-card" data-job={j.id} data-selected={selected===j.id} aria-current={selected===j.id} data-tone={j.status} onClick={()=>choose(j.id,true)}>
-         <b>{selected===j.id?'▸ ':''}{j.handover&&(j.handover.kind==='legacy'?'💣 ':'🔥 ')}{tr(j.title,j.titleEn)} {tracked===j.id?'◈':''}</b>
-         <small>{['delivered','breached'].includes(j.status)?`${j.status==='delivered'?'✓':'✕'} ${j.quality} · ¥${j.reward}`:j.status==='posted'?`💰 ¥${j.reward} · 📐 ${j.work} WP${j.hidden>0?` · ❓×${j.hidden}`:''}`:`📐 ${j.progress}/${j.work} WP · 🕒 ${formatCalendarSlot(j.deadline,english,view.absoluteSlot,{compact:true})}`}</small>
+         <b>{selected===j.id?'▸ ':''}{j.handover&&<><GameGlyph name={j.handover.kind==='legacy'?'hazard':'flame'} size={14}/> </>}{tr(j.title,j.titleEn)} {tracked===j.id?'◈':''}</b>
+         <small>{['delivered','breached'].includes(j.status)?`${j.status==='delivered'?'✓':'✕'} ${j.quality} · ¥${j.reward}`:j.status==='posted'?`¥${j.reward} · ${j.work} WP${j.hidden>0?` · ?×${j.hidden}`:''}`:`${j.progress}/${j.work} WP · ${formatCalendarSlot(j.deadline,english,view.absoluteSlot,{compact:true})}`}</small>
          {['working','waiting'].includes(j.status)&&<span class="ui2-card-progress" aria-hidden="true"><i style={{width:`${pct}%`}}/></span>}
         </button>;
        })}

@@ -4,6 +4,7 @@ import type {ActivityPreview,ExperienceView,FinanceExplanation,GameView} from 'o
 import {CareerBook,Graduate,endingHint,Reunion} from './career.js';
 import {morningLines} from './m7-notes.js';
 import {Icon} from './icons.js';
+import {GameGlyph} from './game-glyphs.js';
 import {formatFactLine,receiptKey,workLabel} from './experience-adapter.js';
 import {resolveCommissionOutcomeSlot,resolveEndingArt,resolveWorldArt} from './art/story-expansion-resolver.js';
 import {storyClientArt} from './story-art.js';
@@ -31,9 +32,9 @@ const endings=[
 
 const CUTIN_GALLERY=[
  {kind:'deepseek_aha' as const,actorId:'bluewhale',emotion:'focused' as const,titleZh:'DeepSeek · 深度推理顿悟',titleEn:'DeepSeek · Deep Reasoning Aha!',badge:'✦ Q+4'},
- {kind:'opus_seal' as const,actorId:'claude_opus',emotion:'smug' as const,titleZh:'Opus · 祖传暗雷拆解印',titleEn:'Opus · Legacy Mine Disarmed',badge:'💣 排雷赏金'},
- {kind:'sol_blitz' as const,actorId:'gpt_sol',emotion:'happy' as const,titleZh:'Sol · 火焰图极速突进',titleEn:'Sol · Flame-Graph Blitz',badge:'🔥 提速冲刺'},
- {kind:'qwen_insight' as const,actorId:'qwen',emotion:'happy' as const,titleZh:'Qwen · 隐藏需求识破',titleEn:'Qwen · Hidden Requirement Revealed',badge:'🔍 迷雾消散'}
+ {kind:'opus_seal' as const,actorId:'claude_opus',emotion:'smug' as const,titleZh:'Opus · 祖传暗雷拆解印',titleEn:'Opus · Legacy Mine Disarmed',badge:'◈ 排雷赏金'},
+ {kind:'sol_blitz' as const,actorId:'gpt_sol',emotion:'happy' as const,titleZh:'Sol · 火焰图极速突进',titleEn:'Sol · Flame-Graph Blitz',badge:'✦ 提速冲刺'},
+ {kind:'qwen_insight' as const,actorId:'qwen',emotion:'happy' as const,titleZh:'Qwen · 隐藏需求识破',titleEn:'Qwen · Hidden Requirement Revealed',badge:'◈ 迷雾消散'}
 ] as const;
 
 type JournalHubProps={
@@ -75,9 +76,9 @@ export function JournalHub({
  const deliveredCount=view.jobs.filter(j=>j.status==='delivered').length;
 
  return (
-  <div class="ui2-hub-content">
+  <div class="ui2-hub-content ui4-leather-cover">
    {!hideTabs&&(
-    <div class="ui2-hub-inner-tabs" role="tablist" aria-label={tr('手账栏目','Journal sections')}>
+    <div class="ui2-hub-inner-tabs ui4-cloth-tabs" role="tablist" aria-label={tr('手账栏目','Journal sections')}>
      {([
       ['chronicle',tr('履历','Chronicle')],
       ['ledger',tr('账本','Ledger')],
@@ -85,10 +86,13 @@ export function JournalHub({
       ['expedition',tr('远征','Endings')],
       ['album',tr('纪念册','Album')]
      ] as const).filter(([id])=>!cityActive||id!=='bids').map(([id,label])=>(
-      <button key={id} type="button" role="tab" aria-selected={tab===id} onClick={()=>setTab(id)}>{label}</button>
+      <button key={id} type="button" role="tab" data-tab-id={id} aria-selected={tab===id} onClick={()=>setTab(id)}>{label}</button>
      ))}
     </div>
    )}
+   <div class="ui4-journal-book-shell">
+    <i class="ui4-book-spine" aria-hidden="true"/>
+    <div class="ui4-book-spread" data-journal-tab={tab}>
 
    {tab==='chronicle'&&(
     <div class="ui2-chronicle">
@@ -97,10 +101,13 @@ export function JournalHub({
       <span>{tr('荣誉柜','Honors')} · {view.arena.rating} BT　›</span>
      </button>}
      <CareerBook view={view} english={english} open={openActor}/>
-     {view.campaign?.libraryStamp&&<article class="ui2-card m7-journal">
-      <b>▧ {tr('盖歪的借书日期章','A crooked date stamp')} · {formatCalendarSlot(view.campaign.libraryStamp.slot,english)}</b>
-      <p>{view.campaign.libraryStamp.remedy?tr('补好借阅系统后，孩子终于借到了那本书。','After the repair, the child finally borrowed the book.'):tr('关门前最后一分钟，她借到了人生第一本科幻书。','One minute before closing, she borrowed her first science fiction book.')}</p>
-      <small>{tr('店长在回信里夹了一枚盖歪的日期章。','The shopkeeper tucked a crooked date stamp into the thank-you note.')}</small>
+     {view.campaign?.libraryStamp&&<article class="ui2-card m7-journal ui4-library-stamp-card">
+      <img class="ui4-crooked-stamp-art is-stamped" src="./art/m7-expansion/souvenirs/souvenir-crooked_date_stamp.webp" alt=""/>
+      <div>
+       <b>▧ {tr('盖歪的借书日期章','A crooked date stamp')} · {formatCalendarSlot(view.campaign.libraryStamp.slot,english)}</b>
+       <p>{view.campaign.libraryStamp.remedy?tr('补好借阅系统后，孩子终于借到了那本书。','After the repair, the child finally borrowed the book.'):tr('关门前最后一分钟，她借到了人生第一本科幻书。','One minute before closing, she borrowed her first science fiction book.')}</p>
+       <small>{tr('店长在回信里夹了一枚盖歪的日期章。','The shopkeeper tucked a crooked date stamp into the thank-you note.')}</small>
+      </div>
      </article>}
      {notes.length>0&&<details class="ui2-card m7-journal">
       <summary>{tr('早会手记与灵感便签','Stand-up notes & ideas')} · {notes.length}</summary>
@@ -119,7 +126,16 @@ export function JournalHub({
        <section class="ui2-card ui2-outcome-wall" aria-label={tr('工作室成果墙','Studio outcome wall')}>
         <div class="ui2-outcome-head">
          <h4><Icon name="award"/> {tr('工作室成果墙','Studio outcome wall')}</h4>
-         <small>{tr(`已归档 ${receipts.length} 条记录`,`${receipts.length} record(s)`)}</small>
+         <span class="ui4-outcome-stamp-slot">
+          {!view.campaign?.libraryStamp&&(
+           <img
+            class={`ui4-crooked-stamp-art ${view.campaign?.career?.gallery.stamp?'is-stamped':'is-watermark'}`}
+            src="./art/m7-expansion/souvenirs/souvenir-crooked_date_stamp.webp"
+            alt=""
+           />
+          )}
+          <small>{tr(`已归档 ${receipts.length} 条记录`,`${receipts.length} record(s)`)}</small>
+         </span>
         </div>
         {hasPassed&&!suppressVignettes&&(
          <ExperienceArtSlot
@@ -375,7 +391,7 @@ export function JournalHub({
     <div class="ui2-chronicle" data-journal-album="true">
      <section class="ui2-card">
       <div class="ui2-outcome-head">
-       <h4>📸 {tr('工坊拍立得纪念相册','Studio Polaroid Snapshots')} · {polaroids.length}</h4>
+       <h4><GameGlyph name="camera" size={16}/> {tr('工坊拍立得纪念相册','Studio Polaroid Snapshots')} · {polaroids.length}</h4>
        <small>{tr('请客聚餐、赠送好礼、茶歇、默契茶会与算力城签约自动定格','Captured automatically on meals, gifts, tea breaks, duo tea & Metro contracts')}</small>
       </div>
       {polaroids.length===0?(
@@ -397,7 +413,8 @@ export function JournalHub({
              } as Record<string,Parameters<typeof storyClientArt>[0]>)[entry.clientOrgId]??'bookshop')
            :null;
          return (
-          <article key={entry.id} class="ui3-album-card" data-seen="true">
+          <article key={entry.id} class="ui3-album-card ui4-polaroid-pin" data-seen="true">
+           <i class="ui4-washi-tape" aria-hidden="true"/>
            <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'8px'}}>
             <div class="ui3-album-avatars">
              <img src={primaryImg} alt={names[entry.actorId]??entry.actorId}/>
@@ -418,14 +435,15 @@ export function JournalHub({
 
      <section class="ui2-card">
       <div class="ui2-outcome-head">
-       <h4>🎬 {tr('三格动态漫画剧场','3-Panel Halftone Manga Theater')} · {seenCutscenes?.size??0}/{MANGA_SCRIPTS.length}</h4>
+       <h4><GameGlyph name="clapper" size={16}/> {tr('三格动态漫画剧场','3-Panel Halftone Manga Theater')} · {seenCutscenes?.size??0}/{MANGA_SCRIPTS.length}</h4>
        <small>{tr('跨血统同台、429 封号倒置、深夜饭团、白噪音心流与擂台扣铁盆全收录','All 12 character & Meow Arena comic strips — click any card to replay')}</small>
       </div>
       <div class="ui3-album-grid">
        {MANGA_SCRIPTS.map(script=>{
         const seen=seenCutscenes?.has(script.id)??false;
         return (
-         <article key={script.id} class="ui3-album-card" data-seen={seen?'true':'false'}>
+         <article key={script.id} class="ui3-album-card ui4-manga-pin" data-seen={seen?'true':'false'}>
+          <i class="ui4-washi-tape" aria-hidden="true"/>
           <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'6px'}}>
            <div class="ui3-album-avatars">
             {script.featuredActors.map(aid=>(
@@ -454,7 +472,7 @@ export function JournalHub({
      {onReplayCutIn&&(
       <section class="ui2-card">
        <div class="ui2-outcome-head">
-        <h4>⚡ {tr('高光斜切必杀特写（Slash Cut-In）','Signature Slash Cut-Ins')}</h4>
+        <h4><GameGlyph name="bolt" size={16}/> {tr('高光斜切必杀特写（Slash Cut-In）','Signature Slash Cut-Ins')}</h4>
        </div>
        <div class="ui3-album-grid">
         {CUTIN_GALLERY.map(item=>(
@@ -467,7 +485,7 @@ export function JournalHub({
           </div>
           <b>{tr(item.titleZh,item.titleEn)}</b>
           <button type="button" onClick={()=>onReplayCutIn(item.kind)}>
-           ⚡ {tr('播放斜切特写','Play Cut-In')}
+           <GameGlyph name="bolt" size={14}/> {tr('播放斜切特写','Play Cut-In')}
           </button>
          </article>
         ))}
@@ -476,6 +494,8 @@ export function JournalHub({
      )}
     </div>
    )}
+    </div>
+   </div>
   </div>
  );
 }

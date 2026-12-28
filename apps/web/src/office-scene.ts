@@ -2,11 +2,12 @@ import {sceneBackground} from './scene-background.js';
 import {visualReviewEnabled} from './visual-review.js';
 import {Application,Assets,Container,Graphics,Sprite,Text,Texture,WebGLRenderer,loadEnvironmentExtensions} from 'pixi.js';
 import 'pixi.js/unsafe-eval';
-import {isLiquid} from 'oot-core';
+import {isLiquid,seasonAt} from 'oot-core';
 import type {CapacityExplanation,GameView} from 'oot-platform';
 import {MapleChibiRig,PaperDollRigAdapter} from './art/maple-chibi-rig.js';
 import {rigId,visibleOnDuty} from './art/appearance.js';
 import {isFlagshipVersion} from './art/portrait-resolver.js';
+import {castPosters as characterPosters} from './character-profiles.js';
 import {loadChibiFxBundle,loadMapleChibiRig,shouldUseChibiRig,warmChibiAssets} from './art/chibi-loader.js';
 import {resolveActorBrain} from './art/actor-brain.js';
 import type {CharacterVisualRig,Facing,PoiKind} from './art/chibi-types.js';
@@ -39,8 +40,131 @@ const pixiEnvReady=typeof window!=='undefined'&&WebGLRenderer?loadEnvironmentExt
 
 export type ActorHeadAnchor={x:number;y:number;visible:boolean};
 
+export interface StageSynergyAnchor {
+ id:string;
+ x:number;
+ y:number;
+ kind:'pair'|'whitenoise'|'thermal';
+ active:boolean;
+ labelZh:string;
+ labelEn:string;
+ titleZh:string;
+ titleEn:string;
+ detailZh:string;
+ detailEn:string;
+}
+
+export interface StageOverlayMeta {
+ board:{x:number;y:number;visible:boolean}|null;
+ synergies:StageSynergyAnchor[];
+}
+
 export interface SceneWalkerSpawnState extends WorkstationMotionState {
  id:string;
+}
+
+const WORK_DESK_KINDS=new Set(['basic','standard','dual-coder','focus-pod','ergo-creative']);
+
+export function parseThemeHexColor(hex:string|undefined,fallback=0xd4a359):number{
+ if(!hex||!/^#[0-9a-fA-F]{6}$/.test(hex))return fallback;
+ return Number.parseInt(hex.slice(1),16);
+}
+
+function scaleRgbTint(rgb:number,factor:number):number{
+ const r=Math.max(0,Math.min(255,Math.round(((rgb>>16)&0xff)*factor)));
+ const g=Math.max(0,Math.min(255,Math.round(((rgb>>8)&0xff)*factor)));
+ const b=Math.max(0,Math.min(255,Math.round((rgb&0xff)*factor)));
+ return (r<<16)|(g<<8)|b;
+}
+
+/**
+ * UI 4.0 Craft 3.1: De-cluttered workshop floor nameplate visibility policy.
+ * Dark text pills are hidden by default (`false`, showing only soft character-colored foot aura rings)
+ * and smoothly reveal on pointer hover, drawer squad hover, open radial ring, Alt-key peek, or accessibility toggle.
+ */
+export function shouldRevealWalkerNameplate(params:{
+ actorId:string;
+ pointerHoveredActorId:string|null;
+ highlightActorId:string|null;
+ radialActorId?:string|null|undefined;
+ altPeek:boolean;
+ alwaysShowNameplates:boolean;
+}):boolean{
+ if(params.alwaysShowNameplates||params.altPeek)return true;
+ return (
+  params.pointerHoveredActorId===params.actorId||
+  params.highlightActorId===params.actorId||
+  params.radialActorId===params.actorId
+ );
+}
+
+/**
+ * UI 4.0 Craft 3.2: Differential nighttime desk monitor rim-lighting & unoccupied desk power-off dimming (`-18%`).
+ */
+export function computeDeskNightLighting(params:{
+ night:boolean;
+ occupied:boolean;
+ kind:string;
+ baseTint:number;
+}):{deskTint:number;monitorGlowColor:number|null;monitorGlowAlpha:number}{
+ if(!params.night||!WORK_DESK_KINDS.has(params.kind)){
+  return {deskTint:params.baseTint,monitorGlowColor:null,monitorGlowAlpha:0};
+ }
+ if(params.occupied){
+  const glowColor=
+   params.kind==='dual-coder'?0x60a5fa
+   :params.kind==='ergo-creative'?0xc084fc
+   :params.kind==='focus-pod'?0x38bdf8
+   :0xfbbf24;
+  return {
+   deskTint:params.baseTint,
+   monitorGlowColor:glowColor,
+   monitorGlowAlpha:0.24
+  };
+ }
+ // Empty desk at night powers off its screen and dims 18%
+ return {
+  deskTint:scaleRgbTint(params.baseTint,0.82),
+  monitorGlowColor:null,
+  monitorGlowAlpha:0
+ };
+}
+
+/**
+ * UI 4.0 Craft 3.2: Pure deterministic daytime volumetric sunbeam & M7 4-season window particle descriptor.
+ * Consumes 0 `state.rng` — purely derived from `absoluteSlot` and `still`.
+ */
+export function computeWorkshopAtmosphereSpec(absoluteSlot:number,still:boolean){
+ const period=absoluteSlot%4;
+ const night=period>=2;
+ const season=seasonAt(absoluteSlot);
+ const seasonIdx=((Number(season)%4)+4)%4;
+ const sunbeamColor=period===0?0xfff6d6:0xffdf9e;
+ const sunbeamAlpha=night?0:(period===0?0.085:0.11);
+ const sunbeamSkewX=period===0?-180:-250;
+ const sunbeamCount=night?0:2;
+ const dustCount=!night&&!still?24:0;
+ const seasonColor=
+  seasonIdx===0?0xfbcfe8
+  :seasonIdx===1?0xbef264
+  :seasonIdx===2?0xfde047
+  :0xe0f2fe;
+ const seasonParticleCount=!still?14:0;
+ return {
+  night,
+  isDaytime:!night,
+  season,
+  seasonIdx,
+  sunbeamColor,
+  sunbeamAlpha,
+  sunbeamSkewX,
+  sunbeamCount,
+  dustCount,
+  dustMoteCount:dustCount,
+  seasonColor,
+  seasonParticleCount,
+  seasonalParticleCount:seasonParticleCount
+ };
 }
 
 /**
@@ -79,9 +203,6 @@ export function computeStageCamera(
 
 /**
  * Shared deterministic initial/scene-switch walker position resolver (`M7-REV-P2-01` / `VG-07`).
- * Never stacks walkers at `(100, 980)`: on initial mount or scene switch (`canteen`/`library` -> `workshop`),
- * seated teammates snap immediately to `(placement.x, placement.y)` (`stage = 'work', arrived = 1`) and
- * idle teammates snap directly to collision-free aisle positions with pairwise distance `>= 56px`.
  */
 export function resolveSceneWalkerSnapPositions(
  existing:Map<string,SceneWalkerSpawnState>,
@@ -139,8 +260,8 @@ export function resolveSceneWalkerSnapPositions(
 }
 
 type Walker=WorkstationMotionState&{
- root:Container;shadow:Graphics;rig?:CharacterVisualRig;requested?:string;lastLook?:string;fallback?:Graphics;
- badge:Container;badgeBg:Graphics;tag:Text;lastTag:string;lastTone:number;
+ root:Container;shadow:Graphics;auraRing:Graphics;rig?:CharacterVisualRig;requested?:string;lastLook?:string;fallback?:Graphics;
+ badge:Container;badgeBg:Graphics;tag:Text;lastTag:string;lastTone:number;badgeAlpha:number;
  id:string;stage:WorkstationStage;height:number;
  facing:Facing;walkingBack:boolean;path:NavPoint[];poiId:string|null;poiKind:PoiKind;poiFacing:Facing;socialPartnerId:string|null;lastPrimaryFx:string|null;nextRoamAt:number;
 };
@@ -152,7 +273,7 @@ export function warmWorkshopAssets(view:GameView){
  warmModernFurnitureAssets(view);
 }
 
-export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void,onFurniture?: (id:string)=>void,onPresence?:(ids:string[])=>void,onCamera?:(next:{zoom:number;pan:CameraPan;clearFocus?:boolean|undefined})=>void,onAnchors?:(anchors:Record<string,ActorHeadAnchor>)=>void,initialView?:GameView){
+export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void,onFurniture?: (id:string)=>void,onPresence?:(ids:string[])=>void,onCamera?:(next:{zoom:number;pan:CameraPan;clearFocus?:boolean|undefined})=>void,onAnchors?:(anchors:Record<string,ActorHeadAnchor>)=>void,initialView?:GameView,onStageMeta?:(meta:StageOverlayMeta)=>void){
  const background=sceneBackground(host);
  await pixiEnvReady;
  if(initialView){
@@ -161,15 +282,22 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   warmWorkshopAssets(initialView);
  }
  const app=new Application();await app.init({resizeTo:host,backgroundAlpha:0,antialias:true,resolution:Math.min(devicePixelRatio||1,2),autoDensity:true,preference:'webgl'});host.appendChild(app.canvas);app.canvas.setAttribute('aria-hidden','true');app.canvas.style.touchAction='none';
- // officeCamera always clips to the canvas bounds. No second stencil pass for either layer.
- const world=new Container(),labels=new Container(),synergyLayer=new Graphics(),highlightRing=new Graphics(),pulseRing=new Graphics();
+ const world=new Container(),labels=new Container();
+ const synergyLayer=new Graphics(),highlightRing=new Graphics(),pulseRing=new Graphics();
+ const seasonParticleLayer=new Graphics(),monitorLightLayer=new Graphics(),ambientLightLayer=new Graphics();
  world.sortableChildren=true;
  synergyLayer.zIndex=8;
  highlightRing.zIndex=12;
- world.addChild(synergyLayer,highlightRing,pulseRing);
+ seasonParticleLayer.zIndex=16;
+ monitorLightLayer.zIndex=2350;
+ ambientLightLayer.zIndex=2400;
+ seasonParticleLayer.eventMode='none';
+ monitorLightLayer.eventMode='none';
+ ambientLightLayer.eventMode='none';
+ world.addChild(synergyLayer,highlightRing,pulseRing,seasonParticleLayer,monitorLightLayer,ambientLightLayer);
  app.stage.addChild(world,labels);
 
- let latest:GameView|undefined,latestCapacity:Readonly<Record<string,CapacityExplanation>>|undefined,english=false,dead=false,paused=false,elapsed=0,zone:CameraZone='overview',zoom=1,pan:CameraPan=defaultCameraPan,size='',layout=false,lastScene='',layoutFocus:OfficeFocus=null,drawerOpen=false,highlightActorId:string|null=null,gestureMoved=false,suppressTapUntil=0,pinchDist=0;
+ let latest:GameView|undefined,latestCapacity:Readonly<Record<string,CapacityExplanation>>|undefined,english=false,dead=false,paused=false,elapsed=0,zone:CameraZone='overview',zoom=1,pan:CameraPan=defaultCameraPan,size='',layout=false,lastScene='',layoutFocus:OfficeFocus=null,drawerOpen=false,highlightActorId:string|null=null,radialActorId:string|null=null,alwaysShowNameplates=false,pointerHoveredActorId:string|null=null,altPeek=false,gestureMoved=false,suppressTapUntil=0,pinchDist=0;
  let camDisplay:CameraTargetValues|null=null,camBypass=true,syncedOnce=false,syncQueued=false,pulseTimer=0,pulseTarget:{x:number;y:number}|null=null,lastAnchorEmit=0,anchorDirty=true;
  const inputAbort=new AbortController(),sig={signal:inputAbort.signal},pointers=new Map<number,{startX:number;startY:number;x:number;y:number}>();
  const fixed=visualReviewEnabled?Number(new URLSearchParams(location.search).get('animation-time')??NaN):NaN;
@@ -285,11 +413,80 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   return {node,sprite,key};
  }
 
- function drawSynergyFloor(v:GameView,scene:string,chapter:number){
+ type RawSynergyWorldPoint = Omit<StageSynergyAnchor,'x'|'y'> & {wx:number;wy:number};
+ let rawSynergyPoints:RawSynergyWorldPoint[]=[];
+
+ function quadPoint(p0x:number,p0y:number,cx:number,cy:number,p2x:number,p2y:number,t:number){
+  const u=1-t;
+  return {
+   x:u*u*p0x+2*u*t*cx+t*t*p2x,
+   y:u*u*p0y+2*u*t*cy+t*t*p2y
+  };
+ }
+
+ function drawAtmosphereLayers(v:GameView,scene:string,animTime:number,still:boolean){
+  ambientLightLayer.clear();
+  seasonParticleLayer.clear();
+  if(scene!=='workshop'||layout)return;
+  const spec=computeWorkshopAtmosphereSpec(v.absoluteSlot,still);
+
+  // Layer 1: Daytime volumetric diagonal sunbeams + 24 golden dust motes
+  if(!spec.night&&spec.sunbeamAlpha>0){
+   const beams:[number,number][]= [[180,340],[560,260]];
+   for(const [bx,bw] of beams){
+    ambientLightLayer
+     .poly([
+      bx,0,
+      bx+bw,0,
+      bx+bw-spec.sunbeamSkewX,940,
+      bx-spec.sunbeamSkewX,940
+     ])
+     .fill({color:spec.sunbeamColor,alpha:spec.sunbeamAlpha});
+   }
+   for(let i=0;i<spec.dustCount;i++){
+    const h=fnvHash(`dust:${i}`);
+    const baseX=160+(h%1180);
+    const baseY=140+((h>>>8)%680);
+    const phase=(animTime*(0.24+(i%5)*0.05)+(h%100)/100)%1;
+    const dx=Math.sin(phase*Math.PI*2)*22+phase*28;
+    const dy=-phase*46;
+    const alpha=(0.22+0.55*Math.sin(phase*Math.PI))*0.75;
+    ambientLightLayer.circle(baseX+dx,baseY+dy,2.2+(i%3)*0.7).fill({color:0xfff3c4,alpha});
+   }
+  }
+
+  // Layer 3: M7 4-season window drift micro-particles (`seasonAt(slot)`)
+  for(let i=0;i<spec.seasonParticleCount;i++){
+   const h=fnvHash(`season:${spec.season}:${i}`);
+   const startX=180+(h%1160);
+   const speed=0.16+(i%4)*0.04;
+   const t=(animTime*speed+(h%100)/100)%1;
+   if(spec.seasonIdx===1){
+    // Gentle firefly glow near upper windows
+    const fx=startX+Math.sin(t*Math.PI*2)*28;
+    const fy=120+((h>>>7)%220)+Math.cos(t*Math.PI*2)*16;
+    const fa=0.2+0.6*Math.sin(t*Math.PI);
+    seasonParticleLayer.circle(fx,fy,3).fill({color:spec.seasonColor,alpha:fa});
+   }else{
+    const px=startX-t*90+Math.sin(t*Math.PI*3)*14;
+    const py=60+t*320;
+    const pa=Math.sin(t*Math.PI)*0.72;
+    if(spec.seasonIdx===3){
+     seasonParticleLayer.circle(px,py,2.8).fill({color:spec.seasonColor,alpha:pa});
+    }else{
+     seasonParticleLayer.ellipse(px,py,4.6,2.6).fill({color:spec.seasonColor,alpha:pa});
+    }
+   }
+  }
+ }
+
+ function drawSynergyFloor(v:GameView,scene:string,chapter:number,animTime=0,still=false){
   synergyLayer.clear();
+  rawSynergyPoints=[];
   if(scene!=='workshop'||!v.office||layout)return;
   const items=v.office.items.filter(i=>!!i.slot);
-  const reservedItemIds=new Set(Object.values(v.office.reservations).map(r=>r.item));
+  const reservedByItem=new Map<string,string>();
+  for(const [actorId,r] of Object.entries(v.office.reservations))reservedByItem.set(r.item,actorId);
 
   // 1. Dual-coder row adjacency golden Bezier arcs (+6% synergy)
   const dualDesks=items
@@ -302,13 +499,33 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   for(let idx=0;idx<dualDesks.length-1;idx++){
    const cur=dualDesks[idx]!,nxt=dualDesks[idx+1]!;
    if(cur.row===nxt.row&&nxt.col-cur.col===1){
-    const bothActive=reservedItemIds.has(cur.item.id)&&reservedItemIds.has(nxt.item.id);
+    const occA=reservedByItem.get(cur.item.id),occB=reservedByItem.get(nxt.item.id);
+    const bothActive=!!occA&&!!occB;
+    const p0x=cur.pt.x+32,p0y=cur.pt.y+6,p2x=nxt.pt.x-32,p2y=nxt.pt.y+6;
     const midX=(cur.pt.x+nxt.pt.x)/2,midY=cur.pt.y+28;
     synergyLayer
-     .moveTo(cur.pt.x+32,cur.pt.y+6)
-     .quadraticCurveTo(midX,midY,nxt.pt.x-32,nxt.pt.y+6)
-     .stroke({color:0xfbbf24,width:bothActive?3.2:2,alpha:bothActive?0.68:0.3});
-    synergyLayer.circle(midX,midY-8,bothActive?6:4).fill({color:0xfde68a,alpha:bothActive?0.85:0.4});
+     .moveTo(p0x,p0y)
+     .quadraticCurveTo(midX,midY,p2x,p2y)
+     .stroke({color:0xfbbf24,width:bothActive?3.4:2,alpha:bothActive?0.72:0.32});
+    const pulseT=still?0.5:((animTime*0.52+idx*0.33)%1);
+    const bead=quadPoint(p0x,p0y,midX,midY,p2x,p2y,pulseT);
+    synergyLayer.circle(bead.x,bead.y,bothActive?5.5:3.8).fill({color:0xfef08a,alpha:bothActive?0.94:0.45});
+    const pairLabel=bothActive
+     ?`${names[occA!]??occA} × ${names[occB!]??occB}`
+     :`#${cur.item.slot!.slice(5)} × #${nxt.item.slot!.slice(5)}`;
+    rawSynergyPoints.push({
+     id:`pair:${cur.item.slot}:${nxt.item.slot}`,
+     wx:midX,
+     wy:midY-8,
+     kind:'pair',
+     active:bothActive,
+     labelZh:'✦ +6%',
+     labelEn:'✦ +6%',
+     titleZh:'双屏联排空间协同',
+     titleEn:'Dual-Coder Row Synergy',
+     detailZh:`${pairLabel} · 同排相邻双屏工位产出额外 +6%`,
+     detailEn:`${pairLabel} · Adjacent dual-coder desks grant +6% output`
+    });
    }
   }
 
@@ -317,20 +534,39 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   const noisyRacks=items.filter(i=>i.slot?.startsWith('server-')&&(i.kind==='gpu-rack'||(isLiquid(i.kind)&&whiteNoiseSet.has(i.id))));
   if(noisyRacks.length>0){
    const col4Desks=items.filter(i=>i.slot?.startsWith('work-')&&(Number(i.slot.slice(5))-1)%4===3);
-   for(const desk of col4Desks){
-    const occupant=Object.entries(v.office.reservations).find(([,r])=>r.item===desk.id)?.[0];
+   for(let idx=0;idx<col4Desks.length;idx++){
+    const desk=col4Desks[idx]!;
+    const occupant=reservedByItem.get(desk.id);
     const isGlm=occupant==='glm'||occupant==='glm_air';
     if(!isGlm&&!occupant)continue;
     const dPt=slotPoint(desk.slot!,chapter);
     const rPt=slotPoint(noisyRacks[0]!.slot!,chapter);
+    const p0x=rPt.x-42,p0y=rPt.y-8,p2x=dPt.x+42,p2y=dPt.y-4;
     const midX=(dPt.x+rPt.x)/2,midY=(dPt.y+rPt.y)/2-24;
     synergyLayer
-     .moveTo(rPt.x-42,rPt.y-8)
-     .quadraticCurveTo(midX,midY,dPt.x+42,dPt.y-4)
-     .stroke({color:isGlm?0xa855f7:0xf59e0b,width:isGlm?3.2:2.2,alpha:isGlm?0.68:0.36});
+     .moveTo(p0x,p0y)
+     .quadraticCurveTo(midX,midY,p2x,p2y)
+     .stroke({color:isGlm?0xa855f7:0xf59e0b,width:isGlm?3.4:2.2,alpha:isGlm?0.74:0.4});
+    const pulseT=still?0.5:((animTime*0.46+idx*0.29)%1);
+    const bead=quadPoint(p0x,p0y,midX,midY,p2x,p2y,pulseT);
+    synergyLayer.circle(bead.x,bead.y,isGlm?5.5:4).fill({color:isGlm?0xe9d5ff:0xfde68a,alpha:isGlm?0.92:0.65});
     if(isGlm){
-     synergyLayer.circle(dPt.x,dPt.y+6,42).stroke({color:0xc084fc,width:2,alpha:0.5});
+     synergyLayer.circle(dPt.x,dPt.y+6,42).stroke({color:0xc084fc,width:2,alpha:0.52});
     }
+    const occName=names[occupant!]??occupant!;
+    rawSynergyPoints.push({
+     id:`rack:${desk.slot}`,
+     wx:midX,
+     wy:midY-6,
+     kind:isGlm?'whitenoise':'thermal',
+     active:true,
+     labelZh:isGlm?'♪ +5%':'! 热噪',
+     labelEn:isGlm?'♪ +5%':'! Heat',
+     titleZh:isGlm?'机柜白噪音心流结界':'机柜风道热噪区',
+     titleEn:isGlm?'White-Noise Flow Resonance':'Rack Exhaust Thermal Zone',
+     detailZh:isGlm?`${occName} 免疫第 4 列风噪压力并反获 +5% 产出加成`:`${occName} 位于第 4 列机柜旁，每班承受 +3 热噪压力`,
+     detailEn:isGlm?`${occName} is stress-immune to rack hum and gains +5% output`:`${occName} sits in Col 4 near rack exhaust (+3 shift stress)`
+    });
    }
   }
  }
@@ -371,7 +607,9 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   const items=scene==='workshop'?(v.office?.items??[]):[{id:'public-table',kind:scene==='canteen'?'dining':'reading',slot:'meeting-1'}];
   ensureNav(scene,chapter,items);
   ensureSceneDecor(scene);
-  drawSynergyFloor(v,scene,chapter);
+  const curAnimTime=Number.isFinite(fixed)?fixed:elapsed;
+  drawSynergyFloor(v,scene,chapter,curAnimTime,still);
+  drawAtmosphereLayers(v,scene,curAnimTime,still);
   for(const entry of decorProps.values())entry.prop.root.visible=entry.scene===scene;
 
   const present=new Set(items.filter(i=>i.slot).map(i=>i.id));
@@ -406,17 +644,19 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   const placements=actorPlacements(v);
   const preExistingIds=new Set(walkers.keys());
 
-  // Ensure Walker objects exist before running shared snap placement
   for(const a of members){
    if(!walkers.has(a.id)){
     const placement=placements.find(p=>p.id===a.id)!;
     const root=new Container(),badge=new Container(),badgeBg=new Graphics(),tag=new Text({text:names[a.id]??a.id,style:{fontSize:12,fill:0xfff7ea,fontFamily:'PingFang SC, Microsoft YaHei, sans-serif',fontWeight:'600'}});
-    tag.anchor.set(.5,0);badge.addChild(badgeBg,tag);labels.addChild(badge);world.addChild(root);
+    tag.anchor.set(.5,0);badge.addChild(badgeBg,tag);badge.alpha=0;labels.addChild(badge);world.addChild(root);
     const shadow=new Graphics().ellipse(4,5,38,9).fill({color:0x3b2a1d,alpha:.09}).ellipse(3,4,28,6.5).fill({color:0x3b2a1d,alpha:.14}).ellipse(1,3,17,4).fill({color:0x2c1e14,alpha:.22});
-    root.addChild(shadow);root.eventMode='static';root.cursor='pointer';root.hitArea=actorHitArea(false);
+    const auraRing=new Graphics();
+    root.addChild(shadow,auraRing);root.eventMode='static';root.cursor='pointer';root.hitArea=actorHitArea(false);
+    root.on('pointerover',()=>{pointerHoveredActorId=a.id;if(paused)queueSync();});
+    root.on('pointerout',()=>{if(pointerHoveredActorId===a.id){pointerHoveredActorId=null;if(paused)queueSync();}});
     root.on('pointertap',()=>{if(!gestureMoved&&performance.now()>=suppressTapUntil)onSelect(a.id);});
     walkers.set(a.id,{
-     id:a.id,root,shadow,badge,badgeBg,tag,lastTag:'\0',lastTone:-1,
+     id:a.id,root,shadow,auraRing,badge,badgeBg,tag,lastTag:'\0',lastTone:-1,badgeAlpha:0,
      stage:'idle',station:null,
      x:placement.x,y:placement.y,bx:placement.x,by:placement.y,tx:placement.x,ty:placement.y,
      activity:placement.activity,zone:placement.zone,arrived:1,
@@ -426,11 +666,9 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    }
   }
 
-  // Record previous target coords for existing walkers so normal intra-scene movements still pathfind
   const prevTargets=new Map<string,{bx:number;by:number;tx:number;ty:number}>();
   for(const [id,w] of walkers)prevTargets.set(id,{bx:w.bx,by:w.by,tx:w.tx,ty:w.ty});
 
-  // Snap newly created walkers on frame 0 and all walkers on cross-scene switches (`M7-REV-P2-01` / `VG-07`)
   const placedSnapCoords:{x:number;y:number}[]=[];
   for(const a of members){
    const w=walkers.get(a.id)!;
@@ -469,19 +707,26 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    }
    w.root.renderable=true;w.root.eventMode=layout?'none':'static';
 
-   // Clean Nameplates: `● Name` / `⚡ Name` / `Name ★` (zero `· 电脑 ✦+10% ⚡` suffix clutter)
+   // Soft character-themed foot aura ring (replaces permanent dark pill clutter)
    const seated=effPlacement.seated;
    const bonus=latestCapacity?.[a.id]?.activeEfficiency??0;
    const lowEnergy=a.energy<35;
+   const themeHex=lowEnergy?0xf59e0b:parseThemeHexColor(characterPosters[a.id]?.themeColor);
+   w.auraRing.clear()
+    .ellipse(0,4,34,10)
+    .fill({color:themeHex,alpha:lowEnergy?0.28:0.19})
+    .stroke({color:themeHex,width:1.6,alpha:lowEnergy?0.78:0.52});
+   w.auraRing.visible=!layout;
+
    const baseName=(a.id==='bluewhale_flash'?'Flash':names[a.id]??a.id)+(v.campaign?.duty&&isFlagshipVersion(a.id,a.version)?' ★':'');
-   const prefix=lowEnergy?'⚡ ':seated?'● ':'';
+   const prefix=lowEnergy?'! ':seated?'● ':'';
    const tagText=prefix+baseName;
    const tone=lowEnergy?2:seated&&bonus>0?1:0;
    if(tagText!==w.lastTag||tone!==w.lastTone){
     w.lastTag=tagText;w.lastTone=tone;w.tag.text=tagText;
-    const strokeColor=tone===2?0xfb7185:tone===1?0xfbbf24:0xb89664;
+    const strokeColor=tone===2?0xfb7185:tone===1?0xfbbf24:themeHex;
     const tw=Math.max(40,w.tag.width),th=Math.max(14,w.tag.height);
-    w.badgeBg.clear().roundRect(-tw/2-8,-2,tw+16,th+4,9).fill({color:0x2e231b,alpha:.86}).stroke({color:strokeColor,width:tone>0?1.4:1,alpha:.85});
+    w.badgeBg.clear().roundRect(-tw/2-8,-2,tw+16,th+4,9).fill({color:0x1c140e,alpha:.92}).stroke({color:strokeColor,width:1.4,alpha:.88});
    }
   }
   lastScene=scene;
@@ -494,6 +739,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   if(!latest)return;
   const still=isSceneStill();
   const chapterNow=latest.campaign?.chapter??0;
+  const sceneNow=latest.campaign?.scene??'workshop';
   const targetCam=computeStageCamera(app.screen.width,app.screen.height,zone,layoutFocus,zoom,pan,chapterNow,drawerOpen,layout);
   if(ms>0){
    const damped=stepDampedCamera(camDisplay??{x:targetCam.x,y:targetCam.y,scale:targetCam.scale},{x:targetCam.x,y:targetCam.y,scale:targetCam.scale},ms,still||camBypass||pointers.size>0);
@@ -523,8 +769,12 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    highlightRing.visible=false;
   }
 
-  const deskRows=(latest.campaign?.scene==='workshop'?(latest.office?.items??[]):[{kind:'dining',slot:'meeting-1'}]).filter(i=>i.slot&&['basic','standard','dual-coder','focus-pod','ergo-creative'].includes(i.kind)).map(i=>slotPoint(i.slot!,chapterNow).y);
+  const deskRows=(sceneNow==='workshop'?(latest.office?.items??[]):[{kind:'dining',slot:'meeting-1'}]).filter(i=>i.slot&&WORK_DESK_KINDS.has(i.kind)).map(i=>slotPoint(i.slot!,chapterNow).y);
   const animTime=Number.isFinite(fixed)?fixed:elapsed;
+  if(!still&&ms>0){
+   drawSynergyFloor(latest,sceneNow,chapterNow,animTime,false);
+   drawAtmosphereLayers(latest,sceneNow,animTime,false);
+  }
   const night=latest.absoluteSlot%4>=2;
   const occupiedItems=new Set<string>();
   const overloadedItems=new Set<string>();
@@ -588,13 +838,21 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    }
    const atBoard=w.zone==='meeting'&&Math.hypot(w.x-w.bx,w.y-w.by)<2;
    w.height=atBoard?80:characterHeight(w.id,step.scaleY);w.root.position.set(w.x,w.y);w.root.zIndex=atBoard?step.zIndex+48:step.zIndex;w.root.hitArea=atBoard?meetingHitArea(activeCam.scale,w.bx):actorHitArea(deskSeated);w.shadow.visible=!deskSeated;
+   if(!still&&!layout){
+    const auraPulse=0.82+0.18*Math.sin(animTime*2.4+fnvHash(w.id)%10);
+    w.auraRing.alpha=auraPulse;
+   }else{
+    w.auraRing.alpha=1;
+   }
+   const reservedItem=latest.office?.reservations[w.id]?.item;
+   if(deskSeated&&reservedItem){
+    occupiedItems.add(reservedItem);
+   }
    if(w.rig){
     const overloaded=!!latestCapacity?.[w.id]?.overloaded;
     if(overloaded)anyOverloaded=true;
-    const reservedItem=latest.office?.reservations[w.id]?.item;
-    if(deskSeated&&reservedItem){
-     occupiedItems.add(reservedItem);
-     if(overloaded)overloadedItems.add(reservedItem);
+    if(deskSeated&&reservedItem&&overloaded){
+     overloadedItems.add(reservedItem);
     }
     if(w.poiKind==='coffee'&&w.path.length===0)coffeeActive=true;
     const reaction=reactionFor(latest,w.id,overloaded);
@@ -607,19 +865,59 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
     w.rig.update({elapsed:animTime,dtMs:ms,height:w.height,sitOffset:sit,deskSeated,walking:step.walking,walkingBack:w.walkingBack,facing:w.facing,activity:w.activity,reaction,brain,still});
    }
    if(actorOutsideFrame(w.x,w.y,w.height+(deskSeated?48:0),activeCam.scale,targetCam,app.screen.width,app.screen.height,atBoard?40:48))outside.push(w.id);
-   const tagOffset=step.tagOffset;w.badge.position.set(activeCam.x+w.x*activeCam.scale,Math.min(targetCam.clip.y+targetCam.clip.height-w.badge.height-4,activeCam.y+(w.y+tagOffset)*activeCam.scale+(w.zone==='meeting'&&activeCam.scale<1&&Math.round((w.x-96)/84)%2===1?23:0)));if(!outside.includes(w.id))w.badge.x=Math.max(targetCam.clip.x+w.badge.width/2,Math.min(targetCam.clip.x+targetCam.clip.width-w.badge.width/2,w.badge.x));w.badge.visible=!layout&&w.root.visible&&w.root.renderable&&w.badge.x-w.badge.width/2>=targetCam.clip.x&&w.badge.x+w.badge.width/2<=targetCam.clip.x+targetCam.clip.width;
+
+   // UI 4.0 nameplate fade: hidden by default, 160ms fade-in on hover / Alt / drawer / radial / a11y toggle
+   const wantLabel=shouldRevealWalkerNameplate({
+    actorId:w.id,
+    pointerHoveredActorId,
+    highlightActorId,
+    radialActorId,
+    altPeek,
+    alwaysShowNameplates
+   });
+   const targetAlpha=wantLabel?1:0;
+   if(still||ms<=0){
+    w.badgeAlpha=targetAlpha;
+   }else{
+    const stepAlpha=Math.min(1,ms/160);
+    w.badgeAlpha+=Math.sign(targetAlpha-w.badgeAlpha)*Math.min(Math.abs(targetAlpha-w.badgeAlpha),stepAlpha);
+   }
+   w.badge.alpha=w.badgeAlpha;
+
+   const tagOffset=step.tagOffset;w.badge.position.set(activeCam.x+w.x*activeCam.scale,Math.min(targetCam.clip.y+targetCam.clip.height-w.badge.height-4,activeCam.y+(w.y+tagOffset)*activeCam.scale+(w.zone==='meeting'&&activeCam.scale<1&&Math.round((w.x-96)/84)%2===1?23:0)));if(!outside.includes(w.id))w.badge.x=Math.max(targetCam.clip.x+w.badge.width/2,Math.min(targetCam.clip.x+targetCam.clip.width-w.badge.width/2,w.badge.x));
+   w.badge.visible=!layout&&w.badge.alpha>0.02&&w.root.visible&&w.root.renderable&&w.badge.x-w.badge.width/2>=targetCam.clip.x&&w.badge.x+w.badge.width/2<=targetCam.clip.x+targetCam.clip.width;
   }
-  const furnTint=furnitureTintFor(night);
+
+  // Layer 2: Nighttime differential desk monitor rim-lights & unoccupied desk power-off dimming
+  monitorLightLayer.clear();
+  const baseFurnTint=furnitureTintFor(night);
   const legacyFurn=isLegacyFurnitureFallbackActive();
   const serverLoad=resolveServerLoadLevel(latest,anyOverloaded);
   for(const [id,obj] of objects){
-   if(obj.backSprite)obj.backSprite.tint=legacyFurn?0xffffff:furnTint;
-   if(obj.frontSprite)obj.frontSprite.tint=legacyFurn?0xffffff:furnTint;
+   const isOccupied=occupiedItems.has(id);
+   const deskLight=computeDeskNightLighting({
+    night:night&&sceneNow==='workshop',
+    occupied:isOccupied,
+    kind:obj.kind,
+    baseTint:baseFurnTint
+   });
+   const finalTint=legacyFurn?0xffffff:deskLight.deskTint;
+   if(obj.backSprite)obj.backSprite.tint=finalTint;
+   if(obj.frontSprite)obj.frontSprite.tint=finalTint;
+   if(!layout&&deskLight.monitorGlowColor!==null&&deskLight.monitorGlowAlpha>0){
+    const pt=slotPoint(obj.slot,chapterNow);
+    monitorLightLayer
+     .ellipse(pt.x,pt.y-92,68,46)
+     .fill({color:deskLight.monitorGlowColor,alpha:deskLight.monitorGlowAlpha});
+    monitorLightLayer
+     .ellipse(pt.x,pt.y-96,38,24)
+     .fill({color:0xffffff,alpha:deskLight.monitorGlowAlpha*0.42});
+   }
    if(!legacyFurn){
     obj.fx.update({
      elapsed:animTime,
      dtMs:ms,
-     occupied:occupiedItems.has(id),
+     occupied:isOccupied,
      overloaded:overloadedItems.has(id),
      coffeeActive,
      serverLoad,
@@ -635,18 +933,54 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   const faces=[...walkers.values()].filter(w=>w.root.visible&&w.root.renderable).flatMap(w=>{const b=w.rig?.getFaceBounds();return b?[b]:[];});
   for(const row of separateOfficeLabels([...walkers.values()].filter(w=>w.badge.visible).map(w=>({id:w.id,x:w.badge.x,y:w.badge.y-2,width:w.badge.width,height:w.badge.height})),app.screen.width,app.screen.height,faces)){const w=walkers.get(row.id)!;w.badge.position.set(row.x,row.y+2);}
   const presence=outside.join('|');if(presence!==lastPresence){lastPresence=presence;onPresence?.(outside);}
-  if(onAnchors&&(anchorDirty||ms===0||elapsed-lastAnchorEmit>=0.08)){
+  if((onAnchors||onStageMeta)&&(anchorDirty||ms===0||elapsed-lastAnchorEmit>=0.08)){
    anchorDirty=false;lastAnchorEmit=elapsed;
-   const anchors:Record<string,ActorHeadAnchor>={};
-   const boardTop=Math.min(Infinity,...[...walkers.values()]
-    .filter(x=>x.zone==='meeting'&&x.badge.visible)
-    .map(x=>Math.min(x.badge.y-3,x.rig?.getFaceBounds()?.y??Infinity,activeCam.y+(x.y-48)*activeCam.scale-22)-6));
-   for(const w of walkers.values()){
-    const sitY=sitOffsets.get(w.id)??(w.zone==='work'?-48*w.arrived:0);
-    const head=w.rig?w.rig.getHeadAnchorOffset(w.height,sitY):{x:0,y:sitY-w.height};
-    anchors[w.id]={x:Math.round(activeCam.x+(w.x+head.x)*activeCam.scale),y:Math.round(Math.min(w.zone==='meeting'?boardTop:Infinity,activeCam.y+(w.y+head.y)*activeCam.scale)),visible:!layout&&w.root.visible&&w.root.renderable&&!outside.includes(w.id)};
+   if(onAnchors){
+    const anchors:Record<string,ActorHeadAnchor>={};
+    const boardTop=Math.min(Infinity,...[...walkers.values()]
+     .filter(x=>x.zone==='meeting'&&x.badge.visible)
+     .map(x=>Math.min(x.badge.y-3,x.rig?.getFaceBounds()?.y??Infinity,activeCam.y+(x.y-48)*activeCam.scale-22)-6));
+    for(const w of walkers.values()){
+     const sitY=sitOffsets.get(w.id)??(w.zone==='work'?-48*w.arrived:0);
+     const head=w.rig?w.rig.getHeadAnchorOffset(w.height,sitY):{x:0,y:sitY-w.height};
+     anchors[w.id]={x:Math.round(activeCam.x+(w.x+head.x)*activeCam.scale),y:Math.round(Math.min(w.zone==='meeting'?boardTop:Infinity,activeCam.y+(w.y+head.y)*activeCam.scale)),visible:!layout&&w.root.visible&&w.root.renderable&&!outside.includes(w.id)};
+    }
+    onAnchors(anchors);
    }
-   onAnchors(anchors);
+   if(onStageMeta){
+    const rightSafe=drawerOpen&&app.screen.width>=680?app.screen.width-Math.min(392,Math.round(app.screen.width*0.37))-44:app.screen.width-56;
+    let board:{x:number;y:number;visible:boolean}|null=null;
+    if(sceneNow==='workshop'&&!layout){
+     const boardItem=latest.office?.items.find(i=>i.slot&&['whiteboard','arch-board'].includes(i.kind));
+     const boardWorld=slotPoint(boardItem?.slot??'meeting-1',chapterNow);
+     const rawBx=activeCam.x+(boardWorld.x+36)*activeCam.scale;
+     const rawBy=activeCam.y+(boardWorld.y-122)*activeCam.scale;
+     board={
+      x:Math.round(Math.max(56,Math.min(Math.max(56,rightSafe),rawBx))),
+      y:Math.round(Math.max(76,Math.min(Math.max(76,app.screen.height-96),rawBy))),
+      visible:true
+     };
+    }
+    const synergies:StageSynergyAnchor[]=rawSynergyPoints.flatMap(sp=>{
+     const sx=Math.round(activeCam.x+sp.wx*activeCam.scale);
+     const sy=Math.round(activeCam.y+sp.wy*activeCam.scale);
+     if(layout||sx<36||sx>rightSafe+20||sy<64||sy>app.screen.height-76)return [];
+     return [{
+      id:sp.id,
+      x:sx,
+      y:sy,
+      kind:sp.kind,
+      active:sp.active,
+      labelZh:sp.labelZh,
+      labelEn:sp.labelEn,
+      titleZh:sp.titleZh,
+      titleEn:sp.titleEn,
+      detailZh:sp.detailZh,
+      detailEn:sp.detailEn
+     }];
+    });
+    onStageMeta({board,synergies});
+   }
   }
  }
 
@@ -659,7 +993,9 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  app.canvas.addEventListener('lostpointercapture',e=>endPointer(e.pointerId),sig);
  app.canvas.addEventListener('wheel',e=>{if(dead||layout||paused||e.ctrlKey||e.metaKey)return;e.preventDefault();const pt=localPt(e.clientX,e.clientY),delta=Math.max(-100,Math.min(100,e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?app.screen.height:1))),rawZoom=zoom-delta*.002,clearFocus=!!(layoutFocus&&rawZoom<zoom&&zoom<=1),effFocus=clearFocus?null:layoutFocus,targetZoom=clearFocus?1.3:rawZoom;const zed=zoomOfficeCamera(app.screen.width,app.screen.height,zone,effFocus,zoom,pan,targetZoom,pt,latest?.campaign?.chapter);zoom=zed.zoom;pan=zed.pan;if(clearFocus)layoutFocus=null;camBypass=true;sync();onCamera?.({zoom,pan,clearFocus});},{...sig,passive:false});
  for(const evt of ['gesturestart','gesturechange'] as const)app.canvas.addEventListener(evt,e=>e.preventDefault(),{...sig,passive:false});
- window.addEventListener('blur',()=>{pointers.clear();pinchDist=0;gestureMoved=false;},sig);
+ window.addEventListener('keydown',e=>{if(e.key==='Alt'&&!altPeek){altPeek=true;if(paused||isSceneStill())queueSync();}},sig);
+ window.addEventListener('keyup',e=>{if(e.key==='Alt'&&altPeek){altPeek=false;if(paused||isSceneStill())queueSync();}},sig);
+ window.addEventListener('blur',()=>{pointers.clear();pinchDist=0;gestureMoved=false;altPeek=false;pointerHoveredActorId=null;if(paused)queueSync();},sig);
  const syncTicker=()=>{if(dead)return;if(paused||document.hidden)app.stop();else app.start();};
  document.addEventListener('visibilitychange',syncTicker,sig);
  app.renderer.on('resize',()=>{if(paused)queueSync();});
@@ -677,12 +1013,14 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    isPaused=false,
    capacityByActor?:Readonly<Record<string,CapacityExplanation>>,
    isDrawerOpen=false,
-   hoveredActorId:string|null=null
+   hoveredActorId:string|null=null,
+   activeRadialActorId:string|null=null,
+   alwaysShowNames=false
   ){
    const focusChanged=(previewFocus?.x??null)!==(layoutFocus?.x??null)||(previewFocus?.y??null)!==(layoutFocus?.y??null);
    const zoneChanged=cameraZone!==zone;
    const drawerChanged=isDrawerOpen!==drawerOpen;
-   const highlightChanged=hoveredActorId!==highlightActorId;
+   const highlightChanged=hoveredActorId!==highlightActorId||activeRadialActorId!==radialActorId||alwaysShowNames!==alwaysShowNameplates;
    const nextZoom=cameraZoom!==undefined?clampZoom(cameraZoom):zoom;
    const nextPan=cameraPan!==undefined?cameraPan:pan;
    const nextEnglish=locale==='en';
@@ -691,7 +1029,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    const camChanged=focusChanged||zoneChanged||drawerChanged||Math.abs(nextZoom-zoom)>0.0001||Math.abs(nextPan.x-pan.x)>0.01||Math.abs(nextPan.y-pan.y)>0.01;
    const instantDrag=Math.abs(nextZoom-zoom)<0.12&&(Math.abs(nextPan.x-pan.x)>0.01||Math.abs(nextPan.y-pan.y)>0.01)&&!focusChanged&&!zoneChanged&&!drawerChanged;
    layoutFocus=previewFocus;zone=cameraZone;zoom=nextZoom;pan=nextPan;latest=view;latestCapacity=capacityByActor;english=nextEnglish;
-   drawerOpen=isDrawerOpen;highlightActorId=hoveredActorId;
+   drawerOpen=isDrawerOpen;highlightActorId=hoveredActorId;radialActorId=activeRadialActorId;alwaysShowNameplates=alwaysShowNames;
    if(paused!==isPaused){
     paused=isPaused;
     syncTicker();
