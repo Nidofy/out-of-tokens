@@ -4,6 +4,7 @@ import {Dialog} from './dialog.js';
 import type {useGame} from './use-game.js';
 import type {Manual,Protection} from './legacy-transfer.js';
 import {exportText,saveFileErrors} from './legacy-transfer.js';
+import {formatCalendarSlot} from './tooltip-copy.js';
 
 type Game=ReturnType<typeof useGame>;
 type Props={game:Game;english:boolean};
@@ -45,13 +46,13 @@ export function LegacyPanel({game,english}:Props){
      <div><dt>{tr('退还预付','Advances refunded')}</dt><dd>−{cash(v.advanceCents)}</dd></div>
      <div><dt>{tr('结清电费','Power bill')}</dt><dd>−{cash(v.electricityCents)}</dd></div>
      <div><dt>{tr('带入净额','Net carried')}</dt><dd>{cash(v.netCents)}</dd></div></>}
-     <div><dt>{tr('章节 / 绝对槽','Chapter / slot')}</dt><dd>{p.chapter} / {v.sourceAbsoluteSlot}</dd></div>
+     <div><dt>{tr('章节 / 进度','Chapter / date')}</dt><dd>{p.chapter} · {formatCalendarSlot(v.sourceAbsoluteSlot,english)}</dd></div>
      <div><dt>{tr('声望 / 伙伴','Reputation / team')}</dt><dd>{s.reputation} / {p.recruited.length}</dd></div>
      <div><dt>{tr('家具 / 已摆放','Furniture / placed')}</dt><dd>{v.office.items.length} / {v.office.items.filter(i=>i.slot!==null).length}</dd></div>
      <div><dt>{tr('算力等级 / 剩余额度','Compute tier / quota')}</dt><dd>{p.hardware.compute} / {v.quota} T</dd></div>
      <div><dt>{tr('完成项目 / 聊天记录','Projects / chat entries')}</dt><dd>{v.completedProjectIds.length} / {Object.keys(v.chatLog).length}</dd></div>
      <div><dt>{tr('已核实的旧胜标','Verified legacy win')}</dt><dd>{v.legacyWin?tr('有','Yes'):tr('未证实','Unconfirmed')}</dd></div>
-     <div><dt>{tr('原债务期限','Original debt due')}</dt><dd>{s.debtPaid?tr('已结清','Paid'):tr('槽 ','Slot ')+v.debtDue}</dd></div>
+     <div><dt>{tr('原债务期限','Original debt due')}</dt><dd>{s.debtPaid?tr('已结清','Paid'):formatCalendarSlot(v.debtDue,english)}</dd></div>
     </dl>
     {v.fullState?<p>{tr('整局承接。保留原现金、贷款、电费、预付、排班、训练与进行中的合同和城市样机。','Full transfer keeps cash, debts, power charges, advances, duties, training, live contracts and city demos.')}</p>:<p>{tr('保留以上进度。重新生成委托、市场与随机序列。未完成项目、排班、训练、外派、预约、待选事件、谈判及历史记录不延续，伙伴精力重置。','The above progress carries over. Jobs, market, random streams and energy reset. Unfinished projects, schedules, training, trips, reservations, pending events, negotiations and history do not carry over.')}</p>}
     {empty.length?<fieldset disabled={game.busy}>

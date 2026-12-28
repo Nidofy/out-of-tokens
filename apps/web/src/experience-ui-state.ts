@@ -36,7 +36,7 @@ export function createMemoryUiStore():UiKeyValueStore{
  };
 }
 
-function lineageKey(lineageId:string,suffix:'threads'|'learning'|'last-team'){
+function lineageKey(lineageId:string,suffix:'threads'|'learning'|'last-team'|'cutscenes'|'polaroids'){
  return `${UI_META_PREFIX}${lineageId}:${suffix}`;
 }
 
@@ -54,6 +54,8 @@ export function touchUiLineage(store:UiKeyValueStore,lineageId:string):string[]{
   store.removeItem(lineageKey(evicted,'threads'));
   store.removeItem(lineageKey(evicted,'learning'));
   store.removeItem(lineageKey(evicted,'last-team'));
+  store.removeItem(lineageKey(evicted,'cutscenes'));
+  store.removeItem(lineageKey(evicted,'polaroids'));
  }
  store.setItem(UI_LINEAGES_KEY,JSON.stringify(next));
  return next;
@@ -178,4 +180,57 @@ export function filterValidLastTeamMembers(saved:readonly Member[],view:GameView
   valid.push({...m,mode});
  }
  return {valid,dropped};
+}
+
+export interface PolaroidSnapshotEntry {
+ id:string;
+ kind:'meal'|'gift'|'tea'|'duo'|'deal';
+ slot:number;
+ actorId:string;
+ partnerId?:string|undefined;
+ clientOrgId?:string|undefined;
+ stickerZh:string;
+ stickerEn:string;
+ tagZh:string;
+ tagEn:string;
+}
+
+export const MAX_POLAROID_ENTRIES=24;
+
+export function readSeenCutscenes(store:UiKeyValueStore,lineageId:string):Set<string>{
+ if(!lineageId)return new Set();
+ try{
+  const raw=store.getItem(lineageKey(lineageId,'cutscenes'));
+  const parsed=raw?JSON.parse(raw):[];
+  return new Set(Array.isArray(parsed)?parsed.filter((x):x is string=>typeof x==='string'):[]);
+ }catch{return new Set();}
+}
+
+export function markCutsceneSeen(store:UiKeyValueStore,lineageId:string,scriptId:string):Set<string>{
+ if(!lineageId||!scriptId)return new Set();
+ touchUiLineage(store,lineageId);
+ const current=readSeenCutscenes(store,lineageId);
+ if(current.has(scriptId))return current;
+ current.add(scriptId);
+ store.setItem(lineageKey(lineageId,'cutscenes'),JSON.stringify([...current]));
+ return current;
+}
+
+export function readPolaroidAlbum(store:UiKeyValueStore,lineageId:string):PolaroidSnapshotEntry[]{
+ if(!lineageId)return [];
+ try{
+  const raw=store.getItem(lineageKey(lineageId,'polaroids'));
+  const parsed=raw?JSON.parse(raw):[];
+  if(!Array.isArray(parsed))return [];
+  return parsed.filter((x):x is PolaroidSnapshotEntry=>typeof x==='object'&&x!==null&&typeof x.id==='string'&&typeof x.actorId==='string');
+ }catch{return [];}
+}
+
+export function appendPolaroidEntry(store:UiKeyValueStore,lineageId:string,entry:PolaroidSnapshotEntry):PolaroidSnapshotEntry[]{
+ if(!lineageId)return [];
+ touchUiLineage(store,lineageId);
+ const existing=readPolaroidAlbum(store,lineageId).filter(e=>e.id!==entry.id);
+ const next=[entry,...existing].slice(0,MAX_POLAROID_ENTRIES);
+ store.setItem(lineageKey(lineageId,'polaroids'),JSON.stringify(next));
+ return next;
 }

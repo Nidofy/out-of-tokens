@@ -15,6 +15,7 @@ import {castIds} from './studio-ui.js';
 import {recruitmentBlock} from './character-profiles.js';
 import type {HubPanel} from './ui2-logic.js';
 import {teaBreakAssetSrc} from './living-adapter.js';
+import {formatCalendarSlot} from './tooltip-copy.js';
 
 export type StudioTab='overview'|'finance'|'tech';
 
@@ -80,7 +81,7 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
         </li>)}
        </ul>
        <p class="ui2-muted-note">{tr('第0章目标','Chapter 0 goal')}: {tr({pending:'待结算',passed:'达成',missed:'可继续经营后补达成'}[p.chapterZero],p.chapterZero)} · {tr('已完成章节','Completed')}: {p.completed.join(', ')||'—'}</p>
-       {p.chapter===3&&view.nextFallbackCheckSlot!=null&&<p class="ui2-muted-note">{tr('下次直签检查槽 ','Next direct-invitation check at slot ')}{view.nextFallbackCheckSlot}</p>}
+       {p.chapter===3&&view.nextFallbackCheckSlot!=null&&<p class="ui2-muted-note">{tr('下次直签检查 · ','Next direct-invitation check · ')}{formatCalendarSlot(view.nextFallbackCheckSlot,english,view.absoluteSlot)}</p>}
        {view.chapterGoal.ready&&(
         <ExperienceArtSlot
          slotId="vignette-chapter-clear"
@@ -129,14 +130,14 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
          english={english}
          badgeText={tr('线上告警','SLA alert')}
          title={tr(`有 ${activeIncidents.length} 项线上异常等待响应`,`${activeIncidents.length} live incident(s) need response`)}
-         subtitle={tr('在截止槽前派空闲伙伴处理，避免客户口碑与尾款受损','Assign an idle teammate before the deadline slot')}
+         subtitle={tr('在截止前派空闲伙伴处理，避免客户口碑与尾款受损','Assign an idle teammate before the deadline')}
         />
        )}
        {activeIncidents.length===0?<p class="ui2-muted-note">{tr('当前线上运行平稳，没有待响应的维护事件。','All services steady; no pending maintenance incidents.')}</p>:activeIncidents.map(i=>p.researchedVersions?
         <IncidentCard key={i.job+'-'+i.hazardId} item={i} view={view} english={english} locked={locked} send={send}/>:(
         <div class="ui2-incident-row" key={i.job}>
          <b>{i.job}</b>
-         <small>{tr('响应截止槽','Deadline slot')} {i.deadline}</small>
+         <small>{tr('响应截止 · ','Respond by ')}{formatCalendarSlot(i.deadline,english,view.absoluteSlot)}</small>
          <div class="button-row">{view.actors.map(a=>{const rp=previewActivity?describeActivityPreview(previewActivity({type:'respond',job:i.job,character:a.id}),english):null;return <button key={a.id} disabled={locked||a.busy||view.absoluteSlot<i.at} title={rp?.compactText} onClick={()=>void send({type:'respond',job:i.job,character:a.id})}>{names[a.id]}{rp?.skipsNightRecovery?` (${tr('占深夜','Night')})`:''}</button>;})}</div>
         </div>
        ))}

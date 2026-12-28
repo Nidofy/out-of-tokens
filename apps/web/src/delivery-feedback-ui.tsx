@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'preact/hooks';
+import {useEffect,useRef} from 'preact/hooks';
 import type {ExperienceView,GameView} from 'oot-platform';
 import {findLatestJobReceipt} from './experience-adapter.js';
 import {ExperienceArtSlot} from './experience-art-slot.js';
@@ -7,9 +7,12 @@ import {Dialog} from './dialog.js';
 import {Icon} from './icons.js';
 import {resolveClientPersona} from './living-adapter.js';
 import type {ClientPersonaDef,LivingContent,LivingView} from './living-adapter.js';
+import {resolveExpressionAvatarArt} from './art/portrait-resolver.js';
 import {resolveClientAvatarArt,resolveCommissionOutcomeSlot} from './art/story-expansion-resolver.js';
+import {stampSealCrestArt} from './generated-art.js';
 import {scopeReply} from './m7-notes.js';
 import {names} from './presentation.js';
+import {buildTipText} from './tooltip-copy.js';
 
 export interface DeliveryDuoStageNote {
  duoId:string;
@@ -112,24 +115,11 @@ export function DeliveryFeedbackModal({
 }){
  const tr=(zh:string,en:string)=>english?en:zh;
  const instantStatic=still||prefersReducedMotionNow();
- const [revealedStep,setRevealedStep]=useState<number>(instantStatic?4:1);
  const continueBtnRef=useRef<HTMLButtonElement>(null);
 
  useEffect(()=>{
-  if(instantStatic){
-   setRevealedStep(4);
-   return;
-  }
-  setRevealedStep(1);
-  const t2=setTimeout(()=>setRevealedStep(s=>Math.max(s,2)),220);
-  const t3=setTimeout(()=>setRevealedStep(s=>Math.max(s,3)),440);
-  const t4=setTimeout(()=>setRevealedStep(4),660);
-  return()=>{
-   clearTimeout(t2);
-   clearTimeout(t3);
-   clearTimeout(t4);
-  };
- },[payload,instantStatic]);
+  requestAnimationFrame(()=>continueBtnRef.current?.focus({preventScroll:true}));
+ },[payload]);
 
  const {job,assessment,cashDelta,action,outcome,persona,receipt,duoStages}=payload;
  const receiptCopy=experienceReceiptCopy(receipt,job);
@@ -143,120 +133,129 @@ export function DeliveryFeedbackModal({
     :assessment.quality>=(assessment.qualityLines[1]??75)
      ?'good'
      :'pass';
- const outcomeTitle=outcome==='rework'
-  ?tr('进入返工修正','Returned for rework')
+ const sealBadge=outcome==='rework'
+  ?tr('返工修正','Rework')
   :outcome==='failed'
-   ?tr('未通过验收（违约结案）','Not accepted (contract breached)')
+   ?tr('违约结案','Breached')
    :gradeTier==='excellent'
-    ?tr('出色交付 · 验收通过','Excellent delivery · Accepted')
+    ?tr('出色评级','Excellent')
     :gradeTier==='good'
-     ?tr('优良交付 · 验收通过','Good delivery · Accepted')
-     :tr('验收通过 · 阶段交付完成','Delivery accepted');
+     ?tr('优良评级','Good')
+     :tr('达标验收','Accepted');
+ const outcomeTitle=outcome==='rework'
+  ?tr('打回返工修正','Returned for rework')
+  :outcome==='failed'
+   ?tr('未通过验收','Contract breached')
+   :gradeTier==='excellent'
+    ?tr('出色交付 · 客户盛赞','Excellent delivery')
+    :gradeTier==='good'
+     ?tr('优良交付 · 顺利验收','Good delivery')
+     :tr('达标交付 · 验收盖章','Delivery accepted');
  const scoreSummaryText=assessment!==null
-  ?tr(`质量评分 ${assessment.quality} / 验收线 ${assessment.passQuality}`,`Quality ${assessment.quality} / Pass line ${assessment.passQuality}`)
-  :tr('本阶段评分快照未单独记录','Phase score snapshot not separately recorded');
- const breakdownSummaryText=assessment!==null
-  ?`${tr('质量评分','Quality')} ${assessment.quality}（${tr('及格线','Pass')} ${assessment.passQuality}） · ${tr('未澄清扣分','Hidden penalty')} −${assessment.qualityBreakdown.hiddenPenalty} · ${tr('缺陷扣分','Defect penalty')} −${assessment.qualityBreakdown.defectPenalty}`
-  :tr('该条回执未附带独立评分明细，此处不代填后续阶段数值。','No separate assessment snapshot was attached to this receipt.');
+  ?tr(`Q ${assessment.quality} / 验收线 ${assessment.passQuality}`,`Q ${assessment.quality} / Pass ${assessment.passQuality}`)
+  :sealBadge;
  const cashSigned=`${cashDelta>=0?'+':'−'}¥${Math.abs(cashDelta).toFixed(2)}`;
  const avatarSrc=persona?resolveClientAvatarArt(persona.id):null;
+ const crewEmotion=outcome==='passed'?'happy':'flustered';
 
  return (
-  <Dialog english={english}
+  <Dialog
+   english={english}
    system
    className="ui2-delivery-dialog"
    title={english?job.titleEn:job.title}
    close={close}
    {...(returnFocus?{returnFocus}:{})}
   >
-   <div class="ui2-delivery-flow" data-still={instantStatic?'true':'false'} data-revealed={revealedStep}>
-    <section class="ui2-delivery-step" data-feedback-step="result" data-revealed={revealedStep>=1?'true':'false'}>
-     <span class="ui2-step-index">{tr('1. 交付结果','1. Result')}</span>
+   <div class="ui3-payoff-card" data-still={instantStatic?'true':'false'} data-outcome={outcome}>
+    <div class="ui3-payoff-art-frame">
      <ExperienceArtSlot
       slotId={slotId}
       variant="outcome"
       english={english}
       state={outcome==='passed'?'delivered':'neutral'}
-      badgeText={outcome==='passed'?tr('交付完成','Delivered'):outcome==='rework'?tr('返工阶段','Rework'):tr('未通过','Failed')}
+      badgeText={sealBadge}
       title={outcomeTitle}
       subtitle={scoreSummaryText}
      />
-    </section>
-
-    <section class="ui2-delivery-step" data-feedback-step="reason" data-revealed={revealedStep>=2?'true':'false'}>
-     <span class="ui2-step-index">{tr('2. 成因说明','2. Reason')}</span>
-     <p class="ui2-delivery-prose">
-      {english?receiptCopy.en:receiptCopy.zh}
-      {receiptCopy.review?` · ${english?receiptCopy.review.en:receiptCopy.review.zh}`:''}
-     </p>
-     <small class="ui2-muted-note">
-      {breakdownSummaryText}
-     </small>
-    </section>
-
-    <section class="ui2-delivery-step" data-feedback-step="cash" data-revealed={revealedStep>=3?'true':'false'}>
-     <span class="ui2-step-index">{tr('3. 钱款变动','3. Cash')}</span>
-     <div class="ui2-delivery-cash-row">
-      <b>{cashSigned}</b>
-      <small>
-       {action==='rework'
-        ?tr('返工阶段现金变动 ¥0.00，当前不扣违约金。','¥0.00 cash change on rework; no breach charge applied.')
-        :tr('结算入账为合同净现金变动，不等于经营利润；先前消耗的额度与电费不重复扣款。','Booked as net contract cash delta (not profit); previously spent credits and electricity are not charged twice.')}
-      </small>
+     <div
+      class={`ui3-wax-seal-stamp ${gradeTier==='fail'?'is-fail':''}`}
+      data-tip={buildTipText({
+       title:`${sealBadge} · ${scoreSummaryText}`,
+       lines:[
+        english?receiptCopy.en:receiptCopy.zh,
+        receiptCopy.review?(english?receiptCopy.review.en:receiptCopy.review.zh):null,
+        assessment?`${tr('未澄清扣分','Hidden penalty')}: -${assessment.qualityBreakdown.hiddenPenalty} · ${tr('缺陷扣分','Defect penalty')}: -${assessment.qualityBreakdown.defectPenalty}`:null
+       ]
+      })}
+     >
+      <img src={stampSealCrestArt} alt="" aria-hidden="true"/>
+      <span>{sealBadge}</span>
+      <strong>{assessment!==null?assessment.quality:outcome==='passed'?'✓':'!'}</strong>
      </div>
-    </section>
+    </div>
 
-    <section class="ui2-delivery-step" data-feedback-step="response" data-revealed={revealedStep>=4?'true':'false'}>
-     <span class="ui2-step-index">{tr('4. 人物回应','4. Response')}</span>
-     <div class="ui2-outcome-contributors">
-      {receiptCopy.participants.length>0?(
-       <>
-        <small>{tr('记录在案的贡献伙伴','Recorded contributors')}:</small>
-        <span>{receiptCopy.participants.map(id=>names[id]??id).join(' · ')}</span>
-       </>
-      ):(
-       <small>{tr('本阶段暂无记录在案的个人贡献明细。','No individual contributor breakdown recorded for this phase.')}</small>
-      )}
+    {persona&&(
+     <div class="ui2-client-card">
+      <div class="ui2-client-avatar">{avatarSrc&&<img src={avatarSrc} alt=""/>}</div>
+      <div>
+       <b>{english?persona.nameEn:persona.name} · <small>{english?persona.roleEn:persona.role}</small></b>
+       <p>“{(outcome==='passed'&&scopeReply(job,english))||persona.quotes[gradeTier][english?1:0]}”</p>
+      </div>
      </div>
-     {persona&&(
-      <div class="ui2-client-card">
-       <div class="ui2-client-avatar">{avatarSrc&&<img src={avatarSrc} alt=""/>}</div>
-       <div>
-        <b>{english?persona.nameEn:persona.name} · <small>{english?persona.roleEn:persona.role}</small></b>
-        <p>“{(outcome==='passed'&&scopeReply(job,english))||persona.quotes[gradeTier][english?1:0]}”</p>
-       </div>
-      </div>
-     )}
-     {duoStages.map(duo=>(
-      <div key={duo.duoId} class="ui2-duo-story-box" data-duo-id={duo.duoId}>
-       <b><Icon name="link"/> {tr(duo.titleZh,duo.titleEn)}</b>
-       {duo.lines.map((line,idx)=>(
-        <p key={idx}><b>{names[line.speaker]??line.speaker}:</b> “{english?line.en:line.zh}”</p>
-       ))}
-      </div>
-     ))}
-    </section>
+    )}
 
-    <footer class="ui2-delivery-actions">
-     {revealedStep<4&&(
-      <button
-       type="button"
-       class="ui2-delivery-skip"
-       onClick={()=>{
-        setRevealedStep(4);
-        requestAnimationFrame(()=>continueBtnRef.current?.focus({preventScroll:true}));
-       }}
+    {duoStages.length>0&&(
+     <div class="ui3-job-kpi-bar">
+      {duoStages.map(duo=>(
+       <span
+        key={duo.duoId}
+        class="ui3-kpi-pill is-reward"
+        data-duo-id={duo.duoId}
+        data-tip={buildTipText({
+         title:tr(duo.titleZh,duo.titleEn),
+         lines:duo.lines.map(l=>`${names[l.speaker]??l.speaker}: “${english?l.en:l.zh}”`)
+        })}
+       >
+        <Icon name="link"/> 🤝 {tr(duo.titleZh,duo.titleEn)}
+       </span>
+      ))}
+     </div>
+    )}
+
+    <footer class="ui3-payoff-bottom">
+     <div class="ui3-payoff-crew">
+      {receiptCopy.participants.map(id=>(
+       <img
+        key={id}
+        src={resolveExpressionAvatarArt(id,crewEmotion)}
+        alt={names[id]??id}
+        data-tip={buildTipText({
+         title:names[id]??id,
+         tag:outcome==='passed'?tr('参与交付','Delivered'):tr('待修正','Rework')
+        })}
+       />
+      ))}
+      <b
+       class={`ui3-payoff-cash ${cashDelta<0?'is-down':''}`}
+       data-tip={buildTipText({
+        title:tr('本单合同净现金变动','Net Contract Cash Delta'),
+        tag:cashSigned,
+        note:action==='rework'
+         ?tr('返工阶段现金变动 ¥0.00，当前不扣违约金','¥0.00 cash change on rework; no breach penalty charged')
+         :tr('入账为合同尾款净额（非经营利润）；已消耗云配额与周结电费不重复扣款','Net contract settlement (not operating profit); prior quota & electricity are not double-charged')
+       })}
       >
-       {tr('跳过动画','Skip animation')}
-      </button>
-     )}
+       {cashSigned}
+      </b>
+     </div>
      <button
       ref={continueBtnRef}
       type="button"
       class="primary ui2-delivery-close"
       onClick={close}
      >
-      {tr('确认继续','Continue')}
+      {tr('盖章归档','Continue')}
      </button>
     </footer>
    </div>

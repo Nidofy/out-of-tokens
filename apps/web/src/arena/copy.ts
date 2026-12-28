@@ -118,7 +118,7 @@ export function receipt(r:ArenaReplay,t:T){
         return label(e.move,t)+' → '+route+' → '+t('进 '+e.goals+' 球，失 '+e.conceded+' 球',e.goals+' scored, '+e.conceded+' conceded');
     }
     if(e.cup==='tron'&&b.cup==='tron'){
-        const extra=e.bonus?t(' · 金杯 +12 星',' · Gold +12 stars'):e.qualified?t(' · 晋级',' · Advance'):t(' · 出局',' · Out');
+        const extra=e.bonus?t(' · 🏅 金章 +12',' · 🏅 +12 medals'):e.qualified?t(' · 晋级',' · Advance'):t(' · 出局',' · Out');
         return tacticName(e.move,b,t)+' → '+t('涂满 ','Painted ')+e.fill+'% → #'+e.rank+extra;
     }
     if(e.cup==='tactics'&&b.cup==='tactics'){

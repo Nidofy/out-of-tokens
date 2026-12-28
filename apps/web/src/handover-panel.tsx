@@ -1,7 +1,10 @@
 import type {GameView} from 'oot-platform';
 import {useState} from 'preact/hooks';
+import {rigId} from './art/appearance.js';
+import {resolveAvatarArt} from './art/portrait-resolver.js';
 import {names} from './presentation.js';
 import {resolveReasonCopy} from './experience-ui-copy.js';
+import {buildTipText,formatCalendarSlot} from './tooltip-copy.js';
 import type {WorkbenchProps} from './commission-workbench.js';
 import './handover.css';
 
@@ -10,50 +13,99 @@ type Legacy=Extract<NonNullable<Job['handover']>,{kind:'legacy'}>;
 type Bill=NonNullable<Legacy['now']>;
 type Selection='audit'|'rewrite';
 type Props=Pick<WorkbenchProps,'job'|'english'|'locked'|'send'|'close'|'closePanel'|'messages'> & {
+    view?:GameView|undefined;
     route:Selection|undefined;
     choose:(route:Selection)=>void;
 };
-const cash=(n:number)=>'¥'+n.toFixed(2);
+const cash=(n:number)=>'¥'+n.toFixed(0);
+const cashExact=(n:number)=>'¥'+n.toFixed(2);
 const copy=(en:boolean)=>(a:string,b:string)=>en?b:a;
 
 export function RoutePicker({job,english,locked,route,choose}:Props){
     const h=job.handover,t=copy(english);
     if(h?.kind!=='legacy'||h.route)return null;
     return <section class="handover-note" data-route={route??'none'}>
-        <h3>{t('书店交接簿','Handover ledger')} · {t('底子分','Baseline')} {h.baseline} · {t('悬赏池','Bounty pool')} {cash(h.bountyPool)}</h3>
+        <div class="ui3-job-kpi-bar">
+            <span class="ui3-kpi-pill" data-tip={buildTipText({
+                title:t('遗产交接簿','Handover ledger'),
+                lines:[
+                    `${t('前任完成度','Inherited progress')}: ${Math.round(h.ratio*100)}%`,
+                    `${t('遗留质量基线','Quality baseline')}: ${h.baseline}`,
+                    `${t('拆雷悬赏池','Bounty pool')}: ${cashExact(h.bountyPool)}`
+                ],
+                note:t('首次确认派遣即锁定路线与队伍','First dispatch locks route and squad')
+            })}>📐 {Math.round(h.ratio*100)}% · {t('底子','Base')} {h.baseline}</span>
+            <span class="ui3-kpi-pill is-reward" data-tip={buildTipText({
+                title:t('拆雷额外悬赏','Hazard disarm bounty'),
+                lines:[`${t('悬赏上限','Total bounty')}: +${cashExact(h.bountyPool)}`],
+                note:t('安排审校或封版前深扫即可拆雷领赏','Assign a reviewer or run a pre-seal deep scan to claim')
+            })}>💣 +{cash(h.bountyPool)}</span>
+        </div>
         <div class="audit-grid">
-            <button disabled={locked} aria-pressed={route==='audit'} onClick={()=>choose('audit')}>
-                <b>{t('审计深扫','Audit')}</b>
-                <span>{t('继承进度与质量','Inherit work & score')} {Math.round(h.ratio*100)}%</span>
-                <small>{t('带审校或解释器可提前拆雷。封版前可再留一槽深扫。','A reviewer or Explain can disarm early. Allow one shift for a scan.')}</small>
+            <button type="button" disabled={locked} aria-pressed={route==='audit'}
+                data-tip={buildTipText({
+                    title:t('🛡️ 审计并继承进度','🛡️ Audit & inherit'),
+                    tag:`${Math.round(h.ratio*100)}%`,
+                    lines:[
+                        `${t('仅需补完','Remaining work')}: ${Math.max(1,Math.round(job.work*(1-h.ratio)))} WP`,
+                        `${t('继承质量分','Baseline')}: ${h.baseline}`
+                    ],
+                    note:t('带审校可边做边拆雷；完工封版前还可留 1 时段停机深扫','Reviewer disarms during work; optional 1-period deep scan before sealing')
+                })}
+                onClick={()=>choose('audit')}>
+                <b>🛡️ {t('审计深扫','Audit')}</b>
+                <span>{t('继承','Inherit')} {Math.round(h.ratio*100)}%</span>
             </button>
-            <button disabled={locked} aria-pressed={route==='rewrite'} onClick={()=>choose('rewrite')}>
-                <b>{t('干净重写','Rewrite')}</b>
-                <span>{t('从零重做','Start fresh')} · {job.work} WP</span>
-                <small>{t('无遗留隐患。准时达到良好，评级倍率再加 25 个百分点。','No inherited faults. On time and Good or better adds 25 points to pay.')}</small>
+            <button type="button" disabled={locked} aria-pressed={route==='rewrite'}
+                data-tip={buildTipText({
+                    title:t('✨ 从零干净重写','✨ Clean rewrite'),
+                    tag:`${job.work} WP`,
+                    lines:[
+                        t('彻底清除一切前任暗雷与历史包袱','Eliminates all inherited hazards & tech debt'),
+                        t('准时达优良线，报酬倍率额外 +25%','On-time Good+ delivery adds +25% payout bonus')
+                    ]
+                })}
+                onClick={()=>choose('rewrite')}>
+                <b>✨ {t('干净重写','Rewrite')}</b>
+                <span>{job.work} WP · +25%</span>
             </button>
         </div>
-        <small>{t('首次派遣锁定路线和队伍。工期预估不含可选深扫。','Dispatch locks route and crew. Time estimate excludes optional scans.')}</small>
     </section>;
 }
 
-function Estimate({en,bill,scan}:{en:boolean;bill:Bill;scan:boolean}){
+function TicketStub({
+    en,bill,scan,currentSlot,disabled,onClick
+}:{
+    en:boolean;bill:Bill;scan:boolean;currentSlot?:number|undefined;disabled:boolean;onClick:()=>void;
+}){
     const t=copy(en);
-    return <article class="audit-quote" data-alert={bill.residual}>
-        <b>{scan?t('深扫后交','After scan'):t('现在封版','Seal now')}</b>
-        <span>{t('交付槽','Deliver at')} {bill.finish} · {bill.late?t('晚 ','Late ')+bill.late+' (−'+bill.discount+'%)':t('准时','On time')}</span>
+    const finishLabel=formatCalendarSlot(bill.finish,en,currentSlot,{compact:true});
+    return <button type="button" disabled={disabled} onClick={onClick}
+        class={`ui3-ticket-card ${bill.residual?'is-risk':'is-safe'}`}
+        data-alert={bill.residual}
+        data-tip={buildTipText({
+            title:scan?t('🛡️ 停机深扫 1 时段后交单','🛡️ Deep scan 1 period & deliver'):t('⚠️ 立即封版直交','⚠️ Seal & ship immediately'),
+            tag:finishLabel,
+            lines:[
+                `${t('交单时间','Deliver')}: ${finishLabel} (${bill.late?`${t('逾期','Late')} ${bill.late} · -${bill.discount}%`:t('准时','On time')})`,
+                `${t('合同结算','Contract')}: ${cashExact(bill.base.gross)}`,
+                `${t('累计悬赏','Bounties')}: +${cashExact(bill.bounty)}`,
+                scan?`${t('本次拆雷','New bounty')}: +${cashExact(bill.unpaid)} · ${t('电费','Power')}: -${cashExact(bill.energyBill)}`:null,
+                `${t('预估区间','Range')}: ${cashExact(bill.low.total)}–${cashExact(bill.high.total)}`
+            ],
+            note:bill.residual
+                ?t('! 残留未拆暗雷，1–1.5 周内 100% 引爆高危 SLA 抢修事故','! Uncleaned hazard guarantees a critical SLA incident in 1–1.5 weeks')
+                :t('✓ 隐患 100% 肃清，无后续爆雷风险','✓ All hazards cleared — zero post-delivery incident risk')
+        })}>
+        <span>{scan?`🛡️ ${t('深扫交单','Deep scan')}`:`⚠️ ${t('现在直交','Seal now')}`}</span>
         <strong>{cash(bill.base.total)}</strong>
-        <small>{t('合同','Contract')} {cash(bill.base.gross)}<br/>{t('悬赏合计','All bounties')} +{cash(bill.bounty)}</small>
-        {scan&&<small>{t('本次新增','New bounty')} +{cash(bill.unpaid)} · {t('电费','Power')} −{cash(bill.energyBill)}</small>}
-        <small>{t('波动范围','Range')} {cash(bill.low.total)}–{cash(bill.high.total)}</small>
-        <b>{bill.residual?t('! 仍会爆雷','! Incident certain'):t('✓ 无遗留隐患','✓ Cleared')}</b>
-        {bill.base.canRework&&<small>{t('低于验收线需先返工','Rework if below pass')}</small>}
-    </article>;
+        <small>{finishLabel} · {bill.residual?t('! 必爆雷','! Hazard'):t('✓ 已清雷','✓ Safe')}</small>
+    </button>;
 }
 
-function ScanDesk({job,english:en,locked,send,close,closePanel,messages}:Props){
+function ScanDesk({view,job,english:en,locked,send,close,closePanel,messages}:Props){
     const reason=(code:string)=>messages[code]?.[en?1:0]??resolveReasonCopy(code,en);
-    const h=job.handover as Legacy,t=copy(en);
+    const h=job.handover as Legacy,t=copy(en),curSlot=view?.absoluteSlot;
     const [key,setKey]=useState('');
     const choice=h.choices.find(r=>r.character+'-'+r.mode===key)??h.choices.find(r=>r.bill)??h.choices[0];
     const go=()=>{if(!choice?.bill)return;
@@ -61,31 +113,71 @@ function ScanDesk({job,english:en,locked,send,close,closePanel,messages}:Props){
             if(ok){close();closePanel();}
         });
     };
-    if(h.pending)return <p class="audit-booked">{t('已预约','Booked')} · {names[h.pending.character]} · {t('执行槽','Scan at')} {h.pending.slot} → {t('交付槽','Deliver at')} {h.pending.bill.finish} · {h.pending.units} {h.pending.mode==='local'?'U':'T'}</p>;
+    if(h.pending){
+        const scanWhen=formatCalendarSlot(h.pending.slot,en,curSlot,{compact:true});
+        const doneWhen=formatCalendarSlot(h.pending.bill.finish,en,curSlot,{compact:true});
+        return <p class="audit-booked">🛡️ {t('已约深扫','Scan booked')} · {names[h.pending.character]} · {scanWhen} ➔ {doneWhen}</p>;
+    }
     return <>
-        {choice&&<label class="audit-select">
-            <span>{t('深扫人选','Scan operator')}</span>
-            <select value={choice.character+'-'+choice.mode} onChange={e=>setKey(e.currentTarget.value)}>
-                {h.choices.map(r=><option key={r.character+r.mode} value={r.character+'-'+r.mode}>
-                    {names[r.character]} · {r.mode==='local'?t('本地','Local'):t('云端','Cloud')} · {r.bill?r.units+(r.mode==='local'?' U':' T'):reason(r.error)}
-                </option>)}
-            </select>
-        </label>}
+        <div class="ui3-operator-strip" role="radiogroup" aria-label={t('深扫人选','Scan operator')}>
+            {h.choices.map(r=>{
+                const idKey=r.character+'-'+r.mode;
+                const active=choice&&choice.character+'-'+choice.mode===idKey;
+                const artId=view?rigId(view,r.character):r.character;
+                return <button type="button" key={idKey} class="ui3-operator-pill"
+                    aria-pressed={!!active}
+                    onClick={()=>setKey(idKey)}
+                    data-tip={buildTipText({
+                        title:`${names[r.character]??r.character} · ${r.mode==='local'?t('本地','Local'):t('云端','Cloud')}`,
+                        tag:r.bill?`${r.units} ${r.mode==='local'?'U':'T'}`:t('受限','Blocked'),
+                        lines:r.bill?[
+                            `${t('执行时段','Scan shift')}: ${formatCalendarSlot(r.slot,en,curSlot,{compact:true})}`,
+                            `⚡ ${t('精力消耗','Energy')}: -${r.energy} · ${t('可清暗雷','Clears')}: ${r.count}`
+                        ]:[reason(r.error)],
+                        note:t('推理 ≥ 8 或装备 Claude Code 可一次肃清全部残雷','Reasoning ≥ 8 or Claude Code clears all remaining mines in one pass')
+                    })}>
+                    <img src={resolveAvatarArt(artId)} alt=""/>
+                    <span>{r.character==='bluewhale_flash'?'Flash':names[r.character]??r.character}</span>
+                    <small>{r.mode==='local'?'🖥️':'☁️'} {r.bill?`${r.units}${r.mode==='local'?'U':'T'}`:'✕'}</small>
+                </button>;
+            })}
+        </div>
+
         {choice?.overtime&&<div class="audit-extra">
-            <strong>{t('今晚加班','Overtime tonight')} · {t('交付槽','Deliver at')} {choice.overtime.bill.finish} · {cash(choice.overtime.bill.base.total)}</strong>
-            <small>{t('确认即扣心情','Mood cost now')} −{choice.overtime.mood} · {t('深扫','Scan')} −{choice.overtime.energy} {t('精力','energy')} · {choice.overtime.units} {choice.mode==='cloud'?'T':'U'}</small>
-            <button data-audit-overtime disabled={locked} onClick={()=>void send({type:'overtime',character:choice.character})}>
-                {t('安排本槽加班，再预约深扫','Commit overtime, then book scan')}
+            <button type="button" data-audit-overtime disabled={locked}
+                data-tip={buildTipText({
+                    title:t('今晚加班提前深扫','Overtime scan tonight'),
+                    tag:cash(choice.overtime.bill.base.total),
+                    lines:[
+                        `${t('完工交单','Deliver')}: ${formatCalendarSlot(choice.overtime.bill.finish,en,curSlot,{compact:true})}`,
+                        `😊 ${t('心情','Mood')}: -${choice.overtime.mood} · ⚡ ${t('精力','Energy')}: -${choice.overtime.energy}`,
+                        `${t('算力','Compute')}: ${choice.overtime.units} ${choice.mode==='cloud'?'T':'U'}`
+                    ]
+                })}
+                onClick={()=>void send({type:'overtime',character:choice.character})}>
+                🌙 {t('今晚加班深扫','Overtime scan')} · {formatCalendarSlot(choice.overtime.bill.finish,en,curSlot,{compact:true})} ({cash(choice.overtime.bill.base.total)})
             </button>
         </div>}
-        {choice?.bill&&<small>{t('工作槽','Shift')} {choice.slot} · −{choice.energy} {t('精力','energy')} · {t('清除','Clear')} {choice.count} · {t('推理 ≥ 8 或 Claude Code 一次清完','Reason ≥ 8 or Claude Code clears all')}</small>}
-        <div class="audit-grid">
-            <Estimate en={en} bill={h.now!} scan={false}/>
-            {choice&&(choice.bill?<Estimate en={en} bill={choice.bill} scan={true}/>:<p class="audit-risk" role="alert">{reason(choice.error)} · {t('最迟槽','Last slot')} {h.last}</p>)}
-            <button disabled={locked} onClick={()=>void send({type:'seal',job:job.id})}>{t('现在封版','Seal now')}</button>
-            {choice&&<button class="primary" disabled={locked||!choice.bill} onClick={go}>{t('预约深扫','Book scan')}</button>}
+
+        <div class="ui3-ticket-stubs">
+            <TicketStub en={en} bill={h.now!} scan={false} currentSlot={curSlot} disabled={locked} onClick={()=>void send({type:'seal',job:job.id})}/>
+            {choice?.bill?(
+                <TicketStub en={en} bill={choice.bill} scan={true} currentSlot={curSlot} disabled={locked} onClick={go}/>
+            ):(
+                <div class="ui3-ticket-card" role="alert"
+                    data-tip={buildTipText({
+                        title:t('深扫暂不可用','Deep scan unavailable'),
+                        lines:[
+                            choice?reason(choice.error):t('无可用人选','No operator'),
+                            `${t('最晚宽限期','Grace limit')}: ${formatCalendarSlot(h.last,en,curSlot,{compact:true})}`
+                        ]
+                    })}>
+                    <span>🛡️ {t('深扫受限','Scan blocked')}</span>
+                    <small>{choice?reason(choice.error):'—'}</small>
+                    <small>{formatCalendarSlot(h.last,en,curSlot,{compact:true})}</small>
+                </div>
+            )}
         </div>
-        <small>{t('评分尚未抽取，按中值估算。含已付悬赏，只扣新增电费。低于验收线按违约列示，可用时先返工。','Score pending. Midpoint includes paid bounties and deducts new power. A failing estimate shows breach cost before possible rework.')}</small>
     </>;
 }
 
@@ -93,17 +185,23 @@ function Receipt({job,english}:{job:Job;english:boolean}){
     const h=job.handover!,b=job.settlement,t=copy(english);
     if(!['review','delivered'].includes(job.status))return null;
     const bounty=h.kind==='legacy'?h.bounty:0;
-    return <article class="handover-receipt" data-tier={b.tier}>
-        <div><b>{h.kind==='legacy'?h.route==='audit'?t('审计','Audit'):t('重写','Rewrite'):t('性能抢救','Rescue')} · {t('质量','Score')} {job.quality}</b>
-        <strong>{t('本单净得','Job net')} {cash(b.net+b.advance+bounty-h.cost.electricity-h.cost.fee)}</strong></div>
-        <div><span>{t('合同基数','Contract')} {cash(b.contract)}</span>
-        <span>{t('评级','Rating')} ×{b.rating} + {t('加成','Bonus')} {b.extra}</span>
-        <span>{t('逾期','Late')} {b.late} · −{Math.min(100,b.late*10)}%</span></div>
-        <div><span>{t('结算','Settlement')} {cash(b.net+b.advance)}</span>
-        <span>{t('已领悬赏','Bounties')} +{cash(bounty)}</span>
-        <span>{t('电费','Power')} −{cash(h.cost.electricity)}</span>
-        {h.cost.fee>0&&<span>{t('重启','Restart')} −{cash(h.cost.fee)}</span>}</div>
-        <small>{t('含预付','Incl. advance')} {cash(b.advance)} · {t('用量','Usage')} {h.cost.tokens} T/U · {t('不摊共享开支和后续事故','Excludes shared costs and later incidents')}</small>
+    const netTotal=b.net+b.advance+bounty-h.cost.electricity-h.cost.fee;
+    return <article class="handover-receipt" data-tier={b.tier}
+        data-tip={buildTipText({
+            title:t('专项结算流水拆解','Handover net breakdown'),
+            lines:[
+                `${t('合同基数','Contract')}: ${cashExact(b.contract)} (×${b.rating}${b.extra?` + ${b.extra}`:''})`,
+                b.late>0?`${t('逾期折算','Late')}: ${b.late} · -${Math.min(100,b.late*10)}%`:null,
+                `${t('合同实结(含预付)','Settlement')}: ${cashExact(b.net+b.advance)}`,
+                bounty>0?`${t('拆雷悬赏','Bounties')}: +${cashExact(bounty)}`:null,
+                `${t('算力电费','Power')}: -${cashExact(h.cost.electricity)} (${h.cost.tokens} T/U)`,
+                h.cost.fee>0?`${t('重写重启费','Reset fee')}: -${cashExact(h.cost.fee)}`:null
+            ]
+        })}>
+        <div>
+            <b>{h.kind==='legacy'?h.route==='audit'?t('🛡️ 审计结案','🛡️ Audited'):t('✨ 重写结案','✨ Rewritten'):t('🔥 抢救结案','🔥 Rescued')} · {job.quality}</b>
+            <strong>{t('净得','Net')} {cashExact(netTotal)}</strong>
+        </div>
     </article>;
 }
 
@@ -112,20 +210,95 @@ export function HandoverPanel(props:Props){
     if(!h)return null;
     if(h.kind==='legacy'&&!h.route)return <RoutePicker {...props}/>;
     const stay=()=>void send({type:'assign',job:job.id,team:job.team}).then(ok=>{if(ok){close();closePanel();}});
+
+    if(h.kind==='rescue'){
+        const icon=h.hotspot==='loop'?'⚙️':h.hotspot==='retry'?'⚡':'🔥';
+        const titleText=h.hotspot==='loop'
+            ?t('紧密死循环（宜换快手冲刺）','Tight loop (swap fast coder)')
+            :h.hotspot==='retry'
+                ?t('并发脏数据抖动（宜留稳健审校）','Retry storm (keep steady reviewer)')
+                :h.passed
+                    ?(h.diagnosed?t('火焰图已定位','Hotspot traced'):t('未带监控/审校','Untraced'))
+                    :`${t('火焰图采样','Profiling')} ${h.profile}%`;
+        return <section class="handover-note">
+            <Receipt job={job} english={english}/>
+            <div class="ui3-flame-gauge"
+                data-tip={buildTipText({
+                    title:t('🔥 25% 火焰图提速码表','🔥 25% Flame-Graph Speedometer'),
+                    tag:`${h.speedup}×`,
+                    lines:[
+                        `${t('< 1.8×', '< 1.8×')}: ${t('不及格违约','Fails inspection')}`,
+                        `≥ 3.0×: ${t('报酬 +20%','+20% reward bonus')}`,
+                        `≥ 4.5×: ${t('区王重构 +40% 报酬 + 2 RP','+40% reward + 2 RP')}`
+                    ],
+                    note:h.hotspot==='loop'
+                        ?t('单线程紧密循环受限于代码×速度，换入快手可冲高倍率','Tight loop scales with code × speed — swap in a fast sprinter')
+                        :h.hotspot==='retry'
+                            ?t('并发重试风暴需高稳定与高推理审校压阵，保留原班更优','Concurrency jitter rewards stability & reasoning — keep steady crew')
+                            :t('跨过 25% 进度停驻揭晓瓶颈；未带负责人/审校/监控封顶 2.2×','Pauses at 25% to reveal bottleneck; untraced runs cap at 2.2×')
+                })}>
+                <div>
+                    <b>{icon} {titleText}</b>
+                </div>
+                <span class="ui3-flame-dial">{h.speedup}×</span>
+            </div>
+            {job.status==='hotspot'&&<button type="button" class="primary" disabled={locked} onClick={stay}>🛡️ {t('原班继续推进','Keep current crew')}</button>}
+        </section>;
+    }
+
+    const legacyPct=h.route==='audit'?Math.round(h.ratio*100):0;
+    const totalPct=Math.min(100,Math.round((job.progress/Math.max(1,job.work))*100));
+    const ourPct=Math.max(0,totalPct-legacyPct);
+    const totalMines=h.details?.total??(h.warning?1:0);
+    const clearedMines=h.details?.cleared??0;
+    const remainMines=Math.max(0,totalMines-clearedMines);
+
     return <section class="handover-note">
         <Receipt job={job} english={english}/>
-        {h.kind==='rescue'?<>
-            <h3>{t('火焰图','Profiler')} {h.passed?h.diagnosed?t('定位成功','Traced'):t('未定位','Untraced'):h.profile+'%'} · {h.speedup}×</h3>
-            {h.hotspot&&<p>{h.hotspot==='loop'?t('热循环过慢。按代码能力 × 速度选快手冲刺。','Hot loop. Pick a fast coder for the remaining work.'):t('状态抖动。保留原班高稳定、高推理审校能压住重试雪崩。','Retry storm. Keep the original crew and a stable, analytical reviewer.')}</p>}
-            {job.status==='hotspot'&&<button class="primary" disabled={locked} onClick={stay}>{t('原班继续','Keep crew')}</button>}
-            {!h.passed&&<p>{t('带负责人、审校或监控软件。进度跨过 25% 后可换人，直接完工或未剖析最高 2.2×。','Bring a planner, reviewer or Monitor. Swap at 25%. Immediate completion or no trace caps speedup at 2.2×.')}</p>}
-            <small>{t('低于 1.8× 不及格','Fail below 1.8×')} · 3× +20% · 4.5× +40% / +2 RP</small>
-        </>:<>
-            <h3>{h.route==='audit'?t('遗产审计','Legacy audit'):t('干净重写','Clean rewrite')} · {t('底子分','Baseline')} {h.baseline}</h3>
-            {h.warning!==null&&<p class={h.warning?'audit-risk':'audit-ok'}>{h.warning?t('! 带雷交付，28–42 槽内必发高危事故。','! Shipping now guarantees a critical incident in 28–42 periods.'):t('✓ 未见异常分支','✓ No inherited hazards')}</p>}
-            {h.details&&<p>{t('已拆','Cleared')} {h.details.cleared}/{h.details.total} · {t('已领','Paid')} +{cash(h.bounty)}{h.details.hazards.map(r=><span key={r.id}> · {t(r.name,r.nameEn)} +{cash(r.bounty)}</span>)}</p>}
-            {job.status==='pre-review'&&<ScanDesk {...props}/>}
-            {h.canReset&&<button disabled={locked} onClick={()=>void send({type:'reset-audit',job:job.id})}>{t('放弃进度并重写','Discard progress and rewrite')} −¥{h.fee}</button>}
-        </>}
+        <div class="ui3-blueprint-wrap">
+            <div class="ui3-blueprint-head">
+                <span>📐 {totalPct}% · {h.route==='audit'?`${t('底子','Base')} ${h.baseline}`:t('全新重写','Clean rewrite')}</span>
+                <span class={`ui3-kpi-pill ${h.warning?'is-mine':'is-safe'}`}
+                    data-tip={buildTipText({
+                        title:h.warning?t('⚠️ 仍有交接暗雷未拆','⚠️ Uncleaned legacy hazard'):t('✓ 隐患状态安全','✓ No active hazards'),
+                        lines:[
+                            h.details?`${t('拆雷进度','Disarmed')}: ${h.details.cleared} / ${h.details.total}`:null,
+                            h.bounty>0?`${t('已获悬赏','Earned bounty')}: +${cashExact(h.bounty)}`:null,
+                            ...(h.details?.hazards.map(r=>`💣 ${t(r.name,r.nameEn)} (+${cashExact(r.bounty)})`)??[])
+                        ],
+                        note:h.warning?t('若带雷强行交单，1–1.5 周内必爆高危 SLA 事故','Shipping with active mines triggers a critical SLA outage in 1–1.5 weeks'):undefined
+                    })}>
+                    {h.warning?`💣 ×${Math.max(1,remainMines)}`:`🛡️ ${t('安全','Clear')}`}
+                </span>
+            </div>
+            <div class="ui3-blueprint-track">
+                {legacyPct>0&&(
+                    <div class={`ui3-blueprint-legacy${h.baseline<68?' is-rusty':''}`}
+                        style={{width:`${legacyPct}%`}}
+                        data-tip={buildTipText({
+                            title:t('前任遗留蓝图段','Inherited legacy blueprint'),
+                            tag:`${legacyPct}%`,
+                            lines:[`${t('质量基线','Quality baseline')}: ${h.baseline} ${t('分','pts')}`]
+                        })}>
+                        {h.baseline}
+                    </div>
+                )}
+                <div class="ui3-blueprint-ours" style={{width:`${ourPct}%`}}/>
+                {h.warning&&<span class="ui3-mine-pin" style={{left:`${Math.min(92,Math.max(18,legacyPct-6))}%`}}>💣</span>}
+            </div>
+        </div>
+
+        {job.status==='pre-review'&&<ScanDesk {...props}/>}
+        {h.canReset&&(
+            <button type="button" disabled={locked}
+                data-tip={buildTipText({
+                    title:t('废弃继承代码并从零重写','Scrap legacy code & rewrite'),
+                    tag:`-¥${h.fee}`,
+                    note:t('一次性清除所有残雷与继承负担，进度归零重算','Clears all mines and baseline debt; restarts progress from 0 WP')
+                })}
+                onClick={()=>void send({type:'reset-audit',job:job.id})}>
+                ↻ {t('转干净重写','Switch to rewrite')} (−¥{h.fee})
+            </button>
+        )}
     </section>;
 }

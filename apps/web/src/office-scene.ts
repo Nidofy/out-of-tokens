@@ -2,6 +2,7 @@ import {sceneBackground} from './scene-background.js';
 import {visualReviewEnabled} from './visual-review.js';
 import {Application,Assets,Container,Graphics,Sprite,Text,Texture,WebGLRenderer,loadEnvironmentExtensions} from 'pixi.js';
 import 'pixi.js/unsafe-eval';
+import {isLiquid} from 'oot-core';
 import type {CapacityExplanation,GameView} from 'oot-platform';
 import {MapleChibiRig,PaperDollRigAdapter} from './art/maple-chibi-rig.js';
 import {rigId,visibleOnDuty} from './art/appearance.js';
@@ -37,9 +38,109 @@ import {
 const pixiEnvReady=typeof window!=='undefined'&&WebGLRenderer?loadEnvironmentExtensions(false):Promise.resolve();
 
 export type ActorHeadAnchor={x:number;y:number;visible:boolean};
+
+export interface SceneWalkerSpawnState extends WorkstationMotionState {
+ id:string;
+}
+
+/**
+ * Computes the live stage camera transform, applying a smooth `-10.5%` horizontal
+ * centering shift when the right-side 60:40 Tactical Drawer is open on desktop/landscape (`>= 680px`),
+ * keeping `office-scene-spec.ts` `officeCamera(...)` untouched.
+ */
+export function computeStageCamera(
+ width:number,
+ height:number,
+ zone:CameraZone,
+ focus:OfficeFocus=null,
+ zoom=1,
+ pan:CameraPan=defaultCameraPan,
+ chapter=0,
+ drawerOpen=false,
+ layout=false
+){
+ const base=officeCamera(width,height,layout?'overview':zone,focus,layout?1:zoom,layout?defaultCameraPan:pan,chapter);
+ if(!drawerOpen||layout||focus||zone!=='overview'||width<680)return base;
+ const boostedScale=base.scale*1.105;
+ const minX=width-1920*boostedScale;
+ const minY=height-1080*boostedScale;
+ const clamp=(n:number,min:number)=>Math.max(min,Math.min(0,n));
+ const px=Number.isFinite(pan?.x)?pan.x:0;
+ const py=Number.isFinite(pan?.y)?pan.y:0;
+ const shiftedX=clamp(base.x-Math.round(width*0.105)+px,minX);
+ const shiftedY=clamp(height-1080*boostedScale+py,minY);
+ return {
+  scale:boostedScale,
+  x:shiftedX,
+  y:shiftedY,
+  clip:base.clip
+ };
+}
+
+/**
+ * Shared deterministic initial/scene-switch walker position resolver (`M7-REV-P2-01` / `VG-07`).
+ * Never stacks walkers at `(100, 980)`: on initial mount or scene switch (`canteen`/`library` -> `workshop`),
+ * seated teammates snap immediately to `(placement.x, placement.y)` (`stage = 'work', arrived = 1`) and
+ * idle teammates snap directly to collision-free aisle positions with pairwise distance `>= 56px`.
+ */
+export function resolveSceneWalkerSnapPositions(
+ existing:Map<string,SceneWalkerSpawnState>,
+ view:GameView,
+ prevScene:string,
+ still:boolean
+):{scene:string;sceneSwitched:boolean;activeIds:string[]}{
+ const scene=view.campaign?.scene??'workshop';
+ const sceneSwitched=scene!==prevScene;
+ const members=view.actors.filter(a=>a.location===scene&&visibleOnDuty(view,a.id));
+ const placements=actorPlacements(view);
+ const placedCoords:{x:number;y:number}[]=[];
+
+ for(const a of members){
+  const placement=placements.find(p=>p.id===a.id)!;
+  let w=existing.get(a.id);
+  const isNew=!w;
+  if(!w){
+   w={
+    id:a.id,
+    stage:'idle',
+    station:null,
+    x:placement.x,
+    y:placement.y,
+    bx:placement.x,
+    by:placement.y,
+    tx:placement.x,
+    ty:placement.y,
+    zone:placement.zone,
+    activity:placement.activity,
+    arrived:1
+   };
+   existing.set(a.id,w);
+  }
+  const snapInstant=still||sceneSwitched||isNew;
+  let effectivePlacement=placement;
+  if(snapInstant){
+   let px=placement.x,py=placement.y;
+   let stepAttempt=0;
+   while(placedCoords.some(o=>Math.hypot(o.x-px,o.y-py)<56)&&stepAttempt<16){
+    stepAttempt++;
+    const dir=stepAttempt%2===1?1:-1;
+    const mag=Math.ceil(stepAttempt/2)*68;
+    const candX=Math.max(150,Math.min(1790,placement.x+dir*mag));
+    const candY=stepAttempt>6?Math.max(540,Math.min(980,placement.y+((stepAttempt%3)-1)*72)):placement.y;
+    px=candX;
+    py=candY;
+   }
+   effectivePlacement={...placement,x:px,y:py};
+  }
+  syncWorkstationTarget(w,effectivePlacement,snapInstant);
+  placedCoords.push({x:w.x,y:w.y});
+ }
+ return {scene,sceneSwitched,activeIds:members.map(m=>m.id)};
+}
+
 type Walker=WorkstationMotionState&{
  root:Container;shadow:Graphics;rig?:CharacterVisualRig;requested?:string;lastLook?:string;fallback?:Graphics;
- badge:Container;badgeBg:Graphics;tag:Text;lastTag:string;lastBoost:boolean;
+ badge:Container;badgeBg:Graphics;tag:Text;lastTag:string;lastTone:number;
  id:string;stage:WorkstationStage;height:number;
  facing:Facing;walkingBack:boolean;path:NavPoint[];poiId:string|null;poiKind:PoiKind;poiFacing:Facing;socialPartnerId:string|null;lastPrimaryFx:string|null;nextRoamAt:number;
 };
@@ -61,8 +162,14 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  }
  const app=new Application();await app.init({resizeTo:host,backgroundAlpha:0,antialias:true,resolution:Math.min(devicePixelRatio||1,2),autoDensity:true,preference:'webgl'});host.appendChild(app.canvas);app.canvas.setAttribute('aria-hidden','true');app.canvas.style.touchAction='none';
  // officeCamera always clips to the canvas bounds. No second stencil pass for either layer.
- const world=new Container(),labels=new Container(),pulseRing=new Graphics();world.sortableChildren=true;world.addChild(pulseRing);app.stage.addChild(world,labels);
- let latest:GameView|undefined,latestCapacity:Readonly<Record<string,CapacityExplanation>>|undefined,english=false,dead=false,paused=false,elapsed=0,zone:CameraZone='overview',zoom=1,pan:CameraPan=defaultCameraPan,size='',layout=false,lastScene='',layoutFocus:OfficeFocus=null,gestureMoved=false,suppressTapUntil=0,pinchDist=0;
+ const world=new Container(),labels=new Container(),synergyLayer=new Graphics(),highlightRing=new Graphics(),pulseRing=new Graphics();
+ world.sortableChildren=true;
+ synergyLayer.zIndex=8;
+ highlightRing.zIndex=12;
+ world.addChild(synergyLayer,highlightRing,pulseRing);
+ app.stage.addChild(world,labels);
+
+ let latest:GameView|undefined,latestCapacity:Readonly<Record<string,CapacityExplanation>>|undefined,english=false,dead=false,paused=false,elapsed=0,zone:CameraZone='overview',zoom=1,pan:CameraPan=defaultCameraPan,size='',layout=false,lastScene='',layoutFocus:OfficeFocus=null,drawerOpen=false,highlightActorId:string|null=null,gestureMoved=false,suppressTapUntil=0,pinchDist=0;
  let camDisplay:CameraTargetValues|null=null,camBypass=true,syncedOnce=false,syncQueued=false,pulseTimer=0,pulseTarget:{x:number;y:number}|null=null,lastAnchorEmit=0,anchorDirty=true;
  const inputAbort=new AbortController(),sig={signal:inputAbort.signal},pointers=new Map<number,{startX:number;startY:number;x:number;y:number}>();
  const fixed=visualReviewEnabled?Number(new URLSearchParams(location.search).get('animation-time')??NaN):NaN;
@@ -114,7 +221,6 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   };
   const standIn=()=>{
    if(!pending())return;
-   // Retain a loaded outfit. A cold start has a small vector portrait until online.
    if(!target.rig&&!target.fallback){
     target.fallback=new Graphics().roundRect(-35,-85,70,84,23).fill(0x56887d).circle(0,-103,42).fill(0xf0d5ac)
      .circle(-11,-103,4).fill(0x304048).circle(11,-103,4).fill(0x304048);
@@ -179,6 +285,56 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   return {node,sprite,key};
  }
 
+ function drawSynergyFloor(v:GameView,scene:string,chapter:number){
+  synergyLayer.clear();
+  if(scene!=='workshop'||!v.office||layout)return;
+  const items=v.office.items.filter(i=>!!i.slot);
+  const reservedItemIds=new Set(Object.values(v.office.reservations).map(r=>r.item));
+
+  // 1. Dual-coder row adjacency golden Bezier arcs (+6% synergy)
+  const dualDesks=items
+   .filter(i=>i.kind==='dual-coder'&&i.slot!.startsWith('work-'))
+   .map(i=>{
+    const idx=Number(i.slot!.slice(5))-1;
+    return {item:i,row:Math.floor(idx/4),col:idx%4,pt:slotPoint(i.slot!,chapter)};
+   })
+   .sort((a,b)=>a.row-b.row||a.col-b.col);
+  for(let idx=0;idx<dualDesks.length-1;idx++){
+   const cur=dualDesks[idx]!,nxt=dualDesks[idx+1]!;
+   if(cur.row===nxt.row&&nxt.col-cur.col===1){
+    const bothActive=reservedItemIds.has(cur.item.id)&&reservedItemIds.has(nxt.item.id);
+    const midX=(cur.pt.x+nxt.pt.x)/2,midY=cur.pt.y+28;
+    synergyLayer
+     .moveTo(cur.pt.x+32,cur.pt.y+6)
+     .quadraticCurveTo(midX,midY,nxt.pt.x-32,nxt.pt.y+6)
+     .stroke({color:0xfbbf24,width:bothActive?3.2:2,alpha:bothActive?0.68:0.3});
+    synergyLayer.circle(midX,midY-8,bothActive?6:4).fill({color:0xfde68a,alpha:bothActive?0.85:0.4});
+   }
+  }
+
+  // 2. Server rack -> Column-4 desk thermal / GLM white-noise resonance arcs
+  const whiteNoiseSet=new Set(v.campaign?.studio?.whiteNoise??[]);
+  const noisyRacks=items.filter(i=>i.slot?.startsWith('server-')&&(i.kind==='gpu-rack'||(isLiquid(i.kind)&&whiteNoiseSet.has(i.id))));
+  if(noisyRacks.length>0){
+   const col4Desks=items.filter(i=>i.slot?.startsWith('work-')&&(Number(i.slot.slice(5))-1)%4===3);
+   for(const desk of col4Desks){
+    const occupant=Object.entries(v.office.reservations).find(([,r])=>r.item===desk.id)?.[0];
+    const isGlm=occupant==='glm'||occupant==='glm_air';
+    if(!isGlm&&!occupant)continue;
+    const dPt=slotPoint(desk.slot!,chapter);
+    const rPt=slotPoint(noisyRacks[0]!.slot!,chapter);
+    const midX=(dPt.x+rPt.x)/2,midY=(dPt.y+rPt.y)/2-24;
+    synergyLayer
+     .moveTo(rPt.x-42,rPt.y-8)
+     .quadraticCurveTo(midX,midY,dPt.x+42,dPt.y-4)
+     .stroke({color:isGlm?0xa855f7:0xf59e0b,width:isGlm?3.2:2.2,alpha:isGlm?0.68:0.36});
+    if(isGlm){
+     synergyLayer.circle(dPt.x,dPt.y+6,42).stroke({color:0xc084fc,width:2,alpha:0.5});
+    }
+   }
+  }
+ }
+
  const presentCamera=createCameraPresenter(values=>{
   world.position.set(values.x,values.y);world.scale.set(values.scale);
   host.style.backgroundSize=`${1920*values.scale}px ${1080*values.scale}px`;
@@ -195,53 +351,150 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  }
 
  function queueSync(){if(syncQueued||dead)return;syncQueued=true;queueMicrotask(()=>{syncQueued=false;sync();});}
- function sync(){if(!latest||dead)return;const v=latest,scene=v.campaign?.scene??'workshop',chapter=v.campaign?.chapter??0;layout=host.closest('[data-mode="layout"]')!==null;
+ function sync(){
+  if(!latest||dead)return;
+  const v=latest,scene=v.campaign?.scene??'workshop',chapter=v.campaign?.chapter??0;
+  layout=host.closest('[data-mode="layout"]')!==null;
   const still=isSceneStill();
-  if(scene!==lastScene){for(const a of walkers.values()){a.x=100;a.y=980;a.bx=100;a.by=980;a.tx=100;a.ty=980;a.stage='idle';a.station=null;a.arrived=0;a.path=[];a.poiId=null;a.poiKind=null;a.socialPartnerId=null;a.facing='right';a.walkingBack=false;a.nextRoamAt=0;}lastScene=scene;anchorDirty=true;}
-  const targetCam=officeCamera(app.screen.width,app.screen.height,layout?'overview':zone,layoutFocus,layout?1:zoom,layout?defaultCameraPan:pan,latest.campaign?.chapter);
+  const sceneSwitched=scene!==lastScene;
+  if(sceneSwitched){
+   for(const a of walkers.values()){
+    a.path=[];a.poiId=null;a.poiKind=null;a.socialPartnerId=null;a.facing='right';a.walkingBack=false;a.nextRoamAt=0;
+   }
+   anchorDirty=true;
+  }
+
+  const targetCam=computeStageCamera(app.screen.width,app.screen.height,zone,layoutFocus,zoom,pan,chapter,drawerOpen,layout);
   if(!camDisplay||camBypass||still||layout)camDisplay={x:targetCam.x,y:targetCam.y,scale:targetCam.scale};
   presentCamera(camDisplay);
   background.set(sceneArt(scene,chapter,v.absoluteSlot%4>=2),v.absoluteSlot%4>=2);
   const items=scene==='workshop'?(v.office?.items??[]):[{id:'public-table',kind:scene==='canteen'?'dining':'reading',slot:'meeting-1'}];
   ensureNav(scene,chapter,items);
   ensureSceneDecor(scene);
+  drawSynergyFloor(v,scene,chapter);
   for(const entry of decorProps.values())entry.prop.root.visible=entry.scene===scene;
-  const present=new Set(items.filter(i=>i.slot).map(i=>i.id));for(const [id,o] of objects)if(!present.has(id)){o.back.destroy({children:true});o.front.destroy({children:true});objects.delete(id);}
-  for(const i of items){if(!i.slot)continue;let object=objects.get(i.id);if(object&&object.kind!==i.kind){object.back.destroy({children:true});object.front.destroy({children:true});objects.delete(i.id);object=undefined;}if(!object){const backRes=furniture(i.kind,'back'),frontRes=furniture(i.kind,'front'),fx=new FurnitureDynamicFx(i.kind);backRes.node.addChild(fx.backFx);frontRes.node.addChild(fx.frontFx);object={kind:i.kind,slot:i.slot,back:backRes.node,front:frontRes.node,backSprite:backRes.sprite,frontSprite:frontRes.sprite,hasBack:backRes.key!==null,hasFront:frontRes.key!==null,fx};objects.set(i.id,object);world.addChild(object.back,object.front);for(const entry of [{node:object.back,key:backRes.key,side:'back' as const},{node:object.front,key:frontRes.key,side:'front' as const}]){if(!entry.key){entry.node.eventMode='none';continue;}entry.node.eventMode='static';entry.node.cursor='pointer';if(!textures.has(entry.key))entry.node.hitArea=hitKinds.includes(i.kind)?(workHits.get(entry.key)??{contains:()=>false}):furnitureHitArea(i.kind,entry.side);else if(!hitKinds.includes(i.kind))entry.node.hitArea=furnitureHitArea(i.kind,entry.side);entry.node.on('pointertap',()=>{if(!gestureMoved&&performance.now()>=suppressTapUntil)onFurniture?.(i.id);});}}object.slot=i.slot;const p=slotPoint(i.slot,chapter);object.back.position.set(p.x,p.y);object.front.position.set(p.x,p.y);object.back.zIndex=p.y-2;object.front.zIndex=p.y+2;object.back.eventMode=layout||!object.hasBack?'none':'static';object.front.eventMode=layout||!object.hasFront?'none':'static';}
-  const members=v.actors.filter(a=>a.location===scene&&visibleOnDuty(v,a.id));for(const [id,a] of walkers){a.root.visible=members.some(m=>m.id===id);a.badge.visible=a.root.visible;}
-  const placements=actorPlacements(v);for(const a of members){let w=walkers.get(a.id);if(!w){const root=new Container(),badge=new Container(),badgeBg=new Graphics(),tag=new Text({text:names[a.id]??a.id,style:{fontSize:12,fill:0xfff7ea,fontFamily:'PingFang SC, Microsoft YaHei, sans-serif',fontWeight:'600'}});tag.anchor.set(.5,0);badge.addChild(badgeBg,tag);labels.addChild(badge);world.addChild(root);const shadow=new Graphics().ellipse(4,5,38,9).fill({color:0x3b2a1d,alpha:.09}).ellipse(3,4,28,6.5).fill({color:0x3b2a1d,alpha:.14}).ellipse(1,3,17,4).fill({color:0x2c1e14,alpha:.22});root.addChild(shadow);root.eventMode='static';root.cursor='pointer';root.hitArea=actorHitArea(false);root.on('pointertap',()=>{if(!gestureMoved&&performance.now()>=suppressTapUntil)onSelect(a.id);});w={id:a.id,root,shadow,badge,badgeBg,tag,lastTag:'\0',lastBoost:false,stage:'idle',station:null,x:100,y:980,bx:100,by:980,tx:100,ty:980,activity:'idle',zone:'lounge',arrived:0,height:characterHeight(a.id,980),facing:'right',walkingBack:false,path:[],poiId:null,poiKind:null,poiFacing:'right',socialPartnerId:null,lastPrimaryFx:null,nextRoamAt:elapsed+1.4+(fnvHash(a.id)%240)/100};walkers.set(a.id,w);}
+
+  const present=new Set(items.filter(i=>i.slot).map(i=>i.id));
+  for(const [id,o] of objects)if(!present.has(id)){o.back.destroy({children:true});o.front.destroy({children:true});objects.delete(id);}
+  for(const i of items){
+   if(!i.slot)continue;
+   let object=objects.get(i.id);
+   if(object&&object.kind!==i.kind){object.back.destroy({children:true});object.front.destroy({children:true});objects.delete(i.id);object=undefined;}
+   if(!object){
+    const backRes=furniture(i.kind,'back'),frontRes=furniture(i.kind,'front'),fx=new FurnitureDynamicFx(i.kind);
+    backRes.node.addChild(fx.backFx);frontRes.node.addChild(fx.frontFx);
+    object={kind:i.kind,slot:i.slot,back:backRes.node,front:frontRes.node,backSprite:backRes.sprite,frontSprite:frontRes.sprite,hasBack:backRes.key!==null,hasFront:frontRes.key!==null,fx};
+    objects.set(i.id,object);world.addChild(object.back,object.front);
+    for(const entry of [{node:object.back,key:backRes.key,side:'back' as const},{node:object.front,key:frontRes.key,side:'front' as const}]){
+     if(!entry.key){entry.node.eventMode='none';continue;}
+     entry.node.eventMode='static';entry.node.cursor='pointer';
+     if(!textures.has(entry.key))entry.node.hitArea=hitKinds.includes(i.kind)?(workHits.get(entry.key)??{contains:()=>false}):furnitureHitArea(i.kind,entry.side);
+     else if(!hitKinds.includes(i.kind))entry.node.hitArea=furnitureHitArea(i.kind,entry.side);
+     entry.node.on('pointertap',()=>{if(!gestureMoved&&performance.now()>=suppressTapUntil)onFurniture?.(i.id);});
+    }
+   }
+   object.slot=i.slot;
+   const p=slotPoint(i.slot,chapter);
+   object.back.position.set(p.x,p.y);object.front.position.set(p.x,p.y);
+   object.back.zIndex=p.y-2;object.front.zIndex=p.y+2;
+   object.back.eventMode=layout||!object.hasBack?'none':'static';
+   object.front.eventMode=layout||!object.hasFront?'none':'static';
+  }
+
+  const members=v.actors.filter(a=>a.location===scene&&visibleOnDuty(v,a.id));
+  for(const [id,a] of walkers){a.root.visible=members.some(m=>m.id===id);a.badge.visible=a.root.visible;}
+  const placements=actorPlacements(v);
+  const preExistingIds=new Set(walkers.keys());
+
+  // Ensure Walker objects exist before running shared snap placement
+  for(const a of members){
+   if(!walkers.has(a.id)){
+    const placement=placements.find(p=>p.id===a.id)!;
+    const root=new Container(),badge=new Container(),badgeBg=new Graphics(),tag=new Text({text:names[a.id]??a.id,style:{fontSize:12,fill:0xfff7ea,fontFamily:'PingFang SC, Microsoft YaHei, sans-serif',fontWeight:'600'}});
+    tag.anchor.set(.5,0);badge.addChild(badgeBg,tag);labels.addChild(badge);world.addChild(root);
+    const shadow=new Graphics().ellipse(4,5,38,9).fill({color:0x3b2a1d,alpha:.09}).ellipse(3,4,28,6.5).fill({color:0x3b2a1d,alpha:.14}).ellipse(1,3,17,4).fill({color:0x2c1e14,alpha:.22});
+    root.addChild(shadow);root.eventMode='static';root.cursor='pointer';root.hitArea=actorHitArea(false);
+    root.on('pointertap',()=>{if(!gestureMoved&&performance.now()>=suppressTapUntil)onSelect(a.id);});
+    walkers.set(a.id,{
+     id:a.id,root,shadow,badge,badgeBg,tag,lastTag:'\0',lastTone:-1,
+     stage:'idle',station:null,
+     x:placement.x,y:placement.y,bx:placement.x,by:placement.y,tx:placement.x,ty:placement.y,
+     activity:placement.activity,zone:placement.zone,arrived:1,
+     height:characterHeight(a.id,placement.y),facing:'right',walkingBack:false,path:[],poiId:null,poiKind:null,poiFacing:'right',socialPartnerId:null,lastPrimaryFx:null,
+     nextRoamAt:elapsed+1.4+(fnvHash(a.id)%240)/100
+    });
+   }
+  }
+
+  // Record previous target coords for existing walkers so normal intra-scene movements still pathfind
+  const prevTargets=new Map<string,{bx:number;by:number;tx:number;ty:number}>();
+  for(const [id,w] of walkers)prevTargets.set(id,{bx:w.bx,by:w.by,tx:w.tx,ty:w.ty});
+
+  // Snap newly created walkers on frame 0 and all walkers on cross-scene switches (`M7-REV-P2-01` / `VG-07`)
+  const placedSnapCoords:{x:number;y:number}[]=[];
+  for(const a of members){
+   const w=walkers.get(a.id)!;
+   const isNew=!preExistingIds.has(a.id);
+   const placement=placements.find(p=>p.id===a.id)!;
+   const snapInstant=still||sceneSwitched||isNew;
+   let effPlacement=placement;
+   if(snapInstant){
+    let px=placement.x,py=placement.y,stepAttempt=0;
+    while(placedSnapCoords.some(o=>Math.hypot(o.x-px,o.y-py)<56)&&stepAttempt<16){
+     stepAttempt++;
+     const dir=stepAttempt%2===1?1:-1,mag=Math.ceil(stepAttempt/2)*68;
+     px=Math.max(150,Math.min(1790,placement.x+dir*mag));
+     py=stepAttempt>6?Math.max(540,Math.min(980,placement.y+((stepAttempt%3)-1)*72)):placement.y;
+    }
+    effPlacement={...placement,x:px,y:py};
+   }
    mountActorRig(w,rigId(v,a.id).replace(/_academy$/,''));
-   w.root.visible=true;w.root.alpha=layout?.28:1;w.badge.visible=!layout;const r=v.office?.reservations[a.id];const placement=placements.find(p=>p.id===a.id)!,seated=placement.seated;
-   w.height=characterHeight(a.id,placement.y);
-   const targetChanged=w.bx!==placement.x||w.by!==placement.y;
-   const prevTx=w.tx,prevTy=w.ty;
-   syncWorkstationTarget(w,placement,still);
-   if(w.stage!=='idle'||still){w.path=[];w.poiId=null;w.poiKind=null;w.socialPartnerId=null;w.walkingBack=false;}
-   else if(targetChanged){
+   w.root.visible=true;w.root.alpha=layout?.28:1;w.badge.visible=!layout;
+   w.height=characterHeight(a.id,effPlacement.y);
+   const prev=prevTargets.get(a.id);
+   const targetChanged=!prev||prev.bx!==effPlacement.x||prev.by!==effPlacement.y;
+   syncWorkstationTarget(w,effPlacement,snapInstant);
+   placedSnapCoords.push({x:w.x,y:w.y});
+
+   if(w.stage!=='idle'||snapInstant){
+    w.path=[];w.poiId=null;w.poiKind=null;w.socialPartnerId=null;w.walkingBack=false;
+   }else if(targetChanged){
     w.poiId=null;w.poiKind=null;w.socialPartnerId=null;
     w.path=Math.hypot(w.bx-w.x,w.by-w.y)>40?findNavPath(navGrid,{x:w.x,y:w.y},{x:w.bx,y:w.by}):[{x:w.bx,y:w.by}];
     const first=w.path[0];if(first){w.tx=first.x;w.ty=first.y;}else{w.tx=w.bx;w.ty=w.by;}
-   }else{
+   }else if(prev){
     const head=w.path[0];
-    w.tx=head?head.x:prevTx;
-    w.ty=head?head.y:prevTy;
+    w.tx=head?head.x:prev.tx;
+    w.ty=head?head.y:prev.ty;
    }
    w.root.renderable=true;w.root.eventMode=layout?'none':'static';
-   const bonus=latestCapacity?.[a.id]?.activeEfficiency??0,boost=seated&&bonus>0?` ✦+${Math.round(bonus*100)}%`:'',tired=a.energy<35?' ⚡':'';
-   const label=(a.id==='bluewhale_flash'?'Flash':names[a.id]??a.id)+(v.campaign?.duty&&isFlagshipVersion(a.id,a.version)?' ★':'');
-   const hasBoost=!!boost,tagText=seated&&r?.zone==='meeting'?label+tired:label+(seated?(english?(camDisplay.scale<.6?'\n':' · ')+(r!.zone==='work'?'Work':'Meet')+boost:r!.zone==='work'?(camDisplay.scale<.6?'\n电脑':' · 电脑')+boost:(camDisplay.scale<.6?'\n会议':' · 会议')):'')+tired;
-   if(tagText!==w.lastTag||hasBoost!==w.lastBoost){
-    w.lastTag=tagText;w.lastBoost=hasBoost;w.tag.text=tagText;
-    const tw=Math.max(44,w.tag.width),th=Math.max(14,w.tag.height);w.badgeBg.clear().roundRect(-tw/2-8,-2,tw+16,th+4,9).fill({color:0x2e231b,alpha:.84}).stroke({color:hasBoost?0xe2be78:0xb89664,width:1,alpha:.78});
+
+   // Clean Nameplates: `● Name` / `⚡ Name` / `Name ★` (zero `· 电脑 ✦+10% ⚡` suffix clutter)
+   const seated=effPlacement.seated;
+   const bonus=latestCapacity?.[a.id]?.activeEfficiency??0;
+   const lowEnergy=a.energy<35;
+   const baseName=(a.id==='bluewhale_flash'?'Flash':names[a.id]??a.id)+(v.campaign?.duty&&isFlagshipVersion(a.id,a.version)?' ★':'');
+   const prefix=lowEnergy?'⚡ ':seated?'● ':'';
+   const tagText=prefix+baseName;
+   const tone=lowEnergy?2:seated&&bonus>0?1:0;
+   if(tagText!==w.lastTag||tone!==w.lastTone){
+    w.lastTag=tagText;w.lastTone=tone;w.tag.text=tagText;
+    const strokeColor=tone===2?0xfb7185:tone===1?0xfbbf24:0xb89664;
+    const tw=Math.max(40,w.tag.width),th=Math.max(14,w.tag.height);
+    w.badgeBg.clear().roundRect(-tw/2-8,-2,tw+16,th+4,9).fill({color:0x2e231b,alpha:.86}).stroke({color:strokeColor,width:tone>0?1.4:1,alpha:.85});
    }
   }
+  lastScene=scene;
   anchorDirty=true;
   tick(0);
-  // While the ticker is stopped, a new state or a late asset still needs one paint.
   if(paused)app.render();
  }
 
- function tick(ms:number){if(!latest)return;const still=isSceneStill();const targetCam=officeCamera(app.screen.width,app.screen.height,layout?'overview':zone,layoutFocus,layout?1:zoom,layout?defaultCameraPan:pan,latest.campaign?.chapter);
+ function tick(ms:number){
+  if(!latest)return;
+  const still=isSceneStill();
+  const chapterNow=latest.campaign?.chapter??0;
+  const targetCam=computeStageCamera(app.screen.width,app.screen.height,zone,layoutFocus,zoom,pan,chapterNow,drawerOpen,layout);
   if(ms>0){
    const damped=stepDampedCamera(camDisplay??{x:targetCam.x,y:targetCam.y,scale:targetCam.scale},{x:targetCam.x,y:targetCam.y,scale:targetCam.scale},ms,still||camBypass||pointers.size>0);
    camDisplay=damped.values;
@@ -256,7 +509,21 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    pulseRing.clear().ellipse(0,0,28+progress*42,10+progress*16).stroke({color:0xf2d08c,width:2.5,alpha:Math.max(0,1-progress)});
   }else{pulseRing.visible=false;pulseTarget=null;}
 
-  const chapterNow=latest.campaign?.chapter??0,deskRows=(latest.campaign?.scene==='workshop'?(latest.office?.items??[]):[{kind:'dining',slot:'meeting-1'}]).filter(i=>i.slot&&['basic','standard','dual-coder','focus-pod','ergo-creative'].includes(i.kind)).map(i=>slotPoint(i.slot!,chapterNow).y);
+  const hw=highlightActorId?walkers.get(highlightActorId):undefined;
+  if(hw&&hw.root.visible&&!layout){
+   const pulse=still?0:Math.sin(elapsed*5)*4;
+   highlightRing.visible=true;
+   highlightRing.position.set(hw.x,hw.y+4);
+   highlightRing.zIndex=hw.y-1;
+   highlightRing.clear()
+    .ellipse(0,0,46+pulse,15+pulse*0.3)
+    .fill({color:0xfbbf24,alpha:0.18})
+    .stroke({color:0xfde68a,width:2.6,alpha:0.9});
+  }else{
+   highlightRing.visible=false;
+  }
+
+  const deskRows=(latest.campaign?.scene==='workshop'?(latest.office?.items??[]):[{kind:'dining',slot:'meeting-1'}]).filter(i=>i.slot&&['basic','standard','dual-coder','focus-pod','ergo-creative'].includes(i.kind)).map(i=>slotPoint(i.slot!,chapterNow).y);
   const animTime=Number.isFinite(fixed)?fixed:elapsed;
   const night=latest.absoluteSlot%4>=2;
   const occupiedItems=new Set<string>();
@@ -264,7 +531,9 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   let anyOverloaded=false;
   let coffeeActive=false;
   const sitOffsets=new Map<string,number>();
-  const outside:string[]=[];for(const w of walkers.values()){if(!w.root.visible)continue;
+  const outside:string[]=[];
+  for(const w of walkers.values()){
+   if(!w.root.visible)continue;
    if(w.stage==='idle'){
     if(still||layout||Number.isFinite(fixed)){
      w.path=[];w.poiId=null;w.poiKind=null;w.socialPartnerId=null;w.tx=w.bx;w.ty=w.by;w.facing='right';w.walkingBack=false;
@@ -369,7 +638,6 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   if(onAnchors&&(anchorDirty||ms===0||elapsed-lastAnchorEmit>=0.08)){
    anchorDirty=false;lastAnchorEmit=elapsed;
    const anchors:Record<string,ActorHeadAnchor>={};
-   // Clear the whole row when one of six closely seated speakers talks.
    const boardTop=Math.min(Infinity,...[...walkers.values()]
     .filter(x=>x.zone==='meeting'&&x.badge.visible)
     .map(x=>Math.min(x.badge.y-3,x.rig?.getFaceBounds()?.y??Infinity,activeCam.y+(x.y-48)*activeCam.scale-22)-6));
@@ -392,8 +660,6 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  app.canvas.addEventListener('wheel',e=>{if(dead||layout||paused||e.ctrlKey||e.metaKey)return;e.preventDefault();const pt=localPt(e.clientX,e.clientY),delta=Math.max(-100,Math.min(100,e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?app.screen.height:1))),rawZoom=zoom-delta*.002,clearFocus=!!(layoutFocus&&rawZoom<zoom&&zoom<=1),effFocus=clearFocus?null:layoutFocus,targetZoom=clearFocus?1.3:rawZoom;const zed=zoomOfficeCamera(app.screen.width,app.screen.height,zone,effFocus,zoom,pan,targetZoom,pt,latest?.campaign?.chapter);zoom=zed.zoom;pan=zed.pan;if(clearFocus)layoutFocus=null;camBypass=true;sync();onCamera?.({zoom,pan,clearFocus});},{...sig,passive:false});
  for(const evt of ['gesturestart','gesturechange'] as const)app.canvas.addEventListener(evt,e=>e.preventDefault(),{...sig,passive:false});
  window.addEventListener('blur',()=>{pointers.clear();pinchDist=0;gestureMoved=false;},sig);
- // The application ticker also has a low-priority render callback. Skipping
- // the simulation tick alone still submits every identical frame behind a panel.
  const syncTicker=()=>{if(dead)return;if(paused||document.hidden)app.stop();else app.start();};
  document.addEventListener('visibilitychange',syncTicker,sig);
  app.renderer.on('resize',()=>{if(paused)queueSync();});
@@ -401,17 +667,31 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  app.ticker.add(t=>{if(dead||document.hidden||paused)return;const current=`${app.screen.width}/${app.screen.height}/${host.closest('[data-mode="layout"]')!==null}`;if(current!==size){size=current;camBypass=true;sync();}elapsed+=Math.min(t.deltaMS,50)/1000;tick(Math.min(t.deltaMS,50));});
 
  return {
-  update(view:GameView,locale:'zh'|'en'='zh',previewFocus:OfficeFocus=null,cameraZone:CameraZone='overview',cameraZoom?:number,cameraPan?:CameraPan,isPaused=false,capacityByActor?:Readonly<Record<string,CapacityExplanation>>){
+  update(
+   view:GameView,
+   locale:'zh'|'en'='zh',
+   previewFocus:OfficeFocus=null,
+   cameraZone:CameraZone='overview',
+   cameraZoom?:number,
+   cameraPan?:CameraPan,
+   isPaused=false,
+   capacityByActor?:Readonly<Record<string,CapacityExplanation>>,
+   isDrawerOpen=false,
+   hoveredActorId:string|null=null
+  ){
    const focusChanged=(previewFocus?.x??null)!==(layoutFocus?.x??null)||(previewFocus?.y??null)!==(layoutFocus?.y??null);
    const zoneChanged=cameraZone!==zone;
+   const drawerChanged=isDrawerOpen!==drawerOpen;
+   const highlightChanged=hoveredActorId!==highlightActorId;
    const nextZoom=cameraZoom!==undefined?clampZoom(cameraZoom):zoom;
    const nextPan=cameraPan!==undefined?cameraPan:pan;
    const nextEnglish=locale==='en';
    const layoutNow=host.closest('[data-mode="layout"]')!==null;
-   const viewChanged=view!==latest||nextEnglish!==english||capacityByActor!==latestCapacity||layoutNow!==layout;
-   const camChanged=focusChanged||zoneChanged||Math.abs(nextZoom-zoom)>0.0001||Math.abs(nextPan.x-pan.x)>0.01||Math.abs(nextPan.y-pan.y)>0.01;
-   const instantDrag=Math.abs(nextZoom-zoom)<0.12&&(Math.abs(nextPan.x-pan.x)>0.01||Math.abs(nextPan.y-pan.y)>0.01)&&!focusChanged&&!zoneChanged;
+   const viewChanged=view!==latest||nextEnglish!==english||capacityByActor!==latestCapacity||layoutNow!==layout||highlightChanged;
+   const camChanged=focusChanged||zoneChanged||drawerChanged||Math.abs(nextZoom-zoom)>0.0001||Math.abs(nextPan.x-pan.x)>0.01||Math.abs(nextPan.y-pan.y)>0.01;
+   const instantDrag=Math.abs(nextZoom-zoom)<0.12&&(Math.abs(nextPan.x-pan.x)>0.01||Math.abs(nextPan.y-pan.y)>0.01)&&!focusChanged&&!zoneChanged&&!drawerChanged;
    layoutFocus=previewFocus;zone=cameraZone;zoom=nextZoom;pan=nextPan;latest=view;latestCapacity=capacityByActor;english=nextEnglish;
+   drawerOpen=isDrawerOpen;highlightActorId=hoveredActorId;
    if(paused!==isPaused){
     paused=isPaused;
     syncTicker();

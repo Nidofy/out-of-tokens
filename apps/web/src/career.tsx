@@ -6,6 +6,7 @@ import {rigId} from './art/appearance.js';
 import {resolveAvatarArt} from './art/portrait-resolver.js';
 import {jadeAndMint} from './living-adapter.js';
 import {Icon} from './icons.js';
+import {formatSlotDuration} from './tooltip-copy.js';
 import './career.css';
 
 const aliases:Record<string,string>={gpt:'Astra',claude:'Sonnet',gemini:'Carbon',mistral:'Mistral-Flash'};
@@ -71,7 +72,7 @@ export function CareerBook({view,english,open}:{open?:((id:string)=>void)|undefi
             {[...b.chronicle].reverse().map(x=><div key={x.runId} class="career-entry">
                 <b>{title(x.origin)} {x.iron&&x.outcome!=='bankrupt'&&<em>{tr('铁人金匾','Ironman gold')}</em>}</b>
                 <span>{resultNames[x.outcome]![english?1:0]} · +{x.award} XP</span>
-                <small>#{x.runId} · {tr('最高声望','Peak reputation')} {x.peak} · {x.slot} {tr('槽','periods')}</small>
+                <small>#{x.runId} · {tr('最高声望','Peak reputation')} {x.peak} · {formatSlotDuration(x.slot,english)}</small>
             </div>)}
             <b>{tr('历届陈列馆','Permanent collection')}</b>
             <p>{tr('曾入驻','Alumni')} {old.cast.length} · {tr('故事','Stories')} {old.stories.length} · {tr('已研版本','Versions')} {old.versions.length} · {tr('远征纪念物','Souvenirs')} {old.souvenirs.length} · {tr('项目','Projects')} {old.projects.length}</p>

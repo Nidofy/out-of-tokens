@@ -3,6 +3,7 @@ import type {ArenaCommand,ArenaBill,Cup,Match,Move,Tier,RaceFormat} from 'oot-co
 import type {GameView} from 'oot-platform';
 import {callSign} from '../career.js';
 import {Dialog} from '../dialog.js';
+import {formatCalendarSlot} from '../tooltip-copy.js';
 import {Pawn} from '../appearance-strip.js';
 import {Token,expression,portrait} from './look.js';
 import {Invitation,Keepsake,Telltales,trophy} from './season.js';
@@ -109,7 +110,7 @@ function Enroll({a,t,view,busy,join}:{busy:boolean;join:(c:ArenaCommand)=>void}&
                     <small>{block(f,t)||t('强度 +','Power +')+f.power}</small></span>
             </button>)}
             <div class="arena-account" data-warn={a.fees.some(f=>f.blocked==='cash')}>
-                <b>{t('第 '+cash.slot+' 槽结账','Due at slot '+cash.slot)}</b>
+                <b>{formatCalendarSlot(cash.slot,view.campaign!==undefined&&t('zh','en')==='en',view.absoluteSlot)} · {t('周结账日','Settlement')}</b>
                 <p>{t('账面 ','Cash ')}{yen(view.cash)}
                     {cash.principal?' − '+t('贷款本金 ','Principal ')+yen(cash.principal):''}
                     {cash.advances?' − '+t('未结预付款 ','Open advances ')+yen(cash.advances):''}
@@ -185,7 +186,7 @@ function Honors({a,t,view,watch}:Common&{watch:(id:string)=>void}){
     return <div class="arena-hall">
         <section>
             <h3>{t('工坊荣誉柜','Studio honors')}</h3>
-            <p>{t('本局出赛 ','Entries ')+a.entries} · {t('季度种子顺位 ','Season seed ')}#{a.info.seedRank} · {t('金杯星 ','Gold stars ')}{a.stars}</p>
+            <p>{t('本局出赛 ','Entries ')+a.entries} · {t('季度种子顺位 ','Season seed ')}#{a.info.seedRank} · {t('🏅 赛场金章 ','🏅 Arena medals ')}{a.stars}</p>
             <div class="arena-shelf">
                 {cups.map(id=><div key={id} data-earned={prizes.has(id)}>
                     <img src={trophy(id)} alt=""/>
@@ -254,7 +255,7 @@ export function ArenaHub({view,english,still,busy,message,durable,send,close,sav
             {!r&&!h&&<div class="arena-banner">
                 <strong>{t('第 '+a.info.season+' 季','Season '+a.info.season)}　·　{a.rating} BT</strong>
                 <span>{registration?t('今晚限一场','One cup tonight'):
-                    t('下次开赛 · 槽 '+a.info.next,'Next · slot '+a.info.next)}</span>
+                    t('下次开赛 · ','Next cup · ')+formatCalendarSlot(a.info.next,english,view.absoluteSlot)}</span>
                 {registration&&<button type="button" data-hall onClick={()=>setHall(!hall)}>{hall?t('报名','Enter'):t('荣誉柜','Honors')}</button>}
             </div>}
             {(h||r)&&!busy&&!durable&&<div class="arena-warning" role="alert">

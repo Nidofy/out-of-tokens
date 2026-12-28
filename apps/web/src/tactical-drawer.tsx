@@ -1,0 +1,148 @@
+import { useEffect, useRef } from 'preact/hooks';
+import type { ComponentChildren } from 'preact';
+import { Icon } from './icons.js';
+import { buildTipText } from './tooltip-copy.js';
+
+/**
+ * UI 3.1 60:40 Non-Blocking Side Tactical Drawer (`TacticalDrawer`).
+ * Keeps `<Scene paused={false} />` alive in the left 62%+ of the viewport on desktop
+ * (or top 46dvh on `<680px` mobile portrait), with zero dark backdrop scrim.
+ */
+export function TacticalDrawer({
+ open,
+ title,
+ badge,
+ english,
+ inspectTips,
+ onToggleInspectTips,
+ onOpenOffice,
+ backAction,
+ notice,
+ close,
+ returnFocus,
+ children
+}: {
+ open: boolean;
+ title: string;
+ badge?: string | undefined;
+ english: boolean;
+ inspectTips?: boolean | undefined;
+ onToggleInspectTips?: (() => void) | undefined;
+ onOpenOffice?: (() => void) | undefined;
+ backAction?: { label: string; onClick: () => void } | null | undefined;
+ notice?: ComponentChildren;
+ close: () => void;
+ returnFocus?: (() => HTMLElement | null) | undefined;
+ children: ComponentChildren;
+}) {
+ const tr = (zh: string, en: string) => (english ? en : zh);
+ const drawerRef = useRef<HTMLElement>(null);
+ const cbRef = useRef({ close, backAction, returnFocus });
+ cbRef.current = { close, backAction, returnFocus };
+
+ useEffect(() => {
+  if (!open) return;
+  const node = drawerRef.current;
+  if (node && !node.contains(document.activeElement)) {
+   const firstBtn = node.querySelector<HTMLElement>('.ui3-drawer-body button:not(:disabled), .ui3-drawer-head button:not(:disabled)');
+   (firstBtn ?? node).focus({ preventScroll: true });
+  }
+  const onKey = (e: KeyboardEvent) => {
+   if (document.querySelector('dialog[open]')) return;
+   if (e.key === 'Escape') {
+    if (document.querySelector('#ui3-smart-tooltip.is-open')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (cbRef.current.backAction) {
+     cbRef.current.backAction.onClick();
+     return;
+    }
+    cbRef.current.close();
+   }
+  };
+  window.addEventListener('keydown', onKey);
+  return () => {
+   window.removeEventListener('keydown', onKey);
+   requestAnimationFrame(() => {
+    if (!document.querySelector('dialog[open]')) {
+     cbRef.current.returnFocus?.()?.focus({ preventScroll: true });
+    }
+   });
+  };
+ }, [open]);
+
+ if (!open) return null;
+
+ return (
+  <aside
+   ref={drawerRef}
+   tabIndex={-1}
+   class="ui3-tactical-drawer"
+   data-tactical-drawer="open"
+   aria-label={title}
+  >
+   <header class="ui3-drawer-head">
+    <div class="ui3-drawer-title-group">
+     {backAction && (
+      <button
+       type="button"
+       class="ui3-drawer-icon-btn"
+       aria-label={backAction.label}
+       data-tip={buildTipText({ title: backAction.label })}
+       onClick={backAction.onClick}
+      >
+       <Icon name="back" />
+      </button>
+     )}
+     {badge && <span class="ui3-drawer-badge">{badge}</span>}
+     <h2>{title}</h2>
+    </div>
+    <div class="ui3-drawer-actions">
+     {onOpenOffice && (
+      <button
+       type="button"
+       class="ui3-drawer-icon-btn"
+       aria-label={tr('空间排座与邻接布置', 'Arrange seats & adjacency')}
+       data-tip={buildTipText({
+        title: tr('空间排座布置', 'Spatial seat layout'),
+        note: tr('调整双屏联排 (+6%) 与机柜白噪音位置', 'Arrange dual-desk pairs (+6%) & rack adjacency')
+       })}
+       onClick={onOpenOffice}
+      >
+       ⇄
+      </button>
+     )}
+     {onToggleInspectTips && (
+      <button
+       type="button"
+       class="ui3-drawer-icon-btn"
+       aria-pressed={!!inspectTips}
+       aria-label={tr('词条点按透视开关', 'Tap-to-inspect tooltips')}
+       data-tip={buildTipText({
+        title: tr('词条透视模式', 'Tooltip inspect mode'),
+        note: tr('开启后触屏轻点任意图标即可唤出详细词条气泡', 'When enabled, tapping any badge on touch devices previews its tooltip')
+       })}
+       onClick={onToggleInspectTips}
+      >
+       i
+      </button>
+     )}
+     <button
+      type="button"
+      class="ui3-drawer-icon-btn"
+      aria-label={tr('收起抽屉', 'Collapse drawer')}
+      data-tip={buildTipText({
+       title: tr('收起战术抽屉 (Esc)', 'Collapse drawer (Esc)'),
+       note: tr('回到 100% 全景活体工坊', 'Return to 100% panoramic live workshop')
+      })}
+      onClick={close}
+     >
+      ▸
+     </button>
+    </div>
+   </header>
+   {notice && <div class="ui3-drawer-notice">{notice}</div>}
+   <div class="ui3-drawer-body">{children}</div>
+  </aside>
+ );
+}

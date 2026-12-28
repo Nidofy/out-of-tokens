@@ -5,6 +5,7 @@ import {resolveAvatarArt,resolveExpressionAvatarArt} from './art/portrait-resolv
 import messages from '../../../content/campaign/city-i18n-v4.json';
 import {names} from './presentation.js';
 import {Icon} from './icons.js';
+import {formatCalendarRange,formatCalendarSlot} from './tooltip-copy.js';
 
 const phrase=(key:string,en:boolean)=>messages[key as keyof typeof messages]?.[en?'en':'zh']??'';
 const who=(id:string)=>names[id]??id;
@@ -43,7 +44,7 @@ export function LeadMessage({view,note,english}:{view:GameView;note:LeadProps|un
             <div><b>{who(lead.actorId)} · {phrase('window-title',english)}</b>
                 {!lead.kept&&<p>{text}</p>}
                 <small>{lead.kept?tr('已保留','Saved for later'):tr('了解项目不会派人','Viewing does not assign anyone')}
-                    {' · '}{tr('投标截止槽 ','Bidding closes at slot ')}{lead.expiresAt}</small>
+                    {' · '}{tr('截标 · ','Closes · ')}{formatCalendarSlot(lead.expiresAt,english)}</small>
             </div>
         </div>
         <div class="metro-letter-actions">
@@ -64,7 +65,7 @@ export function CityDigest({view,city,english,title,open}:DigestProps){
     const project=h&&city.tenders.find(t=>t.tenderId===h.tenderId);
     return <details class="metro-report" data-week-report>
         <summary><Icon name="book"/><span>{tr('工作室周报','Studio report')}</span>
-            {w&&<small>{tr('槽 ','Slots ')}{w.start}–{w.end-1}</small>}
+            {w&&<small>{formatCalendarRange(w.start,w.end-1,english,city.slot)}</small>}
             {!!assets.length&&<b>{tr('模板','Kits')} · {assets.length}</b>}
         </summary>
         {w&&<>
@@ -76,11 +77,11 @@ export function CityDigest({view,city,english,title,open}:DigestProps){
                 <span>{tr('城市合同','City contracts')}<b>{money(w.cityCents)}</b>{w.cityPhases}{tr(' 期交付',w.cityPhases===1?' phase delivered':' phases delivered')}</span>
             </div>
             <small>{tr('合同现金流含预付、结款和违约扣款，未扣经营费用。','Cash flow includes advances, settlements and breaches, before operating costs.')}</small>
-            <p>{tr('城市客户 ','City clients ')}{w.clients} · {tr('准时履约 ','On time ')}{w.onTime} · {tr('休息 ','Rest ')}{w.restSlots} · {tr('加班 ','Overtime ')}{w.overtimeSlots}{tr(' 人槽',w.overtimeSlots===1?' person-slot':' person-slots')}</p>
+            <p>{tr('城市客户 ','City clients ')}{w.clients} · {tr('准时履约 ','On time ')}{w.onTime} · {tr('休息 ','Rest ')}{w.restSlots} · {tr('加班 ','Overtime ')}{w.overtimeSlots}{tr(' 人次',w.overtimeSlots===1?' shift':' shifts')}</p>
             {!!w.contributors.length&&<small>{tr('本周参与 · ','Contributors · ')}{w.contributors.map(who).join(' · ')}</small>}
             {story&&<div class="metro-letter-body" data-week-story={story.key}>
                 <CrewPortrait view={view} id={story.actorId} mood="happy"/>
-                <div><b>{who(story.actorId)} · {tr('槽 ','Slot ')}{story.slot}</b><p>{phrase(story.key,english)}</p></div>
+                <div><b>{who(story.actorId)} · {formatCalendarSlot(story.slot,english,city.slot,{compact:true})}</b><p>{phrase(story.key,english)}</p></div>
             </div>}
             {!!w.directions.length&&<div class="metro-tags" aria-label={tr('本周经营方向','This week’s focus')}>
                 {w.directions.map(key=><span key={key} data-direction={key}>{title('path-'+key)}</span>)}
