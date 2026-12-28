@@ -1,5 +1,6 @@
 import { h } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
+import { isLiquid } from 'oot-core';
 import type { GameView } from 'oot-platform';
 import { GameGlyph } from './game-glyphs.js';
 import type { GameGlyphName } from './game-glyphs.js';
@@ -35,17 +36,15 @@ export function computeTurnMontage(
   if (deltaWP > 0.05 && nextJob.team.length > 0) {
    const workers = nextJob.team.filter(m => m.role === 'worker' || m.role === 'tool');
    const targets = workers.length > 0 ? workers : nextJob.team;
-   const share = deltaWP / targets.length;
-   for (const m of targets) {
-    beats.push({
-     id: `wp:${nextView.absoluteSlot}:${nextJob.id}:${m.character}:${seq}`,
-     actorId: m.character,
-     text: `+${share.toFixed(1)} WP ✦`,
-     tone: 'wp',
-     delayMs: Math.min(260, seq * 95)
-    });
-    seq++;
-   }
+   const lead = targets[0]!;
+   beats.push({
+    id: `wp:${nextView.absoluteSlot}:${nextJob.id}:${lead.character}:${seq}`,
+    actorId: lead.character,
+    text: targets.length > 1 ? `${tr('团队', 'Team')} +${deltaWP.toFixed(1)} WP ✦` : `+${deltaWP.toFixed(1)} WP ✦`,
+    tone: 'wp',
+    delayMs: Math.min(260, seq * 95)
+   });
+   seq++;
   }
   if (
    nextJob.handover?.kind === 'legacy' &&
@@ -69,17 +68,25 @@ export function computeTurnMontage(
   }
  }
 
- for (const actorId of ['glm', 'glm_air']) {
-  const res = nextView.office?.reservations[actorId];
-  const item = res && nextView.office?.items.find(i => i.id === res.item);
-  if (item?.slot?.endsWith('-4') && nextView.office?.items.some(i => i.slot?.startsWith('server-'))) {
-   beats.push({
-    id: `noise:${nextView.absoluteSlot}:${actorId}`,
-    actorId,
-    text: '♪ +5%',
-    tone: 'synergy',
-    delayMs: 180
-   });
+ if (nextView.campaign?.studio && nextView.office && !nextView.possibleStops.includes('glm')) {
+  const res = nextView.office.reservations['glm'];
+  const item = res && nextView.office.items.find(i => i.id === res.item);
+  if (item?.slot?.startsWith('work-') && item.kind !== 'focus-pod' && Number(item.slot.slice(5)) % 4 === 0) {
+   const order = Number(item.slot.slice(5));
+   const serverSlot = order <= 8 ? 'server-1' : 'server-2';
+   const whiteNoise = nextView.campaign.studio.whiteNoise;
+   const hasRackHum = nextView.office.items.some(
+    x => x.slot === serverSlot && (x.kind === 'gpu-rack' || (isLiquid(x.kind) && whiteNoise.includes(x.id)))
+   );
+   if (hasRackHum) {
+    beats.push({
+     id: `noise:${nextView.absoluteSlot}:glm`,
+     actorId: 'glm',
+     text: '♪ +5%',
+     tone: 'synergy',
+     delayMs: 180
+    });
+   }
   }
  }
 

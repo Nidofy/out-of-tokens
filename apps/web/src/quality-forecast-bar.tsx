@@ -1,3 +1,4 @@
+import { useState } from 'preact/hooks';
 import type { GameSession, GameView } from 'oot-platform';
 import { names } from './presentation.js';
 import { buildTipText, formatCalendarSlot } from './tooltip-copy.js';
@@ -6,8 +7,9 @@ import { GameGlyph } from './game-glyphs.js';
 type Forecast = NonNullable<ReturnType<GameSession['previewAssignment']>['forecast']>;
 
 /**
- * Fire Emblem–style segmented quality & ETA forecast bar (`60 Pass | 75 Good | 90 Excellent`).
- * Zero surface prose — all formula & seat synergy breakdowns are attached via `data-tip`.
+ * Honest Fire Emblem–style segmented quality & ETA forecast bar (`Pass | Good | Excellent`).
+ * Plots the exact projected quality interval `[qLow, qHigh]` directly against the 3 contract thresholds,
+ * never inventing synthetic decomposition numbers, and provides a keyboard-focusable breakdown toggle (#09, #13, #24).
  */
 export function QualityForecastBar({
  job,
@@ -23,28 +25,34 @@ export function QualityForecastBar({
  english: boolean;
 }) {
  const tr = (zh: string, en: string) => (english ? en : zh);
+ const [detailsOpen, setDetailsOpen] = useState(false);
+
  const passLine = job.passQuality;
  const goodLine = job.qualityLines[1] ?? 75;
  const excLine = job.qualityLines[2] ?? 90;
 
- const qLow = forecast?.quality?.[0] ?? 0;
- const qHigh = forecast?.quality?.[1] ?? 0;
+ const qLow = Math.max(0, Math.min(100, forecast?.quality?.[0] ?? 0));
+ const qHigh = Math.max(qLow, Math.min(100, forecast?.quality?.[1] ?? 0));
  const qMid = forecast?.quality ? Math.round((qLow + qHigh) / 2) : 0;
 
  const activeTeam = draftMembers ?? job.team;
- const hasReview = activeTeam.some(m => m.role === 'reviewer') || (forecast?.firstSlot.members.length ?? 0) > 1;
- const bonusSpan = forecast?.quality ? Math.max(0, Math.min(24, Math.round((qHigh - qLow) * 0.6) + (hasReview ? 6 : 0))) : 0;
- const baseSpan = Math.max(0, Math.min(100, qMid - bonusSpan));
- const clampedBonus = Math.max(0, Math.min(100 - baseSpan, bonusSpan));
+ const hasReviewer = activeTeam.some(m => m.role === 'reviewer');
+ const hasPlanner = activeTeam.some(m => m.role === 'planner');
+ const activeStudioDesks = forecast?.studio?.desks.filter(d => d.active) ?? [];
+ const hasSpatialSynergy = activeStudioDesks.some(d => !!d.pair || (!!d.source && d.id === 'glm' && !d.stress));
+ const hasVerifiedBonus = hasReviewer || hasPlanner || hasSpatialSynergy || (forecast?.studio?.gateWP ?? 0) > 0;
+
+ const floorSpan = forecast?.quality ? qLow : 0;
+ const rangeSpan = forecast?.quality ? Math.max(hasVerifiedBonus ? 3 : 0, Math.min(100 - floorSpan, qHigh - qLow)) : 0;
 
  const tierBadge = !forecast?.quality
   ? { label: tr('待编队', 'Pick squad'), tone: 'muted' }
   : qLow >= excLine
-   ? { label: `✦ ${qMid} ${tr('出色', 'Exc')}`, tone: 'exc' }
+   ? { label: `✦ ${qLow}–${qHigh} ${tr('出色', 'Exc')}`, tone: 'exc' }
    : qLow >= goodLine
-    ? { label: `✦ ${qMid} ${tr('优良', 'Good')}`, tone: 'good' }
+    ? { label: `✦ ${qLow}–${qHigh} ${tr('优良', 'Good')}`, tone: 'good' }
     : qLow >= passLine
-     ? { label: `✓ ${qMid} ${tr('及格', 'Pass')}`, tone: 'pass' }
+     ? { label: `✓ ${qLow}–${qHigh} ${tr('达标', 'Pass')}`, tone: 'pass' }
      : qHigh >= passLine
       ? { label: `! ${qLow}–${qHigh}`, tone: 'risk' }
       : { label: `✕ ${qHigh} < ${passLine}`, tone: 'fail' };
@@ -69,6 +77,24 @@ export function QualityForecastBar({
   condition: tr('成员精力偏低或上下文过载', 'Teammate fatigue or context overload')
  };
 
+ const verifiedContributors: string[] = [];
+ if (hasReviewer) verifiedContributors.push(tr('审查者质量与排雷保障已就位', 'Reviewer quality & audit active'));
+ if (hasPlanner) verifiedContributors.push(tr('负责人统筹加成已就位', 'Planner coordination active'));
+ for (const d of activeStudioDesks) {
+  const parts = [
+   d.pair ? tr('双屏联排 +6%', 'Paired +6%') : null,
+   d.source ? (d.stress ? tr('热噪压力 +3', 'Heat +3') : d.id === 'glm' ? tr('白噪音 +5%', 'White noise +5%') : null) : null,
+   d.contextSaving > 0 ? `${tr('首槽省流', 'Context save')} -${Math.round(d.contextSaving * 100)}%` : null
+  ].filter(Boolean);
+  if (parts.length > 0) verifiedContributors.push(`${names[d.id] ?? d.id}: ${parts.join(' · ')}`);
+ }
+ if (forecast?.studio && forecast.studio.gateWP > 0) {
+  verifiedContributors.push(`${tr('零缺陷门禁', 'Zero-defect gate')}: +${forecast.studio.gateWP} WP`);
+ }
+
+ const goodStagger = goodLine - passLine < 11;
+ const excStagger = excLine - goodLine < 11;
+
  return (
   <div class="ui3-forecast-card" data-tone={tierBadge.tone}>
    <div class="ui3-forecast-top">
@@ -80,7 +106,8 @@ export function QualityForecastBar({
        ? [
           `${tr('预计完工', 'ETA')}: ${forecast.completion !== null ? formatCalendarSlot(forecast.completion, english, view.absoluteSlot, { includeDelta: true }) : tr('无法完成', 'Unreachable')}`,
           `${tr('所需工作时段', 'Work periods')}: ${forecast.workSlots}`,
-          `${tr('云端消耗', 'Cloud')}: ${forecast.cloud} T · ${tr('本地算力', 'Local')}: ${forecast.local} U`,
+          `${tr('云端消耗', 'Cloud')}: ${forecast.cloud} T`,
+          `${tr('本地算力', 'Local')}: ${forecast.local} U`,
           `${tr('预计周结电费', 'Weekly power')}: ¥${forecast.electricity.toFixed(2)}`
          ]
        : [tr('指派至少 1 名执行者后实时推算工期与算力', 'Assign at least 1 worker to preview ETA & resources')],
@@ -88,6 +115,11 @@ export function QualityForecastBar({
      })}
     >
      {forecast && <GameGlyph name={etaWarn ? 'warning' : 'bolt'} size={14} />} {etaLabel}
+     {forecast && (
+      <span class="ui4-forecast-cost-inline">
+       {' · '}{forecast.cloud > 0 ? `${forecast.cloud}T` : ''}{forecast.cloud > 0 && forecast.local > 0 ? ' + ' : ''}{forecast.local > 0 ? `${forecast.local}U` : ''}{forecast.cloud === 0 && forecast.local === 0 ? '0T' : ''}
+      </span>
+     )}
     </span>
 
     <div class="ui3-forecast-badges">
@@ -108,6 +140,7 @@ export function QualityForecastBar({
        title: tr('预期验收品质区间', 'Projected quality range'),
        tag: forecast?.quality ? `${qLow}–${qHigh}` : '—',
        lines: [
+        `${tr('预计中位', 'Midpoint')}: ${forecast?.quality ? qMid : '—'}`,
         `${tr('及格线 (100%)', 'Pass')}: ≥ ${passLine}`,
         `${tr('优良线 (115%)', 'Good')}: ≥ ${goodLine}`,
         `${tr('出色线 (135%)', 'Excellent')}: ≥ ${excLine}`,
@@ -117,6 +150,15 @@ export function QualityForecastBar({
      >
       {tierBadge.label}
      </span>
+     <button
+      type="button"
+      class="ui3-forecast-detail-btn"
+      aria-expanded={detailsOpen}
+      aria-label={tr('展开预测与门槛明细', 'Toggle forecast & gate details')}
+      onClick={() => setDetailsOpen(v => !v)}
+     >
+      ⓘ
+     </button>
     </div>
    </div>
 
@@ -125,54 +167,43 @@ export function QualityForecastBar({
      <span style={{ left: `${passLine}%` }} data-tip={buildTipText({ title: `${tr('及格线', 'Pass')} ${passLine}`, note: tr('低于此线需返工或违约', 'Below requires rework or breaches') })}>
       {passLine}
      </span>
-     <span class="is-good" style={{ left: `${goodLine}%` }} data-tip={buildTipText({ title: `${tr('优良线', 'Good')} ${goodLine}`, note: tr('达标享优良报酬加成', 'Earns Good rating bonus') })}>
+     <span class={`is-good${goodStagger ? ' is-stagger' : ''}`} style={{ left: `${goodLine}%` }} data-tip={buildTipText({ title: `${tr('优良线', 'Good')} ${goodLine}`, note: tr('达标享优良报酬加成', 'Earns Good rating bonus') })}>
       {goodLine}
      </span>
-     <span style={{ left: `${excLine}%` }} data-tip={buildTipText({ title: `${tr('出色线', 'Excellent')} ${excLine}`, note: tr('达标享最高品质报酬倍率', 'Earns top Excellent multiplier') })}>
+     <span class={excStagger ? 'is-stagger' : undefined} style={{ left: `${excLine}%` }} data-tip={buildTipText({ title: `${tr('出色线', 'Excellent')} ${excLine}`, note: tr('达标享最高品质报酬倍率', 'Earns top Excellent multiplier') })}>
       {excLine}
      </span>
     </div>
     <div class="ui3-fe-track">
      <div
       class="ui3-fe-seg is-base"
-      style={{ width: `${baseSpan}%` }}
+      style={{ width: `${floorSpan}%` }}
       data-tip={buildTipText({
-       title: tr('基础与能力匹配质量', 'Base & skill-match quality'),
-       tag: `${baseSpan}`,
+       title: tr('预计保底质量下界', 'Projected quality floor'),
+       tag: `${qLow}`,
        lines: [
         job.handover?.kind === 'legacy' && job.handover.route !== 'rewrite'
          ? `${tr('前任遗留基线', 'Legacy baseline')}: ${job.handover.baseline} (${Math.round(job.handover.ratio * 100)}%)`
          : null,
         ...(forecast?.firstSlot.members.map(
-         m => `${names[m.character] ?? m.character}: +${Math.round(m.efficiency * 100)}% · ⚡-${m.energyCost}`
+         m => `${names[m.character] ?? m.character}: ${Math.round(m.efficiency * 100)}%`
         ) ?? [])
        ]
       })}
      />
-     {clampedBonus > 0 && (
+     {rangeSpan > 0 && (
       <div
-       class="ui3-fe-seg is-bonus"
-       style={{ width: `${clampedBonus}%` }}
+       class={`ui3-fe-seg is-range${hasVerifiedBonus ? ' is-bonus' : ''}`}
+       style={{ width: `${rangeSpan}%` }}
        data-tip={buildTipText({
-        title: tr('审校、空间联排与波动上限', 'Review, spatial synergy & upside'),
-        tag: `+${clampedBonus}`,
-        lines: [
-         ...(forecast?.studio?.desks
-          .filter(d => d.active)
-          .map(d =>
-           [
-            names[d.id] ?? d.id,
-            d.pair ? tr('双屏联排 +6%', 'Paired +6%') : null,
-            d.source ? (d.stress ? tr('热噪压力 +3', 'Heat +3') : d.id === 'glm' ? tr('白噪音 +5%', 'White noise +5%') : null) : null,
-            d.contextSaving > 0 ? `${tr('首槽省流', 'Context save')} -${Math.round(d.contextSaving * 100)}%` : null
-           ]
-            .filter(Boolean)
-            .join(' · ')
-          ) ?? []),
-         forecast?.studio && forecast.studio.gateWP > 0
-          ? `${tr('零缺陷门禁', 'Zero-defect gate')}: +${forecast.studio.gateWP} WP`
-          : null
-        ]
+        title: hasVerifiedBonus
+         ? tr('波动区间与已激活加成', 'Projected upside & active bonuses')
+         : tr('预计质量波动区间', 'Projected quality variance'),
+        tag: `${qLow}–${qHigh}`,
+        lines:
+         verifiedContributors.length > 0
+          ? verifiedContributors
+          : [tr('当前无审校或空间联排加成，区间来自执行稳定性波动', 'No reviewer or spatial synergy active; span reflects execution variance')]
        })}
       />
      )}
@@ -181,6 +212,23 @@ export function QualityForecastBar({
      <i class="ui3-fe-marker" style={{ left: `${excLine}%` }} />
     </div>
    </div>
+
+   {detailsOpen && (
+    <div class="ui3-inline-breakdown" role="region" aria-label={tr('预测与门槛明细', 'Forecast & quality gate breakdown')}>
+     <span>{tr('门槛','Gates')}: ≥{passLine} / {goodLine} / {excLine}</span>
+     {forecast && (
+      <span>
+       {tr('消耗','Cost')}: {forecast.cloud}T · {forecast.local}U · ¥{forecast.electricity.toFixed(2)}
+      </span>
+     )}
+     {riskEntries.map(([k]) => (
+      <span key={k} class="is-risk">! {riskNames[k]}</span>
+     ))}
+     {verifiedContributors.map((line, i) => (
+      <span key={i}>{line}</span>
+     ))}
+    </div>
+   )}
   </div>
  );
 }

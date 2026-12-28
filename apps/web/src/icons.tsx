@@ -31,6 +31,10 @@ const paths:Record<string,string>={
  heart:'M12 20.5s-7-4.4-8.6-8.4A5 5 0 0 1 12 6.6a5 5 0 0 1 8.6 5.5c-1.6 4-8.6 8.4-8.6 8.4Z',
  volume:'M11 5 6 9H2v6h4l5 4V5ZM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13',
  mute:'M11 5 6 9H2v6h4l5 4V5ZM22 9l-6 6M16 9l6 6',
- link:'M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11.2 4.7M14 11a5 5 0 0 0-7.1 0L4.1 13.8a5 5 0 0 0 7.1 7.1l1.6-1.6'
+ link:'M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11.2 4.7M14 11a5 5 0 0 0-7.1 0L4.1 13.8a5 5 0 0 0 7.1 7.1l1.6-1.6',
+ info:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 9v6m0-9.5h.01',
+ award:'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm-3.8 4.6L7 22l5-2.6L17 22l-1.2-7.4',
+ clock:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.5V12l3.8 2.2'
 };
+export const hasIconPath=(name:string):boolean=>Object.prototype.hasOwnProperty.call(paths,name);
 export function Icon({name}:{name:string}){return <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name]??paths.star}/></svg>;}

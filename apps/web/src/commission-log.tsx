@@ -47,7 +47,8 @@ export function CommissionLog(props:Props){
  const categoryNames={active:tr('进行中','Active'),posted:tr('待接','Open'),projects:tr('项目','Projects'),history:tr('归档','Archive')};
  const count=(id:typeof category)=>id==='projects'?`${view.projects.filter(p=>!p.closed&&!p.completed).length}/${view.projects.length}`:view.jobs.filter(j=>jobMatchesGroup(j.status,id)).length;
 
- const tracking=(id:string)=><button type="button" aria-pressed={tracked===id}
+ const tracking=(id:string)=><button type="button" class="ui3-track-pin-btn" aria-pressed={tracked===id}
+  aria-label={tracked===id&&props.pinned?tr('解除追踪锁定','Unpin tracker'):tr('锁定在左上角追踪条','Pin to HUD tracker')}
   data-tip={buildTipText({
    title:tracked===id&&props.pinned?tr('解除追踪锁定','Unpin tracker'):tr('锁定在左上角追踪条','Pin to HUD tracker')
   })}
@@ -56,7 +57,7 @@ export function CommissionLog(props:Props){
  </button>;
 
  return (
-  <div class="commission-log ui2-commission-pane">
+  <div class="commission-log ui2-commission-pane" data-in-detail={detail?'true':'false'}>
    <div class="ui2-hub-inner-tabs commission-tabs" role="tablist" aria-label={tr('委托分类','Commission categories')}>
     {(['active','posted','projects','history'] as const).map(id=>(
      <button type="button" key={id} role="tab" aria-selected={category===id} aria-pressed={category===id} onClick={()=>{props.clearLocal();setCategory(id);select(null);setDetail(false);props.onDetailStateChange?.(false);setSearch('');}}>

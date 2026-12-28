@@ -7,6 +7,21 @@ import {names} from './presentation.js';
 import {buildTipText,formatCalendarSlot} from './tooltip-copy.js';
 
 type Props={view:GameView;english:boolean;locked:boolean;send:(cmd:Command)=>Promise<boolean>};
+const FAMILY_LABELS:Record<string,[string,string]>={
+    qwen:['通义谱系','Qwen family'],
+    bluewhale:['深海谱系','DeepSeek family'],
+    llama:['羊驼谱系','Llama family'],
+    mistral:['疾风谱系','Mistral family'],
+    gpt:['星辰谱系','GPT family'],
+    claude:['宪章谱系','Claude family'],
+    gemini:['双子谱系','Gemini family'],
+    glm:['智谱谱系','GLM family'],
+    kimi:['月暗谱系','Kimi family'],
+    minimax:['海螺谱系','MiniMax family'],
+    seedance:['跃动谱系','Seedance family'],
+    grok:['骇客谱系','Grok family']
+};
+
 const effects:Record<string,[string,string]>={
     gpt:['星图剪枝 · ≤45 WP 匹配下界 +0.05，至多 0.90','Star pruning · ≤45 WP, match floor +0.05 up to 0.90'],
     bluewhale:['迷你思维链 · 本地深思有 15% 概率质量 +5','Mini reflection · local deep thought has a 15% chance of +5 quality'],
@@ -60,22 +75,25 @@ export function StaffPanel({view,english,locked,send}:Props){
             const helped=d.helped.includes(id),worked=d.worked.includes(id);
             const aid=aides.find(other=>other!==id&&staff.actors.some(a=>a.id===other&&a.familyId===familyId));
             const curRole=role(id);
-            return <div key={id} class="m7-person" data-duty={curRole}>
-                <img loading="lazy" src={resolveAvatarArt(rigId(view,id))} alt=""/>
-                <span data-tip={buildTipText({
-                    title:names[id]??id,
-                    tag:`⚡ ${energy(id)}`,
-                    lines:[
-                        `${tr('谱系','Family')}: ${familyId}`,
-                        teacher?`${tr('师承讲义','Mentor')}: ${names[teacher]}`:null,
-                        curRole==='front'&&aid?`${tr('同门助教加成','Aide bonus')}: +10% (${names[aid]})`:null,
-                        lock?`${tr('当前占用','Active')}: ${locks[lock.kind]} · ${lock.owner}`:null,
-                        helped?tr('本周已生效助教','Assisted this week'):worked?tr('本周已出勤一线','Worked this week'):null
-                    ]
-                })}>
-                    <b>{id==='bluewhale_flash'?'Flash':names[id]}</b> · ✦{energy(id)}
-                    <small>{curRole==='front'&&aid?`+10% ← ${names[aid]}`:lock?locks[lock.kind]:teacher?`★ ${names[teacher]}`:familyId}</small>
-                </span>
+            const familyText=FAMILY_LABELS[familyId]?.[english?1:0]??(names[familyId]??familyId);
+            return <div key={id} class="m7-person ui4-duty-card" data-duty={curRole}>
+                <div class="ui4-duty-card-head">
+                    <img loading="lazy" src={resolveAvatarArt(rigId(view,id))} alt=""/>
+                    <span class="ui4-duty-card-meta" data-tip={buildTipText({
+                        title:names[id]??id,
+                        tag:`✦ ${energy(id)}`,
+                        lines:[
+                            `${tr('谱系','Family')}: ${familyText}`,
+                            teacher?`${tr('师承讲义','Mentor')}: ${names[teacher]}`:null,
+                            curRole==='front'&&aid?`${tr('同门助教加成','Aide bonus')}: +10% (${names[aid]})`:null,
+                            lock?`${tr('当前占用','Active')}: ${locks[lock.kind]}`:null,
+                            helped?tr('本周已生效助教','Assisted this week'):worked?tr('本周已出勤一线','Worked this week'):null
+                        ]
+                    })}>
+                        <b>{id==='bluewhale_flash'?'Flash':names[id]} · ✦{energy(id)}</b>
+                        <small>{curRole==='front'&&aid?`+10% ← ${names[aid]}`:lock?locks[lock.kind]:teacher?`★ ${names[teacher]}`:familyText}</small>
+                    </span>
+                </div>
                 <div class="ui3-seg-pills" data-person={id} role="group" aria-label={names[id]}>
                     {options.map(([val,txt])=>{
                         const optDisabled=locked||held||(val==='front'&&helped)||(val==='aide'&&(worked||!!lock));

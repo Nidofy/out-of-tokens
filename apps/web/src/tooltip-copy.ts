@@ -247,7 +247,22 @@ export function parseTipText(raw: string): ParsedTooltipContent | null {
     continue;
    }
    const clean = line.replace(/^[•·▪]\s*/, '');
-   const kv = /^([^：:]{1,18})[：:]\s*(.+)$/.exec(clean);
+   if (clean.includes(' · ')) {
+    const segments = clean.split(' · ').map(s => s.trim()).filter(Boolean);
+    const parsedSegments = segments.map(seg => /^([^：:]{1,18})[：:]\s*([^：:]+)$/.exec(seg));
+    if (
+     segments.length >= 2 &&
+     parsedSegments.every(
+      m => m !== null && /\d|¥|%|×|\+|-|−|Lv\.|RP|WP|T|U/.test(m[2]!)
+     )
+    ) {
+     for (const m of parsedSegments) {
+      metrics.push({ label: m![1]!.trim(), value: m![2]!.trim() });
+     }
+     continue;
+    }
+   }
+   const kv = /^([^：:]{1,18})[：:]\s*([^：:]+)$/.exec(clean);
    if (kv && /\d|¥|%|×|\+|-|−|Lv\.|RP|WP|T|U/.test(kv[2]!)) {
     metrics.push({ label: kv[1]!.trim(), value: kv[2]!.trim() });
    } else {
@@ -277,7 +292,8 @@ export function computeTooltipPosition(
  viewportWidth: number,
  viewportHeight: number,
  offset = 14,
- margin = 10
+ margin = 10,
+ anchorTop?: number
 ): { x: number; y: number; flippedX: boolean; flippedY: boolean } {
  const maxW = Math.max(120, viewportWidth - margin * 2);
  const w = Math.min(tipWidth, maxW);
@@ -293,7 +309,7 @@ export function computeTooltipPosition(
   flippedX = true;
  }
  if (y + h + margin > viewportHeight) {
-  y = anchorY - h - offset;
+  y = (anchorTop !== undefined ? anchorTop : anchorY) - h - Math.max(8, offset - 4);
   flippedY = true;
  }
 

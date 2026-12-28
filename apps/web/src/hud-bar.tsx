@@ -3,6 +3,7 @@ import {useLayoutEffect,useMemo,useRef,useState} from 'preact/hooks';
 import type {GameView} from 'oot-platform';
 import {Icon} from './icons.js';
 import {GameGlyph} from './game-glyphs.js';
+import {GameNumeral} from './game-numerals.js';
 import {PeriodClockIcon,PeriodDots} from './ornaments.js';
 import type {HubPanel} from './ui2-logic.js';
 import type {FormattedAdvanceInfo} from './experience-adapter.js';
@@ -143,7 +144,7 @@ export function HudBar(props:HudBarProps){
       onClick={()=>cbRef.current.onOpenStudioFinance()}
      >
       {view.liquidCash<0?<Icon name="warning"/>:<Icon name="wallet"/>}
-      <span class="ui4-display-numeral is-gold">¥{view.cash.toFixed(0)}</span>
+      <GameNumeral value={view.cash} prefix="¥" decimals={0} tone="gold" roll still={still}/>
      </button>
 
      <button
@@ -319,7 +320,7 @@ export function HudBar(props:HudBarProps){
      data-urgent={advance.urgentReviewIds.length>0}
      data-tip={buildTipText({
       title:advance.label,
-      tag:reviewCount>0?`待验收 ${reviewCount}`:workingCount>0?`在途 ${workingCount}`:undefined,
+      tag:reviewCount>0?tr(`待验收 ${reviewCount}`,`Review ${reviewCount}`):workingCount>0?tr(`在途 ${workingCount}`,`Active ${workingCount}`):undefined,
       lines:[advance.disabledReason??advance.subtitle]
      })}
      onClick={handleAdvance}

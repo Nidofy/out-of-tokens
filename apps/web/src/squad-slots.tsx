@@ -53,6 +53,7 @@ export function SquadSlotsGrid({
  job,
  team,
  maxSlots,
+ multiAgentLocked = false,
  localOnly,
  english,
  locked,
@@ -65,10 +66,11 @@ export function SquadSlotsGrid({
  job: GameView['jobs'][number];
  team: SquadDraftMap;
  maxSlots: number;
+ multiAgentLocked?: boolean | undefined;
  localOnly?: boolean | undefined;
  english: boolean;
  locked: boolean;
- topSkills: readonly { skill: Skill; weight: number; pct: number }[];
+ topSkills: readonly { skill: Skill; weight?: number | undefined; pct: number }[];
  defaultModeFor: (modes: readonly Member['mode'][], localOnly?: boolean) => Member['mode'];
  onUpdateMember: (actorId: string, next: { role: 'none' | Member['role']; mode: Member['mode'] }, triggeredRole?: Member['role']) => void;
  onHoverActor?: ((actorId: string | null) => void) | undefined;
@@ -132,6 +134,9 @@ export function SquadSlotsGrid({
       title: tr('编队席位上限', 'Squad capacity'),
       lines: [
        `${tr('当前已选', 'Selected')}: ${selectedEntries.length} / ${maxSlots}`,
+       multiAgentLocked
+        ? tr('上限说明: 研发「多智能体编排」扩至 6 人', 'Cap rule: Research Multi-Agent Orchestration for 6 slots')
+        : null,
        view.office ? `${tr('电脑工位占用', 'Workstations')}: ${stationUsed} / ${view.office.capacity.work}` : null,
        view.office ? `${tr('白板会议席占用', 'Meeting seats')}: ${meetingUsed} / ${view.office.capacity.meeting}` : null
       ],
@@ -139,6 +144,7 @@ export function SquadSlotsGrid({
      })}
     >
      <GameGlyph name="team" size={14} /> {selectedEntries.length}/{maxSlots}
+     {multiAgentLocked && <span class="ui4-cap-hint"> · 6上限待研</span>}
      {view.office && (
       <>
        {' · '}<GameGlyph name="mode-local" size={14} /> {stationUsed}/{view.office.capacity.work}
@@ -148,7 +154,7 @@ export function SquadSlotsGrid({
     </span>
    </div>
 
-   <div class="ui3-squad-slots-grid ui4-standee-grid" style={{ '--slot-cols': Math.min(maxSlots, 3) } as Record<string, number>}>
+   <div class="ui3-squad-slots-grid ui4-standee-grid" style={{ '--slot-cols': 2 } as Record<string, number>}>
     {Array.from({ length: maxSlots }, (_, idx) => {
      const entry = selectedEntries[idx];
      if (!entry) {
@@ -236,8 +242,10 @@ export function SquadSlotsGrid({
         </div>
 
         <div class="ui4-standee-plate">
-         <b class="ui3-squad-name">{shortName}</b>
-         <span class="ui4-standee-role-tag">{roleTag}</span>
+         <b class="ui3-squad-name ui4-standee-name">{shortName}</b>
+         <span class="ui4-standee-role-tag ui4-standee-vitals">
+          {roleTag} · {needsDesk ? tr('电脑', 'Desk') : tr('白板', 'Board')}
+         </span>
         </div>
        </div>
 
@@ -255,7 +263,8 @@ export function SquadSlotsGrid({
          })}
          onClick={() => cycleRole(entry.character, entry.role, entry.mode)}
         >
-         <GameGlyph name={ROLE_GLYPH[entry.role]} size={17} />
+         <GameGlyph name={ROLE_GLYPH[entry.role]} size={15} />
+         <span>{roleTag}</span>
         </button>
         <button
          type="button"
@@ -277,7 +286,8 @@ export function SquadSlotsGrid({
          })}
          onClick={() => actor && toggleMode(actor, entry.role, entry.mode)}
         >
-         <GameGlyph name={entry.mode === 'local' ? 'mode-local' : 'mode-cloud'} size={17} />
+         <GameGlyph name={entry.mode === 'local' ? 'mode-local' : 'mode-cloud'} size={15} />
+         <span>{entry.mode === 'local' ? tr('本地', 'Local') : tr('云端', 'Cloud')}</span>
         </button>
        </div>
       </div>
@@ -322,7 +332,9 @@ export function SquadSlotsGrid({
          : assigned
           ? tr('点击从草稿撤下', 'Tap to remove from squad')
           : full
-           ? tr('编队席位已满，请先撤下一名成员', 'Squad full — remove a member first')
+           ? multiAgentLocked
+             ? tr('已满 4 人上限 · 研发「多智能体编排」可扩至 6 人', '4-member cap reached — research Multi-Agent Orchestration for 6')
+             : tr('编队席位已满，请先撤下一名成员', 'Squad full — remove a member first')
            : tr('点击破框加入编队', 'Tap to place standee')
        })}
        onClick={() => {

@@ -202,7 +202,7 @@ export function PartnerProfile(props:Props){
          <img src={harnessIcon(equippedDef.id)} alt="" width={28} height={28} style={{borderRadius:'6px',flexShrink:0}}/>
         )}
         <div style={{minWidth:0}}>
-         <small style={{display:'block',opacity:0.78,fontSize:'11px'}}>Agent Harness</small>
+         <small style={{display:'block',color:'#fde68a',opacity:0.95,fontSize:'12px',fontWeight:700}}>Agent Harness</small>
          <b style={{display:'block',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>
           {!socketOpen?`◈ ${rel.xp}/28 XP`:equippedDef?harnessLabel(equippedDef):tr('◇ 空插槽','◇ Empty')}
          </b>

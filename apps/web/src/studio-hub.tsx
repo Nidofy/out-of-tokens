@@ -44,6 +44,7 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
  const life=(action:Extract<Command,{type:'campaign'}>['action'],id:string,target?:string)=>void send({type:'campaign',action,id,...(target?{target}:{})});
  const chapterTitles=[tr('开源车库联盟','Open-source garage'),tr('第一笔大订单','The first large order'),tr('模型更新之夜','Model release night'),tr('429危机','The 429 crisis'),tr('最后一个Token','The last token')];
  const [confirmProject,confirm]=useState('');
+ const [selectedSwId,setSelectedSwId]=useState<string|null>(null);
  const unfinished=view.projects.find(x=>x.chapter===p.chapter&&x.id==='night-shift'&&!x.completed);
  const activeIncidents=p.incidents.filter(i=>!i.resolved&&i.at<=view.absoluteSlot+(p.software.includes('monitor')?1:0));
  const eligibleRecruits=catalog.recruits.filter(r=>!recruitmentBlock(view,r,locked)).length;
@@ -283,60 +284,88 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
      <section>
       <h4>{tr('软件模块与自动化研发','Software modules & tooling')}</h4>
       {catalog.software.length>0&&(()=>{
-       const cols=Math.max(2,Math.ceil(catalog.software.length/2));
-       const coords=Object.fromEntries(catalog.software.map((u,idx)=>{
+       const swById=new Map(catalog.software.map(u=>[u.id,u]));
+       const memoDepth=new Map<string,number>();
+       const depthOf=(id:string,visiting=new Set<string>()):number=>{
+        if(memoDepth.has(id))return memoDepth.get(id)!;
+        if(visiting.has(id))return 0;
+        visiting.add(id);
+        const item=swById.get(id);
+        const d=!item||item.requires.length===0?0:1+Math.max(...item.requires.map(r=>depthOf(r,visiting)));
+        memoDepth.set(id,d);
+        return d;
+       };
+       // Group by topological depth so prerequisite lines always flow left-to-right cleanly, with >=88px center spacing (0px overlap)
+       const ordered=[...catalog.software].sort((a,b)=>depthOf(a.id)-depthOf(b.id));
+       const cols=Math.max(2,Math.ceil(ordered.length/2));
+       const canvasMinWidth=Math.max(680,cols*88);
+       const coords=Object.fromEntries(ordered.map((u,idx)=>{
         const col=Math.floor(idx/2);
-        const x=Math.round(11+(col/(cols-1))*78);
-        const y=idx%2===0?28:72;
+        const x=Math.round(7+(col/(cols-1))*86);
+        const y=idx%2===0?28:74;
         return [u.id,{x,y}];
        }));
        return (
-        <div class="ui4-tech-constellation" aria-label={tr('黄铜软件星轨图','Brass software constellation')}>
-         <svg class="ui4-constellation-rails" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {catalog.software.flatMap(u=>u.requires.map(req=>{
-           const from=coords[req],to=coords[u.id];
-           if(!from||!to)return null;
-           const lit=p.software.includes(req);
-           return (
-            <line
-             key={`${req}->${u.id}`}
-             x1={from.x}
-             y1={from.y}
-             x2={to.x}
-             y2={to.y}
-             class={lit?'is-lit':'is-locked'}
-            />
-           );
-          }))}
-         </svg>
-         <div class="ui4-constellation-nodes">
-          {catalog.software.map(u=>{
-           const pt=coords[u.id]!;
-           const owned=p.software.includes(u.id);
-           const missingPre=u.requires.filter(req=>!p.software.includes(req));
-           const canBuy=!locked&&!owned&&missingPre.length===0&&view.cash>=u.cost&&p.research>=u.research;
-           return (
-            <button
-             key={u.id}
-             type="button"
-             class={`ui4-constellation-node${owned?' is-owned':canBuy?' is-ready':''}`}
-             style={{left:`${pt.x}%`,top:`${pt.y}%`}}
-             aria-label={english?u.nameEn:u.name}
-             aria-pressed={owned}
-             disabled={!canBuy&&!owned}
-             data-tip={buildTipText({
-              title:english?u.nameEn:u.name,
-              tag:owned?tr('已点亮','Active'):`¥${u.cost} · ${u.research} RP`,
-              lines:u.requires.length?[
-               `${tr('前置节点','Prerequisites')}: ${u.requires.map(r=>{const sw=catalog.software.find(s=>s.id===r);return sw?(english?sw.nameEn:sw.name):r;}).join(' · ')}`
-              ]:undefined
-             })}
-             onClick={()=>{if(canBuy)life('software',u.id);}}
-            >
-             <img src={resolveSoftwareIconArt(u.id)} alt=""/>
-            </button>
-           );
-          })}
+        <div class="ui4-tech-constellation-scroll">
+         <div class="ui4-tech-constellation" style={{minWidth:`${canvasMinWidth}px`}} aria-label={tr('黄铜软件星轨图','Brass software constellation')}>
+          <svg class="ui4-constellation-rails" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+           {catalog.software.flatMap(u=>u.requires.map(req=>{
+            const from=coords[req],to=coords[u.id];
+            if(!from||!to)return null;
+            const lit=p.software.includes(req);
+            return (
+             <line
+              key={`${req}->${u.id}`}
+              x1={from.x}
+              y1={from.y}
+              x2={to.x}
+              y2={to.y}
+              class={lit?'is-lit':'is-locked'}
+             />
+            );
+           }))}
+          </svg>
+          <div class="ui4-constellation-nodes">
+           {ordered.map(u=>{
+            const pt=coords[u.id]!;
+            const owned=p.software.includes(u.id);
+            const missingPre=u.requires.filter(req=>!p.software.includes(req));
+            const canBuy=!locked&&!owned&&missingPre.length===0&&view.cash>=u.cost&&p.research>=u.research;
+            const isSelected=selectedSwId===u.id;
+            const fullName=english?u.nameEn:u.name;
+            const shortName=english?(fullName.split(/\s+/).slice(0,2).join(' ')):fullName.slice(0,5);
+            const stateGlyph=owned?'✓':canBuy?'✦':'◇';
+            return (
+             <button
+              key={u.id}
+              type="button"
+              class={`ui4-constellation-node${owned?' is-owned':canBuy?' is-ready':' is-locked'}${isSelected?' is-selected':''}`}
+              style={{left:`${pt.x}%`,top:`${pt.y}%`}}
+              aria-label={`${fullName} (${owned?tr('已安装','Installed'):canBuy?tr('可研发','Available'):tr('待解锁','Locked')})`}
+              aria-pressed={isSelected}
+              data-sw-node={u.id}
+              data-tip={buildTipText({
+               title:fullName,
+               tag:owned?tr('已安装','Installed'):`¥${u.cost} · ${u.research} RP`,
+               lines:u.requires.length?[
+                `${tr('前置节点','Prerequisites')}: ${u.requires.map(r=>{const sw=catalog.software.find(s=>s.id===r);return sw?(english?sw.nameEn:sw.name):r;}).join(' · ')}`
+               ]:[tr('基础根节点 · 无前置依赖','Root module · No prerequisites')],
+               note:tr('点击定位至下方研发卡确认详情（查看不扣费）','Click to inspect module card below without spending cash')
+              })}
+              onClick={()=>{
+               setSelectedSwId(u.id);
+               const card=document.querySelector<HTMLElement>(`[data-sw-card="${u.id}"]`);
+               card?.scrollIntoView?.({behavior:'smooth',block:'nearest'});
+               card?.querySelector<HTMLElement>('button:not(:disabled)')?.focus({preventScroll:true});
+              }}
+             >
+              <img src={resolveSoftwareIconArt(u.id)} alt=""/>
+              <i class="ui4-node-state" aria-hidden="true">{stateGlyph}</i>
+              <span class="ui4-node-caption">{shortName}</span>
+             </button>
+            );
+           })}
+          </div>
          </div>
         </div>
        );
@@ -344,7 +373,8 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
       <div class="ui2-sw-grid">
        {catalog.software.map(u=>{
         const owned=p.software.includes(u.id),missingPre=u.requires.filter(req=>!p.software.includes(req)),rpShort=Math.max(0,u.research-p.research);
-        return <article class="ui2-card ui2-sw-card" key={u.id} data-owned={owned}>
+        const localizedRequires=u.requires.map(req=>{const sw=catalog.software.find(s=>s.id===req);return sw?(english?sw.nameEn:sw.name):req;});
+        return <article class={`ui2-card ui2-sw-card${selectedSwId===u.id?' is-highlighted':''}`} key={u.id} data-sw-card={u.id} data-owned={owned}>
          <div class="ui2-card-head">
           <img class="art-icon" src={resolveSoftwareIconArt(u.id)} alt=""/>
           <div>
@@ -352,7 +382,7 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
            <small>¥{u.cost} · {u.research} RP</small>
           </div>
          </div>
-         <small class="ui2-muted-note">{u.requires.length?`${tr('前置','Requires')}: ${u.requires.join(', ')}`:tr('无前置依赖','No prerequisites')}</small>
+         <small class="ui2-muted-note">{localizedRequires.length?`${tr('前置','Requires')}: ${localizedRequires.join(' · ')}`:tr('无前置依赖','No prerequisites')}</small>
          <div class="ui2-sw-actions">
           <button class={owned?'':'primary'} disabled={locked||owned||missingPre.length>0||view.cash<u.cost||p.research<u.research} onClick={()=>life('software',u.id)}>
            {owned?tr('已安装','Installed'):missingPre.length?tr('前置未满足','Prereq needed'):tr('研发安装','Research')}

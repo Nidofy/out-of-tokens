@@ -72,9 +72,10 @@ export type WorkbenchProps={
  explainTeamDuos?:(jobId:string,draft:Draft)=>DuoExplanation;
  requestSuggestions?:(jobId:string,draft:Draft)=>Promise<{result:SuggestResult;timing:SuggestionTimingSample}|null>;
  experienceView?:ExperienceView|undefined;
+ onCinematicScopeChange?:((open:boolean)=>void)|undefined;
 };
 
-export function CommissionWorkbench({view,job,cityContracts,english,locked,send,previewAssignment,close,closePanel,messages,notice,locate,trackControl,onAccepted,onRejected,savedDraft,lastTeam,onSaveDraft,onJumpToOffice,onJumpToFinance,onJumpToActor,onOpenMap,livingView,livingCatalog,onWorkBark,onHoverActor,explainTeamDuos,requestSuggestions,experienceView}:WorkbenchProps){
+export function CommissionWorkbench({view,job,cityContracts,english,locked,send,previewAssignment,close,closePanel,messages,notice,locate,trackControl,onAccepted,onRejected,savedDraft,lastTeam,onSaveDraft,onJumpToOffice,onJumpToFinance,onJumpToActor,onOpenMap,livingView,livingCatalog,onWorkBark,onHoverActor,explainTeamDuos,requestSuggestions,experienceView,onCinematicScopeChange}:WorkbenchProps){
  const tr=(zh:string,en:string)=>english?en:zh,p=view.campaign!,skill=(id:keyof typeof skillText)=>skillText[id][english?1:0];
  const [route,choose]=useState<'audit'|'rewrite'>();
  const dispatchRoute=job.handover?.kind==='legacy'&&!job.handover.route&&route?{route}:{};
@@ -84,7 +85,12 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
  const [team,setTeam]=useState<DraftTeam>(()=>savedDraft??Object.fromEntries(view.actors.map(a=>{const m=job.team.find(m=>m.character===a.id);return[a.id,{role:m?.role??'none',mode:m?.mode??defaultMemberMode(a.modes,localOnly)}];})));
  const [workBark,setWorkBark]=useState<{actorId:string;text:string}|null>(null);
  const [cinematicScope,setCinematicScope]=useState(false);
- useEffect(()=>{setCinematicScope(false);},[job.id]);
+ const [reviewBreakdownOpen,setReviewBreakdownOpen]=useState(false);
+ useEffect(()=>{setCinematicScope(false);setReviewBreakdownOpen(false);},[job.id]);
+ useEffect(()=>{
+  onCinematicScopeChange?.(cinematicScope);
+  return()=>{onCinematicScopeChange?.(false);};
+ },[cinematicScope]);
  const [candidateState,setCandidateState]=useState<{status:'idle'|'loading'|'ready'|'error';result?:SuggestResult;timing?:SuggestionTimingSample;error?:string}>({status:'idle'});
  const clarifyAttemptRef=useRef<{actorId:string;hidden:number;until:number}|null>(null);
  const workbenchRef=useRef<HTMLDivElement>(null);
@@ -120,7 +126,8 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
  const draftObj:Draft={team:members,draftKey,...dispatchRoute};
  const preview=workLayout==='tri'?previewAssignment(job.id,members,dispatchRoute.route):null;
  const topSkills=topJobSkillWeights(job.weights,2);
- const maxTeamSlots=p.chapter<=2?4:6;
+ const hasMultiAgent=p.software.includes('multiagent');
+ const maxTeamSlots=hasMultiAgent?6:4;
 
  const sealTier=job.quality>=(job.qualityLines[2]??90)?'excellent':job.quality>=(job.qualityLines[1]??75)?'good':job.quality>=job.passQuality?'pass':'fail';
  const settledEntry=[...view.ledger].reverse().find(r=>r.reason===`${job.status==='breached'?'breach':'delivery'}:${job.id}`);
@@ -132,12 +139,16 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
  const canJumpOffice=!!view.office&&p.scene==='workshop'&&!locked;
  const canOfferCandidates=workLayout==='tri'&&(job.handover?.kind!=='legacy'||!!route)&&job.status!=='hotspot';
 
+ const hasRequestSuggestions=!!requestSuggestions;
+ const requestSuggestionsRef=useRef(requestSuggestions);
+ requestSuggestionsRef.current=requestSuggestions;
  const searchSignature=`${job.id}:${view.absoluteSlot}:${job.status}:${job.hidden}:${job.work}:${view.cash}:${view.quota+view.purchased}:${view.localCapacity}:${view.actors.map(a=>`${a.id}@${a.version}:${a.energy}:${a.busy?1:0}`).join(',')}:${draftKey}`;
  useEffect(()=>{
-  if(!canOfferCandidates||!requestSuggestions){setCandidateState({status:'idle'});return;}
+  const suggestFn=requestSuggestionsRef.current;
+  if(!canOfferCandidates||!suggestFn){setCandidateState({status:'idle'});return;}
   let cancelled=false;
   setCandidateState(prev=>prev.result?{...prev,status:'loading'}:{status:'loading'});
-  void requestSuggestions(job.id,draftObj).then(res=>{
+  void suggestFn(job.id,draftObj).then(res=>{
    if(cancelled||!res)return;
    if(res.result.draftKey!==draftKey)return;
    setCandidateState({status:'ready',result:res.result,timing:res.timing});
@@ -146,7 +157,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
    setCandidateState({status:'error',error:err instanceof Error?err.message:String(err)});
   });
   return()=>{cancelled=true;};
- },[canOfferCandidates,searchSignature,requestSuggestions]);
+ },[canOfferCandidates,searchSignature,hasRequestSuggestions]);
 
  const applySuggestedDraft=(suggestedMembers:readonly Member[])=>{
   updateTeam(()=>{
@@ -246,8 +257,8 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
 
     <div ref={workbenchRef} tabIndex={-1} class="workbench" data-layout={workLayout}>
      <section class="work-brief">
-      {job.handover&&job.handover.kind!=='legacy'&&job.status!=='hotspot'&&<HandoverPanel {...handoverProps}/>}
-      {job.handover?.kind==='legacy'&&!!job.handover.route&&<HandoverPanel {...handoverProps}/>}
+      {job.handover&&job.handover.kind!=='legacy'&&job.status!=='hotspot'&&<HandoverPanel {...handoverProps} draftWorkSlots={preview?.forecast?.workSlots??null}/>}
+      {job.handover?.kind==='legacy'&&!!job.handover.route&&<HandoverPanel {...handoverProps} draftWorkSlots={preview?.forecast?.workSlots??null}/>}
 
       {job.status==='waiting'&&<p class="waiting-notice">{waitingText(job,english)}</p>}
 
@@ -264,6 +275,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
          :'pass';
        return job.status==='review'?(
         <div class="commission-settlement ui2-settlement ui3-review-seal-card"
+         tabIndex={0}
          data-tip={buildTipText({
           title:tr('待盖章验收明细','Delivery seal breakdown'),
           tag:displayQuality!==null?`Q ${displayQuality}`:undefined,
@@ -286,6 +298,24 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
           <b class="ui3-review-payout ui4-display-numeral is-gold">
            <GameGlyph name="coin" size={16}/> {netCash!==null?`${netCash>=0?'+':''}¥${netCash.toFixed(2)}`:'—'}
           </b>
+          {displayBreakdown&&(
+           <button
+            type="button"
+            class="ui3-forecast-detail-btn"
+            aria-expanded={reviewBreakdownOpen}
+            onClick={()=>setReviewBreakdownOpen(v=>!v)}
+           >
+            ⓘ {tr('评分构成','Score details')}
+           </button>
+          )}
+          {reviewBreakdownOpen&&displayBreakdown&&(
+           <div class="ui3-inline-breakdown" role="region" aria-label={tr('验收评分构成','Quality score breakdown')}>
+            <span>{tr('基础','Base')} {displayBreakdown.base}</span>
+            <span>{tr('审校','Review')} +{displayBreakdown.review}</span>
+            {displayBreakdown.hiddenPenalty>0&&<span>{tr('盲点','Unclear')} −{displayBreakdown.hiddenPenalty}</span>}
+            {displayBreakdown.defectPenalty>0&&<span>{tr('缺陷','Defects')} −{displayBreakdown.defectPenalty}</span>}
+           </div>
+          )}
           {job.team.length>0&&(
            <div class="ui3-review-crew">
             {job.team.map(m=>(
@@ -419,7 +449,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
        </div>
       )}
 
-      {job.status!=='breached'&&job.proposals.length===0&&!job.handover&&(()=>{
+      {(job.status==='posted'||job.status==='delivered')&&job.proposals.length===0&&!job.handover&&(()=>{
        const histQual=job.status==='delivered'&&experienceView
         ?findLatestJobReceipt(experienceView.receipts,job.id)?.assessment?.quality??null
         :null;
@@ -440,11 +470,16 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
      {workLayout==='tri'&&(
       <div class="work-deployment">
        {job.handover?.kind==='legacy'&&!job.handover.route&&<RoutePicker {...handoverProps}/>}
-       {job.status==='hotspot'&&<HandoverPanel {...handoverProps}/>}
+       {job.status==='hotspot'&&<HandoverPanel {...handoverProps} draftWorkSlots={preview?.forecast?.workSlots??null}/>}
 
        {/* Compact 1-tap candidate preset chips (Worker ms hidden unless ?debug=1) */}
        {canOfferCandidates&&(
         <div class="ui3-job-kpi-bar" aria-label={tr('一键方案草稿','Preset team drafts')}>
+         {candidateState.status==='loading'&&!candidateState.result&&(
+          <span class="ui3-kpi-pill" aria-live="polite">
+           <GameGlyph name="bulb" size={13}/> {tr('推算编队…','Computing…')}
+          </span>
+         )}
          {candidateState.result?.suggestions.map(cand=>{
           const glyphName:GameGlyphName=cand.kind==='save-resources'?'bulb':cand.kind==='stable-quality'?'shield':'bolt';
           const kindTitle=cand.kind==='save-resources'?tr('省流','Thrifty'):cand.kind==='stable-quality'?tr('稳质','Quality'):tr('极速','Fast');
@@ -515,6 +550,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
          job={job}
          team={team}
          maxSlots={maxTeamSlots}
+         multiAgentLocked={!hasMultiAgent}
          localOnly={localOnly}
          english={english}
          locked={locked}

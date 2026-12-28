@@ -100,7 +100,7 @@ export function TacticalDrawer({
      <h2>{title}</h2>
     </div>
     <div class="ui3-drawer-actions">
-     {onOpenOffice && (
+     {!backAction && onOpenOffice && (
       <button
        type="button"
        class="ui3-drawer-icon-btn"
@@ -111,22 +111,23 @@ export function TacticalDrawer({
        })}
        onClick={onOpenOffice}
       >
-       ⇄
+       <Icon name="sliders" />
       </button>
      )}
      {onToggleInspectTips && (
       <button
        type="button"
        class="ui3-drawer-icon-btn"
+       data-inspect-toggle="true"
        aria-pressed={!!inspectTips}
        aria-label={tr('词条点按透视开关', 'Tap-to-inspect tooltips')}
        data-tip={buildTipText({
         title: tr('词条透视模式', 'Tooltip inspect mode'),
-        note: tr('开启后触屏轻点任意图标即可唤出详细词条气泡', 'When enabled, tapping any badge on touch devices previews its tooltip')
+        note: tr('开启后轻点任意带说明控件仅展示词条气泡，不执行操作', 'When enabled, tapping any labeled control previews its tooltip without executing')
        })}
        onClick={onToggleInspectTips}
       >
-       i
+       <Icon name="info" />
       </button>
      )}
      <button
@@ -139,7 +140,7 @@ export function TacticalDrawer({
       })}
       onClick={close}
      >
-      ▸
+      <Icon name="close" />
      </button>
     </div>
    </header>

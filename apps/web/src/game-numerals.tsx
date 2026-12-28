@@ -37,11 +37,13 @@ export function GameNumeral({
  className?: string | undefined;
 }) {
  const stillMode = isReducedMotionActive(still);
- const [displayVal, setDisplayVal] = useState<number>(value);
+ const canAnimateInBrowser =
+  roll && !stillMode && typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function' && typeof performance !== 'undefined';
+ const [displayVal, setDisplayVal] = useState<number>(() => (canAnimateInBrowser ? 0 : value));
  const [rolling, setRolling] = useState(false);
 
  useEffect(() => {
-  if (!roll || stillMode || typeof window === 'undefined' || typeof performance === 'undefined') {
+  if (!roll || stillMode || typeof window === 'undefined' || typeof window.requestAnimationFrame !== 'function' || typeof performance === 'undefined') {
    setDisplayVal(value);
    setRolling(false);
    return;

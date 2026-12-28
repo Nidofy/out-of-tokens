@@ -169,7 +169,11 @@ function SafeImg({src,className,ariaHidden}:{src:string|null;className:string;ar
 }
 
 function OrgEmblem({id,size='sm'}:{id:string;size?:'sm'|'md'}){
-    return <SafeImg src={orgEmblemArt(id)} className={`metro-org-emblem is-${size}`}/>;
+    const src=orgEmblemArt(id);
+    if(!src){
+        return <span class={`metro-org-emblem is-${size} is-fallback-crest`} aria-hidden="true"><GameGlyph name="team" size={size==='md'?18:14}/></span>;
+    }
+    return <SafeImg src={src} className={`metro-org-emblem is-${size}`}/>;
 }
 
 export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastError,next,close,campus,assign,toggleLanguage,returnFocus,warning,openSaves,onStamp,onContractSigned}:Props){
@@ -575,10 +579,23 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                         baseMood={speakerMood}
                         baseMoodLabel={speakerMood==='happy'?tr('自信从容','Confident'):speakerMood==='flustered'?tr('谨慎预警','Cautious'):tr('专注应答','Focused')}
                         headerControls={
-                            <>
-                                {actorPicker('speaker',tr('主讲','Speaker'))}
-                                {actorPicker('lead',tr('搭档','Partner'),true)}
-                            </>
+                            hearing.attending?(
+                                <div class="ui4-hearing-attending-pill">
+                                    <GameGlyph name="team" size={14}/>{' '}
+                                    <span>{tr('出席','Attending')}: <b>{person(draft.speaker||preferred)}</b>{draft.lead?` × ${person(draft.lead)}`:''}</span>
+                                </div>
+                            ):(
+                                <details class="ui4-hearing-crew-picker">
+                                    <summary>
+                                        <span><GameGlyph name="team" size={14}/> {tr('主讲','Speaker')}: <b>{person(draft.speaker||preferred)}</b> · {tr('搭档','Partner')}: <b>{draft.lead?person(draft.lead):tr('无','None')}</b></span>
+                                        <small>{tr('更换 ▾','Change ▾')}</small>
+                                    </summary>
+                                    <div class="ui4-hearing-crew-drawer">
+                                        {actorPicker('speaker',tr('主讲','Speaker'))}
+                                        {actorPicker('lead',tr('搭档','Partner'),true)}
+                                    </div>
+                                </details>
+                            )
                         }
                         options={defenseRows.map(({optionId,args,p})=>{
                             const s=p.signability;

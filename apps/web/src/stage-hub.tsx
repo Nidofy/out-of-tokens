@@ -60,7 +60,7 @@ type StageHubProps={
   }
   if(node&&!node.contains(document.activeElement))node.focus({preventScroll:true});
   const onWinKey=(e:KeyboardEvent)=>{
-   if(document.querySelector('dialog[open]:not(.stage-hub)'))return;
+   if(document.querySelector('dialog[open]:not(.stage-hub), .ui3-manga-overlay, .ui3-polaroid-overlay, .ui4-cinematic-theater, #ui3-smart-tooltip.is-open'))return;
    if(e.key==='Escape'){
     e.preventDefault();
     e.stopPropagation();

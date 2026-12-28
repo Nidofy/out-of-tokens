@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import type { GameView } from 'oot-platform';
 import { rigId } from './art/appearance.js';
@@ -114,45 +114,91 @@ export function NegotiationTheater({
      })
    : null;
 
+ useLayoutEffect(() => {
+  if (variant !== 'cinematic') return;
+  const el = hostRef.current as (HTMLDivElement & { showPopover?: () => void; hidePopover?: () => void }) | null;
+  if (!el) return;
+  try {
+   if (typeof el.showPopover === 'function') {
+    if (!el.matches(':popover-open')) el.showPopover();
+   }
+  } catch {
+   // Fallback to fixed viewport layer when Popover API is unavailable.
+  }
+  return () => {
+   try {
+    if (typeof el.hidePopover === 'function' && el.matches(':popover-open')) el.hidePopover();
+   } catch {
+    // Ignore cleanup errors on detached nodes.
+   }
+  };
+ }, [variant]);
+
  useEffect(() => {
   if (variant !== 'cinematic') return;
   const root = hostRef.current;
+  const previousFocus = document.activeElement as HTMLElement | null;
   const firstBtn = root?.querySelector<HTMLElement>('.ui3-theater-opt:not(:disabled), button:not(:disabled)');
   (firstBtn ?? root)?.focus({ preventScroll: true });
 
   const onKey = (e: KeyboardEvent) => {
+   if (document.querySelector('#ui3-smart-tooltip.is-open') && e.key === 'Escape') return;
    if (e.key === 'Escape' && cbRef.current.onClose) {
     e.preventDefault();
     e.stopPropagation();
+    e.stopImmediatePropagation();
     cbRef.current.onClose();
     return;
    }
-   if (/^[1-4]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+   if (/^[1-4]$/.test(e.key) && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const targetTag = (e.target as HTMLElement | null)?.tagName;
+    if (targetTag === 'INPUT' || targetTag === 'TEXTAREA') return;
     const idx = Number(e.key) - 1;
     const opt = cbRef.current.options[idx];
-    if (opt && !opt.disabled) {
+    if (opt) {
      e.preventDefault();
      e.stopPropagation();
-     opt.onSelect();
+     e.stopImmediatePropagation();
+     setHoveredOptionId(opt.id);
+     const btns = root?.querySelectorAll<HTMLButtonElement>('.ui3-theater-opt');
+     const btn = btns?.[idx];
+     if (btn) {
+      btn.scrollIntoView?.({ block: 'nearest' });
+      if (!btn.disabled) btn.focus({ preventScroll: true });
+     }
      return;
     }
    }
+   if ((e.key === 'Enter' || e.key === ' ') && e.repeat) {
+    e.preventDefault();
+    e.stopPropagation();
+    return;
+   }
    if (e.key === 'Tab' && root) {
-    const focusables = Array.from(root.querySelectorAll<HTMLElement>('button:not(:disabled), [tabindex]:not([tabindex="-1"])'));
+    const focusables = Array.from(root.querySelectorAll<HTMLElement>('button:not(:disabled), summary, [tabindex]:not([tabindex="-1"])')).filter(
+     el => el.getClientRects().length > 0
+    );
     if (focusables.length === 0) return;
     const first = focusables[0]!;
     const last = focusables[focusables.length - 1]!;
-    if (e.shiftKey && document.activeElement === first) {
+    if (e.shiftKey && (document.activeElement === first || !root.contains(document.activeElement))) {
      e.preventDefault();
      last.focus({ preventScroll: true });
-    } else if (!e.shiftKey && document.activeElement === last) {
+    } else if (!e.shiftKey && (document.activeElement === last || !root.contains(document.activeElement))) {
      e.preventDefault();
      first.focus({ preventScroll: true });
     }
    }
   };
   window.addEventListener('keydown', onKey, true);
-  return () => window.removeEventListener('keydown', onKey, true);
+  return () => {
+   window.removeEventListener('keydown', onKey, true);
+   requestAnimationFrame(() => {
+    if (previousFocus?.isConnected && !previousFocus.closest('[inert],[hidden],dialog:not([open])')) {
+     previousFocus.focus({ preventScroll: true });
+    }
+   });
+  };
  }, [variant]);
 
  const renderClientEmblem = () =>
@@ -185,6 +231,12 @@ export function NegotiationTheater({
      note: opt.tipNote
     })}
     onClick={opt.onSelect}
+    onKeyDown={e => {
+     if ((e.key === 'Enter' || e.key === ' ') && e.repeat) {
+      e.preventDefault();
+      e.stopPropagation();
+     }
+    }}
    >
     <span class="ui3-theater-opt-line">
      {bladeStyle && <kbd class="ui4-blade-hotkey">{idx + 1}</kbd>}
@@ -205,6 +257,7 @@ export function NegotiationTheater({
     role="dialog"
     aria-modal="true"
     aria-label={title ?? leftSpeakerName}
+    {...({ popover: 'manual' } as Record<string, string>)}
    >
     {backdropSrc && (
      <img
@@ -223,7 +276,7 @@ export function NegotiationTheater({
      </span>
      <div class="ui4-letterbox-right">
       <span class="ui4-letterbox-hint">
-       {tr('悬停或按 1–4 预演神态与条款', 'Hover or press 1–4 to preview')}
+       {tr('按 1–4 预演神态与条款 · Enter 或点击确认', 'Press 1–4 to preview · Enter or click to confirm')}
       </span>
       {onClose && (
        <button type="button" class="ui4-letterbox-close" onClick={onClose}>

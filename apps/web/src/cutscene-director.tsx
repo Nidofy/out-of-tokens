@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { GameView } from 'oot-platform';
 import { rigId } from './art/appearance.js';
 import {
@@ -12,17 +12,36 @@ import type {
 } from './cutscene-scripts.js';
 import { GameGlyph, MangaCenterProp, MangaSfxBurst } from './game-glyphs.js';
 
-function prefersReducedMotion(): boolean {
- if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
- return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function isReducedMotionNow(stillProp: boolean): boolean {
+ if (stillProp) return true;
+ if (typeof document !== 'undefined' && document.documentElement.dataset.motion === 'still') return true;
+ if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ }
+ return false;
+}
+
+function syncTopLayerModal(
+ el: HTMLDialogElement | null,
+ open: boolean
+): void {
+ if (!el) return;
+ try {
+  if (open && typeof el.showModal === 'function') {
+   if (!el.open) el.showModal();
+  } else if (!open && typeof el.close === 'function' && el.open) {
+   el.close();
+  }
+ } catch {
+  // Fallback cleanly in SSR/probe environments without native dialog modal stack.
+ }
 }
 
 /**
  * Three-Tier Non-Text Cutscene & Manga Theater Director (`CutsceneDirector`):
- * 1. `-12°` Slash `Cut-In` (`1.55s`, `pointer-events: none`, zero blocking)
- * 2. 3-Panel Dynamic Halftone Manga (`0ms -> 380ms -> 760ms` panel slam + SFX stickers + shake;
- *    instant static 3-panel card with zero shake in `?motion=still` / `prefers-reduced-motion`)
- * 3. Two-Shot Stop-Motion Polaroid Snapshots (meals / gifts / tea / duo / Metro contract signing)
+ * 1. `-12°` Slash `Cut-In` (`1.55s` normal / `1.1s` still, stable timer unaffected by parent re-renders)
+ * 2. 3-Panel Dynamic Halftone Manga (`#top-layer` popover modal, panel click-to-advance/close, focus trap & 1-layer Escape)
+ * 3. Two-Shot Stop-Motion Polaroid Snapshots (`#top-layer` popover so it renders above native `<dialog>` modals like Silicon Metro)
  * 4. Mini corner recall toast when an already-seen Easter egg triggers again
  */
 export function CutsceneDirector({
@@ -53,16 +72,44 @@ export function CutsceneDirector({
  onDismissToast: () => void;
 }) {
  const tr = (zh: string, en: string) => (english ? en : zh);
- const staticMode = still || prefersReducedMotion();
+ const staticMode = isReducedMotionNow(still);
  const [visiblePanels, setVisiblePanels] = useState<number>(3);
  const [shaking, setShaking] = useState(false);
  const [visibleShots, setVisibleShots] = useState<number>(2);
 
+ const mangaOverlayRef = useRef<HTMLDialogElement>(null);
+ const mangaCloseRef = useRef<HTMLButtonElement>(null);
+ const polaroidOverlayRef = useRef<HTMLDialogElement>(null);
+
+ const cbRef = useRef({
+  onDismissCutIn,
+  onDismissManga,
+  onDismissPolaroid,
+  onOpenMangaFromToast,
+  onDismissToast
+ });
+ cbRef.current = {
+  onDismissCutIn,
+  onDismissManga,
+  onDismissPolaroid,
+  onOpenMangaFromToast,
+  onDismissToast
+ };
+
+ // Stable Cut-In dismissal timer: keyed strictly on `[activeCutIn?.id, staticMode]` (#08)
  useEffect(() => {
   if (!activeCutIn) return;
-  const t = window.setTimeout(onDismissCutIn, staticMode ? 1200 : 1580);
+  const durationMs = staticMode ? 1100 : 1550;
+  const t = window.setTimeout(() => cbRef.current.onDismissCutIn(), durationMs);
   return () => window.clearTimeout(t);
- }, [activeCutIn?.id, staticMode, onDismissCutIn]);
+ }, [activeCutIn?.id, staticMode]);
+
+ // 3-Panel Manga progression + top-layer modal promotion
+ useLayoutEffect(() => {
+  const el = mangaOverlayRef.current;
+  syncTopLayerModal(el, !!activeManga);
+  return () => syncTopLayerModal(el, false);
+ }, [activeManga?.id]);
 
  useEffect(() => {
   if (!activeManga) {
@@ -75,8 +122,8 @@ export function CutsceneDirector({
    return;
   }
   setVisiblePanels(1);
-  const t2 = window.setTimeout(() => setVisiblePanels(2), 380);
-  const t3 = window.setTimeout(() => setVisiblePanels(3), 780);
+  const t2 = window.setTimeout(() => setVisiblePanels(2), 360);
+  const t3 = window.setTimeout(() => setVisiblePanels(3), 740);
   let tShake: number | null = null;
   let tShakeEnd: number | null = null;
   if (activeManga.shakeAtMs > 0) {
@@ -93,42 +140,91 @@ export function CutsceneDirector({
   };
  }, [activeManga?.id, staticMode]);
 
+ // Two-Shot Polaroid progression + `#top-layer` modal promotion above CityDesk `<dialog>` (#12)
+ useLayoutEffect(() => {
+  const el = polaroidOverlayRef.current;
+  syncTopLayerModal(el, !!activePolaroid);
+  return () => syncTopLayerModal(el, false);
+ }, [activePolaroid?.entryId]);
+
  useEffect(() => {
   if (!activePolaroid) return;
   if (staticMode) {
    setVisibleShots(2);
-  } else {
-   setVisibleShots(1);
-   const t2 = window.setTimeout(() => setVisibleShots(2), 320);
-   const tAuto = window.setTimeout(onDismissPolaroid, 2100);
-   return () => {
-    window.clearTimeout(t2);
-    window.clearTimeout(tAuto);
-   };
+   const tStatic = window.setTimeout(() => cbRef.current.onDismissPolaroid(), 1750);
+   return () => window.clearTimeout(tStatic);
   }
-  const tStatic = window.setTimeout(onDismissPolaroid, 1800);
-  return () => window.clearTimeout(tStatic);
- }, [activePolaroid?.entryId, staticMode, onDismissPolaroid]);
+  setVisibleShots(1);
+  const t2 = window.setTimeout(() => setVisibleShots(2), 320);
+  const tAuto = window.setTimeout(() => cbRef.current.onDismissPolaroid(), 2200);
+  return () => {
+   window.clearTimeout(t2);
+   window.clearTimeout(tAuto);
+  };
+ }, [activePolaroid?.entryId, staticMode]);
 
  useEffect(() => {
   if (!miniToast) return;
-  const t = window.setTimeout(onDismissToast, 2200);
+  const t = window.setTimeout(() => cbRef.current.onDismissToast(), 2200);
   return () => window.clearTimeout(t);
- }, [miniToast?.id, onDismissToast]);
+ }, [miniToast?.id]);
 
+ // Modal focus trap + single-layer Escape dismissal for Manga & Polaroids (#14)
  useEffect(() => {
   if (!activeManga && !activePolaroid) return;
+  const previousFocus = document.activeElement as HTMLElement | null;
+  if (activeManga) {
+   requestAnimationFrame(() => mangaCloseRef.current?.focus({ preventScroll: true }));
+  }
+
   const onKey = (e: KeyboardEvent) => {
    if (e.key === 'Escape') {
     e.preventDefault();
     e.stopPropagation();
-    if (activeManga) onDismissManga();
-    else if (activePolaroid) onDismissPolaroid();
+    e.stopImmediatePropagation();
+    if (activeManga) cbRef.current.onDismissManga();
+    else if (activePolaroid) cbRef.current.onDismissPolaroid();
+    return;
+   }
+   if (e.key === 'Tab' && activeManga && mangaOverlayRef.current) {
+    const focusables = Array.from(
+     mangaOverlayRef.current.querySelectorAll<HTMLElement>('button:not(:disabled), [tabindex]:not([tabindex="-1"])')
+    );
+    if (focusables.length === 0) {
+     e.preventDefault();
+     return;
+    }
+    const first = focusables[0]!;
+    const last = focusables[focusables.length - 1]!;
+    if (e.shiftKey && (document.activeElement === first || !mangaOverlayRef.current.contains(document.activeElement))) {
+     e.preventDefault();
+     e.stopPropagation();
+     last.focus({ preventScroll: true });
+    } else if (!e.shiftKey && (document.activeElement === last || !mangaOverlayRef.current.contains(document.activeElement))) {
+     e.preventDefault();
+     e.stopPropagation();
+     first.focus({ preventScroll: true });
+    }
    }
   };
   window.addEventListener('keydown', onKey, true);
-  return () => window.removeEventListener('keydown', onKey, true);
- }, [activeManga, activePolaroid, onDismissManga, onDismissPolaroid]);
+  return () => {
+   window.removeEventListener('keydown', onKey, true);
+   requestAnimationFrame(() => {
+    if (previousFocus?.isConnected && !previousFocus.closest('[inert],[hidden],dialog:not([open])')) {
+     previousFocus.focus({ preventScroll: true });
+    }
+   });
+  };
+ }, [activeManga?.id, activePolaroid?.entryId]);
+
+ const handleMangaStageClick = () => {
+  if (!staticMode && visiblePanels < 3) {
+   setVisiblePanels(3);
+   return;
+  }
+  cbRef.current.onDismissManga();
+ };
 
  return (
   <>
@@ -173,22 +269,40 @@ export function CutsceneDirector({
 
    {/* Tier 2: 3-Panel Dynamic Stop-Motion Halftone Manga */}
    {activeManga && (
-    <div
+    <dialog
+     ref={mangaOverlayRef}
      class={`ui3-manga-overlay${shaking && !staticMode ? ' is-shaking' : ''}${staticMode ? ' is-still' : ''}`}
      data-manga={activeManga.id}
      data-still={staticMode ? 'true' : 'false'}
-     role="dialog"
-     aria-modal="true"
      aria-label={tr(activeManga.titleZh, activeManga.titleEn)}
-     onClick={onDismissManga}
+     onCancel={e => {
+      e.preventDefault();
+      e.stopPropagation();
+      cbRef.current.onDismissManga();
+     }}
+     onClick={() => cbRef.current.onDismissManga()}
     >
-     <div class="ui3-manga-stage" onClick={e => e.stopPropagation()}>
+     <div
+      class="ui3-manga-stage"
+      onClick={e => {
+       e.stopPropagation();
+       handleMangaStageClick();
+      }}
+     >
       <header class="ui3-manga-head">
        <div class="ui3-manga-title-wrap">
         <span class="ui3-manga-tag">{tr(activeManga.tagZh, activeManga.tagEn)}</span>
         <h3>{tr(activeManga.titleZh, activeManga.titleEn)}</h3>
        </div>
-       <button type="button" class="ui3-manga-close" onClick={onDismissManga}>
+       <button
+        ref={mangaCloseRef}
+        type="button"
+        class="ui3-manga-close"
+        onClick={e => {
+         e.stopPropagation();
+         cbRef.current.onDismissManga();
+        }}
+       >
         ✕ {tr('点击任意处继续', 'Click anywhere to continue')}
        </button>
       </header>
@@ -199,7 +313,7 @@ export function CutsceneDirector({
         return (
          <article
           key={idx}
-          class={`ui3-manga-panel${shown ? ' is-shown' : ' is-pending'} tone-${panel.tone ?? 'light'}`}
+          class={`ui3-manga-panel is-p${idx}${shown ? ' is-shown' : ' is-pending'} tone-${panel.tone ?? 'light'}`}
           data-panel-index={idx + 1}
          >
           <div class="ui3-manga-panel-top">
@@ -262,15 +376,22 @@ export function CutsceneDirector({
        })}
       </div>
      </div>
-    </div>
+    </dialog>
    )}
 
    {/* Tier 3: Stop-Motion Two-Shot Polaroid Snapshots */}
    {activePolaroid && (
-    <div
+    <dialog
+     ref={polaroidOverlayRef}
      class={`ui3-polaroid-overlay${staticMode ? ' is-still' : ''}`}
      data-polaroid={activePolaroid.entryId}
-     onClick={onDismissPolaroid}
+     aria-label={tr('工坊拍立得纪念照', 'Studio Polaroid Snapshot')}
+     onCancel={e => {
+      e.preventDefault();
+      e.stopPropagation();
+      cbRef.current.onDismissPolaroid();
+     }}
+     onClick={() => cbRef.current.onDismissPolaroid()}
     >
      <div class="ui3-polaroid-stage">
       {activePolaroid.shots.map((shot, idx) => {
@@ -297,7 +418,7 @@ export function CutsceneDirector({
        );
       })}
      </div>
-    </div>
+    </dialog>
    )}
 
    {/* Anti-fatigue corner mini-toast for repeat Easter eggs */}
@@ -306,12 +427,12 @@ export function CutsceneDirector({
      type="button"
      class="ui3-manga-minitoast"
      onClick={() => {
-      onDismissToast();
-      onOpenMangaFromToast(miniToast);
+      cbRef.current.onDismissToast();
+      cbRef.current.onOpenMangaFromToast(miniToast);
      }}
     >
-     <span><GameGlyph name="clapper" size={15} /> {tr(miniToast.titleZh, miniToast.titleEn)}</span>
-     <small>{tr('回看 ▶', 'Replay ▶')}</small>
+     <GameGlyph name="clapper" size={15} />
+     <span>{tr(miniToast.titleZh, miniToast.titleEn)} · {tr('重温漫画', 'Replay')}</span>
     </button>
    )}
   </>

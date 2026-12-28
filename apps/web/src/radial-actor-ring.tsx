@@ -85,8 +85,8 @@ export function RadialActorRing({
   ? !locked && !lifeBusy && sameScene && view.cash >= 30
   : !!quickGift && !locked && !lifeBusy && sameScene && !giftedIds.includes(quickGift.id) && view.cash >= quickGift.cost;
 
- const cx = anchor?.visible ? Math.max(96, Math.min(window.innerWidth - 96, anchor.x)) : Math.round(window.innerWidth * 0.46);
- const cy = anchor?.visible ? Math.max(110, Math.min(window.innerHeight - 130, anchor.y - 8)) : Math.round(window.innerHeight * 0.48);
+ const cx = anchor?.visible ? Math.max(118, Math.min(window.innerWidth - 118, anchor.x)) : Math.round(window.innerWidth * 0.46);
+ const cy = anchor?.visible ? Math.max(118, Math.min(window.innerHeight - 138, anchor.y - 8)) : Math.round(window.innerHeight * 0.48);
 
  return (
   <div class="ui3-radial-backdrop" onClick={onClose}>
@@ -97,6 +97,7 @@ export function RadialActorRing({
     style={{ left: `${cx}px`, top: `${cy}px` }}
     onClick={e => e.stopPropagation()}
    >
+    <span class="ui4-radial-actor-pill" aria-hidden="true">{actorName}</span>
     <button
      type="button"
      class="ui3-radial-btn is-chat"
@@ -117,7 +118,8 @@ export function RadialActorRing({
       onChat(actorId);
      }}
     >
-     <GameGlyph name="chat-letter" size={22} />
+     <GameGlyph name="chat-letter" size={20} />
+     <small class="ui4-radial-label">{tr('寒暄', 'Chat')}</small>
     </button>
 
     <button
@@ -161,7 +163,8 @@ export function RadialActorRing({
       else if (quickGift) onGift(actorId, quickGift);
      }}
     >
-     <GameGlyph name="bento" size={22} />
+     <GameGlyph name="bento" size={20} />
+     <small class="ui4-radial-label">{canDirectMeal ? tr('热餐', 'Meal') : tr('心意', 'Gift')}</small>
     </button>
 
     <button
@@ -180,7 +183,8 @@ export function RadialActorRing({
       onOpenStage(actorId);
      }}
     >
-     <GameGlyph name="stage-prism" size={22} />
+     <GameGlyph name="stage-prism" size={20} />
+     <small class="ui4-radial-label">{tr('档案', 'Stage')}</small>
     </button>
    </div>
   </div>

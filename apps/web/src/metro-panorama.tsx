@@ -21,12 +21,15 @@ interface LandmarkAnchor {
  roofColor: string;
 }
 
-const ORG_LANDMARKS: Readonly<Record<string, LandmarkAnchor>> = Object.fromEntries(
- Object.entries(SILICON_METRO_MAP_PINS).map(([id, pin]) => [
-  id,
-  { xPct: Math.round(pin.x * 100), yPct: Math.round(pin.y * 100), roofColor: pin.roofColor }
- ])
-);
+const ORG_LANDMARKS: Readonly<Record<string, LandmarkAnchor>> = {
+ ...Object.fromEntries(
+  Object.entries(SILICON_METRO_MAP_PINS).map(([id, pin]) => [
+   id,
+   { xPct: Math.round(pin.x * 100), yPct: Math.round(pin.y * 100), roofColor: pin.roofColor }
+  ])
+ ),
+ collective: { xPct: 58, yPct: 48, roofColor: '#5c8a6b' }
+};
 
 /**
  * Resolves the live standing/working Chibi sprite for a teammate deployed on field scouting in Silicon Metro.
@@ -249,10 +252,11 @@ export function MetroPanorama({
       tipLines.push(tr('✦ 排期满载，下周可能流出救火分包机会！', '✦ Fully booked—may spill over a rescue subcontract!'));
      }
 
+     const warmNightLit = isNight && (!!primaryTender || hotRival);
      return (
       <div
        key={org.orgId}
-       class={`ui3-landmark-node${primaryTender ? ' has-tender' : ''}${hotRival ? ' is-hot-rival' : ''}`}
+       class={`ui3-landmark-node${primaryTender ? ' has-tender' : ''}${hotRival ? ' is-hot-rival' : ''}${warmNightLit ? ' is-warm-lit' : ''}`}
        style={{ left: `${pos.xPct}%`, top: `${pos.yPct}%` }}
       >
        {primaryTender && (
@@ -275,13 +279,6 @@ export function MetroPanorama({
        {hotRival && (
         <span class="ui3-chimney-smoke" aria-hidden="true">
          <GameGlyph name="smoke" size={16} />
-        </span>
-       )}
-
-       {isNight && (primaryTender || hotRival) && (
-        <span class="ui4-metro-warm-windows" aria-hidden="true">
-         <i />
-         <i />
         </span>
        )}
 
@@ -320,7 +317,13 @@ export function MetroPanorama({
          else onSwitchToList();
         }}
        >
-        {emblem && <img class="ui3-landmark-emblem" src={emblem} alt="" />}
+        {emblem ? (
+         <img class="ui3-landmark-emblem" src={emblem} alt="" />
+        ) : (
+         <span class="ui3-landmark-emblem is-crest" aria-hidden="true">
+          <GameGlyph name={isRival ? 'flame' : 'team'} size={18} />
+         </span>
+        )}
         <div class="ui3-landmark-body">
          <b>{labelFor(org.orgId)}</b>
          <small>

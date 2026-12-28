@@ -830,7 +830,7 @@ export function deriveCutsceneFromTransition(
    return { type: 'cutin', payload: buildStandardCutIn('sol_blitz', nextView, runner, nextJob.handover.speedup) };
   }
   const deepId = teamIds.find(id => id === 'bluewhale' || id === 'bluewhale_flash');
-  if (deepId && (nextJob.qualityBonus > prevJob.qualityBonus || hash(`aha:${nextJob.id}`) % 5 === 0)) {
+  if (deepId && nextJob.qualityBonus > prevJob.qualityBonus) {
    return { type: 'cutin', payload: buildStandardCutIn('deepseek_aha', nextView, deepId) };
   }
   const fastId = teamIds.find(id => ['gpt_sol', 'gemini_neon', 'mistral', 'mistral_large'].includes(id));

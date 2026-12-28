@@ -57,6 +57,7 @@ export interface StageSynergyAnchor {
 export interface StageOverlayMeta {
  board:{x:number;y:number;visible:boolean}|null;
  synergies:StageSynergyAnchor[];
+ hoveredActor?:{id:string;x:number;y:number}|null|undefined;
 }
 
 export interface SceneWalkerSpawnState extends WorkstationMotionState {
@@ -184,7 +185,21 @@ export function computeStageCamera(
  layout=false
 ){
  const base=officeCamera(width,height,layout?'overview':zone,focus,layout?1:zoom,layout?defaultCameraPan:pan,chapter);
- if(!drawerOpen||layout||focus||zone!=='overview'||width<680)return base;
+ if(!drawerOpen||layout||focus||zone!=='overview')return base;
+ if(width<680){
+  // Mobile portrait (<680px): bottom 54dvh drawer covers lower screen; lift camera so working desks & teammates center in top window
+  const px=Number.isFinite(pan?.x)?pan.x:0;
+  const py=Number.isFinite(pan?.y)?pan.y:0;
+  const minX=width-1920*base.scale;
+  const minY=height-1080*base.scale-Math.round(height*0.30);
+  const clamp=(n:number,min:number)=>Math.max(min,Math.min(0,n));
+  return {
+   scale:base.scale,
+   x:clamp(base.x+px,minX),
+   y:clamp(base.y-Math.round(height*0.24)+py,minY),
+   clip:base.clip
+  };
+ }
  const boostedScale=base.scale*1.105;
  const minX=width-1920*boostedScale;
  const minY=height-1080*boostedScale;
@@ -288,8 +303,8 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  world.sortableChildren=true;
  synergyLayer.zIndex=8;
  highlightRing.zIndex=12;
+ monitorLightLayer.zIndex=14;
  seasonParticleLayer.zIndex=16;
- monitorLightLayer.zIndex=2350;
  ambientLightLayer.zIndex=2400;
  seasonParticleLayer.eventMode='none';
  monitorLightLayer.eventMode='none';
@@ -298,7 +313,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  app.stage.addChild(world,labels);
 
  let latest:GameView|undefined,latestCapacity:Readonly<Record<string,CapacityExplanation>>|undefined,english=false,dead=false,paused=false,elapsed=0,zone:CameraZone='overview',zoom=1,pan:CameraPan=defaultCameraPan,size='',layout=false,lastScene='',layoutFocus:OfficeFocus=null,drawerOpen=false,highlightActorId:string|null=null,radialActorId:string|null=null,alwaysShowNameplates=false,pointerHoveredActorId:string|null=null,altPeek=false,gestureMoved=false,suppressTapUntil=0,pinchDist=0;
- let camDisplay:CameraTargetValues|null=null,camBypass=true,syncedOnce=false,syncQueued=false,pulseTimer=0,pulseTarget:{x:number;y:number}|null=null,lastAnchorEmit=0,anchorDirty=true;
+ let camDisplay:CameraTargetValues|null=null,camBypass=true,syncedOnce=false,syncQueued=false,pulseTimer=0,pulseTarget:{x:number;y:number}|null=null,lastAnchorEmit=0,anchorDirty=true,lastStageMetaKey='';
  const inputAbort=new AbortController(),sig={signal:inputAbort.signal},pointers=new Map<number,{startX:number;startY:number;x:number;y:number}>();
  const fixed=visualReviewEnabled?Number(new URLSearchParams(location.search).get('animation-time')??NaN):NaN;
  let lastPresence='';
@@ -488,28 +503,35 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   const reservedByItem=new Map<string,string>();
   for(const [actorId,r] of Object.entries(v.office.reservations))reservedByItem.set(r.item,actorId);
 
-  // 1. Dual-coder row adjacency golden Bezier arcs (+6% synergy)
-  const dualDesks=items
-   .filter(i=>i.kind==='dual-coder'&&i.slot!.startsWith('work-'))
-   .map(i=>{
-    const idx=Number(i.slot!.slice(5))-1;
-    return {item:i,row:Math.floor(idx/4),col:idx%4,pt:slotPoint(i.slot!,chapter)};
-   })
-   .sort((a,b)=>a.row-b.row||a.col-b.col);
+  // 1. Dual-coder row adjacency golden Bezier arcs (+6% synergy — matches `office.ts` `stationDetail`: requires `v.campaign.studio`, same job, non-stalled)
+  const hasStudioRules=!!v.campaign?.studio;
+  const stalledSet=new Set(v.possibleStops);
+  const dualDesks=hasStudioRules
+   ?items
+     .filter(i=>i.kind==='dual-coder'&&i.slot!.startsWith('work-'))
+     .map(i=>{
+      const idx=Number(i.slot!.slice(5))-1;
+      return {item:i,row:Math.floor(idx/4),col:idx%4,pt:slotPoint(i.slot!,chapter)};
+     })
+     .sort((a,b)=>a.row-b.row||a.col-b.col)
+   :[];
   for(let idx=0;idx<dualDesks.length-1;idx++){
    const cur=dualDesks[idx]!,nxt=dualDesks[idx+1]!;
    if(cur.row===nxt.row&&nxt.col-cur.col===1){
     const occA=reservedByItem.get(cur.item.id),occB=reservedByItem.get(nxt.item.id);
-    const bothActive=!!occA&&!!occB;
+    const resA=occA?v.office.reservations[occA]:undefined;
+    const resB=occB?v.office.reservations[occB]:undefined;
+    const sameJob=!!resA&&!!resB&&resA.job===resB.job;
+    const bothActive=!!occA&&!!occB&&sameJob&&!stalledSet.has(occA)&&!stalledSet.has(occB);
     const p0x=cur.pt.x+32,p0y=cur.pt.y+6,p2x=nxt.pt.x-32,p2y=nxt.pt.y+6;
     const midX=(cur.pt.x+nxt.pt.x)/2,midY=cur.pt.y+28;
     synergyLayer
      .moveTo(p0x,p0y)
      .quadraticCurveTo(midX,midY,p2x,p2y)
-     .stroke({color:0xfbbf24,width:bothActive?3.4:2,alpha:bothActive?0.72:0.32});
+     .stroke({color:0xfbbf24,width:bothActive?3.4:2,alpha:bothActive?0.72:0.26});
     const pulseT=still?0.5:((animTime*0.52+idx*0.33)%1);
     const bead=quadPoint(p0x,p0y,midX,midY,p2x,p2y,pulseT);
-    synergyLayer.circle(bead.x,bead.y,bothActive?5.5:3.8).fill({color:0xfef08a,alpha:bothActive?0.94:0.45});
+    synergyLayer.circle(bead.x,bead.y,bothActive?5.5:3.6).fill({color:0xfef08a,alpha:bothActive?0.94:0.38});
     const pairLabel=bothActive
      ?`${names[occA!]??occA} × ${names[occB!]??occB}`
      :`#${cur.item.slot!.slice(5)} × #${nxt.item.slot!.slice(5)}`;
@@ -519,28 +541,36 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
      wy:midY-8,
      kind:'pair',
      active:bothActive,
-     labelZh:'✦ +6%',
-     labelEn:'✦ +6%',
+     labelZh:bothActive?'✦ +6%':'◇ 联排席',
+     labelEn:bothActive?'✦ +6%':'◇ Pair',
      titleZh:'双屏联排空间协同',
      titleEn:'Dual-Coder Row Synergy',
-     detailZh:`${pairLabel} · 同排相邻双屏工位产出额外 +6%`,
-     detailEn:`${pairLabel} · Adjacent dual-coder desks grant +6% output`
+     detailZh:bothActive
+      ?`${pairLabel} · 同单并肩在岗，双屏联排产出 +6% 已生效`
+      :`${pairLabel} · 需两名伙伴同单并肩执行方可激活 +6% 加成`,
+     detailEn:bothActive
+      ?`${pairLabel} · Working together on the same job (+6% active)`
+      :`${pairLabel} · Assign two teammates to the same job here for +6%`
     });
    }
   }
 
-  // 2. Server rack -> Column-4 desk thermal / GLM white-noise resonance arcs
-  const whiteNoiseSet=new Set(v.campaign?.studio?.whiteNoise??[]);
-  const noisyRacks=items.filter(i=>i.slot?.startsWith('server-')&&(i.kind==='gpu-rack'||(isLiquid(i.kind)&&whiteNoiseSet.has(i.id))));
-  if(noisyRacks.length>0){
-   const col4Desks=items.filter(i=>i.slot?.startsWith('work-')&&(Number(i.slot.slice(5))-1)%4===3);
+  // 2. Server rack -> Column-4 desk thermal / GLM white-noise resonance arcs (matches `office.ts` `soundSource` & `focus-pod` exclusion)
+  if(hasStudioRules){
+   const whiteNoiseSet=new Set(v.campaign?.studio?.whiteNoise??[]);
+   const col4Desks=items.filter(i=>i.slot?.startsWith('work-')&&i.kind!=='focus-pod'&&Number(i.slot.slice(5))%4===0);
    for(let idx=0;idx<col4Desks.length;idx++){
     const desk=col4Desks[idx]!;
+    const order=Number(desk.slot!.slice(5));
+    const targetServerSlot=order<=8?'server-1':'server-2';
+    const rack=items.find(x=>x.slot===targetServerSlot&&(x.kind==='gpu-rack'||(isLiquid(x.kind)&&whiteNoiseSet.has(x.id))));
+    if(!rack)continue;
     const occupant=reservedByItem.get(desk.id);
-    const isGlm=occupant==='glm'||occupant==='glm_air';
-    if(!isGlm&&!occupant)continue;
+    if(!occupant)continue;
+    const isGlm=occupant==='glm';
+    if(!isGlm&&rack.kind!=='gpu-rack')continue;
     const dPt=slotPoint(desk.slot!,chapter);
-    const rPt=slotPoint(noisyRacks[0]!.slot!,chapter);
+    const rPt=slotPoint(rack.slot!,chapter);
     const p0x=rPt.x-42,p0y=rPt.y-8,p2x=dPt.x+42,p2y=dPt.y-4;
     const midX=(dPt.x+rPt.x)/2,midY=(dPt.y+rPt.y)/2-24;
     synergyLayer
@@ -553,19 +583,19 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
     if(isGlm){
      synergyLayer.circle(dPt.x,dPt.y+6,42).stroke({color:0xc084fc,width:2,alpha:0.52});
     }
-    const occName=names[occupant!]??occupant!;
+    const occName=names[occupant]??occupant;
     rawSynergyPoints.push({
      id:`rack:${desk.slot}`,
      wx:midX,
      wy:midY-6,
      kind:isGlm?'whitenoise':'thermal',
-     active:true,
+     active:!stalledSet.has(occupant),
      labelZh:isGlm?'♪ +5%':'! 热噪',
      labelEn:isGlm?'♪ +5%':'! Heat',
      titleZh:isGlm?'机柜白噪音心流结界':'机柜风道热噪区',
      titleEn:isGlm?'White-Noise Flow Resonance':'Rack Exhaust Thermal Zone',
-     detailZh:isGlm?`${occName} 免疫第 4 列风噪压力并反获 +5% 产出加成`:`${occName} 位于第 4 列机柜旁，每班承受 +3 热噪压力`,
-     detailEn:isGlm?`${occName} is stress-immune to rack hum and gains +5% output`:`${occName} sits in Col 4 near rack exhaust (+3 shift stress)`
+     detailZh:isGlm?`${occName} 免疫第 4 列风噪压力并反获 +5% 产出加成`:`${occName} 位于第 4 列风冷机柜旁，每班承受 +3 热噪压力`,
+     detailEn:isGlm?`${occName} is stress-immune to rack hum and gains +5% output`:`${occName} sits in Col 4 near air-cooled rack (+3 shift stress)`
     });
    }
   }
@@ -906,12 +936,12 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    if(obj.frontSprite)obj.frontSprite.tint=finalTint;
    if(!layout&&deskLight.monitorGlowColor!==null&&deskLight.monitorGlowAlpha>0){
     const pt=slotPoint(obj.slot,chapterNow);
-    monitorLightLayer
-     .ellipse(pt.x,pt.y-92,68,46)
-     .fill({color:deskLight.monitorGlowColor,alpha:deskLight.monitorGlowAlpha});
-    monitorLightLayer
-     .ellipse(pt.x,pt.y-96,38,24)
-     .fill({color:0xffffff,alpha:deskLight.monitorGlowAlpha*0.42});
+    // Feathered 4-ring floor/desk ambient pool underneath characters (`zIndex = 14`), never painting solid ovals over faces
+    for(const [rx,ry,alphaMul] of [[104,44,0.22],[78,32,0.30],[54,22,0.40],[34,14,0.48]] as const){
+     monitorLightLayer
+      .ellipse(pt.x,pt.y-12,rx,ry)
+      .fill({color:deskLight.monitorGlowColor,alpha:deskLight.monitorGlowAlpha*alphaMul});
+    }
    }
    if(!legacyFurn){
     obj.fx.update({
@@ -979,7 +1009,24 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
       detailEn:sp.detailEn
      }];
     });
-    onStageMeta({board,synergies});
+    let hoveredActor:{id:string;x:number;y:number}|null=null;
+    if(!layout&&pointerHoveredActorId){
+     const hw=walkers.get(pointerHoveredActorId);
+     if(hw&&hw.root.visible&&hw.root.renderable&&!outside.includes(hw.id)){
+      const sitY=sitOffsets.get(hw.id)??(hw.zone==='work'?-48*hw.arrived:0);
+      const head=hw.rig?hw.rig.getHeadAnchorOffset(hw.height,sitY):{x:0,y:sitY-hw.height};
+      hoveredActor={
+       id:hw.id,
+       x:Math.round(Math.max(88,Math.min(app.screen.width-88,activeCam.x+(hw.x+head.x)*activeCam.scale))),
+       y:Math.round(Math.max(64,Math.min(app.screen.height-96,activeCam.y+(hw.y+head.y)*activeCam.scale)))
+      };
+     }
+    }
+    const nextMetaKey=`${board?`${board.x},${board.y},${board.visible?1:0}`:'none'}|${synergies.map(s=>`${s.id}:${s.x},${s.y}:${s.active?1:0}:${s.kind}`).join(';')}|${hoveredActor?`${hoveredActor.id}:${hoveredActor.x},${hoveredActor.y}`:'none'}`;
+    if(nextMetaKey!==lastStageMetaKey){
+     lastStageMetaKey=nextMetaKey;
+     onStageMeta({board,synergies,hoveredActor});
+    }
    }
   }
  }

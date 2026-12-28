@@ -90,35 +90,53 @@ export function JournalHub({
      ))}
     </div>
    )}
-   <div class="ui4-journal-book-shell">
+   <div class="ui4-journal-book-shell" data-two-page={tab==='chronicle'||tab==='ledger'||tab==='expedition'?'true':'false'}>
     <i class="ui4-book-spine" aria-hidden="true"/>
     <div class="ui4-book-spread" data-journal-tab={tab}>
 
    {tab==='chronicle'&&(
-    <div class="ui2-chronicle">
-     {openArena&&view.arena&&<button type="button" class="arena-invite" data-arena-journal onClick={openArena}>
-      <strong>{tr('喵喵算法擂台','Meow Arena')}</strong>
-      <span>{tr('荣誉柜','Honors')} · {view.arena.rating} BT　›</span>
-     </button>}
-     <CareerBook view={view} english={english} open={openActor}/>
-     {view.campaign?.libraryStamp&&<article class="ui2-card m7-journal ui4-library-stamp-card">
-      <img class="ui4-crooked-stamp-art is-stamped" src="./art/m7-expansion/souvenirs/souvenir-crooked_date_stamp.webp" alt=""/>
-      <div>
-       <b>▧ {tr('盖歪的借书日期章','A crooked date stamp')} · {formatCalendarSlot(view.campaign.libraryStamp.slot,english)}</b>
-       <p>{view.campaign.libraryStamp.remedy?tr('补好借阅系统后，孩子终于借到了那本书。','After the repair, the child finally borrowed the book.'):tr('关门前最后一分钟，她借到了人生第一本科幻书。','One minute before closing, she borrowed her first science fiction book.')}</p>
-       <small>{tr('店长在回信里夹了一枚盖歪的日期章。','The shopkeeper tucked a crooked date stamp into the thank-you note.')}</small>
+    <div class="ui2-chronicle ui4-chronicle-spread">
+     <div class="ui4-book-page is-left">
+      {openArena&&view.arena&&<button type="button" class="arena-invite" data-arena-journal onClick={openArena}>
+       <strong>{tr('喵喵算法擂台','Meow Arena')}</strong>
+       <span>{tr('荣誉柜','Honors')} · {view.arena.rating} BT　›</span>
+      </button>}
+      <CareerBook view={view} english={english} open={openActor}/>
+      {view.campaign?.libraryStamp&&<article class="ui2-card m7-journal ui4-library-stamp-card">
+       <img class="ui4-crooked-stamp-art is-stamped" src="./art/m7-expansion/souvenirs/souvenir-crooked_date_stamp.webp" alt=""/>
+       <div>
+        <b>▧ {tr('盖歪的借书日期章','A crooked date stamp')} · {formatCalendarSlot(view.campaign.libraryStamp.slot,english)}</b>
+        <p>{view.campaign.libraryStamp.remedy?tr('补好借阅系统后，孩子终于借到了那本书。','After the repair, the child finally borrowed the book.'):tr('关门前最后一分钟，她借到了人生第一本科幻书。','One minute before closing, she borrowed her first science fiction book.')}</p>
+        <small>{tr('店长在回信里夹了一枚盖歪的日期章。','The shopkeeper tucked a crooked date stamp into the thank-you note.')}</small>
+       </div>
+      </article>}
+      {notes.length>0&&<details class="ui2-card m7-journal">
+       <summary>{tr('早会手记与灵感便签','Stand-up notes & ideas')} · {notes.length}</summary>
+       {notes.map(line=><p key={line}>{line}</p>)}
+      </details>}
+      <div class="ui2-finance-kpis">
+       <div class="ui2-kpi-card"><small>{tr('运营天数','Days active')}</small><b>{view.day}</b></div>
+       <div class="ui2-kpi-card"><small>{tr('创始人经验','Founder XP')}</small><b>{view.founderXP} XP</b></div>
+       <div class="ui2-kpi-card"><small>{tr('伙伴 / 已研技术','Team / Tech')}</small><b>{view.actors.length} / {p.software.length}</b></div>
+       <div class="ui2-kpi-card"><small>{tr('当前已交付','Delivered')}</small><b>{deliveredCount}</b></div>
       </div>
-     </article>}
-     {notes.length>0&&<details class="ui2-card m7-journal">
-      <summary>{tr('早会手记与灵感便签','Stand-up notes & ideas')} · {notes.length}</summary>
-      {notes.map(line=><p key={line}>{line}</p>)}
-     </details>}
-     <div class="ui2-finance-kpis">
-      <div class="ui2-kpi-card"><small>{tr('运营天数','Days active')}</small><b>{view.day}</b></div>
-      <div class="ui2-kpi-card"><small>{tr('创始人经验','Founder XP')}</small><b>{view.founderXP} XP</b></div>
-      <div class="ui2-kpi-card"><small>{tr('伙伴 / 已研技术','Team / Tech')}</small><b>{view.actors.length} / {p.software.length}</b></div>
-      <div class="ui2-kpi-card"><small>{tr('当前已交付','Delivered')}</small><b>{deliveredCount}</b></div>
+      <section class="ui2-card">
+       <h4>{tr('章节编年里程碑','Chapter timeline')}</h4>
+       <ol class="ui2-timeline">
+        {chapterTitles.map((title,idx)=>{
+         const done=p.completed.includes(idx),current=p.chapter===idx;
+         return <li key={idx} data-state={done?'done':current?'current':'locked'}>
+          <span class="ui2-timeline-badge">{done?<Icon name="check"/>:current?<Icon name="spark"/>:<Icon name="lock"/>}</span>
+          <div>
+           <b>{tr(`第 ${idx} 章 · ${title}`,`Chapter ${idx} · ${title}`)}</b>
+           <small>{done?tr('已达成','Completed'):current?tr('推进中','In progress'):tr('待解锁','Upcoming')}</small>
+          </div>
+         </li>;
+        })}
+       </ol>
+      </section>
      </div>
+     <div class="ui4-book-page is-right">
      {(()=>{
       const receipts=experienceView?.receipts??[];
       const hasPassed=receipts.some(r=>r.facts.some(f=>f.certainty==='certain'&&f.reason==='delivery-passed'));
@@ -192,21 +210,7 @@ export function JournalHub({
        </section>
       );
      })()}
-     <section class="ui2-card">
-      <h4>{tr('章节编年里程碑','Chapter timeline')}</h4>
-      <ol class="ui2-timeline">
-       {chapterTitles.map((title,idx)=>{
-        const done=p.completed.includes(idx),current=p.chapter===idx;
-        return <li key={idx} data-state={done?'done':current?'current':'locked'}>
-         <span class="ui2-timeline-badge">{done?<Icon name="check"/>:current?<Icon name="spark"/>:<Icon name="lock"/>}</span>
-         <div>
-          <b>{tr(`第 ${idx} 章 · ${title}`,`Chapter ${idx} · ${title}`)}</b>
-          <small>{done?tr('已达成','Completed'):current?tr('推进中','In progress'):tr('待解锁','Upcoming')}</small>
-         </div>
-        </li>;
-       })}
-      </ol>
-     </section>
+     </div>
     </div>
    )}
 
@@ -404,13 +408,13 @@ export function JournalHub({
           ?resolveComicExpressionArt(entry.partnerId,'happy')
           :entry.clientOrgId
            ?storyClientArt(({
-              'book-house':'bookshop',
-              'tea-chain':'tea',
-              'neighborhood-clinic':'clinic',
-              'transit-kiosk':'metro',
-              'civic-museum':'museum',
-              'port-logistics':'freight'
-             } as Record<string,Parameters<typeof storyClientArt>[0]>)[entry.clientOrgId]??'bookshop')
+              'book-house':'book-zhou',
+              'tea-chain':'tea-lin',
+              museum:'curator-su',
+              infra:'tech-yan',
+              commons:'oss-zhe',
+              launch:'vc-lu'
+             } as Record<string,Parameters<typeof storyClientArt>[0]>)[entry.clientOrgId]??'book-zhou')
            :null;
          return (
           <article key={entry.id} class="ui3-album-card ui4-polaroid-pin" data-seen="true">
@@ -460,7 +464,7 @@ export function JournalHub({
           </div>
           {onReplayManga&&(
            <button type="button" onClick={()=>onReplayManga(script)}>
-            ▶ {tr('放映三格漫画','Play 3-Panel Manga')}
+            ▶ {seen?tr('重温三格漫画','Replay 3-Panel Manga'):tr('预演三格分镜','Preview 3-Panel Manga')}
            </button>
           )}
          </article>

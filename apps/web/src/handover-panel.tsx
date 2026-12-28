@@ -4,7 +4,7 @@ import {rigId} from './art/appearance.js';
 import {resolveAvatarArt} from './art/portrait-resolver.js';
 import {names} from './presentation.js';
 import {resolveReasonCopy} from './experience-ui-copy.js';
-import {buildTipText,formatCalendarSlot} from './tooltip-copy.js';
+import {buildTipText,formatCalendarSlot,formatSlotDuration} from './tooltip-copy.js';
 import {GameGlyph} from './game-glyphs.js';
 import type {GameGlyphName} from './game-glyphs.js';
 import type {WorkbenchProps} from './commission-workbench.js';
@@ -18,6 +18,7 @@ type Props=Pick<WorkbenchProps,'job'|'english'|'locked'|'send'|'close'|'closePan
     view?:GameView|undefined;
     route:Selection|undefined;
     choose:(route:Selection)=>void;
+    draftWorkSlots?:number|null|undefined;
 };
 const cash=(n:number)=>'¥'+n.toFixed(0);
 const cashExact=(n:number)=>'¥'+n.toFixed(2);
@@ -209,7 +210,7 @@ function Receipt({job,english}:{job:Job;english:boolean}){
 }
 
 export function HandoverPanel(props:Props){
-    const {job,english,locked,send,close,closePanel}=props,h=job.handover,t=copy(english);
+    const {job,english,locked,send,close,closePanel,draftWorkSlots}=props,h=job.handover,t=copy(english);
     if(!h)return null;
     if(h.kind==='legacy'&&!h.route)return <RoutePicker {...props}/>;
     const stay=()=>void send({type:'assign',job:job.id,team:job.team}).then(ok=>{if(ok){close();closePanel();}});
@@ -242,8 +243,13 @@ export function HandoverPanel(props:Props){
                 })}>
                 <div>
                     <b><GameGlyph name={rescueGlyph} size={16}/> {titleText}</b>
+                    {draftWorkSlots!=null&&draftWorkSlots>0&&(
+                        <span class="ui4-rescue-draft-eta">
+                            {t('当前 ','Now ')}{h.speedup}× · {t('试算 ','Draft ')}{formatSlotDuration(draftWorkSlots,english)}
+                        </span>
+                    )}
                 </div>
-                <span class="ui3-flame-dial">{h.speedup}×</span>
+                <span class="ui3-flame-dial ui4-display-numeral is-gold">{h.speedup}×</span>
             </div>
             {job.status==='hotspot'&&<button type="button" class="primary" disabled={locked} onClick={stay}><GameGlyph name="shield" size={15}/> {t('原班继续推进','Keep current crew')}</button>}
         </section>;

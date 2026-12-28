@@ -61,7 +61,7 @@ function SolvencyDialSvg({monday}:{monday:number}){
             <path d="M 33.5 11.7 A 34 34 0 0 1 54.5 11.7" fill="none" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round"/>
             {/* Safe (> ¥800) */}
             <path d="M 57 12.6 A 34 34 0 0 1 78 44" fill="none" stroke="#10b981" stroke-width="5.5" stroke-linecap="round"/>
-            <circle cx="44" cy="44" r="37" fill="none" stroke="#c89b54" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.65"/>
+            <path d="M 7 44 A 37 37 0 0 1 81 44" fill="none" stroke="#c89b54" stroke-width="1.2" stroke-dasharray="2 3" opacity="0.68"/>
             <g class="ui4-solvency-needle" transform={`rotate(${angle.toFixed(1)} 44 44)`}>
                 <polygon points="44,13 41.6,44 46.4,44" fill="#fef3c7" stroke="#78350f" stroke-width="1.1"/>
             </g>

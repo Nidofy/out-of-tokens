@@ -22,7 +22,7 @@ import {controllerTracker} from './update-observer.js';
 import {Icon} from './icons.js';
 import {Portrait,castIds,sceneArt,chapterPlaces} from './studio-ui.js';
 import {waitingUpdate,activateUpdate} from './updates.js';
-import {useEffect,useMemo,useRef,useState,useReducer} from 'preact/hooks';
+import {useCallback,useEffect,useMemo,useRef,useState,useReducer} from 'preact/hooks';
 import type {DraftTeam,JobFilter} from './commission-workbench.js';
 import {CommissionHudTracker} from './commission-tracker.js';
 import {trackingState,readTrackingPin,writeTrackingPin,commissionNotice} from './commission-tracking.js';
@@ -30,7 +30,7 @@ import './commission.css';
 import './ui3.css';
 import {FeedbackNotice,feedbackSurface} from './feedback-notice.js';
 import type {Command,Member} from 'oot-core';
-import type {CapacityExplanation,GameView} from 'oot-platform';
+import type {CapacityExplanation,Draft,GameView} from 'oot-platform';
 import type {DeliveryFeedbackPayload} from './delivery-feedback-ui.js';
 import {useGame} from './use-game.js';
 import {names} from './presentation.js';
@@ -96,12 +96,12 @@ export {preloadWorkshop};
 const secondaryLoader=createSecondaryLoader<SecondaryPanels>(()=>import('./secondary-panels.js'),import.meta.url);
 
 const CLIENT_ORG_TO_STORY_KEY:Record<string,Parameters<typeof storyClientArt>[0]>={
- 'book-house':'bookshop',
- 'tea-chain':'tea',
- 'neighborhood-clinic':'clinic',
- 'transit-kiosk':'metro',
- 'civic-museum':'museum',
- 'port-logistics':'freight'
+ 'book-house':'book-zhou',
+ 'tea-chain':'tea-lin',
+ museum:'curator-su',
+ infra:'tech-yan',
+ commons:'oss-zhe',
+ launch:'vc-lu'
 };
 
 function SecondaryFallbackSurface({
@@ -235,7 +235,7 @@ Object.assign(messages,officeErrors,actionErrors,{
  ENDING_FINISHED:['本周目已结束，可选择继续无尽经营。','This run has ended. Continue in endless mode.'],
  CHALLENGE_TEAM:['队伍不符合本周挑战，请调整版本或部署方式。','Adjust versions or deployment for this weekly challenge.'],
  HOST_CLOSED:['宿主已关闭，请重新打开工坊。','Host closed. Reopen the workshop.'],
- INVALID_TEAM:['至少一位执行者，伙伴不可重复；第0–2章最多4人，后续最多6人。','Choose at least one worker without duplicates; at most 4 members in chapters 0–2, then 6.'],
+ INVALID_TEAM:['至少一位执行者，伙伴不可重复；默认最多4人，研发「多智能体编排」后提升至6人。','Choose at least one worker without duplicates; up to 4 members by default, or 6 after researching Multi-Agent Orchestration.'],
  TOOL_LOCKED:['工具岗位需要先研发工具调用升级，且最多安排1名工具人。','Research the tool-calling upgrade first; at most one tool teammate is allowed.'],
  STILL_CLARIFYING:['澄清占用尚未结束，请推进到下一时段后再接单或试算。','Clarification is still in progress. Advance one period before accepting or previewing.'],
  TEA_COOLDOWN:['今日工坊茶歇已经办过了，明天再来吧。','Today’s studio tea break has already been held.'],
@@ -297,18 +297,24 @@ export function AlphaApp(){
  const [activeManga,setActiveManga]=useState<MangaScriptDef|null>(null);
  const [activePolaroid,setActivePolaroid]=useState<PolaroidCutscenePayload|null>(null);
  const [miniToast,setMiniToast]=useState<MangaScriptDef|null>(null);
+ const [cinematicScopeOpen,setCinematicScopeOpen]=useState(false);
 
  const [mapOpen,setMapOpen]=useState(false),[settings,setSettings]=useState(false),[saves,setSaves]=useState(false);
  const [dark,setDark]=useState(()=>{
-  if(visualReviewEnabled&&new URLSearchParams(location.search).has('theme'))return new URLSearchParams(location.search).get('theme')==='dark';
+  if(new URLSearchParams(location.search).has('theme'))return new URLSearchParams(location.search).get('theme')==='dark';
   try{return localStorage.getItem('oot-display-theme')==='1';}catch{return false;}
  });
  const [still,setStill]=useState(()=>{
-  if(visualReviewEnabled&&new URLSearchParams(location.search).has('motion'))return new URLSearchParams(location.search).get('motion')==='still';
-  try{return localStorage.getItem('oot-display-motion')==='1';}catch{return false;}
+  const sp=new URLSearchParams(location.search);
+  if(sp.has('motion'))return sp.get('motion')==='still';
+  try{
+   const saved=localStorage.getItem('oot-display-motion');
+   if(saved==='1'||saved==='0')return saved==='1';
+  }catch{/* ignore */}
+  return typeof window!=='undefined'&&typeof window.matchMedia==='function'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  });
  const [english,setEnglish]=useState(()=>{
-  if(visualReviewEnabled&&new URLSearchParams(location.search).has('locale'))return new URLSearchParams(location.search).get('locale')==='en';
+  if(new URLSearchParams(location.search).has('locale'))return new URLSearchParams(location.search).get('locale')==='en';
   try{return localStorage.getItem('oot-display-locale')==='1';}catch{return false;}
  });
  const [alwaysShowNameplates,setAlwaysShowNameplates]=useState(()=>{
@@ -324,7 +330,7 @@ export function AlphaApp(){
  const [chatOpen,setChatOpen]=useState(false);
  const [periodBeat,setPeriodBeat]=useState<string|null>(null);
  const [anchors]=useState(createActorAnchors);
- const [stageMeta,setStageMeta]=useState<StageOverlayMeta>({board:null,synergies:[]});
+ const [stageMeta,setStageMeta]=useState<StageOverlayMeta>({board:null,synergies:[],hoveredActor:null});
  const [chatterStep,setChatterStep]=useState(0),[banterPhase,setBanterPhase]=useState<0|1>(0);
  const [dismissedSaveKey,setDismissedSaveKey]=useState<string|null>(null);
  const [uiStore]=useState(()=>game.lab?createMemoryUiStore():createBrowserUiStore());
@@ -363,9 +369,10 @@ export function AlphaApp(){
   setPeriodBeat(null);setDeliveryFeedback(null);setDismissedSaveKey(null);
   setRadialActorId(null);setHoveredSquadActor(null);setMontageBeats([]);
   setActiveCutIn(null);setActiveManga(null);setActivePolaroid(null);setMiniToast(null);
+  setCinematicScopeOpen(false);
  };
  const commissionReturnFocus=()=>[commissionTrigger.current,jobsTrigger.current,boardTrigger.current].find(e=>e?.isConnected&&!e.closest('dialog,.studio-drawer,.priority-rail,.ui3-tactical-drawer'))??boardTrigger.current;
- const selectCommission=(id:string|null)=>{if(jobId!==id&&jobId)game.dismissLocalFeedback({surface:'job',id:jobId});updateJobId(id);setJobInDetail(!!id);};
+ const selectCommission=(id:string|null)=>{if(jobId!==id&&jobId)game.dismissLocalFeedback({surface:'job',id:jobId});setCinematicScopeOpen(false);updateJobId(id);setJobInDetail(!!id);};
  const setJobId=(id:string|null)=>{if(id){if(panel!=='jobs')commissionTrigger.current=document.activeElement as HTMLElement;setHud(null);setRadialActorId(null);setActorId(null);updatePanel('jobs');}selectCommission(id);};
 
  const setPanel=(next:HubPanel|null)=>{
@@ -380,6 +387,7 @@ export function AlphaApp(){
  const closeHub=()=>{
   if(actorId)game.dismissLocalFeedback({surface:'actor',id:actorId});
   if(jobId)game.dismissLocalFeedback({surface:'job',id:jobId});
+  setCinematicScopeOpen(false);
   setHoveredSquadActor(null);setDraftTeams({});setActiveBark(null);setActorId(null);selectCommission(null);updatePanel(null);
   requestAnimationFrame(()=>{if(!document.querySelector('dialog[open]'))(managementTrigger.current??moreTrigger.current)?.focus({preventScroll:true});});
  };
@@ -446,7 +454,7 @@ export function AlphaApp(){
  // UI 3.1: `jobs` opens as the non-blocking 60:40 TacticalDrawer while `<Scene paused={false} />` stays live!
  const tacticalOpen=panel==='jobs'&&!view.pending&&!view.bankrupt;
  const stageHubOpen=!!(panel&&panel!=='jobs'&&!view.pending&&!view.bankrupt);
- const blockingModalOpen=!!(arenaOpen||metro||stageHubOpen||mapOpen||saves||settings||arranging||chatOpen||view.pending||view.bankrupt||ritual||deliveryFeedback||game.pendingSwitch||activeManga||activePolaroid);
+ const blockingModalOpen=!!(arenaOpen||metro||stageHubOpen||mapOpen||saves||settings||arranging||chatOpen||view.pending||view.bankrupt||ritual||deliveryFeedback||game.pendingSwitch||activeManga||activePolaroid||cinematicScopeOpen);
 
  const closeLocations=(reason:'escape'|'close'|'modal')=>{const next=dismissPresence(locationsOpen,reason,blockingModalOpen);setLocationsOpen(next.open);if(next.restoreFocus)locationsTrigger.current?.focus({preventScroll:true});};
  useEffect(()=>{if(blockingModalOpen)closeLocations('modal');},[blockingModalOpen]);
@@ -480,7 +488,8 @@ export function AlphaApp(){
    if(dr!==0)nextDeltas.push({id:++deltaSeq.current,kind:'rp',text:`${dr>0?'+':''}${dr} RP`,positive:dr>0});
    if(nextDeltas.length>0&&!still)setDeltas(list=>[...list,...nextDeltas].slice(-3));
 
-   if(!visualReviewEnabled&&!game.lab){
+   const suppressAutoRituals=import.meta.env.MODE==='visual-review'||!!game.lab||new URLSearchParams(location.search).has('animation-time');
+   if(!suppressAutoRituals){
     const addedActor=curActors.find(id=>!prev.actors.includes(id)&&!seenRituals.current.has(`rec:${id}`));
     if(addedActor){
      seenRituals.current.add(`rec:${addedActor}`);
@@ -520,9 +529,9 @@ export function AlphaApp(){
 
  useEffect(()=>{
   const onKey=(e:KeyboardEvent)=>{
-   if(metro||arenaOpen||activeManga||activePolaroid)return;
+   if(metro||arenaOpen||activeManga||activePolaroid||cinematicScopeOpen||document.querySelector('.ui4-cinematic-theater'))return;
    const el=e.target as HTMLElement|null;
-   const cmd=resolveGlobalShortcut({key:e.key,ctrlKey:e.ctrlKey,metaKey:e.metaKey,altKey:e.altKey,isComposing:e.isComposing,repeat:e.repeat,targetTag:el?.tagName,targetEditable:el?.isContentEditable},{blockedModal:!!(view.pending||view.bankrupt||arranging||saves||settings||mapOpen||ritual||deliveryFeedback||game.pendingSwitch),actorOpen:panel==='actors'&&!!actorId});
+   const cmd=resolveGlobalShortcut({key:e.key,ctrlKey:e.ctrlKey,metaKey:e.metaKey,altKey:e.altKey,isComposing:e.isComposing,repeat:e.repeat,targetTag:el?.tagName,targetEditable:el?.isContentEditable},{blockedModal:!!(view.pending||view.bankrupt||arranging||saves||settings||mapOpen||ritual||deliveryFeedback||game.pendingSwitch||cinematicScopeOpen),actorOpen:panel==='actors'&&!!actorId});
    if(!cmd)return;
    e.preventDefault();
    if(cmd.type==='panel'){setActiveBark(null);setChatOpen(false);setPanel(cmd.panel);}
@@ -536,12 +545,12 @@ export function AlphaApp(){
   };
   window.addEventListener('keydown',onKey);
   return()=>window.removeEventListener('keydown',onKey);
- },[metro,arenaOpen,activeManga,activePolaroid,view.pending,view.bankrupt,arranging,saves,settings,mapOpen,ritual,deliveryFeedback,game.pendingSwitch,panel,actorId]);
+ },[metro,arenaOpen,activeManga,activePolaroid,cinematicScopeOpen,view.pending,view.bankrupt,arranging,saves,settings,mapOpen,ritual,deliveryFeedback,game.pendingSwitch,panel,actorId]);
 
  const code=game.feedback?.code??'',shownMessage=code.startsWith('REPLAY_')?'HASH_MISMATCH':code;
  const message=shownMessage.startsWith('DELIVERED:')?tr('本阶段已结算，现金变动 ¥','Phase settled. Cash change ¥')+shownMessage.slice(10):shownMessage?(messages[shownMessage]?.[english?1:0]??tr('操作提示：','Action: ')+code):tr('读一张委托，再安排合适的伙伴。','Read a commission, then choose the right team.');
- const feedbackChannel=feedbackSurface(game.feedback,{job:job?.id,actor:actorId??undefined,saves,modal:!!(metro||panel||chatOpen||view.pending||view.bankrupt||saves||settings||mapOpen||arranging||ritual||game.pendingSwitch)});
- const hideGenericDone=!!activeBark&&shownMessage==='DONE';
+ const feedbackChannel=feedbackSurface(game.feedback,{job:job?.id,actor:actorId??undefined,saves,modal:!!(metro||panel||chatOpen||view.pending||view.bankrupt||saves||settings||mapOpen||arranging||ritual||game.pendingSwitch||cinematicScopeOpen)});
+ const hideGenericDone=(!!activeBark&&shownMessage==='DONE')||shownMessage==='SlotResolved';
  const notice=useMemo(()=><FeedbackNotice feedback={game.feedback} message={message} english={english} dismiss={game.dismissFeedback}/>,[game.feedback,message,english,game.dismissFeedback]);
  const life=(action:Extract<Command,{type:'campaign'}>['action'],id:string,target?:string)=>void send({type:'campaign',action,id,...(target?{target}:{})});
  const fx=(kind:Parameters<typeof playFoley>[0],speakActor?:string)=>{if(still||!audioPrefs.sfx)return;playFoley(kind,true);if(speakActor)playVoiceBlip(speakActor,3,true);};
@@ -624,10 +633,12 @@ export function AlphaApp(){
  const imminentBreach=view.jobs.some(j=>['pre-review','hotspot','accepted','working','review'].includes(j.status)&&j.deadline-view.absoluteSlot<=1);
  const urgentPriorityActive=(showSaveBanner&&(game.saveStatus.kind==='paused'||game.saveStatus.kind==='error'))||!!view.pending||imminentBreach;
 
+ const suppressAutoCutscenes=import.meta.env.MODE==='visual-review'||!!game.lab||new URLSearchParams(location.search).has('animation-time');
+
  const triggerPolaroidSnapshot=(entry:PolaroidSnapshotEntry,shots:[PolaroidShotSpec,PolaroidShotSpec]):boolean=>{
   const nextAlbum=appendPolaroidEntry(uiStore,game.lineageId,entry);
   setPolaroidAlbum(nextAlbum);
-  if(!urgentPriorityActive&&!visualReviewEnabled&&!game.lab){
+  if(!urgentPriorityActive&&!suppressAutoCutscenes){
    setActiveBark(null);
    setActivePolaroid({kind:'polaroid',entryId:entry.id,shots});
    return true;
@@ -662,7 +673,7 @@ export function AlphaApp(){
    if(beats.length>0)setMontageBeats(beats);
   }
 
-  if(!urgentPriorityActive&&!visualReviewEnabled&&!game.lab&&!ritual){
+  if(!urgentPriorityActive&&!suppressAutoCutscenes&&!ritual){
    const decision=deriveCutsceneFromTransition(prevView,view,game.lineageId,seenCutscenes);
    if(decision?.type==='cutin'){
     setActiveCutIn(decision.payload);
@@ -980,7 +991,9 @@ export function AlphaApp(){
      stickerZh:'★ 中标落印',
      stickerEn:'★ Selected!',
      tagZh:'甲方签署正式委托书',
-     tagEn:'Client seals the formal contract'
+     tagEn:'Client seals the formal contract',
+     quoteZh:'方案很扎实，这期项目就正式交托给你们工坊了。',
+     quoteEn:'Solid proposal — we are entrusting this project to your studio.'
     },
     {
      rot:'4deg',
@@ -988,7 +1001,9 @@ export function AlphaApp(){
      stickerZh:'✦ 履约启动',
      stickerEn:'✦ Deal Live',
      tagZh:`${signerName} 代表工坊揭榜`,
-     tagEn:`${signerName} brings the brief home`
+     tagEn:`${signerName} brings the brief home`,
+     quoteZh:pickSocialBark(livingCatalog,signerId,'chat',p.relations[signerId]?.affinity??50,false),
+     quoteEn:pickSocialBark(livingCatalog,signerId,'chat',p.relations[signerId]?.affinity??50,true)
     }
    ]
   );
@@ -1026,6 +1041,22 @@ export function AlphaApp(){
  useEffect(()=>{
   try{localStorage.setItem('oot-display-nameplates',alwaysShowNameplates?'1':'0');}catch{/* Storage denied is harmless. */}
  },[alwaysShowNameplates]);
+ useEffect(()=>{
+  if(typeof window==='undefined'||typeof window.matchMedia!=='function')return;
+  const sp=new URLSearchParams(location.search);
+  if(sp.has('motion'))return;
+  const mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const onChange=()=>{
+   try{
+    const saved=localStorage.getItem('oot-display-motion');
+    if(saved==='1')return;
+   }catch{/* ignore */}
+   if(mq.matches)setStill(true);
+  };
+  if(mq.matches)onChange();
+  mq.addEventListener('change',onChange);
+  return()=>mq.removeEventListener('change',onChange);
+ },[]);
 
  const hubTitle={actors:actorId&&activeHub==='actors'?`${names[actorId]} · ${tr('伙伴档案','Profile')}`:tr('工作室伙伴','Our teammates'),jobs:tr('委托日志','Commission log'),studio:tr('经营工作室','Studio hub'),journal:tr('事务所手账','Studio journal')}[activeHub];
  const hubBack=activeHub==='actors'&&actorId&&actorEntry==='gallery'?{label:tr('返回画廊','Back to gallery'),onClick:closeActor}:null;
@@ -1045,16 +1076,18 @@ export function AlphaApp(){
    {([['overview',tr('总览','Overview')],['finance',tr('财务','Finance')],['tech',tr('研发','Tech')]] as const).map(([id,label])=><button type="button" key={id} role="tab" aria-selected={studioTab===id} onClick={()=>setStudioTab(id)}>{label}</button>)}
   </div>
  ):activeHub==='journal'?(
-  <div role="tablist" aria-label={tr('手账栏目','Journal sections')}>
+  <div role="tablist" class="ui4-cloth-tabs" aria-label={tr('手账栏目','Journal sections')}>
    {([
     ['chronicle',tr('履历','Chronicle')],
     ['ledger',tr('账本','Ledger')],
     ['bids',tr('竞标','Bids')],
     ['expedition',tr('远征','Endings')],
     ['album',tr('纪念册','Album')]
-   ] as const).filter(([id])=>id!=='bids'||!cityActive).map(([id,label])=><button type="button" key={id} role="tab" aria-selected={journalTab===id} onClick={()=>setJournalTab(id)}>{label}</button>)}
+   ] as const).filter(([id])=>id!=='bids'||!cityActive).map(([id,label])=><button type="button" key={id} role="tab" data-tab-id={id} aria-selected={journalTab===id} onClick={()=>setJournalTab(id)}>{label}</button>)}
   </div>
  ):null,[activeHub,actorId,actorFilter,studioTab,journalTab,cityActive,english,view.actors.length]);
+
+ const stableRequestSuggestions=useCallback((id:string,draft:Draft)=>appCbRef.current.game.requestSuggestions(id,draft),[]);
 
  const appCbRef=useRef({openOffice,openDirectActor,openSavesModal,openMapModal,setJobId,setHud,setLocationsOpen,setOffscreen,cameraDispatch,closeLocations,stepZoom,resetCamera,setTrackedJobId,setPanel,setJobFilter,setStudioTab,handleReplyChat,handleTeaBreak,dismissBark,updatePanel,setMapOpen,setSaves,setRadialActorId,fx,unlockAudio,send,readThreadIds,uiStore,game,clearTransientState,markThreadRead});
  appCbRef.current={openOffice,openDirectActor,openSavesModal,openMapModal,setJobId,setHud,setLocationsOpen,setOffscreen,cameraDispatch,closeLocations,stepZoom,resetCamera,setTrackedJobId,setPanel,setJobFilter,setStudioTab,handleReplyChat,handleTeaBreak,dismissBark,updatePanel,setMapOpen,setSaves,setRadialActorId,fx,unlockAudio,send,readThreadIds,uiStore,game,clearTransientState,markThreadRead};
@@ -1136,6 +1169,23 @@ export function AlphaApp(){
      ))}
     </div>
    )}
+   {!blockingModalOpen&&!arranging&&!radialActorId&&stageMeta.hoveredActor&&(()=>{
+    const ha=view.actors.find(a=>a.id===stageMeta.hoveredActor!.id);
+    if(!ha)return null;
+    const cap=capacityByActor[ha.id];
+    const activeJob=view.jobs.find(j=>['working','accepted','hotspot','pre-review'].includes(j.status)&&j.team.some(m=>m.character===ha.id));
+    return (
+     <div
+      class="ui4-stage-actor-card"
+      style={{left:`${stageMeta.hoveredActor.x}px`,top:`${Math.max(58,stageMeta.hoveredActor.y-14)}px`}}
+      aria-hidden="true"
+     >
+      <b>{names[ha.id]??ha.id}</b>
+      <span>✦{ha.energy} · ♥{ha.mood} · ◈{ha.load}/{cap?.context??'—'}</span>
+      {activeJob&&<small>{english?activeJob.titleEn:activeJob.title}</small>}
+     </div>
+    );
+   })()}
    {urgentStageEnvelopeJob&&!tacticalOpen&&(
     <button
      type="button"
@@ -1169,9 +1219,9 @@ export function AlphaApp(){
     </section>
    )}
    <CommissionHudTracker view={view} id={tracked} english={english} open={id=>appCbRef.current.setJobId(id)} track={id=>appCbRef.current.setTrackedJobId(id)} locate={tracked&&jobFocus(view,tracked)?()=>locate(jobFocus(view,tracked)):undefined}/>
-   <Onboarding hidden={!!(arranging||locationsOpen||tacticalOpen)} surface="scene" isolated={!!game.lab} view={view} experience={experienceView} lineageId={game.lineageId} uiStore={uiStore} english={english} openJob={id=>appCbRef.current.setJobId(id)} openPanel={id=>{appCbRef.current.setPanel(id);if(id==='jobs')appCbRef.current.setJobFilter('posted');}} openFinance={()=>{appCbRef.current.setStudioTab('finance');appCbRef.current.setPanel('studio');}}/>
+   <Onboarding hidden={!!(arranging||locationsOpen||tacticalOpen||radialActorId)} surface="scene" isolated={!!game.lab} view={view} experience={experienceView} lineageId={game.lineageId} uiStore={uiStore} english={english} openJob={id=>appCbRef.current.setJobId(id)} openPanel={id=>{appCbRef.current.setPanel(id);if(id==='jobs')appCbRef.current.setJobFilter('posted');}} openFinance={()=>{appCbRef.current.setStudioTab('finance');appCbRef.current.setPanel('studio');}}/>
   </div>
- ),[arranging,hud,cameraMoved,locationsOpen,offscreen,view,p.scene,english,tracked,tacticalOpen,experienceView,game.lineageId,game.lab,uiStore]);
+ ),[arranging,hud,cameraMoved,locationsOpen,offscreen,view,p.scene,english,tracked,tacticalOpen,radialActorId,experienceView,game.lineageId,game.lab,uiStore]);
 
  const scheduleRisk=useMemo(()=>game.session.weekConflict(),[game.session,view]);
  const activeSla=p.researchedVersions&&p.incidents.filter(i=>!i.resolved&&i.at<=view.absoluteSlot+(p.software.includes('monitor')?1:0)).sort((a,b)=>a.deadline-b.deadline)[0];
@@ -1269,7 +1319,7 @@ export function AlphaApp(){
   return ok;
  };
 
- const dialogOpen=!!(arenaOpen||metro||stageHubOpen||mapOpen||saves||settings||chatOpen||(arranging&&!secondary)||view.pending||view.bankrupt||ritual||deliveryFeedback||game.pendingSwitch);
+ const dialogOpen=!!(arenaOpen||metro||stageHubOpen||mapOpen||saves||settings||chatOpen||(arranging&&!secondary)||view.pending||view.bankrupt||ritual||deliveryFeedback||game.pendingSwitch||cinematicScopeOpen);
  return (
   <div class="studio-app" data-outfits-ready={offline.prepared} onKeyDown={e=>{if(e.key==='Escape'&&!blockingModalOpen&&!tacticalOpen){if(radialActorId){setRadialActorId(null);e.preventDefault();e.stopPropagation();}else if(locationsOpen){closeLocations('escape');e.preventDefault();e.stopPropagation();}else if(hud){setHud(null);e.stopPropagation();}}}} data-panel={panel??'closed'} data-tactical={tacticalOpen?'open':'closed'} data-modal={dialogOpen?'open':'closed'} data-view-open={hud==='view'} data-overlay={hud??'closed'} data-mode={arranging&&!!secondary?'layout':'office'}>
    <SmartTooltipHost inspectMode={inspectTips}/>
@@ -1299,13 +1349,13 @@ export function AlphaApp(){
     english={english}
     dark={dark}
     still={still}
-    locked={locked}
+    locked={locked||cinematicScopeOpen}
     hud={hud}
     panel={panel}
     dockHidden={!!(dialogOpen||hud||arranging)}
     placeLabel={p.scene==='workshop'?chapterPlaces[p.chapter]![english?1:0]:scene(p.scene)}
     chapterTitle={chapterTitles[p.chapter]??''}
-    advance={advanceInfo}
+    advance={cinematicScopeOpen?{...advanceInfo,disabled:true}:advanceInfo}
     deltas={deltas}
     unreadThreads={unreadThreads+Number(!!cityView?.lead&&!cityView.lead.kept)}
     teaReady={livingView.teaReady}
@@ -1403,7 +1453,8 @@ export function AlphaApp(){
       send={sendCommissionCommand}
       previewAssignment={(id,members,route)=>game.session.previewAssignment(id,members,route)}
       explainTeamDuos={(id,draft)=>game.session.explainTeamDuos(id,draft)}
-      requestSuggestions={(id,draft)=>game.requestSuggestions(id,draft)}
+      requestSuggestions={stableRequestSuggestions}
+      onCinematicScopeChange={setCinematicScopeOpen}
       experienceView={experienceView}
       close={closeHub}
       closePanel={closeHub}
@@ -1526,8 +1577,6 @@ export function AlphaApp(){
        seenCutscenes={seenCutscenes}
        polaroids={polaroidAlbum}
        onReplayManga={script=>{
-        const nextSeen=markCutsceneSeen(uiStore,game.lineageId,script.id);
-        setSeenCutscenes(new Set(nextSeen));
         setActiveManga(script);
        }}
        onReplayCutIn={kind=>setActiveCutIn(buildStandardCutIn(kind,view))}

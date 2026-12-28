@@ -41,6 +41,8 @@ import { ArenaHub } from '../web/src/arena/hub.js';
 import { DeliveryFeedbackModal, buildDeliveryFeedbackPayload } from '../web/src/delivery-feedback-ui.js';
 import { CutsceneDirector } from '../web/src/cutscene-director.js';
 import { MANGA_PROP_SPECS } from '../web/src/game-glyphs.js';
+import { hasIconPath } from '../web/src/icons.js';
+import { QualitySealSvg } from '../web/src/ornaments.js';
 import { QualityForecastBar } from '../web/src/quality-forecast-bar.js';
 import { MetroPanorama, resolveMetroScoutChibiArt } from '../web/src/metro-panorama.js';
 import { SILICON_METRO_MAP_PINS, resolveSiliconMetroBackdropArt } from '../web/src/art/story-expansion-resolver.js';
@@ -1451,5 +1453,204 @@ describe('UI 3.1 Visual Gravity & Manga Theater Gates (VG-01 ~ VG-07)', () => {
   expect(arenaProbe.html).toContain('data-needle-angle=');
   expect(arenaProbe.selectCount).toBe(0);
   expect(arenaProbe.html).not.toMatch(osEmojiRegex);
+ });
+
+ it('VG-15: UI 4.0.1 review closure — icon completeness, English zero-CJK leak, multiagent 4/6 cap parity, honest forecast, CSS layout & wax-seal contracts', async () => {
+  // 1. Every static `<Icon name="..." />` literal across all TSX files has a dedicated SVG path (including `info` & `award`)
+  expect(hasIconPath('info')).toBe(true);
+  expect(hasIconPath('award')).toBe(true);
+  for (const file of listTsxFiles(WEB_SRC_DIR)) {
+   const src = readFileSync(file, 'utf8');
+   for (const m of src.matchAll(/<Icon\s+name="([^"]+)"/g)) {
+    expect(hasIconPath(m[1]!), `Missing Icon path "${m[1]}" in ${file}`).toBe(true);
+   }
+  }
+
+  // 2. Multi-metric `·` tooltip lines split cleanly into balanced rows, and QualitySealSvg rounds decimal scores
+  const multiMetric = parseTipText(
+   buildTipText({
+    title: 'DeepSeek',
+    lines: ['✦ 精力: 100 · 心情: 70', '负载: 0 · 单价: 6 T/WP']
+   })
+  )!;
+  expect(multiMetric.metrics).toEqual([
+   { label: '✦ 精力', value: '100' },
+   { label: '心情', value: '70' },
+   { label: '负载', value: '0' },
+   { label: '单价', value: '6 T/WP' }
+  ]);
+  const sealProbe = probeComponent(QualitySealSvg, {
+   score: 71.56,
+   passLine: 60,
+   tier: 'good',
+   english: false
+  });
+  expect(sealProbe.html).toContain('<strong>72</strong>');
+  expect(sealProbe.html).not.toContain('71.56');
+
+  // 3. Chapter 4 without `multiagent` software enforces 4-slot squad limit; with `multiagent` unlocks 6 slots (#07)
+  const m7Content = campaignContent();
+  const ch4State = createInitialState(m7Content, 730150);
+  ch4State.campaign!.chapter = 4;
+  ch4State.campaign!.software = ch4State.campaign!.software.filter(id => id !== 'multiagent');
+  const ch4NoMulti = getViewModel(ch4State, m7Content);
+  const sampleJob = ch4NoMulti.jobs[0]!;
+  const wbNoMulti = probeComponent(CommissionWorkbench, {
+   job: sampleJob,
+   view: ch4NoMulti,
+   english: false,
+   locked: false,
+   send: noopSend,
+   previewAssignment: () => ({ forecast: null }),
+   close: () => {},
+   closePanel: () => {},
+   messages: {},
+   notice: null,
+   locate: undefined
+  });
+  expect((wbNoMulti.html.match(/ui4-standee-slot/g) ?? []).length).toBe(4);
+
+  ch4State.campaign!.software = [...ch4State.campaign!.software, 'multiagent'];
+  const ch4WithMulti = getViewModel(ch4State, m7Content);
+  const wbWithMulti = probeComponent(CommissionWorkbench, {
+   job: ch4WithMulti.jobs[0]!,
+   view: ch4WithMulti,
+   english: false,
+   locked: false,
+   send: noopSend,
+   previewAssignment: () => ({ forecast: null }),
+   close: () => {},
+   closePanel: () => {},
+   messages: {},
+   notice: null,
+   locate: undefined
+  });
+  expect((wbWithMulti.html.match(/ui4-standee-slot/g) ?? []).length).toBe(6);
+
+  // 4. Honest QualityForecastBar: single worker without reviewer never claims fake `+6` reviewer bonus (#09)
+  const singleForecast = {
+   completion: ch4NoMulti.absoluteSlot + 2,
+   workSlots: 2,
+   cloud: 10,
+   local: 0,
+   electricity: 0,
+   quality: [52, 62] as [number, number],
+   risks: { noProgress: false, late: false, capacity: false, cloud: false, hidden: false, condition: false },
+   firstSlot: { members: [{ character: 'bluewhale', efficiency: 1, energyCost: 15 }] }
+  };
+  const singleProbe = probeComponent(QualityForecastBar, {
+   job: { ...sampleJob, team: [] },
+   view: ch4NoMulti,
+   forecast: singleForecast,
+   draftMembers: [{ role: 'worker' }],
+   english: false
+  });
+  expect(singleProbe.html).not.toContain('is-bonus');
+  expect(singleProbe.html).not.toContain('+6');
+  expect(singleProbe.html).toContain('ui3-forecast-detail-btn');
+
+  // 5. English mode (`english: true`) leaks 0 CJK characters on HUD tooltips, StudioHub prerequisites & StaffPanel families (P1-4, #18, #24)
+  const metroJson = readFileSync(resolve(process.cwd(), 'harness/m7/scenarios/metro/start.json'), 'utf8');
+  const m7 = new GameSession(m7Content, 1, 'vg-15-en');
+  await m7.importSave(metroJson);
+  const nextPeriod = m7.previewNextPeriod();
+  const advanceEn = formatAdvanceDisplay(nextPeriod, false, false, true, m7.view.jobs);
+  const hudEn = probeComponent(HudBar, {
+   view: m7.view,
+   english: true,
+   dark: true,
+   still: false,
+   locked: false,
+   hud: null,
+   panel: 'jobs',
+   dockHidden: false,
+   placeLabel: 'Open-Source Garage',
+   chapterTitle: 'Open-source garage',
+   advance: advanceEn,
+   deltas: [],
+   unreadThreads: 1,
+   teaReady: true,
+   cityAttention: true,
+   polaroidCount: 2,
+   audioPrefs: { sfx: true, ambience: false },
+   saveStatus: { kind: 'saved', revision: 1, lineageId: 'vg-15' },
+   onDismissDelta: () => {},
+   onOpenHud: () => {},
+   onOpenMap: () => {},
+   onOpenChat: () => {},
+   onTeaBreak: () => {},
+   onOpenStudioFinance: () => {},
+   onOpenAlbum: () => {},
+   onOpenPanel: () => {},
+   onOpenOffice: () => {},
+   onOpenSaves: () => {},
+   onOpenSettings: () => {},
+   onToggleLocale: () => {},
+   onToggleTheme: () => {},
+   onToggleSfx: () => {},
+   onToggleAmbience: () => {},
+   onAdvance: () => {},
+   onOpenJob: () => {},
+   moreTrigger: dummyRef,
+   boardTrigger: dummyRef,
+   chatTrigger: dummyRef,
+   jobsTrigger: dummyRef
+  });
+  expect(hudEn.html).not.toMatch(/[\u4e00-\u9fff]/);
+
+  const techEn = probeComponent(StudioHub, {
+   view: m7.view,
+   english: true,
+   locked: false,
+   tab: 'tech',
+   setTab: () => {},
+   send: noopSend,
+   onOpenOffice: () => {},
+   onSwitchHub: () => {},
+   onOpenMap: () => {},
+   finance: m7.explainFinance()
+  });
+  expect(techEn.html).toContain('ui4-tech-constellation-scroll');
+  expect(techEn.visibleText).not.toContain('Requires: search');
+  expect(techEn.html).not.toMatch(/[\u4e00-\u9fff]/);
+
+  if (m7.view.staff) {
+   const staffZh = probeComponent(StaffPanel, {
+    view: m7.view,
+    english: false,
+    locked: false,
+    send: noopSend
+   });
+   expect(staffZh.visibleText).not.toContain('bluewhale');
+   expect(staffZh.html).toContain('ui4-duty-card');
+  }
+
+  // 6. Manga mounts irregular panel classes `is-p0`, `is-p1`, `is-p2` and critical CSS layout contracts exist
+  const mangaProbe = probeComponent(CutsceneDirector, {
+   view: m7.view,
+   english: false,
+   still: true,
+   activeCutIn: null,
+   activeManga: MANGA_SCRIPTS[0]!,
+   activePolaroid: null,
+   miniToast: null,
+   onDismissCutIn: () => {},
+   onDismissManga: () => {},
+   onDismissPolaroid: () => {},
+   onOpenMangaFromToast: () => {},
+   onDismissToast: () => {}
+  });
+  expect(mangaProbe.html).toContain('is-p0');
+  expect(mangaProbe.html).toContain('is-p1');
+  expect(mangaProbe.html).toContain('is-p2');
+
+  const ui3Css = readFileSync(join(WEB_SRC_DIR, 'ui3.css'), 'utf8');
+  expect(ui3Css).toContain('.sr-only {');
+  expect(ui3Css).toContain('.ui3-tactical-drawer .work-deployment {');
+  expect(ui3Css).toContain('.ui3-payoff-card.is-hitstop-shake');
+  expect(ui3Css).not.toContain('.ui2-payoff-modal.is-hitstop-shake');
+  expect(ui3Css).toContain('.ui3-wax-seal-stamp.is-hitstop-freeze');
+  expect(ui3Css).not.toContain('var(--surface');
+  expect(ui3Css).not.toMatch(/font-size:\s*11(\.5)?px/);
  });
 });
