@@ -1,6 +1,7 @@
 import type { Member, Skill } from 'oot-core';
 import type { GameView } from 'oot-platform';
 import { rigId } from './art/appearance.js';
+import { resolveBustCropStyle } from './art/bust-crops.js';
 import {
  isFlagshipVersion,
  resolveAvatarArt,
@@ -8,6 +9,7 @@ import {
  resolveExpressionAvatarArt
 } from './art/portrait-resolver.js';
 import { castPosters as characterPosters } from './character-profiles.js';
+import { startActorDragGesture } from './office-drag-dispatch.js';
 import { names } from './presentation.js';
 import { skillText } from './ui-labels.js';
 import { buildTipText } from './tooltip-copy.js';
@@ -242,6 +244,7 @@ export function SquadSlotsGrid({
          <img
           src={stageArt.src}
           alt=""
+          style={resolveBustCropStyle(rig, stageArt.tier)}
           onError={e => {
            if (e.currentTarget.src !== fallbackExpr) e.currentTarget.src = fallbackExpr;
           }}
@@ -256,30 +259,37 @@ export function SquadSlotsGrid({
         </div>
        </div>
 
-       <div class="ui3-squad-paddles ui4-standee-paddles">
+       <div
+        class="ui3-squad-paddles ui4-standee-paddles ui5-brass-toggle-deck"
+        data-role={entry.role}
+        data-mode={entry.mode}
+       >
         <button
          type="button"
-         class="ui3-paddle-btn"
+         class="ui3-paddle-btn ui5-brass-rocker is-role"
+         data-active-state={entry.role}
          disabled={locked}
          aria-label={`${names[entry.character] ?? entry.character} ${tr('切换岗位', 'Cycle role')}`}
          data-tip={buildTipText({
-          title: tr('切换岗位职责', 'Switch role'),
+          title: tr('一体式黄铜职责拨杆', 'Walnut-Brass Role Toggle'),
           tag: roleTag,
           lines: [roleFullText(entry.role)],
-          note: tr('点击轮换：执行 → 审校 → 统筹', 'Tap to cycle role')
+          note: tr('拨动轮换：执行 → 审校 → 统筹', 'Flip rocker: Work → Review → Lead')
          })}
          onClick={() => cycleRole(entry.character, entry.role, entry.mode)}
         >
-         <GameGlyph name={ROLE_GLYPH[entry.role]} size={15} />
+         <span class="ui5-rocker-knob" aria-hidden="true" />
+         <GameGlyph name={ROLE_GLYPH[entry.role]} size={14} />
          <span>{roleTag}</span>
         </button>
         <button
          type="button"
-         class="ui3-paddle-btn is-mode"
+         class="ui3-paddle-btn is-mode ui5-brass-rocker"
+         data-active-state={entry.mode}
          disabled={locked || !canFlipMode}
          aria-label={`${names[entry.character] ?? entry.character} ${tr('切换部署模式', 'Switch deployment mode')}`}
          data-tip={buildTipText({
-          title: entry.mode === 'local' ? tr('本地机房部署', 'Local compute') : tr('云端配额部署', 'Cloud quota'),
+          title: entry.mode === 'local' ? tr('本地算力档位', 'Local Compute Gear') : tr('云端配额档位', 'Cloud Quota Gear'),
           lines: [
            entry.mode === 'local'
             ? tr('消耗本地单槽算力 (U)，0 云配额扣费', 'Uses local rack capacity (U), 0 cloud tokens')
@@ -289,11 +299,12 @@ export function SquadSlotsGrid({
            ? localOnly
              ? tr('本合同要求全程本地部署', 'Contract requires local deployment')
              : tr('当前模型版本仅支持单一部署方式', 'Current model supports one mode only')
-           : tr('点击切换本地 / 云端', 'Tap to toggle Local / Cloud')
+           : tr('拨动切换：本地 ⇄ 云端', 'Flip rocker: Local ⇄ Cloud')
          })}
          onClick={() => actor && toggleMode(actor, entry.role, entry.mode)}
         >
-         <GameGlyph name={entry.mode === 'local' ? 'mode-local' : 'mode-cloud'} size={15} />
+         <span class="ui5-rocker-knob" aria-hidden="true" />
+         <GameGlyph name={entry.mode === 'local' ? 'mode-local' : 'mode-cloud'} size={14} />
          <span>{entry.mode === 'local' ? tr('本地', 'Local') : tr('云端', 'Cloud')}</span>
         </button>
        </div>
@@ -321,11 +332,22 @@ export function SquadSlotsGrid({
       <button
        key={a.id}
        type="button"
-       class={`ui3-roster-chip${assigned ? ' is-selected' : ''}${a.busy && !inThisJob ? ' is-busy' : ''}`}
+       class={`ui3-roster-chip ui5-enamel-token${assigned ? ' is-selected' : ''}${a.busy && !inThisJob ? ' is-busy' : ''}`}
+       data-token-actor={a.id}
        aria-pressed={assigned}
        disabled={locked || (offDuty && !assigned) || full}
        onPointerEnter={() => onHoverActor?.(a.id)}
        onPointerLeave={() => onHoverActor?.(null)}
+       onPointerDown={e => {
+        if (locked || (offDuty && !assigned) || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        startActorDragGesture({
+         actorId: a.id,
+         source: 'tray',
+         pointerId: e.pointerId,
+         startX: e.clientX,
+         startY: e.clientY
+        });
+       }}
        data-tip={buildTipText({
         title: `${names[a.id] ?? a.id}`,
         tag: statusTag,
@@ -337,12 +359,12 @@ export function SquadSlotsGrid({
         note: offDuty
          ? tr('当前在休息室，可在工作室值班页换上一线', 'In lounge — switch duty in Studio planner')
          : assigned
-          ? tr('点击从草稿撤下', 'Tap to remove from squad')
+          ? tr('点击撤下，或按住棋子拖拽至工坊指定工位', 'Tap to remove, or drag token onto a workshop desk')
           : full
            ? multiAgentLocked
              ? tr(`已满 4 人上限 · 研发「${multiAgentName}」可扩至 6 人`, `4-member cap reached — research ${multiAgentName} for 6`)
              : tr('编队席位已满，请先撤下一名成员', 'Squad full — remove a member first')
-           : tr('点击破框加入编队', 'Tap to place standee')
+           : tr('点击磁吸上阵，或按住拎起拖拽至工坊工位', 'Tap to place standee, or drag directly onto a workshop desk')
        })}
        onClick={() => {
         const mode = row?.mode ?? defaultModeFor(a.modes, localOnly);
@@ -354,12 +376,12 @@ export function SquadSlotsGrid({
         }
        }}
       >
-       <span class="ui3-chip-avatar-wrap">
+       <span class="ui3-chip-avatar-wrap ui5-enamel-medallion">
         <img src={resolveAvatarArt(rigId(view, a.id))} alt="" />
         <i class="ui3-chip-dot" data-state={offDuty ? 'rest' : a.energy < 35 ? 'low' : a.busy && !inThisJob ? 'busy' : 'ok'} />
+        {primarySkill && <small class="ui3-chip-stat ui5-token-skill-pip">{a.skills[primarySkill]}</small>}
        </span>
        <span class="ui3-chip-label">{a.id === 'bluewhale_flash' ? 'Flash' : names[a.id] ?? a.id}</span>
-       {primarySkill && <small class="ui3-chip-stat">{a.skills[primarySkill]}</small>}
       </button>
      );
     })}

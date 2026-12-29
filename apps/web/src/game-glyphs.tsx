@@ -38,7 +38,18 @@ export type GameGlyphName =
  | 'home'
  | 'medal'
  | 'smoke'
- | 'event-crest';
+ | 'event-crest'
+ | 'vinyl'
+ | 'music-note'
+ | 'wardrobe'
+ | 'accessory'
+ | 'sparkle'
+ | 'crown'
+ | 'boat'
+ | 'trophy'
+ | 'paperclip'
+ | 'share-poster'
+ | 'drag-hand';
 
 /**
  * Hand-crafted warm-ink (`#4A3123` / `currentColor`) + brass/sage/vermilion game emblems.
@@ -367,6 +378,85 @@ export function GameGlyph({
     <svg {...common}>
      <circle cx="12" cy="12" r="9.2" fill="rgba(201,91,72,0.22)" stroke="#c89b54" />
      <polygon points="12,5 14.3,9.8 19.5,10.5 15.7,14.1 16.6,19.2 12,16.8 7.4,19.2 8.3,14.1 4.5,10.5 9.7,9.8" fill="rgba(245,158,11,0.38)" />
+    </svg>
+   );
+  case 'vinyl':
+   return (
+    <svg {...common}>
+     <circle cx="12" cy="12" r="8.8" fill="rgba(44,32,21,0.36)" />
+     <circle cx="12" cy="12" r="5.6" stroke-dasharray="3 2" />
+     <circle cx="12" cy="12" r="2.6" fill="rgba(245,158,11,0.45)" />
+     <circle cx="12" cy="12" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+   );
+  case 'music-note':
+   return (
+    <svg {...common}>
+     <path d="M9 17.5V6.5l10-2v11" />
+     <circle cx="6.8" cy="17.5" r="2.3" fill="rgba(245,158,11,0.35)" />
+     <circle cx="16.8" cy="15.5" r="2.3" fill="rgba(245,158,11,0.35)" />
+    </svg>
+   );
+  case 'wardrobe':
+   return (
+    <svg {...common}>
+     <path d="M12 6.5a2 2 0 1 1 2-2c0 1.2-2 1.6-2 2.8L4 13.5a1.5 1.5 0 0 0 .9 2.7h14.2a1.5 1.5 0 0 0 .9-2.7Z" fill="rgba(200,155,84,0.24)" />
+     <path d="M8.5 16.2v3.3h7v-3.3" />
+    </svg>
+   );
+  case 'accessory':
+   return (
+    <svg {...common}>
+     <circle cx="7.5" cy="13.5" r="3.2" fill="rgba(200,155,84,0.22)" />
+     <circle cx="16.5" cy="13.5" r="3.2" fill="rgba(200,155,84,0.22)" />
+     <path d="M10.7 13.5h2.6M4.3 13.2 3 11M19.7 13.2 21 11" />
+    </svg>
+   );
+  case 'sparkle':
+   return (
+    <svg {...common}>
+     <path d="M12 3 14.2 9.8 21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2Z" fill="rgba(251,191,36,0.36)" />
+    </svg>
+   );
+  case 'crown':
+   return (
+    <svg {...common}>
+     <polygon points="3.5,18 5,8 9.5,12 12,6 14.5,12 19,8 20.5,18" fill="rgba(245,158,11,0.36)" />
+     <path d="M3.5 18h17" />
+    </svg>
+   );
+  case 'boat':
+   return (
+    <svg {...common}>
+     <path d="M12 4v10M12 4l6 6.5H12Z" fill="rgba(200,155,84,0.26)" />
+     <path d="M3.5 15.5h17l-2.4 4H5.9Z" fill="rgba(92,138,107,0.26)" />
+    </svg>
+   );
+  case 'trophy':
+   return (
+    <svg {...common}>
+     <path d="M7 4.5h10v5a5 5 0 0 1-10 0Z" fill="rgba(245,158,11,0.34)" />
+     <path d="M7 6.5H4.5a2 2 0 0 0 0 4H7M17 6.5h2.5a2 2 0 0 1 0 4H17M12 14.5v4M8.5 19.5h7" />
+    </svg>
+   );
+  case 'paperclip':
+   return (
+    <svg {...common}>
+     <path d="m15.5 6.5-6.8 6.8a2.4 2.4 0 0 0 3.4 3.4l7.2-7.2a4.2 4.2 0 0 0-6-6L5.8 11a6 6 0 0 0 8.5 8.5l5.2-5.2" />
+    </svg>
+   );
+  case 'share-poster':
+   return (
+    <svg {...common}>
+     <rect x="4" y="3.5" width="16" height="17" rx="2.2" fill="rgba(200,155,84,0.2)" />
+     <circle cx="9" cy="9" r="1.8" fill="rgba(245,158,11,0.4)" />
+     <path d="m5.5 17 4.5-4 3 2.6 3.5-3.6 2 2" />
+    </svg>
+   );
+  case 'drag-hand':
+   return (
+    <svg {...common}>
+     <path d="M9 11V6.5a1.2 1.2 0 0 1 2.4 0V10M11.4 10V5.5a1.2 1.2 0 0 1 2.4 0V10M13.8 10V6.8a1.2 1.2 0 0 1 2.4 0V12c0 4-2.4 7-6 7-2.6 0-4.6-1.6-5.7-4.2l-1-2.2a1.3 1.3 0 0 1 2.2-1.2L9 13Z" fill="rgba(200,155,84,0.24)" />
     </svg>
    );
  }

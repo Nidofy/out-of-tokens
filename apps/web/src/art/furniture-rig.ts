@@ -186,6 +186,10 @@ export class FurnitureDynamicFx {
   }
  }
 
+ triggerSitRecoil():void{
+  this.sitBounce=1;
+ }
+
  update(params:{
   elapsed:number;
   dtMs:number;
@@ -202,7 +206,7 @@ export class FurnitureDynamicFx {
   const anchors=FURNITURE_FX_ANCHORS[this.kind as FurnitureKind];
 
   // 1. Workstation chair sit recoil & monitor glow
-  if(this.kind==='basic'||this.kind==='standard'){
+  if(['basic','standard','dual-coder','focus-pod','ergo-creative'].includes(this.kind)){
    if(occupied&&!this.wasOccupied&&!still)this.sitBounce=1;
    this.wasOccupied=occupied;
    if(this.sitBounce>0&&!still){
@@ -211,7 +215,7 @@ export class FurnitureDynamicFx {
     this.sitBounce=0;
    }
    if(backSprite){
-    const offset=Math.sin(this.sitBounce*Math.PI)*2.2;
+    const offset=Math.sin(this.sitBounce*Math.PI)*3.6;
     backSprite.position.set(-140,-200-offset);
    }
    const rect=anchors?.screenRect;

@@ -24,7 +24,14 @@ import {Icon} from './icons.js';
 import {Portrait,castIds,sceneArt,chapterPlaces} from './studio-ui.js';
 import {waitingUpdate,activateUpdate} from './updates.js';
 import {useCallback,useEffect,useMemo,useRef,useState,useReducer} from 'preact/hooks';
+import {defaultMemberMode} from './commission-workbench.js';
 import type {DraftTeam,JobFilter} from './commission-workbench.js';
+import {
+ OfficeDragGhostOverlay,
+ registerOfficeDragContext,
+ triggerWorkstationSitBounce
+} from './office-drag-dispatch.js';
+import {ParticleFlyawayOverlay,emitTurnCodeParticles} from './particle-flyaway.js';
 import {CommissionHudTracker} from './commission-tracker.js';
 import {trackingState,readTrackingPin,writeTrackingPin,commissionNotice} from './commission-tracking.js';
 import './commission.css';
@@ -687,6 +694,7 @@ export function AlphaApp(){
   if(view.absoluteSlot>prevView.absoluteSlot){
    const beats=computeTurnMontage(prevView,view,english);
    if(beats.length>0)setMontageBeats(beats);
+   emitTurnCodeParticles(prevView,view,anchors.read(),still);
   }
 
   if(!urgentPriorityActive&&!suppressAutoCutscenes&&!ritual){
@@ -1128,6 +1136,56 @@ export function AlphaApp(){
  ):null,[activeHub,actorId,actorFilter,studioTab,journalTab,cityActive,english,view.actors.length]);
 
  const stableRequestSuggestions=useCallback((id:string,draft:Draft)=>appCbRef.current.game.requestSuggestions(id,draft),[]);
+
+ useEffect(()=>{
+  registerOfficeDragContext(view,(droppedActorId,target)=>{
+   const actorObj=view.actors.find(a=>a.id===droppedActorId);
+   if(!actorObj||locked)return;
+   unlockAudio();
+   playVoiceBlip(droppedActorId,2,readAudioPrefs().sfx);
+   if(target.kind==='workstation'){
+    triggerWorkstationSitBounce(target.slot,droppedActorId);
+    if(target.slot.startsWith('work-')&&view.campaign?.studio&&view.campaign.relations[droppedActorId]?.preferredSlot!==target.slot){
+     void send({type:'campaign',action:'pin',id:droppedActorId,target:target.slot});
+    }
+   }
+   const candidateJob=
+    (jobId?view.jobs.find(j=>j.id===jobId&&['posted','accepted','working','hotspot'].includes(j.status)):undefined)??
+    view.jobs.find(j=>['accepted','working','hotspot','posted'].includes(j.status));
+   if(candidateJob){
+    const maxSlots=p.software.includes('multiagent')?6:4;
+    const localOnly=cityView?.contracts.find(c=>c.jobId===candidateJob.id)?.localOnly;
+    setDraftTeams(prev=>{
+     const baseDraft:DraftTeam=prev[candidateJob.id]??Object.fromEntries(view.actors.map(a=>{
+      const m=candidateJob.team.find(tm=>tm.character===a.id);
+      return [a.id,{role:m?.role??'none',mode:m?.mode??defaultMemberMode(a.modes,localOnly)}];
+     }));
+     const existing=baseDraft[droppedActorId];
+     if(existing&&existing.role!=='none')return prev;
+     const activeCount=Object.values(baseDraft).filter(r=>r.role!=='none').length;
+     if(activeCount>=maxSlots)return prev;
+     const nextRole:Member['role']=target.kind==='workstation'&&target.slot.startsWith('meeting-')
+      ?(Object.values(baseDraft).some(r=>r.role==='reviewer')?'planner':'reviewer')
+      :'worker';
+     return {
+      ...prev,
+      [candidateJob.id]:{
+       ...baseDraft,
+       [droppedActorId]:{
+        role:nextRole,
+        mode:existing?.mode??defaultMemberMode(actorObj.modes,localOnly)
+       }
+      }
+     };
+    });
+    if(panel!=='jobs'||jobId!==candidateJob.id){
+     setJobId(candidateJob.id);
+     setPanel('jobs');
+    }
+   }
+  });
+  return()=>registerOfficeDragContext(view,null);
+ },[view,locked,jobId,panel,cityView]);
 
  const appCbRef=useRef({openOffice,openDirectActor,openSavesModal,openMapModal,setJobId,setHud,setLocationsOpen,setOffscreen,cameraDispatch,closeLocations,stepZoom,resetCamera,setTrackedJobId,setPanel,setJobFilter,setStudioTab,handleReplyChat,handleTeaBreak,dismissBark,updatePanel,setMapOpen,setSaves,setRadialActorId,fx,unlockAudio,send,readThreadIds,uiStore,game,clearTransientState,markThreadRead});
  appCbRef.current={openOffice,openDirectActor,openSavesModal,openMapModal,setJobId,setHud,setLocationsOpen,setOffscreen,cameraDispatch,closeLocations,stepZoom,resetCamera,setTrackedJobId,setPanel,setJobFilter,setStudioTab,handleReplyChat,handleTeaBreak,dismissBark,updatePanel,setMapOpen,setSaves,setRadialActorId,fx,unlockAudio,send,readThreadIds,uiStore,game,clearTransientState,markThreadRead};
@@ -1922,6 +1980,10 @@ export function AlphaApp(){
     onOpenMangaFromToast={script=>{setMiniToast(null);setActiveManga(script);}}
     onDismissToast={()=>setMiniToast(null)}
    />
+
+   {/* UI 5.0 Pick-Up Chibi Drag Dispatch & Bezier Particle Flyaway */}
+   <OfficeDragGhostOverlay view={view} english={english} still={still}/>
+   <ParticleFlyawayOverlay still={still}/>
   </div>
  );
 }

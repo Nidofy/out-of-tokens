@@ -23,6 +23,13 @@ import {sceneArt} from './studio-ui.js';
 import {stepDampedCamera} from './ui2-logic.js';
 import type {CameraTargetValues} from './ui2-logic.js';
 import {fnvHash} from './living-adapter.js';
+import {
+ peekActorDrag,
+ publishWorkstationScreenAnchors,
+ startActorDragGesture,
+ subscribeWorkstationSitBounce,
+ type WorkstationScreenAnchor
+} from './office-drag-dispatch.js';
 import {playFoley,readAudioPrefs} from './audio-foley.js';
 import {decorPropArt} from './furniture-art.js';
 import {
@@ -684,6 +691,21 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
     root.addChild(shadow,auraRing);root.eventMode='static';root.cursor='pointer';root.hitArea=actorHitArea(false);
     root.on('pointerover',()=>{pointerHoveredActorId=a.id;if(paused)queueSync();});
     root.on('pointerout',()=>{if(pointerHoveredActorId===a.id){pointerHoveredActorId=null;if(paused)queueSync();}});
+    root.on('pointerdown',ev=>{
+     if(dead||layout||paused||(latest?.campaign?.scene??'workshop')!=='workshop')return;
+     startActorDragGesture({
+      actorId:a.id,
+      source:'floor',
+      pointerId:ev.pointerId,
+      startX:ev.clientX,
+      startY:ev.clientY,
+      thresholdPx:12,
+      onDragActivated:()=>{
+       suppressTapUntil=performance.now()+260;
+       pointers.delete(ev.pointerId);
+      }
+     });
+    });
     root.on('pointertap',()=>{if(!gestureMoved&&performance.now()>=suppressTapUntil)onSelect(a.id);});
     walkers.set(a.id,{
      id:a.id,root,shadow,auraRing,badge,badgeBg,tag,lastTag:'\0',lastTone:-1,badgeAlpha:0,
@@ -992,6 +1014,31 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
     }
     onAnchors(anchors);
    }
+   if(sceneNow==='workshop'&&!layout&&latest.office){
+    const cr=app.canvas.getBoundingClientRect();
+    const sx=app.screen.width>0&&cr.width>0?cr.width/app.screen.width:1;
+    const sy=app.screen.height>0&&cr.height>0?cr.height/app.screen.height:1;
+    const occByItem=new Map<string,string>();
+    for(const [aid,res] of Object.entries(latest.office.reservations))occByItem.set(res.item,aid);
+    const wsAnchors:WorkstationScreenAnchor[]=latest.office.items
+     .filter(i=>!!i.slot)
+     .map(i=>{
+      const pt=slotPoint(i.slot!,chapterNow);
+      const zonePrefix=i.slot!.split('-')[0] as WorkstationScreenAnchor['zone'];
+      return {
+       slot:i.slot!,
+       itemId:i.id,
+       kind:i.kind,
+       zone:zonePrefix,
+       x:Math.round(cr.left+(activeCam.x+pt.x*activeCam.scale)*sx),
+       y:Math.round(cr.top+(activeCam.y+(pt.y-18)*activeCam.scale)*sy),
+       occupiedBy:occByItem.get(i.id)??null
+      };
+     });
+    publishWorkstationScreenAnchors(wsAnchors);
+   }else{
+    publishWorkstationScreenAnchors([]);
+   }
    if(onStageMeta){
     const rightSafe=drawerOpen&&app.screen.width>=680?app.screen.width-Math.min(392,Math.round(app.screen.width*0.37))-44:app.screen.width-56;
     let board:{x:number;y:number;visible:boolean}|null=null;
@@ -1049,7 +1096,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  const localPt=(clientX:number,clientY:number)=>{const r=app.canvas.getBoundingClientRect();return {x:clientX-r.left,y:clientY-r.top};};
  const endPointer=(id:number)=>{if(!pointers.has(id))return;if(gestureMoved)suppressTapUntil=performance.now()+140;pointers.delete(id);if(pointers.size<2)pinchDist=0;if(pointers.size===1){const rem=[...pointers.values()][0]!;rem.startX=rem.x;rem.startY=rem.y;}try{if(app.canvas.hasPointerCapture(id))app.canvas.releasePointerCapture(id);}catch{}};
  app.canvas.addEventListener('pointerdown',e=>{if(dead||layout||paused||(e.pointerType==='mouse'&&e.button!==0&&e.button!==1))return;const pt=localPt(e.clientX,e.clientY);pointers.set(e.pointerId,{startX:pt.x,startY:pt.y,x:pt.x,y:pt.y});if(pointers.size===1){gestureMoved=false;pinchDist=0;}else if(pointers.size===2){gestureMoved=true;suppressTapUntil=performance.now()+180;const [a,b]=[...pointers.values()];pinchDist=Math.hypot(b!.x-a!.x,b!.y-a!.y);}try{app.canvas.setPointerCapture(e.pointerId);}catch{}},sig);
- app.canvas.addEventListener('pointermove',e=>{const cur=pointers.get(e.pointerId);if(!cur||dead||layout||paused)return;const pt=localPt(e.clientX,e.clientY);if(pointers.size===1){const dx=pt.x-cur.x,dy=pt.y-cur.y;if(!gestureMoved&&Math.hypot(pt.x-cur.startX,pt.y-cur.startY)>=5)gestureMoved=true;cur.x=pt.x;cur.y=pt.y;if(gestureMoved&&(dx!==0||dy!==0)){suppressTapUntil=performance.now()+150;camBypass=true;pan=clampOfficePan(app.screen.width,app.screen.height,zone,layoutFocus,zoom,{x:pan.x+dx,y:pan.y+dy},latest?.campaign?.chapter);sync();onCamera?.({zoom,pan});}}else if(pointers.size>=2){const prev=[...pointers.values()],prevMid={x:(prev[0]!.x+prev[1]!.x)/2,y:(prev[0]!.y+prev[1]!.y)/2};cur.x=pt.x;cur.y=pt.y;const next=[...pointers.values()],nextMid={x:(next[0]!.x+next[1]!.x)/2,y:(next[0]!.y+next[1]!.y)/2},nextDist=Math.hypot(next[1]!.x-next[0]!.x,next[1]!.y-next[0]!.y);suppressTapUntil=performance.now()+180;const rawZoom=pinchDist>12&&nextDist>12?zoom*(nextDist/pinchDist):zoom;pinchDist=nextDist;const clearFocus=!!(layoutFocus&&rawZoom<zoom&&zoom<=1),effFocus=clearFocus?null:layoutFocus,targetZoom=clearFocus?1.3:rawZoom;const zed=zoomOfficeCamera(app.screen.width,app.screen.height,zone,effFocus,zoom,pan,targetZoom,nextMid,latest?.campaign?.chapter);zoom=zed.zoom;pan=clampOfficePan(app.screen.width,app.screen.height,zone,effFocus,zoom,{x:zed.pan.x+(nextMid.x-prevMid.x),y:zed.pan.y+(nextMid.y-prevMid.y)},latest?.campaign?.chapter);if(clearFocus)layoutFocus=null;camBypass=true;sync();onCamera?.({zoom,pan,clearFocus});}},sig);
+ app.canvas.addEventListener('pointermove',e=>{if(peekActorDrag())return;const cur=pointers.get(e.pointerId);if(!cur||dead||layout||paused)return;const pt=localPt(e.clientX,e.clientY);if(pointers.size===1){const dx=pt.x-cur.x,dy=pt.y-cur.y;if(!gestureMoved&&Math.hypot(pt.x-cur.startX,pt.y-cur.startY)>=5)gestureMoved=true;cur.x=pt.x;cur.y=pt.y;if(gestureMoved&&(dx!==0||dy!==0)){suppressTapUntil=performance.now()+150;camBypass=true;pan=clampOfficePan(app.screen.width,app.screen.height,zone,layoutFocus,zoom,{x:pan.x+dx,y:pan.y+dy},latest?.campaign?.chapter);sync();onCamera?.({zoom,pan});}}else if(pointers.size>=2){const prev=[...pointers.values()],prevMid={x:(prev[0]!.x+prev[1]!.x)/2,y:(prev[0]!.y+prev[1]!.y)/2};cur.x=pt.x;cur.y=pt.y;const next=[...pointers.values()],nextMid={x:(next[0]!.x+next[1]!.x)/2,y:(next[0]!.y+next[1]!.y)/2},nextDist=Math.hypot(next[1]!.x-next[0]!.x,next[1]!.y-next[0]!.y);suppressTapUntil=performance.now()+180;const rawZoom=pinchDist>12&&nextDist>12?zoom*(nextDist/pinchDist):zoom;pinchDist=nextDist;const clearFocus=!!(layoutFocus&&rawZoom<zoom&&zoom<=1),effFocus=clearFocus?null:layoutFocus,targetZoom=clearFocus?1.3:rawZoom;const zed=zoomOfficeCamera(app.screen.width,app.screen.height,zone,effFocus,zoom,pan,targetZoom,nextMid,latest?.campaign?.chapter);zoom=zed.zoom;pan=clampOfficePan(app.screen.width,app.screen.height,zone,effFocus,zoom,{x:zed.pan.x+(nextMid.x-prevMid.x),y:zed.pan.y+(nextMid.y-prevMid.y)},latest?.campaign?.chapter);if(clearFocus)layoutFocus=null;camBypass=true;sync();onCamera?.({zoom,pan,clearFocus});}},sig);
  app.canvas.addEventListener('pointerup',e=>endPointer(e.pointerId),sig);
  app.canvas.addEventListener('pointercancel',e=>endPointer(e.pointerId),sig);
  app.canvas.addEventListener('lostpointercapture',e=>endPointer(e.pointerId),sig);
@@ -1062,6 +1109,16 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  document.addEventListener('visibilitychange',syncTicker,sig);
  app.renderer.on('resize',()=>{if(paused)queueSync();});
  app.canvas.addEventListener('webglcontextrestored',()=>{if(paused)queueSync();},sig);
+ const unsubSitBounce=subscribeWorkstationSitBounce((slot,droppedId)=>{
+  if(dead)return;
+  for(const obj of objects.values()){
+   if(obj.slot===slot)obj.fx.triggerSitRecoil();
+  }
+  const w=walkers.get(droppedId);
+  if(w&&!isSceneStill())pulseTarget={x:w.x,y:w.y-92};
+  if(w&&!isSceneStill())pulseTimer=650;
+  queueSync();
+ });
  app.ticker.add(t=>{if(dead||document.hidden||paused)return;const current=`${app.screen.width}/${app.screen.height}/${host.closest('[data-mode="layout"]')!==null}`;if(current!==size){size=current;camBypass=true;sync();}elapsed+=Math.min(t.deltaMS,50)/1000;tick(Math.min(t.deltaMS,50));});
 
  return {
@@ -1102,6 +1159,6 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    syncedOnce=true;
    sync();
   },
-  destroy(){dead=true;inputAbort.abort();decorProps.clear();background.destroy();app.destroy(true,{children:true});}
+  destroy(){dead=true;unsubSitBounce();publishWorkstationScreenAnchors([]);inputAbort.abort();decorProps.clear();background.destroy();app.destroy(true,{children:true});}
  };
 }

@@ -8,6 +8,7 @@ import {Icon} from './icons.js';
 import {BrassCornerFrame,formatSealScore} from './ornaments.js';
 import {GameNumeral,WaxStarBurst} from './game-numerals.js';
 import {playFoley,readAudioPrefs} from './audio-foley.js';
+import {emitDeliveryCoinFlyaway} from './particle-flyaway.js';
 import {resolveClientPersona} from './living-adapter.js';
 import type {ClientPersonaDef,LivingContent,LivingView} from './living-adapter.js';
 import {resolveExpressionAvatarArt} from './art/portrait-resolver.js';
@@ -133,7 +134,12 @@ export function DeliveryFeedbackModal({
    setHitStopPhase('freeze');
    playFoley('stamp',readAudioPrefs().sfx);
   },140);
-  const tBurst=window.setTimeout(()=>setHitStopPhase('burst'),185);
+  const tBurst=window.setTimeout(()=>{
+   setHitStopPhase('burst');
+   if(payload.outcome==='passed'&&payload.cashDelta>0){
+    emitDeliveryCoinFlyaway(payload.cashDelta,null,instantStatic);
+   }
+  },185);
   return()=>{
    window.clearTimeout(tFreeze);
    window.clearTimeout(tBurst);
