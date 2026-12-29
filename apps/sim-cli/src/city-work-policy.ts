@@ -149,7 +149,7 @@ function choice(v:View):Command{
     }).sort((a,b)=>b.value-a.value||a.index-b.index);
     return {type:'choose',index:ranked[0]!.index};
 }
-export function priorities(v:View):Command|undefined{
+export function priorities(v:View,maxChapter=4):Command|undefined{
     if(v.pending)return choice(v);
     let j:Card|undefined;
     for(const row of v.jobs)if(row.status==='review'&&(!j||row.deadline<j.deadline||
@@ -160,7 +160,7 @@ export function priorities(v:View):Command|undefined{
         const a=available(v,15).sort(byId)[0];
         if(a)return {type:'respond',job:incident.job,character:a.id};
     }
-    if(v.campaign!.chapter<4&&v.chapterGoal.ready)return campaign('chapter','next');
+    if(v.campaign!.chapter<Math.min(4,maxChapter)&&v.chapterGoal.ready)return campaign('chapter','next');
 }
 
 function furnish(v:View,budget:number):Command|undefined{
@@ -343,8 +343,8 @@ function takeJob(v:View,policy:Policy):Command|undefined{
     }
 }
 
-export function decideWork(b:WorkBoard,policy:Policy,city?:()=>Command|undefined):Command{
+export function decideWork(b:WorkBoard,policy:Policy,city?:()=>Command|undefined,maxChapter=4):Command{
     const v=b.view;
-    return priorities(v)??assignAccepted(b,policy)??upgrade(v)??city?.()??
+    return priorities(v,maxChapter)??assignAccepted(b,policy)??upgrade(v)??city?.()??
         (atDay(v)?takeJob(v,policy):night(v,policy))??supply(v)??{type:'advance'};
 }

@@ -9,9 +9,9 @@ import type {Episode,Start} from './city-episode.js';
 // Unlike the public episode audit, the standard meters do not keep snapshots.
 // One isolated copy per trial is sufficient. Commands and stopping conditions
 // remain identical, including the first rejected command and its prior state.
-export function measuredEpisode(c:Content,start:Start,slots:number,policy:Policy,
+export function measuredEpisode(c:Content,start:Start,slots:number,policy:Policy|ReturnType<typeof policyFor>,
     measurement:ReturnType<typeof meters>,commands:Command[]=[]):Episode{
-    const observe=createWorkDecisions(c),decide=policyFor(policy);
+    const observe=createWorkDecisions(c),decide=typeof policy==='string'?policyFor(policy):policy;
     let inSlot=start.inSlot,timeout=false;
     const until=start.state.absoluteSlot+slots;
     let before:ReturnType<typeof beforeMeasurement>,board:ReturnType<typeof observe>,command:Command;

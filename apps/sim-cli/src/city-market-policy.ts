@@ -5,7 +5,7 @@ import type {Board as FullBoard,Policy,View,Worker} from './city-work-policy.js'
 type Board=Omit<FullBoard,'view'>&{view:View};
 export type City=NonNullable<Board['city']>;
 export type Notice=City['tenders'][number];
-export interface Restrictions {noIntel?:boolean;noReuse?:boolean;noTrust?:boolean}
+export interface Restrictions {noIntel?:boolean;noReuse?:boolean;noTrust?:boolean;maxChapter?:number}
 const identity=(t:Notice)=>({tenderId:t.tenderId,expectedVersion:t.tenderVersion});
 export const draft=(t:Notice)=>({...identity(t),draftKey:'policy'});
 const base=(t:Notice)=>({type:'city' as const,...identity(t)});
@@ -175,4 +175,4 @@ export function market(b:Board,policy:Policy,flags:Restrictions={}):CityCommand|
     }
 }
 export const policyFor=(p:Policy,flags:Restrictions={})=>(b:Board):Command=>
-    decideWork(b,p,()=>market(b,p,flags));
+    decideWork(b,p,()=>market(b,p,flags),flags.maxChapter);
