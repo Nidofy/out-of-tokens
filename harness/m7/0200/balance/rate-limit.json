@@ -1,0 +1,46 @@
+{
+  "engineVersion": "0.20.0",
+  "contentHash": "1ae8d9348115d68469ad3879d52a59af3f5b72bcb2213196424a7dcba77fb830",
+  "rowsHash": "7b3134fc9c13d1506ab2cf6333dbb0e780fed790d25513cd444da0e0f086bb5e",
+  "exposure": 16000,
+  "triggered": 1189,
+  "all": {
+    "n": 1193,
+    "wins": 244,
+    "losses": 949,
+    "ties": 0,
+    "faster": 445,
+    "saved": 78,
+    "extraWP": 1080,
+    "waitUnlocked": 1193,
+    "paidUnlocked": 1193
+  },
+  "examples": [
+    11,
+    1
+  ],
+  "bySplit": {
+    "train": {
+      "n": 598,
+      "wins": 130,
+      "losses": 468,
+      "ties": 0,
+      "faster": 224,
+      "saved": 40,
+      "extraWP": 517,
+      "waitUnlocked": 598,
+      "paidUnlocked": 598
+    },
+    "validation": {
+      "n": 595,
+      "wins": 114,
+      "losses": 481,
+      "ties": 0,
+      "faster": 221,
+      "saved": 38,
+      "extraWP": 563,
+      "waitUnlocked": 595,
+      "paidUnlocked": 595
+    }
+  }
+}

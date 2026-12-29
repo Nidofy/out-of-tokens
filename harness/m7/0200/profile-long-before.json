@@ -1,0 +1,289 @@
+{
+  "key": "long-before",
+  "total": 7360,
+  "durationMs": 12175,
+  "selfPercent": [
+    [
+      "step simulation.js:380",
+      18.23
+    ],
+    [
+      "crisis economy.js:19",
+      5.39
+    ],
+    [
+      "resolve simulation.js:176",
+      5.27
+    ],
+    [
+      "availability availability.js:4",
+      4.71
+    ],
+    [
+      "planOffice office.js:15",
+      3.99
+    ],
+    [
+      "beginReceipt receipt.js:15",
+      3.42
+    ],
+    [
+      "stable shared.js:3",
+      3.04
+    ],
+    [
+      "activeDemos model.js:2",
+      2.68
+    ],
+    [
+      "postHandover handover.js:8",
+      2.62
+    ],
+    [
+      "(anonymous) economy.js:4",
+      2.51
+    ],
+    [
+      "scheduleWork scheduler.js:369",
+      2.01
+    ],
+    [
+      "(anonymous) simulation.js:530",
+      2.01
+    ],
+    [
+      "(anonymous) office.js:38",
+      1.79
+    ],
+    [
+      "(anonymous) office.js:20",
+      1.77
+    ],
+    [
+      "ordered invariants.js:16",
+      1.59
+    ],
+    [
+      "runItem scheduler.js:98",
+      1.47
+    ],
+    [
+      "(garbage collector) :0",
+      1.44
+    ],
+    [
+      "(program) :0",
+      1.41
+    ],
+    [
+      "reserveOffice office.js:82",
+      1.35
+    ],
+    [
+      "open :0",
+      1.33
+    ],
+    [
+      "activeJob receipt.js:4",
+      1.18
+    ],
+    [
+      "(anonymous) availability.js:28",
+      1.15
+    ],
+    [
+      "eligible events.js:7",
+      1.09
+    ],
+    [
+      "closeCityWeek weekly.js:20",
+      0.96
+    ],
+    [
+      "internalModuleStat :0",
+      0.95
+    ],
+    [
+      "(anonymous) shared.js:8",
+      0.88
+    ],
+    [
+      "(anonymous) simulation.js:461",
+      0.86
+    ],
+    [
+      "finishCrewSlot simulation.js:109",
+      0.83
+    ],
+    [
+      "releaseSlot scheduler.js:504",
+      0.8
+    ],
+    [
+      "checkScans scan.js:15",
+      0.73
+    ],
+    [
+      "(anonymous) simulation.js:458",
+      0.73
+    ],
+    [
+      "effectiveVersion campaign.js:58",
+      0.67
+    ],
+    [
+      "scanBookings scheduler.js:330",
+      0.61
+    ],
+    [
+      "(anonymous) handover.js:14",
+      0.61
+    ],
+    [
+      "liquidCash economy.js:4",
+      0.57
+    ]
+  ],
+  "inclusivePercent": [
+    [
+      "(root) :0",
+      100
+    ],
+    [
+      "replayLog simulation.js:370",
+      86.26
+    ],
+    [
+      "step simulation.js:380",
+      85.87
+    ],
+    [
+      "(anonymous) long-benchmark.mjs:1",
+      71.73
+    ],
+    [
+      "measure long-benchmark.mjs:17",
+      68.51
+    ],
+    [
+      "replayCommands simulation.js:362",
+      47.01
+    ],
+    [
+      "replayJournal simulation.js:365",
+      39.25
+    ],
+    [
+      "replay shared.js:309",
+      31.55
+    ],
+    [
+      "getOrCreateModuleJob loader:586",
+      29.62
+    ],
+    [
+      "#getOrCreateModuleJobAfterResolve loader:511",
+      27.73
+    ],
+    [
+      "afterResolve loader:596",
+      26.79
+    ],
+    [
+      "syncLink module_job:147",
+      25.42
+    ],
+    [
+      "link module_job:249",
+      25.42
+    ],
+    [
+      "ModuleJob module_job:218",
+      25.42
+    ],
+    [
+      "resolve simulation.js:176",
+      24.76
+    ],
+    [
+      "verifiedReplay browser.js:85",
+      20.91
+    ],
+    [
+      "(anonymous) browser.js:83",
+      20.34
+    ],
+    [
+      "(anonymous) long-benchmark.mjs:23",
+      18.91
+    ],
+    [
+      "save index.js:8",
+      18.29
+    ],
+    [
+      "(anonymous) long-benchmark.mjs:25",
+      18.29
+    ],
+    [
+      "evaluate :0",
+      17.2
+    ],
+    [
+      "run module_job:428",
+      17.19
+    ],
+    [
+      "encodeReplay browser.js:50",
+      15.73
+    ],
+    [
+      "saveBrowser browser.js:14",
+      15.72
+    ],
+    [
+      "exportSave session.js:103",
+      15.72
+    ],
+    [
+      "(anonymous) long-benchmark.mjs:27",
+      15.72
+    ],
+    [
+      "(anonymous) long-benchmark.mjs:22",
+      15.46
+    ],
+    [
+      "stable shared.js:3",
+      15.45
+    ],
+    [
+      "planOffice office.js:15",
+      10.2
+    ],
+    [
+      "(anonymous) shared.js:8",
+      8.78
+    ],
+    [
+      "crisis economy.js:19",
+      7.49
+    ],
+    [
+      "availability availability.js:4",
+      7.17
+    ],
+    [
+      "resolveMarket market.js:125",
+      6.68
+    ],
+    [
+      "scheduleWork scheduler.js:369",
+      6.24
+    ],
+    [
+      "beginReceipt receipt.js:15",
+      5.24
+    ]
+  ]
+}

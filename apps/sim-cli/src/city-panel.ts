@@ -2,9 +2,9 @@ import {cents} from './city-accounts.js';
 import {createInitialState,dispatchCommand,liquidCash} from 'oot-core';
 import type {Command,Content} from 'oot-core';
 import {hash} from 'oot-persistence';
-import {chapterStarts,episode,root} from './city-episode.js';
+import {chapterStarts,root} from './city-episode.js';
 import type {Start} from './city-episode.js';
-import {policyFor} from './city-market-policy.js';
+import {measuredEpisode} from './measured-episode.js';
 import {meters} from './city-measures.js';
 import type {Outcome} from './city-measures.js';
 import {decisionLimit,policies} from './city-work-policy.js';
@@ -32,10 +32,7 @@ function trial(c:Content,seed:number,scenario:Case,policy:Policy,start:Start|und
     if(!start)return {...base,reason:'unreached-'+stop,error};
     try{
         const measurement=meters(c,start.state);
-        const run=episode(c,start,scenario==='stress'?480:240,policyFor(policy),(...args)=>{
-            commands.push(args[1]);
-            measurement.audit(...args);
-        });
+        const run=measuredEpisode(c,start,scenario==='stress'?480:240,policy,measurement,commands);
         const score=measurement.finish(run);
         return {...base,reason:run.reason,error:run.error,endHash:hash(run.state),score};
     }catch(e){

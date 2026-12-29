@@ -1,31 +1,64 @@
-import { createInitialState, dispatchCommand, liquidCash } from 'oot-core';
+import { createInitialState, dispatchCommand, liquidCash, requiredFacility } from 'oot-core';
 import type { Content, State, Version, Member, Job, Template } from 'oot-core';
 export const strategies = ['value', 'greedy', 'random', 'no-clarify', 'clear-only'] as const;
 export type Strategy = typeof strategies[number];
 const live = (j: Job) => ['accepted', 'working', 'review', 'waiting'].includes(j.status);
 const matching = (v: Version, t: Template) => Object.entries(t.weights).reduce((n, [k, w]) => n + w * v.skills[k as keyof typeof v.skills] / 10, 0);
-function plans(c: Content, t: Template, available: Version[], strategy: Strategy) {
+type Forecast='flat'|'daylight';
+type DeskBudget={work:number;meeting:number};
+function freeDesks(c:Content,s:State):DeskBudget{
+    const o=s.campaign!.office!,catalog=c.campaign!.office!.catalog;
+    const seats={work:0,meeting:0};
+    for(const i of o.items)if(i.slot){
+        const d=catalog.find(x=>x.id===i.kind)!;
+        if(d.zone==='work'||d.zone==='meeting')seats[d.zone]+=d.seats;
+    }
+    for(const r of Object.values(o.reservations))if(r.zone==='work'||r.zone==='meeting')seats[r.zone]--;
+    return seats;
+}
+function needsDesk(c:Content,v:Version,t:Template,role:'planner'|'reviewer'){
+    return requiredFacility(c,v.id,role,t.id)==='work'?'work':'meeting';
+}
+// Value bot uses the visible daytime rhythm on the actual work calendar.
+// Retain its original 15% safety margin, including for fixed-format writing.
+function opportunity(c:Content,s:State,j:Job,forecast:Forecast){
+    if(!c.campaign?.origins)return;
+    return {slot:s.absoluteSlot,work:j.work,desks:freeDesks(c,s),forecast};
+}
+function plans(c: Content, t: Template, available: Version[], strategy: Strategy,plan?:ReturnType<typeof opportunity>) {
     const options: {
         team: Member[];
         score: number;
     }[] = [];
     for (let mask = 1; mask < (1 << available.length); mask++) {
         const workers = available.filter((_, i) => mask & (1 << i));
+        if(plan&&workers.length>plan.desks.work)continue;
         for (const reviewer of [undefined, ...available.filter(v => !workers.includes(v))]) {
+            if(plan&&reviewer){
+                const desk=needsDesk(c,reviewer,t,'reviewer');
+                if(plan.desks[desk]<=(desk==='work'?workers.length:0))continue;
+            }
             const production = workers.reduce((n, v) => n + 10 * matching(v, t) * v.speed, 0);
             const quality = workers.reduce((n, v) => n + 10 * matching(v, t) ** 2 * v.speed, 0) / production * 100 + (reviewer ? 10 * matching(reviewer, t) : 0);
-            if (quality < (t.qualityLines?.[0] ?? 60) + 3 || production * t.workSlots < t.workload * 1.15)
+            let capacity=production*t.workSlots;
+            if(plan?.forecast==='daylight'){
+                capacity=0;
+                for(let shift=0;shift<t.workSlots;shift++)for(const v of workers)
+                    capacity+=10*matching(v,t)*v.speed*(v.rhythm[(plan.slot+shift)%2]??1);
+            }
+            const work=plan?.work??t.workload;
+            if (quality < (t.qualityLines?.[0] ?? 60) + 3 || capacity < work * 1.15)
                 continue;
             const cost = workers.reduce((n, v) => n + 10 * matching(v, t) * v.speed * v.price, 0) + (reviewer ? 3 * matching(reviewer, t) * reviewer.speed * reviewer.price : 0);
             const count = workers.length + (reviewer ? 1 : 0);
-            const occupiedSlots = t.delivery === 'retainer' ? 14 : Math.ceil(t.workload / production);
+            const occupiedSlots = t.delivery === 'retainer' ? 14 : Math.ceil(work / (plan?.forecast==='daylight'?capacity/t.workSlots:production));
             const score = strategy === 'greedy' ? quality * 10 + production : t.reward / (occupiedSlots * count) - cost * .15;
             options.push({ team: [...workers.map(v => ({ character: v.character, role: 'worker' as const, mode: 'cloud' as const })), ...(reviewer ? [{ character: reviewer.character, role: 'reviewer' as const, mode: 'cloud' as const }] : [])], score });
         }
     }
     return options.sort((a, b) => b.score - a.score);
 }
-export function runBot(c: Content, seed: number, strategy: Strategy, days: number) {
+export function runBot(c: Content, seed: number, strategy: Strategy, days: number,forecast:Forecast='daylight') {
     let s = createInitialState(c, seed);
     const commands: unknown[] = [];
     let rng = (Math.imul(seed, 2654435761) >>> 0) || 1;
@@ -98,10 +131,17 @@ export function runBot(c: Content, seed: number, strategy: Strategy, days: numbe
         // No hidden state or future RNG inspection. Scheduling uses visible board and actor availability only.
         if (s.absoluteSlot % 4 < 2) {
             const busy = () => new Set(s.jobs.filter(live).flatMap(j => j.team.map(m => m.character)));
-            const free = () => c.versions.filter(v => !busy().has(v.character) && s.actors.find(a => a.id === v.character)!.busyUntil <= s.absoluteSlot && s.actors.find(a => a.id === v.character)!.energy >= 15);
+            const free = () => {
+                const occupied=busy();
+                return c.versions.filter(v=>{
+                    const a=s.actors.find(x=>x.id===v.character);
+                    return a&&a.version===v.id&&!occupied.has(a.id)&&a.busyUntil<=s.absoluteSlot&&a.energy>=15&&
+                        (!s.campaign?.duty||s.campaign.duty.front.includes(a.id));
+                });
+            };
             let available = free();
             const posted = s.jobs.filter(j => j.status === 'posted' && j.clarifyingUntil <= s.absoluteSlot);
-            const candidates = posted.map(j => { const t = c.commissions.find(t => t.id === j.template)!; return { j, t, options: plans(c, t, available, strategy) }; }).filter(x => liquidCash(s) >= 0 || x.t.workload * (x.t.phases ?? 1) <= 40).filter(x => strategy !== 'clear-only' || x.t.clarity >= 80);
+            const candidates = posted.map(j => { const t = c.commissions.find(t => t.id === j.template)!; return { j, t, options: plans(c, t, available, strategy,opportunity(c,s,j,forecast)) }; }).filter(x => liquidCash(s) >= 0 || (c.campaign?.origins?!x.j.hidden&&x.j.work*(x.t.phases??1)<=40:x.t.workload*(x.t.phases??1)<=40)).filter(x => strategy !== 'clear-only' || x.t.clarity >= 80);
             candidates.sort((a, b) => (b.options[0]?.score ?? -Infinity) - (a.options[0]?.score ?? -Infinity));
             if (strategy === 'random')
                 for (let i = candidates.length - 1; i > 0; i--) {
@@ -113,13 +153,15 @@ export function runBot(c: Content, seed: number, strategy: Strategy, days: numbe
                 if (!available.length)
                     break;
                 const { j, t } = candidate;
-                const feasible = plans(c, t, available, strategy);
+                const feasible = plans(c, t, available, strategy,opportunity(c,s,j,forecast));
                 const best = feasible[0];
                 if (!best)
                     continue;
                 if (j.hidden > 0 && strategy !== 'no-clarify') {
-                    for (const v of available.slice(0, j.hidden))
+                    for (const v of available.slice(0, j.hidden)){
+                        if(c.campaign?.origins&&!freeDesks(c,s)[needsDesk(c,v,t,'planner')])continue;
                         send({ type: 'clarify', job: j.id, character: v.character });
+                    }
                     continue;
                 }
                 let team: Member[];

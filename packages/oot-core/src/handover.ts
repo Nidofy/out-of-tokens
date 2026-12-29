@@ -1,3 +1,4 @@
+import {handovers} from './job-directory.js';
 import type {Content,State,Job,Member,DomainEvent,ResourceEntry} from './model.js';
 import {round} from './economy.js';
 import {postedJob} from './jobs.js';
@@ -41,7 +42,7 @@ export function postHandover(s:State,c:Content){
     const opening=s.absoluteSlot===0&&p?.career?.origin==='audit';
     const rescue=p?.career?.origin==='rescue';
     if(!d||!p||(p.chapter<2&&!opening&&!rescue))return;
-    const previous=s.jobs.filter(j=>j.handover);
+    const previous=handovers(s);
     const last=previous.at(-1),n=previous.length;
     if(last){
         const age=s.absoluteSlot-last.posted;

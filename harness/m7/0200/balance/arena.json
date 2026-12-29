@@ -1,0 +1,131 @@
+{
+  "engineVersion": "0.20.0",
+  "contentHash": "1ae8d9348115d68469ad3879d52a59af3f5b72bcb2213196424a7dcba77fb830",
+  "rowsHash": "08376292c439162603e3c2c1c75168622155bd99437d7c02d64e00a7b7930e68",
+  "forks": 648,
+  "outcomes": 1944,
+  "unavailable": 4,
+  "byCup": {
+    "bridge": {
+      "n": 131,
+      "stats": {
+        "strip": {
+          "first": 68,
+          "won": 68,
+          "behind": 63,
+          "example": 0
+        },
+        "guard": {
+          "first": 41,
+          "won": 41,
+          "behind": 90,
+          "example": 1
+        },
+        "cable": {
+          "first": 22,
+          "won": 120,
+          "behind": 109,
+          "example": 2
+        }
+      },
+      "neverOutscored": []
+    },
+    "soccer": {
+      "n": 130,
+      "stats": {
+        "wall": {
+          "first": 33,
+          "won": 33,
+          "behind": 75,
+          "example": 4
+        },
+        "wing": {
+          "first": 21,
+          "won": 11,
+          "behind": 72,
+          "example": 3
+        },
+        "link": {
+          "first": 39,
+          "won": 37,
+          "behind": 54,
+          "example": 45
+        }
+      },
+      "neverOutscored": []
+    },
+    "tron": {
+      "n": 133,
+      "stats": {
+        "cut": {
+          "first": 70,
+          "won": 87,
+          "behind": 63,
+          "example": 6
+        },
+        "edge": {
+          "first": 61,
+          "won": 82,
+          "behind": 72,
+          "example": 5
+        },
+        "dash": {
+          "first": 2,
+          "won": 2,
+          "behind": 131,
+          "example": 7
+        }
+      },
+      "neverOutscored": []
+    },
+    "tactics": {
+      "n": 131,
+      "stats": {
+        "bait": {
+          "first": 53,
+          "won": 41,
+          "behind": 76,
+          "example": 12
+        },
+        "fort": {
+          "first": 17,
+          "won": 38,
+          "behind": 93,
+          "example": 11
+        },
+        "switch": {
+          "first": 38,
+          "won": 61,
+          "behind": 70,
+          "example": 10
+        }
+      },
+      "neverOutscored": []
+    },
+    "boss": {
+      "n": 123,
+      "stats": {
+        "ward": {
+          "first": 54,
+          "won": 0,
+          "behind": 69,
+          "example": 13
+        },
+        "combo": {
+          "first": 58,
+          "won": 58,
+          "behind": 65,
+          "example": 15
+        },
+        "greed": {
+          "first": 11,
+          "won": 68,
+          "behind": 112,
+          "example": 14
+        }
+      },
+      "neverOutscored": []
+    }
+  },
+  "armorBreaks": 369
+}

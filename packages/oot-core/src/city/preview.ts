@@ -1,4 +1,5 @@
-import {cloneForPlanning} from './clone.js';
+import {defenseReason,type DisabledReason} from './disabled-reason.js';
+import {forecastDraft} from './clone.js';
 import type {State,Content} from '../model.js';
 import type {DemoStyle,DemoTier,DemoMember,TenderState} from './model.js';
 import type {WorkStop} from './scheduler.js';
@@ -150,6 +151,7 @@ function estimate(s:State,c:Content,t:TenderState){
     return {actorSlots,shortages,ready:null};
 }
 interface PreviewResult {
+    disabledReason?:DisabledReason;
     error?:string;actorSlots?:number;shortages?:WorkStop[];risk?:string;
     timing?:{reportAt:number;lastSubmitSlot:number;remainingWorkSlots:number;earliestReadySlot:number|null;risk?:string};
     terms?:NonNullable<ReturnType<typeof signability>>;
@@ -178,9 +180,24 @@ function previewQuote(s:State,c:Content,t:TenderState,price:number):NonNullable<
         belowLow:price<low};
 }
 export function planCity(original:State,c:Content,kind:PlanKind,input:Plan):PreviewResult {
+    const result=planDraft(original,c,kind,input);
+    if(kind==='defense'){
+        const code=result.error??(input.optionId!=='written'&&result.terms?.canSignNow===false?
+            result.terms.reason??'OFFER_CLOSED':undefined);
+        if(code){
+            // reserveAttendance permits the original panel, in order, for a
+            // second answer in this slot. A free replacement would still fail.
+            const locked=code==='ACTOR_BUSY'&&Object.values(original.campaign?.city?.attendance??{}).some(lock=>
+                lock.owner==='defense:'+input.tenderId&&lock.until>original.absoluteSlot);
+            result.disabledReason=defenseReason(code,locked);
+        }
+    }
+    return result;
+}
+function planDraft(original:State,c:Content,kind:PlanKind,input:Plan):PreviewResult {
     const result:PreviewResult={};
     try{
-        const s=cloneForPlanning(original),city=s.campaign?.city;
+        const s=forecastDraft(original),city=s.campaign?.city;
         if(!city||!c.campaign?.city?.rules)return {error:'CITY_LOCKED'};
         if(!Object.hasOwn(city.tenders,input.tenderId))return {error:'UNKNOWN_TENDER'};
         const t=city.tenders[input.tenderId]!;
@@ -195,6 +212,11 @@ export function planCity(original:State,c:Content,kind:PlanKind,input:Plan):Prev
         else checkedCommand(s,cmd,c);
         if(t.version!==input.expectedVersion)return {error:'STALE_TENDER'};
         const def=definition(c,t);
+        // Use the same precedence as tender dispatch. A clause from the old
+        // question need not even exist in the new one.
+        if(kind==='defense'&&t.status==='hearing'&&t.defense&&
+            (input.round!==t.defense.round||s.absoluteSlot>=t.defense.until||
+             input.leadId&&!input.speakerId))trial(s,c,cmd);
         if(kind==='defense'||kind==='contract'){
             const terms=signability(s,c,t,kind,input);
             if(terms)result.terms=terms;

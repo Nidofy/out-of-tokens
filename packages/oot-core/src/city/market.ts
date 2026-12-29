@@ -1,3 +1,4 @@
+import {insertTender,pendingTenders} from './tender-directory.js';
 import {closeCityWeek} from './weekly.js';
 
 import {grantAsset} from './assets.js';
@@ -7,12 +8,12 @@ import {shareLead} from './leads.js';
 import type {State,Content,DomainEvent} from '../model.js';
 import type {CityState,TenderState} from './model.js';
 import {createCityRng} from './rng.js';
-import {definition,record,rules,ordered,requireCity as check} from './invariants.js';
+import {definition,record,rules,requireCity as check} from './invariants.js';
 import {seal,runStudios} from './rival-economy.js';
 import {answer,passOffer,settleBids,startHearing} from './defense.js';
 import {deliverReports} from './intelligence.js';
 import {phaseWork} from './windows.js';
-import {chooseNotice,applyTrend,promote,openWeek,issueFollowUps,publishLoad} from './client-state.js';
+import {chooseNotice,applyTrend,promote,openWeek,bookMaintenance,issueFollowUps,publishLoad} from './client-state.js';
 import {observeFallback} from '../chapter-goal.js';
 
 function post(s:State,c:Content,events:DomainEvent[]){
@@ -28,7 +29,7 @@ function post(s:State,c:Content,events:DomainEvent[]){
         preferences:{primary:org.preferences[0]!,secondary:org.preferences[1]!,idealPricePermille:def.idealPermille},sealedRivals:[]};
     applyTrend(c,city,t);
     seal(c,city,t);
-    city.tenders[id]=t;
+    insertTender(city,t);
     city.market.posted++;
     record(s,events,'TenderPosted',t);
 }
@@ -59,7 +60,7 @@ export function enterCity(s:State,c:Content,events:DomainEvent[],legacyWin=false
 export function finishDelivery(s:State,c:Content,events:DomainEvent[]){
     const city=s.campaign?.city;
     if(!city||!c.campaign?.city?.rules)return;
-    for(const t of ordered(city)){
+    for(const t of pendingTenders(city)){
         if(t.status!=='signed')continue;
         const job=s.jobs.find(j=>j.id===t.jobId);
         check(job?.cityTerms?.tenderId===t.id,'INVALID_CONTRACT');
@@ -122,8 +123,10 @@ export function resolveMarket(s:State,c:Content,events:DomainEvent[]){
     check(city.lastResolvedSlot===slot-1,'INVALID_CITY_CLOCK');
     finishDelivery(s,c,events);
     deliverReports(s,c,events);
-    for(const t of ordered(city)){
+    let submissionOpen=false;
+    for(const t of pendingTenders(city)){
         if(t.status==='signed'||t.marketResolved)continue;
+        if(t.kind==='public'&&slot<t.closeSlot)submissionOpen=true;
         if(t.status==='hearing'){
             if(t.defense!.until<=slot){answer(s,c,t,'written',[],events);t.version++}
         }else if(t.status==='offered'){
@@ -150,13 +153,18 @@ export function resolveMarket(s:State,c:Content,events:DomainEvent[]){
             for(const k of Object.keys(p) as (keyof typeof p)[])p[k]+=Math.max(-50,Math.min(50,org.pressure[k]-p[k]));
         }
         openWeek(s,c,events);
-    }
+    }else if(c.campaign.origins&&slot%28===14)bookMaintenance(s,c,events,false,true);
     if(rules(c).market){
         promote(city,s.campaign!.chapter);
         issueFollowUps(s,c,events);
         publishLoad(city,slot);
     }
-    if((slot-city.unlockedAtSlot)%rules(c).cadence.intervalSlots===0)post(s,c,events);
+    // Native M7 calls are back-to-back. On inheritance a 28-slot publication
+    // cycle may be out of phase with the 12-slot submission window. Respect
+    // its actual close time. A prior hearing can continue independently.
+    const due=c.campaign.origins?!submissionOpen:
+        (slot-city.unlockedAtSlot)%rules(c).cadence.intervalSlots===0;
+    if(due)post(s,c,events);
     shareLead(s,c,events);
     city.lastResolvedSlot=slot;
 }

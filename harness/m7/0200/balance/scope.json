@@ -1,0 +1,273 @@
+{
+  "engineVersion": "0.20.0",
+  "contentHash": "1ae8d9348115d68469ad3879d52a59af3f5b72bcb2213196424a7dcba77fb830",
+  "rowsHash": "52f4662c71ac453500d18cfd66fc4ee550d5136aecd95d207a4989801eb2b5e2",
+  "options": [
+    "original",
+    "small",
+    "phased"
+  ],
+  "forks": 994,
+  "missed": 1,
+  "all": {
+    "n": 7952,
+    "options": {
+      "original": {
+        "uniqueNetWins": 1342,
+        "delivered": 4488,
+        "meanCents": 37713.2443,
+        "meanSlots": 13.0523,
+        "meanEffort": 8.6774
+      },
+      "small": {
+        "uniqueNetWins": 653,
+        "delivered": 6007,
+        "meanCents": 51716.8803,
+        "meanSlots": 7.0099,
+        "meanEffort": 4.5573
+      },
+      "phased": {
+        "uniqueNetWins": 4323,
+        "delivered": 5434,
+        "meanCents": 76362.2606,
+        "meanSlots": 15.0057,
+        "meanEffort": 9.7379
+      }
+    }
+  },
+  "bySplit": {
+    "train": {
+      "n": 3944,
+      "options": {
+        "original": {
+          "uniqueNetWins": 661,
+          "delivered": 2178,
+          "meanCents": 35974.1795,
+          "meanSlots": 13.0292,
+          "meanEffort": 8.6633
+        },
+        "small": {
+          "uniqueNetWins": 322,
+          "delivered": 2979,
+          "meanCents": 51275.2819,
+          "meanSlots": 7.0226,
+          "meanEffort": 4.5621
+        },
+        "phased": {
+          "uniqueNetWins": 2146,
+          "delivered": 2693,
+          "meanCents": 76004.658,
+          "meanSlots": 14.9787,
+          "meanEffort": 9.7193
+        }
+      }
+    },
+    "validation": {
+      "n": 4008,
+      "options": {
+        "original": {
+          "uniqueNetWins": 681,
+          "delivered": 2310,
+          "meanCents": 39424.5397,
+          "meanSlots": 13.0751,
+          "meanEffort": 8.6914
+        },
+        "small": {
+          "uniqueNetWins": 331,
+          "delivered": 3028,
+          "meanCents": 52151.4271,
+          "meanSlots": 6.9975,
+          "meanEffort": 4.5526
+        },
+        "phased": {
+          "uniqueNetWins": 2177,
+          "delivered": 2741,
+          "meanCents": 76714.1529,
+          "meanSlots": 15.0322,
+          "meanEffort": 9.7562
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "winner": "original",
+      "split": "train",
+      "seed": 711801,
+      "id": "0-1",
+      "template": "bugs",
+      "prefix": [
+        {
+          "type": "clarify",
+          "job": "0-1",
+          "character": "qwen"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "clarify",
+          "job": "0-1",
+          "character": "qwen"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "clarify",
+          "job": "0-1",
+          "character": "qwen"
+        },
+        {
+          "type": "advance"
+        }
+      ],
+      "startHash": "4d6fc72d0f85dd62c32bfeba61e8fd875f3629772315ee295ac6e6375bec56c8",
+      "team": [
+        {
+          "character": "qwen",
+          "role": "worker",
+          "mode": "local"
+        }
+      ],
+      "netCents": [
+        104623,
+        68875,
+        100659
+      ],
+      "slots": [
+        12,
+        5,
+        12
+      ]
+    },
+    {
+      "winner": "small",
+      "split": "train",
+      "seed": 711815,
+      "id": "4-1",
+      "template": "story",
+      "prefix": [
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "clarify",
+          "job": "4-1",
+          "character": "qwen"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "clarify",
+          "job": "4-1",
+          "character": "qwen"
+        },
+        {
+          "type": "advance"
+        }
+      ],
+      "startHash": "64ff29a6fb47dbfba06ebe46b222c9276351e4cd013753adb2963ca370fbcb57",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "reviewer",
+          "mode": "local"
+        }
+      ],
+      "netCents": [
+        63187,
+        74043,
+        74002
+      ],
+      "slots": [
+        16,
+        7,
+        23
+      ]
+    },
+    {
+      "winner": "phased",
+      "split": "train",
+      "seed": 711801,
+      "id": "0-1",
+      "template": "bugs",
+      "prefix": [
+        {
+          "type": "clarify",
+          "job": "0-1",
+          "character": "qwen"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "clarify",
+          "job": "0-1",
+          "character": "qwen"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "clarify",
+          "job": "0-1",
+          "character": "qwen"
+        },
+        {
+          "type": "advance"
+        }
+      ],
+      "startHash": "4d6fc72d0f85dd62c32bfeba61e8fd875f3629772315ee295ac6e6375bec56c8",
+      "team": [
+        {
+          "character": "bluewhale",
+          "role": "worker",
+          "mode": "local"
+        },
+        {
+          "character": "qwen",
+          "role": "reviewer",
+          "mode": "local"
+        }
+      ],
+      "netCents": [
+        83095,
+        79079,
+        107046
+      ],
+      "slots": [
+        16,
+        5,
+        20
+      ]
+    }
+  ]
+}

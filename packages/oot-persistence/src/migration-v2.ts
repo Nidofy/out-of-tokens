@@ -1,4 +1,4 @@
-import {freshCareer,startDuty,migrateStudio,activeDemos,paidVersions,capacityForCompute,createStateBase,dealInitialBoard,enterCity,officeSlots,slotZone} from 'oot-core';
+import {initialWardrobe,freshCareer,startDuty,migrateStudio,activeDemos,paidVersions,capacityForCompute,createStateBase,dealInitialBoard,enterCity,officeSlots,slotZone} from 'oot-core';
 import type {Content,State} from 'oot-core';
 import {legacySources,migrationResets} from './legacy-export.js';
 import type {LegacySource,MigrationV2} from './legacy-export.js';
@@ -19,7 +19,11 @@ function validateOrigin(s:State,snap:MigrationSnapshot,v:MigrationV2){
     if(!row||v.migrationVersion!==2||row.targetEngine!==s.engineVersion||row.targetContent!==s.contentVersion)
         throw Error('INCOMPATIBLE_SAVE');
     need([v.sourceTextHash,v.sourceStateHash].every(x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x)));
-    if(row.mapping===3){
+    if(v.wardrobeProgress!==undefined)need(row.mapping===4&&v.wardrobeProgress&&
+        !Array.isArray(v.wardrobeProgress)&&typeof v.wardrobeProgress==='object'&&
+        Object.entries(v.wardrobeProgress).every(([key,value])=>
+            ['stopped','cleanChapter','acoustic','night','partial'].includes(key)&&value===true));
+    if(row.mapping>=3){
         const source=v.fullState;
         need(v.memory&&Array.isArray(v.memory.worked)&&v.memory.worked.every(id=>source?.actors.some(a=>a.id===id))&&Array.isArray(v.memory.receipts)&&Array.isArray(v.memory.learned)&&Array.isArray(v.memory.open));
         need(source?.campaign&&source.engineVersion===row.sourceEngine&&source.contentVersion===row.sourceContent&&
@@ -110,6 +114,17 @@ export function applyV2(c:Content,snap:MigrationSnapshot):State {
     need(c.balance?.debtSlot===56&&c.balance.debt===8000&&c.balance.weekly===2300&&c.balance.localCapacity===120);
     const s=createStateBase(c,snap.seed),p=s.campaign!;
     validateOrigin(s,snap,v);
+    if(v.mapping===4){
+        // Native seasons already have their own career, invitations, equipment
+        // and per-week locks. Running familyCarry would replace the entire gallery.
+        const inherited=structuredClone(v.fullState!),campaign=inherited.campaign!;
+        need(campaign.career&&campaign.duty&&campaign.runRosterIds&&campaign.office&&
+            !campaign.wardrobe&&!campaign.wardrobeProgress);
+        inherited.engineVersion=s.engineVersion;
+        campaign.wardrobe=initialWardrobe(campaign);
+        if(v.wardrobeProgress)campaign.wardrobeProgress={...v.wardrobeProgress};
+        return inherited;
+    }
     if(v.fullState)return carryCampaign(c,s,v.fullState,v.memory);
     s.cash=snap.cash;s.debtPaid=snap.debtPaid;s.founderXP=snap.founderXP;s.runs=snap.runs;
     s.reputation=snap.reputation;s.peakReputation=snap.peakReputation;
@@ -221,6 +236,7 @@ function carryCampaign(c:Content,fresh:State,verified:State,memory?:MigrationV2[
         migrateStudio(s);
     }
     familyCarry(s,c,memory?.worked);
+    if(c.campaign.origins)p.wardrobe=initialWardrobe(p);
     need(s.jobs.every(j=>c.commissions.some(t=>t.id===j.template)));
     return s;
 }

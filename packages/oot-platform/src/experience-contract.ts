@@ -135,6 +135,7 @@ export interface CitySignability {
   readonly scoreDelta: number | null;                                  // previewDefense 必填整数；previewContract 恒 null
 }
 export type CityPreview = CityIdentity & {
+  readonly disabledReason?: import('oot-core').DisabledReason;
   readonly legal: boolean; readonly error?: string;
   readonly costs: readonly Readonly<Fact>[]; readonly constraints: readonly Readonly<Fact>[]; readonly alternatives: readonly Readonly<Fact>[];
   readonly targetWP?:CityWP; readonly savedWP?:CityWP;

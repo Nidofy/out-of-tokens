@@ -1,5 +1,5 @@
 import {liquidCash,publicPricing,restEligible} from 'oot-core';
-import type {Content,State} from 'oot-core';
+import type {Command,Content,Result,State} from 'oot-core';
 import {accounts,accountingCheck,cents} from './city-accounts.js';
 import type {Audit,Episode} from './city-episode.js';
 import {priceFor,styleFor} from './city-market-policy.js';
@@ -8,6 +8,16 @@ const role=()=>({slots:0,work:0,city:0,report:0,defense:0,recovery:0});
 type Scout={id:string;slot:number;actor:string;style:string;price:number};
 type Pair={slot:number;liquid:number;recovery:number|null};
 
+// Only these scalars disappear when a shift commits. Capture them before
+// exclusive replay so the independent accounting audit sees the same data.
+export function beforeMeasurement(s:State,cmd:Command){
+    const city=s.campaign!.city,elapsed=cmd.type==='advance'||cmd.type==='choose';
+    return {absoluteSlot:s.absoluteSlot,chapter:s.campaign!.chapter,crisisSince:s.crisisSince,
+        tail:city?.history.at(-1)?.eventId,resourceCount:s.resources.length,
+        actors:elapsed?s.actors.map(({id,busyUntil})=>({id,busyUntil})):[],
+        attendance:elapsed&&city?.attendance?{...city.attendance}:undefined,
+        overtime:elapsed?[...s.overtime]:[]};
+}
 export function meters(c:Content,start:State){
     const roles:Record<string,ReturnType<typeof role>>={};
     const chapters:Record<number,number>={[start.campaign!.chapter]:start.absoluteSlot};
@@ -16,25 +26,26 @@ export function meters(c:Content,start:State){
     const completed:{slot:number;id:string;kind:'city'|'fallback'|'project'|'ordinary'}[]=[];
     const attempts=new Map<string,number>(),ordinary:number[]=[],deliveries:number[]=[];
     let consecutive=0,stops=0,crises=0,overtime=0;
-    const audit:Audit=(s,cmd,r,b)=>{
+    const audit:Audit=(s,cmd,r,b)=>record(beforeMeasurement(s,cmd),cmd,r,b);
+    function record(s:ReturnType<typeof beforeMeasurement>,cmd:Command,r:Result,b:Pick<Parameters<Audit>[3],'city'>){
         const u=s.absoluteSlot,next=r.state,city=next.campaign!.city;
         if(r.error)return;
         const elapsed=u!==next.absoluteSlot;
         // The public feed evicts old rows. Follow its tail at every command.
-        const history=city?.history??[],tail=s.campaign!.city?.history.at(-1)?.eventId;
+        const history=city?.history??[],tail=s.tail;
         let offset=history.length;
         if(tail){
             while(offset>0&&history[offset-1]!.eventId!==tail)offset--;
             accountingCheck(offset>0,'history overrun');
         }else offset=0;
         const changes=history.slice(offset);
-        if(next.campaign!.chapter!==s.campaign!.chapter)
+        if(next.campaign!.chapter!==s.chapter)
             chapters[next.campaign!.chapter]=next.absoluteSlot;
         if(next.crisisSince!==null&&s.crisisSince!==next.crisisSince)crises++;
         stops+=r.events.filter(e=>e.type==='OutOfTokens').length;
         accountingCheck(next.quota>=0&&next.purchased>=0&&Number.isFinite(next.cash),'resources');
         if(elapsed){
-            const rows=next.resources.slice(s.resources.length);
+            const rows=next.resources.slice(s.resourceCount);
             const worked=new Set(rows.map(x=>x.character));
             for(const a of s.actors){
                 const counts=roles[a.id]??=role();
@@ -45,7 +56,7 @@ export function meters(c:Content,start:State){
                     if(/^(job|demo):city:/.test(row.job))counts.city++;
                 }
                 if(!s.overtime.includes(a.id)&&restEligible(s,a,worked))counts.recovery++;
-                const lock=s.campaign!.city?.attendance?.[a.id];
+                const lock=s.attendance?.[a.id];
                 if(lock?.owner.startsWith('defense:')&&lock.until>u)counts.defense++;
                 if(lock?.owner.startsWith('scout:')&&lock.until>u&&
                     Object.values(city!.intelligence).some(x=>x.sourceActorId===a.id&&x.observedAtSlot===u+1&&x.expiresAtSlot>u+1))counts.report++;
@@ -125,6 +136,6 @@ export function meters(c:Content,start:State){
             begin:ledger.begin,finish:ledger.finish,delta:ledger.delta,
             details:{roles,chapters,tenders,events,ledger,lossPairs,ordinary,deliveries,completed}};
     }
-    return {audit,finish};
+    return {audit,finish,record};
 }
 export type Outcome=ReturnType<ReturnType<typeof meters>['finish']>;

@@ -1,3 +1,6 @@
+import {outfitSeries,universalAccessories} from './model.js';
+import type {OutfitSeriesId,UniversalAccessoryId} from './model.js';
+import {wear,isAccessoryUnlocked,isOutfitUnlocked} from './wardrobe.js';
 import {activeDemos} from './city/model.js';
 import {availability} from './city/availability.js';
 import {mix,xorshift32} from './city/rng.js';
@@ -29,6 +32,8 @@ export interface Duty {
     dragonChat?:string;
 }
 export type StaffCommand=
+    |{type:'staff';action:'outfit';character:string;outfit:OutfitSeriesId}
+    |{type:'staff';action:'accessory';character:string;accessory:UniversalAccessoryId|null}
     |{type:'staff';action:'roster';front:string[];aides:string[]}
     |({type:'staff';action:'read'|'focus'}&Lesson)
     |{type:'staff';action:'academy';character:string;enabled:boolean}
@@ -57,6 +62,17 @@ export function parseStaff(v:Record<string,unknown>):StaffCommand{
         exact(v,['type','action','front','aides']);
         need(isIdList(v.front)&&isIdList(v.aides));
         return {type,action,front:[...v.front],aides:[...v.aides]};
+    }
+    if(action==='outfit'){
+        exact(v,['type','action','character','outfit'],'INVALID_OUTFIT');
+        need(typeof v.character==='string'&&outfitSeries.includes(v.outfit as OutfitSeriesId),'INVALID_OUTFIT');
+        return {type,action,character:v.character,outfit:v.outfit as OutfitSeriesId};
+    }
+    if(action==='accessory'){
+        exact(v,['type','action','character','accessory'],'INVALID_ACCESSORY');
+        need(typeof v.character==='string'&&(v.accessory===null||
+            universalAccessories.includes(v.accessory as UniversalAccessoryId)),'INVALID_ACCESSORY');
+        return {type,action,character:v.character,accessory:v.accessory as UniversalAccessoryId|null};
     }
     if(action==='academy'){
         exact(v,['type','action','character','enabled']);
@@ -167,14 +183,22 @@ export function applyStaff(s:State,c:Content,cmd:StaffCommand){
     if(cmd.action==='roster'){
         validateRoster(s,cmd.front,cmd.aides);
         d.front=cmd.front;d.aides=cmd.aides;
+    }else if(cmd.action==='outfit'||cmd.action==='accessory'){
+        need(p.wardrobe&&s.actors.some(a=>a.id===cmd.character),'UNKNOWN_ACTOR');
+        if(cmd.action==='outfit'){
+            need(isOutfitUnlocked(s,c,cmd.character,cmd.outfit),'OUTFIT_LOCKED');
+            wear(p,cmd.character,cmd.outfit);
+        }else if(cmd.accessory===null)delete p.wardrobe.accessories[cmd.character];
+        else{
+            need(isAccessoryUnlocked(s,c,cmd.accessory),'ACCESSORY_LOCKED');
+            p.wardrobe.accessories[cmd.character]=cmd.accessory;
+        }
     }else if(cmd.action==='academy'){
         need(c.campaign?.origins&&['grok','claude','glm','gemini','qwen'].includes(cmd.character)&&s.actors.some(a=>a.id===cmd.character));
-        const next=(d.academy??[]).filter(id=>id!==cmd.character);
-        if(cmd.enabled)next.push(cmd.character);
-        d.academy=next;
+        wear(p,cmd.character,cmd.enabled?'academy':'base');
     }else if(cmd.action==='appearance'){
         need(s.actors.some(a=>a.id==='gpt'));
-        d.dragon=cmd.enabled;
+        wear(p,'gpt',cmd.enabled?'astra_dragon':'astra_star');
     }else if(cmd.action==='reflect'){
         need(s.actors.some(a=>a.id==='bluewhale_flash'),'INVALID_LESSON');
         d.reflective=cmd.enabled;

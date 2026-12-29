@@ -1,0 +1,289 @@
+{
+  "key": "optimized",
+  "total": 993,
+  "durationMs": 1580,
+  "selfPercent": [
+    [
+      "open :0",
+      8.16
+    ],
+    [
+      "internalModuleStat :0",
+      6.34
+    ],
+    [
+      "step simulation.js:404",
+      4.23
+    ],
+    [
+      "(garbage collector) :0",
+      3.52
+    ],
+    [
+      "compileSourceTextModule utils:316",
+      3.12
+    ],
+    [
+      "readFileUtf8 :0",
+      2.82
+    ],
+    [
+      "lstat :0",
+      2.72
+    ],
+    [
+      "runItem scheduler.js:113",
+      2.52
+    ],
+    [
+      "scoreTeam city-work-policy.js:78",
+      1.91
+    ],
+    [
+      "planOffice office.js:16",
+      1.91
+    ],
+    [
+      "(program) :0",
+      1.51
+    ],
+    [
+      "update hash:134",
+      1.51
+    ],
+    [
+      "resolve simulation.js:176",
+      1.41
+    ],
+    [
+      "stable shared.js:8",
+      1.41
+    ],
+    [
+      "inst._zod.parse schemas.js:1199",
+      1.21
+    ],
+    [
+      "read :0",
+      1.11
+    ],
+    [
+      "record city-measures.js:24",
+      1.11
+    ],
+    [
+      "compile doc.js:32",
+      1.01
+    ],
+    [
+      "validateContent browser.js:50",
+      1.01
+    ],
+    [
+      "scheduleWork scheduler.js:384",
+      1.01
+    ],
+    [
+      "eligible events.js:7",
+      1.01
+    ],
+    [
+      "campaign work-observation.js:94",
+      0.91
+    ],
+    [
+      "actorScene campaign.js:47",
+      0.81
+    ],
+    [
+      "matchingScore scheduler.js:41",
+      0.81
+    ],
+    [
+      "(anonymous) simulation.js:487",
+      0.81
+    ],
+    [
+      "(anonymous) city-work-policy.js:67",
+      0.7
+    ],
+    [
+      "cityMethods decision-view.js:14",
+      0.7
+    ],
+    [
+      "dataFields simulation.js:221",
+      0.7
+    ],
+    [
+      "orderReplayFields clone.js:53",
+      0.7
+    ],
+    [
+      "runIsolated simulation.js:379",
+      0.7
+    ],
+    [
+      "(anonymous) :3",
+      0.6
+    ],
+    [
+      "cards work-observation.js:50",
+      0.6
+    ],
+    [
+      "assignmentLocks availability.js:5",
+      0.6
+    ],
+    [
+      "freeze work-observation.js:107",
+      0.6
+    ],
+    [
+      "(anonymous) work-observation.js:200",
+      0.6
+    ]
+  ],
+  "inclusivePercent": [
+    [
+      "getOrCreateModuleJob loader:586",
+      193.05
+    ],
+    [
+      "#getOrCreateModuleJobAfterResolve loader:511",
+      180.06
+    ],
+    [
+      "afterResolve loader:596",
+      167.17
+    ],
+    [
+      "ModuleJob module_job:218",
+      165.56
+    ],
+    [
+      "syncLink module_job:147",
+      165.46
+    ],
+    [
+      "link module_job:249",
+      165.46
+    ],
+    [
+      "(root) :0",
+      100
+    ],
+    [
+      "evaluate :0",
+      66.87
+    ],
+    [
+      "run module_job:428",
+      66.57
+    ],
+    [
+      "(anonymous) throughput.mjs:1",
+      65.76
+    ],
+    [
+      "timedCash city-panel.js:29",
+      55.49
+    ],
+    [
+      "trial city-panel.js:14",
+      55.29
+    ],
+    [
+      "measuredEpisode measured-episode.js:9",
+      51.76
+    ],
+    [
+      "runIsolated simulation.js:379",
+      51.06
+    ],
+    [
+      "executeUserEntryPoint run_main:140",
+      28.2
+    ],
+    [
+      "(anonymous) run_main_module:1",
+      28.2
+    ],
+    [
+      "(anonymous) loader:618",
+      28
+    ],
+    [
+      "tracePromise node:diagnostics_channel:360",
+      28
+    ],
+    [
+      "import loader:617",
+      28
+    ],
+    [
+      "(anonymous) run_main:159",
+      28
+    ],
+    [
+      "asyncRunEntryPointWithESMLoader run_main:89",
+      28
+    ],
+    [
+      "runEntryPointWithESMLoader run_main:122",
+      28
+    ],
+    [
+      "step simulation.js:404",
+      25.88
+    ],
+    [
+      "(anonymous) measured-episode.js:15",
+      22.56
+    ],
+    [
+      "decideWork city-work-policy.js:382",
+      21.45
+    ],
+    [
+      "(anonymous) city-market-policy.js:194",
+      21.25
+    ],
+    [
+      "loadAndTranslate loader:487",
+      14.3
+    ],
+    [
+      "inst._zod.parse schemas.js:1199",
+      13.19
+    ],
+    [
+      "resolveSync loader:724",
+      12.99
+    ],
+    [
+      "readFileSync node:fs:434",
+      12.89
+    ],
+    [
+      "defaultResolve resolve:947",
+      12.79
+    ],
+    [
+      "moduleResolve resolve:831",
+      11.58
+    ],
+    [
+      "#resolve loader:665",
+      10.98
+    ],
+    [
+      "#resolveAndMaybeBlockOnLoaderThread loader:704",
+      10.88
+    ],
+    [
+      "#cachedDefaultResolve loader:683",
+      10.78
+    ]
+  ]
+}

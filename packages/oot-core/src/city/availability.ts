@@ -1,3 +1,4 @@
+import {candidates,activeJob} from '../job-directory.js';
 import type { Actor, Content, Member, State } from '../model.js';
 import {onDuty,creditWork} from '../staff.js';
 import { planOffice } from '../office.js';
@@ -6,12 +7,27 @@ import type { DemoState, TenderState } from './model.js';
 
 type Intent='assign'|'team'|'life'|'story'|'overtime'|'scout'|'defense'|'demo';
 type Availability={legal:boolean;reason:string|null;owner?:string;until?:number;facility?:'work'|'meeting'};
+export function assignmentLocks(s:State){
+    const locks=new Set<string>();
+    for(const j of candidates(s)){
+        if(!activeJob(j))continue;
+        for(const m of j.team)locks.add(m.character);
+        if(j.status==='pre-review'&&j.handover?.kind==='legacy'&&j.handover.pendingDeepScan)
+            locks.add(j.handover.pendingDeepScan.character);
+    }
+    for(const t of activeDemos(s))for(const m of t.demo.team)locks.add(m.character);
+    for(const a of s.actors){
+        const lock=s.campaign?.city?.attendance?.[a.id];
+        if(!onDuty(s,a.id)||a.busyUntil>s.absoluteSlot||lock&&lock.until>s.absoluteSlot)locks.add(a.id);
+    }
+    return locks;
+}
 export function availability(s:State,c:Content,a:Actor,intent:Intent,exceptOwner?:string):Availability {
     const slot=s.absoluteSlot, day=slot%4<2;
     const busy=(owner:string,until?:number):Availability=>({legal:false,reason:'ACTOR_BUSY',owner,
         ...(until===undefined?{}:{until})});
     if(!onDuty(s,a.id)&&intent!=='story'&&intent!=='life')return {legal:false,reason:'OFF_DUTY'};
-    const scan=s.jobs.find(j=>j.status==='pre-review'&&j.handover?.kind==='legacy'&&j.handover.pendingDeepScan?.character===a.id);
+    const scan=candidates(s).find(j=>j.status==='pre-review'&&j.handover?.kind==='legacy'&&j.handover.pendingDeepScan?.character===a.id);
     if(scan)return busy(scan.id);
     const lock=s.campaign?.city?.attendance?.[a.id];
     if(lock && lock.until>slot)return busy(lock.owner,lock.until);
@@ -23,7 +39,7 @@ export function availability(s:State,c:Content,a:Actor,intent:Intent,exceptOwner
         for(const t of activeDemos(s)){
             if(t.demo.team.some(m=>m.character===a.id))return busy(t.demo.id,t.closeSlot);
         }
-        const job=s.jobs.find(j=>['pre-review','hotspot','accepted','working','waiting','review'].includes(j.status)
+        const job=candidates(s).find(j=>activeJob(j)
             && j.team.some(m=>m.character===a.id)
             && !(intent==='assign' && j.id===exceptOwner && (j.status==='accepted'||j.status==='working'||j.status==='hotspot'||j.status==='pre-review')));
         if(job && !(intent==='overtime' && (job.status==='working'||job.status==='pre-review'&&job.handover?.kind==='legacy'&&!job.handover.pendingDeepScan)))
@@ -124,7 +140,7 @@ export function challengeAllows(s:State,c:Content,version:string,mode:string):bo
  return challenge===0?v.price<=8:challenge===1?mode==='local':v.context<=6;
 }
 /** Always pass the slot before the clock advances, including when observing a choice. */
-export function restEligible(s:State, actor:Actor, worked:ReadonlySet<string>):boolean {
+export function restEligible(s:Pick<State,'absoluteSlot'>, actor:Pick<Actor,'busyUntil'|'id'>, worked:ReadonlySet<string>):boolean {
     return !worked.has(actor.id) && actor.busyUntil <= s.absoluteSlot;
 }
 

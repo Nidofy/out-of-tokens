@@ -45,9 +45,13 @@ export const rackUnits=(kind:string)=>kind==='mini-node'?240:kind==='gpu-rack'?1
     kind==='liquid-rack'?4940:kind==='quantum-cluster'?11940:0;
 export const isLiquid=(kind:string)=>kind==='liquid-rack'||kind==='quantum-cluster';
 export function gridFor(items:Furniture[],floor=0){
-    const racks=items.filter(i=>i.slot?.startsWith('server-'));
-    const installed=120+racks.reduce((n,i)=>n+rackUnits(i.kind),0);
-    const saving=Math.max(0,...racks.map(i=>i.kind==='liquid-rack'?.1:i.kind==='quantum-cluster'?.15:0));
+    let installed=120,saving=0;
+    for(const rack of items){
+        if(!rack.slot?.startsWith('server-'))continue;
+        installed+=rackUnits(rack.kind);
+        if(rack.kind==='quantum-cluster')saving=.15;
+        else if(!saving&&rack.kind==='liquid-rack')saving=.1;
+    }
     return {installed,capacity:Math.max(floor,installed),saving};
 }
 export function syncGrid(s:State){
@@ -135,7 +139,10 @@ export function applyStudio(s:State,c:Content,cmd:Extract<Command,{type:'campaig
     if(action==='fan'){
         check(o.items.some(x=>x.id===id&&x.slot&&isLiquid(x.kind))&&['on','off'].includes(target??''),'INVALID_OFFICE_SLOT');
         b.whiteNoise=b.whiteNoise.filter(x=>x!==id);
-        if(target==='on')b.whiteNoise.push(id);
+        if(target==='on'){
+            b.whiteNoise.push(id);
+            if(p.wardrobe)(p.wardrobeProgress??={}).acoustic=true;
+        }
     }
     if(action==='craft'){
         const h=d.harnesses.find(x=>x.id===id);check(h,'KIT_RECIPE');
@@ -251,8 +258,8 @@ export function repairOf(s:State,j:Pick<Job,'id'|'strictGate'>,reviewer:string){
 }
 
 export type JobFrame=Pick<Job,'id'|'progress'|'team'|'template'> & Partial<Pick<Job,'phase'|'credits'|'previousCrew'|'changedCrew'|'strictGate'>>;
-export function kitFactors(s:State,j:JobFrame,m:Member){
-    const p=s.campaign,kit=equipped(s,m.character),first=j.progress===0;
+export function kitFactors(s:State,j:JobFrame,m:Member,progress=j.progress){
+    const p=s.campaign,kit=equipped(s,m.character),first=progress===0;
     const retained=first&&!!j.phase&&j.previousCrew?.length===j.team.length&&j.team.every(x=>j.previousCrew?.includes(x.character));
     const context=retained?.25:first&&policy(s,'shared')?.2:0;
     const warm=kit==='codex'&&first&&!!j.phase;
@@ -263,7 +270,7 @@ export function kitFactors(s:State,j:JobFrame,m:Member){
     const expert=p?.relations[m.character]?.expertise;
     const expertise=m.role==='worker'&&expert==='builder';
     const coverage=m.role==='reviewer'&&expert==='editor'?1.05:1;
-    const output=lessonOutput(s,m.character,j.progress)*(warm?1.2:fast?1.18:1)*(onboarding?.85:1)*(rest?1.1:1)*(afternoon(s)?1.07:1)*(single?1.05:1)*(expertise?1.05:1);
+    const output=lessonOutput(s,m.character,progress)*(warm?1.2:fast?1.18:1)*(onboarding?.85:1)*(rest?1.1:1)*(afternoon(s)?1.07:1)*(single?1.05:1)*(expertise?1.05:1);
     return {kit,context,output,coverage,price:(1-context)*(kit==='dsh'?.88:kit==='codex'?1.1:1),speed:kit==='antigravity'?.15:0};
 }
 export function teamFactors(s:State,j:JobFrame,planner?:string){

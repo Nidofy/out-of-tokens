@@ -1232,7 +1232,7 @@ it('binds the Batch 20 Silicon Metro master, catalog and both on-demand copies t
  }
 });
 
-it('isolates six closed legacy graphs in deferred assets and binds every byte to the SW key',()=>{
+it('isolates eight closed legacy graphs in deferred assets and binds every byte to the SW key',()=>{
  const dist=resolve('apps/web/dist');
  const offline=JSON.parse(readFileSync(join(dist,'offline-assets.json'),'utf8')) as {
     key:string;assets:string[];coreAssets:string[];deferredAssets:string[];
@@ -1242,31 +1242,40 @@ it('isolates six closed legacy graphs in deferred assets and binds every byte to
  const sha=(b:Buffer|string)=>createHash('sha256').update(b).digest('hex');
  const files=readdirSync(join(dist,'assets/legacy'),{recursive:true,withFileTypes:true}).filter(e=>e.isFile())
     .map(e=>join(e.parentPath,e.name).slice(dist.length+1).replaceAll('\\','/')).sort();
- expect(files).toHaveLength(6);
+ expect(files).toHaveLength(8);
  expect(offline.legacy.map(a=>a.path).sort()).toEqual(files);
  expect(new Set(offline.assets).size).toBe(offline.assets.length);
  expect(offline.coreAssets.filter(f=>f.startsWith('assets/legacy/'))).toEqual([]);
  expect(offline.deferredAssets.filter(f=>f.startsWith('assets/legacy/')).sort()).toEqual(files);
- expect(offline.legacy.map(a=>a.sourceEngine)).toEqual(['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0','0.18.5']);
- expect(offline.legacyGraphs).toHaveLength(6);
+ expect(offline.legacy.map(a=>a.sourceEngine)).toEqual(['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0','0.18.5','0.19.0','0.19.1']);
+ expect(offline.legacyGraphs).toHaveLength(8);
+ expect(offline.legacy.map(a=>a.mapping)).toEqual([2,2,3,3,3,3,4,4]);
  for(const [index,a] of offline.legacy.entries()){
-    expect(a.targetEngine).toBe('0.19.1');
+    expect(a.targetEngine).toBe('0.20.0');
     const file=readFileSync(join(dist,a.path)),graph=offline.legacyGraphs[index]!;
     expect(a.path).toBe('assets/legacy/'+a.sourceSHA.slice(0,12)+'/'+sha(file)+'.js');
     expect(a.hash).toBe(sha(file));expect(a.bytes).toBe(file.length);
     expect(file.toString()).not.toMatch(/importScripts\(|\bimport\s*\(/);
-    const pinned=(name:string)=>{
-        const r=spawnSync('git',['show',a.sourceSHA+':'+name]);
-        expect(r.status).toBe(0);
-        return sha(r.stdout);
-    };
-    expect(graph.lock).toBe(pinned('pnpm-lock.yaml'));
-    for(const path of ['packages/oot-core/src/index.ts','packages/oot-core/src/simulation.ts','packages/oot-persistence/src/browser.ts',
-        'packages/oot-content/src/browser.ts','apps/web/src/content.ts','content/campaign/m5.json'])
-        expect(graph.modules[path]).toBe(pinned(path));
+    // Read each source graph in one Git process, retaining every blob assertion.
+    const paths=['pnpm-lock.yaml','packages/oot-core/src/index.ts','packages/oot-core/src/simulation.ts',
+        'packages/oot-persistence/src/browser.ts','packages/oot-content/src/browser.ts','apps/web/src/content.ts',
+        'content/campaign/m5.json',...(a.mapping>=3?['apps/web/src/city-content.ts']:[]),
+        ...(a.mapping===4?['packages/oot-platform/src/receipt-memory.ts']:[])];
+    const blobs=spawnSync('git',['cat-file','--batch'],{input:paths.map(p=>a.sourceSHA+':'+p+'\n').join('')});
+    expect(blobs.status).toBe(0);
+    let offset=0;
+    for(const path of paths){
+        const header=blobs.stdout.indexOf(10,offset);
+        const length=Number(blobs.stdout.toString('ascii',offset,header).match(/ blob (\d+)$/)?.[1]);
+        expect(Number.isSafeInteger(length)).toBe(true);
+        const key=path==='packages/oot-platform/src/receipt-memory.ts'?'receipt-memory.ts':path;
+        const actual=path==='pnpm-lock.yaml'?graph.lock:graph.modules[key];
+        expect(actual).toBe(sha(blobs.stdout.subarray(header+1,header+1+length)));
+        offset=header+length+2;
+    }
+    expect(offset).toBe(blobs.stdout.length);
     expect(Object.keys(graph.modules).some(x=>x.includes('vectors'))).toBe(false);
-    expect(Object.keys(graph.modules).some(x=>x.includes('city/'))).toBe(a.mapping===3);
-    if(a.mapping===3)expect(graph.modules['apps/web/src/city-content.ts']).toBe(pinned('apps/web/src/city-content.ts'));
+    expect(Object.keys(graph.modules).some(x=>x.includes('city/'))).toBe(a.mapping>=3);
  }
  expect(offline.key).toBe('oot-alpha-'+sha(offline.assets.map(p=>p+sha(readFileSync(join(dist,p)))).join('|')).slice(0,12));
 },20000);

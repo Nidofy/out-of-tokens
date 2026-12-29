@@ -1,4 +1,5 @@
 import type {Actor,Content,State} from '../model.js';
+import {arenaClashFrames} from './clash.js';
 import {effectiveVersion} from '../campaign.js';
 import {mix,xorshift32} from '../city/rng.js';
 import {copyTree} from '../city/clone.js';
@@ -60,7 +61,8 @@ function player(s:State,c:Content,a:Actor,bill:Bill):Player{
     const boosted=kit==='codex'&&bill.power===2;
     const factor=boosted?108:100;
     const skill=(n:number)=>Math.min(10,Math.round(n*factor)/100);
-    return {id,look,version:v.id,boosted,reason:skill(v.skills.reason),create:skill(v.skills.create),code:skill(v.skills.code),
+    const outfit=s.campaign?.wardrobe?.outfits[id],accessory=s.campaign?.wardrobe?.accessories[id];
+    return {id,look,...(outfit?{outfit}:{}),...(accessory?{accessory}:{}),version:v.id,boosted,reason:skill(v.skills.reason),create:skill(v.skills.create),code:skill(v.skills.code),
         speed:Math.round((v.speed+(kit==='antigravity'?.15:0))*factor)/100,
         stability:skill(v.stability),recall:skill(v.skills.recall),planner:leads(s,id,v.skills.reason)};
 }
@@ -228,8 +230,9 @@ export function arenaView(s:State,c:Content){
     if(!p?.career||!p.duty||!rules)return null;
     const a=p.arena??start(s);
     const info=scout(s,a).public;
-    const active=a.active?.match;
+    const active=a.active?.match,recent=a.history.at(-1);
     return {info,rating:a.ratingBT,entries:a.entries,prizes:[...a.prizes],stars:a.stars,best:{...a.best},album:copyTree({...p.career.gallery.album,...a.album}),
+        clashFrames:recent&&!active?arenaClashFrames(recent):[],
         history:copyTree(a.history),halftime:active?copyTree(active):null,
         moves:active?options(active):[],
         roster:players(s,c),cash:mondayCash(s,c),

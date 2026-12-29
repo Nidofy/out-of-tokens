@@ -1,9 +1,10 @@
+import {jobById} from './job-directory.js';
 import type {Content,State,Command,ProjectDefinition,ProjectState} from './model.js';
 import {postedJob} from './jobs.js';
 import {round} from './economy.js';
 const check=(ok:unknown,error:string)=>{if(!ok)throw Error(error);};
-function progress(s:State,d:ProjectDefinition,p:ProjectState){
- const route=d.routes.find(r=>r.id===p.route)!,step=route.steps[p.step]!,job=s.jobs.find(j=>j.id===p.job)!;
+export function progress(s:State,d:ProjectDefinition,p:ProjectState){
+ const route=d.routes.find(r=>r.id===p.route)!,step=route.steps[p.step]!,job=jobById(s,p.job)!;
  const successful=job.status==='delivered'&&job.quality>=step.quality;
  const retry=!successful&&['expired','rejected','breached','delivered'].includes(job.status);
  return {route,step,job,successful,retry};

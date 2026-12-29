@@ -79,7 +79,7 @@ export type {LegacySource,LegacyRequest,LegacyResponse,LegacyAsset,MigrationV2} 
 
 // Node uses the same closed browser bundle, in a fresh worker with no current-game imports.
 // The local build manifest is a trusted release input, never a field in the save.
-export async function convertLegacyNode(c:Content,text:string,timeoutMs=15000) {
+export async function convertLegacyNode(c:Content,text:string,timeoutMs?:number) {
     const {readFile}=await import('node:fs/promises');
     const {Worker}=await import('node:worker_threads');
     const request=await legacyRequest(c,text,crypto.randomUUID());
@@ -94,7 +94,9 @@ export async function convertLegacyNode(c:Content,text:string,timeoutMs=15000) {
     const worker=new Worker(bootstrap+new TextDecoder().decode(bytes),{eval:true,execArgv:[]});
     try{
         const reply=await new Promise<LegacyResponse>((resolve,reject)=>{
-            const timer=setTimeout(()=>reject(Error('MIGRATION_TIMEOUT')),timeoutMs);
+            // A multi-season native log can contain 12k+ commands and a full receipt journal.
+            const limit=timeoutMs??(request.source.mapping===4&&text.length>256_000?90_000:15_000);
+            const timer=setTimeout(()=>reject(Error('MIGRATION_TIMEOUT')),limit);
             worker.once('message',r=>{clearTimeout(timer);resolve(r)});
             worker.once('error',()=>{clearTimeout(timer);reject(Error('MIGRATION_UNAVAILABLE'))});
             worker.postMessage(request);

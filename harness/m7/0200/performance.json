@@ -1,0 +1,66 @@
+{
+  "baselineWallMs": 898574,
+  "fixedRules": {
+    "beforeWallMs": 1135158,
+    "afterWallMs": 41419,
+    "reductionPercent": 96.3513,
+    "commands": 832111,
+    "endHashDigest": "318b9ab6776d3ff584952b75583a050a509dc087e0e05df6410b65c760d6b210",
+    "long": {
+      "before": {
+        "replay": 1845,
+        "replayJournal": 2544,
+        "encode": 2336,
+        "restore": 2586,
+        "export": 1906
+      },
+      "after": {
+        "replay": 307,
+        "replayJournal": 248,
+        "encode": 294,
+        "restore": 264,
+        "export": 289
+      }
+    },
+    "trace": {
+      "reference": "2c165e689efd46ad21722af745cc1f13dc9ff8bc",
+      "random": 1024,
+      "trajectories": 1056,
+      "commands": 48524,
+      "rejections": 0,
+      "commandHash": "7f002876ffda67443902ba4f3b49a770befdd97023f7b1d94f9edef728b77196",
+      "digest": "3f6c14c91651c6428da2bd765039a83851a6daed56e8cf0bc96b3de90a072a8a",
+      "stateHashDiff": 0
+    }
+  },
+  "tunedRules": {
+    "beforeWallMs": 35368,
+    "measurementsMs": [
+      23716,
+      23515,
+      23956
+    ],
+    "medianWallMs": 23716,
+    "maxWallMs": 23956,
+    "commands": 832603,
+    "slots": 240000,
+    "endHashDigest": "8e82eb0e7b31cff550e274646c1edc50ea0e707be8172e8a9fed1205e9b25008",
+    "long": {
+      "replay": 243,
+      "replayJournal": 186,
+      "encode": 241,
+      "restore": 251,
+      "export": 247
+    },
+    "trace": {
+      "reference": "7b55e5411a0422f6b8ac1d6eed188a9ad20b1026",
+      "random": 1024,
+      "trajectories": 1063,
+      "commands": 63684,
+      "rejections": 1,
+      "commandHash": "6fbc854168411c3ec820fe1fdc84272866f6ff3e3a2b7867f20d448cc829bc77",
+      "digest": "d53eec7ab741524b30273542c80a8781b1c0c5eb4a050691fb29808ecb2f658d",
+      "stateHashDiff": 0
+    }
+  }
+}

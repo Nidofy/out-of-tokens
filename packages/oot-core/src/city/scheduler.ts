@@ -1,3 +1,5 @@
+import {demoCandidates} from './tender-directory.js';
+import {candidates} from '../job-directory.js';
 import {matchFloor,creditWork,lessonWork,hiddenCost,defectStudy} from '../staff.js';
 import {pauseAudit,handoverShift,clearHazards,seal} from '../handover.js';
 import {adjustQuality,policy,repairOf,kitFactors,teamFactors} from '../studio.js';
@@ -49,6 +51,8 @@ interface WorkFrame {
 }
 const order = { planner: 0, worker: 2, tool: 1, reviewer: 3 };
 function ordered(team:Member[]) {
+    if(team.length<2)return team;
+    if(team.length===2&&(order[team[0]!.role]<order[team[1]!.role]||order[team[0]!.role]===order[team[1]!.role]&&team[0]!.character<=team[1]!.character))return team;
     return [...team].sort((a,b)=>order[a.role]-order[b.role] || (a.character<b.character?-1:a.character>b.character?1:0));
 }
 const remaining=(pool:ResourcePool,mode:Member['mode'])=>mode==='cloud'?pool.quota+pool.purchased:pool.local;
@@ -65,7 +69,15 @@ function spend(pool:ResourcePool,slot:number,job:string,m:Member,units:number,ra
     }
     return {slot,job,character:m.character,mode:m.mode,units,quota,purchased,electricity};
 }
-function matchingScore(c: Content, j: WorkItem, v: Version): number { const w = c.commissions.find(t => t.id === j.template)!.weights; return Object.entries(w).reduce((sum, [key, value]) => sum + value * v.skills[key as keyof typeof w] / 10, 0); }
+function matchingScore(c:Content,j:WorkItem,v:Version){
+    const w=c.commissions.find(t=>t.id===j.template)!.weights;
+    let sum=0;
+    for(const k in w){
+        const key=k as keyof typeof w;
+        if(Object.hasOwn(w,key))sum+=w[key]*v.skills[key]/10;
+    }
+    return sum;
+}
 function tRecall(c: Content, j: WorkItem) { return c.commissions.find(t => t.id === j.template)!.weights.recall > 0; }
 
 // A conservative per-slot estimate: final partial work, events and outages can lower actual spend.
@@ -150,13 +162,12 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
     for (const m of ordered(j.team)) {
         const a = s.actors.find(a => a.id === m.character)!;
         if(!challengeAllows(s,c,a.version,m.mode))continue;
-        const v = effectiveVersion(s,c,a,m.mode);
-        const matching = demo?matchingScore(c,j,v):matchFloor(s,j,a.id,matchingScore(c,j,v));
-        if (!canAttend(s,a.id)) continue;
-        if (m.role === 'worker' && j.progress >= j.work)
-            continue;
+        if (a.energy<10||a.busyUntil>s.absoluteSlot||(s.absoluteSlot%4>=2&&!s.overtime.includes(a.id)))continue;
+        if (m.role==='worker'&&j.progress>=j.work)continue;
+        const v=effectiveVersion(s,c,a,m.mode);
+        const matching=demo?matchingScore(c,j,v):matchFloor(s,j,a.id,matchingScore(c,j,v));
         const station=stationEffects(s,c,a.id,j.id,m.role,working);
-        const kit=kitFactors(s,{...j,progress:progressBefore},m);
+        const kit=kitFactors(s,j,m,progressBefore);
         const energy = a.energy >= 60 ? 1 : a.energy >= 30 ? 0.85 : 0.6;
         const overloaded = a.load > v.context+station.context;
         const affected = (!eventJob || eventJob === j.id) && (!target || (m.character === target && m.mode === 'cloud'));
@@ -194,7 +205,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
                 if (wf === 0)
                     return false;
                 const stationW=stationEffects(s,c,wa.id,j.id,w.role,working);
-                const gear=kitFactors(s,{...j,progress:progressBefore},w);
+                const gear=kitFactors(s,j,w,progressBefore);
                 const wp = Math.min(Math.max(0, round(j.work - j.progress - units)), round((owns(s, 'prompt') && progressBefore === 0 ? 1.2 : 1) * (1 + (s.campaign?.hardware.office ?? 0) * .1) * (1+stationW.efficiency) * duoEfficiency(duos,wa.id) * 10 * (demo?matchingScore(c,j,wv):matchFloor(s,j,wa.id,matchingScore(c,j,wv))) * (wv.speed+gear.speed) * gear.output * shiftRhythm(wa, wv, s.absoluteSlot) * (wa.energy >= 60 ? 1 : wa.energy >= 30 ? .85 : .6) * moodFactor(wa.mood) * needsFactor(s,wa.id) * (wa.load > wv.context+stationW.context ? .7 : 1) * wf * (m.role === 'planner' ? 1 + v.skills.reason * .015+(station.arch?.03:0) : bonus) * teamCost));
                 const available = remaining(pool,w.mode) - (w.mode === m.mode ? cost : 0);
                 return round(available) >= round(wp * wv.price * gear.price * (workerAffected ? tokenRate : 1));
@@ -289,7 +300,7 @@ function finishPhase(s:State,j:Job,execution:Execution,duo:number) {
 function batchRun(s:State,c:Content,frame:WorkFrame,execution?:Execution){
     if(!policy(s,'night')||s.absoluteSlot%4!==3)return;
     let budget=3.5;
-    const queue=s.jobs.filter(j=>j.status==='working'&&j.deadline>s.absoluteSlot&&j.team.every(m=>m.mode==='local'))
+    const queue=candidates(s).filter(j=>j.status==='working'&&j.deadline>s.absoluteSlot&&j.team.every(m=>m.mode==='local'))
         .sort((a,b)=>(a.acceptedOrder??a.posted)-(b.acceptedOrder??b.posted));
     for(const j of queue){
         const workers=ordered(j.team.filter(m=>m.role==='worker'&&challengeAllows(s,c,s.actors.find(a=>a.id===m.character)!.version,m.mode)));
@@ -321,7 +332,7 @@ function batchRun(s:State,c:Content,frame:WorkFrame,execution?:Execution){
 }
 
 function scanBookings(s:State,c:Content,frame:WorkFrame,execution?:Execution){
-    for(const j of s.jobs){
+    for(const j of candidates(s)){
         if(j.status!=='pre-review'||j.handover?.kind!=='legacy')continue;
         const r=j.handover.pendingDeepScan;
         if(!r||r.slot!==s.absoluteSlot)continue;
@@ -351,14 +362,14 @@ function scanBookings(s:State,c:Content,frame:WorkFrame,execution?:Execution){
     }
 }
 
-export function scheduleWork(s:State,c:Content,execution?:Execution):WorkFrame {
+export function scheduleWork(s:State,c:Content,execution?:Execution,stopsOnly=false):WorkFrame {
     const frame:WorkFrame={
         pool:{quota:s.quota,purchased:s.purchased,local:availableCompute(s),electricity:s.electricity},
         spent:[],worked:new Set(),stops:[],
-        ...(!execution && s.campaign?.city?{available:new Map()}:{}),
+        ...(!execution&&!stopsOnly&&s.campaign?.city?{available:new Map()}:{}),
         // Read the exact qualified crew and charges, including a fractional
         // last worker. Attendance alone cannot reconstruct the applied bonus.
-        ...(!execution&&s.campaign?.studio?{stations:new Map(),quotes:new Map(s.jobs
+        ...(!execution&&!stopsOnly&&s.campaign?.studio?{stations:new Map(),quotes:new Map(candidates(s)
             .filter(j=>j.status==='working'||j.status==='waiting'&&j.resumeAt<=s.absoluteSlot)
             .map(j=>[j.id,{progress:j.progress,weighted:0,coverage:0,members:[]}]))}:{}),
     };
@@ -369,7 +380,7 @@ export function scheduleWork(s:State,c:Content,execution?:Execution):WorkFrame {
     if(c.campaign?.handover)scanBookings(s,c,frame,execution);
     const personal=s.absoluteSlot%4<2||s.overtime.length>0;
     if(!personal&&!policy(s,'night'))return frame;
-    if(personal)for(const j of s.jobs) {
+    if(personal)for(const j of candidates(s)) {
         if(j.status!=='working' && !(j.status==='waiting' && j.resumeAt<=s.absoluteSlot))continue;
         if(j.cityTerms||j.id.startsWith('job:city:')){
             effectiveTerms(j,j.phase,c);
@@ -491,7 +502,7 @@ export function releaseSlot(s:State) {
     if(!city)return;
     const locks=city.attendance;
     if(locks)for(const [id,lock] of Object.entries(locks))if(lock.until<=s.absoluteSlot)delete locks[id];
-    for(const t of Object.values(city.tenders??{})){
+    for(const t of demoCandidates(city)){
         if(t.demo && (t.status==='building'||t.status==='ready') && t.closeSlot<=s.absoluteSlot)t.status='expired';
     }
 }

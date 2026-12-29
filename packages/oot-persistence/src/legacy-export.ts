@@ -22,7 +22,13 @@ const fullSources=[
         sourceContent:'m7-handover',sourceContentHash:'0380bf4589d6f630e9f17b3ec7cd92e22234440c1b1af4c47981ee7c73aea530',
         sourceRulesHash:'44d7a9f821bf7a10c908cf35607af32cfe9e47e173625f64bc08322bfc08062f'}
 ].map(source=>({...source,protocol:1,mapping:3}));
-export const legacySources=[...previous,...fullSources].map(source=>({...source,targetEngine:'0.19.1',targetContent:'m7-seasons'}));
+const nativeSources=[
+    {sourceEngine:'0.19.0',sourceSHA:'80cde556e517b42be7b32193b9a152dc771582dc'},
+    {sourceEngine:'0.19.1',sourceSHA:'1d919b65953204723a4a5f702e2af20a50be69d2'}
+].map(source=>({...source,protocol:1,mapping:4,sourceContent:'m7-seasons',
+    sourceContentHash:'1ae8d9348115d68469ad3879d52a59af3f5b72bcb2213196424a7dcba77fb830',
+    sourceRulesHash:'3bb3f3d5cf1962d4201478b662cbe6e721cb540688aca3e497a217e76e9332c9'}));
+export const legacySources=[...previous,...fullSources,...nativeSources].map(source=>({...source,targetEngine:'0.20.0',targetContent:'m7-seasons'}));
 
 export type LegacySource=typeof legacySources[number];
 export type LegacyAsset=LegacySource & {path:string;hash:string;bytes:number};
@@ -38,6 +44,7 @@ export interface MigrationV2 extends LegacySource {
     resets:readonly string[];
     /** Verified by the pinned source worker. Never copied from an input snapshot. */
     fullState?:State;
+    wardrobeProgress?:NonNullable<State['campaign']>['wardrobeProgress'];
     // Transport only. The versioned game session owns receipt interpretation.
     memory?:{worked:string[];learned:string[];receipts:unknown[];open:[string,[string,string[],string[]][]][]};
 }
@@ -86,5 +93,5 @@ export function progressOf(s:State,c:Content,source:LegacySource,sourceTextHash:
             (t.delivery==='multi'||t.delivery==='retainer')),
         completedProjectIds:Object.entries(p.projects!).filter(([,v])=>v.completed).map(([id])=>id),
         chatLog:{...p.chatLog},office:{items:office.items.map(({id,kind,slot})=>({id,kind,slot})),nextId:office.nextId},
-        ...(source.mapping===3?{resets:[],fullState:s}:{resets:[...migrationResets]})};
+        ...(source.mapping>=3?{resets:[],fullState:s}:{resets:[...migrationResets]})};
 }

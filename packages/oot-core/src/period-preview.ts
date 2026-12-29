@@ -1,8 +1,9 @@
+import {candidates} from './job-directory.js';
 import type { Content, State } from './model.js';
 import { balance, round } from './economy.js';
 import { scheduleWork } from './city/scheduler.js';
 import { restEligible } from './city/availability.js';
-import { eligible } from './events.js';
+import { eventTargets, matchesCard } from './events.js';
 
 type Certainty = {certainty:'certain'} | {certainty:'conditional';conditions:readonly ['no-event-interference']};
 type Fact<R extends string> = Certainty & {reason:R;actorId?:string;jobId?:string;amount?:number;electricity?:number;until?:number;title?:string;titleEn?:string;templateId?:string;unit?:'energy'|'cash'|'quota'|'capacity'};
@@ -29,7 +30,9 @@ export function previewPeriod(s:State,c:Content):PeriodFacts {
     const result:PeriodFacts={slot:s.absoluteSlot,nextSlot:s.absoluteSlot+1,working:[],resting:[],recoverySkipped:[],waiting:[],stops:[],deadlines:[],bills:[],blocked:null};
     result.blocked=s.bankrupt?'bankrupt':s.campaign?.finale?.ending&&!s.campaign.finale.endless?'ending':s.pending?'pending-choice':s.campaign?.arena?.active?'arena-halftime':null;
     if(result.blocked)return result;
-    const possibleEvent=balance(c).eventChance>0&&(s.absoluteSlot%4<2||s.overtime.length>0)&&c.events.some(card=>s.jobs.some(j=>eligible(s,c,card,j)));
+    const jobs=candidates(s);
+    const targets=balance(c).eventChance>0?eventTargets(s,c,jobs):[];
+    const possibleEvent=targets.length>0&&c.events.some(card=>targets.some(t=>matchesCard(s,c,card,t)));
     const certainty:Certainty=possibleEvent?{certainty:'conditional',conditions:['no-event-interference']}:{certainty:'certain'};
     const {working,resting,stops,waiting,deadlines,bills,recoverySkipped}=result;
     const {worked,spent,stops:blocked,pool:{electricity}}=scheduleWork(s,c);
@@ -48,7 +51,7 @@ export function previewPeriod(s:State,c:Content):PeriodFacts {
         if(a.busyUntil>s.absoluteSlot){if(s.absoluteSlot%4===3)recoverySkipped.push({...certainty,reason:'sleep-skipped-by-activity',actorId:a.id});continue;}
         if(restEligible(s,a,worked))resting.push({...certainty,reason:s.absoluteSlot%4===3?'night-sleep':'idle-recover',actorId:a.id,amount:Math.min(100-a.energy,s.absoluteSlot%4===3?(a.lastOvertimeSlot===s.absoluteSlot-1?30:60):15),unit:'energy'});
     }
-    for(const j of s.jobs) {
+    for(const j of jobs) {
         if((j.status==='pre-review'&&j.handover?.kind==='legacy'&&!j.handover.pendingDeepScan)||j.status==='hotspot')waiting.push({certainty:'certain',reason:j.status,jobId:j.id});
         if(j.status==='review')waiting.push({certainty:'certain',reason:'review-pending',jobId:j.id});
         if(j.status==='posted'&&j.clarifyingUntil>s.absoluteSlot)waiting.push({certainty:'certain',reason:'clarify-pending',jobId:j.id});

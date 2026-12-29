@@ -1,9 +1,10 @@
 import {publicPricing} from './negotiation.js';
-import {studioOutcome,updateRest} from './client-state.js';
+import {studioOutcome,studioPenalty,updateRest} from './client-state.js';
 import type {Content,State,DomainEvent} from '../model.js';
 import type {CityState,TenderState} from './model.js';
 import {allocate,peak,priority,windows} from './windows.js';
-import {ordered,definition,rules} from './invariants.js';
+import {pendingTenders} from './tender-directory.js';
+import {definition,rules} from './invariants.js';
 import {choose,evaluate,quality} from './rival-policy.js';
 import type {RivalDecisionContext} from './rival-policy.js';
 import {drawCity} from './rng.js';
@@ -11,7 +12,7 @@ import {drawCity} from './rng.js';
 export function context(c:Content,city:CityState,t:TenderState,id:string):RivalDecisionContext{
     const r=rules(c),def=definition(c,t),p=r.rivals.find(v=>v.id===id)!,studio=city.rivals[id]!;
     const job=c.commissions.find(v=>v.id===t.templateId)!;
-    const reserved=ordered(city).filter(v=>v.id!==t.id&&!v.marketResolved)
+    const reserved=pendingTenders(city).filter(v=>v.id!==t.id&&!v.marketResolved)
         .flatMap(v=>v.sealedRivals.filter(b=>b.orgId===id).flatMap(b=>b.schedule));
     const window=peak([...studio.projects,...reserved],t.postedAt,t.closeSlot,
         t.closeSlot+r.cadence.hearingSlots+r.cadence.offerSlots,job,studio.capacity,t.phaseWP);
@@ -96,7 +97,8 @@ export function runStudios(city:CityState,slot:number,frame?:{s:State;c:Content;
             if(done&&p.phaseIndex<t.phaseWP.length-1)return false;
             if(!done)aborted.add(p.sourceId);
             if(frame)studioOutcome(frame.s,frame.c,frame.events,id,p);
-            studio.reputation=Math.max(0,studio.reputation+(done?2:-4));
+            const penalty=!done&&frame?studioPenalty(frame.c,t,p,4):4;
+            studio.reputation=Math.max(0,studio.reputation+(done?2:-penalty));
             studio.recentActions=[...studio.recentActions.slice(-1),done?'delivered':'failed'];
             for(const list of [city.market.publicOutcomes,city.organizations[t.orgId]!.recentOutcomes]){
                 const entry=list.find(x=>x.tenderId===p.sourceId);

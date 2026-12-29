@@ -1,23 +1,31 @@
 import {stationDetail} from './office.js';
 import {incidentalWorkDelta} from './city/contract.js';
-import {canAttend} from './city/availability.js';
-import type { Card, Content, Job, State, Effect } from './model.js';
-import {challengeAllows} from './finale.js';
+import {canAttend,challengeAllows} from './city/availability.js';
+import type { Card, Content, Job, State, Effect, Template } from './model.js';
 import { round } from './economy.js';
 import {effectiveVersion} from './campaign.js';
-export function eligible(s: State, c: Content, card: Card, j: Job): boolean {
-    if ((card.minChapter??0)>(s.campaign?.chapter??0) || j.status !== 'working')
-        return false;
-    const attending = (id:string)=>canAttend(s,id);
-    const resourced = (m: Job['team'][number]) => challengeAllows(s,c,s.actors.find(a=>a.id===m.character)!.version,m.mode) && attending(m.character) && (m.mode === 'cloud' ? s.quota + s.purchased > 0 : s.localCapacity > 0);
-    if (!j.team.some(m => m.role === 'worker' && resourced(m)))
-        return false;
-    if (s.absoluteSlot - (s.eventLast[card.id] ?? -10000) < (card.cooldown ?? 0))
-        return false;
-    const t = c.commissions.find(t => t.id === j.template)!;
+function resourced(s:State,c:Content,m:Job['team'][number]){
+    if(!canAttend(s,m.character)||(m.mode==='cloud'?s.quota+s.purchased:s.localCapacity)<=0)return false;
+    return !s.campaign?.finale?.endless||challengeAllows(s,c,s.actors.find(a=>a.id===m.character)!.version,m.mode);
+}
+interface Target { job:Job; template:Template }
+// Worker attendance, deployment and the starting resource pool are shared by
+// every card at the same boundary. Preserve the original board order.
+export function eventTargets(s:State,c:Content,jobs:Job[]){
+    const targets:Target[]=[];
+    if(s.absoluteSlot%4>=2&&!s.overtime.length)return targets;
+    for(const job of jobs){
+        if(job.status!=='working'||!job.team.some(m=>m.role==='worker'&&resourced(s,c,m)))continue;
+        targets.push({job,template:c.commissions.find(t=>t.id===job.template)!});
+    }
+    return targets;
+}
+export function matchesCard(s:State,c:Content,card:Card,{job:j,template:t}:Target){
+    if((card.minChapter??0)>(s.campaign?.chapter??0)||
+        s.absoluteSlot-(s.eventLast[card.id]??-10000)<(card.cooldown??0))return false;
     switch (card.trigger) {
-        case 'bluewhale-cloud': return j.team.some(m => m.character === 'bluewhale' && m.mode === 'cloud' && attending(m.character) && s.quota + s.purchased > 0);
-        case 'cloud': return j.team.some(m => m.mode === 'cloud' && resourced(m));
+        case 'bluewhale-cloud': return j.team.some(m => m.character === 'bluewhale' && m.mode === 'cloud' && canAttend(s,m.character) && s.quota + s.purchased > 0);
+        case 'cloud': return j.team.some(m => m.mode === 'cloud' && resourced(s,c,m));
         case 'write':
         case 'design':
         case 'media':
@@ -26,7 +34,7 @@ export function eligible(s: State, c: Content, card: Card, j: Job): boolean {
         case 'research': return t.category === card.trigger;
         case 'multi': return t.delivery !== 'oneshot';
         case 'novice': return t.client === 'novice';
-        case 'overload': return j.team.some(m => { const a = s.actors.find(a => a.id === m.character)!; return resourced(m) && a.load > effectiveVersion(s,c,a,m.mode).context+stationDetail(s,c,a.id,j.id,m.role).context; });
+        case 'overload': return j.team.some(m => { const a = s.actors.find(a => a.id === m.character)!; return resourced(s,c,m) && a.load > effectiveVersion(s,c,a,m.mode).context+stationDetail(s,c,a.id,j.id,m.role).context; });
         default: return true;
     }
 }

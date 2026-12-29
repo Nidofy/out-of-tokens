@@ -1,3 +1,4 @@
+import {activeJob} from '../job-directory.js';
 import type { CampaignContent, CampaignState, Content, Job, LivingContent, Member, Relation, Skill } from '../model.js';
 import type { CampaignFallback, CityState, ContractTerms } from './model.js';
 
@@ -51,15 +52,17 @@ const bonusFields=(b:Relation['bonuses'][string])=>fields(b,'code','write','reas
 // orders their fields on the next command, including the command AFTER training
 // finishes. Match that boundary without copying closed jobs or the whole city.
 export function orderReplayFields(p:CampaignState){
-    p.hardware=hardwareFields(p.hardware);
-    for(const r of Object.values(p.relations)){
-        for(const key of Object.keys(r.bonuses))r.bonuses[key]=bonusFields(r.bonuses[key]!);
+    p.hardware={office:p.hardware.office,compute:p.hardware.compute,storage:p.hardware.storage,network:p.hardware.network};
+    for(const id in p.relations){
+        const bonuses=p.relations[id]!.bonuses;
+        for(const key in bonuses)bonuses[key]=bonusFields(bonuses[key]!);
     }
 }
 
-export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng'|'lessonRng'|'incidentRng'|'city'|'fallback'|'arena'|'evening'> {
+export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng'|'lessonRng'|'incidentRng'|'city'|'fallback'|'arena'|'evening'|'wardrobeProgress'> {
     const f=p.finale, office=p.office;
     return {
+        ...(p.wardrobe?{wardrobe:copyTree(p.wardrobe)}:{}),
         ...(p.career?{career:copyTree(p.career)}:{}),
         ...(p.duty?{duty:copyTree(p.duty)}:{}),
         ...(p.runRosterIds?{runRosterIds:[...p.runRosterIds]}:{}),
@@ -152,4 +155,31 @@ export function publicCatalog(p:CampaignContent, versions:Content['versions']) {
     };
 }
 
-export const cloneForPlanning=(s:import('../model.js').State)=>copyTree(s);
+// A general editing copy must detach *every* archived row and retain key order.
+export function cloneForPlanning(s:import('../model.js').State){return copyTree(s);}
+
+// Internal projection only. No returned DTO retains the draft. A forecast
+// can advance crews and demos, never reopen closed cards, append receipts
+// to the caller or change an already resolved owner's contract.
+export function forecastDraft(s:import('../model.js').State):import('../model.js').State {
+    const {campaign:p,jobs,ledger,resources,eventHistory,...head}=s;
+    const result:import('../model.js').State={...copyTree(head),
+        jobs:jobs.map(j=>activeJob(j)||j.status==='posted'?cloneJob(j):j),
+        ledger:ledger.slice(),resources:resources.slice(),eventHistory:eventHistory.slice()};
+    if(!p)return result;
+    const {city,arena,career,...traits}=p;
+    const draft:CampaignState=copyTree(traits);
+    result.campaign=draft;
+    if(arena)draft.arena=arena;
+    if(career)draft.career=career;
+    if(city){
+        const {tenders,...town}=city;
+        const rows:CityState['tenders']={};
+        for(const id of Object.keys(tenders)){
+            const t=tenders[id]!;
+            rows[id]=t.marketResolved&&t.status!=='signed'?t:copyTree(t);
+        }
+        draft.city={...copyTree(town),tenders:rows};
+    }
+    return result;
+}

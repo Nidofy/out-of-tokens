@@ -23,7 +23,7 @@ const mime={'.webp':'image/webp','.png':'image/png','.html':'text/html; charset=
 const csp="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'";
 const web=new Map();
 const check=process.argv.includes('--check');
-if(manifest.engineVersion!=='0.19.1'||manifest.contentVersion!=='m7-seasons')throw Error('INCOMPATIBLE_WEB_PACKAGE');
+if(manifest.engineVersion!=='0.20.0'||manifest.contentVersion!=='m7-seasons')throw Error('INCOMPATIBLE_WEB_PACKAGE');
 if(!site.startsWith(rootPrefix))throw Error('INVALID_WEB_ROOT');
 for(const [name,expected] of Object.entries(manifest.files)){
     const served=name.startsWith('web/');
@@ -38,8 +38,21 @@ for(const [name,expected] of Object.entries(manifest.files)){
 }
 if(!web.has('/index.html')||!web.has('/sw.js')||!web.has('/offline-assets.json')||!web.has('/manifest.webmanifest'))throw Error('INCOMPLETE_GAME');
 const plan=JSON.parse(web.get('/offline-assets.json'));
-if(plan.key!==manifest.cacheKey||web.size!==769||web.size!==manifest.webFiles||web.size!==plan.assets.length+2||
-    new Set(plan.assets).size!==plan.assets.length||plan.assets.some(f=>!web.has('/'+f)))throw Error('INCOMPLETE_OFFLINE_PACK');
+// UI bundles and deferred legacy graphs change the file count. Bind the
+// complete sorted inventory and the ordered service-worker key to real bytes.
+const sha=value=>createHash('sha256').update(value).digest('hex');
+const digest=f=>manifest.files['web/'+f];
+if(plan.key!==manifest.cacheKey||web.size!==manifest.webFiles||web.size!==plan.assets.length+2||
+    new Set(plan.assets).size!==plan.assets.length||
+    plan.assets.some(f=>f==='sw.js'||f==='offline-assets.json'||!web.has('/'+f)))throw Error('INCOMPLETE_OFFLINE_PACK');
+const inventory=Array.from(web.keys(),key=>key.slice(1)).sort().map(f=>[f,digest(f)]);
+if(sha(JSON.stringify(inventory))!==manifest.webHash||
+    plan.key!=='oot-alpha-'+sha(plan.assets.map(f=>f+digest(f)).join('|')).slice(0,12))throw Error('WEB_CONTENT_MISMATCH');
+const sources=['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0','0.18.5','0.19.0','0.19.1'];
+if(!Array.isArray(plan.legacy)||plan.legacy.length!==sources.length||
+    plan.legacy.some((a,i)=>a.sourceEngine!==sources[i]||a.targetEngine!==manifest.engineVersion||
+        a.mapping!==(i<2?2:i<6?3:4)||!web.has('/'+a.path)||digest(a.path)!==a.hash))
+    throw Error('INCOMPLETE_LEGACY_PACK');
 if(check){
     for(const example of manifest.examples){
         if(!Object.hasOwn(manifest.files,example.file))throw Error('INCOMPLETE_EXAMPLES');
@@ -53,7 +66,7 @@ function parsePort(argv){
     const eq=argv.find(a=>a.startsWith('--port='));
     const idx=argv.indexOf('--port');
     const raw=eq?eq.slice('--port='.length):idx>=0?argv[idx+1]:undefined;
-    if(!eq&&idx<0)return 4191;
+    if(!eq&&idx<0)return 4200;
     if(raw==='0')return 0;
     if(!/^\d+$/.test(raw))throw Error('INVALID_PORT');
     const port=Number(raw);

@@ -1,0 +1,289 @@
+{
+  "key": "final-profile",
+  "total": 4094,
+  "durationMs": 6516,
+  "selfPercent": [
+    [
+      "stable shared.js:8",
+      5.3
+    ],
+    [
+      "runItem scheduler.js:113",
+      4.86
+    ],
+    [
+      "step simulation.js:404",
+      4.25
+    ],
+    [
+      "scoreTeam city-work-policy.js:78",
+      3.4
+    ],
+    [
+      "planOffice office.js:16",
+      3.35
+    ],
+    [
+      "update hash:134",
+      3.32
+    ],
+    [
+      "(garbage collector) :0",
+      3.3
+    ],
+    [
+      "(program) :0",
+      2.81
+    ],
+    [
+      "runIsolated simulation.js:379",
+      2.2
+    ],
+    [
+      "cards work-observation.js:50",
+      2.08
+    ],
+    [
+      "campaign work-observation.js:94",
+      1.98
+    ],
+    [
+      "scheduleWork scheduler.js:384",
+      1.66
+    ],
+    [
+      "resolve simulation.js:176",
+      1.54
+    ],
+    [
+      "record city-measures.js:24",
+      1.39
+    ],
+    [
+      "actorScene campaign.js:47",
+      1.27
+    ],
+    [
+      "dataFields simulation.js:221",
+      1.12
+    ],
+    [
+      "open :0",
+      1.1
+    ],
+    [
+      "get jobs work-observation.js:196",
+      1.07
+    ],
+    [
+      "get living work-observation.js:198",
+      1.03
+    ],
+    [
+      "upgrade city-work-policy.js:239",
+      1.03
+    ],
+    [
+      "matchingScore scheduler.js:41",
+      1.03
+    ],
+    [
+      "(anonymous) city-work-policy.js:67",
+      0.98
+    ],
+    [
+      "takeJob city-work-policy.js:332",
+      0.98
+    ],
+    [
+      "closeCityWeek weekly.js:20",
+      0.9
+    ],
+    [
+      "stationDetail office.js:239",
+      0.88
+    ],
+    [
+      "internalModuleStat :0",
+      0.85
+    ],
+    [
+      "finishCrewSlot simulation.js:110",
+      0.85
+    ],
+    [
+      "cityMethods decision-view.js:14",
+      0.83
+    ],
+    [
+      "assignmentLocks availability.js:5",
+      0.83
+    ],
+    [
+      "freeze work-observation.js:107",
+      0.83
+    ],
+    [
+      "settlement settlement.js:6",
+      0.83
+    ],
+    [
+      "effectiveVersion campaign.js:68",
+      0.78
+    ],
+    [
+      "reserveOffice office.js:129",
+      0.68
+    ],
+    [
+      "matchesCard events.js:24",
+      0.68
+    ],
+    [
+      "crewFor city-work-policy.js:65",
+      0.64
+    ]
+  ],
+  "inclusivePercent": [
+    [
+      "(root) :0",
+      100
+    ],
+    [
+      "evaluate :0",
+      89.72
+    ],
+    [
+      "run module_job:428",
+      89.69
+    ],
+    [
+      "(anonymous) throughput.mjs:1",
+      89.57
+    ],
+    [
+      "timedCash city-panel.js:29",
+      87.76
+    ],
+    [
+      "trial city-panel.js:14",
+      87.25
+    ],
+    [
+      "measuredEpisode measured-episode.js:9",
+      77.31
+    ],
+    [
+      "runIsolated simulation.js:379",
+      76.99
+    ],
+    [
+      "step simulation.js:404",
+      36.74
+    ],
+    [
+      "(anonymous) measured-episode.js:15",
+      35.03
+    ],
+    [
+      "decideWork city-work-policy.js:382",
+      33.88
+    ],
+    [
+      "(anonymous) city-market-policy.js:194",
+      33.73
+    ],
+    [
+      "getOrCreateModuleJob loader:586",
+      27.58
+    ],
+    [
+      "#getOrCreateModuleJobAfterResolve loader:511",
+      25.38
+    ],
+    [
+      "afterResolve loader:596",
+      23.6
+    ],
+    [
+      "link module_job:249",
+      23.52
+    ],
+    [
+      "ModuleJob module_job:218",
+      23.52
+    ],
+    [
+      "syncLink module_job:147",
+      23.5
+    ],
+    [
+      "stable shared.js:8",
+      21.45
+    ],
+    [
+      "resolve simulation.js:176",
+      16.15
+    ],
+    [
+      "scheduleWork scheduler.js:384",
+      11.21
+    ],
+    [
+      "hash index.js:6",
+      9.5
+    ],
+    [
+      "runItem scheduler.js:113",
+      9.14
+    ],
+    [
+      "upgrade city-work-policy.js:239",
+      8.16
+    ],
+    [
+      "priorities city-work-policy.js:154",
+      7.72
+    ],
+    [
+      "takeJob city-work-policy.js:332",
+      7.52
+    ],
+    [
+      "supply city-work-policy.js:322",
+      5.4
+    ],
+    [
+      "resolveMarket market.js:126",
+      5.37
+    ],
+    [
+      "(anonymous) city-work-policy.js:324",
+      5.2
+    ],
+    [
+      "get possibleStops work-observation.js:203",
+      5.08
+    ],
+    [
+      "planOffice office.js:16",
+      4.93
+    ],
+    [
+      "executeUserEntryPoint run_main:140",
+      4.13
+    ],
+    [
+      "(anonymous) run_main_module:1",
+      4.13
+    ],
+    [
+      "(anonymous) loader:618",
+      4.08
+    ],
+    [
+      "tracePromise node:diagnostics_channel:360",
+      4.08
+    ]
+  ]
+}
