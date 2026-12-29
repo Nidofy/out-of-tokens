@@ -1,0 +1,212 @@
+{
+  "engineVersion": "0.20.0",
+  "contentHash": "1ae8d9348115d68469ad3879d52a59af3f5b72bcb2213196424a7dcba77fb830",
+  "rowsHash": "1ac962b9e2d9172eb72a54d8b66ed7f6dc54aae41d44495983f93a536f5329a3",
+  "days": 5,
+  "games": 1000,
+  "withWork": 977,
+  "posted": 3348,
+  "pairs": 13392,
+  "byActor": {
+    "llama": {
+      "n": 6696,
+      "day": 3642,
+      "dusk": 4444,
+      "scheduled": 6696,
+      "moodPaid": 6696,
+      "saved": 866,
+      "lost": 64,
+      "improved": 5444,
+      "worse": 366,
+      "faster": 3377,
+      "meanDifferenceCents": 33630.0393
+    },
+    "mistral": {
+      "n": 6696,
+      "day": 6654,
+      "dusk": 6661,
+      "scheduled": 6696,
+      "moodPaid": 6696,
+      "saved": 9,
+      "lost": 2,
+      "improved": 1543,
+      "worse": 564,
+      "faster": 1816,
+      "meanDifferenceCents": 5441.2618
+    }
+  },
+  "bothDelivered": {
+    "day": {
+      "n": 3642,
+      "llamaWins": 0,
+      "mistralWins": 3633,
+      "ties": 9
+    },
+    "dusk": {
+      "n": 4440,
+      "llamaWins": 86,
+      "mistralWins": 3380,
+      "ties": 974
+    }
+  },
+  "bySplit": {
+    "llama/train": {
+      "n": 3384,
+      "day": 1859,
+      "dusk": 2287,
+      "scheduled": 3384,
+      "moodPaid": 3384,
+      "saved": 453,
+      "lost": 25,
+      "improved": 2775,
+      "worse": 158,
+      "faster": 1755,
+      "meanDifferenceCents": 35779.3132
+    },
+    "mistral/train": {
+      "n": 3384,
+      "day": 3363,
+      "dusk": 3364,
+      "scheduled": 3384,
+      "moodPaid": 3384,
+      "saved": 3,
+      "lost": 2,
+      "improved": 754,
+      "worse": 288,
+      "faster": 927,
+      "meanDifferenceCents": 5189.3907
+    },
+    "llama/validation": {
+      "n": 3312,
+      "day": 1783,
+      "dusk": 2157,
+      "scheduled": 3312,
+      "moodPaid": 3312,
+      "saved": 413,
+      "lost": 39,
+      "improved": 2669,
+      "worse": 208,
+      "faster": 1622,
+      "meanDifferenceCents": 31434.042
+    },
+    "mistral/validation": {
+      "n": 3312,
+      "day": 3291,
+      "dusk": 3297,
+      "scheduled": 3312,
+      "moodPaid": 3312,
+      "saved": 6,
+      "lost": 0,
+      "improved": 789,
+      "worse": 276,
+      "faster": 889,
+      "meanDifferenceCents": 5698.6084
+    }
+  },
+  "byJob": {
+    "llama/translation/cloud": {
+      "n": 1656,
+      "day": 1503,
+      "dusk": 1630,
+      "scheduled": 1656,
+      "moodPaid": 1656,
+      "saved": 132,
+      "lost": 5,
+      "improved": 1486,
+      "worse": 13,
+      "faster": 1347,
+      "meanDifferenceCents": 24050.381
+    },
+    "llama/translation/local": {
+      "n": 1656,
+      "day": 1512,
+      "dusk": 1647,
+      "scheduled": 1656,
+      "moodPaid": 1656,
+      "saved": 140,
+      "lost": 5,
+      "improved": 1566,
+      "worse": 17,
+      "faster": 1386,
+      "meanDifferenceCents": 25563.5441
+    },
+    "mistral/translation/cloud": {
+      "n": 1656,
+      "day": 1656,
+      "dusk": 1656,
+      "scheduled": 1656,
+      "moodPaid": 1656,
+      "saved": 0,
+      "lost": 0,
+      "improved": 67,
+      "worse": 189,
+      "faster": 857,
+      "meanDifferenceCents": 760.6963
+    },
+    "mistral/translation/local": {
+      "n": 1656,
+      "day": 1655,
+      "dusk": 1655,
+      "scheduled": 1656,
+      "moodPaid": 1656,
+      "saved": 0,
+      "lost": 0,
+      "improved": 66,
+      "worse": 57,
+      "faster": 877,
+      "meanDifferenceCents": 517.305
+    },
+    "llama/newsletter/cloud": {
+      "n": 1692,
+      "day": 306,
+      "dusk": 567,
+      "scheduled": 1692,
+      "moodPaid": 1692,
+      "saved": 296,
+      "lost": 35,
+      "improved": 1146,
+      "worse": 139,
+      "faster": 336,
+      "meanDifferenceCents": 42078.0225
+    },
+    "llama/newsletter/local": {
+      "n": 1692,
+      "day": 321,
+      "dusk": 600,
+      "scheduled": 1692,
+      "moodPaid": 1692,
+      "saved": 298,
+      "lost": 19,
+      "improved": 1246,
+      "worse": 197,
+      "faster": 308,
+      "meanDifferenceCents": 42452.7595
+    },
+    "mistral/newsletter/cloud": {
+      "n": 1692,
+      "day": 1668,
+      "dusk": 1675,
+      "scheduled": 1692,
+      "moodPaid": 1692,
+      "saved": 7,
+      "lost": 0,
+      "improved": 714,
+      "worse": 183,
+      "faster": 39,
+      "meanDifferenceCents": 10972.1773
+    },
+    "mistral/newsletter/local": {
+      "n": 1692,
+      "day": 1675,
+      "dusk": 1675,
+      "scheduled": 1692,
+      "moodPaid": 1692,
+      "saved": 2,
+      "lost": 2,
+      "improved": 696,
+      "worse": 135,
+      "faster": 43,
+      "meanDifferenceCents": 9310.5171
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "engineVersion": "0.20.0",
+  "contentHash": "1ae8d9348115d68469ad3879d52a59af3f5b72bcb2213196424a7dcba77fb830",
+  "rowsHash": "7adca6eaa7ec2ab419e12d8208371215e21de39e538cfc746b312fed40d08b5d",
+  "routes": [
+    {
+      "file": "seasons",
+      "commands": 5350,
+      "commandHash": "c5e80c8019cfa42e336c7c34a54b6a68aef90ae22ac8dba73b988b775eaabafa",
+      "seed": 710011,
+      "to": 2464,
+      "public": 200,
+      "relays": 73,
+      "subcontract": 0,
+      "snapshots": 44,
+      "endHash": "41e0bac7bef20f45da9252e3510b57d82860feeadf9561791cd28c001beebf28",
+      "rivals": [
+        {
+          "id": "budget",
+          "reputation": 97,
+          "cashCents": 3630226,
+          "resting": false,
+          "projects": 2,
+          "awards": 83,
+          "onTime": 58,
+          "failed": 24,
+          "zeroRepSnapshots": 0,
+          "restingSnapshots": 0,
+          "awardsInLastHalf": 39
+        },
+        {
+          "id": "boutique",
+          "reputation": 31,
+          "cashCents": 302362,
+          "resting": false,
+          "projects": 1,
+          "awards": 36,
+          "onTime": 21,
+          "failed": 15,
+          "zeroRepSnapshots": 0,
+          "restingSnapshots": 8,
+          "awardsInLastHalf": 16
+        },
+        {
+          "id": "wrapper",
+          "reputation": 10,
+          "cashCents": 719170,
+          "resting": false,
+          "projects": 2,
+          "awards": 24,
+          "onTime": 9,
+          "failed": 14,
+          "zeroRepSnapshots": 0,
+          "restingSnapshots": 0,
+          "awardsInLastHalf": 13
+        },
+        {
+          "id": "collective",
+          "reputation": 38,
+          "cashCents": 2134200,
+          "resting": false,
+          "projects": 1,
+          "awards": 50,
+          "onTime": 28,
+          "failed": 22,
+          "zeroRepSnapshots": 0,
+          "restingSnapshots": 0,
+          "awardsInLastHalf": 27
+        }
+      ]
+    },
+    {
+      "file": "extended",
+      "commands": 11801,
+      "commandHash": "c374b1d9cac6c0255fa849ebf77da61d377208f867a351d81f655e525a8c84be",
+      "seed": 710011,
+      "to": 5600,
+      "public": 461,
+      "relays": 180,
+      "subcontract": 0,
+      "snapshots": 100,
+      "endHash": "f82f8b9103c79db4f65fdf1b2b75e9086147357423d52613a35b154be83f72b6",
+      "rivals": [
+        {
+          "id": "budget",
+          "reputation": 182,
+          "cashCents": 7822920,
+          "resting": false,
+          "projects": 2,
+          "awards": 186,
+          "onTime": 123,
+          "failed": 62,
+          "zeroRepSnapshots": 0,
+          "restingSnapshots": 0,
+          "awardsInLastHalf": 87
+        },
+        {
+          "id": "boutique",
+          "reputation": 36,
+          "cashCents": 103156,
+          "resting": false,
+          "projects": 1,
+          "awards": 67,
+          "onTime": 35,
+          "failed": 32,
+          "zeroRepSnapshots": 0,
+          "restingSnapshots": 29,
+          "awardsInLastHalf": 22
+        },
+        {
+          "id": "wrapper",
+          "reputation": 9,
+          "cashCents": 1284345,
+          "resting": false,
+          "projects": 1,
+          "awards": 54,
+          "onTime": 21,
+          "failed": 33,
+          "zeroRepSnapshots": 0,
+          "restingSnapshots": 0,
+          "awardsInLastHalf": 29
+        },
+        {
+          "id": "collective",
+          "reputation": 101,
+          "cashCents": 6066655,
+          "resting": false,
+          "projects": 4,
+          "awards": 137,
+          "onTime": 81,
+          "failed": 55,
+          "zeroRepSnapshots": 0,
+          "restingSnapshots": 0,
+          "awardsInLastHalf": 81
+        }
+      ]
+    }
+  ]
+}

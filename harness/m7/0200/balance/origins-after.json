@@ -1,0 +1,507 @@
+{
+  "engineVersion": "0.20.0",
+  "contentHash": "1ae8d9348115d68469ad3879d52a59af3f5b72bcb2213196424a7dcba77fb830",
+  "rowsHash": "b092b5b530b553ee6185aa742a536965a4a827789154d21f713c0b2571027f8c",
+  "days": 60,
+  "scenarios": 20,
+  "trials": 180,
+  "policies": [
+    "cash",
+    "blind",
+    "lean",
+    "tech",
+    "intel",
+    "risk",
+    "trust",
+    "open",
+    "warm"
+  ],
+  "metrics": [
+    "delta",
+    "rest",
+    "chapter",
+    "survival"
+  ],
+  "universal": [],
+  "byPolicy": {
+    "cash": {
+      "n": 20,
+      "bankrupt": 0,
+      "chapter4": 20,
+      "meanLiquidDeltaCents": 7201957.65,
+      "meanRest": 1534.3,
+      "meanCrises": 0,
+      "meanSigned": 0,
+      "meanFulfilled": 0,
+      "meanRelays": 4.6
+    },
+    "blind": {
+      "n": 20,
+      "bankrupt": 0,
+      "chapter4": 20,
+      "meanLiquidDeltaCents": 7813785.4,
+      "meanRest": 1489.9,
+      "meanCrises": 0,
+      "meanSigned": 7.7,
+      "meanFulfilled": 6.8,
+      "meanRelays": 2.5
+    },
+    "lean": {
+      "n": 20,
+      "bankrupt": 0,
+      "chapter4": 20,
+      "meanLiquidDeltaCents": 7330410.25,
+      "meanRest": 1501.55,
+      "meanCrises": 0,
+      "meanSigned": 6.65,
+      "meanFulfilled": 6,
+      "meanRelays": 3.15
+    },
+    "tech": {
+      "n": 20,
+      "bankrupt": 0,
+      "chapter4": 20,
+      "meanLiquidDeltaCents": 7796441.4,
+      "meanRest": 1491.3,
+      "meanCrises": 0,
+      "meanSigned": 6.85,
+      "meanFulfilled": 6.05,
+      "meanRelays": 2.75
+    },
+    "intel": {
+      "n": 20,
+      "bankrupt": 0,
+      "chapter4": 20,
+      "meanLiquidDeltaCents": 7657011,
+      "meanRest": 1492.75,
+      "meanCrises": 0,
+      "meanSigned": 8,
+      "meanFulfilled": 7.2,
+      "meanRelays": 2.35
+    },
+    "risk": {
+      "n": 20,
+      "bankrupt": 0,
+      "chapter4": 20,
+      "meanLiquidDeltaCents": 7659987.05,
+      "meanRest": 1478.8,
+      "meanCrises": 0,
+      "meanSigned": 9.95,
+      "meanFulfilled": 9.25,
+      "meanRelays": 2.65
+    },
+    "trust": {
+      "n": 20,
+      "bankrupt": 0,
+      "chapter4": 20,
+      "meanLiquidDeltaCents": 7707156.85,
+      "meanRest": 1496.7,
+      "meanCrises": 0,
+      "meanSigned": 8.5,
+      "meanFulfilled": 7.6,
+      "meanRelays": 2.75
+    },
+    "open": {
+      "n": 20,
+      "bankrupt": 0,
+      "chapter4": 20,
+      "meanLiquidDeltaCents": 7433573.55,
+      "meanRest": 1503.35,
+      "meanCrises": 0,
+      "meanSigned": 6.15,
+      "meanFulfilled": 5.45,
+      "meanRelays": 3.5
+    },
+    "warm": {
+      "n": 20,
+      "bankrupt": 0,
+      "chapter4": 20,
+      "meanLiquidDeltaCents": 4825454.75,
+      "meanRest": 1570,
+      "meanCrises": 0,
+      "meanSigned": 7.9,
+      "meanFulfilled": 7.1,
+      "meanRelays": 2.85
+    }
+  },
+  "byOrigin": {
+    "garage": {
+      "n": 36,
+      "bankrupt": 0,
+      "chapter4": 36,
+      "meanLiquidDeltaCents": 6206887.7222,
+      "meanRest": 1349.8611,
+      "meanCrises": 0,
+      "meanSigned": 6.1944,
+      "meanFulfilled": 5.4167,
+      "meanRelays": 2.6667
+    },
+    "star": {
+      "n": 36,
+      "bankrupt": 0,
+      "chapter4": 36,
+      "meanLiquidDeltaCents": 8126931.7222,
+      "meanRest": 1517.8333,
+      "meanCrises": 0,
+      "meanSigned": 6.6667,
+      "meanFulfilled": 6.0278,
+      "meanRelays": 2.9167
+    },
+    "audit": {
+      "n": 36,
+      "bankrupt": 0,
+      "chapter4": 36,
+      "meanLiquidDeltaCents": 7292011.9722,
+      "meanRest": 1774.9167,
+      "meanCrises": 0,
+      "meanSigned": 7.0278,
+      "meanFulfilled": 6.3333,
+      "meanRelays": 3.4722
+    },
+    "spectrum": {
+      "n": 36,
+      "bankrupt": 0,
+      "chapter4": 36,
+      "meanLiquidDeltaCents": 7318074.2222,
+      "meanRest": 1414.1944,
+      "meanCrises": 0,
+      "meanSigned": 7.8889,
+      "meanFulfilled": 7.2222,
+      "meanRelays": 3.3333
+    },
+    "rescue": {
+      "n": 36,
+      "bankrupt": 0,
+      "chapter4": 36,
+      "meanLiquidDeltaCents": 7403748.75,
+      "meanRest": 1475.7778,
+      "meanCrises": 0,
+      "meanSigned": 6.5,
+      "meanFulfilled": 5.8056,
+      "meanRelays": 2.6667
+    }
+  },
+  "byMode": {
+    "normal": {
+      "n": 90,
+      "bankrupt": 0,
+      "chapter4": 90,
+      "meanLiquidDeltaCents": 7112022.7222,
+      "meanRest": 1516.6778,
+      "meanCrises": 0,
+      "meanSigned": 6.1556,
+      "meanFulfilled": 5.4333,
+      "meanRelays": 3.1
+    },
+    "iron": {
+      "n": 90,
+      "bankrupt": 0,
+      "chapter4": 90,
+      "meanLiquidDeltaCents": 7427039.0333,
+      "meanRest": 1496.3556,
+      "meanCrises": 0,
+      "meanSigned": 7.5556,
+      "meanFulfilled": 6.8889,
+      "meanRelays": 2.9222
+    }
+  },
+  "counterexamples": [
+    {
+      "left": "cash",
+      "right": "blind",
+      "outcomes": {
+        "delta": {
+          "wins": 4,
+          "losses": 16,
+          "ties": 0
+        },
+        "rest": {
+          "wins": 17,
+          "losses": 3,
+          "ties": 0
+        },
+        "chapter": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 20
+        },
+        "survival": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 20
+        }
+      },
+      "loss": {
+        "key": "train/garage/normal",
+        "delta": -857637,
+        "rest": 36,
+        "chapter": 0,
+        "survival": 0
+      }
+    },
+    {
+      "left": "blind",
+      "right": "cash",
+      "outcomes": {
+        "delta": {
+          "wins": 16,
+          "losses": 4,
+          "ties": 0
+        },
+        "rest": {
+          "wins": 3,
+          "losses": 17,
+          "ties": 0
+        },
+        "chapter": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 20
+        },
+        "survival": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 20
+        }
+      },
+      "loss": {
+        "key": "train/garage/normal",
+        "delta": 857637,
+        "rest": -36,
+        "chapter": 0,
+        "survival": 0
+      }
+    },
+    {
+      "left": "lean",
+      "right": "cash",
+      "outcomes": {
+        "delta": {
+          "wins": 9,
+          "losses": 11,
+          "ties": 0
+        },
+        "rest": {
+          "wins": 2,
+          "losses": 18,
+          "ties": 0
+        },
+        "chapter": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 20
+        },
+        "survival": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 20
+        }
+      },
+      "loss": {
+        "key": "train/garage/normal",
+        "delta": 522519,
+        "rest": -20,
+        "chapter": 0,
+        "survival": 0
+      }
+    },
+    {
+      "left": "tech",
+      "right": "cash",
+      "outcomes": {
+        "delta": {
+          "wins": 16,
+          "losses": 4,
+          "ties": 0
+        },
+        "rest": {
+          "wins": 2,
+          "losses": 18,
+          "ties": 0
+        },
+        "chapter": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 20
+        },
+        "survival": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 20
+        }
+      },
+      "loss": {
+        "key": "train/garage/normal",
+        "delta": 961801,
+        "rest": -37,
+        "chapter": 0,
+        "survival": 0
+      }
+    },
+    {
+      "left": "intel",
+      "right": "cash",
+      "outcomes": {
+        "delta": {
+          "wins": 14,
+          "losses": 6,
+          "ties": 0
+        },
+        "rest": {
+          "wins": 3,
+          "losses": 17,
+          "ties": 0
+        },
+        "chapter": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 20
+        },
+        "survival": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 20
+        }
+      },
+      "loss": {
+        "key": "train/garage/normal",
+        "delta": 28140,
+        "rest": -17,
+        "chapter": 0,
+        "survival": 0
+      }
+    },
+    {
+      "left": "risk",
+      "right": "cash",
+      "outcomes": {
+        "delta": {
+          "wins": 14,
+          "losses": 6,
+          "ties": 0
+        },
+        "rest": {
+          "wins": 0,
+          "losses": 20,
+          "ties": 0
+        },
+        "chapter": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 20
+        },
+        "survival": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 20
+        }
+      },
+      "loss": {
+        "key": "train/garage/normal",
+        "delta": 658304,
+        "rest": -70,
+        "chapter": 0,
+        "survival": 0
+      }
+    },
+    {
+      "left": "trust",
+      "right": "cash",
+      "outcomes": {
+        "delta": {
+          "wins": 17,
+          "losses": 3,
+          "ties": 0
+        },
+        "rest": {
+          "wins": 0,
+          "losses": 20,
+          "ties": 0
+        },
+        "chapter": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 20
+        },
+        "survival": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 20
+        }
+      },
+      "loss": {
+        "key": "train/garage/normal",
+        "delta": 1228600,
+        "rest": -69,
+        "chapter": 0,
+        "survival": 0
+      }
+    },
+    {
+      "left": "open",
+      "right": "cash",
+      "outcomes": {
+        "delta": {
+          "wins": 16,
+          "losses": 4,
+          "ties": 0
+        },
+        "rest": {
+          "wins": 3,
+          "losses": 17,
+          "ties": 0
+        },
+        "chapter": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 20
+        },
+        "survival": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 20
+        }
+      },
+      "loss": {
+        "key": "train/garage/normal",
+        "delta": 857397,
+        "rest": -36,
+        "chapter": 0,
+        "survival": 0
+      }
+    },
+    {
+      "left": "warm",
+      "right": "cash",
+      "outcomes": {
+        "delta": {
+          "wins": 0,
+          "losses": 20,
+          "ties": 0
+        },
+        "rest": {
+          "wins": 13,
+          "losses": 7,
+          "ties": 0
+        },
+        "chapter": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 20
+        },
+        "survival": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 20
+        }
+      },
+      "loss": {
+        "key": "train/garage/normal",
+        "delta": -2975939,
+        "rest": -72,
+        "chapter": 0,
+        "survival": 0
+      }
+    }
+  ]
+}

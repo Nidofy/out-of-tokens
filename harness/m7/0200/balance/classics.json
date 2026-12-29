@@ -1,0 +1,40 @@
+{
+  "engineVersion": "0.20.0",
+  "contentHash": "1ae8d9348115d68469ad3879d52a59af3f5b72bcb2213196424a7dcba77fb830",
+  "rowsHash": "d33333776e6068c0d16a1639a4f168cde44294016f2b6773f0f1bfbb2cc938a3",
+  "unit": "CNY cents",
+  "tests": [
+    {
+      "key": "book-a",
+      "winner": "audit",
+      "loser": "rewrite",
+      "winCents": 202426,
+      "loseCents": 156547,
+      "delta": 45879
+    },
+    {
+      "key": "book-b",
+      "winner": "rewrite",
+      "loser": "audit",
+      "winCents": 275071,
+      "loseCents": 271150,
+      "delta": 3921
+    },
+    {
+      "key": "rescue-loop",
+      "winner": "swap",
+      "loser": "keep",
+      "winCents": 236244,
+      "loseCents": 199460,
+      "delta": 36784
+    },
+    {
+      "key": "rescue-retry",
+      "winner": "keep",
+      "loser": "swap",
+      "winCents": 235151,
+      "loseCents": 200553,
+      "delta": 34598
+    }
+  ]
+}

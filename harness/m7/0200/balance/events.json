@@ -1,0 +1,381 @@
+{
+  "engineVersion": "0.20.0",
+  "contentHash": "1ae8d9348115d68469ad3879d52a59af3f5b72bcb2213196424a7dcba77fb830",
+  "rowsHash": "65c76c4b30a7cf383199bd7e13ecb889fb5e2b04c8949645dc3bb24d01b4e6e1",
+  "n": 3494,
+  "paidOrMoodCost": 1144,
+  "netWins": 292,
+  "netLosses": 549,
+  "byCard": {
+    "meeting": {
+      "n": 96,
+      "netHigher": 49,
+      "netLower": 23,
+      "earlier": 4,
+      "betterQuality": 74,
+      "immediateMoreWork": 0,
+      "lessMood": 96,
+      "moreExpense": 0
+    },
+    "rubber-duck": {
+      "n": 96,
+      "netHigher": 6,
+      "netLower": 65,
+      "earlier": 15,
+      "betterQuality": 1,
+      "immediateMoreWork": 86,
+      "lessMood": 96,
+      "moreExpense": 0
+    },
+    "downgrade": {
+      "n": 96,
+      "netHigher": 13,
+      "netLower": 63,
+      "earlier": 19,
+      "betterQuality": 6,
+      "immediateMoreWork": 92,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "tip": {
+      "n": 96,
+      "netHigher": 33,
+      "netLower": 26,
+      "earlier": 2,
+      "betterQuality": 9,
+      "immediateMoreWork": 1,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "fake-tests": {
+      "n": 96,
+      "netHigher": 4,
+      "netLower": 62,
+      "earlier": 25,
+      "betterQuality": 11,
+      "immediateMoreWork": 88,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "tiny-change": {
+      "n": 96,
+      "netHigher": 5,
+      "netLower": 87,
+      "earlier": 2,
+      "betterQuality": 35,
+      "immediateMoreWork": 96,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "format": {
+      "n": 96,
+      "netHigher": 0,
+      "netLower": 87,
+      "earlier": 0,
+      "betterQuality": 5,
+      "immediateMoreWork": 96,
+      "lessMood": 1,
+      "moreExpense": 0
+    },
+    "hallucination": {
+      "n": 96,
+      "netHigher": 8,
+      "netLower": 41,
+      "earlier": 10,
+      "betterQuality": 22,
+      "immediateMoreWork": 80,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "rate-limit": {
+      "n": 96,
+      "netHigher": 12,
+      "netLower": 84,
+      "earlier": 17,
+      "betterQuality": 13,
+      "immediateMoreWork": 86,
+      "lessMood": 0,
+      "moreExpense": 96
+    },
+    "injection": {
+      "n": 96,
+      "netHigher": 0,
+      "netLower": 96,
+      "earlier": 21,
+      "betterQuality": 14,
+      "immediateMoreWork": 83,
+      "lessMood": 0,
+      "moreExpense": 96
+    },
+    "offline-demo": {
+      "n": 96,
+      "netHigher": 0,
+      "netLower": 96,
+      "earlier": 0,
+      "betterQuality": 0,
+      "immediateMoreWork": 96,
+      "lessMood": 2,
+      "moreExpense": 0
+    },
+    "coffee": {
+      "n": 96,
+      "netHigher": 23,
+      "netLower": 18,
+      "earlier": 24,
+      "betterQuality": 19,
+      "immediateMoreWork": 87,
+      "lessMood": 96,
+      "moreExpense": 0
+    },
+    "test-flake": {
+      "n": 96,
+      "netHigher": 3,
+      "netLower": 61,
+      "earlier": 13,
+      "betterQuality": 17,
+      "immediateMoreWork": 63,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "rest-request": {
+      "n": 96,
+      "netHigher": 20,
+      "netLower": 30,
+      "earlier": 20,
+      "betterQuality": 16,
+      "immediateMoreWork": 67,
+      "lessMood": 96,
+      "moreExpense": 0
+    },
+    "emoji": {
+      "n": 96,
+      "netHigher": 3,
+      "netLower": 75,
+      "earlier": 9,
+      "betterQuality": 3,
+      "immediateMoreWork": 81,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "typo": {
+      "n": 96,
+      "netHigher": 19,
+      "netLower": 39,
+      "earlier": 23,
+      "betterQuality": 5,
+      "immediateMoreWork": 80,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "encoding": {
+      "n": 96,
+      "netHigher": 17,
+      "netLower": 45,
+      "earlier": 29,
+      "betterQuality": 3,
+      "immediateMoreWork": 92,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "scope": {
+      "n": 96,
+      "netHigher": 4,
+      "netLower": 89,
+      "earlier": 1,
+      "betterQuality": 32,
+      "immediateMoreWork": 96,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "benchmark": {
+      "n": 85,
+      "netHigher": 7,
+      "netLower": 65,
+      "earlier": 11,
+      "betterQuality": 3,
+      "immediateMoreWork": 76,
+      "lessMood": 85,
+      "moreExpense": 0
+    },
+    "delete": {
+      "n": 96,
+      "netHigher": 2,
+      "netLower": 88,
+      "earlier": 2,
+      "betterQuality": 10,
+      "immediateMoreWork": 16,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "refusal": {
+      "n": 96,
+      "netHigher": 8,
+      "netLower": 67,
+      "earlier": 29,
+      "betterQuality": 6,
+      "immediateMoreWork": 93,
+      "lessMood": 96,
+      "moreExpense": 0
+    },
+    "grandma": {
+      "n": 96,
+      "netHigher": 5,
+      "netLower": 64,
+      "earlier": 24,
+      "betterQuality": 4,
+      "immediateMoreWork": 81,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "sycophancy": {
+      "n": 96,
+      "netHigher": 9,
+      "netLower": 58,
+      "earlier": 21,
+      "betterQuality": 1,
+      "immediateMoreWork": 78,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "busy": {
+      "n": 96,
+      "netHigher": 67,
+      "netLower": 29,
+      "earlier": 79,
+      "betterQuality": 16,
+      "immediateMoreWork": 96,
+      "lessMood": 96,
+      "moreExpense": 96
+    },
+    "aha": {
+      "n": 96,
+      "netHigher": 6,
+      "netLower": 88,
+      "earlier": 16,
+      "betterQuality": 0,
+      "immediateMoreWork": 69,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "library-close": {
+      "n": 67,
+      "netHigher": 0,
+      "netLower": 56,
+      "earlier": 7,
+      "betterQuality": 3,
+      "immediateMoreWork": 45,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "thinking": {
+      "n": 96,
+      "netHigher": 27,
+      "netLower": 62,
+      "earlier": 57,
+      "betterQuality": 12,
+      "immediateMoreWork": 96,
+      "lessMood": 96,
+      "moreExpense": 0
+    },
+    "token-count": {
+      "n": 96,
+      "netHigher": 11,
+      "netLower": 43,
+      "earlier": 3,
+      "betterQuality": 67,
+      "immediateMoreWork": 82,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "fan-noise": {
+      "n": 96,
+      "netHigher": 17,
+      "netLower": 28,
+      "earlier": 21,
+      "betterQuality": 21,
+      "immediateMoreWork": 61,
+      "lessMood": 96,
+      "moreExpense": 0
+    },
+    "silent-update": {
+      "n": 96,
+      "netHigher": 0,
+      "netLower": 93,
+      "earlier": 0,
+      "betterQuality": 15,
+      "immediateMoreWork": 96,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "two-voices": {
+      "n": 96,
+      "netHigher": 0,
+      "netLower": 95,
+      "earlier": 0,
+      "betterQuality": 0,
+      "immediateMoreWork": 96,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "license": {
+      "n": 96,
+      "netHigher": 1,
+      "netLower": 94,
+      "earlier": 2,
+      "betterQuality": 4,
+      "immediateMoreWork": 96,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "rubric": {
+      "n": 96,
+      "netHigher": 2,
+      "netLower": 77,
+      "earlier": 21,
+      "betterQuality": 3,
+      "immediateMoreWork": 82,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "deadline": {
+      "n": 96,
+      "netHigher": 27,
+      "netLower": 26,
+      "earlier": 28,
+      "betterQuality": 25,
+      "immediateMoreWork": 82,
+      "lessMood": 96,
+      "moreExpense": 0
+    },
+    "false-positive": {
+      "n": 96,
+      "netHigher": 29,
+      "netLower": 49,
+      "earlier": 32,
+      "betterQuality": 4,
+      "immediateMoreWork": 84,
+      "lessMood": 96,
+      "moreExpense": 0
+    },
+    "citation": {
+      "n": 78,
+      "netHigher": 15,
+      "netLower": 30,
+      "earlier": 27,
+      "betterQuality": 13,
+      "immediateMoreWork": 64,
+      "lessMood": 0,
+      "moreExpense": 0
+    },
+    "template-leak": {
+      "n": 96,
+      "netHigher": 7,
+      "netLower": 67,
+      "earlier": 24,
+      "betterQuality": 8,
+      "immediateMoreWork": 89,
+      "lessMood": 0,
+      "moreExpense": 0
+    }
+  }
+}
