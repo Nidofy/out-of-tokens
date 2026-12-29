@@ -8,7 +8,7 @@ CHECK = '--check' in sys.argv
 CAT = dict(schemaVersion=1, fileBase='./art/', assets=[])
 SEEN = set()
 HASHES = set()
-COMPLETE = [21,22,23]
+COMPLETE = [21,22,23,24]
 
 
 def emit(path, data):
@@ -73,7 +73,7 @@ def register(rel, category, **extra):
         a = np.asarray(im.getchannel('A'))
         assert np.array_equal(a, np.asarray(src.getchannel('A'))), rel
         assert a.min() == 0 and a.max() >= 200 and (a > 128).sum() > .005*w*h, rel
-        if not rel.startswith('world/'):
+        if not rel.startswith('world/') and category != 'portrait':
             assert not a[:, [0,-1]].any() and not a[[0,-1]].any(), rel
         item.update(alphaBounds=bounds(im))
     # Re-encoding in check mode detects unrelated masters with the same alpha channel.
@@ -192,6 +192,33 @@ for N in COMPLETE:
             proof(name+'-motion', frames[lo*5:hi*5], 5, 178, 178)
             proof(name+'-seated', desks[lo*2:hi*2], 6, 236, 202)
         proof('silhouettes', frames, 10, 92, 92, True)
+    if N == 24:
+        styles = run_path(str(Path(__file__).with_name('art-outfits.py')))
+        wardrobe, lineup = {}, []
+        for (series,actor), row in zip(styles['LOOKS'], styles['POINTS'], strict=True):
+            directory = 'outfits/'+series+'/'
+            rig_id = actor+'_'+series
+            tags = dict(characterId=actor, rigId=rig_id, series=series)
+            (x,y),coords = styles['marks'](row)
+            look = dict(portrait=directory+actor+'-portrait.webp', avatar=directory+actor+'-avatar.webp',
+                        topper=directory+'toppers/'+actor+'.webp', rig=directory+'chibi/'+actor+'/rig.json')
+            wardrobe.setdefault(series,{})[actor] = dict(rigId=rig_id, **{k:'ui5/'+v for k,v in look.items()},
+                avatarCropPx=[69,69,187,187],topperAnchorPx=[64,108],suppressTopEarPatch=True)
+            for category,anchors in [('portrait',dict(faceCenter=[x,y])), ('avatar',dict(faceCenter=[128,128])),
+                                     ('topper',dict(topperAnchorPx=[64,108]))]:
+                pic = register(look[category], category, **tags, anchors=anchors)
+                if category == 'portrait':
+                    assert 24 <= bounds(pic)[1] <= 178 and bounds(pic)[3] >= 990
+                if category == 'topper':
+                    assert bounds(pic)[3] == 108
+                lineup.append(pic)
+            outfit_rig(directory+'chibi/'+actor, rig_id, actor, series)
+            lineup.extend(frames[-5:])
+        CAT['outfits'] = wardrobe
+        for i,group in enumerate(('pro','agi','seasons')):
+            proof(group, lineup[i*32:(i+1)*32], 8, 218, 286)
+        proof('silhouettes', frames, 5, 92, 92, True)
+        proof('desk-370', desks, 4, 300, 257)
     assert originals == set((batch(N)/'masters').rglob('*.png')), f'Orphan PNG in {N}'
     doc = dict(schemaVersion=1, batch=N, sourceCommit='3f9b6af9', fileBase='./art/',
                license='Project artwork. Retain upstream rights and project terms. No separate redistribution grant.',
