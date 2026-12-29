@@ -1,6 +1,11 @@
 """Decode both sides of the archive, check geometry, then emit the loader index and proofs."""
+# Reference encoder for byte-for-byte --check (including the PNG proof sheets)
+# Python 3.14, Pillow 13.0.0 / libwebp 1.6.0, NumPy 2.3.5 and OpenCV 5.0.0.
 from runpy import run_path
 from pathlib import Path
+if not __debug__:
+    raise RuntimeError('Asset verification requires Python assertions. Disable PYTHONOPTIMIZE.')
+
 globals().update({k:v for k,v in run_path(str(Path(__file__).with_name('art-common.py'))).items()
                   if not k.startswith('__')})
 
@@ -8,7 +13,7 @@ CHECK = '--check' in sys.argv
 CAT = dict(schemaVersion=1, fileBase='./art/', assets=[])
 SEEN = set()
 HASHES = set()
-COMPLETE = [21,22,23,24]
+COMPLETE = [21,22,23,24,25]
 
 
 def emit(path, data):
@@ -219,6 +224,58 @@ for N in COMPLETE:
             proof(group, lineup[i*32:(i+1)*32], 8, 218, 286)
         proof('silhouettes', frames, 5, 92, 92, True)
         proof('desk-370', desks, 4, 300, 257)
+    if N == 25:
+        world = run_path(str(Path(__file__).with_name('art-world.py')))
+        screens = dict(basic=[378,173,117,44], standard=[416,157,86,53],
+                       **{'dual-coder':[386,173,114,39]})
+        for kind in world['KINDS']:
+            for era in world['ERAS']:
+                folder = f'furniture-eras/{era}'
+                anchors = dict(worldOriginPx=[280,400], pixelsPerWorldUnit=2, deskClipY=370,
+                               seatY=280 if kind=='basic' else 265, screenRect=screens[kind])
+                if kind == 'dual-coder':
+                    anchors['secondScreenRect'] = [60,173,108,39]
+                layers = []
+                for layer in world['LAYERS']:
+                    key = f'{folder}/{kind}-{layer}.webp'
+                    obj = register(key, 'furniture', era=era, kind=kind, layer=layer, anchors=anchors)
+                    frames.append(obj)
+                    layers.append(Image.open(master(N,key)))
+                    assert bounds(obj)[3] == (397 if layer=='back' else 429)
+                    if layer == 'front':
+                        y = world['ledge'](obj)
+                        assert abs(y-223) <= 1, key
+                        anchors['ledgeY'] = y
+                        a = np.asarray(obj.getchannel('A'))
+                        assert not a[70:217,206:346].any(), 'Occluded actor '+key
+                        for field in ['screenRect', 'secondScreenRect']:
+                            if field in anchors:
+                                x,y,w,h = anchors[field]
+                                assert a[y:y+h,x:x+w].min() >= 248, (key,field)
+                back,front,preview = layers
+                combined = clamp(Image.alpha_composite(back,front))
+                assert np.array_equal(np.asarray(combined),np.asarray(preview)), key
+                actor = CORE[len(desks)]
+                person = Image.open(ROOT/'chibi-ext'/actor/'work_b_front.webp')
+                desks.append(seated(person,kind,ROOT/folder))
+        proof('desk-370', desks, 2, 562, 482)
+        proof('layers', frames, 3, 324, 278)
+        scenes = []
+        for name in world['WORLD']:
+            key = f'world/{name}.webp'
+            category = 'foreground' if name.startswith('fg-') else (
+                'chapter' if name.startswith('moving-to-') else 'title')
+            scenes.append(register(key, category, anchors=dict(originPx=[0,0])))
+        title = Image.alpha_composite(scenes[0].convert('RGBA'),scenes[1])
+        proof('title', [title], 1, 1282, 722)
+        proof('moving-day', scenes[2:6], 2, 802, 362)
+        proof('foregrounds', scenes[6:], 1, 802, 452)
+        views = []
+        for front,place in zip(scenes[6:],['campus','office','lab'],strict=True):
+            bg = Image.open(PUBLIC/'scenes'/(place+'.webp'))
+            behind = ImageOps.fit(bg.convert('RGBA'),front.size,LAN)
+            views.append(Image.alpha_composite(behind,front))
+        proof('parallax', views, 1, 802, 452)
     assert originals == set((batch(N)/'masters').rglob('*.png')), f'Orphan PNG in {N}'
     doc = dict(schemaVersion=1, batch=N, sourceCommit='3f9b6af9', fileBase='./art/',
                license='Project artwork. Retain upstream rights and project terms. No separate redistribution grant.',
