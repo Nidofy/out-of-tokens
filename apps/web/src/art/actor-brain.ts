@@ -166,7 +166,7 @@ export function resolveActorBrain(input: ResolveActorBrainInput): ActorBrainStat
   return {
    macroState,
    subAction: 'celebrate',
-   poseKey: 'react_front',
+   poseKey: 'stand_3q',
    primaryFx: 'emote-excited',
    secondaryFx: 'emote-heart',
    particleFx: null

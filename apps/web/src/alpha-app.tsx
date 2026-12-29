@@ -709,7 +709,7 @@ export function AlphaApp(){
    emitTurnCodeParticles(prevView,view,anchors.read(),still);
   }
 
-  if(!urgentPriorityActive&&!suppressAutoCutscenes&&!ritual){
+  if(!urgentPriorityActive&&!suppressAutoCutscenes&&!ritual&&!arenaOpen){
    const decision=deriveCutsceneFromTransition(prevView,view,game.lineageId,seenCutscenes);
    if(decision?.type==='cutin'){
     setActiveCutIn(decision.payload);

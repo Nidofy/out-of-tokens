@@ -3515,26 +3515,69 @@ html[data-theme="dark"] .ui4-display-numeral.is-sky {
 
 /* Mobile OfficeEditor first-screen furniture visibility & scroll fade hint (F08) */
 @media (max-width: 679px) {
+ .studio-app .hud-resources.ui2-resources button,
+ .studio-app .hud-resources.ui2-resources span,
+ .studio-app .hud-resources.ui2-resources .ui4-display-numeral {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+  font-size: 12px !important;
+ }
+ .studio-app .office-editor {
+  padding: 6px !important;
+  gap: 5px !important;
+  grid-template-rows: auto minmax(84px, 1fr) auto !important;
+ }
+ .studio-app .office-editor > header.ui2-editor-head {
+  padding: 4px 6px;
+  gap: 4px;
+ }
+ .studio-app .office-editor .office-plan-toolbar {
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  gap: 5px;
+  padding-bottom: 2px;
+ }
+ .studio-app .office-editor .office-plan-toolbar button {
+  flex-shrink: 0;
+  white-space: nowrap;
+ }
+ .studio-app .office-editor .office-plan svg {
+  min-height: 96px !important;
+ }
  .studio-app .office-editor > footer.ui2-editor-drawer {
-  max-height: min(56dvh, 410px);
-  padding: 6px 8px 8px;
+  max-height: min(62dvh, 410px) !important;
+  padding: 6px 8px 8px !important;
   gap: 4px;
  }
  .studio-app .office-editor .m7-inspector {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 2px 8px;
-  max-height: 44px;
+  gap: 6px;
+  max-height: 30px;
   padding: 2px 4px;
   font-size: 12px;
-  line-height: 1.3;
-  overflow-y: auto;
+  line-height: 1.25;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
  }
  .studio-app .office-editor .m7-inspector .m7-inspector-duty,
  .studio-app .office-editor .m7-inspector .m7-inspector-cap-note,
+ .studio-app .office-editor .m7-inspector .m7-inspector-compute,
  .studio-app .office-editor .m7-inspector .m7-inspector-move:not(.m7-gain) {
   display: none;
+ }
+ .studio-app .office-editor .ui2-editor-tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 6px;
+ }
+ .studio-app .office-editor .ui2-editor-tabs .ui2-hub-inner-tabs,
+ .studio-app .office-editor .ui2-editor-tabs .button-row {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
  }
  .studio-app .office-editor .ui3-desk-pills {
   flex-wrap: nowrap;
@@ -3543,15 +3586,34 @@ html[data-theme="dark"] .ui4-display-numeral.is-sky {
  }
  .studio-app .office-editor .m7-drawer-content {
   display: grid;
-  gap: 5px;
+  gap: 4px;
   overflow-y: auto;
-  mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 14px), rgba(0, 0, 0, 0.35) 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 14px), rgba(0, 0, 0, 0.35) 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 12px), rgba(0, 0, 0, 0.42) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 12px), rgba(0, 0, 0, 0.42) 100%);
  }
  .studio-app .office-editor .office-inventory.ui2-thumb-strip button {
-  flex: 0 0 132px;
-  min-height: 98px;
-  padding: 6px;
+  flex: 0 0 124px;
+  min-height: 86px;
+  padding: 5px;
+  gap: 2px;
+ }
+ .studio-app .office-editor .office-inventory.ui2-thumb-strip button img {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+ }
+}
+@media (max-width: 375px) {
+ .studio-app .hud-resources.ui2-resources {
+  grid-template-columns: repeat(4, auto) !important;
+  justify-content: space-between;
+  padding: 2px 3px !important;
+  gap: 1px !important;
+ }
+ .studio-app .hud-resources.ui2-resources button {
+  min-width: 0 !important;
+  padding: 0 2px !important;
+  gap: 2px !important;
  }
 }
 
@@ -4761,6 +4823,12 @@ html[data-theme="dark"] .ui5-vernier-pass em {
  display: inline-flex;
  align-items: center;
  justify-content: center;
+}
+@media (max-width: 679px) {
+ .ui3-chimney-smoke,
+ .ui5-chimney-steam {
+  display: none !important;
+ }
 }
 .ui5-steam-puff {
  position: absolute;

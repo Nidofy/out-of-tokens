@@ -479,6 +479,9 @@ export class MapleChibiRig implements CharacterVisualRig {
     this.lastStepBucket = -1;
    }
    if (walking && still) requestedPose = 'stand_3q';
+   if (!walking && brain.subAction === 'celebrate' && this.textures.react_front) {
+    requestedPose = 'react_front';
+   }
   }
   if (deskSeated && !pickedUp) {
    if (!still && brain.macroState === 'WORK') {

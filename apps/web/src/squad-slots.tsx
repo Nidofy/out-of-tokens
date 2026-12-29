@@ -267,6 +267,7 @@ export function SquadSlotsGrid({
         <button
          type="button"
          class="ui3-paddle-btn ui5-brass-rocker is-role"
+         data-brass-rocker="role"
          data-active-state={entry.role}
          disabled={locked}
          aria-label={`${names[entry.character] ?? entry.character} ${tr('切换岗位', 'Cycle role')}`}
@@ -285,6 +286,7 @@ export function SquadSlotsGrid({
         <button
          type="button"
          class="ui3-paddle-btn is-mode ui5-brass-rocker"
+         data-brass-rocker="mode"
          data-active-state={entry.mode}
          disabled={locked || !canFlipMode}
          aria-label={`${names[entry.character] ?? entry.character} ${tr('切换部署模式', 'Switch deployment mode')}`}
@@ -332,6 +334,8 @@ export function SquadSlotsGrid({
       <button
        key={a.id}
        type="button"
+       draggable={false}
+       onDragStart={e => e.preventDefault()}
        class={`ui3-roster-chip ui5-enamel-token${assigned ? ' is-selected' : ''}${a.busy && !inThisJob ? ' is-busy' : ''}`}
        data-token-actor={a.id}
        aria-pressed={assigned}
@@ -377,7 +381,7 @@ export function SquadSlotsGrid({
        }}
       >
        <span class="ui3-chip-avatar-wrap ui5-enamel-medallion">
-        <img src={resolveAvatarArt(rigId(view, a.id))} alt="" />
+        <img src={resolveAvatarArt(rigId(view, a.id))} alt="" draggable={false} />
         <i class="ui3-chip-dot" data-state={offDuty ? 'rest' : a.energy < 35 ? 'low' : a.busy && !inThisJob ? 'busy' : 'ok'} />
         {primarySkill && <small class="ui3-chip-stat ui5-token-skill-pip">{a.skills[primarySkill]}</small>}
        </span>

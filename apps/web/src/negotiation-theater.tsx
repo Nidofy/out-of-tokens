@@ -333,10 +333,10 @@ export function NegotiationTheater({
       }
      }}
      data-tip={buildTipText({
-      title: opt.tipTitle,
-      tag: opt.tipTag,
+      title: opt.tipTitle ?? opt.dialogue,
+      tag: opt.tipTag ?? opt.badgeText,
       lines: opt.tipLines,
-      note: opt.tipNote
+      note: opt.tipNote ?? (opt.disabled ? opt.disabledReason : undefined)
      })}
      onClick={e => {
       if (opt.disabled) {
