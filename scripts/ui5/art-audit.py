@@ -8,7 +8,7 @@ CHECK = '--check' in sys.argv
 CAT = dict(schemaVersion=1, fileBase='./art/', assets=[])
 SEEN = set()
 HASHES = set()
-COMPLETE = [21]
+COMPLETE = [21,22]
 
 
 def emit(path, data):
@@ -130,6 +130,40 @@ for N in COMPLETE:
         proof('academy', frames, 5, 254, 254)
         proof('silhouettes', frames, 5, 92, 92, True)
         proof('desk-370', desks, 5, 292, 250)
+    if N == 22:
+        faces = run_path(str(Path(__file__).with_name('art-face.py')))
+        looks = {}
+        for tier in faces['TIERS']:
+            previews = []
+            for actor in ALL:
+                rig_id = actor + ('_flagship' if tier == 'flagship' else '')
+                camera = faces['camera'](actor, tier)
+                l, t, w, h = camera['faceRectPx']
+                portrait = Image.open(PUBLIC/camera['portrait'])
+                assert portrait.size == (768, 1024)
+                assert [round(v*s/100) for v,s in zip(camera['faceRectPct'],[768,1024]*2)] == [l,t,w,h]
+                base = portrait.crop((l,t,l+w,t+h))
+                looks[rig_id] = dict(**camera, characterId=actor, tier=tier,
+                                     faceRect=camera['faceRectPct'], patches={})
+                previews.append(base.crop((18,28,202,178)))
+                for expression in FACES:
+                    key = f'face-patches/{rig_id}/{expression}.webp'
+                    im = register(key, 'face-patch', rigId=rig_id, characterId=actor,
+                                  tier=tier, expression=expression, **camera)
+                    looks[rig_id]['patches'][expression] = 'ui5/'+key
+                    composite = Image.alpha_composite(base, im)
+                    delta = np.abs(np.array(composite, dtype=int)-np.asarray(base))
+                    # Exact border pixels after a real decode + alpha composite.
+                    assert not delta[:12].any() and not delta[-12:].any(), key
+                    assert not delta[:,:12].any() and not delta[:,-12:].any(), key
+                    assert (delta.max(axis=2)>32).sum() > 30, key
+                    previews.append(composite.crop((18,28,202,178)))
+            for i in range(3):
+                proof(f'{tier}-{i+1}', previews[72*i:72*(i+1)], 8, 186, 152)
+        CAT['facePatches'] = looks
+        SEEN.add('face-patches/catalog.json')
+        document(ROOT/'face-patches/catalog.json', dict(schemaVersion=1, canvas=[220,220],
+                 portraitCanvas=[768,1024], fileBase='./art/', byRigId=looks))
     assert originals == set((batch(N)/'masters').rglob('*.png')), f'Orphan PNG in {N}'
     doc = dict(schemaVersion=1, batch=N, sourceCommit='3f9b6af9', fileBase='./art/',
                license='Project artwork. Retain upstream rights and project terms. No separate redistribution grant.',
