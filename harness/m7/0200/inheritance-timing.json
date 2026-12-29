@@ -1,0 +1,792 @@
+{
+  "host": "/assets/legacy-export-host-DWUptvVu.js",
+  "timeoutMs": 15000,
+  "slowest": {
+    "engine": "webkit",
+    "name": "0.19.1/champions-26",
+    "prepareMs": 10826,
+    "confirmMs": 101
+  },
+  "timings": [
+    {
+      "engine": "chromium",
+      "name": "0.16.0/win",
+      "prepareMs": 153,
+      "confirmMs": 8
+    },
+    {
+      "engine": "chromium",
+      "name": "0.16.0/loss",
+      "prepareMs": 140,
+      "confirmMs": 7
+    },
+    {
+      "engine": "chromium",
+      "name": "0.16.0/week",
+      "prepareMs": 107,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.16.0/debt",
+      "prepareMs": 104,
+      "confirmMs": 5
+    },
+    {
+      "engine": "chromium",
+      "name": "0.16.0/advance",
+      "prepareMs": 100,
+      "confirmMs": 7
+    },
+    {
+      "engine": "chromium",
+      "name": "0.16.4/win",
+      "prepareMs": 138,
+      "confirmMs": 5
+    },
+    {
+      "engine": "chromium",
+      "name": "0.16.4/loss",
+      "prepareMs": 134,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.16.4/week",
+      "prepareMs": 96,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.16.4/debt",
+      "prepareMs": 104,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.16.4/advance",
+      "prepareMs": 90,
+      "confirmMs": 5
+    },
+    {
+      "engine": "chromium",
+      "name": "source-0.17.1.json",
+      "prepareMs": 117,
+      "confirmMs": 5
+    },
+    {
+      "engine": "chromium",
+      "name": "source-0.17.5.json",
+      "prepareMs": 123,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "source-0.18.0.json",
+      "prepareMs": 126,
+      "confirmMs": 5
+    },
+    {
+      "engine": "chromium",
+      "name": "source-0.18.5.json",
+      "prepareMs": 148,
+      "confirmMs": 5
+    },
+    {
+      "engine": "chromium",
+      "name": "0175/source-review.json",
+      "prepareMs": 126,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0180/source-retainer.json",
+      "prepareMs": 131,
+      "confirmMs": 5
+    },
+    {
+      "engine": "chromium",
+      "name": "0190/duty-0185.json",
+      "prepareMs": 203,
+      "confirmMs": 18
+    },
+    {
+      "engine": "chromium",
+      "name": "0185/migration/computer-source.json",
+      "prepareMs": 241,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0185/migration/training-source.json",
+      "prepareMs": 197,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0185/migration/review-source.json",
+      "prepareMs": 196,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0185/migration/two-upgrades-source.json",
+      "prepareMs": 196,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/chapter-2",
+      "prepareMs": 203,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/chapter-4",
+      "prepareMs": 251,
+      "confirmMs": 9
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/graduation",
+      "prepareMs": 279,
+      "confirmMs": 7
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/star-iron",
+      "prepareMs": 274,
+      "confirmMs": 5
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/bridge-sun",
+      "prepareMs": 137,
+      "confirmMs": 5
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/bridge-gale",
+      "prepareMs": 159,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/soccer-press",
+      "prepareMs": 166,
+      "confirmMs": 5
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/tron-corner",
+      "prepareMs": 146,
+      "confirmMs": 5
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/tactics-swap",
+      "prepareMs": 185,
+      "confirmMs": 17
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/boss-partners",
+      "prepareMs": 213,
+      "confirmMs": 7
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/book-a",
+      "prepareMs": 194,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/book-b",
+      "prepareMs": 179,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/rescue-loop",
+      "prepareMs": 184,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/rescue-retry",
+      "prepareMs": 203,
+      "confirmMs": 7
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/week",
+      "prepareMs": 223,
+      "confirmMs": 8
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/computer",
+      "prepareMs": 124,
+      "confirmMs": 5
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/review",
+      "prepareMs": 152,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/training",
+      "prepareMs": 144,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/two-upgrades",
+      "prepareMs": 215,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/seasons-20",
+      "prepareMs": 1904,
+      "confirmMs": 20
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/champions-26",
+      "prepareMs": 8372,
+      "confirmMs": 43
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.0/metro-success",
+      "prepareMs": 179,
+      "confirmMs": 7
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/chapter-2",
+      "prepareMs": 222,
+      "confirmMs": 7
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/chapter-4",
+      "prepareMs": 289,
+      "confirmMs": 7
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/graduation",
+      "prepareMs": 257,
+      "confirmMs": 8
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/star-iron",
+      "prepareMs": 326,
+      "confirmMs": 7
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/bridge-sun",
+      "prepareMs": 144,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/bridge-gale",
+      "prepareMs": 185,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/soccer-press",
+      "prepareMs": 145,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/tron-corner",
+      "prepareMs": 189,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/tactics-swap",
+      "prepareMs": 161,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/boss-partners",
+      "prepareMs": 272,
+      "confirmMs": 7
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/book-a",
+      "prepareMs": 236,
+      "confirmMs": 7
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/book-b",
+      "prepareMs": 236,
+      "confirmMs": 7
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/rescue-loop",
+      "prepareMs": 255,
+      "confirmMs": 7
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/rescue-retry",
+      "prepareMs": 270,
+      "confirmMs": 7
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/week",
+      "prepareMs": 277,
+      "confirmMs": 9
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/computer",
+      "prepareMs": 139,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/review",
+      "prepareMs": 154,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/training",
+      "prepareMs": 169,
+      "confirmMs": 6
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/two-upgrades",
+      "prepareMs": 242,
+      "confirmMs": 7
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/seasons-20",
+      "prepareMs": 2110,
+      "confirmMs": 21
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/champions-26",
+      "prepareMs": 9002,
+      "confirmMs": 38
+    },
+    {
+      "engine": "chromium",
+      "name": "0.19.1/metro-success",
+      "prepareMs": 169,
+      "confirmMs": 7
+    },
+    {
+      "engine": "webkit",
+      "name": "0.16.0/win",
+      "prepareMs": 335,
+      "confirmMs": 64
+    },
+    {
+      "engine": "webkit",
+      "name": "0.16.0/loss",
+      "prepareMs": 322,
+      "confirmMs": 62
+    },
+    {
+      "engine": "webkit",
+      "name": "0.16.0/week",
+      "prepareMs": 261,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0.16.0/debt",
+      "prepareMs": 258,
+      "confirmMs": 62
+    },
+    {
+      "engine": "webkit",
+      "name": "0.16.0/advance",
+      "prepareMs": 260,
+      "confirmMs": 62
+    },
+    {
+      "engine": "webkit",
+      "name": "0.16.4/win",
+      "prepareMs": 305,
+      "confirmMs": 62
+    },
+    {
+      "engine": "webkit",
+      "name": "0.16.4/loss",
+      "prepareMs": 306,
+      "confirmMs": 62
+    },
+    {
+      "engine": "webkit",
+      "name": "0.16.4/week",
+      "prepareMs": 258,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0.16.4/debt",
+      "prepareMs": 246,
+      "confirmMs": 62
+    },
+    {
+      "engine": "webkit",
+      "name": "0.16.4/advance",
+      "prepareMs": 243,
+      "confirmMs": 64
+    },
+    {
+      "engine": "webkit",
+      "name": "source-0.17.1.json",
+      "prepareMs": 319,
+      "confirmMs": 62
+    },
+    {
+      "engine": "webkit",
+      "name": "source-0.17.5.json",
+      "prepareMs": 336,
+      "confirmMs": 62
+    },
+    {
+      "engine": "webkit",
+      "name": "source-0.18.0.json",
+      "prepareMs": 338,
+      "confirmMs": 64
+    },
+    {
+      "engine": "webkit",
+      "name": "source-0.18.5.json",
+      "prepareMs": 337,
+      "confirmMs": 64
+    },
+    {
+      "engine": "webkit",
+      "name": "0175/source-review.json",
+      "prepareMs": 319,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0180/source-retainer.json",
+      "prepareMs": 336,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0190/duty-0185.json",
+      "prepareMs": 472,
+      "confirmMs": 64
+    },
+    {
+      "engine": "webkit",
+      "name": "0185/migration/computer-source.json",
+      "prepareMs": 443,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0185/migration/training-source.json",
+      "prepareMs": 442,
+      "confirmMs": 62
+    },
+    {
+      "engine": "webkit",
+      "name": "0185/migration/review-source.json",
+      "prepareMs": 442,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0185/migration/two-upgrades-source.json",
+      "prepareMs": 442,
+      "confirmMs": 64
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/chapter-2",
+      "prepareMs": 399,
+      "confirmMs": 64
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/chapter-4",
+      "prepareMs": 535,
+      "confirmMs": 65
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/graduation",
+      "prepareMs": 534,
+      "confirmMs": 64
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/star-iron",
+      "prepareMs": 531,
+      "confirmMs": 65
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/bridge-sun",
+      "prepareMs": 381,
+      "confirmMs": 64
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/bridge-gale",
+      "prepareMs": 352,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/soccer-press",
+      "prepareMs": 354,
+      "confirmMs": 62
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/tron-corner",
+      "prepareMs": 368,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/tactics-swap",
+      "prepareMs": 350,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/boss-partners",
+      "prepareMs": 457,
+      "confirmMs": 64
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/book-a",
+      "prepareMs": 413,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/book-b",
+      "prepareMs": 414,
+      "confirmMs": 62
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/rescue-loop",
+      "prepareMs": 409,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/rescue-retry",
+      "prepareMs": 426,
+      "confirmMs": 64
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/week",
+      "prepareMs": 490,
+      "confirmMs": 64
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/computer",
+      "prepareMs": 351,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/review",
+      "prepareMs": 352,
+      "confirmMs": 62
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/training",
+      "prepareMs": 365,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/two-upgrades",
+      "prepareMs": 428,
+      "confirmMs": 64
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/seasons-20",
+      "prepareMs": 2770,
+      "confirmMs": 72
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/champions-26",
+      "prepareMs": 10601,
+      "confirmMs": 98
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.0/metro-success",
+      "prepareMs": 367,
+      "confirmMs": 66
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/chapter-2",
+      "prepareMs": 442,
+      "confirmMs": 64
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/chapter-4",
+      "prepareMs": 549,
+      "confirmMs": 64
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/graduation",
+      "prepareMs": 546,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/star-iron",
+      "prepareMs": 531,
+      "confirmMs": 62
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/bridge-sun",
+      "prepareMs": 353,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/bridge-gale",
+      "prepareMs": 335,
+      "confirmMs": 61
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/soccer-press",
+      "prepareMs": 367,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/tron-corner",
+      "prepareMs": 351,
+      "confirmMs": 62
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/tactics-swap",
+      "prepareMs": 348,
+      "confirmMs": 62
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/boss-partners",
+      "prepareMs": 476,
+      "confirmMs": 64
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/book-a",
+      "prepareMs": 414,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/book-b",
+      "prepareMs": 397,
+      "confirmMs": 62
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/rescue-loop",
+      "prepareMs": 427,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/rescue-retry",
+      "prepareMs": 445,
+      "confirmMs": 64
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/week",
+      "prepareMs": 491,
+      "confirmMs": 64
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/computer",
+      "prepareMs": 338,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/review",
+      "prepareMs": 368,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/training",
+      "prepareMs": 351,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/two-upgrades",
+      "prepareMs": 476,
+      "confirmMs": 63
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/seasons-20",
+      "prepareMs": 3028,
+      "confirmMs": 72
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/champions-26",
+      "prepareMs": 10826,
+      "confirmMs": 101
+    },
+    {
+      "engine": "webkit",
+      "name": "0.19.1/metro-success",
+      "prepareMs": 398,
+      "confirmMs": 62
+    }
+  ]
+}

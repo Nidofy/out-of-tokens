@@ -123,8 +123,10 @@ export function resolveMarket(s:State,c:Content,events:DomainEvent[]){
     check(city.lastResolvedSlot===slot-1,'INVALID_CITY_CLOCK');
     finishDelivery(s,c,events);
     deliverReports(s,c,events);
+    let submissionOpen=false;
     for(const t of pendingTenders(city)){
         if(t.status==='signed'||t.marketResolved)continue;
+        if(t.kind==='public'&&slot<t.closeSlot)submissionOpen=true;
         if(t.status==='hearing'){
             if(t.defense!.until<=slot){answer(s,c,t,'written',[],events);t.version++}
         }else if(t.status==='offered'){
@@ -157,11 +159,12 @@ export function resolveMarket(s:State,c:Content,events:DomainEvent[]){
         issueFollowUps(s,c,events);
         publishLoad(city,slot);
     }
-    // M7 opens the next notice when the last submission window closes.
-    // There is still at most one open public call. Hearings keep their clock.
-    const cadence=rules(c).cadence;
-    const interval=c.campaign.origins?cadence.noticeSlots:cadence.intervalSlots;
-    if((slot-city.unlockedAtSlot)%interval===0)post(s,c,events);
+    // Native M7 calls are back-to-back. On inheritance a 28-slot publication
+    // cycle may be out of phase with the 12-slot submission window. Respect
+    // its actual close time. A prior hearing can continue independently.
+    const due=c.campaign.origins?!submissionOpen:
+        (slot-city.unlockedAtSlot)%rules(c).cadence.intervalSlots===0;
+    if(due)post(s,c,events);
     shareLead(s,c,events);
     city.lastResolvedSlot=slot;
 }

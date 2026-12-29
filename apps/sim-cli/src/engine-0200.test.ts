@@ -3,6 +3,7 @@ import {gunzipSync} from 'node:zlib';
 import {expect,it} from 'vitest';
 import {loadCityCandidate} from 'oot-content';
 import {GameSession} from 'oot-platform';
+import {convertLegacyNode} from 'oot-persistence';
 import {arenaClashFrames,arenaView,createInitialState,dispatchCommand,defenseOptions,
     isOutfitUnlocked,isAccessoryUnlocked,wardrobeView,outfitSeries,universalAccessories,
     planCity,previewSpatialSynergy,officeCommand,replayCommands,forecastAssignment,
@@ -198,6 +199,20 @@ it('replays F03 and distinguishes the actual speaker, question, stale round and 
     expect(planCity(s,c,'defense',cmd).disabledReason?.code).toBe('CRISIS_WP_CAP');
     expect(planCity(s,c,'defense',{...draft,optionId:'written'}).disabledReason).toBeUndefined();
 },30000);
+
+it('honours the actual 0.19.1 bidding deadline when changing to consecutive M7 windows',async()=>{
+    let {state:s}=await convertLegacyNode(c,samples.get('0.19.1/week')!);
+    const calls=(x:State)=>Object.values(x.campaign!.city!.tenders).filter(t=>t.kind==='public'&&
+        t.postedAt<=x.absoluteSlot&&x.absoluteSlot<t.closeSlot);
+    expect(s.absoluteSlot).toBe(140);
+    expect(calls(s).map(x=>[x.postedAt,x.closeSlot])).toEqual([[129,141]]);
+    for(let i=0;i<13;i++){
+        s=go(s,{type:'advance'});
+        if(s.pending)s=go(s,{type:'choose',index:0});
+        const start=i<12?141:153;
+        expect(calls(s).map(x=>[x.postedAt,x.closeSlot])).toEqual([[start,start+12]]);
+    }
+},15000);
 
 it('projects all five cups and every move from recorded beats with no invented score changes',()=>{
     const cups=new Set<string>();let breaks=0;

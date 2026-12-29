@@ -2,7 +2,7 @@
 // the deliberately supplied replay data are accessible on this ephemeral origin.
 import {createRequire} from 'node:module';
 import {homedir} from 'node:os';
-import {readFileSync,existsSync} from 'node:fs';
+import {readFileSync,existsSync,readdirSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {createServer} from 'node:http';
 import {once} from 'node:events';
@@ -21,6 +21,25 @@ export async function probeBundle(entry){
     assert.equal(files.length,1);
     return files[0].code;
 }
+// Expose only the already-built migration host and its relative static ESM
+// dependencies. This exercises the real 15s timeout and Blob worker with
+// no build patches, service worker, real profile or UI navigation.
+export function legacyHost(){
+    const root='apps/web/dist/assets/';
+    const hosts=readdirSync(root).filter(x=>/^legacy-export-host-[\w-]+\.js$/.test(x));
+    assert.equal(hosts.length,1,'pnpm build must produce one legacy host');
+    const assets=new Map();
+    function visit(file){
+        assert.match(file,/^[\w.-]+\.js$/);
+        const url='/assets/'+file;
+        if(assets.has(url))return url;
+        const code=readFileSync(root+file,'utf8');
+        assets.set(url,code);
+        for(const [,dep] of code.matchAll(/\b(?:from|import)\s*["']\.\/([\w.-]+\.js)["']/g))visit(dep);
+        return url;
+    }
+    return {url:visit(hosts[0]),assets};
+}
 export async function runBrowsers(entry,handler,extra=new Map()){
     const manifest=JSON.parse(readFileSync('apps/web/dist/offline-assets.json'));
     const probe=await probeBundle(entry);
@@ -30,7 +49,7 @@ export async function runBrowsers(entry,handler,extra=new Map()){
         const main=req.url==='/';
         if(req.method!=='GET'||!main&&!files.has(req.url)){res.writeHead(404);res.end();return;}
         res.setHeader('Content-Type',main?'text/html;charset=utf-8':'text/javascript;charset=utf-8');
-        res.setHeader('Content-Security-Policy',"default-src 'self'; worker-src 'self'; img-src data:");
+        res.setHeader('Content-Security-Policy',"default-src 'self'; worker-src 'self' blob:; img-src data:");
         res.end(main?'<!doctype html><link rel="icon" href="data:,"><script src="/probe.js"></script>':files.get(req.url));
     });
     server.listen(0,'127.0.0.1');
