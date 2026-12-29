@@ -22,6 +22,7 @@ export interface TheaterOptionItem {
  badgeText: string;
  badgeTone?: 'good' | 'info' | 'warn' | 'muted' | undefined;
  disabled?: boolean | undefined;
+ disabledReason?: string | undefined;
  tipTitle: string;
  tipTag?: string | undefined;
  tipLines?: readonly (string | null | undefined | false)[] | undefined;
@@ -102,10 +103,13 @@ export function NegotiationTheater({
  const activeMoodLabel = hovered?.moodLabel ?? baseMoodLabel;
  const disabledPreviewNote =
   hovered?.disabled
-   ? hovered.tipNote ||
-     (hovered.tipLines?.find((line): line is string => typeof line === 'string' && line.startsWith('⚠️')) ??
-      hovered.tipTag ??
-      tr('当前选项条件未满足，无法提交', 'This option is currently unavailable'))
+   ? hovered.disabledReason ||
+     hovered.tipNote ||
+     (hovered.tipLines?.find(
+      (line): line is string =>
+       typeof line === 'string' && (line.startsWith('!') || line.startsWith('⚠️'))
+     ) ??
+      tr('当前选项条件未满足，无法提交', 'Requirements not met — this option cannot be submitted right now'))
    : null;
 
  const primaryMember = view.actors.find(a => a.id === primaryActorId);
@@ -157,7 +161,11 @@ export function NegotiationTheater({
    const firstOptBtn = root.querySelector<HTMLButtonElement>('.ui3-theater-opt:not(:disabled)');
    if (firstOptBtn) {
     const optId = firstOptBtn.getAttribute('data-option-id');
+    firstOptBtn.setAttribute('data-suppress-initial-tip', 'true');
     firstOptBtn.focus({ preventScroll: true });
+    requestAnimationFrame(() => {
+     firstOptBtn.removeAttribute('data-suppress-initial-tip');
+    });
     syncPreviewTarget(optId);
    } else {
     root.focus({ preventScroll: true });

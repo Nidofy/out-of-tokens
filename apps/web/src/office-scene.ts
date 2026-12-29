@@ -967,13 +967,28 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    anchorDirty=false;lastAnchorEmit=elapsed;
    if(onAnchors){
     const anchors:Record<string,ActorHeadAnchor>={};
+    const canvasRect=app.canvas.getBoundingClientRect();
+    const cssScaleX=app.screen.width>0&&canvasRect.width>0?canvasRect.width/app.screen.width:1;
+    const cssScaleY=app.screen.height>0&&canvasRect.height>0?canvasRect.height/app.screen.height:1;
     const boardTop=Math.min(Infinity,...[...walkers.values()]
      .filter(x=>x.zone==='meeting'&&x.badge.visible)
      .map(x=>Math.min(x.badge.y-3,x.rig?.getFaceBounds()?.y??Infinity,activeCam.y+(x.y-48)*activeCam.scale-22)-6));
     for(const w of walkers.values()){
      const sitY=sitOffsets.get(w.id)??(w.zone==='work'?-48*w.arrived:0);
      const head=w.rig?w.rig.getHeadAnchorOffset(w.height,sitY):{x:0,y:sitY-w.height};
-     anchors[w.id]={x:Math.round(activeCam.x+(w.x+head.x)*activeCam.scale),y:Math.round(Math.min(w.zone==='meeting'?boardTop:Infinity,activeCam.y+(w.y+head.y)*activeCam.scale)),visible:!layout&&w.root.visible&&w.root.renderable&&!outside.includes(w.id)};
+     const localHeadX=activeCam.x+(w.x+head.x)*activeCam.scale;
+     const localHeadY=Math.min(w.zone==='meeting'?boardTop:Infinity,activeCam.y+(w.y+head.y)*activeCam.scale);
+     const localFootY=activeCam.y+w.y*activeCam.scale;
+     const inCanvasViewport=
+      localHeadX>=-24&&
+      localHeadX<=app.screen.width+24&&
+      localFootY>=0&&
+      localHeadY<=app.screen.height+24;
+     anchors[w.id]={
+      x:Math.round(canvasRect.left+localHeadX*cssScaleX),
+      y:Math.round(canvasRect.top+localHeadY*cssScaleY),
+      visible:!layout&&w.root.visible&&w.root.renderable&&inCanvasViewport
+     };
     }
     onAnchors(anchors);
    }

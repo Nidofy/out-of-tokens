@@ -11,7 +11,8 @@
  .ui2-week-countdown{font-size:12px;color:#eed7aa;padding-left:4px;border-left:1px solid rgba(255,247,234,.24);white-space:nowrap}
  .studio-app .studio-hud .hud-place{position:relative;gap:5px;min-height:44px}
  .studio-app .ui2-resources{position:relative;display:inline-flex;align-items:center;gap:2px;background:var(--hud-pill);border:1px solid rgba(216,184,128,.38);border-radius:var(--r-pill);padding:0 4px;min-height:46px}
- .studio-app .ui2-resources button{min-width:44px;min-height:44px;height:44px;padding:0 10px;background:transparent;border:0;box-shadow:none;backdrop-filter:none;font-size:13px;font-variant-numeric:tabular-nums}
+ .studio-app .ui2-resources button{min-width:44px;min-height:44px;height:44px;padding:0 10px;background:transparent;border:0;box-shadow:none;backdrop-filter:none;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .studio-app .ui2-resources button span{white-space:nowrap}
  .studio-app .ui2-resources button.is-crisis{color:#ffb399}
  .ui2-delta-layer{position:absolute;right:0;top:48px;display:flex;flex-direction:column;gap:4px;pointer-events:none;z-index:60}
  .ui2-delta-pop{padding:3px 10px;border-radius:var(--r-pill);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;background:var(--hud-pill);border:1px solid var(--brass);animation:ui2-float-up .48s cubic-bezier(.22,1,.36,1) forwards}
@@ -46,6 +47,7 @@
  .studio-app .ui2-dock{left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));transform:none}
  .studio-app .office-plan-toolbar button,.studio-app .onboarding .guide-toggle,.studio-app .scene-presence header button{min-width:44px;min-height:44px}
  .ui2-dot.is-ready{background:var(--sage)}
+ .studio-app .scene-left-stack,.studio-app .hud-popover,.studio-app .priority-rail,.studio-app .office-camera,.studio-app .priority-feedback{top:calc(var(--hud-bottom, 56px) + 8px)}
  .studio-app .scene-left-stack :is(.scene-tools,.scene-presence){position:static;max-width:100%;margin:0}
  .studio-app .scene-left-stack .onboarding{position:static;width:min(292px,100%);max-width:none;background:var(--paper);border:1px solid var(--brass);box-shadow:0 6px 18px rgba(24,17,12,.2)}
  .studio-app .scene-left-stack :is(.scene-tools,.onboarding)[hidden]{display:none}
@@ -347,7 +349,7 @@
  .ui2-bubble-copy b{font-size:12px;line-height:1.2;display:flex;align-items:center;gap:4px}
  .ui2-banter-tag{font-style:normal;font-size:12px;opacity:.75}
  .ui2-bubble-copy small{font-size:12px;line-height:1.3;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
- .ui2-period-beat{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:41;pointer-events:none;display:inline-flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));padding:8px 16px;border-radius:var(--r-pill);background:var(--hud-pill);border:1px solid var(--brass);color:#fff7ea;font-size:13px;box-shadow:0 10px 26px rgba(18,12,8,.34);animation:ui2-beat-in .26s ease-out}
+ .ui2-period-beat{position:fixed;top:calc(var(--hud-bottom, 56px) + 8px);left:50%;transform:translateX(-50%);z-index:41;pointer-events:none;display:inline-flex;align-items:center;gap:8px;max-width:min(520px,calc(100vw - 24px));padding:8px 16px;border-radius:var(--r-pill);background:var(--hud-pill);border:1px solid var(--brass);color:#fff7ea;font-size:13px;box-shadow:0 10px 26px rgba(18,12,8,.34);animation:ui2-beat-in .26s ease-out}
  @keyframes ui2-beat-in{from{opacity:0;transform:translate(-50%,-6px)}to{opacity:1;transform:translate(-50%,0)}}
  .ui2-period-beat svg{width:16px;height:16px;color:#f3d293;flex:none}
 
@@ -668,7 +670,7 @@
   .ui2-plan-grid,.ui2-hw-grid,.ui2-sw-grid,.ui2-rival-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ui2-finance-kpis,.ui2-specs-grid,.ui2-gift-grid,.ui2-duo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ui2-bark-card[data-in-modal=true]{bottom:calc(64px + env(safe-area-inset-bottom))}
-  .studio-app .scene-left-stack,.studio-app .hud-popover,.studio-app .priority-rail,.studio-app .office-camera,.studio-app .priority-feedback{top:116px}
+  .studio-app .scene-left-stack,.studio-app .hud-popover,.studio-app .priority-rail,.studio-app .office-camera,.studio-app .priority-feedback{top:calc(var(--hud-bottom, 108px) + 8px)}
  }
 
  @media(max-width:679px){
@@ -679,7 +681,7 @@
   .studio-app .ui2-resources{position:static;order:10;flex:1 0 100%;display:grid;grid-template-columns:1.05fr .95fr .75fr 1.25fr;gap:2px;border-radius:14px;padding:2px 4px;margin:0}
   .studio-app .ui2-resources button{padding:0 2px;gap:3px;font-size:12px;justify-content:center;white-space:nowrap}
   .studio-app .ui2-resources .hud-local-cap,.studio-app .ui2-resources .hud-rep-rp{display:inline-flex}
-  .studio-app .scene-left-stack,.studio-app .hud-popover,.studio-app .priority-rail,.studio-app .office-camera,.studio-app .priority-feedback{top:108px}
+  .studio-app .scene-left-stack,.studio-app .hud-popover,.studio-app .priority-rail,.studio-app .office-camera,.studio-app .priority-feedback{top:calc(var(--hud-bottom, 104px) + 8px)}
   .studio-app .priority-feedback{z-index:48}
   .studio-app .ui2-dock{left:max(8px,env(safe-area-inset-left));width:min(236px,calc(100vw - 208px));max-width:244px;padding:3px;gap:2px;transform:none}
   .ui2-advance-wrap{right:max(8px,env(safe-area-inset-right))}
@@ -695,7 +697,7 @@
   .ui2-vitals-grid,.ui2-actions-grid,.ui2-skills-rhythm,.ui2-plan-grid,.ui2-hw-grid,.ui2-sw-grid,.ui2-rival-grid,.ui2-souvenir-shelf,.ui2-gift-grid,.ui2-duo-grid,.ui2-messenger-layout{grid-template-columns:minmax(0,1fr)}
   .ui2-thread-list{flex-direction:row;overflow-x:auto;overflow-y:hidden;padding-bottom:4px}
   .ui2-thread-item{flex:0 0 auto;min-width:168px}
-  .ui2-period-beat{top:108px}
+  .ui2-period-beat{top:calc(var(--hud-bottom, 104px) + 8px)}
   .ui2-bark-card{bottom:max(72px,calc(72px + env(safe-area-inset-bottom)));gap:8px;padding:8px 10px}
   .ui2-bark-card[data-in-modal=true]{bottom:calc(64px + env(safe-area-inset-bottom));width:calc(100% - 16px);max-width:calc(100% - 16px)}
   .ui2-bark-avatar{width:42px;height:42px}
@@ -710,7 +712,8 @@
  @media(max-width:479px){
   .studio-app .ui2-hud{inset:8px 6px auto 6px;padding-inline:0;gap:3px}
   .ui2-clock-pill .ui2-period-icon{display:none}
-  .studio-app .ui2-clock-pill .village-time{font-size:12px}
+  .studio-app .ui2-clock-pill .village-time{font-size:12px;white-space:nowrap}
+  .studio-app .ui2-hud-album,.studio-app .ui2-hud-view{display:none}
   .studio-app .ui2-hud-save-pill{width:44px;min-width:44px;padding:0}
   .studio-app .ui2-hud-save-pill span{display:none}
   .studio-app .priority-feedback{left:8px;right:8px;width:auto;max-width:none}
@@ -722,13 +725,19 @@
   .ui2-advance-copy b{font-size:12px}
   .ui2-advance-copy small{max-width:78px}
  }
+ @media(max-width:385px) and (min-height:501px){
+  .studio-app .ui2-dock{left:max(6px,env(safe-area-inset-left));right:max(6px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));width:auto;max-width:none;display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:3px;padding:3px}
+  .studio-app .ui2-dock button{width:100%;min-width:44px;min-height:46px;padding:4px 2px}
+  .ui2-advance-wrap{right:max(6px,env(safe-area-inset-right));bottom:calc(max(6px,env(safe-area-inset-bottom)) + 58px)}
+  .ui2-bark-card{bottom:calc(max(6px,env(safe-area-inset-bottom)) + 116px)}
+ }
 
  /* Short landscape (e.g. 844x390) always takes precedence over 680-959 width rules. */
  @media(max-height:479px){
   .studio-app .ui2-resources{position:static;order:0;flex:0 1 auto;display:inline-flex}
   .studio-app .ui2-resources .hud-local-cap,.ui2-week-countdown,.studio-app .ui2-resources .hud-rep-rp{display:none}
-  .studio-app .scene-left-stack,.studio-app .hud-popover,.studio-app .priority-rail,.studio-app .office-camera{top:60px}
-  .studio-app .scene-left-stack{top:56px;gap:4px;max-height:calc(100dvh - 122px);overflow-y:auto;overscroll-behavior:contain;pointer-events:auto;scrollbar-width:thin}
+  .studio-app .scene-left-stack,.studio-app .hud-popover,.studio-app .priority-rail,.studio-app .office-camera{top:calc(var(--hud-bottom, 52px) + 6px)}
+  .studio-app .scene-left-stack{top:calc(var(--hud-bottom, 50px) + 6px);gap:4px;max-height:calc(100dvh - 122px);overflow-y:auto;overscroll-behavior:contain;pointer-events:auto;scrollbar-width:thin}
   .studio-app .scene-left-stack .onboarding{padding:6px 10px;width:272px}
   .studio-app .scene-left-stack .onboarding p{margin:2px 0 4px;line-height:1.3}
   .studio-app .ui2-dock{left:max(8px,env(safe-area-inset-left));width:260px;transform:none;height:48px}

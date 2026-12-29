@@ -310,8 +310,8 @@ export function backupPolicyCopy(english:boolean,hosted=false){
    'Rotates only at DayEnd, Restart, Import, or Manual Load (keeps last 5 boundary nodes); regular command checkpoints update autosave only.'
   ),
   dialogIntro:tr(
-   '3 个手动档、1 个自动档、最近 5 个跨日或边界备份。冲突时保留原件。完整的 0.16.0 和 0.16.4 存档可先验证，再转入空手动档。',
-   '3 manual slots, 1 autosave, and 5 recent day-end or boundary backups. Conflicts keep the original. Verify complete 0.16.0 and 0.16.4 saves before transferring to an empty manual slot.'
+   '3 个手动档、1 个自动档、最近 5 个跨日或边界备份。冲突时保留原件。完整的历史版本（0.16.0 ~ 0.18.5，及支持世代迁移协议的旧版）存档可先只读验证，再转入空手动档。',
+   '3 manual slots, 1 autosave, and 5 recent day-end or boundary backups. Conflicts keep the original. Verify complete legacy saves (0.16.0–0.18.5 and supported prior releases) before transferring to an empty manual slot.'
   )
  };
 }
@@ -326,7 +326,7 @@ export function messengerStatusCopy(english:boolean){
   unreadBadge:tr('未读 · 可回复 +2 好感','Unread · Reply +2 Aff'),
   readPendingBadge:tr('已读 · 可稍后回复','Read · Reply anytime'),
   repliedBadge:tr('已回复','Replied'),
-  promptSelect:tr('点击左侧话题进入正文；阅读本身不消耗时段，也不会自动领奖。','Select a topic on the left to read; opening never consumes a period or auto-claims rewards.')
+  promptSelect:tr('选择一条话题进入正文；阅读本身不消耗时段，也不会自动领奖。','Select a topic to read; opening never consumes a period or auto-claims rewards.')
  };
 }
 

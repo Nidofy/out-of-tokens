@@ -1,3 +1,4 @@
+import {campaignContent,content} from './content.js';
 import {MetroSign,CampusSwitch} from './metro-map.js';
 import {saveFileErrors} from './legacy-transfer.js';
 import {LegacyPanel,ProtectOriginal} from './legacy-panel.js';
@@ -509,7 +510,11 @@ export function AlphaApp(){
      if(switchedAdv){
       seenRituals.current.add(`ver:${switchedAdv.version}`);
       const pos=characterPosters[switchedAdv.id]!;
-      setRitual({kind:'version',title:`${names[switchedAdv.id]} · ${switchedAdv.version}`,subtitle:pos.tagline[english?1:0],badge:tr('进阶版本觉醒','Advanced version'),img:resolveCharacterStageArt(rigId(view,switchedAdv.id),{versionId:switchedAdv.version,forceForm:'flagship'}).src,themeColor:pos.themeColor,sWord:pos.sWord});
+      const actorDisplay=names[switchedAdv.id]??switchedAdv.id;
+      const verDef=(catalog.expansion?campaignContent():content).versions.find((x:{id:string;name:string})=>x.id===switchedAdv.version);
+      const verDisplay=verDef?.name??switchedAdv.version;
+      const ritualTitle=verDisplay.toLowerCase().startsWith(actorDisplay.toLowerCase())?verDisplay:`${actorDisplay} · ${verDisplay}`;
+      setRitual({kind:'version',title:ritualTitle,subtitle:pos.tagline[english?1:0],badge:tr('进阶版本觉醒','Advanced version'),img:resolveCharacterStageArt(rigId(view,switchedAdv.id),{versionId:switchedAdv.version,forceForm:'flagship'}).src,themeColor:pos.themeColor,sWord:pos.sWord});
      }else{
       const awakenedId=curAwakened.find(id=>!prev.awakened.includes(id)&&!seenRituals.current.has(`awk:${id}`));
       const awakenedArt=awakenedId?resolveFlagshipPortraitArt(rigId(view,awakenedId)):null;
@@ -1417,6 +1422,7 @@ export function AlphaApp(){
     onAdvance={()=>{
      unlockAudio();
      setRadialActorId(null);
+     setInspectTips(false);
      if(panel&&panel!=='jobs')updatePanel(null);
      void send({type:'advance'});
     }}
@@ -1518,7 +1524,7 @@ export function AlphaApp(){
      view={view}
      cityAttention={cityAttention}
      advance={advanceInfo}
-     onAdvance={()=>{updatePanel(null);void send({type:'advance'});}}
+     onAdvance={()=>{setInspectTips(false);updatePanel(null);void send({type:'advance'});}}
      onOpenReview={id=>setJobId(id)}
      english={english}
      close={closeHub}
@@ -1769,13 +1775,24 @@ export function AlphaApp(){
         c.multiplier!==1?`${tr('速度','Speed')} ×${c.multiplier}`:null,
         ...(c.effects?.map(e=>effectLabel(e.kind,e.value,english))??[])
        ].filter((x):x is string=>!!x);
+       const hasNegativeImpact=Boolean(
+        c.cost>0||
+        c.multiplier<1||
+        c.effects?.some(e=>
+         (e.kind==='quality'&&e.value<0)||
+         (e.kind==='mood'&&e.value<0)||
+         (e.kind==='cashPercent'&&e.value<0)||
+         (e.kind==='defects'&&e.value>0)||
+         (e.kind==='tokenRate'&&e.value>0)
+        )
+       );
        return {
         id:String(index),
         dialogue:english?c.labelEn??c.label:c.label,
-        mood:c.cost>0?'focused':c.multiplier>1?'happy':'focused',
-        moodLabel:c.cost>0?tr('投入排险','Invest'):c.multiplier>1?tr('全力提速','Accelerate'):tr('稳妥处置','Steady'),
+        mood:hasNegativeImpact?'focused':c.multiplier>1?'happy':'focused',
+        moodLabel:c.cost>0?tr('投入排险','Invest'):hasNegativeImpact&&c.multiplier>1?tr('提速折损','Speed tradeoff'):c.multiplier>1?tr('全力提速','Accelerate'):tr('稳妥处置','Steady'),
         badgeText:tags.slice(0,2).join(' · ')||tr('平稳应对','Steady'),
-        badgeTone:c.cost>0?'warn':c.multiplier>1?'good':'info',
+        badgeTone:hasNegativeImpact?'warn':c.multiplier>1?'good':'info',
         disabled:busy,
         tipTitle:english?c.labelEn??c.label:c.label,
         tipLines:tags.length>0?tags:[tr('无直接数值扣减','No direct stat cost')],

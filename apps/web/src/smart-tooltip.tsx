@@ -24,7 +24,62 @@ function findTipTarget(node: EventTarget | null): HTMLElement | null {
 }
 
 function isInspectExempt(node: EventTarget | null): boolean {
- return node instanceof Element && !!node.closest('[data-inspect-toggle], [data-drawer-close]');
+ return (
+  node instanceof Element &&
+  !!node.closest('[data-inspect-toggle], [data-drawer-close], .commission-tabs button, .commission-back')
+ );
+}
+
+function resolveNonOccludingTooltipPosition(
+ target: HTMLElement | null,
+ active: ActiveTipState,
+ tipWidth: number,
+ tipHeight: number
+): { x: number; y: number } {
+ const vw = window.innerWidth;
+ const vh = window.innerHeight;
+ const margin = 10;
+ const targetRect = target?.isConnected ? target.getBoundingClientRect() : null;
+
+ // Keep theater option blades and preset comparison buttons unobstructed by their own tooltip
+ if (target && targetRect) {
+  const bladesGroup = target.closest<HTMLElement>('.ui4-option-blades, .ui3-theater-options');
+  if (bladesGroup) {
+   const groupRect = bladesGroup.getBoundingClientRect();
+   if (groupRect.left >= tipWidth + margin * 2) {
+    const x = Math.max(margin, Math.round(groupRect.left - tipWidth - 12));
+    const y = Math.max(margin, Math.min(vh - tipHeight - margin, Math.round(targetRect.top)));
+    return { x, y };
+   }
+   const aboveY = Math.round(groupRect.top - tipHeight - 10);
+   if (aboveY >= margin) {
+    const x = Math.max(margin, Math.min(vw - tipWidth - margin, Math.round(targetRect.left)));
+    return { x, y: aboveY };
+   }
+  }
+  const presetStrip = target.closest<HTMLElement>('.ui4-preset-compare-grid');
+  if (presetStrip) {
+   const stripRect = presetStrip.getBoundingClientRect();
+   const aboveY = Math.round(stripRect.top - tipHeight - 10);
+   const belowY = Math.round(stripRect.bottom + 10);
+   const x = Math.max(margin, Math.min(vw - tipWidth - margin, Math.round(targetRect.left)));
+   if (aboveY >= margin) return { x, y: aboveY };
+   if (belowY + tipHeight + margin <= vh) return { x, y: belowY };
+  }
+ }
+
+ const solved = computeTooltipPosition(
+  active.x,
+  active.y,
+  tipWidth,
+  tipHeight,
+  vw,
+  vh,
+  active.mode === 'hover' ? 14 : 10,
+  margin,
+  active.anchorTop ?? (targetRect ? Math.round(targetRect.top) : undefined)
+ );
+ return { x: solved.x, y: solved.y };
 }
 
 function findDrawerInspectTarget(node: EventTarget | null): { el: HTMLElement; raw: string } | null {
@@ -161,19 +216,11 @@ export function SmartTooltipHost({ inspectMode = false }: { inspectMode?: boolea
    // Fallback to standard fixed z-index overlay if popover API is unavailable.
   }
   const rect = el.getBoundingClientRect();
-  const targetRect = currentTargetRef.current?.isConnected
-   ? currentTargetRef.current.getBoundingClientRect()
-   : null;
-  const solved = computeTooltipPosition(
-   active.x,
-   active.y,
+  const solved = resolveNonOccludingTooltipPosition(
+   currentTargetRef.current,
+   active,
    rect.width || 240,
-   rect.height || 88,
-   window.innerWidth,
-   window.innerHeight,
-   active.mode === 'hover' ? 14 : 10,
-   10,
-   active.anchorTop ?? (targetRect ? Math.round(targetRect.top) : undefined)
+   rect.height || 88
   );
   setPos({ x: solved.x, y: solved.y });
  }, [active]);
@@ -255,16 +302,11 @@ export function SmartTooltipHost({ inspectMode = false }: { inspectMode?: boolea
    }
    const el = hostRef.current;
    const rect = el?.getBoundingClientRect();
-   const solved = computeTooltipPosition(
-    e.clientX,
-    e.clientY,
+   const solved = resolveNonOccludingTooltipPosition(
+    target,
+    { ...cur, x: e.clientX, y: e.clientY, anchorTop: Math.round(targetRect.top) },
     rect?.width || 240,
-    rect?.height || 88,
-    window.innerWidth,
-    window.innerHeight,
-    14,
-    10,
-    Math.round(targetRect.top)
+    rect?.height || 88
    );
    setPos({ x: solved.x, y: solved.y });
   };
@@ -407,6 +449,9 @@ export function SmartTooltipHost({ inspectMode = false }: { inspectMode?: boolea
      currentTargetRef.current = null;
      setActive(null);
     }
+    return;
+   }
+   if (target.getAttribute('data-suppress-initial-tip') === 'true') {
     return;
    }
    let focusVisible = true;

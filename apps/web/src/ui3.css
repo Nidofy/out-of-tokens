@@ -80,6 +80,7 @@ a[data-tip],
  font-weight: 700;
  color: #fffbeb;
  text-align: end;
+ white-space: nowrap;
 }
 .ui3-tip-bullets {
  display: grid;
@@ -309,6 +310,12 @@ html[data-theme="dark"] .ui3-drawer-icon-btn[aria-pressed="true"] {
  .ui3-drawer-icon-btn {
   min-width: 44px;
   min-height: 44px;
+ }
+}
+@media (max-width: 385px) and (min-height: 501px) {
+ .ui3-tactical-drawer {
+  bottom: 116px;
+  height: min(50dvh, calc(100dvh - var(--hud-bottom, 104px) - 124px));
  }
 }
 
@@ -967,7 +974,9 @@ html[data-theme="dark"] .ui3-seg-pills button[aria-pressed="true"] {
  flex-wrap: wrap;
  gap: 5px;
 }
-.ui3-desk-pills button {
+.ui3-desk-pills button,
+.studio-app .ui3-desk-pills button,
+.studio-app .m7-profile .ui3-desk-pills button {
  min-width: 44px;
  min-height: 44px;
  padding: 4px 8px;
@@ -975,6 +984,7 @@ html[data-theme="dark"] .ui3-seg-pills button[aria-pressed="true"] {
  font-size: 12px;
  font-weight: 700;
  font-variant-numeric: tabular-nums;
+ flex-shrink: 0;
 }
 .ui3-cartridge-grid {
  display: grid;
@@ -1434,6 +1444,26 @@ html[data-theme="dark"] .ui3-theater-opt-badge.tone-good {
 html[data-theme="dark"] .ui3-theater-opt-badge.tone-warn {
  color: #fda4af;
 }
+.ui4-cinematic-theater .ui3-theater-opt-badge.tone-good {
+ background: rgba(16, 185, 129, 0.24);
+ color: #6ee7b7;
+ border: 1px solid rgba(110, 231, 183, 0.45);
+}
+.ui4-cinematic-theater .ui3-theater-opt-badge.tone-warn {
+ background: rgba(244, 63, 94, 0.26);
+ color: #fecdd3;
+ border: 1px solid rgba(253, 164, 175, 0.48);
+}
+.ui4-cinematic-theater .ui3-theater-opt-badge.tone-info {
+ background: rgba(14, 165, 233, 0.24);
+ color: #bae6fd;
+ border: 1px solid rgba(125, 211, 252, 0.45);
+}
+.ui4-cinematic-theater .ui3-theater-opt-badge.tone-muted {
+ background: rgba(148, 163, 184, 0.22);
+ color: #e2e8f0;
+ border: 1px solid rgba(203, 213, 225, 0.42);
+}
 
 @media (max-width: 639px) {
  .ui3-theater-stage {
@@ -1508,19 +1538,62 @@ html[data-theme="dark"] .ui3-theater-opt-badge.tone-warn {
  pointer-events: auto;
 }
 @media (max-width: 859px) and (min-height: 501px) {
- .ui3-profile-stage-hero {
+ .studio-app .ui2-profile-columns.ui3-breakframe-columns {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
   min-height: 0;
-  overflow: visible;
-  padding: 10px 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+ }
+ .studio-app .ui3-profile-stage-hero {
+  flex: 0 0 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding: 10px 12px 14px;
  }
  .studio-app .ui3-profile-stage-hero .ui2-stage-art {
-  height: clamp(196px, 28dvh, 252px);
-  min-height: 196px;
+  height: clamp(176px, 26dvh, 244px);
+  min-height: 176px;
   margin-bottom: 0;
  }
  .studio-app .ui3-profile-stage-hero .ui2-stage-art img {
   height: 100% !important;
   max-height: 100% !important;
+ }
+ .studio-app .ui3-profile-stage-hero .ui2-stage-meta {
+  position: relative;
+  z-index: 2;
+  margin-top: 8px;
+ }
+ .studio-app .ui2-profile-detail {
+  flex: 0 0 auto;
+  min-height: auto;
+  position: relative;
+  z-index: 4;
+  background: var(--paper, #fbf5e8);
+  border-top: 2px solid var(--brass, #c89b54);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -8px 22px rgba(18, 12, 8, 0.28);
+ }
+ html[data-theme="dark"] .studio-app .ui2-profile-detail {
+  background: var(--paper, #231b15);
+ }
+ .studio-app .ui2-profile-detail .ui2-subtabs {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--solid, #f4ead7);
+  border-radius: 14px 14px 0 0;
+ }
+ html[data-theme="dark"] .studio-app .ui2-profile-detail .ui2-subtabs {
+  background: var(--solid, #2b211a);
+ }
+ .studio-app .ui2-profile-detail .ui2-profile-scroll {
+  flex: none;
+  min-height: auto;
+  overflow: visible;
  }
  .studio-app .ui3-floating-harness-socket {
   top: 8px;
@@ -1528,6 +1601,20 @@ html[data-theme="dark"] .ui3-theater-opt-badge.tone-warn {
   width: auto;
   max-width: 136px;
   padding: 6px 8px;
+ }
+}
+@media (max-width: 430px) and (min-height: 501px) {
+ .studio-app .ui2-profile-detail .ui2-subtabs {
+  padding: 6px 6px 0;
+  gap: 2px;
+ }
+ .studio-app .ui2-profile-detail .ui2-subtabs button {
+  flex: 1 1 0;
+  min-width: 44px;
+  padding: 6px 4px;
+  font-size: 12px;
+  text-align: center;
+  justify-content: center;
  }
 }
 @media (max-height: 500px) {
@@ -2395,12 +2482,16 @@ html[data-motion="still"] .ui3-manga-overlay.is-shaking .ui3-manga-stage {
  .ui3-metro-bg {
   object-fit: cover;
  }
+ .ui3-chimney-smoke {
+  display: none;
+ }
  .ui3-metro-landmarks {
   position: relative;
   padding: 8px 10px 14px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
+  align-items: start;
  }
  .ui3-landmark-node {
   position: relative;
@@ -2408,6 +2499,7 @@ html[data-motion="still"] .ui3-manga-overlay.is-shaking .ui3-manga-stage {
   top: auto !important;
   translate: none;
   justify-items: stretch;
+  align-self: start;
  }
 }
 
@@ -2873,6 +2965,8 @@ html[data-theme="dark"] .ui3-squad-card.ui4-standee-card {
  color: #fde68a;
  font-size: 12px;
  font-weight: 800;
+ white-space: nowrap;
+ flex-shrink: 0;
 }
 .ui4-hearing-crew-drawer {
  max-height: 148px;
@@ -3033,7 +3127,45 @@ html[data-theme="dark"] .ui3-squad-card.ui4-standee-card {
  }
 }
 
-/* Short landscape (e.g. 844×390): compress top/bottom letterbox & pair dialogue/portrait on left with immediate first-screen options on right (#11) */
+@media (max-width: 480px) and (min-height: 501px) {
+ .ui4-letterbox-bar.is-top {
+  min-height: 44px;
+  padding: 2px 10px;
+ }
+ .ui4-letterbox-bar.is-bottom {
+  display: none;
+ }
+ .ui4-cinematic-main {
+  padding: 6px 10px 12px;
+  gap: 7px;
+ }
+ .ui4-cinematic-portraits {
+  height: min(17dvh, 108px);
+  max-height: 108px;
+ }
+ .ui4-cinematic-portrait.is-lead img {
+  max-height: 106px;
+ }
+ .ui4-cinematic-portrait.is-partner img {
+  max-height: 90px;
+ }
+ .ui4-dialogue-coffer {
+  padding: 8px 11px;
+ }
+ .ui4-dialogue-coffer p {
+  font-size: 13px;
+  line-height: 1.38;
+ }
+ .ui4-option-blades {
+  gap: 6px;
+ }
+ .ui3-theater-opt.ui4-option-blade {
+  min-height: 44px;
+  padding: 7px 10px;
+ }
+}
+
+/* Short landscape (e.g. 568×320, 600×375, 667×375, 844×390): compress top/bottom letterbox & pair dialogue/portrait on left with immediate first-screen options on right (#11, F06/R06) */
 @media (max-height: 500px) {
  .ui4-letterbox-bar.is-top {
   min-height: 44px;
@@ -3045,41 +3177,42 @@ html[data-theme="dark"] .ui3-squad-card.ui4-standee-card {
  }
  .ui4-cinematic-main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(290px, 1.08fr);
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: 6px 14px;
-  padding: 6px 14px;
+  grid-template-columns: minmax(0, 1fr) minmax(264px, 1.08fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  padding: 6px 12px;
   overflow: hidden;
  }
  .ui4-cinematic-dialogue-col {
   grid-column: 1;
   grid-row: 1;
-  max-height: 176px;
+  min-height: 0;
+  max-height: 100%;
   overflow-y: auto;
   align-content: start;
-  gap: 6px;
+  gap: 5px;
   padding: 2px;
  }
  .ui4-cinematic-speaker-row {
   gap: 8px;
  }
  .ui4-cinematic-dialogue-col .ui3-theater-client-frame {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
  }
  .ui4-cinematic-speaker-tag strong {
-  font-size: 14px;
+  font-size: 13.5px;
  }
  .ui4-dialogue-coffer {
-  padding: 8px 11px;
+  padding: 7px 10px;
  }
  .ui4-dialogue-coffer p {
-  font-size: 13px;
-  line-height: 1.36;
+  font-size: 12.5px;
+  line-height: 1.35;
  }
  .ui4-cinematic-controls {
-  padding: 4px 8px;
+  padding: 3px 8px;
  }
  .ui4-cinematic-portraits {
   grid-column: 1;
@@ -3087,27 +3220,30 @@ html[data-theme="dark"] .ui3-squad-card.ui4-standee-card {
   order: 0;
   align-self: end;
   justify-self: center;
-  height: 112px;
-  max-height: 112px;
+  min-height: 0;
+  height: clamp(54px, 22dvh, 102px);
+  max-height: 102px;
+  overflow: hidden;
  }
  .ui4-cinematic-portrait.is-lead img {
   height: 100%;
-  max-height: 112px;
+  max-height: 102px;
  }
  .ui4-cinematic-portrait.is-partner img {
   height: 84%;
-  max-height: 94px;
+  max-height: 86px;
  }
  .ui4-cinematic-mood-pill {
-  bottom: 4px;
+  bottom: 3px;
  }
  .ui4-option-blades {
   grid-column: 2;
   grid-row: 1 / -1;
+  min-height: 0;
   max-height: 100%;
   overflow-y: auto;
   align-content: start;
-  gap: 6px;
+  gap: 5px;
   padding: 2px 4px;
  }
  .ui3-theater-opt.ui4-option-blade,
@@ -3118,18 +3254,37 @@ html[data-theme="dark"] .ui3-squad-card.ui4-standee-card {
  }
  .ui3-theater-opt.ui4-option-blade {
   min-height: 44px;
-  padding: 6px 10px;
+  padding: 5px 10px;
  }
 }
-@media (max-height: 500px) and (max-width: 639px) {
+@media (max-height: 430px) {
+ .ui4-letterbox-bar.is-bottom {
+  display: none;
+ }
+}
+@media (max-height: 360px) {
+ .ui4-cinematic-portraits {
+  height: 48px;
+  max-height: 48px;
+ }
+ .ui4-letterbox-hint {
+  display: none;
+ }
+}
+@media (max-height: 500px) and (max-width: 519px) {
  .ui4-cinematic-main {
   display: flex;
   flex-direction: column;
   overflow-y: auto;
  }
+ .ui4-cinematic-dialogue-col,
+ .ui4-option-blades {
+  max-height: none;
+  overflow: visible;
+ }
  .ui4-cinematic-portraits {
-  height: 84px;
-  max-height: 84px;
+  height: 72px;
+  max-height: 72px;
  }
  .ui4-letterbox-hint {
   display: none;
@@ -3141,11 +3296,20 @@ html[data-theme="dark"] .ui3-squad-card.ui4-standee-card {
  font-variant-numeric: tabular-nums;
  font-weight: 900;
  letter-spacing: 0.01em;
+ white-space: nowrap;
  filter: drop-shadow(0 1.2px 0 rgba(28, 16, 8, 0.55));
 }
 .ui4-display-numeral.is-gold {
  color: #d97706;
  background: linear-gradient(180deg, #fde68a 0%, #f59e0b 52%, #b45309 100%);
+ -webkit-background-clip: text;
+ background-clip: text;
+ -webkit-text-fill-color: transparent;
+}
+.studio-app .ui2-resources .ui4-display-numeral.is-gold,
+html[data-theme="dark"] .studio-app .ui2-resources .ui4-display-numeral.is-gold {
+ color: #fef3c7;
+ background: linear-gradient(180deg, #fffbeb 0%, #fde68a 58%, #f59e0b 100%);
  -webkit-background-clip: text;
  background-clip: text;
  -webkit-text-fill-color: transparent;
@@ -3293,7 +3457,7 @@ html[data-theme="dark"] .ui4-display-numeral.is-sky {
 }
 .ui4-porch-chibi {
  position: absolute;
- right: -38px;
+ right: -46px;
  bottom: -2px;
  width: 42px;
  height: 46px;
@@ -3330,7 +3494,7 @@ html[data-theme="dark"] .ui4-display-numeral.is-sky {
   padding: 6px 10px 6px 7px;
  }
  .ui3-landmark-node.has-scout .ui3-landmark-card {
-  padding-right: 36px;
+  padding-right: 46px;
  }
  .ui4-porch-chibi {
   right: 4px;
@@ -3346,6 +3510,48 @@ html[data-theme="dark"] .ui4-display-numeral.is-sky {
  .ui4-chibi-shadow {
   width: 18px;
   height: 5px;
+ }
+}
+
+/* Mobile OfficeEditor first-screen furniture visibility & scroll fade hint (F08) */
+@media (max-width: 679px) {
+ .studio-app .office-editor > footer.ui2-editor-drawer {
+  max-height: min(56dvh, 410px);
+  padding: 6px 8px 8px;
+  gap: 4px;
+ }
+ .studio-app .office-editor .m7-inspector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  max-height: 44px;
+  padding: 2px 4px;
+  font-size: 12px;
+  line-height: 1.3;
+  overflow-y: auto;
+ }
+ .studio-app .office-editor .m7-inspector .m7-inspector-duty,
+ .studio-app .office-editor .m7-inspector .m7-inspector-cap-note,
+ .studio-app .office-editor .m7-inspector .m7-inspector-move:not(.m7-gain) {
+  display: none;
+ }
+ .studio-app .office-editor .ui3-desk-pills {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 2px;
+ }
+ .studio-app .office-editor .m7-drawer-content {
+  display: grid;
+  gap: 5px;
+  overflow-y: auto;
+  mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 14px), rgba(0, 0, 0, 0.35) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 14px), rgba(0, 0, 0, 0.35) 100%);
+ }
+ .studio-app .office-editor .office-inventory.ui2-thumb-strip button {
+  flex: 0 0 132px;
+  min-height: 98px;
+  padding: 6px;
  }
 }
 

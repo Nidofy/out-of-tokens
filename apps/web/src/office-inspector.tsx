@@ -43,15 +43,15 @@ export function OfficeInspector({items,slot,view,quote,label,english,message}:{
  const selected=quote.moves.filter(x=>roles.some(([,r])=>x.job===r.job)||x.before!==x.after||x.toWP!==x.fromWP);
  const when=(v:number|null)=>v===null?t('无法在宽限期内完成','Beyond grace'):periodText(v,english);
  return <div class="m7-inspector" role="status" aria-live="polite">
-  {p.duty&&view.staff&&<span data-duty-seats>
+  {p.duty&&view.staff&&<span class="m7-inspector-duty" data-duty-seats>
     {t('值班','Duty')} {p.duty.front.length}/{view.staff.limit} · {t('可用电脑桌','Free desks')} {free('work')}/{seats('work')} · {t('会议席','Meeting seats')} {free('meeting')}/{seats('meeting')} · {t('休息室助教','Aides')} {p.duty.aides.length}/3
   </span>}
-  {p.duty&&p.chapter>=4&&<b>{t('值班上限 12 人。第 13–16 张桌可组合专业邻接、避开机柜热噪，值班人数不变。','Duty cap 12. Desks 13–16 allow more pairings and distance from hot, noisy racks. They add no duty slots.')}</b>}
-  <b>{label} · {company}{pins.length>0&&' · '+t('常驻 ','Pinned ')+pins.join(' / ')}</b>
-  <span>{def?t(def.name,def.nameEn)+' · '+facilityHint(def,t):t('待布置','Empty slot')} {near}</span>
-  <span>{t('算力','Compute')} {view.localCapacity} → {gridFor(items,b.garageFloor).capacity} U
+  {p.duty&&p.chapter>=4&&<b class="m7-inspector-cap-note">{t('值班上限 12 人。第 13–16 张桌可组合专业邻接、避开机柜热噪，值班人数不变。','Duty cap 12. Desks 13–16 allow more pairings and distance from hot, noisy racks. They add no duty slots.')}</b>}
+  <b class="m7-inspector-slot">{label} · {company}{pins.length>0&&' · '+t('常驻 ','Pinned ')+pins.join(' / ')}</b>
+  <span class="m7-inspector-detail">{def?t(def.name,def.nameEn)+' · '+facilityHint(def,t):t('待布置','Empty slot')} {near}</span>
+  <span class="m7-inspector-compute">{t('算力','Compute')} {view.localCapacity} → {gridFor(items,b.garageFloor).capacity} U
    {combo.brainstorm&&t(' · 头脑风暴 +5%',' · brainstorm +5%')}{combo.tea&&t(' · 茶歇心情 +3',' · tea mood +3')}</span>
-  {selected.map(m=><span key={m.job} class={m.improved?'m7-gain':''}>
+  {selected.map(m=><span key={m.job} class={`m7-inspector-move${m.improved?' m7-gain':''}`}>
     {english?m.titleEn:m.title} · {t('首个工作槽','First active shift')} {m.fromWP} → {m.toWP} WP · {when(m.before)}
     {m.before===m.after?t('（工期不变）',' (unchanged)'):' → '+when(m.after)}
     {m.desks.some(d=>d.active&&d.pair)&&t(' · 双屏联排已生效',' · pair active')}

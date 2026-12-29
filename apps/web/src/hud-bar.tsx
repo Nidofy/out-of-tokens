@@ -69,8 +69,27 @@ export function HudBar(props:HudBarProps){
   advance,deltas,unreadThreads,teaReady,cityAttention=false,polaroidCount=0,
   audioPrefs,saveStatus,jobsTrigger
  }=props;
+ const hudRef=useRef<HTMLElement>(null);
  const dockRef=useRef<HTMLElement>(null);
  useLayoutEffect(()=>{if(dockRef.current)dockRef.current.inert=dockHidden;},[dockHidden]);
+ useLayoutEffect(()=>{
+  const el=hudRef.current;
+  if(!el)return;
+  const syncHudBottom=()=>{
+   const rect=el.getBoundingClientRect();
+   const bottomPx=Math.max(48,Math.ceil(rect.bottom));
+   const appRoot=el.closest<HTMLElement>('.studio-app');
+   appRoot?.style.setProperty('--hud-bottom',`${bottomPx}px`);
+  };
+  syncHudBottom();
+  const ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>syncHudBottom()):null;
+  ro?.observe(el);
+  window.addEventListener('resize',syncHudBottom);
+  return()=>{
+   ro?.disconnect();
+   window.removeEventListener('resize',syncHudBottom);
+  };
+ },[]);
  const cbRef=useRef(props);
  cbRef.current=props;
  const tr=(zh:string,en:string)=>english?en:zh;
@@ -96,7 +115,7 @@ export function HudBar(props:HudBarProps){
 
  const headerAndPopover=useMemo(()=>(
   <>
-   <header class="studio-hud ui2-hud">
+   <header ref={hudRef} class="studio-hud ui2-hud">
     <div
      class="ui2-clock-pill"
      data-tip={buildTipText({
@@ -209,7 +228,7 @@ export function HudBar(props:HudBarProps){
     {cbRef.current.onOpenAlbum&&(
      <button
       type="button"
-      class="ui2-hud-icon"
+      class="ui2-hud-icon ui2-hud-album"
       aria-label={tr('名场面漫画与拍立得纪念册','Manga & Polaroid Album')}
       data-tip={buildTipText({
        title:tr('名场面漫画 & 拍立得纪念册','Manga & Polaroid Album'),
@@ -231,7 +250,7 @@ export function HudBar(props:HudBarProps){
      onClick={()=>cbRef.current.onOpenHud('board')}>
      <Icon name="notifications"/>{alertCount>0&&<i class="hud-badge"/>}
     </button>
-    <button type="button" class="ui2-hud-icon" aria-label={tr('视角控制','Scene camera')} aria-expanded={hud==='view'}
+    <button type="button" class="ui2-hud-icon ui2-hud-view" aria-label={tr('视角控制','Scene camera')} aria-expanded={hud==='view'}
      data-tip={buildTipText({title:tr('镜头与区域视角','Camera & Zones')})}
      onClick={()=>cbRef.current.onOpenHud('view')}>
      <Icon name="view"/>
