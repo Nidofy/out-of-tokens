@@ -48,8 +48,31 @@ export function PipTrack({used,total,label}:{used:number;total:number;label:stri
  return <div class="ui2-pip-track" aria-label={label}><span>{label}</span><div class="ui2-pips" aria-hidden="true">{Array.from({length:total},(_,i)=><i class={i<used?'is-filled':''} key={i}/>)}</div><b>{used}/{total}</b></div>;
 }
 
+export function formatSealScore(
+ score:number,
+ passLine:number,
+ extraLines?:readonly number[]
+):{value:number;decimals:number;text:string}{
+ if(!Number.isFinite(score))return {value:0,decimals:0,text:'0'};
+ if(Number.isInteger(score))return {value:score,decimals:0,text:String(score)};
+ const thresholds=[passLine,...(extraLines??[])];
+ const crossesGate=thresholds.some(line=>score<line&&Math.round(score)>=line);
+ const nearPass=Math.abs(score-passLine)<1;
+ if(crossesGate||nearPass){
+  const safeVal=score<passLine
+   ?Math.min(Math.max(0,passLine-0.01),Math.floor(score*100)/100)
+   :Math.round(score*100)/100;
+  const fixed2=safeVal.toFixed(2);
+  const trimmed=fixed2.endsWith('0')?safeVal.toFixed(1):fixed2;
+  const decimals=trimmed.includes('.')?(trimmed.split('.')[1]?.length??1):0;
+  return {value:Number(trimmed),decimals,text:trimmed};
+ }
+ const rounded=Math.round(score);
+ return {value:rounded,decimals:0,text:String(rounded)};
+}
+
 export function QualitySealSvg({score,passLine,tier,english}:{score:number;passLine:number;tier:'excellent'|'good'|'pass'|'fail';english:boolean}){
  const titles={excellent:english?'EXCELLENT':'出色',good:english?'GOOD':'优良',pass:english?'ACCEPTED':'达标',fail:english?'REWORK':'待返工'};
- const roundedScore=Math.round(score);
- return <div class="ui2-seal" data-tier={tier}><img class="ui2-seal-bg" src={stampSealCrestArt} alt=""/><svg class="ui2-seal-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M60 4 63 11 60 15 57 11ZM60 116 63 109 60 105 57 109ZM4 60 11 63 15 60 11 57ZM116 60 109 63 105 60 109 57Z" fill="currentColor"/></svg><div class="ui2-seal-core"><small>{titles[tier]}</small><strong>{roundedScore}</strong><span>{english?'Pass':'及格'} {passLine}</span></div></div>;
+ const formatted=formatSealScore(score,passLine);
+ return <div class="ui2-seal" data-tier={tier}><img class="ui2-seal-bg" src={stampSealCrestArt} alt=""/><svg class="ui2-seal-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M60 4 63 11 60 15 57 11ZM60 116 63 109 60 105 57 109ZM4 60 11 63 15 60 11 57ZM116 60 109 63 105 60 109 57Z" fill="currentColor"/></svg><div class="ui2-seal-core"><small>{titles[tier]}</small><strong {...(formatted.decimals>0?{'data-decimal':'true'}:{})}>{formatted.text}</strong><span>{english?'Pass':'及格'} {passLine}</span></div></div>;
 }

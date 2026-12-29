@@ -53,7 +53,7 @@
 .studio-app .arena-team .arena-person{position:relative;display:flex;align-items:center;justify-content:flex-start;padding:7px 6px;gap:0;text-align:left;min-height:67px}
 .arena-person>span:nth-child(2){display:grid;gap:4px;padding-right:4px}
 .arena-person b{font-size:13px}
-.arena-person sup{position:absolute;right:5px;top:4px;border-radius:50%;background:var(--mint);color:var(--card);font-size:10px;width:15px;line-height:15px;text-align:center}
+.arena-person sup{position:absolute;right:5px;top:4px;border-radius:50%;background:var(--mint);color:var(--card);font-size:12px;width:16px;line-height:16px;text-align:center}
 .studio-app .arena-fee,.studio-app .arena-moves>button{display:flex;justify-content:space-between;gap:6px;text-align:left}
 .arena-fee span{display:grid;gap:1px}
 .arena-fee span+span{text-align:right}
@@ -157,11 +157,11 @@
  .arena-cups strong,.arena-cups small{position:relative}
  .arena-score{padding:7px 4px;gap:2px;grid-template-columns:1fr minmax(0,2.8fr) 1fr}
  .arena-score b{font-size:14px}
- .arena-score>div>small,.arena-score>span>small{font-size:11.5px;line-height:1.25}
+ .arena-score>div>small,.arena-score>span>small{font-size:12px;line-height:1.25}
  .arena-score>span>small{max-width:100%;overflow-wrap:anywhere;text-align:center}
  .arena-score strong{font-size:20px}
  .span-records{gap:0;padding:6px 1px}
- .span-records small,.span-records b{font-size:11px}
+ .span-records small,.span-records b{font-size:12px}
  .arena-moves .arena-row{min-height:34px}
  .arena-faces .m7-pawn{width:44px}
  .arena-moves>p,.arena-room .arena-receipt p{font-size:13px}
@@ -201,7 +201,7 @@
  .arena-fact{min-height:47px;padding:3px 8px 3px 5px;gap:7px}
  .arena-fact img{height:46px;width:46px}
  .arena-fact p{font-size:13px}
- .arena-fact b{font-size:11.5px}
+ .arena-fact b{font-size:12px}
  .arena-cups{gap:6px;margin-bottom:1px}
  .studio-app .arena-cups button{min-height:58px;padding:7px;gap:2px}
  .arena-cups button small{font-size:12px}
@@ -210,15 +210,15 @@
  .arena-room .arena-team .m7-pawn{width:45px;height:50px;margin:-14px 0 0}
  .studio-app .arena-team .arena-person{flex-direction:column;align-items:center;text-align:center;min-height:78px;padding:5px 2px;border-radius:9px}
  .arena-person>span:nth-child(2){padding:0;gap:1px}
- .arena-person b{font-size:11.5px;line-height:1.15}
- .arena-person small{font-size:11px}
- .arena-person sup{top:2px;right:3px;font-size:9px;width:13px;line-height:13px}
+ .arena-person b{font-size:12px;line-height:1.15}
+ .arena-person small{font-size:12px}
+ .arena-person sup{top:2px;right:3px;font-size:12px;width:16px;line-height:16px}
  .arena-selection>small{display:none}
  .studio-app .arena-room .arena-fee{font-size:13px;padding:5px 10px}
- .arena-fee small{font-size:11.5px}
+ .arena-fee small{font-size:12px}
  .arena-account{padding:7px 9px}
  .arena-account p,.arena-account b,.arena-account strong{font-size:12.5px;line-height:1.4}
- .arena-account small{font-size:11.5px}
+ .arena-account small{font-size:12px}
 }
 .studio-app .arena-shell .arena-score>span>small{color:#fff6dd}
 

@@ -215,26 +215,25 @@ export function JournalHub({
    )}
 
    {tab==='ledger'&&(
-    <div class="ui2-ledger-pane">
-     <div class="ui2-finance-kpis">
-      <div class="ui2-kpi-card"><small>{tr('当前账面现金','Cash balance')}</small><b>¥{finance.cash.toFixed(2)}</b></div>
-      <div class="ui2-kpi-card" data-crisis={finance.netSolvency<0}
-       data-tip={buildTipText({title:tr('净偿付资金说明','Net Solvency Note'),note:financeNetSolvencyNote(english)})}>
-       <small>{tr('净偿付资金 ⓘ','Net solvency ⓘ')}</small><b>¥{finance.netSolvency.toFixed(2)}</b>
+    <div class="ui2-ledger-pane ui4-ledger-spread">
+     <div class="ui4-book-page is-left">
+      <div class="ui2-finance-kpis ui4-book-kpis">
+       <div class="ui2-kpi-card"><small>{tr('当前账面现金','Cash balance')}</small><b>¥{finance.cash.toFixed(2)}</b></div>
+       <div class="ui2-kpi-card" data-crisis={finance.netSolvency<0}
+        data-tip={buildTipText({title:tr('净偿付资金说明','Net Solvency Note'),note:financeNetSolvencyNote(english)})}>
+        <small>{tr('净偿付资金 ⓘ','Net solvency ⓘ')}</small><b>¥{finance.netSolvency.toFixed(2)}</b>
+       </div>
+       <div class="ui2-kpi-card"><small>{tr('在途预付 / 在贷','Advances / Loan')}</small><b>¥{finance.unfinishedAdvances.toFixed(2)} / ¥{finance.loan}</b></div>
+       <div class="ui2-kpi-card"><small>{tr(`近 ${ledgerSummary.count} 笔净额`,`Last ${ledgerSummary.count} net`)}</small><b class={ledgerSummary.net>=0?'is-up':'is-down'}>{ledgerSummary.net>=0?'+':''}¥{ledgerSummary.net.toFixed(2)}</b></div>
       </div>
-      <div class="ui2-kpi-card"><small>{tr('在途预付 / 在贷','Advances / Loan')}</small><b>¥{finance.unfinishedAdvances.toFixed(2)} / ¥{finance.loan}</b></div>
-      <div class="ui2-kpi-card"><small>{tr(`近 ${ledgerSummary.count} 笔净额`,`Last ${ledgerSummary.count} net`)}</small><b class={ledgerSummary.net>=0?'is-up':'is-down'}>{ledgerSummary.net>=0?'+':''}¥{ledgerSummary.net.toFixed(2)}</b></div>
-     </div>
-     {finance.bills.length>0&&(
-      <section class="ui2-card" aria-label={tr('近期已知账单拆分','Known upcoming liabilities')}>
-       <h4>{tr('近期已知待结算账单','Known upcoming bills')}</h4>
-       <ul class="ui2-ledger-list">
-        {finance.bills.map((bill,idx)=><li key={idx}><span><b>{formatFactLine(bill,english)}</b></span><b>¥{(bill.amount??0).toFixed(2)}</b></li>)}
-       </ul>
-      </section>
-     )}
-
-     <div class="ui2-ledger-cols">
+      {finance.bills.length>0&&(
+       <section class="ui2-card" aria-label={tr('近期已知账单拆分','Known upcoming liabilities')}>
+        <h4>{tr('近期已知待结算账单','Known upcoming bills')}</h4>
+        <ul class="ui2-ledger-list">
+         {finance.bills.map((bill,idx)=><li key={idx}><span><b>{formatFactLine(bill,english)}</b></span><b>¥{(bill.amount??0).toFixed(2)}</b></li>)}
+        </ul>
+       </section>
+      )}
       <section class="ui2-card">
        <h4>{tr('最近 10 笔收支流水','Recent 10 cash transactions')}</h4>
        {view.ledger.length===0?(
@@ -243,7 +242,9 @@ export function JournalHub({
         <ul class="ui2-ledger-list">{[...view.ledger].reverse().map((row,i)=><li key={i}><span><b>{ledgerLabel(row.reason,english)}</b><small>{periodText(row.slot,english)}</small></span><b class={row.amount>=0?'is-up':'is-down'}>{row.amount>=0?'+':''}¥{row.amount.toFixed(2)}</b></li>)}</ul>
        )}
       </section>
+     </div>
 
+     <div class="ui4-book-page is-right">
       <section class="ui2-card">
        <h4>{tr('最近 10 笔算力消耗','Recent 10 compute entries')}</h4>
        {view.resources.length===0?(
@@ -288,65 +289,66 @@ export function JournalHub({
    )}
 
    {tab==='expedition'&&(
-    <div class="ui2-expedition-pane">
-     {p.chapter<3&&(
-      <section class="ui2-card ui2-lock-preview">
-       <Icon name="lock"/>
-       <h4>{tr('异世界远征与终局画册 · 第 3–4 章开放','Expeditions & Endings · Chapters 3–4')}</h4>
-      </section>
-     )}
-     <div class="ui2-exp-grid">
-      <div class="career-left" data-ending-active={!!f.ending}>
-       {f.ending&&<section class="ui2-card career-finish">
-        <small>{tr('第 '+(view.career?.run??1)+' 周目 · 第 '+view.day+' 天','Run '+(view.career?.run??1)+' · Day '+view.day)}</small>
-        <img class="ending-art" src={resolveEndingArt(f.ending)} alt=""/>
-        <b>{endings.find(e=>e[0]===f.ending)?.[english?2:1]}</b>
-        <p>{endings.find(e=>e[0]===f.ending)?.[english?6:5]}</p>
-        {view.campaign?.career?.iron&&<span class="career-gold">{tr('铁人金匾','Ironman gold')}</span>}
-        {view.career?.reunion&&<Reunion english={english}/>}
-        <div class="career-score">
-         <span>{tr('最高声望','Peak reputation')} <b>{view.career?.record?.peak??view.reputation}</b></span>
-         <span>{tr('伙伴','Team')} <b>{view.actors.length}</b></span>
-         <span>{tr('净资金','Net funds')} <b>¥{Math.floor(view.liquidCash)}</b></span>
-        </div>
-       </section>}
-       {(!f.ending||f.endless)&&<section class="ui2-card">
-        <h4>{tr('异世界远征','Otherworld expeditions')}</h4>
-        <div class="ui2-world-list">
-         {worlds.map(w=><article class="ui2-world-item" key={w.id}>
-          <img src={resolveWorldArt(w.id)} alt=""/>
-          <div>
-           <b>{english?w.en:w.zh}</b>
-           <small>¥{w.cost} · {formatSlotDuration(w.slots,english)} · +{w.research} RP</small>
-           <div class="button-row">{view.actors.map(a=>(
-            <button
-             key={a.id}
-             type="button"
-             disabled={locked||a.busy||p.chapter<3||(!!f.ending&&!f.endless)}
-             data-tip={buildTipText({
-              title:`${names[a.id]??a.id} → ${english?w.en:w.zh}`,
-              tag:`¥${w.cost}`,
-              lines:[
-               `${tr('远征时长','Duration')}: ${formatSlotDuration(w.slots,english)}`,
-               `${tr('预计返程','Returns')}: ${formatCalendarSlot(view.absoluteSlot+w.slots,english,view.absoluteSlot,{compact:true})}`,
-               `+${w.research} RP · ⚡ -20`
-              ]
-             })}
-             onClick={()=>act('expedition',a.id,w.id)}
-            >
-             {names[a.id]??a.id}
-            </button>
-           ))}</div>
-          </div>
-         </article>)}
-        </div>
-        {f.expeditions.filter(x=>!x.claimed).map((x,i)=>(
-         <p class="ui2-inline-hint" key={i}>
-          <Icon name="spark"/> {names[x.actor]??x.actor} → {worlds.find(w=>w.id===x.world)?.[english?'en':'zh']??x.world} · {tr('返程 · ','Returns · ')}{formatCalendarSlot(x.until,english,view.absoluteSlot,{compact:true})}
-         </p>
-        ))}
-       </section>}
-      </div>
+    <div class="ui2-expedition-pane ui4-expedition-spread">
+     <div class="ui4-book-page is-left career-left" data-ending-active={!!f.ending}>
+      {p.chapter<3&&(
+       <section class="ui2-card ui2-lock-preview">
+        <Icon name="lock"/>
+        <h4>{tr('异世界远征与终局画册 · 第 3–4 章开放','Expeditions & Endings · Chapters 3–4')}</h4>
+       </section>
+      )}
+      {f.ending&&<section class="ui2-card career-finish">
+       <small>{tr('第 '+(view.career?.run??1)+' 周目 · 第 '+view.day+' 天','Run '+(view.career?.run??1)+' · Day '+view.day)}</small>
+       <img class="ending-art" src={resolveEndingArt(f.ending)} alt=""/>
+       <b>{endings.find(e=>e[0]===f.ending)?.[english?2:1]}</b>
+       <p>{endings.find(e=>e[0]===f.ending)?.[english?6:5]}</p>
+       {view.campaign?.career?.iron&&<span class="career-gold">{tr('铁人金匾','Ironman gold')}</span>}
+       {view.career?.reunion&&<Reunion english={english}/>}
+       <div class="career-score">
+        <span>{tr('最高声望','Peak reputation')} <b>{view.career?.record?.peak??view.reputation}</b></span>
+        <span>{tr('伙伴','Team')} <b>{view.actors.length}</b></span>
+        <span>{tr('净资金','Net funds')} <b>¥{Math.floor(view.liquidCash)}</b></span>
+       </div>
+      </section>}
+      {(!f.ending||f.endless)&&<section class="ui2-card">
+       <h4>{tr('异世界远征','Otherworld expeditions')}</h4>
+       <div class="ui2-world-list">
+        {worlds.map(w=><article class="ui2-world-item" key={w.id}>
+         <img src={resolveWorldArt(w.id)} alt=""/>
+         <div>
+          <b>{english?w.en:w.zh}</b>
+          <small>¥{w.cost} · {formatSlotDuration(w.slots,english)} · +{w.research} RP</small>
+          <div class="button-row">{view.actors.map(a=>(
+           <button
+            key={a.id}
+            type="button"
+            disabled={locked||a.busy||p.chapter<3||(!!f.ending&&!f.endless)}
+            data-tip={buildTipText({
+             title:`${names[a.id]??a.id} → ${english?w.en:w.zh}`,
+             tag:`¥${w.cost}`,
+             lines:[
+              `${tr('远征时长','Duration')}: ${formatSlotDuration(w.slots,english)}`,
+              `${tr('预计返程','Returns')}: ${formatCalendarSlot(view.absoluteSlot+w.slots,english,view.absoluteSlot,{compact:true})}`,
+              `+${w.research} RP · ⚡ -20`
+             ]
+            })}
+            onClick={()=>act('expedition',a.id,w.id)}
+           >
+            {names[a.id]??a.id}
+           </button>
+          ))}</div>
+         </div>
+        </article>)}
+       </div>
+       {f.expeditions.filter(x=>!x.claimed).map((x,i)=>(
+        <p class="ui2-inline-hint" key={i}>
+         <Icon name="spark"/> {names[x.actor]??x.actor} → {worlds.find(w=>w.id===x.world)?.[english?'en':'zh']??x.world} · {tr('返程 · ','Returns · ')}{formatCalendarSlot(x.until,english,view.absoluteSlot,{compact:true})}
+        </p>
+       ))}
+      </section>}
+     </div>
+
+     <div class="ui4-book-page is-right">
       <section class="ui2-card">
        <h4>{tr('羊皮纸纪念物陈列架','Souvenir shelf')}</h4>
        <ul class="ui2-souvenir-shelf">

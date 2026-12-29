@@ -90,17 +90,17 @@ export function computeTurnMontage(
   }
  }
 
+ let stallIdx = 0;
  for (const stalledId of nextView.possibleStops) {
-  if (!beats.some(b => b.actorId === stalledId && b.tone === 'wp')) {
-   beats.push({
-    id: `stall:${nextView.absoluteSlot}:${stalledId}`,
-    actorId: stalledId,
-    glyph: 'warning',
-    text: tr('算力受限', 'Stalled'),
-    tone: 'stall',
-    delayMs: 60
-   });
-  }
+  beats.push({
+   id: `stall:${nextView.absoluteSlot}:${stalledId}`,
+   actorId: stalledId,
+   glyph: 'warning',
+   text: tr('下时段算力预警', 'Next-slot compute low'),
+   tone: 'stall',
+   delayMs: 340 + stallIdx * 75
+  });
+  stallIdx++;
  }
 
  return beats.slice(0, 8);

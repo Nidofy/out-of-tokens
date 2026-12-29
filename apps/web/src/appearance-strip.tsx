@@ -68,11 +68,10 @@ export function AppearanceStrip({view,id,english,send,locked}:Props){
         if(live.current)set(ok?'idle':'missing');
     };
     const tr=(zh:string,en:string)=>english?en:zh;
-    const actorVer=view.actors.find(a=>a.id===id)?.version;
-    const verDisplayName=view.catalog?.versions.find(x=>x.id===actorVer)?.name??tr('标准常服','Standard outfit');
+    const outfitLabel=id==='gpt'?(dragon?tr('白玉龙角','Jade horns'):tr('薄荷星结','Star knot')):academy?tr('幻想学院','Academy'):tr('标准常服','Standard outfit');
     return <section class="m7-looks">
         <Pawn view={view} id={id}/><CutIn view={view} id={id}/>
-        <small>{tr('上场外观','On duty')}<br/>{id==='gpt'?(dragon?tr('白玉龙角','Jade horns'):tr('薄荷星结','Star knot')):academy?tr('幻想学院','Academy'):verDisplayName}</small>
+        <small>{tr('上场外观','On duty')}<br/>{outfitLabel}</small>
         {(id==='gpt'||canDress)&&<>
             <button type="button" data-outfit disabled={locked||status==='wait'} onClick={()=>void change()}>
                 {status==='wait'?tr('准备中…','Loading…'):canDress?(academy?tr('换常服','Use original'):tr('换学院装','Use academy')):dragon?tr('换星结','Use star knot'):tr('换龙角','Use horns')}

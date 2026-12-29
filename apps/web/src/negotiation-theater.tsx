@@ -87,13 +87,26 @@ export function NegotiationTheater({
 }) {
  const tr = (zh: string, en: string) => (english ? en : zh);
  const [hoveredOptionId, setHoveredOptionId] = useState<string | null>(null);
+ const previewOptionIdRef = useRef<string | null>(null);
  const hostRef = useRef<HTMLDivElement>(null);
  const cbRef = useRef({ options, onClose });
  cbRef.current = { options, onClose };
 
+ const syncPreviewTarget = (nextId: string | null) => {
+  previewOptionIdRef.current = nextId;
+  setHoveredOptionId(nextId);
+ };
+
  const hovered = options.find(o => o.id === hoveredOptionId);
  const activeMood = hovered?.mood ?? baseMood;
  const activeMoodLabel = hovered?.moodLabel ?? baseMoodLabel;
+ const disabledPreviewNote =
+  hovered?.disabled
+   ? hovered.tipNote ||
+     (hovered.tipLines?.find((line): line is string => typeof line === 'string' && line.startsWith('⚠️')) ??
+      hovered.tipTag ??
+      tr('当前选项条件未满足，无法提交', 'This option is currently unavailable'))
+   : null;
 
  const primaryMember = view.actors.find(a => a.id === primaryActorId);
  const primaryRig = rigId(view, primaryActorId);
@@ -135,15 +148,29 @@ export function NegotiationTheater({
  }, [variant]);
 
  useEffect(() => {
-  if (variant !== 'cinematic') return;
   const root = hostRef.current;
-  const previousFocus = document.activeElement as HTMLElement | null;
-  const firstBtn = root?.querySelector<HTMLElement>('.ui3-theater-opt:not(:disabled), button:not(:disabled)');
-  (firstBtn ?? root)?.focus({ preventScroll: true });
+  if (!root) return;
+  const previousFocus = variant === 'cinematic' ? (document.activeElement as HTMLElement | null) : null;
+  if (variant === 'cinematic') {
+   const firstOptBtn = root.querySelector<HTMLButtonElement>('.ui3-theater-opt:not(:disabled)');
+   if (firstOptBtn) {
+    const optId = firstOptBtn.getAttribute('data-option-id');
+    firstOptBtn.focus({ preventScroll: true });
+    syncPreviewTarget(optId);
+   } else {
+    root.focus({ preventScroll: true });
+    syncPreviewTarget(cbRef.current.options[0]?.id ?? null);
+   }
+  }
 
   const onKey = (e: KeyboardEvent) => {
+   const isCinematic = variant === 'cinematic';
+   const activeEl = document.activeElement as HTMLElement | null;
+   const insideRoot = !!activeEl && root.contains(activeEl);
+   if (!isCinematic && !insideRoot) return;
+
    if (document.querySelector('#ui3-smart-tooltip.is-open') && e.key === 'Escape') return;
-   if (e.key === 'Escape' && cbRef.current.onClose) {
+   if (isCinematic && e.key === 'Escape' && cbRef.current.onClose) {
     e.preventDefault();
     e.stopPropagation();
     e.stopImmediatePropagation();
@@ -159,22 +186,51 @@ export function NegotiationTheater({
      e.preventDefault();
      e.stopPropagation();
      e.stopImmediatePropagation();
-     setHoveredOptionId(opt.id);
-     const btns = root?.querySelectorAll<HTMLButtonElement>('.ui3-theater-opt');
-     const btn = btns?.[idx];
+     const btns = root.querySelectorAll<HTMLButtonElement>('.ui3-theater-opt');
+     const btn = btns[idx];
      if (btn) {
       btn.scrollIntoView?.({ block: 'nearest' });
-      if (!btn.disabled) btn.focus({ preventScroll: true });
+      if (!opt.disabled && !btn.disabled) {
+       btn.focus({ preventScroll: true });
+       syncPreviewTarget(opt.id);
+      } else {
+       root.focus({ preventScroll: true });
+       syncPreviewTarget(opt.id);
+      }
+     } else {
+      root.focus({ preventScroll: true });
+      syncPreviewTarget(opt.id);
      }
      return;
     }
    }
-   if ((e.key === 'Enter' || e.key === ' ') && e.repeat) {
-    e.preventDefault();
-    e.stopPropagation();
-    return;
+   if (e.key === 'Enter' || e.key === ' ') {
+    if (e.repeat) {
+     e.preventDefault();
+     e.stopPropagation();
+     e.stopImmediatePropagation();
+     return;
+    }
+    const isAuxControl =
+     !!activeEl &&
+     activeEl !== root &&
+     root.contains(activeEl) &&
+     !activeEl.closest('.ui3-theater-opt');
+    if (isAuxControl && previewOptionIdRef.current === null) {
+     return;
+    }
+    const previewId = previewOptionIdRef.current;
+    const previewOpt = previewId !== null ? cbRef.current.options.find(o => o.id === previewId) : undefined;
+    const focusedOptEl = activeEl?.closest<HTMLButtonElement>('.ui3-theater-opt') ?? null;
+    const focusedOptId = focusedOptEl && root.contains(focusedOptEl) ? focusedOptEl.getAttribute('data-option-id') : null;
+    if (!previewOpt || previewOpt.disabled || focusedOptId !== previewOpt.id || focusedOptEl?.disabled) {
+     e.preventDefault();
+     e.stopPropagation();
+     e.stopImmediatePropagation();
+     return;
+    }
    }
-   if (e.key === 'Tab' && root) {
+   if (isCinematic && e.key === 'Tab') {
     const focusables = Array.from(root.querySelectorAll<HTMLElement>('button:not(:disabled), summary, [tabindex]:not([tabindex="-1"])')).filter(
      el => el.getClientRects().length > 0
     );
@@ -193,11 +249,13 @@ export function NegotiationTheater({
   window.addEventListener('keydown', onKey, true);
   return () => {
    window.removeEventListener('keydown', onKey, true);
-   requestAnimationFrame(() => {
-    if (previousFocus?.isConnected && !previousFocus.closest('[inert],[hidden],dialog:not([open])')) {
-     previousFocus.focus({ preventScroll: true });
-    }
-   });
+   if (variant === 'cinematic') {
+    requestAnimationFrame(() => {
+     if (previousFocus?.isConnected && !previousFocus.closest('[inert],[hidden],dialog:not([open])')) {
+      previousFocus.focus({ preventScroll: true });
+     }
+    });
+   }
   };
  }, [variant]);
 
@@ -213,38 +271,79 @@ export function NegotiationTheater({
   ) : null;
 
  const renderOptionButtons = (bladeStyle: boolean) =>
-  options.map((opt, idx) => (
-   <button
-    key={opt.id}
-    type="button"
-    class={`ui3-theater-opt${bladeStyle ? ' ui4-option-blade' : ''} tone-${opt.badgeTone ?? 'info'}`}
-    data-answer={opt.dataAnswer}
-    disabled={opt.disabled}
-    onPointerEnter={() => setHoveredOptionId(opt.id)}
-    onPointerLeave={() => setHoveredOptionId(cur => (cur === opt.id ? null : cur))}
-    onFocus={() => setHoveredOptionId(opt.id)}
-    onBlur={() => setHoveredOptionId(cur => (cur === opt.id ? null : cur))}
-    data-tip={buildTipText({
-     title: opt.tipTitle,
-     tag: opt.tipTag,
-     lines: opt.tipLines,
-     note: opt.tipNote
-    })}
-    onClick={opt.onSelect}
-    onKeyDown={e => {
-     if ((e.key === 'Enter' || e.key === ' ') && e.repeat) {
-      e.preventDefault();
-      e.stopPropagation();
-     }
-    }}
-   >
-    <span class="ui3-theater-opt-line">
-     {bladeStyle && <kbd class="ui4-blade-hotkey">{idx + 1}</kbd>}
-     <span>{opt.dialogue}</span>
-    </span>
-    <span class={`ui3-theater-opt-badge tone-${opt.badgeTone ?? 'info'}`}>{opt.badgeText}</span>
-   </button>
-  ));
+  options.map((opt, idx) => {
+   const isPreview = hoveredOptionId === opt.id;
+   return (
+    <button
+     key={opt.id}
+     type="button"
+     class={`ui3-theater-opt${bladeStyle ? ' ui4-option-blade' : ''} tone-${opt.badgeTone ?? 'info'}${isPreview && !opt.disabled ? ' is-confirm-target' : ''}${isPreview && opt.disabled ? ' is-disabled-preview' : ''}`}
+     data-option-id={opt.id}
+     data-preview-target={isPreview ? 'true' : 'false'}
+     data-answer={opt.dataAnswer}
+     disabled={opt.disabled}
+     onPointerEnter={e => {
+      const btn = e.currentTarget;
+      if (!opt.disabled && !btn.disabled) {
+       btn.focus({ preventScroll: true });
+       syncPreviewTarget(opt.id);
+      } else {
+       const root = hostRef.current;
+       if (root && root.contains(document.activeElement) && document.activeElement !== root) {
+        root.focus({ preventScroll: true });
+       }
+       syncPreviewTarget(opt.id);
+      }
+     }}
+     onPointerLeave={e => {
+      if (document.activeElement === e.currentTarget) return;
+      if (opt.disabled && previewOptionIdRef.current === opt.id) {
+       // Keep keyboard-selected disabled preview if theatre root holds focus; only clear hover if focus is outside theatre
+       const root = hostRef.current;
+       if (!root || !root.contains(document.activeElement)) {
+        syncPreviewTarget(null);
+       }
+      }
+     }}
+     onFocus={() => syncPreviewTarget(opt.id)}
+     onBlur={() => {
+      if (previewOptionIdRef.current === opt.id) {
+       previewOptionIdRef.current = null;
+       setHoveredOptionId(cur => (cur === opt.id ? null : cur));
+      }
+     }}
+     data-tip={buildTipText({
+      title: opt.tipTitle,
+      tag: opt.tipTag,
+      lines: opt.tipLines,
+      note: opt.tipNote
+     })}
+     onClick={e => {
+      if (opt.disabled) {
+       e.preventDefault();
+       e.stopPropagation();
+       return;
+      }
+      syncPreviewTarget(opt.id);
+      opt.onSelect();
+     }}
+     onKeyDown={e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+       if (e.repeat || opt.disabled || previewOptionIdRef.current !== opt.id) {
+        e.preventDefault();
+        e.stopPropagation();
+       }
+      }
+     }}
+    >
+     <span class="ui3-theater-opt-line">
+      {bladeStyle && <kbd class="ui4-blade-hotkey">{idx + 1}</kbd>}
+      <span>{opt.dialogue}</span>
+     </span>
+     <span class={`ui3-theater-opt-badge tone-${opt.badgeTone ?? 'info'}`}>{opt.badgeText}</span>
+    </button>
+   );
+  });
 
  if (variant === 'cinematic') {
   return (
@@ -257,6 +356,12 @@ export function NegotiationTheater({
     role="dialog"
     aria-modal="true"
     aria-label={title ?? leftSpeakerName}
+    onFocusCapture={e => {
+     const target = e.target as HTMLElement | null;
+     if (target && target !== hostRef.current && !target.closest('.ui3-theater-opt')) {
+      syncPreviewTarget(null);
+     }
+    }}
     {...({ popover: 'manual' } as Record<string, string>)}
    >
     {backdropSrc && (
@@ -337,6 +442,11 @@ export function NegotiationTheater({
      {/* Right: Floating Skewed Brass Option Blades */}
      <div class="ui4-option-blades" role="group" aria-label={tr('对话应答选项', 'Dialogue choices')}>
       {renderOptionButtons(true)}
+      {disabledPreviewNote && (
+       <p class="ui4-theater-disabled-note" role="status">
+        {disabledPreviewNote}
+       </p>
+      )}
      </div>
     </div>
 
@@ -349,7 +459,19 @@ export function NegotiationTheater({
  }
 
  return (
-  <div class="ui3-theater-shell" data-theater-variant="embedded" data-mood={activeMood}>
+  <div
+   ref={hostRef}
+   tabIndex={-1}
+   class="ui3-theater-shell"
+   data-theater-variant="embedded"
+   data-mood={activeMood}
+   onFocusCapture={e => {
+    const target = e.target as HTMLElement | null;
+    if (target && target !== hostRef.current && !target.closest('.ui3-theater-opt')) {
+     syncPreviewTarget(null);
+    }
+   }}
+  >
    <div class="ui3-theater-stage">
     <img
      class="ui3-theater-backdrop"

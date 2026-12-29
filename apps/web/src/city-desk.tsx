@@ -600,6 +600,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                         options={defenseRows.map(({optionId,args,p})=>{
                             const s=p.signability;
                             const blockedOpt=locked||!p.legal||(optionId!=='written'&&s?.canSignNow===false);
+                            const canSignOpt=!locked&&p.legal&&Boolean(s?.canSignNow);
                             const optMood:'happy'|'focused'|'flustered'=
                                 !p.legal||s?.canSignNow===false||(s?.slackAfter??0)<0
                                     ?'flustered'
@@ -607,7 +608,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                                         ?'happy'
                                         :'focused';
                             const badge=s
-                                ?`${s.totalWP} WP · D ${signed(s.scoreDelta??0)}${s.canSignNow===false?' !':' ✓'}`
+                                ?`${s.totalWP} WP · D ${signed(s.scoreDelta??0)}${canSignOpt?' ✓':' ✕'}`
                                 :optionId==='written'?tr('维持原约','Keep terms'):'—';
                             return {
                                 id:optionId,

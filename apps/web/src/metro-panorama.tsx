@@ -256,7 +256,7 @@ export function MetroPanorama({
      return (
       <div
        key={org.orgId}
-       class={`ui3-landmark-node${primaryTender ? ' has-tender' : ''}${hotRival ? ' is-hot-rival' : ''}${warmNightLit ? ' is-warm-lit' : ''}`}
+       class={`ui3-landmark-node${primaryTender ? ' has-tender' : ''}${scout ? ' has-scout' : ''}${hotRival ? ' is-hot-rival' : ''}${warmNightLit ? ' is-warm-lit' : ''}`}
        style={{ left: `${pos.xPct}%`, top: `${pos.yPct}%` }}
       >
        {primaryTender && (

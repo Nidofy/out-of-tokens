@@ -41,6 +41,12 @@ type StudioHubProps={
 export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSwitchHub,onOpenMap,returnBanner,hideTabs,teaReady,onTeaBreak,previewActivity,finance}:StudioHubProps){
  const tr=(zh:string,en:string)=>english?en:zh;
  const p=view.campaign!,catalog=view.catalog!;
+ const blockRepeat=(e:KeyboardEvent)=>{
+  if((e.key==='Enter'||e.key===' ')&&e.repeat){
+   e.preventDefault();
+   e.stopPropagation();
+  }
+ };
  const life=(action:Extract<Command,{type:'campaign'}>['action'],id:string,target?:string)=>void send({type:'campaign',action,id,...(target?{target}:{})});
  const chapterTitles=[tr('开源车库联盟','Open-source garage'),tr('第一笔大订单','The first large order'),tr('模型更新之夜','Model release night'),tr('429危机','The 429 crisis'),tr('最后一个Token','The last token')];
  const [confirmProject,confirm]=useState('');
@@ -99,7 +105,13 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
        {unfinished&&confirmProject===unfinished.id&&<div class="ui2-inline-hint" role="alert">
          <p>{tr('《'+unfinished.title+'》尚未归档。过章后无法再推进，工具图纸仍可通过研发取得。',unfinished.titleEn+' is unfinished. Advancing closes this project. You can still research its tool.')}</p>
          <button onClick={()=>confirm('')}>{tr('留在本章','Stay here')}</button></div>}
-       <button class="primary" disabled={locked||!view.chapterGoal.ready} onClick={()=>unfinished&&confirmProject!==unfinished.id?confirm(unfinished.id):life('chapter','next')}>
+       <button class="primary" disabled={locked||!view.chapterGoal.ready}
+        data-tip={buildTipText({
+         title:p.chapter===1?tr('举行融资路演，进入第2章','Hold pitch and enter chapter 2'):tr('确认达成章节目标','Confirm chapter advancement'),
+         note:view.chapterGoal.ready?tr('确认晋级开启下一阶段','Advances studio to next chapter'):tr('请先达成上方全部章节要求','Complete all requirements above first')
+        })}
+        onKeyDown={blockRepeat}
+        onClick={()=>unfinished&&confirmProject!==unfinished.id?confirm(unfinished.id):life('chapter','next')}>
         {unfinished&&confirmProject===unfinished.id?tr('仍然过章','Advance anyway'):null}
         {!(unfinished&&confirmProject===unfinished.id)&&<>
         {p.chapter===1?tr('举行融资路演，进入第2章','Hold pitch and enter chapter 2'):tr('确认章节目标','Complete chapter goal')}</> }
@@ -167,7 +179,17 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
             :tr('伙伴忙碌中 · 稍后可办','Teammates busy right now');
         return (
          <>
-          <button class="primary" disabled={locked||!teaReady} title={teaPreview?.compactText} onClick={onTeaBreak}><Icon name="cup"/><span>{teaLabel}</span></button>
+          <button class="primary" disabled={locked||!teaReady}
+           data-tip={buildTipText({
+            title:tr('工坊全员下午茶','Studio tea break'),
+            tag:'¥80',
+            lines:[
+             tr('在场伙伴精力 +12 · 心情 +8 · 压力 -8','+12 Energy · +8 Mood · -8 Stress'),
+             teaPreview?.compactText??null
+            ]
+           })}
+           onKeyDown={blockRepeat}
+           onClick={onTeaBreak}><Icon name="cup"/><span>{teaLabel}</span></button>
           {teaPreview?.legal&&<small class="ui2-muted-note">{teaPreview.compactText}</small>}
          </>
         );
@@ -225,13 +247,28 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
         <img class="art-icon" src={financeArt('quota-pack')} alt=""/>
         <b>{tr('临购算力包 100T','Spot pack 100T')}</b>
         <small>{tr('即时到账 · 跨日不清空','Instant · Carries over')}</small>
-        <button class="primary" disabled={locked||view.cash<50} onClick={()=>void send({type:'buy',amount:100})}>{tr('购买 ¥50','Buy ¥50')}</button>
+        <button class="primary" disabled={locked||view.cash<50}
+         data-tip={buildTipText({
+          title:tr('临购算力包 100T','Spot pack 100T'),
+          tag:'¥50',
+          note:tr('即时补充 100T 备用云配额，跨日永久保留','Adds 100T reserve cloud tokens that carry over across days')
+         })}
+         onKeyDown={blockRepeat}
+         onClick={()=>void send({type:'buy',amount:100})}>{tr('购买 ¥50','Buy ¥50')}</button>
        </article>
        {[0,1,2].map(n=><article key={n} class="ui2-plan-card" data-active={p.subscription===n}>
         {n===0?<Icon name="chip"/>:<img class="art-icon" src={financeArt(n===2?'plan-pro':'plan-basic')} alt=""/>}
         <b>{tr('订阅方案','Plan')} {n}</b>
         <small>+{[0,120,300][n]} T/{tr('天','day')} · ¥{[0,120,420][n]}/{tr('周','wk')}</small>
-        <button aria-pressed={p.subscription===n} disabled={locked||p.subscription===n} onClick={()=>life('subscribe',String(n))}>{p.subscription===n?tr('当前生效','Active'):tr('切换方案','Switch')}</button>
+        <button aria-pressed={p.subscription===n} disabled={locked||p.subscription===n}
+         data-tip={buildTipText({
+          title:`${tr('订阅方案','Plan')} ${n}`,
+          tag:`¥${[0,120,420][n]}/${tr('周','wk')}`,
+          lines:[`+${[0,120,300][n]} T/${tr('天','day')}`],
+          note:tr('升级按本周剩余比例补差，周一自动续结','Upgrades pro-rate remaining week; settles Mondays')
+         })}
+         onKeyDown={blockRepeat}
+         onClick={()=>life('subscribe',String(n))}>{p.subscription===n?tr('当前生效','Active'):tr('切换方案','Switch')}</button>
        </article>)}
       </div>
      </section>
@@ -249,8 +286,22 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
        </div>
       </div>
       <div class="button-row">
-       <button disabled={locked||view.loan+1000>view.loanLimit} onClick={()=>void send({type:'loan',amount:1000})}>{tr('借入 ¥1000','Borrow ¥1000')}</button>
-       <button disabled={locked||view.loan<=0} onClick={()=>void send({type:'repay',amount:Math.min(1000,view.loan)})}>{tr('偿还','Repay')} ¥{Math.min(1000,view.loan)}</button>
+       <button disabled={locked||view.loan+1000>view.loanLimit}
+        data-tip={buildTipText({
+         title:tr('借入经营周转信贷','Borrow working loan'),
+         tag:'+¥1000',
+         note:tr('周息 5%，随周一账单计息，可随时归还','5% weekly interest billed Mondays; repayable anytime')
+        })}
+        onKeyDown={blockRepeat}
+        onClick={()=>void send({type:'loan',amount:1000})}>{tr('借入 ¥1000','Borrow ¥1000')}</button>
+       <button disabled={locked||view.loan<=0}
+        data-tip={buildTipText({
+         title:tr('偿还贷款本金','Repay loan principal'),
+         tag:`-¥${Math.min(1000,view.loan)}`,
+         note:tr('立即冲减在贷本金与后续周结利息','Reduces loan principal and upcoming Monday interest')
+        })}
+        onKeyDown={blockRepeat}
+        onClick={()=>void send({type:'repay',amount:Math.min(1000,view.loan)})}>{tr('偿还','Repay')} ¥{Math.min(1000,view.loan)}</button>
       </div>
      </section>
     </div>
@@ -259,29 +310,45 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
    {tab==='tech'&&(
     <div class="ui2-studio-tech">
      {p.studio&&<StudioPlanner view={view} send={send} english={english} locked={locked} openOffice={onOpenOffice}/>}
-     <section>
+     <section class="ui2-tech-section">
       <h4>{tr('算力与基础设施（家具扩展请在布置中调整）','Compute & infrastructure (furniture via Arrange office)')}</h4>
       <div class="ui2-hw-grid">
        {hardwareItems.map(([id,level])=>{
         const price=[600,1800,4500,10000,24000][level]??null;
+        const hwLabel=tr(({compute:'算力集群',storage:'高速存储',network:'园区网络',office:'办公空间'} as Record<string,string>)[id]!,({compute:'Compute cluster',storage:'Fast storage',network:'Campus network',office:'Office space'} as Record<string,string>)[id]??id);
         return <article class="ui2-card ui2-hw-card" key={id}>
          <div class="ui2-card-head">
           <img class="art-icon" src={`./art/upgrades/hardware-${id}.webp`} alt=""/>
           <div>
-           <b>{tr(({compute:'算力集群',storage:'高速存储',network:'园区网络',office:'办公空间'} as Record<string,string>)[id]!,id)}</b>
+           <b>{hwLabel}</b>
            <small>Lv.{level} / {catalog.maxHardware}</small>
           </div>
          </div>
          <PipTrack used={level} total={catalog.maxHardware} label={tr('升级进度','Level')}/>
-         <button class="primary" disabled={locked||level>=catalog.maxHardware||price===null||view.cash<price} onClick={()=>life('hardware',id)}>
-          {level>=catalog.maxHardware?tr('已达最高级','Max level'):`${tr('升级','Upgrade')} ¥${price}`}
+         <button
+          type="button"
+          class="primary"
+          disabled={locked||level>=catalog.maxHardware||price===null||view.cash<price}
+          data-tip={buildTipText({
+           title:`${hwLabel} · Lv.${level}${level<catalog.maxHardware?` -> Lv.${level+1}`:''}`,
+           tag:level>=catalog.maxHardware?tr('已满级','Max'):price!==null?`¥${price.toLocaleString('en-US')}`:undefined,
+           note:level>=catalog.maxHardware
+            ?tr('已达最高基础设施等级','Reached maximum infrastructure level')
+            :price!==null&&view.cash<price
+             ?tr(`现金不足 ¥${price.toLocaleString('en-US')}`,`Needs ¥${price.toLocaleString('en-US')} cash`)
+             :tr('点击升级基础设施并扣除对应现金','Upgrades studio infrastructure immediately')
+          })}
+          onKeyDown={blockRepeat}
+          onClick={()=>life('hardware',id)}
+         >
+          {level>=catalog.maxHardware?tr('已达最高级','Max level'):`${tr('升级','Upgrade')} ¥${price?.toLocaleString('en-US')}`}
          </button>
         </article>;
        })}
       </div>
      </section>
 
-     <section>
+     <section class="ui2-tech-section">
       <h4>{tr('软件模块与自动化研发','Software modules & tooling')}</h4>
       {catalog.software.length>0&&(()=>{
        const swById=new Map(catalog.software.map(u=>[u.id,u]));
@@ -295,20 +362,33 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
         memoDepth.set(id,d);
         return d;
        };
-       // Group by topological depth so prerequisite lines always flow left-to-right cleanly, with >=88px center spacing (0px overlap)
+       // Isotropic 1:1 pixel SVG coordinate space with top/bottom staggered labels (0 button overlap & 0 label overlap across all 5 viewports)
        const ordered=[...catalog.software].sort((a,b)=>depthOf(a.id)-depthOf(b.id));
        const cols=Math.max(2,Math.ceil(ordered.length/2));
-       const canvasMinWidth=Math.max(680,cols*88);
+       const colStep=136;
+       const padX=76;
+       const staggerX=44;
+       const canvasHeight=232;
+       const canvasWidth=Math.max(680,padX*2+(cols-1)*colStep+staggerX);
        const coords=Object.fromEntries(ordered.map((u,idx)=>{
         const col=Math.floor(idx/2);
-        const x=Math.round(7+(col/(cols-1))*86);
-        const y=idx%2===0?28:74;
-        return [u.id,{x,y}];
+        const isBottom=idx%2===1;
+        const x=padX+col*colStep+(isBottom?staggerX:0);
+        const y=isBottom?148:82;
+        return [u.id,{x,y,isBottom}];
        }));
        return (
         <div class="ui4-tech-constellation-scroll">
-         <div class="ui4-tech-constellation" style={{minWidth:`${canvasMinWidth}px`}} aria-label={tr('黄铜软件星轨图','Brass software constellation')}>
-          <svg class="ui4-constellation-rails" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+         <div
+          class="ui4-tech-constellation"
+          style={{width:`${canvasWidth}px`,minWidth:`${canvasWidth}px`,height:`${canvasHeight}px`}}
+          aria-label={tr('黄铜软件星轨图','Brass software constellation')}
+         >
+          <svg
+           class="ui4-constellation-rails"
+           viewBox={`0 0 ${canvasWidth} ${canvasHeight}`}
+           aria-hidden="true"
+          >
            {catalog.software.flatMap(u=>u.requires.map(req=>{
             const from=coords[req],to=coords[u.id];
             if(!from||!to)return null;
@@ -333,14 +413,13 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
             const canBuy=!locked&&!owned&&missingPre.length===0&&view.cash>=u.cost&&p.research>=u.research;
             const isSelected=selectedSwId===u.id;
             const fullName=english?u.nameEn:u.name;
-            const shortName=english?(fullName.split(/\s+/).slice(0,2).join(' ')):fullName.slice(0,5);
             const stateGlyph=owned?'✓':canBuy?'✦':'◇';
             return (
              <button
               key={u.id}
               type="button"
-              class={`ui4-constellation-node${owned?' is-owned':canBuy?' is-ready':' is-locked'}${isSelected?' is-selected':''}`}
-              style={{left:`${pt.x}%`,top:`${pt.y}%`}}
+              class={`ui4-constellation-node ${pt.isBottom?'is-row-bottom':'is-row-top'}${owned?' is-owned':canBuy?' is-ready':' is-locked'}${isSelected?' is-selected':''}`}
+              style={{left:`${pt.x}px`,top:`${pt.y}px`}}
               aria-label={`${fullName} (${owned?tr('已安装','Installed'):canBuy?tr('可研发','Available'):tr('待解锁','Locked')})`}
               aria-pressed={isSelected}
               data-sw-node={u.id}
@@ -352,16 +431,17 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
                ]:[tr('基础根节点 · 无前置依赖','Root module · No prerequisites')],
                note:tr('点击定位至下方研发卡确认详情（查看不扣费）','Click to inspect module card below without spending cash')
               })}
+              onKeyDown={blockRepeat}
               onClick={()=>{
                setSelectedSwId(u.id);
                const card=document.querySelector<HTMLElement>(`[data-sw-card="${u.id}"]`);
                card?.scrollIntoView?.({behavior:'smooth',block:'nearest'});
-               card?.querySelector<HTMLElement>('button:not(:disabled)')?.focus({preventScroll:true});
+               card?.focus({preventScroll:true});
               }}
              >
               <img src={resolveSoftwareIconArt(u.id)} alt=""/>
               <i class="ui4-node-state" aria-hidden="true">{stateGlyph}</i>
-              <span class="ui4-node-caption">{shortName}</span>
+              <span class="ui4-node-caption">{fullName}</span>
              </button>
             );
            })}
@@ -374,20 +454,47 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
        {catalog.software.map(u=>{
         const owned=p.software.includes(u.id),missingPre=u.requires.filter(req=>!p.software.includes(req)),rpShort=Math.max(0,u.research-p.research);
         const localizedRequires=u.requires.map(req=>{const sw=catalog.software.find(s=>s.id===req);return sw?(english?sw.nameEn:sw.name):req;});
-        return <article class={`ui2-card ui2-sw-card${selectedSwId===u.id?' is-highlighted':''}`} key={u.id} data-sw-card={u.id} data-owned={owned}>
+        const fullName=english?u.nameEn:u.name;
+        return <article
+         tabIndex={-1}
+         class={`ui2-card ui2-sw-card${selectedSwId===u.id?' is-highlighted':''}`}
+         key={u.id}
+         data-sw-card={u.id}
+         data-owned={owned}
+        >
          <div class="ui2-card-head">
           <img class="art-icon" src={resolveSoftwareIconArt(u.id)} alt=""/>
           <div>
-           <b>{english?u.nameEn:u.name}</b>
+           <b>{fullName}</b>
            <small>¥{u.cost} · {u.research} RP</small>
           </div>
          </div>
          <small class="ui2-muted-note">{localizedRequires.length?`${tr('前置','Requires')}: ${localizedRequires.join(' · ')}`:tr('无前置依赖','No prerequisites')}</small>
          <div class="ui2-sw-actions">
-          <button class={owned?'':'primary'} disabled={locked||owned||missingPre.length>0||view.cash<u.cost||p.research<u.research} onClick={()=>life('software',u.id)}>
+          <button
+           type="button"
+           class={owned?'':'primary'}
+           disabled={locked||owned||missingPre.length>0||view.cash<u.cost||p.research<u.research}
+           data-tip={buildTipText({
+            title:fullName,
+            tag:owned?tr('已安装','Installed'):`¥${u.cost} · ${u.research} RP`,
+            lines:[
+             localizedRequires.length?`${tr('前置模块','Requires')}: ${localizedRequires.join(' · ')}`:tr('基础模块 · 无前置依赖','Root module · No prerequisites')
+            ],
+            note:owned
+             ?tr('该模块已安装生效','Already installed and active')
+             :missingPre.length>0
+              ?tr('请先研发上方前置软件模块','Research prerequisite modules first')
+              :view.cash<u.cost||p.research<u.research
+               ?tr('当前现金或研发点不足','Insufficient cash or research points')
+               :tr('确认扣除资金与研发点永久安装','Spends cash & RP to permanently install module')
+           })}
+           onKeyDown={blockRepeat}
+           onClick={()=>life('software',u.id)}
+          >
            {owned?tr('已安装','Installed'):missingPre.length?tr('前置未满足','Prereq needed'):tr('研发安装','Research')}
           </button>
-          {!owned&&rpShort>0&&<button onClick={onOpenMap}><Icon name="map"/><span>{tr(`差 ${rpShort} RP · 图书馆`,`Need ${rpShort} RP`)}</span></button>}
+          {!owned&&rpShort>0&&<button type="button" onKeyDown={blockRepeat} onClick={onOpenMap}><Icon name="map"/><span>{tr(`差 ${rpShort} RP · 图书馆`,`Need ${rpShort} RP`)}</span></button>}
          </div>
         </article>;
        })}

@@ -21,8 +21,8 @@
  .m7-inspector span+span{padding-inline-start:0;border:0}
 }
 
-.m7-week,.m7-profile,.m7-equip,.m7-grid article{display:grid;gap:10px;min-width:0}
-.studio-app .m7-week{grid-column:1 / -1;font-size:14px;line-height:1.55;padding:16px;overflow-wrap:anywhere}
+.m7-week,.m7-profile,.m7-equip,.m7-grid article{display:grid;gap:10px;min-width:0;max-width:100%;box-sizing:border-box}
+.studio-app .m7-week{grid-column:1 / -1;width:100%;max-width:100%;min-width:0;box-sizing:border-box;font-size:14px;line-height:1.55;padding:16px;overflow-wrap:anywhere}
 .m7-week-title,.m7-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .m7-week-title b{font-size:18px;margin-inline-end:auto}
 .studio-app :is(.m7-week,.m7-profile) :is(button,select){min-height:44px;min-width:0;box-sizing:border-box;font-size:14px;max-width:100%;white-space:normal}
@@ -67,16 +67,16 @@
 .ui2-avatar-rail .m7-avatar[data-advanced=true]{box-shadow:0 0 0 2px #e2a63f}
 .m7-looks{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:4px 0}
 .studio-app .ui2-profile-stage .m7-looks small{color:#fff6e4;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
-.m7-looks button{background:#fff1d6;color:#402d28;border-radius:12px;font-weight:700;min-height:40px}
+.m7-looks button{background:#fff1d6;color:#402d28;border-radius:12px;font-weight:700;min-height:44px;font-size:12px}
 .m7-pawn{display:inline-block;vertical-align:middle;position:relative;width:56px;aspect-ratio:200/224;flex:none;filter:drop-shadow(0 2px 2px #120a2740)}
 .m7-round{display:block;position:absolute;left:16%;top:35.7143%;height:60.7143%;width:68%;background:#ffedd3;overflow:hidden;border-radius:50%;box-shadow:0 0 0 2px #fff5dd,0 3px 0 2px #634633}
 .m7-round img,.m7-pawn img.m7-topper{position:absolute;max-width:none;max-height:none;display:block}
 .m7-pawn img.m7-topper{width:64%;height:auto}
 .m7-pawn[data-advanced=true] .m7-round{box-shadow:0 0 0 2px #ffdf7c,0 3px 0 2px #724322}
 .m7-pawn>b{position:absolute;right:7%;bottom:0;color:#ffe787;text-shadow:0 1px 2px #51341c;font-size:16px}
-.m7-cut{position:relative;display:inline-grid;width:100px;height:53px;overflow:hidden;background:linear-gradient(125deg,#ffce82,#f6edcf 62%,#6ab7ac);clip-path:polygon(12% 0,100% 0,88% 100%,0 100%)}
+.m7-cut{position:relative;display:inline-grid;width:104px;height:54px;overflow:hidden;background:linear-gradient(125deg,#ffce82,#f6edcf 62%,#6ab7ac);clip-path:polygon(12% 0,100% 0,88% 100%,0 100%)}
 .m7-cut img{position:absolute;top:0;left:0;object-fit:cover;object-position:50% 11%;width:100%;height:100%;transform:scale(1.48);transform-origin:50% 32%}
-.m7-cut b{position:relative;align-self:end;background:#211829cf;color:#ffefce;padding:1px 5px;font-size:11px;text-align:center;font-weight:700;line-height:1.35}
+.m7-cut b{position:relative;align-self:end;background:#211829cf;color:#ffefce;padding:1px 5px;font-size:12px;text-align:center;font-weight:700;line-height:1.3}
 
 .m7-staff{display:grid;gap:10px;margin-block:10px;line-height:1.5;min-width:0}
 .m7-staff :is(h4,p){margin:0}
@@ -89,6 +89,10 @@
 .m7-person select{min-height:44px;max-width:88px}
 .m7-lesson{display:grid;gap:5px;padding:10px;border:1px solid var(--line);border-radius:10px}
 .m7-staff button{min-height:44px;white-space:normal}
+@media(max-width:679px){
+ .m7-equip .m7-person{grid-template-columns:40px minmax(0,1fr)}
+ .m7-equip .m7-person>.ui3-seg-pills{grid-column:1 / -1;flex-wrap:wrap;width:100%}
+}
 
 .studio-app .arena-chip{border:2px solid #deb468;background:#294843;color:#fff1ce;font-weight:700;box-shadow:0 3px 6px #261d1233}
 .studio-app .arena-invite{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;background:#284840;color:#fff6de;border:1px solid #c6a264;margin:0 0 12px;min-height:48px;text-align:start}
