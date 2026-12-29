@@ -139,7 +139,7 @@ export function loadMapleChibiRig(characterId: string): Promise<LoadedMapleChibi
   const response = await fetch(rigUrl);
   if (!response.ok) throw Error('CHIBI_RIG_HTTP_' + response.status);
   const data = (await response.json()) as MapleChibiRigData;
-  if (data.schemaVersion !== 2 || data.renderer !== 'maple-chibi') {
+  if ((data.schemaVersion !== 2 && data.schemaVersion !== 3) || data.renderer !== 'maple-chibi') {
    throw Error('CHIBI_RIG_SCHEMA_MISMATCH');
   }
   const base = `./art/chibi/characters/${characterId}/`;
@@ -153,7 +153,13 @@ export function loadMapleChibiRig(characterId: string): Promise<LoadedMapleChibi
    })
   );
 
-  const optionalKeys: readonly ChibiOptionalPoseKey[] = ['back_3q', 'react_front'];
+  const optionalKeys: readonly ChibiOptionalPoseKey[] = [
+   'back_3q',
+   'react_front',
+   'walk_b_3q',
+   'work_b_front',
+   'work_sip_front'
+  ];
   const optionalEntries = await Promise.all(
    optionalKeys.map(async key => {
     const spec = data.optionalPoses?.[key];

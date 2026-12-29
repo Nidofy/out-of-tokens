@@ -10,6 +10,13 @@ import {Icon} from './icons.js';
 import {GameGlyph} from './game-glyphs.js';
 import {officeErrors} from './experience-ui-copy.js';
 import {buildTipText,formatCalendarSlot} from './tooltip-copy.js';
+import {
+ FURNITURE_ERA_THEMES,
+ dispatchDecorTheme,
+ readEffectiveWardrobe,
+ useUi5WardrobeRevision,
+ type FurnitureEraTheme
+} from './ui5-domain-bridge.js';
 
 export function readableSlotLabel(slot:string,english:boolean):string{
  const match=/^(work|meeting|lounge|server)-(\d+)$/.exec(slot);
@@ -19,7 +26,9 @@ export function readableSlotLabel(slot:string,english:boolean):string{
 }
 
 export function OfficeEditor({view,session,english,send,onPreview,close}:{view:GameView;session:GameSession;english:boolean;send:(c:ReturnType<typeof officeCommand>)=>Promise<boolean>;onPreview:(items:Furniture[],camera:OfficeFocus)=>void;close:()=>void}){
+ useUi5WardrobeRevision();
  const original=view.office!,tr=(zh:string,en:string)=>english?en:zh;
+ const activeEraSetting=readEffectiveWardrobe(view).furnitureEra;
  const [items,setItems]=useState(()=>original.items.map(i=>({...i})));
  const [selected,setSelected]=useState(original.items[0]?.id??'');
  const [drawerTab,setDrawerTab]=useState<'owned'|'catalog'>('owned');
@@ -66,6 +75,25 @@ export function OfficeEditor({view,session,english,send,onPreview,close}:{view:G
     <div class="office-plan-toolbar">
      <button type="button" onClick={()=>preset(false)}>{tr('标准预设','Standard')}</button>
      <button type="button" onClick={()=>preset(true)}>{tr('镜像预设','Mirrored')}</button>
+     {FURNITURE_ERA_THEMES.map(era=>{
+      const eraLabel=({
+       auto:tr('时代:自动','Era:Auto'),
+       garage:tr('车库原木','Garage'),
+       studio:tr('胡桃黄铜','Walnut'),
+       agi:tr('AGI全息','AGI')
+      } as Record<FurnitureEraTheme,string>)[era];
+      return (
+       <button
+        key={era}
+        type="button"
+        data-era-theme={era}
+        aria-pressed={activeEraSetting===era}
+        onClick={()=>void dispatchDecorTheme(view,cmd=>send(cmd as ReturnType<typeof officeCommand>),{era})}
+       >
+        {eraLabel}
+       </button>
+      );
+     })}
     </div>
     <svg viewBox={`${-cam.x/cam.scale} ${-cam.y/cam.scale} ${viewport.width/cam.scale} ${viewport.height/cam.scale}`} role="group" aria-label={tr('办公室平面图','Office layout map')}>
      {original.slots.map(slot=>{

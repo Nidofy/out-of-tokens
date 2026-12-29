@@ -11,6 +11,7 @@ export interface ResolveActorBrainInput {
  deskSeated: boolean;
  walking: boolean;
  walkingBack?: boolean;
+ pairedSocialRole?: 'lead' | 'reply' | null;
  reaction: Expression;
  overloaded: boolean;
  poiKind: PoiKind;
@@ -165,7 +166,7 @@ export function resolveActorBrain(input: ResolveActorBrainInput): ActorBrainStat
   return {
    macroState,
    subAction: 'celebrate',
-   poseKey: 'stand_3q',
+   poseKey: 'react_front',
    primaryFx: 'emote-excited',
    secondaryFx: 'emote-heart',
    particleFx: null
@@ -191,12 +192,14 @@ export function resolveActorBrain(input: ResolveActorBrainInput): ActorBrainStat
    particleFx: poiKind === 'whiteboard' ? 'prop-doc_page' : 'prop-code_bit'
   };
  }
- if (poiKind === 'social') {
+ if (poiKind === 'social' || input.pairedSocialRole) {
+  const turnBeat = Math.floor(elapsed / 2.2) % 2;
+  const isSpeaker = input.pairedSocialRole === 'lead' ? turnBeat === 0 : input.pairedSocialRole === 'reply' ? turnBeat === 1 : roll < 55;
   return {
    macroState,
    subAction: 'social',
    poseKey: 'stand_3q',
-   primaryFx: roll < 55 ? 'emote-heart' : 'emote-spark',
+   primaryFx: isSpeaker ? (zone === 'meeting' ? 'emote-spark' : 'prop-coffee_cup') : 'emote-heart',
    secondaryFx: null,
    particleFx: null
   };

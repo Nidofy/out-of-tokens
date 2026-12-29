@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import type { GameView } from 'oot-platform';
 import { rigId } from './art/appearance.js';
+import { CharacterStageActor } from './art/character-stage-actor.js';
 import {
  isFlagshipVersion,
  resolveCharacterStageArt,
@@ -269,14 +270,23 @@ export function NegotiationTheater({
   };
  }, [variant]);
 
+ const clientMoodBadge =
+  activeMood === 'happy'
+   ? '✓'
+   : activeMood === 'flustered'
+     ? '!'
+     : '◈';
+
  const renderClientEmblem = () =>
   leftAvatarSrc ? (
-   <div class="ui3-theater-client-frame" data-tip={leftTip}>
+   <div class="ui3-theater-client-frame ui5-client-reactive" data-client-mood={activeMood} data-tip={leftTip}>
     <img src={leftAvatarSrc} alt="" />
+    <span class={`ui5-client-mood-chip is-${activeMood}`} aria-hidden="true">{clientMoodBadge}</span>
    </div>
   ) : leftEmblem ? (
-   <div class="ui3-theater-client-frame is-emblem" data-tip={leftTip}>
+   <div class="ui3-theater-client-frame is-emblem ui5-client-reactive" data-client-mood={activeMood} data-tip={leftTip}>
     <GameGlyph name={leftEmblem} size={44} />
+    <span class={`ui5-client-mood-chip is-${activeMood}`} aria-hidden="true">{clientMoodBadge}</span>
    </div>
   ) : null;
 
@@ -431,7 +441,15 @@ export function NegotiationTheater({
          tag: tr('助阵搭档', 'Co-speaker')
         })}
        >
-        <img src={partnerStage.src} alt={names[validPartnerId] ?? validPartnerId} />
+        <CharacterStageActor
+         view={view}
+         characterId={validPartnerId}
+         portraitSrc={partnerStage.src}
+         tier={partnerStage.tier}
+         emotion={activeMood}
+         speakingKey={hoveredOptionId}
+         alt={names[validPartnerId] ?? validPartnerId}
+        />
        </div>
       )}
       <div
@@ -441,7 +459,15 @@ export function NegotiationTheater({
         tag: activeMoodLabel
        })}
       >
-       <img src={primaryStage.src} alt={names[primaryActorId] ?? primaryActorId} />
+       <CharacterStageActor
+        view={view}
+        characterId={primaryActorId}
+        portraitSrc={primaryStage.src}
+        tier={primaryStage.tier}
+        emotion={activeMood}
+        speakingKey={hoveredOptionId ?? leftPromptText.slice(0, 16)}
+        alt={names[primaryActorId] ?? primaryActorId}
+       />
        <div class="ui3-theater-mood-pill ui4-cinematic-mood-pill">
         <img src={resolveExpressionAvatarArt(primaryRig, activeMood)} alt="" />
         <span>{activeMoodLabel}</span>
@@ -524,7 +550,15 @@ export function NegotiationTheater({
         tag: tr('助阵搭档', 'Co-speaker')
        })}
       >
-       <img src={partnerStage.src} alt={names[validPartnerId] ?? validPartnerId} />
+       <CharacterStageActor
+        view={view}
+        characterId={validPartnerId}
+        portraitSrc={partnerStage.src}
+        tier={partnerStage.tier}
+        emotion={activeMood}
+        speakingKey={hoveredOptionId}
+        alt={names[validPartnerId] ?? validPartnerId}
+       />
       </div>
      )}
      <div
@@ -534,7 +568,15 @@ export function NegotiationTheater({
        tag: activeMoodLabel
       })}
      >
-      <img src={primaryStage.src} alt={names[primaryActorId] ?? primaryActorId} />
+      <CharacterStageActor
+       view={view}
+       characterId={primaryActorId}
+       portraitSrc={primaryStage.src}
+       tier={primaryStage.tier}
+       emotion={activeMood}
+       speakingKey={hoveredOptionId ?? leftPromptText.slice(0, 16)}
+       alt={names[primaryActorId] ?? primaryActorId}
+      />
       <div class="ui3-theater-mood-pill">
        <img src={resolveExpressionAvatarArt(primaryRig, activeMood)} alt="" />
        <span>{activeMoodLabel}</span>

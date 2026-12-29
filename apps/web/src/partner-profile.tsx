@@ -22,6 +22,7 @@ import {sceneText,skillText} from './ui-labels.js';
 import {partnerAvailability} from './partner-state.js';
 import {AppearanceStrip} from './appearance-strip.js';
 import {rigId,appearanceId} from './art/appearance.js';
+import {CharacterStageActor} from './art/character-stage-actor.js';
 import {castIds} from './studio-ui.js';
 import {Icon} from './icons.js';
 import {GameGlyph} from './game-glyphs.js';
@@ -218,15 +219,26 @@ export function PartnerProfile(props:Props){
       </div>
      )}
 
-     <div class="ui2-stage-art" data-appearance={appearanceId(view,characterId)} data-art-tier={stageVisual.tier} data-inverted={inverted} data-locked-silhouette={silhouetteLock}>
-      <img key={stageArtSrc} src={stageArtSrc} alt=""/>
+     <CharacterStageActor
+      view={view}
+      characterId={characterId}
+      portraitSrc={stageArtSrc}
+      tier={stageVisual.tier}
+      emotion={!actor?'default':actor.energy<35?'flustered':actor.mood>=72?'happy':'focused'}
+      speakingKey={`${characterId}:${activeTab}:${v.id}`}
+      inverted={inverted}
+      lockedSilhouette={silhouetteLock}
+      className="ui2-stage-art ui5-stage-actor"
+      dataAppearance={appearanceId(view,characterId)}
+      dataArtTier={stageVisual.tier}
+     >
       {silhouetteLock&&(
        <div class="ui2-silhouette-lock">
         <Icon name="lock"/>
         <small>{stageBId?tr('研发并切换高阶版本解锁','Research & equip advanced version'):tr('好感 60 或首段故事觉醒','Affinity 60 or first story')}</small>
        </div>
       )}
-     </div>
+     </CharacterStageActor>
 
      <div class="ui2-stage-meta">
       <div class="ui2-stage-title">

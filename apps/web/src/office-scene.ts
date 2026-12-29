@@ -23,6 +23,7 @@ import {sceneArt} from './studio-ui.js';
 import {stepDampedCamera} from './ui2-logic.js';
 import type {CameraTargetValues} from './ui2-logic.js';
 import {fnvHash} from './living-adapter.js';
+import {drawDeskTrinketPixi} from './art/desk-trinkets.js';
 import {
  peekActorDrag,
  publishWorkstationScreenAnchors,
@@ -30,6 +31,13 @@ import {
  subscribeWorkstationSitBounce,
  type WorkstationScreenAnchor
 } from './office-drag-dispatch.js';
+import {
+ extractEarnedTrophies,
+ resolveActorAccessory,
+ resolveActorOutfitSeries,
+ resolveEffectiveFurnitureEra,
+ subscribeUi5Wardrobe
+} from './ui5-domain-bridge.js';
 import {playFoley,readAudioPrefs} from './audio-foley.js';
 import {decorPropArt} from './furniture-art.js';
 import {
@@ -72,6 +80,50 @@ export interface SceneWalkerSpawnState extends WorkstationMotionState {
 }
 
 const WORK_DESK_KINDS=new Set(['basic','standard','dual-coder','focus-pod','ergo-creative']);
+
+const decorTapListeners=new Set<(decorId:string)=>void>();
+export function subscribeWorkshopDecorTap(fn:(decorId:string)=>void):()=>void{
+ decorTapListeners.add(fn);
+ return ()=>{decorTapListeners.delete(fn);};
+}
+
+/**
+ * UI 5.0 2.5D Three-Layer Depth Parallax Transform Solver (`0.85× / 1.00× / 1.14×`).
+ * Under `?motion=still` (or `prefers-reduced-motion: reduce`), parallax differential locks to `1.00×`
+ * so zero differential drift occurs while preserving full scene legibility.
+ */
+export function computeWorkshopParallaxTransforms(
+ cam:{x:number;y:number;scale:number},
+ still:boolean,
+ chapter=0
+){
+ const centerOffsetX=cam.x;
+ const centerOffsetY=cam.y;
+ const backFactor=still?1.0:0.85;
+ const foreFactor=still?1.0:1.14;
+ const polishedFloor=chapter>=2;
+ return {
+  back:{
+   factor:backFactor,
+   x:Math.round(centerOffsetX*backFactor*100)/100,
+   y:Math.round(centerOffsetY*backFactor*100)/100,
+   scale:cam.scale
+  },
+  mid:{
+   factor:1.0,
+   x:cam.x,
+   y:cam.y,
+   scale:cam.scale
+  },
+  fore:{
+   factor:foreFactor,
+   x:Math.round(centerOffsetX*foreFactor*100)/100,
+   y:Math.round(centerOffsetY*foreFactor*100)/100,
+   scale:cam.scale
+  },
+  planarReflectionAlpha:polishedFloor?0.11:0
+ };
+}
 
 export function parseThemeHexColor(hex:string|undefined,fallback=0xd4a359):number{
  if(!hex||!/^#[0-9a-fA-F]{6}$/.test(hex))return fallback;
@@ -305,19 +357,36 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  }
  const app=new Application();await app.init({resizeTo:host,backgroundAlpha:0,antialias:true,resolution:Math.min(devicePixelRatio||1,2),autoDensity:true,preference:'webgl'});host.appendChild(app.canvas);app.canvas.setAttribute('aria-hidden','true');app.canvas.style.touchAction='none';
  const world=new Container(),labels=new Container();
+ const backParallaxContainer=new Container(),foreParallaxContainer=new Container();
+ const skyboxGfx=new Graphics(),foreDecorGfx=new Graphics();
+ const contactAoLayer=new Graphics(),planarReflectionLayer=new Graphics(),curioShelfLayer=new Graphics(),deskTrinketLayer=new Graphics();
  const synergyLayer=new Graphics(),highlightRing=new Graphics(),pulseRing=new Graphics();
  const seasonParticleLayer=new Graphics(),monitorLightLayer=new Graphics(),ambientLightLayer=new Graphics();
+ backParallaxContainer.eventMode='none';
+ foreParallaxContainer.eventMode='none';
+ skyboxGfx.eventMode='none';
+ foreDecorGfx.eventMode='none';
+ backParallaxContainer.addChild(skyboxGfx);
+ foreParallaxContainer.addChild(foreDecorGfx);
  world.sortableChildren=true;
- synergyLayer.zIndex=8;
+ contactAoLayer.zIndex=4;
+ planarReflectionLayer.zIndex=6;
+ curioShelfLayer.zIndex=10;
+ synergyLayer.zIndex=11;
  highlightRing.zIndex=12;
  monitorLightLayer.zIndex=14;
  seasonParticleLayer.zIndex=16;
+ deskTrinketLayer.zIndex=1850;
  ambientLightLayer.zIndex=2400;
+ contactAoLayer.eventMode='none';
+ planarReflectionLayer.eventMode='none';
+ curioShelfLayer.eventMode='none';
+ deskTrinketLayer.eventMode='none';
  seasonParticleLayer.eventMode='none';
  monitorLightLayer.eventMode='none';
  ambientLightLayer.eventMode='none';
- world.addChild(synergyLayer,highlightRing,pulseRing,seasonParticleLayer,monitorLightLayer,ambientLightLayer);
- app.stage.addChild(world,labels);
+ world.addChild(contactAoLayer,planarReflectionLayer,curioShelfLayer,synergyLayer,highlightRing,pulseRing,seasonParticleLayer,monitorLightLayer,deskTrinketLayer,ambientLightLayer);
+ app.stage.addChild(backParallaxContainer,world,foreParallaxContainer,labels);
 
  let latest:GameView|undefined,latestCapacity:Readonly<Record<string,CapacityExplanation>>|undefined,english=false,dead=false,paused=false,elapsed=0,zone:CameraZone='overview',zoom=1,pan:CameraPan=defaultCameraPan,size='',layout=false,lastScene='',layoutFocus:OfficeFocus=null,drawerOpen=false,highlightActorId:string|null=null,radialActorId:string|null=null,alwaysShowNameplates=false,pointerHoveredActorId:string|null=null,altPeek=false,gestureMoved=false,suppressTapUntil=0,pinchDist=0;
  let camDisplay:CameraTargetValues|null=null,camBypass=true,syncedOnce=false,syncQueued=false,pulseTimer=0,pulseTarget:{x:number;y:number}|null=null,lastAnchorEmit=0,anchorDirty=true,lastStageMetaKey='';
@@ -343,6 +412,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
      const prop=new ClickableDecorProp(spec,tex,fxBundle,tapped=>{
       if(gestureMoved||performance.now()<suppressTapUntil)return false;
       playFoley(tapped.foley,readAudioPrefs().sfx);
+      for(const fn of decorTapListeners)fn(tapped.id);
       return true;
      });
      prop.root.visible=(latest?.campaign?.scene??'workshop')===scene;
@@ -609,11 +679,150 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  }
 
  const presentCamera=createCameraPresenter(values=>{
-  world.position.set(values.x,values.y);world.scale.set(values.scale);
+  const stillNow=isSceneStill();
+  const chapterNow=latest?.campaign?.chapter??0;
+  const p25d=computeWorkshopParallaxTransforms(values,stillNow,chapterNow);
+  backParallaxContainer.position.set(p25d.back.x,p25d.back.y);
+  backParallaxContainer.scale.set(p25d.back.scale);
+  world.position.set(p25d.mid.x,p25d.mid.y);
+  world.scale.set(p25d.mid.scale);
+  foreParallaxContainer.position.set(p25d.fore.x,p25d.fore.y);
+  foreParallaxContainer.scale.set(p25d.fore.scale);
   host.style.backgroundSize=`${1920*values.scale}px ${1080*values.scale}px`;
   host.style.backgroundPosition=`${values.x}px ${values.y}px`;
   host.style.backgroundRepeat='no-repeat';
  });
+
+ function draw25DDioramaLayers(v:GameView,scene:string,chapter:number,still:boolean){
+  skyboxGfx.clear();
+  contactAoLayer.clear();
+  planarReflectionLayer.clear();
+  curioShelfLayer.clear();
+  deskTrinketLayer.clear();
+  foreDecorGfx.clear();
+  if(scene!=='workshop'||layout)return;
+
+  const period=v.absoluteSlot%4;
+  const era=resolveEffectiveFurnitureEra(v);
+
+  // 1. L-Back (0.85x): 4-Period Window Skybox Skyline Glow
+  const skyColor=
+   period===0?0xbae6fd
+   :period===1?0xfde68a
+   :period===2?0xfda4af
+   :0x1e293b;
+  const horizonColor=
+   period===0?0xfef3c7
+   :period===1?0xfbbf24
+   :period===2?0x818cf8
+   :0x38bdf8;
+  for(const wx of [220,620,1020]){
+   skyboxGfx
+    .roundRect(wx,52,250,136,12)
+    .fill({color:skyColor,alpha:period>=2?0.22:0.16})
+    .roundRect(wx+8,136,234,44,6)
+    .fill({color:horizonColor,alpha:0.15});
+   // Distant city skyline silhouette inside window
+   skyboxGfx
+    .rect(wx+22,126,28,54)
+    .rect(wx+58,112,34,68)
+    .rect(wx+102,132,26,48)
+    .rect(wx+144,104,38,76)
+    .rect(wx+190,122,30,58)
+    .fill({color:period>=2?0x0f172a:0x785c38,alpha:0.16});
+  }
+
+  // 2. Back-Wall Dynamic 5-Trophy & Souvenir Curio Shelf (博古架)
+  const trophies=extractEarnedTrophies(v);
+  const allCups=['bridge','tron','soccer','tactics','boss'] as const;
+  const shelfX=1335,shelfY=214,shelfW=264,shelfH=86;
+  curioShelfLayer
+   .roundRect(shelfX,shelfY,shelfW,shelfH,8)
+   .fill({color:0x2b1c12,alpha:0.86})
+   .stroke({color:0xc89b54,width:2,alpha:0.85})
+   .moveTo(shelfX+8,shelfY+46)
+   .lineTo(shelfX+shelfW-8,shelfY+46)
+   .stroke({color:0x8c6239,width:2});
+  allCups.forEach((cupId,idx)=>{
+   const cx=shelfX+30+idx*46;
+   const cy=shelfY+32;
+   const earned=trophies.earnedCups.includes(cupId);
+   if(earned){
+    curioShelfLayer
+     .rect(cx-6,cy+6,12,4).fill(0x78350f)
+     .moveTo(cx,cy+6).lineTo(cx,cy+1).stroke({color:0xf59e0b,width:2.4})
+     .poly([cx-8,cy-9,cx+8,cy-9,cx+5,cy+1,cx-5,cy+1]).fill(0xfbbf24)
+     .stroke({color:0xfef3c7,width:1});
+   }else{
+    curioShelfLayer
+     .rect(cx-5,cy+6,10,3).fill({color:0x57412d,alpha:0.55})
+     .poly([cx-6,cy-7,cx+6,cy-7,cx+4,cy+1,cx-4,cy+1]).fill({color:0x57412d,alpha:0.35});
+   }
+  });
+  if(trophies.hasAurora){
+   curioShelfLayer.roundRect(shelfX+24,shelfY+56,22,20,4).fill(0x38bdf8).stroke({color:0xfde047,width:1.5});
+  }
+  if(trophies.hasIronBasin){
+   curioShelfLayer.ellipse(shelfX+72,shelfY+68,12,6).fill(0x94a3b8).stroke({color:0x475569,width:1.2});
+  }
+
+  // 3. L-Mid (1.00x): Dual-Layer Contact AO, Polished Floor 11% Reflections, Era Accents & 26 Desk Trinkets
+  const items=(v.office?.items??[]).filter(i=>!!i.slot);
+  const reflectionAlpha=(chapter>=2||era!=='garage')?0.11:0;
+  const actorByItemId=new Map<string,string>();
+  const actorBySlot=new Map<string,string>();
+  for(const [aid,rel] of Object.entries(v.campaign?.relations??{})){
+   if(rel?.preferredSlot)actorBySlot.set(rel.preferredSlot,aid);
+  }
+  for(const [aid,res] of Object.entries(v.office?.reservations??{})){
+   actorByItemId.set(res.item,aid);
+  }
+
+  for(const item of items){
+   const pt=slotPoint(item.slot!,chapter);
+   // Outer soft penumbra + inner tight contact AO
+   contactAoLayer
+    .ellipse(pt.x,pt.y+6,112,26)
+    .fill({color:0x1c120a,alpha:0.10})
+    .ellipse(pt.x,pt.y+4,78,15)
+    .fill({color:0x140c06,alpha:0.20});
+
+   if(era==='agi'&&WORK_DESK_KINDS.has(item.kind)){
+    contactAoLayer
+     .ellipse(pt.x,pt.y+5,88,18)
+     .stroke({color:0x38bdf8,width:1.6,alpha:0.32});
+   }
+
+   // Polished floor 11% soft planar reflection pool
+   if(reflectionAlpha>0){
+    const reflColor=era==='agi'?0xbae6fd:era==='studio'?0xfde68a:0xe7d5b8;
+    planarReflectionLayer
+     .ellipse(pt.x,pt.y+28,74,22)
+     .fill({color:reflColor,alpha:reflectionAlpha});
+   }
+
+   // 26 Character-signature soul trinket on pinned or reserved workstation corner
+   if(WORK_DESK_KINDS.has(item.kind)){
+    const ownerId=actorByItemId.get(item.id)??actorBySlot.get(item.slot!);
+    if(ownerId){
+     drawDeskTrinketPixi(deskTrinketLayer,ownerId,pt.x+56,pt.y-52);
+    }
+   }
+  }
+
+  // 4. L-Fore (1.14x): Foreground Out-of-Focus Pendant Lamps & Botanical Monstera Frame
+  for(const lx of [340,960,1540]){
+   foreDecorGfx
+    .moveTo(lx,-20).lineTo(lx,26).stroke({color:0x26170c,width:3,alpha:0.42})
+    .poly([lx-34,48,lx+34,48,lx+18,24,lx-18,24]).fill({color:0x3b2415,alpha:0.46})
+    .ellipse(lx,52,44,14).fill({color:0xfde68a,alpha:still?0.10:0.15});
+  }
+  // Soft foreground corner foliage silhouettes
+  foreDecorGfx
+   .ellipse(24,990,88,46).fill({color:0x14532d,alpha:0.18})
+   .ellipse(68,1030,72,38).fill({color:0x166534,alpha:0.16})
+   .ellipse(1896,995,92,48).fill({color:0x14532d,alpha:0.18});
+ }
 
  function isSceneStill(){
   if(Number.isFinite(fixed))return true;
@@ -645,6 +854,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   ensureNav(scene,chapter,items);
   ensureSceneDecor(scene);
   const curAnimTime=Number.isFinite(fixed)?fixed:elapsed;
+  draw25DDioramaLayers(v,scene,chapter,still);
   drawSynergyFloor(v,scene,chapter,curAnimTime,still);
   drawAtmosphereLayers(v,scene,curAnimTime,still);
   for(const entry of decorProps.values())entry.prop.root.visible=entry.scene===scene;
@@ -908,13 +1118,38 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
     }
     if(w.poiKind==='coffee'&&w.path.length===0)coffeeActive=true;
     const reaction=reactionFor(latest,w.id,overloaded);
-    const brain=resolveActorBrain({view:latest,actorId:w.id,activity:w.activity,zone:w.zone,deskSeated,walking:step.walking,walkingBack:w.walkingBack,reaction,overloaded,poiKind:w.poiKind,elapsed:animTime,still});
+    let pairedSocialRole:'lead'|'reply'|null=null;
+    if(!step.walking&&!deskSeated&&(w.zone==='meeting'||w.poiKind==='coffee'||w.poiKind==='whiteboard'||w.poiKind==='social')){
+     const peer=[...walkers.values()].find(o=>o.id!==w.id&&o.root.visible&&Math.hypot(o.x-w.x,o.y-w.y)<172);
+     if(peer){
+      pairedSocialRole=w.id<peer.id?'lead':'reply';
+      if(!still&&w.poiKind==='social')w.facing=peer.x>=w.x?'right':'left';
+     }
+    }
+    const brain=resolveActorBrain({view:latest,actorId:w.id,activity:w.activity,zone:w.zone,deskSeated,walking:step.walking,walkingBack:w.walkingBack,pairedSocialRole,reaction,overloaded,poiKind:w.poiKind,elapsed:animTime,still});
     if(!still&&ms>0&&brain.primaryFx&&brain.primaryFx!==w.lastPrimaryFx&&['emote-excited','emote-heart','emote-alert','emote-spark'].includes(brain.primaryFx)){
      playFoley('emote',readAudioPrefs().sfx);
     }
     w.lastPrimaryFx=brain.primaryFx;
     if(atBoard&&objects.get(reservedItem??'')?.kind==='arch-board')brain.poseKey='stand_3q';
-    w.rig.update({elapsed:animTime,dtMs:ms,height:w.height,sitOffset:sit,deskSeated,walking:step.walking,walkingBack:w.walkingBack,facing:w.facing,activity:w.activity,reaction,brain,still});
+    const draggedNow=peekActorDrag()?.actorId===w.id;
+    w.rig.update({
+     elapsed:animTime,
+     dtMs:ms,
+     height:w.height,
+     sitOffset:sit,
+     deskSeated,
+     walking:step.walking,
+     walkingBack:w.walkingBack,
+     pickedUp:draggedNow,
+     accessoryId:resolveActorAccessory(latest,w.id),
+     outfitSeries:resolveActorOutfitSeries(latest,w.id),
+     facing:w.facing,
+     activity:w.activity,
+     reaction,
+     brain,
+     still
+    });
    }
    if(actorOutsideFrame(w.x,w.y,w.height+(deskSeated?48:0),activeCam.scale,targetCam,app.screen.width,app.screen.height,atBoard?40:48))outside.push(w.id);
 
@@ -940,9 +1175,11 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    w.badge.visible=!layout&&w.badge.alpha>0.02&&w.root.visible&&w.root.renderable&&w.badge.x-w.badge.width/2>=targetCam.clip.x&&w.badge.x+w.badge.width/2<=targetCam.clip.x+targetCam.clip.width;
   }
 
-  // Layer 2: Nighttime differential desk monitor rim-lights & unoccupied desk power-off dimming
+  // Layer 2: Nighttime differential desk monitor rim-lights, era material tints & unoccupied desk power-off dimming
   monitorLightLayer.clear();
-  const baseFurnTint=furnitureTintFor(night);
+  const activeEra=resolveEffectiveFurnitureEra(latest);
+  const eraTintBase=activeEra==='agi'?0xf4f9ff:activeEra==='garage'?0xfff5e4:0xffffff;
+  const baseFurnTint=night?furnitureTintFor(true):eraTintBase;
   const legacyFurn=isLegacyFurnitureFallbackActive();
   const serverLoad=resolveServerLoadLevel(latest,anyOverloaded);
   for(const [id,obj] of objects){
@@ -1109,6 +1346,9 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  document.addEventListener('visibilitychange',syncTicker,sig);
  app.renderer.on('resize',()=>{if(paused)queueSync();});
  app.canvas.addEventListener('webglcontextrestored',()=>{if(paused)queueSync();},sig);
+ const unsubWardrobe=subscribeUi5Wardrobe(()=>{
+  if(!dead)queueSync();
+ });
  const unsubSitBounce=subscribeWorkstationSitBounce((slot,droppedId)=>{
   if(dead)return;
   for(const obj of objects.values()){
@@ -1159,6 +1399,6 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    syncedOnce=true;
    sync();
   },
-  destroy(){dead=true;unsubSitBounce();publishWorkstationScreenAnchors([]);inputAbort.abort();decorProps.clear();background.destroy();app.destroy(true,{children:true});}
+  destroy(){dead=true;unsubWardrobe();unsubSitBounce();publishWorkstationScreenAnchors([]);inputAbort.abort();decorProps.clear();background.destroy();app.destroy(true,{children:true});}
  };
 }

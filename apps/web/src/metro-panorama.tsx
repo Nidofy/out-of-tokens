@@ -122,6 +122,7 @@ export function MetroPanorama({
 
     {/* Jade Canal meandering between Old Street (west bank) and Cloud Valley / Maker Alley (east bank) */}
     <path
+     id="ui5-jade-canal-route"
      d="M 410 -10 C 375 110, 445 215, 395 315 C 350 405, 290 465, 245 535"
      fill="none"
      stroke="url(#metroCanal)"
@@ -129,12 +130,25 @@ export function MetroPanorama({
      stroke-linecap="round"
     />
     <path
+     class="ui5-canal-ripples"
      d="M 410 -10 C 375 110, 445 215, 395 315 C 350 405, 290 465, 245 535"
      fill="none"
-     stroke="rgba(255,250,238,0.42)"
+     stroke="rgba(255,250,238,0.46)"
      stroke-width="3"
      stroke-dasharray="18 14"
     />
+    {/* UI 5.0 Animated Jade Canal Awning Boats */}
+    <g class="ui5-canal-boat is-boat-a">
+     <ellipse cx="404" cy="126" rx="14" ry="5.5" fill="rgba(255,252,240,0.34)" />
+     <polygon points="391,124 417,124 413,130 395,130" fill="#6b4226" stroke="#3b2314" stroke-width="1.2" />
+     <rect x="397" y="118" width="13" height="6" rx="2" fill="#e7cfa8" stroke="#3b2314" stroke-width="1" />
+     <circle cx="412" cy="122" r="2" fill="#fbbf24" />
+    </g>
+    <g class="ui5-canal-boat is-boat-b">
+     <ellipse cx="332" cy="414" rx="13" ry="5" fill="rgba(255,252,240,0.32)" />
+     <polygon points="320,412 344,412 340,418 324,418" fill="#5c3a21" stroke="#3b2314" stroke-width="1.2" />
+     <rect x="326" y="406" width="11" height="6" rx="2" fill="#f3e3c6" stroke="#3b2314" stroke-width="1" />
+    </g>
 
     {/* Cobble & avenue road network + two arched stone canal bridges */}
     <path
@@ -277,7 +291,9 @@ export function MetroPanorama({
        )}
 
        {hotRival && (
-        <span class="ui3-chimney-smoke" aria-hidden="true">
+        <span class="ui3-chimney-smoke ui5-chimney-steam" aria-hidden="true">
+         <i class="ui5-steam-puff is-p1" />
+         <i class="ui5-steam-puff is-p2" />
          <GameGlyph name="smoke" size={16} />
         </span>
        )}
