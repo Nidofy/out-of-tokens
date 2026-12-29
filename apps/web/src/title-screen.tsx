@@ -1,10 +1,38 @@
-import {useEffect, useRef} from 'preact/hooks';
+import {useEffect, useRef, useState} from 'preact/hooks';
+import {isUi5AssetAvailable, loadUi5ArtCatalog, resolveUi5WorldArt} from './art/ui5-art-loader.js';
 import type {GameView} from 'oot-platform';
 import {GameGlyph} from './game-glyphs.js';
 import {chapterBannerArt} from './generated-art.js';
 import {visualReviewEnabled} from './visual-review.js';
 
 const TITLE_SEEN_SESSION_KEY = 'oot-ui5-title-seen';
+const MOVING_WORLD_ART: Readonly<Record<number, string>> = {
+ 1: 'moving-to-incubator',
+ 2: 'moving-to-office',
+ 3: 'moving-to-campus',
+ 4: 'moving-to-lab'
+};
+
+/**
+ * Prefers a UI 5.0 `world/*` illustration once it is cached or shipped; otherwise keeps the CORE
+ * fallback, so the first frame never waits on a deferred asset and offline play degrades silently.
+ */
+function useUi5WorldArt(key: string | null, fallback: string): string {
+ const [src, setSrc] = useState(fallback);
+ useEffect(() => {
+  setSrc(fallback);
+  if (!key) return;
+  let alive = true;
+  void loadUi5ArtCatalog().then(async () => {
+   const url = resolveUi5WorldArt(key);
+   if (url && alive && (await isUi5AssetAvailable(url)) && alive) setSrc(url);
+  });
+  return () => {
+   alive = false;
+  };
+ }, [key, fallback]);
+ return src;
+}
 
 /**
  * Determines whether to present the dynamic cast Title Screen on initial load.
@@ -70,6 +98,9 @@ export function TitleScreenOverlay({
  onToggleTheme: () => void;
 }) {
  const primaryBtnRef = useRef<HTMLButtonElement>(null);
+ const backdrop = useUi5WorldArt(open ? 'title-studio-golden-hour-bg' : null, './art/garage.webp');
+ const castFgSrc = useUi5WorldArt(open ? 'title-cast-foreground' : null, '');
+ const castForeground = castFgSrc.length > 0 ? castFgSrc : null;
 
  useEffect(() => {
   if (!open || typeof window === 'undefined') return;
@@ -104,7 +135,8 @@ export function TitleScreenOverlay({
    aria-modal="true"
    aria-label={tr('《Out of Tokens》主菜单', 'Out of Tokens Main Menu')}
   >
-   <img class="ui5-title-backdrop" src="./art/garage.webp" alt="" aria-hidden="true" />
+   <img class="ui5-title-backdrop" src={backdrop} alt="" aria-hidden="true" />
+   {castForeground && <img class="ui5-title-cast-fg" src={castForeground} alt="" aria-hidden="true" />}
    <div class="ui5-title-scrim" aria-hidden="true" />
 
    {/* Starter CORE Cast Ensemble Diorama (0 deferred neighbor fetches) */}
@@ -215,6 +247,7 @@ export function MovingDayCutscene({
   const t = globalThis.setTimeout(() => onDone(), 3200);
   return () => globalThis.clearTimeout(t);
  }, [still, toChapter]);
+ const banner = useUi5WorldArt(MOVING_WORLD_ART[toChapter] ?? null, chapterBannerArt(toChapter));
 
  const tr = (zh: string, en: string) => (english ? en : zh);
 
@@ -237,7 +270,7 @@ export function MovingDayCutscene({
     </header>
 
     <div class="ui5-moving-stage">
-     <img class="ui5-moving-banner" src={chapterBannerArt(toChapter)} alt="" />
+     <img class="ui5-moving-banner" src={banner} alt="" />
      <div class="ui5-moving-parade" aria-hidden="true">
       {(['bluewhale', 'qwen', 'llama', 'mistral'] as const).map((id, idx) => (
        <div key={id} class="ui5-moving-mover" style={{'--mover-i': String(idx)} as Record<string, string>}>

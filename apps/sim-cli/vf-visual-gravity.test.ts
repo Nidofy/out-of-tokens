@@ -82,6 +82,7 @@ import {
  loadUi5ArtCatalog,
  resolveUi5FacePatch
 } from '../web/src/art/ui5-art-loader.js';
+import { normalizeUi5Catalog, toUrl, ui5CatalogAssetUrls } from '../web/src/art/ui5-art-loader.js';
 import {
  OUTFIT_SERIES_IDS,
  UNIVERSAL_ACCESSORY_IDS,
@@ -711,7 +712,8 @@ describe('UI 3.1 Visual Gravity & Manga Theater Gates (VG-01 ~ VG-07)', () => {
   const store = createMemoryUiStore();
 
   // 1. All 12 3-panel manga scripts & 4 Cut-In templates resolve strictly to existing files in `apps/web/public/art`
-  expect(MANGA_SCRIPTS).toHaveLength(12);
+  // 12 shipped strips + 15 UI 5.0 soul pack signature strips.
+  expect(MANGA_SCRIPTS).toHaveLength(12 + 15);
   for (const script of MANGA_SCRIPTS) {
    expect(script.panels).toHaveLength(3);
    for (const panel of script.panels) {
@@ -2054,9 +2056,9 @@ describe('UI 5.0 Commercial Edition & Dual-Audit Regression Gates (VG-18 ~ VG-26
 
   // 2. Pre-merge 0.19.1 kernel overlay mode: zero RNG & zero engine mutation for session accessories/themes
   expect(isOutfitUnlocked(g.view, 'qwen', 'base')).toBe(true);
-  expect(isAccessoryUnlocked(g.view, 'acc-brass_glasses')).toBe(true);
-  await dispatchWardrobeAccessory(g.view, noopSend, 'qwen', 'acc-brass_glasses');
-  expect(resolveActorAccessory(g.view, 'qwen')).toBe('acc-brass_glasses');
+  expect(isAccessoryUnlocked(g.view, 'acc_bluelight_glasses')).toBe(true);
+  await dispatchWardrobeAccessory(g.view, noopSend, 'qwen', 'acc_bluelight_glasses');
+  expect(resolveActorAccessory(g.view, 'qwen')).toBe('acc_bluelight_glasses');
   await dispatchDecorTheme(g.view, noopSend, { era: 'agi', vinylTrack: 'jade_canal' });
   expect(resolveEffectiveFurnitureEra(g.view)).toBe('agi');
   expect(resolveEffectiveVinylTrack(g.view)).toBe('jade_canal');
@@ -2082,15 +2084,21 @@ describe('UI 5.0 Commercial Edition & Dual-Audit Regression Gates (VG-18 ~ VG-26
     }
    }
   };
-  await dispatchWardrobeOutfit(native020View, captureSend, 'qwen', 'seasonal');
-  await dispatchWardrobeAccessory(native020View, captureSend, 'qwen', 'acc-cat_headset');
-  await dispatchDecorTheme(native020View, captureSend, { era: 'studio', vinylTrack: 'midnight_compile' });
+  await dispatchWardrobeOutfit(native020View, captureSend, 'qwen', 'season_spring');
+  await dispatchWardrobeAccessory(native020View, captureSend, 'qwen', 'acc_cat_headphones');
+  await dispatchDecorTheme(native020View, captureSend, { era: 'studio', vinylTrack: 'midnight_rhodes' });
   expect(sentCommands).toEqual([
-   { type: 'staff', action: 'outfit', character: 'qwen', outfit: 'seasonal' },
-   { type: 'staff', action: 'accessory', character: 'qwen', accessory: 'acc-cat_headset' },
-   { type: 'office', action: 'decorTheme', era: 'studio', vinylTrack: 'midnight_compile' }
+   { type: 'staff', action: 'outfit', character: 'qwen', outfit: 'season_spring' },
+   { type: 'staff', action: 'accessory', character: 'qwen', accessory: 'acc_cat_headphones' },
+   { type: 'office', action: 'decorTheme', era: 'studio', vinylTrack: 'midnight_rhodes' }
   ]);
   expect(resolveActorOutfitSeries(native020View, 'qwen')).toBe('base');
+  // C-4: a single-field theme change still carries both required kernel keys.
+  sentCommands.length = 0;
+  await dispatchDecorTheme(native020View, captureSend, { vinylTrack: 'agi_pulse' });
+  expect(sentCommands).toEqual([{ type: 'office', action: 'decorTheme', era: 'auto', vinylTrack: 'agi_pulse' }]);
+  // C-6: kernel `{code, zh, en}` reasons render as text, never `[object Object]`.
+  expect(extractDisabledReason({ disabledReason: { code: 'TIRED', zh: '出席者精力不足。', en: 'Each speaker needs 5 energy.' } }, true)).toBe('Each speaker needs 5 energy.');
  });
 
  it('VG-22: Workshop 2.5D 3-layer parallax (0.85x / 1.00x / 1.14x, 11% planar reflection, ?motion=still lock) & era furniture themes', async () => {
@@ -2257,28 +2265,28 @@ describe('UI 5.0 Commercial Edition & Dual-Audit Regression Gates (VG-18 ~ VG-26
   const g = new GameSession(m7Content, 750025, 'vg-25');
 
   expect(Object.keys(BGM_TRACK_CATALOG)).toEqual([
-   'morning_brew',
+   'daylight_lofi',
    'jade_canal',
-   'midnight_compile',
-   'crisis_429'
+   'midnight_rhodes',
+   'agi_pulse'
   ]);
   expect(VINYL_TRACK_IDS).toEqual([
    'auto',
-   'morning_brew',
+   'daylight_lofi',
    'jade_canal',
-   'midnight_compile',
-   'crisis_429'
+   'midnight_rhodes',
+   'agi_pulse'
   ]);
 
   // Contextual auto-routing across Day / Night / Silicon Metro / 429 Crisis
   const dayView = { ...g.view, absoluteSlot: 0, liquidCash: 1500, crisisSince: null, possibleStops: [] };
   const nightView = { ...dayView, absoluteSlot: 2 };
   const crisisView = { ...dayView, liquidCash: -120 };
-  expect(resolveContextualBgmTrack(dayView, 'auto', false)).toBe('morning_brew');
-  expect(resolveContextualBgmTrack(nightView, 'auto', false)).toBe('midnight_compile');
+  expect(resolveContextualBgmTrack(dayView, 'auto', false)).toBe('daylight_lofi');
+  expect(resolveContextualBgmTrack(nightView, 'auto', false)).toBe('midnight_rhodes');
   expect(resolveContextualBgmTrack(dayView, 'auto', true)).toBe('jade_canal');
-  expect(resolveContextualBgmTrack(crisisView, 'auto', false)).toBe('crisis_429');
-  expect(resolveContextualBgmTrack(dayView, 'midnight_compile', false)).toBe('midnight_compile');
+  expect(resolveContextualBgmTrack(crisisView, 'auto', false)).toBe('agi_pulse');
+  expect(resolveContextualBgmTrack(dayView, 'midnight_rhodes', false)).toBe('midnight_rhodes');
 
   const jukeboxEn = probeComponent(VinylJukeboxModal, {
    open: true,
@@ -2294,6 +2302,35 @@ describe('UI 5.0 Commercial Edition & Dual-Audit Regression Gates (VG-18 ~ VG-26
   expect(jukeboxEn.html).toContain('data-vinyl-track="jade_canal"');
   expect(jukeboxEn.html).not.toMatch(/[\u4e00-\u9fff]/);
   expect(jukeboxEn.html).not.toMatch(osEmojiRegex);
+ });
+
+ it('VG-27: every art/ui5 catalog asset resolves via normalizeUi5Catalog + toUrl to a real file (0 dead links, 0 double prefix)', () => {
+  const raw = JSON.parse(readFileSync(resolve(WEB_PUBLIC_DIR, 'art/ui5/catalog.json'), 'utf8'));
+  expect(raw.assets).toHaveLength(651);
+  expect(toUrl('ui5/world/fg-pothos-canopy.webp')).toBe('./art/ui5/world/fg-pothos-canopy.webp');
+  expect(toUrl('face-patches/qwen/smug.webp')).toBe('./art/ui5/face-patches/qwen/smug.webp');
+  const urls = ui5CatalogAssetUrls(raw);
+  expect(urls.length).toBeGreaterThanOrEqual(651);
+  const dead = urls.filter(u => u.includes('ui5/ui5/') || !existsSync(resolve(WEB_PUBLIC_DIR, u.replace(/^\.\//, ''))));
+  expect(dead).toEqual([]);
+  const cat = normalizeUi5Catalog(raw);
+  expect(Object.keys(cat.facePatches ?? {})).toHaveLength(54);
+  expect(cat.facePatches?.qwen_flagship?.confident?.file).toBe('ui5/face-patches/qwen_flagship/smug.webp');
+  expect(Object.keys(cat.chibiV3Frames ?? {})).toHaveLength(27);
+  expect(Object.keys(cat.academyChibi ?? {}).sort()).toEqual(['claude', 'gemini', 'glm', 'grok', 'qwen']);
+  expect(Object.keys(cat.world ?? {})).toHaveLength(9);
+  expect(Object.keys(cat.eraFurniture?.studio ?? {})).toContain('dual-coder-back');
+  expect(cat.outfitPortraits?.bluewhale?.career_pro?.base).toBe('ui5/outfits/career_pro/bluewhale-portrait.webp');
+  // Offline tiers: every art/ui5 file ships as an on-demand pack; CORE and warm budgets stay intact.
+  const offlinePath = resolve(WEB_PUBLIC_DIR, '../dist/offline-assets.json');
+  if (existsSync(offlinePath)) {
+   const offline = JSON.parse(readFileSync(offlinePath, 'utf8'));
+   const ui5Files: string[] = offline.assets.filter((f: string) => f.startsWith('art/ui5/'));
+   expect(ui5Files.length).toBeGreaterThanOrEqual(651);
+   expect(ui5Files.filter(f => !offline.tiers.ON_DEMAND_PACKS.includes(f))).toEqual([]);
+   expect(offline.coreBytes).toBeLessThanOrEqual(6_200_000);
+   expect(offline.largestWarm).toBeLessThanOrEqual(4_500_000);
+  }
  });
 
  it('VG-26: dynamic cast TitleScreen (0 deferred neighbor leaks), MovingDayCutscene, ShareCard poster hooks & Stage 1 dual-audit regression guards', () => {

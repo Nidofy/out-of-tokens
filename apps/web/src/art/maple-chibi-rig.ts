@@ -405,7 +405,7 @@ export class MapleChibiRig implements CharacterVisualRig {
   rotation: number
  ): void {
   const nextAcc = accessoryId ?? null;
-  if (!nextAcc || (poseKey === 'back_3q' && (nextAcc === 'acc-brass_glasses' || nextAcc === 'acc-pixel_shades' || nextAcc === 'acc-bandaid_nose'))) {
+  if (!nextAcc || (poseKey === 'back_3q' && UNIVERSAL_ACCESSORY_META.find(m => m.id === nextAcc)?.anchor === 'faceCenter')) {
    this.accessoryLayer.visible = false;
    return;
   }

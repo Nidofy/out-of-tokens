@@ -136,7 +136,7 @@ export function CharacterStageActor({
   void loadUi5ArtCatalog().then(async () => {
    if (!alive) return;
    const targetKey: Ui5FaceExpressionKey = blinking ? 'blink' : exprKey;
-   const patch = resolveUi5FacePatch(characterId, targetKey);
+   const patch = resolveUi5FacePatch(rig.replace(/_academy$/, ''), targetKey, tier ?? 'base');
    if (patch && (await isUi5AssetAvailable(patch.url))) {
     if (alive) setPatchUrl(patch.url);
    } else if (alive) {
@@ -146,7 +146,7 @@ export function CharacterStageActor({
   return () => {
    alive = false;
   };
- }, [characterId, exprKey, blinking]);
+ }, [characterId, rig, tier, exprKey, blinking]);
 
  // Deterministic non-RNG blink loop (3.2s .. 5.6s)
  useEffect(() => {
@@ -244,10 +244,10 @@ export function CharacterStageActor({
     <svg class="ui5-stage-astrolabe" viewBox="0 0 200 200" aria-hidden="true">
      <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(245, 198, 118, 0.22)" stroke-width="1.2" stroke-dasharray="5 4" />
      <circle cx="100" cy="100" r="68" fill="none" stroke="rgba(245, 198, 118, 0.16)" stroke-width="1" />
-     {outfitSeries === 'agi' && (
+     {outfitSeries === 'career_agi' && (
       <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1.6" stroke-dasharray="10 6" />
      )}
-     {outfitSeries === 'seasonal' && (
+     {outfitSeries.startsWith('season_') && (
       <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(244, 114, 182, 0.32)" stroke-width="1.5" stroke-dasharray="4 6" />
      )}
     </svg>

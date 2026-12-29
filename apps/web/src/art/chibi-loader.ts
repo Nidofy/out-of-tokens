@@ -2,7 +2,7 @@ import {Assets, Texture} from 'pixi.js';
 import type {GameView} from 'oot-platform';
 import {rigId,visibleOnDuty} from './appearance.js';
 import {additionalRigs} from '../portraits-art.js';
-import {chibiFxArt, chibiFxIds, chibiRigPath, hasChibiRig} from '../chibi-art.js';
+import {chibiCharacterBase, chibiFxArt, chibiFxIds, chibiRigPath, hasChibiRig} from '../chibi-art.js';
 import type {
  ChibiFxCatalogItem,
  ChibiFxId,
@@ -142,7 +142,7 @@ export function loadMapleChibiRig(characterId: string): Promise<LoadedMapleChibi
   if ((data.schemaVersion !== 2 && data.schemaVersion !== 3) || data.renderer !== 'maple-chibi') {
    throw Error('CHIBI_RIG_SCHEMA_MISMATCH');
   }
-  const base = `./art/chibi/characters/${characterId}/`;
+  const base = chibiCharacterBase(characterId);
   const poseKeys: readonly ChibiPoseKey[] = ['stand_3q', 'walk_3q', 'work_front', 'rest_3q'];
   const entries = await Promise.all(
    poseKeys.map(async key => {

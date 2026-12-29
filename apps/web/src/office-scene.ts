@@ -52,6 +52,9 @@ import {
  resolveServerLoadLevel,
  warmModernFurnitureAssets
 } from './art/furniture-rig.js';
+import {loadUi5ArtCatalog, peekUi5ArtCatalog, resolveUi5EraFurnitureArt} from './art/ui5-art-loader.js';
+/** Era chosen by the last workshop sync; drives UI 5.0 dual-layer era desk textures (A-7). */
+let ui5FurnitureEra: 'garage' | 'studio' | 'agi' = 'garage';
 
 const pixiEnvReady=typeof window!=='undefined'&&WebGLRenderer?loadEnvironmentExtensions(false):Promise.resolve();
 
@@ -479,14 +482,18 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   return sprite;
  }
  function furniture(kind:string,layer:'front'|'back'){
-  const resolved=resolveFurnitureLayerUrl(kind,layer);
+  const legacyResolved=resolveFurnitureLayerUrl(kind,layer);
+ const ui5Url=ui5FurnitureEra!=='garage'&&((layer as string)==='front'||(layer as string)==='back')
+  ?resolveUi5EraFurnitureArt(String(kind),ui5FurnitureEra,layer as 'front'|'back')
+  :null;
+ const resolved=ui5Url?{...legacyResolved,url:ui5Url,isLegacy:false}:legacyResolved;
   const node=new Container();
   if(!resolved)return {node,sprite:undefined as Sprite|undefined,key:null as string|null};
-  const key=`${resolved.isLegacy?'svg':'webp'}:${kind}-${layer}`;
+  const key=`${ui5Url?'ui5-'+ui5FurnitureEra:resolved.isLegacy?'svg':'webp'}:${kind}-${layer}`;
   if(!requested.has(key)){
    requested.add(key);
    const fallbackUrl=`./art/office/${kind}-${layer}.svg`;
-   const loadTask=Assets.load<Texture>(resolved.url).catch(()=>resolved.isLegacy?Promise.reject(Error('SVG_LOAD_FAILED')):Assets.load<Texture>(fallbackUrl));
+   const loadTask=Assets.load<Texture>(resolved.url).catch(()=>ui5Url&&legacyResolved?Assets.load<Texture>(legacyResolved.url):resolved.isLegacy?Promise.reject(Error('SVG_LOAD_FAILED')):Assets.load<Texture>(fallbackUrl));
    void loadTask.then(t=>{
     if(dead)return;
     textures.set(key,t);
@@ -702,6 +709,8 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
 
   const period=v.absoluteSlot%4;
   const era=resolveEffectiveFurnitureEra(v);
+  ui5FurnitureEra=era;
+  if(era!=='garage'&&!peekUi5ArtCatalog().eraFurniture)void loadUi5ArtCatalog();
 
   // 1. L-Back (0.85x): 4-Period Window Skybox Skyline Glow
   const skyColor=

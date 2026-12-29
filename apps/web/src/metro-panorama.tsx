@@ -31,6 +31,8 @@ const ORG_LANDMARKS: Readonly<Record<string, LandmarkAnchor>> = {
  collective: { xPct: 58, yPct: 48, roofColor: '#5c8a6b' }
 };
 
+import {chibiCharacterBase} from './chibi-art.js';
+
 /**
  * Resolves the live standing/working Chibi sprite for a teammate deployed on field scouting in Silicon Metro.
  */
@@ -39,10 +41,12 @@ export function resolveMetroScoutChibiArt(
  actorId: string,
  focus?: string
 ): string {
- const cleanRig = rigId(view, actorId).replace(/_academy$/, '');
+ const rig = rigId(view, actorId);
+ const cleanRig = rig.replace(/_academy$/, '');
  if (hasChibiRig(cleanRig)) {
   const pose = focus === 'tech-dd' ? 'work_front' : 'stand_3q';
-  return `./art/chibi/characters/${cleanRig}/${pose}.webp`;
+  // Academy outfits walk the metro arcade in their UI 5.0 workshop rig.
+  return `${chibiCharacterBase(rig.endsWith('_academy') ? rig : cleanRig)}${pose}.webp`;
  }
  return resolveComicExpressionArt(cleanRig, 'focused');
 }

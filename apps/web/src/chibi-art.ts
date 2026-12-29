@@ -14,8 +14,15 @@ export function hasChibiRig(characterId: string): boolean {
     return additionalRigs.includes(characterId)||chibiCharacters.some(id => id === characterId);
 }
 
+/** Academy workshop rigs ship with the UI 5.0 art drop under `art/ui5/chibi/characters/<id>_academy/`. */
+export function chibiCharacterBase(characterId: string): string {
+    return characterId.endsWith('_academy')
+        ? `./art/ui5/chibi/characters/${characterId}/`
+        : `./art/chibi/characters/${characterId}/`;
+}
+
 export function chibiRigPath(characterId: string): string | null {
-    return hasChibiRig(characterId) ? `./art/chibi/characters/${characterId}/rig.json` : null;
+    return hasChibiRig(characterId) ? `${chibiCharacterBase(characterId)}rig.json` : null;
 }
 
 export function chibiFxArt(id: string): string {

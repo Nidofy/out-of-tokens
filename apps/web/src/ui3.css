@@ -5398,3 +5398,15 @@ html[data-motion="still"] .ui5-moving-mover {
   transition: none !important;
  }
 }
+
+/* UI 5.0 tri-merge: soul pack surfaces */
+.ui5-equip-line{margin:6px 0 0;padding:6px 10px;border-radius:10px;background:rgba(59,35,20,.86);color:#fef3c7;font-size:12px;line-height:1.45;box-shadow:0 2px 8px rgba(28,18,10,.25);animation:ui5-equip-pop .28s ease-out}
+@keyframes ui5-equip-pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+[data-motion="still"] .ui5-equip-line{animation:none}
+.ui5-liner-notes{margin-top:8px;padding:8px 10px;border-left:3px solid var(--vinyl-sleeve,#c27838);background:rgba(254,243,199,.08);font-size:12px;line-height:1.5}
+.ui5-liner-notes b{display:block;margin-bottom:2px}
+.ui5-liner-notes p{margin:0 0 4px}
+.ui5-liner-notes small{opacity:.8}
+.ui5-title-cast-fg{position:absolute;inset:auto 0 0 0;width:100%;pointer-events:none;object-fit:cover}
+.ui5-trinket-hotspot{cursor:help;outline-offset:2px}
+.ui5-trinket-hotspot:hover,.ui5-trinket-hotspot:focus-visible{box-shadow:0 0 0 2px rgba(253,224,71,.85),0 0 10px rgba(253,224,71,.45)}

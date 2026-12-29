@@ -5,6 +5,7 @@ import type { GameGlyphName, MangaPropId } from './game-glyphs.js';
 import { fnvHash } from './living-adapter.js';
 import { additionalRigs, portraitCharacters } from './portraits-art.js';
 import { names } from './presentation.js';
+import { UI5_EXPANSION_MANGA_SCRIPTS } from './narrative/ui5-soul-pack.js';
 
 export type ComicEmotion = 'happy' | 'focused' | 'flustered' | 'smug' | 'speechless' | 'iron_basin' | 'drool';
 
@@ -83,7 +84,8 @@ export interface PolaroidCutscenePayload {
  shots: [PolaroidShotSpec, PolaroidShotSpec];
 }
 
-export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
+/** Strips shipped before the UI 5.0 soul pack; `MANGA_SCRIPTS` appends the 15 signature expansions. */
+export const SHIPPED_MANGA_SCRIPTS: readonly MangaScriptDef[] = [
  {
   id: 'dragon_sisters',
   category: 'easter',
@@ -600,6 +602,8 @@ export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [
  }
 ];
 
+export const MANGA_SCRIPTS: readonly MangaScriptDef[] = [...SHIPPED_MANGA_SCRIPTS, ...UI5_EXPANSION_MANGA_SCRIPTS];
+
 export function buildStandardCutIn(
  kind: 'deepseek_aha' | 'opus_seal' | 'sol_blitz' | 'qwen_insight',
  view: GameView,
@@ -844,6 +848,9 @@ export function deriveCutsceneFromTransition(
 
 export function signatureCutsceneForActor(actorId: string, view: GameView): { manga?: MangaScriptDef; cutin?: CutInPayload } {
  const clean = actorId.replace(/_academy$/, '');
+ // UI 5.0 soul pack: every teammate without a personal strip owns a signature three-panel manga.
+ const soul = UI5_EXPANSION_MANGA_SCRIPTS.find(s => s.featuredActors[0] === clean);
+ if (soul) return { manga: soul };
  if (clean === 'gpt' || clean === 'gpt_sol' || clean === 'gpt_luna' || clean === 'gpt_terra') {
   return { manga: MANGA_SCRIPTS.find(s => s.id === 'dragon_sisters')! };
  }

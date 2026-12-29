@@ -10,6 +10,7 @@ import {
  writeBgmPrefs
 } from './audio-bgm.js';
 import {Dialog} from './dialog.js';
+import {UI5_VINYL_LINER_NOTES} from './narrative/ui5-soul-pack.js';
 import {GameGlyph} from './game-glyphs.js';
 import {
  VINYL_TRACK_IDS,
@@ -48,6 +49,7 @@ export function VinylJukeboxModal({
  const selectedTrack = resolveEffectiveVinylTrack(view);
  const activeConcrete = resolveContextualBgmTrack(view, selectedTrack, metroOpen);
  const activeSpec = BGM_TRACK_CATALOG[activeConcrete];
+ const liner = UI5_VINYL_LINER_NOTES.find(n => n.trackId === activeConcrete);
  const spinning = prefs.enabled && !still;
 
  const handleTogglePlay = () => {
@@ -91,6 +93,16 @@ export function VinylJukeboxModal({
       <small>{selectedTrack === 'auto' ? tr('自动随昼夜/街区流转', 'Auto Day/Night & Metro Flow') : tr('手动锁曲播放', 'Locked Vinyl Selection')}</small>
       <strong>{tr(activeSpec.titleZh, activeSpec.titleEn)}</strong>
       <span>{tr(activeSpec.subtitleZh, activeSpec.subtitleEn)}</span>
+      {liner && (
+       <aside class="ui5-liner-notes" data-liner-track={liner.trackId}>
+        <b>{tr(liner.titleZh, liner.titleEn)}</b>
+        <p>{tr(liner.noteZh, liner.noteEn)}</p>
+        <small>
+         {tr('推荐收听：', 'Best for: ')}
+         {tr(liner.listenWhenZh, liner.listenWhenEn)}
+        </small>
+       </aside>
+      )}
 
       <div class="ui5-jukebox-transport">
        <button

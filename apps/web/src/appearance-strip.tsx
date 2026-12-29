@@ -7,6 +7,7 @@ import {ensureArt} from './offline.js';
 import {resolveCharacterStageArt} from './art/portrait-resolver.js';
 import {GameGlyph} from './game-glyphs.js';
 import {names} from './presentation.js';
+import {resolveOutfitEquipLine} from './narrative/ui5-soul-pack.js';
 import {buildTipText} from './tooltip-copy.js';
 import {
  OUTFIT_SERIES_META,
@@ -83,6 +84,9 @@ export function AppearanceStrip({view,id,english,send,locked}:Props){
     const [drawerOpen,setDrawerOpen]=useState(false);
     const live=useRef(true);
     useEffect(()=>{live.current=true;return ()=>{live.current=false;};},[]);
+    const [equipLine,setEquipLine]=useState<string|null>(null);
+    useEffect(()=>{if(!equipLine)return;const t=setTimeout(()=>setEquipLine(null),3600);return ()=>clearTimeout(t);},[equipLine]);
+    const announce=(item:string)=>{if(live.current)setEquipLine(resolveOutfitEquipLine(id,item,english));};
 
     const change=async()=>{
         set('wait');
@@ -91,8 +95,8 @@ export function AppearanceStrip({view,id,english,send,locked}:Props){
         if(!live.current)return;
         if(ok){
             await send(id==='gpt'?{type:'staff',action:'appearance',enabled}:{type:'staff',action:'academy',character:id,enabled});
-            const nextSeries:OutfitSeriesId=id==='gpt'?(enabled?'dragon':'base'):(enabled?'academy':'base');
-            await dispatchWardrobeOutfit(view,send,id,nextSeries,{skipLegacySync:true});
+            const nextSeries:OutfitSeriesId=id==='gpt'?(enabled?'astra_dragon':'astra_star'):(enabled?'academy':'base');
+            if(await dispatchWardrobeOutfit(view,send,id,nextSeries,{skipLegacySync:true}))announce(nextSeries);
         }
         if(live.current)set(ok?'idle':'missing');
     };
@@ -105,7 +109,7 @@ export function AppearanceStrip({view,id,english,send,locked}:Props){
     const unlockedAccCount=listUnlockedAccessories(view).length;
 
     const outfitLabel=
-        id==='gpt'&&(activeOutfit==='base'||activeOutfit==='dragon')
+        id==='gpt'&&(activeOutfit==='astra_star'||activeOutfit==='astra_dragon')
             ?(dragon?tr('白玉龙角','Jade horns'):tr('薄荷星结','Star knot'))
             :activeOutfit==='academy'||academy
                 ?tr('幻想学院','Academy')
@@ -113,8 +117,8 @@ export function AppearanceStrip({view,id,english,send,locked}:Props){
 
     const pickOutfitSeries=async(series:OutfitSeriesId)=>{
         if(locked||status==='wait')return;
-        if(id==='gpt'&&(series==='dragon'||series==='base')){
-            const wantDragon=series==='dragon';
+        if(id==='gpt'&&(series==='astra_dragon'||series==='astra_star')){
+            const wantDragon=series==='astra_dragon';
             if(wantDragon!==dragon){
                 await change();
                 return;
@@ -127,12 +131,12 @@ export function AppearanceStrip({view,id,english,send,locked}:Props){
                 return;
             }
         }
-        await dispatchWardrobeOutfit(view,send,id,series,{skipLegacySync:true});
+        if(await dispatchWardrobeOutfit(view,send,id,series,{skipLegacySync:true}))announce(series);
     };
 
     const pickAccessory=async(accId:UniversalAccessoryId|null)=>{
         if(locked)return;
-        await dispatchWardrobeAccessory(view,send,id,accId);
+        if(await dispatchWardrobeAccessory(view,send,id,accId)&&accId)announce(accId);
     };
 
     return <section class="m7-looks ui5-looks-strip">
@@ -141,6 +145,7 @@ export function AppearanceStrip({view,id,english,send,locked}:Props){
             {tr('上场外观','On duty')}<br/>
             {outfitLabel}{activeAccMeta?` · ${tr(activeAccMeta.nameZh,activeAccMeta.nameEn)}`:''}
         </small>
+        {equipLine&&<p class="ui5-equip-line" role="status" aria-live="polite" data-equip-line>{equipLine}</p>}
         {(id==='gpt'||canDress)&&<>
             <button type="button" data-outfit disabled={locked||status==='wait'} onClick={()=>void change()}>
                 {status==='wait'?tr('准备中…','Loading…'):canDress?(academy?tr('换常服','Use original'):tr('换学院装','Use academy')):dragon?tr('换星结','Use star knot'):tr('换龙角','Use horns')}
@@ -180,11 +185,11 @@ export function AppearanceStrip({view,id,english,send,locked}:Props){
                                 data-tip={buildTipText({
                                     title:tr(meta.nameZh,meta.nameEn),
                                     tag:selected?tr('穿戴中','Equipped'):unlocked?tr('已解锁','Unlocked'):tr('未解锁','Locked'),
-                                    note:tr(meta.hintZh,meta.hintEn)
+                                    note:tr(`${meta.flavorZh} ${meta.hintZh}`,`${meta.flavorEn} ${meta.hintEn}`)
                                 })}
                                 onClick={()=>void pickOutfitSeries(series)}
                             >
-                                <span>{id==='gpt'&&series==='base'?tr('薄荷星结','Star Knot'):tr(meta.nameZh,meta.nameEn)}</span>
+                                <span>{tr(meta.nameZh,meta.nameEn)}</span>
                             </button>
                         );
                     })}
@@ -220,7 +225,7 @@ export function AppearanceStrip({view,id,english,send,locked}:Props){
                                 data-tip={buildTipText({
                                     title:tr(acc.nameZh,acc.nameEn),
                                     tag:selected?tr('佩戴中','Equipped'):unlocked?tr('可佩戴','Ready'):tr('待解锁','Locked'),
-                                    note:tr(acc.unlockHintZh,acc.unlockHintEn)
+                                    note:tr(`${acc.flavorZh} ${acc.unlockHintZh}`,`${acc.flavorEn} ${acc.unlockHintEn}`)
                                 })}
                                 onClick={()=>void pickAccessory(acc.id)}
                             >

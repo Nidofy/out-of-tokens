@@ -3,6 +3,7 @@ import type {CapacityExplanation,GameView,NextPeriodPreview} from 'oot-platform'
 import {content} from './content.js';
 import {clientArt,emoteArt,giftArt,teaBreakArt} from './living-art.js';
 import {actorStopKindFromPreview} from './experience-adapter.js';
+import {UI5_CROSS_FAMILY_DUETS,type SoulDuetScene} from './narrative/ui5-soul-pack.js';
 
 export type {
  CharacterBarkSet,
@@ -164,6 +165,22 @@ export interface StageBubbleItem {
  buddyText?:string|undefined;
 }
 
+const DUET_EMOTE:Readonly<Record<SoulDuetScene,EmoteKind>>={mentor:'idea',latenight:'rice',cooldown:'sweat',souvenir:'sparkle',teatime:'coffee'};
+
+/**
+ * UI 5.0 soul pack: a veteran and an M7 sister of another bloodline share the workshop, so they trade
+ * a two-step bubble. Pure visual rotation via `fnvHash` (zero `state.rng`).
+ */
+export function pickCrossFamilyDuet(presentIds:readonly string[],slot:number,stepSeed:number,english:boolean):StageBubbleItem|null{
+ if(stepSeed%3!==2)return null;
+ const present=new Set(presentIds);
+ const pool=UI5_CROSS_FAMILY_DUETS.filter(d=>present.has(d.actors[0])&&present.has(d.actors[1]));
+ if(pool.length===0)return null;
+ const d=pool[fnvHash(`${slot}:${stepSeed}:soul-duet`)%pool.length]!;
+ const [a,b]=d.lines;
+ return {id:`soul-duet:${d.id}:${stepSeed}`,actorId:a.speaker,text:english?a.en:a.zh,emote:DUET_EMOTE[d.scene],buddyId:b.speaker,buddyText:english?b.en:b.zh};
+}
+
 export function pickStageChatter(
  view:GameView,
  catalog:LivingContent,
@@ -181,6 +198,8 @@ export function pickStageChatter(
  const activeDuos=livingView.duos.filter(d=>candidates.some(a=>a.id===d.actors[0])&&candidates.some(a=>a.id===d.actors[1]));
  const unlockedDuos=activeDuos.filter(d=>d.unlocked);
  const banterPool=unlockedDuos.length>0?unlockedDuos:activeDuos;
+ const soulDuet=pickCrossFamilyDuet(candidates.map(a=>a.id),view.absoluteSlot,stepSeed,english);
+ if(soulDuet)return soulDuet;
  if(banterPool.length>0&&stepSeed%3===1){
   const duo=banterPool[fnvHash(`${view.absoluteSlot}:${stepSeed}:duo`)%banterPool.length]!;
   const def=catalog.duos.find(x=>x.id===duo.id);

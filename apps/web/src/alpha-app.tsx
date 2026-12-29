@@ -29,6 +29,8 @@ import type {DraftTeam,JobFilter} from './commission-workbench.js';
 import {
  OfficeDragGhostOverlay,
  registerOfficeDragContext,
+ registerOfficeDragKernel,
+ DeskTrinketHotspots,
  subscribeWorkshopDecorTap,
  triggerWorkstationSitBounce
 } from './office-drag-dispatch.js';
@@ -1169,6 +1171,7 @@ export function AlphaApp(){
  const stableRequestSuggestions=useCallback((id:string,draft:Draft)=>appCbRef.current.game.requestSuggestions(id,draft),[]);
 
  useEffect(()=>{
+  registerOfficeDragKernel(game.session);
   registerOfficeDragContext(view,(droppedActorId,target)=>{
    const actorObj=view.actors.find(a=>a.id===droppedActorId);
    if(!actorObj||locked)return;
@@ -1278,7 +1281,8 @@ export function AlphaApp(){
      }
     }}
    />
-   <StageChatterOverlay lineage={game.lineageId} english={english} still={still} bubble={chatterBubble} step={banterPhase} anchors={anchors} view={sceneView} hidden={blockingModalOpen||arranging||urgentPriorityActive||!!radialActorId} onInspectActor={id=>{appCbRef.current.unlockAudio();appCbRef.current.fx('tap',id);appCbRef.current.setRadialActorId(id);}}/>
+   <DeskTrinketHotspots english={english} hidden={blockingModalOpen}/>
+<StageChatterOverlay lineage={game.lineageId} english={english} still={still} bubble={chatterBubble} step={banterPhase} anchors={anchors} view={sceneView} hidden={blockingModalOpen||arranging||urgentPriorityActive||!!radialActorId} onInspectActor={id=>{appCbRef.current.unlockAudio();appCbRef.current.fx('tap',id);appCbRef.current.setRadialActorId(id);}}/>
    <StageTurnMontageOverlay beats={montageBeats} anchors={anchors} still={still}/>
    {!blockingModalOpen&&!arranging&&p.scene==='workshop'&&stageMeta.synergies.length>0&&(
     <div class="ui3-synergy-layer" aria-label={tr('工位与机柜空间协同','Spatial floor synergies')}>

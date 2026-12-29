@@ -602,7 +602,12 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                             const blockedOpt=locked||!p.legal||(optionId!=='written'&&s?.canSignNow===false);
                             const canSignOpt=!locked&&p.legal&&Boolean(s?.canSignNow);
                             const hasWrittenFallback=optionId!=='written'&&defenseRows.some(r=>r.optionId==='written');
-                            const extDisabledReason=(p as {disabledReason?:string}).disabledReason;
+                            const rawDisabledReason=(p as {disabledReason?:unknown}).disabledReason;
+                             const extDisabledReason=typeof rawDisabledReason==='string'
+                                 ?rawDisabledReason
+                                 :rawDisabledReason&&typeof rawDisabledReason==='object'
+                                     ?(english?(rawDisabledReason as {en?:string}).en:(rawDisabledReason as {zh?:string}).zh)||undefined
+                                     :undefined;
                             const rawBlockReason=!blockedOpt
                                 ?undefined
                                 :locked

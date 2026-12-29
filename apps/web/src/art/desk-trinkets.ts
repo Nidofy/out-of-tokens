@@ -1,4 +1,19 @@
 import type {Graphics} from 'pixi.js';
+import {UI5_DESK_TRINKET_LORE, type DeskTrinketLore} from '../narrative/ui5-soul-pack.js';
+
+/** Museum plaque for a teammate's desk trinket (soul pack lore), or null for unknown actors. */
+export function deskTrinketLore(actorId: string): DeskTrinketLore | null {
+ return (UI5_DESK_TRINKET_LORE as Readonly<Record<string, DeskTrinketLore>>)[actorId.replace(/_academy$/, '')] ?? null;
+}
+
+/** Bilingual hover copy: plaque title, lore line and the owner's first-person quip. */
+export function deskTrinketTip(actorId: string, english: boolean): {title: string; note: string; quote: string} | null {
+ const lore = deskTrinketLore(actorId);
+ if (!lore) return null;
+ return english
+  ? {title: lore.titleEn, note: lore.loreEn, quote: `“${lore.quoteEn}”`}
+  : {title: lore.titleZh, note: lore.loreZh, quote: `「${lore.quoteZh}」`};
+}
 
 export interface DeskTrinketSpec {
  actorId: string;

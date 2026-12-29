@@ -3,7 +3,9 @@ import {useEffect, useState} from 'preact/hooks';
 import type {GameView} from 'oot-platform';
 import {rigId} from './art/appearance.js';
 import {resolveAvatarArt} from './art/portrait-resolver.js';
-import {chibiRigPath} from './chibi-art.js';
+import {chibiCharacterBase, chibiRigPath} from './chibi-art.js';
+import {deskTrinketTip} from './art/desk-trinkets.js';
+import {buildTipText} from './tooltip-copy.js';
 import {names} from './presentation.js';
 import {
  previewDeskSpatialSynergy,
@@ -38,6 +40,8 @@ export type DropActorHandler = (
 
 let workstationAnchors: WorkstationScreenAnchor[] = [];
 let latestDragView: GameView | null = null;
+/** 0.20.0 `GameSession` (exposes `previewSpatialSynergy`); `null` on the 0.19.1 kernel. */
+let latestDragKernel: unknown = null;
 let dropHandler: DropActorHandler | null = null;
 let activeDrag: ActiveActorDragState | null = null;
 const dragListeners = new Set<(state: ActiveActorDragState | null) => void>();
@@ -74,6 +78,66 @@ export function peekActorDrag(): ActiveActorDragState | null {
 
 export function publishWorkstationScreenAnchors(next: WorkstationScreenAnchor[]): void {
  workstationAnchors = next;
+ const sig = next.map(a => `${a.slot}:${a.occupiedBy ?? ''}:${Math.round(a.x)}:${Math.round(a.y)}`).join('|');
+ if (sig !== anchorSignature) {
+  anchorSignature = sig;
+  for (const fn of anchorListeners) fn(next);
+ }
+}
+
+const anchorListeners = new Set<(next: readonly WorkstationScreenAnchor[]) => void>();
+let anchorSignature = '';
+
+export function subscribeWorkstationAnchors(fn: (next: readonly WorkstationScreenAnchor[]) => void): () => void {
+ anchorListeners.add(fn);
+ return () => {
+  anchorListeners.delete(fn);
+ };
+}
+
+/** 0.20.0: lets the drag preview call `session.previewSpatialSynergy` (kernel-authoritative numbers). */
+export function registerOfficeDragKernel(kernel: unknown): void {
+ latestDragKernel = kernel ?? null;
+}
+
+/**
+ * UI 5.0 soul pack: hover / focus hotspots over each pinned teammate's desk trinket, exposing the
+ * bilingual museum plaque and the owner's first-person quip through the shared `data-tip` system.
+ */
+export function DeskTrinketHotspots({english, hidden = false}: {english: boolean; hidden?: boolean}) {
+ const [anchors, setAnchors] = useState<readonly WorkstationScreenAnchor[]>(() => workstationAnchors);
+ useEffect(() => subscribeWorkstationAnchors(setAnchors), []);
+ if (hidden) return null;
+ const spots = anchors.flatMap(a => {
+  if (a.zone !== 'work' || !a.occupiedBy) return [];
+  const tip = deskTrinketTip(a.occupiedBy, english);
+  return tip ? [{a, tip}] : [];
+ });
+ if (spots.length === 0) return null;
+ return h(
+  'div',
+  {class: 'ui5-trinket-hotspots', style: {position: 'fixed', inset: '0', pointerEvents: 'none', zIndex: '4'}},
+  spots.map(({a, tip}) =>
+   h('span', {
+    key: a.slot,
+    class: 'ui5-trinket-hotspot',
+    tabIndex: 0,
+    role: 'img',
+    'aria-label': `${tip.title}: ${tip.note}`,
+    'data-trinket-owner': a.occupiedBy,
+    'data-tip': buildTipText({title: tip.title, tag: tip.quote, note: tip.note}),
+    style: {
+     position: 'absolute',
+     left: `${Math.round(a.x + 18)}px`,
+     top: `${Math.round(a.y - 40)}px`,
+     width: '24px',
+     height: '24px',
+     borderRadius: '50%',
+     pointerEvents: 'auto'
+    }
+   })
+  )
+ );
 }
 
 export function readWorkstationScreenAnchors(): readonly WorkstationScreenAnchor[] {
@@ -191,7 +255,7 @@ export function startActorDragGesture(params: {
   const hoveredSlot = standeeDrop ? null : findNearestWorkstationSlot(cx, cy);
   const synergies =
    hoveredSlot && latestDragView
-    ? previewDeskSpatialSynergy(latestDragView, actorId, hoveredSlot)
+    ? previewDeskSpatialSynergy(latestDragView, actorId, hoveredSlot, undefined, latestDragKernel)
     : [];
 
   activeDrag = {
@@ -274,7 +338,7 @@ function resolveGhostChibiSrc(view: GameView, actorId: string, kickFrame: boolea
  const rig = rigId(view, actorId);
  if (chibiRigPath(rig)) {
   const pose = kickFrame ? 'walk_3q' : 'stand_3q';
-  return `./art/chibi/characters/${rig}/${pose}.webp`;
+  return `${chibiCharacterBase(rig)}${pose}.webp`;
  }
  return resolveAvatarArt(rig);
 }
@@ -350,7 +414,7 @@ export function OfficeDragGhostOverlay({
        if (!partnerAnchor) return null;
        const midX = (targetAnchor.x + partnerAnchor.x) / 2;
        const midY = Math.min(targetAnchor.y, partnerAnchor.y) - 54 - idx * 16;
-       const isIce = syn.kind === 'white_noise';
+       const isIce = syn.kind === 'white_noise' || syn.kind === 'thermal';
        return h(
         'g',
         {key: `${syn.kind}-${idx}`},

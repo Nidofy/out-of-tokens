@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import m7 from '../../content/campaign/m7-families.json';
 import packSource from './src/narrative/ui5-soul-pack.ts?raw';
-import {MANGA_SCRIPTS} from './src/cutscene-scripts.js';
+import {MANGA_SCRIPTS, SHIPPED_MANGA_SCRIPTS, signatureCutsceneForActor} from './src/cutscene-scripts.js';
 import {
  SOUL_ACCESSORY_IDS,
  SOUL_OUTFIT_SERIES_IDS,
@@ -78,7 +78,12 @@ describe('UI 5.0 soul pack: desk trinket lore', () => {
 
 describe('UI 5.0 soul pack: signature manga', () => {
  it('gives every one of the 26 characters a personal three-panel strip', () => {
-  const shippedIds = new Set(MANGA_SCRIPTS.map(s => s.id));
+  const shippedIds = new Set(SHIPPED_MANGA_SCRIPTS.map(s => s.id));
+  expect(MANGA_SCRIPTS).toHaveLength(SHIPPED_MANGA_SCRIPTS.length + UI5_EXPANSION_MANGA_SCRIPTS.length);
+  for (const id of ALL_26) {
+   const sig = signatureCutsceneForActor(id, {actors: [], absoluteSlot: 0} as never);
+   expect(sig.manga?.featuredActors, `signature ${id}`).toContain(id);
+  }
   const owners = UI5_EXPANSION_MANGA_SCRIPTS.map(s => s.featuredActors[0]);
   expect(new Set(owners).size).toBe(owners.length);
   for (const s of UI5_EXPANSION_MANGA_SCRIPTS) expect(shippedIds.has(s.id), s.id).toBe(false);

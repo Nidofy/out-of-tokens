@@ -20,8 +20,8 @@ export interface BgmTrackSpec {
 }
 
 export const BGM_TRACK_CATALOG: Readonly<Record<ConcreteBgmTrackId, BgmTrackSpec>> = {
- morning_brew: {
-  id: 'morning_brew',
+ daylight_lofi: {
+  id: 'daylight_lofi',
   titleZh: '晨光手冲与键盘声',
   titleEn: 'Morning Pour-Over & Keycaps',
   subtitleZh: '暖木电钢琴 · 78 BPM Lo-Fi',
@@ -56,8 +56,8 @@ export const BGM_TRACK_CATALOG: Readonly<Record<ConcreteBgmTrackId, BgmTrackSpec
   melodyHz: [587.33, 659.25, 783.99, 880.0, 783.99, 659.25, 587.33, 440.0],
   wave: 'sine'
  },
- midnight_compile: {
-  id: 'midnight_compile',
+ midnight_rhodes: {
+  id: 'midnight_rhodes',
   titleZh: '深夜编译 · 雨落窗台',
   titleEn: 'Midnight Compile & Rain',
   subtitleZh: '醇厚夜曲电钢 · 68 BPM Chillhop',
@@ -74,10 +74,10 @@ export const BGM_TRACK_CATALOG: Readonly<Record<ConcreteBgmTrackId, BgmTrackSpec
   melodyHz: [392.0, 466.16, 523.25, 466.16, 392.0, 349.23, 311.13, 293.66],
   wave: 'sine'
  },
- crisis_429: {
-  id: 'crisis_429',
-  titleZh: 'HTTP 429 · 算力过载脉冲',
-  titleEn: 'HTTP 429 Overclock Pulse',
+ agi_pulse: {
+  id: 'agi_pulse',
+  titleZh: '通用智能脉冲 · 算力过载',
+  titleEn: 'AGI Pulse · Overclock',
   subtitleZh: '紧迫合成器律动 · 112 BPM',
   subtitleEn: 'Urgent Synth Pulse · 112 BPM',
   bpm: 112,
@@ -155,11 +155,11 @@ export function resolveContextualBgmTrack(
 ): ConcreteBgmTrackId {
  if (preferred !== 'auto') return preferred;
  if (view.liquidCash < 0 || view.crisisSince !== null || view.possibleStops.length >= 2) {
-  return 'crisis_429';
+  return 'agi_pulse';
  }
  if (metroOpen) return 'jade_canal';
- if (view.absoluteSlot % 4 >= 2) return 'midnight_compile';
- return 'morning_brew';
+ if (view.absoluteSlot % 4 >= 2) return 'midnight_rhodes';
+ return 'daylight_lofi';
 }
 
 export function peekPlayingBgmTrack(): ConcreteBgmTrackId | null {
@@ -219,7 +219,7 @@ function scheduleProceduralBeat(ac: AudioContext, out: GainNode, spec: BgmTrackS
    const g = ac.createGain();
    const lp = ac.createBiquadFilter();
    lp.type = 'lowpass';
-   lp.frequency.value = spec.id === 'crisis_429' ? 1180 : 760;
+   lp.frequency.value = spec.id === 'agi_pulse' ? 1180 : 760;
    osc.type = spec.wave;
    osc.frequency.setValueAtTime(freq, now);
    g.gain.setValueAtTime(0.0008, now);
@@ -235,7 +235,7 @@ function scheduleProceduralBeat(ac: AudioContext, out: GainNode, spec: BgmTrackS
 
  // 2. Delicate top melody pluck
  const noteFreq = spec.melodyHz[beatIdx % spec.melodyHz.length]!;
- if (beatIdx % 2 === 0 || spec.id === 'crisis_429') {
+ if (beatIdx % 2 === 0 || spec.id === 'agi_pulse') {
   const pluck = ac.createOscillator();
   const pg = ac.createGain();
   pluck.type = 'sine';

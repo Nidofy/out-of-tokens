@@ -4,11 +4,51 @@ import type {UniversalAccessoryId} from '../ui5-domain-bridge.js';
 
 const INK = '#3b2314';
 const INK_HEX = 0x3b2314;
+const GOLD = '#d4a72c';
+const GOLD_HEX = 0xd4a72c;
+
+function starPoints(cx: number, cy: number, outer: number, inner: number): number[] {
+ const pts: number[] = [];
+ for (let i = 0; i < 10; i++) {
+  const r = i % 2 === 0 ? outer : inner;
+  const a = -Math.PI / 2 + (i * Math.PI) / 5;
+  pts.push(cx + r * Math.cos(a), cy + r * Math.sin(a));
+ }
+ return pts;
+}
+
+function starSvg(cx: number, cy: number, outer: number, inner: number): string {
+ const p = starPoints(cx, cy, outer, inner);
+ const out: string[] = [];
+ for (let i = 0; i < p.length; i += 2) out.push(`${p[i]!.toFixed(2)},${p[i + 1]!.toFixed(2)}`);
+ return out.join(' ');
+}
+
+function rotatedEllipse(cx: number, cy: number, rx: number, ry: number, deg: number, steps = 28): number[] {
+ const t = (deg * Math.PI) / 180;
+ const pts: number[] = [];
+ for (let i = 0; i < steps; i++) {
+  const a = (i / steps) * Math.PI * 2;
+  const x = rx * Math.cos(a);
+  const y = ry * Math.sin(a);
+  pts.push(cx + x * Math.cos(t) - y * Math.sin(t), cy + x * Math.sin(t) + y * Math.cos(t));
+ }
+ return pts;
+}
+
+const SAKURA_PETALS: readonly (readonly [number, number])[] = [
+ [0, -3.4],
+ [3.23, -1.05],
+ [2.0, 2.75],
+ [-2.0, 2.75],
+ [-3.23, -1.05]
+];
+const JADE_HORN_L = 'M12.5 26 C10.2 20.5 7.6 14.2 10.4 7.4 C13 12.6 15.3 18.4 16.4 25.2 Z';
+const JADE_HORN_R = 'M23.5 26 C25.8 20.5 28.4 14.2 25.6 7.4 C23 12.6 20.7 18.4 19.6 25.2 Z';
 
 /**
- * Renders any of the 16 cross-26-character universal accessories as a crisp Preact `<svg>`
- * (warm walnut ink `#3B2314` + dual-enamel fills). Never mounts an `<img>` element, so
- * M7 portrait dimension assertions (`querySelectorAll('img')`) remain 100% invariant.
+ * Renders any of the 16 kernel-authoritative universal accessories as a crisp Preact `<svg>`
+ * (walnut ink `#3B2314` + dual-enamel fills). Never mounts an `<img>` element.
  */
 export function AccessorySvgBadge({
  id,
@@ -29,15 +69,15 @@ export function AccessorySvgBadge({
  };
 
  switch (id) {
-  case 'acc-brass_glasses':
+  case 'acc_bluelight_glasses':
    return h(
     'svg',
     common,
-    h('circle', {cx: 11, cy: 19, r: 6.2, fill: 'rgba(254,243,199,0.28)', stroke: '#d99b38', 'stroke-width': 2.2}),
-    h('circle', {cx: 25, cy: 19, r: 6.2, fill: 'rgba(254,243,199,0.28)', stroke: '#d99b38', 'stroke-width': 2.2}),
+    h('circle', {cx: 11, cy: 19, r: 6.2, fill: 'rgba(251,191,36,0.24)', stroke: '#d99b38', 'stroke-width': 2.2}),
+    h('circle', {cx: 25, cy: 19, r: 6.2, fill: 'rgba(251,191,36,0.24)', stroke: '#d99b38', 'stroke-width': 2.2}),
     h('path', {d: 'M17.2 19h1.6M4.8 18.5 2.5 17M31.2 18.5 33.5 17', stroke: INK, 'stroke-width': 1.8, 'stroke-linecap': 'round'})
    );
-  case 'acc-pixel_shades':
+  case 'acc_pixel_shades':
    return h(
     'svg',
     common,
@@ -47,7 +87,7 @@ export function AccessorySvgBadge({
     h('rect', {x: 6, y: 15.5, width: 3, height: 2, fill: '#f8fafc'}),
     h('rect', {x: 22, y: 15.5, width: 3, height: 2, fill: '#f8fafc'})
    );
-  case 'acc-cat_headset':
+  case 'acc_cat_headphones':
    return h(
     'svg',
     common,
@@ -57,7 +97,48 @@ export function AccessorySvgBadge({
     h('rect', {x: 4.5, y: 19, width: 4.5, height: 8, rx: 2, fill: '#fbbf24', stroke: INK, 'stroke-width': 1.6}),
     h('rect', {x: 27, y: 19, width: 4.5, height: 8, rx: 2, fill: '#fbbf24', stroke: INK, 'stroke-width': 1.6})
    );
-  case 'acc-beret_artist':
+  case 'acc_cooling_patch':
+   return h(
+    'svg',
+    common,
+    h('rect', {x: 8, y: 14, width: 20, height: 8, rx: 3.5, transform: 'rotate(-8 18 18)', fill: '#bae6fd', stroke: INK, 'stroke-width': 1.6}),
+    h('rect', {x: 14.5, y: 15, width: 7, height: 6, rx: 1.2, transform: 'rotate(-8 18 18)', fill: '#f0f9ff'}),
+    h('path', {d: 'M18 15.6v4.8M15.9 18h4.2', transform: 'rotate(-8 18 18)', stroke: '#38bdf8', 'stroke-width': 1.2, 'stroke-linecap': 'round'})
+   );
+  case 'acc_duck_clip':
+   return h(
+    'svg',
+    common,
+    h('rect', {x: 8, y: 28, width: 20, height: 3, rx: 1.5, fill: '#94a3b8', stroke: INK, 'stroke-width': 1.2}),
+    h('ellipse', {cx: 18, cy: 21, rx: 9.5, ry: 6, fill: '#fde047', stroke: INK, 'stroke-width': 1.8}),
+    h('circle', {cx: 14.5, cy: 12.5, r: 5, fill: '#fde047', stroke: INK, 'stroke-width': 1.8}),
+    h('polygon', {points: '9.5,12 6,13.5 9.8,14.8', fill: '#f97316', stroke: INK, 'stroke-width': 1.2}),
+    h('circle', {cx: 13.5, cy: 11.6, r: 1.1, fill: INK})
+   );
+  case 'acc_champion_crown':
+   return h(
+    'svg',
+    common,
+    h('polygon', {points: '7,24 9,11 14.5,17 18,9 21.5,17 27,11 29,24', fill: '#fbbf24', stroke: INK, 'stroke-width': 1.8}),
+    h('rect', {x: 7, y: 24, width: 22, height: 3.2, rx: 1, fill: '#f59e0b', stroke: INK, 'stroke-width': 1.4}),
+    h('circle', {cx: 18, cy: 19.5, r: 1.8, fill: '#ef4444'}),
+    h('circle', {cx: 11.5, cy: 21, r: 1.2, fill: '#38bdf8'}),
+    h('circle', {cx: 24.5, cy: 21, r: 1.2, fill: '#38bdf8'})
+   );
+  case 'acc_jade_mini_horn':
+   // Mutton-fat jade twin horns, double ink + gold outline, gold-wrapped bases.
+   return h(
+    'svg',
+    common,
+    h('path', {d: JADE_HORN_L, fill: 'none', stroke: INK, 'stroke-width': 3.4, 'stroke-linejoin': 'round'}),
+    h('path', {d: JADE_HORN_R, fill: 'none', stroke: INK, 'stroke-width': 3.4, 'stroke-linejoin': 'round'}),
+    h('path', {d: JADE_HORN_L, fill: '#f0fdf4', stroke: GOLD, 'stroke-width': 1.2}),
+    h('path', {d: JADE_HORN_R, fill: '#f0fdf4', stroke: GOLD, 'stroke-width': 1.2}),
+    h('path', {d: 'M11.2 13.2c1 .8 2.2 4.2 2.6 7', fill: 'none', stroke: '#bbf7d0', 'stroke-width': 1.1, 'stroke-linecap': 'round'}),
+    h('path', {d: 'M24.8 13.2c-1 .8-2.2 4.2-2.6 7', fill: 'none', stroke: '#bbf7d0', 'stroke-width': 1.1, 'stroke-linecap': 'round'}),
+    h('path', {d: 'M11 21.2 15.4 20.2M11.8 23.6 16 22.7M25 21.2 20.6 20.2M24.2 23.6 20 22.7', stroke: GOLD, 'stroke-width': 1.6, 'stroke-linecap': 'round'})
+   );
+  case 'acc_coffee_beret':
    return h(
     'svg',
     common,
@@ -65,16 +146,37 @@ export function AccessorySvgBadge({
     h('path', {d: 'M17 11.5c0-2 1.5-3 2.5-3.5', fill: 'none', stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round'}),
     h('path', {d: 'M8 21.5h19', stroke: '#f59e0b', 'stroke-width': 2})
    );
-  case 'acc-academic_cap':
+  case 'acc_star_monocle':
    return h(
     'svg',
     common,
-    h('polygon', {points: '18,8 33,14.5 18,21 3,14.5', fill: '#292524', stroke: INK, 'stroke-width': 1.8}),
-    h('path', {d: 'M10 17.5v5.5c2.6 2 5.3 3 8 3s5.4-1 8-3v-5.5', fill: '#44403c', stroke: INK, 'stroke-width': 1.6}),
-    h('path', {d: 'M29 15v9', stroke: '#fbbf24', 'stroke-width': 2}),
-    h('circle', {cx: 29, cy: 24.5, r: 1.8, fill: '#fbbf24'})
+    h('circle', {cx: 15, cy: 19, r: 6.8, fill: 'rgba(224,242,254,0.35)', stroke: INK, 'stroke-width': 3.2}),
+    h('circle', {cx: 15, cy: 19, r: 6.8, fill: 'none', stroke: GOLD, 'stroke-width': 1.6}),
+    h('path', {d: 'M21 23q4 4 2 9', fill: 'none', stroke: GOLD, 'stroke-width': 1.4, 'stroke-dasharray': '1.6 1.4'}),
+    h('polygon', {points: starSvg(26, 10, 4.2, 1.8), fill: '#fde047', stroke: INK, 'stroke-width': 1})
    );
-  case 'acc-sleep_mask':
+  case 'acc_sakura_pin':
+   return h(
+    'svg',
+    common,
+    h('path', {d: 'M6 27 21 16', stroke: '#a16207', 'stroke-width': 2.2, 'stroke-linecap': 'round'}),
+    ...SAKURA_PETALS.map(([dx, dy], i) =>
+     h('circle', {key: i, cx: 24 + dx, cy: 13 + dy, r: 3.1, fill: '#f9a8d4', stroke: INK, 'stroke-width': 1})
+    ),
+    h('circle', {cx: 24, cy: 13, r: 1.6, fill: '#fde047', stroke: INK, 'stroke-width': 0.8})
+   );
+  case 'acc_clover_sprout':
+   return h(
+    'svg',
+    common,
+    h('path', {d: 'M18 29V16', stroke: '#15803d', 'stroke-width': 2.2, 'stroke-linecap': 'round'}),
+    h('circle', {cx: 18, cy: 9.4, r: 3.6, fill: '#4ade80', stroke: INK, 'stroke-width': 1.3}),
+    h('circle', {cx: 21.6, cy: 13, r: 3.6, fill: '#86efac', stroke: INK, 'stroke-width': 1.3}),
+    h('circle', {cx: 18, cy: 16.6, r: 3.6, fill: '#4ade80', stroke: INK, 'stroke-width': 1.3}),
+    h('circle', {cx: 14.4, cy: 13, r: 3.6, fill: '#86efac', stroke: INK, 'stroke-width': 1.3}),
+    h('circle', {cx: 18, cy: 13, r: 1.3, fill: '#166534'})
+   );
+  case 'acc_sleep_mask':
    return h(
     'svg',
     common,
@@ -83,89 +185,50 @@ export function AccessorySvgBadge({
     h('circle', {cx: 24, cy: 14, r: 3.6, fill: '#a7f3d0', stroke: INK, 'stroke-width': 1.6}),
     h('path', {d: 'M10 14.2q2 1.8 4 0M22 14.2q2 1.8 4 0', fill: 'none', stroke: INK, 'stroke-width': 1.5})
    );
-  case 'acc-sprout_clip':
+  case 'acc_brass_badge':
    return h(
     'svg',
     common,
-    h('path', {d: 'M18 26V14', stroke: '#15803d', 'stroke-width': 2.2, 'stroke-linecap': 'round'}),
-    h('ellipse', {cx: 13.5, cy: 12.5, rx: 5, ry: 3, transform: 'rotate(-24 13.5 12.5)', fill: '#4ade80', stroke: INK, 'stroke-width': 1.5}),
-    h('ellipse', {cx: 22.8, cy: 11.8, rx: 4.8, ry: 2.8, transform: 'rotate(22 22.8 11.8)', fill: '#86efac', stroke: INK, 'stroke-width': 1.5})
+    h('polygon', {points: '12,20 9,31 14,28.5 16,32 18,22', fill: '#b91c1c', stroke: INK, 'stroke-width': 1.2}),
+    h('polygon', {points: '24,20 27,31 22,28.5 20,32 18,22', fill: '#1d4ed8', stroke: INK, 'stroke-width': 1.2}),
+    h('circle', {cx: 18, cy: 15, r: 8, fill: GOLD, stroke: INK, 'stroke-width': 1.8}),
+    h('circle', {cx: 18, cy: 15, r: 5.4, fill: '#fde68a', stroke: '#a16207', 'stroke-width': 1}),
+    h('path', {d: 'M15 15.2l2.2 2.2 4-4.2', fill: 'none', stroke: INK, 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'})
    );
-  case 'acc-crown_mini':
+  case 'acc_halo_ring':
+   // Warm-gold halo tilted -8 degrees, orbited by two small stars.
    return h(
     'svg',
     common,
-    h('polygon', {points: '7,24 9,11 14.5,17 18,9 21.5,17 27,11 29,24', fill: '#fbbf24', stroke: INK, 'stroke-width': 1.8}),
-    h('circle', {cx: 18, cy: 19.5, r: 1.8, fill: '#ef4444'})
+    h('ellipse', {cx: 18, cy: 15, rx: 12.5, ry: 4.4, transform: 'rotate(-8 18 15)', fill: 'none', stroke: INK, 'stroke-width': 4}),
+    h('ellipse', {cx: 18, cy: 15, rx: 12.5, ry: 4.4, transform: 'rotate(-8 18 15)', fill: 'none', stroke: '#fbbf24', 'stroke-width': 2.2}),
+    h('ellipse', {cx: 18, cy: 14.6, rx: 10.8, ry: 3.1, transform: 'rotate(-8 18 15)', fill: 'none', stroke: '#fef3c7', 'stroke-width': 0.8}),
+    h('polygon', {points: starSvg(6.5, 12.5, 3, 1.3), fill: '#fde047', stroke: INK, 'stroke-width': 0.9}),
+    h('polygon', {points: starSvg(29.5, 17.5, 2.6, 1.1), fill: '#fde047', stroke: INK, 'stroke-width': 0.9})
    );
-  case 'acc-star_hairpin':
+  case 'acc_winter_earmuffs':
+   // Red knit muffs, cream band and cream pompoms.
    return h(
     'svg',
     common,
-    h('path', {d: 'M7 22 24 15', stroke: '#d97706', 'stroke-width': 2.4, 'stroke-linecap': 'round'}),
-    h('polygon', {points: '24,8 25.8,12.2 30.2,12.6 26.8,15.5 27.8,19.8 24,17.5 20.2,19.8 21.2,15.5 17.8,12.6 22.2,12.2', fill: '#fde047', stroke: INK, 'stroke-width': 1.5})
+    h('path', {d: 'M8.5 21a9.5 9.5 0 0 1 19 0', fill: 'none', stroke: INK, 'stroke-width': 4.2}),
+    h('path', {d: 'M8.5 21a9.5 9.5 0 0 1 19 0', fill: 'none', stroke: '#fef3c7', 'stroke-width': 2.4}),
+    h('circle', {cx: 8.5, cy: 22, r: 5.6, fill: '#dc2626', stroke: INK, 'stroke-width': 1.8}),
+    h('circle', {cx: 27.5, cy: 22, r: 5.6, fill: '#dc2626', stroke: INK, 'stroke-width': 1.8}),
+    h('path', {d: 'M5.4 20.4h6.2M5.4 23.6h6.2M24.4 20.4h6.2M24.4 23.6h6.2', stroke: '#fca5a5', 'stroke-width': 1, 'stroke-linecap': 'round'}),
+    h('circle', {cx: 8.5, cy: 15.8, r: 2.4, fill: '#fffbeb', stroke: INK, 'stroke-width': 1}),
+    h('circle', {cx: 27.5, cy: 15.8, r: 2.4, fill: '#fffbeb', stroke: INK, 'stroke-width': 1})
    );
-  case 'acc-bandaid_nose':
+  case 'acc_cat_paw_pin':
    return h(
     'svg',
     common,
-    h('rect', {x: 9, y: 15, width: 18, height: 7, rx: 3.2, transform: 'rotate(-8 18 18.5)', fill: '#fed7aa', stroke: INK, 'stroke-width': 1.6}),
-    h('rect', {x: 15, y: 15.8, width: 6, height: 5.4, rx: 1, transform: 'rotate(-8 18 18.5)', fill: '#fff7ed'})
-   );
-  case 'acc-coffee_mug':
-   return h(
-    'svg',
-    common,
-    h('rect', {x: 9, y: 12, width: 14, height: 15, rx: 2.6, fill: '#f59e0b', stroke: INK, 'stroke-width': 1.8}),
-    h('path', {d: 'M23 15h3.2a2.8 2.8 0 0 1 0 5.6H23', fill: 'none', stroke: INK, 'stroke-width': 1.8}),
-    h('path', {d: 'M13 9c0-1.5 1.5-2 1.5-3.5M18 9c0-1.5 1.5-2 1.5-3.5', fill: 'none', stroke: '#92400e', 'stroke-width': 1.5, 'stroke-linecap': 'round'})
-   );
-  case 'acc-boba_tea':
-   return h(
-    'svg',
-    common,
-    h('path', {d: 'M18 5 15 12', stroke: '#be123c', 'stroke-width': 2.6, 'stroke-linecap': 'round'}),
-    h('polygon', {points: '10,12 26,12 23.8,28 12.2,28', fill: '#fde68a', stroke: INK, 'stroke-width': 1.8}),
-    h('circle', {cx: 15, cy: 24.5, r: 1.5, fill: INK}),
-    h('circle', {cx: 18.5, cy: 25.2, r: 1.5, fill: INK}),
-    h('circle', {cx: 21.5, cy: 24.2, r: 1.5, fill: INK})
-   );
-  case 'acc-fountain_pen':
-   return h(
-    'svg',
-    common,
-    h('path', {d: 'm25 7 4 4-13 13-6 2 2-6Z', fill: '#92400e', stroke: INK, 'stroke-width': 1.8}),
-    h('polygon', {points: '10,26 14,24 12,22', fill: '#fbbf24'})
-   );
-  case 'acc-mech_keeb':
-   return h(
-    'svg',
-    common,
-    h('rect', {x: 5, y: 13, width: 26, height: 12, rx: 2.5, fill: '#e7e5e4', stroke: INK, 'stroke-width': 1.8}),
-    h('rect', {x: 8, y: 16, width: 4, height: 3, rx: 0.6, fill: '#f59e0b'}),
-    h('rect', {x: 13.5, y: 16, width: 9, height: 3, rx: 0.6, fill: '#fafaf9'}),
-    h('rect', {x: 24, y: 16, width: 4, height: 3, rx: 0.6, fill: '#38bdf8'}),
-    h('rect', {x: 11, y: 20.5, width: 14, height: 2.5, rx: 0.6, fill: '#d6d3d1'})
-   );
-  case 'acc-rubber_duck':
-   return h(
-    'svg',
-    common,
-    h('ellipse', {cx: 18, cy: 22, rx: 9.5, ry: 6, fill: '#fde047', stroke: INK, 'stroke-width': 1.8}),
-    h('circle', {cx: 14.5, cy: 13.5, r: 5, fill: '#fde047', stroke: INK, 'stroke-width': 1.8}),
-    h('polygon', {points: '9.5,13 6,14.5 9.8,15.8', fill: '#f97316', stroke: INK, 'stroke-width': 1.2}),
-    h('circle', {cx: 13.5, cy: 12.6, r: 1.1, fill: INK})
-   );
-  case 'acc-cat_paw_fan':
-   return h(
-    'svg',
-    common,
-    h('circle', {cx: 18, cy: 14.5, r: 7.5, fill: '#fbcfe8', stroke: INK, 'stroke-width': 1.8}),
-    h('circle', {cx: 18, cy: 15.2, r: 2.6, fill: '#f472b6'}),
-    h('circle', {cx: 15, cy: 11.8, r: 1.3, fill: '#f472b6'}),
-    h('circle', {cx: 18, cy: 10.8, r: 1.3, fill: '#f472b6'}),
-    h('circle', {cx: 21, cy: 11.8, r: 1.3, fill: '#f472b6'}),
-    h('rect', {x: 16, y: 22, width: 4, height: 7.5, rx: 2, fill: '#fff1f2', stroke: INK, 'stroke-width': 1.6})
+    h('circle', {cx: 18, cy: 18, r: 9, fill: '#fbcfe8', stroke: INK, 'stroke-width': 1.8}),
+    h('circle', {cx: 18, cy: 18, r: 7, fill: 'none', stroke: '#f9a8d4', 'stroke-width': 1}),
+    h('circle', {cx: 18, cy: 20.4, r: 3, fill: '#f472b6'}),
+    h('circle', {cx: 14.2, cy: 15.6, r: 1.5, fill: '#f472b6'}),
+    h('circle', {cx: 18, cy: 14, r: 1.5, fill: '#f472b6'}),
+    h('circle', {cx: 21.8, cy: 15.6, r: 1.5, fill: '#f472b6'})
    );
  }
 }
@@ -174,11 +237,7 @@ export function AccessorySvgBadge({
  * Draws the equipped universal accessory onto a Pixi `Graphics` node at local `(0, 0)`
  * inside `MapleChibiRig` `L3 AccessoryLayer`.
  */
-export function drawProceduralAccessoryPixi(
- gfx: Graphics,
- id: UniversalAccessoryId | null,
- scale = 1
-): void {
+export function drawProceduralAccessoryPixi(gfx: Graphics, id: UniversalAccessoryId | null, scale = 1): void {
  gfx.clear();
  if (!id) {
   gfx.visible = false;
@@ -188,19 +247,19 @@ export function drawProceduralAccessoryPixi(
  const s = scale;
 
  switch (id) {
-  case 'acc-brass_glasses':
+  case 'acc_bluelight_glasses':
    gfx
     .circle(-7 * s, 0, 4.8 * s)
-    .fill({color: 0xfef3c7, alpha: 0.22})
+    .fill({color: 0xfbbf24, alpha: 0.22})
     .stroke({color: 0xd99b38, width: 1.8 * s})
     .circle(7 * s, 0, 4.8 * s)
-    .fill({color: 0xfef3c7, alpha: 0.22})
+    .fill({color: 0xfbbf24, alpha: 0.22})
     .stroke({color: 0xd99b38, width: 1.8 * s})
     .moveTo(-2.2 * s, 0)
     .lineTo(2.2 * s, 0)
     .stroke({color: INK_HEX, width: 1.5 * s});
    break;
-  case 'acc-pixel_shades':
+  case 'acc_pixel_shades':
    gfx
     .rect(-12 * s, -3.5 * s, 10 * s, 6.5 * s)
     .fill(0x1e293b)
@@ -215,7 +274,7 @@ export function drawProceduralAccessoryPixi(
     .rect(4 * s, -2 * s, 2.6 * s, 1.6 * s)
     .fill(0xf8fafc);
    break;
-  case 'acc-cat_headset':
+  case 'acc_cat_headphones':
    gfx
     .poly([-11 * s, 2 * s, -8 * s, -8 * s, -4 * s, -1 * s])
     .fill(0xf472b6)
@@ -226,7 +285,57 @@ export function drawProceduralAccessoryPixi(
     .arc(0, 6 * s, 12 * s, Math.PI * 1.1, Math.PI * 1.9)
     .stroke({color: INK_HEX, width: 2.2 * s});
    break;
-  case 'acc-beret_artist':
+  case 'acc_cooling_patch':
+   gfx
+    .roundRect(-7.5 * s, -2.5 * s, 15 * s, 5.5 * s, 2.4 * s)
+    .fill(0xbae6fd)
+    .stroke({color: INK_HEX, width: 1.3 * s})
+    .rect(-2.4 * s, -1.8 * s, 4.8 * s, 4.2 * s)
+    .fill(0xf0f9ff);
+   break;
+  case 'acc_duck_clip':
+   gfx
+    .roundRect(-7 * s, 3.5 * s, 14 * s, 2.4 * s, 1 * s)
+    .fill(0x94a3b8)
+    .ellipse(0, -1 * s, 7 * s, 4.5 * s)
+    .fill(0xfde047)
+    .stroke({color: INK_HEX, width: 1.4 * s})
+    .circle(-2.8 * s, -7 * s, 3.8 * s)
+    .fill(0xfde047)
+    .stroke({color: INK_HEX, width: 1.4 * s})
+    .poly([-6.5 * s, -7.2 * s, -9.2 * s, -6.2 * s, -6.3 * s, -5.2 * s])
+    .fill(0xf97316);
+   break;
+  case 'acc_champion_crown':
+   gfx
+    .poly([-9 * s, 1 * s, -7.5 * s, -9 * s, -3 * s, -4 * s, 0, -11 * s, 3 * s, -4 * s, 7.5 * s, -9 * s, 9 * s, 1 * s])
+    .fill(0xfbbf24)
+    .stroke({color: INK_HEX, width: 1.5 * s})
+    .circle(0, -2 * s, 1.6 * s)
+    .fill(0xef4444);
+   break;
+  case 'acc_jade_mini_horn': {
+   const left = [-5 * s, 2 * s, -8.5 * s, -4.5 * s, -7.2 * s, -11.5 * s, -4 * s, -6 * s, -2.6 * s, 1.6 * s];
+   const right = [5 * s, 2 * s, 8.5 * s, -4.5 * s, 7.2 * s, -11.5 * s, 4 * s, -6 * s, 2.6 * s, 1.6 * s];
+   gfx
+    .poly(left)
+    .stroke({color: INK_HEX, width: 2.6 * s})
+    .poly(right)
+    .stroke({color: INK_HEX, width: 2.6 * s})
+    .poly(left)
+    .fill(0xf0fdf4)
+    .stroke({color: GOLD_HEX, width: 1 * s})
+    .poly(right)
+    .fill(0xf0fdf4)
+    .stroke({color: GOLD_HEX, width: 1 * s})
+    .moveTo(-7.6 * s, -2 * s)
+    .lineTo(-3.4 * s, -2.6 * s)
+    .moveTo(7.6 * s, -2 * s)
+    .lineTo(3.4 * s, -2.6 * s)
+    .stroke({color: GOLD_HEX, width: 1.3 * s});
+   break;
+  }
+  case 'acc_coffee_beret':
    gfx
     .ellipse(0, -2 * s, 12 * s, 5.5 * s)
     .fill(0xc26d3a)
@@ -235,18 +344,50 @@ export function drawProceduralAccessoryPixi(
     .lineTo(2 * s, -10 * s)
     .stroke({color: INK_HEX, width: 1.6 * s});
    break;
-  case 'acc-academic_cap':
+  case 'acc_star_monocle':
    gfx
-    .poly([0, -10 * s, 14 * s, -4 * s, 0, 2 * s, -14 * s, -4 * s])
-    .fill(0x292524)
-    .stroke({color: INK_HEX, width: 1.5 * s})
-    .moveTo(11 * s, -3 * s)
-    .lineTo(11 * s, 5 * s)
-    .stroke({color: 0xfbbf24, width: 1.8 * s})
-    .circle(11 * s, 5.5 * s, 1.8 * s)
-    .fill(0xfbbf24);
+    .circle(-2 * s, 1 * s, 5 * s)
+    .fill({color: 0xe0f2fe, alpha: 0.3})
+    .stroke({color: GOLD_HEX, width: 1.8 * s})
+    .moveTo(2.5 * s, 4 * s)
+    .lineTo(5 * s, 10 * s)
+    .stroke({color: GOLD_HEX, width: 1 * s})
+    .poly(starPoints(6 * s, -6 * s, 3 * s, 1.3 * s))
+    .fill(0xfde047)
+    .stroke({color: INK_HEX, width: 0.8 * s});
    break;
-  case 'acc-sleep_mask':
+  case 'acc_sakura_pin':
+   gfx
+    .moveTo(-9 * s, 4 * s)
+    .lineTo(3 * s, -2 * s)
+    .stroke({color: 0xa16207, width: 1.8 * s});
+   for (const [dx, dy] of SAKURA_PETALS) {
+    gfx
+     .circle(5 * s + dx * 0.76 * s, -4 * s + dy * 0.76 * s, 2.2 * s)
+     .fill(0xf9a8d4)
+     .stroke({color: INK_HEX, width: 0.9 * s});
+   }
+   gfx.circle(5 * s, -4 * s, 1.1 * s).fill(0xfde047);
+   break;
+  case 'acc_clover_sprout':
+   gfx
+    .moveTo(0, 3 * s)
+    .lineTo(0, -6 * s)
+    .stroke({color: 0x15803d, width: 1.8 * s})
+    .circle(0, -10.8 * s, 2.6 * s)
+    .fill(0x4ade80)
+    .stroke({color: INK_HEX, width: 1 * s})
+    .circle(2.8 * s, -8 * s, 2.6 * s)
+    .fill(0x86efac)
+    .stroke({color: INK_HEX, width: 1 * s})
+    .circle(0, -5.2 * s, 2.6 * s)
+    .fill(0x4ade80)
+    .stroke({color: INK_HEX, width: 1 * s})
+    .circle(-2.8 * s, -8 * s, 2.6 * s)
+    .fill(0x86efac)
+    .stroke({color: INK_HEX, width: 1 * s});
+   break;
+  case 'acc_sleep_mask':
    gfx
     .roundRect(-11 * s, -5 * s, 22 * s, 8 * s, 4 * s)
     .fill(0x6ee7b7)
@@ -258,105 +399,63 @@ export function drawProceduralAccessoryPixi(
     .fill(0xa7f3d0)
     .stroke({color: INK_HEX, width: 1.3 * s});
    break;
-  case 'acc-sprout_clip':
+  case 'acc_brass_badge':
    gfx
-    .moveTo(0, 2 * s)
-    .lineTo(0, -8 * s)
-    .stroke({color: 0x15803d, width: 2 * s})
-    .ellipse(-4.2 * s, -9.2 * s, 4.4 * s, 2.4 * s)
-    .fill(0x4ade80)
-    .stroke({color: INK_HEX, width: 1.2 * s})
-    .ellipse(4.2 * s, -9.5 * s, 4.2 * s, 2.3 * s)
-    .fill(0x86efac)
-    .stroke({color: INK_HEX, width: 1.2 * s});
+    .poly([-4 * s, 1 * s, -6.5 * s, 9 * s, -2.5 * s, 7 * s, -1 * s, 10 * s, 0, 2 * s])
+    .fill(0xb91c1c)
+    .poly([4 * s, 1 * s, 6.5 * s, 9 * s, 2.5 * s, 7 * s, 1 * s, 10 * s, 0, 2 * s])
+    .fill(0x1d4ed8)
+    .circle(0, -3 * s, 6 * s)
+    .fill(GOLD_HEX)
+    .stroke({color: INK_HEX, width: 1.4 * s})
+    .circle(0, -3 * s, 4 * s)
+    .fill(0xfde68a);
    break;
-  case 'acc-crown_mini':
+  case 'acc_halo_ring': {
+   const ring = rotatedEllipse(0, -2 * s, 11 * s, 3.8 * s, -8);
    gfx
-    .poly([-9 * s, 1 * s, -7.5 * s, -9 * s, -3 * s, -4 * s, 0, -11 * s, 3 * s, -4 * s, 7.5 * s, -9 * s, 9 * s, 1 * s])
-    .fill(0xfbbf24)
-    .stroke({color: INK_HEX, width: 1.5 * s})
-    .circle(0, -2 * s, 1.6 * s)
-    .fill(0xef4444);
-   break;
-  case 'acc-star_hairpin':
-   gfx
-    .moveTo(-8 * s, 2 * s)
-    .lineTo(5 * s, -3 * s)
-    .stroke({color: 0xd97706, width: 2 * s})
-    .circle(6 * s, -3.5 * s, 4.2 * s)
+    .poly(ring)
+    .stroke({color: INK_HEX, width: 3.2 * s})
+    .poly(ring)
+    .stroke({color: 0xfbbf24, width: 1.8 * s})
+    .poly(starPoints(-10 * s, -4.5 * s, 2.4 * s, 1 * s))
     .fill(0xfde047)
-    .stroke({color: INK_HEX, width: 1.3 * s});
+    .poly(starPoints(10.5 * s, 0.5 * s, 2 * s, 0.9 * s))
+    .fill(0xfde047);
    break;
-  case 'acc-bandaid_nose':
+  }
+  case 'acc_winter_earmuffs':
    gfx
-    .roundRect(-6.5 * s, -2 * s, 13 * s, 4.8 * s, 2.2 * s)
-    .fill(0xfed7aa)
-    .stroke({color: INK_HEX, width: 1.3 * s})
-    .rect(-2.2 * s, -1.6 * s, 4.4 * s, 4 * s)
-    .fill(0xfff7ed);
-   break;
-  case 'acc-coffee_mug':
-   gfx
-    .roundRect(-5 * s, -6 * s, 10 * s, 11 * s, 2 * s)
-    .fill(0xf59e0b)
-    .stroke({color: INK_HEX, width: 1.5 * s})
-    .circle(6 * s, -0.5 * s, 2.6 * s)
-    .stroke({color: INK_HEX, width: 1.5 * s});
-   break;
-  case 'acc-boba_tea':
-   gfx
-    .moveTo(1 * s, -11 * s)
-    .lineTo(-1 * s, -5 * s)
-    .stroke({color: 0xbe123c, width: 2.2 * s})
-    .poly([-5.5 * s, -5 * s, 5.5 * s, -5 * s, 4.2 * s, 7 * s, -4.2 * s, 7 * s])
-    .fill(0xfde68a)
+    .arc(0, 4 * s, 9 * s, Math.PI * 1.08, Math.PI * 1.92)
+    .stroke({color: INK_HEX, width: 3.2 * s})
+    .arc(0, 4 * s, 9 * s, Math.PI * 1.08, Math.PI * 1.92)
+    .stroke({color: 0xfef3c7, width: 1.8 * s})
+    .circle(-9 * s, 4 * s, 4.6 * s)
+    .fill(0xdc2626)
     .stroke({color: INK_HEX, width: 1.4 * s})
-    .circle(-1.8 * s, 4.5 * s, 1.1 * s)
-    .fill(INK_HEX)
-    .circle(1.6 * s, 4.8 * s, 1.1 * s)
-    .fill(INK_HEX);
-   break;
-  case 'acc-fountain_pen':
-   gfx
-    .poly([5 * s, -7 * s, 8 * s, -4 * s, -3 * s, 7 * s, -7 * s, 8 * s, -6 * s, 4 * s])
-    .fill(0x92400e)
+    .circle(9 * s, 4 * s, 4.6 * s)
+    .fill(0xdc2626)
     .stroke({color: INK_HEX, width: 1.4 * s})
-    .circle(-6 * s, 7 * s, 1.4 * s)
-    .fill(0xfbbf24);
+    .circle(-9 * s, -1.2 * s, 2 * s)
+    .fill(0xfffbeb)
+    .stroke({color: INK_HEX, width: 0.9 * s})
+    .circle(9 * s, -1.2 * s, 2 * s)
+    .fill(0xfffbeb)
+    .stroke({color: INK_HEX, width: 0.9 * s});
    break;
-  case 'acc-mech_keeb':
+  case 'acc_cat_paw_pin':
    gfx
-    .roundRect(-9 * s, -4 * s, 18 * s, 8.5 * s, 2 * s)
-    .fill(0xe7e5e4)
-    .stroke({color: INK_HEX, width: 1.4 * s})
-    .rect(-6.5 * s, -2 * s, 3 * s, 2 * s)
-    .fill(0xf59e0b)
-    .rect(-2.5 * s, -2 * s, 6 * s, 2 * s)
-    .fill(0xfafaf9)
-    .rect(4.5 * s, -2 * s, 2.5 * s, 2 * s)
-    .fill(0x38bdf8);
-   break;
-  case 'acc-rubber_duck':
-   gfx
-    .ellipse(0, -1 * s, 7 * s, 4.5 * s)
-    .fill(0xfde047)
-    .stroke({color: INK_HEX, width: 1.4 * s})
-    .circle(-2.8 * s, -7 * s, 3.8 * s)
-    .fill(0xfde047)
-    .stroke({color: INK_HEX, width: 1.4 * s})
-    .poly([-6.5 * s, -7.2 * s, -9.2 * s, -6.2 * s, -6.3 * s, -5.2 * s])
-    .fill(0xf97316);
-   break;
-  case 'acc-cat_paw_fan':
-   gfx
-    .circle(0, -4 * s, 5.6 * s)
+    .circle(0, 0, 6.5 * s)
     .fill(0xfbcfe8)
     .stroke({color: INK_HEX, width: 1.4 * s})
-    .circle(0, -3.5 * s, 2.1 * s)
+    .circle(0, 1.6 * s, 2.2 * s)
     .fill(0xf472b6)
-    .roundRect(-1.6 * s, 1.5 * s, 3.2 * s, 6 * s, 1.5 * s)
-    .fill(0xfff1f2)
-    .stroke({color: INK_HEX, width: 1.3 * s});
+    .circle(-2.7 * s, -2 * s, 1.1 * s)
+    .fill(0xf472b6)
+    .circle(0, -3.2 * s, 1.1 * s)
+    .fill(0xf472b6)
+    .circle(2.7 * s, -2 * s, 1.1 * s)
+    .fill(0xf472b6);
    break;
  }
 }
