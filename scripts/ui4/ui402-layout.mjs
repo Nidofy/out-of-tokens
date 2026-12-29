@@ -179,7 +179,7 @@ export async function bookLayout(p){
 
 export async function metroLayout(p,scene,english){
     const results=[];
-    for(const size of sizes.slice(0,4)){
+    for(const size of sizes){
         await resize(p,size);
         const result=await p.locator('.ui3-metro-panorama').evaluate(el=>{
             const map=el.getBoundingClientRect(),header=el.querySelector('.ui3-metro-topbar').getBoundingClientRect();
@@ -198,13 +198,13 @@ export async function metroLayout(p,scene,english){
         if(scene==='scout'){
             assert.deepEqual(result.ids,['book-house','boutique','budget','tea-chain']);
             assert.ok(result.scoutLoaded);
-            if(size[0]<640)assert.ok(result.gapToScout>0,'scout must clear the landmark label '+JSON.stringify(result));
+            assert.ok(result.gapToScout>0,'scout must clear the landmark label '+JSON.stringify({size,result}));
         }else{
             assert.deepEqual(result.ids,['book-house','boutique','budget','collective','commons','infra','launch','museum','tea-chain','wrapper']);
         }
         assert.ok(result.gap>=0&&result.header>=0&&result.margin>0,JSON.stringify({size,result}));
         results.push({size,...result});
-        if(size[0]===390&&english)await screenshot(p,'metro-'+scene+'-390');
+        if([390,768].includes(size[0])&&english)await screenshot(p,'metro-'+scene+'-'+size[0]);
     }
     return results;
 }
