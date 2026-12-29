@@ -218,6 +218,8 @@ await browserLab(async lab=>{
         await desk(p,1,'4-0');
         await p.locator('.ui4-theater-expand-btn').click();
         await p.locator('.ui4-option-blade').first().waitFor();
+        // A visible theater must have its keyboard handling ready on the first frame.
+        // Keep the key pair consecutive, without sleeps or focus retries.
         await p.keyboard.press('2');
         await p.keyboard.press('Enter');
         await check({type:'scope',job:'4-0',option:'small'});

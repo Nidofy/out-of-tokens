@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import type { GameView } from 'oot-platform';
 import { rigId } from './art/appearance.js';
@@ -147,7 +147,9 @@ export function NegotiationTheater({
   };
  }, [variant]);
 
- useEffect(() => {
+ // The first visible frame must already accept numeric previews and Enter.
+ // A passive effect can run after a quick key pair and reset focus to item 1.
+ useLayoutEffect(() => {
   const root = hostRef.current;
   if (!root) return;
   const previousFocus = variant === 'cinematic' ? (document.activeElement as HTMLElement | null) : null;
