@@ -5,7 +5,7 @@ import {ExperienceArtSlot} from './experience-art-slot.js';
 import {experienceDuoCopy,experienceReceiptCopy} from './experience-copy.js';
 import {Dialog} from './dialog.js';
 import {Icon} from './icons.js';
-import {BrassCornerFrame} from './ornaments.js';
+import {BrassCornerFrame,formatSealScore} from './ornaments.js';
 import {GameNumeral,WaxStarBurst} from './game-numerals.js';
 import {playFoley,readAudioPrefs} from './audio-foley.js';
 import {resolveClientPersona} from './living-adapter.js';
@@ -170,6 +170,9 @@ export function DeliveryFeedbackModal({
     :gradeTier==='good'
      ?tr('优良交付 · 顺利验收','Good delivery')
      :tr('达标交付 · 验收盖章','Delivery accepted');
+ const sealScore=assessment!==null
+  ?formatSealScore(assessment.quality,assessment.passQuality,assessment.qualityLines)
+  :null;
  const scoreSummaryText=assessment!==null
   ?tr(`Q ${assessment.quality} / 验收线 ${assessment.passQuality}`,`Q ${assessment.quality} / Pass ${assessment.passQuality}`)
   :sealBadge;
@@ -214,15 +217,18 @@ export function DeliveryFeedbackModal({
         lines:[
          english?receiptCopy.en:receiptCopy.zh,
          receiptCopy.review?(english?receiptCopy.review.en:receiptCopy.review.zh):null,
+         assessment&&assessment.qualityBreakdown.event!==0
+          ?`${tr('事件修正','Events')}: ${assessment.qualityBreakdown.event>0?`+${assessment.qualityBreakdown.event}`:`−${Math.abs(assessment.qualityBreakdown.event)}`}`
+          :null,
          assessment?`${tr('未澄清扣分','Hidden penalty')}: -${assessment.qualityBreakdown.hiddenPenalty} · ${tr('缺陷扣分','Defect penalty')}: -${assessment.qualityBreakdown.defectPenalty}`:null
         ]
        })}
       >
        <img src={stampSealCrestArt} alt="" aria-hidden="true"/>
        <span>{sealBadge}</span>
-       <strong>
-        {assessment!==null?(
-         <GameNumeral value={assessment.quality} tone="gold" roll still={instantStatic}/>
+       <strong {...(sealScore&&sealScore.decimals>0?{'data-decimal':'true'}:{})}>
+        {assessment!==null&&sealScore!==null?(
+         <GameNumeral value={sealScore.value} decimals={sealScore.decimals} tone="gold" roll still={instantStatic}/>
         ):(
          outcome==='passed'?'✓':'!'
         )}

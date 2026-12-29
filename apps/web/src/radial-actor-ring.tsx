@@ -85,8 +85,8 @@ export function RadialActorRing({
   ? !locked && !lifeBusy && sameScene && view.cash >= 30
   : !!quickGift && !locked && !lifeBusy && sameScene && !giftedIds.includes(quickGift.id) && view.cash >= quickGift.cost;
 
- const cx = anchor?.visible ? Math.max(118, Math.min(window.innerWidth - 118, anchor.x)) : Math.round(window.innerWidth * 0.46);
- const cy = anchor?.visible ? Math.max(118, Math.min(window.innerHeight - 138, anchor.y - 8)) : Math.round(window.innerHeight * 0.48);
+ const cx = anchor?.visible ? Math.max(132, Math.min(window.innerWidth - 132, anchor.x)) : Math.round(window.innerWidth * 0.46);
+ const cy = anchor?.visible ? Math.max(122, Math.min(window.innerHeight - 138, anchor.y - 8)) : Math.round(window.innerHeight * 0.48);
 
  return (
   <div class="ui3-radial-backdrop" onClick={onClose}>

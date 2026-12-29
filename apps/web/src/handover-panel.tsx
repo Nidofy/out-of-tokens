@@ -251,7 +251,12 @@ export function HandoverPanel(props:Props){
                 </div>
                 <span class="ui3-flame-dial ui4-display-numeral is-gold">{h.speedup}×</span>
             </div>
-            {job.status==='hotspot'&&<button type="button" class="primary" disabled={locked} onClick={stay}><GameGlyph name="shield" size={15}/> {t('原班继续推进','Keep current crew')}</button>}
+            {job.status==='hotspot'&&<button type="button" class="primary" disabled={locked}
+                data-tip={buildTipText({
+                    title:t('保持当前原班阵容继续推进','Keep current crew & continue'),
+                    note:t('不更换成员，按当前火焰图倍率继续冲刺完工','Continues work with the existing squad without swapping members')
+                })}
+                onClick={stay}><GameGlyph name="shield" size={15}/> {t('原班继续推进','Keep current crew')}</button>}
         </section>;
     }
 

@@ -18,6 +18,12 @@ export function StudioPlanner({view,send,english,locked,openOffice,initialPanel=
  const tr=(zh:string,en:string)=>english?en:zh,slot=view.absoluteSlot,day=slot%28;
  const [panel,setPanel]=useState(initialPanel),[selected,select]=useState('');
  const label=(h:Harness)=>import.meta.env.MODE==='commercial'?tr(h.alias,h.aliasEn):h.name;
+ const blockRepeat=(e:KeyboardEvent)=>{
+  if((e.key==='Enter'||e.key===' ')&&e.repeat){
+   e.preventDefault();
+   e.stopPropagation();
+  }
+ };
  const handle=(action:Extract<Command,{type:'campaign'}>['action'],id:string,target?:string)=>void send({type:'campaign',action,id,...(target?{target}:{})});
  const recipe=(h:Harness)=>{
   const software=h.requires.map(id=>c.software.find(x=>x.id===id)!).map(d=>tr(d.name,d.nameEn));
@@ -63,6 +69,7 @@ export function StudioPlanner({view,send,english,locked,openOffice,initialPanel=
        lines:[tr(x.effect,x.effectEn)],
        note:tr('每组二选一，再次点击可取消','Pick at most one per pair; tap again to disable')
       })}
+      onKeyDown={blockRepeat}
       onClick={()=>handle('policy',x.id,on?'off':'on')}>
       <b>{on?'✓ ':''}{tr(x.name,x.nameEn)}</b>
       <small>{tr(x.effect,x.effectEn)}</small>
@@ -94,6 +101,11 @@ export function StudioPlanner({view,send,english,locked,openOffice,initialPanel=
       </span>
       <div class="ui3-seg-pills" role="group" aria-label={`${name(a.id)} ${tr('工具卡匣','Harness')}`}>
        <button type="button" aria-pressed={!old} disabled={slotLocked||!old}
+        data-tip={buildTipText({
+         title:tr('卸下工具卡匣','Unequip harness'),
+         note:day!==0&&old?tr('周中已锁装，下周一早会可卸下','Locked midweek — swap on Monday morning'):tr('将卡匣放回工坊洞洞板','Returns harness to workshop pegboard')
+        })}
+        onKeyDown={blockRepeat}
         onClick={()=>handle('equip',a.id,'none')}>
         {!open?'◈':tr('空','None')}
        </button>
@@ -107,6 +119,7 @@ export function StudioPlanner({view,send,english,locked,openOffice,initialPanel=
           title:`${label(h)} #${k.serial.split('-').at(-1)}`,
           lines:[tr(h.effect,h.effectEn)]
          })}
+         onKeyDown={blockRepeat}
          onClick={()=>{if(!active)handle('equip',a.id,k.serial);}}>
          <GameGlyph name="role-tool" size={13}/> {label(h)}
         </button>;
@@ -139,7 +152,22 @@ export function StudioPlanner({view,send,english,locked,openOffice,initialPanel=
        ))}
       </div>
      )}
-     <button type="button" disabled={locked||!!q.error} onClick={()=>handle('craft',h.id)}>{q.count===2?tr('已满','Max'):q.price?`¥${q.price} + ${q.rp} RP`:tr('免费领取','Claim')}</button>
+     <button
+      type="button"
+      disabled={locked||!!q.error}
+      data-tip={buildTipText({
+       title:`${tr('锻造卡匣','Forge harness')} · ${label(h)}`,
+       tag:q.count===2?tr('库存已满','Max 2/2'):q.price?`¥${q.price} + ${q.rp} RP`:tr('免费首套','Free'),
+       lines:[tr(h.effect,h.effectEn),recipe(h)],
+       note:q.count===2
+        ?tr('每款工具卡匣最多持有 2 套','Maximum 2 copies per harness')
+        :q.error
+         ?tr('尚未满足解锁/前置条件或资源不足','Prerequisites or resources not met yet')
+         :tr('确认锻造并挂上胡桃木洞洞板','Forges harness cartridge onto walnut pegboard')
+      })}
+      onKeyDown={blockRepeat}
+      onClick={()=>handle('craft',h.id)}
+     >{q.count===2?tr('已满','Max'):q.price?`¥${q.price} + ${q.rp} RP`:tr('免费领取','Claim')}</button>
     </article>;
    })}</div>
   </>}
@@ -178,8 +206,30 @@ export function StudioPlanner({view,send,english,locked,openOffice,initialPanel=
      <img src={icon('plugin',x.id)} alt="" width={48} height={48}/>
      <b>{tr(x.name,x.nameEn)}{inSeason&&' ✦'}</b>
      <small>{r?.progress??0}/15 WP {r?.quality!==undefined?`· ★ ${r.stars}`:''}</small>
-     {r?.quality===undefined?<button type="button" disabled={locked||!maker||!p.software.includes('versioncontrol')||!weekend} onClick={()=>handle('develop',maker!,x.id)}>{tr('共创 +WP','Build')}</button>:
-      <button type="button" aria-pressed={on} disabled={locked||on} onClick={()=>handle('feature',x.id)}>{on?tr('★ 当前精选','★ Featured'):tr('设为精选','Feature')}</button>}
+     {r?.quality===undefined?<button
+      type="button"
+      disabled={locked||!maker||!p.software.includes('versioncontrol')||!weekend}
+      data-tip={buildTipText({
+       title:`${tr('推进插件共创','Co-develop plugin')} · ${tr(x.name,x.nameEn)}`,
+       tag:'⚡ -10',
+       note:!p.software.includes('versioncontrol')
+        ?tr('需先研发「版本控制」软件模块','Requires Version Control software first')
+        :!weekend
+         ?tr('仅周末晚间/深夜开放开源共创','Available on weekend evening & night')
+         :tr('由选中空闲伙伴投入 10 精力推进 +WP','Selected free teammate spends 10 energy to add WP')
+      })}
+      onKeyDown={blockRepeat}
+      onClick={()=>handle('develop',maker!,x.id)}>{tr('共创 +WP','Build')}</button>:
+      <button
+       type="button"
+       aria-pressed={on}
+       disabled={locked||on}
+       data-tip={buildTipText({
+        title:`${tr('设为本周精选插件','Feature plugin')} · ${tr(x.name,x.nameEn)}`,
+        note:tr('每周精选插件自动收获开源星数与赞赏金','Featured plugin earns weekly GitHub stars & tips')
+       })}
+       onKeyDown={blockRepeat}
+       onClick={()=>handle('feature',x.id)}>{on?tr('★ 当前精选','★ Featured'):tr('设为精选','Feature')}</button>}
     </article>;
    })}</div>
   </>}

@@ -77,6 +77,12 @@ export function SquadSlotsGrid({
 }) {
  const tr = (zh: string, en: string) => (english ? en : zh);
  const p = view.campaign!;
+ const multiAgentSw = view.catalog?.software.find(s => s.id === 'multiagent');
+ const multiAgentName = multiAgentSw
+  ? english
+    ? multiAgentSw.nameEn
+    : multiAgentSw.name
+  : tr('多智能体协同', 'Multi-agent teams');
  const hasToolUpgrade = p.software.includes('mcp');
  const legalRoles: Member['role'][] = hasToolUpgrade ? [...ROLE_ORDER] : ['worker', 'reviewer', 'planner'];
 
@@ -129,13 +135,14 @@ export function SquadSlotsGrid({
   <div class="ui3-squad-widget ui4-squad-widget" aria-label={tr('编队立牌与候选伙伴', 'Squad standees & roster')}>
    <div class="ui3-squad-header">
     <span
+     tabIndex={0}
      class="ui3-seat-pill ui4-enamel-pill"
      data-tip={buildTipText({
       title: tr('编队席位上限', 'Squad capacity'),
       lines: [
        `${tr('当前已选', 'Selected')}: ${selectedEntries.length} / ${maxSlots}`,
        multiAgentLocked
-        ? tr('上限说明: 研发「多智能体编排」扩至 6 人', 'Cap rule: Research Multi-Agent Orchestration for 6 slots')
+        ? tr(`上限说明: 研发「${multiAgentName}」扩至 6 人`, `Cap rule: Research ${multiAgentName} for 6 slots`)
         : null,
        view.office ? `${tr('电脑工位占用', 'Workstations')}: ${stationUsed} / ${view.office.capacity.work}` : null,
        view.office ? `${tr('白板会议席占用', 'Meeting seats')}: ${meetingUsed} / ${view.office.capacity.meeting}` : null
@@ -144,7 +151,7 @@ export function SquadSlotsGrid({
      })}
     >
      <GameGlyph name="team" size={14} /> {selectedEntries.length}/{maxSlots}
-     {multiAgentLocked && <span class="ui4-cap-hint"> · 6上限待研</span>}
+     {multiAgentLocked && <span class="ui4-cap-hint"> · {tr('6席待研', '6-slot tech')}</span>}
      {view.office && (
       <>
        {' · '}<GameGlyph name="mode-local" size={14} /> {stationUsed}/{view.office.capacity.work}
@@ -333,7 +340,7 @@ export function SquadSlotsGrid({
           ? tr('点击从草稿撤下', 'Tap to remove from squad')
           : full
            ? multiAgentLocked
-             ? tr('已满 4 人上限 · 研发「多智能体编排」可扩至 6 人', '4-member cap reached — research Multi-Agent Orchestration for 6')
+             ? tr(`已满 4 人上限 · 研发「${multiAgentName}」可扩至 6 人`, `4-member cap reached — research ${multiAgentName} for 6`)
              : tr('编队席位已满，请先撤下一名成员', 'Squad full — remove a member first')
            : tr('点击破框加入编队', 'Tap to place standee')
        })}

@@ -80,6 +80,18 @@ export function CutsceneDirector({
  const mangaOverlayRef = useRef<HTMLDialogElement>(null);
  const mangaCloseRef = useRef<HTMLButtonElement>(null);
  const polaroidOverlayRef = useRef<HTMLDialogElement>(null);
+ const returnFocusRef = useRef<HTMLElement | null>(null);
+ const wasModalOpenRef = useRef(false);
+
+ // Capture the trigger element synchronously during render BEFORE `useLayoutEffect` invokes `.showModal()` (#13)
+ const modalOpenNow = !!(activeManga || activePolaroid);
+ if (modalOpenNow && !wasModalOpenRef.current && typeof document !== 'undefined') {
+  const cur = document.activeElement as HTMLElement | null;
+  if (cur && cur !== document.body && !cur.closest('.ui3-manga-overlay, .ui3-polaroid-overlay')) {
+   returnFocusRef.current = cur;
+  }
+ }
+ wasModalOpenRef.current = modalOpenNow;
 
  const cbRef = useRef({
   onDismissCutIn,
@@ -169,10 +181,9 @@ export function CutsceneDirector({
   return () => window.clearTimeout(t);
  }, [miniToast?.id]);
 
- // Modal focus trap + single-layer Escape dismissal for Manga & Polaroids (#14)
+ // Modal focus trap + single-layer Escape dismissal + accurate return focus for Manga & Polaroids (#13, #14)
  useEffect(() => {
   if (!activeManga && !activePolaroid) return;
-  const previousFocus = document.activeElement as HTMLElement | null;
   if (activeManga) {
    requestAnimationFrame(() => mangaCloseRef.current?.focus({ preventScroll: true }));
   }
@@ -210,11 +221,15 @@ export function CutsceneDirector({
   window.addEventListener('keydown', onKey, true);
   return () => {
    window.removeEventListener('keydown', onKey, true);
-   requestAnimationFrame(() => {
-    if (previousFocus?.isConnected && !previousFocus.closest('[inert],[hidden],dialog:not([open])')) {
-     previousFocus.focus({ preventScroll: true });
-    }
-   });
+   const target = returnFocusRef.current;
+   returnFocusRef.current = null;
+   if (target) {
+    requestAnimationFrame(() => {
+     if (target.isConnected && !target.closest('[inert],[hidden],dialog:not([open])')) {
+      target.focus({ preventScroll: true });
+     }
+    });
+   }
   };
  }, [activeManga?.id, activePolaroid?.entryId]);
 

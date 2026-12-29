@@ -600,6 +600,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                         options={defenseRows.map(({optionId,args,p})=>{
                             const s=p.signability;
                             const blockedOpt=locked||!p.legal||(optionId!=='written'&&s?.canSignNow===false);
+                            const canSignOpt=!locked&&p.legal&&Boolean(s?.canSignNow);
                             const optMood:'happy'|'focused'|'flustered'=
                                 !p.legal||s?.canSignNow===false||(s?.slackAfter??0)<0
                                     ?'flustered'
@@ -607,7 +608,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                                         ?'happy'
                                         :'focused';
                             const badge=s
-                                ?`${s.totalWP} WP · D ${signed(s.scoreDelta??0)}${s.canSignNow===false?' !':' ✓'}`
+                                ?`${s.totalWP} WP · D ${signed(s.scoreDelta??0)}${canSignOpt?' ✓':' ✕'}`
                                 :optionId==='written'?tr('维持原约','Keep terms'):'—';
                             return {
                                 id:optionId,
@@ -903,7 +904,7 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                         <span><Icon name="chip"/>{view.localCapacity}U</span>
                         <span><Icon name="bolt"/>{(view.quota+view.purchased).toFixed(0)}T</span>
                     </div>
-                    <button type="button" class="metro-language" onClick={toggleLanguage}><Icon name="locale"/><span>{english?'中文':'EN'}</span></button>
+                    <button type="button" class="metro-language" aria-label={tr('切换为英语','Switch to Chinese')} onClick={toggleLanguage}><Icon name="locale"/><span>{english?'ZH':'EN'}</span></button>
                     <button type="button" data-act="advance" data-urgent={urgentReviewId?'true':undefined}
                         data-tip={urgentReviewId?buildTipText({title:tr('有即将逾期待验收委托','Urgent review pending'),note:tr('直接推进将触发违约结算','Advancing now breaches due review job')}):undefined}
                         disabled={locked} onClick={()=>void run({type:'advance'})}><Icon name="play"/><span>{tr('下一时段','Next')}</span></button>

@@ -133,6 +133,7 @@ export function TacticalDrawer({
      <button
       type="button"
       class="ui3-drawer-icon-btn"
+      data-drawer-close="true"
       aria-label={tr('收起抽屉', 'Collapse drawer')}
       data-tip={buildTipText({
        title: tr('收起战术抽屉 (Esc)', 'Collapse drawer (Esc)'),

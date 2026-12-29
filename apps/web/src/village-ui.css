@@ -78,7 +78,7 @@ dialog::backdrop{background:rgba(28,21,16,.44);backdrop-filter:blur(4px)}
 .station-pill,.bonus-pill,.energy-pill{padding:2px 8px;border-radius:var(--r-pill);font-size:var(--fs-sm);font-weight:600;border:1px solid var(--line);background:var(--card)}
 .station-pill[data-tier=standard],.bonus-pill[data-boost=true]{border-color:var(--brass);color:var(--sage)}
 .forecast-risks li{padding:7px 10px;border-radius:var(--r-sm);background:rgba(168,60,37,.1);border-left:3px solid var(--danger);font-size:var(--fs-sm);color:var(--ink)}
-.studio-app .office-lab-badge{left:50%;top:auto;bottom:2px;z-index:70;font-size:9px;padding:1px 6px;border-radius:6px;background:rgba(44,34,26,.72);color:#fff7ea}
+.studio-app .office-lab-badge{left:50%;top:auto;bottom:2px;z-index:70;font-size:12px;padding:1px 6px;border-radius:6px;background:rgba(44,34,26,.72);color:#fff7ea}
 /* Arrangement keeps the same live full-screen world. Tooling uses Tier 3 Deep Walnut surfaces. */
 .studio-app[data-mode=layout]>.scene-stage{visibility:visible;pointer-events:none}
 .studio-app[data-mode=layout]>.priority-feedback,.studio-app[data-mode=layout]>.hud-popover,.studio-app[data-mode=layout]>.status-toast,.studio-app[data-mode=layout]>.scene-tools,.studio-app[data-mode=layout]>.scene-presence{visibility:hidden}
@@ -101,7 +101,7 @@ dialog::backdrop{background:rgba(28,21,16,.44);backdrop-filter:blur(4px)}
 @media(max-width:899px){.studio-app .studio-dock{left:50%;transform:translateX(-50%);max-width:calc(100% - 24px)}.studio-app .studio-drawer{left:50%;right:auto;top:auto;bottom:74px;transform:translateX(-50%);width:min(420px,calc(100% - 24px));max-height:min(380px,56dvh)}.studio-app .drawer-head h2{font-size:17px}.studio-app .hud-resources{margin-left:2px;gap:4px}.studio-app .studio-hud .hud-place{display:none}.studio-app .studio-hud .advance-period{width:44px;padding:0}.studio-app .advance-period span{display:none}.studio-app .office-editor>footer{max-height:192px}}
 @media(max-width:559px){.studio-app .village-time{font-size:var(--fs-xs);padding:6px 10px}.studio-app .studio-hud .hud-place,.studio-app .hud-resources{display:none}.studio-app .studio-hud .advance-period{width:44px}.studio-app .advance-period span{display:none}.studio-app .studio-dock button{font-size:var(--fs-xs)}.studio-app .priority-feedback{top:62px;width:260px}.forecast-grid{grid-template-columns:1fr}.studio-app .office-plan-toolbar{top:112px}.studio-app .office-plan>label{top:164px;left:12px;right:auto}.studio-app .office-editor>footer{max-height:184px}.studio-app .office-editor footer p{margin-top:4px}.studio-app .office-editor>header h2{font-size:14px}}
 @media(max-height:479px){.studio-app .studio-hud{inset:8px 8px auto}.studio-app .studio-dock{bottom:8px}.studio-app .studio-drawer{max-height:52dvh}.studio-app .office-editor>footer{max-height:110px}.studio-app .office-plan-toolbar{top:58px}.studio-app .office-plan>label{top:58px;left:auto;right:8px}}
-@media(max-width:359px){.studio-app .studio-hud{gap:2px}.studio-app .village-time{max-width:82px;font-size:11px}}
+@media(max-width:359px){.studio-app .studio-hud{gap:2px}.studio-app .village-time{max-width:82px;font-size:12px}}
 /* Narrow HUDs must leave room for English time labels and growing balances. */
 @media(max-width:679px){.studio-app .hud-resources{display:none}}
 @supports not (backdrop-filter:blur(14px)){.studio-app .studio-drawer,.studio-app .hud-popover,.studio-app .priority-rail,.studio-app .office-camera,dialog{background:var(--solid)}}

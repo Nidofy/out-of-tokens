@@ -2,19 +2,27 @@ import {browserLab,tab,screenshot,c,slots,assertLayout,out,store,json,textButton
 import {restore,hash,convertLegacyNode} from '../../packages/oot-persistence/dist/index.js';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {inheritanceCases} from './inheritance-cases.mjs';
 const matrix='harness/m7/0185/migration/';
 const report=[];
+const cases=inheritanceCases();
+const extra=process.argv.includes('--all')?cases.filter(([key])=>!key.startsWith('0185/migration/')):[];
+if(process.argv.includes('--all'))assert.equal(extra.length,17);
 await browserLab(async lab=>{
- for(const [name,mobile] of [['computer',false],['training',true],['review',false],['two-upgrades',true]]){
-    const old=matrix+name+'-source.json',text=readFileSync(old,'utf8');
+ for(const [name,mobile,source] of [['computer',false],['training',true],['review',false],['two-upgrades',true],
+    ...extra.map(([key,text],i)=>[key.replaceAll('/','-'),i%2===1,text])]){
+    const old=matrix+name+'-source.json',text=source??readFileSync(old,'utf8');
     const target=await convertLegacyNode(c,text);
     const expected=hash(target.state);
     const prior=json(matrix+'matrix.json').cases.find(x=>x.name===name);
     if(prior&&target.state.engineVersion==='0.18.5')assert.equal(expected,prior.targetStateHash);
-    const v=await tab(lab,mobile?{width:390,height:844,english:true,dark:true}:{});
+    const v=await tab(lab,{go:false,...(mobile?{width:390,height:844,english:true,dark:true}:{})});
     const {page,errors}=v,item={name,mobile,expected,errors,imported:[]};
     report.push(item);
     try{
+        await page.exposeFunction('reportPolicyViolation',directive=>errors.push('CSP '+directive));
+        await page.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>window.reportPolicyViolation(e.violatedDirective)));
+        await v.start();
         await page.locator('.advance-period:enabled').first().waitFor();
         await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
         await page.locator('.ui2-hud-save-pill').first().click();
@@ -22,7 +30,7 @@ await browserLab(async lab=>{
         await file.waitFor({state:'attached'});
         const before=await slots(page);
         for(const n of [1,2]){
-            await file.setInputFiles(old);
+            await file.setInputFiles(source?{name:'source.json',mimeType:'application/json',buffer:Buffer.from(text)}:old);
             await page.locator('.migration-flow[data-step=review],.migration-flow[data-step=failed]').waitFor({timeout:30000});
             assert.equal(await page.locator('.migration-flow').getAttribute('data-step'),'review',(await page.locator('.migration-flow').innerText()).slice(0,180));
             const target=page.locator('[data-target]').first();
@@ -43,6 +51,12 @@ await browserLab(async lab=>{
         const after=await slots(page);
         assert.deepEqual(after.auto,before.auto);item.rotatingUnchanged=true;
         assert.notEqual(item.imported[0].id,item.imported[1].id);
+        // Terminal M6 snapshots can be imported without a playable next turn.
+        if(source){
+            assert.deepEqual(errors,[]);
+            console.log(name,expected);
+            continue;
+        }
         assert.equal(readFileSync(old,'utf8'),text);
         const id=item.imported[0].id;
         await page.locator('.save-row[data-slot="'+id+'"] button[aria-label^="'+(mobile?'Load':'载入')+'"]').first().click();

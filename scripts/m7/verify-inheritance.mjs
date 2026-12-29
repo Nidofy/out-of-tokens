@@ -1,21 +1,14 @@
 // Only the pinned synthetic exports. Never read a browser profile or rewrite source evidence.
-import {readFileSync} from 'node:fs';
+import {inheritanceCases} from './inheritance-cases.mjs';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {loadCityCandidate} from '../../packages/oot-content/dist/index.js';
 import {convertLegacyNode,hash,restore} from '../../packages/oot-persistence/dist/index.js';
-import {legacySources,restoreBrowser} from '../../packages/oot-persistence/dist/browser.js';
+import {restoreBrowser} from '../../packages/oot-persistence/dist/browser.js';
 import {engineVersion} from '../../packages/oot-core/dist/index.js';
 
-const c=loadCityCandidate(),read=file=>readFileSync(file,'utf8');
-const originals=JSON.parse(read('tools/m6-legacy-export/fixtures.json'));
-const cases=Object.entries(originals).flatMap(([v,rows])=>
-    Object.entries(rows).map(([name,data])=>[v+'/'+name,JSON.stringify(data)]));
-for(const path of [
-    ...legacySources.filter(r=>r.mapping===3).map(r=>'source-'+r.sourceEngine+'.json'),
-    '0175/source-review.json','0180/source-retainer.json','0190/duty-0185.json',
-    ...['computer','training','review','two-upgrades'].map(k=>'0185/migration/'+k+'-source.json')
-])cases.push([path,read('harness/m7/'+path)]);
+const c=loadCityCandidate(),cases=inheritanceCases();
+assert.equal(cases.length,21);
 const results=[];
 for(const [name,text] of cases){
     const input=JSON.parse(text);

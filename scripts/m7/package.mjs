@@ -78,13 +78,28 @@ const bytes=assets=>assets.reduce((n,key)=>n+entries['web/'+key].length,0);
 const coreBytes=bytes(site.coreAssets),deferredBytes=bytes(site.deferredAssets);
 assert.equal(site.key,sample.key);
 if(lock){
+    const required=[
+        'offline-new','offline-chapter4','01-event-false','01-event-true','05-inspect-accept','05-inspect-deliver',
+        '03-07-preview-0','03-07-preview-1','07-threshold','06-scope-chat','06-scope-advance','03-11-defense','04-tech',
+        '02-12-tech-true','02-12-tech-false',
+        ...[4,6].flatMap(cap=>['true','false','true-dark','false-dark'].map(id=>'08-09-16-crew-'+cap+'-'+id)),
+        '08-presets','10-portrait','13-14-album','15-production','17-ring','18-preferences','journal',
+        'metro-scout-true','metro-hearing-true','metro-scout-false','metro-hearing-false'
+    ];
     for(const channel of ['chrome','msedge']){
         const result=get('harness/m7/0191/ui402-'+channel+'.json');
         assert.equal(result.key,site.key);
         assert.equal(result.channel,channel);
         assert.equal(result.engineVersion,engineVersion);
-        assert.ok(result.cases.length>=21&&result.cases.every(r=>r.ok&&!r.errors.length&&!r.csp.length));
-        if(channel==='chrome')assert.deepEqual(sample.first,result.first);
+        assert.deepEqual(result.cases.map(r=>r.name).sort(),required.toSorted(),'Full UI 4.0.2 suite required');
+        assert.ok(result.cases.every(r=>r.ok&&!r.errors.length&&!r.csp.length));
+        const offline=result.cases.filter(r=>r.name.startsWith('offline-'));
+        assert.deepEqual(offline.map(r=>[r.name,r.offlineReload]),[['offline-new',true],['offline-chapter4',true]]);
+        assert.deepEqual([result.core,result.full,result.worstWarm],[site.coreBytes,site.fullBytes,site.largestWarm]);
+        if(channel==='chrome'){
+            assert.deepEqual(sample.first,result.first);
+            assert.deepEqual(sample.offline,offline);
+        }
     }
 }
 assert.equal(paths.length,769);

@@ -18,6 +18,8 @@ export const tools=[
     'scripts/ui4/verify-ui402-browser.mjs',
     'scripts/ui4/ui402-layout.mjs',
     'scripts/m7/verify-inheritance.mjs',
+    'scripts/m7/inheritance-cases.mjs',
+    'scripts/m7/import-ui.mjs',
     'scripts/m7/preview-check.mjs',
     'scripts/m7/art-source.mjs',
     'scripts/city/notices.mjs',

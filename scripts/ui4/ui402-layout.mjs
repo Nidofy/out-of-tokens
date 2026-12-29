@@ -54,7 +54,8 @@ export async function studioLayout(p){
             assert.ok(info.hit&&info.margin>=0,JSON.stringify({size,info}));
             prices.push(info);
         }
-        assert.ok(prices.some(r=>r.text.includes('600'))&&prices.some(r=>r.text.includes('4500')));
+        const amounts=prices.map(r=>Number(r.text.split('¥')[1].replaceAll(',','')));
+        assert.ok(amounts.includes(600)&&amounts.includes(4500),JSON.stringify(prices));
         await p.locator('.m7-tabs button').nth(4).click();
         await p.locator('.ui4-duty-card').first().waitFor();
         await settle(p);
@@ -82,9 +83,18 @@ export async function rosterLayout(p,cap,english){
     for(let i=await filled.count();i<cap;i++)await p.locator('.ui3-roster-chip:not(.is-selected):enabled').first().click();
     const actors=await filled.evaluateAll(list=>list.map(e=>e.dataset.squadActor));
     assert.equal(actors.length,cap);
-    const result={actors,sizes:[]};
+    const colors=await p.locator('.ui3-roster-chip.is-selected .ui3-chip-label').evaluateAll(labels=>
+        [...new Set(labels.map(e=>getComputedStyle(e).color))]);
+    const dark=await p.locator('html').getAttribute('data-theme')==='dark';
+    assert.deepEqual(colors,[dark?'rgb(255, 248, 235)':'rgb(38, 23, 12)']);
+    const result={actors,dark,colors,sizes:[]};
     for(const size of sizes){
         await resize(p,size);
+        const title=await p.locator('.ui3-drawer-title-group h2').evaluate(e=>({
+            text:e.innerText,overflow:e.scrollWidth-e.clientWidth,clipped:e.scrollHeight>e.clientHeight,
+            height:e.clientHeight,contentHeight:e.scrollHeight
+        }));
+        assert.ok(title.text&&title.overflow<=0&&!title.clipped,JSON.stringify({size,title}));
         const measure=await filled.evaluateAll(async cards=>{
             const misses=[],clipped=[];
             let hits=0;
@@ -92,7 +102,7 @@ export async function rosterLayout(p,cap,english){
                 for(const label of card.querySelectorAll('.ui4-standee-name,.ui4-standee-vitals')){
                     if(!label.innerText.trim()||parseFloat(getComputedStyle(label).fontSize)<12||
                         label.clientWidth===0||label.scrollWidth>label.clientWidth||label.scrollHeight>label.clientHeight)
-                        clipped.push([label.innerText,label.clientWidth,label.scrollWidth]);
+                        clipped.push([label.innerText,label.clientWidth,label.scrollWidth,label.clientHeight,label.scrollHeight]);
                 }
                 for(const b of card.querySelectorAll('button')){
                     b.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
@@ -112,8 +122,8 @@ export async function rosterLayout(p,cap,english){
         assert.deepEqual(measure.clipped,[],'labels '+size);
         assert.ok(measure.names.every(Boolean));
         if(english)assert.doesNotMatch(await p.locator('.commission-workspace').innerText(),/\p{Script=Han}/u);
-        if(size[0]===768&&cap===6&&english)await screenshot(p,'crew-6-en');
-        result.sizes.push({size,...measure});
+        if(size[0]===768&&cap===6&&english)await screenshot(p,dark?'crew-6-en-dark':'crew-6-en');
+        result.sizes.push({size,title,...measure});
     }
     return result;
 }
@@ -167,23 +177,34 @@ export async function bookLayout(p){
     return rows;
 }
 
-export async function metroLayout(p){
+export async function metroLayout(p,scene,english){
     const results=[];
     for(const size of sizes.slice(0,4)){
         await resize(p,size);
         const result=await p.locator('.ui3-metro-panorama').evaluate(el=>{
             const map=el.getBoundingClientRect(),header=el.querySelector('.ui3-metro-topbar').getBoundingClientRect();
+            const scout=el.querySelector('[data-scout-chibi="kimi"] img');
+            const portrait=scout?.getBoundingClientRect();
+            const label=scout?.closest('.ui3-landmark-node').querySelector('.ui3-landmark-body').getBoundingClientRect();
+            const gapToScout=portrait?portrait.left-label.right:null;
             const pins=[...el.querySelectorAll('[data-org-pin],.ui3-landmark-envelope')].map(e=>e.getBoundingClientRect());
             const gaps=pins.flatMap((a,i)=>pins.slice(i+1).map(b=>Math.max(b.left-a.right,a.left-b.right,b.top-a.bottom,a.top-b.bottom)));
             return {ids:[...el.querySelectorAll('[data-org-pin]')].map(n=>n.dataset.orgPin).sort(),gap:Math.min(...gaps),
+                scoutLoaded:!!portrait&&scout.naturalWidth>0&&portrait.width>0,gapToScout,
                 header:Math.min(...pins.map(r=>r.top-header.bottom)),
                 margin:Math.min(...pins.flatMap(r=>[r.left-map.left,map.right-r.right,map.bottom-r.bottom]))};
         });
-        // Nine painted landmarks plus the collective's live directory entry.
-        assert.deepEqual(result.ids,['book-house','boutique','budget','collective','commons','infra','launch','museum','tea-chain','wrapper']);
+        // The first scout meets four organizations. The hearing unlocks ten.
+        if(scene==='scout'){
+            assert.deepEqual(result.ids,['book-house','boutique','budget','tea-chain']);
+            assert.ok(result.scoutLoaded);
+            if(size[0]<640)assert.ok(result.gapToScout>0,'scout must clear the landmark label '+JSON.stringify(result));
+        }else{
+            assert.deepEqual(result.ids,['book-house','boutique','budget','collective','commons','infra','launch','museum','tea-chain','wrapper']);
+        }
         assert.ok(result.gap>=0&&result.header>=0&&result.margin>0,JSON.stringify({size,result}));
         results.push({size,...result});
-        if(size[0]===390)await screenshot(p,'metro-390');
+        if(size[0]===390&&english)await screenshot(p,'metro-'+scene+'-390');
     }
     return results;
 }

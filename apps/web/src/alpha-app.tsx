@@ -235,7 +235,7 @@ Object.assign(messages,officeErrors,actionErrors,{
  ENDING_FINISHED:['本周目已结束，可选择继续无尽经营。','This run has ended. Continue in endless mode.'],
  CHALLENGE_TEAM:['队伍不符合本周挑战，请调整版本或部署方式。','Adjust versions or deployment for this weekly challenge.'],
  HOST_CLOSED:['宿主已关闭，请重新打开工坊。','Host closed. Reopen the workshop.'],
- INVALID_TEAM:['至少一位执行者，伙伴不可重复；默认最多4人，研发「多智能体编排」后提升至6人。','Choose at least one worker without duplicates; up to 4 members by default, or 6 after researching Multi-Agent Orchestration.'],
+ INVALID_TEAM:['至少一位执行者，伙伴不可重复；默认最多4人，研发「多智能体协同」后提升至6人。','Choose at least one worker without duplicates; up to 4 members by default, or 6 after researching Multi-agent teams.'],
  TOOL_LOCKED:['工具岗位需要先研发工具调用升级，且最多安排1名工具人。','Research the tool-calling upgrade first; at most one tool teammate is allowed.'],
  STILL_CLARIFYING:['澄清占用尚未结束，请推进到下一时段后再接单或试算。','Clarification is still in progress. Advance one period before accepting or previewing.'],
  TEA_COOLDOWN:['今日工坊茶歇已经办过了，明天再来吧。','Today’s studio tea break has already been held.'],
@@ -363,6 +363,7 @@ export function AlphaApp(){
  useEffect(()=>{if(trackedJobId&&!tracking.pinned)setTrackedJobId(null);},[tracking.pinned,trackedJobId]);
 
  const clearTransientState=()=>{
+  setInspectTips(false);
   setArenaOpen(false);setMetro(false);setSaves(false);setRitual(null);setDeltas([]);
   prevSnap.current=null;seenRituals.current.clear();lastSlotRef.current=null;
   setTrackedJobId(null);setDraftTeams({});setReturnTo(null);setActiveBark(null);
@@ -378,6 +379,7 @@ export function AlphaApp(){
  const setPanel=(next:HubPanel|null)=>{
   setRadialActorId(null);
   setHoveredSquadActor(null);
+  if(next!=='jobs')setInspectTips(false);
   if(next==='jobs'&&panel!=='jobs'){commissionTrigger.current=document.activeElement as HTMLElement;setHud(null);setActorId(null);selectCommission(null);}
   if(next&&!panel){const active=document.activeElement as HTMLElement|null;managementTrigger.current=active?.closest('.studio-dock')?active:moreTrigger.current;}
   if(next!=='actors')setActorId(null);
@@ -387,6 +389,7 @@ export function AlphaApp(){
  const closeHub=()=>{
   if(actorId)game.dismissLocalFeedback({surface:'actor',id:actorId});
   if(jobId)game.dismissLocalFeedback({surface:'job',id:jobId});
+  setInspectTips(false);
   setCinematicScopeOpen(false);
   setHoveredSquadActor(null);setDraftTeams({});setActiveBark(null);setActorId(null);selectCommission(null);updatePanel(null);
   requestAnimationFrame(()=>{if(!document.querySelector('dialog[open]'))(managementTrigger.current??moreTrigger.current)?.focus({preventScroll:true});});
@@ -395,6 +398,7 @@ export function AlphaApp(){
  const openDirectActor=(id:string)=>{
   const active=document.activeElement as HTMLElement|null;
   if(active)managementTrigger.current=active;
+  setInspectTips(false);
   setRadialActorId(null);setHoveredSquadActor(null);
   setActiveBark(null);setHud(null);setLocationsOpen(false);
   setActorEntry('direct');setActorId(id);updatePanel('actors');
@@ -455,6 +459,7 @@ export function AlphaApp(){
  const tacticalOpen=panel==='jobs'&&!view.pending&&!view.bankrupt;
  const stageHubOpen=!!(panel&&panel!=='jobs'&&!view.pending&&!view.bankrupt);
  const blockingModalOpen=!!(arenaOpen||metro||stageHubOpen||mapOpen||saves||settings||arranging||chatOpen||view.pending||view.bankrupt||ritual||deliveryFeedback||game.pendingSwitch||activeManga||activePolaroid||cinematicScopeOpen);
+ useEffect(()=>{if(inspectTips&&(!tacticalOpen||blockingModalOpen))setInspectTips(false);},[inspectTips,tacticalOpen,blockingModalOpen]);
 
  const closeLocations=(reason:'escape'|'close'|'modal')=>{const next=dismissPresence(locationsOpen,reason,blockingModalOpen);setLocationsOpen(next.open);if(next.restoreFocus)locationsTrigger.current?.focus({preventScroll:true});};
  useEffect(()=>{if(blockingModalOpen)closeLocations('modal');},[blockingModalOpen]);
@@ -547,8 +552,16 @@ export function AlphaApp(){
   return()=>window.removeEventListener('keydown',onKey);
  },[metro,arenaOpen,activeManga,activePolaroid,cinematicScopeOpen,view.pending,view.bankrupt,arranging,saves,settings,mapOpen,ritual,deliveryFeedback,game.pendingSwitch,panel,actorId]);
 
+ const multiAgentSw=catalog.software.find(s=>s.id==='multiagent');
+ const resolvedMessages:Record<string,[string,string]>=multiAgentSw?{
+  ...messages,
+  INVALID_TEAM:[
+   `至少一位执行者，伙伴不可重复；默认最多4人，研发「${multiAgentSw.name}」后提升至6人。`,
+   `Choose at least one worker without duplicates; up to 4 members by default, or 6 after researching ${multiAgentSw.nameEn}.`
+  ]
+ }:messages;
  const code=game.feedback?.code??'',shownMessage=code.startsWith('REPLAY_')?'HASH_MISMATCH':code;
- const message=shownMessage.startsWith('DELIVERED:')?tr('本阶段已结算，现金变动 ¥','Phase settled. Cash change ¥')+shownMessage.slice(10):shownMessage?(messages[shownMessage]?.[english?1:0]??tr('操作提示：','Action: ')+code):tr('读一张委托，再安排合适的伙伴。','Read a commission, then choose the right team.');
+ const message=shownMessage.startsWith('DELIVERED:')?tr('本阶段已结算，现金变动 ¥','Phase settled. Cash change ¥')+shownMessage.slice(10):shownMessage?(resolvedMessages[shownMessage]?.[english?1:0]??tr('操作提示：','Action: ')+code):tr('读一张委托，再安排合适的伙伴。','Read a commission, then choose the right team.');
  const feedbackChannel=feedbackSurface(game.feedback,{job:job?.id,actor:actorId??undefined,saves,modal:!!(metro||panel||chatOpen||view.pending||view.bankrupt||saves||settings||mapOpen||arranging||ritual||game.pendingSwitch||cinematicScopeOpen)});
  const hideGenericDone=(!!activeBark&&shownMessage==='DONE')||shownMessage==='SlotResolved';
  const notice=useMemo(()=><FeedbackNotice feedback={game.feedback} message={message} english={english} dismiss={game.dismissFeedback}/>,[game.feedback,message,english,game.dismissFeedback]);
@@ -649,8 +662,6 @@ export function AlphaApp(){
  const playActorSignature=(targetId:string)=>{
   const sig=signatureCutsceneForActor(targetId,view);
   if(sig.manga){
-   const nextSeen=markCutsceneSeen(uiStore,game.lineageId,sig.manga.id);
-   setSeenCutscenes(new Set(nextSeen));
    setActiveManga(sig.manga);
   }else if(sig.cutin){
    setActiveCutIn(sig.cutin);
@@ -689,7 +700,7 @@ export function AlphaApp(){
 
  useEffect(()=>{
   if(montageBeats.length===0)return;
-  const t=setTimeout(()=>setMontageBeats([]),1020);
+  const t=setTimeout(()=>setMontageBeats([]),1380);
   return()=>clearTimeout(t);
  },[montageBeats]);
 
@@ -1019,28 +1030,52 @@ export function AlphaApp(){
   fx('message',reply?.targetActor);
  };
 
+ const toggleLocale=()=>{
+  setEnglish(prev=>{
+   const next=!prev;
+   if(!visualReviewEnabled){
+    try{localStorage.setItem('oot-display-locale',next?'1':'0');}catch{/* Storage denied is harmless. */}
+   }
+   return next;
+  });
+ };
+ const toggleTheme=()=>{
+  setDark(prev=>{
+   const next=!prev;
+   if(!visualReviewEnabled){
+    try{localStorage.setItem('oot-display-theme',next?'1':'0');}catch{/* Storage denied is harmless. */}
+   }
+   return next;
+  });
+ };
+ const toggleMotion=()=>{
+  setStill(prev=>{
+   const next=!prev;
+   if(!visualReviewEnabled){
+    try{localStorage.setItem('oot-display-motion',next?'1':'0');}catch{/* Storage denied is harmless. */}
+   }
+   return next;
+  });
+ };
+ const toggleAlwaysShowNameplates=()=>{
+  setAlwaysShowNameplates(prev=>{
+   const next=!prev;
+   if(!visualReviewEnabled){
+    try{localStorage.setItem('oot-display-nameplates',next?'1':'0');}catch{/* Storage denied is harmless. */}
+   }
+   return next;
+  });
+ };
+
  useEffect(()=>{
   document.documentElement.lang=english?'en':'zh-CN';
   document.title=english?'Out of Tokens · Open Source Studio':'Out of Tokens · 开源万事屋';
-  if(!visualReviewEnabled||!new URLSearchParams(location.search).has('locale')){
-   try{localStorage.setItem('oot-display-locale',english?'1':'0');}catch{/* Storage denied is harmless. */}
-  }
  },[english]);
  useEffect(()=>{if(!('serviceWorker'in navigator)||visualReviewEnabled||new URLSearchParams(location.search).has('desktop')||new URLSearchParams(location.search).has('dsh'))return;let live=true;const changed=controllerTracker(navigator.serviceWorker.controller);void navigator.serviceWorker.register('./sw.js').then(reg=>{const observe=()=>{if(live)setUpdate(waitingUpdate(reg,!!navigator.serviceWorker.controller));};observe();reg.waiting?.addEventListener('statechange',observe);reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',observe));navigator.serviceWorker.addEventListener('controllerchange',()=>{if(live){setUpdate(null);if(changed(navigator.serviceWorker.controller))setReloadReady(true);}});}).catch(()=>{});return()=>{live=false;};},[]);
  useEffect(()=>{
   document.documentElement.dataset.theme=dark?'dark':'light';
   document.documentElement.dataset.motion=still?'still':'full';
-  const sp=new URLSearchParams(location.search);
-  if(!visualReviewEnabled||!sp.has('theme')){
-   try{localStorage.setItem('oot-display-theme',dark?'1':'0');}catch{/* Storage denied is harmless. */}
-  }
-  if(!visualReviewEnabled||!sp.has('motion')){
-   try{localStorage.setItem('oot-display-motion',still?'1':'0');}catch{/* Storage denied is harmless. */}
-  }
  },[dark,still]);
- useEffect(()=>{
-  try{localStorage.setItem('oot-display-nameplates',alwaysShowNameplates?'1':'0');}catch{/* Storage denied is harmless. */}
- },[alwaysShowNameplates]);
  useEffect(()=>{
   if(typeof window==='undefined'||typeof window.matchMedia!=='function')return;
   const sp=new URLSearchParams(location.search);
@@ -1322,7 +1357,7 @@ export function AlphaApp(){
  const dialogOpen=!!(arenaOpen||metro||stageHubOpen||mapOpen||saves||settings||chatOpen||(arranging&&!secondary)||view.pending||view.bankrupt||ritual||deliveryFeedback||game.pendingSwitch||cinematicScopeOpen);
  return (
   <div class="studio-app" data-outfits-ready={offline.prepared} onKeyDown={e=>{if(e.key==='Escape'&&!blockingModalOpen&&!tacticalOpen){if(radialActorId){setRadialActorId(null);e.preventDefault();e.stopPropagation();}else if(locationsOpen){closeLocations('escape');e.preventDefault();e.stopPropagation();}else if(hud){setHud(null);e.stopPropagation();}}}} data-panel={panel??'closed'} data-tactical={tacticalOpen?'open':'closed'} data-modal={dialogOpen?'open':'closed'} data-view-open={hud==='view'} data-overlay={hud??'closed'} data-mode={arranging&&!!secondary?'layout':'office'}>
-   <SmartTooltipHost inspectMode={inspectTips}/>
+   <SmartTooltipHost inspectMode={inspectTips&&tacticalOpen&&!blockingModalOpen}/>
    {game.lab&&<div class="office-lab-badge">LAB · {game.lab} · isolated memory saves</div>}
    {sceneStageLayer}
 
@@ -1375,8 +1410,8 @@ export function AlphaApp(){
     onOpenOffice={()=>openOffice()}
     onOpenSaves={()=>openSavesModal()}
     onOpenSettings={()=>{setRadialActorId(null);setActiveBark(null);setHud(null);setSettings(true);}}
-    onToggleLocale={()=>setEnglish(!english)}
-    onToggleTheme={()=>setDark(!dark)}
+    onToggleLocale={toggleLocale}
+    onToggleTheme={toggleTheme}
     onToggleSfx={toggleSfx}
     onToggleAmbience={toggleAmbience}
     onAdvance={()=>{
@@ -1458,7 +1493,7 @@ export function AlphaApp(){
       experienceView={experienceView}
       close={closeHub}
       closePanel={closeHub}
-      messages={messages}
+      messages={resolvedMessages}
       notice={null}
       livingView={livingView}
       livingCatalog={livingCatalog}
@@ -1596,7 +1631,7 @@ export function AlphaApp(){
     send={async cmd=>{const ok=await send(cmd);if(cmd.type==='city')game.dismissFeedback();return ok;}}
     lastError={game.lastError}
     campus={()=>{mapTrigger.current=metroTrigger.current;setMetro(false);setMapOpen(true);}} close={()=>setMetro(false)} assign={id=>{setMetro(false);setJobFilter('active');setJobId(id);commissionTrigger.current=metroTrigger.current;}}
-    toggleLanguage={()=>setEnglish(!english)} returnFocus={()=>metroTrigger.current??moreTrigger.current}
+    toggleLanguage={toggleLocale} returnFocus={()=>metroTrigger.current??moreTrigger.current}
     warning={showSaveBanner?'save':undefined} openSaves={()=>openSavesModal()} onStamp={()=>fx('stamp')}
     onContractSigned={handleContractSignedPolaroid}/>:
     <Dialog system english={english} title={tr('算力城','Silicon Metro')} close={()=>setMetro(false)} returnFocus={()=>metroTrigger.current??moreTrigger.current}>
@@ -1686,10 +1721,10 @@ export function AlphaApp(){
      <>
       <p class="system-intro">{tr('调整界面的语言与显示方式。','Choose the language and appearance of your studio.')}</p>
       <div class="settings-list">
-       <button type="button" aria-pressed={english} onClick={()=>setEnglish(!english)}><span>{tr('界面语言','Interface language')}</span><b>{english?'English':'中文'}</b></button>
-       <button type="button" aria-pressed={dark} onClick={()=>setDark(!dark)}><span>{tr('深色界面','Dark interface')}</span><b>{dark?tr('开启','On'):tr('关闭','Off')}</b></button>
-       <button type="button" aria-pressed={still} onClick={()=>setStill(!still)}><span>{tr('减少动态效果','Reduce motion')}</span><b>{still?tr('开启','On'):tr('关闭','Off')}</b></button>
-       <button type="button" data-setting="always-show-nameplates" aria-pressed={alwaysShowNameplates} onClick={()=>setAlwaysShowNameplates(!alwaysShowNameplates)}><span>{tr('常驻显示角色名牌','Always show character nameplates')}</span><b>{alwaysShowNameplates?tr('开启','On'):tr('关闭','Off')}</b></button>
+       <button type="button" aria-pressed={english} onClick={toggleLocale}><span>{tr('界面语言','Interface language')}</span><b>{english?'English':'中文'}</b></button>
+       <button type="button" aria-pressed={dark} onClick={toggleTheme}><span>{tr('深色界面','Dark interface')}</span><b>{dark?tr('开启','On'):tr('关闭','Off')}</b></button>
+       <button type="button" aria-pressed={still} onClick={toggleMotion}><span>{tr('减少动态效果','Reduce motion')}</span><b>{still?tr('开启','On'):tr('关闭','Off')}</b></button>
+       <button type="button" data-setting="always-show-nameplates" aria-pressed={alwaysShowNameplates} onClick={toggleAlwaysShowNameplates}><span>{tr('常驻显示角色名牌','Always show character nameplates')}</span><b>{alwaysShowNameplates?tr('开启','On'):tr('关闭','Off')}</b></button>
        <button type="button" aria-pressed={audioPrefs.sfx} onClick={toggleSfx}><span>{tr('界面与气泡音效','UI & voice blips')}</span><b>{audioPrefs.sfx?tr('开启','On'):tr('关闭','Off')}</b></button>
        <button type="button" aria-pressed={audioPrefs.ambience} onClick={toggleAmbience}><span>{tr('场景环境底噪','Scene ambience')}</span><b>{audioPrefs.ambience?tr('开启','On'):tr('关闭','Off')}</b></button>
        <button type="button" onClick={()=>{setSettings(false);openSavesModal(moreTrigger.current);}}>{tr('存档与备份','Saves and backups')}</button>

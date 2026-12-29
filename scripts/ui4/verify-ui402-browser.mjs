@@ -35,6 +35,8 @@ function start(mode){
         {character:'qwen',role:'reviewer',mode:'local'}]}]);
 }
 const late=workshop(4),six=game(seed,late.log),trial=hearing();
+const scout=game(seed,trial.log.slice(0,trial.log.findIndex(cmd=>cmd.action==='scout')+1));
+assert.equal(scout.log.at(-1).actorId,'kimi');
 assert.equal(late.log.length,716);
 six.send({type:'campaign',action:'software',id:'multiagent'});
 const edge=start('local');
@@ -235,7 +237,7 @@ await browserLab(async lab=>{
     await run('03-11-defense',trial,{width:844,height:390,english:true},async({p,record,check})=>{
         await dock(p,1);
         await p.locator('.metro-entry:visible').click();
-        await p.locator('[data-tender="city:1:1"]:visible').click();
+        await p.locator('.ui3-landmark-envelope[data-tender="city:1:1"]').click();
         const opts=p.locator('.ui4-option-blade');
         await opts.first().waitFor();
         await p.mouse.move(4,4);
@@ -277,8 +279,8 @@ await browserLab(async lab=>{
         await p.keyboard.up('Enter');
         record.keys=await p.evaluate(()=>window.repeatFlags);
         assert.deepEqual(record.keys,[false,true]);
-        assert.equal(await node.getAttribute('aria-pressed'),'true');
         await check();
+        assert.equal(await node.getAttribute('aria-pressed'),'true');
         const install=p.locator('[data-sw-card="messenger"] button.primary');
         const upgrade=p.locator('.ui2-hw-card:has(img[src*="hardware-storage"]) button.primary');
         assert.match(await install.innerText(),/研发安装/);
@@ -299,10 +301,11 @@ await browserLab(async lab=>{
             await check();
         });
     }
-    for(const cap of [4,6]){
-        for(const english of [true,false])await run('08-09-16-crew-'+cap+'-'+english,cap===4?late:six,{english},async({p,record,check})=>{
+    for(const cap of [4,6])for(const dark of [false,true]){
+        for(const english of [true,false])await run('08-09-16-crew-'+cap+'-'+english+(dark?'-dark':''),cap===4?late:six,{english,dark},async({p,record,check})=>{
             await desk(p,0,'204-3');
             record.sizes=await rosterLayout(p,cap,english);
+            assert.equal(record.sizes.dark,dark);
             await check();
             await p.locator('.work-confirm button.primary').click();
             const team=record.sizes.actors.map(character=>({character,role:'worker',mode:'cloud'}));
@@ -403,11 +406,13 @@ await browserLab(async lab=>{
         await dock(p,3);
         record.spreads=await bookLayout(p);
     });
-    for(const english of [true,false])await run('metro-'+english,trial,{...phone,english},async({p,record})=>{
-        await dock(p,1);
-        await p.locator('.metro-entry:visible').click();
-        record.pins=await metroLayout(p);
-    });
+    for(const english of [true,false])for(const [scene,prefix] of [['scout',scout],['hearing',trial]]){
+        await run('metro-'+scene+'-'+english,prefix,{...phone,english},async({p,record})=>{
+            await dock(p,1);
+            await p.locator('.metro-entry:visible').click();
+            record.pins=await metroLayout(p,scene,english);
+        });
+    }
     report.requests=host.requests.length;
     assert.deepEqual(host.requests.filter(r=>r.status!==200),[]);
 });

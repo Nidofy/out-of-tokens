@@ -7,6 +7,7 @@ import { loadCityCandidate, loadFullContent } from 'oot-content';
 import { createInitialState, dispatchCommand, getViewModel } from 'oot-core';
 import type { Command } from 'oot-core';
 import { GameSession } from 'oot-platform';
+import { chapterStarts } from './src/city-episode.js';
 import { campaignContent } from '../web/src/content.js';
 import { labCases, labSession } from '../web/src/office-lab.js';
 import { probeComponent } from '../web/src/ui3-render-probe.js';
@@ -1485,7 +1486,7 @@ describe('UI 3.1 Visual Gravity & Manga Theater Gates (VG-01 ~ VG-07)', () => {
    tier: 'good',
    english: false
   });
-  expect(sealProbe.html).toContain('<strong>72</strong>');
+  expect(sealProbe.html).toMatch(/<strong[^>]*>72<\/strong>/);
   expect(sealProbe.html).not.toContain('71.56');
 
   // 3. Chapter 4 without `multiagent` software enforces 4-slot squad limit; with `multiagent` unlocks 6 slots (#07)
@@ -1652,5 +1653,102 @@ describe('UI 3.1 Visual Gravity & Manga Theater Gates (VG-01 ~ VG-07)', () => {
   expect(ui3Css).toContain('.ui3-wax-seal-stamp.is-hitstop-freeze');
   expect(ui3Css).not.toContain('var(--surface');
   expect(ui3Css).not.toMatch(/font-size:\s*11(\.5)?px/);
+ });
+
+ it('VG-16: UI 4.0.2 English core panels include no CJK in text, tooltips or accessible names', async () => {
+  const g = new GameSession(campaignContent(), 1, 'vg-16');
+  await g.importSave(readFileSync(join('harness/m7/scenarios/metro', 'start.json'), 'utf8'));
+  const {view} = g;
+  const noop = () => {};
+  const common = {view, english: true, locked: false, send: noopSend};
+  const living = {livingView: getLivingView(view), livingCatalog: getLivingCatalog(view)};
+  const check = (name: string, rendered: {html: string}) => {
+   expect(rendered.html.length, name).toBeGreaterThan(0);
+   const leaks = rendered.html.match(/[^<>]{0,18}\p{Script=Han}[^<>]{0,30}/gu);
+   expect.soft(leaks, name).toBeNull();
+  };
+  const city = g.getCityView()!;
+  const tender = city.tenders[0]!;
+  const quote = g.previewDemoBid({tenderId: tender.tenderId, expectedVersion: tender.version, pricePermille: 950}).quote;
+  check('QuoteControls', probeComponent(QuoteControls, {
+   english: true, row: tender, quote, price: 950, locked: false, onChange: noop
+  }));
+  const desk = {...common, api: g, city, busy: false, next: g.previewNextPeriod(), close: noop,
+   campus: noop, assign: noop, toggleLanguage: noop, returnFocus: () => null, openSaves: noop};
+  check('Metro', probeComponent(CityDesk, desk));
+  check('Tender', probeComponent(CityDesk, {...desk, initialTenderId: tender.tenderId}));
+  check('Arena', probeComponent(ArenaHub, {...common, still: true, busy: false, durable: true, message: '', close: noop, save: noop}));
+  check('Staff', probeComponent(StaffPanel, common));
+  check('Office', probeComponent(OfficeEditor, {...common, session: g, onPreview: noop, close: noop}));
+  for (const initialPanel of ['policy','gear','plugin','grid','duty']) {
+   check('Planner '+initialPanel, probeComponent(StudioPlanner, {...common, openOffice: noop, initialPanel}));
+  }
+  for (const tab of ['overview','finance','tech'] as const) {
+   check('Studio '+tab, probeComponent(StudioHub, {...common, tab, setTab: noop, onOpenOffice: noop,
+    onSwitchHub: noop, onOpenMap: noop, finance: g.explainFinance()}));
+  }
+  for (const tab of ['chronicle','ledger','bids','expedition','album'] as const) {
+   check('Journal '+tab, probeComponent(JournalHub, {...common, tab, setTab: noop, finance: g.explainFinance(),
+    experienceView: g.getExperienceView(), seenCutscenes: new Set<string>(), polaroids: [], onReplayManga: noop, onReplayCutIn: noop}));
+  }
+  const actor = view.actors[0]!;
+  for (const preferredTab of ['vitals','model','training','stories'] as const) {
+   check('Partner '+preferredTab, probeComponent(PartnerProfile, {...common, ...living, actor, characterId: actor.id,
+    locate: noop, close: noop, closePanel: noop, openJob: noop, openMap: noop, selectCharacter: noop,
+    preferredTab, setPreferredTab: noop, entryMode: 'direct', notice: null, onTriggerBark: noop, onSendGift: noop,
+    onUnlockDuo: noop, onPlaySignature: noop}));
+  }
+  const fresh = new GameSession(campaignContent(), 710011, 'vg-16-crew');
+  const posted = fresh.view.jobs.find(j => j.status==='posted')!;
+  check('TacticalDrawer', probeComponent(TacticalDrawer, {
+   open: true, title: posted.titleEn, english: true, close: noop, children: null
+  }));
+  check('CommissionLog and Workbench', probeComponent(CommissionLog, {
+   ...common, view: fresh.view, selected: posted.id, select: noop, initialGroup: 'posted', clearLocal: noop,
+   tracked: null, pinned: false, track: noop, locateJob: () => undefined, drafts: {}, lastTeam: [], onSaveDraft: noop,
+   previewAssignment: (id, team, route) => fresh.previewAssignment(id, team, route), close: noop, closePanel: noop,
+   messages: {}, notice: null, livingView: getLivingView(fresh.view), livingCatalog: getLivingCatalog(fresh.view)
+  }));
+  const content = campaignContent();
+  const {state} = chapterStarts(content,createInitialState(content,710011),2).starts.get(2)!;
+  const late = getViewModel(state,content);
+  const handover = late.jobs.find(j=>j.handover?.kind==='legacy')!;
+  check('Handover', probeComponent(HandoverPanel, {...common, view: late, job: handover, route: 'audit',
+   choose: noop, close: noop, closePanel: noop, messages: {}}));
+  for (const n of [4,6]) {
+   const grid = probeComponent(SquadSlotsGrid, {
+    ...common, view: late, job: late.jobs[0]!, team: Object.fromEntries(late.actors.slice(0,n).map(a=>[a.id,{role:'worker',mode:'cloud'}])),
+    maxSlots: n, multiAgentLocked: n===4, topSkills: [{skill:'code',pct:60}], defaultModeFor: ()=>'cloud', onUpdateMember: noop
+   });
+   check('Squad '+n,grid);
+   expect(grid.html.match(/data-squad-actor=/g)).toHaveLength(n);
+   if(n===4)expect(grid.html).toContain('Multi-agent teams');
+  }
+  const payload = buildDeliveryFeedbackPayload(1000, {...view, cash: 1680}, g.getExperienceView(),
+   living.livingCatalog, living.livingView, view.jobs[0]!.id, 'deliver');
+  expect(payload).not.toBeNull();
+  check('Delivery', probeComponent(DeliveryFeedbackModal, {payload: payload!, english: true, still: true, close: noop}));
+  check('Manga', probeComponent(CutsceneDirector, {...common, still: true, activeCutIn: null, activeManga: MANGA_SCRIPTS[0]!,
+   activePolaroid: null, miniToast: null, onDismissCutIn: noop, onDismissManga: noop, onDismissPolaroid: noop,
+   onOpenMangaFromToast: noop, onDismissToast: noop}));
+ });
+
+ it('VG-16: every Web stylesheet keeps visible pixel fonts at or above 12px', () => {
+  const files = readdirSync(WEB_SRC_DIR,{recursive:true}).filter(path=>path.endsWith('.css'));
+  expect(files).toContain(join('arena','arena.css'));
+  const small: string[] = [];
+  for(const path of files) {
+   const css = readFileSync(join(WEB_SRC_DIR,path),'utf8').replace(/\/\*[\s\S]*?\*\//g,'');
+   for(const [,value] of css.matchAll(/(?:^|[;{])\s*font(?:-size)?\s*:\s*([^;}]+)/gi)){
+    const size = value!.match(/(?:^|[\s(,])(\d*\.?\d+)px\b/i);
+    // A zero font is used to suppress glyphs. Ignore line-height after a slash.
+    if(size && Number(size[1])>0 && Number(size[1])<12)small.push(path+' '+value);
+   }
+  }
+  expect(small).toEqual([]);
+  for(const score of [59.62,60,60.01]){
+   const seal=probeComponent(QualitySealSvg,{score,passLine:60,tier:score<60?'fail':'pass',english:true});
+   expect(seal.html).toContain('>'+score+'</strong>');
+  }
  });
 });

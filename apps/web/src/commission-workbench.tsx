@@ -17,7 +17,7 @@ import {skillText} from './ui-labels.js';
 import {Icon} from './icons.js';
 import {GameGlyph} from './game-glyphs.js';
 import type {GameGlyphName} from './game-glyphs.js';
-import {OrnamentDivider,QualitySealSvg} from './ornaments.js';
+import {OrnamentDivider,QualitySealSvg,formatSealScore} from './ornaments.js';
 import {topJobSkillWeights} from './ui2-logic.js';
 import {resolveReasonCopy} from './experience-ui-copy.js';
 import {filterValidLastTeamMembers} from './experience-ui-state.js';
@@ -86,11 +86,14 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
  const [workBark,setWorkBark]=useState<{actorId:string;text:string}|null>(null);
  const [cinematicScope,setCinematicScope]=useState(false);
  const [reviewBreakdownOpen,setReviewBreakdownOpen]=useState(false);
+ const hasScopeProposals=job.status==='posted'&&job.proposals.length>0;
+ const activeCinematicScope=cinematicScope&&hasScopeProposals;
  useEffect(()=>{setCinematicScope(false);setReviewBreakdownOpen(false);},[job.id]);
+ useEffect(()=>{if(cinematicScope&&!hasScopeProposals)setCinematicScope(false);},[cinematicScope,hasScopeProposals]);
  useEffect(()=>{
-  onCinematicScopeChange?.(cinematicScope);
+  onCinematicScopeChange?.(activeCinematicScope);
   return()=>{onCinematicScopeChange?.(false);};
- },[cinematicScope]);
+ },[activeCinematicScope]);
  const [candidateState,setCandidateState]=useState<{status:'idle'|'loading'|'ready'|'error';result?:SuggestResult;timing?:SuggestionTimingSample;error?:string}>({status:'idle'});
  const clarifyAttemptRef=useRef<{actorId:string;hidden:number;until:number}|null>(null);
  const workbenchRef=useRef<HTMLDivElement>(null);
@@ -192,6 +195,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
     <header class="commission-heading ui4-perforated-ticket">
      <div class="ui3-job-kpi-bar">
       <span class="ui3-kpi-pill is-reward"
+       tabIndex={0}
        data-tip={buildTipText({
         title:english?job.titleEn:job.title,
         tag:job.phases>1?`${Math.min(job.phase+1,job.phases)}/${job.phases}`:tr('单期','1-phase'),
@@ -206,6 +210,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
       </span>
 
       <span class="ui3-kpi-pill"
+       tabIndex={0}
        data-tip={buildTipText({
         title:tr('工作量与技术权重','Workload & skill weights'),
         tag:`${job.work} WP`,
@@ -218,6 +223,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
       </span>
 
       <span class="ui3-kpi-pill"
+       tabIndex={0}
        data-tip={buildTipText({
         title:tr('交付窗口与验收门槛','Window & quality gates'),
         lines:[
@@ -232,6 +238,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
 
       {job.hidden>0&&(
        <span class="ui3-kpi-pill is-mine"
+        tabIndex={0}
         data-tip={buildTipText({
          title:tr('待澄清隐藏需求','Unclear requirements'),
          tag:`×${job.hidden}`,
@@ -273,6 +280,9 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
         :histAssessment
          ?(histAssessment.quality>=(histAssessment.qualityLines[2]??90)?'excellent':histAssessment.quality>=(histAssessment.qualityLines[1]??75)?'good':histAssessment.quality>=histAssessment.passQuality?'pass':'fail')
          :'pass';
+       const residualMod=displayQuality!==null&&displayBreakdown
+        ?Math.round((displayQuality-(displayBreakdown.base+displayBreakdown.review+displayBreakdown.event-displayBreakdown.hiddenPenalty-displayBreakdown.defectPenalty))*100)/100
+        :0;
        return job.status==='review'?(
         <div class="commission-settlement ui2-settlement ui3-review-seal-card"
          tabIndex={0}
@@ -282,7 +292,8 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
           lines:displayBreakdown?[
            `${tr('基础产出','Base')}: ${displayBreakdown.base}`,
            `${tr('审校加成','Review')}: +${displayBreakdown.review}`,
-           `${tr('事件修正','Events')}: ${displayBreakdown.event>=0?`+${displayBreakdown.event}`:displayBreakdown.event}`,
+           `${tr('事件修正','Events')}: ${displayBreakdown.event>0?`+${displayBreakdown.event}`:displayBreakdown.event<0?`−${Math.abs(displayBreakdown.event)}`:'0'}`,
+           Math.abs(residualMod)>=0.05?`${tr('协同/交接修正','Modifiers')}: ${residualMod>0?`+${residualMod}`:`−${Math.abs(residualMod)}`}`:null,
            `${tr('隐藏未清扣分','Unclear')}: -${displayBreakdown.hiddenPenalty}`,
            `${tr('缺陷扣分','Defects')}: -${displayBreakdown.defectPenalty}`,
            `${tr('预计净回款','Net settlement')}: ${netCash!==null?`${netCash>=0?'+':''}¥${netCash.toFixed(2)}`:'—'}`
@@ -312,8 +323,19 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
            <div class="ui3-inline-breakdown" role="region" aria-label={tr('验收评分构成','Quality score breakdown')}>
             <span>{tr('基础','Base')} {displayBreakdown.base}</span>
             <span>{tr('审校','Review')} +{displayBreakdown.review}</span>
-            {displayBreakdown.hiddenPenalty>0&&<span>{tr('盲点','Unclear')} −{displayBreakdown.hiddenPenalty}</span>}
-            {displayBreakdown.defectPenalty>0&&<span>{tr('缺陷','Defects')} −{displayBreakdown.defectPenalty}</span>}
+            {displayBreakdown.event!==0&&(
+             <span class={displayBreakdown.event<0?'is-risk':undefined}>
+              {tr('事件','Events')} {displayBreakdown.event>0?`+${displayBreakdown.event}`:`−${Math.abs(displayBreakdown.event)}`}
+             </span>
+            )}
+            {Math.abs(residualMod)>=0.05&&(
+             <span>
+              {tr('修正','Mod')} {residualMod>0?`+${residualMod}`:`−${Math.abs(residualMod)}`}
+             </span>
+            )}
+            {displayBreakdown.hiddenPenalty>0&&<span class="is-risk">{tr('盲点','Unclear')} −{displayBreakdown.hiddenPenalty}</span>}
+            {displayBreakdown.defectPenalty>0&&<span class="is-risk">{tr('缺陷','Defects')} −{displayBreakdown.defectPenalty}</span>}
+            {displayQuality!==null&&<span>= {displayQuality}</span>}
            </div>
           )}
           {job.team.length>0&&(
@@ -338,7 +360,8 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
           lines:[
            `${tr('基础产出','Base')}: ${displayBreakdown.base}`,
            `${tr('审校加成','Review')}: +${displayBreakdown.review}`,
-           `${tr('事件修正','Events')}: ${displayBreakdown.event>=0?`+${displayBreakdown.event}`:displayBreakdown.event}`,
+           `${tr('事件修正','Events')}: ${displayBreakdown.event>0?`+${displayBreakdown.event}`:displayBreakdown.event<0?`−${Math.abs(displayBreakdown.event)}`:'0'}`,
+           Math.abs(residualMod)>=0.05?`${tr('协同/交接修正','Modifiers')}: ${residualMod>0?`+${residualMod}`:`−${Math.abs(residualMod)}`}`:null,
            `${tr('隐藏未清扣分','Unclear')}: -${displayBreakdown.hiddenPenalty}`,
            `${tr('缺陷扣分','Defects')}: -${displayBreakdown.defectPenalty}`
           ]
@@ -361,11 +384,11 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
         <NegotiationTheater
          view={view}
          english={english}
-         variant={cinematicScope?'cinematic':'embedded'}
+         variant={activeCinematicScope?'cinematic':'embedded'}
          eyebrow={tr('范围磋商 · 合同定案','SCOPE NEGOTIATION')}
          title={english?job.titleEn:job.title}
          onExpandCinematic={()=>setCinematicScope(true)}
-         onClose={cinematicScope?()=>setCinematicScope(false):undefined}
+         onClose={activeCinematicScope?()=>setCinematicScope(false):undefined}
          closeLabel={tr('返回工作台 (Esc)','Back to workbench (Esc)')}
          leftAvatarSrc={resolveClientAvatarArt(persona.id)}
          leftSpeakerName={english?persona.nameEn:persona.name}
@@ -397,7 +420,11 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
             :tr('点击敲定新合同条款（无需再次澄清）','Click to lock revised contract terms'),
           onSelect:()=>{
            void send({type:'scope',job:job.id,option:o.id}).then(ok=>{
-            if(ok)requestAnimationFrame(()=>workbenchRef.current?.focus({preventScroll:true}));
+            if(ok){
+             setCinematicScope(false);
+             onCinematicScopeChange?.(false);
+             requestAnimationFrame(()=>workbenchRef.current?.focus({preventScroll:true}));
+            }
            });
           }
          }))}
@@ -472,72 +499,94 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
        {job.handover?.kind==='legacy'&&!job.handover.route&&<RoutePicker {...handoverProps}/>}
        {job.status==='hotspot'&&<HandoverPanel {...handoverProps} draftWorkSlots={preview?.forecast?.workSlots??null}/>}
 
-       {/* Compact 1-tap candidate preset chips (Worker ms hidden unless ?debug=1) */}
+       {/* Compact 1-tap candidate preset chips with side-by-side ETA, compute & quality comparison (#08) */}
        {canOfferCandidates&&(
-        <div class="ui3-job-kpi-bar" aria-label={tr('一键方案草稿','Preset team drafts')}>
+        <div class="ui4-preset-strip" role="group" aria-label={tr('一键方案草稿对比','Preset team drafts comparison')}>
          {candidateState.status==='loading'&&!candidateState.result&&(
           <span class="ui3-kpi-pill" aria-live="polite">
            <GameGlyph name="bulb" size={13}/> {tr('推算编队…','Computing…')}
           </span>
          )}
-         {candidateState.result?.suggestions.map(cand=>{
-          const glyphName:GameGlyphName=cand.kind==='save-resources'?'bulb':cand.kind==='stable-quality'?'shield':'bolt';
-          const kindTitle=cand.kind==='save-resources'?tr('省流','Thrifty'):cand.kind==='stable-quality'?tr('稳质','Quality'):tr('极速','Fast');
-          const delta=computeCandidateDelta(cand,preview?.forecast??null);
-          const qRange=cand.forecast.quality?`${cand.forecast.quality[0]}–${cand.forecast.quality[1]}`:'—';
-          const sameAsDraft=stableDraftKey(job.id,cand.team)===draftKey;
-          return (
-           <button
-            key={cand.id}
-            type="button"
-            class="ui3-drawer-icon-btn"
-            aria-pressed={sameAsDraft}
-            disabled={locked||sameAsDraft}
-            data-kind={cand.kind}
-            data-tip={buildTipText({
-             title:`${kindTitle} (${cand.team.map(m=>names[m.character]??m.character).join(' + ')})`,
-             tag:`Q ${qRange}`,
-             lines:[
-              `${tr('预计工期','Periods')}: ${formatSlotDuration(cand.forecast.workSlots,english)}`,
-              ...cand.costs.map(c=>formatFactLine(c,english)),
-              delta.cloudDelta!==null?`${tr('对比当前','Vs draft')}: ${delta.workSlotsDelta!>=0?`+${delta.workSlotsDelta}`:delta.workSlotsDelta}p · ${delta.cloudDelta>=0?`+${delta.cloudDelta}`:delta.cloudDelta}T`:null
-             ],
-             note:tr('点击填入可编辑草稿，不会自动派单或扣费','Loads editable draft only — never auto-dispatches')
-            })}
-            onClick={()=>applySuggestedDraft(cand.team)}
-           >
-            <GameGlyph name={glyphName} size={15}/> {kindTitle}
-           </button>
-          );
-         })}
-         {lastTeam&&lastTeam.length>0&&(
-          <button
-           type="button"
-           class="ui3-drawer-icon-btn"
-           data-tip={buildTipText({
-            title:tr('沿用上次派遣阵容','Reuse previous squad'),
-            lines:[lastTeam.map(m=>names[m.character]??m.character).join(' + ')],
-            note:tr('自动过滤忙碌或不兼容成员后填入草稿','Filters busy/incompatible members into editable draft')
+         {candidateState.result&&candidateState.result.suggestions.length>0&&(
+          <div class="ui4-preset-compare-grid">
+           {candidateState.result.suggestions.map(cand=>{
+            const glyphName:GameGlyphName=cand.kind==='save-resources'?'bulb':cand.kind==='stable-quality'?'shield':'bolt';
+            const kindTitle=cand.kind==='save-resources'?tr('省流','Thrifty'):cand.kind==='stable-quality'?tr('稳质','Quality'):tr('极速','Fast');
+            const delta=computeCandidateDelta(cand,preview?.forecast??null);
+            const qRange=cand.forecast.quality?`${cand.forecast.quality[0]}–${cand.forecast.quality[1]}`:'—';
+            const sameAsDraft=stableDraftKey(job.id,cand.team)===draftKey;
+            const costBrief=[
+             cand.forecast.cloud>0?`${cand.forecast.cloud}T`:null,
+             cand.forecast.local>0?`${cand.forecast.local}U`:null
+            ].filter(Boolean).join('+')||'0T';
+            const slotBrief=english?`${cand.forecast.workSlots}p`:formatSlotDuration(cand.forecast.workSlots,false);
+            return (
+             <button
+              key={cand.id}
+              type="button"
+              class="ui3-drawer-icon-btn ui4-preset-card-btn"
+              aria-pressed={sameAsDraft}
+              disabled={locked}
+              data-kind={cand.kind}
+              data-tip={buildTipText({
+               title:`${kindTitle} (${cand.team.map(m=>names[m.character]??m.character).join(' + ')})`,
+               tag:`Q ${qRange}`,
+               lines:[
+                `${tr('预计工期','Periods')}: ${formatSlotDuration(cand.forecast.workSlots,english)}`,
+                ...cand.costs.map(c=>formatFactLine(c,english)),
+                delta.cloudDelta!==null?`${tr('对比当前','Vs draft')}: ${delta.workSlotsDelta!>=0?`+${delta.workSlotsDelta}`:delta.workSlotsDelta}p · ${delta.cloudDelta>=0?`+${delta.cloudDelta}`:delta.cloudDelta}T`:null
+               ],
+               note:sameAsDraft
+                ?tr('当前草稿已采用此方案','Current draft matches this preset')
+                :tr('点击填入可编辑草稿，不会自动派单或扣费','Loads editable draft only — never auto-dispatches')
+              })}
+              onClick={()=>{if(!sameAsDraft)applySuggestedDraft(cand.team);}}
+             >
+              <span class="ui4-preset-head">
+               <GameGlyph name={glyphName} size={14}/>
+               <b>{kindTitle}</b>
+              </span>
+              <small class="ui4-preset-meta">
+               <span>{slotBrief} · {costBrief}</span>
+               <em>Q{qRange}</em>
+              </small>
+             </button>
+            );
            })}
-           onClick={applyLastTeamDraft}
-          >
-           ↻ {tr('上次','Last')}
-          </button>
+          </div>
          )}
-         {members.length>0&&(
-          <button
-           type="button"
-           class="ui3-drawer-icon-btn"
-           data-tip={buildTipText({title:tr('清空当前草稿','Clear squad draft')})}
-           onClick={clearSampleDraft}
-          >
-           ✕
-          </button>
-         )}
-         {debugMode&&candidateState.timing&&(
-          <small class="ui2-muted-note">
-           {`[debug] eval=${candidateState.timing.evaluated} ${candidateState.timing.mainThreadBlockingMs.toFixed(1)}ms`}
-          </small>
+         {((lastTeam&&lastTeam.length>0)||members.length>0||(debugMode&&candidateState.timing))&&(
+          <div class="ui3-job-kpi-bar">
+           {lastTeam&&lastTeam.length>0&&(
+            <button
+             type="button"
+             class="ui3-drawer-icon-btn"
+             data-tip={buildTipText({
+              title:tr('沿用上次派遣阵容','Reuse previous squad'),
+              lines:[lastTeam.map(m=>names[m.character]??m.character).join(' + ')],
+              note:tr('自动过滤忙碌或不兼容成员后填入草稿','Filters busy/incompatible members into editable draft')
+             })}
+             onClick={applyLastTeamDraft}
+            >
+             ↻ {tr('上次','Last')}
+            </button>
+           )}
+           {members.length>0&&(
+            <button
+             type="button"
+             class="ui3-drawer-icon-btn"
+             data-tip={buildTipText({title:tr('清空当前草稿','Clear squad draft')})}
+             onClick={clearSampleDraft}
+            >
+             ✕
+            </button>
+           )}
+           {debugMode&&candidateState.timing&&(
+            <small class="ui2-muted-note">
+             {`[debug] eval=${candidateState.timing.evaluated} ${candidateState.timing.mainThreadBlockingMs.toFixed(1)}ms`}
+            </small>
+           )}
+          </div>
          )}
         </div>
        )}
@@ -680,7 +729,18 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
     ):(
      <>
       {notice}
-      {['working','pre-review'].includes(job.status)&&<button type="button" onClick={()=>{close();closePanel();}}>{tr('回工坊','Studio')}</button>}
+      {['working','pre-review'].includes(job.status)&&(
+       <button
+        type="button"
+        data-tip={buildTipText({
+         title:tr('收起委托回到工坊','Return to workshop'),
+         note:tr('不修改当前在途执行阵容','Keeps active squad running')
+        })}
+        onClick={()=>{close();closePanel();}}
+       >
+        {tr('回工坊','Studio')}
+       </button>
+      )}
       {job.status==='review'&&(
        <>
         <button type="button" disabled={locked||!job.settlement.canRework}
@@ -698,13 +758,28 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
           disabled={locked||!job.settlement.canDeliver||view.actors.find(a=>a.id===mentor)!.energy<3}
           data-tip={buildTipText({
            title:tr('师徒实战带教交付','Mentor practical delivery'),
-           lines:[`${names[mentor]}: ⚡-3`, `${names[student]}: +6 XP`]
+           lines:[
+            `${names[mentor]}: ⚡-3 · ${names[student]}: +6 XP`,
+            `${tr('质量分','Quality')}: ${formatSealScore(job.quality,job.passQuality,job.qualityLines).text} (${tr('及格线','Pass')} ${job.passQuality})`,
+            `${tr('净入账','Net payout')}: ${job.settlement.net>=0?'+':'−'}¥${Math.abs(job.settlement.net).toFixed(2)}`
+           ]
           })}
           onClick={()=>void send({type:'deliver',job:job.id,lesson:{mentor,student}}).then(ok=>{if(ok){close();closePanel();}})}>
           <GameGlyph name="mentor" size={15}/> {names[student]} +6XP
          </button>
         ))}
         <button type="button" class="primary" disabled={locked||!job.settlement.canDeliver}
+         data-tip={buildTipText({
+          title:job.settlement.tier==='fail'?tr('违约结案（正式结算）','Settle breach (final)'):tr('盖章验收（正式结算）','Stamp & deliver (final)'),
+          tag:`Q ${formatSealScore(job.quality,job.passQuality,job.qualityLines).text} / ≥${job.passQuality}`,
+          lines:[
+           `${tr('当前质量分','Quality score')}: ${job.quality} (${tr('及格线','Pass line')} ${job.passQuality})`,
+           `${tr('预计净入账','Net settlement')}: ${job.settlement.net>=0?'+':'−'}¥${Math.abs(job.settlement.net).toFixed(2)}`
+          ],
+          note:job.settlement.tier==='fail'
+           ?tr('确认按违约条款结案并扣减口碑或违约金','Finalizes contract under breach terms')
+           :tr('确认盖章完结本阶段合同并正式结算回款','Finalizes delivery and books net settlement')
+         })}
          onClick={()=>{void send({type:'deliver',job:job.id}).then(ok=>{if(ok){close();closePanel();}});}}>
          <GameGlyph name="seal" size={16}/> {job.settlement.tier==='fail'?tr('违约结案','Settle breach'):tr('盖章验收','Deliver')}
         </button>
