@@ -37,6 +37,7 @@ type HudBarProps={
  teaReady:boolean;
  cityAttention?:boolean;
  polaroidCount?:number|undefined;
+ jukeboxPlaying?:boolean|undefined;
  audioPrefs:AudioPrefs;
  saveStatus:UiSaveStatus;
  onDismissDelta:(id:number)=>void;
@@ -46,6 +47,8 @@ type HudBarProps={
  onTeaBreak:()=>void;
  onOpenStudioFinance:()=>void;
  onOpenAlbum?:(()=>void)|undefined;
+ onOpenJukebox?:(()=>void)|undefined;
+ onOpenTitleScreen?:(()=>void)|undefined;
  onOpenPanel:(next:HubPanel)=>void;
  onWarmDock?:()=>void;
  onOpenOffice:()=>void;
@@ -66,11 +69,30 @@ type HudBarProps={
 export function HudBar(props:HudBarProps){
  const {
   view,english,dark,still,locked,hud,panel,dockHidden=false,placeLabel,chapterTitle,
-  advance,deltas,unreadThreads,teaReady,cityAttention=false,polaroidCount=0,
+  advance,deltas,unreadThreads,teaReady,cityAttention=false,polaroidCount=0,jukeboxPlaying=false,
   audioPrefs,saveStatus,jobsTrigger
  }=props;
+ const hudRef=useRef<HTMLElement>(null);
  const dockRef=useRef<HTMLElement>(null);
  useLayoutEffect(()=>{if(dockRef.current)dockRef.current.inert=dockHidden;},[dockHidden]);
+ useLayoutEffect(()=>{
+  const el=hudRef.current;
+  if(!el)return;
+  const syncHudBottom=()=>{
+   const rect=el.getBoundingClientRect();
+   const bottomPx=Math.max(48,Math.ceil(rect.bottom));
+   const appRoot=el.closest<HTMLElement>('.studio-app');
+   appRoot?.style.setProperty('--hud-bottom',`${bottomPx}px`);
+  };
+  syncHudBottom();
+  const ro=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>syncHudBottom()):null;
+  ro?.observe(el);
+  window.addEventListener('resize',syncHudBottom);
+  return()=>{
+   ro?.disconnect();
+   window.removeEventListener('resize',syncHudBottom);
+  };
+ },[]);
  const cbRef=useRef(props);
  cbRef.current=props;
  const tr=(zh:string,en:string)=>english?en:zh;
@@ -96,7 +118,7 @@ export function HudBar(props:HudBarProps){
 
  const headerAndPopover=useMemo(()=>(
   <>
-   <header class="studio-hud ui2-hud">
+   <header ref={hudRef} class="studio-hud ui2-hud">
     <div
      class="ui2-clock-pill"
      data-tip={buildTipText({
@@ -206,10 +228,26 @@ export function HudBar(props:HudBarProps){
 
     <span class="hud-spacer"/>
     <SaveStatusPill status={saveStatus} english={english} onClick={()=>cbRef.current.onOpenSaves()}/>
+    {cbRef.current.onOpenJukebox&&(
+     <button
+      type="button"
+      class={`ui2-hud-icon ui5-hud-jukebox${jukeboxPlaying&&!still?' is-playing':''}`}
+      data-open-jukebox
+      aria-label={tr('工坊黑胶点唱机','Lo-Fi Vinyl Jukebox')}
+      data-tip={buildTipText({
+       title:tr('工坊角落 · 黑胶点唱机','Studio Lo-Fi Vinyl Jukebox'),
+       tag:jukeboxPlaying?tr('♪ 播放中','♪ Spinning'):tr('4 张唱片','4 Records'),
+       note:tr('切换四轨分层 Lo-Fi / 水乡五声 / 深夜电钢 / 429 脉冲','Switch 4-track WebAudio Lo-Fi, Jade Canal, Nocturne & 429 Pulse')
+      })}
+      onClick={()=>cbRef.current.onOpenJukebox?.()}
+     >
+      <GameGlyph name="vinyl" size={20}/>
+     </button>
+    )}
     {cbRef.current.onOpenAlbum&&(
      <button
       type="button"
-      class="ui2-hud-icon"
+      class="ui2-hud-icon ui2-hud-album"
       aria-label={tr('名场面漫画与拍立得纪念册','Manga & Polaroid Album')}
       data-tip={buildTipText({
        title:tr('名场面漫画 & 拍立得纪念册','Manga & Polaroid Album'),
@@ -231,7 +269,7 @@ export function HudBar(props:HudBarProps){
      onClick={()=>cbRef.current.onOpenHud('board')}>
      <Icon name="notifications"/>{alertCount>0&&<i class="hud-badge"/>}
     </button>
-    <button type="button" class="ui2-hud-icon" aria-label={tr('视角控制','Scene camera')} aria-expanded={hud==='view'}
+    <button type="button" class="ui2-hud-icon ui2-hud-view" aria-label={tr('视角控制','Scene camera')} aria-expanded={hud==='view'}
      data-tip={buildTipText({title:tr('镜头与区域视角','Camera & Zones')})}
      onClick={()=>cbRef.current.onOpenHud('view')}>
      <Icon name="view"/>
@@ -267,6 +305,8 @@ export function HudBar(props:HudBarProps){
        <button type="button" onClick={()=>cbRef.current.onOpenSettings()}><Icon name="settings"/><span>{tr('系统设置','Settings')}</span></button>
        <button type="button" onClick={()=>cbRef.current.onOpenPanel('journal')}><Icon name="book"/><span>{tr('事务所手账','Journal')}</span></button>
        {cbRef.current.onOpenAlbum&&<button type="button" onClick={()=>{cbRef.current.onOpenHud('more');cbRef.current.onOpenAlbum?.();}}><GameGlyph name="camera" size={18}/><span>{tr('漫画纪念册','Manga Album')}</span></button>}
+       {cbRef.current.onOpenJukebox&&<button type="button" data-terminal-jukebox onClick={()=>{cbRef.current.onOpenHud('more');cbRef.current.onOpenJukebox?.();}}><GameGlyph name="vinyl" size={18}/><span>{tr('黑胶点唱机','Vinyl Jukebox')}</span></button>}
+       {cbRef.current.onOpenTitleScreen&&<button type="button" data-terminal-title onClick={()=>{cbRef.current.onOpenHud('more');cbRef.current.onOpenTitleScreen?.();}}><GameGlyph name="home" size={18}/><span>{tr('开屏主菜单','Title Screen')}</span></button>}
       </div>
       <div class="ui2-terminal-toggles">
        <button type="button" aria-pressed={english} onClick={()=>cbRef.current.onToggleLocale()}><Icon name="locale"/><span>{english?'English':'中文'}</span></button>
@@ -278,7 +318,7 @@ export function HudBar(props:HudBarProps){
     </section>
    )}
   </>
- ),[view,english,dark,still,locked,hud,placeLabel,chapterTitle,deltas,unreadThreads,teaReady,cityAttention,polaroidCount,audioPrefs,saveStatus]);
+ ),[view,english,dark,still,locked,hud,placeLabel,chapterTitle,deltas,unreadThreads,teaReady,cityAttention,polaroidCount,jukeboxPlaying,audioPrefs,saveStatus]);
 
  const advanceWrap=useMemo(()=>(
   <div class="ui2-advance-wrap">

@@ -4,10 +4,13 @@ import {findLatestJobReceipt} from './experience-adapter.js';
 import {ExperienceArtSlot} from './experience-art-slot.js';
 import {experienceDuoCopy,experienceReceiptCopy} from './experience-copy.js';
 import {Dialog} from './dialog.js';
+import {GameGlyph} from './game-glyphs.js';
 import {Icon} from './icons.js';
 import {BrassCornerFrame,formatSealScore} from './ornaments.js';
 import {GameNumeral,WaxStarBurst} from './game-numerals.js';
 import {playFoley,readAudioPrefs} from './audio-foley.js';
+import {emitDeliveryCoinFlyaway} from './particle-flyaway.js';
+import {downloadShareCardPng} from './share-card-exporter.js';
 import {resolveClientPersona} from './living-adapter.js';
 import type {ClientPersonaDef,LivingContent,LivingView} from './living-adapter.js';
 import {resolveExpressionAvatarArt} from './art/portrait-resolver.js';
@@ -122,6 +125,7 @@ export function DeliveryFeedbackModal({
  const [hitStopPhase,setHitStopPhase]=useState<'slam'|'freeze'|'burst'>(instantStatic?'burst':'slam');
 
  useEffect(()=>{
+  if(typeof window==='undefined')return;
   requestAnimationFrame(()=>continueBtnRef.current?.focus({preventScroll:true}));
   if(instantStatic){
    setHitStopPhase('burst');
@@ -129,14 +133,19 @@ export function DeliveryFeedbackModal({
   }
   setHitStopPhase('slam');
   // 140ms wax-seal impact -> 45ms Hit-Stop freeze -> radial star burst & card micro-shake
-  const tFreeze=window.setTimeout(()=>{
+  const tFreeze=globalThis.setTimeout(()=>{
    setHitStopPhase('freeze');
    playFoley('stamp',readAudioPrefs().sfx);
   },140);
-  const tBurst=window.setTimeout(()=>setHitStopPhase('burst'),185);
+  const tBurst=globalThis.setTimeout(()=>{
+   setHitStopPhase('burst');
+   if(payload.outcome==='passed'&&payload.cashDelta>0){
+    emitDeliveryCoinFlyaway(payload.cashDelta,null,instantStatic);
+   }
+  },185);
   return()=>{
-   window.clearTimeout(tFreeze);
-   window.clearTimeout(tBurst);
+   globalThis.clearTimeout(tFreeze);
+   globalThis.clearTimeout(tBurst);
   };
  },[payload,instantStatic]);
 
@@ -298,14 +307,44 @@ export function DeliveryFeedbackModal({
        />
       </b>
      </div>
-     <button
-      ref={continueBtnRef}
-      type="button"
-      class="primary ui2-delivery-close"
-      onClick={close}
-     >
-      {tr('盖章归档','Continue')}
-     </button>
+     <div class="ui5-payoff-actions">
+      <button
+       type="button"
+       class="ui5-share-poster-btn"
+       data-share-poster="delivery"
+       onClick={()=>{
+        const quoteText=persona?((outcome==='passed'&&scopeReply(job,english))||persona.quotes[gradeTier][english?1:0]):(english?receiptCopy.en:receiptCopy.zh);
+        void downloadShareCardPng({
+         kind:'delivery',
+         english,
+         badgeText:sealBadge,
+         headline:english?job.titleEn:job.title,
+         subtitle:outcomeTitle,
+         quote:quoteText,
+         dayLabel:scoreSummaryText,
+         sealText:sealScore?String(sealScore.value):sealBadge.slice(0,4),
+         filenameSlug:`delivery-${job.id}`,
+         avatarUrls:receiptCopy.participants.map(id=>resolveExpressionAvatarArt(id,crewEmotion)),
+         metrics:[
+          {label:tr('最终质量','Quality'),value:assessment?`${assessment.quality}`:'—'},
+          {label:tr('验收标准','Pass Line'),value:assessment?`${assessment.passQuality}`:`${job.passQuality}`},
+          {label:tr('净现金变动','Net Cash'),value:cashSigned},
+          {label:tr('交付班底','Crew'),value:`${receiptCopy.participants.length}`}
+         ]
+        });
+       }}
+      >
+       <GameGlyph name="share-poster" size={15}/> <span>{tr('保存海报','Save Poster')}</span>
+      </button>
+      <button
+       ref={continueBtnRef}
+       type="button"
+       class="primary ui2-delivery-close"
+       onClick={close}
+      >
+       {tr('盖章归档','Continue')}
+      </button>
+     </div>
     </footer>
    </div>
   </Dialog>

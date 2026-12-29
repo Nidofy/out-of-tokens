@@ -1,11 +1,17 @@
 import type {Container} from 'pixi.js';
 import type {Expression} from './types.js';
 import type {chibiFxIds} from '../chibi-art.js';
+import type {OutfitSeriesId, UniversalAccessoryId} from '../ui5-domain-bridge.js';
 
 export type ChibiFxId = (typeof chibiFxIds)[number];
 
 export type ChibiPoseKey = 'stand_3q' | 'walk_3q' | 'work_front' | 'rest_3q';
-export type ChibiOptionalPoseKey = 'back_3q' | 'react_front';
+export type ChibiOptionalPoseKey =
+ | 'back_3q'
+ | 'react_front'
+ | 'walk_b_3q'
+ | 'work_b_front'
+ | 'work_sip_front';
 export type ChibiAnyPoseKey = ChibiPoseKey | ChibiOptionalPoseKey;
 
 export type ChibiAnchorName = 'headTop' | 'faceCenter' | 'emoteLeft' | 'emoteRight' | 'propHand';
@@ -40,7 +46,7 @@ export interface ChibiMotionProfile {
 }
 
 export interface MapleChibiRigData {
- schemaVersion: 2;
+ schemaVersion: 2 | 3;
  renderer: 'maple-chibi';
  id: string;
  canvas: [number, number];
@@ -103,6 +109,9 @@ export interface ActorVisualInput {
  deskSeated: boolean;
  walking: boolean;
  walkingBack?: boolean;
+ pickedUp?: boolean;
+ accessoryId?: UniversalAccessoryId | null;
+ outfitSeries?: OutfitSeriesId;
  facing: Facing;
  activity: string;
  reaction: Expression;

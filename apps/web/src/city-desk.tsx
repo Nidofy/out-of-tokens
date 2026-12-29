@@ -601,6 +601,31 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                             const s=p.signability;
                             const blockedOpt=locked||!p.legal||(optionId!=='written'&&s?.canSignNow===false);
                             const canSignOpt=!locked&&p.legal&&Boolean(s?.canSignNow);
+                            const hasWrittenFallback=optionId!=='written'&&defenseRows.some(r=>r.optionId==='written');
+                            const rawDisabledReason=(p as {disabledReason?:unknown}).disabledReason;
+                             const extDisabledReason=typeof rawDisabledReason==='string'
+                                 ?rawDisabledReason
+                                 :rawDisabledReason&&typeof rawDisabledReason==='object'
+                                     ?(english?(rawDisabledReason as {en?:string}).en:(rawDisabledReason as {zh?:string}).zh)||undefined
+                                     :undefined;
+                            const rawBlockReason=!blockedOpt
+                                ?undefined
+                                :locked
+                                    ?tr('正在执行操作，请稍候','Action in progress — please wait')
+                                    :extDisabledReason
+                                        ?extDisabledReason
+                                        :!p.legal&&p.error
+                                            ?L(p.error)
+                                            :s?.canSignNow===false
+                                                ?s.reason
+                                                    ?L(s.reason)
+                                                    :(s.slackAfter??0)<0
+                                                        ?tr('承诺后排期余量为负，超出团队当前产能','Negative schedule slack — exceeds current studio capacity')
+                                                        :tr('当前答辩承诺未满足客户硬性签约门槛','Resulting terms do not meet mandatory signing requirements')
+                                                :tr('当前条件未满足，无法选择该承诺','Requirements not met for this commitment');
+                            const blockGuidance=blockedOpt&&rawBlockReason
+                                ?`${rawBlockReason}${hasWrittenFallback?tr('（可改选「维持书面条款」0 精力保底完成答辩，或在上方更换出席伙伴）',' (Choose "Keep terms in writing" at 0 energy cost, or switch speaker above)'):''}`
+                                :undefined;
                             const optMood:'happy'|'focused'|'flustered'=
                                 !p.legal||s?.canSignNow===false||(s?.slackAfter??0)<0
                                     ?'flustered'
@@ -619,17 +644,21 @@ export function CityDesk({initialTenderId,api,city,view,english,busy,send,lastEr
                                 badgeText:badge,
                                 badgeTone:optMood==='flustered'?'warn':(s?.scoreDelta??0)>0?'good':'info',
                                 disabled:blockedOpt,
+                                disabledReason:blockGuidance,
                                 tipTitle:L(optionId),
-                                tipTag:s?.canSignNow===false?tr('不可签','Blocked'):tr('条款预演','Clause preview'),
+                                tipTag:blockedOpt?tr('当前不可选','Unavailable'):tr('条款预演','Clause preview'),
                                 tipLines:[
+                                    blockGuidance?`! ${blockGuidance}`:null,
                                     ...termsSummaryLines(p),
                                     ...p.costs.map(c=>`${person(c.actorId??'')}: ⚡-${c.amount}`)
                                 ],
-                                tipNote:optionId==='quote-later'
-                                    ?tr('仅保留后续二期直签线索，不增加首期工作量','Creates a follow-up lead without inflating Phase 1 scope')
-                                    :optionId==='written'
-                                        ?tr('免费维持现有书面条款并结束问答','Keeps current terms in writing at 0 energy cost')
-                                        :undefined,
+                                tipNote:blockGuidance
+                                    ?blockGuidance
+                                    :optionId==='quote-later'
+                                        ?tr('仅保留后续二期直签线索，不增加首期工作量','Creates a follow-up lead without inflating Phase 1 scope')
+                                        :optionId==='written'
+                                            ?tr('免费维持现有书面条款并结束问答','Keeps current terms in writing at 0 energy cost')
+                                            :undefined,
                                 onSelect:()=>void run({...cmd,action:'defend-round',...args})
                             };
                         })}

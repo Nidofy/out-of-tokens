@@ -5,6 +5,7 @@ import {CareerBook,Graduate,endingHint,Reunion} from './career.js';
 import {morningLines} from './m7-notes.js';
 import {Icon} from './icons.js';
 import {GameGlyph} from './game-glyphs.js';
+import {downloadShareCardPng} from './share-card-exporter.js';
 import {formatFactLine,receiptKey,workLabel} from './experience-adapter.js';
 import {resolveCommissionOutcomeSlot,resolveEndingArt,resolveWorldArt} from './art/story-expansion-resolver.js';
 import {storyClientArt} from './story-art.js';
@@ -396,9 +397,42 @@ export function JournalHub({
    {tab==='album'&&(
     <div class="ui2-chronicle" data-journal-album="true">
      <section class="ui2-card">
-      <div class="ui2-outcome-head">
-       <h4><GameGlyph name="camera" size={16}/> {tr('工坊拍立得纪念相册','Studio Polaroid Snapshots')} · {polaroids.length}</h4>
-       <small>{tr('请客聚餐、赠送好礼、茶歇、默契茶会与算力城签约自动定格','Captured automatically on meals, gifts, tea breaks, duo tea & Metro contracts')}</small>
+      <div class="ui2-outcome-head ui5-album-head">
+       <div>
+        <h4><GameGlyph name="camera" size={16}/> {tr('工坊拍立得纪念相册','Studio Polaroid Snapshots')} · {polaroids.length}</h4>
+        <small>{tr('请客聚餐、赠送好礼、茶歇、默契茶会与算力城签约自动定格','Captured automatically on meals, gifts, tea breaks, duo tea & Metro contracts')}</small>
+       </div>
+       <button
+        type="button"
+        class="ui5-share-poster-btn"
+        data-share-poster="polaroid"
+        onClick={()=>{
+         const latestSnap=polaroids[0];
+         const leadActors=latestSnap
+          ?[latestSnap.actorId,...(latestSnap.partnerId?[latestSnap.partnerId]:[])]
+          :view.actors.slice(0,4).map(a=>a.id);
+         void downloadShareCardPng({
+          kind:'polaroid',
+          english,
+          badgeText:latestSnap?tr(latestSnap.stickerZh,latestSnap.stickerEn):tr('工坊纪念画报','Studio Commemorative'),
+          headline:latestSnap?tr(latestSnap.tagZh,latestSnap.tagEn):tr(`第 ${p.chapter} 章 · ${chapterTitles[p.chapter]??''}`,`Chapter ${p.chapter} · ${chapterTitles[p.chapter]??''}`),
+          subtitle:tr(`累计交付 ${deliveredCount} 单 · 声望 ${view.reputation} · 伙伴 ${view.actors.length} 人`,`${deliveredCount} Delivered · Rep ${view.reputation} · ${view.actors.length} Teammates`),
+          quote:notes[0]??tr('从开源车库出发，每一份约定都算数。','From an open-source garage onward, every commitment counts.'),
+          dayLabel:tr(`第 ${view.day} 天`,`Day ${view.day}`),
+          sealText:`DAY ${view.day}`,
+          filenameSlug:latestSnap?`polaroid-${latestSnap.slot}`:`studio-day${view.day}`,
+          avatarUrls:leadActors.map(id=>resolveComicExpressionArt(id,'happy')),
+          metrics:[
+           {label:tr('运营天数','Days Active'),value:`${view.day}`},
+           {label:tr('工作室声望','Reputation'),value:`${view.reputation}`},
+           {label:tr('累计交付','Delivered'),value:`${deliveredCount}`},
+           {label:tr('在籍伙伴','Teammates'),value:`${view.actors.length}`}
+          ]
+         });
+        }}
+       >
+        <GameGlyph name="share-poster" size={15}/> <span>{tr('导出纪念海报','Export Poster')}</span>
+       </button>
       </div>
       {polaroids.length===0?(
        <p class="ui2-muted-note">{tr('还没有拍立得纪念照——在场景中点选伙伴请吃饭、送心意礼或举办工坊下午茶即可拍下第一张合照！','No Polaroids yet — treat a teammate to a meal, send a gift, or host a tea break to snap your first photo!')}</p>

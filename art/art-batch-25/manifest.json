@@ -1,0 +1,1123 @@
+{
+  "schemaVersion": 1,
+  "batch": 25,
+  "sourceCommit": "3f9b6af9",
+  "fileBase": "./art/",
+  "license": "Project artwork. Retain upstream rights and project terms. No separate redistribution grant.",
+  "provenance": {
+    "file": "art/art-batch-25/PROMPTS.md",
+    "bytes": 18598,
+    "sha256": "a7abe7b9ba9ed66d383509d16c5c5e376814e23d86f3204aa2d3379047f9bc8c"
+  },
+  "assets": [
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/furniture-eras/studio/basic-back.png",
+        "bytes": 131850,
+        "sha256": "c3a7ef60bb8cf5abdc1a2fae91258ca443e15cb7b0370d73605fd1f9154fbb83"
+      },
+      "runtime": {
+        "file": "ui5/furniture-eras/studio/basic-back.webp",
+        "bytes": 17646,
+        "sha256": "3d910a5a78585b9c5399a8562178e087e6bfacd471d5ef95440f8f78f57835ab",
+        "id": "furniture-eras/studio/basic-back",
+        "batch": 25,
+        "category": "furniture",
+        "era": "studio",
+        "kind": "basic",
+        "layer": "back",
+        "anchors": {
+          "worldOriginPx": [
+            280,
+            400
+          ],
+          "pixelsPerWorldUnit": 2,
+          "deskClipY": 370,
+          "seatY": 280,
+          "screenRect": [
+            378,
+            173,
+            117,
+            44
+          ],
+          "ledgeY": 223
+        },
+        "width": 560,
+        "height": 480,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          144,
+          117,
+          415,
+          397
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/furniture-eras/studio/basic-front.png",
+        "bytes": 162552,
+        "sha256": "9b036ed5c99ad767cd3cf8f4f1ed683d918e03240732704f2db46b63d4e17a55"
+      },
+      "runtime": {
+        "file": "ui5/furniture-eras/studio/basic-front.webp",
+        "bytes": 19662,
+        "sha256": "87bacd89bc1b3c579e8a9182b7a63292f6c941f59f34a294a90e3b6853b71af4",
+        "id": "furniture-eras/studio/basic-front",
+        "batch": 25,
+        "category": "furniture",
+        "era": "studio",
+        "kind": "basic",
+        "layer": "front",
+        "anchors": {
+          "worldOriginPx": [
+            280,
+            400
+          ],
+          "pixelsPerWorldUnit": 2,
+          "deskClipY": 370,
+          "seatY": 280,
+          "screenRect": [
+            378,
+            173,
+            117,
+            44
+          ],
+          "ledgeY": 223
+        },
+        "width": 560,
+        "height": 480,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          45,
+          146,
+          515,
+          429
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/furniture-eras/studio/basic-preview.png",
+        "bytes": 206804,
+        "sha256": "04806c131c7e9ca4fc66915479512f6445d9e45144952df65618fdb18ccc8500"
+      },
+      "runtime": {
+        "file": "ui5/furniture-eras/studio/basic-preview.webp",
+        "bytes": 17614,
+        "sha256": "ba97d15c8c8e7d0f6b02aa414937ae640dd56aaff118024662e9d1ba0736bfea",
+        "id": "furniture-eras/studio/basic-preview",
+        "batch": 25,
+        "category": "furniture",
+        "era": "studio",
+        "kind": "basic",
+        "layer": "preview",
+        "anchors": {
+          "worldOriginPx": [
+            280,
+            400
+          ],
+          "pixelsPerWorldUnit": 2,
+          "deskClipY": 370,
+          "seatY": 280,
+          "screenRect": [
+            378,
+            173,
+            117,
+            44
+          ],
+          "ledgeY": 223
+        },
+        "width": 560,
+        "height": 480,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          45,
+          117,
+          515,
+          429
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/furniture-eras/agi/basic-back.png",
+        "bytes": 130760,
+        "sha256": "c9c10d15729c627eb2e46bc429cf32806ac33bbee5e8c656aa1c09c66dac9f46"
+      },
+      "runtime": {
+        "file": "ui5/furniture-eras/agi/basic-back.webp",
+        "bytes": 16686,
+        "sha256": "350348352aadce7c2b1444935ce85f01ef44f3bcab039f3fe1270a94e06897fb",
+        "id": "furniture-eras/agi/basic-back",
+        "batch": 25,
+        "category": "furniture",
+        "era": "agi",
+        "kind": "basic",
+        "layer": "back",
+        "anchors": {
+          "worldOriginPx": [
+            280,
+            400
+          ],
+          "pixelsPerWorldUnit": 2,
+          "deskClipY": 370,
+          "seatY": 280,
+          "screenRect": [
+            378,
+            173,
+            117,
+            44
+          ],
+          "ledgeY": 224
+        },
+        "width": 560,
+        "height": 480,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          149,
+          117,
+          411,
+          397
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/furniture-eras/agi/basic-front.png",
+        "bytes": 190296,
+        "sha256": "06757dbe2f73d6f6efd8761382b47fb0ad69971582eaf817835df63af58e9858"
+      },
+      "runtime": {
+        "file": "ui5/furniture-eras/agi/basic-front.webp",
+        "bytes": 22588,
+        "sha256": "861cc0f77fdb7cc7840ec94c2f3b9d72a0c218fe8dc9a241330660aaa7af96ff",
+        "id": "furniture-eras/agi/basic-front",
+        "batch": 25,
+        "category": "furniture",
+        "era": "agi",
+        "kind": "basic",
+        "layer": "front",
+        "anchors": {
+          "worldOriginPx": [
+            280,
+            400
+          ],
+          "pixelsPerWorldUnit": 2,
+          "deskClipY": 370,
+          "seatY": 280,
+          "screenRect": [
+            378,
+            173,
+            117,
+            44
+          ],
+          "ledgeY": 224
+        },
+        "width": 560,
+        "height": 480,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          45,
+          142,
+          515,
+          429
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/furniture-eras/agi/basic-preview.png",
+        "bytes": 233404,
+        "sha256": "a80bb3946b0272ca2436f8b8d001bcb797a85fefccfca2b2bbac9a67ecf8430b"
+      },
+      "runtime": {
+        "file": "ui5/furniture-eras/agi/basic-preview.webp",
+        "bytes": 21188,
+        "sha256": "7ee0b64d98d6e68c12034d67474fb1b4ea5ea6b5ab792c555505269ef98e748e",
+        "id": "furniture-eras/agi/basic-preview",
+        "batch": 25,
+        "category": "furniture",
+        "era": "agi",
+        "kind": "basic",
+        "layer": "preview",
+        "anchors": {
+          "worldOriginPx": [
+            280,
+            400
+          ],
+          "pixelsPerWorldUnit": 2,
+          "deskClipY": 370,
+          "seatY": 280,
+          "screenRect": [
+            378,
+            173,
+            117,
+            44
+          ],
+          "ledgeY": 224
+        },
+        "width": 560,
+        "height": 480,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          45,
+          117,
+          515,
+          429
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/furniture-eras/studio/standard-back.png",
+        "bytes": 124275,
+        "sha256": "73713843216c2417c3783c2190c7f86ce8e119f1393cb58804de345f9d918c5b"
+      },
+      "runtime": {
+        "file": "ui5/furniture-eras/studio/standard-back.webp",
+        "bytes": 21506,
+        "sha256": "f1ddb5175af70936b7c2271fabc24a7ec8da4bcb777d7c9678f2e395c3dc0709",
+        "id": "furniture-eras/studio/standard-back",
+        "batch": 25,
+        "category": "furniture",
+        "era": "studio",
+        "kind": "standard",
+        "layer": "back",
+        "anchors": {
+          "worldOriginPx": [
+            280,
+            400
+          ],
+          "pixelsPerWorldUnit": 2,
+          "deskClipY": 370,
+          "seatY": 265,
+          "screenRect": [
+            416,
+            157,
+            86,
+            53
+          ],
+          "ledgeY": 223
+        },
+        "width": 560,
+        "height": 480,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          151,
+          117,
+          409,
+          397
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/furniture-eras/studio/standard-front.png",
+        "bytes": 175124,
+        "sha256": "5e090f02d8cace0909e8734be35b785e791ff0990706be301346445db335d127"
+      },
+      "runtime": {
+        "file": "ui5/furniture-eras/studio/standard-front.webp",
+        "bytes": 20636,
+        "sha256": "e29b4470bb0574b1b2521b855e1e5ecb4a6b41d9e8bf27a2901ec9503abe1513",
+        "id": "furniture-eras/studio/standard-front",
+        "batch": 25,
+        "category": "furniture",
+        "era": "studio",
+        "kind": "standard",
+        "layer": "front",
+        "anchors": {
+          "worldOriginPx": [
+            280,
+            400
+          ],
+          "pixelsPerWorldUnit": 2,
+          "deskClipY": 370,
+          "seatY": 265,
+          "screenRect": [
+            416,
+            157,
+            86,
+            53
+          ],
+          "ledgeY": 223
+        },
+        "width": 560,
+        "height": 480,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          45,
+          124,
+          515,
+          429
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/furniture-eras/studio/standard-preview.png",
+        "bytes": 228659,
+        "sha256": "6c22cf55e85bb7275fd0a83dfbe2cbf87ddc1de88953425112a4ff3a838ed9ea"
+      },
+      "runtime": {
+        "file": "ui5/furniture-eras/studio/standard-preview.webp",
+        "bytes": 20268,
+        "sha256": "749d4904b1d4784f0153c33619c2f4b760bf1a1d2849a7a0ed1f78432a5f213f",
+        "id": "furniture-eras/studio/standard-preview",
+        "batch": 25,
+        "category": "furniture",
+        "era": "studio",
+        "kind": "standard",
+        "layer": "preview",
+        "anchors": {
+          "worldOriginPx": [
+            280,
+            400
+          ],
+          "pixelsPerWorldUnit": 2,
+          "deskClipY": 370,
+          "seatY": 265,
+          "screenRect": [
+            416,
+            157,
+            86,
+            53
+          ],
+          "ledgeY": 223
+        },
+        "width": 560,
+        "height": 480,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          45,
+          117,
+          515,
+          429
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/furniture-eras/agi/standard-back.png",
+        "bytes": 128317,
+        "sha256": "9ed1dd1ef24eb77685e5ff38cb48fa8c3b6818663df06c88fbbb0a234974f409"
+      },
+      "runtime": {
+        "file": "ui5/furniture-eras/agi/standard-back.webp",
+        "bytes": 21782,
+        "sha256": "d697c65d8dde83e817375e0b5b20c53ae6673360ca18ae674061b8abd65a8267",
+        "id": "furniture-eras/agi/standard-back",
+        "batch": 25,
+        "category": "furniture",
+        "era": "agi",
+        "kind": "standard",
+        "layer": "back",
+        "anchors": {
+          "worldOriginPx": [
+            280,
+            400
+          ],
+          "pixelsPerWorldUnit": 2,
+          "deskClipY": 370,
+          "seatY": 265,
+          "screenRect": [
+            416,
+            157,
+            86,
+            53
+          ],
+          "ledgeY": 224
+        },
+        "width": 560,
+        "height": 480,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          154,
+          117,
+          405,
+          397
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/furniture-eras/agi/standard-front.png",
+        "bytes": 193215,
+        "sha256": "53dd28bb1395aa01a6430f8cf956e41c5976df6c688978607a66d672a10e5c7e"
+      },
+      "runtime": {
+        "file": "ui5/furniture-eras/agi/standard-front.webp",
+        "bytes": 20214,
+        "sha256": "9b2234f3661c1fc39215b750e2142f258a62591706deddeb7a8a3b805e8139c1",
+        "id": "furniture-eras/agi/standard-front",
+        "batch": 25,
+        "category": "furniture",
+        "era": "agi",
+        "kind": "standard",
+        "layer": "front",
+        "anchors": {
+          "worldOriginPx": [
+            280,
+            400
+          ],
+          "pixelsPerWorldUnit": 2,
+          "deskClipY": 370,
+          "seatY": 265,
+          "screenRect": [
+            416,
+            157,
+            86,
+            53
+          ],
+          "ledgeY": 224
+        },
+        "width": 560,
+        "height": 480,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          45,
+          118,
+          515,
+          429
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/furniture-eras/agi/standard-preview.png",
+        "bytes": 247226,
+        "sha256": "2cec10022ba1089630573c7f5e533e57e23b701b3bf838accaad2abe7bf940ed"
+      },
+      "runtime": {
+        "file": "ui5/furniture-eras/agi/standard-preview.webp",
+        "bytes": 23574,
+        "sha256": "c6da3e00ad5a442f3f48eff1efa5ae67cefd9bd7e7d41476818dc2b7e56965ed",
+        "id": "furniture-eras/agi/standard-preview",
+        "batch": 25,
+        "category": "furniture",
+        "era": "agi",
+        "kind": "standard",
+        "layer": "preview",
+        "anchors": {
+          "worldOriginPx": [
+            280,
+            400
+          ],
+          "pixelsPerWorldUnit": 2,
+          "deskClipY": 370,
+          "seatY": 265,
+          "screenRect": [
+            416,
+            157,
+            86,
+            53
+          ],
+          "ledgeY": 224
+        },
+        "width": 560,
+        "height": 480,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          45,
+          117,
+          515,
+          429
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/furniture-eras/studio/dual-coder-back.png",
+        "bytes": 107828,
+        "sha256": "39d09773380f3bf58217f0c7763b5c25c0b9e7b00247510a4cb4cb9d2c6814bd"
+      },
+      "runtime": {
+        "file": "ui5/furniture-eras/studio/dual-coder-back.webp",
+        "bytes": 19884,
+        "sha256": "e2c2335460ead3af92fecb816b2ea6da801f7bee753b3bb5f7c6b8be284db5ab",
+        "id": "furniture-eras/studio/dual-coder-back",
+        "batch": 25,
+        "category": "furniture",
+        "era": "studio",
+        "kind": "dual-coder",
+        "layer": "back",
+        "anchors": {
+          "worldOriginPx": [
+            280,
+            400
+          ],
+          "pixelsPerWorldUnit": 2,
+          "deskClipY": 370,
+          "seatY": 265,
+          "screenRect": [
+            386,
+            173,
+            114,
+            39
+          ],
+          "secondScreenRect": [
+            60,
+            173,
+            108,
+            39
+          ],
+          "ledgeY": 223
+        },
+        "width": 560,
+        "height": 480,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          172,
+          118,
+          387,
+          397
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/furniture-eras/studio/dual-coder-front.png",
+        "bytes": 183163,
+        "sha256": "3bfeceecdd17678939c5ea2e08790264e396f6a087c8587e81d5d5f19b38a469"
+      },
+      "runtime": {
+        "file": "ui5/furniture-eras/studio/dual-coder-front.webp",
+        "bytes": 19828,
+        "sha256": "b345e1002fb9a52b87033cd68fcb03e96b42e8045eeb77801cbb313a4e73a754",
+        "id": "furniture-eras/studio/dual-coder-front",
+        "batch": 25,
+        "category": "furniture",
+        "era": "studio",
+        "kind": "dual-coder",
+        "layer": "front",
+        "anchors": {
+          "worldOriginPx": [
+            280,
+            400
+          ],
+          "pixelsPerWorldUnit": 2,
+          "deskClipY": 370,
+          "seatY": 265,
+          "screenRect": [
+            386,
+            173,
+            114,
+            39
+          ],
+          "secondScreenRect": [
+            60,
+            173,
+            108,
+            39
+          ],
+          "ledgeY": 223
+        },
+        "width": 560,
+        "height": 480,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          36,
+          151,
+          525,
+          429
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/furniture-eras/studio/dual-coder-preview.png",
+        "bytes": 224101,
+        "sha256": "c1d41ba4940b1499085409d5a4817f78cd8a62d824adeea7d93f4532f67da4f0"
+      },
+      "runtime": {
+        "file": "ui5/furniture-eras/studio/dual-coder-preview.webp",
+        "bytes": 21692,
+        "sha256": "c2d897b8313250ff39650e28e891cca01f5bd9916d09bf74a3187f680ee150f8",
+        "id": "furniture-eras/studio/dual-coder-preview",
+        "batch": 25,
+        "category": "furniture",
+        "era": "studio",
+        "kind": "dual-coder",
+        "layer": "preview",
+        "anchors": {
+          "worldOriginPx": [
+            280,
+            400
+          ],
+          "pixelsPerWorldUnit": 2,
+          "deskClipY": 370,
+          "seatY": 265,
+          "screenRect": [
+            386,
+            173,
+            114,
+            39
+          ],
+          "secondScreenRect": [
+            60,
+            173,
+            108,
+            39
+          ],
+          "ledgeY": 223
+        },
+        "width": 560,
+        "height": 480,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          36,
+          118,
+          525,
+          429
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/furniture-eras/agi/dual-coder-back.png",
+        "bytes": 115821,
+        "sha256": "5543c4093a6943d75c9525ec01c5ca4f503038bf776a82b8fd3a3a1807b4ca62"
+      },
+      "runtime": {
+        "file": "ui5/furniture-eras/agi/dual-coder-back.webp",
+        "bytes": 20368,
+        "sha256": "baff4ba0d4d989730ba010fed528fea461e77298707b6e5462aa483f12978653",
+        "id": "furniture-eras/agi/dual-coder-back",
+        "batch": 25,
+        "category": "furniture",
+        "era": "agi",
+        "kind": "dual-coder",
+        "layer": "back",
+        "anchors": {
+          "worldOriginPx": [
+            280,
+            400
+          ],
+          "pixelsPerWorldUnit": 2,
+          "deskClipY": 370,
+          "seatY": 265,
+          "screenRect": [
+            386,
+            173,
+            114,
+            39
+          ],
+          "secondScreenRect": [
+            60,
+            173,
+            108,
+            39
+          ],
+          "ledgeY": 223
+        },
+        "width": 560,
+        "height": 480,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          169,
+          117,
+          391,
+          397
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/furniture-eras/agi/dual-coder-front.png",
+        "bytes": 218836,
+        "sha256": "d2d830f629045349093039e0333e15344311fabba5916f76c50180d543940f25"
+      },
+      "runtime": {
+        "file": "ui5/furniture-eras/agi/dual-coder-front.webp",
+        "bytes": 22572,
+        "sha256": "5cf10c0ad4b9daaf27136a9b1cb00c0151e7efae4b918924c6ce9df7b7e755ce",
+        "id": "furniture-eras/agi/dual-coder-front",
+        "batch": 25,
+        "category": "furniture",
+        "era": "agi",
+        "kind": "dual-coder",
+        "layer": "front",
+        "anchors": {
+          "worldOriginPx": [
+            280,
+            400
+          ],
+          "pixelsPerWorldUnit": 2,
+          "deskClipY": 370,
+          "seatY": 265,
+          "screenRect": [
+            386,
+            173,
+            114,
+            39
+          ],
+          "secondScreenRect": [
+            60,
+            173,
+            108,
+            39
+          ],
+          "ledgeY": 223
+        },
+        "width": 560,
+        "height": 480,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          35,
+          143,
+          525,
+          429
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/furniture-eras/agi/dual-coder-preview.png",
+        "bytes": 260920,
+        "sha256": "07b2cfbae070c395eaf9f5305c7bc7b992837b68730225ba64b5afea81a573a1"
+      },
+      "runtime": {
+        "file": "ui5/furniture-eras/agi/dual-coder-preview.webp",
+        "bytes": 23676,
+        "sha256": "f2e4ddb4ab3ba03b85e0184c0c57bdc7c6be698a527d2154916b66ccffeeb288",
+        "id": "furniture-eras/agi/dual-coder-preview",
+        "batch": 25,
+        "category": "furniture",
+        "era": "agi",
+        "kind": "dual-coder",
+        "layer": "preview",
+        "anchors": {
+          "worldOriginPx": [
+            280,
+            400
+          ],
+          "pixelsPerWorldUnit": 2,
+          "deskClipY": 370,
+          "seatY": 265,
+          "screenRect": [
+            386,
+            173,
+            114,
+            39
+          ],
+          "secondScreenRect": [
+            60,
+            173,
+            108,
+            39
+          ],
+          "ledgeY": 223
+        },
+        "width": 560,
+        "height": 480,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          35,
+          117,
+          525,
+          429
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/world/title-studio-golden-hour-bg.png",
+        "bytes": 1864657,
+        "sha256": "5f81d46fc5bbc152c0a9d52b86299e884234beec5fe015523cb6664d53bbd8c8"
+      },
+      "runtime": {
+        "file": "ui5/world/title-studio-golden-hour-bg.webp",
+        "bytes": 157958,
+        "sha256": "cb8343fc17df8d48f5e98746a26f456bc5271347f7d959fb703f7da418e2fa77",
+        "id": "world/title-studio-golden-hour-bg",
+        "batch": 25,
+        "category": "title",
+        "anchors": {
+          "originPx": [
+            0,
+            0
+          ]
+        },
+        "width": 1280,
+        "height": 720,
+        "mode": "RGB",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/world/title-cast-foreground.png",
+        "bytes": 898475,
+        "sha256": "3fbf2c82db85747ef6a8f8769af1ea96b33e0b2674010188eddd9e61d9bb0870"
+      },
+      "runtime": {
+        "file": "ui5/world/title-cast-foreground.webp",
+        "bytes": 139944,
+        "sha256": "a0b5486342594f1517709e8d01fd26099e8936eff9e1cf2b7e98c3be2101faf8",
+        "id": "world/title-cast-foreground",
+        "batch": 25,
+        "category": "title",
+        "anchors": {
+          "originPx": [
+            0,
+            0
+          ]
+        },
+        "width": 1280,
+        "height": 720,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          118,
+          173,
+          931,
+          708
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/world/moving-to-incubator.png",
+        "bytes": 643235,
+        "sha256": "77445fc0acd207f081e9a0fef77cfdedbd83b7cf179237215e42edf696e263ae"
+      },
+      "runtime": {
+        "file": "ui5/world/moving-to-incubator.webp",
+        "bytes": 63366,
+        "sha256": "68c5bd1944875f2f23d272ab6b69f3d456e65280889d217a1e08942f6309ff07",
+        "id": "world/moving-to-incubator",
+        "batch": 25,
+        "category": "chapter",
+        "anchors": {
+          "originPx": [
+            0,
+            0
+          ]
+        },
+        "width": 800,
+        "height": 360,
+        "mode": "RGB",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/world/moving-to-office.png",
+        "bytes": 625301,
+        "sha256": "37176c2fd912e5481536cb193853bb00d22cd7b43b51dba93cdfc929c1811fa4"
+      },
+      "runtime": {
+        "file": "ui5/world/moving-to-office.webp",
+        "bytes": 64628,
+        "sha256": "0db577f3916ec5776bdf062330036abbfa217437c0ae1d7dfcf767e5ebcd977a",
+        "id": "world/moving-to-office",
+        "batch": 25,
+        "category": "chapter",
+        "anchors": {
+          "originPx": [
+            0,
+            0
+          ]
+        },
+        "width": 800,
+        "height": 360,
+        "mode": "RGB",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/world/moving-to-campus.png",
+        "bytes": 668985,
+        "sha256": "749e5e2184dd80e1cee30039dd282cbfd6b36ca8d16be8e1caeb3f1dfd7ad427"
+      },
+      "runtime": {
+        "file": "ui5/world/moving-to-campus.webp",
+        "bytes": 59360,
+        "sha256": "bf30a4406896101f788e94f4982f19eb47890703bb0e8fe0c9cf97c08fc2dea7",
+        "id": "world/moving-to-campus",
+        "batch": 25,
+        "category": "chapter",
+        "anchors": {
+          "originPx": [
+            0,
+            0
+          ]
+        },
+        "width": 800,
+        "height": 360,
+        "mode": "RGB",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/world/moving-to-lab.png",
+        "bytes": 621838,
+        "sha256": "78294bd5e41863826ecf5cb8a94256fa7e1f6c826bb2349606f242643a3d6344"
+      },
+      "runtime": {
+        "file": "ui5/world/moving-to-lab.webp",
+        "bytes": 60636,
+        "sha256": "550fe3e941cf15c3d518576982330f21fc8621e45a08ad64e397a6a383a0e2ee",
+        "id": "world/moving-to-lab",
+        "batch": 25,
+        "category": "chapter",
+        "anchors": {
+          "originPx": [
+            0,
+            0
+          ]
+        },
+        "width": 800,
+        "height": 360,
+        "mode": "RGB",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/world/fg-pothos-canopy.png",
+        "bytes": 342330,
+        "sha256": "e54ce28df876c5d2af5c5b3d8da0b4f01a910c930f0fc5a9ccef6f52c6ac7baa"
+      },
+      "runtime": {
+        "file": "ui5/world/fg-pothos-canopy.webp",
+        "bytes": 36368,
+        "sha256": "7bafc59e415e45a953ffaa40024db1f67bb115ed4f4064270315e25047c1d2f2",
+        "id": "world/fg-pothos-canopy",
+        "batch": 25,
+        "category": "foreground",
+        "anchors": {
+          "originPx": [
+            0,
+            0
+          ]
+        },
+        "width": 1280,
+        "height": 720,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          0,
+          0,
+          1280,
+          415
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/world/fg-brass-pendant-lamps.png",
+        "bytes": 172895,
+        "sha256": "ae364bab202eead2eaa7008cc3fb3fe0d723ca1bc2b4eb84a3965324624d6f73"
+      },
+      "runtime": {
+        "file": "ui5/world/fg-brass-pendant-lamps.webp",
+        "bytes": 20746,
+        "sha256": "f413cdca77c67293f69751ea27ba85ce1c218a5990a1da9bd5745c7008805392",
+        "id": "world/fg-brass-pendant-lamps",
+        "batch": 25,
+        "category": "foreground",
+        "anchors": {
+          "originPx": [
+            0,
+            0
+          ]
+        },
+        "width": 1280,
+        "height": 720,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          11,
+          0,
+          1261,
+          413
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-25/masters/world/fg-agi-light-arch.png",
+        "bytes": 407172,
+        "sha256": "8d88fee04662129ff7759f955d89e5f17a9fa8786d1b3288780c50612cc5ff25"
+      },
+      "runtime": {
+        "file": "ui5/world/fg-agi-light-arch.webp",
+        "bytes": 37564,
+        "sha256": "6e5ced61a3cde8bcdefec03430ea0d441bda0280245f3f19a681a1a10efaa4d7",
+        "id": "world/fg-agi-light-arch",
+        "batch": 25,
+        "category": "foreground",
+        "anchors": {
+          "originPx": [
+            0,
+            0
+          ]
+        },
+        "width": 1280,
+        "height": 720,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          0,
+          0,
+          1280,
+          518
+        ]
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "file": "art/art-batch-25/review/desk-370.png",
+      "bytes": 1185287,
+      "sha256": "29c6b247d23132abb1b16ea6998deaa29b035b7bcdde957c50c5ba17dfa7d42d"
+    },
+    {
+      "file": "art/art-batch-25/review/layers.png",
+      "bytes": 992317,
+      "sha256": "4833286b6beda2bd02e50aa3a224e20b15061f72cddb3852ffd632ae1134b74d"
+    },
+    {
+      "file": "art/art-batch-25/review/title.png",
+      "bytes": 1845220,
+      "sha256": "2ad8ac77996271726c63e5c04b282aa591ad2068f7e1bdcf5dafb7614b9556c2"
+    },
+    {
+      "file": "art/art-batch-25/review/moving-day.png",
+      "bytes": 2485334,
+      "sha256": "b01438a5d8eed3dcc702a73b365d3d697398f464d3177e742ff577c863dab644"
+    },
+    {
+      "file": "art/art-batch-25/review/foregrounds.png",
+      "bytes": 359271,
+      "sha256": "cd652dc371cb577da24e3600b76da242797025fff4153bc1b563fb416e129550"
+    },
+    {
+      "file": "art/art-batch-25/review/parallax.png",
+      "bytes": 1503529,
+      "sha256": "f694ef5765948ce7cbf74be9a57a27353f8e70723dc1a27ad8914124c56bfe8a"
+    }
+  ]
+}

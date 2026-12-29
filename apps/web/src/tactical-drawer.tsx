@@ -89,6 +89,7 @@ export function TacticalDrawer({
       <button
        type="button"
        class="ui3-drawer-icon-btn"
+       data-drawer-back="true"
        aria-label={backAction.label}
        data-tip={buildTipText({ title: backAction.label })}
        onClick={backAction.onClick}

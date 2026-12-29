@@ -9,6 +9,7 @@ import {rigId} from './art/appearance.js';
 import type {GameView,ActivityPreview} from 'oot-platform';
 import type {Command} from 'oot-core';
 import {describeActivityPreview} from './experience-adapter.js';
+import {buildTipText} from './tooltip-copy.js';
 
 export interface BarkPayload {
  id:number;
@@ -82,7 +83,20 @@ export function GiftPickerGrid({
     const affordable=cash>=g.cost;
     const preview=previewActivity?describeActivityPreview(previewActivity({type:'campaign',action:'gift',id:actorId,target:g.id}),english):null;
     return (
-     <button key={g.id} class="ui2-gift-card" disabled={disabled||!affordable} title={preview?`${english?g.descEn:g.desc} · ${preview.compactText}`:(english?g.descEn:g.desc)} onClick={()=>onSelectGift(g)}>
+     <button
+      key={g.id}
+      type="button"
+      class="ui2-gift-card"
+      disabled={disabled||!affordable}
+      data-tip={buildTipText({
+       title:english?g.nameEn:g.name,
+       tag:`¥${g.cost}`,
+       lines:[english?g.descEn:g.desc,preview?.compactText??null],
+       note:!affordable?tr(`现金不足 ¥${g.cost}`,`Needs ¥${g.cost} cash`):undefined
+      })}
+      onKeyDown={e=>{if((e.key==='Enter'||e.key===' ')&&e.repeat){e.preventDefault();e.stopPropagation();}}}
+      onClick={()=>onSelectGift(g)}
+     >
       <div class="ui2-gift-thumb">
        <img src={asset} alt=""/>
        {known&&<span class={`ui2-gift-pref is-${tier}`}><Icon name={tier==='love'?'heart':'check'}/>{tier==='love'?tr('偏爱','Loved'):tier==='like'?tr('喜欢','Liked'):tr('已赠','Given')}</span>}

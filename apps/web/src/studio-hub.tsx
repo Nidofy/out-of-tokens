@@ -378,7 +378,28 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
         return [u.id,{x,y,isBottom}];
        }));
        return (
-        <div class="ui4-tech-constellation-scroll">
+        <div
+         class="ui4-tech-constellation-scroll"
+         onFocusIn={e=>{
+          const scroller=e.currentTarget;
+          const nodeBtn=(e.target instanceof Element)?e.target.closest<HTMLElement>('[data-sw-node]'):null;
+          if(!nodeBtn||!scroller.contains(nodeBtn))return;
+          const caption=nodeBtn.querySelector<HTMLElement>('.ui4-node-caption');
+          const scrollRect=scroller.getBoundingClientRect();
+          const btnRect=nodeBtn.getBoundingClientRect();
+          const capRect=caption?.getBoundingClientRect();
+          const focusRingPad=12;
+          const unionLeft=Math.min(btnRect.left,capRect?.left??btnRect.left)-focusRingPad;
+          const unionRight=Math.max(btnRect.right,capRect?.right??btnRect.right)+focusRingPad;
+          const safeLeft=scrollRect.left+8;
+          const safeRight=scrollRect.right-8;
+          if(unionLeft<safeLeft){
+           scroller.scrollBy({left:unionLeft-safeLeft,behavior:'auto'});
+          }else if(unionRight>safeRight){
+           scroller.scrollBy({left:unionRight-safeRight,behavior:'auto'});
+          }
+         }}
+        >
          <div
           class="ui4-tech-constellation"
           style={{width:`${canvasWidth}px`,minWidth:`${canvasWidth}px`,height:`${canvasHeight}px`}}

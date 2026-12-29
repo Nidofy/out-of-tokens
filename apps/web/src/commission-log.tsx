@@ -1,4 +1,7 @@
 import {useEffect,useState,useRef} from 'preact/hooks';
+import {rigId} from './art/appearance.js';
+import {resolveAvatarArt} from './art/portrait-resolver.js';
+import {resolveClientAvatarArt} from './art/story-expansion-resolver.js';
 import {CommissionEmblem} from './commission-tracker.js';
 import {GameGlyph} from './game-glyphs.js';
 import {CommissionWorkbench,filterJobs,jobMatchesGroup} from './commission-workbench.js';
@@ -6,6 +9,7 @@ import type {WorkbenchProps,JobFilter,DraftTeam} from './commission-workbench.js
 import {ProjectPanel} from './project-panel.js';
 import {commissionCategory,commissionGroup,trackableStatuses} from './commission-tracking.js';
 import {resolveReasonCopy} from './experience-ui-copy.js';
+import {getLivingCatalog,resolveClientPersona} from './living-adapter.js';
 import {buildTipText,formatCalendarSlot} from './tooltip-copy.js';
 
 type Props=Omit<WorkbenchProps,'job'|'locate'|'savedDraft'>&{
@@ -90,13 +94,53 @@ export function CommissionLog(props:Props){
       </button>
      )):Object.entries(labels).map(([group,label])=>{
       const rows=jobs.filter(j=>commissionGroup(j)===group);
+      const livCat=props.livingCatalog??getLivingCatalog(view);
+      const stampText=(st:string)=>({
+       review:tr('待盖章','SEAL'),
+       'pre-review':tr('排雷','AUDIT'),
+       hotspot:tr('热点','HOT'),
+       accepted:tr('待派','DRAFT'),
+       working:tr('执行中','LIVE'),
+       waiting:tr('下期','NEXT'),
+       posted:tr('招标','OPEN'),
+       delivered:tr('已结案','DONE'),
+       breached:tr('违约','FAIL'),
+       rejected:tr('拒签','SKIP'),
+       expired:tr('逾期','LATE')
+      } as Record<string,string>)[st]??st.toUpperCase();
       return rows.length>0&&<details open key={group}>
        <summary>◇ {label} ({rows.length})</summary>
        {rows.map(j=>{
         const pct=Math.min(100,Math.round((j.progress/Math.max(1,j.work))*100));
-        return <button type="button" key={j.id} class="commission-card" data-job={j.id} data-selected={selected===j.id} aria-current={selected===j.id} data-tone={j.status} onClick={()=>choose(j.id,true)}>
+        const persona=resolveClientPersona(livCat,j);
+        const passMark=Math.max(20,Math.min(95,j.passQuality||60));
+        const qScore=Math.max(0,Math.min(100,Math.round(j.quality)));
+        const showQualityCursor=['working','waiting','review','pre-review','delivered','breached'].includes(j.status);
+        return <button type="button" key={j.id} class="commission-card ui5-kraft-dossier" data-job={j.id} data-selected={selected===j.id} aria-current={selected===j.id} data-tone={j.status} onClick={()=>choose(j.id,true)}>
+         <span class="ui5-dossier-top">
+          <span class="ui5-dossier-clip">
+           <GameGlyph name="paperclip" size={12}/>
+           <img src={resolveClientAvatarArt(persona.id)} alt=""/>
+           <em>{english?persona.nameEn:persona.name}</em>
+          </span>
+          <span class={`ui5-dossier-stamp is-${j.status}`}>{stampText(j.status)}</span>
+         </span>
          <b>{selected===j.id?'▸ ':''}{j.handover&&<><GameGlyph name={j.handover.kind==='legacy'?'hazard':'flame'} size={14}/> </>}{tr(j.title,j.titleEn)} {tracked===j.id?'◈':''}</b>
-         <small>{['delivered','breached'].includes(j.status)?`${j.status==='delivered'?'✓':'✕'} ${j.quality} · ¥${j.reward}`:j.status==='posted'?`¥${j.reward} · ${j.work} WP${j.hidden>0?` · ?×${j.hidden}`:''}`:`${j.progress}/${j.work} WP · ${formatCalendarSlot(j.deadline,english,view.absoluteSlot,{compact:true})}`}</small>
+         <span class="ui5-dossier-meta">
+          <small>{['delivered','breached'].includes(j.status)?`${j.status==='delivered'?'✓':'✕'} Q${j.quality} · ¥${j.reward}`:j.status==='posted'?`¥${j.reward} · ${j.work} WP${j.hidden>0?` · ?×${j.hidden}`:''}`:`${j.progress}/${j.work} WP · ${formatCalendarSlot(j.deadline,english,view.absoluteSlot,{compact:true})}`}</small>
+          {j.team.length>0&&(
+           <span class="ui5-dossier-crew" aria-hidden="true">
+            {j.team.slice(0,4).map(m=><img key={m.character} src={resolveAvatarArt(rigId(view,m.character))} alt=""/>)}
+           </span>
+          )}
+         </span>
+         <span class="ui5-vernier-ruler" aria-hidden="true" data-pass-line={passMark}>
+          <span class="ui5-vernier-track">
+           <i class="ui5-vernier-fill" style={{width:`${showQualityCursor?Math.max(pct,qScore):pct}%`}}/>
+           <u class="ui5-vernier-pass" style={{left:`${passMark}%`}}><em>{passMark}</em></u>
+           {showQualityCursor&&<b class={`ui5-vernier-cursor${qScore>=passMark?' is-pass':' is-low'}`} style={{left:`${qScore}%`}}/>}
+          </span>
+         </span>
          {['working','waiting'].includes(j.status)&&<span class="ui2-card-progress" aria-hidden="true"><i style={{width:`${pct}%`}}/></span>}
         </button>;
        })}

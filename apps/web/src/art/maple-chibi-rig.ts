@@ -1,4 +1,10 @@
 import {Container, Graphics, Sprite, Texture} from 'pixi.js';
+import {fnvHash} from '../living-adapter.js';
+import {
+ UNIVERSAL_ACCESSORY_META,
+ type UniversalAccessoryId
+} from '../ui5-domain-bridge.js';
+import {drawProceduralAccessoryPixi} from './accessories-procedural.js';
 import type {
  ActorVisualInput,
  CharacterVisualRig,
@@ -14,7 +20,7 @@ import type {
 import type {LoadedChibiFxBundle, LoadedPoseTextures} from './chibi-loader.js';
 import {PaperDoll} from './paper-doll.js';
 import {activityPose} from '../village-characters.js';
-import type {Character} from './types.js';
+import type {Character, Expression} from './types.js';
 
 /**
  * Per-pose visual head-size calibration so standing, walking, rear-view,
@@ -23,10 +29,13 @@ import type {Character} from './types.js';
 export const DEFAULT_POSE_SCALE: Readonly<Record<ChibiAnyPoseKey, number>> = {
  stand_3q: 1.0,
  walk_3q: 1.0,
+ walk_b_3q: 1.0,
  work_front: 1.1,
+ work_b_front: 1.1,
+ work_sip_front: 1.1,
  rest_3q: 0.94,
  back_3q: 1.0,
- react_front: 1.0
+ react_front: 1.02
 };
 
 interface DustPuff {
@@ -55,11 +64,13 @@ export function resolvePoseAnchors(data: MapleChibiRigData, poseKey: ChibiAnyPos
 }
 
 /**
- * 4-layer MapleStory-inspired chibi character rig (Phase 2: back_3q + 18-FX + sprite dust/particles):
+ * 6-layer MapleStory-inspired chibi character rig (UI 5.0 Schema v3):
  * L0 GroundFX (prop-dust_step footstep puffs)
- * L1 BodyRig (pose sprite + horizontal turn + smooth cosine stride/work/rest dynamics)
- * L2 Expression FX layer (shared comic emote stickers with mirrored anchor coords)
- * L3 Prop & ambient particles (code_bit, doc_page, smoke_puff, heal_leaf)
+ * L1 BodyRig (4-frame alternating gait, desk typing/coffee-sip micro-loop, react_front cheer/dangle)
+ * L2 FaceOverlay (auto-blink & anime emotion micro-expressions anchored to faceCenter)
+ * L3 AccessoryLayer (16 cross-26-character universal accessories anchored to headTop/faceCenter/propHand)
+ * L4 EmoteStickerFX (shared comic emote stickers with mirrored anchor coords)
+ * L5 AmbientParticles (code_bit, doc_page, smoke_puff, heal_leaf)
  */
 export class MapleChibiRig implements CharacterVisualRig {
  readonly kind = 'maple-chibi' as const;
@@ -67,10 +78,14 @@ export class MapleChibiRig implements CharacterVisualRig {
 
  private readonly groundLayer = new Container();
  private readonly bodyLayer = new Container();
+ private readonly faceOverlayLayer = new Container();
+ private readonly accessoryLayer = new Container();
  private readonly fxLayer = new Container();
  private readonly particleLayer = new Container();
 
  private readonly bodySprite: Sprite;
+ private readonly faceOverlayGfx = new Graphics();
+ private readonly accessoryGfx = new Graphics();
  private readonly primaryFxSprite = new Sprite();
  private readonly secondaryFxSprite = new Sprite();
  private readonly particles: Sprite[] = [];
@@ -82,6 +97,7 @@ export class MapleChibiRig implements CharacterVisualRig {
  private walkBlend = 0;
  private lastStepBucket = -1;
  private dustCursor = 0;
+ private lastDrawnAccessory: UniversalAccessoryId | null = null;
 
  constructor(
   private readonly data: MapleChibiRigData,
@@ -92,12 +108,22 @@ export class MapleChibiRig implements CharacterVisualRig {
 
   this.groundLayer.zIndex = 0;
   this.bodyLayer.zIndex = 1;
-  this.fxLayer.zIndex = 2;
-  this.particleLayer.zIndex = 3;
+  this.faceOverlayLayer.zIndex = 2;
+  this.accessoryLayer.zIndex = 3;
+  this.fxLayer.zIndex = 4;
+  this.particleLayer.zIndex = 5;
 
   this.bodySprite = new Sprite(textures.stand_3q);
   this.bodySprite.tint = 0xfff8f0;
   this.bodyLayer.addChild(this.bodySprite);
+
+  this.faceOverlayGfx.eventMode = 'none';
+  this.faceOverlayLayer.eventMode = 'none';
+  this.faceOverlayLayer.addChild(this.faceOverlayGfx);
+
+  this.accessoryGfx.eventMode = 'none';
+  this.accessoryLayer.eventMode = 'none';
+  this.accessoryLayer.addChild(this.accessoryGfx);
 
   this.primaryFxSprite.anchor.set(0.5);
   this.primaryFxSprite.visible = false;
@@ -135,7 +161,14 @@ export class MapleChibiRig implements CharacterVisualRig {
    this.dustPool.push({node, x: 0, y: 0, vx: 0, age: 1, life: 0.34});
   }
 
-  this.root.addChild(this.groundLayer, this.bodyLayer, this.fxLayer, this.particleLayer);
+  this.root.addChild(
+   this.groundLayer,
+   this.bodyLayer,
+   this.faceOverlayLayer,
+   this.accessoryLayer,
+   this.fxLayer,
+   this.particleLayer
+  );
  }
 
  private spawnDust(facingSign: number): void {
@@ -301,27 +334,143 @@ export class MapleChibiRig implements CharacterVisualRig {
 
  private resolveAvailablePose(requested: ChibiAnyPoseKey): ChibiAnyPoseKey {
   if (this.textures[requested]) return requested;
+  if (requested === 'walk_b_3q') return this.textures.walk_3q ? 'walk_3q' : 'stand_3q';
+  if (requested === 'work_b_front' || requested === 'work_sip_front') {
+   return this.textures.work_front ? 'work_front' : 'stand_3q';
+  }
+  if (requested === 'react_front') return 'stand_3q';
   return 'stand_3q';
  }
 
+ private applyFaceOverlay(
+  poseKey: ChibiAnyPoseKey,
+  anchors: ChibiAnchors,
+  feet: [number, number],
+  baseScale: number,
+  anchorSign: number,
+  offsetX: number,
+  offsetY: number,
+  reaction: Expression,
+  subAction: string,
+  elapsed: number,
+  still: boolean
+ ): void {
+  this.faceOverlayGfx.clear();
+  if (poseKey === 'back_3q') {
+   this.faceOverlayLayer.visible = false;
+   return;
+  }
+  this.faceOverlayLayer.visible = true;
+  const fx = (anchors.faceCenter[0] - feet[0]) * baseScale * anchorSign + offsetX;
+  const fy = (anchors.faceCenter[1] - feet[1]) * baseScale + offsetY;
+  this.faceOverlayLayer.position.set(fx, fy);
+
+  // Deterministic auto-blink (~3.6s..5.2s cycle, 120ms eyelid closure)
+  const idSeed = fnvHash(this.data.id);
+  const blinkPeriod = 3.6 + (idSeed % 160) / 100;
+  const phaseInCycle = still ? 1 : (elapsed + (idSeed % 97) / 37) % blinkPeriod;
+  const isBlinking = !still && phaseInCycle < 0.125;
+
+  if (isBlinking) {
+   this.faceOverlayGfx
+    .moveTo(-6.5, -1)
+    .lineTo(-2.2, -0.5)
+    .moveTo(2.2, -0.5)
+    .lineTo(6.5, -1)
+    .stroke({color: 0x3b2314, width: 1.5});
+  }
+
+  if (reaction === 'happy' || subAction === 'celebrate' || subAction === 'social') {
+   this.faceOverlayGfx
+    .ellipse(-7.5, 3.2, 3.4, 1.6)
+    .fill({color: 0xfb7185, alpha: 0.36})
+    .ellipse(7.5, 3.2, 3.4, 1.6)
+    .fill({color: 0xfb7185, alpha: 0.36});
+  } else if (subAction === 'overloaded' || subAction === 'blocked' || reaction === 'surprised') {
+   this.faceOverlayGfx
+    .circle(9.5 * anchorSign, -5.5, 2.2)
+    .fill({color: 0x7dd3fc, alpha: 0.85});
+  }
+ }
+
+ private applyAccessoryOverlay(
+  accessoryId: UniversalAccessoryId | null | undefined,
+  poseKey: ChibiAnyPoseKey,
+  anchors: ChibiAnchors,
+  feet: [number, number],
+  baseScale: number,
+  anchorSign: number,
+  offsetX: number,
+  offsetY: number,
+  rotation: number
+ ): void {
+  const nextAcc = accessoryId ?? null;
+  if (!nextAcc || (poseKey === 'back_3q' && UNIVERSAL_ACCESSORY_META.find(m => m.id === nextAcc)?.anchor === 'faceCenter')) {
+   this.accessoryLayer.visible = false;
+   return;
+  }
+  if (this.lastDrawnAccessory !== nextAcc) {
+   drawProceduralAccessoryPixi(this.accessoryGfx, nextAcc, 1.05);
+   this.lastDrawnAccessory = nextAcc;
+  }
+  const meta = UNIVERSAL_ACCESSORY_META.find(m => m.id === nextAcc);
+  const anchorKey = meta?.anchor ?? 'headTop';
+  const pt = anchors[anchorKey] ?? anchors.headTop;
+  const ax = (pt[0] - feet[0]) * baseScale * anchorSign + offsetX;
+  const ay =
+   (pt[1] - feet[1]) * baseScale +
+   offsetY +
+   (anchorKey === 'headTop' ? 3 : anchorKey === 'faceCenter' ? -1 : 0);
+  this.accessoryLayer.visible = true;
+  this.accessoryLayer.position.set(ax, ay);
+  this.accessoryLayer.scale.set(anchorSign, 1);
+  this.accessoryLayer.rotation = rotation * 0.85;
+ }
+
  update(input: ActorVisualInput): void {
-  const {elapsed, dtMs, height, sitOffset, deskSeated, walking, walkingBack = false, facing, brain, still} = input;
+  const {
+   elapsed,
+   dtMs,
+   height,
+   sitOffset,
+   deskSeated,
+   walking,
+   walkingBack = false,
+   pickedUp = false,
+   accessoryId = null,
+   facing,
+   reaction,
+   brain,
+   still
+  } = input;
   const dtSec = Math.max(0, dtMs) / 1000;
   const profile = this.data.motionProfile;
 
-  // Choose pose: calm, grounded stride; gracefully supports back_3q when walking up or inspecting rear POIs.
+  // Choose pose: 4-frame alternating gait (`stand_3q -> walk_3q -> stand_3q -> walk_b_3q`)
   let requestedPose: ChibiAnyPoseKey = brain.poseKey;
-  if (walking && !still) {
-   const strideHz = Math.max(1.2, profile.stepCadenceHz * 0.56); // ~1.8 cycles/s (~278ms per pose)
+  let gaitStepPhase = 0;
+  if (pickedUp) {
+   requestedPose = 'react_front';
+   this.walkBlend = 0;
+  } else if (walking && !still) {
+   const strideHz = Math.max(1.25, profile.stepCadenceHz * 0.58);
    this.walkPhase += dtSec * strideHz;
    this.walkBlend = Math.min(1, this.walkBlend + dtSec * 6.5);
-   const stepBucket = Math.floor(this.walkPhase * 2);
-   requestedPose = walkingBack && this.textures.back_3q
-    ? 'back_3q'
-    : (stepBucket % 2 === 1 ? 'walk_3q' : 'stand_3q');
+   const stepBucket = Math.floor(this.walkPhase * 4);
+   gaitStepPhase = stepBucket % 4;
+   requestedPose =
+    walkingBack && this.textures.back_3q
+     ? 'back_3q'
+     : gaitStepPhase === 1
+       ? 'walk_3q'
+       : gaitStepPhase === 3
+         ? 'walk_b_3q'
+         : 'stand_3q';
    if (stepBucket !== this.lastStepBucket) {
     this.lastStepBucket = stepBucket;
-    if (stepBucket % 4 === 0) this.spawnDust(facing === 'right' ? 1 : -1);
+    if (gaitStepPhase === 1 || gaitStepPhase === 3) {
+     this.spawnDust(facing === 'right' ? 1 : -1);
+    }
    }
   } else {
    this.walkBlend = still ? 0 : Math.max(0, this.walkBlend - dtSec * 7.5);
@@ -330,9 +479,22 @@ export class MapleChibiRig implements CharacterVisualRig {
     this.lastStepBucket = -1;
    }
    if (walking && still) requestedPose = 'stand_3q';
+   if (!walking && brain.subAction === 'celebrate' && this.textures.react_front) {
+    requestedPose = 'react_front';
+   }
   }
-  if (deskSeated) {
-   requestedPose = 'work_front';
+  if (deskSeated && !pickedUp) {
+   if (!still && brain.macroState === 'WORK') {
+    const deskCycle = (elapsed + (fnvHash(this.data.id) % 19) * 0.3) % 7.5;
+    requestedPose =
+     deskCycle > 6.4
+      ? 'work_sip_front'
+      : Math.floor(elapsed * 4.5) % 2 === 1
+        ? 'work_b_front'
+        : 'work_front';
+   } else {
+    requestedPose = 'work_front';
+   }
    this.walkBlend = 0;
    this.walkPhase = 0;
   }
@@ -377,14 +539,15 @@ export class MapleChibiRig implements CharacterVisualRig {
   if (!still) {
    if (walking || this.walkBlend > 0.01) {
     const b = this.walkBlend;
-    const cosWave = Math.cos(this.walkPhase * Math.PI * 2);
+    const cosWave = Math.cos(this.walkPhase * Math.PI * 4);
     const smoothLift = (1 - cosWave) * 0.5;
-    const hopAmp = Math.min(3.0, profile.hopHeight * 0.28);
-    const squashAmp = Math.min(0.013, profile.squashAmount * 0.22);
+    const altAsym = gaitStepPhase >= 2 ? -1 : 1;
+    const hopAmp = Math.min(3.2, profile.hopHeight * 0.3);
+    const squashAmp = Math.min(0.014, profile.squashAmount * 0.23);
     offsetY -= smoothLift * hopAmp * b;
     dynScaleX = 1 + cosWave * squashAmp * b;
     dynScaleY = 1 - cosWave * squashAmp * b;
-    rotation = (facing === 'right' ? 1 : -1) * 0.016 * b;
+    rotation = (facing === 'right' ? 1 : -1) * (0.014 + altAsym * 0.008) * b;
    } else if (brain.macroState === 'WORK') {
     if (brain.subAction === 'overloaded') {
      offsetX = Math.sin(elapsed * 20) * 0.65;
@@ -444,9 +607,33 @@ export class MapleChibiRig implements CharacterVisualRig {
   this.bodyLayer.rotation = rotation;
   this.bodySprite.scale.set(baseScale * this.facingDisplay * dynScaleX, baseScale * dynScaleY);
 
-  // Update L0 dust, L2 comic stickers, L3 ambient particles.
+  // Update L0 dust, L2 face micro-overlay, L3 universal accessory, L4 comic stickers, L5 ambient particles.
   this.stepDust(dtSec, still);
   const anchorSign = poseSpec.mirrorable ? (facing === 'right' ? 1 : -1) : 1;
+  this.applyFaceOverlay(
+   poseKey,
+   anchors,
+   feet,
+   baseScale,
+   anchorSign,
+   offsetX,
+   offsetY,
+   reaction,
+   brain.subAction,
+   elapsed,
+   still
+  );
+  this.applyAccessoryOverlay(
+   accessoryId,
+   poseKey,
+   anchors,
+   feet,
+   baseScale,
+   anchorSign,
+   offsetX,
+   offsetY,
+   rotation
+  );
   this.applyFxSprite(this.primaryFxSprite, brain.primaryFx, anchors, feet, baseScale, anchorSign, offsetY, elapsed, still, false);
   this.applyFxSprite(this.secondaryFxSprite, brain.secondaryFx, anchors, feet, baseScale, anchorSign, offsetY, elapsed, still, true);
   this.applyParticles(brain.particleFx, anchors, feet, baseScale, anchorSign, offsetY, elapsed, still);

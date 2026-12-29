@@ -22,6 +22,7 @@ import {sceneText,skillText} from './ui-labels.js';
 import {partnerAvailability} from './partner-state.js';
 import {AppearanceStrip} from './appearance-strip.js';
 import {rigId,appearanceId} from './art/appearance.js';
+import {CharacterStageActor} from './art/character-stage-actor.js';
 import {castIds} from './studio-ui.js';
 import {Icon} from './icons.js';
 import {GameGlyph} from './game-glyphs.js';
@@ -81,7 +82,14 @@ export function PartnerProfile(props:Props){
  const versions=(catalog.expansion?campaignContent():content).versions.filter(v=>v.character===characterId),base=versions.find(v=>v.id===actor?.version)??versions[0]!;
  const [previewVersionId,setPreviewVersionId]=useState(base.id),[inverted,setInverted]=useState(false),[stageForm,setStageForm]=useState<'auto'|'standard'|'flagship'>('auto'),[giftOpen,setGiftOpen]=useState(false);
  const stageRef=useRef<HTMLDivElement>(null);
- useEffect(()=>{setPreviewVersionId(base.id);setInverted(false);setStageForm('auto');setGiftOpen(false);},[characterId,actor?.version,base.id]);
+ const versionKeyLatchRef=useRef<string|null>(null);
+ const blockRepeat=(e:KeyboardEvent)=>{
+  if((e.key==='Enter'||e.key===' ')&&e.repeat){
+   e.preventDefault();
+   e.stopPropagation();
+  }
+ };
+ useEffect(()=>{setPreviewVersionId(base.id);setInverted(false);setStageForm('auto');setGiftOpen(false);versionKeyLatchRef.current=null;},[characterId,actor?.version,base.id]);
 
  const activeTab=resolveProfileTab(preferredTab,!!actor);
  const v=versions.find(item=>item.id===previewVersionId)??base;
@@ -189,7 +197,7 @@ export function PartnerProfile(props:Props){
       <div
        class="ui3-floating-harness-socket"
        data-tip={buildTipText({
-        title:equippedDef?`🧰 ${harnessLabel(equippedDef)}`:socketOpen?tr('Agent Harness 空卡槽','Open Harness Socket'):tr('Agent Harness 待解锁','Harness Socket Locked'),
+        title:equippedDef?`🧰 ${harnessLabel(equippedDef)}`:socketOpen?tr('工具卡槽 · 空插槽','Open Harness Socket'):tr('工具卡槽 · 待解锁','Harness Socket Locked'),
         tag:!socketOpen?`${rel.xp}/28 XP`:equippedDef?tr('已镶嵌','Equipped'):tr('可镶嵌','Ready'),
         lines:[
          equippedDef?tr(equippedDef.effect,equippedDef.effectEn):socketOpen?tr('右侧点选已打造的工具卡匣即可镶嵌','Pick a crafted cartridge on the right to equip'):tr('累计 28 实战 XP 后开放专属工具卡槽','Reach 28 XP to unlock harness cartridge socket'),
@@ -202,7 +210,7 @@ export function PartnerProfile(props:Props){
          <img src={harnessIcon(equippedDef.id)} alt="" width={28} height={28} style={{borderRadius:'6px',flexShrink:0}}/>
         )}
         <div style={{minWidth:0}}>
-         <small style={{display:'block',color:'#fde68a',opacity:0.95,fontSize:'12px',fontWeight:700}}>Agent Harness</small>
+         <small style={{display:'block',color:'#fde68a',opacity:0.95,fontSize:'12px',fontWeight:700}}>{tr('工具卡槽','Agent Harness')}</small>
          <b style={{display:'block',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>
           {!socketOpen?`◈ ${rel.xp}/28 XP`:equippedDef?harnessLabel(equippedDef):tr('◇ 空插槽','◇ Empty')}
          </b>
@@ -211,15 +219,26 @@ export function PartnerProfile(props:Props){
       </div>
      )}
 
-     <div class="ui2-stage-art" data-appearance={appearanceId(view,characterId)} data-art-tier={stageVisual.tier} data-inverted={inverted} data-locked-silhouette={silhouetteLock}>
-      <img key={stageArtSrc} src={stageArtSrc} alt=""/>
+     <CharacterStageActor
+      view={view}
+      characterId={characterId}
+      portraitSrc={stageArtSrc}
+      tier={stageVisual.tier}
+      emotion={!actor?'default':actor.energy<35?'flustered':actor.mood>=72?'happy':'focused'}
+      speakingKey={`${characterId}:${activeTab}:${v.id}`}
+      inverted={inverted}
+      lockedSilhouette={silhouetteLock}
+      className="ui2-stage-art ui5-stage-actor"
+      dataAppearance={appearanceId(view,characterId)}
+      dataArtTier={stageVisual.tier}
+     >
       {silhouetteLock&&(
        <div class="ui2-silhouette-lock">
         <Icon name="lock"/>
         <small>{stageBId?tr('研发并切换高阶版本解锁','Research & equip advanced version'):tr('好感 60 或首段故事觉醒','Affinity 60 or first story')}</small>
        </div>
       )}
-     </div>
+     </CharacterStageActor>
 
      <div class="ui2-stage-meta">
       <div class="ui2-stage-title">
@@ -504,6 +523,7 @@ export function PartnerProfile(props:Props){
               mealP?.skipsNightRecovery?tr('⚠️ 深夜聚餐将跳过睡眠恢复','⚠️ Night meal skips sleep'):null
              ]
             })}
+            onKeyDown={blockRepeat}
             onClick={()=>{void life('meal',actor.id);}}
            >
             <b><GameGlyph name="bento" size={15}/> {tr('请客聚餐','Treat meal')}</b>
@@ -611,7 +631,21 @@ export function PartnerProfile(props:Props){
                ):null;
               })()}
               {!d.unlocked&&d.sharedDeliveries>=minDel&&def&&(
-               <button type="button" class="primary" disabled={locked||!d.canUnlock} onClick={()=>onUnlockDuo(def)}><Icon name="cup"/><span>{tr('召开搭档茶会 · +2 RP','Host duo tea · +2 RP')}</span></button>
+               <button
+                type="button"
+                class="primary"
+                disabled={locked||!d.canUnlock}
+                data-tip={buildTipText({
+                 title:`${tr('召开搭档茶会','Host Duo Tea')} · ${names[partnerId]??partnerId}`,
+                 tag:'+2 RP',
+                 lines:[tr(d.desc,d.descEn)],
+                 note:tr('激活永久搭档默契词条并获得 +2 RP','Unlocks permanent duo synergy perk and grants +2 RP')
+                })}
+                onKeyDown={blockRepeat}
+                onClick={()=>onUnlockDuo(def)}
+               >
+                <Icon name="cup"/><span>{tr('召开搭档茶会 · +2 RP','Host duo tea · +2 RP')}</span>
+               </button>
               )}
              </article>
             );
@@ -639,7 +673,24 @@ export function PartnerProfile(props:Props){
            <span>{tr('招募费用','Fee')}: <b>¥{recruit.cost}</b></span>
            <span>{tr('状态','Status')}: <b>{block?recruitmentReasons[block][english?1:0]:tr('可招募','Eligible')}</b></span>
           </div>
-          <button type="button" class="primary" disabled={!!block} onClick={()=>{void send({type:'campaign',action:'recruit',id:characterId}).then(ok=>{if(ok)requestAnimationFrame(()=>stageRef.current?.querySelector<HTMLButtonElement>('button')?.focus({preventScroll:true}));});}}>{tr('立即招募入驻','Recruit now')} (¥{recruit.cost})</button>
+          <button
+           type="button"
+           class="primary"
+           disabled={!!block}
+           data-tip={buildTipText({
+            title:`${tr('招募入驻','Recruit')} · ${names[characterId]??characterId}`,
+            tag:`¥${recruit.cost}`,
+            lines:[
+             `${tr('开放章节','Chapter')}: ${recruit.minChapter??0}`,
+             `${tr('所需声望','Reputation')}: ${reputationWaived(view,characterId)?tr('免声望','Waived'):recruit.reputation}`
+            ],
+            note:block?recruitmentReasons[block][english?1:0]:tr('点击支付招募费用并立即邀请入驻工坊','Click to pay recruitment fee and invite into the studio')
+           })}
+           onKeyDown={blockRepeat}
+           onClick={()=>{void send({type:'campaign',action:'recruit',id:characterId}).then(ok=>{if(ok)requestAnimationFrame(()=>stageRef.current?.querySelector<HTMLButtonElement>('button')?.focus({preventScroll:true}));});}}
+          >
+           {tr('立即招募入驻','Recruit now')} (¥{recruit.cost})
+          </button>
          </div>
         )}
 
@@ -674,9 +725,61 @@ export function PartnerProfile(props:Props){
 
         {actor?(
          <div class="ui2-version-footer">
-          <button type="button" class="primary" disabled={locked||actor.busy||actor.version===v.id||(!p.unlocked.includes(v.id)&&(view.cash<600||p.research<10))} onClick={()=>p.unlocked.includes(v.id)?life('switch',actor.id,v.id):life('unlock',v.id)}>
-           {actor.version===v.id?tr('已是当前版本','Currently active'):p.unlocked.includes(v.id)?tr('切换至此版本','Switch to version'):tr('研发解锁 ¥600 / 10 RP','Research ¥600 / 10 RP')}
-          </button>
+          {(()=>{
+           const isUnlockedVer=p.unlocked.includes(v.id);
+           const isCurrentVer=actor.version===v.id;
+           const actionKind=isUnlockedVer?`switch:${v.id}`:`unlock:${v.id}`;
+           return (
+            <button
+             type="button"
+             class="primary"
+             disabled={locked||actor.busy||isCurrentVer||(!isUnlockedVer&&(view.cash<600||p.research<10))}
+             data-tip={buildTipText({
+              title:isCurrentVer
+               ?`${v.name} · ${tr('当前启用','Currently active')}`
+               :isUnlockedVer
+                ?`${tr('切换模型版本','Switch model version')} · ${v.name}`
+                :`${tr('研发解锁新版本','Research model version')} · ${v.name}`,
+              tag:isCurrentVer?tr('启用中','Active'):isUnlockedVer?tr('免费切换','Free'):'¥600 + 10 RP',
+              lines:[
+               `${tr('单价','Cost')}: ${v.price} T/WP · ${tr('速度','Speed')}: ×${v.speed}`,
+               `${tr('稳定 / 上下文','Stability / Ctx')}: ${v.stability} / ${v.context}`
+              ],
+              note:!isUnlockedVer&&(view.cash<600||p.research<10)
+               ?tr('需要 ¥600 现金与 10 RP 研发点方可解锁','Requires ¥600 cash and 10 RP to research')
+               :isUnlockedVer
+                ?tr('研发解锁后可随时免费切换','Unlocked versions can be switched at no cost')
+                :tr('点击扣除 ¥600 与 10 RP 解锁该版本（需再次确认方可切换启用）','Spends ¥600 & 10 RP to unlock; press again after releasing to equip')
+             })}
+             onKeyDown={e=>{
+              if(e.key==='Enter'||e.key===' '){
+               if(e.repeat||(versionKeyLatchRef.current!==null&&versionKeyLatchRef.current!==actionKind)){
+                e.preventDefault();
+                e.stopPropagation();
+                return;
+               }
+               versionKeyLatchRef.current=actionKind;
+              }
+             }}
+             onKeyUp={e=>{
+              if(e.key==='Enter'||e.key===' '){
+               versionKeyLatchRef.current=null;
+              }
+             }}
+             onBlur={()=>{versionKeyLatchRef.current=null;}}
+             onClick={e=>{
+              if(versionKeyLatchRef.current!==null&&versionKeyLatchRef.current!==actionKind){
+               e.preventDefault();
+               e.stopPropagation();
+               return;
+              }
+              void (isUnlockedVer?life('switch',actor.id,v.id):life('unlock',v.id));
+             }}
+            >
+             {isCurrentVer?tr('已是当前版本','Currently active'):isUnlockedVer?tr('切换至此版本','Switch to version'):tr('研发解锁 ¥600 / 10 RP','Research ¥600 / 10 RP')}
+            </button>
+           );
+          })()}
           {!p.unlocked.includes(v.id)&&rpNeeded>0&&<button type="button" onClick={openMap}><Icon name="map"/><span>{tr(`还差 ${rpNeeded} RP · 去图书馆`,`Need ${rpNeeded} RP · Library`)}</span></button>}
          </div>
         ):(
@@ -722,6 +825,7 @@ export function PartnerProfile(props:Props){
               tag:'¥300 + 5 RP',
               lines:[tr(`前往图书馆闭关 ${formatSlotDuration(8,english)}`,`Trains in Library for ${formatSlotDuration(8,english)}`)]
              })}
+             onKeyDown={blockRepeat}
              onClick={()=>life('train',actor.id,k)}
             >
              <b>{skill(k)} +1</b>
@@ -737,6 +841,7 @@ export function PartnerProfile(props:Props){
              tag:'¥300 + 5 RP',
              lines:[tr(`闭关 ${formatSlotDuration(4,english)} · 稳定性 +1 并降低缺陷风险`,`${formatSlotDuration(4,english)} in Library · Stability +1 & lower defects`)]
             })}
+            onKeyDown={blockRepeat}
             onClick={()=>life('align',actor.id)}
            >
             <b><GameGlyph name="shield" size={15}/> {tr('安全对齐','Alignment')}</b>

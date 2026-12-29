@@ -88,10 +88,22 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
  const [reviewBreakdownOpen,setReviewBreakdownOpen]=useState(false);
  const hasScopeProposals=job.status==='posted'&&job.proposals.length>0;
  const activeCinematicScope=cinematicScope&&hasScopeProposals;
- useEffect(()=>{setCinematicScope(false);setReviewBreakdownOpen(false);},[job.id]);
+ const wasCinematicScopeRef=useRef(false);
+ useEffect(()=>{setCinematicScope(false);setReviewBreakdownOpen(false);wasCinematicScopeRef.current=false;},[job.id]);
  useEffect(()=>{if(cinematicScope&&!hasScopeProposals)setCinematicScope(false);},[cinematicScope,hasScopeProposals]);
  useEffect(()=>{
+  const wasOpen=wasCinematicScopeRef.current;
+  wasCinematicScopeRef.current=activeCinematicScope;
   onCinematicScopeChange?.(activeCinematicScope);
+  if(wasOpen&&!activeCinematicScope){
+   requestAnimationFrame(()=>{
+    const root=workbenchRef.current;
+    if(!root?.isConnected)return;
+    const expandBtn=root.querySelector<HTMLButtonElement>('.ui4-theater-expand-btn:not(:disabled)');
+    const fallbackBtn=root.querySelector<HTMLButtonElement>('button:not(:disabled)');
+    (expandBtn??fallbackBtn??root).focus({preventScroll:true});
+   });
+  }
   return()=>{onCinematicScopeChange?.(false);};
  },[activeCinematicScope]);
  const [candidateState,setCandidateState]=useState<{status:'idle'|'loading'|'ready'|'error';result?:SuggestResult;timing?:SuggestionTimingSample;error?:string}>({status:'idle'});
@@ -274,6 +286,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
        const histAssessment=job.status==='review'?null:(latestReceipt?.assessment??null);
        const displayQuality=job.status==='review'?job.quality:histAssessment?.quality??null;
        const displayPass=job.status==='review'?job.passQuality:histAssessment?.passQuality??null;
+       const displayQualityLines=job.status==='review'?job.qualityLines:histAssessment?.qualityLines??job.qualityLines;
        const displayBreakdown=job.status==='review'?job.qualityBreakdown:histAssessment?.qualityBreakdown??null;
        const displayTier=job.handover?job.settlement.tier:job.status==='review'
         ?sealTier
@@ -300,7 +313,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
           ]:undefined,
           note:tr('点击下方「盖章验收」立即完成交付结算并展示火漆回执卡','Click Deliver below to stamp & settle this commission')
          })}>
-         {displayQuality!==null&&displayPass!==null&&<QualitySealSvg score={displayQuality} passLine={displayPass} tier={displayTier} english={english}/>}
+         {displayQuality!==null&&displayPass!==null&&<QualitySealSvg score={displayQuality} passLine={displayPass} qualityLines={displayQualityLines} tier={displayTier} english={english}/>}
          <div class="ui3-review-seal-meta">
           <div class="ui3-review-client-chip">
            <img src={resolveClientAvatarArt(persona.id)} alt=""/>
@@ -366,7 +379,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
            `${tr('缺陷扣分','Defects')}: -${displayBreakdown.defectPenalty}`
           ]
          }):undefined}>
-         {displayQuality!==null&&displayPass!==null&&<QualitySealSvg score={displayQuality} passLine={displayPass} tier={displayTier} english={english}/>}
+         {displayQuality!==null&&displayPass!==null&&<QualitySealSvg score={displayQuality} passLine={displayPass} qualityLines={displayQualityLines} tier={displayTier} english={english}/>}
          <div class="commission-payment">
           <b><GameGlyph name="coin" size={15}/> {netCash!==null?`${netCash>=0?'+':''}¥${netCash.toFixed(2)}`:'—'}</b>
           <DeliverySummary job={job} english={english} settled={settledEntry} persona={persona} view={view} receipt={latestReceipt}/>
@@ -380,6 +393,13 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
        const leadId=members[0]?.character??view.actors[0]?.id??'qwen';
        const partnerId=members[1]?.character??view.actors.find(a=>a.id!==leadId)?.id??null;
        const scopeBlocked=locked||job.hidden>0||job.clarifyingUntil>view.absoluteSlot;
+       const scopeDisabledReason=!scopeBlocked
+        ?undefined
+        :locked
+         ?tr('正在执行操作，请稍候','Action in progress — please wait')
+         :job.hidden>0
+          ?tr('仍有未查明的隐藏需求，请先点击下方头像派人澄清需求后再敲定范围','Unclear requirements remain — assign a teammate below to clarify hidden scope first')
+          :tr('刚完成需求澄清，推进至下一时段后即可敲定新合同条款','Clarification just finished — advance one period to finalize contract scope');
        return (
         <NegotiationTheater
          view={view}
@@ -406,8 +426,9 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
           badgeText:`¥${(o.reward*o.phases).toFixed(0)} · ${o.phases}×${o.work}WP`,
           badgeTone:idx===0?'good':'info',
           disabled:scopeBlocked,
+          disabledReason:scopeDisabledReason,
           tipTitle:english?o.labelEn:o.label,
-          tipTag:`¥${(o.reward*o.phases).toFixed(0)}`,
+          tipTag:scopeBlocked?tr('待先澄清','Clarify first'):`¥${(o.reward*o.phases).toFixed(0)}`,
           tipLines:[
            `${tr('期数与工作量','Scope')}: ${o.phases} × ${o.work} WP`,
            `${tr('每期窗口','Window/phase')}: ${formatSlotDuration(o.workSlots,english)}`,
@@ -421,6 +442,7 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
           onSelect:()=>{
            void send({type:'scope',job:job.id,option:o.id}).then(ok=>{
             if(ok){
+             wasCinematicScopeRef.current=false;
              setCinematicScope(false);
              onCinematicScopeChange?.(false);
              requestAnimationFrame(()=>workbenchRef.current?.focus({preventScroll:true}));

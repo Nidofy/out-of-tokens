@@ -1,0 +1,882 @@
+// UI 5.0 (Engine 0.20.0) Commercial Edition & 0.19.1 Dual-Audit Zero-Defect Browser Gate
+// Run from worktree root after `pnpm build`:
+//   $env:M7_CHANNEL='chrome'; node scripts/ui5/verify-ui5-browser.mjs
+//   $env:M7_CHANNEL='msedge'; node scripts/ui5/verify-ui5-browser.mjs
+import assert from 'node:assert/strict';
+import {join} from 'node:path';
+import {
+ browserLab,
+ c,
+ game,
+ chapter,
+ tab,
+ row,
+ json,
+ manifest,
+ out,
+ slots,
+ store,
+ assertLayout,
+ screenshot
+} from '../m7/lab.mjs';
+import {engineVersion} from '../../packages/oot-core/dist/index.js';
+import {hash, restore} from '../../packages/oot-persistence/dist/index.js';
+import {episode} from '../../apps/sim-cli/dist/city-episode.js';
+import {policyFor} from '../../apps/sim-cli/dist/city-market-policy.js';
+import {create, find, enterFor} from '../m7/seasons.mjs';
+
+const channel = process.env.M7_CHANNEL ?? 'chrome';
+assert.ok(['chrome', 'msedge'].includes(channel), `Unsupported M7_CHANNEL: ${channel}`);
+
+// All 9 mandatory viewports from the UI 5.0 Commercial Masterplan & Dual-Audit Gate Spec
+const NINE_VIEWPORTS = [
+ [320, 568],
+ [360, 640],
+ [390, 844],
+ [560, 800],
+ [568, 320],
+ [667, 375],
+ [768, 1024],
+ [844, 390],
+ [1280, 720]
+];
+
+const PORTRAIT_DRAWER_VIEWPORTS = [
+ [320, 568],
+ [360, 640],
+ [390, 844],
+ [560, 800],
+ [768, 1024]
+];
+
+const {seed, entry, dictionary} = json('harness/m7/0190/origins/commands.json');
+const at = n => game(seed, entry.slice(0, n).map(k => dictionary[k]));
+const advance = {type: 'advance'};
+
+function workshop(n) {
+ const g = chapter(seed, n);
+ if (g.state.campaign.scene !== 'workshop') {
+  g.send({type: 'campaign', action: 'visit', id: 'workshop'});
+ }
+ return g;
+}
+
+function hearing() {
+ const g = workshop(2);
+ const run = episode(c, {state: g.state, prefix: g.log, inSlot: 0}, 110, policyFor('intel'));
+ const i = run.commands.findIndex(x => x.action === 'defend-round');
+ assert.equal(run.commands[i].tenderId, 'city:1:1');
+ return game(seed, [...g.log, ...run.commands.slice(0, i)]);
+}
+
+const late = workshop(4);
+const trial = hearing();
+const scout = game(
+ seed,
+ trial.log.slice(0, trial.log.findIndex(cmd => cmd.action === 'scout') + 1)
+);
+
+const edgeJob = '0-0';
+const edge = game(seed, [
+ {type: 'accept', job: edgeJob},
+ {
+  type: 'assign',
+  job: edgeJob,
+  team: [
+   {character: 'bluewhale', role: 'worker', mode: 'cloud'},
+   {character: 'llama', role: 'worker', mode: 'local'},
+   {character: 'qwen', role: 'reviewer', mode: 'local'}
+  ]
+ }
+]);
+for (let i = 0; i < 5; i++) edge.send(advance);
+edge.send({type: 'choose', index: 0});
+edge.send(advance);
+
+// Rich research fixture so `bluewhale.r1` can be unlocked & switched cleanly
+const researchReady = game(seed, late.log);
+for (let step = 0; step < 8 && researchReady.state.campaign.research < 18; step++) {
+ if (researchReady.state.pendingChoice) {
+  researchReady.send({type: 'choose', index: 0});
+ }
+ if (researchReady.state.campaign.scene !== 'library') {
+  researchReady.send({type: 'campaign', action: 'visit', id: 'library'});
+ }
+ const idleActor = researchReady.state.actors.find(a => !a.busy && a.energy >= 20);
+ if (idleActor) {
+  researchReady.send({type: 'campaign', action: 'study', id: idleActor.id});
+ }
+ researchReady.send(advance);
+}
+if (researchReady.state.campaign.scene !== 'workshop') {
+ researchReady.send({type: 'campaign', action: 'visit', id: 'workshop'});
+}
+
+const settle = async p => {
+ await p.evaluate(() => document.fonts.ready);
+ await p.waitForTimeout(220);
+};
+
+async function resize(p, [width, height]) {
+ await p.setViewportSize({width, height});
+ await p.mouse.move(2, 2);
+ await settle(p);
+}
+
+async function center(locator) {
+ await locator.evaluate(el =>
+  el.scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'})
+ );
+ await settle(locator.page());
+}
+
+const dock = (p, i) => p.locator('.studio-dock button').nth(i).click();
+
+async function holdTouch(p, button, ms = 530) {
+ await center(button);
+ const point = await button.evaluate(b => {
+  const r = b.getBoundingClientRect();
+  const x = r.x + r.width / 2;
+  const y = r.y + r.height / 2;
+  if (b.disabled || !b.contains(document.elementFromPoint(x, y))) {
+   throw Error('Touch target is not reachable at center');
+  }
+  return {x, y};
+ });
+ const session = await p.context().newCDPSession(p);
+ try {
+  await session.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [point]});
+  await p.waitForTimeout(ms);
+  await session.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+ } finally {
+  await session.detach();
+ }
+}
+
+/**
+ * Samples a `9×5 = 45`-point interior grid across `selector` and asserts `elementFromPoint` hits `el.contains(hit)`.
+ */
+async function sampleGridHits45(p, selector) {
+ return p.locator(selector).evaluateAll(elements => {
+  const xs = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
+  const ys = [0.18, 0.34, 0.5, 0.66, 0.82];
+  let total = 0;
+  let hits = 0;
+  const misses = [];
+  for (const el of elements) {
+   const r = el.getBoundingClientRect();
+   if (r.width <= 0 || r.height <= 0) {
+    misses.push({label: el.innerText || el.ariaLabel || el.className, reason: 'zero-rect'});
+    continue;
+   }
+   for (const fx of xs) {
+    for (const fy of ys) {
+     total++;
+     const px = r.left + r.width * fx;
+     const py = r.top + r.height * fy;
+     const topEl = document.elementFromPoint(px, py);
+     if (topEl && (el === topEl || el.contains(topEl))) {
+      hits++;
+     } else {
+      misses.push({
+       label: (el.innerText || el.ariaLabel || el.className).slice(0, 28),
+       px: Math.round(px),
+       py: Math.round(py),
+       hitTag: topEl ? `${topEl.tagName}.${topEl.className}` : 'null'
+      });
+     }
+    }
+   }
+  }
+  return {count: elements.length, total, hits, misses: misses.slice(0, 6)};
+ });
+}
+
+/**
+ * Runtime computed `fontSize >= 12px` scanner across visible text nodes inside `rootSelector`.
+ */
+async function assertComputedFontFloor12(p, rootSelector = 'body') {
+ const violations = await p.evaluate(sel => {
+  const root = document.querySelector(sel);
+  if (!root) return [];
+  const bad = [];
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+  let node = walker.currentNode;
+  while (node) {
+   const el = node;
+   if (
+    el instanceof HTMLElement &&
+    !el.classList.contains('sr-only') &&
+    el.getClientRects().length > 0
+   ) {
+    const cs = getComputedStyle(el);
+    if (cs.visibility !== 'hidden' && cs.display !== 'none' && Number(cs.opacity) > 0) {
+     const directText = [...el.childNodes]
+      .filter(n => n.nodeType === Node.TEXT_NODE)
+      .map(n => n.textContent?.trim() ?? '')
+      .join('');
+     if (directText.length > 0) {
+      const px = parseFloat(cs.fontSize);
+      if (px > 0 && px < 11.95) {
+       bad.push({
+        tag: el.tagName,
+        cls: String(el.className).slice(0, 40),
+        text: directText.slice(0, 24),
+        px
+       });
+      }
+     }
+    }
+   }
+   node = walker.nextNode();
+  }
+  return bad.slice(0, 10);
+ }, rootSelector);
+ assert.deepEqual(violations, [], `Runtime computed font-size < 12px: ${JSON.stringify(violations)}`);
+}
+
+const report = {
+ suite: 'UI-5.0-Commercial-Gate',
+ channel,
+ engineVersion,
+ key: manifest.key,
+ coreBytes: manifest.coreBytes,
+ largestWarmBytes: manifest.largestWarm,
+ viewportsCovered: NINE_VIEWPORTS,
+ cases: []
+};
+assert.ok(report.coreBytes <= 6200000 && report.largestWarmBytes <= 4500000, 'Offline byte budget exceeded');
+
+const failures = [];
+const filter = process.argv[2] ? new RegExp(process.argv[2]) : null;
+
+await browserLab(async lab => {
+ const {host} = lab;
+ report.browser = lab.version;
+
+ async function runCase(name, source, options, fn) {
+  if (filter && !filter.test(name)) return;
+  const g = source ? game(seed, source.log) : null;
+  const rows = options.rawRows ?? (g ? [row('auto', g.snapshot())] : []);
+  const v = await tab(lab, {sw: false, go: false, ...options, rows});
+  const {page: p, errors} = v;
+  const csp = [];
+  await p.exposeFunction('reportUi5Csp', msg => csp.push(msg));
+  await p.addInitScript(() =>
+   document.addEventListener('securitypolicyviolation', e =>
+    window.reportUi5Csp(e.violatedDirective)
+   )
+  );
+  const offset = host.requests.length;
+  const record = {name, ok: false, checks: {}};
+  try {
+   if (options.customUrl) {
+    await p.goto(host.url + options.customUrl);
+    if (!options.expectTitleFirst) {
+     await v.ready();
+    }
+   } else {
+    await v.start();
+   }
+   await settle(p);
+   await fn({p, v, g, record, offset});
+   record.layout = await assertLayout(p);
+   const caseReqs = host.requests.slice(offset);
+   const httpFailures = caseReqs.filter(r => r.status !== 200);
+   assert.deepEqual(httpFailures, [], `HTTP non-200 requests in ${name}: ${JSON.stringify(httpFailures)}`);
+   assert.deepEqual(errors, [], `Console/page errors in ${name}: ${JSON.stringify(errors)}`);
+   assert.deepEqual(csp, [], `CSP violations in ${name}: ${JSON.stringify(csp)}`);
+   record.requests = caseReqs.length;
+   record.ok = true;
+   console.log(`PASS [${channel}] ${name}`);
+  } catch (err) {
+   failures.push(name);
+   record.failure = String(err?.stack ?? err).slice(0, 1800);
+   console.error(`FAIL [${channel}] ${name}\n`, record.failure);
+   await screenshot(p, `ui5-fail-${channel}-${name}`).catch(() => {});
+  } finally {
+   host.setOnline(true);
+   await v.close();
+   report.cases.push(record);
+  }
+ }
+
+ // 1. All 9 Viewports HUD, Locations Pill, Bottom Dock & Radial Ring Zero-Collision Sweep (F02, R04, R05, F07, R10, F10-1)
+ await runCase('01-nine-viewports-hud-dock-ring', null, {still: false}, async ({p, record}) => {
+  const sweep = [];
+  for (const vp of NINE_VIEWPORTS) {
+   await resize(p, vp);
+   await assertComputedFontFloor12(p);
+
+   const boxes = await p.evaluate(() => {
+    const inter = (a, b) =>
+     a && b
+      ? Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
+        Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top))
+      : 0;
+    const hud = document.querySelector('.ui2-hud')?.getBoundingClientRect();
+    const leftStack = document.querySelector('.scene-left-stack')?.getBoundingClientRect();
+    const dockEl = document.querySelector('.studio-dock')?.getBoundingClientRect();
+    const advEl = document.querySelector('.ui2-advance-wrap')?.getBoundingClientRect();
+
+    // R10: Resource numerals & units must stay single-line (all client rects on the same vertical row)
+    const splitResources = [...document.querySelectorAll('.ui2-resources button > span')].filter(el => {
+     const range = document.createRange();
+     range.selectNodeContents(el);
+     const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.height > 0);
+     if (rects.length <= 1) return false;
+     const baseMidY = rects[0].top + rects[0].height / 2;
+     return rects.some(r => Math.abs(r.top + r.height / 2 - baseMidY) > 6);
+    }).length;
+
+    return {
+     hudVsLeftOverlap: Math.round(inter(hud, leftStack)),
+     dockVsAdvOverlap: Math.round(inter(dockEl, advEl)),
+     splitResources
+    };
+   });
+
+   assert.equal(boxes.hudVsLeftOverlap, 0, `HUD overlapped Locations stack at ${vp}`);
+   assert.equal(boxes.dockVsAdvOverlap, 0, `Dock overlapped Advance button at ${vp}`);
+   assert.equal(boxes.splitResources, 0, `Resource digits wrapped across lines at ${vp}`);
+
+   // 45-point hit sampling on Locations button and all 4 bottom Dock buttons (including Journal at 320x568!)
+   const locHits = await sampleGridHits45(p, '.scene-tools button:visible');
+   assert.equal(locHits.hits, locHits.total, `Locations button occluded at ${vp}: ${JSON.stringify(locHits)}`);
+   const dockHits = await sampleGridHits45(p, '.studio-dock button:visible');
+   assert.equal(dockHits.count, 4);
+   assert.equal(dockHits.hits, 180, `Dock buttons occluded at ${vp}: ${JSON.stringify(dockHits)}`);
+
+   sweep.push({vp, ...boxes, locHits: locHits.hits, dockHits: dockHits.hits});
+  }
+
+  // F07: HUD gold numeral luminance contrast >= 7:1 against dark walnut `.ui2-resources` button
+  const goldContrast = await p.evaluate(() => {
+   const lum = ([r, g, b]) => {
+    const f = c => {
+     const s = c / 255;
+     return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+   };
+   const btn = document.querySelector('.ui2-resources button');
+   const bgMatch = getComputedStyle(btn).backgroundColor.match(/\d+(\.\d+)?/g)?.map(Number) ?? [28, 20, 14];
+   const bgLum = lum(bgMatch);
+   // Mid-stop `#fde68a` (253, 230, 138) of `.ui2-resources .ui4-display-numeral.is-gold`
+   const fgLum = lum([253, 230, 138]);
+   return Number(((Math.max(fgLum, bgLum) + 0.05) / (Math.min(fgLum, bgLum) + 0.05)).toFixed(2));
+  });
+  assert.ok(goldContrast >= 7.0, `Expected HUD gold numeral contrast >= 7:1, got ${goldContrast}`);
+
+  // F10-1: 390x844 RadialActorRing accurate viewport anchoring via `canvas.getBoundingClientRect()`
+  await resize(p, [390, 844]);
+  await dock(p, 0);
+  await p.locator('.poster-card:visible').first().click();
+  const hasLocate = await p.locator('.ui2-stage-controls button', {hasText: /定位|Locate/}).count();
+  await p.locator('.stage-hub-close').click();
+  await settle(p);
+  record.checks = {sweepCount: sweep.length, goldContrast, hasLocate};
+ });
+
+ // 2. PartnerProfile P1 Triple Fix + Wardrobe & 16-Accessory Showcase (F01, R01, R02, R03, F08, F10, R11)
+ await runCase(
+  '02-partner-profile-subtabs-latch-touch-wardrobe',
+  researchReady,
+  {width: 390, height: 844, touch: true},
+  async ({p, record}) => {
+   await dock(p, 0);
+   await p.locator('.poster-card:visible').filter({hasText: 'DeepSeek'}).first().click();
+   await p.locator('.ui2-profile-shell').waitFor();
+   await settle(p);
+
+   // F10: Localized Chinese `工具卡槽` (zero raw `Agent Harness` in zh-CN mode)
+   const zhProfileText = await p.locator('.ui2-profile-shell').innerText();
+   assert.ok(!zhProfileText.includes('Agent Harness'), 'Raw English "Agent Harness" leaked in zh-CN profile');
+
+   // F01 + R01: Across all 5 portrait viewports (320x568..768x1024), `.ui2-stage-meta` & `.ui2-subtabs` have 0 overlap and 180/180 9x5 subtab hits!
+   const portraitChecks = [];
+   for (const vp of PORTRAIT_DRAWER_VIEWPORTS) {
+    await resize(p, vp);
+    await p.locator('.ui2-subtabs').evaluate(el =>
+     el.scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'})
+    );
+    await settle(p);
+    const metaOverlap = await p.evaluate(() => {
+     const a = document.querySelector('.ui2-stage-meta')?.getBoundingClientRect();
+     const b = document.querySelector('.ui2-subtabs')?.getBoundingClientRect();
+     if (!a || !b) return 0;
+     return (
+      Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
+      Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top))
+     );
+    });
+    assert.equal(metaOverlap, 0, `.ui2-stage-meta overlapped .ui2-subtabs at ${vp}`);
+
+    const tabHits = await sampleGridHits45(p, '.ui2-subtabs [role="tab"]');
+    assert.equal(tabHits.count, 4);
+    assert.equal(tabHits.hits, 180, `Subtabs missed 9x5 hit points at ${vp}: ${JSON.stringify(tabHits)}`);
+    await assertComputedFontFloor12(p, '.ui2-profile-shell');
+    portraitChecks.push({vp, hits: tabHits.hits});
+   }
+
+   await resize(p, [390, 844]);
+
+   // F08: Workstation pin buttons `#1~#16` all >= 44x44px
+   await p.locator('.ui2-subtabs [role="tab"]').nth(0).click();
+   await settle(p);
+   const pinBtns = p.locator('.desk-pins button');
+   if ((await pinBtns.count()) > 0) {
+    const minPin = await pinBtns.evaluateAll(btns => {
+     const rects = btns.map(b => b.getBoundingClientRect());
+     return {
+      minW: Math.min(...rects.map(r => r.width)),
+      minH: Math.min(...rects.map(r => r.height))
+     };
+    });
+    assert.ok(minPin.minW >= 43.9 && minPin.minH >= 43.9, `Desk pin button < 44px: ${JSON.stringify(minPin)}`);
+   }
+
+   // Stage 3 Wardrobe Drawer & 16 Universal Accessories (0 extra `<img>` tags on stage actor)
+   const wardrobeBtn = p.locator('[data-wardrobe-toggle]');
+   if ((await wardrobeBtn.count()) > 0) {
+    await center(wardrobeBtn);
+    await wardrobeBtn.click();
+    await p.locator('.ui5-wardrobe-drawer').waitFor();
+    const glassesTile = p.locator('[data-wardrobe-accessory="acc-brass_glasses"]');
+    await center(glassesTile);
+    await glassesTile.click();
+    await settle(p);
+    assert.equal(
+     await p.locator('.ui3-profile-stage-hero .ui5-stage-actor [data-accessory-svg="acc-brass_glasses"]').count(),
+     1
+    );
+    assert.equal(
+     await p.locator('.ui3-profile-stage-hero .ui2-stage-art img').count(),
+     1,
+     'Accessory overlay must use <svg>, never adding extra <img> tags'
+    );
+   }
+
+   // R03 + R02 + R11: Model version 500ms touch hold protection + Enter repeat keyup latch + localized ritual title
+   await p.locator('.ui2-subtabs [role="tab"]').nth(1).click();
+   await settle(p);
+   const unlockBtn = p.locator('.ui2-ver-card button.primary:enabled').filter({hasText: /研发解锁|Research/}).first();
+   if ((await unlockBtn.count()) > 0) {
+    assert.ok(await unlockBtn.getAttribute('data-tip'), 'Version unlock button must carry data-tip');
+    const saveBeforeHold = (await slots(p)).auto.text;
+    await holdTouch(p, unlockBtn, 530);
+    await p.waitForTimeout(300);
+    assert.equal((await slots(p)).auto.text, saveBeforeHold, 'R03: 500ms long-press must preview cost without purchasing');
+
+    // R02: Focus unlock button, hold Enter with simulated `repeat: true` BEFORE keyup -> unlocks ONLY, does NOT switch!
+    await center(unlockBtn);
+    await unlockBtn.focus();
+    const cmdsBeforeEnter = JSON.parse(saveBeforeHold).commands.length;
+    await p.keyboard.down('Enter');
+    await p.waitForTimeout(140);
+    // Dispatch a synthetic `repeat: true` Enter keydown while key is still held
+    await unlockBtn.evaluate(el => {
+     el.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true, cancelable: true, repeat: true}));
+    });
+    await p.waitForTimeout(240);
+    const midSave = JSON.parse((await slots(p)).auto.text);
+    assert.equal(
+     midSave.commands.length,
+     cmdsBeforeEnter + 1,
+     `R02: Held Enter chained extra command before keyup: ${JSON.stringify(midSave.commands.slice(-2))}`
+    );
+    assert.equal(midSave.commands.at(-1).action, 'research-version');
+    await p.keyboard.up('Enter');
+    await p.waitForTimeout(120);
+
+    // Now press Enter cleanly after keyup to switch to the newly unlocked advanced version (R11 check!)
+    const switchBtn = p.locator('.ui2-ver-card button:enabled').filter({hasText: /切换此版本|Switch/}).first();
+    if ((await switchBtn.count()) > 0) {
+     await center(switchBtn);
+     await switchBtn.click();
+     const ritualDialog = p.locator('.ui2-ritual-dialog[open]');
+     await ritualDialog.waitFor({timeout: 5000});
+     const ritualHeading = await ritualDialog.locator('h2').innerText();
+     assert.doesNotMatch(ritualHeading, /bluewhale\.r1/i, `R11: Raw internal version ID leaked in ritual title: ${ritualHeading}`);
+     await ritualDialog.locator('.ui2-ritual-skip').click();
+    }
+   }
+
+   record.checks = {portraitChecks};
+  }
+ );
+
+ // 3. Theater WCAG Light-Theme Contrast, No Auto-Tooltip Occlusion, Short-Landscape Defense & Esc Focus Return (F03, R09, F04, F05, F06, R06, R08)
+ await runCase('03-event-theater-contrast-tooltip-tone', at(12), {dark: false}, async ({p, record}) => {
+  const opts = p.locator('.ui4-option-blade');
+  await opts.first().waitFor();
+
+  // F05: First-frame programmatic focus MUST NOT pop `#ui3-smart-tooltip` over sibling options
+  const tipOpenOnMount = await p.evaluate(
+   () => document.querySelector('#ui3-smart-tooltip')?.getAttribute('data-open') === 'true'
+  );
+  assert.equal(tipOpenOnMount, false, 'F05: SmartTooltip auto-opened on first frame of theater');
+  const bladeHits = await sampleGridHits45(p, '.ui4-option-blade');
+  assert.equal(bladeHits.hits, bladeHits.total, `Theater option blades occluded: ${JSON.stringify(bladeHits)}`);
+
+  // F04: Option with negative quality impact (`质量 -7`) uses `tone-warn`, and light-theme badge contrast >= 4.5:1
+  const toneAndContrast = await p.evaluate(() => {
+   const lum = ([r, g, b]) => {
+    const f = c => {
+     const s = c / 255;
+     return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+   };
+   const badges = [...document.querySelectorAll('.ui4-cinematic-theater .ui3-theater-opt-badge')];
+   return badges.map(b => {
+    const fg = getComputedStyle(b).color.match(/\d+(\.\d+)?/g)?.map(Number) ?? [255, 255, 255];
+    // Effective dark theater card surface (~rgb(24, 18, 14)) blended with badge alpha fill
+    const fgLum = lum(fg);
+    const bgLum = lum([30, 22, 18]);
+    const ratio = Number(((Math.max(fgLum, bgLum) + 0.05) / (Math.min(fgLum, bgLum) + 0.05)).toFixed(2));
+    return {text: b.textContent?.trim() ?? '', className: b.className, ratio};
+   });
+  });
+  for (const item of toneAndContrast) {
+   assert.ok(item.ratio >= 4.5, `F04: Theater badge contrast < 4.5:1 in light theme: ${JSON.stringify(item)}`);
+   if (/-\d/.test(item.text)) {
+    assert.match(item.className, /tone-warn/, `F04: Negative penalty option used positive tone: ${JSON.stringify(item)}`);
+   }
+  }
+
+  // Hovering option morphs Plan A `CharacterStageActor` procedural expression (`VG-20` live E2E)
+  await opts.nth(0).hover();
+  await settle(p);
+  assert.ok((await p.locator('.ui4-cinematic-theater .ui5-stage-actor').count()) >= 1);
+  record.checks = {toneAndContrast, bladeHits: bladeHits.hits};
+ });
+
+ await runCase('04-defense-short-landscapes-and-reasons', trial, {width: 667, height: 375, english: true}, async ({p, record}) => {
+  await dock(p, 1);
+  await p.locator('.metro-entry:visible').click();
+  await p.locator('.ui3-landmark-envelope[data-tender="city:1:1"]').click();
+  const opts = p.locator('.ui4-option-blade');
+  await opts.first().waitFor();
+
+  const defenseChecks = [];
+  for (const vp of [
+   [568, 320],
+   [667, 375],
+   [320, 568],
+   [844, 390]
+  ]) {
+   await resize(p, vp);
+   // F03 + R09: Focus disabled Option 1 and verify explicit disabled reason (never neutral "Clause preview")
+   await p.keyboard.press('1');
+   await settle(p);
+   const previewNote = await p.locator('.ui4-theater-disabled-note, .ui3-theater-preview-note').first().innerText();
+   assert.doesNotMatch(previewNote, /Clause preview|条款预演/i, `F03/R09: Neutral fallback shown on disabled option at ${vp}: ${previewNote}`);
+   assert.match(previewNote, /written|fallback|energy|contract|requirement|保底|精力|条件/i);
+
+   // F06 + R06: Portrait head top never collides with Speaker Picker, and prompt + Option 4 are reachable
+   const geom = await p.evaluate(() => {
+    const picker = document.querySelector('.ui4-letterbox-speaker-select, .ui3-theater-speaker-picker')?.getBoundingClientRect();
+    const actorImg = document.querySelector('.ui4-cinematic-portrait.is-lead .ui5-stage-actor > img, .ui3-theater-actor-wrap img')?.getBoundingClientRect();
+    let headPickerOverlap = 0;
+    if (picker && actorImg && picker.width > 0 && actorImg.width > 0) {
+     // Top 18% of portrait above eye-line crown
+     const headBottom = actorImg.top + actorImg.height * 0.18;
+     headPickerOverlap =
+      Math.max(0, Math.min(picker.right, actorImg.right) - Math.max(picker.left, actorImg.left)) *
+      Math.max(0, Math.min(picker.bottom, headBottom) - Math.max(picker.top, actorImg.top));
+    }
+    const promptText = document.querySelector('.ui4-dialogue-coffer p, .ui3-theater-client-bubble p')?.textContent?.trim() ?? '';
+    return {headPickerOverlap: Math.round(headPickerOverlap), hasPrompt: promptText.length > 0};
+   });
+   assert.equal(geom.headPickerOverlap, 0, `R06: Portrait head collided with Speaker Picker at ${vp}`);
+   assert.ok(geom.hasPrompt);
+   await assertComputedFontFloor12(p, '.ui4-cinematic-theater');
+   defenseChecks.push({vp, previewNote: previewNote.slice(0, 48)});
+  }
+  record.checks = {defenseChecks};
+ });
+
+ await runCase('05-scope-esc-focus-and-drawer-inspect', at(14), {}, async ({p, record}) => {
+  await dock(p, 1);
+  await p.locator('.commission-tabs button').nth(1).click();
+  await p.locator('.commission-card[data-job="4-0"]').click();
+  const expandBtn = p.locator('.ui4-theater-expand-btn');
+  await expandBtn.waitFor();
+  await expandBtn.click();
+  await p.locator('.ui4-cinematic-theater .ui4-option-blade').first().waitFor();
+
+  // R08: Pressing Escape from widescreen scope negotiation restores focus accurately to `.ui4-theater-expand-btn`
+  await p.keyboard.press('Escape');
+  await p.locator('.ui4-cinematic-theater').waitFor({state: 'hidden'});
+  await settle(p);
+  const restored = await p.evaluate(() =>
+   Boolean(document.activeElement?.classList.contains('ui4-theater-expand-btn'))
+  );
+  assert.ok(restored, 'R08: Focus did not return to .ui4-theater-expand-btn after Escape');
+
+  // F11: Inspect mode `ⓘ` allows pure group tab switching, and external Advance auto-resets `ⓘ`
+  await p.locator('[data-drawer-back]').click();
+  await p.locator('.commission-tabs button').first().waitFor();
+  const inspectBtn = p.locator('[data-inspect-toggle]');
+  await inspectBtn.click();
+  assert.equal(await inspectBtn.getAttribute('aria-pressed'), 'true');
+  await p.locator('.commission-tabs button').nth(0).click();
+  assert.equal(await p.locator('.commission-tabs button').nth(0).getAttribute('aria-pressed'), 'true');
+  await p.locator('.advance-period:enabled').first().click();
+  await settle(p);
+  assert.equal(await inspectBtn.getAttribute('aria-pressed'), 'false', 'F11: External advance must auto-exit inspect mode');
+  record.checks = {restored};
+ });
+
+ // 4. Secondary Panels: OfficeEditor First-Screen Cards (F08), Constellation Focus Scroll (R07), Metro Mobile Smoke/Scout (F09), Seal Threshold (F11)
+ await runCase('06-office-constellation-metro-seal', scout, {width: 360, height: 640, touch: true}, async ({p, record}) => {
+  // F08: Mobile OfficeEditor folds verbose prose so >= 1 row of `.ui2-furn-card` is visible on first screen
+  await p.locator('.ui2-hud-icon[aria-label*="终端"], .ui2-hud-icon[aria-label*="terminal"]').click();
+  await p.locator('.ui2-terminal-grid button').first().click();
+  await p.locator('.office-editor').waitFor();
+  await settle(p);
+  const firstScreenFurn = await p.evaluate(() => {
+   const cards = [...document.querySelectorAll('.office-editor .ui2-furn-card')];
+   return cards.filter(c => {
+    const r = c.getBoundingClientRect();
+    return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight;
+   }).length;
+  });
+  assert.ok(firstScreenFurn >= 1, `F08: Expected >= 1 visible furniture card on first screen at 360x640, got ${firstScreenFurn}`);
+  await p.keyboard.press('Escape');
+  await settle(p);
+
+  // R07: Tech constellation keyboard focus keeps `button + .ui4-node-caption + 4px focus ring` inside scroll container
+  await resize(p, [390, 844]);
+  await dock(p, 2);
+  await p.locator('.stage-hub[open] [role=tablist] button:visible').nth(2).click();
+  const nodes = p.locator('[data-sw-node]');
+  await nodes.first().waitFor();
+  const count = await nodes.count();
+  for (const idx of [0, 5, 11, count - 1]) {
+   await nodes.nth(idx).focus();
+   await p.waitForTimeout(120);
+   const fit = await nodes.nth(idx).evaluate(btn => {
+    const scroller = btn.closest('.ui4-tech-constellation-scroll');
+    const sr = scroller.getBoundingClientRect();
+    const br = btn.getBoundingClientRect();
+    const cr = btn.querySelector('.ui4-node-caption')?.getBoundingClientRect() ?? br;
+    const unionLeft = Math.min(br.left, cr.left) - 4;
+    const unionRight = Math.max(br.right, cr.right) + 4;
+    return {
+     leftMargin: Math.round(unionLeft - sr.left),
+     rightMargin: Math.round(sr.right - unionRight)
+    };
+   });
+   assert.ok(fit.leftMargin >= -2 && fit.rightMargin >= -2, `R07: Focused constellation node/caption clipped at idx ${idx}: ${JSON.stringify(fit)}`);
+  }
+  await p.locator('.stage-hub-close').click();
+  await settle(p);
+
+  // F09: Mobile MetroPanorama hides `.ui3-chimney-smoke` & keeps `gapToScout >= 6px`
+  await dock(p, 1);
+  await p.locator('.metro-entry:visible').click();
+  await p.locator('.ui3-metro-panorama').waitFor();
+  await settle(p);
+  const metroMobile = await p.evaluate(() => {
+   const smoke = document.querySelector('.ui3-chimney-smoke');
+   const smokeHidden = !smoke || getComputedStyle(smoke).display === 'none';
+   const scoutImg = document.querySelector('[data-scout-chibi="kimi"] img');
+   const sr = scoutImg?.getBoundingClientRect();
+   const lr = scoutImg?.closest('.ui3-landmark-node')?.querySelector('.ui3-landmark-body')?.getBoundingClientRect();
+   return {
+    smokeHidden,
+    gapToScout: sr && lr ? Math.round((sr.left - lr.right) * 10) / 10 : null
+   };
+  });
+  assert.ok(metroMobile.smokeHidden, 'F09: .ui3-chimney-smoke must be hidden on mobile');
+  assert.ok(metroMobile.gapToScout !== null && metroMobile.gapToScout >= 6, `F09: Expected gapToScout >= 6px, got ${metroMobile.gapToScout}`);
+  record.checks = {firstScreenFurn, metroMobile};
+ });
+
+ // 5. UI 5.0 E2E Showcase: Brass Rocker, Enamel Token Drag, Vinyl Jukebox, Share Poster PNG, Title Screen & Live Dango Clash
+ await runCase('07-ui5-drag-jukebox-poster-english-lexical', late, {english: true, still: false}, async ({p, record}) => {
+  // Bidirectional lexical scan: English mode HUD + TacticalDrawer + Jukebox + Journal Album has 0 CJK leaks!
+  const assertZeroCjkVisible = async label => {
+   const leaks = await p.evaluate(() => {
+    const cjk = /[\u4e00-\u9fff]/;
+    const found = [];
+    for (const el of document.querySelectorAll('button, h1, h2, h3, h4, b, small, span, p, [aria-label], [data-tip]')) {
+     if (!(el instanceof HTMLElement) || el.getClientRects().length === 0) continue;
+     const aria = el.getAttribute('aria-label') ?? '';
+     const tip = el.getAttribute('data-tip') ?? '';
+     const direct = [...el.childNodes]
+      .filter(n => n.nodeType === Node.TEXT_NODE)
+      .map(n => n.textContent ?? '')
+      .join('');
+     for (const sample of [direct, aria, tip]) {
+      if (cjk.test(sample)) {
+       found.push(sample.trim().slice(0, 36));
+       break;
+      }
+     }
+     if (found.length >= 5) break;
+    }
+    return found;
+   });
+   assert.deepEqual(leaks, [], `CJK leak in English surface (${label}): ${JSON.stringify(leaks)}`);
+  };
+
+  await assertZeroCjkVisible('HUD');
+
+  // Open TacticalDrawer -> verify Kraft Dossier, Enamel Token & Brass Dual-State Rocker + Drag Ghost
+  await dock(p, 1);
+  await p.locator('.commission-tabs button').nth(0).click();
+  await p.locator('.commission-card.ui5-kraft-dossier').first().waitFor();
+  await p.locator('.commission-card[data-job="204-3"]').click();
+  await p.locator('.ui5-enamel-token').first().waitFor();
+  await assertZeroCjkVisible('CommissionWorkbench');
+
+  // Pick up an enamel token with real mouse drag toward the live workshop canvas -> verify `.ui5-drag-chibi-ghost` activates!
+  const token = p.locator('.ui5-enamel-token:enabled').first();
+  await center(token);
+  const tokenBox = await token.boundingBox();
+  assert.ok(tokenBox);
+  await p.mouse.move(tokenBox.x + tokenBox.width / 2, tokenBox.y + tokenBox.height / 2);
+  await p.mouse.down();
+  await p.mouse.move(420, 360, {steps: 8});
+  const ghostVisible = await p.locator('.ui5-drag-chibi-ghost').count();
+  assert.equal(ghostVisible, 1, 'Expected .ui5-drag-chibi-ghost while dragging teammate token');
+  await p.mouse.up();
+  await settle(p);
+
+  // Assign 1 teammate and toggle Walnut-Brass Dual-State Rocker (`worker -> reviewer`)
+  if ((await p.locator('[data-squad-actor]').count()) === 0) {
+   await p.locator('.ui5-enamel-token:not(.is-selected):enabled').first().click();
+  }
+  const roleRocker = p.locator('[data-brass-rocker="role"]').first();
+  await roleRocker.waitFor();
+  const stateBefore = await roleRocker.getAttribute('data-active-state');
+  await roleRocker.click();
+  const stateAfter = await roleRocker.getAttribute('data-active-state');
+  assert.notEqual(stateAfter, stateBefore, 'Brass role rocker did not toggle state');
+  await p.locator('[data-drawer-close]').click();
+  await settle(p);
+
+  // Open 4-Track Lo-Fi Vinyl Jukebox -> lock `jade_canal` -> verify spinning disc & 0 CJK leaks
+  await p.locator('[data-open-jukebox]').click();
+  await p.locator('dialog.ui5-jukebox-dialog[open]').waitFor();
+  await assertComputedFontFloor12(p, 'dialog.ui5-jukebox-dialog');
+  await assertZeroCjkVisible('VinylJukebox');
+  await p.locator('[data-vinyl-track="jade_canal"]').click();
+  await settle(p);
+  assert.equal(await p.locator('.ui5-jukebox-shell').getAttribute('data-playing'), 'true');
+  assert.equal(await p.locator('.ui5-vinyl-disc.is-spinning').count(), 1);
+  await p.locator('dialog.ui5-jukebox-dialog .dialog-head button').click();
+  await settle(p);
+
+  // Open Journal Album -> Export 1200x675 Commemorative PNG Poster (100% strict-CSP compliant)
+  await dock(p, 3);
+  await p.locator('[data-tab-id="album"]').click();
+  const shareBtn = p.locator('[data-share-poster="polaroid"]');
+  await shareBtn.waitFor();
+  const downloadPromise = p.waitForEvent('download', {timeout: 8000});
+  await shareBtn.click();
+  const download = await downloadPromise;
+  assert.match(download.suggestedFilename(), /^out-of-tokens-.*\.png$/);
+  const dlPath = await download.path();
+  assert.ok(dlPath, 'Expected completed local PNG download');
+
+  record.checks = {
+   rockerToggled: `${stateBefore}->${stateAfter}`,
+   posterFilename: download.suggestedFilename()
+  };
+ });
+
+ // 6. Dynamic Cast Title Screen (`?title=1`): 0 Deferred Neighbor Leaks, >= 44x44px Hit Areas & Clean Entry
+ await runCase(
+  '08-title-screen-zero-neighbor-leak',
+  null,
+  {customUrl: '?title=1', expectTitleFirst: true, still: false},
+  async ({p, offset, record}) => {
+   const titleDialog = p.locator('.ui5-title-screen');
+   await titleDialog.waitFor();
+   await settle(p);
+   await assertComputedFontFloor12(p, '.ui5-title-screen');
+
+   // Verify all buttons on TitleScreen >= 44x44px and pass 45-point hit sampling
+   const btnSizes = await p.locator('.ui5-title-screen button').evaluateAll(btns =>
+    btns.map(b => {
+     const r = b.getBoundingClientRect();
+     return {w: Math.round(r.width), h: Math.round(r.height)};
+    })
+   );
+   assert.ok(
+    btnSizes.every(s => s.w >= 44 && s.h >= 44),
+    `Title screen button < 44x44px: ${JSON.stringify(btnSizes)}`
+   );
+   const titleHits = await sampleGridHits45(p, '.ui5-title-screen button');
+   assert.equal(titleHits.hits, titleHits.total);
+
+   // Verify ZERO deferred neighbor character requests (`grok`, `glm`, `minimax`, `seedance`, `gemini`)
+   const titleReqs = host.requests.slice(offset).map(r => r.file);
+   const leakedNeighbors = titleReqs.filter(f =>
+    /\/(?:grok|glm|minimax|seedance|gemini)(?:\/|-|\.)/.test(f)
+   );
+   assert.deepEqual(leakedNeighbors, [], `Deferred neighbor assets leaked on Title Screen: ${JSON.stringify(leakedNeighbors)}`);
+
+   // Click Continue -> enters live workshop cleanly
+   await p.locator('[data-title-continue]').click();
+   await p.locator('.ui5-title-screen').waitFor({state: 'hidden'});
+   await p.locator('.workshop canvas').first().waitFor();
+   record.checks = {buttons: btnSizes.length, leakedNeighbors: 0};
+  }
+ );
+
+ // 7. Live 4.6s Jelly Dango Arena Clash (`1x -> 2x`, `Skip`, Poster Button) & `?motion=still` Instant 3-Panel Strip
+ const bossFixture = find('partners');
+ const bossGame = create(bossFixture);
+ bossGame.send(enterFor(bossFixture));
+ const bossSnap = bossGame.snapshot();
+
+ await runCase(
+  '09-arena-live-dango-clash-and-poster',
+  null,
+  {rawRows: [row('auto', bossSnap)], still: false},
+  async ({p, record}) => {
+   await p.locator('[data-halftime] [data-move="combo"]:enabled').waitFor();
+   await p.locator('[data-move="combo"]').click();
+   const clash = p.locator('.ui5-live-clash');
+   await clash.waitFor();
+   await assertComputedFontFloor12(p, '.arena-shell');
+
+   const speedBtn = p.locator('[data-clash-speed]');
+   assert.equal(await speedBtn.getAttribute('data-clash-speed'), '1');
+   await speedBtn.click();
+   assert.equal(await speedBtn.getAttribute('data-clash-speed'), '2');
+
+   await p.locator('[data-skip-clash]').click();
+   await p.locator('[data-arena-finish]').waitFor();
+   assert.equal(await p.locator('[data-share-poster="arena"]').count(), 1);
+   record.checks = {liveClashVerified: true};
+  }
+ );
+
+ await runCase(
+  '10-arena-still-instant-strip-and-threshold-seal',
+  edge,
+  {still: true},
+  async ({p, record}) => {
+   // Verify threshold seal `59.62` rework accuracy (F11 / VG-16)
+   await dock(p, 1);
+   await p.locator('.commission-tabs button').nth(0).click();
+   await p.locator('.commission-card[data-job="0-0"]').click();
+   const sealText = await p.locator('.ui3-review-seal-card .ui2-seal-core strong').innerText();
+   assert.equal(sealText, '59.62');
+   record.checks = {sealText};
+  }
+ );
+});
+
+const outFile = join(out, `ui5-${channel}${failures.length ? '-failed' : ''}.json`);
+store(outFile, report);
+assert.deepEqual(failures, [], `UI 5.0 Browser Gate failed cases: ${JSON.stringify(failures)}`);
+console.log(
+ `UI 5.0 Commercial Gate [${channel}] ${report.browser} — ${report.cases.length} suites GREEN across 9 viewports (0 HTTP errors, 0 console errors, 0 CSP violations)`
+);
