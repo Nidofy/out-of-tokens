@@ -6,11 +6,14 @@ import {CircuitBoard} from './circuit.js';
 import {PaperBoard} from './paper.js';
 import {RaidBoard} from './raid.js';
 import {Football} from './soccer.js';
-import {MedalFace,portrait,Token} from './look.js';
+import {MedalFace,expression,portrait,Token} from './look.js';
+import {LiveDangoClash} from './live-clash.js';
 import {Unmask} from './season.js';
 import {runningScore} from './timeline.js';
 import {alertLine,tacticName,outcome,receipt,rivalName,sign,title,type T} from './copy.js';
 import {callSign} from '../career.js';
+import {GameGlyph} from '../game-glyphs.js';
+import {downloadShareCardPng} from '../share-card-exporter.js';
 
 export type BoardProps={match:Match;view:GameView;t:T;seconds?:number;result?:ArenaReplay};
 export function Field({match,view,t,seconds=0,result:r,still=false}:BoardProps & {still?:boolean}){
@@ -64,8 +67,11 @@ export function CausalLine({r,t}:{r:ArenaReplay;t:T}){
 }
 export function FrameStory({r,t,view,still,exit}:{r:ArenaReplay;t:T;view:GameView;still:boolean;exit:()=>void}){
     const {match}=r;
+    const isEn=t('zh','en')==='en';
     const [time,setTime]=useState(still?15:0);
     const [take,setTake]=useState(0);
+    const [clashDone,setClashDone]=useState(still);
+    useEffect(()=>{setClashDone(still);},[still,r.match.id,take]);
     useEffect(()=>{
         if(still){setTime(15);return;}
         const start=performance.now();
@@ -84,6 +90,26 @@ export function FrameStory({r,t,view,still,exit}:{r:ArenaReplay;t:T;view:GameVie
     const step=seconds<4?0:seconds<5?1:seconds<12?2:3;
     const names=[t('开局','Opening'),t('变招','Tactic'),t('执行','Play'),t('定格','Finish')];
     const options={match,t,view,result:r};
+    const handleExportArenaPoster=()=>{
+        void downloadShareCardPng({
+            kind:'arena',
+            english:isEn,
+            badgeText:title(match.board.cup,t),
+            headline:`${title(match.board.cup,t)} · ${outcome(r,t)}`,
+            subtitle:tacticName(r.end.move,r.match.board,t),
+            quote:receipt(r,t),
+            dayLabel:t(`第 ${view.day} 天`,`Day ${view.day}`),
+            sealText:r.won?'VICTORY':'ARENA',
+            filenameSlug:`arena-${match.board.cup}-day${view.day}`,
+            avatarUrls:match.team.players.map(pl=>expression(pl,r.basin?'iron_basin':r.won?'happy':'flustered')),
+            metrics:[
+                {label:t('终场比分','Final Score'),value:`${r.end.home} - ${r.end.away}`},
+                {label:t('评级变动','Rating Delta'),value:`${sign(r.delta)} BT`},
+                {label:t('中场锦囊','Halftime Tactic'),value:tacticName(r.end.move,r.match.board,t).slice(0,8)},
+                {label:t('出阵人数','Squad Size'),value:`${match.team.players.length}`}
+            ]
+        });
+    };
     return <div class="arena-film" data-finished={seconds>=15} data-match={match.board.cup} data-stage={still?'still':step}>
         <Score match={match} t={t} result={r} seconds={seconds}/>
         {still?<div class="arena-strip">{[3.9,4.6,14].map((ms,i)=>
@@ -94,6 +120,16 @@ export function FrameStory({r,t,view,still,exit}:{r:ArenaReplay;t:T;view:GameVie
                 </figcaption>
             </figure>)}</div>:
             <div class="arena-theater">
+                {!clashDone&&!skip&&(
+                    <LiveDangoClash
+                        r={r}
+                        view={view}
+                        t={t}
+                        still={still}
+                        onComplete={()=>setClashDone(true)}
+                        onSkip={()=>{setClashDone(true);setSkip(true);}}
+                    />
+                )}
                 <Field {...options} seconds={seconds}/>
                 <div class="arena-timeline" aria-hidden="true">
                     {names.map((item,i)=><span key={i} data-at={step===i}>{item}</span>)}
@@ -104,9 +140,12 @@ export function FrameStory({r,t,view,still,exit}:{r:ArenaReplay;t:T;view:GameVie
             {done?<CausalLine r={r} t={t}/>:<p class="arena-comment">
                 <b>{names[step]}</b> · {step===0?alertLine(match,t):tacticName(r.end.move,r.match.board,t)}
             </p>}
-            {!still&&seconds<15&&<button type="button" data-skip-arena onClick={()=>setSkip(true)}>{t('跳过','Skip')}</button>}
+            {!still&&seconds<15&&<button type="button" data-skip-arena onClick={()=>{setClashDone(true);setSkip(true);}}>{t('跳过','Skip')}</button>}
             {seconds>=15&&<div class="arena-foot-actions">
-                {!still&&<button type="button" data-watch-again onClick={()=>{setTime(0);setSkip(false);setTake(n=>n+1);}}>{t('再看一次','Replay')}</button>}
+                {!still&&<button type="button" data-watch-again onClick={()=>{setClashDone(false);setTime(0);setSkip(false);setTake(n=>n+1);}}>{t('再看一次','Replay')}</button>}
+                <button type="button" class="ui5-share-poster-btn" data-share-poster="arena" onClick={handleExportArenaPoster}>
+                    <GameGlyph name="share-poster" size={15}/> <span>{t('战报海报','Save Poster')}</span>
+                </button>
                 <button class="primary" type="button" data-arena-finish onClick={exit}>{t('荣誉柜','Honors')}</button>
             </div>}
         </div>

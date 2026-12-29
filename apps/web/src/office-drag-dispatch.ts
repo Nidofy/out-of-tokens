@@ -42,6 +42,18 @@ let dropHandler: DropActorHandler | null = null;
 let activeDrag: ActiveActorDragState | null = null;
 const dragListeners = new Set<(state: ActiveActorDragState | null) => void>();
 const sitBounceListeners = new Set<(slot: string, actorId: string) => void>();
+const decorTapListeners = new Set<(decorId: string) => void>();
+
+export function subscribeWorkshopDecorTap(fn: (decorId: string) => void): () => void {
+ decorTapListeners.add(fn);
+ return () => {
+  decorTapListeners.delete(fn);
+ };
+}
+
+export function publishWorkshopDecorTap(decorId: string): void {
+ for (const fn of decorTapListeners) fn(decorId);
+}
 
 function notifyDragListeners(): void {
  for (const fn of dragListeners) fn(activeDrag);
@@ -286,8 +298,8 @@ export function OfficeDragGhostOverlay({
    setKickFrame(false);
    return;
   }
-  const timer = window.setInterval(() => setKickFrame(f => !f), 175);
-  return () => window.clearInterval(timer);
+  const timer = globalThis.setInterval(() => setKickFrame(f => !f), 175);
+  return () => globalThis.clearInterval(timer);
  }, [!!drag, still]);
 
  if (!drag) return null;

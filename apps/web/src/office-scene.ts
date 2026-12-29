@@ -26,8 +26,10 @@ import {fnvHash} from './living-adapter.js';
 import {drawDeskTrinketPixi} from './art/desk-trinkets.js';
 import {
  peekActorDrag,
+ publishWorkshopDecorTap,
  publishWorkstationScreenAnchors,
  startActorDragGesture,
+ subscribeWorkshopDecorTap,
  subscribeWorkstationSitBounce,
  type WorkstationScreenAnchor
 } from './office-drag-dispatch.js';
@@ -81,11 +83,7 @@ export interface SceneWalkerSpawnState extends WorkstationMotionState {
 
 const WORK_DESK_KINDS=new Set(['basic','standard','dual-coder','focus-pod','ergo-creative']);
 
-const decorTapListeners=new Set<(decorId:string)=>void>();
-export function subscribeWorkshopDecorTap(fn:(decorId:string)=>void):()=>void{
- decorTapListeners.add(fn);
- return ()=>{decorTapListeners.delete(fn);};
-}
+export {subscribeWorkshopDecorTap};
 
 /**
  * UI 5.0 2.5D Three-Layer Depth Parallax Transform Solver (`0.85× / 1.00× / 1.14×`).
@@ -412,7 +410,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
      const prop=new ClickableDecorProp(spec,tex,fxBundle,tapped=>{
       if(gestureMoved||performance.now()<suppressTapUntil)return false;
       playFoley(tapped.foley,readAudioPrefs().sfx);
-      for(const fn of decorTapListeners)fn(tapped.id);
+      publishWorkshopDecorTap(tapped.id);
       return true;
      });
      prop.root.visible=(latest?.campaign?.scene??'workshop')===scene;
