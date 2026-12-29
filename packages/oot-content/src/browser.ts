@@ -1,3 +1,4 @@
+import './csp.js';
 import { z } from 'zod';
 import type { Content } from 'oot-core';
 const positive = z.number().finite().positive();

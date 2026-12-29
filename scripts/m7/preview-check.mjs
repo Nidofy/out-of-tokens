@@ -8,10 +8,10 @@ import {verifyPackage} from './verify-package.mjs';
 import {archive} from '../city/zip.mjs';
 import {createHash} from 'node:crypto';
 
-const root=resolve(import.meta.dirname,'../../../m7-test-web-release');
+const root=resolve(process.argv[2]??'../m7-test-web-0191');
 assert.equal(realpathSync(root),root);
 const before=verifyPackage(root);
-assert.equal(before.name,'Out-of-Tokens-0.19.0-web-preview');
+assert.equal(before.name,'Out-of-Tokens-0.19.1-web-preview');
 const dir=join(root,before.name);
 assert.equal(realpathSync(dir),dir);
 const plan=join(dir,'manifest.json');

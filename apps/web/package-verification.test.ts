@@ -1202,7 +1202,37 @@ it('preserves the crown, bat ribbons, wolf ears, tassels, beret, piano bag, stra
  expect(check.status, check.error?.message ?? check.stderr).toBe(0);
 });
 
-it('isolates both closed legacy graphs in deferred assets and binds every byte to the SW key',()=>{
+it('binds the Batch 20 Silicon Metro master, catalog and both on-demand copies to the source manifest',()=>{
+ const file='art/art-batch-20/manifest.json',dir='art/ui4',name='world-silicon-metro-map';
+ expect(fileSha(file)).toBe('21a724a8268c4cb9042108edadf8168be7c1288744bcbe350fccb9f01b5616b2');
+ const batch:{batch:string;assets:{id:string;master:RuntimeArt;runtime:RuntimeArt}[];catalog:ArtFile}=JSON.parse(readFileSync(file,'utf8'));
+ expect(batch.batch).toBe('20');
+ expect(batch.assets.map(a=>a.id)).toEqual([name]);
+ const {master,runtime}=batch.assets[0]!;
+ expect(master).toMatchObject({file:'art/art-batch-20/masters/'+name+'.png',width:1920,height:1080,bytes:5841829});
+ expect(fileSha(master.file)).toBe(master.sha256);
+ expect(readFileSync(master.file).length).toBe(master.bytes);
+ expect(decodeRuntimeArt([master.file])[0]).toMatchObject({format:'PNG',width:master.width,height:master.height,mode:master.mode});
+ const path=dir+'/'+name+'.webp';
+ expect(runtime).toMatchObject({file:'apps/web/public/'+path,width:1280,height:720,mode:'RGB',bytes:167486,
+  sha256:'d5d7e76742ec1636443e0d57d24aa1b3d01a3b9a3c7bc2ab65b87e740c473373'});
+ expect(batch.catalog.file).toBe('apps/web/public/'+dir+'/catalog.json');
+ const catalog:{assets:RuntimeArt[]}=JSON.parse(readFileSync(batch.catalog.file,'utf8'));
+ expect(catalog.assets).toHaveLength(1);
+ expect(runtime).toMatchObject({...catalog.assets[0],file:'apps/web/public/'+path});
+ expect(catalog.assets[0]!.file).toBe(name+'.webp');
+ verifyArtPackages(dir,catalog.assets,batch.catalog);
+ for(const root of ['apps/web/dist','apps/dsh/dist/web']){
+  const {tiers,onDemandAssets}=JSON.parse(readFileSync(join(root,'offline-assets.json'),'utf8'));
+  for(const f of [dir+'/catalog.json',path]){
+   expect(tiers.ON_DEMAND_PACKS).toContain(f);
+   expect(onDemandAssets).toContain(f);
+   expect([...tiers.CORE,...tiers.WARM_DEFERRED]).not.toContain(f);
+  }
+ }
+});
+
+it('isolates six closed legacy graphs in deferred assets and binds every byte to the SW key',()=>{
  const dist=resolve('apps/web/dist');
  const offline=JSON.parse(readFileSync(join(dist,'offline-assets.json'),'utf8')) as {
     key:string;assets:string[];coreAssets:string[];deferredAssets:string[];
@@ -1220,6 +1250,7 @@ it('isolates both closed legacy graphs in deferred assets and binds every byte t
  expect(offline.legacy.map(a=>a.sourceEngine)).toEqual(['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0','0.18.5']);
  expect(offline.legacyGraphs).toHaveLength(6);
  for(const [index,a] of offline.legacy.entries()){
+    expect(a.targetEngine).toBe('0.19.1');
     const file=readFileSync(join(dist,a.path)),graph=offline.legacyGraphs[index]!;
     expect(a.path).toBe('assets/legacy/'+a.sourceSHA.slice(0,12)+'/'+sha(file)+'.js');
     expect(a.hash).toBe(sha(file));expect(a.bytes).toBe(file.length);

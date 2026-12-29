@@ -62,6 +62,8 @@ async function test({browser},url,example,index,route){
     const item={key,width,height,dark,english,requests:0,errors,warnings,failed};
     const page=await ctx.newPage();
     page.setDefaultTimeout(15000);
+    await page.exposeFunction('reportPolicyViolation',directive=>errors.push('CSP '+directive));
+    await page.addInitScript(()=>document.addEventListener('securitypolicyviolation',e=>window.reportPolicyViolation(e.violatedDirective)));
     page.on('console',m=>{
         if(m.type()==='error'||/Content Security Policy|Content-Security-Policy/i.test(m.text()))errors.push(m.text().slice(0,300));
         else if(m.type()==='warning')warnings.push(m.text().slice(0,200));

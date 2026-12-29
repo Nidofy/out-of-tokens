@@ -22,7 +22,7 @@ const fullSources=[
         sourceContent:'m7-handover',sourceContentHash:'0380bf4589d6f630e9f17b3ec7cd92e22234440c1b1af4c47981ee7c73aea530',
         sourceRulesHash:'44d7a9f821bf7a10c908cf35607af32cfe9e47e173625f64bc08322bfc08062f'}
 ].map(source=>({...source,protocol:1,mapping:3}));
-export const legacySources=[...previous,...fullSources].map(source=>({...source,targetEngine:'0.19.0',targetContent:'m7-seasons'}));
+export const legacySources=[...previous,...fullSources].map(source=>({...source,targetEngine:'0.19.1',targetContent:'m7-seasons'}));
 
 export type LegacySource=typeof legacySources[number];
 export type LegacyAsset=LegacySource & {path:string;hash:string;bytes:number};

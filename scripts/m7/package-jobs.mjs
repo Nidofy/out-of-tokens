@@ -47,44 +47,56 @@ export async function playJob(page,key,route,initial,count){
         await page.locator('[data-job="'+job+'"]').first().click();
         await page.locator('.handover-note:visible').first().waitFor();
     };
-    const teamTab=async()=>{
-        const tab=page.locator('.work-steps button').nth(1);
-        if(await tab.isVisible())await tab.click();
-    };
-    const field=async(name,role)=>{
-        const group=page.locator('.assignment-team');
-        await group.getByLabel(new RegExp('^'+name+' (岗位|role)$')).selectOption(role);
-        if(role!=='none')await group.getByLabel(new RegExp('^'+name+' (模式|mode)$')).selectOption('local');
+    const dispatch=page.locator('.work-confirm button.primary').filter({hasText:/确认派遣|Dispatch/});
+    const draft=async team=>{
+        const names={bluewhale:'DeepSeek',qwen:'Qwen',kimi:'Kimi',mistral:'Mistral'};
+        const chips=page.locator('.ui3-roster-chip');
+        const standees=page.locator('[data-squad-actor]');
+        for(const id of await standees.evaluateAll(list=>list.map(el=>el.dataset.squadActor))){
+            if(!team.some(m=>m.character===id))await page.locator('[data-squad-actor="'+id+'"] .ui3-squad-remove').click();
+        }
+        for(const {character,role} of team){
+            const chip=chips.filter({has:page.getByText(names[character],{exact:true})});
+            if(await chip.getAttribute('aria-pressed')!=='true')await chip.click();
+            const slot=page.locator('[data-squad-actor="'+character+'"]');
+            const paddle=slot.locator('.ui3-paddle-btn:not(.is-mode)');
+            const label=role==='reviewer'?/^(审校|Review)$/:/^(执行|Work)$/;
+            for(let i=0;i<4&&!label.test((await paddle.innerText()).trim());i++)await paddle.click();
+            assert.match((await paddle.innerText()).trim(),label);
+            const mode=slot.locator('.ui3-paddle-btn.is-mode');
+            if(/云端|Cloud/.test(await mode.innerText()))await mode.click();
+            assert.match(await mode.innerText(),/本地|Local/);
+        }
+        assert.equal(await standees.count(),team.length);
     };
     await open();
     const due=get().deadline;
     if(book){
-        await teamTab();
         const option=route==='audit'?/审计深扫|Audit/:/干净重写|Rewrite/;
-        await page.locator('.work-deployment').getByRole('button',{name:option}).first().click();
-        await field('DeepSeek','worker');await field('Qwen','worker');await field('Kimi','reviewer');
+        await page.locator('.audit-grid button').filter({hasText:option}).click();
         const team=[member('bluewhale'),member('qwen'),member('kimi','reviewer')];
-        await expectCommand(button(/^(确认派遣|Assign team)$/),{type:'assign',job,team,route});
+        await draft(team);
+        await expectCommand(dispatch,{type:'assign',job,team,route});
     }else{
         const snapshot=get().weighted;
         const swap=route==='swap';
         const team=[member(swap?'mistral':'kimi'),member('bluewhale'),member('qwen','reviewer')];
-        if(swap){
-            await teamTab();
-            await field('Kimi','none');await field('Mistral','worker');
-        }
-        await expectCommand(button(swap?/^(确认派遣|Assign team)$/:/^(原班继续|Keep crew)$/),{type:'assign',job,team});
+        if(swap)await draft(team);
+        await expectCommand(swap?dispatch:button(/^(原班继续推进|Keep current crew)$/),{type:'assign',job,team});
         assert.equal(get().weighted,snapshot);
     }
     while(['pre-review','working'].includes(get().status)){
         assert.ok(commands.length<20);
         if(state.pending){
-            await expectCommand(page.locator('.ui2-choice-card').first(),{type:'choose',index:0});
+            await expectCommand(page.locator('.ui3-theater-opt').first(),{type:'choose',index:0});
         }else if(get().status==='pre-review'&&!get().handover.pendingDeepScan){
             await open();
             const cursor=state.rng.quality;
-            await page.locator('.audit-select select').selectOption('bluewhale-local');
-            await expectCommand(button(/^(预约深扫|Book scan)$/),{type:'deep-scan',job,character:'bluewhale',mode:'local'});
+            const operator=page.locator('.ui3-operator-pill').filter({hasText:/DeepSeek.*U$/});
+            await operator.click();
+            assert.equal(await operator.getAttribute('aria-pressed'),'true');
+            await expectCommand(page.locator('button.ui3-ticket-card').filter({hasText:/深扫交单|Deep scan/}),
+                {type:'deep-scan',job,character:'bluewhale',mode:'local'});
             assert.equal(cursor,state.rng.quality);
         }else{
             await expectCommand(page.locator('.stage-hub-advance:visible,.advance-period:visible').first(),{type:'advance'});
@@ -103,7 +115,7 @@ export async function playJob(page,key,route,initial,count){
     const layout=await assertLayout(page);
     await screenshot(page,'package-'+key+'-'+route);
     const at=state.absoluteSlot,speedup=vm.handover.speedup;
-    await expectCommand(button(/^(验收结算|Deliver)$/),{type:'deliver',job});
+    await expectCommand(button(/^(盖章验收|Deliver)$/),{type:'deliver',job});
     assert.equal(get().status,'delivered');
     const ledger=state.ledger.filter(r=>r.reason.includes(':'+job));
     assert.equal(round(ledger.reduce((total,r)=>total+r.amount,0)-cost.electricity-cost.fee),net);

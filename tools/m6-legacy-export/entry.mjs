@@ -1,3 +1,4 @@
+import './csp.js';
 import {engineVersion,liquidCash} from 'oot-core';
 import {content} from 'office-content';
 import {restoreBrowser,hashBrowser,hashRulesBrowser,extractMigrationSnapshot} from 'oot-persistence/browser';

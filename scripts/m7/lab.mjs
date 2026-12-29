@@ -24,7 +24,7 @@ export const out=process.env.M7_OUT??'../m7-test-browser';
 const types={'.js':'text/javascript','.css':'text/css','.html':'text/html; charset=utf-8','.json':'application/json',
     '.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png',
     '.woff2':'font/woff2','.jpg':'image/jpeg','.txt':'text/plain','.woff':'font/woff'};
-const csp=readFileSync('scripts/city/start.mjs','utf8').match(/const csp="([^"]+)"/)[1];
+const csp=readFileSync('scripts/m7/start.mjs','utf8').match(/const csp="([^"]+)"/)[1];
 export function game(seed,commands=[]){
     let state=createInitialState(c,seed);
     const log=[];

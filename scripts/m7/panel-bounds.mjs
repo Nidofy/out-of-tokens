@@ -30,7 +30,7 @@ export const fits=frames=>frames.every(f=>f.labels.every(label=>Math.min(label.m
 if(process.argv[1]===import.meta.filename){
     const folder=process.argv[2];
     assert(folder,'Usage: node scripts/m7/panel-bounds.mjs RELEASE_FOLDER');
-    const examples=join(folder,'Out-of-Tokens-0.19.0-web/examples');
+    const examples=join(folder,'Out-of-Tokens-0.19.1-web/examples');
     const moves={'bridge-sun':'strip','bridge-gale':'guard','soccer-press':'wing','tron-corner':'edge','tactics-swap':'switch','boss-partners':'combo'};
     const rows=[];
     await browserLab(async lab=>{

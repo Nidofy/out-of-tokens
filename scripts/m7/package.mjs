@@ -16,31 +16,37 @@ import {tools} from './package-inputs.mjs';
 import {jobExamples,compareBooks} from './package-scenarios.mjs';
 
 const [destination,mode]=process.argv.slice(2);
-assert.ok(destination&&['preview','release'].includes(mode),'Usage: node scripts/m7/package.mjs NEW_FOLDER preview|release');
+const lock=destination==='--lock'&&!mode;
+assert.ok(lock||(destination&&['preview','release'].includes(mode)),'Usage: node scripts/m7/package.mjs --lock | NEW_FOLDER preview|release');
 const here=import.meta.dirname,root=resolve(here,'../..');
 assert.equal(resolve('.'),root);
 const sha=data=>createHash('sha256').update(data).digest('hex');
 const get=f=>JSON.parse(readFileSync(f,'utf8'));
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const c=loadCityCandidate(),preview=mode==='preview';
+// Reuse immutable command inputs only. UI and traffic measurements must be new.
 const proof=path=>get('harness/m7/0190/'+path+'.json');
-const stamp=get('harness/m7/vectors-0.19.0.json');
-const sample=proof('final-duel/x04');
-const target=proof('release-target');
-const candidate=target.sourceCommit;
-const packagerCommit=preview?null:git('log','-1','--format=%H','--',...tools);
+const stamp=get('harness/m7/vectors-0.19.1.json');
+const sample=get('harness/m7/0191/x04.json');
+const targetFile='harness/m7/0191/release-target.json';
+const target=lock?null:get(targetFile);
+const candidate=lock?git('rev-parse','HEAD'):target.sourceCommit;
+const packagerCommit=preview||lock?null:git('log','-1','--format=%H','--',...tools);
 const contentHash=hash(c),rulesHash=hashRules(c);
-assert.equal(engineVersion,'0.19.0');
+assert.equal(engineVersion,'0.19.1');
 assert.equal(c.version,'m7-seasons');
 assert.match(candidate,/^[0-9a-f]{40}$/);
 const verifySource=()=>{
-    const scope=['apps','packages','tools/m6-legacy-export','content','art','pnpm-lock.yaml','package.json','harness/m7'];
-    git('diff','--exit-code',candidate,'--',...scope.filter(f=>f!=='harness/m7'),
-        'harness/m7/vectors-0.19.0.json','harness/m7/0190/final-duel','harness/m7/0190/origins','harness/m7/0190/seasons');
-    if(!preview){
+    const scope=['apps','packages','tools/m6-legacy-export','content','art','pnpm-lock.yaml','package.json',
+        'harness/m7/vectors-0.19.1.json','harness/m7/0190','harness/m7/vectors-0.19.0.json','harness/m7/scenarios'];
+    git('diff','--exit-code',candidate,'--',...scope);
+    git('diff','--exit-code','0b51c731','--','content','harness/m7/0190','harness/m7/vectors-0.19.0.json',
+        'packages/oot-core',':(exclude)packages/oot-core/src/version.ts');
+    if(lock)assert.equal(git('status','--porcelain','--',...scope,'scripts'),'');
+    if(!preview&&!lock){
         assert.match(packagerCommit,/^[0-9a-f]{40}$/);
         git('diff','--exit-code',packagerCommit,'--',...tools);
-        assert.equal(git('status','--porcelain','--',...scope,'scripts'),'');
+        assert.equal(git('status','--porcelain','--',...scope,'scripts','harness/m7'),'');
     }
     assert.equal(stamp.engineVersion,engineVersion);
     assert.equal(stamp.contentVersion,c.version);
@@ -71,13 +77,34 @@ assert.equal(site.key,'oot-alpha-'+sha(site.assets.map(f=>f+files[f]).join('|'))
 const bytes=assets=>assets.reduce((n,key)=>n+entries['web/'+key].length,0);
 const coreBytes=bytes(site.coreAssets),deferredBytes=bytes(site.deferredAssets);
 assert.equal(site.key,sample.key);
+if(lock){
+    for(const channel of ['chrome','msedge']){
+        const result=get('harness/m7/0191/ui402-'+channel+'.json');
+        assert.equal(result.key,site.key);
+        assert.equal(result.channel,channel);
+        assert.equal(result.engineVersion,engineVersion);
+        assert.ok(result.cases.length>=21&&result.cases.every(r=>r.ok&&!r.errors.length&&!r.csp.length));
+        if(channel==='chrome')assert.deepEqual(sample.first,result.first);
+    }
+}
+assert.equal(paths.length,769);
+assert.equal(site.largestWarm,sample.worstWarm);
+assert.equal(sample.engineVersion,engineVersion);
+assert.deepEqual(sample.offline.map(r=>[r.name,r.offlineReload,r.errors,r.csp]),
+    [['offline-new',true,[],[]],['offline-chapter4',true,[],[]]]);
 assert.equal(coreBytes,sample.core);
 assert.equal(coreBytes+deferredBytes,sample.full);
 assert.ok(coreBytes<=6200000&&sample.worstWarm<=4500000);
 assert.deepEqual(sample.first.failed,[]);
-assert.deepEqual({sourceCommit:candidate,engineVersion,contentVersion:c.version,contentHash,rulesHash,
+const measured={sourceCommit:candidate,engineVersion,contentVersion:c.version,contentHash,rulesHash,
     cacheKey:site.key,webHash,webFiles:paths.length,coreBytes,firstBytes:sample.first.bytes,
-    fullBytes:sample.full,worstWarm:sample.worstWarm},target);
+    fullBytes:sample.full,worstWarm:sample.worstWarm};
+if(lock){
+    writeFileSync(targetFile,JSON.stringify(measured,null,2)+'\n',{flag:'wx'});
+    console.log(measured);
+    process.exit(0);
+}
+assert.deepEqual(measured,target);
 const examples=[];
 function example(name,seed,commands,cup){
     let state=createInitialState(c,seed);
@@ -166,19 +193,30 @@ for(const batch of ['15c','16a','16b','17','18a','18b','19']){
     batches[file]={sha256:sha(raw),license,assets:runtime.map(x=>'web/art/'+x.file)};
 }
 assert.equal(artPaths.size,395);
+const metroFile='art/art-batch-20/manifest.json';
+const metroBytes=execFileSync('git',['show',candidate+':'+metroFile]);
+const {usage,assets:[{runtime}],catalog}=JSON.parse(metroBytes);
+const metro={sourceCommit:candidate,manifest:metroFile,sha256:sha(metroBytes),usage,assets:[]};
+for(const asset of [runtime,catalog]){
+    const path=asset.file.replace(/^apps\/web\/public\//,'');
+    assert.equal(files[path],asset.sha256,path);
+    assert.ok(site.tiers.ON_DEMAND_PACKS.includes(path));
+    metro.assets.push('web/'+path);
+}
 const sources=notices((file,data)=>{
     if(file==='notices/README.txt'){
         data=[
-            '《Out of Tokens》0.19.0 · 本地 Web 版',
+            '《Out of Tokens》0.19.1 · 本地 Web 版',
             '既有美术清单摘要见 art-provenance.json。七批扩展美术来自经用户授权的项目预产素材。',
             'm7-art.json 记录源提交、批次、原始许可说明和交付文件。每份文件的 SHA-256 见 manifest.json。',
+            '算力城地图来自本次产品提交的第 20 批原创美术，来源与用途见 m7-art.json 的 metro 项。',
             '游戏名称及素材按项目既有约定仅用于本地测试。未附第三方商业授权。',
             ...data.split('\n').slice(2)
         ].join('\n');
     }
     add(file,data);
 },sha);
-add('notices/m7-art.json',JSON.stringify({artSource,batches},null,2)+'\n');
+add('notices/m7-art.json',JSON.stringify({artSource,batches,metro},null,2)+'\n');
 Object.assign(sources,{artSource,batches:Object.keys(batches).length,m7Files:artPaths.size,m7Bytes:artBytes});
 const metadata={schemaVersion:1,sourceCommit:candidate,packagerCommit,engineVersion,contentVersion:c.version,
     contentHash,rulesHash,webHash,cacheKey:site.key,coreBytes,deferredBytes,

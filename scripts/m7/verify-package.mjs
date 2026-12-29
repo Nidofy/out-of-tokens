@@ -12,7 +12,7 @@ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 export function verifyPackage(dir){
     const root=resolve(dir);
     const note=readFileSync(join(root,'SHA256SUMS.txt'),'utf8');
-    const match=/^([a-f0-9]{64})  (Out-of-Tokens-0\.19\.0-web(?:-preview)?)\.zip\r?\n$/.exec(note);
+    const match=/^([a-f0-9]{64})  (Out-of-Tokens-0\.19\.1-web(?:-preview)?)\.zip\r?\n$/.exec(note);
     assert(match,'Missing package checksum');
     const [,expected,name]=match;
     const zip=readFileSync(join(root,name+'.zip'));
@@ -24,9 +24,9 @@ export function verifyPackage(dir){
     }).map(item=>relative(folder,join(item.parentPath,item.name)).replaceAll('\\','/')).sort();
     const declared=JSON.parse(readFileSync(join(folder,'manifest.json'),'utf8'));
     assert.deepEqual([...Object.keys(declared.files),'manifest.json'].sort(),files);
-    assert.equal(declared.engineVersion,'0.19.0');
+    assert.equal(declared.engineVersion,'0.19.1');
     assert.equal(declared.contentVersion,'m7-seasons');
-    const target=JSON.parse(readFileSync(new URL('../../harness/m7/0190/release-target.json',import.meta.url),'utf8'));
+    const target=JSON.parse(readFileSync(new URL('../../harness/m7/0191/release-target.json',import.meta.url),'utf8'));
     for(const [key,value] of Object.entries(target))assert.equal(declared[key],value,key);
     const preview=name.endsWith('-preview');
     assert.equal(declared.distribution,preview?'preview':'local-web');
@@ -45,7 +45,7 @@ export function verifyPackage(dir){
     const inventory=[],sizes=new Map();
     let offline;
     const web=files.filter(f=>f.startsWith('web/'));
-    assert.equal(web.length,767);
+    assert.equal(web.length,769);
     // Only the exact closed inventory is read from disk. No extraction.
     const u16=offset=>zip.readUInt16LE(offset),u32=offset=>zip.readUInt32LE(offset);
     const end=zip.length-22;
@@ -102,13 +102,17 @@ export function verifyPackage(dir){
     assert.equal(bytes(offline.assets),target.fullBytes);
     assert.equal(bytes(offline.coreAssets),target.coreBytes);
     assert.equal(bytes(offline.deferredAssets),declared.deferredBytes);
+    assert.equal(offline.largestWarm,target.worstWarm);
+    assert.ok(target.coreBytes<=6200000&&target.worstWarm<=4500000);
+    assert.deepEqual(offline.tiers.ON_DEMAND_PACKS.filter(f=>f.startsWith('art/ui4/')).sort(),
+        ['art/ui4/catalog.json','art/ui4/world-silicon-metro-map.webp']);
     const hashes=new Map(inventory);
     const cacheKey='oot-alpha-'+sha(offline.assets.map(f=>f+hashes.get(f)).join('|')).slice(0,12);
     assert.equal(cacheKey,offline.key);
     assert.equal(cacheKey,target.cacheKey);
     assert.equal(sha(readFileSync(join(folder,'start.mjs'))),sha(readFileSync(join(import.meta.dirname,'start.mjs'))));
     const check=execFileSync(process.execPath,[join(folder,'start.mjs'),'--check'],{encoding:'utf8',windowsHide:true}).trim();
-    assert.match(check,/0\.19\.0 m7-seasons 767 Web files verified/);
+    assert.match(check,/0\.19\.1 m7-seasons 769 Web files verified/);
     return {name,product:declared.sourceCommit,packagerCommit:declared.packagerCommit,
         cacheKey,webHash,zipSHA256:expected,zipBytes:zip.length,
         entries:files.length,expanded,webFiles:web.length,checked:files.length,differences:0,check};

@@ -1,0 +1,144 @@
+{
+  "engineVersion": "0.19.1",
+  "rejected": "0.19.0",
+  "count": 21,
+  "results": [
+    {
+      "name": "0.16.0/win",
+      "source": "0.16.0",
+      "sourceHash": "bde86bef3c13d2280610c00ceb325b1f0587e7f4beb4727651f4caf7a9163cd5",
+      "targetHash": "72ed6d18e573384b073f9f86b9be77ecf9e18dc7ca7ab3a2611207f16e61662e"
+    },
+    {
+      "name": "0.16.0/loss",
+      "source": "0.16.0",
+      "sourceHash": "51e283cd434e0bb8d6278e8150e4b3a821b9056206a28a94e547ca3697a6f0df",
+      "targetHash": "8e3b328420c69efe23f0ee5a5eeb46b5b3362a8a8e29316c690bbfcb87759ba9"
+    },
+    {
+      "name": "0.16.0/week",
+      "source": "0.16.0",
+      "sourceHash": "df78d79e15238f5dbe51467ae3223eb9ac28d9ab4b6d285975c145617fbb0815",
+      "targetHash": "4f68626f4741d9336007ebbe5bc8d4d7865c602cd8e069dd3608c1831e5d1b73"
+    },
+    {
+      "name": "0.16.0/debt",
+      "source": "0.16.0",
+      "sourceHash": "19c4249e600c7d81095ee11a9453a6dca821a0ce3c72001305d3f86a393941c7",
+      "targetHash": "b3d90b0ddc9745356b7863b6db1b91b5bd5c64e30fb031c4b6037349f62ce82a"
+    },
+    {
+      "name": "0.16.0/advance",
+      "source": "0.16.0",
+      "sourceHash": "19a8df15864ccf7e236988e03e5992b246361ff043a98a485b7c579225c3a59d",
+      "targetHash": "f14f48f3497bc459d5cb2df66329d9cf8e4704ed46c9234cfb0c397ad63aaa48"
+    },
+    {
+      "name": "0.16.4/win",
+      "source": "0.16.4",
+      "sourceHash": "fa5f514d6c60a9cc1761032fd5a58ebf4b5af955d39828e9dd932c0421bc5134",
+      "targetHash": "72ed6d18e573384b073f9f86b9be77ecf9e18dc7ca7ab3a2611207f16e61662e"
+    },
+    {
+      "name": "0.16.4/loss",
+      "source": "0.16.4",
+      "sourceHash": "6c37dab29565a15f6286a7c66256d897d15c7d24f0eca6a816bce6e9bc3bf8f4",
+      "targetHash": "8e3b328420c69efe23f0ee5a5eeb46b5b3362a8a8e29316c690bbfcb87759ba9"
+    },
+    {
+      "name": "0.16.4/week",
+      "source": "0.16.4",
+      "sourceHash": "0fcf25f90e55601c2cfefe12c8218e8d1105ef90772860a625c8c2f04eb6ed30",
+      "targetHash": "4f68626f4741d9336007ebbe5bc8d4d7865c602cd8e069dd3608c1831e5d1b73"
+    },
+    {
+      "name": "0.16.4/debt",
+      "source": "0.16.4",
+      "sourceHash": "e6170743407173e54eb5b87f68a77aded52fd12386c7d0e039ff6ee988421ec3",
+      "targetHash": "b3d90b0ddc9745356b7863b6db1b91b5bd5c64e30fb031c4b6037349f62ce82a"
+    },
+    {
+      "name": "0.16.4/advance",
+      "source": "0.16.4",
+      "sourceHash": "13360b9614202b1ffe44c56161c501d83a4b09f547fc08980f59431196e13e4f",
+      "targetHash": "f14f48f3497bc459d5cb2df66329d9cf8e4704ed46c9234cfb0c397ad63aaa48"
+    },
+    {
+      "name": "source-0.17.1.json",
+      "source": "0.17.1",
+      "sourceHash": "d6fe5251b21589bcfde7abe29212f4db333c78fb666fe8b5d511ba9cf11317d3",
+      "targetHash": "01dcef0049632d1e1ec2466bac8f4be50c0a5532b8a6309b65dd7c393756c63e",
+      "receipts": 0
+    },
+    {
+      "name": "source-0.17.5.json",
+      "source": "0.17.5",
+      "sourceHash": "e0073563b5dccce24e9f69a0fdc8eefdcf16cbd751bf3b385df185f3478063bf",
+      "targetHash": "01dcef0049632d1e1ec2466bac8f4be50c0a5532b8a6309b65dd7c393756c63e",
+      "receipts": 0
+    },
+    {
+      "name": "source-0.18.0.json",
+      "source": "0.18.0",
+      "sourceHash": "6a4e7a6cdb3c5ee9e02e090948bf1fa92f07ba4adc0a9de4d50273c4f44118fb",
+      "targetHash": "3a495a2a622ee78999e4c152a39f4fbb536784c869064b0b156366405e0be162",
+      "receipts": 0
+    },
+    {
+      "name": "source-0.18.5.json",
+      "source": "0.18.5",
+      "sourceHash": "1cd36dab719dcf01dcc47d2c47aec55bdc770a7e799dc856531367764301f5be",
+      "targetHash": "77e287f86e74c7975d1baa1c0514dfd3998cd4a7ed03574c03e853009798c505",
+      "receipts": 0
+    },
+    {
+      "name": "0175/source-review.json",
+      "source": "0.17.1",
+      "sourceHash": "0b26826211e8ebaea0a222b504722bea79771dbfc05368c72c1d7ee48fcfc4cc",
+      "targetHash": "4eaa5b2f51a98a71796bbca4df03fab4979988e9507f3137e6fdbd2ff01846d2",
+      "receipts": 1
+    },
+    {
+      "name": "0180/source-retainer.json",
+      "source": "0.17.5",
+      "sourceHash": "a3c679a056fc76b8b9b966624ebf20e7298e3db5b0a6f695b42896875747be24",
+      "targetHash": "9240b4000033d98ef339d15cc9599bb64b8a71c6a040a7b723794ca99754159a",
+      "receipts": 1
+    },
+    {
+      "name": "0190/duty-0185.json",
+      "source": "0.18.5",
+      "sourceHash": "ee38ef169a18095f4b9e26b1c59dce03ca2d171f956394687493a62a31318f9c",
+      "targetHash": "9cfe44671b5b648f3e00041d280491f4ffb123888bd21233db2e26feb1a3da18",
+      "receipts": 19
+    },
+    {
+      "name": "0185/migration/computer-source.json",
+      "source": "0.18.0",
+      "sourceHash": "be73e0e6ef80f89efedb43741140b333c2d675db6df1ac13214388402a0b0e0a",
+      "targetHash": "61001409787236cb40934beaa4e5bf417b348627f3cc33f87d20e8ff59a520e4",
+      "receipts": 20
+    },
+    {
+      "name": "0185/migration/training-source.json",
+      "source": "0.18.0",
+      "sourceHash": "040d847437a454d0f7fa67718ed2369c9d2bb1ef26cf0901b415b1a8f8f6fb8e",
+      "targetHash": "3176131c61efd85b053b46ee19fc069f8ca639e2e348e988d49710a87c3ecb1f",
+      "receipts": 19
+    },
+    {
+      "name": "0185/migration/review-source.json",
+      "source": "0.18.0",
+      "sourceHash": "f90ac3dbf622c63e824275d8d93f3dc6b1f8c5da41c39aeecb5e2301d2180f3c",
+      "targetHash": "902339219e6f5db3bcce0935feee75b973ff4ea19bd69f52b73db3e45d25f069",
+      "receipts": 19
+    },
+    {
+      "name": "0185/migration/two-upgrades-source.json",
+      "source": "0.18.0",
+      "sourceHash": "6080ba2569e8fbdfbaa265714e53bbe4a7e8d707c715e144cd4813c6e029b61b",
+      "targetHash": "0ee89cb287489db7d2cb56982e3a1b9b12029557bb0495bf176bf11272842a04",
+      "receipts": 19
+    }
+  ]
+}

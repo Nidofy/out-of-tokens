@@ -55,6 +55,7 @@ export async function compileLegacy(build,root,row,vectors=false){
         'show','e69cae1fcfa65eda5582765b081f955d65323aba:packages/oot-platform/src/receipt-memory.ts'
     ],{cwd:root,encoding:'utf8'}));
     files.set('identity.js','export default '+JSON.stringify(row));
+    files.set('csp.ts',readFileSync(resolve(root,'packages/oot-content/src/csp.ts'),'utf8'));
     files.set('adapter.ts',readFileSync(resolve(root,'packages/oot-persistence/src/legacy-export.ts'),'utf8'));
     files.set(entry,readFileSync(resolve(root,'tools/m6-legacy-export',entry),'utf8'));
     const graph=new Map();
