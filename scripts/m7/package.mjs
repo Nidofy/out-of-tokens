@@ -85,6 +85,12 @@ assert.equal(site.key,sample.key);
         '08-presets','10-portrait','13-14-album','15-production','17-ring','18-preferences','journal',
         'metro-scout-true','metro-hearing-true','metro-scout-false','metro-hearing-false'
     ];
+    const hashes=new Map();
+    const same=(scenario,digest)=>{
+        assert.match(digest,/^[a-f0-9]{64}$/);
+        if(hashes.has(scenario))assert.equal(digest,hashes.get(scenario),scenario);
+        hashes.set(scenario,digest);
+    };
     for(const channel of channels){
         const result=get(evidence+'ui402-'+channel+'.json');
         assert.equal(result.key,site.key);
@@ -110,9 +116,13 @@ assert.equal(site.key,sample.key);
                 suites.flatMap(name=>(matrix?viewports:[null]).map(size=>[name,size])));
             assert.ok(ui.cases.every(r=>r.ok&&r.requests>0&&!r.httpFailures.length&&!r.errors.length&&!r.csp.length));
             for(const r of ui.cases){
-                if(r.name===suites[1])assert.match(r.wardrobeHash,/^[a-f0-9]{64}$/);
-                if(r.name===suites[5])assert.match(r.themeHash,/^[a-f0-9]{64}$/);
-                if(r.name===suites[6])assert.match(r.vinylHash,/^[a-f0-9]{64}$/);
+                if(r.name===suites[1])same('wardrobe',r.wardrobeHash);
+                if(r.name===suites[5])same('theme',r.themeHash);
+                if(r.name===suites[6]){
+                    same('hover',r.hoverHash);
+                    assert.ok(Array.isArray(r.dropCommands)&&r.dropCommands.length<=1);
+                    same('vinyl after '+JSON.stringify(r.dropCommands),r.vinylHash);
+                }
             }
         }
         if(channel==='chrome'){

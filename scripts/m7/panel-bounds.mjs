@@ -3,10 +3,10 @@
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {readFileSync} from 'node:fs';
-import {browserLab,manifest,out,row,tab,store,assertLayout,waitForAutosave,c} from './lab.mjs';
+import {browserLab,manifest,out,row,tab,store,assertLayout,waitForAutosave,screenshot,c} from './lab.mjs';
 import {hash,restore} from '../../packages/oot-persistence/dist/index.js';
 import {dispatchCommand} from '../../packages/oot-core/dist/index.js';
-import {moves} from './release-examples.mjs';
+import {moves,releaseExamples} from './release-examples.mjs';
 import {verifyPackage} from './verify-package.mjs';
 
 export async function stillBounds(page){
@@ -20,26 +20,45 @@ export async function stillBounds(page){
             const space=r=>Math.round(100*Math.min(r.left-box.left,box.right-r.right,r.top-box.top,box.bottom-r.bottom))/100;
             return {label:el.innerText,margin:space(rect),glyphBox:space(words)};
         });
-        return {beat:field.dataset.beat,labels};
+        // The cut-in has its own clipping polygon. A line can fit the canvas
+        // but disappear behind the ribbon's bottom or its slanted right edge.
+        const ribbon=field.querySelector('.arena-cut');
+        const text=ribbon?[...ribbon.querySelectorAll('small,strong')].map(el=>{
+            const r=ribbon.getBoundingClientRect(),range=document.createRange();
+            range.selectNodeContents(el);
+            const t=range.getBoundingClientRect();
+            const gap=Math.min(t.left-r.left,r.right-r.width*.08-t.right,t.top-r.top,r.bottom-t.bottom);
+            return {label:el.innerText,margin:Math.round(100*gap)/100};
+        }):[];
+        return {beat:field.dataset.beat,labels,text};
     }));
     assert.deepEqual(results.map(x=>x.beat),['start','cut','receipt']);
     assert.deepEqual(results.map(x=>x.labels.length),[2,1,1]);
+    assert.deepEqual(results.map(x=>x.text.length),[0,2,0]);
     return results;
 }
 
-export const fits=frames=>frames.every(f=>f.labels.every(label=>Math.min(label.margin,label.glyphBox)>=0));
+export const fits=frames=>frames.every(f=>f.labels.every(label=>Math.min(label.margin,label.glyphBox)>=0)
+    &&f.text.every(t=>t.label.trim()&&t.margin>=0));
 
 if(process.argv[1]===import.meta.filename){
-    const folder=process.argv[2];
-    assert(folder,'Usage: node scripts/m7/panel-bounds.mjs RELEASE_FOLDER');
-    const check=verifyPackage(folder);
-    const examples=join(folder,check.name,'examples');
+    const folder=process.argv[2],matrix=process.argv.includes('--matrix');
+    assert(folder&&(folder==='--dist'||!folder.startsWith('--')),
+        'Usage: node scripts/m7/panel-bounds.mjs RELEASE_FOLDER|--dist [--matrix]');
+    const check=folder==='--dist'?null:verifyPackage(folder);
+    const generated=new Map();
+    if(!check)releaseExamples(c,(file,raw)=>generated.set(file,raw));
+    const sizes=matrix?[[320,568],[360,640],[390,844],[540,740],[541,740],[560,800],
+        [568,320],[667,375],[768,1024],[840,560],[841,560],[844,390],[1280,720]]:[[390,844],[1280,720]];
     const rows=[];
     await browserLab(async lab=>{
-        assert.equal(lab.host.use(join(folder,check.name,'web')).key,check.cacheKey);
-        assert.equal(check.cacheKey,manifest.key);
+        if(check){
+            assert.equal(lab.host.use(join(folder,check.name,'web')).key,check.cacheKey);
+            assert.equal(check.cacheKey,manifest.key);
+        }
         for(const [sample,move] of Object.entries(moves)){
-            const raw=readFileSync(join(examples,sample+'.json'),'utf8');
+            const file='examples/'+sample+'.json';
+            const raw=check?readFileSync(join(folder,check.name,file),'utf8'):generated.get(file);
             const {state}=restore(c,raw),id=state.campaign.arena.active.match.id;
             const expected=dispatchCommand(state,{type:'arena',action:'play',id,move},c);
             assert.equal(expected.error,null);
@@ -53,21 +72,31 @@ if(process.argv[1]===import.meta.filename){
                         await page.locator('[data-move='+move+']:enabled').click();
                         await page.locator('.arena-strip').waitFor();
                         await page.waitForLoadState('networkidle');
-                        await assertLayout(page);
-                        const frames=await stillBounds(page),check=fits(frames);
                         const saved=await waitForAutosave(page,hash(expected.state));
+                        for(const [w,h] of sizes.filter(([w])=>(w<500)===(width===390))){
+                            if(matrix){
+                                await page.setViewportSize({width:w,height:h});
+                                await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+                            }
+                            assert.deepEqual(page.viewportSize(),{width:w,height:h});
+                            await assertLayout(page);
+                            const frames=await stillBounds(page),ok=fits(frames);
+                            if(!ok||matrix&&english&&sample==='boss-partners'&&[320,390,844].includes(w))
+                                await screenshot(page,'panel-'+sample+'-'+(english?'en':'zh')+'-'+w);
+                            rows.push({sample,width:w,height:h,english,dark,check:ok,frames,stateHash:hash(saved.state)});
+                        }
                         assert.deepEqual([...errors,...warnings],[]);
-                        rows.push({sample,width,english,dark,check,frames,stateHash:hash(saved.state)});
                     }finally{await screen.close();}
                 }
             }
         }
         const failures=rows.filter(r=>!r.check);
-        assert.equal(rows.length,24);
-        assert.equal(rows.flatMap(r=>r.frames.flatMap(f=>f.labels)).length,96);
+        assert.equal(rows.length,matrix?156:24);
+        assert.equal(rows.flatMap(r=>r.frames.flatMap(f=>f.labels)).length,4*rows.length);
         assert.deepEqual(lab.host.requests.filter(r=>r.status!==200),[]);
-        store(join(out,'panels.json'),{channel:process.env.M7_CHANNEL??'chrome',browser:lab.version,
-            key:check.cacheKey,zipSHA256:check.zipSHA256,total:rows.length,failed:failures.length,rows});
+        const file='panels'+(check?'':'-dist')+(matrix?'-matrix':'')+'.json';
+        store(join(out,file),{channel:process.env.M7_CHANNEL??'chrome',browser:lab.version,
+            key:manifest.key,zipSHA256:check?.zipSHA256??null,total:rows.length,failed:failures.length,rows});
         console.log('Checked',rows.length,'panels outside frame',failures.length);
         assert.equal(failures.length,0,'Labels outside their panel');
     });

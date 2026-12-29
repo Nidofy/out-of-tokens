@@ -272,6 +272,20 @@
 .arena-field[data-cup=tron] .arena-stamp{top:39%;right:29%;font-size:max(12px,4cqw)}
 .arena-field[data-cup=tactics] .arena-cut{width:54%}
 .arena-field[data-cup=tactics] .arena-stamp{right:36%;top:9%}
+/* Still cards can be as narrow as 164px. Fit both cheers and let the cut-in
+   grow with the translated name without changing the animated camera. */
+.arena-strip .arena-field[data-cup=boss] .arena-cheer{inset:auto 3% 7%;justify-content:center}
+@container (max-width:245px){
+ .arena-strip .arena-cheer{gap:1.6cqw}
+ .arena-strip .arena-cheer span{padding-inline:2cqw;white-space:normal;text-align:center;text-wrap:balance;line-height:1.22}
+}
+.arena-strip .arena-cut{height:auto;min-height:22%;min-width:min(81%,150px)}
+.arena-strip .arena-cut img{position:absolute;left:0;top:0;width:25%;transform:scale(1.16)}
+.arena-strip .arena-cut>div{width:100%;padding:3px 10% 3px 28%;overflow-wrap:anywhere}
+.arena-strip .arena-field[data-cup=boss] .arena-cut{left:17%;height:auto;min-height:18%}
+@media(max-height:520px){
+ .arena-film[data-stage=still] .arena-film-foot{position:static}
+}
 @media(max-width:730px){
  .arena-quarter,.arena-unmask-top{gap:5px;padding:5px}
  .arena-quarter img,.arena-host{height:72px}

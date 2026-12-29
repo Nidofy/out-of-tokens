@@ -793,6 +793,7 @@ await browserLab(async lab => {
    const rect = el.getBoundingClientRect();
    return el.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2));
   }), 'Drag must start on the visible teammate token');
+  const dragSave = (await slots(p)).auto.text;
   const tokenBox = await token.boundingBox();
   assert.ok(tokenBox);
   await p.mouse.move(tokenBox.x + tokenBox.width / 2, tokenBox.y + tokenBox.height / 2);
@@ -802,6 +803,8 @@ await browserLab(async lab => {
   await p.locator('.ui5-drag-chibi-ghost').waitFor({timeout: 2000});
   const ghostVisible = await p.locator('.ui5-drag-chibi-ghost').count();
   assert.equal(ghostVisible, 1, 'Expected .ui5-drag-chibi-ghost while dragging teammate token');
+  assert.equal((await slots(p)).auto.text, dragSave, 'A hover must not persist any command');
+  record.hoverHash = JSON.parse(dragSave).stateHash;
   await p.mouse.up();
   await settle(p);
 
@@ -829,6 +832,17 @@ await browserLab(async lab => {
   await assertComputedFontFloor12(p, 'dialog.ui5-jukebox-dialog');
   await assertZeroCjkVisible('VinylJukebox');
   const beforeVinyl = (await slots(p)).auto.text;
+  // A responsive canvas can put different desks at these coordinates.
+  // Only releasing over a workstation may append a pin to the saved log.
+  const beforeDrop = JSON.parse(dragSave).commands;
+  const afterDrop = JSON.parse(beforeVinyl).commands;
+  assert.deepEqual(afterDrop.slice(0, beforeDrop.length), beforeDrop);
+  record.dropCommands = afterDrop.slice(beforeDrop.length);
+  assert.ok(record.dropCommands.length <= 1);
+  for (const cmd of record.dropCommands) {
+   assert.deepEqual([cmd.type, cmd.action, cmd.id], ['campaign', 'pin', 'bluewhale']);
+   assert.match(cmd.target, /^work-\d+$/);
+  }
   await p.locator('[data-vinyl-track="jade_canal"]').click();
   await settle(p);
   const vinyl = await savedCommand(p, JSON.parse(beforeVinyl).commands);
