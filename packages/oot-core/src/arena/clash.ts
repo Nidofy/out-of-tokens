@@ -1,4 +1,4 @@
-import type {Cup,Move,Replay,Side,Trial} from './types.js';
+import type {Cup,Move,Replay,Side,Trial,Injury,Formation} from './types.js';
 
 export interface ArenaClashFrame {
     readonly atMs:number;
@@ -14,6 +14,14 @@ export interface ArenaClashFrame {
     readonly hit?:number;
     readonly friendly?:number;
     readonly span?:number;
+    readonly trial?:Readonly<Trial>;
+    readonly hazards?:readonly Readonly<Injury>[];
+    readonly formation?:Formation;
+    readonly swapped?:boolean;
+    readonly read?:boolean;
+    readonly power?:number;
+    readonly guard?:number;
+    readonly rank?:number;
     readonly points?:readonly number[];
     readonly table?:number;
     readonly opponent?:number;
@@ -29,7 +37,7 @@ function spans(trials:Trial[],from:number,score:Score){
     for(let i=from;i<trials.length;i++){
         home+=trials[i]!.points;
         away+=trials[i]!.rivalPoints;
-        result.push({home,away,span:i+1});
+        result.push({home,away,span:i+1,trial:{...trials[i]!}});
     }
     return result;
 }
@@ -64,7 +72,7 @@ export function arenaClashFrames(replay:Replay):ArenaClashFrame[]{
         after=race(e.sides,b.sides);
     }else if(b.cup==='boss'&&e.cup==='boss'){
         initial={home:b.life,away:b.away+b.damage,stage:1};
-        before=[{home:b.home,away:b.away,stage:1,hit:b.life-b.home,dealt:b.damage,friendly:0}];
+        before=[{home:b.home,away:b.away,stage:1,hit:b.life-b.home,dealt:b.damage,friendly:0,hazards:b.hazards.map(h=>({...h}))}];
         let previous=before[0]!;
         for(const beat of e.beats){
             if(beat.stage!==previous.stage){
@@ -78,9 +86,10 @@ export function arenaClashFrames(replay:Replay):ArenaClashFrame[]{
         before=[{home:b.home,away:b.away,table:b.table,opponent:b.opponent}];
         for(let i=1;i<=e.goals;i++)after.push({home:b.home+i,away:b.away});
         for(let i=1;i<=e.conceded;i++)after.push({home:e.home,away:b.away+i});
-    }else{
+    }else if(b.cup==='tactics'&&e.cup==='tactics'){
         initial={home:b.home,away:b.away};
-        after.push({home:e.home,away:e.away});
+        after.push({home:e.home,away:e.away,formation:e.formation,swapped:e.swapped,
+            read:e.read,power:e.power,guard:e.guard});
     }
     const frames:ArenaClashFrame[]=[];
     function push(atMs:number,kind:ArenaClashFrame['kind'],beat:Beat){
@@ -95,6 +104,6 @@ export function arenaClashFrames(replay:Replay):ArenaClashFrame[]{
     push(2000,'tactic',{home:b.home,away:b.away,move:e.move,...(b.cup==='boss'?{stage:1 as const}:{})});
     sequence(after.length?after:[{home:e.home,away:e.away}],2250,3400);
     push(4600,'finish',{home:e.home,away:e.away,won:replay.won,draw:replay.draw,
-        ...(e.cup==='boss'?{stage:e.stage}:{}),...(e.cup==='soccer'?{table:e.table,opponent:e.opponent}:{})});
+        ...(e.cup==='boss'?{stage:e.stage}:{}),...(e.cup==='tron'?{rank:e.rank}:{}),...(e.cup==='soccer'?{table:e.table,opponent:e.opponent}:{})});
     return frames;
 }

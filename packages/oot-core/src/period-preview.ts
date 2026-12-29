@@ -3,7 +3,7 @@ import type { Content, State } from './model.js';
 import { balance, round } from './economy.js';
 import { scheduleWork } from './city/scheduler.js';
 import { restEligible } from './city/availability.js';
-import { eligible } from './events.js';
+import { eventTargets, matchesCard } from './events.js';
 
 type Certainty = {certainty:'certain'} | {certainty:'conditional';conditions:readonly ['no-event-interference']};
 type Fact<R extends string> = Certainty & {reason:R;actorId?:string;jobId?:string;amount?:number;electricity?:number;until?:number;title?:string;titleEn?:string;templateId?:string;unit?:'energy'|'cash'|'quota'|'capacity'};
@@ -31,9 +31,8 @@ export function previewPeriod(s:State,c:Content):PeriodFacts {
     result.blocked=s.bankrupt?'bankrupt':s.campaign?.finale?.ending&&!s.campaign.finale.endless?'ending':s.pending?'pending-choice':s.campaign?.arena?.active?'arena-halftime':null;
     if(result.blocked)return result;
     const jobs=candidates(s);
-    const workingJobs=balance(c).eventChance>0&&(s.absoluteSlot%4<2||s.overtime.length>0)?
-        jobs.filter(j=>j.status==='working'):[];
-    const possibleEvent=workingJobs.length>0&&c.events.some(card=>workingJobs.some(j=>eligible(s,c,card,j)));
+    const targets=balance(c).eventChance>0?eventTargets(s,c,jobs):[];
+    const possibleEvent=targets.length>0&&c.events.some(card=>targets.some(t=>matchesCard(s,c,card,t)));
     const certainty:Certainty=possibleEvent?{certainty:'conditional',conditions:['no-event-interference']}:{certainty:'certain'};
     const {working,resting,stops,waiting,deadlines,bills,recoverySkipped}=result;
     const {worked,spent,stops:blocked,pool:{electricity}}=scheduleWork(s,c);

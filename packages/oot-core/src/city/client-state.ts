@@ -21,7 +21,8 @@ export function chooseNotice(c:Content,city:CityState){
     const r=rules(c),trend=city.market.currentTrend[0];
     if(!city.market.posted&&city.nextSerial===1)return r.tenders[0]!;
     if(!r.market)return r.tenders[(city.nextSerial-1)%r.tenders.length]!;
-    const publicCount=ordered(city).filter(t=>t.kind==='public').length;
+    let publicCount=0;
+    for(const t of ordered(city))if(t.kind==='public'&&++publicCount===2)break;
     if(publicCount===1)return r.tenders[1]!;
     const entries=r.tenders.flatMap(d=>{
         const boost=(trend==='local-wave'||trend==='api-cost'||trend==='compliance')?d.localOnly:

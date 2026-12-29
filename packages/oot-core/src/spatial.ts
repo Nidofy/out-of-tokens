@@ -1,6 +1,7 @@
 import type {State,Content} from './model.js';
 import {gridFor,isLiquid} from './studio.js';
 import {officeSlots,stationDetail} from './office.js';
+import {activeDemos} from './city/model.js';
 import {scheduleWork} from './city/scheduler.js';
 
 export interface SpatialEffect {
@@ -38,8 +39,18 @@ function project(s:State,c:Content,actorId:string,targetSlot:string,frame?:Frame
     }
     if(station.noiseBonus&&station.source)
         effects.push({kind:'whitenoise',sourceSlot:station.source,metric:'efficiency',multiplier:1+station.noiseBonus});
-    const local=charge?charge.mode==='local':!r.job||s.jobs.find(j=>j.id===r.job)?.team
-        .some(m=>m.character===actorId&&m.mode==='local');
+    // A dormant cloud-only model cannot claim a local electricity saving.
+    // If a shift is unfunded, use the actual deployment on its job or demo.
+    const supportsLocal=()=>{
+        const version=s.actors.find(a=>a.id===actorId)!.version;
+        return c.versions.find(v=>v.id===version)?.modes.includes('local');
+    };
+    const assignedLocal=()=>{
+        const team=s.jobs.find(j=>j.id===r.job)?.team??
+            activeDemos(s).find(t=>t.demo.id===r.job)?.demo.team;
+        return team?.some(m=>m.character===actorId&&m.mode==='local');
+    };
+    const local=charge?charge.mode==='local':r.job?assignedLocal():supportsLocal();
     const saving=local?gridFor(o.items).saving:0;
     if(saving){
         const rack=o.items.find(i=>i.slot?.startsWith('server-')&&isLiquid(i.kind)&&gridFor([i]).saving===saving)!;

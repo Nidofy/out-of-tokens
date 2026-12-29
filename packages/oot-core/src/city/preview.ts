@@ -184,7 +184,13 @@ export function planCity(original:State,c:Content,kind:PlanKind,input:Plan):Prev
     if(kind==='defense'){
         const code=result.error??(input.optionId!=='written'&&result.terms?.canSignNow===false?
             result.terms.reason??'OFFER_CLOSED':undefined);
-        if(code)result.disabledReason=defenseReason(code);
+        if(code){
+            // reserveAttendance permits the original panel, in order, for a
+            // second answer in this slot. A free replacement would still fail.
+            const locked=code==='ACTOR_BUSY'&&Object.values(original.campaign?.city?.attendance??{}).some(lock=>
+                lock.owner==='defense:'+input.tenderId&&lock.until>original.absoluteSlot);
+            result.disabledReason=defenseReason(code,locked);
+        }
     }
     return result;
 }

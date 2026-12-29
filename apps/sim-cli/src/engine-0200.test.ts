@@ -118,6 +118,11 @@ it('previews the funded co-worker, liquid rack and GLM desk without booking or m
     expect(noise.effects.find(x=>x.kind==='thermal')?.multiplier).toBe(.9);
     expect(noise.active).toBe(false);
     s.actors.pop();
+    s.actors.push({...s.actors[0]!,id:'gpt',version:'gpt.3.5'});
+    const cloud=previewSpatialSynergy(s,c,'gpt','work-4');
+    expect(cloud.electricityMultiplier).toBe(1);
+    expect(cloud.effects.some(x=>x.kind==='thermal')).toBe(false);
+    s.actors.pop();
     for(const [id,target] of [['qwen','work-1'],['llama','work-3']] as const)
         s=go(s,{type:'campaign',action:'pin',id,target});
     s=go(go(s,{type:'accept',job:'0-0'}),{type:'assign',job:'0-0',team:[
@@ -150,7 +155,12 @@ it('replays F03 and distinguishes the actual speaker, question, stale round and 
     const t=s.campaign!.city!.tenders[cmd.tenderId]!;
     const {tenderId,round,expectedVersion,optionId}=cmd;
     const draft={tenderId,round,expectedVersion,optionId,draftKey:'hearing'};
+    expect(prefix).toHaveLength(258);
     expect(tenderId).toBe('city:1:1');
+    const busy=g.previewDefense({...draft,speakerId:'bluewhale'}).disabledReason!;
+    expect(busy.code).toBe('ACTOR_BUSY');
+    expect(busy.zh).toContain('改派');
+    expect(busy.en).toContain('available');
     expect(g.previewDefense({...draft,speakerId:cmd.speakerId!}).disabledReason).toBeUndefined();
     for(const id of defenseOptions(c,t,s)){
         const option={tenderId,round,expectedVersion,optionId:id,...(id==='written'?{}:{speakerId:'bluewhale'})};
@@ -160,8 +170,22 @@ it('replays F03 and distinguishes the actual speaker, question, stale round and 
         else expect(preview.disabledReason).toBeUndefined();
     }
     expect(g.previewDefense({...draft,speakerId:'gpt',round:2}).disabledReason?.code).toBe('STALE_ROUND');
+    const duplicate=g.previewDefense({...draft,speakerId:'gpt',leadId:'gpt'}).disabledReason!;
+    expect(duplicate.code).toBe('INVALID_CITY_COMMAND');
+    expect(duplicate.zh).toContain('不同');
+    expect(duplicate.en).toContain('distinct');
+    expect(g.previewDefense({...draft,speakerId:'never-joined'}).disabledReason?.code).toBe('UNKNOWN_ACTOR');
+    expect(g.previewDefense({...draft,leadId:'gpt'}).disabledReason?.code).toBe('SPEAKER_REQUIRED');
     expect(g.previewDefense({...draft,speakerId:'gpt',optionId:'show-proof'}).disabledReason?.code).toBe('INVALID_OPTION');
     expect(g.workerSnapshot().state).toEqual(s);
+    expect(g.send(cmd).error).toBeNull();
+    const next={...draft,expectedVersion:expectedVersion+1,round:2,optionId:'state-limits'};
+    const locked=g.previewDefense({...next,speakerId:'mistral'}).disabledReason!;
+    expect(locked.code).toBe('ACTOR_BUSY');
+    expect(locked.zh).toContain('沿用');
+    expect(locked.en).toContain('locked');
+    expect(g.previewDefense({...next,speakerId:cmd.speakerId!}).disabledReason).toBeUndefined();
+    expect(g.previewDefense({...next,optionId:'written'}).disabledReason).toBeUndefined();
     s.actors.find(x=>x.id===cmd.speakerId)!.energy=4;
     const tired=planCity(s,c,'defense',cmd);
     expect(tired.disabledReason?.code).toBe('TIRED');
@@ -196,9 +220,60 @@ it('projects all five cups and every move from recorded beats with no invented s
                 if(after.kind==='tactic'||after.kind==='finish')expect([after.homeDelta,after.awayDelta]).toEqual([0,0]);
                 if(after.kind==='armorBreak'){expect(before.away).toBe(0);expect(after.away).toBeGreaterThan(0);breaks++;}
             }
+            const clashes=frames.filter(f=>f.kind==='clash');
+            if(end.cup==='bridge'){
+                expect(clashes.map(f=>f.trial)).toEqual(end.trials);
+                expect(clashes[0]!.trial).not.toBe(end.trials[0]);
+            }
+            if(end.cup==='tron')expect(frames.at(-1)!.rank).toBe(end.rank);
+            if(end.cup==='tactics')expect(clashes.at(-1)).toMatchObject({
+                swapped:end.swapped,formation:end.formation,guard:end.guard,power:end.power,read:end.read
+            });
+            const board=replay.match.board;
+            if(board.cup==='boss'){
+                expect(clashes[0]!.hazards).toEqual(board.hazards);
+                expect(clashes[0]!.hazards![0]).not.toBe(board.hazards[0]);
+            }
             if(end.cup==='boss')expect(frames.filter(f=>f.atMs>2000&&f.kind==='clash')
                 .map(({home,away,stage,dealt,hit,friendly})=>({home,away,stage,dealt,hit,friendly}))).toEqual(end.beats);
         }
     }
     expect(cups.size).toBe(5);expect(breaks).toBeGreaterThan(0);
 },30000);
+
+it('distinguishes an announced incident, a recurring repair and a completed remedy from a penalty',()=>{
+    const s=fresh(),p=s.campaign!;
+    const incident={job:'0-0',hazardId:'access',at:1,deadline:3,resolved:false};
+    p.incidents=[incident];
+    const cool=()=>isAccessoryUnlocked(s,c,'acc_cooling_patch');
+    expect(cool()).toBe(false);
+    p.incidents[0]={...incident,remedy:'hotfix',recurred:true};
+    expect(cool()).toBe(false);
+    p.incidents[0]={...incident,remedy:'penalty',resolved:true};
+    expect(cool()).toBe(false);
+    p.incidents[0]={...incident,remedy:'root',resolved:true};
+    expect(cool()).toBe(true);
+});
+
+it('replays every wardrobe milestone and every selector through the recorded 0.20 route',()=>{
+    const log=readFileSync(new URL('../../../harness/m7/0200/balance/wardrobe.json.gz',import.meta.url));
+    const {seed,commands}=JSON.parse(gunzipSync(log).toString()) as {seed:number;commands:Command[]};
+    const current=replayCommands(createInitialState(c,seed),commands.slice(0,1304),c);
+    const wardrobe=wardrobeView(current,c)!;
+    expect(wardrobe.unlockedAccessories).toEqual(universalAccessories);
+    expect(new Set(Object.values(wardrobe.unlockedOutfits).flat())).toEqual(new Set(outfitSeries));
+    expect(current.jobs.find(j=>j.id==='handover:12')).toMatchObject({status:'delivered',quality:91.65});
+    const changed=replayCommands(current,commands.slice(1304),c);
+    const gameOnly=(s:State)=>{
+        const {campaign:p,...state}=s;
+        const campaign={...p!},d=campaign.duty={...p!.duty!};
+        delete campaign.wardrobe;
+        delete d.academy;delete d.dragon;
+        return {...state,campaign};
+    };
+    expect(gameOnly(changed)).toStrictEqual(gameOnly(current));
+    expect(changed.campaign!.wardrobe!.accessories.qwen).toBeUndefined();
+    expect(changed.campaign!.wardrobe!.furnitureEra).toBe('agi');
+    expect(changed.campaign!.wardrobe!.vinylTrack).toBe('agi_pulse');
+    expect(replayCommands(createInitialState(c,seed),commands,c)).toStrictEqual(changed);
+},15000);

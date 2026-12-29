@@ -22,7 +22,7 @@ import {beginCareer,careerView,parseCareer,starTokens,type CareerCommand} from '
 import { initialCampaign,newRelation, cloneCampaign, effectiveVersion, parseCampaign, applyCampaign, tickCampaign, actorScene, studyRP, owns, clarifyChance, clarifyRoll, livingView } from './campaign.js';
 import { deadlineAfterWorkSlots } from './clock.js';
 import { balance, crisis, crisisWindow, earlyRelief, graceLength, liquidCash, moodAfterSleep, fatigueFactor } from './economy.js';
-import { eligible, applyEffects } from './events.js';
+import { eventTargets, matchesCard, applyEffects } from './events.js';
 import { engineVersion } from './version.js';
 import { estimateResources, scheduleWork, releaseSlot } from './city/scheduler.js';
 import { availability, restEligible } from './city/availability.js';
@@ -417,12 +417,12 @@ function step(original: State, input: unknown, c: Content, ownership:'borrowed'|
         else if (cmd.type === 'advance') {
             // Event rules only consider working jobs, in board order. Scan the
             // archive once per staffed shift, not once for every event card.
-            const working=s.absoluteSlot%4<2||s.overtime.length?candidates(s).filter(j=>j.status==='working'):[];
-            const cards:{card:Card;jobs:Job[]}[]=[];
+            const working=eventTargets(s,c,candidates(s));
+            const cards:{card:Card;jobs:typeof working}[]=[];
             // A probability roll is due iff at least one card is eligible.
             // On a miss the rest of the pure eligibility scan is immaterial.
             if(working.length)for(const source of c.events){
-                const jobs=working.filter(j=>eligible(s,c,source,j));
+                const jobs=working.filter(target=>matchesCard(s,c,source,target));
                 if(!jobs.length)continue;
                 if(!cards.length&&draw(s,'event')>=balance(c).eventChance)break;
                 const card=source.trigger==='bluewhale-cloud'&&s.campaign
@@ -439,7 +439,7 @@ function step(original: State, input: unknown, c: Content, ownership:'borrowed'|
                         break;
                     }
                 }
-                const job = chosen.jobs[Math.floor(draw(s, 'event') * chosen.jobs.length)]!;
+                const {job} = chosen.jobs[Math.floor(draw(s, 'event') * chosen.jobs.length)]!;
                 s.pending = { card: chosen.card.id, slot: s.absoluteSlot, job: job.id };
                 events.push({ type: 'PendingChoice', message: chosen.card.title });
             }

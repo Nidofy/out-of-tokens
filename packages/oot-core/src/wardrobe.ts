@@ -28,7 +28,8 @@ export function isOutfitUnlocked(s:State,c:Content,character:string,outfit:Outfi
         case 'astra_dragon':case 'astra_star':return character==='gpt';
         case 'career_pro':case 'career_agi':{
             const versions=c.versions.filter(v=>v.character===character).slice(1);
-            return (outfit==='career_pro'||p.chapter>=4)&&versions.some(v=>
+            const eligible=outfit==='career_pro'?versions:versions.slice(-1);
+            return (outfit==='career_pro'||p.chapter>=4)&&eligible.some(v=>
                 p.researchedVersions?.includes(v.id)||p.career?.gallery.versions.includes(v.id));
         }
         default:{
@@ -45,9 +46,11 @@ export function isAccessoryUnlocked(s:State,c:Content,accessory:UniversalAccesso
     switch(accessory){
         case 'acc_bluelight_glasses':return true;
         case 'acc_cat_headphones':return !!(p.wardrobeProgress?.acoustic||p.studio?.whiteNoise.length);
-        case 'acc_cooling_patch':return s.ledger.some(r=>
-            r.reason.startsWith('event:rate-limit:')&&r.amount<0||r.reason.startsWith('event:finale-event-0:'))||
-            p.incidents.some(i=>i.resolved&&!!i.remedy&&i.remedy!=='penalty');
+        case 'acc_cooling_patch':return p.incidents.some(i=>i.resolved&&!!i.remedy&&i.remedy!=='penalty')||
+            // Both queue choices can clear a 429. A pending card or an
+            // unfunded slot is not evidence that work actually resumed.
+            s.eventHistory.some(e=>(e.card==='rate-limit'||e.card==='finale-event-0')&&
+                s.resources.some(r=>r.job===e.job&&r.slot===e.slot&&r.units>0&&!r.automatic));
         case 'acc_duck_clip':return s.ledger.reduce((v,r)=>r.reason.startsWith('hazard:')?v+r.amount:v,0)>=400;
         case 'acc_champion_crown':return cups.some(id=>p.arena?.prizes.includes(id)||p.career?.gallery.trophies.includes(id));
         case 'acc_jade_mini_horn':return !!(p.duty.dragonChat||p.career?.gallery.jadeSpeakers?.length)||affinity(5);

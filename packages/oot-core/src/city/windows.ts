@@ -29,18 +29,24 @@ export function allocate(queue:RivalProject[],slot:number,cap:number){
     return {used:cap-left,heads};
 }
 
-// One queue copy per possible award time. It advances through gaps as well as
-// proposal windows. A later window never consumes the same work a second time.
+// A candidate award is not in the queue yet. Every award time sees the
+// same existing commitments, so run that schedule once, lazily through gaps.
+// Compare the individual proposal windows against those immutable slot loads.
 export function peak(queue:RivalProject[],now:number,from:number,last:number,job:Template,capacity:number,wp:number[]){
     let scheduledWP=0,heads=0,start=from,phase=0,firstScheduledWP=0;
+    if(last<from||queue.every(q=>!q.remainingWork||q.dueSlot<=from)){
+        if(last>=from)for(let i=1;i<wp.length;i++)if(wp[i]!>wp[phase]!)phase=i;
+        return {scheduledWP,start,phase,heads,firstScheduledWP};
+    }
+    const tasks=queue.map(q=>({...q})).sort(priority);
+    const loads:ReturnType<typeof allocate>[]=[];
     for(let award=from;award<=last;award++){
-        const tasks=queue.map(q=>({...q})).sort(priority);
         let s=now;
         for(const w of windows(job,award,wp.length)){
             let used=0;
             for(;s<w.dueSlot;s++){
                 if(s%4>=2)continue;
-                const load=allocate(tasks,s,capacity);
+                const load=loads[s-now]??=allocate(tasks,s,capacity);
                 if(s>=w.phaseStart){
                     used+=load.used;
                     heads=Math.max(heads,load.heads);
