@@ -343,9 +343,10 @@ await browserLab(async lab=>{
             await dock(p,3);
             await p.locator('[data-tab-id=album]').click();
             await p.locator('.ui4-manga-pin').first().waitFor();
-            assert.equal(await p.locator('.ui4-manga-pin').count(),12);
+            // The original 12 strips and 15 new signature stories are one album in UI 5.
+            assert.equal(await p.locator('.ui4-manga-pin').count(),27);
             assert.equal(await p.locator('.ui4-manga-pin[data-seen=true]').count(),0);
-            assert.match(await p.locator('[data-journal-tab=album]').innerText(),/\b0\/12\b/);
+            assert.match(await p.locator('[data-journal-tab=album]').innerText(),/\b0\/27\b/);
         };
         const closeComic=async()=>{
             await p.locator('.ui3-manga-overlay[open]').waitFor();
@@ -367,7 +368,7 @@ await browserLab(async lab=>{
         await closeComic();
         await p.locator('.stage-hub-close').click();
         await album();
-        record.seen='0/12';
+        record.seen='0/27';
         await check();
     });
     await run('15-production',start('cloud'),{still:false},async({p,check,record,g})=>{

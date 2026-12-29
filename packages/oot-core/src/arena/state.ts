@@ -232,7 +232,7 @@ export function arenaView(s:State,c:Content){
     const info=scout(s,a).public;
     const active=a.active?.match,recent=a.history.at(-1);
     return {info,rating:a.ratingBT,entries:a.entries,prizes:[...a.prizes],stars:a.stars,best:{...a.best},album:copyTree({...p.career.gallery.album,...a.album}),
-        clashFrames:recent&&!active?arenaClashFrames(recent):[],
+        clashFrames:recent&&!active?copyTree(arenaClashFrames(recent)):[],
         history:copyTree(a.history),halftime:active?copyTree(active):null,
         moves:active?options(active):[],
         roster:players(s,c),cash:mondayCash(s,c),

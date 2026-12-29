@@ -29,7 +29,6 @@ import type {DraftTeam,JobFilter} from './commission-workbench.js';
 import {
  OfficeDragGhostOverlay,
  registerOfficeDragContext,
- registerOfficeDragKernel,
  DeskTrinketHotspots,
  subscribeWorkshopDecorTap,
  triggerWorkstationSitBounce
@@ -746,7 +745,7 @@ export function AlphaApp(){
    preferredTrack:resolveEffectiveVinylTrack(view),
    metroOpen:metro
   });
- },[view.absoluteSlot,view.liquidCash,view.crisisSince,view.possibleStops.length,metro,still,ui5WardrobeRev]);
+ },[view.absoluteSlot,view.liquidCash,view.crisisSince,view.possibleStops.length,metro,still,ui5WardrobeRev,view.wardrobe?.vinylTrack]);
  useEffect(()=>()=>stopStudioBgm(),[]);
  useEffect(()=>subscribeWorkshopDecorTap(decorId=>{
   if(decorId==='decor-vinyl_player'){
@@ -1171,7 +1170,6 @@ export function AlphaApp(){
  const stableRequestSuggestions=useCallback((id:string,draft:Draft)=>appCbRef.current.game.requestSuggestions(id,draft),[]);
 
  useEffect(()=>{
-  registerOfficeDragKernel(game.session);
   registerOfficeDragContext(view,(droppedActorId,target)=>{
    const actorObj=view.actors.find(a=>a.id===droppedActorId);
    if(!actorObj||locked)return;
@@ -1217,9 +1215,9 @@ export function AlphaApp(){
      setPanel('jobs');
     }
    }
-  });
+  },game.session);
   return()=>registerOfficeDragContext(view,null);
- },[view,locked,jobId,panel,cityView]);
+ },[view,locked,jobId,panel,cityView,game.session]);
 
  const appCbRef=useRef({openOffice,openDirectActor,openSavesModal,openMapModal,setJobId,setHud,setLocationsOpen,setOffscreen,cameraDispatch,closeLocations,stepZoom,resetCamera,setTrackedJobId,setPanel,setJobFilter,setStudioTab,handleReplyChat,handleTeaBreak,dismissBark,updatePanel,setMapOpen,setSaves,setRadialActorId,fx,unlockAudio,send,readThreadIds,uiStore,game,clearTransientState,markThreadRead});
  appCbRef.current={openOffice,openDirectActor,openSavesModal,openMapModal,setJobId,setHud,setLocationsOpen,setOffscreen,cameraDispatch,closeLocations,stepZoom,resetCamera,setTrackedJobId,setPanel,setJobFilter,setStudioTab,handleReplyChat,handleTeaBreak,dismissBark,updatePanel,setMapOpen,setSaves,setRadialActorId,fx,unlockAudio,send,readThreadIds,uiStore,game,clearTransientState,markThreadRead};

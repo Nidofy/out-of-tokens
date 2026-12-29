@@ -214,6 +214,20 @@ it('honours the actual 0.19.1 bidding deadline when changing to consecutive M7 w
     }
 },15000);
 
+it('D-3 isolates the displayed tactic and nested trial from the archived replay',()=>{
+    const {state}=sample('bridge-sun'),a=arenaView(state,c)!;
+    const next=go(state,{type:'arena',action:'play',id:a.halftime!.id,move:a.moves[0]!.move});
+    const before=JSON.stringify(next);
+    const frames=arenaView(next,c)!.clashFrames;
+    const tactic=frames.find(f=>f.kind==='tactic')!;
+    const trial=frames.find(f=>f.trial)!.trial!;
+    expect(tactic.move).toBe(a.moves[0]!.move);
+    Object.assign(tactic,{move:'changed'});
+    Object.assign(trial,{points:-999});
+    expect(JSON.stringify(next)).toBe(before);
+    expect(arenaView(next,c)!.clashFrames).not.toEqual(frames);
+});
+
 it('projects all five cups and every move from recorded beats with no invented score changes',()=>{
     const cups=new Set<string>();let breaks=0;
     for(const key of ['bridge-sun','bridge-gale','soccer-press','tron-corner','tactics-swap','boss-partners']){

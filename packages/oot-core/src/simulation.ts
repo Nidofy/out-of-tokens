@@ -15,7 +15,7 @@ import {observeFallback,respondFallback,chapterOffers} from './chapter-goal.js';
 import { demoTitles } from './period-preview.js';
 import { mix, xorshift32 } from './city/rng.js';
 import {activeJob as active,assessmentOf,beginReceipt,type ReceiptStep} from './receipt.js';
-import { cloneJob, copyTree, orderReplayFields, publicCampaign, publicCatalog, publicJob, publicSkills } from './city/clone.js';
+import { cloneJob, copyTree, orderedWardrobe, orderReplayFields, publicCampaign, publicCatalog, publicJob, publicSkills } from './city/clone.js';
 import { parseCity } from './city/preview.js';
 import {parseOffice,applyOffice,reserveOffice,reserveClarification,officeView} from './office.js';
 import {beginCareer,careerView,parseCareer,starTokens,type CareerCommand} from './career.js';
@@ -388,6 +388,8 @@ function step(original: State, input: unknown, c: Content, ownership:'borrowed'|
             if(cmd.type==='staff')applyStaff(next,c,cmd);
             else applyOffice(next,c,cmd);
             if(cmd.action==='outfit')observeWorkshop(next,id=>actorScene(next,next.actors.find(a=>a.id===id)!)==='workshop');
+            // Cosmetic commands bypass the normal clone and replay ordering paths.
+            next.campaign!.wardrobe=orderedWardrobe(next.campaign!.wardrobe!);
             return done(next,[{type:'CommandApplied',message:cmd.action}]);
         }
         if(ownership==='exclusive'&&original.campaign)orderReplayFields(original.campaign);

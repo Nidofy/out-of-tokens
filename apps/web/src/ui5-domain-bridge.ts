@@ -1,6 +1,10 @@
 import {useEffect, useState} from 'preact/hooks';
-import type {Command, Cup} from 'oot-core';
-import type {GameView} from 'oot-platform';
+import {furnitureEras, outfitSeries, universalAccessories} from 'oot-core';
+import type {
+ ArenaClashFrame as KernelClashFrame, Command, Cup, FurnitureEraTheme, OutfitSeriesId,
+ SpatialSynergyPreview as KernelSpatialSynergyPreview, StudioWardrobeState as KernelWardrobe, UniversalAccessoryId
+} from 'oot-core';
+import type {GameSession, GameView} from 'oot-platform';
 import {isFlagshipVersion} from './art/portrait-resolver.js';
 import {
  UI5_WARDROBE_FLAVOR,
@@ -9,51 +13,14 @@ import {
  normalizeSoulOutfitId
 } from './narrative/ui5-soul-pack.js';
 
-/**
- * Authoritative 0.20.0 kernel ids (`oot-core/src/model.ts:107-121`), mirrored locally so the web
- * bundle keeps compiling and testing against the 0.19.1 kernel packages until core-0.20.0 lands.
- * Legacy UI 5.0 web ids are accepted at runtime through the soul-pack alias tables.
- */
-export const OUTFIT_SERIES_IDS = [
- 'base',
- 'academy',
- 'astra_dragon',
- 'astra_star',
- 'career_pro',
- 'career_agi',
- 'season_spring',
- 'season_summer',
- 'season_autumn',
- 'season_winter'
-] as const;
-export type OutfitSeriesId = (typeof OUTFIT_SERIES_IDS)[number];
-export const SEASON_OUTFIT_IDS = ['season_spring', 'season_summer', 'season_autumn', 'season_winter'] as const;
-
-export const UNIVERSAL_ACCESSORY_IDS = [
- 'acc_bluelight_glasses',
- 'acc_cat_headphones',
- 'acc_cooling_patch',
- 'acc_duck_clip',
- 'acc_champion_crown',
- 'acc_jade_mini_horn',
- 'acc_coffee_beret',
- 'acc_star_monocle',
- 'acc_sakura_pin',
- 'acc_clover_sprout',
- 'acc_sleep_mask',
- 'acc_brass_badge',
- 'acc_halo_ring',
- 'acc_pixel_shades',
- 'acc_winter_earmuffs',
- 'acc_cat_paw_pin'
-] as const;
-export type UniversalAccessoryId = (typeof UNIVERSAL_ACCESSORY_IDS)[number];
-
-export const FURNITURE_ERA_THEMES = ['auto', 'garage', 'studio', 'agi'] as const;
-export type FurnitureEraTheme = (typeof FURNITURE_ERA_THEMES)[number];
-
-export const VINYL_TRACK_IDS = ['auto', 'daylight_lofi', 'jade_canal', 'midnight_rhodes', 'agi_pulse'] as const;
-export type VinylTrackId = (typeof VINYL_TRACK_IDS)[number];
+export type {OutfitSeriesId, UniversalAccessoryId, FurnitureEraTheme};
+export const OUTFIT_SERIES_IDS = outfitSeries;
+export const SEASON_OUTFIT_IDS = ['season_spring', 'season_summer', 'season_autumn', 'season_winter'] as const satisfies readonly OutfitSeriesId[];
+export const UNIVERSAL_ACCESSORY_IDS = universalAccessories;
+export const FURNITURE_ERA_THEMES = furnitureEras;
+export type VinylTrackId = KernelWardrobe['vinylTrack'];
+// Display order in the record drawer.
+export const VINYL_TRACK_IDS = ['auto', 'daylight_lofi', 'jade_canal', 'midnight_rhodes', 'agi_pulse'] as const satisfies readonly VinylTrackId[];
 
 export function normalizeOutfitSeriesId(id: string): OutfitSeriesId | null {
  return normalizeSoulOutfitId(id);
@@ -73,16 +40,6 @@ export interface StudioWardrobeState {
  vinylTrack: VinylTrackId;
 }
 
-/** 0.20.0 `wardrobeView()` projection (`wardrobe.ts:74-80`): state plus embedded unlock tables. */
-export interface KernelWardrobeView {
- outfits?: Record<string, string>;
- accessories?: Record<string, string | null>;
- furnitureEra?: FurnitureEraTheme;
- vinylTrack?: string;
- unlockedOutfits?: Record<string, readonly string[]>;
- unlockedAccessories?: readonly string[];
-}
-
 export interface SpatialSynergyPreview {
  targetSlot: string;
  partnerActorId?: string;
@@ -93,25 +50,7 @@ export interface SpatialSynergyPreview {
  labelEn: string;
 }
 
-/** 0.20.0 `SpatialSynergyPreview` (`spatial.ts:6-24`), returned by `GameSession.previewSpatialSynergy`. */
-export interface KernelSpatialEffect {
- kind: 'pair' | 'whitenoise' | 'thermal';
- sourceSlot: string;
- partnerId?: string;
- metric: 'efficiency' | 'electricity';
- multiplier: number;
-}
-export interface KernelSpatialSynergyPreview {
- actorId: string;
- targetSlot: string;
- legal: boolean;
- error?: string;
- active: boolean;
- effects: readonly KernelSpatialEffect[];
- efficiency: number;
- stress: number;
- electricityMultiplier: number;
-}
+export type SpatialSession = Pick<GameSession, 'previewSpatialSynergy'>;
 
 export interface ArenaClashFrame {
  tickMs: number;
@@ -121,39 +60,6 @@ export interface ArenaClashFrame {
  damageOrScoreDelta?: number;
  badgeZh?: string;
  badgeEn?: string;
-}
-
-/** 0.20.0 `ArenaClashFrame` (`arena/clash.ts:3-22`), exposed as `view.arena.clashFrames`. */
-export interface KernelClashFrame {
- atMs: number;
- cup: string;
- kind: 'opening' | 'clash' | 'tactic' | 'armorBreak' | 'finish';
- home: number;
- away: number;
- homeDelta: number;
- awayDelta: number;
- stage?: 1 | 2;
- won?: boolean;
- draw?: boolean;
-}
-
-export type Ui5WardrobeCommand =
- | {type: 'staff'; action: 'outfit'; character: string; outfit: OutfitSeriesId}
- | {type: 'staff'; action: 'accessory'; character: string; accessory: UniversalAccessoryId | null}
- | {type: 'office'; action: 'decorTheme'; era: FurnitureEraTheme; vinylTrack: VinylTrackId};
-
-export interface Ui5ExtendedCampaignView {
- wardrobe?: KernelWardrobeView;
-}
-
-export interface Ui5ExtendedGameView extends GameView {
- wardrobe?: KernelWardrobeView;
- unlockedOutfits?: Record<string, readonly string[]>;
- unlockedAccessories?: readonly string[];
- previewSpatialSynergy?: (actorId: string, targetSlot: string) => SpatialSynergyPreview[];
- arenaReport?: {
-  clashFrames?: readonly ArenaClashFrame[];
- };
 }
 
 export interface AccessoryMeta {
@@ -231,12 +137,12 @@ export const SHIPPED_ACADEMY_ACTORS: ReadonlySet<string> = new Set(['claude', 'q
  */
 interface SessionOverlayStore {
  revision: number;
- bySession: Map<string, StudioWardrobeState>;
+ byView: WeakMap<GameView, StudioWardrobeState>;
 }
 
 const overlayStore: SessionOverlayStore = {
  revision: 0,
- bySession: new Map()
+ byView: new WeakMap()
 };
 
 const listeners = new Set<() => void>();
@@ -260,19 +166,12 @@ export function useUi5WardrobeRevision(): number {
 }
 
 export function resetUi5WardrobeOverlayForTest(): void {
- overlayStore.bySession.clear();
+ overlayStore.byView = new WeakMap();
  notifyOverlayChanged();
 }
 
-function sessionKeyForView(view: GameView): string {
- const seed = (view as unknown as {seed?: number}).seed ?? 0;
- const runs = (view as unknown as {runs?: number}).runs ?? 0;
- return `${seed}:${runs}`;
-}
-
 function ensureOverlayForView(view: GameView): StudioWardrobeState {
- const key = sessionKeyForView(view);
- let entry = overlayStore.bySession.get(key);
+ let entry = overlayStore.byView.get(view);
  if (!entry) {
   entry = {
    outfits: {},
@@ -280,40 +179,17 @@ function ensureOverlayForView(view: GameView): StudioWardrobeState {
    furnitureEra: 'auto',
    vinylTrack: 'auto'
   };
-  overlayStore.bySession.set(key, entry);
+  overlayStore.byView.set(view, entry);
  }
  return entry;
 }
 
-/** C-5: 0.20.0 puts the wardrobe projection on the view; older drafts nested it in `campaign`. */
-export function readKernelWardrobe(view: GameView | null | undefined): KernelWardrobeView | null {
- if (!view) return null;
- const root = (view as Ui5ExtendedGameView).wardrobe;
- if (root && typeof root === 'object') return root;
- const camp = view.campaign as unknown as Ui5ExtendedCampaignView | undefined;
- return camp?.wardrobe && typeof camp.wardrobe === 'object' ? camp.wardrobe : null;
+export function readKernelWardrobe(view: GameView | null | undefined): GameView['wardrobe'] {
+ return view?.wardrobe ?? null;
 }
 
 export function hasNativeUi5WardrobeKernel(view: GameView | null | undefined): boolean {
  return readKernelWardrobe(view) !== null;
-}
-
-function kernelUnlockedOutfits(view: GameView, characterId: string): OutfitSeriesId[] | null {
- const list = readKernelWardrobe(view)?.unlockedOutfits?.[characterId] ?? (view as Ui5ExtendedGameView).unlockedOutfits?.[characterId];
- if (!list) return null;
- return list.flatMap(id => {
-  const n = normalizeOutfitSeriesId(id);
-  return n ? [n] : [];
- });
-}
-
-function kernelUnlockedAccessories(view: GameView): UniversalAccessoryId[] | null {
- const list = readKernelWardrobe(view)?.unlockedAccessories ?? (view as Ui5ExtendedGameView).unlockedAccessories;
- if (!list) return null;
- return list.flatMap(id => {
-  const n = normalizeAccessoryId(id);
-  return n ? [n] : [];
- });
 }
 
 export function extractEarnedTrophies(view: GameView): {
@@ -345,8 +221,7 @@ function experiencedSeason(view: GameView, season: number): boolean {
 }
 
 export function isOutfitUnlocked(view: GameView, characterId: string, series: OutfitSeriesId): boolean {
- const kernelList = kernelUnlockedOutfits(view, characterId);
- if (kernelList) return kernelList.includes(series);
+ if (view.wardrobe) return view.wardrobe.unlockedOutfits[characterId]?.includes(series) ?? false;
  switch (series) {
   case 'base':
    return true;
@@ -378,8 +253,7 @@ export function listUnlockedOutfits(view: GameView, characterId: string): Outfit
 }
 
 export function isAccessoryUnlocked(view: GameView, accessoryId: UniversalAccessoryId): boolean {
- const kernelList = kernelUnlockedAccessories(view);
- if (kernelList) return kernelList.includes(accessoryId);
+ if (view.wardrobe) return view.wardrobe.unlockedAccessories.includes(accessoryId);
 
  // 0.19.1 fallback, mirrored from `wardrobe.ts:41-72` using the fields the older view exposes.
  const camp = view.campaign;
@@ -390,8 +264,7 @@ export function isAccessoryUnlocked(view: GameView, accessoryId: UniversalAccess
  const giftedMap: Record<string, readonly string[]> = view.living?.gifted ?? {};
  const giftedCount = Object.values(giftedMap).reduce((sum, arr) => sum + (arr?.length ?? 0), 0);
  const unlockedDuoCount = view.living?.duos?.filter(d => d.unlocked).length ?? 0;
- const crisesCount = Array.isArray(view.crises) ? view.crises.length : typeof view.crises === 'number' ? view.crises : 0;
- const ledger = (view as unknown as {ledger?: readonly {reason: string; amount: number}[]}).ledger ?? [];
+ const {crises: crisesCount, ledger} = view;
  const trophies = extractEarnedTrophies(view);
 
  switch (accessoryId) {
@@ -418,7 +291,7 @@ export function isAccessoryUnlocked(view: GameView, accessoryId: UniversalAccess
    return (view.overtime?.length ?? 0) > 0;
   case 'acc_brass_badge':
    return view.jobs.some(
-    j => j.status === 'delivered' && ((j as unknown as {quality?: number}).quality ?? 0) >= 90 && j.handover?.kind === 'legacy'
+    j => j.status === 'delivered' && j.quality >= 90 && j.handover?.kind === 'legacy'
    );
   case 'acc_halo_ring':
    return chapter >= 2 && (camp?.incidents?.length ?? 0) === 0;
@@ -521,8 +394,7 @@ export async function dispatchWardrobeOutfit(
  if (!series || !isOutfitUnlocked(view, character, series)) return false;
 
  if (hasNativeUi5WardrobeKernel(view)) {
-  const cmd: Ui5WardrobeCommand = {type: 'staff', action: 'outfit', character, outfit: series};
-  return send(cmd as unknown as Command);
+  return send({type: 'staff', action: 'outfit', character, outfit: series});
  }
 
  const overlay = ensureOverlayForView(view);
@@ -557,8 +429,7 @@ export async function dispatchWardrobeAccessory(
  if (accessory !== null && (!acc || !isAccessoryUnlocked(view, acc))) return false;
 
  if (hasNativeUi5WardrobeKernel(view)) {
-  const cmd: Ui5WardrobeCommand = {type: 'staff', action: 'accessory', character, accessory: acc};
-  return send(cmd as unknown as Command);
+  return send({type: 'staff', action: 'accessory', character, accessory: acc});
  }
 
  const overlay = ensureOverlayForView(view);
@@ -578,8 +449,7 @@ export async function dispatchDecorTheme(
  const vinylTrack = (patch.vinylTrack !== undefined ? normalizeVinylTrackId(patch.vinylTrack) : null) ?? cur.vinylTrack;
 
  if (hasNativeUi5WardrobeKernel(view)) {
-  const cmd: Ui5WardrobeCommand = {type: 'office', action: 'decorTheme', era, vinylTrack};
-  return send(cmd as unknown as Command);
+  return send({type: 'office', action: 'decorTheme', era, vinylTrack});
  }
 
  const overlay = ensureOverlayForView(view);
@@ -628,41 +498,14 @@ export function adaptKernelSynergy(p: KernelSpatialSynergyPreview): SpatialSyner
  });
 }
 
-function isKernelSynergyPreview(raw: unknown): raw is KernelSpatialSynergyPreview {
- return (
-  !!raw &&
-  typeof raw === 'object' &&
-  typeof (raw as {legal?: unknown}).legal === 'boolean' &&
-  Array.isArray((raw as {effects?: unknown}).effects)
- );
-}
-
-/** Calls `session.previewSpatialSynergy(actorId, slot)` when the 0.20.0 session provides it. */
-export function previewKernelSynergy(kernel: unknown, actorId: string, targetSlot: string): SpatialSynergyPreview[] | null {
- if (!kernel || typeof kernel !== 'object') return null;
- const fn = (kernel as {previewSpatialSynergy?: unknown}).previewSpatialSynergy;
- if (typeof fn !== 'function') return null;
- try {
-  const raw: unknown = fn.call(kernel, actorId, targetSlot);
-  return isKernelSynergyPreview(raw) ? adaptKernelSynergy(raw) : null;
- } catch {
-  return null;
- }
-}
-
 export function previewDeskSpatialSynergy(
  view: GameView,
  actorId: string,
  targetSlot: string,
  candidatePartnerIds?: readonly string[],
- kernel?: unknown
+ kernel?: SpatialSession
 ): SpatialSynergyPreview[] {
- const fromKernel = previewKernelSynergy(kernel, actorId, targetSlot);
- if (fromKernel) return fromKernel;
- const ext = view as Ui5ExtendedGameView;
- if (typeof ext.previewSpatialSynergy === 'function') {
-  return ext.previewSpatialSynergy(actorId, targetSlot);
- }
+ if (kernel) return adaptKernelSynergy(kernel.previewSpatialSynergy(actorId, targetSlot));
 
  const office = view.office;
  if (!office || !targetSlot.startsWith('work-')) return [];
@@ -770,9 +613,7 @@ export function adaptClashFrame(f: KernelClashFrame, leadActorId?: string): Aren
 
 /** Reads `view.arena.clashFrames` (0.20.0) when they belong to the replay being shown. */
 export function adaptKernelClashFrames(view: GameView, matchId?: string, leadActorId?: string): ArenaClashFrame[] | null {
- const arena = (view as unknown as {
-  arena?: {clashFrames?: readonly KernelClashFrame[]; history?: readonly {match?: {id?: string}}[]} | null;
- }).arena;
+ const arena = view.arena;
  const frames = arena?.clashFrames;
  if (!frames?.length) return null;
  const last = arena?.history?.at(-1);

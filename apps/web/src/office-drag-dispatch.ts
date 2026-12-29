@@ -9,6 +9,7 @@ import {buildTipText} from './tooltip-copy.js';
 import {names} from './presentation.js';
 import {
  previewDeskSpatialSynergy,
+ type SpatialSession,
  type SpatialSynergyPreview
 } from './ui5-domain-bridge.js';
 
@@ -40,8 +41,7 @@ export type DropActorHandler = (
 
 let workstationAnchors: WorkstationScreenAnchor[] = [];
 let latestDragView: GameView | null = null;
-/** 0.20.0 `GameSession` (exposes `previewSpatialSynergy`); `null` on the 0.19.1 kernel. */
-let latestDragKernel: unknown = null;
+let latestDragKernel: SpatialSession | undefined;
 let dropHandler: DropActorHandler | null = null;
 let activeDrag: ActiveActorDragState | null = null;
 const dragListeners = new Set<(state: ActiveActorDragState | null) => void>();
@@ -95,11 +95,6 @@ export function subscribeWorkstationAnchors(fn: (next: readonly WorkstationScree
  };
 }
 
-/** 0.20.0: lets the drag preview call `session.previewSpatialSynergy` (kernel-authoritative numbers). */
-export function registerOfficeDragKernel(kernel: unknown): void {
- latestDragKernel = kernel ?? null;
-}
-
 /**
  * UI 5.0 soul pack: hover / focus hotspots over each pinned teammate's desk trinket, exposing the
  * bilingual museum plaque and the owner's first-person quip through the shared `data-tip` system.
@@ -146,9 +141,11 @@ export function readWorkstationScreenAnchors(): readonly WorkstationScreenAnchor
 
 export function registerOfficeDragContext(
  view: GameView,
- onDrop: DropActorHandler | null
+ ...binding: [onDrop: DropActorHandler, session: SpatialSession] | [onDrop: null]
 ): void {
- latestDragView = view;
+ const [onDrop, session] = binding;
+ latestDragView = onDrop ? view : null;
+ latestDragKernel = session;
  dropHandler = onDrop;
 }
 

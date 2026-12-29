@@ -3,6 +3,7 @@ import {gridFor,isLiquid} from './studio.js';
 import {officeSlots,stationDetail} from './office.js';
 import {activeDemos} from './city/model.js';
 import {scheduleWork} from './city/scheduler.js';
+import {forecastDraft} from './city/clone.js';
 
 export interface SpatialEffect {
     readonly kind:'pair'|'whitenoise'|'thermal';
@@ -73,8 +74,8 @@ export function previewSpatialSynergy(s:State,c:Content,actorId:string,targetSlo
     if(Object.entries(o.reservations).some(([id,r])=>id!==actorId&&r.item===item.id))return blocked('SLOT_OCCUPIED');
     const current=o.reservations[actorId];
     if(current&&(current.zone!=='work'||current.until!==undefined))return blocked('ACTOR_BUSY');
-    const reservations={...o.reservations,[actorId]:{item:item.id,seat:0,job:current?.job??'',zone:'work' as const}};
-    const draft={...s,campaign:{...p,office:{...o,reservations}}};
+    const draft=forecastDraft(s);
+    draft.campaign!.office!.reservations[actorId]={item:item.id,seat:0,job:current?.job??'',zone:'work'};
     return project(draft,c,actorId,targetSlot,current?scheduleWork(draft,c):undefined);
 }
 

@@ -3,7 +3,7 @@ import type {ArenaReplay} from 'oot-core';
 import type {GameView} from 'oot-platform';
 import {callSign} from '../career.js';
 import {GameGlyph} from '../game-glyphs.js';
-import {adaptKernelClashFrames, type ArenaClashFrame, type Ui5ExtendedGameView} from '../ui5-domain-bridge.js';
+import {adaptKernelClashFrames, type ArenaClashFrame} from '../ui5-domain-bridge.js';
 import {outcome, rivalName, tacticName, title, type T} from './copy.js';
 import {Token, portrait} from './look.js';
 
@@ -81,10 +81,8 @@ export function LiveDangoClash({
  onComplete?: () => void;
  onSkip?: () => void;
 }) {
- const extView = view as Ui5ExtendedGameView;
  const frames =
   adaptKernelClashFrames(view, r.match.id, r.match.team.players[0]?.id) ??
-  extView.arenaReport?.clashFrames ??
   deriveArenaClashFrames(r);
  const [speed, setSpeed] = useState<1 | 2>(1);
  const [elapsedMs, setElapsedMs] = useState(still ? LIVE_CLASH_DURATION_MS : 0);

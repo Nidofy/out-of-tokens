@@ -6,13 +6,15 @@ import {inflateRawSync,crc32} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
-import {tools} from './package-inputs.mjs';
+import {tools,product,browserFiles,targetFile} from './package-inputs.mjs';
+import {exampleNames} from './release-examples.mjs';
+import {hash} from '../../packages/oot-persistence/dist/index.js';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 
 export function verifyPackage(dir){
     const root=resolve(dir);
     const note=readFileSync(join(root,'SHA256SUMS.txt'),'utf8');
-    const match=/^([a-f0-9]{64})  (Out-of-Tokens-0\.19\.1-web(?:-preview)?)\.zip\r?\n$/.exec(note);
+    const match=/^([a-f0-9]{64})  (Out-of-Tokens-0\.20\.0-web(?:-preview)?)\.zip\r?\n$/.exec(note);
     assert(match,'Missing package checksum');
     const [,expected,name]=match;
     const zip=readFileSync(join(root,name+'.zip'));
@@ -24,9 +26,14 @@ export function verifyPackage(dir){
     }).map(item=>relative(folder,join(item.parentPath,item.name)).replaceAll('\\','/')).sort();
     const declared=JSON.parse(readFileSync(join(folder,'manifest.json'),'utf8'));
     assert.deepEqual([...Object.keys(declared.files),'manifest.json'].sort(),files);
-    assert.equal(declared.engineVersion,'0.19.1');
+    assert.equal(declared.engineVersion,'0.20.0');
     assert.equal(declared.contentVersion,'m7-seasons');
-    const target=JSON.parse(readFileSync(new URL('../../harness/m7/0191/release-target.json',import.meta.url),'utf8'));
+    const repo=resolve(import.meta.dirname,'../..');
+    const target=JSON.parse(readFileSync(join(repo,targetFile),'utf8'));
+    assert.equal(target.browserHash,sha(JSON.stringify(browserFiles.map(f=>[f,sha(readFileSync(join(repo,f)))]))));
+    assert.deepEqual(declared.examples.map(e=>e.file),exampleNames.map(k=>'examples/'+k+'.json'));
+    assert.deepEqual(files.filter(f=>f.startsWith('examples/')),declared.examples.map(e=>e.file).sort());
+    assert.equal(hash(declared.examples.map(e=>[e,declared.files[e.file]])),target.examplesHash);
     for(const [key,value] of Object.entries(target))assert.equal(declared[key],value,key);
     const preview=name.endsWith('-preview');
     assert.equal(declared.distribution,preview?'preview':'local-web');
@@ -39,13 +46,14 @@ export function verifyPackage(dir){
         const latest=git('rev-list','-1','HEAD','--',...tools);
         assert.match(latest,/^[a-f0-9]{40}$/);
         assert.equal(declared.packagerCommit,latest,'WRONG_PACKAGER_SOURCE');
-        git('merge-base','--is-ancestor',target.sourceCommit,latest);
-        git('diff','--quiet',latest,'--',...tools);
+        assert.equal(latest,target.sourceCommit);
+        git('diff','--quiet',latest,'--',...product);
+        git('diff','--quiet','HEAD','--',targetFile,...browserFiles);
     }
     const inventory=[],sizes=new Map();
     let offline;
     const web=files.filter(f=>f.startsWith('web/'));
-    assert.equal(web.length,769);
+    assert.equal(web.length,target.webFiles);
     // Only the exact closed inventory is read from disk. No extraction.
     const u16=offset=>zip.readUInt16LE(offset),u32=offset=>zip.readUInt32LE(offset);
     const end=zip.length-22;
@@ -106,13 +114,23 @@ export function verifyPackage(dir){
     assert.ok(target.coreBytes<=6200000&&target.worstWarm<=4500000);
     assert.deepEqual(offline.tiers.ON_DEMAND_PACKS.filter(f=>f.startsWith('art/ui4/')).sort(),
         ['art/ui4/catalog.json','art/ui4/world-silicon-metro-map.webp']);
+    const ui5=web.filter(f=>f.startsWith('web/art/ui5/'));
+    assert.equal(ui5.length,653);
+    assert.equal(ui5.length,declared.ui5Files);
+    assert.deepEqual(offline.tiers.ON_DEMAND_PACKS.filter(f=>f.startsWith('art/ui5/')).map(f=>'web/'+f).sort(),ui5);
+    assert.deepEqual([...offline.tiers.CORE,...offline.tiers.WARM_DEFERRED,...offline.tiers.ON_DEMAND_PACKS].sort(),offline.assets.toSorted());
+    const art=JSON.parse(readFileSync(join(folder,'notices/m7-art.json'))).ui5;
+    assert.equal(art.sourceCommit,declared.sourceCommit);
+    assert.deepEqual(Object.keys(art.batches),[21,22,23,24,25].map(n=>'art/art-batch-'+n+'/manifest.json'));
+    assert.deepEqual([...Object.values(art.batches).flatMap(b=>b.assets),...Object.keys(art.catalogs)].sort(),ui5);
+    for(const [path,digest] of Object.entries(art.catalogs))assert.equal(digest,declared.files[path]);
     const hashes=new Map(inventory);
     const cacheKey='oot-alpha-'+sha(offline.assets.map(f=>f+hashes.get(f)).join('|')).slice(0,12);
     assert.equal(cacheKey,offline.key);
     assert.equal(cacheKey,target.cacheKey);
     assert.equal(sha(readFileSync(join(folder,'start.mjs'))),sha(readFileSync(join(import.meta.dirname,'start.mjs'))));
     const check=execFileSync(process.execPath,[join(folder,'start.mjs'),'--check'],{encoding:'utf8',windowsHide:true}).trim();
-    assert.match(check,/0\.19\.1 m7-seasons 769 Web files verified/);
+    assert.equal(check,'0.20.0 m7-seasons '+web.length+' Web files verified, '+(files.length-1)+' manifest entries verified');
     return {name,product:declared.sourceCommit,packagerCommit:declared.packagerCommit,
         cacheKey,webHash,zipSHA256:expected,zipBytes:zip.length,
         entries:files.length,expanded,webFiles:web.length,checked:files.length,differences:0,check};

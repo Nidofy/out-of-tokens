@@ -3,9 +3,11 @@
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {readFileSync} from 'node:fs';
-import {browserLab,manifest,out,row,tab,store,assertLayout,slots,c} from './lab.mjs';
+import {browserLab,manifest,out,row,tab,store,assertLayout,waitForAutosave,c} from './lab.mjs';
 import {hash,restore} from '../../packages/oot-persistence/dist/index.js';
 import {dispatchCommand} from '../../packages/oot-core/dist/index.js';
+import {moves} from './release-examples.mjs';
+import {verifyPackage} from './verify-package.mjs';
 
 export async function stillBounds(page){
     await page.evaluate(()=>document.fonts.ready);
@@ -30,10 +32,12 @@ export const fits=frames=>frames.every(f=>f.labels.every(label=>Math.min(label.m
 if(process.argv[1]===import.meta.filename){
     const folder=process.argv[2];
     assert(folder,'Usage: node scripts/m7/panel-bounds.mjs RELEASE_FOLDER');
-    const examples=join(folder,'Out-of-Tokens-0.19.1-web/examples');
-    const moves={'bridge-sun':'strip','bridge-gale':'guard','soccer-press':'wing','tron-corner':'edge','tactics-swap':'switch','boss-partners':'combo'};
+    const check=verifyPackage(folder);
+    const examples=join(folder,check.name,'examples');
     const rows=[];
     await browserLab(async lab=>{
+        assert.equal(lab.host.use(join(folder,check.name,'web')).key,check.cacheKey);
+        assert.equal(check.cacheKey,manifest.key);
         for(const [sample,move] of Object.entries(moves)){
             const raw=readFileSync(join(examples,sample+'.json'),'utf8');
             const {state}=restore(c,raw),id=state.campaign.arena.active.match.id;
@@ -51,8 +55,7 @@ if(process.argv[1]===import.meta.filename){
                         await page.waitForLoadState('networkidle');
                         await assertLayout(page);
                         const frames=await stillBounds(page),check=fits(frames);
-                        const saved=restore(c,(await slots(page)).auto.text);
-                        assert.equal(hash(saved.state),hash(expected.state));
+                        const saved=await waitForAutosave(page,hash(expected.state));
                         assert.deepEqual([...errors,...warnings],[]);
                         rows.push({sample,width,english,dark,check,frames,stateHash:hash(saved.state)});
                     }finally{await screen.close();}
@@ -60,7 +63,11 @@ if(process.argv[1]===import.meta.filename){
             }
         }
         const failures=rows.filter(r=>!r.check);
-        store(join(out,'panels.json'),{browser:lab.version,key:manifest.key,total:rows.length,failed:failures.length,rows});
+        assert.equal(rows.length,24);
+        assert.equal(rows.flatMap(r=>r.frames.flatMap(f=>f.labels)).length,96);
+        assert.deepEqual(lab.host.requests.filter(r=>r.status!==200),[]);
+        store(join(out,'panels.json'),{channel:process.env.M7_CHANNEL??'chrome',browser:lab.version,
+            key:check.cacheKey,zipSHA256:check.zipSHA256,total:rows.length,failed:failures.length,rows});
         console.log('Checked',rows.length,'panels outside frame',failures.length);
         assert.equal(failures.length,0,'Labels outside their panel');
     });

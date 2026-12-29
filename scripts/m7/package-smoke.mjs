@@ -5,8 +5,9 @@ import {once} from 'node:events';
 import {join,resolve,basename} from 'node:path';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {browserLab,manifest,c,out,store,slots,json,assertLayout,screenshot} from './lab.mjs';
+import {browserLab,manifest,c,out,store,waitForAutosave,json,assertLayout,screenshot} from './lab.mjs';
 import {compareBooks} from './package-scenarios.mjs';
+import {moves} from './release-examples.mjs';
 import {playJob} from './package-jobs.mjs';
 import {stillBounds,fits} from './panel-bounds.mjs';
 import {verifyPackage} from './verify-package.mjs';
@@ -40,18 +41,6 @@ const findServer=async child=>{
     }finally{clearTimeout(timer);}
 };
 const rows=[];
-const moves={'bridge-sun':'strip','bridge-gale':'guard','soccer-press':'wing','tron-corner':'edge','tactics-swap':'switch','boss-partners':'combo'};
-const settle=async(page,expected)=>{
-    for(let n=0;n<150;n++){
-        const raw=(await slots(page)).auto?.text;
-        if(raw&&JSON.parse(raw).stateHash===expected){
-            assert.equal(hash(restore(c,raw).state),expected);
-            return raw;
-        }
-        await page.waitForTimeout(80);
-    }
-    throw Error('Import did not persist. '+(await page.locator('body').innerText()).slice(-420));
-};
 async function test({browser},url,example,index,route){
     const key=basename(example.file,'.json');
     const mobile=index%2===0,english=index%4===1||index%4===2,dark=index%8>=4;
@@ -100,12 +89,12 @@ async function test({browser},url,example,index,route){
         await input.setInputFiles(source);
         const confirm=page.locator('.ui2-switch-confirm-dialog .primary');
         if(await confirm.isVisible())await confirm.click();
-        await settle(page,example.stateHash);
+        await waitForAutosave(page,example.stateHash);
         item.imported=example.stateHash;
         await done();
         await page.reload();
         await done();
-        await settle(page,example.stateHash);
+        await waitForAutosave(page,example.stateHash);
         item.reloaded=true;
         if(!example.cup){
             assert.equal(original.state.campaign.scene,key.startsWith('book-')?'library':'workshop');
@@ -126,7 +115,7 @@ async function test({browser},url,example,index,route){
             assert.equal(r.error,null);
             await page.locator('[data-arena-finish]').waitFor();
             item.settled=hash(r.state);
-            await settle(page,item.settled);
+            await waitForAutosave(page,item.settled);
             const result=r.state.campaign.arena.history.at(-1);
             item.score=await page.locator('[data-score]').getAttribute('data-score');
             assert.equal(item.score,result.end.home+'-'+result.end.away);
@@ -151,7 +140,7 @@ async function test({browser},url,example,index,route){
             item.offlineFiles=cached.length;
             await ctx.setOffline(true);
             await page.reload();await done();
-            await settle(page,example.stateHash);
+            await waitForAutosave(page,example.stateHash);
             item.offlineReload=true;
             await ctx.setOffline(false);
         }
@@ -188,7 +177,11 @@ try{
         for(const value of Object.values(comparisons).slice(1))assert.ok(value>0);
         assert.equal(new Set(rows.map(row=>JSON.stringify(row.display))).size,8);
         const requests=rows.reduce((n,x)=>n+x.requests,0);
-        store(out+'/package-smoke.json',{browser:lab.version,check,endpoints,requests,comparisons,rows});
+        assert.equal(rows.length,19);
+        assert.equal(new Set(rows.map(r=>r.key)).size,15);
+        assert.equal(rows.filter(r=>r.job).length,8);
+        assert.equal(rows.filter(r=>r.settled).length,6);
+        store(out+'/package-smoke.json',{channel:process.env.M7_CHANNEL??'chrome',browser:lab.version,check,endpoints,requests,comparisons,rows});
         console.log('Package smoke',rows.length,requests);
     });
 }finally{

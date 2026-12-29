@@ -1,4 +1,4 @@
-// UI 5.0 (Engine 0.20.0) Commercial Edition & 0.19.1 Dual-Audit Zero-Defect Browser Gate
+// UI 5.0 (Engine 0.20.0) browser acceptance suite
 // Run from worktree root after `pnpm build`:
 //   $env:M7_CHANNEL='chrome'; node scripts/ui5/verify-ui5-browser.mjs
 //   $env:M7_CHANNEL='msedge'; node scripts/ui5/verify-ui5-browser.mjs
@@ -116,6 +116,23 @@ const settle = async p => {
  await p.evaluate(() => document.fonts.ready);
  await p.waitForTimeout(220);
 };
+
+// Rendering can finish before the IndexedDB transaction commits. Wait for the
+// first changed command list, then verify its full prefix and single new entry.
+async function savedCommand(p, before) {
+ const deadline = performance.now() + 6000;
+ do {
+  const raw = (await slots(p)).auto.text;
+  const {commands} = JSON.parse(raw);
+  if (commands.length !== before.length) {
+   assert.equal(commands.length, before.length + 1, 'Expected exactly one persisted command');
+   assert.deepEqual(commands.slice(0, -1), before);
+   return raw;
+  }
+  await p.waitForTimeout(60);
+ } while (performance.now() < deadline);
+ assert.fail('No new command persisted after ' + before.length + ' commands');
+}
 
 async function resize(p, [width, height]) {
  await p.setViewportSize({width, height});
@@ -235,6 +252,12 @@ async function assertComputedFontFloor12(p, rootSelector = 'body') {
  assert.deepEqual(violations, [], `Runtime computed font-size < 12px: ${JSON.stringify(violations)}`);
 }
 
+// The standard run retains its cross-size resize checks. --matrix also runs
+// every complete interaction in a fresh context at each individual viewport.
+const matrix = process.argv.includes('--matrix');
+const selected = process.env.M7_VIEWPORT;
+const sizes = matrix ? NINE_VIEWPORTS.filter(v => !selected || v.join('x') === selected) : [null];
+assert.ok(sizes.length);
 const report = {
  suite: 'UI-5.0-Commercial-Gate',
  channel,
@@ -242,13 +265,15 @@ const report = {
  key: manifest.key,
  coreBytes: manifest.coreBytes,
  largestWarmBytes: manifest.largestWarm,
- viewportsCovered: NINE_VIEWPORTS,
+ viewportsCovered: matrix ? sizes : NINE_VIEWPORTS,
+ matrix,
  cases: []
 };
 assert.ok(report.coreBytes <= 6200000 && report.largestWarmBytes <= 4500000, 'Offline byte budget exceeded');
 
 const failures = [];
-const filter = process.argv[2] ? new RegExp(process.argv[2]) : null;
+const pattern = process.argv.slice(2).find(arg => arg !== '--matrix');
+const filter = pattern ? new RegExp(pattern) : null;
 
 await browserLab(async lab => {
  const {host} = lab;
@@ -256,6 +281,11 @@ await browserLab(async lab => {
 
  async function runCase(name, source, options, fn) {
   if (filter && !filter.test(name)) return;
+  for (const size of sizes) await runAt(name, source, options, fn, size);
+ }
+ async function runAt(name, source, options, fn, size) {
+  const label = size ? name + '-' + size.join('x') : name;
+  if (size) options = {...options, width: size[0], height: size[1]};
   const g = source ? game(seed, source.log) : null;
   const rows = options.rawRows ?? (g ? [row('auto', g.snapshot())] : []);
   const v = await tab(lab, {sw: false, go: false, ...options, rows});
@@ -268,7 +298,7 @@ await browserLab(async lab => {
    )
   );
   const offset = host.requests.length;
-  const record = {name, ok: false, checks: {}};
+  const record = {name, ok: false, checks: {}, viewport: size};
   try {
    if (options.customUrl) {
     await p.goto(host.url + options.customUrl);
@@ -280,20 +310,22 @@ await browserLab(async lab => {
    }
    await settle(p);
    await fn({p, v, g, record, offset});
+   if (size) assert.deepEqual(p.viewportSize(), {width: size[0], height: size[1]});
    record.layout = await assertLayout(p);
    const caseReqs = host.requests.slice(offset);
    const httpFailures = caseReqs.filter(r => r.status !== 200);
+   Object.assign(record, {httpFailures, errors, csp});
    assert.deepEqual(httpFailures, [], `HTTP non-200 requests in ${name}: ${JSON.stringify(httpFailures)}`);
    assert.deepEqual(errors, [], `Console/page errors in ${name}: ${JSON.stringify(errors)}`);
    assert.deepEqual(csp, [], `CSP violations in ${name}: ${JSON.stringify(csp)}`);
    record.requests = caseReqs.length;
    record.ok = true;
-   console.log(`PASS [${channel}] ${name}`);
+   console.log(`PASS [${channel}] ${label}`);
   } catch (err) {
-   failures.push(name);
+   failures.push(label);
    record.failure = String(err?.stack ?? err).slice(0, 1800);
-   console.error(`FAIL [${channel}] ${name}\n`, record.failure);
-   await screenshot(p, `ui5-fail-${channel}-${name}`).catch(() => {});
+   console.error(`FAIL [${channel}] ${label}\n`, record.failure);
+   await screenshot(p, `ui5-fail-${channel}-${label}`).catch(() => {});
   } finally {
    host.setOnline(true);
    await v.close();
@@ -304,7 +336,7 @@ await browserLab(async lab => {
  // 1. All 9 Viewports HUD, Locations Pill, Bottom Dock & Radial Ring Zero-Collision Sweep (F02, R04, R05, F07, R10, F10-1)
  await runCase('01-nine-viewports-hud-dock-ring', null, {still: false}, async ({p, record}) => {
   const sweep = [];
-  for (const vp of NINE_VIEWPORTS) {
+  for (const vp of matrix ? [record.viewport] : NINE_VIEWPORTS) {
    await resize(p, vp);
    await assertComputedFontFloor12(p);
 
@@ -369,7 +401,7 @@ await browserLab(async lab => {
   assert.ok(goldContrast >= 7.0, `Expected HUD gold numeral contrast >= 7:1, got ${goldContrast}`);
 
   // F10-1: 390x844 RadialActorRing accurate viewport anchoring via `canvas.getBoundingClientRect()`
-  await resize(p, [390, 844]);
+  if (!matrix) await resize(p, [390, 844]);
   await dock(p, 0);
   await p.locator('.poster-card:visible').first().click();
   const hasLocate = await p.locator('.ui2-stage-controls button', {hasText: /定位|Locate/}).count();
@@ -395,7 +427,7 @@ await browserLab(async lab => {
 
    // F01 + R01: Across all 5 portrait viewports (320x568..768x1024), `.ui2-stage-meta` & `.ui2-subtabs` have 0 overlap and 180/180 9x5 subtab hits!
    const portraitChecks = [];
-   for (const vp of PORTRAIT_DRAWER_VIEWPORTS) {
+   for (const vp of matrix ? [record.viewport] : PORTRAIT_DRAWER_VIEWPORTS) {
     await resize(p, vp);
     await p.locator('.ui2-subtabs').evaluate(el =>
      el.scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'})
@@ -419,7 +451,7 @@ await browserLab(async lab => {
     portraitChecks.push({vp, hits: tabHits.hits});
    }
 
-   await resize(p, [390, 844]);
+   if (!matrix) await resize(p, [390, 844]);
 
    // F08: Workstation pin buttons `#1~#16` all >= 44x44px
    await p.locator('.ui2-subtabs [role="tab"]').nth(0).click();
@@ -438,18 +470,25 @@ await browserLab(async lab => {
 
    // Stage 3 Wardrobe Drawer & 16 Universal Accessories (0 extra `<img>` tags on stage actor)
    const wardrobeBtn = p.locator('[data-wardrobe-toggle]');
-   if ((await wardrobeBtn.count()) > 0) {
+   assert.equal(await wardrobeBtn.count(), 1);
+   {
     await center(wardrobeBtn);
     await wardrobeBtn.click();
     await p.locator('.ui5-wardrobe-drawer').waitFor();
-    const glassesTile = p.locator('[data-wardrobe-accessory="acc-brass_glasses"]');
+    const before = JSON.parse((await slots(p)).auto.text);
+    const glassesTile = p.locator('[data-wardrobe-accessory="acc_bluelight_glasses"]');
     await center(glassesTile);
     await glassesTile.click();
     await settle(p);
-    assert.equal(
-     await p.locator('.ui3-profile-stage-hero .ui5-stage-actor [data-accessory-svg="acc-brass_glasses"]').count(),
-     1
-    );
+    await p.locator('.ui3-profile-stage-hero .ui5-stage-actor [data-accessory-svg="acc_bluelight_glasses"]').waitFor();
+    const saved = await savedCommand(p, before.commands);
+    const after = JSON.parse(saved);
+    assert.deepEqual(after.commands.slice(before.commands.length),
+     [{type: 'staff', action: 'accessory', character: 'bluewhale', accessory: 'acc_bluelight_glasses'}]);
+    const restored = restore(c, saved).state;
+    assert.equal(restored.campaign.wardrobe.accessories.bluewhale, 'acc_bluelight_glasses');
+    assert.equal(hash(restored), after.stateHash);
+    record.wardrobeHash = after.stateHash;
     assert.equal(
      await p.locator('.ui3-profile-stage-hero .ui2-stage-art img').count(),
      1,
@@ -479,7 +518,7 @@ await browserLab(async lab => {
      el.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true, cancelable: true, repeat: true}));
     });
     await p.waitForTimeout(240);
-    const midSave = JSON.parse((await slots(p)).auto.text);
+    const midSave = JSON.parse(await savedCommand(p, JSON.parse(saveBeforeHold).commands));
     assert.equal(
      midSave.commands.length,
      cmdsBeforeEnter + 1,
@@ -560,7 +599,7 @@ await browserLab(async lab => {
   await opts.first().waitFor();
 
   const defenseChecks = [];
-  for (const vp of [
+  for (const vp of matrix ? [record.viewport] : [
    [568, 320],
    [667, 375],
    [320, 568],
@@ -643,12 +682,24 @@ await browserLab(async lab => {
     return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight;
    }).length;
   });
-  assert.ok(firstScreenFurn >= 1, `F08: Expected >= 1 visible furniture card on first screen at 360x640, got ${firstScreenFurn}`);
+  assert.ok(firstScreenFurn >= 1, `F08: Expected >= 1 visible furniture card on first screen, got ${firstScreenFurn}`);
+  const beforeTheme = JSON.parse((await slots(p)).auto.text);
+  const eraButton = p.locator('[data-era-theme="studio"]');
+  await eraButton.click();
+  await p.locator('[data-era-theme="studio"][aria-pressed="true"]').waitFor();
+  await settle(p);
+  const themed = await savedCommand(p, beforeTheme.commands);
+  const themeState = restore(c, themed).state;
+  assert.deepEqual(JSON.parse(themed).commands.slice(beforeTheme.commands.length),
+   [{type: 'office', action: 'decorTheme', era: 'studio', vinylTrack: 'auto'}]);
+  assert.equal(themeState.campaign.wardrobe.furnitureEra, 'studio');
+  record.themeHash = hash(themeState);
   await p.keyboard.press('Escape');
+  await p.locator('.office-editor').waitFor({state: 'hidden'});
   await settle(p);
 
   // R07: Tech constellation keyboard focus keeps `button + .ui4-node-caption + 4px focus ring` inside scroll container
-  await resize(p, [390, 844]);
+  if (!matrix) await resize(p, [390, 844]);
   await dock(p, 2);
   await p.locator('.stage-hub[open] [role=tablist] button:visible').nth(2).click();
   const nodes = p.locator('[data-sw-node]');
@@ -690,7 +741,7 @@ await browserLab(async lab => {
     gapToScout: sr && lr ? Math.round((sr.left - lr.right) * 10) / 10 : null
    };
   });
-  assert.ok(metroMobile.smokeHidden, 'F09: .ui3-chimney-smoke must be hidden on mobile');
+  if (p.viewportSize().width <= 639) assert.ok(metroMobile.smokeHidden, 'F09: .ui3-chimney-smoke must be hidden on mobile');
   assert.ok(metroMobile.gapToScout !== null && metroMobile.gapToScout >= 6, `F09: Expected gapToScout >= 6px, got ${metroMobile.gapToScout}`);
   record.checks = {firstScreenFurn, metroMobile};
  });
@@ -735,12 +786,20 @@ await browserLab(async lab => {
 
   // Pick up an enamel token with real mouse drag toward the live workshop canvas -> verify `.ui5-drag-chibi-ghost` activates!
   const token = p.locator('.ui5-enamel-token:enabled').first();
+  await settle(p);
   await center(token);
+  await token.hover();
+  assert.ok(await token.evaluate(el => {
+   const rect = el.getBoundingClientRect();
+   return el.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2));
+  }), 'Drag must start on the visible teammate token');
   const tokenBox = await token.boundingBox();
   assert.ok(tokenBox);
   await p.mouse.move(tokenBox.x + tokenBox.width / 2, tokenBox.y + tokenBox.height / 2);
   await p.mouse.down();
-  await p.mouse.move(420, 360, {steps: 8});
+  const {width, height} = p.viewportSize();
+  await p.mouse.move(Math.min(420, width * 0.68), Math.min(360, height * 0.45), {steps: 8});
+  await p.locator('.ui5-drag-chibi-ghost').waitFor({timeout: 2000});
   const ghostVisible = await p.locator('.ui5-drag-chibi-ghost').count();
   assert.equal(ghostVisible, 1, 'Expected .ui5-drag-chibi-ghost while dragging teammate token');
   await p.mouse.up();
@@ -760,12 +819,25 @@ await browserLab(async lab => {
   await settle(p);
 
   // Open 4-Track Lo-Fi Vinyl Jukebox -> lock `jade_canal` -> verify spinning disc & 0 CJK leaks
-  await p.locator('[data-open-jukebox]').click();
+  if (await p.locator('[data-open-jukebox]').isVisible()) {
+   await p.locator('[data-open-jukebox]').click();
+  } else {
+   await p.getByRole('button', {name: 'Studio terminal'}).click();
+   await p.locator('[data-terminal-jukebox]').click();
+  }
   await p.locator('dialog.ui5-jukebox-dialog[open]').waitFor();
   await assertComputedFontFloor12(p, 'dialog.ui5-jukebox-dialog');
   await assertZeroCjkVisible('VinylJukebox');
+  const beforeVinyl = (await slots(p)).auto.text;
   await p.locator('[data-vinyl-track="jade_canal"]').click();
   await settle(p);
+  const vinyl = await savedCommand(p, JSON.parse(beforeVinyl).commands);
+  assert.deepEqual(JSON.parse(vinyl).commands.at(-1), {
+   type: 'office', action: 'decorTheme', era: restore(c, beforeVinyl).state.campaign.wardrobe.furnitureEra,
+   vinylTrack: 'jade_canal'
+  });
+  assert.equal(restore(c, vinyl).state.campaign.wardrobe.vinylTrack, 'jade_canal');
+  record.vinylHash = JSON.parse(vinyl).stateHash;
   assert.equal(await p.locator('.ui5-jukebox-shell').getAttribute('data-playing'), 'true');
   assert.equal(await p.locator('.ui5-vinyl-disc.is-spinning').count(), 1);
   await p.locator('dialog.ui5-jukebox-dialog .dialog-head button').click();
@@ -874,9 +946,11 @@ await browserLab(async lab => {
  );
 });
 
-const outFile = join(out, `ui5-${channel}${failures.length ? '-failed' : ''}.json`);
+assert.ok(report.cases.length);
+if (!filter) assert.equal(report.cases.length, 10 * sizes.length);
+const outFile = join(out, `ui5-${channel}${matrix ? '-matrix' : ''}${filter || selected ? '-subset' : ''}${failures.length ? '-failed' : ''}.json`);
 store(outFile, report);
 assert.deepEqual(failures, [], `UI 5.0 Browser Gate failed cases: ${JSON.stringify(failures)}`);
 console.log(
- `UI 5.0 Commercial Gate [${channel}] ${report.browser} — ${report.cases.length} suites GREEN across 9 viewports (0 HTTP errors, 0 console errors, 0 CSP violations)`
+ `UI 5.0 Commercial Gate [${channel}] ${report.browser} — ${report.cases.length} passed across ${report.viewportsCovered.length} viewports (0 HTTP errors, 0 console errors, 0 CSP violations)`
 );

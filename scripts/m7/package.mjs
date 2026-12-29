@@ -4,16 +4,15 @@ import {dirname,join,relative,resolve} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {createInitialState,engineVersion,dispatchCommand} from '../../packages/oot-core/dist/index.js';
+import {engineVersion} from '../../packages/oot-core/dist/index.js';
 import {loadCityCandidate} from '../../packages/oot-content/dist/index.js';
-import {hash,hashRules,restore,save} from '../../packages/oot-persistence/dist/index.js';
-import {chapterStarts} from '../../apps/sim-cli/dist/city-episode.js';
+import {hash,hashRules} from '../../packages/oot-persistence/dist/index.js';
 import {notices} from '../city/notices.mjs';
 import {archive} from '../city/zip.mjs';
 
 import {artSource} from './art-source.mjs';
-import {tools} from './package-inputs.mjs';
-import {jobExamples,compareBooks} from './package-scenarios.mjs';
+import {tools,product,evidence,targetFile,browserFiles,channels} from './package-inputs.mjs';
+import {releaseExamples} from './release-examples.mjs';
 
 const [destination,mode]=process.argv.slice(2);
 const lock=destination==='--lock'&&!mode;
@@ -25,29 +24,29 @@ const get=f=>JSON.parse(readFileSync(f,'utf8'));
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const c=loadCityCandidate(),preview=mode==='preview';
 // Reuse immutable command inputs only. UI and traffic measurements must be new.
-const proof=path=>get('harness/m7/0190/'+path+'.json');
-const stamp=get('harness/m7/vectors-0.19.1.json');
-const sample=get('harness/m7/0191/x04.json');
-const targetFile='harness/m7/0191/release-target.json';
+const stamp=get('harness/m7/vectors-0.20.0.json');
+const sample=get(evidence+'x04.json');
 const target=lock?null:get(targetFile);
 const candidate=lock?git('rev-parse','HEAD'):target.sourceCommit;
 const packagerCommit=preview||lock?null:git('log','-1','--format=%H','--',...tools);
 const contentHash=hash(c),rulesHash=hashRules(c);
-assert.equal(engineVersion,'0.19.1');
+assert.equal(engineVersion,'0.20.0');
 assert.equal(c.version,'m7-seasons');
 assert.match(candidate,/^[0-9a-f]{40}$/);
 const verifySource=()=>{
-    const scope=['apps','packages','tools/m6-legacy-export','content','art','pnpm-lock.yaml','package.json',
-        'harness/m7/vectors-0.19.1.json','harness/m7/0190','harness/m7/vectors-0.19.0.json','harness/m7/scenarios'];
-    git('diff','--exit-code',candidate,'--',...scope);
-    git('diff','--exit-code','0b51c731','--','content','harness/m7/0190','harness/m7/vectors-0.19.0.json',
-        'packages/oot-core',':(exclude)packages/oot-core/src/version.ts');
-    if(lock)assert.equal(git('status','--porcelain','--',...scope,'scripts'),'');
-    if(!preview&&!lock){
-        assert.match(packagerCommit,/^[0-9a-f]{40}$/);
-        git('diff','--exit-code',packagerCommit,'--',...tools);
-        assert.equal(git('status','--porcelain','--',...scope,'scripts','harness/m7'),'');
-    }
+    for(const revision of ['5e7031d6','14dd8f61','962da165','00865f8f','f39355dc'])
+        git('merge-base','--is-ancestor',revision,candidate);
+    git('diff','--exit-code',candidate,'--',...product);
+    git('diff','--exit-code','5e7031d6','--','content','harness/m7/0190','harness/m7/0191',
+        'harness/m7/vectors-0.20.0.json','harness/m7/scenarios',evidence+'trajectories-tuned.json.gz',
+        evidence+'trace-tuned-candidate.json',evidence+'inheritance.json',evidence+'continuations.json');
+    git('diff','--exit-code','00865f8f','--','apps/web/public/art/ui5','art/art-batch-2[1-5]');
+    assert.equal(git('status','--porcelain','--',...product,'scripts'),'');
+    git('diff','--exit-code','HEAD','--','harness/m7');
+    const newProofs=git('ls-files','--others','--exclude-standard','--','harness/m7');
+    for(const f of newProofs.split(/\r?\n/).filter(Boolean))
+        assert.ok([...browserFiles,targetFile].includes(f),'Untracked release input '+f);
+    if(!preview&&!lock)assert.equal(packagerCommit,candidate,'Use the pinned shipping tools');
     assert.equal(stamp.engineVersion,engineVersion);
     assert.equal(stamp.contentVersion,c.version);
     assert.equal(stamp.contentHash,contentHash);
@@ -77,7 +76,7 @@ assert.equal(site.key,'oot-alpha-'+sha(site.assets.map(f=>f+files[f]).join('|'))
 const bytes=assets=>assets.reduce((n,key)=>n+entries['web/'+key].length,0);
 const coreBytes=bytes(site.coreAssets),deferredBytes=bytes(site.deferredAssets);
 assert.equal(site.key,sample.key);
-if(lock){
+{
     const required=[
         'offline-new','offline-chapter4','01-event-false','01-event-true','05-inspect-accept','05-inspect-deliver',
         '03-07-preview-0','03-07-preview-1','07-threshold','06-scope-chat','06-scope-advance','03-11-defense','04-tech',
@@ -86,8 +85,8 @@ if(lock){
         '08-presets','10-portrait','13-14-album','15-production','17-ring','18-preferences','journal',
         'metro-scout-true','metro-hearing-true','metro-scout-false','metro-hearing-false'
     ];
-    for(const channel of ['chrome','msedge']){
-        const result=get('harness/m7/0191/ui402-'+channel+'.json');
+    for(const channel of channels){
+        const result=get(evidence+'ui402-'+channel+'.json');
         assert.equal(result.key,site.key);
         assert.equal(result.channel,channel);
         assert.equal(result.engineVersion,engineVersion);
@@ -96,13 +95,38 @@ if(lock){
         const offline=result.cases.filter(r=>r.name.startsWith('offline-'));
         assert.deepEqual(offline.map(r=>[r.name,r.offlineReload]),[['offline-new',true],['offline-chapter4',true]]);
         assert.deepEqual([result.core,result.full,result.worstWarm],[site.coreBytes,site.fullBytes,site.largestWarm]);
+        const viewports=[[320,568],[360,640],[390,844],[560,800],[568,320],[667,375],[768,1024],[844,390],[1280,720]];
+        const suites=['01-nine-viewports-hud-dock-ring','02-partner-profile-subtabs-latch-touch-wardrobe',
+            '03-event-theater-contrast-tooltip-tone','04-defense-short-landscapes-and-reasons',
+            '05-scope-esc-focus-and-drawer-inspect','06-office-constellation-metro-seal',
+            '07-ui5-drag-jukebox-poster-english-lexical','08-title-screen-zero-neighbor-leak',
+            '09-arena-live-dango-clash-and-poster','10-arena-still-instant-strip-and-threshold-seal'];
+        for(const matrix of [false,true]){
+            const ui=get(evidence+'ui5-'+channel+(matrix?'-matrix':'')+'.json');
+            assert.deepEqual([ui.channel,ui.engineVersion,ui.key,ui.browser,ui.coreBytes,ui.largestWarmBytes,ui.matrix],
+                [channel,engineVersion,site.key,result.browser,coreBytes,site.largestWarm,matrix]);
+            assert.deepEqual(ui.viewportsCovered,viewports);
+            assert.deepEqual(ui.cases.map(r=>[r.name,r.viewport]),
+                suites.flatMap(name=>(matrix?viewports:[null]).map(size=>[name,size])));
+            assert.ok(ui.cases.every(r=>r.ok&&r.requests>0&&!r.httpFailures.length&&!r.errors.length&&!r.csp.length));
+            for(const r of ui.cases){
+                if(r.name===suites[1])assert.match(r.wardrobeHash,/^[a-f0-9]{64}$/);
+                if(r.name===suites[5])assert.match(r.themeHash,/^[a-f0-9]{64}$/);
+                if(r.name===suites[6])assert.match(r.vinylHash,/^[a-f0-9]{64}$/);
+            }
+        }
         if(channel==='chrome'){
             assert.deepEqual(sample.first,result.first);
             assert.deepEqual(sample.offline,offline);
         }
     }
 }
-assert.equal(paths.length,769);
+const ui5Paths=paths.filter(f=>f.startsWith('art/ui5/'));
+assert.equal(ui5Paths.length,653);
+assert.deepEqual(site.tiers.ON_DEMAND_PACKS.filter(f=>f.startsWith('art/ui5/')).sort(),ui5Paths);
+assert.deepEqual([...site.tiers.CORE,...site.tiers.WARM_DEFERRED,...site.tiers.ON_DEMAND_PACKS].sort(),site.assets.toSorted());
+assert.equal(site.legacy.length,8);
+assert.ok(site.legacy.every(asset=>asset.targetEngine===engineVersion&&files[asset.path]===asset.hash));
 assert.equal(site.largestWarm,sample.worstWarm);
 assert.equal(sample.engineVersion,engineVersion);
 assert.deepEqual(sample.offline.map(r=>[r.name,r.offlineReload,r.errors,r.csp]),
@@ -111,7 +135,10 @@ assert.equal(coreBytes,sample.core);
 assert.equal(coreBytes+deferredBytes,sample.full);
 assert.ok(coreBytes<=6200000&&sample.worstWarm<=4500000);
 assert.deepEqual(sample.first.failed,[]);
-const measured={sourceCommit:candidate,engineVersion,contentVersion:c.version,contentHash,rulesHash,
+const examples=releaseExamples(c,add);
+const browserHash=hash(browserFiles.map(f=>[f,sha(readFileSync(f))]));
+const examplesHash=hash(examples.map(e=>[e,sha(entries[e.file])]));
+const measured={sourceCommit:candidate,browserHash,examplesHash,ui5Files:ui5Paths.length,engineVersion,contentVersion:c.version,contentHash,rulesHash,
     cacheKey:site.key,webHash,webFiles:paths.length,coreBytes,firstBytes:sample.first.bytes,
     fullBytes:sample.full,worstWarm:sample.worstWarm};
 if(lock){
@@ -120,67 +147,6 @@ if(lock){
     process.exit(0);
 }
 assert.deepEqual(measured,target);
-const examples=[];
-function example(name,seed,commands,cup){
-    let state=createInitialState(c,seed);
-    for(const cmd of commands){
-        const res=dispatchCommand(state,cmd,c);
-        assert.equal(res.error,null,JSON.stringify([name,cmd,res.error]));
-        state=res.state;
-    }
-    if(['chapter-2','chapter-4','graduation'].includes(name)&&state.campaign.scene!=='workshop'){
-        const visit={type:'campaign',action:'visit',id:'workshop'};
-        const res=dispatchCommand(state,visit,c);
-        assert.equal(res.error,null,name);
-        assert.deepEqual(res.state,{...state,campaign:{...state.campaign,scene:'workshop'}});
-        state=res.state;
-        commands=[...commands,visit];
-    }
-    const active=state.campaign.arena?.active;
-    assert.equal(active?.match.board.cup,cup);
-    const text=save(c,seed,commands,state);
-    const stateHash=hash(state);
-    assert.equal(hash(restore(c,text).state),stateHash);
-    const file='examples/'+name+'.json';
-    examples.push({file,seed,slot:state.absoluteSlot,chapter:state.campaign.chapter,commands:commands.length,stateHash,cup});
-    add(file,text);
-    return state;
-}
-const first=proof('origins/commands'),{seed}=first;
-const {starts}=chapterStarts(c,createInitialState(c,seed),4);
-for(const chapter of [2,4]){
-    const cut=example('chapter-'+chapter,seed,starts.get(chapter).prefix);
-    assert.equal(cut.campaign.chapter,chapter);
-}
-const entry=first.entry.map(i=>first.dictionary[i]);
-const final=example('graduation',seed,entry);
-assert.equal(final.campaign.finale.ending,'independent');
-const iron=example('star-iron',seed,[...entry,{type:'career',action:'graduate',origin:'star',iron:true}]);
-assert.equal(iron.cash,3600);
-assert.equal(iron.campaign.studio.kits[0].actor,'gpt_sol');
-const duel=proof('final-duel/cross-cups'),season=proof('seasons/season-choices');
-for(const data of [duel,season]){
-    assert.equal(data.rules,rulesHash);
-    assert.equal(data.content,contentHash);
-}
-for(const key of ['sun','gale','press']){
-    const r=duel.matches.find(x=>x.name===key);
-    const prefix=Array(duel.prefix.repeat).fill(duel.prefix.command);
-    const s=example(r.cup+'-'+key,r.seed,[...prefix,r.enter],r.cup);
-    assert.deepEqual(s.campaign.arena.active.match,r.match);
-}
-for(const key of ['corner','swap','partners']){
-    const r=season.rows.find(x=>x.key===key);
-    const s=example(r.cup+'-'+key,r.seed,[...season.prefixes[r.prefix],r.command],r.cup);
-    assert.deepEqual(s.campaign.arena.active.match.board,r.board);
-}
-const cases=jobExamples(c,seed,starts.get(2).prefix);
-const [early,later]=cases.map(([label,commands])=>example(label,seed,commands));
-compareBooks(early,later);
-const monday=proof('final-duel/week');
-const week=example('week',monday.seed,monday.prefix);
-assert.equal(week.absoluteSlot,140);
-assert.deepEqual(week.campaign.studio.policies,monday.reused);
 add('start.mjs',readFileSync(join(here,'start.mjs')));
 add('start.cmd',['@echo off','setlocal','if /i "%~1"=="--check" goto check',
     'node "%~dp0start.mjs" --open','set "EXITCODE=%errorlevel%"','if not "%EXITCODE%"=="0" pause','exit /b %EXITCODE%',
@@ -218,25 +184,50 @@ for(const asset of [runtime,catalog]){
     assert.ok(site.tiers.ON_DEMAND_PACKS.includes(path));
     metro.assets.push('web/'+path);
 }
+const ui5={sourceCommit:candidate,batches:{},catalogs:{}};
+const registered=new Set();
+for(const n of [21,22,23,24,25]){
+    const file='art/art-batch-'+n+'/manifest.json';
+    const raw=execFileSync('git',['show',candidate+':'+file],{maxBuffer:8<<20});
+    const {license,assets,batch}=JSON.parse(raw);
+    assert.equal(batch,n);
+    assert.ok(license&&assets.length);
+    const paths=assets.map(({runtime:r})=>{
+        const path='art/'+r.file;
+        assert.ok(path.startsWith('art/ui5/')&&!registered.has(path));
+        assert.equal(r.visiblePureBlackPixels,0,path);
+        assert.equal(files[path],r.sha256,path);
+        assert.equal(entries['web/'+path].length,r.bytes);
+        registered.add(path);
+        return 'web/'+path;
+    });
+    ui5.batches[file]={sha256:sha(raw),license,assets:paths};
+}
+for(const path of ['art/ui5/catalog.json','art/ui5/face-patches/catalog.json']){
+    const raw=execFileSync('git',['show',candidate+':apps/web/public/'+path]);
+    assert.equal(sha(raw),files[path]);
+    ui5.catalogs['web/'+path]=files[path];
+    registered.add(path);
+}
+assert.deepEqual([...registered].sort(),ui5Paths);
 const sources=notices((file,data)=>{
     if(file==='notices/README.txt'){
         data=[
-            '《Out of Tokens》0.19.1 · 本地 Web 版',
+            '《Out of Tokens》0.20.0 · 本地 Web 版',
             '既有美术清单摘要见 art-provenance.json。七批扩展美术来自经用户授权的项目预产素材。',
             'm7-art.json 记录源提交、批次、原始许可说明和交付文件。每份文件的 SHA-256 见 manifest.json。',
             '算力城地图来自本次产品提交的第 20 批原创美术，来源与用途见 m7-art.json 的 metro 项。',
+            'UI 5.0 的第 21 至 25 批美术和两份目录共 653 个文件，来源、许可和索引见 m7-art.json 的 ui5 项。',
             '游戏名称及素材按项目既有约定仅用于本地测试。未附第三方商业授权。',
             ...data.split('\n').slice(2)
         ].join('\n');
     }
     add(file,data);
 },sha);
-add('notices/m7-art.json',JSON.stringify({artSource,batches,metro},null,2)+'\n');
+add('notices/m7-art.json',JSON.stringify({artSource,batches,metro,ui5},null,2)+'\n');
 Object.assign(sources,{artSource,batches:Object.keys(batches).length,m7Files:artPaths.size,m7Bytes:artBytes});
-const metadata={schemaVersion:1,sourceCommit:candidate,packagerCommit,engineVersion,contentVersion:c.version,
-    contentHash,rulesHash,webHash,cacheKey:site.key,coreBytes,deferredBytes,
-    fullBytes:sample.full,firstBytes:sample.first.bytes,worstWarm:sample.worstWarm,examples,
-    webFiles:paths.length,distribution:preview?'preview':'local-web',humanTesters:0,includesHost:false,
+const metadata={schemaVersion:1,...measured,packagerCommit,deferredBytes,examples,
+    distribution:preview?'preview':'local-web',humanTesters:0,includesHost:false,
     ...sources,files:Object.fromEntries(Object.keys(entries).sort().map(f=>[f,sha(entries[f])]))};
 add('manifest.json',JSON.stringify(metadata,null,2)+'\n');
 const name='Out-of-Tokens-'+engineVersion+'-web'+(preview?'-preview':'');

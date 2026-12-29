@@ -29,12 +29,15 @@ if (args.includes('--dist')) {
     assert.deepEqual(onlyNew([...CORE, ...WARM_DEFERRED]), []);
     for (const p of added)
       assert(readFileSync(join(pub, p)).equals(readFileSync(join(root, p))), p);
-    // Baseline built locally at 3f9b6af9. WARM is a set of eligible files AND a worst load.
+    // WARM_DEFERRED is the eligible pool. The budget applies to the largest single load.
     assert.equal(bytes(CORE), m.coreBytes);
-    assert.equal(m.coreBytes, 5759636);
+    assert.equal(added.length, 653);
+    assert(m.coreBytes <= 6200000);
     assert.equal(bytes(WARM_DEFERRED), 11761215);
     assert.equal(m.largestWarm, 4449349);
-    assert.equal(m.fullBytes, 32389970 + bytes(added));
+    assert(m.largestWarm <= 4500000);
+    assert.equal(m.fullBytes, bytes(m.assets));
+    assert.deepEqual([...CORE, ...WARM_DEFERRED, ...ON_DEMAND_PACKS].sort(), [...m.assets].sort());
     console.log(root, {onDemand: added.length, addedBytes: bytes(added),
       coreBytes: m.coreBytes, warmPoolBytes: bytes(WARM_DEFERRED), largestWarm: m.largestWarm});
   }

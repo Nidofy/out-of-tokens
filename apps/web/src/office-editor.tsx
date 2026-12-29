@@ -2,7 +2,7 @@ import {OfficeInspector,facilityHint} from './office-inspector.js';
 import {useState,useEffect,useRef,useMemo} from 'preact/hooks';
 import {officeCommand,officeCost,slotZone,upgradeAllowed} from 'oot-core';
 import type {OfficeFocus} from './office-scene-spec.js';
-import type {Furniture} from 'oot-core';
+import type {Command,Furniture} from 'oot-core';
 import type {GameView,GameSession} from 'oot-platform';
 import {slotPoint,officeCamera} from './office-scene-spec.js';
 import {resolveFurniturePreviewUrl} from './art/furniture-rig.js';
@@ -25,7 +25,7 @@ export function readableSlotLabel(slot:string,english:boolean):string{
  return `${labels[match[1]!]![english?1:0]} ${match[2]}`;
 }
 
-export function OfficeEditor({view,session,english,send,onPreview,close}:{view:GameView;session:GameSession;english:boolean;send:(c:ReturnType<typeof officeCommand>)=>Promise<boolean>;onPreview:(items:Furniture[],camera:OfficeFocus)=>void;close:()=>void}){
+export function OfficeEditor({view,session,english,send,onPreview,close}:{view:GameView;session:GameSession;english:boolean;send:(c:Command)=>Promise<boolean>;onPreview:(items:Furniture[],camera:OfficeFocus)=>void;close:()=>void}){
  useUi5WardrobeRevision();
  const original=view.office!,tr=(zh:string,en:string)=>english?en:zh;
  const activeEraSetting=readEffectiveWardrobe(view).furnitureEra;
@@ -88,7 +88,7 @@ export function OfficeEditor({view,session,english,send,onPreview,close}:{view:G
         type="button"
         data-era-theme={era}
         aria-pressed={activeEraSetting===era}
-        onClick={()=>void dispatchDecorTheme(view,cmd=>send(cmd as ReturnType<typeof officeCommand>),{era})}
+        onClick={()=>void dispatchDecorTheme(view,send,{era})}
        >
         {eraLabel}
        </button>

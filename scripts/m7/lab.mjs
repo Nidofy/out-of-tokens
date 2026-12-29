@@ -104,6 +104,20 @@ export const slots=(page,rows=[])=>page.evaluate(rows=>new Promise((resolve,reje
         tx.onabort=()=>reject(tx.error);
     };
 }),rows);
+// The result strip can render while the previous save is still on disk.
+// Observe the IndexedDB commit and independently restore the expected state.
+export async function waitForAutosave(page,expected){
+    for(let n=0;n<150;n++){
+        const raw=(await slots(page)).auto?.text;
+        if(raw&&JSON.parse(raw).stateHash===expected){
+            const saved=restore(c,raw);
+            assert.equal(hash(saved.state),expected);
+            return saved;
+        }
+        await page.waitForTimeout(80);
+    }
+    throw Error('Autosave did not persist '+expected+' '+(await page.locator('body').innerText()).slice(-420));
+}
 export async function tab(lab,{width=1280,height=720,english=false,dark=false,still=true,sw=true,rows=[],go=true,touch=width<500}={}){
     const {browser,host}=lab;
     const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:width<500,hasTouch:touch,

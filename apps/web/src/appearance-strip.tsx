@@ -94,9 +94,8 @@ export function AppearanceStrip({view,id,english,send,locked}:Props){
         const ok=await prepare(id,enabled);
         if(!live.current)return;
         if(ok){
-            await send(id==='gpt'?{type:'staff',action:'appearance',enabled}:{type:'staff',action:'academy',character:id,enabled});
             const nextSeries:OutfitSeriesId=id==='gpt'?(enabled?'astra_dragon':'astra_star'):(enabled?'academy':'base');
-            if(await dispatchWardrobeOutfit(view,send,id,nextSeries,{skipLegacySync:true}))announce(nextSeries);
+            if(await dispatchWardrobeOutfit(view,send,id,nextSeries))announce(nextSeries);
         }
         if(live.current)set(ok?'idle':'missing');
     };

@@ -310,8 +310,8 @@ export function backupPolicyCopy(english:boolean,hosted=false){
    'Rotates only at DayEnd, Restart, Import, or Manual Load (keeps last 5 boundary nodes); regular command checkpoints update autosave only.'
   ),
   dialogIntro:tr(
-   '3 个手动档、1 个自动档、最近 5 个跨日或边界备份。冲突时保留原件。完整的历史版本（0.16.0 ~ 0.18.5，及支持世代迁移协议的旧版）存档可先只读验证，再转入空手动档。',
-   '3 manual slots, 1 autosave, and 5 recent day-end or boundary backups. Conflicts keep the original. Verify complete legacy saves (0.16.0–0.18.5 and supported prior releases) before transferring to an empty manual slot.'
+   '3 个手动档、1 个自动档、最近 5 个跨日或边界备份。冲突时保留原件。支持 0.16.0 至 0.19.1 中的 8 个历史版本。完整战役存档可先只读验证，再转入空手动档。',
+   '3 manual slots, 1 autosave, and 5 recent day-end or boundary backups. Conflicts keep the original. Verify complete campaigns from 8 supported releases between 0.16.0 and 0.19.1 before transferring to an empty manual slot.'
   )
  };
 }

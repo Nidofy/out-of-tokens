@@ -183,6 +183,17 @@ it('isolates a single 15% reflection roll per contract and never spends it on pr
     expect(disabled.campaign!.lessonRng).toBe(1);
     expect(disabled.rng).toEqual(b.rng);
 });
+it('D-2 records the workshop conversation only on the new outfit snapshot',()=>{
+    const ep=chapterStarts(c,createInitialState(c,710011),2).starts.get(2)!;
+    const before=act(ep.state,recruit(sol),visit('workshop'));
+    const snapshot=JSON.stringify(before);
+    expect(duty(before).dragonChat).toBeUndefined();
+    const result=dispatchCommand(before,{type:'staff',action:'outfit',character:'gpt',outfit:'astra_dragon'},c);
+    expect(result.error).toBeNull();
+    expect(duty(result.state).dragonChat).toBe(sol);
+    expect(result.state.campaign!.wardrobe!.outfits.gpt).toBe('astra_dragon');
+    expect(JSON.stringify(before)).toBe(snapshot);
+});
 it('replays a real save with team changes, a single conversation and both outfits without farming',()=>{
     const start=createInitialState(c,710011),ep=chapterStarts(c,start,2).starts.get(2)!;
     let s=ep.state;

@@ -93,7 +93,8 @@ export function wear(p:CampaignState,id:string,outfit:OutfitSeriesId){
     }
 }
 
-/** A cosmetic edit writes only these branches. Copy descriptors without evaluating random streams. */
+/** Outfit changes can also set duty.dragonChat in observeWorkshop.
+ * Detach both writable branches without evaluating random stream getters. */
 export function appearanceDraft(s:State):State {
     const p=s.campaign;
     if(!p?.wardrobe||!p.duty)throw Error('WARDROBE_LOCKED');

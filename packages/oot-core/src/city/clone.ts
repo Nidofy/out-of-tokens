@@ -1,5 +1,5 @@
 import {activeJob} from '../job-directory.js';
-import type { CampaignContent, CampaignState, Content, Job, LivingContent, Member, Relation, Skill } from '../model.js';
+import type { CampaignContent, CampaignState, Content, Job, LivingContent, Member, Relation, Skill, StudioWardrobeState } from '../model.js';
 import type { CampaignFallback, CityState, ContractTerms } from './model.js';
 
 // Private state is an acyclic data tree. Copy every branch, including archived
@@ -48,10 +48,19 @@ function record<T,U>(source:Record<string,T>, copy:(v:T)=>U): Record<string,U> {
 const hardwareFields=(h:CampaignState['hardware'])=>fields(h,'office','compute','storage','network');
 const bonusFields=(b:Relation['bonuses'][string])=>fields(b,'code','write','reason','create','media','recall','alignment');
 
-// The JSON migration snapshot includes these two maps verbatim. Live dispatch
+// Only scalar values are stored in the two character maps.
+function sorted<T extends string>(map:Record<string,T>):Record<string,T>{
+    return Object.fromEntries(Object.keys(map).sort().map(key=>[key,map[key]!]));
+}
+export function orderedWardrobe(w:StudioWardrobeState):StudioWardrobeState{
+    return {outfits:sorted(w.outfits),accessories:sorted(w.accessories),furnitureEra:w.furnitureEra,vinylTrack:w.vinylTrack};
+}
+
+// The JSON migration snapshot includes these maps verbatim. Live dispatch
 // orders their fields on the next command, including the command AFTER training
 // finishes. Match that boundary without copying closed jobs or the whole city.
 export function orderReplayFields(p:CampaignState){
+    if(p.wardrobe)p.wardrobe=orderedWardrobe(p.wardrobe);
     p.hardware={office:p.hardware.office,compute:p.hardware.compute,storage:p.hardware.storage,network:p.hardware.network};
     for(const id in p.relations){
         const bonuses=p.relations[id]!.bonuses;
@@ -62,7 +71,7 @@ export function orderReplayFields(p:CampaignState){
 export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng'|'lessonRng'|'incidentRng'|'city'|'fallback'|'arena'|'evening'|'wardrobeProgress'> {
     const f=p.finale, office=p.office;
     return {
-        ...(p.wardrobe?{wardrobe:copyTree(p.wardrobe)}:{}),
+        ...(p.wardrobe?{wardrobe:orderedWardrobe(p.wardrobe)}:{}),
         ...(p.career?{career:copyTree(p.career)}:{}),
         ...(p.duty?{duty:copyTree(p.duty)}:{}),
         ...(p.runRosterIds?{runRosterIds:[...p.runRosterIds]}:{}),

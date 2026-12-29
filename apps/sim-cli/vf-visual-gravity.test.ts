@@ -1933,6 +1933,10 @@ describe('UI 5.0 Commercial Edition & Dual-Audit Regression Gates (VG-18 ~ VG-26
   expect(previews.some(p => p.kind === 'white_noise' && p.bonusPct === 8)).toBe(true);
   expect(previews.some(p => p.kind === 'ergo_focus' && p.bonusPct === 6)).toBe(true);
 
+  // A kernel rejection must never fall back to simulated bonuses for an invalid actor.
+  expect(previewDeskSpatialSynergy(syntheticView, 'missing', 'work-4', undefined, m7)).toEqual([]);
+  expect(m7.previewSpatialSynergy('missing','work-4').error).toBe('UNKNOWN_ACTOR');
+
   const ghostIdle = probeComponent(OfficeDragGhostOverlay, {
    view: m7.view,
    english: false,
@@ -2054,49 +2058,43 @@ describe('UI 5.0 Commercial Edition & Dual-Audit Regression Gates (VG-18 ~ VG-26
    expect(drawCalls.length).toBeGreaterThan(0);
   }
 
-  // 2. Pre-merge 0.19.1 kernel overlay mode: zero RNG & zero engine mutation for session accessories/themes
-  expect(isOutfitUnlocked(g.view, 'qwen', 'base')).toBe(true);
-  expect(isAccessoryUnlocked(g.view, 'acc_bluelight_glasses')).toBe(true);
-  await dispatchWardrobeAccessory(g.view, noopSend, 'qwen', 'acc_bluelight_glasses');
-  expect(resolveActorAccessory(g.view, 'qwen')).toBe('acc_bluelight_glasses');
-  await dispatchDecorTheme(g.view, noopSend, { era: 'agi', vinylTrack: 'jade_canal' });
-  expect(resolveEffectiveFurnitureEra(g.view)).toBe('agi');
-  expect(resolveEffectiveVinylTrack(g.view)).toBe('jade_canal');
+  // A legacy projection has no native wardrobe. Its local overlay cannot edit the session.
+  const legacy = {...g.view, wardrobe: null};
+  await dispatchWardrobeAccessory(legacy, noopSend, 'qwen', 'acc_bluelight_glasses');
+  expect(resolveActorAccessory(legacy, 'qwen')).toBe('acc_bluelight_glasses');
+  await dispatchDecorTheme(legacy, noopSend, { era: 'agi', vinylTrack: 'jade_canal' });
+  expect(resolveEffectiveFurnitureEra(legacy)).toBe('agi');
+  expect(resolveEffectiveVinylTrack(legacy)).toBe('jade_canal');
   expect(await g.exportSave()).toBe(saveBefore);
 
-  // 3. Post-merge 0.20.0 kernel pass-through mode (`view.campaign.wardrobe` present)
-  const sentCommands: unknown[] = [];
+  // Exercise the actual kernel and its persisted unlock tables.
+  expect(OUTFIT_SERIES_IDS).toHaveLength(10);
+  expect(isOutfitUnlocked(g.view, 'qwen', 'base')).toBe(true);
+  expect(isAccessoryUnlocked(g.view, 'acc_bluelight_glasses')).toBe(true);
+  expect(resolveActorAccessory(g.view, 'qwen')).toBeNull();
+  const sentCommands: Command[] = [];
   const captureSend = async (cmd: Command) => {
    sentCommands.push(cmd);
-   return true;
+   return g.send(cmd).error === null;
   };
-  const native020View = {
-   ...g.view,
-   unlockedOutfits: { qwen: [...OUTFIT_SERIES_IDS] },
-   unlockedAccessories: [...UNIVERSAL_ACCESSORY_IDS],
-   campaign: {
-    ...g.view.campaign!,
-    wardrobe: {
-     outfits: { qwen: 'base' as const },
-     accessories: { qwen: null },
-     furnitureEra: 'auto' as const,
-     vinylTrack: 'auto' as const
-    }
-   }
-  };
-  await dispatchWardrobeOutfit(native020View, captureSend, 'qwen', 'season_spring');
-  await dispatchWardrobeAccessory(native020View, captureSend, 'qwen', 'acc_cat_headphones');
-  await dispatchDecorTheme(native020View, captureSend, { era: 'studio', vinylTrack: 'midnight_rhodes' });
+  expect(await dispatchWardrobeAccessory(g.view, captureSend, 'qwen', 'acc_cat_headphones')).toBe(false);
+  expect(await dispatchWardrobeOutfit(g.view, captureSend, 'qwen', 'season_spring')).toBe(true);
+  expect(await dispatchWardrobeAccessory(g.view, captureSend, 'qwen', 'acc_bluelight_glasses')).toBe(true);
+  expect(await dispatchDecorTheme(g.view, captureSend, { era: 'studio', vinylTrack: 'midnight_rhodes' })).toBe(true);
+  expect(await dispatchDecorTheme(g.view, captureSend, { vinylTrack: 'agi_pulse' })).toBe(true);
   expect(sentCommands).toEqual([
    { type: 'staff', action: 'outfit', character: 'qwen', outfit: 'season_spring' },
-   { type: 'staff', action: 'accessory', character: 'qwen', accessory: 'acc_cat_headphones' },
-   { type: 'office', action: 'decorTheme', era: 'studio', vinylTrack: 'midnight_rhodes' }
+   { type: 'staff', action: 'accessory', character: 'qwen', accessory: 'acc_bluelight_glasses' },
+   { type: 'office', action: 'decorTheme', era: 'studio', vinylTrack: 'midnight_rhodes' },
+   { type: 'office', action: 'decorTheme', era: 'studio', vinylTrack: 'agi_pulse' }
   ]);
-  expect(resolveActorOutfitSeries(native020View, 'qwen')).toBe('base');
-  // C-4: a single-field theme change still carries both required kernel keys.
-  sentCommands.length = 0;
-  await dispatchDecorTheme(native020View, captureSend, { vinylTrack: 'agi_pulse' });
-  expect(sentCommands).toEqual([{ type: 'office', action: 'decorTheme', era: 'auto', vinylTrack: 'agi_pulse' }]);
+  const restored = new GameSession(m7Content, 1, 'vg-21-restored');
+  await restored.importSave(await g.exportSave());
+  expect(resolveActorOutfitSeries(restored.view, 'qwen')).toBe('season_spring');
+  expect(resolveActorAccessory(restored.view, 'qwen')).toBe('acc_bluelight_glasses');
+  expect(resolveEffectiveFurnitureEra(restored.view)).toBe('studio');
+  expect(resolveEffectiveVinylTrack(restored.view)).toBe('agi_pulse');
+  expect(await restored.exportSave()).toBe(await g.exportSave());
   // C-6: kernel `{code, zh, en}` reasons render as text, never `[object Object]`.
   expect(extractDisabledReason({ disabledReason: { code: 'TIRED', zh: '出席者精力不足。', en: 'Each speaker needs 5 energy.' } }, true)).toBe('Each speaker needs 5 energy.');
  });
