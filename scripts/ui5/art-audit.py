@@ -8,7 +8,7 @@ CHECK = '--check' in sys.argv
 CAT = dict(schemaVersion=1, fileBase='./art/', assets=[])
 SEEN = set()
 HASHES = set()
-COMPLETE = [21,22]
+COMPLETE = [21,22,23]
 
 
 def emit(path, data):
@@ -83,10 +83,10 @@ def register(rel, category, **extra):
     return im
 
 
-def check_pose(im, a, seated_pose=False, jump=False):
+def check_pose(im, a, seated_pose=False, jump=False, stride=False):
     l, t, r, b = bounds(im)
     assert min(l, 512-r) >= 12 and (b < 481 if jump else b == 481)
-    assert abs(shoes(im)-256) <= .51 and a['headTop'][1] == t
+    assert abs(shoes(im)-256) <= (105 if stride else .51) and a['headTop'][1] == t
     assert a['deskClipY'] == 370 and a['emoteLeft'][0] < a['headTop'][0] < a['emoteRight'][0]
     for key in ('headTop','faceCenter','emoteLeft','emoteRight','propHand'):
         x,y = a[key]
@@ -164,6 +164,34 @@ for N in COMPLETE:
         SEEN.add('face-patches/catalog.json')
         document(ROOT/'face-patches/catalog.json', dict(schemaVersion=1, canvas=[220,220],
                  portraitCanvas=[768,1024], fileBase='./art/', byRigId=looks))
+    if N == 23:
+        motion = run_path(str(Path(__file__).with_name('art-motion.py')))
+        CAT['optionalPoses'] = {}
+        for i, actor in enumerate(ALL):
+            frames.append(Image.open(PUBLIC/'chibi/characters'/actor/'walk_3q.webp'))
+            optional = {}
+            for pose in EXTRA:
+                key = f'chibi-ext/{actor}/{pose}.webp'
+                with Image.open(ROOT/key) as sprite:
+                    anchors = motion['anchors'](actor, pose, sprite)
+                im = register(key, 'chibi-ext', rigId=actor, characterId='gpt' if actor=='gpt_astra_star' else actor,
+                              pose=pose, anchors=anchors, wave='23a' if i < 12 else '23b')
+                height = check_pose(im, anchors, pose.startswith('work'), pose=='react_front', pose=='walk_b_3q')
+                if pose=='walk_b_3q':
+                    old = frames[-1]
+                    assert abs(bounds(old)[1]-bounds(im)[1]) <= 2, actor
+                    assert abs(motion['crown'](old)-motion['crown'](im)) < 1, actor
+                    assert np.count_nonzero(np.asarray(old.getchannel('A'))[375:] != np.asarray(im.getchannel('A'))[375:]) > 1000
+                if pose.startswith('work'):
+                    desks.append(seated(im))
+                frames.append(im)
+                optional[pose] = dict(file='ui5/'+key, anchors=anchors, feet=[256,480],
+                                      mirrorable=pose=='walk_b_3q', visibleHeight=height, poseScale=1)
+            CAT['optionalPoses'][actor] = optional
+        for name, lo, hi in [('23a',0,12),('23b',12,27)]:
+            proof(name+'-motion', frames[lo*5:hi*5], 5, 178, 178)
+            proof(name+'-seated', desks[lo*2:hi*2], 6, 236, 202)
+        proof('silhouettes', frames, 10, 92, 92, True)
     assert originals == set((batch(N)/'masters').rglob('*.png')), f'Orphan PNG in {N}'
     doc = dict(schemaVersion=1, batch=N, sourceCommit='3f9b6af9', fileBase='./art/',
                license='Project artwork. Retain upstream rights and project terms. No separate redistribution grant.',

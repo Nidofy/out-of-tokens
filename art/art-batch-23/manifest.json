@@ -1,0 +1,5657 @@
+{
+  "schemaVersion": 1,
+  "batch": 23,
+  "sourceCommit": "3f9b6af9",
+  "fileBase": "./art/",
+  "license": "Project artwork. Retain upstream rights and project terms. No separate redistribution grant.",
+  "provenance": {
+    "file": "art/art-batch-23/PROMPTS.md",
+    "bytes": 18397,
+    "sha256": "27437f8691488029c2fbe3a661c337002f85bc9d5d1928f2b1004ade90384530"
+  },
+  "assets": [
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/bluewhale/walk_b_3q.png",
+        "bytes": 182410,
+        "sha256": "e43d7ba7277c14f4af4bbfb00b8079393e11dd5ebdb4427a145b6590675b19ee"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/bluewhale/walk_b_3q.webp",
+        "bytes": 33646,
+        "sha256": "d2498ed167b43ed842e46df490c01e4c66f0f56436c60660a31e7c666cd47448",
+        "id": "chibi-ext/bluewhale/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "bluewhale",
+        "characterId": "bluewhale",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            262,
+            82
+          ],
+          "faceCenter": [
+            311,
+            244
+          ],
+          "emoteLeft": [
+            177,
+            134
+          ],
+          "emoteRight": [
+            347,
+            134
+          ],
+          "propHand": [
+            321,
+            314
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          116,
+          82,
+          400,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/bluewhale/work_b_front.png",
+        "bytes": 152579,
+        "sha256": "eb22e72b655485be11b009df4ca86ab4807724e4a5c8233522686aaac52b1e37"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/bluewhale/work_b_front.webp",
+        "bytes": 29712,
+        "sha256": "aa4e1ec982f19fa81adddbdb56d401ad72f1885d24490f4c69d6893172dc3a81",
+        "id": "chibi-ext/bluewhale/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "bluewhale",
+        "characterId": "bluewhale",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            252,
+            133
+          ],
+          "faceCenter": [
+            258,
+            294
+          ],
+          "emoteLeft": [
+            171,
+            185
+          ],
+          "emoteRight": [
+            333,
+            185
+          ],
+          "propHand": [
+            292,
+            344
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          139,
+          133,
+          375,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/bluewhale/work_sip_front.png",
+        "bytes": 150754,
+        "sha256": "7efe9350aa65e97ba38645a65efec7eec46e8e34c631181ea72d6782ebe546eb"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/bluewhale/work_sip_front.webp",
+        "bytes": 28960,
+        "sha256": "9550d2fbb251f2d4cdcdd73008c38cf214ac89f3481248a7b31e2c7a59a649a9",
+        "id": "chibi-ext/bluewhale/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "bluewhale",
+        "characterId": "bluewhale",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            254,
+            133
+          ],
+          "faceCenter": [
+            258,
+            286
+          ],
+          "emoteLeft": [
+            174,
+            185
+          ],
+          "emoteRight": [
+            334,
+            185
+          ],
+          "propHand": [
+            284,
+            328
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          142,
+          133,
+          373,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/bluewhale/react_front.png",
+        "bytes": 176652,
+        "sha256": "9a244f8c5b33ed12468ef6843169217d3181247792f7154e55742460b2f127de"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/bluewhale/react_front.webp",
+        "bytes": 33276,
+        "sha256": "8cd75f6834fb1fa816be19c038d2cbfe5d4c512c9529c112c3a0ad73d080a600",
+        "id": "chibi-ext/bluewhale/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "bluewhale",
+        "characterId": "bluewhale",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            242,
+            79
+          ],
+          "faceCenter": [
+            254,
+            220
+          ],
+          "emoteLeft": [
+            150,
+            131
+          ],
+          "emoteRight": [
+            334,
+            131
+          ],
+          "propHand": [
+            352,
+            228
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          128,
+          79,
+          388,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/qwen/walk_b_3q.png",
+        "bytes": 198912,
+        "sha256": "a267e309dd249d050798bea468e0030e3ea451fc481c5bb19a005c5d5775d48f"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/qwen/walk_b_3q.webp",
+        "bytes": 29746,
+        "sha256": "92fb62680d3b12fec3915138bcfbbbf705bee2d0a639e9cbcb19f8edc9dbe272",
+        "id": "chibi-ext/qwen/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "qwen",
+        "characterId": "qwen",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            253,
+            81
+          ],
+          "faceCenter": [
+            316,
+            240
+          ],
+          "emoteLeft": [
+            160,
+            133
+          ],
+          "emoteRight": [
+            346,
+            133
+          ],
+          "propHand": [
+            326,
+            308
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          86,
+          81,
+          371,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/qwen/work_b_front.png",
+        "bytes": 208709,
+        "sha256": "01719bd86722aad14bce4da8aafb8d5e65703df987797ac3ed52f85d283ec03f"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/qwen/work_b_front.webp",
+        "bytes": 30992,
+        "sha256": "d2be09f582f86d2b0d67c2e44accc8e80106d3bb747a5810b3f95fed4c2f4090",
+        "id": "chibi-ext/qwen/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "qwen",
+        "characterId": "qwen",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            247,
+            93
+          ],
+          "faceCenter": [
+            264,
+            270
+          ],
+          "emoteLeft": [
+            157,
+            145
+          ],
+          "emoteRight": [
+            337,
+            145
+          ],
+          "propHand": [
+            302,
+            310
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          112,
+          93,
+          394,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/qwen/work_sip_front.png",
+        "bytes": 205888,
+        "sha256": "2d0ee309475157ccfd785d19d0d6e049e317cc038ee8dad33042210365e9aa6f"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/qwen/work_sip_front.webp",
+        "bytes": 30208,
+        "sha256": "6fb9716e11361386813e2f4487feff1540310eb3bd3dcc76f96b64d38dff4847",
+        "id": "chibi-ext/qwen/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "qwen",
+        "characterId": "qwen",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            249,
+            94
+          ],
+          "faceCenter": [
+            268,
+            256
+          ],
+          "emoteLeft": [
+            162,
+            146
+          ],
+          "emoteRight": [
+            336,
+            146
+          ],
+          "propHand": [
+            292,
+            304
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          111,
+          94,
+          391,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/qwen/react_front.png",
+        "bytes": 201829,
+        "sha256": "919f481e7553ed535c48fe94304575f1e8fb30cc53bf0ab391d4e999617b75c4"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/qwen/react_front.webp",
+        "bytes": 30436,
+        "sha256": "40ba5737ae5a15b7bb3b269be6f12678920bb59102a17e067b33aec6b8cf7eae",
+        "id": "chibi-ext/qwen/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "qwen",
+        "characterId": "qwen",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            246,
+            79
+          ],
+          "faceCenter": [
+            268,
+            220
+          ],
+          "emoteLeft": [
+            150,
+            131
+          ],
+          "emoteRight": [
+            342,
+            131
+          ],
+          "propHand": [
+            360,
+            226
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          115,
+          79,
+          393,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/llama/walk_b_3q.png",
+        "bytes": 188255,
+        "sha256": "26ffe78713bbae9e90c004c7deb01d45e2a9187fbde8c8bfd19a6d7507890deb"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/llama/walk_b_3q.webp",
+        "bytes": 33132,
+        "sha256": "3979bef45df3c24450791d63dbe38c935c9b6de7740a8441392e7173797dd8f1",
+        "id": "chibi-ext/llama/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "llama",
+        "characterId": "llama",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            262,
+            81
+          ],
+          "faceCenter": [
+            322,
+            244
+          ],
+          "emoteLeft": [
+            171,
+            133
+          ],
+          "emoteRight": [
+            353,
+            133
+          ],
+          "propHand": [
+            324,
+            316
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          110,
+          81,
+          381,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/llama/work_b_front.png",
+        "bytes": 193793,
+        "sha256": "1d6a34a6c55b513d940284427c85c1e378d49d74efc3ed902704fe87c427e4ca"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/llama/work_b_front.webp",
+        "bytes": 28968,
+        "sha256": "2df20a3b71435d3538eb066e447c53e073d58c0bd58f62d45f878192a1ea00ab",
+        "id": "chibi-ext/llama/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "llama",
+        "characterId": "llama",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            257,
+            99
+          ],
+          "faceCenter": [
+            266,
+            284
+          ],
+          "emoteLeft": [
+            162,
+            151
+          ],
+          "emoteRight": [
+            352,
+            151
+          ],
+          "propHand": [
+            304,
+            324
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          131,
+          99,
+          389,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/llama/work_sip_front.png",
+        "bytes": 192243,
+        "sha256": "6314ffe9aedb716ada3194e5f1a1c6fc59cc39dcf4237e632669c569ba1578dc"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/llama/work_sip_front.webp",
+        "bytes": 28914,
+        "sha256": "204a3f1c3991a7ecb2dda173ea4484118123eabb9521a04df89a6cb3923c756c",
+        "id": "chibi-ext/llama/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "llama",
+        "characterId": "llama",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            251,
+            99
+          ],
+          "faceCenter": [
+            262,
+            272
+          ],
+          "emoteLeft": [
+            155,
+            151
+          ],
+          "emoteRight": [
+            347,
+            151
+          ],
+          "propHand": [
+            290,
+            324
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          122,
+          99,
+          384,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/llama/react_front.png",
+        "bytes": 202994,
+        "sha256": "7ea24f29d659b8116230059fd83af0cba127d4f88213c0a19126b64f1b05a68b"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/llama/react_front.webp",
+        "bytes": 29690,
+        "sha256": "e1d2719b25d21384afea9d32d1bae047a6286028e43086263415c02572f9c641",
+        "id": "chibi-ext/llama/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "llama",
+        "characterId": "llama",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            256,
+            79
+          ],
+          "faceCenter": [
+            284,
+            236
+          ],
+          "emoteLeft": [
+            158,
+            131
+          ],
+          "emoteRight": [
+            354,
+            131
+          ],
+          "propHand": [
+            370,
+            252
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          111,
+          79,
+          404,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/mistral/walk_b_3q.png",
+        "bytes": 207828,
+        "sha256": "ef2baf9b9aee972f15087f99c893c56643a1f14ffac16b8c30137c548c9190bf"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/mistral/walk_b_3q.webp",
+        "bytes": 30782,
+        "sha256": "c727b2f4badb7bc4ac976d80fe407d7b5dd2904671890896cf386957e49801de",
+        "id": "chibi-ext/mistral/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "mistral",
+        "characterId": "mistral",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            244,
+            81
+          ],
+          "faceCenter": [
+            315,
+            244
+          ],
+          "emoteLeft": [
+            144,
+            133
+          ],
+          "emoteRight": [
+            344,
+            133
+          ],
+          "propHand": [
+            327,
+            318
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          82,
+          81,
+          375,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/mistral/work_b_front.png",
+        "bytes": 212377,
+        "sha256": "4f22a787cc7747660e435de74bce086eff733f64489560d20b49999a4c26829b"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/mistral/work_b_front.webp",
+        "bytes": 31638,
+        "sha256": "115e29846b12cfee27ad29c567e0d20fb509eb621daf99f7855299a884d17d01",
+        "id": "chibi-ext/mistral/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "mistral",
+        "characterId": "mistral",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            259,
+            100
+          ],
+          "faceCenter": [
+            276,
+            284
+          ],
+          "emoteLeft": [
+            159,
+            152
+          ],
+          "emoteRight": [
+            359,
+            152
+          ],
+          "propHand": [
+            312,
+            328
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          122,
+          100,
+          392,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/mistral/work_sip_front.png",
+        "bytes": 211961,
+        "sha256": "9f2933f6f0fc0154483e3af7ca1f89aef881db6db55d2c253f8b2d373e82aeb0"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/mistral/work_sip_front.webp",
+        "bytes": 30854,
+        "sha256": "44b97149b0d75c9afb79a35d3afb621f99e91738edc6d80adbe73c6a483c09ad",
+        "id": "chibi-ext/mistral/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "mistral",
+        "characterId": "mistral",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            254,
+            100
+          ],
+          "faceCenter": [
+            278,
+            276
+          ],
+          "emoteLeft": [
+            152,
+            152
+          ],
+          "emoteRight": [
+            356,
+            152
+          ],
+          "propHand": [
+            306,
+            324
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          118,
+          100,
+          389,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/mistral/react_front.png",
+        "bytes": 215431,
+        "sha256": "6db5ffa169ceff6ca18746bc162da7bd836fdc7b2aeb9169eabc3c9ab9beb09f"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/mistral/react_front.webp",
+        "bytes": 31592,
+        "sha256": "bb20ea15cc8bf70846353251b6de9b1c6949237938281c1e4bcf5d3dda462a2e",
+        "id": "chibi-ext/mistral/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "mistral",
+        "characterId": "mistral",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            277,
+            79
+          ],
+          "faceCenter": [
+            312,
+            226
+          ],
+          "emoteLeft": [
+            175,
+            131
+          ],
+          "emoteRight": [
+            379,
+            131
+          ],
+          "propHand": [
+            392,
+            246
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          138,
+          79,
+          415,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt/walk_b_3q.png",
+        "bytes": 184879,
+        "sha256": "b7cc00c441729b6827c4a3fa9bc2cf5db74d59ae89116c984248353bcc3343cc"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt/walk_b_3q.webp",
+        "bytes": 32588,
+        "sha256": "eac86e9259ad4b19289be43f6a8d2aeed9dc85ff5f467c8caf1982c5c67e276e",
+        "id": "chibi-ext/gpt/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt",
+        "characterId": "gpt",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            263,
+            82
+          ],
+          "faceCenter": [
+            316,
+            252
+          ],
+          "emoteLeft": [
+            176,
+            134
+          ],
+          "emoteRight": [
+            350,
+            134
+          ],
+          "propHand": [
+            334,
+            312
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          112,
+          82,
+          379,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt/work_b_front.png",
+        "bytes": 200366,
+        "sha256": "399c2d77878bb67c5cbcf0d0f0f36b2894e2e956a5a344ecc4aae88e7ce8fdfb"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt/work_b_front.webp",
+        "bytes": 30176,
+        "sha256": "3e1268a9edee1c2fa57a5a2513c08cece3ca769a280371123dd2470b5c7dfa42",
+        "id": "chibi-ext/gpt/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt",
+        "characterId": "gpt",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            255,
+            92
+          ],
+          "faceCenter": [
+            264,
+            270
+          ],
+          "emoteLeft": [
+            169,
+            144
+          ],
+          "emoteRight": [
+            341,
+            144
+          ],
+          "propHand": [
+            296,
+            312
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          117,
+          92,
+          394,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt/work_sip_front.png",
+        "bytes": 199559,
+        "sha256": "eafe5bfb8893de4d1bd0ad40b7c8c2369f8177fdb421308ea5709e0a40a7ec04"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt/work_sip_front.webp",
+        "bytes": 29572,
+        "sha256": "9311ec4188d44a36882a5fb9ec0b02aa33b2ccad07b75e6ab0c66a578d16d5fd",
+        "id": "chibi-ext/gpt/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt",
+        "characterId": "gpt",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            251,
+            91
+          ],
+          "faceCenter": [
+            256,
+            270
+          ],
+          "emoteLeft": [
+            164,
+            143
+          ],
+          "emoteRight": [
+            338,
+            143
+          ],
+          "propHand": [
+            284,
+            306
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          121,
+          91,
+          395,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt/react_front.png",
+        "bytes": 196768,
+        "sha256": "abdc0afe2048ce82cb87b88d3308e9bf2c9b983d23039558995d3ec8ebbdd567"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt/react_front.webp",
+        "bytes": 29262,
+        "sha256": "d069e15a9ae8a4d59881958804388c8e212d954bd0b995641849bbc4131a7184",
+        "id": "chibi-ext/gpt/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt",
+        "characterId": "gpt",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            259,
+            79
+          ],
+          "faceCenter": [
+            280,
+            220
+          ],
+          "emoteLeft": [
+            164,
+            131
+          ],
+          "emoteRight": [
+            354,
+            131
+          ],
+          "propHand": [
+            364,
+            240
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          116,
+          79,
+          390,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/claude/walk_b_3q.png",
+        "bytes": 194841,
+        "sha256": "768814639cbad7a9200b812328c071eb24cb6629381cae04ebfbbe0e93234d61"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/claude/walk_b_3q.webp",
+        "bytes": 32930,
+        "sha256": "609b3220c87c88ddf3822816c31dde520164595072a97db29e11d303e837e2ee",
+        "id": "chibi-ext/claude/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "claude",
+        "characterId": "claude",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            262,
+            81
+          ],
+          "faceCenter": [
+            305,
+            220
+          ],
+          "emoteLeft": [
+            169,
+            133
+          ],
+          "emoteRight": [
+            355,
+            133
+          ],
+          "propHand": [
+            325,
+            298
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          91,
+          81,
+          386,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/claude/work_b_front.png",
+        "bytes": 212899,
+        "sha256": "8d1e45059cdab721a62ed3b2f6130231fe181c9bc70d9835f38b57c9ca24f849"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/claude/work_b_front.webp",
+        "bytes": 29688,
+        "sha256": "8d2d5cf27765e9f43a647eeebb08ab08bb64c8854da355e0c1c2061159f03959",
+        "id": "chibi-ext/claude/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "claude",
+        "characterId": "claude",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            255,
+            92
+          ],
+          "faceCenter": [
+            258,
+            252
+          ],
+          "emoteLeft": [
+            155,
+            144
+          ],
+          "emoteRight": [
+            355,
+            144
+          ],
+          "propHand": [
+            296,
+            294
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          112,
+          92,
+          389,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/claude/work_sip_front.png",
+        "bytes": 206829,
+        "sha256": "e4f2e980b25a5c0ba29e78680dd406b9ceea0fddcd94df7a885ad7b57cefbc76"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/claude/work_sip_front.webp",
+        "bytes": 28718,
+        "sha256": "73815749bfb854de31a10e4ee1b2d8c8fdac83099b4c13f557d0ac8303349995",
+        "id": "chibi-ext/claude/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "claude",
+        "characterId": "claude",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            249,
+            92
+          ],
+          "faceCenter": [
+            256,
+            236
+          ],
+          "emoteLeft": [
+            150,
+            144
+          ],
+          "emoteRight": [
+            348,
+            144
+          ],
+          "propHand": [
+            282,
+            288
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          103,
+          92,
+          380,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/claude/react_front.png",
+        "bytes": 217882,
+        "sha256": "a2ef286af5b3c3793446a26f7f0c378cdfe5d8ef68cbe325bb1c523f3a493e19"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/claude/react_front.webp",
+        "bytes": 30282,
+        "sha256": "1dd384614e1e700297fe3c4429f4456f2966949eaaaab7a6e429362305aab9c9",
+        "id": "chibi-ext/claude/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "claude",
+        "characterId": "claude",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            268,
+            79
+          ],
+          "faceCenter": [
+            284,
+            196
+          ],
+          "emoteLeft": [
+            157,
+            131
+          ],
+          "emoteRight": [
+            379,
+            131
+          ],
+          "propHand": [
+            374,
+            222
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          100,
+          79,
+          416,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/kimi/walk_b_3q.png",
+        "bytes": 179761,
+        "sha256": "83efee22715312cdc245c778e23aad6b8bbe9c62ca35b88cfa839ed95c601012"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/kimi/walk_b_3q.webp",
+        "bytes": 32424,
+        "sha256": "ab11f9f41f7f3d8c548a45343810db6a7e9e6f4fbbdea2043c14863828edf1d4",
+        "id": "chibi-ext/kimi/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "kimi",
+        "characterId": "kimi",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            254,
+            81
+          ],
+          "faceCenter": [
+            292,
+            234
+          ],
+          "emoteLeft": [
+            163,
+            133
+          ],
+          "emoteRight": [
+            345,
+            133
+          ],
+          "propHand": [
+            320,
+            294
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          91,
+          81,
+          364,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/kimi/work_b_front.png",
+        "bytes": 208262,
+        "sha256": "4a82eb39f55784bc96bfa1cdd3274be121989b3f6181bac634518ce7068ea972"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/kimi/work_b_front.webp",
+        "bytes": 30318,
+        "sha256": "da3c83cdc8f0aa8894a841f2e523d99be789d08b65b941222246c8642cbf96ff",
+        "id": "chibi-ext/kimi/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "kimi",
+        "characterId": "kimi",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            252,
+            93
+          ],
+          "faceCenter": [
+            256,
+            260
+          ],
+          "emoteLeft": [
+            162,
+            145
+          ],
+          "emoteRight": [
+            342,
+            145
+          ],
+          "propHand": [
+            220,
+            310
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          114,
+          93,
+          386,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/kimi/work_sip_front.png",
+        "bytes": 207874,
+        "sha256": "de339f8bf3b6884662a52a8820c62901c0da4af5e724814d85ac052312c9e101"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/kimi/work_sip_front.webp",
+        "bytes": 29838,
+        "sha256": "383e31fa371ddb77fd8c8b6ca7d1264a187d06337cb1d641fdd17231dd5b8de2",
+        "id": "chibi-ext/kimi/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "kimi",
+        "characterId": "kimi",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            250,
+            93
+          ],
+          "faceCenter": [
+            256,
+            250
+          ],
+          "emoteLeft": [
+            160,
+            145
+          ],
+          "emoteRight": [
+            340,
+            145
+          ],
+          "propHand": [
+            282,
+            304
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          114,
+          93,
+          386,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/kimi/react_front.png",
+        "bytes": 201555,
+        "sha256": "1503815160fa22fd26ae2d49b0f716ab172b2f0e6faeca72480174bba53ecc1d"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/kimi/react_front.webp",
+        "bytes": 29440,
+        "sha256": "701fb7e50ec0bfa57f9aaa035583c93cedb8d14c5bfde063814495dd20b83507",
+        "id": "chibi-ext/kimi/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "kimi",
+        "characterId": "kimi",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            256,
+            80
+          ],
+          "faceCenter": [
+            266,
+            216
+          ],
+          "emoteLeft": [
+            160,
+            132
+          ],
+          "emoteRight": [
+            352,
+            132
+          ],
+          "propHand": [
+            354,
+            238
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          107,
+          80,
+          391,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini/walk_b_3q.png",
+        "bytes": 180078,
+        "sha256": "10cd82c6d20be3fdd60fb2f255ec85e671ebd15ef36e12234b0f0a3ec49fa6a3"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini/walk_b_3q.webp",
+        "bytes": 33608,
+        "sha256": "dfb39d5b62de5e09193c4b19f88d2f84fd9700db82c8448763855aa07d08b0b4",
+        "id": "chibi-ext/gemini/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini",
+        "characterId": "gemini",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            243,
+            82
+          ],
+          "faceCenter": [
+            294,
+            248
+          ],
+          "emoteLeft": [
+            158,
+            134
+          ],
+          "emoteRight": [
+            328,
+            134
+          ],
+          "propHand": [
+            306,
+            308
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          93,
+          82,
+          350,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini/work_b_front.png",
+        "bytes": 189114,
+        "sha256": "92a79fae53fe8dccdc0d274df6d89cf385aaade087772c3c99f9ebfbc21f550f"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini/work_b_front.webp",
+        "bytes": 29016,
+        "sha256": "40a1f64ebe181f39620c74cc2ff83b2cbc926831f362e862550bcfbbb9b6712c",
+        "id": "chibi-ext/gemini/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini",
+        "characterId": "gemini",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            250,
+            98
+          ],
+          "faceCenter": [
+            258,
+            280
+          ],
+          "emoteLeft": [
+            165,
+            150
+          ],
+          "emoteRight": [
+            335,
+            150
+          ],
+          "propHand": [
+            214,
+            320
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          128,
+          98,
+          372,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini/work_sip_front.png",
+        "bytes": 188109,
+        "sha256": "d568d4462218d1b787375813e60366c48d35b0bb77c00566443e972e4b5bbf42"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini/work_sip_front.webp",
+        "bytes": 33504,
+        "sha256": "df372d1726e3cf5c16b9fde52038cb7c644f4cd1b1e278a61ff030e3f22a3ab2",
+        "id": "chibi-ext/gemini/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini",
+        "characterId": "gemini",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            246,
+            98
+          ],
+          "faceCenter": [
+            252,
+            268
+          ],
+          "emoteLeft": [
+            160,
+            150
+          ],
+          "emoteRight": [
+            332,
+            150
+          ],
+          "propHand": [
+            280,
+            316
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          123,
+          98,
+          370,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini/react_front.png",
+        "bytes": 196679,
+        "sha256": "c9dc7a11de27196170f19039a808c30fdab8284ae1a192a2a27d91cefaf8e1e6"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini/react_front.webp",
+        "bytes": 30556,
+        "sha256": "442f06eac09c7447b049b4f945966187373891b4b4ac0f3dff998c944a4d548d",
+        "id": "chibi-ext/gemini/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini",
+        "characterId": "gemini",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            282,
+            81
+          ],
+          "faceCenter": [
+            296,
+            232
+          ],
+          "emoteLeft": [
+            190,
+            133
+          ],
+          "emoteRight": [
+            374,
+            133
+          ],
+          "propHand": [
+            382,
+            254
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          140,
+          81,
+          413,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/grok/walk_b_3q.png",
+        "bytes": 170493,
+        "sha256": "cca8a087f0f1bac4b1e82a12a09556043bbf2ff5185f1c8cdcecc35e7150b48c"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/grok/walk_b_3q.webp",
+        "bytes": 29584,
+        "sha256": "93e50eebda89458efa3ac1a736d94f4abbdca55d00aa98971d132301569c137c",
+        "id": "chibi-ext/grok/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "grok",
+        "characterId": "grok",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            244,
+            81
+          ],
+          "faceCenter": [
+            299,
+            250
+          ],
+          "emoteLeft": [
+            151,
+            133
+          ],
+          "emoteRight": [
+            337,
+            133
+          ],
+          "propHand": [
+            317,
+            304
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          70,
+          81,
+          371,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/grok/work_b_front.png",
+        "bytes": 181568,
+        "sha256": "7d91455334ddeaeea55859309d1c7a5c0553542621fb50f8193e56d25bd92cc5"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/grok/work_b_front.webp",
+        "bytes": 29706,
+        "sha256": "72b1632d39fc38fcdff55d7208967b00b2f5b1545bc5c41911a111fa1afe522a",
+        "id": "chibi-ext/grok/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "grok",
+        "characterId": "grok",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            250,
+            106
+          ],
+          "faceCenter": [
+            258,
+            294
+          ],
+          "emoteLeft": [
+            159,
+            158
+          ],
+          "emoteRight": [
+            341,
+            158
+          ],
+          "propHand": [
+            218,
+            330
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          124,
+          106,
+          382,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/grok/work_sip_front.png",
+        "bytes": 179871,
+        "sha256": "a4d4a6d8278fd46c78869af96733bcdb9ed3ca997d5357ede97a04d8ea2d385d"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/grok/work_sip_front.webp",
+        "bytes": 29810,
+        "sha256": "7b2334adf4dda8dc2bfca5fca5ec1570c2905ce6425f917e12b0c99b5774f471",
+        "id": "chibi-ext/grok/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "grok",
+        "characterId": "grok",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            249,
+            107
+          ],
+          "faceCenter": [
+            256,
+            280
+          ],
+          "emoteLeft": [
+            158,
+            159
+          ],
+          "emoteRight": [
+            340,
+            159
+          ],
+          "propHand": [
+            284,
+            318
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          125,
+          107,
+          381,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/grok/react_front.png",
+        "bytes": 199992,
+        "sha256": "c89a31b3931210b4337c3e35a58ee8b66b6764fe4c7a2fa799d35841195e2771"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/grok/react_front.webp",
+        "bytes": 32808,
+        "sha256": "e07261270bc4a8a276a54bd785574760979f4141d2be60c382f0e6cf681b22f8",
+        "id": "chibi-ext/grok/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "grok",
+        "characterId": "grok",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            254,
+            79
+          ],
+          "faceCenter": [
+            272,
+            232
+          ],
+          "emoteLeft": [
+            151,
+            131
+          ],
+          "emoteRight": [
+            357,
+            131
+          ],
+          "propHand": [
+            354,
+            250
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          107,
+          79,
+          408,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/glm/walk_b_3q.png",
+        "bytes": 183574,
+        "sha256": "7799a69a1cc00815844ff83127a7da8297adfd6f5d98443230bcbc0aa1fa2857"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/glm/walk_b_3q.webp",
+        "bytes": 32376,
+        "sha256": "107669287d3e5476c8337c99aae59d59885cc13f2a6474b12f38971fcf922e53",
+        "id": "chibi-ext/glm/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "glm",
+        "characterId": "glm",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            260,
+            81
+          ],
+          "faceCenter": [
+            304,
+            242
+          ],
+          "emoteLeft": [
+            173,
+            133
+          ],
+          "emoteRight": [
+            347,
+            133
+          ],
+          "propHand": [
+            322,
+            318
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          100,
+          81,
+          362,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/glm/work_b_front.png",
+        "bytes": 206417,
+        "sha256": "0770793a7a31610d76933e31f387f70d15333b8a6d9bcbe7612c07cf70b2ea35"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/glm/work_b_front.webp",
+        "bytes": 29306,
+        "sha256": "49f23107a48d5cf44f75cc330b3c30f06e635d13c250fa5905f05a3dc694e195",
+        "id": "chibi-ext/glm/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "glm",
+        "characterId": "glm",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            229,
+            97
+          ],
+          "faceCenter": [
+            236,
+            276
+          ],
+          "emoteLeft": [
+            145,
+            149
+          ],
+          "emoteRight": [
+            313,
+            149
+          ],
+          "propHand": [
+            278,
+            316
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          103,
+          97,
+          362,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/glm/work_sip_front.png",
+        "bytes": 206286,
+        "sha256": "68d0a5f07cadf9b4b2c297e4370791869abf920eafdef4be51bb43ad470373b4"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/glm/work_sip_front.webp",
+        "bytes": 29058,
+        "sha256": "11443169295f7344ebf6f35999d787525800e2583c98c3183d857c4e67a81d50",
+        "id": "chibi-ext/glm/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "glm",
+        "characterId": "glm",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            229,
+            97
+          ],
+          "faceCenter": [
+            242,
+            260
+          ],
+          "emoteLeft": [
+            144,
+            149
+          ],
+          "emoteRight": [
+            314,
+            149
+          ],
+          "propHand": [
+            266,
+            306
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          98,
+          97,
+          369,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/glm/react_front.png",
+        "bytes": 204171,
+        "sha256": "03d9f004a99e6fe3403d05a3cdb1bd424ad3920bce9ec7a0a335302b6d87af58"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/glm/react_front.webp",
+        "bytes": 29642,
+        "sha256": "cb508225a1bee4707e5fd43e96392c72b62fc27b25db543f7afd5f9be3375ecb",
+        "id": "chibi-ext/glm/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "glm",
+        "characterId": "glm",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            258,
+            79
+          ],
+          "faceCenter": [
+            278,
+            214
+          ],
+          "emoteLeft": [
+            158,
+            131
+          ],
+          "emoteRight": [
+            358,
+            131
+          ],
+          "propHand": [
+            364,
+            232
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          116,
+          79,
+          395,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/minimax/walk_b_3q.png",
+        "bytes": 173948,
+        "sha256": "35c1d0ec23d849e458c2f3ab86b37e8fcbe11180ff79398356847d1efcf6ce5e"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/minimax/walk_b_3q.webp",
+        "bytes": 31136,
+        "sha256": "8e6072045c3dc7a35ebe87f9d9ea5fc4d8b43615054d04ae6c8c3446723b0507",
+        "id": "chibi-ext/minimax/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "minimax",
+        "characterId": "minimax",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            240,
+            81
+          ],
+          "faceCenter": [
+            294,
+            246
+          ],
+          "emoteLeft": [
+            144,
+            133
+          ],
+          "emoteRight": [
+            336,
+            133
+          ],
+          "propHand": [
+            316,
+            316
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          94,
+          81,
+          360,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/minimax/work_b_front.png",
+        "bytes": 167196,
+        "sha256": "915e9f0e52478017d2b11c944ed7bb4d5b1744893e5a4370225b7fdd57d5a5b5"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/minimax/work_b_front.webp",
+        "bytes": 30122,
+        "sha256": "06f62f1a1fd6ef98c7e24448c5fc6ee81ddd23d6eee163835d96aeb7189a566d",
+        "id": "chibi-ext/minimax/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "minimax",
+        "characterId": "minimax",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            250,
+            118
+          ],
+          "faceCenter": [
+            260,
+            286
+          ],
+          "emoteLeft": [
+            158,
+            170
+          ],
+          "emoteRight": [
+            342,
+            170
+          ],
+          "propHand": [
+            292,
+            332
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          127,
+          118,
+          378,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/minimax/work_sip_front.png",
+        "bytes": 167848,
+        "sha256": "5cdcd67c18c7ea70ccacc2dedd971050eeea0572381a6cee7aa12a4331041b0c"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/minimax/work_sip_front.webp",
+        "bytes": 29302,
+        "sha256": "0cbbc76f8fb948cdd2d53fa84b47c4bb7f9ec835c7a1de4aa66f82f580ecead2",
+        "id": "chibi-ext/minimax/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "minimax",
+        "characterId": "minimax",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            241,
+            118
+          ],
+          "faceCenter": [
+            254,
+            270
+          ],
+          "emoteLeft": [
+            149,
+            170
+          ],
+          "emoteRight": [
+            333,
+            170
+          ],
+          "propHand": [
+            282,
+            314
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          122,
+          118,
+          369,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/minimax/react_front.png",
+        "bytes": 184294,
+        "sha256": "78f45bfcf956e59b3809696f28b7184b971a4246801c11c8c12cdf9824b2d36b"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/minimax/react_front.webp",
+        "bytes": 32728,
+        "sha256": "d7421cd5c9d76b93c0c58f8453fccbca3237d2eaea4781f88737325985f8df31",
+        "id": "chibi-ext/minimax/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "minimax",
+        "characterId": "minimax",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            247,
+            79
+          ],
+          "faceCenter": [
+            276,
+            218
+          ],
+          "emoteLeft": [
+            144,
+            131
+          ],
+          "emoteRight": [
+            350,
+            131
+          ],
+          "propHand": [
+            356,
+            246
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          102,
+          79,
+          387,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/seedance/walk_b_3q.png",
+        "bytes": 191102,
+        "sha256": "a6aec9d89bb385957786cd21ff10c1e9a72debbaf94d5647eebcbe477c756ed5"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/seedance/walk_b_3q.webp",
+        "bytes": 28966,
+        "sha256": "90e9c7a7b1b6e7eb83468d20fedcffcd70104d87be4d574166eeab7e489ba4f5",
+        "id": "chibi-ext/seedance/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "seedance",
+        "characterId": "seedance",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            251,
+            81
+          ],
+          "faceCenter": [
+            293,
+            236
+          ],
+          "emoteLeft": [
+            147,
+            133
+          ],
+          "emoteRight": [
+            355,
+            133
+          ],
+          "propHand": [
+            315,
+            302
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          93,
+          81,
+          372,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/seedance/work_b_front.png",
+        "bytes": 203072,
+        "sha256": "12a093eafac9797a95edc90f8de2903a3f24ee514c18b0339d75369804a21e5f"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/seedance/work_b_front.webp",
+        "bytes": 30266,
+        "sha256": "5a580103b02d0f29fd3e5a22c4c1bf2eb1616f928deeb14085f69070f70982ef",
+        "id": "chibi-ext/seedance/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "seedance",
+        "characterId": "seedance",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            261,
+            99
+          ],
+          "faceCenter": [
+            258,
+            272
+          ],
+          "emoteLeft": [
+            162,
+            151
+          ],
+          "emoteRight": [
+            360,
+            151
+          ],
+          "propHand": [
+            292,
+            318
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          121,
+          99,
+          388,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/seedance/work_sip_front.png",
+        "bytes": 201479,
+        "sha256": "0bca78c1eaf051319a36c199542fdec90265626bdc76d932772e2ed0ab0d3a67"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/seedance/work_sip_front.webp",
+        "bytes": 29972,
+        "sha256": "b2a02ca31668d3fc890e2b8522d8193a3f9092de02223d163484c2af45a46246",
+        "id": "chibi-ext/seedance/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "seedance",
+        "characterId": "seedance",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            258,
+            98
+          ],
+          "faceCenter": [
+            258,
+            260
+          ],
+          "emoteLeft": [
+            159,
+            150
+          ],
+          "emoteRight": [
+            357,
+            150
+          ],
+          "propHand": [
+            286,
+            308
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          119,
+          98,
+          387,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/seedance/react_front.png",
+        "bytes": 205465,
+        "sha256": "cc794488036664ae25a7a24c7b5478b85b3e6efa52453d1a9e6f5f8c72db65b9"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/seedance/react_front.webp",
+        "bytes": 31134,
+        "sha256": "18cf8efca9c6213da8f0b164eb6be26ed9356813209d8de80d212a7518535396",
+        "id": "chibi-ext/seedance/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "seedance",
+        "characterId": "seedance",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            258,
+            80
+          ],
+          "faceCenter": [
+            278,
+            210
+          ],
+          "emoteLeft": [
+            150,
+            132
+          ],
+          "emoteRight": [
+            366,
+            132
+          ],
+          "propHand": [
+            360,
+            236
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23a",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          104,
+          80,
+          399,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/bluewhale_flash/walk_b_3q.png",
+        "bytes": 198193,
+        "sha256": "2b28d86f8a668113f8741a9383032e2feb3f43f1d383a15b981f77de812d0a4a"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/bluewhale_flash/walk_b_3q.webp",
+        "bytes": 30750,
+        "sha256": "7f035258e33e63cd858f279f6e2a292c3e92e723b81501e327111b9e7df99512",
+        "id": "chibi-ext/bluewhale_flash/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "bluewhale_flash",
+        "characterId": "bluewhale_flash",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            252,
+            81
+          ],
+          "faceCenter": [
+            300,
+            218
+          ],
+          "emoteLeft": [
+            145,
+            133
+          ],
+          "emoteRight": [
+            359,
+            133
+          ],
+          "propHand": [
+            330,
+            294
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          106,
+          81,
+          388,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/bluewhale_flash/work_b_front.png",
+        "bytes": 188171,
+        "sha256": "4095b804de0d8bc83958c0b363f20405b5f2e101888ca21efdeed3ed346e12e5"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/bluewhale_flash/work_b_front.webp",
+        "bytes": 29240,
+        "sha256": "c77f53bdf4071f24b8b74eb2bf7ff07470709625f4dc61619aacc5d47ac3980b",
+        "id": "chibi-ext/bluewhale_flash/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "bluewhale_flash",
+        "characterId": "bluewhale_flash",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            254,
+            103
+          ],
+          "faceCenter": [
+            260,
+            256
+          ],
+          "emoteLeft": [
+            151,
+            155
+          ],
+          "emoteRight": [
+            357,
+            155
+          ],
+          "propHand": [
+            300,
+            316
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          116,
+          103,
+          389,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/bluewhale_flash/work_sip_front.png",
+        "bytes": 186355,
+        "sha256": "6a1d475c33b26a27c3db81052d08130a0c2071c88e8013fcfc3d4121c71ca7e0"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/bluewhale_flash/work_sip_front.webp",
+        "bytes": 33840,
+        "sha256": "0d7dae2713b682d451dfb27c4469ba78a9a6814bef26a4920c0f95e17928773e",
+        "id": "chibi-ext/bluewhale_flash/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "bluewhale_flash",
+        "characterId": "bluewhale_flash",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            253,
+            103
+          ],
+          "faceCenter": [
+            260,
+            254
+          ],
+          "emoteLeft": [
+            149,
+            155
+          ],
+          "emoteRight": [
+            357,
+            155
+          ],
+          "propHand": [
+            290,
+            304
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          112,
+          103,
+          390,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/bluewhale_flash/react_front.png",
+        "bytes": 194623,
+        "sha256": "e642d8250fe54743eb70c86b2bec4b6084daa493410fafa45d7a998574ec5905"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/bluewhale_flash/react_front.webp",
+        "bytes": 30496,
+        "sha256": "c5dc8def359646f7132d3cb4b619fd862c75e15fa86876cf076d62d040e40a70",
+        "id": "chibi-ext/bluewhale_flash/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "bluewhale_flash",
+        "characterId": "bluewhale_flash",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            266,
+            80
+          ],
+          "faceCenter": [
+            282,
+            200
+          ],
+          "emoteLeft": [
+            158,
+            132
+          ],
+          "emoteRight": [
+            374,
+            132
+          ],
+          "propHand": [
+            368,
+            222
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          122,
+          80,
+          410,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/claude_fable/walk_b_3q.png",
+        "bytes": 234161,
+        "sha256": "9dd3d98a03c585eb907238b0d93a5264c1f1b0032b29a46ea9a397c4b485b0a3"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/claude_fable/walk_b_3q.webp",
+        "bytes": 31878,
+        "sha256": "4a604be00169bbb0fe0f7d173f09df6783fd0f095f6f095d838909d941bb8ac6",
+        "id": "chibi-ext/claude_fable/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "claude_fable",
+        "characterId": "claude_fable",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            251,
+            68
+          ],
+          "faceCenter": [
+            315,
+            212
+          ],
+          "emoteLeft": [
+            142,
+            120
+          ],
+          "emoteRight": [
+            360,
+            120
+          ],
+          "propHand": [
+            327,
+            284
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          84,
+          68,
+          392,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/claude_fable/work_b_front.png",
+        "bytes": 221718,
+        "sha256": "391ece440beada0aa39fd1a6948eb618e37aed7c8ffb8ba7cffde0ff2bfdc592"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/claude_fable/work_b_front.webp",
+        "bytes": 30946,
+        "sha256": "70d8fc3724fd55a1e2ac3130a493ac6e26ad9835145ced3bcbc716bb888ce312",
+        "id": "chibi-ext/claude_fable/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "claude_fable",
+        "characterId": "claude_fable",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            256,
+            101
+          ],
+          "faceCenter": [
+            264,
+            256
+          ],
+          "emoteLeft": [
+            152,
+            153
+          ],
+          "emoteRight": [
+            360,
+            153
+          ],
+          "propHand": [
+            304,
+            316
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          110,
+          101,
+          397,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/claude_fable/work_sip_front.png",
+        "bytes": 222925,
+        "sha256": "3e544814b5c6961f27fc50d4dea5ecfea2ca933db27b34b624d43e18f5d05822"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/claude_fable/work_sip_front.webp",
+        "bytes": 30118,
+        "sha256": "bfca14d49f9df20bb788d31c16f36eedfad7e8c8a2f178b326009220817e5394",
+        "id": "chibi-ext/claude_fable/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "claude_fable",
+        "characterId": "claude_fable",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            253,
+            102
+          ],
+          "faceCenter": [
+            262,
+            254
+          ],
+          "emoteLeft": [
+            149,
+            154
+          ],
+          "emoteRight": [
+            357,
+            154
+          ],
+          "propHand": [
+            294,
+            306
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          110,
+          102,
+          402,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/claude_fable/react_front.png",
+        "bytes": 223534,
+        "sha256": "aeb11b9e50f767c9653be0696d7fb52a4567409321e62aaaf8386a1dd1d3cedd"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/claude_fable/react_front.webp",
+        "bytes": 31668,
+        "sha256": "d580accfdfac8b1c0cffc7d45584fc3ed9b8276f2b2be396c9eb008c8b88cae5",
+        "id": "chibi-ext/claude_fable/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "claude_fable",
+        "characterId": "claude_fable",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            249,
+            79
+          ],
+          "faceCenter": [
+            264,
+            202
+          ],
+          "emoteLeft": [
+            141,
+            131
+          ],
+          "emoteRight": [
+            357,
+            131
+          ],
+          "propHand": [
+            350,
+            226
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          92,
+          79,
+          411,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/claude_haiku/walk_b_3q.png",
+        "bytes": 157755,
+        "sha256": "d92589d087bf32324750fdffbaa789ec70522eb05de46a7880c1f0bf093cb6d1"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/claude_haiku/walk_b_3q.webp",
+        "bytes": 29648,
+        "sha256": "560a7a9cca767b3482fd001def3efcd7ab0e2722d66db8c5aa2e7f7126c802a2",
+        "id": "chibi-ext/claude_haiku/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "claude_haiku",
+        "characterId": "claude_haiku",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            267,
+            105
+          ],
+          "faceCenter": [
+            317,
+            258
+          ],
+          "emoteLeft": [
+            175,
+            157
+          ],
+          "emoteRight": [
+            359,
+            157
+          ],
+          "propHand": [
+            329,
+            320
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          139,
+          105,
+          385,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/claude_haiku/work_b_front.png",
+        "bytes": 160729,
+        "sha256": "c744cf8d5b6b8bd8b8f4c43be5a4102f95768e3fd331ffdc65ed25ed7e394482"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/claude_haiku/work_b_front.webp",
+        "bytes": 30240,
+        "sha256": "2df894faf28c31d528f51a8cf48e6fa3e457fcba3c47818c22c8c622ac6d7576",
+        "id": "chibi-ext/claude_haiku/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "claude_haiku",
+        "characterId": "claude_haiku",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            242,
+            106
+          ],
+          "faceCenter": [
+            258,
+            284
+          ],
+          "emoteLeft": [
+            148,
+            158
+          ],
+          "emoteRight": [
+            336,
+            158
+          ],
+          "propHand": [
+            294,
+            338
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          117,
+          106,
+          368,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/claude_haiku/work_sip_front.png",
+        "bytes": 161776,
+        "sha256": "50bf8a88b70ee51aa84bd07ebb3aad50cd121578ccb254eba3e2e668e6143d79"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/claude_haiku/work_sip_front.webp",
+        "bytes": 29868,
+        "sha256": "20679d87f255cdd885e9f5bdd14c15994cb435fed351dead0e810745f31de316",
+        "id": "chibi-ext/claude_haiku/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "claude_haiku",
+        "characterId": "claude_haiku",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            249,
+            106
+          ],
+          "faceCenter": [
+            260,
+            280
+          ],
+          "emoteLeft": [
+            153,
+            158
+          ],
+          "emoteRight": [
+            345,
+            158
+          ],
+          "propHand": [
+            290,
+            322
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          120,
+          106,
+          376,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/claude_haiku/react_front.png",
+        "bytes": 174227,
+        "sha256": "07ec1c49487c8afdbd7f27f98d92f37b53de4ebf42e389e7fa87e35229eaf598"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/claude_haiku/react_front.webp",
+        "bytes": 31750,
+        "sha256": "39f0e6cd3b757544533677ab1f773144a57a01b172ceb435d583f7914a2ea094",
+        "id": "chibi-ext/claude_haiku/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "claude_haiku",
+        "characterId": "claude_haiku",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            249,
+            79
+          ],
+          "faceCenter": [
+            278,
+            222
+          ],
+          "emoteLeft": [
+            148,
+            131
+          ],
+          "emoteRight": [
+            350,
+            131
+          ],
+          "propHand": [
+            356,
+            250
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          112,
+          79,
+          379,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/claude_opus/walk_b_3q.png",
+        "bytes": 147342,
+        "sha256": "5ce24b548f296f6d2b76727b4523772545ea6ce3e3c709bd38180e02c7cff3c5"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/claude_opus/walk_b_3q.webp",
+        "bytes": 25100,
+        "sha256": "a96790da8d5b8f07fae44e8b23f83616203c0fa914501a1808c4efa15d2328d0",
+        "id": "chibi-ext/claude_opus/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "claude_opus",
+        "characterId": "claude_opus",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            249,
+            82
+          ],
+          "faceCenter": [
+            307,
+            248
+          ],
+          "emoteLeft": [
+            171,
+            134
+          ],
+          "emoteRight": [
+            327,
+            134
+          ],
+          "propHand": [
+            313,
+            322
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          150,
+          82,
+          359,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/claude_opus/work_b_front.png",
+        "bytes": 153912,
+        "sha256": "1b8025a444ef01321f9b5725aaa54988c553fc3eb5c06238fb565c0a72a86dca"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/claude_opus/work_b_front.webp",
+        "bytes": 25834,
+        "sha256": "678435b2cedf5fc75c81e039f6543d9ecb2fa8d98c7acbbe3d9b8262f1ea3a70",
+        "id": "chibi-ext/claude_opus/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "claude_opus",
+        "characterId": "claude_opus",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            250,
+            71
+          ],
+          "faceCenter": [
+            258,
+            270
+          ],
+          "emoteLeft": [
+            175,
+            123
+          ],
+          "emoteRight": [
+            325,
+            123
+          ],
+          "propHand": [
+            298,
+            326
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          152,
+          71,
+          351,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/claude_opus/work_sip_front.png",
+        "bytes": 151160,
+        "sha256": "62ce1c5915b5f07806612916c4b88129cd27d57ec17de468e2c40696f8933980"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/claude_opus/work_sip_front.webp",
+        "bytes": 24878,
+        "sha256": "5c7af1cdbfd2a290677c1ec57b41a3c0d2b93d7a35f825bac609f30a3220b271",
+        "id": "chibi-ext/claude_opus/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "claude_opus",
+        "characterId": "claude_opus",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            253,
+            70
+          ],
+          "faceCenter": [
+            254,
+            260
+          ],
+          "emoteLeft": [
+            178,
+            122
+          ],
+          "emoteRight": [
+            328,
+            122
+          ],
+          "propHand": [
+            286,
+            312
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          154,
+          70,
+          353,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/claude_opus/react_front.png",
+        "bytes": 149408,
+        "sha256": "b20b9edb815b69178c612ba561f7ee11cf3a4326442db7dc318156e86b278059"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/claude_opus/react_front.webp",
+        "bytes": 25284,
+        "sha256": "60db649fd2097c578c23e7a1ee300d7a2ac3cdade239f784f3b6bd578e961720",
+        "id": "chibi-ext/claude_opus/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "claude_opus",
+        "characterId": "claude_opus",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            248,
+            79
+          ],
+          "faceCenter": [
+            266,
+            218
+          ],
+          "emoteLeft": [
+            158,
+            131
+          ],
+          "emoteRight": [
+            338,
+            131
+          ],
+          "propHand": [
+            358,
+            242
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          140,
+          79,
+          383,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini_helium/walk_b_3q.png",
+        "bytes": 171284,
+        "sha256": "ccaeaee24f6e12f56322b029275517b14566fda1b5e3d57550afc3bf15404fd6"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini_helium/walk_b_3q.webp",
+        "bytes": 28914,
+        "sha256": "370604d7cc59a04181efa4d59499af73332989fa4399a6d8b5974b4f6e5bd791",
+        "id": "chibi-ext/gemini_helium/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini_helium",
+        "characterId": "gemini_helium",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            256,
+            81
+          ],
+          "faceCenter": [
+            312,
+            240
+          ],
+          "emoteLeft": [
+            161,
+            133
+          ],
+          "emoteRight": [
+            351,
+            133
+          ],
+          "propHand": [
+            316,
+            318
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          128,
+          81,
+          380,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini_helium/work_b_front.png",
+        "bytes": 164786,
+        "sha256": "312b2bc41c334638741c7f7f4cc55b5decde458584c3133d54a43d0f42bcb01f"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini_helium/work_b_front.webp",
+        "bytes": 28282,
+        "sha256": "e39ece024eb65d0625254d49b484d62513a1e1326fe8ea5681843d3dc93c92a7",
+        "id": "chibi-ext/gemini_helium/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini_helium",
+        "characterId": "gemini_helium",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            252,
+            116
+          ],
+          "faceCenter": [
+            260,
+            284
+          ],
+          "emoteLeft": [
+            161,
+            168
+          ],
+          "emoteRight": [
+            343,
+            168
+          ],
+          "propHand": [
+            298,
+            330
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          130,
+          116,
+          372,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini_helium/work_sip_front.png",
+        "bytes": 159523,
+        "sha256": "fdeeeba9a6a49b751b14fd75e7a3153f528354225b6226207515b0414c49ca58"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini_helium/work_sip_front.webp",
+        "bytes": 27076,
+        "sha256": "6c14347fcb062ad5aa54099eef216328fb14e507e9449acf00c44afabe0b4b36",
+        "id": "chibi-ext/gemini_helium/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini_helium",
+        "characterId": "gemini_helium",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            254,
+            116
+          ],
+          "faceCenter": [
+            258,
+            268
+          ],
+          "emoteLeft": [
+            162,
+            168
+          ],
+          "emoteRight": [
+            346,
+            168
+          ],
+          "propHand": [
+            290,
+            318
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          133,
+          116,
+          376,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini_helium/react_front.png",
+        "bytes": 169400,
+        "sha256": "1d64eeab6a25df56e90bc4ba6c04e88ebeb348fa47c2f2e6ad6043c81978ca51"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini_helium/react_front.webp",
+        "bytes": 29114,
+        "sha256": "22248747ffb44a0b418d6cc6332b4980e626a518da9432c0c4852a095f64254f",
+        "id": "chibi-ext/gemini_helium/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini_helium",
+        "characterId": "gemini_helium",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            252,
+            79
+          ],
+          "faceCenter": [
+            268,
+            222
+          ],
+          "emoteLeft": [
+            157,
+            131
+          ],
+          "emoteRight": [
+            347,
+            131
+          ],
+          "propHand": [
+            356,
+            244
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          129,
+          79,
+          384,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini_hydrogen/walk_b_3q.png",
+        "bytes": 168641,
+        "sha256": "cbaa7c01f813d94d8dfc8365f3a183402249fb808878f082aedeab888be664ab"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini_hydrogen/walk_b_3q.webp",
+        "bytes": 31634,
+        "sha256": "908257a1bd1e4f86df8e667ae3a445a0a81e9bc4126f75b16582f6d21eeb0e90",
+        "id": "chibi-ext/gemini_hydrogen/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini_hydrogen",
+        "characterId": "gemini_hydrogen",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            258,
+            105
+          ],
+          "faceCenter": [
+            304,
+            252
+          ],
+          "emoteLeft": [
+            176,
+            157
+          ],
+          "emoteRight": [
+            340,
+            157
+          ],
+          "propHand": [
+            320,
+            320
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          126,
+          105,
+          373,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini_hydrogen/work_b_front.png",
+        "bytes": 160836,
+        "sha256": "8e7caa19a6eb5c32fd5bcbddda339cb4f11e8711e64cf5120a9fb2ebf1919398"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini_hydrogen/work_b_front.webp",
+        "bytes": 30246,
+        "sha256": "69103b88d3920eb4366ab9cda72a86492452f8037b4238a8206cdc1ddebc03f3",
+        "id": "chibi-ext/gemini_hydrogen/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini_hydrogen",
+        "characterId": "gemini_hydrogen",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            254,
+            124
+          ],
+          "faceCenter": [
+            264,
+            286
+          ],
+          "emoteLeft": [
+            175,
+            176
+          ],
+          "emoteRight": [
+            333,
+            176
+          ],
+          "propHand": [
+            298,
+            326
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          138,
+          124,
+          374,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini_hydrogen/work_sip_front.png",
+        "bytes": 160471,
+        "sha256": "aabead2b32faab7ce72db953aee791e2eab481d1254e05d414859a9aa5da6833"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini_hydrogen/work_sip_front.webp",
+        "bytes": 29244,
+        "sha256": "37887f5e9d0e41d664e3e894c1d8f595be63563534a912f427773b1c692ddbf6",
+        "id": "chibi-ext/gemini_hydrogen/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini_hydrogen",
+        "characterId": "gemini_hydrogen",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            257,
+            124
+          ],
+          "faceCenter": [
+            260,
+            278
+          ],
+          "emoteLeft": [
+            175,
+            176
+          ],
+          "emoteRight": [
+            339,
+            176
+          ],
+          "propHand": [
+            292,
+            326
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          142,
+          124,
+          378,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini_hydrogen/react_front.png",
+        "bytes": 186315,
+        "sha256": "7edee4f9380be048264ae7203f745ffa113b84144806af2a48906a1bef94e3c6"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini_hydrogen/react_front.webp",
+        "bytes": 29508,
+        "sha256": "4964bf8c4ac59191d131b710c39dd1d63316cc96c35bada3693fd0682d19ec6f",
+        "id": "chibi-ext/gemini_hydrogen/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini_hydrogen",
+        "characterId": "gemini_hydrogen",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            249,
+            79
+          ],
+          "faceCenter": [
+            266,
+            226
+          ],
+          "emoteLeft": [
+            155,
+            131
+          ],
+          "emoteRight": [
+            343,
+            131
+          ],
+          "propHand": [
+            364,
+            248
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          102,
+          79,
+          407,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini_neon/walk_b_3q.png",
+        "bytes": 214006,
+        "sha256": "e4f9fce6f53c6a87ec3cef5a05f1c5322c23e50a40989dafbe2b6ed6ef21565e"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini_neon/walk_b_3q.webp",
+        "bytes": 32498,
+        "sha256": "222f3e9911fece35437c26d18bb90b959a481b9d3f6c34250495640d0e86941a",
+        "id": "chibi-ext/gemini_neon/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            217,
+            81
+          ],
+          "faceCenter": [
+            299,
+            238
+          ],
+          "emoteLeft": [
+            105,
+            133
+          ],
+          "emoteRight": [
+            329,
+            133
+          ],
+          "propHand": [
+            303,
+            304
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          52,
+          81,
+          359,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini_neon/work_b_front.png",
+        "bytes": 242844,
+        "sha256": "cace63ff2378d84455543d4679e90cade7c865f8498255279663fad2c8b42913"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini_neon/work_b_front.webp",
+        "bytes": 32104,
+        "sha256": "70899106a5d90f51caafe3e201ee4e165a93045456e78d083a8bc7af8a0d95d5",
+        "id": "chibi-ext/gemini_neon/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            221,
+            87
+          ],
+          "faceCenter": [
+            270,
+            274
+          ],
+          "emoteLeft": [
+            105,
+            139
+          ],
+          "emoteRight": [
+            337,
+            139
+          ],
+          "propHand": [
+            306,
+            326
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          62,
+          87,
+          386,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini_neon/work_sip_front.png",
+        "bytes": 240806,
+        "sha256": "d55a617ecbe9c163ce8f302566040e9d6c4f63f05362f2cd40cd6e1242ce1d30"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini_neon/work_sip_front.webp",
+        "bytes": 31062,
+        "sha256": "f57d9aba91c59554811d7055752ee4424763217a24353647b40c937e8b2e1b55",
+        "id": "chibi-ext/gemini_neon/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            222,
+            88
+          ],
+          "faceCenter": [
+            268,
+            268
+          ],
+          "emoteLeft": [
+            107,
+            140
+          ],
+          "emoteRight": [
+            337,
+            140
+          ],
+          "propHand": [
+            300,
+            320
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          62,
+          88,
+          387,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini_neon/react_front.png",
+        "bytes": 231227,
+        "sha256": "d4b005d591f336e9a5deb178019cc80ee7b68928f6acf512a55453aaf57102f5"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini_neon/react_front.webp",
+        "bytes": 33154,
+        "sha256": "c0ae0f852d3cc7a43d3bd14b11509d3dee68719f3bc1b1048807283857347d57",
+        "id": "chibi-ext/gemini_neon/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            243,
+            79
+          ],
+          "faceCenter": [
+            300,
+            216
+          ],
+          "emoteLeft": [
+            122,
+            131
+          ],
+          "emoteRight": [
+            364,
+            131
+          ],
+          "propHand": [
+            388,
+            234
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          82,
+          79,
+          411,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/glm_air/walk_b_3q.png",
+        "bytes": 219355,
+        "sha256": "1ee977182ee5dc6062acfe8e9569a290b937de2031ddbb9ea2c924501aa3cd32"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/glm_air/walk_b_3q.webp",
+        "bytes": 30398,
+        "sha256": "b308ae8b6c106a8a371cf068d22fd39bcf1ebd88aa29144f9d154ac0073fc78b",
+        "id": "chibi-ext/glm_air/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "glm_air",
+        "characterId": "glm_air",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            238,
+            82
+          ],
+          "faceCenter": [
+            328,
+            242
+          ],
+          "emoteLeft": [
+            113,
+            134
+          ],
+          "emoteRight": [
+            363,
+            134
+          ],
+          "propHand": [
+            344,
+            308
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          65,
+          82,
+          397,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/glm_air/work_b_front.png",
+        "bytes": 221061,
+        "sha256": "a1ff397578730c5314dfa97d6ee1784d9ade7c93882a6d558a0e67afe3548ffa"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/glm_air/work_b_front.webp",
+        "bytes": 32512,
+        "sha256": "18ad518fdf233c36fd2c056e261c8adc991316efb01a84c7f877a03accf50989",
+        "id": "chibi-ext/glm_air/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "glm_air",
+        "characterId": "glm_air",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            208,
+            67
+          ],
+          "faceCenter": [
+            246,
+            264
+          ],
+          "emoteLeft": [
+            98,
+            119
+          ],
+          "emoteRight": [
+            318,
+            119
+          ],
+          "propHand": [
+            284,
+            314
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          57,
+          67,
+          367,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/glm_air/work_sip_front.png",
+        "bytes": 228305,
+        "sha256": "076ec239fb5ddbe96090b9b4b73bb6878093e6503a0686e6ee2f5d0fcb882f19"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/glm_air/work_sip_front.webp",
+        "bytes": 33406,
+        "sha256": "d062d1315f77d792236086aba3479d2b05dae71bffdf9a515375622a35d56bc4",
+        "id": "chibi-ext/glm_air/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "glm_air",
+        "characterId": "glm_air",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            183,
+            68
+          ],
+          "faceCenter": [
+            232,
+            260
+          ],
+          "emoteLeft": [
+            70,
+            120
+          ],
+          "emoteRight": [
+            296,
+            120
+          ],
+          "propHand": [
+            266,
+            308
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          31,
+          68,
+          374,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/glm_air/react_front.png",
+        "bytes": 201218,
+        "sha256": "af8fea6456b0abbc405aead8d0037c6503dc7500137497b8e91f7151c15f923a"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/glm_air/react_front.webp",
+        "bytes": 30860,
+        "sha256": "957f45150499e6395ba70c60a063be2691efb059158c447a34ce8a55b5f418be",
+        "id": "chibi-ext/glm_air/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "glm_air",
+        "characterId": "glm_air",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            219,
+            80
+          ],
+          "faceCenter": [
+            276,
+            220
+          ],
+          "emoteLeft": [
+            98,
+            132
+          ],
+          "emoteRight": [
+            340,
+            132
+          ],
+          "propHand": [
+            366,
+            234
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          60,
+          80,
+          389,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt_astra_star/walk_b_3q.png",
+        "bytes": 213301,
+        "sha256": "e436da195d08187aaeff3273c5c7d932b68eb6fce9ba762ce0b8153ab30f3527"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt_astra_star/walk_b_3q.webp",
+        "bytes": 33968,
+        "sha256": "1a94c12cd52f3953bcc4d4d93371227006151e99a67d68387d6d6cb621447f00",
+        "id": "chibi-ext/gpt_astra_star/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt_astra_star",
+        "characterId": "gpt",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            281,
+            81
+          ],
+          "faceCenter": [
+            319,
+            232
+          ],
+          "emoteLeft": [
+            177,
+            133
+          ],
+          "emoteRight": [
+            385,
+            133
+          ],
+          "propHand": [
+            317,
+            298
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          90,
+          81,
+          413,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt_astra_star/work_b_front.png",
+        "bytes": 202476,
+        "sha256": "bc2f2b9502d26e7af636bd26cd073edf980a0f3baeac313ae5f6ba66cc3f7355"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt_astra_star/work_b_front.webp",
+        "bytes": 31556,
+        "sha256": "b74028223f2f7a2c99f970ce934bd4322263351d66fa4218c884a1e454795cc2",
+        "id": "chibi-ext/gpt_astra_star/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt_astra_star",
+        "characterId": "gpt",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            258,
+            99
+          ],
+          "faceCenter": [
+            260,
+            262
+          ],
+          "emoteLeft": [
+            166,
+            151
+          ],
+          "emoteRight": [
+            350,
+            151
+          ],
+          "propHand": [
+            296,
+            310
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          112,
+          99,
+          377,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt_astra_star/work_sip_front.png",
+        "bytes": 207028,
+        "sha256": "333e98db11d7c2289129d9ca6258196f54518fc269a808df1ece3e1b21c3d4cf"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt_astra_star/work_sip_front.webp",
+        "bytes": 32504,
+        "sha256": "2a37961bf085cfcc41dfe456a70aaff19c4dcd4c5444a606058bb9b28cace7d3",
+        "id": "chibi-ext/gpt_astra_star/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt_astra_star",
+        "characterId": "gpt",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            257,
+            99
+          ],
+          "faceCenter": [
+            262,
+            260
+          ],
+          "emoteLeft": [
+            163,
+            151
+          ],
+          "emoteRight": [
+            351,
+            151
+          ],
+          "propHand": [
+            292,
+            308
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          100,
+          99,
+          385,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt_astra_star/react_front.png",
+        "bytes": 216649,
+        "sha256": "bf868ed728d2430cf0f25b158e5ccae53a15a4027cbe32bb751718dd4783f6ce"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt_astra_star/react_front.webp",
+        "bytes": 33586,
+        "sha256": "27eb220449c20940aef6882a826bdb36319c704ee9a995f260f4bac4f375274a",
+        "id": "chibi-ext/gpt_astra_star/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt_astra_star",
+        "characterId": "gpt",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            253,
+            79
+          ],
+          "faceCenter": [
+            264,
+            206
+          ],
+          "emoteLeft": [
+            150,
+            131
+          ],
+          "emoteRight": [
+            356,
+            131
+          ],
+          "propHand": [
+            350,
+            232
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          87,
+          79,
+          393,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt_luna/walk_b_3q.png",
+        "bytes": 185706,
+        "sha256": "db675efa2dd4cf94598b4d3e5dd2f9502f69b494c296e7031e678bce8ef9dcba"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt_luna/walk_b_3q.webp",
+        "bytes": 31470,
+        "sha256": "48faee68de5475464060c3d20143ad5611d4a4b64c2f8229fa4083982e96ab39",
+        "id": "chibi-ext/gpt_luna/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt_luna",
+        "characterId": "gpt_luna",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            255,
+            81
+          ],
+          "faceCenter": [
+            312,
+            216
+          ],
+          "emoteLeft": [
+            159,
+            133
+          ],
+          "emoteRight": [
+            351,
+            133
+          ],
+          "propHand": [
+            326,
+            298
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          128,
+          81,
+          382,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt_luna/work_b_front.png",
+        "bytes": 184983,
+        "sha256": "155dbd5945644321430f3936c07498454f6f748e330b80ec59d5e875d0dc2c5b"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt_luna/work_b_front.webp",
+        "bytes": 30956,
+        "sha256": "8165374c182916ed668cf1c6cd3a6f775eb657befc580c35ea1f419ef2e2d363",
+        "id": "chibi-ext/gpt_luna/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt_luna",
+        "characterId": "gpt_luna",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            250,
+            102
+          ],
+          "faceCenter": [
+            268,
+            254
+          ],
+          "emoteLeft": [
+            159,
+            154
+          ],
+          "emoteRight": [
+            341,
+            154
+          ],
+          "propHand": [
+            302,
+            322
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          132,
+          102,
+          374,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt_luna/work_sip_front.png",
+        "bytes": 182993,
+        "sha256": "f062f7633d640d3a5640477a5a2390fa08d2bbc03419143f8f2e00ae879da2d2"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt_luna/work_sip_front.webp",
+        "bytes": 30004,
+        "sha256": "dd4c6f874f704357b56c15ba84d09abeba8795f612a956bf79efba671436c92e",
+        "id": "chibi-ext/gpt_luna/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt_luna",
+        "characterId": "gpt_luna",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            250,
+            102
+          ],
+          "faceCenter": [
+            268,
+            252
+          ],
+          "emoteLeft": [
+            159,
+            154
+          ],
+          "emoteRight": [
+            341,
+            154
+          ],
+          "propHand": [
+            302,
+            308
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          132,
+          102,
+          375,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt_luna/react_front.png",
+        "bytes": 182720,
+        "sha256": "33a60b617c153bc9c68e12d0dd2c03b9b7fd8ba72aa4c873a9909ef20ebe265a"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt_luna/react_front.webp",
+        "bytes": 31172,
+        "sha256": "3fa9c1e3a584cccbf02a1829f77490accf50916aa3797f60c1a1cf3bde1ddb61",
+        "id": "chibi-ext/gpt_luna/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt_luna",
+        "characterId": "gpt_luna",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            257,
+            80
+          ],
+          "faceCenter": [
+            292,
+            200
+          ],
+          "emoteLeft": [
+            157,
+            132
+          ],
+          "emoteRight": [
+            357,
+            132
+          ],
+          "propHand": [
+            376,
+            228
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          134,
+          80,
+          399,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt_sol/walk_b_3q.png",
+        "bytes": 149783,
+        "sha256": "7533b8d3684cc61011428491e37c039f75f00bdeeeda9580b96c113320848a03"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt_sol/walk_b_3q.webp",
+        "bytes": 30258,
+        "sha256": "560f0a210585d9d18d499b100c51ae99524e6f2b1a6b0239bb4ac0980affaf90",
+        "id": "chibi-ext/gpt_sol/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt_sol",
+        "characterId": "gpt_sol",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            263,
+            102
+          ],
+          "faceCenter": [
+            296,
+            280
+          ],
+          "emoteLeft": [
+            178,
+            154
+          ],
+          "emoteRight": [
+            348,
+            154
+          ],
+          "propHand": [
+            306,
+            344
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          117,
+          102,
+          394,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt_sol/work_b_front.png",
+        "bytes": 143371,
+        "sha256": "463ed0ab76ec7eec7f702fee50221b41c83cb8e0483aa98636006f9aa0ad72dd"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt_sol/work_b_front.webp",
+        "bytes": 28810,
+        "sha256": "b46d79db60a5e37567c8d2d8f6eb2a1b6523ca3af4663cbcdc84d8dec209f13d",
+        "id": "chibi-ext/gpt_sol/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt_sol",
+        "characterId": "gpt_sol",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            254,
+            111
+          ],
+          "faceCenter": [
+            258,
+            300
+          ],
+          "emoteLeft": [
+            175,
+            163
+          ],
+          "emoteRight": [
+            333,
+            163
+          ],
+          "propHand": [
+            220,
+            352
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          120,
+          111,
+          387,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt_sol/work_sip_front.png",
+        "bytes": 142081,
+        "sha256": "ba481c9a887f85964e40fdb76a05d79b3118d92f191139b722e68da32e3daf41"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt_sol/work_sip_front.webp",
+        "bytes": 28180,
+        "sha256": "c69b8da1e9cf29bc61ba663403c03eb2aa1e73f60a58442ce3246149e78c081e",
+        "id": "chibi-ext/gpt_sol/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt_sol",
+        "characterId": "gpt_sol",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            255,
+            110
+          ],
+          "faceCenter": [
+            260,
+            298
+          ],
+          "emoteLeft": [
+            176,
+            162
+          ],
+          "emoteRight": [
+            334,
+            162
+          ],
+          "propHand": [
+            292,
+            344
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          121,
+          110,
+          388,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt_sol/react_front.png",
+        "bytes": 150576,
+        "sha256": "57adea70d21f208d7e6fbb06b615d93703918cb7d00ca664a3822cec0b60a25d"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt_sol/react_front.webp",
+        "bytes": 28860,
+        "sha256": "e2b596c3c81fdf1b8ac77d51ee8f29e5ab93d99e0265c265e2b33d2fc19208ee",
+        "id": "chibi-ext/gpt_sol/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt_sol",
+        "characterId": "gpt_sol",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            272,
+            79
+          ],
+          "faceCenter": [
+            288,
+            236
+          ],
+          "emoteLeft": [
+            180,
+            131
+          ],
+          "emoteRight": [
+            364,
+            131
+          ],
+          "propHand": [
+            372,
+            258
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          124,
+          79,
+          413,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt_terra/walk_b_3q.png",
+        "bytes": 176122,
+        "sha256": "c393ce3c4fa425df5704b4e84e5fd9b1a81192c593211e104429dbb33eae701b"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt_terra/walk_b_3q.webp",
+        "bytes": 31708,
+        "sha256": "ae3bc85b0269255e0aea8e98be23356ff1a282b10b65eca23e0d8b9aa6c637e6",
+        "id": "chibi-ext/gpt_terra/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt_terra",
+        "characterId": "gpt_terra",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            255,
+            81
+          ],
+          "faceCenter": [
+            315,
+            252
+          ],
+          "emoteLeft": [
+            156,
+            133
+          ],
+          "emoteRight": [
+            354,
+            133
+          ],
+          "propHand": [
+            315,
+            322
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          124,
+          81,
+          385,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt_terra/work_b_front.png",
+        "bytes": 177026,
+        "sha256": "56c744e11fc641930d26b394b161b060d63bf55382594682424e0aeaa55a4687"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt_terra/work_b_front.webp",
+        "bytes": 31946,
+        "sha256": "1e4a230bb7bc38ec3a8208da2e5b5b493e3bc19fd02b68a03e461f5087ee7e68",
+        "id": "chibi-ext/gpt_terra/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt_terra",
+        "characterId": "gpt_terra",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            251,
+            101
+          ],
+          "faceCenter": [
+            260,
+            278
+          ],
+          "emoteLeft": [
+            145,
+            153
+          ],
+          "emoteRight": [
+            357,
+            153
+          ],
+          "propHand": [
+            216,
+            324
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          110,
+          101,
+          392,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt_terra/work_sip_front.png",
+        "bytes": 175233,
+        "sha256": "9f9404129bd9bddb408b0fba1b118fc3c3118fc87b47d248d7558e6cff0b8c3d"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt_terra/work_sip_front.webp",
+        "bytes": 31390,
+        "sha256": "67aa7c2ab1df93ab178e83b3b06c84ff4dd2b25c630a46059bbac724c7c55911",
+        "id": "chibi-ext/gpt_terra/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt_terra",
+        "characterId": "gpt_terra",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            252,
+            101
+          ],
+          "faceCenter": [
+            264,
+            280
+          ],
+          "emoteLeft": [
+            146,
+            153
+          ],
+          "emoteRight": [
+            358,
+            153
+          ],
+          "propHand": [
+            290,
+            330
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          111,
+          101,
+          392,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gpt_terra/react_front.png",
+        "bytes": 179859,
+        "sha256": "875095c5505448511ea745719d2a2a51b36eaadf480297a41813ba02957920c5"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gpt_terra/react_front.webp",
+        "bytes": 31518,
+        "sha256": "d817944227c1b3157cbd51b1ab68790e791b64a3a3d69f0d5219cc3c6c8668e1",
+        "id": "chibi-ext/gpt_terra/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gpt_terra",
+        "characterId": "gpt_terra",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            255,
+            79
+          ],
+          "faceCenter": [
+            280,
+            216
+          ],
+          "emoteLeft": [
+            149,
+            131
+          ],
+          "emoteRight": [
+            361,
+            131
+          ],
+          "propHand": [
+            368,
+            246
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          111,
+          79,
+          392,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/kimi_k2/walk_b_3q.png",
+        "bytes": 194724,
+        "sha256": "ddd95bdd7ddc2dc9dde491588a1d01763f9eec098aae4e1d0373184ce96d74b6"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/kimi_k2/walk_b_3q.webp",
+        "bytes": 29900,
+        "sha256": "f3ede5b4a03e6633e83d6c14905363673568d64a624fe19b74312a569e1377ab",
+        "id": "chibi-ext/kimi_k2/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "kimi_k2",
+        "characterId": "kimi_k2",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            250,
+            81
+          ],
+          "faceCenter": [
+            303,
+            222
+          ],
+          "emoteLeft": [
+            161,
+            133
+          ],
+          "emoteRight": [
+            339,
+            133
+          ],
+          "propHand": [
+            311,
+            302
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          69,
+          81,
+          368,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/kimi_k2/work_b_front.png",
+        "bytes": 203079,
+        "sha256": "d44adbd7942a239b7fac6a84dc6d4c8461da95410dfb22d609584e92d91b93a0"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/kimi_k2/work_b_front.webp",
+        "bytes": 31936,
+        "sha256": "ea94527ebe52b25fd8c7d2071dd75add02d8e8ce7607ebbad29042368d783096",
+        "id": "chibi-ext/kimi_k2/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "kimi_k2",
+        "characterId": "kimi_k2",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            253,
+            78
+          ],
+          "faceCenter": [
+            260,
+            248
+          ],
+          "emoteLeft": [
+            169,
+            130
+          ],
+          "emoteRight": [
+            337,
+            130
+          ],
+          "propHand": [
+            304,
+            304
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          106,
+          78,
+          408,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/kimi_k2/work_sip_front.png",
+        "bytes": 202591,
+        "sha256": "f9269e61e5684ea25ce96d22b5fc22beb50099dd084b30188c09ea0ef5c73988"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/kimi_k2/work_sip_front.webp",
+        "bytes": 31564,
+        "sha256": "5950cc01a535f48943d37517687a65676858bdc1871508cd8a8a1c7274feaa31",
+        "id": "chibi-ext/kimi_k2/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "kimi_k2",
+        "characterId": "kimi_k2",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            253,
+            78
+          ],
+          "faceCenter": [
+            260,
+            242
+          ],
+          "emoteLeft": [
+            169,
+            130
+          ],
+          "emoteRight": [
+            337,
+            130
+          ],
+          "propHand": [
+            296,
+            294
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          105,
+          78,
+          408,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/kimi_k2/react_front.png",
+        "bytes": 194601,
+        "sha256": "8c3a85a12fd777b095d57c654cb5e011397eabb301b6dadeb3e1f53db2ac7acb"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/kimi_k2/react_front.webp",
+        "bytes": 31062,
+        "sha256": "d9e659e1e09e738b571030cb950f6974c3c35276a2b3e74bc52e9ec00d23a1a7",
+        "id": "chibi-ext/kimi_k2/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "kimi_k2",
+        "characterId": "kimi_k2",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            261,
+            79
+          ],
+          "faceCenter": [
+            276,
+            196
+          ],
+          "emoteLeft": [
+            159,
+            131
+          ],
+          "emoteRight": [
+            363,
+            131
+          ],
+          "propHand": [
+            376,
+            206
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          108,
+          79,
+          408,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/mistral_large/walk_b_3q.png",
+        "bytes": 240024,
+        "sha256": "87ab03fbad589816a2f3a0c73340f7df2356923b863127ebdabac6755590b478"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/mistral_large/walk_b_3q.webp",
+        "bytes": 33776,
+        "sha256": "81986b3de246fe2ea849dd9fa9d635087da190e0c782f478d585dddfcf240aa6",
+        "id": "chibi-ext/mistral_large/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "mistral_large",
+        "characterId": "mistral_large",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            248,
+            69
+          ],
+          "faceCenter": [
+            321,
+            262
+          ],
+          "emoteLeft": [
+            129,
+            121
+          ],
+          "emoteRight": [
+            367,
+            121
+          ],
+          "propHand": [
+            329,
+            326
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          94,
+          69,
+          431,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/mistral_large/work_b_front.png",
+        "bytes": 263632,
+        "sha256": "ba65a483378bb8979b7ace173f89294c267321fc8b623f09dcb3e0452d9a0c9f"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/mistral_large/work_b_front.webp",
+        "bytes": 31486,
+        "sha256": "58e26ee8e25cab6551edc44b9ed56baa6fe391c305125b3c8494433a4cde4133",
+        "id": "chibi-ext/mistral_large/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "mistral_large",
+        "characterId": "mistral_large",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            244,
+            54
+          ],
+          "faceCenter": [
+            272,
+            274
+          ],
+          "emoteLeft": [
+            125,
+            106
+          ],
+          "emoteRight": [
+            363,
+            106
+          ],
+          "propHand": [
+            314,
+            326
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          96,
+          54,
+          426,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/mistral_large/work_sip_front.png",
+        "bytes": 266776,
+        "sha256": "5269dbf18b7ecd48a8282463b7f824e1ab4bdaea5f82238a13cc15ea3120c786"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/mistral_large/work_sip_front.webp",
+        "bytes": 30874,
+        "sha256": "d173cc22182dc5d36010d1cd576395fb58ba3a976ff768579baf0e4d85583610",
+        "id": "chibi-ext/mistral_large/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "mistral_large",
+        "characterId": "mistral_large",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            244,
+            54
+          ],
+          "faceCenter": [
+            268,
+            262
+          ],
+          "emoteLeft": [
+            125,
+            106
+          ],
+          "emoteRight": [
+            363,
+            106
+          ],
+          "propHand": [
+            304,
+            314
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          97,
+          54,
+          425,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/mistral_large/react_front.png",
+        "bytes": 219792,
+        "sha256": "cd2d92e0a551b141552cfb625ffa929a30f03c5b43ff9d40be9bfa955d79c4cd"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/mistral_large/react_front.webp",
+        "bytes": 31300,
+        "sha256": "3f5a77202c8825b4d3189d16058b3d36a45d43e163015aca307482bc914e657c",
+        "id": "chibi-ext/mistral_large/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "mistral_large",
+        "characterId": "mistral_large",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            250,
+            79
+          ],
+          "faceCenter": [
+            282,
+            234
+          ],
+          "emoteLeft": [
+            134,
+            131
+          ],
+          "emoteRight": [
+            366,
+            131
+          ],
+          "propHand": [
+            366,
+            244
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          112,
+          79,
+          428,
+          445
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/qwen_coder/walk_b_3q.png",
+        "bytes": 164643,
+        "sha256": "9c1dc4eed2758c5ac9f0cb37e6a0158ec968fa4efd0d32a0852b8fce1f662a28"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/qwen_coder/walk_b_3q.webp",
+        "bytes": 28812,
+        "sha256": "63cc65210d08896e17258a3e47d33dd8dfc3ca645d039e71d33f5b5bb3bc7e05",
+        "id": "chibi-ext/qwen_coder/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "qwen_coder",
+        "characterId": "qwen_coder",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            249,
+            81
+          ],
+          "faceCenter": [
+            314,
+            242
+          ],
+          "emoteLeft": [
+            157,
+            133
+          ],
+          "emoteRight": [
+            341,
+            133
+          ],
+          "propHand": [
+            314,
+            306
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          132,
+          81,
+          376,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/qwen_coder/work_b_front.png",
+        "bytes": 170588,
+        "sha256": "b310b0a6303ef3646178085f7d7aa110d4e53462ed6de65f659141de421a8762"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/qwen_coder/work_b_front.webp",
+        "bytes": 29560,
+        "sha256": "151653e1dba1d021fe5f6645a6c7d9cc2af8506630352c1661e55ecda164db50",
+        "id": "chibi-ext/qwen_coder/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "qwen_coder",
+        "characterId": "qwen_coder",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            249,
+            79
+          ],
+          "faceCenter": [
+            262,
+            264
+          ],
+          "emoteLeft": [
+            156,
+            131
+          ],
+          "emoteRight": [
+            342,
+            131
+          ],
+          "propHand": [
+            292,
+            312
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          129,
+          79,
+          378,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/qwen_coder/work_sip_front.png",
+        "bytes": 170402,
+        "sha256": "ea49f9a1b9b8dfac0ab94bd807296746841ca66018bfde9112c7f846a1ce060d"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/qwen_coder/work_sip_front.webp",
+        "bytes": 28954,
+        "sha256": "ae3d46c9f3526badc5fb4c0f662aa395b09f3263deb4e7d1a3e10b1f702c9d35",
+        "id": "chibi-ext/qwen_coder/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "qwen_coder",
+        "characterId": "qwen_coder",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            239,
+            78
+          ],
+          "faceCenter": [
+            252,
+            254
+          ],
+          "emoteLeft": [
+            145,
+            130
+          ],
+          "emoteRight": [
+            333,
+            130
+          ],
+          "propHand": [
+            284,
+            304
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          118,
+          78,
+          369,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/qwen_coder/react_front.png",
+        "bytes": 157615,
+        "sha256": "bbe066c86c76936d1039aaa3ca66d4fecb5112620bb40bde5eddbdae2134e1c4"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/qwen_coder/react_front.webp",
+        "bytes": 27170,
+        "sha256": "893e6f39e6f9403238e8950ecb8c1b932d209b4bd38c6513ff5e034f20ec5334",
+        "id": "chibi-ext/qwen_coder/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "qwen_coder",
+        "characterId": "qwen_coder",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            238,
+            79
+          ],
+          "faceCenter": [
+            264,
+            222
+          ],
+          "emoteLeft": [
+            140,
+            131
+          ],
+          "emoteRight": [
+            336,
+            131
+          ],
+          "propHand": [
+            356,
+            246
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          120,
+          79,
+          382,
+          445
+        ]
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "file": "art/art-batch-23/review/23a-motion.png",
+      "bytes": 1484227,
+      "sha256": "8b78b44abdbf759eeb59df5b6a0a06344cdabbaef87aa5e24ff880328c7a24ac"
+    },
+    {
+      "file": "art/art-batch-23/review/23a-seated.png",
+      "bytes": 442614,
+      "sha256": "b2b1566b0854a0a4154307e12ad5223637c1bd1e2aeb988c8798638f99800880"
+    },
+    {
+      "file": "art/art-batch-23/review/23b-motion.png",
+      "bytes": 1850738,
+      "sha256": "6054bf341b1bee2f142f0d913b2f2abb71ac6bb63e34a21c44ed3da2f436f554"
+    },
+    {
+      "file": "art/art-batch-23/review/23b-seated.png",
+      "bytes": 557280,
+      "sha256": "78df183f4c756df41ae29308acf76b562a3c5264bb382bc42fba3801b0dc5953"
+    },
+    {
+      "file": "art/art-batch-23/review/silhouettes.png",
+      "bytes": 860685,
+      "sha256": "cdb7c9699e4f96cb6cd99a1fcfa70726378d6018097649923100ebe1f51856ac"
+    }
+  ]
+}
