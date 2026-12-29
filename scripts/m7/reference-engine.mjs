@@ -4,14 +4,17 @@ import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
 import {posix} from 'node:path';
 import assert from 'node:assert/strict';
-export const reference='2c165e689efd46ad21722af745cc1f13dc9ff8bc';
+export const preBalance=process.argv.includes('--pre-balance');
+export const preCandidate='b5ef9ab0ac907f9014858e454815ea0fd1ad2a3d';
+export const reference=preBalance?'2c165e689efd46ad21722af745cc1f13dc9ff8bc':'7b55e5411a0422f6b8ac1d6eed188a9ad20b1026';
+export const corpusFile=preBalance?'trajectories.json.gz':'trajectories-tuned.json.gz';
 const require=createRequire(new URL('../../apps/web/package.json',import.meta.url));
-export async function loadReference(){
+export async function loadReference(revision=reference){
     const {build}=await import(pathToFileURL(require.resolve('vite')));
     const roots=['packages/oot-core/src','packages/oot-persistence/src'];
-    const list=execFileSync('git',['ls-tree','-r','--name-only',reference,'--',...roots],{encoding:'utf8'})
+    const list=execFileSync('git',['ls-tree','-r','--name-only',revision,'--',...roots],{encoding:'utf8'})
         .trim().split(/\r?\n/).filter(p=>p.endsWith('.ts'));
-    const bytes=execFileSync('git',['cat-file','--batch'],{input:list.map(p=>reference+':'+p+'\n').join(''),maxBuffer:16<<20});
+    const bytes=execFileSync('git',['cat-file','--batch'],{input:list.map(p=>revision+':'+p+'\n').join(''),maxBuffer:16<<20});
     const files=new Map();
     let offset=0;
     for(const path of list){
@@ -22,7 +25,7 @@ export async function loadReference(){
     }
     assert.equal(offset,bytes.length);
     const entry='reference.ts',prefix='/pinned-m7/';
-    files.set(entry,`export {createInitialState,dispatchCommand,arenaView} from 'oot-core';
+    files.set(entry,`export {createInitialState,dispatchCommand,arenaView,${revision===preCandidate?'runIsolated':''}} from 'oot-core';
         export {hashBrowser} from 'oot-persistence/browser';`);
     const result=await build({configFile:false,publicDir:false,logLevel:'error',
         build:{target:'es2022',minify:false,write:false,lib:{entry:'reference',name:'M7Reference',formats:['iife']}},

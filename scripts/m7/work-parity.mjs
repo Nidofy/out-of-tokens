@@ -38,6 +38,6 @@ for(const start of [root(createInitialState(c,712001)),city]){
         console.log(tag,actual.commands.length);
     }
 }
-const path='harness/m7/0200/work-parity.json';
+const path='harness/m7/0200/work-parity-tuned.json';
 if(process.argv.includes('--write'))writeFileSync(path,JSON.stringify(rows,null,2)+'\n');
 else assert.deepEqual(JSON.parse(readFileSync(path)),rows);

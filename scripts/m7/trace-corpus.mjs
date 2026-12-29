@@ -3,7 +3,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {loadCityCandidate} from '../../packages/oot-content/dist/index.js';
 import {hash} from '../../packages/oot-persistence/dist/index.js';
-import {loadReference,reference} from './reference-engine.mjs';
+import {loadReference,reference,preBalance,corpusFile} from './reference-engine.mjs';
 import {initialize,trace} from './trace-probe.mjs';
 const root='harness/m7/0200/',c=loadCityCandidate();
 const {engine}=await loadReference();
@@ -62,7 +62,7 @@ const quick=process.argv.includes('--quick');
 const rows=Array.from({length:quick?4:1024},(_,i)=>randomRun(713001+i));
 const originals=JSON.parse(gunzipSync(readFileSync(root+'native-sources.json.gz')));
 for(const [key,raw] of originals){
-    if(!key.startsWith('0.19.1/')||key.endsWith('metro-success')||key.endsWith('champions-26'))continue;
+    if(!key.startsWith('0.19.1/')||key.endsWith('metro-success')||preBalance&&key.endsWith('champions-26'))continue;
     const {seed,commands}=JSON.parse(raw);
     if(quick&&commands.length>256)continue;
     const name=key.split('/')[1];
@@ -74,13 +74,46 @@ for(const [key,raw] of originals){
             {type:'arena',action:'play',id:arena.halftime.id,move}]});
     }else rows.push({name,seed,commands});
 }
+// Additional identical forks on the final rule set: a real 26-actor long
+// route, bidding at all three positions and a negative-cash bridge loan.
+if(!preBalance&&quick)rows.find(x=>x.name==='week').reject={index:427,error:'STALE_TENDER'};
+if(!preBalance&&!quick){
+    const styles=JSON.parse(gunzipSync(readFileSync(root+'balance/styles.json.gz')));
+    const sample=styles.rows.find(r=>r.flipped);
+    const prefix=styles.starts.find(r=>r.seed===sample.seed).commands.slice(0,sample.prefix);
+    for(const arm of sample.arms)rows.push({name:'demo-'+arm.style,seed:sample.seed,commands:[...prefix,...arm.commands]});
+    const advance={type:'advance'};
+    rows.push({name:'credit',seed:730133,commands:[...Array(56).fill(advance),{type:'loan',amount:5000},
+        ...Array(28).fill(advance)]});
+    const earlier=JSON.parse(gunzipSync(readFileSync(root+'trajectories.json.gz')));
+    const cases=new Map(rows.map(r=>[r.name,r]));
+    for(const {name,commands,seed} of earlier.rows)assert.deepEqual(cases.get(name),{name,commands,seed});
+    // The archived itinerary still addresses public notice #3 at slot 132.
+    // Keep the original step and prove the exact rejection is a no-op.
+    const week=cases.get('week');
+    const index=427,cmd=week.commands[index];
+    assert.deepEqual([cmd.action,cmd.tenderId],['start-demo','city:1:3']);
+    week.reject={index,error:'STALE_TENDER'};
+    let s=engine.createInitialState(c,week.seed);
+    for(const command of week.commands.slice(0,index)){
+        const result=engine.dispatchCommand(s,command,c);
+        assert.equal(result.error,null);
+        s=result.state;
+    }
+    const live=Object.values(s.campaign.city.tenders).filter(t=>t.kind==='public'&&t.status==='open');
+    assert.equal(live.length,1);
+    const valid={...cmd,tenderId:live[0].id,expectedVersion:live[0].version};
+    rows.push({name:'week-current',seed:week.seed,commands:week.commands.with(index,valid)});
+    const wardrobe=JSON.parse(gunzipSync(readFileSync(root+'balance/wardrobe.json.gz')));
+    rows.push({name:'wardrobe',...wardrobe});
+}
 for(const [i,row] of rows.entries()){
     if(i%100===0||i>=1024)console.log(row.name,row.commands.length);
     row.hashes=await trace(row,'reference',engine);
     assert.equal(row.commands.length,row.hashes.length);
 }
 const result={reference,content:hash(c),rows};
-const file=root+'trajectories.json.gz';
+const file=root+corpusFile;
 console.log({rows:rows.length,commands:rows.reduce((n,r)=>n+r.commands.length,0),digest:hash(rows.map(r=>r.hashes))});
 if(!quick){
     if(process.argv.includes('--write'))writeFileSync(file,gzipSync(JSON.stringify(result),{level:9}));

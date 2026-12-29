@@ -1,12 +1,13 @@
 // Single-thread X02 workload. No M6 queue access, no warm-up results substituted.
-import {readFileSync,writeFileSync} from 'node:fs';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {platform,cpus} from 'node:os';
 import {createHash} from 'node:crypto';
 import {loadCityCandidate} from '../../packages/oot-content/dist/index.js';
 import {engineVersion} from '../../packages/oot-core/dist/index.js';
 import {timedCash} from '../../apps/sim-cli/dist/city-panel.js';
 
-const [name='after',count='1000',start='721001']=process.argv.slice(2);
+const scratch=process.argv.includes('--scratch');
+const [name='after',count='1000',start='721001']=process.argv.slice(2).filter(x=>x!=='--scratch');
 const first=Number(start),n=Number(count),last=first+n-1;
 const registry=JSON.parse(readFileSync('harness/m7/seed-registry.json'));
 if(!/^[a-z0-9-]+$/.test(name)||!Number.isSafeInteger(n)||!Number.isSafeInteger(first)||n<=0||
@@ -38,4 +39,6 @@ const report={engineVersion,content:c.version,node:process.version,os:platform()
     computeMs:Math.round(computeMs),wallMs:Math.round(performance.now()-now),batchesMs:batches,
     endHashDigest:digest.digest('hex')};
 console.log(report);
-writeFileSync('harness/m7/0200/throughput-'+name+'.json',JSON.stringify(report,null,2)+'\n');
+const folder='harness/m7/0200/'+(scratch?'artifacts/':'');
+if(scratch)mkdirSync(folder,{recursive:true});
+writeFileSync(folder+'throughput-'+name+'.json',JSON.stringify(report,null,2)+'\n');
