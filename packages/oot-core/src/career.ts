@@ -106,6 +106,7 @@ export function beginCareer(s:State,c:Content,newRelation:()=>Relation,previous?
     p.runRosterIds=[...origin.roster];
     s.actors=origin.initial.map(id=>({id,version:c.versions.find(v=>v.character===id)!.id,energy:100,mood:70,load:0,busyUntil:0}));
     p.relations=Object.fromEntries(origin.initial.map(id=>[id,newRelation()]));
+    if(p.wardrobe&&origin.initial.includes('gpt'))p.wardrobe.outfits.gpt='astra_star';
     s.quota+=starTokens(s);
     if(origin.id==='star')p.studio!.kits.push({id:'dsh',serial:'dsh-1',created:0,actor:'gpt_sol'});
     if(origin.id==='spectrum')p.office!.items.find(i=>i.slot==='work-1')!.kind='ergo-creative';

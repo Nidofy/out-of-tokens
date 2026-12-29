@@ -39,6 +39,7 @@ export function previewCity(s:State,c:Content,identity:RevisionIdentity,kind:Pla
     if((p.terms?.slackAfter??0)<0)constraints.push({certainty:'certain',reason:'NEGATIVE_SLACK'});
     return {contract:identity.contract,contentVersion:identity.contentVersion,lineageId:identity.lineageId,revision:identity.revision,
         cityContract:1,tenderId:closed.tenderId,draftKey:closed.draftKey,tenderVersion:closed.tenderVersion,
+        ...(p.disabledReason?{disabledReason:p.disabledReason}:{}),
         legal:!p.error,...(p.error?{error:p.error}:{}),constraints,alternatives,
         costs:(p.energy??[]).map(x=>({certainty:'certain',reason:kind==='intel'?'scout-energy':'defense-energy',
             actorId:x.actorId,amount:x.amount,unit:'energy'})),

@@ -135,7 +135,10 @@ export function applyStudio(s:State,c:Content,cmd:Extract<Command,{type:'campaig
     if(action==='fan'){
         check(o.items.some(x=>x.id===id&&x.slot&&isLiquid(x.kind))&&['on','off'].includes(target??''),'INVALID_OFFICE_SLOT');
         b.whiteNoise=b.whiteNoise.filter(x=>x!==id);
-        if(target==='on')b.whiteNoise.push(id);
+        if(target==='on'){
+            b.whiteNoise.push(id);
+            if(p.wardrobe)(p.wardrobeProgress??={}).acoustic=true;
+        }
     }
     if(action==='craft'){
         const h=d.harnesses.find(x=>x.id===id);check(h,'KIT_RECIPE');

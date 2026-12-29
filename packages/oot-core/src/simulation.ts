@@ -1,4 +1,6 @@
 import {parseArena,applyArena,arenaView} from './arena/state.js';
+import {currentSynergies} from './spatial.js';
+import {appearanceDraft,wardrobeView} from './wardrobe.js';
 import {exact,observeWorkshop,parseStaff,parseLesson,applyStaff,staffView,startDuty,fillDuty,creditWork,refreshDuty,assist,teacher,mentorDelivery} from './staff.js';
 import {combos} from './office.js';
 import {weekendBan,creditDelivery,phaseSwap,startPhase,startStudioWeek,closeStudioWeek,rewardProject,harnessQuote} from './studio.js';
@@ -153,6 +155,11 @@ function resolve(s: State, c: Content, events: DomainEvent[], multiplier = 1, ta
         if (j.status === 'waiting' && s.absoluteSlot >= j.resumeAt)
             j.status = 'working';
     const {worked}=scheduleWork(s,c,{events,quality:()=>draw(s,'quality'),multiplier,target,eventJob,tokenRate});
+    if(s.campaign?.wardrobe){
+        const p=s.campaign;
+        if(events.some(e=>e.type==='OutOfTokens'))(p.wardrobeProgress??={}).stopped=true;
+        if(s.absoluteSlot%4===3&&s.overtime.length)(p.wardrobeProgress??={}).night=true;
+    }
     observeRest(s,c,worked);
     finishCrewSlot(s,c,worked);
     for (const j of s.jobs)
@@ -350,6 +357,14 @@ function step(original: State, input: unknown, c: Content, ownership:'borrowed'|
             fresh.founderXP = original.founderXP + Math.floor(original.peakReputation / 10);
             if (fresh.campaign) fresh.campaign.research = fresh.founderXP;
             return done(fresh,[{type:'Restarted',message:'保留图鉴和创始人经验，工作室重新开张'}]);
+        }
+        if((cmd.type==='staff'&&(cmd.action==='outfit'||cmd.action==='accessory'))||
+            (cmd.type==='office'&&cmd.action==='decorTheme')){
+            const next=appearanceDraft(original);
+            if(cmd.type==='staff')applyStaff(next,c,cmd);
+            else applyOffice(next,c,cmd);
+            if(cmd.action==='outfit')observeWorkshop(next,id=>actorScene(next,next.actors.find(a=>a.id===id)!)==='workshop');
+            return done(next,[{type:'CommandApplied',message:cmd.action}]);
         }
         if(ownership==='exclusive'&&original.campaign)orderReplayFields(original.campaign);
         const previousSlot=original.absoluteSlot;
@@ -595,6 +610,7 @@ export function getViewModel(s: State, c: Content, directory:'all'|'active'='all
         ...chapterOffers(s,c),
         living:livingView(s,c), office:officeView(s,c), projects:projectViews(s,c), chapterGoal:chapterGoal(s,c), possibleStops,
         endingChoices:s.campaign?.finale?['independent','acquired','open-source','warm-shop','paperclip'].filter(id=>endingReady(s,c,id)):[],
+        wardrobe:wardrobeView(s,c),spatialSynergy:currentSynergies(s,c,plan),
         arena:arenaView(s,c),staff:staffView(s,c),career:careerView(s,c),loanLimit:s.campaign?.career?.iron?0:balance(c).loanLimit,
         campaign:s.campaign ? publicCampaign(s.campaign) : null,
         harnessQuotes:c.campaign?.studio?.harnesses.map(h=>harnessQuote(s,h))??[],

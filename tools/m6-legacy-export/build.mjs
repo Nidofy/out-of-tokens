@@ -37,13 +37,28 @@ export async function compileLegacy(build,root,row,vectors=false){
     const aliases=new Map([['oot-core','packages/oot-core/src/index.ts'],['oot-content/browser','packages/oot-content/src/browser.ts'],
         ['oot-persistence/browser','packages/oot-persistence/src/browser.ts'],['office-content','apps/web/src/content.ts'],
         ['adapter','adapter.ts'],['pinned-identity','identity.js']]);
-    if(row.mapping===3)files.set('apps/web/src/pinned-city.ts',"import {campaignContent} from './content.js';export const content=campaignContent();");
-    if(row.mapping===3)aliases.set('office-content','apps/web/src/pinned-city.ts');
+    if(row.mapping>=3)files.set('apps/web/src/pinned-city.ts',"import {campaignContent} from './content.js';export const content=campaignContent();");
+    if(row.mapping>=3)aliases.set('office-content','apps/web/src/pinned-city.ts');
     // This observer inspects only the pinned engine's public state and model.
     // It cannot dispatch any of the target engine's rules.
     aliases.set('source-history','history.js');
-    files.set('history.js',row.mapping!==3?'export const historyOf=()=>undefined;':`
+    if(row.mapping===4)files.set('milestones.mjs',readFileSync(resolve(root,'tools/m6-legacy-export/milestones.mjs'),'utf8'));
+    files.set('history.js',row.mapping===4?`
+        export {milestones} from './milestones.mjs';
+        import {restoreSessionBrowser} from 'oot-persistence/browser';
+        import {ExperienceProjection} from './receipt-memory.js';
+        export const verifySource=restoreSessionBrowser;
+        export function historyOf(c,{baseSnapshot,journal}){
+            const projection=new ExperienceProjection(baseSnapshot?.v2?.memory);
+            for(const step of journal)projection.record(step);
+            return projection.capture();
+        }`:row.mapping===2?`
+        export {restoreBrowser as verifySource} from 'oot-persistence/browser';
+        export const milestones=()=>undefined;
+        export const historyOf=()=>undefined;`:`
+        export {restoreBrowser as verifySource} from 'oot-persistence/browser';
         import {applyMigrationSnapshot} from 'oot-persistence/browser';
+        export const milestones=()=>undefined;
         import {rebuildExperience} from './receipt-memory.js';
         export function historyOf(c,{state,baseSnapshot,commands}){
             const initial=baseSnapshot?applyMigrationSnapshot(c,baseSnapshot):undefined;
@@ -51,8 +66,9 @@ export async function compileLegacy(build,root,row,vectors=false){
         }`);
     // Use the last original observer compatible with every mapping-3 source.
     // Newer sessions collect receipt deltas inside the 0.19.0 replay itself.
-    if(row.mapping===3)files.set('receipt-memory.ts',execFileSync('git',[
-        'show','e69cae1fcfa65eda5582765b081f955d65323aba:packages/oot-platform/src/receipt-memory.ts'
+    const observer=row.mapping===4?row.sourceSHA:'e69cae1fcfa65eda5582765b081f955d65323aba';
+    if(row.mapping>=3)files.set('receipt-memory.ts',execFileSync('git',[
+        'show',observer+':packages/oot-platform/src/receipt-memory.ts'
     ],{cwd:root,encoding:'utf8'}));
     files.set('identity.js','export default '+JSON.stringify(row));
     files.set('csp.ts',readFileSync(resolve(root,'packages/oot-content/src/csp.ts'),'utf8'));

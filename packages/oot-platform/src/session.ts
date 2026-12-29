@@ -1,6 +1,6 @@
 import { suggestAssignmentsFromSnapshot } from './suggestions.js';
 import { projectCity, previewCity, ExperienceProjection } from './experience-projection.js';
-import { createInitialState, checkedCommand, dispatchCommand, getViewModel, weekConflict, compareOffice, forecastAssignment, activityEffects, previewPeriod, explainCapacity, explainDuos, explainMoney } from 'oot-core';
+import { previewSpatialSynergy, createInitialState, checkedCommand, dispatchCommand, getViewModel, weekConflict, compareOffice, forecastAssignment, activityEffects, previewPeriod, explainCapacity, explainDuos, explainMoney } from 'oot-core';
 import type { Command, Content, DomainEvent, State, Member } from 'oot-core';
 import { saveBrowser, restoreSessionBrowser, migrateSaveBrowser } from 'oot-persistence/browser';
 import type { MigrationSnapshot } from 'oot-persistence/browser';
@@ -37,6 +37,9 @@ export class GameSession implements ExperienceSession, CityExperience {
     getCityView(): CityPublicView | null { return projectCity(this.state,this.content,this.identity()); }
     previewIntelAction(input: ScoutDraft) { return previewCity(this.state,this.content,this.identity(),'intel',input); }
     previewDemoBid(input: DemoBidDraft) { return previewCity(this.state,this.content,this.identity(),'demo',input); }
+    previewSpatialSynergy(actorId:string,targetSlot:string) {
+        return {...this.identity(),...previewSpatialSynergy(this.state,this.content,actorId,targetSlot)};
+    }
     previewDefense(input: AnswerDraft) { return previewCity(this.state,this.content,this.identity(),'defense',input); }
     previewContract(input: ContractDraft) { return previewCity(this.state,this.content,this.identity(),'contract',input); }
     suggestAssignments(jobId:string,draft:Draft):SuggestResult { return suggestAssignmentsFromSnapshot(this.content,this.workerSnapshot(),jobId,draft); }

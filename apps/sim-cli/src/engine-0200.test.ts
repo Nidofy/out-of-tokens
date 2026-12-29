@@ -1,0 +1,204 @@
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {expect,it} from 'vitest';
+import {loadCityCandidate} from 'oot-content';
+import {GameSession} from 'oot-platform';
+import {arenaClashFrames,arenaView,createInitialState,dispatchCommand,defenseOptions,
+    isOutfitUnlocked,isAccessoryUnlocked,wardrobeView,outfitSeries,universalAccessories,
+    planCity,previewSpatialSynergy,officeCommand,replayCommands,forecastAssignment,
+    type State,type Command} from 'oot-core';
+import {episode} from './city-episode.js';
+import {policyFor} from './city-market-policy.js';
+
+const c=loadCityCandidate(),seed=730121;
+const fresh=()=>createInitialState(c,seed);
+const raw=gunzipSync(readFileSync(new URL('../../../harness/m7/0200/native-sources.json.gz',import.meta.url)));
+const samples=new Map<string,string>(JSON.parse(raw.toString()));
+function sample(key:string){
+    const data=JSON.parse(samples.get('0.19.1/'+key)!) as {seed:number;commands:Command[]};
+    return {...data,state:replayCommands(createInitialState(c,data.seed),data.commands,c)};
+}
+function go(state:State,command:Command){
+    const r=dispatchCommand(state,command,c);
+    if(r.error)throw Error(JSON.stringify([r.error,command]));
+    return r.state;
+}
+const outfit={type:'staff',action:'outfit',character:'qwen',outfit:'academy'} as const;
+const accessory={type:'staff',action:'accessory',character:'qwen',accessory:'acc_bluelight_glasses'} as const;
+const decor={type:'office',action:'decorTheme',era:'agi',vinylTrack:'jade_canal'} as const;
+
+it('reads no random bits in either predicate or any cosmetic dispatch, including rejection',()=>{
+    const s=fresh(),p=s.campaign!;
+    let reads=0;
+    for(const [obj,key] of [[s,'rng'],[p,'lessonRng'],[p,'clarifyRng'],[p,'incidentRng']] as const){
+        Object.defineProperty(obj,key,{enumerable:true,get(){reads++;throw Error('stream read '+key);}});
+    }
+    expect(outfitSeries).toHaveLength(10);
+    expect(universalAccessories).toHaveLength(16);
+    for(const series of outfitSeries)isOutfitUnlocked(s,c,'qwen',series);
+    for(const id of universalAccessories)isAccessoryUnlocked(s,c,id);
+    const next=go(go(go(s,outfit),accessory),decor);
+    expect(wardrobeView(next,c)).toMatchObject({outfits:{qwen:'academy'},furnitureEra:'agi',vinylTrack:'jade_canal'});
+    expect(dispatchCommand(next,{...outfit,outfit:'career_agi'},c).error).toBe('OUTFIT_LOCKED');
+    expect(dispatchCommand(next,{...accessory,accessory:'acc_duck_clip'},c).error).toBe('ACCESSORY_LOCKED');
+    expect(p.wardrobe!.outfits.qwen).toBeUndefined();
+    expect(next.absoluteSlot).toBe(s.absoluteSlot);
+    expect(next.cash).toBe(s.cash);
+    expect(reads).toBe(0);
+});
+
+it('refuses extra, inherited, accessor and prototype keys without reading them or committing state',()=>{
+    const s=fresh(),before=structuredClone(s);
+    let reads=0;
+    for(const cmd of [outfit,accessory,decor]){
+        const getter=Object.defineProperty({...cmd},'action',{enumerable:true,get(){reads++;return cmd.action;}});
+        for(const forged of [getter,{...cmd,extra:undefined},{...cmd,[Symbol('x')]:0},
+            Object.assign(Object.create({x:true}),cmd),Object.create(cmd),{...cmd,['__proto__']:{}},
+            {...cmd,character:'__proto__'},{...cmd,character:'constructor'}]){
+            const r=dispatchCommand(s,forged,c);
+            expect(r.error).toBeTruthy();expect(r.state).toBe(s);expect(r.events).toEqual([]);
+        }
+    }
+    expect(reads).toBe(0);expect(s).toEqual(before);
+});
+
+it('projects the legacy duty flags in both directions and round trips the public session',async()=>{
+    const g=new GameSession(c,seed),start=g.workerSnapshot().state;
+    for(const cmd of [outfit,accessory,decor])expect(g.send(cmd).error).toBeNull();
+    const v=g.view;
+    expect(v.campaign!.duty!.academy).toEqual(['qwen']);
+    v.wardrobe!.outfits.qwen='base';
+    expect(g.view.wardrobe!.outfits.qwen).toBe('academy');
+    expect(g.view.wardrobe!.accessories.qwen).toBe(accessory.accessory);
+    const archive=await g.exportSave(),loaded=new GameSession(c,seed);
+    await loaded.importSave(archive);
+    expect(await loaded.exportSave()).toBe(archive);
+    expect(loaded.workerSnapshot().state.rng).toEqual(start.rng);
+    expect(loaded.send({...accessory,accessory:null}).error).toBeNull();
+    expect(loaded.view.wardrobe!.accessories).toEqual({});
+    expect(loaded.send({type:'staff',action:'academy',character:'qwen',enabled:false}).error).toBeNull();
+    expect(loaded.view.wardrobe!.outfits.qwen).toBe('base');
+    const p=go(sample('chapter-2').state,{...outfit,character:'gpt',outfit:'astra_dragon'});
+    expect(p.campaign!.duty!.dragon).toBe(true);
+    expect(go(p,{type:'staff',action:'appearance',enabled:false}).campaign!.wardrobe!.outfits.gpt).toBe('astra_star');
+});
+
+it('uses real chapter, season, bounty and affinity cutoffs without rounding up',()=>{
+    const s=fresh(),p=s.campaign!,r=p.relations.qwen!;
+    const unlocked=(id:Parameters<typeof isAccessoryUnlocked>[2])=>isAccessoryUnlocked(s,c,id);
+    s.absoluteSlot=335;expect(isOutfitUnlocked(s,c,'qwen','season_winter')).toBe(false);
+    s.absoluteSlot++;expect(isOutfitUnlocked(s,c,'qwen','season_winter')).toBe(true);
+    expect(unlocked('acc_winter_earmuffs')).toBe(true);
+    r.affinity=39;expect(unlocked('acc_clover_sprout')).toBe(false);
+    r.affinity=40;expect(unlocked('acc_clover_sprout')).toBe(true);
+    r.affinity=64;expect(unlocked('acc_cat_paw_pin')).toBe(false);
+    r.affinity=65;expect(unlocked('acc_cat_paw_pin')).toBe(true);
+    s.ledger.push({slot:0,amount:399.99,reason:'hazard:a'});
+    expect(unlocked('acc_duck_clip')).toBe(false);
+    s.ledger.push({slot:0,amount:.01,reason:'hazard:b'});
+    expect(unlocked('acc_duck_clip')).toBe(true);
+    const late=sample('two-upgrades').state,id=late.campaign!.researchedVersions![0]!;
+    const actor=c.versions.find(v=>v.id===id)!.character;
+    expect(isOutfitUnlocked(late,c,actor,'career_pro')).toBe(true);
+    late.campaign!.chapter=3;expect(isOutfitUnlocked(late,c,actor,'career_agi')).toBe(false);
+    late.campaign!.chapter=4;expect(isOutfitUnlocked(late,c,actor,'career_agi')).toBe(true);
+});
+
+it('previews the funded co-worker, liquid rack and GLM desk without booking or mutating a seat',()=>{
+    let s=fresh();
+    s.cash=80000;s.reputation=30;
+    const p=s.campaign!,office=p.office!;
+    p.chapter=4;p.research=200;p.software=c.campaign!.software.map(x=>x.id);
+    for(const item of office.items.slice(0,3))item.kind='dual-coder';
+    s=go(s,officeCommand([...office.items,{kind:'standard',slot:'work-4',id:'new:0'},
+        {kind:'gpu-rack',slot:'server-1',id:'new:1'},{kind:'liquid-rack',slot:'server-2',id:'new:2'}],office.revision));
+    s.actors.push({...s.actors[0]!,id:'glm'});
+    const noise=previewSpatialSynergy(s,c,'glm','work-4');
+    expect(noise.effects).toContainEqual({kind:'whitenoise',sourceSlot:'server-1',metric:'efficiency',multiplier:1.05});
+    expect(noise.effects.find(x=>x.kind==='thermal')?.multiplier).toBe(.9);
+    expect(noise.active).toBe(false);
+    s.actors.pop();
+    for(const [id,target] of [['qwen','work-1'],['llama','work-3']] as const)
+        s=go(s,{type:'campaign',action:'pin',id,target});
+    s=go(go(s,{type:'accept',job:'0-0'}),{type:'assign',job:'0-0',team:[
+        {character:'qwen',mode:'local',role:'worker'},{character:'llama',mode:'local',role:'worker'}]});
+    s.jobs[0]!.work=120;
+    const before=structuredClone(s),trial=previewSpatialSynergy(s,c,'llama','work-2');
+    expect(trial.effects).toContainEqual({kind:'pair',partnerId:'qwen',sourceSlot:'work-1',metric:'efficiency',multiplier:1.06});
+    expect(trial.active).toBe(true);
+    expect(previewSpatialSynergy(s,c,'llama','work-1').error).toBe('SLOT_OCCUPIED');
+    expect(s).toEqual(before);
+    const shifted=structuredClone(s),o=shifted.campaign!.office!;
+    o.reservations.llama!.item=o.items.find(i=>i.slot==='work-2')!.id;
+    const actual=forecastAssignment(shifted,c,shifted.jobs[0]!).firstSlot.members.find(x=>x.character==='llama');
+    expect(trial.efficiency).toBe(actual!.efficiency);
+    s.actors.find(x=>x.id==='qwen')!.energy=0;
+    expect(previewSpatialSynergy(s,c,'llama','work-2').effects.some(x=>x.kind==='pair')).toBe(false);
+    expect(new GameSession(c,seed).previewSpatialSynergy('qwen','server-1').legal).toBe(false);
+});
+
+it('replays F03 and distinguishes the actual speaker, question, stale round and signing gates',()=>{
+    const {state,commands,seed}=sample('chapter-2');
+    const run=episode(c,{state,prefix:commands,inSlot:0},110,policyFor('intel'));
+    const i=run.commands.findIndex(x=>x.type==='city'&&x.action==='defend-round');
+    const cmd=run.commands[i]!;
+    if(cmd.type!=='city'||cmd.action!=='defend-round')throw Error('no hearing');
+    const prefix=[...commands,...run.commands.slice(0,i)];
+    const g=new GameSession(c,seed);
+    for(const command of prefix)expect(g.send(command).error).toBeNull();
+    const s=g.workerSnapshot().state;
+    const t=s.campaign!.city!.tenders[cmd.tenderId]!;
+    const {tenderId,round,expectedVersion,optionId}=cmd;
+    const draft={tenderId,round,expectedVersion,optionId,draftKey:'hearing'};
+    expect(tenderId).toBe('city:1:1');
+    expect(g.previewDefense({...draft,speakerId:cmd.speakerId!}).disabledReason).toBeUndefined();
+    for(const id of defenseOptions(c,t,s)){
+        const option={tenderId,round,expectedVersion,optionId:id,...(id==='written'?{}:{speakerId:'bluewhale'})};
+        const preview=g.previewDefense({...option,draftKey:'hearing'});
+        const r=dispatchCommand(s,{type:'city',action:'defend-round',...option},c);
+        if(r.error)expect(preview.disabledReason).toMatchObject({code:r.error,zh:expect.any(String),en:expect.any(String)});
+        else expect(preview.disabledReason).toBeUndefined();
+    }
+    expect(g.previewDefense({...draft,speakerId:'gpt',round:2}).disabledReason?.code).toBe('STALE_ROUND');
+    expect(g.previewDefense({...draft,speakerId:'gpt',optionId:'show-proof'}).disabledReason?.code).toBe('INVALID_OPTION');
+    expect(g.workerSnapshot().state).toEqual(s);
+    s.actors.find(x=>x.id===cmd.speakerId)!.energy=4;
+    const tired=planCity(s,c,'defense',cmd);
+    expect(tired.disabledReason?.code).toBe('TIRED');
+    expect(tired.disabledReason!.zh).toContain('书面');
+    s.actors.find(x=>x.id===cmd.speakerId)!.energy=5;
+    s.cash=-1;t.defense!.draftTerms.phases[0]!.frozenWorkWP=4500;
+    expect(planCity(s,c,'defense',cmd).disabledReason?.code).toBe('CRISIS_SMALL_ONLY');
+    const phase=t.defense!.draftTerms.phases[0]!;
+    phase.committedWP=phase.reworkBaseWP=phase.frozenWorkWP+phase.extraWork;
+    expect(planCity(s,c,'defense',cmd).disabledReason?.code).toBe('CRISIS_WP_CAP');
+    expect(planCity(s,c,'defense',{...draft,optionId:'written'}).disabledReason).toBeUndefined();
+},30000);
+
+it('projects all five cups and every move from recorded beats with no invented score changes',()=>{
+    const cups=new Set<string>();let breaks=0;
+    for(const key of ['bridge-sun','bridge-gale','soccer-press','tron-corner','tactics-swap','boss-partners']){
+        const {state}=sample(key),a=arenaView(state,c)!;
+        expect(a.clashFrames).toEqual([]);
+        for(const {move} of a.moves){
+            const next=go(state,{type:'arena',action:'play',id:a.halftime!.id,move});
+            const view=arenaView(next,c)!,replay=view.history.at(-1)!,end=replay.end;
+            const frames=arenaClashFrames(replay);
+            expect(view.clashFrames).toEqual(frames);
+            expect(frames[0]).toMatchObject({kind:'opening',atMs:0});
+            expect(frames.find(f=>f.kind==='tactic')).toMatchObject({home:a.halftime!.board.home,away:a.halftime!.board.away,move});
+            expect(frames.at(-1)).toMatchObject({kind:'finish',home:end.home,away:end.away,won:replay.won,draw:replay.draw});
+            cups.add(end.cup);
+            for(let i=1;i<frames.length;i++){
+                const before=frames[i-1]!,after=frames[i]!;
+                expect(after.atMs).toBeGreaterThan(before.atMs);expect(after.atMs).toBeLessThanOrEqual(5000);
+                expect(before.home+after.homeDelta).toBe(after.home);expect(before.away+after.awayDelta).toBe(after.away);
+                if(after.kind==='tactic'||after.kind==='finish')expect([after.homeDelta,after.awayDelta]).toEqual([0,0]);
+                if(after.kind==='armorBreak'){expect(before.away).toBe(0);expect(after.away).toBeGreaterThan(0);breaks++;}
+            }
+            if(end.cup==='boss')expect(frames.filter(f=>f.atMs>2000&&f.kind==='clash')
+                .map(({home,away,stage,dealt,hit,friendly})=>({home,away,stage,dealt,hit,friendly}))).toEqual(end.beats);
+        }
+    }
+    expect(cups.size).toBe(5);expect(breaks).toBeGreaterThan(0);
+},30000);

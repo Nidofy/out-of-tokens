@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
 import {legacySources} from '../../packages/oot-persistence/dist/browser.js';
 
 // Shared unmodified source bytes for the Node and browser inheritance gates.
@@ -12,5 +13,11 @@ export function inheritanceCases(){
         '0175/source-review.json','0180/source-retainer.json','0190/duty-0185.json',
         ...['computer','training','review','two-upgrades'].map(k=>'0185/migration/'+k+'-source.json')
     ])cases.push([path,read('harness/m7/'+path)]);
-    return cases;
+    if(cases.length!==21)throw Error('INCOMPLETE_HISTORICAL_SET');
+    const native=JSON.parse(gunzipSync(readFileSync('harness/m7/0200/native-sources.json.gz')));
+    for(const source of legacySources.filter(r=>r.mapping===4)){
+        const names=native.filter(([key])=>key.startsWith(source.sourceEngine+'/')).map(([key])=>key.split('/')[1]);
+        if(names.length!==22||new Set(names).size!==22)throw Error('INCOMPLETE_NATIVE_SET');
+    }
+    return [...cases,...native];
 }

@@ -1,3 +1,4 @@
+export type {StudioWardrobeState,OutfitSeriesId,UniversalAccessoryId,FurnitureEraTheme,DisabledReason,SpatialSynergyPreview,ArenaClashFrame} from 'oot-core';
 export * from './session.js';
 export * from './storage.js';
 export * from './host-storage.js';

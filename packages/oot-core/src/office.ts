@@ -1,3 +1,6 @@
+import {exact} from './staff.js';
+import {furnitureEras,vinylTracks} from './model.js';
+import type {FurnitureEraTheme,StudioWardrobeState} from './model.js';
 import {afternoon,gridFor,isLiquid,syncGrid} from './studio.js';
 import { activeDemos } from './city/model.js';
 import type {Content,Member,State} from './model.js';
@@ -7,7 +10,9 @@ export interface OfficeDefinition {catalog:FurnitureDefinition[];computerVersion
 export interface Furniture {id:string;kind:string;slot:string|null;}
 export interface Reservation {item:string;seat:number;job:string;zone:OfficeZone;until?:number;}
 export interface OfficeState {revision:number;nextId:number;items:Furniture[];reservations:Record<string,Reservation>;}
-export type OfficeCommand={type:'office';revision:number;items:Furniture[]};
+export type LayoutCommand={type:'office';revision:number;items:Furniture[];action?:never};
+export type OfficeCommand=LayoutCommand|
+    {type:'office';action:'decorTheme';era:FurnitureEraTheme;vinylTrack:StudioWardrobeState['vinylTrack']};
 export const officeLimit=(chapter:number)=>[4,6,9,12,16][Math.min(4,chapter)]!;
 export function officeSlots(chapter:number){return [ ...Array.from({length:officeLimit(chapter)},(_,i)=>`work-${i+1}`),'meeting-1','meeting-2','lounge-1','lounge-2','lounge-3','server-1','server-2'];}
 export const slotZone=(slot:string)=>slot.split('-')[0] as OfficeZone;
@@ -73,12 +78,24 @@ export function reserveClarification(s:State,c:Content,actor:string,job:string){
  o.reservations[actor]={item:'',seat:0,zone:requiredFacility(c,a.version,'planner',j.template),job:`clarify:${job}`,until:s.absoluteSlot+1};reserveOffice(s,c);
 }
 export function parseOffice(v:Record<string,unknown>):OfficeCommand{
+ if(Object.hasOwn(v,'action')){
+  exact(v,['type','action','era','vinylTrack'],'INVALID_OFFICE');
+  const era=v.era as FurnitureEraTheme,vinylTrack=v.vinylTrack as StudioWardrobeState['vinylTrack'];
+  check(v.action==='decorTheme'&&furnitureEras.includes(era)&&vinylTracks.includes(vinylTrack),'INVALID_OFFICE');
+  return {type:'office',action:'decorTheme',era,vinylTrack};
+ }
  check(Number.isSafeInteger(v.revision)&&Number(v.revision)>=0&&Array.isArray(v.items)&&v.items.length<=66,'INVALID_OFFICE');
  const items=(v.items as unknown[]).map(x=>{check(x&&typeof x==='object','INVALID_OFFICE');const i=x as Record<string,unknown>;check(typeof i.id==='string'&&/^(f[1-9]\d*|new:[0-9]+)$/.test(i.id)&&typeof i.kind==='string'&&(i.slot===null||typeof i.slot==='string'),'INVALID_OFFICE');return {id:i.id as string,kind:i.kind as string,slot:i.slot as string|null};});
  return {type:'office',revision:v.revision as number,items};
 }
 export function applyOffice(s:State,c:Content,cmd:OfficeCommand){
  const p=s.campaign,o=p?.office,d=c.campaign?.office;check(o&&p&&d,'NO_OFFICE');
+ if(cmd.action==='decorTheme'){
+  if(!p?.wardrobe)throw Error('WARDROBE_LOCKED');
+  p.wardrobe.furnitureEra=cmd.era;
+  p.wardrobe.vinylTrack=cmd.vinylTrack;
+  return;
+ }
  check(cmd.items.length<=Math.max(64,o!.items.length),'INVALID_OFFICE');
  check(o!.revision===cmd.revision,'OFFICE_CONFLICT');check(new Set(cmd.items.map(i=>i.id)).size===cmd.items.length,'DUPLICATE_FURNITURE');
  check(o!.items.every(old=>cmd.items.some(i=>i.id===old.id)),'FURNITURE_MISSING');
@@ -100,7 +117,7 @@ export function applyOffice(s:State,c:Content,cmd:OfficeCommand){
 }
 export function officeView(s:State,c:Content){const o=s.campaign?.office,d=c.campaign?.office;if(!o||!d)return null;return {...cloneOffice(o),catalog:d.catalog.map(x=>({...x,...(Array.isArray(x.upgradeFrom)?{upgradeFrom:[...x.upgradeFrom]}:{})})),slots:officeSlots(s.campaign!.chapter),capacity:{work:o.items.filter(i=>i.slot&&slotZone(i.slot)==='work').length,meeting:o.items.filter(i=>i.slot&&slotZone(i.slot)==='meeting').reduce((n,i)=>n+d.catalog.find(x=>x.id===i.kind)!.seats,0)},requirements:s.actors.map(a=>({actor:a.id,computerSupport:d.computerVersions.includes(a.version)})),computerTemplates:[...d.computerTemplates]};}
 export function officeCost(items:Furniture[],original:Furniture[],catalog:FurnitureDefinition[]){return items.reduce((sum,i)=>sum+(catalog.find(d=>d.id===i.kind)?.price??0)-(catalog.find(d=>d.id===original.find(o=>o.id===i.id)?.kind)?.price??0),0);}
-export function officeCommand(items:Furniture[],revision:number):OfficeCommand{return {type:'office',items:items.map(i=>({...i})),revision};}
+export function officeCommand(items:Furniture[],revision:number):LayoutCommand{return {type:'office',items:items.map(i=>({...i})),revision};}
 
 const orderOf=(slot:string)=>Number(slot.split('-')[1]);
 export const adjacent=(a:string,b:string)=>a.startsWith('work-')&&b.startsWith('work-')&&
@@ -142,10 +159,11 @@ export function stationDetail(s:State,c:Content,actor:string,job:string,role:Mem
  const seats=Object.entries(o?.reservations??{});
  const buddy=studio&&d?.id==='dual-coder'&&(!working||working.has(actor))&&seats.find(([id,x])=>x.job===job&&id!==actor&&(!working||working.has(id))
     &&o!.items.some(other=>other.id===x.item&&other.kind==='dual-coder'&&other.slot&&adjacent(other.slot,item!.slot!)));
- const efficiency=(role==='worker'||role==='planner'?d?.efficiency??0:0)+(buddy?.06:0)+(white?.05:0);
+ const pairBonus=buddy?.06:0,noiseBonus=white?.05:0;
+ const efficiency=(role==='worker'||role==='planner'?d?.efficiency??0:0)+pairBonus+noiseBonus;
  return {efficiency:Math.round(efficiency*100)/100,energyCost:(d?.energyCost??0)+(afternoon(s)?2:0),station:d?.id??null,
     slot:r?.job===job?item?.slot??null:null,arch,context:d?.id==='dual-coder'?1:0,stress,source:source?.slot??null,
-    pair:buddy?buddy[0]:null,electricity:(d?.id==='dual-coder'?1.1:1)*(1-(studio?gridFor(o!.items).saving:0)),
+    pairBonus,noiseBonus,pair:buddy?buddy[0]:null,electricity:(d?.id==='dual-coder'?1.1:1)*(1-(studio?gridFor(o!.items).saving:0)),
     reviewBonus:arch&&role==='reviewer'?.1:0};
 }
 // Keep the public O4-A shape for old replays and tools.

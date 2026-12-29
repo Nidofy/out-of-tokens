@@ -168,7 +168,7 @@ export async function finishLegacy(c:Content,request:LegacyRequest,reply:LegacyR
     const original=JSON.parse(text);
     if(!v||!sameOrigin(v,row)||v.sourceTextHash!==sourceTextHash||v.sourceStateHash!==original.stateHash||
         baseSnapshot.seed!==original.seed||await hashBrowser(baseSnapshot)!==reply.snapshotHash)throw Error('HASH_MISMATCH');
-    if(row.mapping===3&&(!v.fullState||await hashBrowser(v.fullState)!==v.sourceStateHash))throw Error('HASH_MISMATCH');
+    if(row.mapping>=3&&(!v.fullState||await hashBrowser(v.fullState)!==v.sourceStateHash))throw Error('HASH_MISMATCH');
     if(row.mapping===2&&(v.netCents<0||v.bankrupt))throw Object.assign(Error('MIGRATION_UNAVAILABLE'),{netCents:v.netCents,bankrupt:v.bankrupt});
     const state=applyMigrationSnapshot(c,baseSnapshot);
     const converted=await saveBrowser(c,state.seed,[],state,baseSnapshot);

@@ -57,9 +57,10 @@ export function orderReplayFields(p:CampaignState){
     }
 }
 
-export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng'|'lessonRng'|'incidentRng'|'city'|'fallback'|'arena'|'evening'> {
+export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng'|'lessonRng'|'incidentRng'|'city'|'fallback'|'arena'|'evening'|'wardrobeProgress'> {
     const f=p.finale, office=p.office;
     return {
+        ...(p.wardrobe?{wardrobe:copyTree(p.wardrobe)}:{}),
         ...(p.career?{career:copyTree(p.career)}:{}),
         ...(p.duty?{duty:copyTree(p.duty)}:{}),
         ...(p.runRosterIds?{runRosterIds:[...p.runRosterIds]}:{}),

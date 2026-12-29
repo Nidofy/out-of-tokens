@@ -23,7 +23,7 @@ const mime={'.webp':'image/webp','.png':'image/png','.html':'text/html; charset=
 const csp="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'";
 const web=new Map();
 const check=process.argv.includes('--check');
-if(manifest.engineVersion!=='0.19.1'||manifest.contentVersion!=='m7-seasons')throw Error('INCOMPATIBLE_WEB_PACKAGE');
+if(manifest.engineVersion!=='0.20.0'||manifest.contentVersion!=='m7-seasons')throw Error('INCOMPATIBLE_WEB_PACKAGE');
 if(!site.startsWith(rootPrefix))throw Error('INVALID_WEB_ROOT');
 for(const [name,expected] of Object.entries(manifest.files)){
     const served=name.startsWith('web/');
@@ -53,7 +53,7 @@ function parsePort(argv){
     const eq=argv.find(a=>a.startsWith('--port='));
     const idx=argv.indexOf('--port');
     const raw=eq?eq.slice('--port='.length):idx>=0?argv[idx+1]:undefined;
-    if(!eq&&idx<0)return 4191;
+    if(!eq&&idx<0)return 4200;
     if(raw==='0')return 0;
     if(!/^\d+$/.test(raw))throw Error('INVALID_PORT');
     const port=Number(raw);

@@ -104,7 +104,31 @@ export interface Relation {
     remembered?: {kind:'meal'|'small'|'rescue';morning:number}[];
     inspirationAt?: number;
 }
+export const outfitSeries = Object.freeze([
+    'base','academy','astra_dragon','astra_star','career_pro','career_agi',
+    'season_spring','season_summer','season_autumn','season_winter'
+] as const);
+export type OutfitSeriesId = typeof outfitSeries[number];
+export const universalAccessories = Object.freeze([
+    'acc_bluelight_glasses','acc_cat_headphones','acc_cooling_patch','acc_duck_clip',
+    'acc_champion_crown','acc_jade_mini_horn','acc_coffee_beret','acc_star_monocle',
+    'acc_sakura_pin','acc_clover_sprout','acc_sleep_mask','acc_brass_badge',
+    'acc_halo_ring','acc_pixel_shades','acc_winter_earmuffs','acc_cat_paw_pin'
+] as const);
+export type UniversalAccessoryId = typeof universalAccessories[number];
+export const furnitureEras = Object.freeze(['auto','garage','studio','agi'] as const);
+export type FurnitureEraTheme = typeof furnitureEras[number];
+export const vinylTracks = Object.freeze(['auto','daylight_lofi','midnight_rhodes','jade_canal','agi_pulse'] as const);
+export interface StudioWardrobeState {
+    outfits: Record<string,OutfitSeriesId>;
+    accessories: Record<string,UniversalAccessoryId>;
+    furnitureEra: FurnitureEraTheme;
+    vinylTrack: typeof vinylTracks[number];
+}
 export interface CampaignState {
+    wardrobe?: StudioWardrobeState;
+    /** A stop leaves no resource row. Remember it until the next chapter. */
+    wardrobeProgress?: { partial?:true; stopped?:true; cleanChapter?:true; acoustic?:true; night?:true };
     arena?:import('./arena/types.js').ArenaState;
     evening?:{slot:number;uses:Record<string,'tea'|'plugin'|'class'>};
     career?:import('./career.js').Career;

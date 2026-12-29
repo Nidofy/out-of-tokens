@@ -11,6 +11,8 @@ export type CupRules={id:Cup;min:number;max:number;moves:Move[]};
 export type Fee={id:Tier;energy:number;tokens:number;cash:number;power:number};
 export type ArenaRules={revision:number;cups:CupRules[];fees:Fee[]};
 export type Player={
+    outfit?:import('../model.js').OutfitSeriesId;
+    accessory?:import('../model.js').UniversalAccessoryId;
     id:string;look:string;version:string;reason:number;create:number;code:number;speed:number;stability:number;
     recall:number;planner:boolean;boosted:boolean
 };

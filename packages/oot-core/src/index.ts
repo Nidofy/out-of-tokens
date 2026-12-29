@@ -10,6 +10,8 @@ export {chapterGoal,paidVersions} from './chapter-goal.js';
 export {settlement} from './settlement.js';
 
 export * from './office.js';
+export {previewSpatialSynergy,type SpatialEffect,type SpatialSynergyPreview} from './spatial.js';
+export {initialWardrobe,wardrobeView,isOutfitUnlocked,isAccessoryUnlocked} from './wardrobe.js';
 export * from './studio.js';
 export * from './career.js';
 export {startDuty,dutyLimit,staffView,teacher,onDuty} from './staff.js';
@@ -31,6 +33,7 @@ export {enterCity} from './city/market.js';
 export {capacityForCompute} from './campaign.js';
 export {observeFallback} from './chapter-goal.js';
 
+export {defenseReason,type DisabledReason} from './city/disabled-reason.js';
 export {planCity,cityOrder,type PlanKind} from './city/preview.js';
 export {advanceOf,reworkOf,penaltyOf,effectiveTerms} from './city/contract.js';
 
@@ -40,4 +43,5 @@ export {familyFor} from './city/assets.js';
 
 export {affinityStage,availableCompute} from './m7-life.js';
 export type {ArenaCommand,ArenaRules,ArenaState,CupRules,Rider,Cup,Tier,Match,Move,Outcome,Replay as ArenaReplay,Team as ArenaTeam,Player as ArenaPlayer,Bridge,BridgeEnd,Soccer,SoccerEnd,Shape,Weather,Tron,TronEnd,Circuit,RaceFormat,Formation,Tactics,TacticsEnd,Boss,BossEnd,RaidBeat,Bill as ArenaBill} from './arena/types.js';
+export {arenaClashFrames,type ArenaClashFrame} from './arena/clash.js';
 export {arenaView} from './arena/state.js';

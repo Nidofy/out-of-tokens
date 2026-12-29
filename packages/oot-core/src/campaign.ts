@@ -19,12 +19,14 @@ export function capacityForCompute(c: Content, level: number): number {
     if (value === undefined) throw Error('INVALID_COMPUTE_LEVEL');
     return value;
 }
+import {initialWardrobe} from './wardrobe.js';
 export function initialCampaign(c: Content): CampaignState {
-    return { ...(c.campaign?.studio?{studio:freshStudio()}:{}), ...(c.campaign?.expansion?{researchedVersions:[]}:{}), ...(c.campaign?.office?{office:initialOffice()}:{}), ...(c.campaign?.projects?{projects:{}}:{}), ...((c.campaign?.maxChapter??0)>=4?{finale:{ending:null,endless:false,endlessAt:0,expeditions:[],souvenirs:[],bids:[],challengeWeek:0,challengeWins:[]}}:{}), chapterStarted: 0, clarifyRng: 1, subscription: 0, incidents: [], chapter: 0, chapterZero: 'pending', completed: [], scene: 'workshop', research: 0, software: [], hardware: { office: 0, compute: 0, storage: 0, network: 0 }, unlocked: c.versions.filter((v, i, all) => all.findIndex(x => x.character === v.character) === i).map(v => v.id), relations: Object.fromEntries(c.campaign!.initial.map(id => [id, newRelation()])) };
+    return { ...(c.campaign?.origins?{wardrobe:initialWardrobe()}:{}), ...(c.campaign?.studio?{studio:freshStudio()}:{}), ...(c.campaign?.expansion?{researchedVersions:[]}:{}), ...(c.campaign?.office?{office:initialOffice()}:{}), ...(c.campaign?.projects?{projects:{}}:{}), ...((c.campaign?.maxChapter??0)>=4?{finale:{ending:null,endless:false,endlessAt:0,expeditions:[],souvenirs:[],bids:[],challengeWeek:0,challengeWins:[]}}:{}), chapterStarted: 0, clarifyRng: 1, subscription: 0, incidents: [], chapter: 0, chapterZero: 'pending', completed: [], scene: 'workshop', research: 0, software: [], hardware: { office: 0, compute: 0, storage: 0, network: 0 }, unlocked: c.versions.filter((v, i, all) => all.findIndex(x => x.character === v.character) === i).map(v => v.id), relations: Object.fromEntries(c.campaign!.initial.map(id => [id, newRelation()])) };
 }
 export function cloneCampaign(p: CampaignState): CampaignState {
     return {
         ...publicCampaign(p),
+        ...(p.wardrobeProgress?{wardrobeProgress:{...p.wardrobeProgress}}:{}),
         ...(p.arena?{arena:copyTree(p.arena)}:{}),
         ...(p.evening?{evening:copyTree(p.evening)}:{}),
         ...(p.completedProjectIds ? {completedProjectIds:[...p.completedProjectIds]} : {}),
@@ -128,6 +130,7 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
         check(recruit && canInvite(p,cmd.id) && p.chapter >= (recruit.minChapter??0) && !s.actors.some(a => a.id === cmd.id) && (s.reputation >= recruit.reputation||!!p.invitations?.includes(cmd.id)||!!p.career&&p.chapter>=3), 'RECRUIT_LOCKED');
         pay(recruit!.cost);
         s.actors.push({ id: cmd.id, version: c.versions.find(v => v.character === cmd.id)!.id, energy: 100, mood: 70, load: 0, busyUntil: 0 });
+        if(p.wardrobe&&cmd.id==='gpt')p.wardrobe.outfits.gpt='astra_star';
         p.relations[cmd.id] = newRelation(); fillDuty(s);return;
     }
     if (cmd.action === 'software') {
@@ -146,6 +149,12 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
     if (cmd.action === 'chapter') {
         const ready = chapterGoal(s,c).ready;
         check(!p.completed.includes(p.chapter) && ready, 'CHAPTER_LOCKED');
+        if(p.wardrobe){
+            const progress=p.wardrobeProgress??={};
+            if(!progress.partial&&!progress.stopped)progress.cleanChapter=true;
+            delete progress.partial;
+            delete progress.stopped;
+        }
         p.completed.push(p.chapter);
         if(p.chapter < (spec.maxChapter ?? 0)) {p.chapter++;p.chapterStarted=s.absoluteSlot;delete p.inheritedDelivery;syncGrid(s);}
         return;
