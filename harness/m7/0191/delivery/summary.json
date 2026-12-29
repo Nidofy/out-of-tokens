@@ -1,0 +1,162 @@
+{
+  "source": "1d919b65953204723a4a5f702e2af20a50be69d2",
+  "packager": "7afc1376e1dbab18e68dad7e184f6b14efb15aaf",
+  "key": "oot-alpha-e06debe2b7d2",
+  "check": [
+    "formal 270001..271000 closed",
+    "replication 280001..281100 closed",
+    " Test Files  118 passed (118)",
+    "      Tests  1091 passed (1091)",
+    "   Duration  74.74s (transform 6.75s, setup 0ms, import 50.66s, tests 207.48s, environment 12ms)"
+  ],
+  "channels": {
+    "chrome": {
+      "browser": "159.0.8154.113",
+      "first": {
+        "bytes": 9322172,
+        "calls": 233,
+        "files": 175,
+        "failed": []
+      },
+      "uiCases": 34,
+      "layouts": 40,
+      "hits": 3000,
+      "maxOffset": 0,
+      "minPinGap": 4,
+      "minScoutGap": 1,
+      "sources": 21,
+      "imports": 42,
+      "packageRuns": 19,
+      "packageRequests": 8863,
+      "examples": 15,
+      "routes": 8,
+      "steps": 76,
+      "panelTests": 24,
+      "labelCount": 96,
+      "offlineFiles": 767,
+      "net": [
+        [
+          "book-a",
+          "audit",
+          2024.26
+        ],
+        [
+          "book-a",
+          "rewrite",
+          1565.47
+        ],
+        [
+          "book-b",
+          "audit",
+          2711.5
+        ],
+        [
+          "book-b",
+          "rewrite",
+          2750.71
+        ],
+        [
+          "rescue-loop",
+          "swap",
+          2362.44
+        ],
+        [
+          "rescue-loop",
+          "keep",
+          1994.6
+        ],
+        [
+          "rescue-retry",
+          "swap",
+          2005.53
+        ],
+        [
+          "rescue-retry",
+          "keep",
+          2351.51
+        ]
+      ],
+      "comparisons": {
+        "normalized": "0573807036c0354673fd947312b1a38da3dd9db0d8e180fa6e0e6de16679f6b2",
+        "earlyAudit": 458.79,
+        "laterRewrite": 39.21,
+        "loopSwap": 367.84,
+        "retryKeep": 345.98
+      }
+    },
+    "msedge": {
+      "browser": "159.0.4402.78",
+      "first": {
+        "bytes": 8906002,
+        "calls": 208,
+        "files": 175,
+        "failed": []
+      },
+      "uiCases": 34,
+      "layouts": 40,
+      "hits": 3000,
+      "maxOffset": 0,
+      "minPinGap": 4,
+      "minScoutGap": 1,
+      "sources": 21,
+      "imports": 42,
+      "packageRuns": 19,
+      "packageRequests": 8862,
+      "examples": 15,
+      "routes": 8,
+      "steps": 76,
+      "panelTests": 24,
+      "labelCount": 96,
+      "offlineFiles": 767,
+      "net": [
+        [
+          "book-a",
+          "audit",
+          2024.26
+        ],
+        [
+          "book-a",
+          "rewrite",
+          1565.47
+        ],
+        [
+          "book-b",
+          "audit",
+          2711.5
+        ],
+        [
+          "book-b",
+          "rewrite",
+          2750.71
+        ],
+        [
+          "rescue-loop",
+          "swap",
+          2362.44
+        ],
+        [
+          "rescue-loop",
+          "keep",
+          1994.6
+        ],
+        [
+          "rescue-retry",
+          "swap",
+          2005.53
+        ],
+        [
+          "rescue-retry",
+          "keep",
+          2351.51
+        ]
+      ],
+      "comparisons": {
+        "normalized": "0573807036c0354673fd947312b1a38da3dd9db0d8e180fa6e0e6de16679f6b2",
+        "earlyAudit": 458.79,
+        "laterRewrite": 39.21,
+        "loopSwap": 367.84,
+        "retryKeep": 345.98
+      }
+    }
+  }
+}

@@ -1,0 +1,594 @@
+[
+  {
+    "name": "computer",
+    "mobile": false,
+    "expected": "61001409787236cb40934beaa4e5bf417b348627f3cc33f87d20e8ff59a520e4",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "61001409787236cb40934beaa4e5bf417b348627f3cc33f87d20e8ff59a520e4",
+        "bytes": 183198
+      },
+      {
+        "id": "manual-2",
+        "digest": "61001409787236cb40934beaa4e5bf417b348627f3cc33f87d20e8ff59a520e4",
+        "bytes": 183198
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "61001409787236cb40934beaa4e5bf417b348627f3cc33f87d20e8ff59a520e4"
+  },
+  {
+    "name": "training",
+    "mobile": true,
+    "expected": "3176131c61efd85b053b46ee19fc069f8ca639e2e348e988d49710a87c3ecb1f",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "3176131c61efd85b053b46ee19fc069f8ca639e2e348e988d49710a87c3ecb1f",
+        "bytes": 181304
+      },
+      {
+        "id": "manual-2",
+        "digest": "3176131c61efd85b053b46ee19fc069f8ca639e2e348e988d49710a87c3ecb1f",
+        "bytes": 181304
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "3176131c61efd85b053b46ee19fc069f8ca639e2e348e988d49710a87c3ecb1f"
+  },
+  {
+    "name": "review",
+    "mobile": false,
+    "expected": "902339219e6f5db3bcce0935feee75b973ff4ea19bd69f52b73db3e45d25f069",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "902339219e6f5db3bcce0935feee75b973ff4ea19bd69f52b73db3e45d25f069",
+        "bytes": 181169
+      },
+      {
+        "id": "manual-2",
+        "digest": "902339219e6f5db3bcce0935feee75b973ff4ea19bd69f52b73db3e45d25f069",
+        "bytes": 181169
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "902339219e6f5db3bcce0935feee75b973ff4ea19bd69f52b73db3e45d25f069"
+  },
+  {
+    "name": "two-upgrades",
+    "mobile": true,
+    "expected": "0ee89cb287489db7d2cb56982e3a1b9b12029557bb0495bf176bf11272842a04",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "0ee89cb287489db7d2cb56982e3a1b9b12029557bb0495bf176bf11272842a04",
+        "bytes": 181631
+      },
+      {
+        "id": "manual-2",
+        "digest": "0ee89cb287489db7d2cb56982e3a1b9b12029557bb0495bf176bf11272842a04",
+        "bytes": 181631
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "0ee89cb287489db7d2cb56982e3a1b9b12029557bb0495bf176bf11272842a04"
+  },
+  {
+    "name": "0.16.0-win",
+    "mobile": false,
+    "expected": "72ed6d18e573384b073f9f86b9be77ecf9e18dc7ca7ab3a2611207f16e61662e",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "72ed6d18e573384b073f9f86b9be77ecf9e18dc7ca7ab3a2611207f16e61662e",
+        "bytes": 7634
+      },
+      {
+        "id": "manual-2",
+        "digest": "72ed6d18e573384b073f9f86b9be77ecf9e18dc7ca7ab3a2611207f16e61662e",
+        "bytes": 7634
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true
+  },
+  {
+    "name": "0.16.0-loss",
+    "mobile": true,
+    "expected": "8e3b328420c69efe23f0ee5a5eeb46b5b3362a8a8e29316c690bbfcb87759ba9",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "8e3b328420c69efe23f0ee5a5eeb46b5b3362a8a8e29316c690bbfcb87759ba9",
+        "bytes": 7634
+      },
+      {
+        "id": "manual-2",
+        "digest": "8e3b328420c69efe23f0ee5a5eeb46b5b3362a8a8e29316c690bbfcb87759ba9",
+        "bytes": 7634
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true
+  },
+  {
+    "name": "0.16.0-week",
+    "mobile": false,
+    "expected": "4f68626f4741d9336007ebbe5bc8d4d7865c602cd8e069dd3608c1831e5d1b73",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "4f68626f4741d9336007ebbe5bc8d4d7865c602cd8e069dd3608c1831e5d1b73",
+        "bytes": 6372
+      },
+      {
+        "id": "manual-2",
+        "digest": "4f68626f4741d9336007ebbe5bc8d4d7865c602cd8e069dd3608c1831e5d1b73",
+        "bytes": 6372
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true
+  },
+  {
+    "name": "0.16.0-debt",
+    "mobile": true,
+    "expected": "b3d90b0ddc9745356b7863b6db1b91b5bd5c64e30fb031c4b6037349f62ce82a",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "b3d90b0ddc9745356b7863b6db1b91b5bd5c64e30fb031c4b6037349f62ce82a",
+        "bytes": 6372
+      },
+      {
+        "id": "manual-2",
+        "digest": "b3d90b0ddc9745356b7863b6db1b91b5bd5c64e30fb031c4b6037349f62ce82a",
+        "bytes": 6372
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true
+  },
+  {
+    "name": "0.16.0-advance",
+    "mobile": false,
+    "expected": "f14f48f3497bc459d5cb2df66329d9cf8e4704ed46c9234cfb0c397ad63aaa48",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "f14f48f3497bc459d5cb2df66329d9cf8e4704ed46c9234cfb0c397ad63aaa48",
+        "bytes": 6375
+      },
+      {
+        "id": "manual-2",
+        "digest": "f14f48f3497bc459d5cb2df66329d9cf8e4704ed46c9234cfb0c397ad63aaa48",
+        "bytes": 6375
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true
+  },
+  {
+    "name": "0.16.4-win",
+    "mobile": true,
+    "expected": "72ed6d18e573384b073f9f86b9be77ecf9e18dc7ca7ab3a2611207f16e61662e",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "72ed6d18e573384b073f9f86b9be77ecf9e18dc7ca7ab3a2611207f16e61662e",
+        "bytes": 7634
+      },
+      {
+        "id": "manual-2",
+        "digest": "72ed6d18e573384b073f9f86b9be77ecf9e18dc7ca7ab3a2611207f16e61662e",
+        "bytes": 7634
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true
+  },
+  {
+    "name": "0.16.4-loss",
+    "mobile": false,
+    "expected": "8e3b328420c69efe23f0ee5a5eeb46b5b3362a8a8e29316c690bbfcb87759ba9",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "8e3b328420c69efe23f0ee5a5eeb46b5b3362a8a8e29316c690bbfcb87759ba9",
+        "bytes": 7634
+      },
+      {
+        "id": "manual-2",
+        "digest": "8e3b328420c69efe23f0ee5a5eeb46b5b3362a8a8e29316c690bbfcb87759ba9",
+        "bytes": 7634
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true
+  },
+  {
+    "name": "0.16.4-week",
+    "mobile": true,
+    "expected": "4f68626f4741d9336007ebbe5bc8d4d7865c602cd8e069dd3608c1831e5d1b73",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "4f68626f4741d9336007ebbe5bc8d4d7865c602cd8e069dd3608c1831e5d1b73",
+        "bytes": 6372
+      },
+      {
+        "id": "manual-2",
+        "digest": "4f68626f4741d9336007ebbe5bc8d4d7865c602cd8e069dd3608c1831e5d1b73",
+        "bytes": 6372
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true
+  },
+  {
+    "name": "0.16.4-debt",
+    "mobile": false,
+    "expected": "b3d90b0ddc9745356b7863b6db1b91b5bd5c64e30fb031c4b6037349f62ce82a",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "b3d90b0ddc9745356b7863b6db1b91b5bd5c64e30fb031c4b6037349f62ce82a",
+        "bytes": 6372
+      },
+      {
+        "id": "manual-2",
+        "digest": "b3d90b0ddc9745356b7863b6db1b91b5bd5c64e30fb031c4b6037349f62ce82a",
+        "bytes": 6372
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true
+  },
+  {
+    "name": "0.16.4-advance",
+    "mobile": true,
+    "expected": "f14f48f3497bc459d5cb2df66329d9cf8e4704ed46c9234cfb0c397ad63aaa48",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "f14f48f3497bc459d5cb2df66329d9cf8e4704ed46c9234cfb0c397ad63aaa48",
+        "bytes": 6375
+      },
+      {
+        "id": "manual-2",
+        "digest": "f14f48f3497bc459d5cb2df66329d9cf8e4704ed46c9234cfb0c397ad63aaa48",
+        "bytes": 6375
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true
+  },
+  {
+    "name": "source-0.17.1.json",
+    "mobile": false,
+    "expected": "01dcef0049632d1e1ec2466bac8f4be50c0a5532b8a6309b65dd7c393756c63e",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "01dcef0049632d1e1ec2466bac8f4be50c0a5532b8a6309b65dd7c393756c63e",
+        "bytes": 15025
+      },
+      {
+        "id": "manual-2",
+        "digest": "01dcef0049632d1e1ec2466bac8f4be50c0a5532b8a6309b65dd7c393756c63e",
+        "bytes": 15025
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true
+  },
+  {
+    "name": "source-0.17.5.json",
+    "mobile": true,
+    "expected": "01dcef0049632d1e1ec2466bac8f4be50c0a5532b8a6309b65dd7c393756c63e",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "01dcef0049632d1e1ec2466bac8f4be50c0a5532b8a6309b65dd7c393756c63e",
+        "bytes": 15087
+      },
+      {
+        "id": "manual-2",
+        "digest": "01dcef0049632d1e1ec2466bac8f4be50c0a5532b8a6309b65dd7c393756c63e",
+        "bytes": 15087
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true
+  },
+  {
+    "name": "source-0.18.0.json",
+    "mobile": false,
+    "expected": "3a495a2a622ee78999e4c152a39f4fbb536784c869064b0b156366405e0be162",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "3a495a2a622ee78999e4c152a39f4fbb536784c869064b0b156366405e0be162",
+        "bytes": 15450
+      },
+      {
+        "id": "manual-2",
+        "digest": "3a495a2a622ee78999e4c152a39f4fbb536784c869064b0b156366405e0be162",
+        "bytes": 15450
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true
+  },
+  {
+    "name": "source-0.18.5.json",
+    "mobile": true,
+    "expected": "77e287f86e74c7975d1baa1c0514dfd3998cd4a7ed03574c03e853009798c505",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "77e287f86e74c7975d1baa1c0514dfd3998cd4a7ed03574c03e853009798c505",
+        "bytes": 16458
+      },
+      {
+        "id": "manual-2",
+        "digest": "77e287f86e74c7975d1baa1c0514dfd3998cd4a7ed03574c03e853009798c505",
+        "bytes": 16458
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true
+  },
+  {
+    "name": "0175-source-review.json",
+    "mobile": false,
+    "expected": "4eaa5b2f51a98a71796bbca4df03fab4979988e9507f3137e6fdbd2ff01846d2",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "4eaa5b2f51a98a71796bbca4df03fab4979988e9507f3137e6fdbd2ff01846d2",
+        "bytes": 24543
+      },
+      {
+        "id": "manual-2",
+        "digest": "4eaa5b2f51a98a71796bbca4df03fab4979988e9507f3137e6fdbd2ff01846d2",
+        "bytes": 24543
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true
+  },
+  {
+    "name": "0180-source-retainer.json",
+    "mobile": true,
+    "expected": "9240b4000033d98ef339d15cc9599bb64b8a71c6a040a7b723794ca99754159a",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "9240b4000033d98ef339d15cc9599bb64b8a71c6a040a7b723794ca99754159a",
+        "bytes": 26089
+      },
+      {
+        "id": "manual-2",
+        "digest": "9240b4000033d98ef339d15cc9599bb64b8a71c6a040a7b723794ca99754159a",
+        "bytes": 26089
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true
+  },
+  {
+    "name": "0190-duty-0185.json",
+    "mobile": false,
+    "expected": "9cfe44671b5b648f3e00041d280491f4ffb123888bd21233db2e26feb1a3da18",
+    "errors": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "9cfe44671b5b648f3e00041d280491f4ffb123888bd21233db2e26feb1a3da18",
+        "bytes": 182754
+      },
+      {
+        "id": "manual-2",
+        "digest": "9cfe44671b5b648f3e00041d280491f4ffb123888bd21233db2e26feb1a3da18",
+        "bytes": 182754
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true
+  }
+]
