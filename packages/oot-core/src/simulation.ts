@@ -21,7 +21,7 @@ import {parseOffice,applyOffice,reserveOffice,reserveClarification,officeView} f
 import {beginCareer,careerView,parseCareer,starTokens,type CareerCommand} from './career.js';
 import { initialCampaign,newRelation, cloneCampaign, effectiveVersion, parseCampaign, applyCampaign, tickCampaign, actorScene, studyRP, owns, clarifyChance, clarifyRoll, livingView } from './campaign.js';
 import { deadlineAfterWorkSlots } from './clock.js';
-import { balance, crisis, liquidCash, moodAfterSleep, fatigueFactor } from './economy.js';
+import { balance, crisis, crisisWindow, earlyRelief, graceLength, liquidCash, moodAfterSleep, fatigueFactor } from './economy.js';
 import { eligible, applyEffects } from './events.js';
 import { engineVersion } from './version.js';
 import { estimateResources, scheduleWork, releaseSlot } from './city/scheduler.js';
@@ -479,15 +479,19 @@ function step(original: State, input: unknown, c: Content, ownership:'borrowed'|
             s.loan += cmd.amount;
             money(s, cmd.amount, 'loan');
             const week = Math.floor(s.absoluteSlot / 28);
-            if (liquidCash(s) < 0 && s.loanGraceWeek !== week) {
+            const net=liquidCash(s);
+            if (net < 0 && s.loanGraceWeek !== week) {
                 s.loanGraceWeek = week;
-                s.loanGraceUntil = s.absoluteSlot + 12;
+                s.loanGraceUntil = s.absoluteSlot + graceLength(s,c,cmd.amount,net);
             }
         }
         else if (cmd.type === 'repay') {
             requireRule(cmd.amount <= s.loan && cmd.amount <= s.cash, 'INVALID_REPAYMENT');
             s.loan -= cmd.amount;
             money(s, -cmd.amount, 'repay');
+            // Closing or reducing the facility ends the relief. The weekly
+            // marker remains in force, including across save and reload.
+            if(earlyRelief(s,c)&&(s.loanGraceUntil??0)>s.absoluteSlot)s.loanGraceUntil=s.absoluteSlot;
         }
         else if (cmd.type === 'buy') {
             requireRule(cmd.amount > 0, 'POSITIVE_AMOUNT_REQUIRED');
@@ -645,7 +649,7 @@ export function getViewModel(s: State, c: Content, directory:'all'|'active'='all
         campaign:s.campaign ? publicCampaign(s.campaign) : null,
         harnessQuotes:c.campaign?.studio?.harnesses.map(h=>harnessQuote(s,h))??[],
         catalog:c.campaign ? publicCatalog(c.campaign,c.versions) : null,
-        liquidCash: liquidCash(s), overtime: [...s.overtime], loanGraceUntil: s.loanGraceUntil ?? 0, crisisLength: balance(c).crisisLength, absoluteSlot: s.absoluteSlot, day: Math.floor(s.absoluteSlot / 4) + 1, slot: ['上午', '下午', '晚上', '深夜'][s.absoluteSlot % 4], cash: s.cash, quota: s.quota, purchased: s.purchased, localCapacity: s.localCapacity, electricity: s.electricity, loan: s.loan, crises: s.crises.length, reputation: s.reputation, founderXP: s.founderXP, nextWeeklyBill: balance(c).weekly + [0,120,420][s.campaign?.subscription ?? 0]! + s.electricity + round(s.loan * balance(c).interest), debtDue: s.debtPaid ? 0 : balance(c).debt, debtSlot: balance(c).debtSlot, bankrupt: s.bankrupt, crisisSince: s.crisisSince,
+        liquidCash: liquidCash(s), overtime: [...s.overtime], loanGraceUntil: s.loanGraceUntil ?? 0, crisisLength: crisisWindow(s,c), absoluteSlot: s.absoluteSlot, day: Math.floor(s.absoluteSlot / 4) + 1, slot: ['上午', '下午', '晚上', '深夜'][s.absoluteSlot % 4], cash: s.cash, quota: s.quota, purchased: s.purchased, localCapacity: s.localCapacity, electricity: s.electricity, loan: s.loan, crises: s.crises.length, reputation: s.reputation, founderXP: s.founderXP, nextWeeklyBill: balance(c).weekly + [0,120,420][s.campaign?.subscription ?? 0]! + s.electricity + round(s.loan * balance(c).interest), debtDue: s.debtPaid ? 0 : balance(c).debt, debtSlot: balance(c).debtSlot, bankrupt: s.bankrupt, crisisSince: s.crisisSince,
         actors:s.actors.map(a=>{
             const v=version(c,a,s);
             return {...a,studyRP:studyRP(s,a.id),affinityStage:affinityStage(s.campaign?.relations[a.id]?.affinity??0),

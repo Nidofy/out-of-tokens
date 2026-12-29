@@ -1,5 +1,5 @@
 import {publicPricing} from './negotiation.js';
-import {studioOutcome,updateRest} from './client-state.js';
+import {studioOutcome,studioPenalty,updateRest} from './client-state.js';
 import type {Content,State,DomainEvent} from '../model.js';
 import type {CityState,TenderState} from './model.js';
 import {allocate,peak,priority,windows} from './windows.js';
@@ -96,7 +96,8 @@ export function runStudios(city:CityState,slot:number,frame?:{s:State;c:Content;
             if(done&&p.phaseIndex<t.phaseWP.length-1)return false;
             if(!done)aborted.add(p.sourceId);
             if(frame)studioOutcome(frame.s,frame.c,frame.events,id,p);
-            studio.reputation=Math.max(0,studio.reputation+(done?2:-4));
+            const penalty=!done&&frame?studioPenalty(frame.c,t,p,4):4;
+            studio.reputation=Math.max(0,studio.reputation+(done?2:-penalty));
             studio.recentActions=[...studio.recentActions.slice(-1),done?'delivered':'failed'];
             for(const list of [city.market.publicOutcomes,city.organizations[t.orgId]!.recentOutcomes]){
                 const entry=list.find(x=>x.tenderId===p.sourceId);

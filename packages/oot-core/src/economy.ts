@@ -22,13 +22,27 @@ export function shiftRhythm(a: Actor, v: Version, slot: number): number {
     const fatigue = fatigueFactor(a, slot);
     return fatigue < 1 ? fatigue : v.rhythm[slot % 4] ?? 1;
 }
+// The first two chapters have no city revenue buffer. Give ordinary M7
+// studios one additional day of continuous negative liquidity per strike.
+// A new deficit after full recovery is still a separate crisis.
+export const earlyRelief=(s:State,c:Content)=>!!c.campaign?.origins&&!!s.campaign?.career&&
+    !s.campaign.career.iron&&s.campaign.chapter<=1;
+export const crisisWindow=(s:State,c:Content)=>balance(c).crisisLength+(earlyRelief(s,c)?4:0);
+
+// Covering each third of the actual hole buys another day, once a week.
+// Compare integer cents so the last cent never changes tiers by rounding.
+export function graceLength(s:State,c:Content,amount:number,liquid:number){
+    if(!earlyRelief(s,c)||liquid>=0)return 12;
+    const gap=Math.max(1,-Math.round(liquid*100));
+    return 12+4*Math.min(3,Math.floor(300*amount/gap));
+}
 export function crisis(s: State, c: Content) {
     const b = balance(c);
     s.crises = s.crises.filter(n => s.absoluteSlot - n < 112);
     // Advances are liabilities until a milestone is accepted: borrowing customer money cannot erase a crisis.
     const liquid = liquidCash(s);
     if (liquid < 0) {
-        if ((s.crisisSince === null || s.absoluteSlot - s.crisisSince >= b.crisisLength) && s.absoluteSlot >= (s.loanGraceUntil ?? 0)) {
+        if ((s.crisisSince === null || s.absoluteSlot - s.crisisSince >= crisisWindow(s,c)) && s.absoluteSlot >= (s.loanGraceUntil ?? 0)) {
             s.crisisSince = s.absoluteSlot;
             s.crises.push(s.absoluteSlot);
             if (s.crises.length === 2)

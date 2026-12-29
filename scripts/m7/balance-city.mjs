@@ -2,13 +2,14 @@ import assert from 'node:assert/strict';
 import {runIsolated} from '../../packages/oot-core/dist/index.js';
 import {createWorkDecisions} from '../../packages/oot-platform/dist/index.js';
 import {hash} from '../../packages/oot-persistence/dist/index.js';
-import {decisionLimit} from '../../apps/sim-cli/dist/city-work-policy.js';
+import {decisionLimit,policies as allPolicies} from '../../apps/sim-cli/dist/city-work-policy.js';
 import {policyFor} from '../../apps/sim-cli/dist/city-market-policy.js';
 import {meters} from '../../apps/sim-cli/dist/city-measures.js';
 import {measuredEpisode} from '../../apps/sim-cli/dist/measured-episode.js';
 import {args,c,lane,report,seeds,fresh,mapGroups,mean,tally,sum,splits} from './balance-kit.mjs';
 
-const policies=['cash','trust','warm'],slots=112;
+const panel=args.includes('--panel');
+const policies=panel?allPolicies:['cash','trust','warm'],slots=112;
 const rows=[],origins=[],unreached=[];
 function milestones(seed){
     const observe=createWorkDecisions(c),decide=policyFor('cash'),starts=new Map(),prefix=[];
@@ -93,6 +94,6 @@ for(const split of splits){
 const summary={slots,policies,unreached,all:describe(rows),byChapter:mapGroups(rows,r=>r.chapter,describe),
     byPolicy:mapGroups(rows,r=>r.policy,describe),bySplit:mapGroups(rows,r=>r.split,describe),
     byCell:mapGroups(rows,r=>[r.split,r.chapter,r.policy].join('/'),describe)};
-report('city-'+lane,summary,{origins,rows});
+report((panel?'city-panel-':'city-')+lane,summary,{origins,rows});
 console.log(JSON.stringify(summary.all));
 console.log('chapter means',Object.values(summary.byChapter).map(x=>x.mean),'policy means',Object.values(summary.byPolicy).map(x=>x.mean));

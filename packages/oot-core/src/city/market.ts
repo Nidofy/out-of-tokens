@@ -13,7 +13,7 @@ import {seal,runStudios} from './rival-economy.js';
 import {answer,passOffer,settleBids,startHearing} from './defense.js';
 import {deliverReports} from './intelligence.js';
 import {phaseWork} from './windows.js';
-import {chooseNotice,applyTrend,promote,openWeek,issueFollowUps,publishLoad} from './client-state.js';
+import {chooseNotice,applyTrend,promote,openWeek,bookMaintenance,issueFollowUps,publishLoad} from './client-state.js';
 import {observeFallback} from '../chapter-goal.js';
 
 function post(s:State,c:Content,events:DomainEvent[]){
@@ -151,13 +151,17 @@ export function resolveMarket(s:State,c:Content,events:DomainEvent[]){
             for(const k of Object.keys(p) as (keyof typeof p)[])p[k]+=Math.max(-50,Math.min(50,org.pressure[k]-p[k]));
         }
         openWeek(s,c,events);
-    }
+    }else if(c.campaign.origins&&slot%28===14)bookMaintenance(s,c,events,false,true);
     if(rules(c).market){
         promote(city,s.campaign!.chapter);
         issueFollowUps(s,c,events);
         publishLoad(city,slot);
     }
-    if((slot-city.unlockedAtSlot)%rules(c).cadence.intervalSlots===0)post(s,c,events);
+    // M7 opens the next notice when the last submission window closes.
+    // There is still at most one open public call. Hearings keep their clock.
+    const cadence=rules(c).cadence;
+    const interval=c.campaign.origins?cadence.noticeSlots:cadence.intervalSlots;
+    if((slot-city.unlockedAtSlot)%interval===0)post(s,c,events);
     shareLead(s,c,events);
     city.lastResolvedSlot=slot;
 }

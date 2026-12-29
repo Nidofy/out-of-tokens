@@ -1,4 +1,4 @@
-import {insertTender} from './tender-directory.js';
+import {insertTender,pendingTenders} from './tender-directory.js';
 import type {CityState,MarketRules,MarketOpportunity,OrganizationState,RivalProject,TenderState} from './model.js';
 import type {Content,DomainEvent,State} from '../model.js';
 import {phaseWork} from './windows.js';
@@ -53,12 +53,53 @@ function bulletin(s:State,events:DomainEvent[],kind:string,orgId:string,sourceId
     if(city.market.expanded!==false||!city.rivals[orgId]||orgId==='budget'||orgId==='boutique')
         events.push({type:kind,message:eventId});
 }
+// Two shorter paid on-call rotations replace the weekly maintenance block
+// in M7. Each must fit cash left after sealed bids. Timely service earns
+// the same 15% margin, and consumes real shifts in the same EDF queue.
+const rotation={maintenanceSlots:4,maintenancePermille:[600,900,1000]} as const;
+const workload=(c:Content,config:MarketRules)=>c.campaign?.origins?rotation:config;
 export function updateRest(c:Content,city:CityState,id:string){
     const r=rules(c),config=r.market;
     if(!config)return;
     const studio=city.rivals[id]!,p=r.rivals.find(x=>x.id===id)!;
-    const light=Math.ceil(studio.capacity*config.maintenanceSlots*config.maintenancePermille[1]!/100000)*100;
+    const {maintenanceSlots,maintenancePermille}=workload(c,config);
+    const light=Math.ceil(studio.capacity*maintenanceSlots*maintenancePermille[1]!/100000)*100;
     studio.resting=studio.cashCents<light*p.costPerWP;
+}
+export function bookMaintenance(s:State,c:Content,events:DomainEvent[],initial=false,midweek=false){
+    const city=s.campaign!.city!,r=rules(c),config=r.market;
+    if(!config)return;
+    const m=city.market,slot=s.absoluteSlot;
+    // Keep the introductory public loads, sealed costs and first tutorial intact.
+    const {maintenanceSlots,maintenancePermille}=initial?config:workload(c,config);
+    const pending=pendingTenders(city).filter(t=>!t.marketResolved);
+    for(const id of Object.keys(city.rivals).sort()){
+        const p=r.rivals.find(x=>x.id===id)!,studio=city.rivals[id]!;
+        if(c.campaign?.origins&&studio.projects.some(p=>p.background))continue;
+        const sourceId='maintenance:'+m.week+':'+id+(midweek?':mid':'');
+        const roll=maintenancePermille[draw(city,maintenancePermille.length)]!;
+        // After a miss cap new work at a light rotation. Two consecutive
+        // misses cut the cap to the old light load until a public success.
+        const recent=studio.recentActions;
+        const cautious=!initial&&c.campaign?.origins&&recent.at(-1)==='failed';
+        const cap=recent.at(-2)==='failed'?config.maintenancePermille[1]!:rotation.maintenancePermille[0];
+        const load=cautious?Math.min(roll,cap):roll;
+        const work=(rate:number)=>Math.ceil(studio.capacity*maintenanceSlots*rate/100000)*100;
+        const remainingWork=work(load),costCents=remainingWork*p.costPerWP;
+        const reserved=pending
+            .reduce((sum,t)=>sum+(t.sealedRivals.find(b=>b.orgId===id)?.costCents??0),0);
+        const available=studio.cashCents-reserved;
+        if(load&&costCents<=available){
+            studio.cashCents-=costCents;
+            studio.projects.push({sourceId,phaseIndex:0,phaseStart:slot,dueSlot:deadlineAfterWorkSlots(slot,maintenanceSlots),
+                remainingWork,reservedHeads:0,costCents,feeCents:Math.round(costCents*115/100),rescueIssued:false,background:true});
+            bulletin(s,events,'MaintenanceStarted',id,sourceId);
+        }else if(!midweek&&!initial&&studio.resting&&studio.cashCents<work(maintenancePermille[1]!)*p.costPerWP){
+            studio.cashCents+=config.recoveryCents;
+            bulletin(s,events,'MaintenanceIncome',id,sourceId);
+        }
+        updateRest(c,city,id);
+    }
 }
 export function openWeek(s:State,c:Content,events:DomainEvent[],initial=false){
     const city=s.campaign!.city!,r=rules(c),config=r.market;
@@ -73,26 +114,7 @@ export function openWeek(s:State,c:Content,events:DomainEvent[],initial=false){
             if(key)o.pressures[key]=Math.min(1000,o.pressures[key]+100);
         }
     }
-    for(const id of Object.keys(city.rivals).sort()){
-        const p=r.rivals.find(x=>x.id===id)!,studio=city.rivals[id]!;
-        const sourceId='maintenance:'+m.week+':'+id;
-        const load=config.maintenancePermille[draw(city,config.maintenancePermille.length)]!;
-        const work=(rate:number)=>Math.ceil(studio.capacity*config.maintenanceSlots*rate/100000)*100;
-        const remainingWork=work(load),costCents=remainingWork*p.costPerWP;
-        const reserved=ordered(city).filter(t=>!t.marketResolved)
-            .reduce((sum,t)=>sum+(t.sealedRivals.find(b=>b.orgId===id)?.costCents??0),0);
-        const available=studio.cashCents-reserved;
-        if(load&&costCents<=available){
-            studio.cashCents-=costCents;
-            studio.projects.push({sourceId,phaseIndex:0,phaseStart:slot,dueSlot:deadlineAfterWorkSlots(slot,config.maintenanceSlots),
-                remainingWork,reservedHeads:0,costCents,feeCents:Math.round(costCents*115/100),rescueIssued:false,background:true});
-            bulletin(s,events,'MaintenanceStarted',id,sourceId);
-        }else if(!initial&&studio.resting&&studio.cashCents<work(config.maintenancePermille[1]!)*p.costPerWP){
-            studio.cashCents+=config.recoveryCents;
-            bulletin(s,events,'MaintenanceIncome',id,sourceId);
-        }
-        updateRest(c,city,id);
-    }
+    bookMaintenance(s,c,events,initial);
     const options=config.trends.filter(x=>x!==m.currentTrend[0]);
     m.nextTrend=[options[draw(city,options.length)]!];
     if(!initial)for(const org of Object.values(city.organizations)){
@@ -105,24 +127,37 @@ export function openWeek(s:State,c:Content,events:DomainEvent[],initial=false){
             templateId:source.templateId,sourceId:source.id});
     }
 }
+// A partial miss still loses the phase fee, records a failure and reduces
+// both trust and reputation. In M7 the penalty scales with the exact missing
+// share of the signed phase, with a minimum of one point. Total default and
+// all earlier rulesets keep the full penalty.
+export function studioPenalty(c:Content,source:TenderState,p:RivalProject,points:number){
+    const full=source.phaseWP[p.phaseIndex];
+    if(!c.campaign?.origins||!full||p.remainingWork>=full)return points;
+    return Math.max(1,Math.round(points*p.remainingWork/full));
+}
 export function studioOutcome(s:State,c:Content,events:DomainEvent[],id:string,p:RivalProject){
     const city=s.campaign!.city!,r=rules(c),config=r.market;
     if(!config||p.background)return;
     const source=city.tenders[p.sourceId]!,studio=city.rivals[id]!;
     const baseline=r.rivals.find(x=>x.id===id)!.trust;
     const trust=studio.trustByClient??={};
-    const delta=p.remainingWork?r.evaluation.trustDelta.breach:r.evaluation.trustDelta.onTime;
+    const delta=p.remainingWork?-studioPenalty(c,source,p,-r.evaluation.trustDelta.breach):r.evaluation.trustDelta.onTime;
     trust[source.orgId]=Math.max(0,Math.min(100,(trust[source.orgId]??baseline)+delta));
     bulletin(s,events,p.remainingWork?'StudioDelayed':'StudioDelivered',id,p.sourceId,p.remainingWork);
     if(!p.remainingWork||p.rescueIssued||source.relayScheduled||source.kind!=='public'||
         source.publicWinner!==id||p.remainingWork>source.phaseWP[p.phaseIndex]!||!source.phaseWP[p.phaseIndex])return;
     const slot=s.absoluteSlot,org=city.organizations[source.orgId]!;
     if((org.relayAfter??0)>slot)return;
-    const sub=studio.relation>=config.subcontractRelation;
+    // The first earned +5 relationship step can open a subcontract.
+    const sub=studio.relation>=config.subcontractRelation-(c.campaign?.origins?5:0);
     const [low,high]=config.rescueDelay;
-    const when=slot+(sub?0:low+draw(city,high-low+1));
+    // Clients can call for help one day sooner in M7. Keep the spread,
+    // the single market draw, and the same signed phase deadline.
+    const delay=c.campaign?.origins?Math.max(1,low-4):low;
+    const when=slot+(sub?0:delay+draw(city,high-low+1));
     source.relayScheduled=true;p.rescueIssued=true;
-    org.relayAfter=slot+config.cooldown;
+    org.relayAfter=slot+(c.campaign?.origins?r.cadence.noticeSlots:config.cooldown);
     city.market.scheduledOpportunities.push({orgId:source.orgId,sourceId:source.id,kind:sub?'subcontract':'rescue',
         templateId:source.templateId,slot:when,expires:when+4,missingWP:p.remainingWork,phaseIndex:p.phaseIndex,studioId:id});
 }
@@ -149,7 +184,8 @@ function issue(s:State,c:Content,events:DomainEvent[],o:MarketOpportunity){
             phases:quantities.map((w,i)=>({workSlots:job.workSlots,frozenWorkWP:w,committedWP:w,reworkBaseWP:w,extraWork:0,
                 ...pricePhase(Math.round(parent.reward*100),cents,w,direct?w:source.phaseWP[o.phaseIndex??i]!,price,r.evaluation.rewardScalePermille)}))}}};
     insertTender(city,t);
-    city.market.posted++;city.market.extraIssued=true;
+    city.market.posted++;
+    if(direct||!c.campaign?.origins)city.market.extraIssued=true;
     if(direct){source.directIssued=true;org.nextInviteSlot=slot+r.market!.cooldown;}
     record(s,events,'TenderPosted',t);
 }
@@ -162,7 +198,13 @@ export function issueFollowUps(s:State,c:Content,events:DomainEvent[]){
             bulletin(s,events,'OpportunityExpired',o.orgId,o.sourceId!);
             return false;
         }
-        if(slot<o.slot||m.extraIssued)return true;
+        if(slot<o.slot)return true;
+        // A direct invite must not suppress an unrelated studio's genuine
+        // missed phase for the rest of the week. Space notices by one full
+        // offer period even when a player signs or declines immediately.
+        if(m.extraIssued&&(o.kind==='direct'||!c.campaign?.origins))return true;
+        if(c.campaign?.origins&&ordered(city).some(t=>t.kind!=='public'&&
+            t.postedAt+rules(c).cadence.offerSlots>slot))return true;
         if(o.kind==='direct'&&city.organizations[o.orgId]!.trust<rules(c).market!.directTrust){
             bulletin(s,events,'DirectWithdrawn',o.orgId,o.sourceId!);return false;
         }
