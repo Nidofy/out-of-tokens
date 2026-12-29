@@ -1,0 +1,289 @@
+{
+  "key": "long-optimized",
+  "total": 1351,
+  "durationMs": 2102,
+  "selfPercent": [
+    [
+      "stable shared.js:8",
+      6.51
+    ],
+    [
+      "open :0",
+      4.89
+    ],
+    [
+      "(garbage collector) :0",
+      4.66
+    ],
+    [
+      "internalModuleStat :0",
+      4.59
+    ],
+    [
+      "step simulation.js:404",
+      4
+    ],
+    [
+      "closeCityWeek weekly.js:20",
+      3.33
+    ],
+    [
+      "(anonymous) simulation.js:487",
+      2.81
+    ],
+    [
+      "planOffice office.js:16",
+      2.59
+    ],
+    [
+      "eligible events.js:7",
+      2.59
+    ],
+    [
+      "update hash:134",
+      2.44
+    ],
+    [
+      "runItem scheduler.js:113",
+      2.37
+    ],
+    [
+      "(program) :0",
+      2.22
+    ],
+    [
+      "readFileUtf8 :0",
+      1.92
+    ],
+    [
+      "lstat :0",
+      1.7
+    ],
+    [
+      "compileSourceTextModule utils:316",
+      1.48
+    ],
+    [
+      "scheduleWork scheduler.js:384",
+      1.48
+    ],
+    [
+      "structuredClone js_transferable:112",
+      1.41
+    ],
+    [
+      "encodeUtf8String :0",
+      1.26
+    ],
+    [
+      "inst._zod.parse schemas.js:1199",
+      1.18
+    ],
+    [
+      "finishCrewSlot simulation.js:110",
+      1.18
+    ],
+    [
+      "resolve simulation.js:176",
+      1.18
+    ],
+    [
+      "beginReceipt receipt.js:15",
+      1.11
+    ],
+    [
+      "dataFields simulation.js:221",
+      0.81
+    ],
+    [
+      "context rival-economy.js:7",
+      0.81
+    ],
+    [
+      "resolveMarket market.js:126",
+      0.81
+    ],
+    [
+      "runIsolated simulation.js:379",
+      0.81
+    ],
+    [
+      "compile doc.js:32",
+      0.74
+    ],
+    [
+      "settlement settlement.js:6",
+      0.74
+    ],
+    [
+      "leads bill.js:35",
+      0.74
+    ],
+    [
+      "jsonText shared.js:5",
+      0.74
+    ],
+    [
+      "RegExp: [^\\w .:@/-] :0",
+      0.74
+    ],
+    [
+      "read :0",
+      0.67
+    ],
+    [
+      "validateContent browser.js:50",
+      0.67
+    ],
+    [
+      "effectiveVersion campaign.js:68",
+      0.67
+    ],
+    [
+      "matchingScore scheduler.js:41",
+      0.67
+    ]
+  ],
+  "inclusivePercent": [
+    [
+      "getOrCreateModuleJob loader:586",
+      122.5
+    ],
+    [
+      "#getOrCreateModuleJobAfterResolve loader:511",
+      113.32
+    ],
+    [
+      "afterResolve loader:596",
+      109.18
+    ],
+    [
+      "syncLink module_job:147",
+      104.52
+    ],
+    [
+      "link module_job:249",
+      104.52
+    ],
+    [
+      "ModuleJob module_job:218",
+      104.52
+    ],
+    [
+      "(root) :0",
+      100
+    ],
+    [
+      "(anonymous) long-benchmark.mjs:1",
+      62.25
+    ],
+    [
+      "replayLog simulation.js:370",
+      52.85
+    ],
+    [
+      "runIsolated simulation.js:379",
+      52.78
+    ],
+    [
+      "step simulation.js:404",
+      51.74
+    ],
+    [
+      "measure long-benchmark.mjs:17",
+      50.56
+    ],
+    [
+      "replayCommands simulation.js:362",
+      31.61
+    ],
+    [
+      "stable shared.js:8",
+      29.16
+    ],
+    [
+      "resolve simulation.js:176",
+      24.94
+    ],
+    [
+      "evaluate :0",
+      22.65
+    ],
+    [
+      "run module_job:428",
+      22.5
+    ],
+    [
+      "replayJournal simulation.js:365",
+      21.24
+    ],
+    [
+      "executeUserEntryPoint run_main:140",
+      18.21
+    ],
+    [
+      "(anonymous) run_main_module:1",
+      18.21
+    ],
+    [
+      "(anonymous) loader:618",
+      17.99
+    ],
+    [
+      "tracePromise node:diagnostics_channel:360",
+      17.99
+    ],
+    [
+      "import loader:617",
+      17.99
+    ],
+    [
+      "(anonymous) run_main:159",
+      17.99
+    ],
+    [
+      "asyncRunEntryPointWithESMLoader run_main:89",
+      17.99
+    ],
+    [
+      "runEntryPointWithESMLoader run_main:122",
+      17.99
+    ],
+    [
+      "replay shared.js:338",
+      17.39
+    ],
+    [
+      "(anonymous) long-benchmark.mjs:22",
+      14.29
+    ],
+    [
+      "save index.js:8",
+      12.81
+    ],
+    [
+      "(anonymous) long-benchmark.mjs:25",
+      12.81
+    ],
+    [
+      "encodeReplay browser.js:50",
+      12.36
+    ],
+    [
+      "saveBrowser browser.js:14",
+      12.29
+    ],
+    [
+      "exportSave session.js:103",
+      12.29
+    ],
+    [
+      "(anonymous) long-benchmark.mjs:27",
+      12.29
+    ],
+    [
+      "verifiedReplay browser.js:85",
+      11.99
+    ]
+  ]
+}

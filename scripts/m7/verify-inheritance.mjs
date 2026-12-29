@@ -29,7 +29,8 @@ for(const [name,text] of cases){
         assert.ok(Array.isArray(v2.memory.receipts));
     }
     const receipts=v2.memory?.receipts??[];
-    const proof={targetHash:hash(state),textHash:await digestText(converted),receiptHash:hash(receipts),receipts:receipts.length};
+    assert.ok(Buffer.byteLength(converted)<=8000000,name+' save exceeds file cap');
+    const proof={bytes:Buffer.byteLength(converted),targetHash:hash(state),textHash:await digestText(converted),receiptHash:hash(receipts),receipts:receipts.length};
     targets.set(name,proof);
     if(v2.mapping===4){
         const sample=name.split('/')[1],p=state.campaign;

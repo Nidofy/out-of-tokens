@@ -1,3 +1,4 @@
+import {deliveryCount} from './job-directory.js';
 import {combos} from './office.js';
 import {applyStudio,equipped,freshStudio,syncGrid} from './studio.js';
 import {remember} from './m7-life.js';
@@ -50,12 +51,21 @@ export function actorScene(s: State, a: Actor): Scene | 'expedition' {
     if(s.campaign?.career&&['claude_fable','claude_haiku','claude_opus','qwen_coder','glm_air','kimi_k2','gemini_neon','gpt_luna'].includes(a.id))return 'library';
     return ['qwen', 'claude', 'kimi', 'glm'].includes(a.id) ? 'library' : 'canteen';
 }
+export function effectiveSkills(s:State,a:Actor,v:Version,mode:'cloud'|'local'='cloud'){
+    const b=s.campaign?.relations[a.id]?.bonuses[a.version],k=v.skills;
+    // Keep the multiply-before-clamp rule for local reasoning. Do not
+    // construct entries, pairs or a second copy of every version per shift.
+    const reason=(k.reason+(b?.reason??0))*(mode==='local'&&owns(s,'vllm')?1.3:1);
+    return {code:Math.min(10,k.code+(b?.code??0)),write:Math.min(10,k.write+(b?.write??0)),
+        reason:Math.min(10,reason),create:Math.min(10,k.create+(b?.create??0)),
+        media:Math.min(10,k.media+(b?.media??0)),recall:Math.min(10,k.recall+(b?.recall??0))};
+}
 export function effectiveVersion(s: State, c: Content, a: Actor, mode: 'cloud' | 'local' = 'cloud'): Version {
     const v = c.versions.find(v => v.id === a.version)!;
     const p = s.campaign;
     if (!p) return v;
     const b = p.relations[a.id]?.bonuses[a.version] ?? {};
-    return { ...v, ...(p.researchedVersions&&(p.relations[a.id]?.affinity??0)>=65?{rhythm:v.rhythm.map(n=>n===.8?.95:n)}:{}), skills: Object.fromEntries(Object.entries(v.skills).map(([k, n]) => [k, Math.min(10, (n + (b[k as Skill] ?? 0)) * (k === 'reason' && mode === 'local' && owns(s, 'vllm') ? 1.3 : 1))])) as Version['skills'], context: v.context + p.hardware.storage + (a.id==='kimi_k2'&&teacher(s,a.id)?2:0), stability: Math.min(10, v.stability + (b.alignment ?? 0)) };
+    return { ...v, ...(p.researchedVersions&&(p.relations[a.id]?.affinity??0)>=65?{rhythm:v.rhythm.map(n=>n===.8?.95:n)}:{}), skills: effectiveSkills(s,a,v,mode), context: v.context + p.hardware.storage + (a.id==='kimi_k2'&&teacher(s,a.id)?2:0), stability: Math.min(10, v.stability + (b.alignment ?? 0)) };
 }
 export function tickCampaign(s: State) {
     tickFinale(s);
@@ -222,9 +232,9 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
     a!.busyUntil = s.absoluteSlot + 1;
 }
 
-export const clarifyChance=(s:State,c:Content,a:Actor)=>{
-    const base=Math.min(.95,.35+.04*effectiveVersion(s,c,a).skills.recall+(owns(s,'analyst')?.15:0));
-    const corner=s.campaign?.studio&&combos(s.campaign.office!.items,s.campaign.chapter).brainstorm;
+export const clarifyChance=(s:State,c:Content,a:Actor,recall=effectiveVersion(s,c,a).skills.recall,
+    corner=s.campaign?.studio&&combos(s.campaign.office!.items,s.campaign.chapter).brainstorm)=>{
+    const base=Math.min(.95,.35+.04*recall+(owns(s,'analyst')?.15:0));
     const chance=Math.min(1,base+(helper(s,c,a.id)?.10:0)+(a.id==='claude_haiku'&&teacher(s,a.id)?.15:0)+(corner?.05:0)+(equipped(s,a.id)==='qoder'?.1:0));
     if(!s.campaign?.duos?.includes('qwen-kimi') || !['qwen','kimi'].includes(a.id))return chance;
     const q=s.actors.find(a=>a.id==='qwen'),k=s.actors.find(a=>a.id==='kimi');
@@ -240,7 +250,7 @@ function teaAvailable(s:State,c:Content,a:Actor):boolean {
     return availability(s,c,a,'life').legal;
 }
 export function sharedDeliveries(s:State,d:DuoDef):number {
-    return s.jobs.filter(j=>j.status==='delivered'&&d.actors.every(id=>j.team.some(m=>m.character===id))).length;
+    return deliveryCount(s,j=>d.actors.every(id=>j.team.some(m=>m.character===id)));
 }
 function duoPresent(s:State,d:DuoDef):boolean {
     const scene=s.campaign?.scene;
@@ -259,12 +269,17 @@ export function isThreadUnlocked(s:State,t:ChatThreadDef):boolean {
         case 'crisis':return s.crises.length>=n||s.crisisSince!==null;
     }
 }
+export function canUnlockDuo(s:State,c:Content,d:DuoDef,shared?:number){
+    return !s.campaign?.duos?.includes(d.id)&&duoPresent(s,d)&&
+        d.actors.every(id=>{const a=s.actors.find(a=>a.id===id);return a&&!livingOccupied(s,c,a);})&&
+        (shared??sharedDeliveries(s,d))>=d.minDeliveries;
+}
 export function livingView(s:State,c:Content):LivingView {
     const p=s.campaign,defs=c.campaign?.living;
     const threads=(defs?.threads??[]).filter(t=>isThreadUnlocked(s,t)).map(t=>({id:t.id,title:t.title,titleEn:t.titleEn,messages:t.messages.map(m=>({...m})),replies:t.replies.map(r=>({...r})),chosenReply:p?.chatLog?.[t.id]??null}));
     return {teaReady:!!p&&(p.lastTeaDay??0)<Math.floor(s.absoluteSlot/4)+1&&s.cash>=80&&p.scene==='workshop'&&s.actors.some(a=>actorScene(s,a)!=='expedition'&&teaAvailable(s,c,a)),
         gifted:Object.fromEntries(Object.entries(p?.gifted??{}).map(([id,gifts])=>[id,[...gifts]])),
-        duos:(defs?.duos??[]).map(d=>{const shared=sharedDeliveries(s,d),unlocked=p?.duos?.includes(d.id)??false;return {id:d.id,actors:[...d.actors] as [string,string],title:d.title,titleEn:d.titleEn,desc:d.desc,descEn:d.descEn,sharedDeliveries:shared,unlocked,canUnlock:!unlocked&&shared>=d.minDeliveries&&duoPresent(s,d)&&d.actors.every(id=>{const a=s.actors.find(a=>a.id===id);return a&&!livingOccupied(s,c,a);})};}),
+        duos:(defs?.duos??[]).map(d=>{const shared=sharedDeliveries(s,d),unlocked=p?.duos?.includes(d.id)??false;return {id:d.id,actors:[...d.actors] as [string,string],title:d.title,titleEn:d.titleEn,desc:d.desc,descEn:d.descEn,sharedDeliveries:shared,unlocked,canUnlock:canUnlockDuo(s,c,d,shared)};}),
         threads,unreadThreads:threads.filter(t=>t.chosenReply===null).length};
 }
 // Shared resolution/preview predicates; no allocation or RNG work for legacy sessions.

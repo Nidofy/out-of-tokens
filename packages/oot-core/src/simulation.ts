@@ -1,3 +1,4 @@
+import {candidates,jobById,startDirectory,closeDirectory,refreshDirectory} from './job-directory.js';
 import {parseArena,applyArena,arenaView} from './arena/state.js';
 import {currentSynergies} from './spatial.js';
 import {appearanceDraft,wardrobeView} from './wardrobe.js';
@@ -32,7 +33,7 @@ import {postHandover,lockRoute,seal,handoverDelivery,resetAudit} from './handove
 import {requestScan,checkScans,handoverCard} from './scan.js';
 import {projectViews} from './projects.js';
 import {chapterGoal} from './chapter-goal.js';
-import type { Actor, Command, Content, DomainEvent, Job, Member, Result, State, Version } from './model.js';
+import type { Actor, Card, Command, Content, DomainEvent, Job, Member, Result, State, Version } from './model.js';
 const round = (n: number) => Math.round(n * 100) / 100;
 const clamp = (n: number) => Math.max(0, Math.min(100, round(n)));
 export function draw(state: State, stream: keyof State['rng']): number {
@@ -45,7 +46,7 @@ function requireRule(ok: unknown, message: string): asserts ok {
 }
 function money(s: State, amount: number, reason: string) { s.cash = round(s.cash + amount); s.ledger.push({ slot: s.absoluteSlot, reason, amount: round(amount) }); }
 function refill(s: State, c: Content) {
-    for (const j of s.jobs) {
+    for (const j of candidates(s)) {
         if (j.status !== 'posted' || s.absoluteSlot - j.posted < 4) continue;
         // The standalone daily board has five offers. Campaign clarifications,
         // including unsuccessful attempts, reserve the following daylight.
@@ -53,9 +54,9 @@ function refill(s: State, c: Content) {
             s.absoluteSlot < Math.ceil(j.clarifyingUntil / 4) * 4 + 4;
         if (!reserved) j.status = 'expired';
     }
+    const starters=c.campaign?.starterJobs;
+    const pool=c.commissions.filter(t=>!t.offerOnly&&(t.minChapter??0)<=(s.campaign?.chapter??0)&&(!(starters&&(s.campaign?.chapter??0)===0)||starters.includes(t.id)));
     for (let n = 0; n < 5; n++) {
-        const starters=c.campaign?.starterJobs;
-        const pool=c.commissions.filter(t=>!t.offerOnly&&(t.minChapter??0)<=(s.campaign?.chapter??0)&&(!(starters&&(s.campaign?.chapter??0)===0)||starters.includes(t.id)));
         const roll=draw(s,'board');
         const media=s.campaign?.career?.origin==='spectrum'?['video','poster'][n]:undefined;
         const opening=s.absoluteSlot===0&&(s.campaign?.chapter??0)===0?media??c.campaign?.openingJobs?.[n]:undefined;
@@ -118,9 +119,9 @@ function finishCrewSlot(s:State,c:Content,worked:Set<string>){
             }
         }
     if ((c.campaign?.maxChapter??0)>=2 && s.campaign) for(const a of s.actors){if(actorScene(s,a)==='expedition')continue;const r=s.campaign.relations[a.id]!;r.hunger=clamp(r.hunger+hungerChange(s,a,worked));if(!worked.has(a.id)&&s.absoluteSlot%4===3)r.stress=clamp(r.stress-8);if(s.absoluteSlot%4===3&&(r.hunger>=80||r.stress>=80))a.mood=clamp(a.mood-5);}
-    if(s.campaign?.studio){
+    if(s.campaign?.studio&&s.absoluteSlot%4===3){
         const p=s.campaign,facilities=combos(p.office!.items,p.chapter);
-        if(s.absoluteSlot%4===3)for(const a of s.actors)if(restEligible(s,a,worked)){
+        for(const a of s.actors)if(restEligible(s,a,worked)){
             const r=p.relations[a.id]!;
             if(facilities.rice)r.hunger=clamp(r.hunger-2);
             if(facilities.cat)r.stress=clamp(r.stress-2);
@@ -132,7 +133,7 @@ function finishCrewSlot(s:State,c:Content,worked:Set<string>){
     startStudioWeek(s);
     refreshDuty(s);
     releaseSlot(s);
-    for (const j of s.jobs)
+    for (const j of candidates(s))
         if (j.status === 'waiting' && s.absoluteSlot >= j.resumeAt)
             j.status = 'working';
     s.overtime = [];
@@ -151,7 +152,7 @@ export function projectCrewSlot(s:State,c:Content){
     return {stops:frame.stops,spent:frame.spent};
 }
 function resolve(s: State, c: Content, events: DomainEvent[], multiplier = 1, target?: string, eventJob?: string, tokenRate = 1) {
-    for (const j of s.jobs)
+    for (const j of candidates(s))
         if (j.status === 'waiting' && s.absoluteSlot >= j.resumeAt)
             j.status = 'working';
     const {worked}=scheduleWork(s,c,{events,quality:()=>draw(s,'quality'),multiplier,target,eventJob,tokenRate});
@@ -162,7 +163,7 @@ function resolve(s: State, c: Content, events: DomainEvent[], multiplier = 1, ta
     }
     observeRest(s,c,worked);
     finishCrewSlot(s,c,worked);
-    for (const j of s.jobs)
+    for (const j of candidates(s))
         if (active(j) && s.absoluteSlot > j.deadline + Math.floor(j.duration / 2))
             breach(s, c, j);
     if (s.absoluteSlot % 4 === 0) {
@@ -281,7 +282,7 @@ function parse(input: unknown): Command {
 }
 /** Deterministic reservation shared by execution and activity preview; never rolls clarification RNG. */
 export function prepareClarification(s: State, c: Content, cmd: Extract<Command, {type:'clarify' | 'respond'}>): Actor {
-    const j = s.jobs.find(j => j.id === cmd.job);
+    const j = jobById(s,cmd.job);
     requireRule(j, 'UNKNOWN_JOB');
     requireRule(s.absoluteSlot % 4 < 2, 'NOT_WORK_SLOT');
     requireRule(j.status === 'posted' && j.hidden > 0, 'NOT_CLARIFIABLE');
@@ -325,13 +326,36 @@ export function replayJournal(initial:State,commands:readonly unknown[],c:Conten
     return {state,journal};
 }
 function replayLog(initial:State,commands:readonly unknown[],c:Content,journal?:ReceiptStep[]){
+    let cursor=0;
+    return runIsolated(initial,c,()=>cursor<commands.length?{input:commands[cursor++]}:null,undefined,journal);
+}
+
+/**
+ * Trusted in-process simulation adapter. Observers may only read a borrowed
+ * frame synchronously. Policies receive a detached projection from the host.
+ * A failed step discards the entire private transaction.
+ */
+export function runIsolated(initial:State,c:Content,
+    next:(frame:Readonly<State>)=>{input:unknown}|null,
+    observe?:(result:Readonly<Result>)=>void,journal?:ReceiptStep[]){
     let state=copyTree(initial);
-    for(const input of commands){
-        const result=step(state,input,c,'exclusive',journal);
-        if(result.error!==null)throw Error('REPLAY_COMMAND:'+result.error);
-        state=result.state;
+    startDirectory(state);
+    try{
+        for(;;){
+            const row=next(state);
+            if(!row)return state;
+            const result=step(state,row.input,c,'exclusive',journal);
+            if(result.error!==null)throw Error('REPLAY_COMMAND:'+result.error);
+            if(state.jobs!==result.state.jobs){
+                closeDirectory(state);
+                startDirectory(result.state);
+            }else refreshDirectory(state);
+            state=result.state;
+            observe?.(result);
+        }
+    }finally{
+        closeDirectory(state);
     }
-    return state;
 }
 
 function step(original: State, input: unknown, c: Content, ownership:'borrowed'|'exclusive',journal?:ReceiptStep[]): Result {
@@ -393,13 +417,19 @@ function step(original: State, input: unknown, c: Content, ownership:'borrowed'|
         else if (cmd.type === 'advance') {
             // Event rules only consider working jobs, in board order. Scan the
             // archive once per staffed shift, not once for every event card.
-            const working=s.absoluteSlot%4<2||s.overtime.length?s.jobs.filter(j=>j.status==='working'):[];
-            const cards=working.length?c.events.map(source=>{
+            const working=s.absoluteSlot%4<2||s.overtime.length?candidates(s).filter(j=>j.status==='working'):[];
+            const cards:{card:Card;jobs:Job[]}[]=[];
+            // A probability roll is due iff at least one card is eligible.
+            // On a miss the rest of the pure eligibility scan is immaterial.
+            if(working.length)for(const source of c.events){
+                const jobs=working.filter(j=>eligible(s,c,source,j));
+                if(!jobs.length)continue;
+                if(!cards.length&&draw(s,'event')>=balance(c).eventChance)break;
                 const card=source.trigger==='bluewhale-cloud'&&s.campaign
                     ?{...source,weight:(source.weight??1)*.9**s.campaign.hardware.network}:source;
-                return {card,jobs:working.filter(j=>eligible(s,c,card,j))};
-            }).filter(x=>x.jobs.length):[];
-            if (cards.length && draw(s, 'event') < balance(c).eventChance) {
+                cards.push({card,jobs});
+            }
+            if(cards.length){
                 let pick = draw(s, 'event') * cards.reduce((n, x) => n + (x.card.weight ?? 1), 0);
                 let chosen = cards[0]!;
                 for (const x of cards) {
@@ -424,7 +454,7 @@ function step(original: State, input: unknown, c: Content, ownership:'borrowed'|
             requireRule(choice, 'INVALID_CHOICE');
             requireRule(choice.cost === 0 || s.cash >= choice.cost, 'INSUFFICIENT_CASH');
             money(s, -choice.cost, `event:${card.id}:${s.pending.job ?? ''}`);
-            const job = s.jobs.find(j => j.id === s.pending!.job) || s.jobs.find(j => j.status === 'working');
+            const job = candidates(s).find(j => j.id === s.pending!.job) || candidates(s).find(j => j.status === 'working');
             const effects = (choice.effects ?? []).filter(e => !(e.kind === 'reset' && (owns(s,'versioncontrol') || (owns(s, 'sandbox') && card.id === 'delete'))) && !(owns(s,'filter') && card.id === 'injection' && e.kind === 'cashPercent')).map(e => e.kind === 'compact' && owns(s, 'compact') ? {...e,value:0} : e);
             const rate = job ? applyEffects(s, job, effects) : 1;
             s.eventLast[card.id] = s.absoluteSlot;
@@ -466,7 +496,7 @@ function step(original: State, input: unknown, c: Content, ownership:'borrowed'|
             s.purchased += cmd.amount;
         }
         else {
-            const j = s.jobs.find(j => j.id === cmd.job);
+            const j = jobById(s,cmd.job);
             requireRule(j, 'UNKNOWN_JOB');
             const t = c.commissions.find(t => t.id === j.template)!;
             if(cmd.type==='seal')seal(j,()=>draw(s,'quality'));
@@ -616,7 +646,14 @@ export function getViewModel(s: State, c: Content, directory:'all'|'active'='all
         harnessQuotes:c.campaign?.studio?.harnesses.map(h=>harnessQuote(s,h))??[],
         catalog:c.campaign ? publicCatalog(c.campaign,c.versions) : null,
         liquidCash: liquidCash(s), overtime: [...s.overtime], loanGraceUntil: s.loanGraceUntil ?? 0, crisisLength: balance(c).crisisLength, absoluteSlot: s.absoluteSlot, day: Math.floor(s.absoluteSlot / 4) + 1, slot: ['上午', '下午', '晚上', '深夜'][s.absoluteSlot % 4], cash: s.cash, quota: s.quota, purchased: s.purchased, localCapacity: s.localCapacity, electricity: s.electricity, loan: s.loan, crises: s.crises.length, reputation: s.reputation, founderXP: s.founderXP, nextWeeklyBill: balance(c).weekly + [0,120,420][s.campaign?.subscription ?? 0]! + s.electricity + round(s.loan * balance(c).interest), debtDue: s.debtPaid ? 0 : balance(c).debt, debtSlot: balance(c).debtSlot, bankrupt: s.bankrupt, crisisSince: s.crisisSince,
-        actors: s.actors.map(a => ({ ...a, studyRP:studyRP(s,a.id), affinityStage:affinityStage(s.campaign?.relations[a.id]?.affinity??0), morningTrough: fatigueFactor(a, s.absoluteSlot) < 1, clarifyChance: (c.campaign?.maxChapter??0)>=2 ? clarifyChance(s,c,a) : 1, location: actorScene(s, a), busy: !availability(s,c,a,'assign').legal, skills: publicSkills(version(c, a, s).skills), price: version(c, a, s).price, modes: [...version(c, a, s).modes] })),
+        actors:s.actors.map(a=>{
+            const v=version(c,a,s);
+            return {...a,studyRP:studyRP(s,a.id),affinityStage:affinityStage(s.campaign?.relations[a.id]?.affinity??0),
+                morningTrough:fatigueFactor(a,s.absoluteSlot)<1,
+                clarifyChance:(c.campaign?.maxChapter??0)>=2?clarifyChance(s,c,a,v.skills.recall):1,
+                location:actorScene(s,a),busy:!availability(s,c,a,'assign').legal,
+                skills:publicSkills(v.skills),price:v.price,modes:[...v.modes]};
+        }),
         jobs: s.jobs.filter(j => directory==='active'?j.status==='posted'||active(j):!['expired', 'rejected'].includes(j.status)).map(source => {
             // An unaccepted ordinary board post has no private agreement in a legacy campaign.
             const j:Job=source.status==='posted'&&!c.campaign?.city?.rules&&!source.id.startsWith('job:')?publicJob(source):source;

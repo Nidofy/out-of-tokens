@@ -1,5 +1,5 @@
 import type {Content,DomainEvent,State} from '../model.js';
-import type {CityState,TenderState} from './model.js';
+import type {TenderState} from './model.js';
 
 export function requireCity(value:unknown,message:string):asserts value {
     if(!value)throw Error(message);
@@ -15,7 +15,7 @@ export function definition(c:Content,t:TenderState){
     requireCity(entry,'UNKNOWN_TENDER');
     return entry;
 }
-export const ordered=(city:CityState)=>Object.keys(city.tenders).sort().map(id=>city.tenders[id]!);
+export {ordered} from './tender-directory.js';
 
 export function record(s:State,events:DomainEvent[],kind:string,t:TenderState,amount?:number){
     const city=s.campaign!.city!;

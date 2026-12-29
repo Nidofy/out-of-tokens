@@ -1,0 +1,289 @@
+{
+  "key": "before",
+  "total": 10821,
+  "durationMs": 16953,
+  "selfPercent": [
+    [
+      "copyTree clone.js:3",
+      9.29
+    ],
+    [
+      "fields clone.js:37",
+      6.88
+    ],
+    [
+      "(garbage collector) :0",
+      6.27
+    ],
+    [
+      "cloneJob clone.js:27",
+      5.82
+    ],
+    [
+      "step simulation.js:380",
+      2.85
+    ],
+    [
+      "(program) :0",
+      2.53
+    ],
+    [
+      "getViewModel simulation.js:701",
+      2.5
+    ],
+    [
+      "effectiveVersion campaign.js:58",
+      2.16
+    ],
+    [
+      "(anonymous) simulation.js:735",
+      1.97
+    ],
+    [
+      "(anonymous) projects.js:64",
+      1.87
+    ],
+    [
+      "(anonymous) campaign.js:346",
+      1.77
+    ],
+    [
+      "availability availability.js:4",
+      1.55
+    ],
+    [
+      "(anonymous) bill.js:38",
+      1.55
+    ],
+    [
+      "(anonymous) simulation.js:734",
+      1.54
+    ],
+    [
+      "publicCampaign clone.js:59",
+      1.45
+    ],
+    [
+      "(anonymous) campaign.js:372",
+      1.4
+    ],
+    [
+      "publicLiving clone.js:109",
+      1.25
+    ],
+    [
+      "open :0",
+      1.02
+    ],
+    [
+      "(anonymous) projects.js:67",
+      1
+    ],
+    [
+      "settlement settlement.js:6",
+      0.96
+    ],
+    [
+      "(anonymous) projects.js:61",
+      0.93
+    ],
+    [
+      "(anonymous) simulation.js:425",
+      0.91
+    ],
+    [
+      "publicCatalog clone.js:125",
+      0.89
+    ],
+    [
+      "planOffice office.js:15",
+      0.87
+    ],
+    [
+      "(anonymous) availability.js:28",
+      0.86
+    ],
+    [
+      "(anonymous) office.js:38",
+      0.84
+    ],
+    [
+      "internalModuleStat :0",
+      0.79
+    ],
+    [
+      "(anonymous) staff.js:255",
+      0.79
+    ],
+    [
+      "dutyLock staff.js:59",
+      0.77
+    ],
+    [
+      "assignment city-work-policy.js:36",
+      0.77
+    ],
+    [
+      "scheduleWork scheduler.js:369",
+      0.69
+    ],
+    [
+      "estimateResources scheduler.js:38",
+      0.62
+    ],
+    [
+      "runItem scheduler.js:98",
+      0.6
+    ],
+    [
+      "(anonymous) wardrobe.js:76",
+      0.6
+    ],
+    [
+      "(anonymous) office.js:157",
+      0.6
+    ]
+  ],
+  "inclusivePercent": [
+    [
+      "(root) :0",
+      100
+    ],
+    [
+      "evaluate :0",
+      87.59
+    ],
+    [
+      "run module_job:428",
+      87.57
+    ],
+    [
+      "(anonymous) throughput.mjs:1",
+      87.47
+    ],
+    [
+      "timedCash city-panel.js:32",
+      86.43
+    ],
+    [
+      "trial city-panel.js:14",
+      86.37
+    ],
+    [
+      "episode city-episode.js:7",
+      85.71
+    ],
+    [
+      "observeDecisions decision-view.js:6",
+      59.72
+    ],
+    [
+      "getViewModel simulation.js:701",
+      59.32
+    ],
+    [
+      "copyTree clone.js:3",
+      26.88
+    ],
+    [
+      "getOrCreateModuleJob loader:586",
+      24.27
+    ],
+    [
+      "#getOrCreateModuleJobAfterResolve loader:511",
+      22.5
+    ],
+    [
+      "step simulation.js:380",
+      21.99
+    ],
+    [
+      "afterResolve loader:596",
+      20.89
+    ],
+    [
+      "ModuleJob module_job:218",
+      20.77
+    ],
+    [
+      "syncLink module_job:147",
+      20.76
+    ],
+    [
+      "link module_job:249",
+      20.76
+    ],
+    [
+      "publicCatalog clone.js:125",
+      15.53
+    ],
+    [
+      "publicLiving clone.js:109",
+      9.08
+    ],
+    [
+      "fields clone.js:37",
+      6.88
+    ],
+    [
+      "(anonymous) simulation.js:735",
+      6.57
+    ],
+    [
+      "(anonymous) clone.js:45",
+      6.46
+    ],
+    [
+      "(garbage collector) :0",
+      6.27
+    ],
+    [
+      "cloneJob clone.js:27",
+      6.04
+    ],
+    [
+      "(anonymous) simulation.js:734",
+      5.7
+    ],
+    [
+      "arenaView state.js:236",
+      5.37
+    ],
+    [
+      "(anonymous) projects.js:61",
+      5.04
+    ],
+    [
+      "livingView campaign.js:367",
+      4.89
+    ],
+    [
+      "(anonymous) clone.js:120",
+      4.81
+    ],
+    [
+      "cloneCampaign campaign.js:27",
+      4.75
+    ],
+    [
+      "publicCampaign clone.js:59",
+      3.65
+    ],
+    [
+      "executeUserEntryPoint run_main:140",
+      3.56
+    ],
+    [
+      "(anonymous) run_main_module:1",
+      3.56
+    ],
+    [
+      "(anonymous) bill.js:38",
+      3.55
+    ],
+    [
+      "(anonymous) loader:618",
+      3.54
+    ]
+  ]
+}

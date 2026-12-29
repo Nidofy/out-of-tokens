@@ -1,3 +1,4 @@
+import {candidates} from './job-directory.js';
 import type {Content,Job,Member,State} from './model.js';
 import type {Inherited,Scan} from './handover.js';
 import {starTokens} from './career.js';
@@ -32,7 +33,7 @@ export function checkScans(s:State,c:Content,extra?:Scan){
         if(free[r.mode]<0)throw Error('OUT_OF_TOKENS');
         used.set(r.slot,free);
     }
-    for(const j of s.jobs){const r=scanOf(j);if(r)reserve(r);}
+    for(const j of candidates(s)){const r=scanOf(j);if(r)reserve(r);}
     if(extra)reserve(extra);
 }
 function scanSlot(s:State,id:string){

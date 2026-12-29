@@ -1,3 +1,4 @@
+import {insertTender} from './tender-directory.js';
 import type {CityState,MarketRules,MarketOpportunity,OrganizationState,RivalProject,TenderState} from './model.js';
 import type {Content,DomainEvent,State} from '../model.js';
 import {phaseWork} from './windows.js';
@@ -147,7 +148,7 @@ function issue(s:State,c:Content,events:DomainEvent[],o:MarketOpportunity){
             extraWorkSlots:0,localOnly:d.localOnly,minTeamSize:d.minTeamSize,evidenceIds:[],riskFlags:[],
             phases:quantities.map((w,i)=>({workSlots:job.workSlots,frozenWorkWP:w,committedWP:w,reworkBaseWP:w,extraWork:0,
                 ...pricePhase(Math.round(parent.reward*100),cents,w,direct?w:source.phaseWP[o.phaseIndex??i]!,price,r.evaluation.rewardScalePermille)}))}}};
-    city.tenders[id]=t;
+    insertTender(city,t);
     city.market.posted++;city.market.extraIssued=true;
     if(direct){source.directIssued=true;org.nextInviteSlot=slot+r.market!.cooldown;}
     record(s,events,'TenderPosted',t);

@@ -1,3 +1,4 @@
+import {insertTender,pendingTenders} from './tender-directory.js';
 import {closeCityWeek} from './weekly.js';
 
 import {grantAsset} from './assets.js';
@@ -7,7 +8,7 @@ import {shareLead} from './leads.js';
 import type {State,Content,DomainEvent} from '../model.js';
 import type {CityState,TenderState} from './model.js';
 import {createCityRng} from './rng.js';
-import {definition,record,rules,ordered,requireCity as check} from './invariants.js';
+import {definition,record,rules,requireCity as check} from './invariants.js';
 import {seal,runStudios} from './rival-economy.js';
 import {answer,passOffer,settleBids,startHearing} from './defense.js';
 import {deliverReports} from './intelligence.js';
@@ -28,7 +29,7 @@ function post(s:State,c:Content,events:DomainEvent[]){
         preferences:{primary:org.preferences[0]!,secondary:org.preferences[1]!,idealPricePermille:def.idealPermille},sealedRivals:[]};
     applyTrend(c,city,t);
     seal(c,city,t);
-    city.tenders[id]=t;
+    insertTender(city,t);
     city.market.posted++;
     record(s,events,'TenderPosted',t);
 }
@@ -59,7 +60,7 @@ export function enterCity(s:State,c:Content,events:DomainEvent[],legacyWin=false
 export function finishDelivery(s:State,c:Content,events:DomainEvent[]){
     const city=s.campaign?.city;
     if(!city||!c.campaign?.city?.rules)return;
-    for(const t of ordered(city)){
+    for(const t of pendingTenders(city)){
         if(t.status!=='signed')continue;
         const job=s.jobs.find(j=>j.id===t.jobId);
         check(job?.cityTerms?.tenderId===t.id,'INVALID_CONTRACT');
@@ -122,7 +123,7 @@ export function resolveMarket(s:State,c:Content,events:DomainEvent[]){
     check(city.lastResolvedSlot===slot-1,'INVALID_CITY_CLOCK');
     finishDelivery(s,c,events);
     deliverReports(s,c,events);
-    for(const t of ordered(city)){
+    for(const t of pendingTenders(city)){
         if(t.status==='signed'||t.marketResolved)continue;
         if(t.status==='hearing'){
             if(t.defense!.until<=slot){answer(s,c,t,'written',[],events);t.version++}

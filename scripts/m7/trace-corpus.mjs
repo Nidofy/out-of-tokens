@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {gzipSync,gunzipSync} from 'node:zlib';
+import {loadCityCandidate} from '../../packages/oot-content/dist/index.js';
+import {hash} from '../../packages/oot-persistence/dist/index.js';
+import {loadReference,reference} from './reference-engine.mjs';
+import {initialize,trace} from './trace-probe.mjs';
+const root='harness/m7/0200/',c=loadCityCandidate();
+const {engine}=await loadReference();
+initialize(c);
+function randomRun(seed){
+    // Test-driver entropy is separate from all domain streams. Only accepted
+    // steps enter this replay corpus. No actions from an old formal queue.
+    let n=seed,s=engine.createInitialState(c,seed);
+    const pick=k=>{n=(Math.imul(1664525,n)+1013904223)>>>0;return Math.floor(n/4294967296*k);};
+    const commands=[],one=list=>list[pick(list.length)];
+    const total=24+pick(17);
+    for(let i=0;i<total;i++){
+        const options=[{type:'advance'}];
+        if(s.pending){
+            const card=c.events.find(e=>e.id===s.pending.card);
+            const choices=card.choices.flatMap((x,k)=>x.cost<=Math.max(s.cash,0)?[k]:[]);
+            options.unshift({type:'choose',index:one(choices)});
+        }else{
+            const posted=s.jobs.filter(j=>j.status==='posted');
+            const active=s.jobs.filter(j=>['accepted','working','review','waiting'].includes(j.status));
+            const review=active.find(j=>j.status==='review'),open=active.find(j=>j.status==='accepted');
+            if(review)options.unshift({type:!review.reworked&&pick(6)===0?'rework':'deliver',job:review.id},{type:'deliver',job:review.id});
+            if(open){
+                const ids=['qwen','llama','bluewhale'],a=one(ids);
+                const team=[{character:a,role:'worker',mode:a==='bluewhale'?'cloud':'local'}];
+                if(pick(2)){
+                    const b=one(ids.filter(x=>x!==a));
+                    team.push({character:b,role:one(['reviewer','worker']),mode:b==='bluewhale'?'cloud':'local'});
+                }
+                options.unshift({type:'assign',job:open.id,team});
+            }else if(!active.length&&posted.length){
+                const j=one(posted);
+                options.unshift({type:'accept',job:j.id});
+                if(j.hidden&&pick(2))options.unshift({type:'clarify',job:j.id,character:one(s.actors).id});
+            }
+            const kind=pick(15);
+            if(kind===0)options.unshift({type:'staff',action:'outfit',character:'qwen',outfit:one(['base','academy','season_spring'])});
+            if(kind===1)options.unshift({type:'staff',action:'accessory',character:one(s.actors).id,accessory:one([null,'acc_bluelight_glasses'])});
+            if(kind===2)options.unshift({type:'office',action:'decorTheme',era:one(['garage','auto','studio','agi']),
+                vinylTrack:one(['auto','daylight_lofi','midnight_rhodes','jade_canal','agi_pulse'])});
+            if(kind===3)options.unshift({type:'buy',amount:pick(40)+1});
+            if(kind===4&&s.absoluteSlot%4>=2)options.unshift({type:'overtime',character:one(s.actors).id});
+            if(kind===5&&posted.length)options.unshift({type:'reject',job:one(posted).id});
+            if(kind===6)options.unshift({type:'campaign',action:'visit',id:one(['workshop','library','canteen'])});
+        }
+        for(const cmd of options){
+            const result=engine.dispatchCommand(s,cmd,c);
+            if(result.error)continue;
+            commands.push(cmd);s=result.state;break;
+        }
+        assert.equal(commands.length,i+1);
+    }
+    return {name:'random-'+seed,seed,commands};
+}
+const quick=process.argv.includes('--quick');
+const rows=Array.from({length:quick?4:1024},(_,i)=>randomRun(713001+i));
+const originals=JSON.parse(gunzipSync(readFileSync(root+'native-sources.json.gz')));
+for(const [key,raw] of originals){
+    if(!key.startsWith('0.19.1/')||key.endsWith('metro-success')||key.endsWith('champions-26'))continue;
+    const {seed,commands}=JSON.parse(raw);
+    if(quick&&commands.length>256)continue;
+    const name=key.split('/')[1];
+    if(['bridge-sun','bridge-gale','soccer-press','tron-corner','tactics-swap','boss-partners'].includes(name)){
+        let s=engine.createInitialState(c,seed);
+        for(const cmd of commands)s=engine.dispatchCommand(s,cmd,c).state;
+        const arena=engine.arenaView(s,c);
+        for(const {move} of arena.moves)rows.push({name:name+'-'+move,seed,commands:[...commands,
+            {type:'arena',action:'play',id:arena.halftime.id,move}]});
+    }else rows.push({name,seed,commands});
+}
+for(const [i,row] of rows.entries()){
+    if(i%100===0||i>=1024)console.log(row.name,row.commands.length);
+    row.hashes=await trace(row,'reference',engine);
+    assert.equal(row.commands.length,row.hashes.length);
+}
+const result={reference,content:hash(c),rows};
+const file=root+'trajectories.json.gz';
+console.log({rows:rows.length,commands:rows.reduce((n,r)=>n+r.commands.length,0),digest:hash(rows.map(r=>r.hashes))});
+if(!quick){
+    if(process.argv.includes('--write'))writeFileSync(file,gzipSync(JSON.stringify(result),{level:9}));
+    else assert.deepEqual(result,JSON.parse(gunzipSync(readFileSync(file))));
+}

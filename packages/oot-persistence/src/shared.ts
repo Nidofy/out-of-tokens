@@ -41,12 +41,34 @@ export interface MigrationSnapshot {
     campaign?: MigrationCampaignSnapshot;
 }
 
+// Same canonical format for historical and current archives. JS default
+// string sort compares UTF-16 code units, including numeric-looking keys.
+function jsonText(s:string){
+    return !/[^\w .:@/-]/.test(s)?'"'+s+'"':JSON.stringify(s);
+}
 export function stable(value: unknown): string {
-    if (value === null || typeof value !== 'object')
-        return JSON.stringify(value);
-    if (Array.isArray(value))
-        return '[' + Array.from(value, v => v === undefined ? 'null' : stable(v)).join(',') + ']';
-    return '{' + Object.entries(value).filter(([, v]) => v !== undefined).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([k, v]) => JSON.stringify(k) + ':' + stable(v)).join(',') + '}';
+    if(value===null)return 'null';
+    if(typeof value==='string')return jsonText(value);
+    if(typeof value==='number')return Number.isFinite(value)?String(value):'null';
+    if(typeof value==='boolean')return value?'true':'false';
+    if(typeof value!=='object')return JSON.stringify(value);
+    if(Array.isArray(value)){
+        let out='[';
+        for(let i=0;i<value.length;i++){
+            if(i)out+=',';
+            out+=value[i]===undefined?'null':stable(value[i]);
+        }
+        return out+']';
+    }
+    const record=value as Record<string,unknown>;
+    let out='{',comma='';
+    for(const k of Object.keys(record).sort()){
+        const child=record[k];
+        if(child===undefined)continue;
+        out+=comma+jsonText(k)+':'+stable(child);
+        comma=',';
+    }
+    return out+'}';
 }
 
 /**
@@ -378,7 +400,9 @@ export function encode(
         commands,
         stateHash,
         ...(extras?.snapshot ? { snapshot: extras.snapshot, snapshotHash: extras.snapshotHash } : {}),
-    }, null, 2);
+    // Native dossiers include every job and receipt. Omit formatting only,
+    // keeping the original JSON fields and the existing 8 MB file boundary.
+    }, null, extras?.baseSnapshot?.v2?.mapping===4?0:2);
 }
 
 const isSha256Hex = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9]{64}$/.test(v);

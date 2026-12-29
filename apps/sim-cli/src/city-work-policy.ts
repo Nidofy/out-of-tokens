@@ -1,8 +1,9 @@
 // Pure decisions: this module receives public cards and previews, never a state or a catalog file.
-import type {Command,Member,Skill} from 'oot-core';
+import type {Command,Member,WorkView} from 'oot-core';
 import type {observeDecisions} from 'oot-platform';
 export type Board=ReturnType<typeof observeDecisions>;
-export type View=Board['view'];
+export type View=WorkView;
+type WorkBoard={view:View;readonly city:Pick<NonNullable<Board['city']>,'contracts'>|null};
 export type Worker=View['actors'][number];
 export type Card=View['jobs'][number];
 type CampaignAction=Extract<Command,{type:'campaign'}>['action'];
@@ -15,12 +16,33 @@ const atDay=(v:View)=>v.absoluteSlot%4<2;
 const visit=(id:string):Command=>({type:'campaign',action:'visit',id});
 const campaign=(action:CampaignAction,id:string,target?:string):Command=>
     ({type:'campaign',action,id,...(target?{target}:{})});
-const advanced=(v:View,id:string)=>v.catalog!.versions.find(n=>n.character===id&&!v.campaign!.unlocked.includes(n.id));
+type Catalog=NonNullable<View['catalog']>;
+function compileCatalog(cat:Catalog){
+    const characters=new Map<string,Catalog['versions']>();
+    for(const v of cat.versions){
+        const row=characters.get(v.character)??[];
+        row.push(v);
+        characters.set(v.character,row);
+    }
+    return {characters,speeds:new Map(cat.versions.map(v=>[v.id,v.speed])),
+        tools:new Map(cat.software.map(x=>[x.id,x])),recruits:new Map(cat.recruits.map(x=>[x.character,x]))};
+}
+// Only detached immutable catalogs can persist across decisions.
+const catalogs=new WeakMap<Catalog,ReturnType<typeof compileCatalog>>();
+function directory(cat:Catalog){
+    const found=catalogs.get(cat);
+    if(found)return found;
+    const result=compileCatalog(cat);
+    if(Object.isFrozen(cat))catalogs.set(cat,result);
+    return result;
+}
 export const reserve=(v:View)=>Math.max(2300,v.nextWeeklyBill);
 const spendable=(v:View)=>Math.min(v.cash,v.liquidCash-reserve(v)-v.debtDue);
 export function seats(v:View,zone:'work'|'meeting'){
     const office=v.office!;
-    return office.capacity[zone]-Object.values(office.reservations).filter(r=>r.zone===zone).length;
+    let n=office.capacity[zone];
+    for(const id in office.reservations)if(office.reservations[id]!.zone===zone)n--;
+    return n;
 }
 export function supportSeat(v:View,actor:string,template:string){
     return v.office!.requirements.some(r=>r.actor===actor&&r.computerSupport)||v.office!.computerTemplates.includes(template)?'work':'meeting';
@@ -28,12 +50,18 @@ export function supportSeat(v:View,actor:string,template:string){
 export const available=(v:View,limit=10)=>v.actors.filter(a=>!a.busy&&a.energy>=limit);
 export const mode=(a:Worker):Member['mode']=>a.modes.includes('local')?'local':'cloud';
 export const member=(a:Worker,role:Member['role']='worker'):Member=>({character:a.id,role,mode:mode(a)});
-const skills:Skill[]=['code','reason','recall','create','media','write'];
 export function fit(a:Worker,j:Card,v:View){
     const fastLocal=mode(a)==='local'&&v.campaign!.software.includes('vllm');
-    return skills.reduce((s,k)=>s+j.weights[k]*10*(fastLocal&&k==='reason'?Math.min(10,a.skills[k]*1.3):a.skills[k]),0);
+    return matchScore(a,j,fastLocal);
 }
-export const speed=(a:Worker,v:View)=>v.catalog!.versions.find(x=>x.id===a.version)!.speed;
+function matchScore(a:Worker,j:Card,fastLocal:boolean){
+    const w=j.weights,s=a.skills;
+    // The addition order is part of policy tie breaking.
+    return w.code*10*s.code+w.reason*10*(fastLocal?Math.min(10,s.reason*1.3):s.reason)+
+        w.recall*10*s.recall+w.create*10*s.create+w.media*10*s.media+w.write*10*s.write;
+}
+export const speed=(a:Worker,v:View)=>Object.isFrozen(v.catalog!)?directory(v.catalog!).speeds.get(a.version)!:
+    v.catalog!.versions.find(x=>x.id===a.version)!.speed;
 export const daylight=(slot:number,end:number)=>{
     let n=0;
     for(let u=slot;u<end;u++)if(u%4<2)n++;
@@ -42,47 +70,75 @@ export const daylight=(slot:number,end:number)=>{
 const price=(a:Worker)=>mode(a)==='local'?a.price*.025:a.price*.5;
 interface Assignment {team:Member[];quality:number;capacity:number;value:number}
 
+function crewFor(v:View,free:Worker[]){
+    const office=v.office!,fast=v.campaign!.software.includes('vllm');
+    return {work:seats(v,'work'),meet:seats(v,'meeting'),people:free.slice().sort(byId).map(a=>({
+        a,speed:speed(a,v),price:price(a),fastLocal:fast&&mode(a)==='local',
+        computer:office.requirements.some(r=>r.actor===a.id&&r.computerSupport)
+    }))};
+}
 // A conservative planning estimate. All actual work and checks run in dispatchCommand.
 export function assignment(v:View,j:Card,policy:Policy,min=1,local=false,required=false):Assignment|undefined{
     const free=available(v,required?10:policy==='warm'?55:20)
-        .filter(a=>!local||a.modes.includes('local')).sort(byId);
-    const work=seats(v,'work'),meet=seats(v,'meeting');
-    if(work<1||free.length<min)return;
+        .filter(a=>!local||a.modes.includes('local'));
+    return scoreTeam(v,j,crewFor(v,free),min,required);
+}
+function scoreTeam(v:View,j:Card,crew:ReturnType<typeof crewFor>,min:number,required:boolean):Assignment|undefined{
+    const {work,meet}=crew;
+    if(work<1||crew.people.length<min)return;
     const target=Math.max(j.passQuality,v.projects.find(p=>p.job===j.id)?.target??0,
         j.delivery==='retainer'&&v.campaign!.chapter===2?80:0,
         j.delivery==='multi'&&v.campaign!.chapter===1?75:0);
     const turn=j.status==='posted'?j.workSlots:Math.max(1,daylight(v.absoluteSlot,j.deadline));
-    const people=free.map(a=>({a,match:fit(a,j,v),output:fit(a,j,v)*speed(a,v)/10,
-        needsWork:supportSeat(v,a.id,j.template)==='work'}));
-    let best:Assignment|undefined;
+    const needsComputer=v.office!.computerTemplates.includes(j.template);
+    const people=crew.people.map(person=>{
+        const match=matchScore(person.a,j,person.fastLocal);
+        return {a:person.a,match,output:match*person.speed/10,needsWork:person.computer||needsComputer,price:person.price};
+    });
+    // Excluding the lead does not change the relative order of the others.
+    const ranked=[...people].sort((a,b)=>b.match-a.match||b.output-a.output||byId(a.a,b.a));
+    const reviewers=[...people].sort((a,b)=>b.match-a.match||byId(a.a,b.a));
+    const limit=Math.min(work,people.length,required?4:2);
+    let best:Omit<Assignment,'team'>|undefined;
+    let lead:typeof people[number]|undefined,workerCount=0,check:Worker|undefined;
+    const threshold=j.id.startsWith('project:')?0:3;
+    const workers:typeof people=[];
     for(const first of people){
-        const options=[first,...people.filter(b=>b!==first).sort((a,b)=>b.match-a.match||b.output-a.output||byId(a.a,b.a))];
-        let total=0,weighted=0,cost=0;
-        for(let n=1;n<=Math.min(work,options.length,required?4:2);n++){
-            const worker=options[n-1]!;
-            total+=worker.output;weighted+=worker.match*worker.output;cost+=worker.output*price(worker.a);
-            const workers=options.slice(0,n);
-            const review=people.filter(r=>!workers.includes(r)&&(r.needsWork?work>n:meet>0))
-                .sort((a,b)=>b.match-a.match||byId(a.a,b.a))[0];
-            for(const reviewer of [undefined,...(review&&n<4?[review]:[])]){
-                const count=n+Number(!!reviewer);
+        workers.length=0;
+        let total=0,weighted=0,cost=0,offset=0;
+        for(let n=1;n<=limit;n++){
+            if(n>1&&ranked[offset]===first)offset++;
+            const worker=n===1?first:ranked[offset++]!;
+            workers.push(worker);
+            total+=worker.output;weighted+=worker.match*worker.output;cost+=worker.output*worker.price;
+            const review=n<4?reviewers.find(r=>!workers.includes(r)&&(r.needsWork?work>n:meet>0)):undefined;
+            for(let k=0;k<=(review?1:0);k++){
+                const reviewer=k?review:undefined;
+                const count=n+k;
                 if(count<min)continue;
                 const quality=weighted/total+(reviewer?.match??0)/10-j.hidden*8;
                 const capacity=total*turn*1.05,missing=Math.max(0,j.work-capacity);
                 const qMargin=quality-target;
-                if(!required&&(missing>0||qMargin<(j.id.startsWith('project:')?0:3)))continue;
+                if(!required&&(missing>0||qMargin<threshold))continue;
                 const slots=Math.max(1,Math.ceil(j.work/total));
                 const gross=j.reward* Math.min(1.15,.95+qMargin*.008);
                 const value=(gross-cost*slots)/(Math.max(1,slots*(1+0.25*(count-1))))+
                     Math.min(10,qMargin)*18+(reviewer&&qMargin<15?45:0)-Math.max(0,-qMargin)*100-missing*40-
                     (j.delivery==='retainer'?count*35:0);
                 if(best&&best.value>=value)continue;
-                best={team:[...workers.map(x=>member(x.a)),...(reviewer?[member(reviewer.a,'reviewer')]:[])],
-                    quality,capacity,value};
+                best={quality,capacity,value};
+                lead=first;workerCount=n;check=reviewer?.a;
             }
         }
     }
-    return best;
+    if(!lead||!best)return;
+    const team=[member(lead.a)];
+    for(const other of ranked){
+        if(team.length===workerCount)break;
+        if(other!==lead)team.push(member(other.a));
+    }
+    if(check)team.push(member(check,'reviewer'));
+    return {team,quality:best.quality,capacity:best.capacity,value:best.value};
 }
 
 function choice(v:View):Command{
@@ -95,7 +151,9 @@ function choice(v:View):Command{
 }
 export function priorities(v:View):Command|undefined{
     if(v.pending)return choice(v);
-    const j=v.jobs.filter(j=>j.status==='review').sort((a,b)=>a.deadline-b.deadline||byId(a,b))[0];
+    let j:Card|undefined;
+    for(const row of v.jobs)if(row.status==='review'&&(!j||row.deadline<j.deadline||
+        row.deadline===j.deadline&&byId(row,j)<0))j=row;
     if(j)return {type:j.quality<j.passQuality&&!j.reworked&&!j.overdue?'rework':'deliver',job:j.id};
     const incident=v.campaign!.incidents.find(i=>!i.resolved&&i.at<=v.absoluteSlot&&v.absoluteSlot<=i.deadline);
     if(incident){
@@ -106,7 +164,7 @@ export function priorities(v:View):Command|undefined{
 }
 
 function furnish(v:View,budget:number):Command|undefined{
-    const o=v.office!,items=o.items.map(i=>({...i}));
+    const o=v.office!,items=[...o.items];
     let n=0;
     const want=Math.min(v.actors.length,9);
     for(const slot of o.slots){
@@ -119,41 +177,72 @@ function furnish(v:View,budget:number):Command|undefined{
         items.push({id:'new:'+ ++n,kind,slot});
         budget-=cost;
     }
-    if(n)return {type:'office',revision:o.revision,items};
+    if(n)return {type:'office',revision:o.revision,items:items.map(i=>({...i}))};
 }
 const upgrades=['gpt','kimi','gemini','claude','llama','mistral','bluewhale','qwen'];
 const tools=['vllm','search','rag','prompt','analyst','sandbox','autotest','ci','explain',
     'management','crm','contract','tokenbank','versioncontrol','compact','filter','monitor'];
+const hires=['gpt','kimi','claude','gemini','grok','minimax','seedance','glm','bluewhale','qwen','llama','mistral'];
+// Build the ordered lists of possible upgrades when research or staffing
+// changes. Prices, funds, busy flags and reputation are tested on every turn.
+function candidatesFor(v:View,index:ReturnType<typeof compileCatalog>){
+    const p=v.campaign!,office=v.office!;
+    const switches:{position:number;version:string}[]=[],research:{id:string;chapter:number}[]=[];
+    for(let i=0;i<upgrades.length;i++){
+        const id=upgrades[i]!,position=v.actors.findIndex(a=>a.id===id);
+        if(position===-1)continue;
+        const options=index.characters.get(id)!;
+        const next=options.find(n=>!p.unlocked.includes(n.id));
+        if(next)research.push({id:next.id,chapter:i<2?0:2});
+        for(let n=options.length-1;n>=0;n--){
+            const version=options[n]!.id;
+            if(!p.unlocked.includes(version))continue;
+            if(v.actors[position]!.version!==version)switches.push({position,version});
+            break;
+        }
+    }
+    const recruit=hires.filter(id=>!v.actors.some(a=>a.id===id)&&(!p.runRosterIds||p.runRosterIds.includes(id)))
+        .flatMap(id=>index.recruits.get(id)??[]);
+    const available=tools.map(id=>index.tools.get(id)!).filter(u=>!p.software.includes(u.id)&&
+        u.requires.every(x=>p.software.includes(x)));
+    return {requirements:office.requirements,unlocked:p.unlocked,software:p.software,roster:p.runRosterIds,
+        switches,recruit,research,available,vllm:available.find(x=>x.id==='vllm'),
+        furnish:!!furnish(v,Infinity)};
+}
+const previous=new WeakMap<Catalog,ReturnType<typeof candidatesFor>>();
+function choicesFor(v:View){
+    const cat=v.catalog!,p=v.campaign!,prior=previous.get(cat);
+    if(prior&&prior.requirements===v.office!.requirements&&prior.unlocked===p.unlocked&&
+        prior.software===p.software&&prior.roster===p.runRosterIds)return prior;
+    const list=candidatesFor(v,directory(cat));
+    if(Object.isFrozen(cat)&&Object.isFrozen(list.requirements)&&Object.isFrozen(p.unlocked)&&
+        Object.isFrozen(p.software)&&Object.isFrozen(p.runRosterIds))previous.set(cat,list);
+    return list;
+}
 function upgrade(v:View):Command|undefined{
-    const p=v.campaign!,cash=spendable(v)-1400,cat=v.catalog!;
+    const p=v.campaign!;
     const duo=v.living.duos.find(d=>d.canUnlock);
     if(duo)return campaign('duo',duo.id);
-    for(const id of upgrades){
-        const a=v.actors.find(a=>a.id===id);
-        if(!a||a.busy)continue;
-        const best=[...cat.versions].reverse().find(x=>x.character===id&&p.unlocked.includes(x.id));
-        if(best&&a.version!==best.id)return campaign('switch',a.id,best.id);
+    const list=choicesFor(v);
+    for(const row of list.switches){
+        const a=v.actors[row.position]!;
+        if(!a.busy)return campaign('switch',a.id,row.version);
     }
-    const buffer=Math.min(v.cash,v.liquidCash-reserve(v));
-    const tool=cat.software.find(t=>t.id==='vllm')!;
-    if(!p.software.includes(tool.id)&&p.research>=tool.research&&buffer>=tool.cost&&
-        tool.requires.every(x=>p.software.includes(x)))return campaign('software',tool.id);
+    const free=v.liquidCash-reserve(v);
+    const cash=Math.min(v.cash,free-v.debtDue)-1400;
+    const tool=list.vllm;
+    if(tool&&p.research>=tool.research&&Math.min(v.cash,free)>=tool.cost)return campaign('software',tool.id);
     if(cash<180)return;
     if(p.chapter>=2&&p.hardware.network<2&&cash>=[600,1800][p.hardware.network]!)
         return campaign('hardware','network');
-    for(const id of ['gpt','kimi','claude','gemini','grok','minimax','seedance','glm','bluewhale','qwen','llama','mistral']){
-        if(v.actors.some(a=>a.id===id)||p.runRosterIds&&!p.runRosterIds.includes(id))continue;
-        const r=cat.recruits.find(x=>x.character===id)!;
-        if(r&&r.cost<=cash&&p.chapter>=(r.minChapter??0)&&v.reputation>=r.reputation)
-            return campaign('recruit',id);
+    for(const r of list.recruit)if(r.cost<=cash&&p.chapter>=(r.minChapter??0)&&v.reputation>=r.reputation)
+        return campaign('recruit',r.character);
+    if(list.furnish){
+        const office=furnish(v,cash);
+        if(office)return office;
     }
-    const office=furnish(v,cash);
-    if(office)return office;
-    for(const id of upgrades.filter((_,i)=>i<2||p.chapter>=2)){
-        if(!v.actors.some(a=>a.id===id))continue;
-        const next=advanced(v,id);
-        if(next&&p.research>=10&&cash>=600)return campaign('unlock',next.id);
-    }
+    if(p.research>=10&&cash>=600)for(const next of list.research)
+        if(p.chapter>=next.chapter)return campaign('unlock',next.id);
     if(p.studio&&v.office&&p.hardware.compute<(p.chapter===0?1:2)){
         const o=v.office,rack=o.items.find(i=>i.slot==='server-1');
         const kind=p.chapter?'gpu-rack':'mini-node',price=(p.chapter?2800:600)-(o.catalog.find(d=>d.id===rack?.kind)?.price??0);
@@ -164,15 +253,11 @@ function upgrade(v:View):Command|undefined{
         return campaign('hardware','compute');
     // Reserve the next 10 RP for the chapter gate before optional tooling.
     if(p.career&&p.chapter===2&&(p.researchedVersions?.length??0)<2)return;
-    for(const id of tools){
-        const u=cat.software.find(s=>s.id===id)!;
-        if(!p.software.includes(id)&&u.requires.every(x=>p.software.includes(x))&&
-            u.research<=p.research&&u.cost<=cash)return campaign('software',id);
-    }
+    for(const u of list.available)if(u.research<=p.research&&u.cost<=cash)return campaign('software',u.id);
 }
 const cityJob=(j:Card)=>j.id.startsWith('job:city:');
 const committed=(v:View)=>v.jobs.filter(j=>j.status!=='posted');
-function assignAccepted(b:Board,policy:Policy):Command|undefined{
+function assignAccepted(b:WorkBoard,policy:Policy):Command|undefined{
     const v=b.view;
     for(const j of v.jobs.filter(j=>j.status==='accepted').sort((a,b)=>a.deadline-b.deadline||byId(a,b))){
         const terms=cityJob(j)?b.city!.contracts.find(x=>x.jobId===j.id):undefined;
@@ -193,7 +278,8 @@ function night(v:View,policy:Policy):Command|undefined{
         }
     }
     if(v.absoluteSlot%4===3)return;
-    const free=v.actors.filter(a=>a.busyUntil<=v.absoluteSlot&&!v.overtime.includes(a.id)&&
+    const overtime=v.overtime;
+    const free=v.actors.filter(a=>a.busyUntil<=v.absoluteSlot&&!overtime.includes(a.id)&&
         (a.location==='library'||a.location==='canteen')).sort((a,b)=>
         Number(b.location===p.scene)-Number(a.location===p.scene)||byId(a,b));
     const hungry=free.filter(a=>p.relations[a.id]!.hunger>=(policy==='warm'?50:60));
@@ -203,8 +289,8 @@ function night(v:View,policy:Policy):Command|undefined{
     if(student&&p.research<36)return p.scene==='library'?campaign('study',student.id):visit('library');
 }
 function supply(v:View):Command|undefined{
-    if(v.possibleStops.length&&v.cash>=.5&&v.quota+v.purchased<400&&
-        v.actors.some(a=>v.possibleStops.includes(a.id)&&mode(a)==='cloud'))
+    if(v.cash>=.5&&v.quota+v.purchased<400&&(v.absoluteSlot%4<2||v.overtime.length)&&
+        v.actors.some(a=>a.busy&&mode(a)==='cloud'&&v.possibleStops.includes(a.id)))
         return {type:'buy',amount:Math.min(120,Math.floor(v.cash*2))};
 }
 const needed=(v:View,key:string)=>v.chapterGoal.requirements.some(r=>r.id===key&&!r.met);
@@ -232,9 +318,11 @@ function takeJob(v:View,policy:Policy):Command|undefined{
     const offers=v.jobs.filter(j=>j.status==='posted'&&!j.id.startsWith('handover:')&&
         (j.delivery!=='retainer'||!retainer&&needed(v,'retainer'))&&
         (v.liquidCash>=0||!j.hidden&&j.work*j.phases<=40));
+    if(!offers.length)return;
+    const pool=crewFor(v,crew);
     const ranked=offers.flatMap(j=>{
         const priority=chapterPriority(v,j);
-        const plan=assignment(v,j,policy);
+        const plan=scoreTeam(v,j,pool,1,false);
         if(!plan&&!j.hidden)return [];
         const value=(plan?.value??j.reward/Math.max(1,j.work)*3)-j.hidden*65;
         return [{j,priority,value,plan}];
@@ -255,7 +343,7 @@ function takeJob(v:View,policy:Policy):Command|undefined{
     }
 }
 
-export function decideWork(b:Board,policy:Policy,city?:()=>Command|undefined):Command{
+export function decideWork(b:WorkBoard,policy:Policy,city?:()=>Command|undefined):Command{
     const v=b.view;
     return priorities(v)??assignAccepted(b,policy)??upgrade(v)??city?.()??
         (atDay(v)?takeJob(v,policy):night(v,policy))??supply(v)??{type:'advance'};

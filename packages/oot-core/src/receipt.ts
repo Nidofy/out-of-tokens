@@ -3,8 +3,8 @@ import {round} from './economy.js';
 import {hiddenCost} from './staff.js';
 import {restEligible} from './city/availability.js';
 
-export const activeJob = (j: Job) => j.status==='pre-review'||j.status==='hotspot'||j.status==='working'||
-    j.status==='accepted'||j.status==='review'||j.status==='waiting';
+import {activeJob,candidates,jobById} from './job-directory.js';
+export {activeJob};
 
 export function assessmentOf(j:Job,t:Content['commissions'][number]){
     return {
@@ -30,12 +30,12 @@ export function beginReceipt(s:State,cmd:Command,c:Content):(next:State)=>Receip
         if(cmd.character)attended.push(cmd.character);
     }
     if(cmd.type==='campaign'&&['study','train','align','expedition','develop'].includes(cmd.action))attended.push(cmd.id);
-    const job=cmd.type==='deliver'||cmd.type==='rework'?s.jobs.find(j=>j.id===cmd.job):undefined;
+    const job=cmd.type==='deliver'||cmd.type==='rework'?jobById(s,cmd.job):undefined;
     const graded=job?{id:job.id,phase:job.phase,assessment:assessmentOf(job,c.commissions.find(t=>t.id===job.template)!)}:null;
     const overtime=new Set(s.overtime);
     const resting=s.actors.filter(a=>restEligible(s,a,overtime)).map(a=>a.id);
     const versions=new Map(s.actors.map(a=>[a.id,a.version]));
-    const jobs=s.jobs.filter(activeJob).map(j=>({id:j.id,phase:j.phase,team:j.team.map(m=>({...m}))}));
+    const jobs=candidates(s).filter(activeJob).map(j=>({id:j.id,phase:j.phase,team:j.team.map(m=>({...m}))}));
     return next=>{
         const newWeek=Math.floor(slot/28)!==Math.floor(next.absoluteSlot/28);
         const worked=newWeek?[]:attended.slice();
@@ -56,7 +56,7 @@ export function beginReceipt(s:State,cmd:Command,c:Content):(next:State)=>Receip
         const summary:ReceiptStep={reset:false,type:cmd.type,newWeek,worked,credits,
             rested:next.absoluteSlot>slot&&resting.some(id=>!resources.some(r=>r.character===id)),
             billed:ledger.some(l=>['weekly','loan-interest','inherited-debt'].includes(l.reason))};
-        if(graded)summary.delivery={...graded,advanced:next.jobs.find(j=>j.id===graded.id)!.phase>graded.phase,
+        if(graded)summary.delivery={...graded,advanced:jobById(next,graded.id)!.phase>graded.phase,
             cash:ledger.filter(l=>l.reason==='delivery:'+graded.id||l.reason==='breach:'+graded.id).reduce((n,l)=>n+l.amount,0)};
         return summary;
     };

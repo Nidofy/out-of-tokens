@@ -1,7 +1,8 @@
 import type {CityCommand,CityFocus,Command,DemoMember,DemoStyle,DemoTier} from 'oot-core';
 import {available,byId,daylight,decideWork,mode,order,reserve,seats,speed} from './city-work-policy.js';
-import type {Board,Policy,View,Worker} from './city-work-policy.js';
+import type {Board as FullBoard,Policy,View,Worker} from './city-work-policy.js';
 
+type Board=Omit<FullBoard,'view'>&{view:View};
 export type City=NonNullable<Board['city']>;
 export type Notice=City['tenders'][number];
 export interface Restrictions {noIntel?:boolean;noReuse?:boolean;noTrust?:boolean}

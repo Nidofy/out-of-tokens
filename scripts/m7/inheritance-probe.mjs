@@ -35,7 +35,7 @@ export async function convert(text){
         await game.importSave(stored.text);
         const receipts=game.getExperienceView().receipts;
         if(JSON.stringify(before)!==JSON.stringify(await db.read('auto'))||await db.read('backup-1'))throw Error('AUTO_CHANGED');
-        return {targetHash:await hashBrowser(restored.state),textHash:await digestText(stored.text),
+        return {bytes:new TextEncoder().encode(stored.text).length,targetHash:await hashBrowser(restored.state),textHash:await digestText(stored.text),
             receiptHash:await hashBrowser(receipts),receipts:receipts.length};
     }finally{
         worker.terminate();

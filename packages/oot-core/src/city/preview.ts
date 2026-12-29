@@ -1,5 +1,5 @@
 import {defenseReason,type DisabledReason} from './disabled-reason.js';
-import {cloneForPlanning} from './clone.js';
+import {forecastDraft} from './clone.js';
 import type {State,Content} from '../model.js';
 import type {DemoStyle,DemoTier,DemoMember,TenderState} from './model.js';
 import type {WorkStop} from './scheduler.js';
@@ -191,7 +191,7 @@ export function planCity(original:State,c:Content,kind:PlanKind,input:Plan):Prev
 function planDraft(original:State,c:Content,kind:PlanKind,input:Plan):PreviewResult {
     const result:PreviewResult={};
     try{
-        const s=cloneForPlanning(original),city=s.campaign?.city;
+        const s=forecastDraft(original),city=s.campaign?.city;
         if(!city||!c.campaign?.city?.rules)return {error:'CITY_LOCKED'};
         if(!Object.hasOwn(city.tenders,input.tenderId))return {error:'UNKNOWN_TENDER'};
         const t=city.tenders[input.tenderId]!;
