@@ -1,0 +1,490 @@
+{
+  "status": "rejected",
+  "source": "c51938d0bb78df9c80511446e5be34672a4a7ca4",
+  "key": "oot-alpha-cd8cadcbb5b6",
+  "prior": [
+    {
+      "channel": "chrome",
+      "browser": "159.0.8154.113",
+      "zipSHA256": "6b8a9084c55deaa71a3d9f81efe7c84b4f2bfe46fa994afd94bcb3ef63ef6aa4",
+      "total": 24,
+      "failed": 1,
+      "rows": [
+        {
+          "sample": "boss-partners",
+          "width": 390,
+          "english": true,
+          "dark": true,
+          "check": false,
+          "frames": [
+            {
+              "beat": "start",
+              "labels": [
+                {
+                  "label": "Steady!",
+                  "margin": 10.14,
+                  "glyphBox": 12.86
+                },
+                {
+                  "label": "Watch the right!",
+                  "margin": -6.34,
+                  "glyphBox": -0.58
+                }
+              ]
+            },
+            {
+              "beat": "cut",
+              "labels": [
+                {
+                  "label": "Linked strike",
+                  "margin": 27.03,
+                  "glyphBox": 25.03
+                }
+              ]
+            },
+            {
+              "beat": "receipt",
+              "labels": [
+                {
+                  "label": "Cleared",
+                  "margin": 5.84,
+                  "glyphBox": 7.64
+                }
+              ]
+            }
+          ],
+          "stateHash": "5fea185ee920db55775331edf7aab459112d6d1e84759011a07146b67b454052"
+        }
+      ]
+    },
+    {
+      "channel": "msedge",
+      "browser": "159.0.4402.78",
+      "zipSHA256": "6b8a9084c55deaa71a3d9f81efe7c84b4f2bfe46fa994afd94bcb3ef63ef6aa4",
+      "total": 24,
+      "failed": 1,
+      "rows": [
+        {
+          "sample": "boss-partners",
+          "width": 390,
+          "english": true,
+          "dark": true,
+          "check": false,
+          "frames": [
+            {
+              "beat": "start",
+              "labels": [
+                {
+                  "label": "Steady!",
+                  "margin": 10.14,
+                  "glyphBox": 12.86
+                },
+                {
+                  "label": "Watch the right!",
+                  "margin": -6.34,
+                  "glyphBox": -0.58
+                }
+              ]
+            },
+            {
+              "beat": "cut",
+              "labels": [
+                {
+                  "label": "Linked strike",
+                  "margin": 27.03,
+                  "glyphBox": 25.03
+                }
+              ]
+            },
+            {
+              "beat": "receipt",
+              "labels": [
+                {
+                  "label": "Cleared",
+                  "margin": 5.84,
+                  "glyphBox": 7.64
+                }
+              ]
+            }
+          ],
+          "stateHash": "5fea185ee920db55775331edf7aab459112d6d1e84759011a07146b67b454052"
+        }
+      ]
+    }
+  ],
+  "diagnostic": [
+    {
+      "sample": "boss-partners",
+      "english": true,
+      "width": 320,
+      "height": 568,
+      "trial": false,
+      "frames": [
+        {
+          "beat": "start",
+          "labels": [
+            {
+              "label": "Steady!",
+              "margin": 4.53,
+              "glyphBox": 6.98
+            },
+            {
+              "label": "Watch the right!",
+              "margin": -32.31,
+              "glyphBox": -27.72
+            }
+          ]
+        },
+        {
+          "beat": "cut",
+          "labels": [
+            {
+              "label": "Linked strike",
+              "margin": 19.94,
+              "glyphBox": 17.94
+            }
+          ]
+        },
+        {
+          "beat": "receipt",
+          "labels": [
+            {
+              "label": "Cleared",
+              "margin": 4.03,
+              "glyphBox": 5.75
+            }
+          ]
+        }
+      ],
+      "extra": [
+        [
+          164.390625,
+          92.46875,
+          null,
+          null
+        ],
+        [
+          164.390625,
+          92.46875,
+          48.9375,
+          27.59375
+        ],
+        [
+          164.390625,
+          92.46875,
+          null,
+          null
+        ]
+      ],
+      "ok": false
+    },
+    {
+      "sample": "boss-partners",
+      "english": true,
+      "width": 360,
+      "height": 640,
+      "trial": false,
+      "frames": [
+        {
+          "beat": "start",
+          "labels": [
+            {
+              "label": "Steady!",
+              "margin": 7.73,
+              "glyphBox": 10.34
+            },
+            {
+              "label": "Watch the right!",
+              "margin": -17.48,
+              "glyphBox": -12.22
+            }
+          ]
+        },
+        {
+          "beat": "cut",
+          "labels": [
+            {
+              "label": "Linked strike",
+              "margin": 23.98,
+              "glyphBox": 21.98
+            }
+          ]
+        },
+        {
+          "beat": "receipt",
+          "labels": [
+            {
+              "label": "Cleared",
+              "margin": 5.06,
+              "glyphBox": 6.83
+            }
+          ]
+        }
+      ],
+      "extra": [
+        [
+          188.390625,
+          105.96875,
+          null,
+          null
+        ],
+        [
+          188.390625,
+          105.96875,
+          54,
+          27.59375
+        ],
+        [
+          188.390625,
+          105.96875,
+          null,
+          null
+        ]
+      ],
+      "ok": false
+    },
+    {
+      "sample": "boss-partners",
+      "english": true,
+      "width": 390,
+      "height": 844,
+      "trial": false,
+      "frames": [
+        {
+          "beat": "start",
+          "labels": [
+            {
+              "label": "Steady!",
+              "margin": 10.14,
+              "glyphBox": 12.86
+            },
+            {
+              "label": "Watch the right!",
+              "margin": -6.34,
+              "glyphBox": -0.58
+            }
+          ]
+        },
+        {
+          "beat": "cut",
+          "labels": [
+            {
+              "label": "Linked strike",
+              "margin": 27.03,
+              "glyphBox": 25.03
+            }
+          ]
+        },
+        {
+          "beat": "receipt",
+          "labels": [
+            {
+              "label": "Cleared",
+              "margin": 5.84,
+              "glyphBox": 7.64
+            }
+          ]
+        }
+      ],
+      "extra": [
+        [
+          206.390625,
+          116.09375,
+          null,
+          null
+        ],
+        [
+          206.390625,
+          116.09375,
+          57.546875,
+          27.59375
+        ],
+        [
+          206.390625,
+          116.09375,
+          null,
+          null
+        ]
+      ],
+      "ok": false
+    }
+  ],
+  "replacement": "714076bb594403ab9cc59423026a47bd8dc91d52",
+  "finalKey": "oot-alpha-75df90659dcc",
+  "remeasured": [
+    {
+      "sample": "boss-partners",
+      "width": 320,
+      "height": 568,
+      "english": true,
+      "dark": true,
+      "check": true,
+      "frames": [
+        {
+          "beat": "start",
+          "labels": [
+            {
+              "label": "Steady!",
+              "margin": 6.47,
+              "glyphBox": 7.16
+            },
+            {
+              "label": "Watch the right!",
+              "margin": 6.47,
+              "glyphBox": 7.16
+            }
+          ],
+          "text": []
+        },
+        {
+          "beat": "cut",
+          "labels": [
+            {
+              "label": "Linked strike",
+              "margin": 16.61,
+              "glyphBox": 27.38
+            }
+          ],
+          "text": [
+            {
+              "label": "Qwen",
+              "margin": 1
+            },
+            {
+              "label": "Linked strike",
+              "margin": 2.8
+            }
+          ]
+        },
+        {
+          "beat": "receipt",
+          "labels": [
+            {
+              "label": "Cleared",
+              "margin": 4.03,
+              "glyphBox": 5.75
+            }
+          ],
+          "text": []
+        }
+      ],
+      "stateHash": "5fea185ee920db55775331edf7aab459112d6d1e84759011a07146b67b454052"
+    },
+    {
+      "sample": "boss-partners",
+      "width": 360,
+      "height": 640,
+      "english": true,
+      "dark": true,
+      "check": true,
+      "frames": [
+        {
+          "beat": "start",
+          "labels": [
+            {
+              "label": "Steady!",
+              "margin": 7.41,
+              "glyphBox": 8.25
+            },
+            {
+              "label": "Watch the right!",
+              "margin": 7.41,
+              "glyphBox": 8.25
+            }
+          ],
+          "text": []
+        },
+        {
+          "beat": "cut",
+          "labels": [
+            {
+              "label": "Linked strike",
+              "margin": 21.38,
+              "glyphBox": 35.25
+            }
+          ],
+          "text": [
+            {
+              "label": "Qwen",
+              "margin": 1
+            },
+            {
+              "label": "Linked strike",
+              "margin": 2.8
+            }
+          ]
+        },
+        {
+          "beat": "receipt",
+          "labels": [
+            {
+              "label": "Cleared",
+              "margin": 5.06,
+              "glyphBox": 6.83
+            }
+          ],
+          "text": []
+        }
+      ],
+      "stateHash": "5fea185ee920db55775331edf7aab459112d6d1e84759011a07146b67b454052"
+    },
+    {
+      "sample": "boss-partners",
+      "width": 390,
+      "height": 844,
+      "english": true,
+      "dark": true,
+      "check": true,
+      "frames": [
+        {
+          "beat": "start",
+          "labels": [
+            {
+              "label": "Steady!",
+              "margin": 8.13,
+              "glyphBox": 9.08
+            },
+            {
+              "label": "Watch the right!",
+              "margin": 8.13,
+              "glyphBox": 9.08
+            }
+          ],
+          "text": []
+        },
+        {
+          "beat": "cut",
+          "labels": [
+            {
+              "label": "Linked strike",
+              "margin": 36.31,
+              "glyphBox": 37.38
+            }
+          ],
+          "text": [
+            {
+              "label": "Qwen",
+              "margin": 1
+            },
+            {
+              "label": "Linked strike",
+              "margin": 2.8
+            }
+          ]
+        },
+        {
+          "beat": "receipt",
+          "labels": [
+            {
+              "label": "Cleared",
+              "margin": 5.84,
+              "glyphBox": 7.64
+            }
+          ],
+          "text": []
+        }
+      ],
+      "stateHash": "5fea185ee920db55775331edf7aab459112d6d1e84759011a07146b67b454052"
+    }
+  ]
+}

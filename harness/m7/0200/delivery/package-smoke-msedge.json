@@ -1,0 +1,1985 @@
+{
+  "channel": "msedge",
+  "browser": "159.0.4402.78",
+  "check": {
+    "name": "Out-of-Tokens-0.20.0-web",
+    "product": "714076bb594403ab9cc59423026a47bd8dc91d52",
+    "packagerCommit": "714076bb594403ab9cc59423026a47bd8dc91d52",
+    "cacheKey": "oot-alpha-75df90659dcc",
+    "webHash": "13213ad4a9fc5cc7cd079450b7e72ba23c1d7b2e61338ee32492e0a1375aa59e",
+    "zipSHA256": "ecac63c309b3c7bc1660698bc3c633891655798370856ff2927645bb800acfeb",
+    "zipBytes": 40807815,
+    "entries": 1601,
+    "expanded": 47835482,
+    "webFiles": 1423,
+    "checked": 1601,
+    "differences": 0,
+    "check": "0.20.0 m7-seasons 1423 Web files verified, 1600 manifest entries verified"
+  },
+  "endpoints": [
+    [
+      "manifest.json",
+      404
+    ],
+    [
+      "start.mjs",
+      404
+    ],
+    [
+      "examples/graduation.json",
+      404
+    ],
+    [
+      "sw.js",
+      200
+    ]
+  ],
+  "requests": 9492,
+  "comparisons": {
+    "normalized": "23ac6237313b3377ff028416462bc3d47e1e4532f6e8dc6f9909b5615af3b1b4",
+    "earlyAudit": 458.79,
+    "laterRewrite": 39.21,
+    "loopSwap": 367.84,
+    "retryKeep": 345.98
+  },
+  "rows": [
+    {
+      "key": "book-a",
+      "width": 390,
+      "height": 844,
+      "dark": false,
+      "english": true,
+      "requests": 438,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "4644fc927a157501af09400e94054f1c569f53592b328e7048ad91080ce31790",
+      "reloaded": true,
+      "inView": 2,
+      "job": {
+        "route": "audit",
+        "job": "handover:0",
+        "due": 78,
+        "at": 81,
+        "late": 3,
+        "gross": 1603.56,
+        "bounty": 440,
+        "cost": {
+          "electricity": 19.3,
+          "tokens": 192.93,
+          "fee": 0
+        },
+        "net": 2024.26,
+        "ledger": [
+          {
+            "slot": 73,
+            "reason": "advance:handover:0",
+            "amount": 597.6
+          },
+          {
+            "slot": 77,
+            "reason": "hazard:handover:0:access",
+            "amount": 220
+          },
+          {
+            "slot": 80,
+            "reason": "hazard:handover:0:renew",
+            "amount": 220
+          },
+          {
+            "slot": 81,
+            "reason": "delivery:handover:0",
+            "amount": 1005.96
+          }
+        ],
+        "commands": [
+          {
+            "type": "assign",
+            "job": "handover:0",
+            "team": [
+              {
+                "character": "bluewhale",
+                "role": "worker",
+                "mode": "local"
+              },
+              {
+                "character": "qwen",
+                "role": "worker",
+                "mode": "local"
+              },
+              {
+                "character": "kimi",
+                "role": "reviewer",
+                "mode": "local"
+              }
+            ],
+            "route": "audit"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "deep-scan",
+            "job": "handover:0",
+            "character": "bluewhale",
+            "mode": "local"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "deliver",
+            "job": "handover:0"
+          }
+        ],
+        "states": [
+          {
+            "slot": 74,
+            "status": "working",
+            "hash": "2483c6a6dd8e9a9c1ab81d4f996252c0a900307aa2d0c948bc2397d6de528d5c"
+          },
+          {
+            "slot": 75,
+            "status": "working",
+            "hash": "3be1f66f9a7e2d4b92e97c362e638a5199030d800e77ccfc914e2bd7bd19a9ba"
+          },
+          {
+            "slot": 76,
+            "status": "working",
+            "hash": "8f8fc6731810461b5bc5ff28d5959ea45721c41ff884657471e4d2d5ee9c95d6"
+          },
+          {
+            "slot": 77,
+            "status": "working",
+            "hash": "6ecd8d8978a531f622316697af2ce2e4afdd00cf48e0b76a382e448182444026"
+          },
+          {
+            "slot": 78,
+            "status": "pre-review",
+            "hash": "903e176daed67abc2385eebe6d20de5536e3a42f1ea5bd2b12d11b00e8bfa4d0"
+          },
+          {
+            "slot": 78,
+            "status": "pre-review",
+            "hash": "006897bf111fd6fec2664032283dcf65868e7f438c0be8f427b198a2321a40ce"
+          },
+          {
+            "slot": 79,
+            "status": "pre-review",
+            "hash": "e409ab48ac2f52cb643fc86a40e7b7b84d178ecf8fe75625dd62dc5f4b77b219"
+          },
+          {
+            "slot": 80,
+            "status": "pre-review",
+            "hash": "fc5e23f31d427542d53035fe0b05208bdeb39588150d21c22e84d308dfb3df57"
+          },
+          {
+            "slot": 81,
+            "status": "review",
+            "hash": "76498c41dd000a529cfeffe76ff6ee7674eade5388c11a9f22558bf62e7dd3d5"
+          },
+          {
+            "slot": 81,
+            "status": "delivered",
+            "hash": "c6a31b47123e17609e3c1c5927f2413915a5f1bf97aec0204c7787dd5fd36cb1"
+          }
+        ],
+        "layout": {
+          "width": 390,
+          "overflow": 0,
+          "broken": [],
+          "dialogs": []
+        }
+      },
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "display": {
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "theme": "light"
+      }
+    },
+    {
+      "key": "book-a",
+      "width": 1280,
+      "height": 720,
+      "dark": true,
+      "english": true,
+      "requests": 438,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "4644fc927a157501af09400e94054f1c569f53592b328e7048ad91080ce31790",
+      "reloaded": true,
+      "inView": 3,
+      "job": {
+        "route": "rewrite",
+        "job": "handover:0",
+        "due": 78,
+        "at": 81,
+        "late": 3,
+        "gross": 1603.56,
+        "bounty": 0,
+        "cost": {
+          "electricity": 38.09,
+          "tokens": 380.75,
+          "fee": 0
+        },
+        "net": 1565.47,
+        "ledger": [
+          {
+            "slot": 73,
+            "reason": "advance:handover:0",
+            "amount": 597.6
+          },
+          {
+            "slot": 81,
+            "reason": "delivery:handover:0",
+            "amount": 1005.96
+          }
+        ],
+        "commands": [
+          {
+            "type": "assign",
+            "job": "handover:0",
+            "team": [
+              {
+                "character": "bluewhale",
+                "role": "worker",
+                "mode": "local"
+              },
+              {
+                "character": "qwen",
+                "role": "worker",
+                "mode": "local"
+              },
+              {
+                "character": "kimi",
+                "role": "reviewer",
+                "mode": "local"
+              }
+            ],
+            "route": "rewrite"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "deliver",
+            "job": "handover:0"
+          }
+        ],
+        "states": [
+          {
+            "slot": 74,
+            "status": "working",
+            "hash": "ebfc855acfc4f7a0969a9a65d8cc0d4732df3675b967dbc5a4d09b614b554ca5"
+          },
+          {
+            "slot": 75,
+            "status": "working",
+            "hash": "5aa772e529b87b4381c9b3c1df0e0285073550684192bf73362f0de4fd2e3a64"
+          },
+          {
+            "slot": 76,
+            "status": "working",
+            "hash": "dd236240a563e44d3bd3d145796a81a171ac9dbd6fda0e9f5c0447472713181f"
+          },
+          {
+            "slot": 77,
+            "status": "working",
+            "hash": "595ea44ed31e8e8455c1df221104850afd1ea7eebfe0e59446a9cd2bcc17bf74"
+          },
+          {
+            "slot": 78,
+            "status": "working",
+            "hash": "8ce7ac86491867a18cb7f94809368c510bafd02d9c7cfaa6eb06714ef371e3c7"
+          },
+          {
+            "slot": 79,
+            "status": "working",
+            "hash": "a0a1a7d6a95380922b44e9b97707af394a9fd737e5607651da5d948cc8902f96"
+          },
+          {
+            "slot": 80,
+            "status": "working",
+            "hash": "d08345180c6f975712e5ac791ee92d1c95f7ac85e0c4d99f9762760b31a13e64"
+          },
+          {
+            "slot": 81,
+            "status": "review",
+            "hash": "5f7cbd88bf6721cf8155704e08c52271afd653158aa66e773e757e19ca32f286"
+          },
+          {
+            "slot": 81,
+            "status": "delivered",
+            "hash": "17a07a215e58284d843bf0539f32572fca925d314a196a1cff3606430527d3fc"
+          }
+        ],
+        "layout": {
+          "width": 1280,
+          "overflow": 0,
+          "broken": [],
+          "dialogs": []
+        }
+      },
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "display": {
+        "width": 1280,
+        "height": 720,
+        "lang": "en",
+        "theme": "dark"
+      }
+    },
+    {
+      "key": "book-b",
+      "width": 1280,
+      "height": 720,
+      "dark": false,
+      "english": false,
+      "requests": 440,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "b94f9c5468e618fcf7237cefc69b8c986afe1324d39519c1c2762e1758e5f349",
+      "reloaded": true,
+      "inView": 3,
+      "job": {
+        "route": "audit",
+        "job": "handover:0",
+        "due": 81,
+        "at": 81,
+        "late": 0,
+        "gross": 2290.8,
+        "bounty": 440,
+        "cost": {
+          "electricity": 19.3,
+          "tokens": 192.93,
+          "fee": 0
+        },
+        "net": 2711.5,
+        "ledger": [
+          {
+            "slot": 74,
+            "reason": "advance:handover:0",
+            "amount": 597.6
+          },
+          {
+            "slot": 77,
+            "reason": "hazard:handover:0:access",
+            "amount": 220
+          },
+          {
+            "slot": 80,
+            "reason": "hazard:handover:0:renew",
+            "amount": 220
+          },
+          {
+            "slot": 81,
+            "reason": "delivery:handover:0",
+            "amount": 1693.2
+          }
+        ],
+        "commands": [
+          {
+            "type": "assign",
+            "job": "handover:0",
+            "team": [
+              {
+                "character": "bluewhale",
+                "role": "worker",
+                "mode": "local"
+              },
+              {
+                "character": "qwen",
+                "role": "worker",
+                "mode": "local"
+              },
+              {
+                "character": "kimi",
+                "role": "reviewer",
+                "mode": "local"
+              }
+            ],
+            "route": "audit"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "deep-scan",
+            "job": "handover:0",
+            "character": "bluewhale",
+            "mode": "local"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "deliver",
+            "job": "handover:0"
+          }
+        ],
+        "states": [
+          {
+            "slot": 74,
+            "status": "working",
+            "hash": "03a175c69e0e1033e5d27301c56f444115e6b80bc921ce932afa935419f3299a"
+          },
+          {
+            "slot": 75,
+            "status": "working",
+            "hash": "5410db981972427dfc67a936d200e96ce372c9a8a1876180aa4d3c669f79083d"
+          },
+          {
+            "slot": 76,
+            "status": "working",
+            "hash": "bb14f55d4a1b990e187347eefd8b0ac3775032fe800047e3de491b93434ec3f0"
+          },
+          {
+            "slot": 77,
+            "status": "working",
+            "hash": "b215e72c64ac6958305747736725b7559953f8bc6295dac97e1003984c2ccb63"
+          },
+          {
+            "slot": 78,
+            "status": "pre-review",
+            "hash": "463f0a6e236db54f8ebc8999e55602f046425807ace24e21b961837941974c09"
+          },
+          {
+            "slot": 78,
+            "status": "pre-review",
+            "hash": "2586869366c916fc46639d7dc9028043d88f197abd698f21d2400e14e0547320"
+          },
+          {
+            "slot": 79,
+            "status": "pre-review",
+            "hash": "1ce00f505a228a4659d953fda2ab262a5fc92d9a9493a6df670a175a9e297b86"
+          },
+          {
+            "slot": 80,
+            "status": "pre-review",
+            "hash": "36757bc07ed8650de2c7788793177216e9138f4101185deb5c4b6c4028a21855"
+          },
+          {
+            "slot": 81,
+            "status": "review",
+            "hash": "5ccceafb21f93a1a09f4093ebc5c6a20549b01671382e9204956e91737cf4333"
+          },
+          {
+            "slot": 81,
+            "status": "delivered",
+            "hash": "d68ada39849746fab6e470626acb2430c94bb9c47f25b5a5c2527639940932c3"
+          }
+        ],
+        "layout": {
+          "width": 1280,
+          "overflow": 0,
+          "broken": [],
+          "dialogs": []
+        }
+      },
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "display": {
+        "width": 1280,
+        "height": 720,
+        "lang": "zh-CN",
+        "theme": "light"
+      }
+    },
+    {
+      "key": "book-b",
+      "width": 390,
+      "height": 844,
+      "dark": true,
+      "english": true,
+      "requests": 445,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "b94f9c5468e618fcf7237cefc69b8c986afe1324d39519c1c2762e1758e5f349",
+      "reloaded": true,
+      "inView": 2,
+      "job": {
+        "route": "rewrite",
+        "job": "handover:0",
+        "due": 81,
+        "at": 81,
+        "late": 0,
+        "gross": 2788.8,
+        "bounty": 0,
+        "cost": {
+          "electricity": 38.09,
+          "tokens": 380.75,
+          "fee": 0
+        },
+        "net": 2750.71,
+        "ledger": [
+          {
+            "slot": 74,
+            "reason": "advance:handover:0",
+            "amount": 597.6
+          },
+          {
+            "slot": 81,
+            "reason": "delivery:handover:0",
+            "amount": 2191.2
+          }
+        ],
+        "commands": [
+          {
+            "type": "assign",
+            "job": "handover:0",
+            "team": [
+              {
+                "character": "bluewhale",
+                "role": "worker",
+                "mode": "local"
+              },
+              {
+                "character": "qwen",
+                "role": "worker",
+                "mode": "local"
+              },
+              {
+                "character": "kimi",
+                "role": "reviewer",
+                "mode": "local"
+              }
+            ],
+            "route": "rewrite"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "deliver",
+            "job": "handover:0"
+          }
+        ],
+        "states": [
+          {
+            "slot": 74,
+            "status": "working",
+            "hash": "3b138b3230c459c93b1191ce3731ff7b1e8a55c13633a17f60b16941a8d4312f"
+          },
+          {
+            "slot": 75,
+            "status": "working",
+            "hash": "abf89c1e2a04ecd57d4de92eee8aad94a6bf6008fe066f5fdc96a6751ea5e0fe"
+          },
+          {
+            "slot": 76,
+            "status": "working",
+            "hash": "0dbdae76de9a1458849e76d281137f341c38d6d8203fb796905a5b351844afa2"
+          },
+          {
+            "slot": 77,
+            "status": "working",
+            "hash": "19ad2d5a82463587deb2b035b4e3895b821253853b02a50498278fbc860c58ab"
+          },
+          {
+            "slot": 78,
+            "status": "working",
+            "hash": "9d4b9ff1bf4291cb5d5b4cfe638cb1a84b96c7d18e145a41e215c26079896645"
+          },
+          {
+            "slot": 79,
+            "status": "working",
+            "hash": "34f32d4c345680001aff77f3deabc69f8d26a44947a20b9b9ee0f1690586bf09"
+          },
+          {
+            "slot": 80,
+            "status": "working",
+            "hash": "e5736b44cbf1e4c6b0bcbe302b49ba7b7a7ae382b9b886906fcdbe389483009f"
+          },
+          {
+            "slot": 81,
+            "status": "review",
+            "hash": "80eec422bd8fc4d89f8765184e5267f1f24ba6ce49858f2f635880b648288fc0"
+          },
+          {
+            "slot": 81,
+            "status": "delivered",
+            "hash": "3ae899dc82ca6912faeae436a1a7abe508ff76b27267e1f5d290b3be380db6ba"
+          }
+        ],
+        "layout": {
+          "width": 390,
+          "overflow": 0,
+          "broken": [],
+          "dialogs": []
+        }
+      },
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "display": {
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "theme": "dark"
+      }
+    },
+    {
+      "key": "rescue-loop",
+      "width": 390,
+      "height": 844,
+      "dark": true,
+      "english": false,
+      "requests": 462,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "33fd313f5ad32dd9e1be71d87881f75ad539727b0401abc2d7fe4164e8b23596",
+      "reloaded": true,
+      "inView": 3,
+      "job": {
+        "route": "swap",
+        "job": "handover:1",
+        "due": 97,
+        "at": 94,
+        "late": 0,
+        "speedup": 3.03,
+        "gross": 2409.08,
+        "bounty": 0,
+        "cost": {
+          "electricity": 46.64,
+          "tokens": 466.49,
+          "fee": 0
+        },
+        "net": 2362.44,
+        "ledger": [
+          {
+            "slot": 85,
+            "reason": "advance:handover:1",
+            "amount": 535.35
+          },
+          {
+            "slot": 92,
+            "reason": "event:typo:handover:1",
+            "amount": 0
+          },
+          {
+            "slot": 94,
+            "reason": "delivery:handover:1",
+            "amount": 1873.73
+          }
+        ],
+        "commands": [
+          {
+            "type": "assign",
+            "job": "handover:1",
+            "team": [
+              {
+                "character": "bluewhale",
+                "role": "worker",
+                "mode": "local"
+              },
+              {
+                "character": "qwen",
+                "role": "reviewer",
+                "mode": "local"
+              },
+              {
+                "character": "mistral",
+                "role": "worker",
+                "mode": "local"
+              }
+            ]
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "deliver",
+            "job": "handover:1"
+          }
+        ],
+        "states": [
+          {
+            "slot": 89,
+            "status": "working",
+            "hash": "54ffbe5bf45bb86e111f4b809067cdb78ca63a0f49446ebb7767c2784c7d5f1d"
+          },
+          {
+            "slot": 90,
+            "status": "working",
+            "hash": "f2daf7926de772634384be79df3353ac2161c32bb1469128cecefb17b29b93cc"
+          },
+          {
+            "slot": 91,
+            "status": "working",
+            "hash": "b5151d43e641eddf29c2fb6bc4235388f6caa76f530b29b9cc157e1da610194e"
+          },
+          {
+            "slot": 92,
+            "status": "working",
+            "hash": "3fbce6033c8c1673465e8c8938f551d9b9e7ad40b1c7f19ecbdf055919c1ae3d"
+          },
+          {
+            "slot": 92,
+            "status": "working",
+            "hash": "ccbe4d36d362f4c98c80a7860ecbe42ffffefdd3fb98df1db06ed7d9e2db0393"
+          },
+          {
+            "slot": 93,
+            "status": "working",
+            "hash": "791744b44488d7e66c7b0baebacfd002e8ee261aaf2a80eb7e056131fec288e5"
+          },
+          {
+            "slot": 94,
+            "status": "review",
+            "hash": "79eaa6b8c385cbeb8ca233dfb7017a58fa6898e8cf642384b92e63c51af2ed0d"
+          },
+          {
+            "slot": 94,
+            "status": "delivered",
+            "hash": "9fe7db96039560afbb47ea2d9b13437f5b377bc879eeb40e2374dda02cb653a4"
+          }
+        ],
+        "layout": {
+          "width": 390,
+          "overflow": 0,
+          "broken": [],
+          "dialogs": []
+        }
+      },
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "display": {
+        "width": 390,
+        "height": 844,
+        "lang": "zh-CN",
+        "theme": "dark"
+      }
+    },
+    {
+      "key": "rescue-loop",
+      "width": 1280,
+      "height": 720,
+      "dark": true,
+      "english": false,
+      "requests": 455,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "33fd313f5ad32dd9e1be71d87881f75ad539727b0401abc2d7fe4164e8b23596",
+      "reloaded": true,
+      "inView": 7,
+      "job": {
+        "route": "keep",
+        "job": "handover:1",
+        "due": 97,
+        "at": 97,
+        "late": 0,
+        "speedup": 2.67,
+        "gross": 2052.17,
+        "bounty": 0,
+        "cost": {
+          "electricity": 57.57,
+          "tokens": 575.7,
+          "fee": 0
+        },
+        "net": 1994.6,
+        "ledger": [
+          {
+            "slot": 85,
+            "reason": "advance:handover:1",
+            "amount": 535.35
+          },
+          {
+            "slot": 92,
+            "reason": "event:typo:handover:1",
+            "amount": 0
+          },
+          {
+            "slot": 97,
+            "reason": "delivery:handover:1",
+            "amount": 1516.82
+          }
+        ],
+        "commands": [
+          {
+            "type": "assign",
+            "job": "handover:1",
+            "team": [
+              {
+                "character": "kimi",
+                "role": "worker",
+                "mode": "local"
+              },
+              {
+                "character": "bluewhale",
+                "role": "worker",
+                "mode": "local"
+              },
+              {
+                "character": "qwen",
+                "role": "reviewer",
+                "mode": "local"
+              }
+            ]
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "deliver",
+            "job": "handover:1"
+          }
+        ],
+        "states": [
+          {
+            "slot": 89,
+            "status": "working",
+            "hash": "dd7cce3e7dac517c341911b748686a2ebb09c5d18c1cea5e0ed2615eca315c7f"
+          },
+          {
+            "slot": 90,
+            "status": "working",
+            "hash": "46e8c71fd8402fbf98ca6018ff3241a88f186c6d0aed651594cfb47ba2197697"
+          },
+          {
+            "slot": 91,
+            "status": "working",
+            "hash": "772871f2e2319e16ff9556be2b68e749e5c12138b16f6adca32e751c63d729f9"
+          },
+          {
+            "slot": 92,
+            "status": "working",
+            "hash": "6c6467c2b9009a7235d08ae26d52322e80ffcf26c346d2818975ebcbf14f7895"
+          },
+          {
+            "slot": 92,
+            "status": "working",
+            "hash": "ccfccda3134eefb0be2cef44f976e7e571b83d407bb392743171b45ba435f994"
+          },
+          {
+            "slot": 93,
+            "status": "working",
+            "hash": "a4eb2b277cf1bbe2d7d1daf87307101d81d7c318b9f8d5629498231d55bbc2b6"
+          },
+          {
+            "slot": 94,
+            "status": "working",
+            "hash": "8e8208717e2f2cc16e1060331fafd023049554c893540f2975d9600fd377cb2d"
+          },
+          {
+            "slot": 95,
+            "status": "working",
+            "hash": "d4eeb3a373329800d80fe7c125778fe7bb6b6a95e74677a4d548c6c383ed92be"
+          },
+          {
+            "slot": 96,
+            "status": "working",
+            "hash": "352632478f8326dc856863b5dd7ec58e7d6049ae2030296a85925c7b3c093faa"
+          },
+          {
+            "slot": 97,
+            "status": "review",
+            "hash": "38e2be5b8ec30922736fdcf7703b017b86eb39b9be4ca157c9f0ff97f94a7b0b"
+          },
+          {
+            "slot": 97,
+            "status": "delivered",
+            "hash": "641f6e4e258ff35987d1b6ea11d25c71464f03607812e12284c7fa13fd3755d0"
+          }
+        ],
+        "layout": {
+          "width": 1280,
+          "overflow": 0,
+          "broken": [],
+          "dialogs": []
+        }
+      },
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "display": {
+        "width": 1280,
+        "height": 720,
+        "lang": "zh-CN",
+        "theme": "dark"
+      }
+    },
+    {
+      "key": "rescue-retry",
+      "width": 1280,
+      "height": 720,
+      "dark": true,
+      "english": true,
+      "requests": 464,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "d9b866bf016392b68528e656fdf5424dc3ead0ba185cb68107d2b6916c978074",
+      "reloaded": true,
+      "inView": 7,
+      "job": {
+        "route": "swap",
+        "job": "handover:3",
+        "due": 121,
+        "at": 118,
+        "late": 0,
+        "speedup": 2.7,
+        "gross": 2052.17,
+        "bounty": 0,
+        "cost": {
+          "electricity": 46.64,
+          "tokens": 466.49,
+          "fee": 0
+        },
+        "net": 2005.53,
+        "ledger": [
+          {
+            "slot": 109,
+            "reason": "advance:handover:3",
+            "amount": 535.35
+          },
+          {
+            "slot": 116,
+            "reason": "event:typo:handover:3",
+            "amount": 0
+          },
+          {
+            "slot": 118,
+            "reason": "delivery:handover:3",
+            "amount": 1516.82
+          }
+        ],
+        "commands": [
+          {
+            "type": "assign",
+            "job": "handover:3",
+            "team": [
+              {
+                "character": "bluewhale",
+                "role": "worker",
+                "mode": "local"
+              },
+              {
+                "character": "qwen",
+                "role": "reviewer",
+                "mode": "local"
+              },
+              {
+                "character": "mistral",
+                "role": "worker",
+                "mode": "local"
+              }
+            ]
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "deliver",
+            "job": "handover:3"
+          }
+        ],
+        "states": [
+          {
+            "slot": 113,
+            "status": "working",
+            "hash": "e28d10abe5e0d0a73c63d157ef74cdd531982b9fc632fe43d64edf2829a60a1a"
+          },
+          {
+            "slot": 114,
+            "status": "working",
+            "hash": "da56d815b6ca9c1cf6dff95ec026f139b7a80877f24ee95841f146b4c12e6143"
+          },
+          {
+            "slot": 115,
+            "status": "working",
+            "hash": "2414e9b98cb3a7993b61f398d12652681341f0100c0ab6d026bb53d0aa08dd98"
+          },
+          {
+            "slot": 116,
+            "status": "working",
+            "hash": "f8076acff6afa3ce6e6a7122dcd02f64092d802143b6861cbdcba4f87b64cce6"
+          },
+          {
+            "slot": 116,
+            "status": "working",
+            "hash": "9585d27f4c7c9921727db55d6592986c99cf9367e07af4cdd5cb0da123f6ca43"
+          },
+          {
+            "slot": 117,
+            "status": "working",
+            "hash": "be8528690d1f8a129779bc35644edf477356527284d808a54a878e23b09ffbcd"
+          },
+          {
+            "slot": 118,
+            "status": "review",
+            "hash": "0922908a4ee0844ed05b183f14ed304c2aae76e02c6c997d75f3cd146cee9149"
+          },
+          {
+            "slot": 118,
+            "status": "delivered",
+            "hash": "0f6a1470b067e05755407a848f7408c9ed33f45f010b434639747af2f4fa369e"
+          }
+        ],
+        "layout": {
+          "width": 1280,
+          "overflow": 0,
+          "broken": [],
+          "dialogs": []
+        }
+      },
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "display": {
+        "width": 1280,
+        "height": 720,
+        "lang": "en",
+        "theme": "dark"
+      }
+    },
+    {
+      "key": "rescue-retry",
+      "width": 390,
+      "height": 844,
+      "dark": false,
+      "english": false,
+      "requests": 458,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "d9b866bf016392b68528e656fdf5424dc3ead0ba185cb68107d2b6916c978074",
+      "reloaded": true,
+      "inView": 3,
+      "job": {
+        "route": "keep",
+        "job": "handover:3",
+        "due": 121,
+        "at": 121,
+        "late": 0,
+        "speedup": 3.88,
+        "gross": 2409.08,
+        "bounty": 0,
+        "cost": {
+          "electricity": 57.57,
+          "tokens": 575.7,
+          "fee": 0
+        },
+        "net": 2351.51,
+        "ledger": [
+          {
+            "slot": 109,
+            "reason": "advance:handover:3",
+            "amount": 535.35
+          },
+          {
+            "slot": 116,
+            "reason": "event:typo:handover:3",
+            "amount": 0
+          },
+          {
+            "slot": 121,
+            "reason": "delivery:handover:3",
+            "amount": 1873.73
+          }
+        ],
+        "commands": [
+          {
+            "type": "assign",
+            "job": "handover:3",
+            "team": [
+              {
+                "character": "kimi",
+                "role": "worker",
+                "mode": "local"
+              },
+              {
+                "character": "bluewhale",
+                "role": "worker",
+                "mode": "local"
+              },
+              {
+                "character": "qwen",
+                "role": "reviewer",
+                "mode": "local"
+              }
+            ]
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "deliver",
+            "job": "handover:3"
+          }
+        ],
+        "states": [
+          {
+            "slot": 113,
+            "status": "working",
+            "hash": "f7c6a934b1f0297412684f7af58df120fe0af153b4ab9f6b0b1d1ac960c18bfc"
+          },
+          {
+            "slot": 114,
+            "status": "working",
+            "hash": "9adf47975f846384e9d121b55e78323d81ce75d1eb97299fb41bece73b916ec8"
+          },
+          {
+            "slot": 115,
+            "status": "working",
+            "hash": "312a899f995c715336c78e4bc0c8f60888c9c3dd8cc1aa647f48947dabedb4b4"
+          },
+          {
+            "slot": 116,
+            "status": "working",
+            "hash": "4815a815c04b01e329997bbc1b67e393b6890f7903a54b506fa171048d094f32"
+          },
+          {
+            "slot": 116,
+            "status": "working",
+            "hash": "058ae58f1e62bb1c2c2006f3ae3e0f45d8d7f1c06bca192277f4636346aa174d"
+          },
+          {
+            "slot": 117,
+            "status": "working",
+            "hash": "4eb08cbeae4531b1f8d40f7338fd43cf9575822d0d6fb63e05a4ff0b2a0cf351"
+          },
+          {
+            "slot": 118,
+            "status": "working",
+            "hash": "1142ee6fd15c4b7d201e0a43ec463b3ddbbe53f60e30955305ed87531ee85c15"
+          },
+          {
+            "slot": 119,
+            "status": "working",
+            "hash": "89e3828164720167cd1a81d8049e7bf8ad4512f4a51feae7fef435cc0e18c905"
+          },
+          {
+            "slot": 120,
+            "status": "working",
+            "hash": "9eb6c4b450d464a376adf64c923d866cafe98177e3a787accbcf1efa99d9700f"
+          },
+          {
+            "slot": 121,
+            "status": "review",
+            "hash": "45acb09e8b9259153fcab07d56441f569adb17d6f39bbba1c7f8a5fa2760260b"
+          },
+          {
+            "slot": 121,
+            "status": "delivered",
+            "hash": "1ff5dfb588ca08bf5996303b019bd61046f1529e9cfb72f115cccd416c669ffb"
+          }
+        ],
+        "layout": {
+          "width": 390,
+          "overflow": 0,
+          "broken": [],
+          "dialogs": []
+        }
+      },
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "display": {
+        "width": 390,
+        "height": 844,
+        "lang": "zh-CN",
+        "theme": "light"
+      }
+    },
+    {
+      "key": "week",
+      "width": 390,
+      "height": 844,
+      "dark": true,
+      "english": true,
+      "requests": 456,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "37a97e89c09aa230f3e269768cd9ba64c68ef407bae013714007e5905769b250",
+      "reloaded": true,
+      "inView": 5,
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "display": {
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "theme": "dark"
+      }
+    },
+    {
+      "key": "chapter-2",
+      "width": 390,
+      "height": 844,
+      "dark": false,
+      "english": false,
+      "requests": 1726,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "bc7e3034addb5cb07e8fe841fda5f02ab687c43e89984a6fb297172b7fc7f8f9",
+      "reloaded": true,
+      "inView": 3,
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "display": {
+        "width": 390,
+        "height": 844,
+        "lang": "zh-CN",
+        "theme": "light"
+      },
+      "offlineFiles": 1421,
+      "offlineReload": true
+    },
+    {
+      "key": "chapter-4",
+      "width": 1280,
+      "height": 720,
+      "dark": false,
+      "english": true,
+      "requests": 503,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "fde1fe16833400372c69a9e0d0f5b9fd53c5f9cb2fec3e8c34a598aa6c81745c",
+      "reloaded": true,
+      "inView": 11,
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "display": {
+        "width": 1280,
+        "height": 720,
+        "lang": "en",
+        "theme": "light"
+      }
+    },
+    {
+      "key": "graduation",
+      "width": 390,
+      "height": 844,
+      "dark": false,
+      "english": true,
+      "requests": 501,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "7e6e1c3fbe0a4566eaacefe4ffd1d0823763ce258915193995ee2d282efe4fa8",
+      "reloaded": true,
+      "inView": 2,
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "display": {
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "theme": "light"
+      }
+    },
+    {
+      "key": "star-iron",
+      "width": 1280,
+      "height": 720,
+      "dark": false,
+      "english": false,
+      "requests": 423,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "1e8e7689ebc9273e92701a7b72a41a71b0866b9fbe248112fb1c2289f58a5f7b",
+      "reloaded": true,
+      "inView": 4,
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "display": {
+        "width": 1280,
+        "height": 720,
+        "lang": "zh-CN",
+        "theme": "light"
+      }
+    },
+    {
+      "key": "bridge-sun",
+      "width": 390,
+      "height": 844,
+      "dark": true,
+      "english": false,
+      "requests": 364,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "dbd538d2cbe7fb61fbf2145a20c867612325a0791b84e83ff573b95302bb1d32",
+      "reloaded": true,
+      "settled": "950eb24a8b4946574005f97d3f9ecf8ed8ba08657e0cc5f834b826cfee78ef0d",
+      "score": "9033-8243",
+      "panels": [
+        {
+          "beat": "start",
+          "labels": [
+            {
+              "label": "稳住！",
+              "margin": 5.56,
+              "glyphBox": 7.17
+            },
+            {
+              "label": "看好右边！",
+              "margin": 5.56,
+              "glyphBox": 7.17
+            }
+          ],
+          "text": []
+        },
+        {
+          "beat": "cut",
+          "labels": [
+            {
+              "label": "抽掉两根斜撑",
+              "margin": 16.39,
+              "glyphBox": 14.39
+            }
+          ],
+          "text": [
+            {
+              "label": "DeepSeek",
+              "margin": 1
+            },
+            {
+              "label": "抽掉两根斜撑",
+              "margin": 2.8
+            }
+          ]
+        },
+        {
+          "beat": "receipt",
+          "labels": [
+            {
+              "label": "夺冠",
+              "margin": 6.29,
+              "glyphBox": 7.85
+            }
+          ],
+          "text": []
+        }
+      ],
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "display": {
+        "width": 390,
+        "height": 844,
+        "lang": "zh-CN",
+        "theme": "dark"
+      }
+    },
+    {
+      "key": "bridge-gale",
+      "width": 1280,
+      "height": 720,
+      "dark": true,
+      "english": true,
+      "requests": 364,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "82df904cf172cf79841a57034765e163cc894a6eabf0b9c19c7edfa27829074d",
+      "reloaded": true,
+      "settled": "1dbe53af87b4a2c1760ebcdd1c2a5e4b5284d8db83fd6e1604e5af85c19fbc2e",
+      "score": "7628-7211",
+      "panels": [
+        {
+          "beat": "start",
+          "labels": [
+            {
+              "label": "Steady!",
+              "margin": 7.48,
+              "glyphBox": 9.64
+            },
+            {
+              "label": "Watch the right!",
+              "margin": 7.48,
+              "glyphBox": 9.64
+            }
+          ],
+          "text": []
+        },
+        {
+          "beat": "cut",
+          "labels": [
+            {
+              "label": "Fit crash rails",
+              "margin": 21.56,
+              "glyphBox": 19.56
+            }
+          ],
+          "text": [
+            {
+              "label": "DeepSeek",
+              "margin": 5.7
+            },
+            {
+              "label": "Fit crash rails",
+              "margin": 7.5
+            }
+          ]
+        },
+        {
+          "beat": "receipt",
+          "labels": [
+            {
+              "label": "Champion",
+              "margin": 5.72,
+              "glyphBox": 6.45
+            }
+          ],
+          "text": []
+        }
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "display": {
+        "width": 1280,
+        "height": 720,
+        "lang": "en",
+        "theme": "dark"
+      }
+    },
+    {
+      "key": "soccer-press",
+      "width": 390,
+      "height": 844,
+      "dark": true,
+      "english": true,
+      "requests": 367,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "786010a872bb1865c620c4c415a9d002f3869740a0aaf88209c46c5f16fd8b98",
+      "reloaded": true,
+      "settled": "fe83e3081fcaf20a81d24fc62ef9248ac813f835743c36695c6fc84968761ed8",
+      "score": "2-1",
+      "panels": [
+        {
+          "beat": "start",
+          "labels": [
+            {
+              "label": "Steady!",
+              "margin": 5.56,
+              "glyphBox": 7.17
+            },
+            {
+              "label": "Watch the right!",
+              "margin": 5.56,
+              "glyphBox": 7.17
+            }
+          ],
+          "text": []
+        },
+        {
+          "beat": "cut",
+          "labels": [
+            {
+              "label": "Through ball out wide",
+              "margin": 16.39,
+              "glyphBox": 14.39
+            }
+          ],
+          "text": [
+            {
+              "label": "Mistral-Flash",
+              "margin": 1
+            },
+            {
+              "label": "Through ball out wide",
+              "margin": 2.8
+            }
+          ]
+        },
+        {
+          "beat": "receipt",
+          "labels": [
+            {
+              "label": "Champion",
+              "margin": 3.85,
+              "glyphBox": 5.42
+            }
+          ],
+          "text": []
+        }
+      ],
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "display": {
+        "width": 390,
+        "height": 844,
+        "lang": "en",
+        "theme": "dark"
+      }
+    },
+    {
+      "key": "tron-corner",
+      "width": 1280,
+      "height": 720,
+      "dark": true,
+      "english": false,
+      "requests": 354,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "89029ca753bcac127f85c5ee6bd956013965072b1af172b4975412dc8b91a944",
+      "reloaded": true,
+      "settled": "2fd8ca64cd4871dd836002fd9cb0cd2383f595d0cf0c8d6064e698d5c0966de0",
+      "score": "109-98",
+      "panels": [
+        {
+          "beat": "start",
+          "labels": [
+            {
+              "label": "稳住！",
+              "margin": 7.48,
+              "glyphBox": 9.64
+            },
+            {
+              "label": "看好右边！",
+              "margin": 7.48,
+              "glyphBox": 9.64
+            }
+          ],
+          "text": []
+        },
+        {
+          "beat": "cut",
+          "labels": [
+            {
+              "label": "边角吃残局",
+              "margin": 55,
+              "glyphBox": 55
+            }
+          ],
+          "text": [
+            {
+              "label": "DeepSeek",
+              "margin": 5.7
+            },
+            {
+              "label": "边角吃残局",
+              "margin": 7.5
+            }
+          ]
+        },
+        {
+          "beat": "receipt",
+          "labels": [
+            {
+              "label": "夺冠",
+              "margin": 70.67,
+              "glyphBox": 72.39
+            }
+          ],
+          "text": []
+        }
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "display": {
+        "width": 1280,
+        "height": 720,
+        "lang": "zh-CN",
+        "theme": "dark"
+      }
+    },
+    {
+      "key": "tactics-swap",
+      "width": 390,
+      "height": 844,
+      "dark": false,
+      "english": false,
+      "requests": 365,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "44117f6ae63c5aead35ee46b1d9b1578137dc16c6f1d16e717440b0b5666218c",
+      "reloaded": true,
+      "settled": "88c7fa77dcff761b79248147c6a6d946ba1c957673d55dd653732d10f5679829",
+      "score": "1-0",
+      "panels": [
+        {
+          "beat": "start",
+          "labels": [
+            {
+              "label": "稳住！",
+              "margin": 5.56,
+              "glyphBox": 7.17
+            },
+            {
+              "label": "看好右边！",
+              "margin": 5.56,
+              "glyphBox": 7.17
+            }
+          ],
+          "text": []
+        },
+        {
+          "beat": "cut",
+          "labels": [
+            {
+              "label": "主帅先锋换位",
+              "margin": 16.39,
+              "glyphBox": 14.39
+            }
+          ],
+          "text": [
+            {
+              "label": "DeepSeek",
+              "margin": 1
+            },
+            {
+              "label": "主帅先锋换位",
+              "margin": 2.8
+            }
+          ]
+        },
+        {
+          "beat": "receipt",
+          "labels": [
+            {
+              "label": "夺冠",
+              "margin": 10.48,
+              "glyphBox": 12.04
+            }
+          ],
+          "text": []
+        }
+      ],
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "display": {
+        "width": 390,
+        "height": 844,
+        "lang": "zh-CN",
+        "theme": "light"
+      }
+    },
+    {
+      "key": "boss-partners",
+      "width": 1280,
+      "height": 720,
+      "dark": false,
+      "english": true,
+      "requests": 469,
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "imported": "ad524674751645f2500ca5643f605f3707574a3b9d34702ca6441eb5c85555bf",
+      "reloaded": true,
+      "settled": "5fea185ee920db55775331edf7aab459112d6d1e84759011a07146b67b454052",
+      "score": "500-0",
+      "panels": [
+        {
+          "beat": "start",
+          "labels": [
+            {
+              "label": "Steady!",
+              "margin": 13.11,
+              "glyphBox": 16.66
+            },
+            {
+              "label": "Watch the right!",
+              "margin": 13.11,
+              "glyphBox": 16.66
+            }
+          ],
+          "text": []
+        },
+        {
+          "beat": "cut",
+          "labels": [
+            {
+              "label": "Linked strike",
+              "margin": 55.28,
+              "glyphBox": 53.28
+            }
+          ],
+          "text": [
+            {
+              "label": "Qwen",
+              "margin": 1.95
+            },
+            {
+              "label": "Linked strike",
+              "margin": 3.75
+            }
+          ]
+        },
+        {
+          "beat": "receipt",
+          "labels": [
+            {
+              "label": "Cleared",
+              "margin": 10.99,
+              "glyphBox": 13.8
+            }
+          ],
+          "text": []
+        }
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "display": {
+        "width": 1280,
+        "height": 720,
+        "lang": "en",
+        "theme": "light"
+      }
+    }
+  ]
+}

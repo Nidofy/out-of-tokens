@@ -1,0 +1,154 @@
+{
+  "product": "714076bb594403ab9cc59423026a47bd8dc91d52",
+  "engine": "0.20.0",
+  "content": "m7-seasons",
+  "key": "oot-alpha-75df90659dcc",
+  "zipSHA256": "ecac63c309b3c7bc1660698bc3c633891655798370856ff2927645bb800acfeb",
+  "zipBytes": 40807815,
+  "webHash": "13213ad4a9fc5cc7cd079450b7e72ba23c1d7b2e61338ee32492e0a1375aa59e",
+  "webFiles": 1423,
+  "entries": 1601,
+  "expandedBytes": 47835482,
+  "budget": {
+    "core": 5974879,
+    "largestWarm": 4449349,
+    "eligibleWarm": 11761215,
+    "full": 46004208,
+    "cached": 1421,
+    "ui5Files": 653,
+    "ui5Bytes": 12023863,
+    "visiblePureBlackPixels": 0
+  },
+  "hashes": {
+    "vinylByDrop": {
+      "work-7": "88b186a170c31bce4a6597b9adda68dbf643c68da5d791c08f43dc76a4f973a5",
+      "no pin": "e192f14cb3f297b575c1481a8a522f4238048c827fd13a2bff9087dc91bc92b3",
+      "work-3": "0aecb7d50a77af3bae9328d798f95322cf735714a374192673516a2f8a916927"
+    },
+    "wardrobeHash": "6cf625ae563f07c1529a1e0b58717b5abc6cbee348d1bf32582a6a518d802326",
+    "themeHash": "46546d5b01f0896c881e26f862faf0972bfc3084b0a124aebbd5bad0fae696f1",
+    "hoverHash": "fde1fe16833400372c69a9e0d0f5b9fd53c5f9cb2fec3e8c34a598aa6c81745c"
+  },
+  "posters": {
+    "zh": "1509ba2febef00221c8f25d8ebd35caefa46118d9251cdbd72b678a61b0fbeb4",
+    "en": "af1b895a25f7d18627d5af3f905e3ede2e218eb2d8a1b25aa7e3e8e891b68411"
+  },
+  "channels": {
+    "chrome": {
+      "browser": "159.0.8154.113",
+      "ui5": 10,
+      "matrix": 90,
+      "ui402": 34,
+      "ui5Requests": 1232,
+      "matrixRequests": 10894,
+      "ui402Requests": 4759,
+      "firstBytes": 10258211,
+      "samples": 15,
+      "reloads": 19,
+      "commands": 76,
+      "settled": 6,
+      "packageRequests": 9489,
+      "importRequests": 16224,
+      "sources": 65,
+      "imports": 130,
+      "live": 4,
+      "failedRequests": 0,
+      "consoleErrors": 0,
+      "cspViolations": 0,
+      "touchExports": 6,
+      "panels": [
+        {
+          "rows": 24,
+          "widths": [
+            390,
+            1280
+          ],
+          "labels": 96,
+          "ribbon": 48,
+          "canvasMin": 3.85,
+          "ribbonMin": 1
+        },
+        {
+          "rows": 156,
+          "widths": [
+            320,
+            360,
+            390,
+            540,
+            541,
+            560,
+            568,
+            667,
+            768,
+            840,
+            841,
+            844,
+            1280
+          ],
+          "labels": 624,
+          "ribbon": 312,
+          "canvasMin": 2.26,
+          "ribbonMin": 1
+        }
+      ]
+    },
+    "msedge": {
+      "browser": "159.0.4402.78",
+      "ui5": 10,
+      "matrix": 90,
+      "ui402": 34,
+      "ui5Requests": 1201,
+      "matrixRequests": 10896,
+      "ui402Requests": 4734,
+      "firstBytes": 9596299,
+      "samples": 15,
+      "reloads": 19,
+      "commands": 76,
+      "settled": 6,
+      "packageRequests": 9492,
+      "importRequests": 16214,
+      "sources": 65,
+      "imports": 130,
+      "live": 4,
+      "failedRequests": 0,
+      "consoleErrors": 0,
+      "cspViolations": 0,
+      "touchExports": 6,
+      "panels": [
+        {
+          "rows": 24,
+          "widths": [
+            390,
+            1280
+          ],
+          "labels": 96,
+          "ribbon": 48,
+          "canvasMin": 3.85,
+          "ribbonMin": 1
+        },
+        {
+          "rows": 156,
+          "widths": [
+            320,
+            360,
+            390,
+            540,
+            541,
+            560,
+            568,
+            667,
+            768,
+            840,
+            841,
+            844,
+            1280
+          ],
+          "labels": 624,
+          "ribbon": 312,
+          "canvasMin": 2.26,
+          "ribbonMin": 1
+        }
+      ]
+    }
+  }
+}

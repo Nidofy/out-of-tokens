@@ -1,0 +1,29 @@
+{
+  "url": "http://127.0.0.1:4200/",
+  "checks": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "bytes": 992,
+      "sha256": "5573d25d734442865a4c1811a1aeaf9a53a5c69c38d9edb6931edd3b0ae3aa43"
+    },
+    {
+      "file": "offline-assets.json",
+      "status": 200,
+      "bytes": 442839,
+      "sha256": "3c70896295bd3f0eebca5287e9dc4d8414af473aeb52b1b28a9834eca81bf096"
+    },
+    {
+      "file": "sw.js",
+      "status": 200,
+      "bytes": 116663,
+      "sha256": "9913c4c4a244a145b9276d60eae1fc94c8d46679841efbd009be3c278355f3cf"
+    },
+    {
+      "file": "art/ui5/catalog.json",
+      "status": 200,
+      "bytes": 470109,
+      "sha256": "3573b8ea9501d62af7bf8ee4ff5fe54f9863a8c5f624ee6c420eb02861b6adb3"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "slot": 140,
+  "closeSlot": 145,
+  "bid": {
+    "type": "city",
+    "action": "submit-bid",
+    "tenderId": "city:1:8",
+    "expectedVersion": 3,
+    "pricePermille": 1000
+  },
+  "before": "37a97e89c09aa230f3e269768cd9ba64c68ef407bae013714007e5905769b250",
+  "after": "c4db4023b3a9c59941dadd85056358129b8495ab38433d51dcc33fb6262a62c6",
+  "status": "submitted",
+  "reload": true
+}

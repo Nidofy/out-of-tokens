@@ -1,0 +1,176 @@
+{
+  "product": "714076bb594403ab9cc59423026a47bd8dc91d52",
+  "engine": "0.20.0",
+  "cacheKey": "oot-alpha-75df90659dcc",
+  "engineering": {
+    "maxWorkers": 4,
+    "pnpmCheck": {
+      "files": 123,
+      "tests": 1134
+    },
+    "focused": {
+      "files": 4,
+      "tests": 51
+    }
+  },
+  "inheritance": {
+    "count": 65,
+    "digest": "47c82131406f25be77ff816ad142ba65d6a2c4e215f6031126eb85736bcad65a",
+    "browsers": {
+      "chromium": {
+        "version": "151.0.7922.34",
+        "matched": 65,
+        "autoUnchanged": 65,
+        "occupiedRejected": 65,
+        "digest": "47c82131406f25be77ff816ad142ba65d6a2c4e215f6031126eb85736bcad65a"
+      },
+      "webkit": {
+        "version": "26.5",
+        "matched": 65,
+        "autoUnchanged": 65,
+        "occupiedRejected": 65,
+        "digest": "47c82131406f25be77ff816ad142ba65d6a2c4e215f6031126eb85736bcad65a"
+      }
+    },
+    "bySource": {
+      "0.16.0": 5,
+      "0.16.4": 5,
+      "0.17.1": 2,
+      "0.17.5": 2,
+      "0.18.0": 5,
+      "0.18.5": 2,
+      "0.19.0": 22,
+      "0.19.1": 22
+    },
+    "continued": 65,
+    "continuationDigest": "75f8a550cf1ee11dcd702d9210b60b9ec35e9b0a21058afb0ed1b216ae76eec6",
+    "timeoutMs": 15000,
+    "slowest": {
+      "engine": "webkit",
+      "name": "0.19.0/champions-26",
+      "prepareMs": 11276,
+      "confirmMs": 83
+    },
+    "maxBytes": 6337241,
+    "maxReceipts": 1664
+  },
+  "traces": [
+    {
+      "command": "node scripts/m7/verify-traces.mjs --pre-balance",
+      "fixture": "trace-candidate.json",
+      "reference": "2c165e689efd46ad21722af745cc1f13dc9ff8bc",
+      "implementation": "candidate",
+      "commandHash": "7f002876ffda67443902ba4f3b49a770befdd97023f7b1d94f9edef728b77196",
+      "node": {
+        "version": "v24.16.0",
+        "trajectories": 1056,
+        "commands": 48524,
+        "digest": "3f6c14c91651c6428da2bd765039a83851a6daed56e8cf0bc96b3de90a072a8a",
+        "stateHashDiff": 0
+      },
+      "chromium": {
+        "version": "151.0.7922.34",
+        "trajectories": 1056,
+        "commands": 48524,
+        "digest": "3f6c14c91651c6428da2bd765039a83851a6daed56e8cf0bc96b3de90a072a8a",
+        "stateHashDiff": 0
+      },
+      "webkit": {
+        "version": "26.5",
+        "trajectories": 1056,
+        "commands": 48524,
+        "digest": "3f6c14c91651c6428da2bd765039a83851a6daed56e8cf0bc96b3de90a072a8a",
+        "stateHashDiff": 0
+      }
+    },
+    {
+      "command": "node scripts/m7/verify-traces.mjs",
+      "fixture": "trace-tuned-candidate.json",
+      "reference": "7b55e5411a0422f6b8ac1d6eed188a9ad20b1026",
+      "implementation": "candidate",
+      "commandHash": "6fbc854168411c3ec820fe1fdc84272866f6ff3e3a2b7867f20d448cc829bc77",
+      "node": {
+        "version": "v24.16.0",
+        "trajectories": 1063,
+        "commands": 63684,
+        "digest": "d53eec7ab741524b30273542c80a8781b1c0c5eb4a050691fb29808ecb2f658d",
+        "stateHashDiff": 0
+      },
+      "chromium": {
+        "version": "151.0.7922.34",
+        "trajectories": 1063,
+        "commands": 63684,
+        "digest": "d53eec7ab741524b30273542c80a8781b1c0c5eb4a050691fb29808ecb2f658d",
+        "stateHashDiff": 0
+      },
+      "webkit": {
+        "version": "26.5",
+        "trajectories": 1063,
+        "commands": 63684,
+        "digest": "d53eec7ab741524b30273542c80a8781b1c0c5eb4a050691fb29808ecb2f658d",
+        "stateHashDiff": 0
+      }
+    },
+    {
+      "command": "node scripts/m7/verify-traces.mjs --public",
+      "fixture": "trace-tuned-public.json",
+      "reference": "7b55e5411a0422f6b8ac1d6eed188a9ad20b1026",
+      "implementation": "public",
+      "commandHash": "6fbc854168411c3ec820fe1fdc84272866f6ff3e3a2b7867f20d448cc829bc77",
+      "node": {
+        "version": "v24.16.0",
+        "trajectories": 1063,
+        "commands": 63684,
+        "digest": "d53eec7ab741524b30273542c80a8781b1c0c5eb4a050691fb29808ecb2f658d",
+        "stateHashDiff": 0
+      },
+      "chromium": {
+        "version": "151.0.7922.34",
+        "trajectories": 1063,
+        "commands": 63684,
+        "digest": "d53eec7ab741524b30273542c80a8781b1c0c5eb4a050691fb29808ecb2f658d",
+        "stateHashDiff": 0
+      },
+      "webkit": {
+        "version": "26.5",
+        "trajectories": 1063,
+        "commands": 63684,
+        "digest": "d53eec7ab741524b30273542c80a8781b1c0c5eb4a050691fb29808ecb2f658d",
+        "stateHashDiff": 0
+      }
+    }
+  ],
+  "additional": {
+    "checks": [
+      "vectors",
+      "metro/fixtures",
+      "verify-start",
+      "native-samples",
+      "verify-projections",
+      "work-parity",
+      "replay-example all",
+      "verify-economy",
+      "verify-balance --archived",
+      "verify-performance"
+    ],
+    "projectionDigest": "c0f05d3398557eb809d00697858ff7d4a156379406c2055cec618bab8396fbf0",
+    "archivedBalance": {
+      "engineVersion": "0.20.0",
+      "replayed": 0,
+      "archives": 23,
+      "digest": "a91d2badbfe0d7657bdc1bddd9c6f1b79ea41f0a90678283e0b8c829e4118d6c"
+    },
+    "launcher": {
+      "files": 1423,
+      "legacySources": 8,
+      "rejected": 4,
+      "live": "http://127.0.0.1:4200/"
+    },
+    "replayedBalance": {
+      "engineVersion": "0.20.0",
+      "replayed": 19,
+      "archives": 23,
+      "digest": "a91d2badbfe0d7657bdc1bddd9c6f1b79ea41f0a90678283e0b8c829e4118d6c"
+    }
+  }
+}

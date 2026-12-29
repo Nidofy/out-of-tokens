@@ -1,0 +1,330 @@
+{
+  "suite": "UI-5.0-Commercial-Gate",
+  "channel": "chrome",
+  "engineVersion": "0.20.0",
+  "key": "oot-alpha-75df90659dcc",
+  "coreBytes": 5974879,
+  "largestWarmBytes": 4449349,
+  "viewportsCovered": [
+    [
+      320,
+      568
+    ],
+    [
+      360,
+      640
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      560,
+      800
+    ],
+    [
+      568,
+      320
+    ],
+    [
+      667,
+      375
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      1280,
+      720
+    ]
+  ],
+  "matrix": false,
+  "cases": [
+    {
+      "name": "01-nine-viewports-hud-dock-ring",
+      "ok": true,
+      "checks": {
+        "sweepCount": 9,
+        "goldContrast": 16.86,
+        "hasLocate": 0
+      },
+      "viewport": null,
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 120
+    },
+    {
+      "name": "02-partner-profile-subtabs-latch-touch-wardrobe",
+      "ok": true,
+      "checks": {
+        "portraitChecks": [
+          {
+            "vp": [
+              320,
+              568
+            ],
+            "hits": 180
+          },
+          {
+            "vp": [
+              360,
+              640
+            ],
+            "hits": 180
+          },
+          {
+            "vp": [
+              390,
+              844
+            ],
+            "hits": 180
+          },
+          {
+            "vp": [
+              560,
+              800
+            ],
+            "hits": 180
+          },
+          {
+            "vp": [
+              768,
+              1024
+            ],
+            "hits": 180
+          }
+        ]
+      },
+      "viewport": null,
+      "wardrobeHash": "6cf625ae563f07c1529a1e0b58717b5abc6cbee348d1bf32582a6a518d802326",
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 169
+    },
+    {
+      "name": "03-event-theater-contrast-tooltip-tone",
+      "ok": true,
+      "checks": {
+        "toneAndContrast": [
+          {
+            "text": "速度 ×0.8 · 缺陷 -1",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          },
+          {
+            "text": "速度 ×1.1 · 质量 -7",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          }
+        ],
+        "bladeHits": 90
+      },
+      "viewport": null,
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 90
+    },
+    {
+      "name": "04-defense-short-landscapes-and-reasons",
+      "ok": true,
+      "checks": {
+        "defenseChecks": [
+          {
+            "vp": [
+              568,
+              320
+            ],
+            "previewNote": "A speaker is busy. Choose an available partner o"
+          },
+          {
+            "vp": [
+              667,
+              375
+            ],
+            "previewNote": "A speaker is busy. Choose an available partner o"
+          },
+          {
+            "vp": [
+              320,
+              568
+            ],
+            "previewNote": "A speaker is busy. Choose an available partner o"
+          },
+          {
+            "vp": [
+              844,
+              390
+            ],
+            "previewNote": "A speaker is busy. Choose an available partner o"
+          }
+        ]
+      },
+      "viewport": null,
+      "layout": {
+        "width": 844,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 111
+    },
+    {
+      "name": "05-scope-esc-focus-and-drawer-inspect",
+      "ok": true,
+      "checks": {
+        "restored": true
+      },
+      "viewport": null,
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 110
+    },
+    {
+      "name": "06-office-constellation-metro-seal",
+      "ok": true,
+      "checks": {
+        "firstScreenFurn": 11,
+        "metroMobile": {
+          "smokeHidden": true,
+          "gapToScout": 20.2
+        }
+      },
+      "viewport": null,
+      "themeHash": "46546d5b01f0896c881e26f862faf0972bfc3084b0a124aebbd5bad0fae696f1",
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 137
+    },
+    {
+      "name": "07-ui5-drag-jukebox-poster-english-lexical",
+      "ok": true,
+      "checks": {
+        "rockerToggled": "worker->reviewer",
+        "posterFilename": "out-of-tokens-studio-day53.png"
+      },
+      "viewport": null,
+      "hoverHash": "fde1fe16833400372c69a9e0d0f5b9fd53c5f9cb2fec3e8c34a598aa6c81745c",
+      "dropCommands": [],
+      "vinylHash": "e192f14cb3f297b575c1481a8a522f4238048c827fd13a2bff9087dc91bc92b3",
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 185
+    },
+    {
+      "name": "08-title-screen-zero-neighbor-leak",
+      "ok": true,
+      "checks": {
+        "buttons": 5,
+        "leakedNeighbors": 0
+      },
+      "viewport": null,
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 85
+    },
+    {
+      "name": "09-arena-live-dango-clash-and-poster",
+      "ok": true,
+      "checks": {
+        "liveClashVerified": true
+      },
+      "viewport": null,
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 137
+    },
+    {
+      "name": "10-arena-still-instant-strip-and-threshold-seal",
+      "ok": true,
+      "checks": {
+        "sealText": "59.62"
+      },
+      "viewport": null,
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 88
+    }
+  ],
+  "browser": "159.0.8154.113"
+}

@@ -1,0 +1,112 @@
+{
+  "reference": "5e7031d65ebe25cb2a89d34f0517a172fa8beb97",
+  "zipSHA256": "ecac63c309b3c7bc1660698bc3c633891655798370856ff2927645bb800acfeb",
+  "examples": 15,
+  "steps": 4385,
+  "stateHashDiff": 0,
+  "eventDiff": 0,
+  "results": [
+    {
+      "file": "examples/chapter-2.json",
+      "commands": 206,
+      "stateHash": "bc7e3034addb5cb07e8fe841fda5f02ab687c43e89984a6fb297172b7fc7f8f9",
+      "digest": "542501127d12fe5c15114f9994c5ddf3c786ab39e09f4cdce4c3c28c25642c5e"
+    },
+    {
+      "file": "examples/chapter-4.json",
+      "commands": 716,
+      "stateHash": "fde1fe16833400372c69a9e0d0f5b9fd53c5f9cb2fec3e8c34a598aa6c81745c",
+      "digest": "17e93cee54beacdda8fd3dd48cbe5f940363ee16ae01265c538f92eb1a6fbcd0"
+    },
+    {
+      "file": "examples/graduation.json",
+      "commands": 777,
+      "stateHash": "7e6e1c3fbe0a4566eaacefe4ffd1d0823763ce258915193995ee2d282efe4fa8",
+      "digest": "fc3e7ace21b7c76a226cefd2093b59251571e5e47638bb6181a0a356603acc19"
+    },
+    {
+      "file": "examples/star-iron.json",
+      "commands": 777,
+      "stateHash": "1e8e7689ebc9273e92701a7b72a41a71b0866b9fbe248112fb1c2289f58a5f7b",
+      "digest": "8171184065f472466162ad3a1e22a184b2e26f165017810d9aa1e6be41b1df02"
+    },
+    {
+      "file": "examples/bridge-sun.json",
+      "commands": 51,
+      "stateHash": "dbd538d2cbe7fb61fbf2145a20c867612325a0791b84e83ff573b95302bb1d32",
+      "move": "strip",
+      "settled": "950eb24a8b4946574005f97d3f9ecf8ed8ba08657e0cc5f834b826cfee78ef0d",
+      "digest": "d980bdf10986fe6398d408f8a9eda2fb6bf829df1ef319b5ac7403a62b5a6433"
+    },
+    {
+      "file": "examples/bridge-gale.json",
+      "commands": 51,
+      "stateHash": "82df904cf172cf79841a57034765e163cc894a6eabf0b9c19c7edfa27829074d",
+      "move": "guard",
+      "settled": "1dbe53af87b4a2c1760ebcdd1c2a5e4b5284d8db83fd6e1604e5af85c19fbc2e",
+      "digest": "cd3fcf7f5db6cb5de2756e41f5eeb2711525a1dc672157cbdd21035b28498183"
+    },
+    {
+      "file": "examples/soccer-press.json",
+      "commands": 51,
+      "stateHash": "786010a872bb1865c620c4c415a9d002f3869740a0aaf88209c46c5f16fd8b98",
+      "move": "wing",
+      "settled": "fe83e3081fcaf20a81d24fc62ef9248ac813f835743c36695c6fc84968761ed8",
+      "digest": "56511918df1f4eed0b9dad1b188d0d500168fb3ed9f92f90c0fbe891e71248da"
+    },
+    {
+      "file": "examples/tron-corner.json",
+      "commands": 51,
+      "stateHash": "89029ca753bcac127f85c5ee6bd956013965072b1af172b4975412dc8b91a944",
+      "move": "edge",
+      "settled": "2fd8ca64cd4871dd836002fd9cb0cd2383f595d0cf0c8d6064e698d5c0966de0",
+      "digest": "e11d4f5dec44709bc716d4aae0520ba37e81d34f34dfd318fbd6a191eb7614d6"
+    },
+    {
+      "file": "examples/tactics-swap.json",
+      "commands": 51,
+      "stateHash": "44117f6ae63c5aead35ee46b1d9b1578137dc16c6f1d16e717440b0b5666218c",
+      "move": "switch",
+      "settled": "88c7fa77dcff761b79248147c6a6d946ba1c957673d55dd653732d10f5679829",
+      "digest": "ef433b66ef981dc6171af176fd060eefd880120e5272a5d9eb73fd4301a9be20"
+    },
+    {
+      "file": "examples/boss-partners.json",
+      "commands": 325,
+      "stateHash": "ad524674751645f2500ca5643f605f3707574a3b9d34702ca6441eb5c85555bf",
+      "move": "combo",
+      "settled": "5fea185ee920db55775331edf7aab459112d6d1e84759011a07146b67b454052",
+      "digest": "6b9e7360d1c618b553970d58113272fe0e7dfca6c90fa5bb9515c8266f1b000c"
+    },
+    {
+      "file": "examples/book-a.json",
+      "commands": 207,
+      "stateHash": "4644fc927a157501af09400e94054f1c569f53592b328e7048ad91080ce31790",
+      "digest": "9b3d93d2803039141d0db5df6347c5e69cdb04c1bc648eb2e184b420b199a03d"
+    },
+    {
+      "file": "examples/book-b.json",
+      "commands": 207,
+      "stateHash": "b94f9c5468e618fcf7237cefc69b8c986afe1324d39519c1c2762e1758e5f349",
+      "digest": "6600bb1a819041e03b30b764663e3f6275b4750a76704076016f0c9ba012fc27"
+    },
+    {
+      "file": "examples/rescue-loop.json",
+      "commands": 224,
+      "stateHash": "33fd313f5ad32dd9e1be71d87881f75ad539727b0401abc2d7fe4164e8b23596",
+      "digest": "6c1269f969a7cce74306a803393382e37783db9c6f27f32cbdfd75dcf4f8252f"
+    },
+    {
+      "file": "examples/rescue-retry.json",
+      "commands": 248,
+      "stateHash": "d9b866bf016392b68528e656fdf5424dc3ead0ba185cb68107d2b6916c978074",
+      "digest": "fb98ab1c2c10a9a5ecad1b1ef2853c414a918958afb784ad169d5eacfa853f83"
+    },
+    {
+      "file": "examples/week.json",
+      "commands": 437,
+      "stateHash": "37a97e89c09aa230f3e269768cd9ba64c68ef407bae013714007e5905769b250",
+      "digest": "acd45064b1c5f9542c4f1622a7ccf769ede6f5d9598bdead50443d84c10122a8"
+    }
+  ]
+}

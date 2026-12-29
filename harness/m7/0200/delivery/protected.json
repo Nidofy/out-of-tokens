@@ -1,0 +1,42 @@
+{
+  "fields": [
+    "relativePath",
+    "bytes",
+    "sha256",
+    "mtimeMs"
+  ],
+  "inventorySHA256": "978c574f0a654ee327d0fc9d473df9841f51b12d0c2f338bc78cfb6524bd851d",
+  "groups": {
+    "0.17.0": {
+      "files": 1066,
+      "bytes": 52301853,
+      "sha256": "93cd3a962be31ab01a25e64d37848bfdc8e7526b69de0dd4d1b49af0906f7f49",
+      "differences": 0
+    },
+    "0.17.1": {
+      "files": 534,
+      "bytes": 34056277,
+      "sha256": "1990f6cbe3224c3e66339ce708f30a3a53223891bc3fd019896499a22abc2ed6",
+      "differences": 0
+    },
+    "0.19.0": {
+      "files": 947,
+      "bytes": 61852013,
+      "sha256": "a6d3ad29a11d91edbff357d9cd61c1b345ada316c32479688e96eff9d3864613",
+      "differences": 0
+    },
+    "0.19.1": {
+      "files": 949,
+      "bytes": 62450352,
+      "sha256": "0384981e74101387f853f80dc81bdc56685fdbb09beb035d863e456300d74965",
+      "differences": 0
+    },
+    "untracked": {
+      "files": 3,
+      "bytes": 999698,
+      "sha256": "c8b5542d3b9815746311258ac01945e4507b4ec5aa7291adc9819cdab6157ca3",
+      "differences": 0
+    }
+  },
+  "trackedHistoricalChanges": 0
+}
