@@ -118,11 +118,17 @@ export function applyV2(c:Content,snap:MigrationSnapshot):State {
         // Native seasons already have their own career, invitations, equipment
         // and per-week locks. Running familyCarry would replace the entire gallery.
         const inherited=structuredClone(v.fullState!),campaign=inherited.campaign!;
-        need(campaign.career&&campaign.duty&&campaign.runRosterIds&&campaign.office&&
-            !campaign.wardrobe&&!campaign.wardrobeProgress);
+        need(campaign.career&&campaign.duty&&campaign.runRosterIds&&campaign.office);
         inherited.engineVersion=s.engineVersion;
-        campaign.wardrobe=initialWardrobe(campaign);
-        if(v.wardrobeProgress)campaign.wardrobeProgress={...v.wardrobeProgress};
+        if(v.sourceEngine==='0.20.0'){
+            // Full native snapshots already contain the equipped wardrobe and
+            // its earned flags. A second transport overlay would be ambiguous.
+            need(campaign.wardrobe&&v.wardrobeProgress===undefined);
+        }else{
+            need(!campaign.wardrobe&&!campaign.wardrobeProgress);
+            campaign.wardrobe=initialWardrobe(campaign);
+            if(v.wardrobeProgress)campaign.wardrobeProgress={...v.wardrobeProgress};
+        }
         return inherited;
     }
     if(v.fullState)return carryCampaign(c,s,v.fullState,v.memory);

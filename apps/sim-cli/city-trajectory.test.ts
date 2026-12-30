@@ -23,11 +23,11 @@ const expected=JSON.parse(readFileSync(new URL('../../harness/m6/R10/df87a9f/pre
 test('A02 same-version save roundtrip, reject previous and development engines',()=>{
     const s=createInitialState(c,41), text=save(c,41,[],s);
     expect(restore(c,text).state).toEqual(s);
-    for(const engineVersion of ['0.16.0','0.16.4','0.17.0-dev.r10','0.17.0','0.17.1','0.17.5','0.18.0','0.18.5','0.19.0','0.19.1']) {
+    for(const engineVersion of ['0.16.0','0.16.4','0.17.0-dev.r10','0.17.0','0.17.1','0.17.5','0.18.0','0.18.5','0.19.0','0.19.1','0.20.0']) {
         const legacy=JSON.stringify({...JSON.parse(text),engineVersion});
         expect(()=>restore(c,legacy)).toThrow('INCOMPATIBLE_SAVE');
     }
-    expect(engineVersion).toBe('0.20.0');
+    expect(engineVersion).toBe('0.20.1');
 });
 
 test('A01 unchanged complete campaign and rule fingerprints',()=>{

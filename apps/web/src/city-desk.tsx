@@ -49,6 +49,7 @@ const labels:Record<string,Pair>={
     'pressure-scope':['范围易变','Scope risk'],'pressure-deadline':['工期紧张','Tight deadline'],
     'pressure-budget':['预算收紧','Budget pressure'],'pressure-compliance':['合规优先','Compliance'],
     MaintenanceStarted:['承接外区维护','Maintenance started'],MaintenanceIncome:['维护回款','Maintenance income'],
+    StudioSubcontracted:['提前分包','Shared overflow'],
     StudioDelayed:['未按期完成','Missed deadline'],StudioDelivered:['按时交付','Delivered on time'],
     OpportunityExpired:['后续机会逾期','Follow-up expired'],DirectWithdrawn:['直签撤回','Invite withdrawn'],
     neutral:['市场平稳','Steady demand'],unpublished:['负载未公布','Workload unpublished'],

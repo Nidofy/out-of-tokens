@@ -22,7 +22,7 @@ export function meters(c:Content,start:State){
     const roles:Record<string,ReturnType<typeof role>>={};
     const chapters:Record<number,number>={[start.campaign!.chapter]:start.absoluteSlot};
     const scouts:Scout[]=[],lossPairs:Pair[]=[],events:[number,string,string][]=[];
-    const delays=(start.campaign!.city?.history??[]).filter(x=>x.kind==='StudioDelayed');
+    const delays=(start.campaign!.city?.history??[]).filter(x=>x.kind==='StudioDelayed'||x.kind==='StudioSubcontracted');
     const completed:{slot:number;id:string;kind:'city'|'fallback'|'project'|'ordinary'}[]=[];
     const attempts=new Map<string,number>(),ordinary:number[]=[],deliveries:number[]=[];
     let consecutive=0,stops=0,crises=0,overtime=0;
@@ -80,7 +80,7 @@ export function meters(c:Content,start:State){
             }
         }
         for(const x of changes){
-            if(x.kind==='StudioDelayed')delays.push(x);
+            if(x.kind==='StudioDelayed'||x.kind==='StudioSubcontracted')delays.push(x);
             if(x.tenderId)events.push([x.slot,x.kind,x.tenderId]);
             if(x.kind!=='BidEvaluated'||!x.tenderId)continue;
             const t=city!.tenders[x.tenderId]!;

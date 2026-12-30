@@ -1,8 +1,9 @@
-// UI 5.0 (Engine 0.20.0) browser acceptance suite
+// UI 5.0 (Engine 0.20.1) browser acceptance suite
 // Run from worktree root after `pnpm build`:
 //   $env:M7_CHANNEL='chrome'; node scripts/ui5/verify-ui5-browser.mjs
 //   $env:M7_CHANNEL='msedge'; node scripts/ui5/verify-ui5-browser.mjs
 import assert from 'node:assert/strict';
+import {fittingCase,spatialCase} from './closure-cases.mjs';
 import {join} from 'node:path';
 import {
  browserLab,
@@ -94,23 +95,11 @@ edge.send({type: 'choose', index: 0});
 edge.send(advance);
 
 // Rich research fixture so `bluewhale.r1` can be unlocked & switched cleanly
-const researchReady = game(seed, late.log);
-for (let step = 0; step < 8 && researchReady.state.campaign.research < 18; step++) {
- if (researchReady.state.pendingChoice) {
-  researchReady.send({type: 'choose', index: 0});
- }
- if (researchReady.state.campaign.scene !== 'library') {
-  researchReady.send({type: 'campaign', action: 'visit', id: 'library'});
- }
- const idleActor = researchReady.state.actors.find(a => !a.busy && a.energy >= 20);
- if (idleActor) {
-  researchReady.send({type: 'campaign', action: 'study', id: idleActor.id});
- }
- researchReady.send(advance);
-}
-if (researchReady.state.campaign.scene !== 'workshop') {
- researchReady.send({type: 'campaign', action: 'visit', id: 'workshop'});
-}
+const unlockIndex = late.log.findIndex(cmd => cmd.action === 'unlock' && cmd.id === 'bluewhale.r1');
+assert.ok(unlockIndex > 0);
+const researchReady = game(seed, late.log.slice(0, unlockIndex));
+assert.ok(!researchReady.state.campaign.unlocked.includes('bluewhale.r1') && researchReady.state.campaign.research >= 10);
+if (researchReady.state.campaign.scene !== 'workshop') researchReady.send({type:'campaign',action:'visit',id:'workshop'});
 
 const settle = async p => {
  await p.evaluate(() => document.fonts.ready);
@@ -259,7 +248,7 @@ const selected = process.env.M7_VIEWPORT;
 const sizes = matrix ? NINE_VIEWPORTS.filter(v => !selected || v.join('x') === selected) : [null];
 assert.ok(sizes.length);
 const report = {
- suite: 'UI-5.0-Commercial-Gate',
+ suite: 'UI-5.0.1-Commercial-Gate',
  channel,
  engineVersion,
  key: manifest.key,
@@ -364,10 +353,24 @@ await browserLab(async lab => {
     return {
      hudVsLeftOverlap: Math.round(inter(hud, leftStack)),
      dockVsAdvOverlap: Math.round(inter(dockEl, advEl)),
-     splitResources
+     splitResources,
+     dockRows:[...document.querySelectorAll('.studio-dock button')].filter(b=>b.offsetWidth).map(b=>{
+      const r=b.getBoundingClientRect(),labels=[],walker=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);
+      for(let node;node=walker.nextNode();){
+       if(!node.textContent.trim()||node.parentElement.closest('svg'))continue;
+       const range=document.createRange();range.selectNodeContents(node);
+       labels.push(...[...range.getClientRects()].filter(t=>t.width&&t.height).map(t=>Math.round(t.top+t.height/2)));
+      }
+      return {top:Math.round(r.top),height:Math.round(r.height),lines:new Set(labels).size};
+     })
     };
    });
 
+   if(vp[0]>=360&&vp[0]<=390){
+    assert.equal(boxes.dockRows.length,4);
+    assert.equal(new Set(boxes.dockRows.map(b=>b.top+'/'+b.height)).size,1);
+    assert.ok(boxes.dockRows.every(b=>b.lines===1),JSON.stringify(boxes.dockRows));
+   }
    assert.equal(boxes.hudVsLeftOverlap, 0, `HUD overlapped Locations stack at ${vp}`);
    assert.equal(boxes.dockVsAdvOverlap, 0, `Dock overlapped Advance button at ${vp}`);
    assert.equal(boxes.splitResources, 0, `Resource digits wrapped across lines at ${vp}`);
@@ -407,7 +410,7 @@ await browserLab(async lab => {
   const hasLocate = await p.locator('.ui2-stage-controls button', {hasText: /定位|Locate/}).count();
   await p.locator('.stage-hub-close').click();
   await settle(p);
-  record.checks = {sweepCount: sweep.length, goldContrast, hasLocate};
+  record.checks = {sweepCount: sweep.length, dock:sweep.map(({vp,dockRows})=>({vp,dockRows})), goldContrast, hasLocate};
  });
 
  // 2. PartnerProfile P1 Triple Fix + Wardrobe & 16-Accessory Showcase (F01, R01, R02, R03, F08, F10, R11)
@@ -489,6 +492,18 @@ await browserLab(async lab => {
     assert.equal(restored.campaign.wardrobe.accessories.bluewhale, 'acc_bluelight_glasses');
     assert.equal(hash(restored), after.stateHash);
     record.wardrobeHash = after.stateHash;
+    if(await p.evaluate(()=>innerWidth<=859&&innerHeight>innerWidth)){
+     const preview=await p.locator('.ui3-profile-stage-hero .ui2-stage-art img').evaluate(img=>{
+      const r=img.getBoundingClientRect(),stage=img.closest('aside').getBoundingClientRect();
+      const meta=document.querySelector('.ui2-stage-meta').getBoundingClientRect();
+      return {height:Math.min(innerHeight,r.bottom,meta.top,stage.bottom)-Math.max(0,r.top,stage.top),ready:img.naturalHeight>0};
+     });
+     assert.ok(preview.ready&&preview.height>=120,JSON.stringify(preview));
+     const tabs=await sampleGridHits45(p,'.ui2-subtabs [role="tab"]');
+     assert.equal(tabs.hits,180,JSON.stringify(tabs));
+     record.checks.fitting={...preview,hits:tabs.hits};
+     await screenshot(p,'fitting-'+(await p.evaluate(()=>innerWidth)));
+    }
     assert.equal(
      await p.locator('.ui3-profile-stage-hero .ui2-stage-art img').count(),
      1,
@@ -499,49 +514,50 @@ await browserLab(async lab => {
    // R03 + R02 + R11: Model version 500ms touch hold protection + Enter repeat keyup latch + localized ritual title
    await p.locator('.ui2-subtabs [role="tab"]').nth(1).click();
    await settle(p);
-   const unlockBtn = p.locator('.ui2-ver-card button.primary:enabled').filter({hasText: /研发解锁|Research/}).first();
-   if ((await unlockBtn.count()) > 0) {
-    assert.ok(await unlockBtn.getAttribute('data-tip'), 'Version unlock button must carry data-tip');
-    const saveBeforeHold = (await slots(p)).auto.text;
-    await holdTouch(p, unlockBtn, 530);
-    await p.waitForTimeout(300);
-    assert.equal((await slots(p)).auto.text, saveBeforeHold, 'R03: 500ms long-press must preview cost without purchasing');
-
-    // R02: Focus unlock button, hold Enter with simulated `repeat: true` BEFORE keyup -> unlocks ONLY, does NOT switch!
-    await center(unlockBtn);
-    await unlockBtn.focus();
-    const cmdsBeforeEnter = JSON.parse(saveBeforeHold).commands.length;
-    await p.keyboard.down('Enter');
-    await p.waitForTimeout(140);
-    // Dispatch a synthetic `repeat: true` Enter keydown while key is still held
-    await unlockBtn.evaluate(el => {
-     el.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true, cancelable: true, repeat: true}));
-    });
-    await p.waitForTimeout(240);
-    const midSave = JSON.parse(await savedCommand(p, JSON.parse(saveBeforeHold).commands));
-    assert.equal(
-     midSave.commands.length,
-     cmdsBeforeEnter + 1,
-     `R02: Held Enter chained extra command before keyup: ${JSON.stringify(midSave.commands.slice(-2))}`
-    );
-    assert.equal(midSave.commands.at(-1).action, 'research-version');
-    await p.keyboard.up('Enter');
-    await p.waitForTimeout(120);
-
-    // Now press Enter cleanly after keyup to switch to the newly unlocked advanced version (R11 check!)
-    const switchBtn = p.locator('.ui2-ver-card button:enabled').filter({hasText: /切换此版本|Switch/}).first();
-    if ((await switchBtn.count()) > 0) {
-     await center(switchBtn);
-     await switchBtn.click();
-     const ritualDialog = p.locator('.ui2-ritual-dialog[open]');
-     await ritualDialog.waitFor({timeout: 5000});
-     const ritualHeading = await ritualDialog.locator('h2').innerText();
-     assert.doesNotMatch(ritualHeading, /bluewhale\.r1/i, `R11: Raw internal version ID leaked in ritual title: ${ritualHeading}`);
-     await ritualDialog.locator('.ui2-ritual-skip').click();
-    }
+   const researchTab = p.locator('.ui2-version-tabs [role="tab"]').filter({hasText:/待研发|Research/});
+   assert.equal(await researchTab.count(),1);
+   await researchTab.click();
+   const unlockBtn = p.locator('.ui2-version-footer button.primary:enabled');
+   await unlockBtn.waitFor();
+   assert.equal(await unlockBtn.count(),1);
+   assert.match(await unlockBtn.innerText(),/研发解锁|Research/);
+   const before = (await slots(p)).auto.text;
+   await holdTouch(p, unlockBtn, 560);
+   await p.waitForTimeout(350);
+   assert.equal((await slots(p)).auto.text,before,'R03: long press changed the save');
+   await center(unlockBtn);
+   await unlockBtn.focus();
+   await p.keyboard.down('Enter');
+   const mid = JSON.parse(await savedCommand(p,JSON.parse(before).commands));
+   assert.deepEqual(mid.commands.at(-1),{type:'campaign',action:'unlock',id:'bluewhale.r1'});
+   await unlockBtn.waitFor();
+   assert.match(await unlockBtn.innerText(),/切换|Switch/);
+   await unlockBtn.focus();
+   await unlockBtn.evaluate(el=>el.addEventListener('keydown',e=>el.dataset.repeat=String(e.repeat),{once:true}));
+   await p.keyboard.down('Enter');
+   await p.keyboard.down('Enter');
+   assert.equal(await unlockBtn.getAttribute('data-repeat'),'true');
+   await p.waitForTimeout(350);
+   assert.deepEqual(JSON.parse((await slots(p)).auto.text),mid);
+   const unlocked=restore(c,JSON.stringify(mid)).state;
+   assert.equal(unlocked.actors.find(a=>a.id==='bluewhale').version,'bluewhale.v3');
+   assert.equal(unlocked.campaign.research,researchReady.state.campaign.research-10);
+   assert.equal(Math.round(unlocked.cash*100),Math.round(researchReady.state.cash*100)-60000);
+   await p.keyboard.up('Enter');
+   await p.keyboard.press('Enter');
+   const ritualDialog=p.locator('.ui2-ritual-dialog[open]');
+   await ritualDialog.waitFor({timeout:6000});
+   const ritualHeading=(await ritualDialog.locator('h2').allInnerTexts()).join(' · ');
+   assert.match(ritualHeading,/DeepSeek R1/);
+   assert.doesNotMatch(ritualHeading,/bluewhale\.r1/i);
+   const switched=JSON.parse(await savedCommand(p,mid.commands));
+   assert.deepEqual(switched.commands.at(-1),{type:'campaign',action:'switch',id:'bluewhale',target:'bluewhale.r1'});
+   await ritualDialog.locator('.ui2-ritual-skip').click();
+   if(!matrix){
+    await resize(p,[1280,800]);
+    record.collection=await fittingCase(host,p,savedCommand);
    }
-
-   record.checks = {portraitChecks};
+   Object.assign(record.checks,{portraitChecks,holdMs:560,holdFee:0,repeatUnlocks:1,ritualHeading,switchHash:switched.stateHash});
   }
  );
 
@@ -645,6 +661,11 @@ await browserLab(async lab => {
   await expandBtn.click();
   await p.locator('.ui4-cinematic-theater .ui4-option-blade').first().waitFor();
 
+  // Move the pointer off the trigger. A hover tooltip consumes Escape
+  // by design, so exercise the theater itself with a single keypress.
+  await p.mouse.move(1,1);
+  await p.locator('.ui4-cinematic-theater:focus-within').waitFor();
+  await p.locator('#ui3-smart-tooltip.is-open').waitFor({state:'hidden'});
   // R08: Pressing Escape from widescreen scope negotiation restores focus accurately to `.ui4-theater-expand-btn`
   await p.keyboard.press('Escape');
   await p.locator('.ui4-cinematic-theater').waitFor({state: 'hidden'});
@@ -670,6 +691,9 @@ await browserLab(async lab => {
 
  // 4. Secondary Panels: OfficeEditor First-Screen Cards (F08), Constellation Focus Scroll (R07), Metro Mobile Smoke/Scout (F09), Seal Threshold (F11)
  await runCase('06-office-constellation-metro-seal', scout, {width: 360, height: 640, touch: true}, async ({p, record}) => {
+  const studio=p.locator('.workshop canvas[data-desk-layers*="ui5-studio:basic-back"][data-ornaments*="fg-brass-pendant-lamps"][data-ornaments*="fg-pothos-canopy"]');
+  await studio.waitFor();
+  record.studio=await studio.getAttribute('data-desk-layers');
   // F08: Mobile OfficeEditor folds verbose prose so >= 1 row of `.ui2-furn-card` is visible on first screen
   await p.locator('.ui2-hud-icon[aria-label*="终端"], .ui2-hud-icon[aria-label*="terminal"]').click();
   await p.locator('.ui2-terminal-grid button').first().click();
@@ -748,6 +772,10 @@ await browserLab(async lab => {
 
  // 5. UI 5.0 E2E Showcase: Brass Rocker, Enamel Token Drag, Vinyl Jukebox, Share Poster PNG, Title Screen & Live Dango Clash
  await runCase('07-ui5-drag-jukebox-poster-english-lexical', late, {english: true, still: false}, async ({p, record}) => {
+  const agi=p.locator('.workshop canvas[data-desk-layers*="ui5-agi:basic-back"][data-desk-layers*="ui5-agi:basic-front"]');
+  await agi.waitFor();
+  record.agi=await agi.getAttribute('data-desk-layers');
+  await screenshot(p,'agi-'+p.viewportSize().width);
   // Bidirectional lexical scan: English mode HUD + TacticalDrawer + Jukebox + Journal Album has 0 CJK leaks!
   const assertZeroCjkVisible = async label => {
    const leaks = await p.evaluate(() => {
@@ -869,6 +897,7 @@ await browserLab(async lab => {
   const dlPath = await download.path();
   assert.ok(dlPath, 'Expected completed local PNG download');
 
+  if(!matrix)record.spatial=await spatialCase(host,p,late);
   record.checks = {
    rockerToggled: `${stateBefore}->${stateAfter}`,
    posterFilename: download.suggestedFilename()
@@ -897,6 +926,22 @@ await browserLab(async lab => {
     btnSizes.every(s => s.w >= 44 && s.h >= 44),
     `Title screen button < 44x44px: ${JSON.stringify(btnSizes)}`
    );
+   // Worst-case composite of the translucent card over pure white,
+   // including every gradient stop on the heading and primary button.
+   const contrast=await p.locator('.ui5-title-content').evaluate(card=>{
+    const rgb=s=>s.match(/[0-9.]+/g).map(Number);
+    const blend=([r,g,b,a=1],base)=>[r,g,b].map((n,i)=>a*n+(1-a)*base[i]);
+    const lum=c=>c.reduce((s,x,i)=>s+[.2126,.7152,.0722][i]*(x<=10.31475?x/3294.6:((x/255+.055)/1.055)**2.4),0);
+    const stops=s=>(s.match(/rgba?\([^)]+\)/g)??[]).map(rgb);
+    const bg=blend(rgb(getComputedStyle(card).backgroundColor),[255,255,255]);
+    return [...card.querySelectorAll('button,h1,.ui5-title-eyebrow,.ui5-title-sub')].map(el=>{
+     const style=getComputedStyle(el),inks=stops(style.backgroundImage);
+     const text=el.tagName==='H1'?inks:[rgb(style.color).slice(0,3)];
+     const backgrounds=el.tagName==='BUTTON'&&inks.length?inks:[blend(rgb(style.backgroundColor),bg)];
+     return Math.min(...text.flatMap(ink=>backgrounds.map(b=>(Math.max(lum(ink),lum(b))+.05)/(Math.min(lum(ink),lum(b))+.05))));
+    });
+   });
+   assert.ok(contrast.length===btnSizes.length+3&&contrast.every(n=>Number.isFinite(n)&&n>=7),JSON.stringify(contrast));
    const titleHits = await sampleGridHits45(p, '.ui5-title-screen button');
    assert.equal(titleHits.hits, titleHits.total);
 
@@ -911,7 +956,7 @@ await browserLab(async lab => {
    await p.locator('[data-title-continue]').click();
    await p.locator('.ui5-title-screen').waitFor({state: 'hidden'});
    await p.locator('.workshop canvas').first().waitFor();
-   record.checks = {buttons: btnSizes.length, leakedNeighbors: 0};
+   record.checks = {buttons: btnSizes.length, leakedNeighbors: 0,contrast,minContrast:Math.min(...contrast)};
   }
  );
 
@@ -930,6 +975,8 @@ await browserLab(async lab => {
    await p.locator('[data-move="combo"]').click();
    const clash = p.locator('.ui5-live-clash');
    await clash.waitFor();
+   assert.equal(await p.locator('.arena-field,.arena-strip,[data-skip-arena]').count(),0);
+   assert.equal(await p.locator('[data-skip-clash]').count(),1);
    await assertComputedFontFloor12(p, '.arena-shell');
 
    const speedBtn = p.locator('[data-clash-speed]');
@@ -940,7 +987,15 @@ await browserLab(async lab => {
    await p.locator('[data-skip-clash]').click();
    await p.locator('[data-arena-finish]').waitFor();
    assert.equal(await p.locator('[data-share-poster="arena"]').count(), 1);
-   record.checks = {liveClashVerified: true};
+   assert.equal(await p.locator('.arena-strip figure').count(),3);
+   assert.equal(await clash.count(),0);
+   if(!matrix){
+    await p.locator('[data-watch-again]').click();
+    await clash.waitFor();
+    await p.locator('.arena-strip').waitFor({timeout:12000});
+    assert.equal(await p.locator('.arena-strip figure').count(),3);
+   }
+   record.checks = {liveClashVerified:true,skipButtons:1,staticDuringLive:0,panels:3,naturalFinish:!matrix};
   }
  );
 
@@ -966,5 +1021,5 @@ const outFile = join(out, `ui5-${channel}${matrix ? '-matrix' : ''}${filter || s
 store(outFile, report);
 assert.deepEqual(failures, [], `UI 5.0 Browser Gate failed cases: ${JSON.stringify(failures)}`);
 console.log(
- `UI 5.0 Commercial Gate [${channel}] ${report.browser} — ${report.cases.length} passed across ${report.viewportsCovered.length} viewports (0 HTTP errors, 0 console errors, 0 CSP violations)`
+ `UI 5.0.1 Commercial Gate [${channel}] ${report.browser} — ${report.cases.length} passed across ${report.viewportsCovered.length} viewports (0 HTTP errors, 0 console errors, 0 CSP violations)`
 );

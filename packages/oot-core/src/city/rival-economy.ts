@@ -1,5 +1,5 @@
 import {publicPricing} from './negotiation.js';
-import {studioOutcome,studioPenalty,updateRest} from './client-state.js';
+import {shareOverflow,studioOutcome,studioPenalty,updateRest} from './client-state.js';
 import type {Content,State,DomainEvent} from '../model.js';
 import type {CityState,TenderState} from './model.js';
 import {allocate,peak,priority,windows} from './windows.js';
@@ -16,20 +16,26 @@ export function context(c:Content,city:CityState,t:TenderState,id:string):RivalD
         .flatMap(v=>v.sealedRivals.filter(b=>b.orgId===id).flatMap(b=>b.schedule));
     const window=peak([...studio.projects,...reserved],t.postedAt,t.closeSlot,
         t.closeSlot+r.cadence.hearingSlots+r.cadence.offerSlots,job,studio.capacity,t.phaseWP);
+    // A peak crew conflict in one shift does not exhaust a multi-shift
+    // bid. One rotating seat can cover the free shifts. The EDF load cap
+    // and sealed cash constraints still apply to the full commitment.
+    const rotating=c.campaign?.origins&&city.market.expanded&&
+        2*window.scheduledWP<=job.workSlots*studio.capacity;
     const prefix=r.market?t.templateId+':':'';
     const history=Object.fromEntries(Object.entries(studio.performance??{}).filter(([k])=>k.startsWith(prefix))
         .map(([a,h])=>[a.slice(prefix.length),{...h}]));
     return {
         self:{id,weights:[...c.campaign!.city!.organizations.find(o=>o.id===id)!.weights],
             cashCents:studio.cashCents,lockedCents:reserved.reduce((n,x)=>n+x.costCents,0),
-            capacityWP:studio.capacity/100,costPerWP:p.costPerWP,canLocal:p.canLocal,heads:Math.max(0,p.heads-window.heads),
+            capacityWP:studio.capacity/100,costPerWP:p.costPerWP,canLocal:p.canLocal,heads:Math.max(rotating?1:0,p.heads-window.heads),
             specialty:p.specialty,baseQ:p.baseQ,proof:p.proof,proofStyle:p.proofStyle,lowBonus:p.lowBonus,performance:history},
         notice:{publicTag:def.tag,sample:def.sample,localOnly:def.localOnly,workWP:t.phaseWP[0]!,
             workSlots:job.workSlots,scheduledWP:window.scheduledWP,
             ...(t.phaseWP.length>1?{phaseCount:t.phaseWP.length,firstScheduledWP:window.firstScheduledWP}:{}),minTeamSize:def.minTeamSize,
             rank:def.major?r.evaluation.rank.major:r.evaluation.rank.ordinary,rewardCents:Math.round(job.reward*100),
             scale:r.evaluation.rewardScalePermille,prices:[...r.pricesPermille],maxPrice:def.maxPermille,
-            low:publicPricing(c,t).low,streakBonus:r.evaluation.lowStreakBonus,loadCap:r.evaluation.loadCapPercent},
+            low:publicPricing(c,t).low,streakBonus:r.evaluation.lowStreakBonus,...(c.campaign?.origins&&city.market.expanded?{passDiscount:22}:{}),
+            loadCap:r.evaluation.loadCapPercent+(c.campaign?.origins?35:0)},
         market:{prices:city.market.publicOutcomes.filter(x=>x.priceBandPermille&&city.tenders[x.tenderId]?.kind==='public'&&city.tenders[x.tenderId]?.templateId===t.templateId)
             .map(x=>x.priceBandPermille![0])}
     };
@@ -60,6 +66,9 @@ export function award(s:State,c:Content,t:TenderState,id?:string){
     for(const b of t.sealedRivals){
         if(b.action==='pass')continue;
         const studio=city.rivals[b.orgId]!;
+        // A first head-to-head bid establishes contact. Further trust
+        // still requires delivery. Never re-grant it on subsequent bids.
+        if(c.campaign?.origins&&t.submitted&&studio.relation===50)studio.relation+=5;
         const group=rules(c).market?t.templateId+':'+b.action:b.action;
         const h=((studio.performance??={})[group]??={wins:0,assessed:0});
         h.assessed++;if(b.orgId===id)h.wins++;
@@ -84,6 +93,8 @@ export function runStudios(city:CityState,slot:number,frame?:{s:State;c:Content;
     for(const id of Object.keys(city.rivals).sort()){
         const studio=city.rivals[id]!;
         if((slot-1)%4<2)allocate(studio.projects.sort(priority),slot-1,studio.capacity);
+        if(frame?.c.campaign?.origins&&(slot-1)%4<2&&studio.projects.length)
+            shareOverflow(frame.s,frame.c,frame.events,id);
         const aborted=new Set<string>();
         studio.projects=studio.projects.filter(p=>{
             if(aborted.has(p.sourceId))return false;

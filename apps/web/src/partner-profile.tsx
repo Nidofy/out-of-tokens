@@ -81,6 +81,7 @@ export function PartnerProfile(props:Props){
  const life=(action:Extract<Command,{type:'campaign'}>['action'],id:string,target?:string)=>send({type:'campaign',action,id,...(target?{target}:{})});
  const versions=(catalog.expansion?campaignContent():content).versions.filter(v=>v.character===characterId),base=versions.find(v=>v.id===actor?.version)??versions[0]!;
  const [previewVersionId,setPreviewVersionId]=useState(base.id),[inverted,setInverted]=useState(false),[stageForm,setStageForm]=useState<'auto'|'standard'|'flagship'>('auto'),[giftOpen,setGiftOpen]=useState(false);
+ const [fitting,setFitting]=useState(false);
  const stageRef=useRef<HTMLDivElement>(null);
  const versionKeyLatchRef=useRef<string|null>(null);
  const blockRepeat=(e:KeyboardEvent)=>{
@@ -189,7 +190,7 @@ export function PartnerProfile(props:Props){
     })}
    </div>
 
-   <div class="ui2-profile-columns ui3-breakframe-columns">
+   <div class="ui2-profile-columns ui3-breakframe-columns" data-fitting={fitting&&!!actor}>
     <aside ref={stageRef} class="ui2-profile-stage ui3-profile-stage-hero" style={{'--poster-color':poster.themeColor}}>
      <span class="ui2-stage-watermark" aria-hidden="true">{stageWatermark}</span>
 
@@ -258,7 +259,7 @@ export function PartnerProfile(props:Props){
        {resting&&<span class="ui3-kpi-pill">{tr('◇ 轮休中','◇ Lounge')}</span>}
       </div>
       <OrnamentDivider/>
-      {actor&&p.duty&&<AppearanceStrip key={characterId} view={view} id={characterId} english={english} send={send} locked={locked}/>}
+      {actor&&p.duty&&<AppearanceStrip drawerOpen={fitting} setDrawerOpen={setFitting} key={characterId} view={view} id={characterId} english={english} send={send} locked={locked}/>}
       {artUnavailable&&<small role="status" class="ui3-kpi-pill">{tr('离线待缓存新立绘','Portrait cached on reconnect')}</small>}
       <div class="ui2-stage-controls">
        {onPlaySignature&&(
@@ -283,7 +284,7 @@ export function PartnerProfile(props:Props){
     </aside>
 
     <section class="ui2-profile-detail">
-     <nav class="ui2-subtabs" role="tablist" aria-label={tr('伙伴档案分页','Profile sections')}>
+     <nav class="ui2-subtabs" onClick={()=>setFitting(false)} role="tablist" aria-label={tr('伙伴档案分页','Profile sections')}>
       {actor&&<button type="button" role="tab" aria-selected={activeTab==='vitals'} onClick={()=>setPreferredTab('vitals')}>{tr('状态互动','Status')}</button>}
       <button type="button" role="tab" aria-selected={activeTab==='model'} onClick={()=>setPreferredTab('model')}>{tr('模型算力','Model')}</button>
       {actor&&<button type="button" role="tab" aria-selected={activeTab==='training'} onClick={()=>setPreferredTab('training')}>{tr('开源微调','Tune')}</button>}

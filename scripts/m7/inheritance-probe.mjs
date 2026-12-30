@@ -19,7 +19,7 @@ export async function convert(text){
         const start=performance.now();
         preview=await previewLegacy(content,text,{saves:db,current:()=>true,signal:new AbortController().signal});
         const ready=performance.now();
-        const {converted}=preview;
+        const {converted,timeoutMs}=preview;
         await preview.confirm('manual-1');
         const confirmed=performance.now();
         const put=()=>db.writeMigration('manual-1',converted,'imported',text,()=>true,new AbortController().signal);
@@ -35,7 +35,7 @@ export async function convert(text){
         const manual=await db.read('manual-1');
         if(stored.text!==manual.text||stored.revision!==manual.revision)throw Error('MANUAL_CHANGED');
         if(JSON.stringify(before)!==JSON.stringify(await db.read('auto'))||await db.read('backup-1'))throw Error('AUTO_CHANGED');
-        return {continued,timing:{prepareMs:Math.round(ready-start),confirmMs:Math.round(confirmed-ready)},proof:{bytes:new TextEncoder().encode(stored.text).length,targetHash:await hashBrowser(restored.state),textHash:await digestText(stored.text),
+        return {continued,timing:{timeoutMs,prepareMs:Math.round(ready-start),confirmMs:Math.round(confirmed-ready)},proof:{bytes:new TextEncoder().encode(stored.text).length,targetHash:await hashBrowser(restored.state),textHash:await digestText(stored.text),
             receiptHash:await hashBrowser(receipts),receipts:receipts.length}};
     }finally{
         preview?.dispose();

@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'preact/hooks';
+import {useState} from 'preact/hooks';
 import type {ArenaReplay,Match} from 'oot-core';
 import type {GameView} from 'oot-platform';
 import {BridgeBoard} from './bridge.js';
@@ -68,26 +68,8 @@ export function CausalLine({r,t}:{r:ArenaReplay;t:T}){
 export function FrameStory({r,t,view,still,exit}:{r:ArenaReplay;t:T;view:GameView;still:boolean;exit:()=>void}){
     const {match}=r;
     const isEn=t('zh','en')==='en';
-    const [time,setTime]=useState(still?15:0);
-    const [take,setTake]=useState(0);
-    const [clashDone,setClashDone]=useState(still);
-    useEffect(()=>{setClashDone(still);},[still,r.match.id,take]);
-    useEffect(()=>{
-        if(still){setTime(15);return;}
-        const start=performance.now();
-        let frame=0,shown=-1;
-        const paint=(at:number)=>{
-            const n=Math.min(450,Math.max(0,Math.floor((at-start)*.03)));
-            if(n!==shown){shown=n;setTime(n/30);}
-            if(n<450)frame=requestAnimationFrame(paint);
-        };
-        frame=requestAnimationFrame(paint);
-        return ()=>cancelAnimationFrame(frame);
-    },[still,take]);
-    const [skip,setSkip]=useState(false);
-    const seconds=skip||still?15:time;
-    const done=seconds>=12;
-    const step=seconds<4?0:seconds<5?1:seconds<12?2:3;
+    const [finished,setFinished]=useState('');
+    const done=still||finished===match.id;
     const names=[t('开局','Opening'),t('变招','Tactic'),t('执行','Play'),t('定格','Finish')];
     const options={match,t,view,result:r};
     const handleExportArenaPoster=()=>{
@@ -110,9 +92,9 @@ export function FrameStory({r,t,view,still,exit}:{r:ArenaReplay;t:T;view:GameVie
             ]
         });
     };
-    return <div class="arena-film" data-finished={seconds>=15} data-match={match.board.cup} data-stage={still?'still':step}>
-        <Score match={match} t={t} result={r} seconds={seconds}/>
-        {still?<div class="arena-strip">{[3.9,4.6,14].map((ms,i)=>
+    return <div class="arena-film" data-finished={done} data-match={match.board.cup} data-stage={done?'still':'live'}>
+        <Score match={match} t={t} result={r} seconds={done?15:0}/>
+        {done?<div class="arena-strip">{[3.9,4.6,14].map((ms,i)=>
             <figure key={i}>
                 <Field {...options} seconds={ms} still/>
                 <figcaption><b>0{i+1}　{names[i===2?3:i]}</b>
@@ -120,35 +102,18 @@ export function FrameStory({r,t,view,still,exit}:{r:ArenaReplay;t:T;view:GameVie
                 </figcaption>
             </figure>)}</div>:
             <div class="arena-theater">
-                {!clashDone&&!skip&&(
-                    <LiveDangoClash
-                        r={r}
-                        view={view}
-                        t={t}
-                        still={still}
-                        onComplete={()=>setClashDone(true)}
-                        onSkip={()=>{setClashDone(true);setSkip(true);}}
-                    />
-                )}
-                <Field {...options} seconds={seconds}/>
-                <div class="arena-timeline" aria-hidden="true">
-                    {names.map((item,i)=><span key={i} data-at={step===i}>{item}</span>)}
-                    <i style={{width:(seconds*100/15)+'%'}}/>
-                </div>
+                <LiveDangoClash r={r} view={view} t={t} still={false} onComplete={()=>setFinished(match.id)}/>
             </div>}
-        <div class="arena-film-foot">
-            {done?<CausalLine r={r} t={t}/>:<p class="arena-comment">
-                <b>{names[step]}</b> · {step===0?alertLine(match,t):tacticName(r.end.move,r.match.board,t)}
-            </p>}
-            {!still&&seconds<15&&<button type="button" data-skip-arena onClick={()=>{setClashDone(true);setSkip(true);}}>{t('跳过','Skip')}</button>}
-            {seconds>=15&&<div class="arena-foot-actions">
-                {!still&&<button type="button" data-watch-again onClick={()=>{setClashDone(false);setTime(0);setSkip(false);setTake(n=>n+1);}}>{t('再看一次','Replay')}</button>}
+        {done&&<div class="arena-film-foot">
+            <CausalLine r={r} t={t}/>
+            <div class="arena-foot-actions">
+                {!still&&<button type="button" data-watch-again onClick={()=>setFinished('')}>{t('再看一次','Replay')}</button>}
                 <button type="button" class="ui5-share-poster-btn" data-share-poster="arena" onClick={handleExportArenaPoster}>
                     <GameGlyph name="share-poster" size={15}/> <span>{t('战报海报','Save Poster')}</span>
                 </button>
                 <button class="primary" type="button" data-arena-finish onClick={exit}>{t('荣誉柜','Honors')}</button>
-            </div>}
-        </div>
-        {seconds>=15&&r.end.cup==='boss'&&<Unmask r={r} view={view} t={t}/>}
+            </div>
+        </div>}
+        {done&&r.end.cup==='boss'&&<Unmask r={r} view={view} t={t}/>}
     </div>;
 }

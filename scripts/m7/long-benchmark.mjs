@@ -8,7 +8,7 @@ import {GameSession} from '../../packages/oot-platform/dist/index.js';
 
 const label=process.argv[2];
 if(!/^[a-z0-9-]+$/.test(label))throw Error('label');
-const root='harness/m7/0200/',c=loadCityCandidate();
+const root='harness/m7/0201/',c=loadCityCandidate();
 const {seed,dictionary,codes,commandHash}=JSON.parse(readFileSync(root+'seasons.json'));
 const commands=codes.map(k=>dictionary[k]);
 assert.equal(hash(commands),commandHash);

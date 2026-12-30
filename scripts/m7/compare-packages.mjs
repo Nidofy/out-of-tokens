@@ -9,7 +9,7 @@ const roots=process.argv.slice(2).map(dir=>realpathSync(dir));
 assert.ok(roots.length>=2,'Usage: node scripts/m7/compare-packages.mjs FIRST SECOND [DELIVERY]');
 assert.equal(new Set(roots).size,roots.length,'Use different output directories');
 const first=verifyPackage(roots[0]);
-assert.equal(first.name,'Out-of-Tokens-0.20.0-web');
+assert.equal(first.name,'Out-of-Tokens-0.20.1-web');
 function inventory(root){
     assert.deepEqual(readdirSync(root).sort(),[first.name,first.name+'.zip','SHA256SUMS.txt'].sort());
     return readdirSync(root,{recursive:true,withFileTypes:true}).filter(item=>{

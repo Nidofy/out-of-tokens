@@ -5224,7 +5224,7 @@ html[data-theme="dark"] .studio-app .ui5-vinyl-sleeve {
  width: 100%;
  height: 100%;
  object-fit: cover;
- opacity: 0.44;
+ opacity: 0.83;
  filter: saturate(1.08) contrast(1.04);
  pointer-events: none;
 }
@@ -5232,7 +5232,7 @@ html[data-theme="dark"] .studio-app .ui5-vinyl-sleeve {
  position: fixed;
  inset: 0;
  background:
-  radial-gradient(ellipse at 50% 36%, rgba(42, 26, 15, 0.42), rgba(16, 10, 6, 0.92) 78%);
+  radial-gradient(ellipse at 50% 36%, rgba(42, 26, 15, 0.12), rgba(16, 10, 6, 0.48) 90%);
  pointer-events: none;
 }
 .ui5-title-cast {
@@ -5262,7 +5262,7 @@ html[data-theme="dark"] .studio-app .ui5-vinyl-sleeve {
  width: min(460px, 100%);
  padding: clamp(16px, 3.5vh, 28px) clamp(16px, 4vw, 28px);
  border-radius: 22px;
- background: rgba(28, 19, 13, 0.9);
+ background: rgba(28, 19, 13, 0.94);
  border: 2px solid #c89b54;
  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
  display: grid;
@@ -5286,7 +5286,7 @@ html[data-theme="dark"] .studio-app .ui5-vinyl-sleeve {
  line-height: 1.08;
  font-weight: 900;
  letter-spacing: 0.04em;
- background: linear-gradient(180deg, #fffbeb 0%, #fde68a 52%, #d97706 100%);
+ background: linear-gradient(180deg, #fffbeb 0%, #fde68a 52%, #f3c378 100%);
  -webkit-background-clip: text;
  background-clip: text;
  color: transparent;
@@ -5317,7 +5317,7 @@ html[data-theme="dark"] .studio-app .ui5-vinyl-sleeve {
  border: 1.5px solid rgba(200, 155, 84, 0.52);
 }
 .studio-app .ui5-title-btn.primary {
- background: linear-gradient(180deg, #f6e2bb 0%, #d9a452 55%, #b37d2e 100%);
+ background: linear-gradient(180deg, #f6e2bb 0%, #edc786 55%, #dfae61 100%);
  color: #241409;
  border-color: #fffbeb;
 }
@@ -5499,3 +5499,35 @@ html[data-motion="still"] .ui5-moving-mover {
 .ui5-title-cast-fg{position:absolute;inset:auto 0 0 0;width:100%;pointer-events:none;object-fit:cover}
 .ui5-trinket-hotspot{cursor:help;outline-offset:2px}
 .ui5-trinket-hotspot:hover,.ui5-trinket-hotspot:focus-visible{box-shadow:0 0 0 2px rgba(253,224,71,.85),0 0 10px rgba(253,224,71,.45)}
+
+/* Keep the live portrait and the four section tabs outside the scrolling garment list. */
+@media (max-width: 859px) and (orientation: portrait) {
+ .studio-app .ui3-breakframe-columns[data-fitting=true] {
+  display:flex; flex-direction:column; min-height:0; overflow:clip; gap:4px;
+ }
+ .studio-app [data-fitting=true] .ui3-profile-stage-hero {
+  flex:1 1 0; min-height:0; overflow:clip; padding:0 6px; gap:0;
+ }
+ .studio-app [data-fitting=true] .ui3-profile-stage-hero .ui2-stage-art {
+  flex:0 0 clamp(122px,23dvh,220px); min-height:122px; height:clamp(122px,23dvh,220px);
+ }
+ .studio-app [data-fitting=true] .ui3-profile-stage-hero .ui2-stage-meta {
+  flex:1 1 0; min-height:0; overflow:auto; margin:0; padding:0 4px 4px; overscroll-behavior:contain;
+ }
+ .studio-app [data-fitting=true] .ui3-floating-harness-socket,
+ .studio-app [data-fitting=true] .ui2-stage-meta>:not(.m7-looks),
+ .studio-app [data-fitting=true] .m7-looks>:not(.ui5-wardrobe-drawer,.ui5-wardrobe-toggle,small,[role=status]),
+ .studio-app [data-fitting=true] .ui2-profile-detail>:not(.ui2-subtabs) {display:none}
+ .studio-app [data-fitting=true] .ui2-profile-detail {flex:0 0 auto; min-height:0; padding:0}
+ .studio-app [data-fitting=true] .m7-looks>small {flex:1}
+ .studio-app [data-fitting=true] .ui5-wardrobe-drawer {margin:0; padding:6px}
+ .studio-app [data-fitting=true] .ui5-wardrobe-accessories {max-height:none; overflow:visible}
+}
+@media (max-width: 859px) and (max-height: 640px) and (orientation: portrait) {
+ .studio-app .ui2-profile-shell:has([data-fitting=true]) .ui2-avatar-rail {display:none}
+}
+@media (max-width: 419px) {
+ .studio-app .studio-dock.ui2-dock button {
+  white-space:nowrap; padding-inline:1px; gap:2px; min-height:46px; line-height:1.15;
+ }
+}

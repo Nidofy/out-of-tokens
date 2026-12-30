@@ -7,7 +7,7 @@ import {hash} from '../../packages/oot-persistence/dist/index.js';
 import {root,c,mean,tally,mapGroups,write,by} from './balance-kit.mjs';
 
 function read(name){
-    const key=root+'balance/'+name+'.json';
+    const key=(name==='city-before'?'harness/m7/0200/':root)+'balance/'+name+'.json';
     const archive=JSON.parse(gunzipSync(readFileSync(key+'.gz')));
     const meta=JSON.parse(readFileSync(key));
     assert.equal(hash(c),meta.contentHash);
@@ -82,7 +82,7 @@ function comparePolicies(rows){
 }
 const fixed=read('origins-after');
 const original=comparePolicies(fixed.rows.map(x=>({...x,startHash:fixed.starts.find(s=>s.key===x.key).startHash})));
-const rotation=read('rotation');
+const rotation=read('rotation-business');
 const fresh=comparePolicies(rotation.operating);
 assert.equal(original.scenarios,20);
 assert.equal(fresh.scenarios,320);
@@ -92,17 +92,8 @@ for(const p of fresh.pairs){
     assert.deepEqual([stored.higher,stored.lower,stored.ties],[p.higher,p.lower,p.tied]);
 }
 for(const x of Object.values(fresh.summary))assert.ok(x.first>0&&x.belowTop>0);
-const unavailable=mapGroups(rotation.unavailable,x=>x.reason,rs=>rs.length);
-const quick=[];
-for(const x of rotation.seats)for(const [cup,match] of Object.entries(x.arena)){
-    if(!match.tier)continue;
-    const {key,policy}=rotation.groups[x.ref];
-    assert.equal(match.tier,'quick');
-    assert.ok(match.ticketMonday<0);
-    quick.push({key,policy,cup,ticketMonday:match.ticketMonday});
-}
-const reversals={original,fresh,unavailable,quick};
+const reversals={original,fresh};
 const strategies=root+'strategy-reversals.json';
 if(write)writeFileSync(strategies,JSON.stringify(reversals,null,2)+'\n');
 else assert.deepEqual(reversals,JSON.parse(readFileSync(strategies)));
-console.log('Strict reversals over 36 pairs',original.reversals,fresh.reversals,unavailable,quick.length);
+console.log('Strict reversals over 36 pairs',original.reversals,fresh.reversals);

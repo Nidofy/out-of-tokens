@@ -285,14 +285,16 @@ it('distinguishes an announced incident, a recurring repair and a completed reme
 });
 
 it('replays every wardrobe milestone and every selector through the recorded 0.20 route',()=>{
-    const log=readFileSync(new URL('../../../harness/m7/0200/balance/wardrobe.json.gz',import.meta.url));
+    const log=readFileSync(new URL('../../../harness/m7/0201/balance/wardrobe.json.gz',import.meta.url));
     const {seed,commands}=JSON.parse(gunzipSync(log).toString()) as {seed:number;commands:Command[]};
-    const current=replayCommands(createInitialState(c,seed),commands.slice(0,1304),c);
+    const first=commands.findIndex(x=>x.type==='staff'&&x.action==='outfit');
+    expect(first).toBeGreaterThan(0);
+    const current=replayCommands(createInitialState(c,seed),commands.slice(0,first),c);
     const wardrobe=wardrobeView(current,c)!;
     expect(wardrobe.unlockedAccessories).toEqual(universalAccessories);
     expect(new Set(Object.values(wardrobe.unlockedOutfits).flat())).toEqual(new Set(outfitSeries));
     expect(current.jobs.find(j=>j.id==='handover:12')).toMatchObject({status:'delivered',quality:91.65});
-    const changed=replayCommands(current,commands.slice(1304),c);
+    const changed=replayCommands(current,commands.slice(first),c);
     const gameOnly=(s:State)=>{
         const {campaign:p,...state}=s;
         const campaign={...p!},d=campaign.duty={...p!.duty!};
@@ -306,3 +308,48 @@ it('replays every wardrobe milestone and every selector through the recorded 0.2
     expect(changed.campaign!.wardrobe!.vinylTrack).toBe('agi_pulse');
     expect(replayCommands(createInitialState(c,seed),commands,c)).toStrictEqual(changed);
 },15000);
+
+it('splits only the EDF shortfall before deadline, leaving trust and the retained fee intact',()=>{
+    const advance={type:'advance'} as const;
+    const base=sample('chapter-2').state;
+    const source='city:1:1';
+    const start=replayCommands(base,Array(88-base.absoluteSlot).fill(advance),c);
+    const {city}=start.campaign!;
+    const studio=city!.rivals.boutique!;
+    // 3,400 remain at slot 88. Seven work shifts before 101 leave a 600 WP gap.
+    expect(studio.projects[0]).toMatchObject({sourceId:source,dueSlot:101,remainingWork:3400,feeCents:166000});
+    studio.capacity=400;
+    function fork(relation:number,blocked=false){
+        const s=structuredClone(start),town=s.campaign!.city!;
+        town.rivals.boutique!.relation=relation;
+        if(blocked)town.organizations['book-house']!.relayAfter=102;
+        const before=structuredClone(s);
+        const r=dispatchCommand(s,advance,c);
+        expect(r.error).toBeNull();
+        expect(s).toEqual(before);
+        expect(dispatchCommand(s,advance,c)).toEqual(r);
+        const handoff=r.events.filter(e=>e.type==='StudioSubcontracted');
+        const next=r.state.campaign!.city!;
+        const end=replayCommands(r.state,Array(12).fill(advance),c).campaign!.city!;
+        const delivery=end.market.publicOutcomes.find(t=>t.tenderId===source)!.delivery;
+        return {next,handoff,end,delivery};
+    }
+    const yes=fork(55),no=fork(54),cooldown=fork(55,true);
+    expect(yes.handoff).toHaveLength(1);
+    expect(yes.next.rivals.boutique).toMatchObject({reputation:10,projects:[{
+        remainingWork:2400,rescueIssued:true,feeCents:141100
+    }]});
+    expect(yes.next.rivals.boutique!.trustByClient).toEqual(studio.trustByClient);
+    expect(yes.delivery).toBe('on-time');
+    expect(yes.end.rivals.boutique!.reputation).toBe(12);
+    expect(yes.end.market.scheduledOpportunities.filter(x=>x.sourceId===source)).toHaveLength(0);
+    expect(Object.values(yes.end.tenders).filter(t=>t.kind==='subcontract'&&t.offer?.terms.sourceId===source)).toHaveLength(1);
+    for(const wait of [no,cooldown]){
+        expect(wait.handoff).toHaveLength(0);
+        expect(wait.next.rivals.boutique!.projects[0]).toMatchObject({remainingWork:3000,feeCents:166000,rescueIssued:false});
+        expect(wait.delivery).toBe('failed');
+        expect(wait.end.rivals.boutique!.reputation).toBe(9);
+    }
+    expect(no.end.market.scheduledOpportunities.filter(x=>x.sourceId===source)).toMatchObject([{kind:'rescue',missingWP:600}]);
+    expect(cooldown.end.market.scheduledOpportunities.filter(x=>x.sourceId===source)).toHaveLength(0);
+});

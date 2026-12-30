@@ -15,10 +15,10 @@ const names=readdirSync(dist,{recursive:true,withFileTypes:true}).filter(e=>e.is
     .map(e=>relative(dist,join(e.parentPath,e.name)).replaceAll('\\','/')).sort();
 assert.deepEqual(names,[...site.assets,'offline-assets.json','sw.js'].sort());
 const sha=b=>createHash('sha256').update(b).digest('hex');
-const parent=resolve('harness/m7/0200/artifacts');
+const parent=resolve('harness/m7/0201/artifacts');
 mkdirSync(parent,{recursive:true});
 const workspace=realpathSync(parent);
-assert.equal(workspace,join(realpathSync('.'),'harness','m7','0200','artifacts'));
+assert.equal(workspace,join(realpathSync('.'),'harness','m7','0201','artifacts'));
 const dir=mkdtempSync(join(workspace,'launcher-'));
 const launcher=join(dir,'start.mjs');
 const files={};

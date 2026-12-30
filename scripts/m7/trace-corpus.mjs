@@ -5,7 +5,7 @@ import {loadCityCandidate} from '../../packages/oot-content/dist/index.js';
 import {hash} from '../../packages/oot-persistence/dist/index.js';
 import {loadReference,reference,preBalance,corpusFile} from './reference-engine.mjs';
 import {initialize,trace} from './trace-probe.mjs';
-const root='harness/m7/0200/',c=loadCityCandidate();
+const root='harness/m7/0201/',c=loadCityCandidate();
 const {engine}=await loadReference();
 initialize(c);
 function randomRun(seed){
@@ -85,7 +85,7 @@ if(!preBalance&&!quick){
     const advance={type:'advance'};
     rows.push({name:'credit',seed:730133,commands:[...Array(56).fill(advance),{type:'loan',amount:5000},
         ...Array(28).fill(advance)]});
-    const earlier=JSON.parse(gunzipSync(readFileSync(root+'trajectories.json.gz')));
+    const earlier=JSON.parse(gunzipSync(readFileSync('harness/m7/0200/trajectories.json.gz')));
     const cases=new Map(rows.map(r=>[r.name,r]));
     for(const {name,commands,seed} of earlier.rows)assert.deepEqual(cases.get(name),{name,commands,seed});
     // The archived itinerary still addresses public notice #3 at slot 132.
@@ -104,8 +104,26 @@ if(!preBalance&&!quick){
     assert.equal(live.length,1);
     const valid={...cmd,tenderId:live[0].id,expectedVersion:live[0].version};
     rows.push({name:'week-current',seed:week.seed,commands:week.commands.with(index,valid)});
+    const monday=week.commands.slice();
+    monday.splice(index,1);
+    for(const command of monday.slice(index,431)){
+        const result=engine.dispatchCommand(s,command,c);
+        assert.equal(result.error,null);
+        s=result.state;
+    }
+    const bid=Object.values(s.campaign.city.tenders).find(t=>t.kind==='public'&&t.status==='open'&&t.postedAt===133);
+    assert.ok(bid);
+    monday.splice(431,0,{...cmd,tenderId:bid.id,expectedVersion:bid.version});
+    rows.push({name:'week-monday',seed:week.seed,commands:monday});
     const wardrobe=JSON.parse(gunzipSync(readFileSync(root+'balance/wardrobe.json.gz')));
     rows.push({name:'wardrobe',...wardrobe});
+}
+// Prepare the exact input stream so independent runtimes can work
+// concurrently with the reference. Never publish a hash-free corpus.
+if(process.argv.includes('--plan')){
+    assert.ok(!quick&&!preBalance);
+    writeFileSync(root+'artifacts/plan.json.gz',gzipSync(JSON.stringify({reference,content:hash(c),rows})));
+    process.exit(0);
 }
 for(const [i,row] of rows.entries()){
     if(i%100===0||i>=1024)console.log(row.name,row.commands.length);

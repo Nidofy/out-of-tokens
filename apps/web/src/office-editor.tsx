@@ -5,12 +5,14 @@ import type {OfficeFocus} from './office-scene-spec.js';
 import type {Command,Furniture} from 'oot-core';
 import type {GameView,GameSession} from 'oot-platform';
 import {slotPoint,officeCamera} from './office-scene-spec.js';
+import {loadUi5ArtCatalog, resolveUi5EraFurnitureArt} from './art/ui5-art-loader.js';
 import {resolveFurniturePreviewUrl} from './art/furniture-rig.js';
 import {Icon} from './icons.js';
 import {GameGlyph} from './game-glyphs.js';
 import {officeErrors} from './experience-ui-copy.js';
 import {buildTipText,formatCalendarSlot} from './tooltip-copy.js';
 import {
+ resolveEffectiveFurnitureEra,
  FURNITURE_ERA_THEMES,
  dispatchDecorTheme,
  readEffectiveWardrobe,
@@ -28,6 +30,10 @@ export function readableSlotLabel(slot:string,english:boolean):string{
 export function OfficeEditor({view,session,english,send,onPreview,close}:{view:GameView;session:GameSession;english:boolean;send:(c:Command)=>Promise<boolean>;onPreview:(items:Furniture[],camera:OfficeFocus)=>void;close:()=>void}){
  useUi5WardrobeRevision();
  const original=view.office!,tr=(zh:string,en:string)=>english?en:zh;
+ const era=resolveEffectiveFurnitureEra(view);
+ const [,setReady]=useState(false);
+ useEffect(()=>{let live=true;void loadUi5ArtCatalog().then(()=>{if(live)setReady(true);});return()=>{live=false;};},[]);
+ const preview=(kind:string)=>resolveUi5EraFurnitureArt(kind,era,'preview')??resolveFurniturePreviewUrl(kind);
  const activeEraSetting=readEffectiveWardrobe(view).furnitureEra;
  const [items,setItems]=useState(()=>original.items.map(i=>({...i})));
  const [selected,setSelected]=useState(original.items[0]?.id??'');
@@ -162,7 +168,7 @@ export function OfficeEditor({view,session,english,send,onPreview,close}:{view:G
        return <button type="button" key={i.id} class="ui2-furn-card" aria-pressed={selected===i.id}
         data-tip={buildTipText({title:tr(cat.name,cat.nameEn),lines:[facilityHint(cat,tr)]})}
         onClick={()=>{inspect('');setSelected(i.id);setError('');}}>
-        <img src={resolveFurniturePreviewUrl(i.kind)} alt=""/>
+        <img src={preview(i.kind)} alt=""/>
         <span class="ui2-furn-badge">{kindBadge(i.kind)}</span>
         <b>{tr(cat.name,cat.nameEn)}</b>
         <small>{i.slot?readableSlotLabel(i.slot,english):tr('仓库中','Stored')}{reserved(i.id)?tr(' · 占用',' · In use'):''}</small>
@@ -186,7 +192,7 @@ export function OfficeEditor({view,session,english,send,onPreview,close}:{view:G
          lines:[facilityHint(d,tr),d.minChapter?`${tr('开放章节','Unlocks Ch.')} ${d.minChapter}`:null]
         })}
         onClick={()=>{const id=`new:${Math.max(-1,...items.filter(i=>i.id.startsWith('new:')).map(i=>Number(i.id.slice(4))))+1}`;const slot=original.slots.find(s=>slotZone(s)===d.zone&&!items.some(i=>i.slot===s))??null;setItems(prev=>[...prev,{id,kind:d.id,slot}]);inspect('');setSelected(id);setDrawerTab('owned');setError('');}}>
-        <img src={resolveFurniturePreviewUrl(d.id)} alt=""/>
+        <img src={preview(d.id)} alt=""/>
         <span class="ui2-furn-badge">¥{d.price}</span>
         <b>+ {tr(d.name,d.nameEn)}</b>
        </button>)}

@@ -24,28 +24,30 @@ const get=f=>JSON.parse(readFileSync(f,'utf8'));
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const c=loadCityCandidate(),preview=mode==='preview';
 // Reuse immutable command inputs only. UI and traffic measurements must be new.
-const stamp=get('harness/m7/vectors-0.20.0.json');
+const stamp=get('harness/m7/vectors-0.20.1.json');
 const sample=get(evidence+'x04.json');
 const target=lock?null:get(targetFile);
 const candidate=lock?git('rev-parse','HEAD'):target.sourceCommit;
 const packagerCommit=preview||lock?null:git('log','-1','--format=%H','--',...tools);
 const contentHash=hash(c),rulesHash=hashRules(c);
-assert.equal(engineVersion,'0.20.0');
+assert.equal(engineVersion,'0.20.1');
 assert.equal(c.version,'m7-seasons');
 assert.match(candidate,/^[0-9a-f]{40}$/);
 const verifySource=()=>{
-    for(const revision of ['5e7031d6','14dd8f61','962da165','00865f8f','f39355dc'])
+    for(const revision of ['6416ed35','5e7031d6','14dd8f61','962da165','00865f8f','f39355dc'])
         git('merge-base','--is-ancestor',revision,candidate);
     git('diff','--exit-code',candidate,'--',...product);
-    git('diff','--exit-code','5e7031d6','--','content','harness/m7/0190','harness/m7/0191',
-        'harness/m7/vectors-0.20.0.json','harness/m7/scenarios',evidence+'trajectories-tuned.json.gz',
-        evidence+'trace-tuned-candidate.json',evidence+'inheritance.json',evidence+'continuations.json');
+    git('diff','--exit-code','6416ed35','--','content','harness/m7/0190','harness/m7/0191',
+        'harness/m7/0200','harness/m7/vectors-0.20.0.json');
     git('diff','--exit-code','00865f8f','--','apps/web/public/art/ui5','art/art-batch-2[1-5]');
     assert.equal(git('status','--porcelain','--',...product,'scripts'),'');
     git('diff','--exit-code','HEAD','--','harness/m7');
     const newProofs=git('ls-files','--others','--exclude-standard','--','harness/m7');
+    // Only the new release evidence may still await the second commit.
+    // All actual product inputs, including the pinned command corpus, are tracked.
     for(const f of newProofs.split(/\r?\n/).filter(Boolean))
-        assert.ok([...browserFiles,targetFile].includes(f),'Untracked release input '+f);
+        assert.ok(f.startsWith(evidence)&&!product.includes(f),'Untracked release input '+f);
+    for(const f of product.filter(f=>f.startsWith(evidence)))git('ls-files','--error-unmatch',f);
     if(!preview&&!lock)assert.equal(packagerCommit,candidate,'Use the pinned shipping tools');
     assert.equal(stamp.engineVersion,engineVersion);
     assert.equal(stamp.contentVersion,c.version);
@@ -116,9 +118,29 @@ assert.equal(site.key,sample.key);
                 suites.flatMap(name=>(matrix?viewports:[null]).map(size=>[name,size])));
             assert.ok(ui.cases.every(r=>r.ok&&r.requests>0&&!r.httpFailures.length&&!r.errors.length&&!r.csp.length));
             for(const r of ui.cases){
-                if(r.name===suites[1])same('wardrobe',r.wardrobeHash);
+                if(r.name===suites[1]){
+                    same('wardrobe',r.wardrobeHash);
+                    assert.deepEqual([r.checks.holdMs,r.checks.holdFee,r.checks.repeatUnlocks],[560,0,1]);
+                    assert.ok(!r.checks.ritualHeading.includes('bluewhale.r1'));
+                    same('switch',r.checks.switchHash);
+                    if(!matrix){
+                        assert.equal(r.collection.panels,3);
+                        assert.equal(new Set(r.collection.outfits.map(x=>x.outfit)).size,10);
+                        assert.equal(new Set(r.collection.accessories.map(x=>x.accessory)).size,16);
+                        for(const x of r.collection.outfits)same('look-'+x.outfit,x.stateHash);
+                        for(const x of r.collection.accessories)same('wear-'+x.accessory,x.stateHash);
+                    }
+                }
+                if(r.name===suites[5])assert.match(r.studio,/ui5-studio:basic-back/);
+                if(r.name===suites[7])assert.ok(r.checks.minContrast>=7);
+                if(r.name===suites[8])assert.deepEqual([r.checks.skipButtons,r.checks.staticDuringLive,r.checks.panels],[1,0,3]);
                 if(r.name===suites[5])same('theme',r.themeHash);
                 if(r.name===suites[6]){
+                    assert.match(r.agi,/ui5-agi:/);
+                    if(!matrix){
+                        assert.ok(r.spatial.unchanged&&r.spatial.plaque.length>0);
+                        assert.deepEqual(r.spatial.expected.effects.map(e=>e.kind),['pair','whitenoise','thermal']);
+                    }
                     same('hover',r.hoverHash);
                     assert.ok(Array.isArray(r.dropCommands)&&r.dropCommands.length<=1);
                     same('vinyl after '+JSON.stringify(r.dropCommands),r.vinylHash);
@@ -135,7 +157,9 @@ const ui5Paths=paths.filter(f=>f.startsWith('art/ui5/'));
 assert.equal(ui5Paths.length,653);
 assert.deepEqual(site.tiers.ON_DEMAND_PACKS.filter(f=>f.startsWith('art/ui5/')).sort(),ui5Paths);
 assert.deepEqual([...site.tiers.CORE,...site.tiers.WARM_DEFERRED,...site.tiers.ON_DEMAND_PACKS].sort(),site.assets.toSorted());
-assert.equal(site.legacy.length,8);
+assert.deepEqual(site.legacy.map(x=>x.sourceEngine),['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0','0.18.5','0.19.0','0.19.1','0.20.0']);
+assert.equal(site.legacy.at(-1).sourceSHA,'714076bb594403ab9cc59423026a47bd8dc91d52');
+assert.equal(site.legacy.at(-1).mapping,4);
 assert.ok(site.legacy.every(asset=>asset.targetEngine===engineVersion&&files[asset.path]===asset.hash));
 assert.equal(site.largestWarm,sample.worstWarm);
 assert.equal(sample.engineVersion,engineVersion);
@@ -158,8 +182,9 @@ if(lock){
 }
 assert.deepEqual(measured,target);
 add('start.mjs',readFileSync(join(here,'start.mjs')));
-add('start.cmd',['@echo off','setlocal','if /i "%~1"=="--check" goto check',
+add('start.cmd',['@echo off','setlocal','if /i "%~1"=="--check" goto check','if /i "%~1"=="--no-open" goto serve',
     'node "%~dp0start.mjs" --open','set "EXITCODE=%errorlevel%"','if not "%EXITCODE%"=="0" pause','exit /b %EXITCODE%',
+    ':serve','node "%~dp0start.mjs" --no-open','exit /b %errorlevel%',
     ':check','node "%~dp0start.mjs" --check','exit /b %errorlevel%',''].join('\r\n'));
 const guide=readFileSync(join(here,'README.txt'),'utf8').replaceAll('\r','').trimEnd();
 add('README.txt','\uFEFF'+guide.replaceAll('\n','\r\n')+'\r\n\r\n'+
@@ -223,7 +248,7 @@ assert.deepEqual([...registered].sort(),ui5Paths);
 const sources=notices((file,data)=>{
     if(file==='notices/README.txt'){
         data=[
-            '《Out of Tokens》0.20.0 · 本地 Web 版',
+            '《Out of Tokens》0.20.1 · 本地 Web 版',
             '既有美术清单摘要见 art-provenance.json。七批扩展美术来自经用户授权的项目预产素材。',
             'm7-art.json 记录源提交、批次、原始许可说明和交付文件。每份文件的 SHA-256 见 manifest.json。',
             '算力城地图来自本次产品提交的第 20 批原创美术，来源与用途见 m7-art.json 的 metro 项。',

@@ -1,4 +1,4 @@
-// Rebuild playable 0.20.0 saves from public commands only. The pinned post-balance
+// Rebuild playable 0.20.1 saves from public commands only. The pinned post-balance
 // trace supplies independent expected states, including the corrected Monday tender.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -12,31 +12,21 @@ export const moves={'bridge-sun':'strip','bridge-gale':'guard','soccer-press':'w
 export const exampleNames=['chapter-2','chapter-4','graduation','star-iron',...Object.keys(moves),
     'book-a','book-b','rescue-loop','rescue-retry','week'];
 
-// The legal trace's demo starts at slot 132 and expires at 133. Move that
-// single order to the next public window, so Monday starts with a usable bid.
-function monday(commands){
-    const next=commands.slice();
-    const [demo]=next.splice(427,1);
-    assert.deepEqual([demo.action,demo.tenderId,demo.expectedVersion],['start-demo','city:1:6',1]);
-    next.splice(431,0,{...demo,tenderId:'city:1:8'});
-    return next;
-}
-
 export function releaseExamples(c,add){
-    const root='harness/m7/0200/';
+    const root='harness/m7/0201/';
     const trace=JSON.parse(gunzipSync(readFileSync(root+'trajectories-tuned.json.gz')));
     const checked=JSON.parse(readFileSync(root+'trace-tuned-candidate.json'));
-    assert.equal(engineVersion,'0.20.0');
+    assert.equal(engineVersion,'0.20.1');
     assert.equal(trace.content,hash(c));
     assert.equal(hash(trace.rows.map(({name,seed,commands})=>({name,seed,commands}))),checked.commandHash);
     assert.equal(hash(trace.rows.map(r=>r.hashes)),checked.node.digest);
     const states={};
     const examples=exampleNames.map(name=>{
         const move=moves[name];
-        const key=move?name+'-'+move:name==='week'?'week-current':name;
+        const key=move?name+'-'+move:name==='week'?'week-monday':name;
         const row=trace.rows.find(r=>r.name===key);
         assert.ok(row&&!row.reject,key);
-        const commands=move?row.commands.slice(0,-1):name==='week'?monday(row.commands):row.commands;
+        const commands=move?row.commands.slice(0,-1):row.commands;
         let state=createInitialState(c,row.seed);
         for(const cmd of commands){
             const res=dispatchCommand(state,cmd,c);
@@ -54,9 +44,7 @@ export function releaseExamples(c,add){
             assert.equal(next.state.campaign.arena.history.at(-1).won,true,name);
         }
         const stateHash=hash(state);
-        // Independent dispatch of the revised week at the reference engine 7b55e541.
-        assert.equal(stateHash,name==='week'?'37a97e89c09aa230f3e269768cd9ba64c68ef407bae013714007e5905769b250':
-            row.hashes[commands.length-1],key);
+        assert.equal(stateHash,row.hashes[commands.length-1],key);
         const text=save(c,seed,commands,state);
         assert.equal(hash(restore(c,text).state),stateHash);
         states[name]=state;
@@ -73,7 +61,7 @@ export function releaseExamples(c,add){
     for(const kind of ['loop','retry'])assert.ok(states['rescue-'+kind].jobs.some(j=>
         j.status==='hotspot'&&j.handover.hotspot===kind));
     assert.equal(states.week.absoluteSlot,140);
-    const bid=states.week.campaign.city.tenders['city:1:8'];
+    const bid=Object.values(states.week.campaign.city.tenders).find(t=>t.kind==='public'&&t.status==='ready');
     assert.deepEqual([bid.kind,bid.status,bid.postedAt,bid.closeSlot],['public','ready',133,145]);
     return examples;
 }

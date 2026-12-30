@@ -44,7 +44,7 @@ const codes=log.map(x=>{
     if(!index.has(key)){index.set(key,dictionary.length);dictionary.push(x);}
     return index.get(key);
 });
-const target='harness/m7/0200/'+(extend?'extended':'seasons')+'.json';
+const target='harness/m7/0201/'+(extend?'extended':'seasons')+'.json';
 const compressed={seed:original.seed,commandHash:hash(log),dictionary,codes};
 if(process.argv.includes('--write'))writeFileSync(target,JSON.stringify(compressed)+'\n');
 else assert.deepEqual(compressed,JSON.parse(readFileSync(target)));

@@ -8,7 +8,7 @@ export interface RivalDecisionContext {
         baseQ:number;lowBonus:number;performance:Record<string,{assessed:number;wins:number}>};
     notice:{publicTag:DemoStyle;sample:string;localOnly:boolean;workWP:number;workSlots:number;
         scheduledWP:number;phaseCount?:number;firstScheduledWP?:number;minTeamSize:number;rank:number;rewardCents:number;scale:number;
-        prices:number[];maxPrice:number;low:number;streakBonus:number;loadCap:number};
+        prices:number[];maxPrice:number;low:number;streakBonus:number;passDiscount?:number;loadCap:number};
     market:{prices:number[]};
 }
 export interface ActionWeight {
@@ -26,7 +26,7 @@ export function evaluate({self:p,notice:t,market}:Readonly<RivalDecisionContext>
     const cash=p.cashCents-p.lockedCents,cap=t.workSlots*p.capacityWP*100;
     const used=t.scheduledWP+t.workWP,cost=t.workWP*p.costPerWP*(t.phaseCount??1);
     const pressure=half(pct(t.scheduledWP,cap)+pct(p.lockedCents,p.cashCents),2);
-    const pass:ActionWeight={action:'pass',style:t.publicTag,price:0,proof:false,weight:0,utility:10+half(pressure,5),
+    const pass:ActionWeight={action:'pass',style:t.publicTag,price:0,proof:false,weight:0,utility:10+half(pressure,5)-(t.passDiscount??0),
         costCents:0,feeCents:0,slack:0,penalty:0};
     const out=[pass],penalty=loadPenalty(used,cap,t.loadCap);
     let maxMargin=-1;

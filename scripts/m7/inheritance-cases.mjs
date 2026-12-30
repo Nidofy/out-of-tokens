@@ -14,10 +14,11 @@ export function inheritanceCases(){
         ...['computer','training','review','two-upgrades'].map(k=>'0185/migration/'+k+'-source.json')
     ])cases.push([path,read('harness/m7/'+path)]);
     if(cases.length!==21)throw Error('INCOMPLETE_HISTORICAL_SET');
-    const native=JSON.parse(gunzipSync(readFileSync('harness/m7/0200/native-sources.json.gz')));
+    const native=JSON.parse(gunzipSync(readFileSync('harness/m7/0201/native-sources.json.gz')));
     for(const source of legacySources.filter(r=>r.mapping===4)){
         const names=native.filter(([key])=>key.startsWith(source.sourceEngine+'/')).map(([key])=>key.split('/')[1]);
-        if(names.length!==22||new Set(names).size!==22)throw Error('INCOMPLETE_NATIVE_SET');
+        const expected=source.sourceEngine==='0.20.0'?4:22;
+        if(source.targetEngine!=='0.20.1'||names.length!==expected||new Set(names).size!==expected)throw Error('INCOMPLETE_NATIVE_SET');
     }
     return [...cases,...native];
 }

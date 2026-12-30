@@ -10,7 +10,7 @@ import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 
 const require=createRequire(new URL('../../apps/web/package.json',import.meta.url));
-const local=resolve('harness/m7/0200/artifacts/browsers');
+const local=resolve('harness/m7/0201/artifacts/browsers');
 if(existsSync(local))process.env.PLAYWRIGHT_BROWSERS_PATH??=local;
 export const playwright=require(process.env.M7_PLAYWRIGHT??join(homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 export async function probeBundle(entry){
@@ -22,7 +22,7 @@ export async function probeBundle(entry){
     return files[0].code;
 }
 // Expose only the already-built migration host and its relative static ESM
-// dependencies. This exercises the real 15s timeout and Blob worker with
+// dependencies. This exercises the production deadline and Blob worker with
 // no build patches, service worker, real profile or UI navigation.
 export function legacyHost(){
     const root='apps/web/dist/assets/';
@@ -40,7 +40,7 @@ export function legacyHost(){
     }
     return {url:visit(hosts[0]),assets};
 }
-export async function runBrowsers(entry,handler,extra=new Map()){
+export async function runBrowsers(entry,handler,extra=new Map(),concurrent=false){
     const manifest=JSON.parse(readFileSync('apps/web/dist/offline-assets.json'));
     const probe=await probeBundle(entry);
     const files=new Map([['/probe.js',probe],...extra]);
@@ -56,7 +56,7 @@ export async function runBrowsers(entry,handler,extra=new Map()){
     await once(server,'listening');
     const results={};
     try{
-        for(const name of ['chromium','webkit']){
+        async function run(name){
             const browser=await playwright[name].launch({headless:true});
             const errors=[];
             try{
@@ -69,6 +69,8 @@ export async function runBrowsers(entry,handler,extra=new Map()){
                 results[name]={version:browser.version(),...report};
             }finally{await browser.close();}
         }
+        if(concurrent)await Promise.all(['chromium','webkit'].map(run));
+        else for(const name of ['chromium','webkit'])await run(name);
     }finally{server.close();}
     return results;
 }

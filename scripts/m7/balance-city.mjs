@@ -94,6 +94,20 @@ for(const split of splits){
 const summary={slots,policies,unreached,all:describe(rows),byChapter:mapGroups(rows,r=>r.chapter,describe),
     byPolicy:mapGroups(rows,r=>r.policy,describe),bySplit:mapGroups(rows,r=>r.split,describe),
     byCell:mapGroups(rows,r=>[r.split,r.chapter,r.policy].join('/'),describe)};
+if(!args.some(k=>['--quick','--train','--pilot','--before'].includes(k))){
+    const n=panel?1728:576;
+    assert.equal(rows.length,n);
+    assert.equal(summary.all.complete,n);
+    assert.equal(unreached.length,0);
+    const exposures=sum(rows,x=>x.count);
+    assert.ok(exposures*10>=18*n&&exposures<=3*n);
+    assert.ok(summary.all.zero*100<=15*n);
+    for(const [a,cap] of [[summary.all,22],[summary.byChapter[2],25]]){
+        assert.ok(a.rivalDelivered>0&&100*a.rivalFailed<=cap*(a.rivalFailed+a.rivalDelivered));
+    }
+    if(panel)assert.ok(summary.all.noBid<=220);
+}
 report((panel?'city-panel-':'city-')+lane,summary,{origins,rows});
 console.log(JSON.stringify(summary.all));
+console.log('rates', [summary.all,...Object.values(summary.byChapter)].map(x=>x.rivalFailed/(x.rivalFailed+x.rivalDelivered)));
 console.log('chapter means',Object.values(summary.byChapter).map(x=>x.mean),'policy means',Object.values(summary.byPolicy).map(x=>x.mean));

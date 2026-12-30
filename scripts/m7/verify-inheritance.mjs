@@ -11,7 +11,7 @@ import {continueImport} from './continue-import.mjs';
 import {engineVersion,wardrobeView} from '../../packages/oot-core/dist/index.js';
 
 const c=loadCityCandidate(),cases=inheritanceCases();
-assert.equal(cases.length,65);
+assert.equal(cases.length,69);
 const official=version=>JSON.parse(readFileSync('harness/m7/'+(version==='0.19.0'?'0190/delivery/package-smoke':'0191/delivery/package-smoke-chrome')+'.json')).rows;
 const targets=new Map(),continuations=new Map();
 const results=[];
@@ -43,11 +43,22 @@ for(const [name,text] of cases){
         const sample=name.split('/')[1],p=state.campaign;
         // Every original field, including all streams, phase locks, prizes and raw album entries.
         const roundtrip=structuredClone(state);
-        delete roundtrip.campaign.wardrobe;
-        delete roundtrip.campaign.wardrobeProgress;
+        if(input.engineVersion==='0.20.0'){
+            assert.deepEqual(p.wardrobe,v2.fullState.campaign.wardrobe);
+            assert.deepEqual(p.wardrobeProgress,v2.fullState.campaign.wardrobeProgress);
+            if(sample==='champions-26'){
+                assert.equal(p.wardrobe.accessories.gpt,'acc_champion_crown');
+                assert.equal(p.wardrobe.accessories.qwen,'acc_bluelight_glasses');
+                assert.equal(p.wardrobe.vinylTrack,'jade_canal');
+                assert.equal(p.wardrobe.furnitureEra,'agi');
+            }
+        }else{
+            delete roundtrip.campaign.wardrobe;
+            delete roundtrip.campaign.wardrobeProgress;
+        }
         roundtrip.engineVersion=input.engineVersion;
         assert.equal(hash(roundtrip),input.stateHash);
-        const original=official(input.engineVersion).find(x=>x.key===sample);
+        const original=input.engineVersion!=='0.20.0'&&official(input.engineVersion).find(x=>x.key===sample);
         if(original)assert.equal(original.imported,input.stateHash);
         if(sample==='computer')assert.ok(Object.values(p.office.reservations).some(r=>r.zone==='work'));
         if(sample==='training')assert.ok(p.relations.qwen.training);
@@ -62,7 +73,7 @@ for(const [name,text] of cases){
             assert.equal(hash(receipts),ref.receipts);
         }
         if(sample==='champions-26'){
-            assert.ok(receipts.length>=1535);
+            assert.equal(receipts.length,1664);
             assert.deepEqual(receipts.map(r=>r.occurrence),Array.from(receipts.keys()));
             assert.equal(state.actors.length,26);
             assert.ok(p.duty.dragon);
@@ -85,7 +96,7 @@ for(const v of ['0.19.0','0.19.1']){
     invalid.stateHash='0'.repeat(64);
     await assert.rejects(convertLegacyNode(c,JSON.stringify(invalid)),/HASH_MISMATCH/);
 }
-assert.deepEqual([...new Set(results.map(x=>x.source))].sort(),['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0','0.18.5','0.19.0','0.19.1']);
+assert.deepEqual([...new Set(results.map(x=>x.source))].sort(),['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0','0.18.5','0.19.0','0.19.1','0.20.0']);
 const host=legacyHost(),timings=[];
 const browsers=await runBrowsers('scripts/m7/inheritance-probe.mjs',async(page,engine)=>{
     await page.evaluate(([content,url])=>M7Probe.initialize(content,url),[c,host.url]);
@@ -93,6 +104,7 @@ const browsers=await runBrowsers('scripts/m7/inheritance-probe.mjs',async(page,e
     for(const [name,text] of cases){
         console.log(engine,name);
         const {proof,timing,continued}=await page.evaluate(raw=>M7Probe.convert(raw),text);
+        assert.equal(timing.timeoutMs,JSON.parse(text).commands.length>=10000?60000:15000);
         timings.push({engine,name,...timing});
         assert.deepEqual(proof,targets.get(name),name+' '+engine);
         assert.deepEqual(continued,continuations.get(name),name+' continued '+engine);
@@ -102,17 +114,17 @@ const browsers=await runBrowsers('scripts/m7/inheritance-probe.mjs',async(page,e
 },host.assets);
 const summary={engineVersion,count:results.length,digest:hash([...targets.values()]),browsers,results};
 const resumed={count:continuations.size,digest:hash([...continuations]),results:Object.fromEntries(continuations)};
-const resumedPath='harness/m7/0200/continuations.json';
+const resumedPath='harness/m7/0201/continuations.json';
 if(process.argv.includes('--record-continuations'))writeFileSync(resumedPath,JSON.stringify(resumed,null,2)+'\n');
 else assert.deepEqual(resumed,JSON.parse(readFileSync(resumedPath)));
 console.log('Continued and restored',resumed.count,resumed.digest);
 const slowest=timings.slice().sort((a,b)=>b.prepareMs-a.prepareMs)[0];
 console.log('Slowest production preview',slowest);
-if(process.argv.includes('--timings'))writeFileSync('harness/m7/0200/inheritance-timing.json',
-    JSON.stringify({host:host.url,timeoutMs:15000,slowest,timings},null,2)+'\n');
-if(process.argv.includes('--write'))writeFileSync('harness/m7/0200/inheritance.json',JSON.stringify(summary,null,2)+'\n');
+if(process.argv.includes('--timings'))writeFileSync('harness/m7/0201/inheritance-timing.json',
+    JSON.stringify({host:host.url,timeoutMs:15000,longTimeoutMs:60000,slowest,timings},null,2)+'\n');
+if(process.argv.includes('--write'))writeFileSync('harness/m7/0201/inheritance.json',JSON.stringify(summary,null,2)+'\n');
 else{
-    const expected=JSON.parse(readFileSync('harness/m7/0200/inheritance.json'));
+    const expected=JSON.parse(readFileSync('harness/m7/0201/inheritance.json'));
     assert.deepEqual(results,expected.results);
     assert.equal(summary.digest,expected.digest);
 }

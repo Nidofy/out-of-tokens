@@ -2,7 +2,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 const key=process.argv[2];
 if(!/^[a-z0-9-]+$/.test(key))throw Error('profile key required');
-const root='harness/m7/0200/';
+const root='harness/m7/0201/';
 const {nodes,startTime,endTime}=JSON.parse(readFileSync(root+'artifacts/'+key+'.cpuprofile'));
 const ids=new Map(nodes.map(n=>[n.id,n])),records=new Map();
 function visit(id){

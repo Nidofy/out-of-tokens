@@ -14,6 +14,11 @@ interface Context {
     repair?:boolean;
 }
 
+// The longest native routes replay thousands of commands and can
+// exceed the normal deadline even though the JSON is compact. Keep the
+// explicit test/host limit and all identity checks for both classes.
+export const migrationDeadline=(commands:number)=>commands>=10000?60000:15000;
+
 // The build embeds the trusted rows. No asset URL or digest comes from the save.
 export async function previewLegacy(c:Content,input:StoredSave|string,context:Context){
     const controller=navigator.serviceWorker?.controller;
@@ -22,7 +27,10 @@ export async function previewLegacy(c:Content,input:StoredSave|string,context:Co
     const original=structuredClone(input),text=typeof original==='string'?original:original.text;
     const task=new AbortController(),{signal}=task;
     const cancel=()=>task.abort(Error('MIGRATION_STALE'));
-    const timer=setTimeout(()=>task.abort(Error('MIGRATION_TIMEOUT')),context.timeoutMs??15000);
+    const timeout=()=>task.abort(Error('MIGRATION_TIMEOUT'));
+    const started=performance.now();
+    let timeoutMs=context.timeoutMs??migrationDeadline(0);
+    let timer=setTimeout(timeout,timeoutMs);
     const current=()=>!signal.aborted&&!context.signal.aborted&&context.current()&&controller===navigator.serviceWorker?.controller&&key===buildKey();
     const dispose=()=>{
         clearTimeout(timer);
@@ -47,6 +55,13 @@ export async function previewLegacy(c:Content,input:StoredSave|string,context:Co
         const [request,contentHash,rulesHash]=await Promise.all([
             legacyRequest(c,text,crypto.randomUUID()),hashBrowser(c),hashRulesBrowser(c)
         ]);
+        // legacyRequest has already validated the file and command array.
+        const commandCount=(JSON.parse(request.text) as {commands:unknown[]}).commands.length;
+        if(context.timeoutMs===undefined&&migrationDeadline(commandCount)>migrationDeadline(0)){
+            clearTimeout(timer);
+            timeoutMs=migrationDeadline(commandCount);
+            timer=setTimeout(timeout,Math.max(0,timeoutMs-(performance.now()-started)));
+        }
         const asset=__OOT_LEGACY__.find(x=>x.sourceSHA===request.source.sourceSHA);
         if(!asset)throw Error('VERIFIER_UNAVAILABLE');
         async function checkBuild(){
@@ -70,7 +85,7 @@ export async function previewLegacy(c:Content,input:StoredSave|string,context:Co
         await checkBuild();
         clearTimeout(timer);
         let claimed=false;
-        return {baseSnapshot,snapshotHash,converted,dispose,requestId:request.requestId,
+        return {baseSnapshot,snapshotHash,converted,dispose,timeoutMs,requestId:request.requestId,
             async confirm(target:typeof manualSlots[number]){
                 if(claimed)throw Error('MIGRATION_STALE');
                 claimed=true;

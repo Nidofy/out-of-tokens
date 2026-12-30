@@ -23,7 +23,7 @@ const mime={'.webp':'image/webp','.png':'image/png','.html':'text/html; charset=
 const csp="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'";
 const web=new Map();
 const check=process.argv.includes('--check');
-if(manifest.engineVersion!=='0.20.0'||manifest.contentVersion!=='m7-seasons')throw Error('INCOMPATIBLE_WEB_PACKAGE');
+if(manifest.engineVersion!=='0.20.1'||manifest.contentVersion!=='m7-seasons')throw Error('INCOMPATIBLE_WEB_PACKAGE');
 if(!site.startsWith(rootPrefix))throw Error('INVALID_WEB_ROOT');
 for(const [name,expected] of Object.entries(manifest.files)){
     const served=name.startsWith('web/');
@@ -48,7 +48,7 @@ if(plan.key!==manifest.cacheKey||web.size!==manifest.webFiles||web.size!==plan.a
 const inventory=Array.from(web.keys(),key=>key.slice(1)).sort().map(f=>[f,digest(f)]);
 if(sha(JSON.stringify(inventory))!==manifest.webHash||
     plan.key!=='oot-alpha-'+sha(plan.assets.map(f=>f+digest(f)).join('|')).slice(0,12))throw Error('WEB_CONTENT_MISMATCH');
-const sources=['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0','0.18.5','0.19.0','0.19.1'];
+const sources=['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0','0.18.5','0.19.0','0.19.1','0.20.0'];
 if(!Array.isArray(plan.legacy)||plan.legacy.length!==sources.length||
     plan.legacy.some((a,i)=>a.sourceEngine!==sources[i]||a.targetEngine!==manifest.engineVersion||
         a.mapping!==(i<2?2:i<6?3:4)||!web.has('/'+a.path)||digest(a.path)!==a.hash))
@@ -106,7 +106,12 @@ if(check){
             child.on('error',()=>console.log('请在浏览器中打开上面的网址。'));child.unref();
         }
     });
-    for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>{
-        server.close();server.closeAllConnections();
-    });
+    const stop=()=>{server.close();server.closeAllConnections();};
+    for(const signal of ['SIGINT','SIGTERM'])process.once(signal,stop);
+    // An isolated launcher test owns this pipe. No process-tree termination
+    // or shared user browser is needed when invoking the Windows wrapper.
+    if(process.argv.includes('--no-open')&&!process.stdin.isTTY){
+        process.stdin.once('end',stop);
+        process.stdin.resume();
+    }
 }

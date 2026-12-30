@@ -52,9 +52,7 @@ import {
  resolveServerLoadLevel,
  warmModernFurnitureAssets
 } from './art/furniture-rig.js';
-import {loadUi5ArtCatalog, peekUi5ArtCatalog, resolveUi5EraFurnitureArt} from './art/ui5-art-loader.js';
-/** Era chosen by the last workshop sync; drives UI 5.0 dual-layer era desk textures (A-7). */
-let ui5FurnitureEra: 'garage' | 'studio' | 'agi' = 'garage';
+import {loadUi5ArtCatalog, peekUi5ArtCatalog, resolveUi5EraFurnitureArt, resolveUi5WorldArt} from './art/ui5-art-loader.js';
 
 const pixiEnvReady=typeof window!=='undefined'&&WebGLRenderer?loadEnvironmentExtensions(false):Promise.resolve();
 
@@ -360,6 +358,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  const world=new Container(),labels=new Container();
  const backParallaxContainer=new Container(),foreParallaxContainer=new Container();
  const skyboxGfx=new Graphics(),foreDecorGfx=new Graphics();
+ const shelf=new Container();
  const contactAoLayer=new Graphics(),planarReflectionLayer=new Graphics(),curioShelfLayer=new Graphics(),deskTrinketLayer=new Graphics();
  const synergyLayer=new Graphics(),highlightRing=new Graphics(),pulseRing=new Graphics();
  const seasonParticleLayer=new Graphics(),monitorLightLayer=new Graphics(),ambientLightLayer=new Graphics();
@@ -372,7 +371,10 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  world.sortableChildren=true;
  contactAoLayer.zIndex=4;
  planarReflectionLayer.zIndex=6;
- curioShelfLayer.zIndex=10;
+ // Graphics draws the board and fallbacks. Sprites must be siblings, never children of Graphics.
+ shelf.addChild(curioShelfLayer);
+ shelf.zIndex=10;
+ shelf.eventMode='none';
  synergyLayer.zIndex=11;
  highlightRing.zIndex=12;
  monitorLightLayer.zIndex=14;
@@ -386,7 +388,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  seasonParticleLayer.eventMode='none';
  monitorLightLayer.eventMode='none';
  ambientLightLayer.eventMode='none';
- world.addChild(contactAoLayer,planarReflectionLayer,curioShelfLayer,synergyLayer,highlightRing,pulseRing,seasonParticleLayer,monitorLightLayer,deskTrinketLayer,ambientLightLayer);
+ world.addChild(contactAoLayer,planarReflectionLayer,shelf,synergyLayer,highlightRing,pulseRing,seasonParticleLayer,monitorLightLayer,deskTrinketLayer,ambientLightLayer);
  app.stage.addChild(backParallaxContainer,world,foreParallaxContainer,labels);
 
  let latest:GameView|undefined,latestCapacity:Readonly<Record<string,CapacityExplanation>>|undefined,english=false,dead=false,paused=false,elapsed=0,zone:CameraZone='overview',zoom=1,pan:CameraPan=defaultCameraPan,size='',layout=false,lastScene='',layoutFocus:OfficeFocus=null,drawerOpen=false,highlightActorId:string|null=null,radialActorId:string|null=null,alwaysShowNameplates=false,pointerHoveredActorId:string|null=null,altPeek=false,gestureMoved=false,suppressTapUntil=0,pinchDist=0;
@@ -394,7 +396,10 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  const inputAbort=new AbortController(),sig={signal:inputAbort.signal},pointers=new Map<number,{startX:number;startY:number;x:number;y:number}>();
  const fixed=visualReviewEnabled?Number(new URLSearchParams(location.search).get('animation-time')??NaN):NaN;
  let lastPresence='';
- const objects=new Map<string,{back:Container;front:Container;backSprite?:Sprite|undefined;frontSprite?:Sprite|undefined;hasBack:boolean;hasFront:boolean;fx:FurnitureDynamicFx;kind:string;slot:string}>(),walkers=new Map<string,Walker>(),textures=new Map<string,Texture>(),requested=new Set<string>(),workHits=new Map<string,ReturnType<typeof workFurnitureHitArea>>();
+ let ui5FurnitureEra: 'garage' | 'studio' | 'agi'='garage';
+ const ornaments=new Map<string,Sprite>();
+ const fallbackLayers=new Set<string>();
+ const objects=new Map<string,{material:string;backKey:string|null;frontKey:string|null;back:Container;front:Container;backSprite?:Sprite|undefined;frontSprite?:Sprite|undefined;hasBack:boolean;hasFront:boolean;fx:FurnitureDynamicFx;kind:string;slot:string}>(),walkers=new Map<string,Walker>(),textures=new Map<string,Texture>(),requested=new Set<string>(),workHits=new Map<string,ReturnType<typeof workFurnitureHitArea>>();
  const decorProps=new Map<string,{scene:string;prop:ClickableDecorProp}>();
  const decorRequestedScenes=new Set<string>();
  const hitKinds=['dual-coder','ergo-creative','focus-pod','arch-board','espresso-bar','nap-pod','rice-cooker','cat-tree','mini-node','gpu-rack','liquid-rack','quantum-cluster','basic','standard','whiteboard','coffee','sofa','server','dining','reading'];
@@ -481,24 +486,55 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   if(hitKinds.includes(kind))node.hitArea=workHits.get(key)??{contains(x:number,y:number){if(x<-140||x>=140||y<-200||y>=40)return false;const hit=ensureWorkHit(key,t);node.hitArea=hit;return hit.contains(x,y);}};
   return sprite;
  }
+ // The catalog can finish after the first sync. Re-evaluate materials even
+ // with a paused ticker, and ignore late textures from an earlier theme.
+ void loadUi5ArtCatalog().then(queueSync);
+ function ornament(url:string|null,parent:Container,x:number,y:number,width:number,height:number){
+  if(!url)return false;
+  let sprite=ornaments.get(url);
+  if(!sprite){
+   const texture=textures.get(url);
+   if(!texture){
+    if(!requested.has(url)){
+     requested.add(url);
+     void Assets.load<Texture>(url).then(t=>{
+      if(!dead){textures.set(url,t);queueSync();}
+     }).catch(()=>{/* The procedural layer remains available offline. */});
+    }
+    return false;
+   }
+   sprite=new Sprite(texture);
+   sprite.eventMode='none';
+   parent.addChild(sprite);
+   ornaments.set(url,sprite);
+  }
+  sprite.visible=true;
+  sprite.position.set(x,y);
+  sprite.width=width;sprite.height=height;
+  return true;
+ }
  function furniture(kind:string,layer:'front'|'back'){
   const legacyResolved=resolveFurnitureLayerUrl(kind,layer);
- const ui5Url=ui5FurnitureEra!=='garage'&&((layer as string)==='front'||(layer as string)==='back')
-  ?resolveUi5EraFurnitureArt(String(kind),ui5FurnitureEra,layer as 'front'|'back')
-  :null;
- const resolved=ui5Url?{...legacyResolved,url:ui5Url,isLegacy:false}:legacyResolved;
+  const ui5Url=resolveUi5EraFurnitureArt(kind,ui5FurnitureEra,layer);
+  const resolved=ui5Url?{...legacyResolved,url:ui5Url,isLegacy:false}:legacyResolved;
   const node=new Container();
   if(!resolved)return {node,sprite:undefined as Sprite|undefined,key:null as string|null};
   const key=`${ui5Url?'ui5-'+ui5FurnitureEra:resolved.isLegacy?'svg':'webp'}:${kind}-${layer}`;
   if(!requested.has(key)){
    requested.add(key);
    const fallbackUrl=`./art/office/${kind}-${layer}.svg`;
-   const loadTask=Assets.load<Texture>(resolved.url).catch(()=>ui5Url&&legacyResolved?Assets.load<Texture>(legacyResolved.url):resolved.isLegacy?Promise.reject(Error('SVG_LOAD_FAILED')):Assets.load<Texture>(fallbackUrl));
+   const loadTask=Assets.load<Texture>(resolved.url).catch(()=>{
+    if(ui5Url&&legacyResolved){
+     fallbackLayers.add(key);
+     return Assets.load<Texture>(legacyResolved.url);
+    }
+    return resolved.isLegacy?Promise.reject(Error('SVG_LOAD_FAILED')):Assets.load<Texture>(fallbackUrl);
+   });
    void loadTask.then(t=>{
     if(dead)return;
     textures.set(key,t);
     for(const obj of objects.values()){
-     if(obj.kind!==kind)continue;
+     if((layer==='back'?obj.backKey:obj.frontKey)!==key)continue;
      const sp=mountFurniture(obj[layer],t,key,kind);
      if(layer==='back')obj.backSprite=sp;else obj.frontSprite=sp;
     }
@@ -705,12 +741,11 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   curioShelfLayer.clear();
   deskTrinketLayer.clear();
   foreDecorGfx.clear();
+  for(const sprite of ornaments.values())sprite.visible=false;
+  ui5FurnitureEra=resolveEffectiveFurnitureEra(v);
   if(scene!=='workshop'||layout)return;
 
-  const period=v.absoluteSlot%4;
-  const era=resolveEffectiveFurnitureEra(v);
-  ui5FurnitureEra=era;
-  if(era!=='garage'&&!peekUi5ArtCatalog().eraFurniture)void loadUi5ArtCatalog();
+  const period=v.absoluteSlot%4,era=ui5FurnitureEra;
 
   // 1. L-Back (0.85x): 4-Period Window Skybox Skyline Glow
   const skyColor=
@@ -742,7 +777,16 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   // 2. Back-Wall Dynamic 5-Trophy & Souvenir Curio Shelf (博古架)
   const trophies=extractEarnedTrophies(v);
   const allCups=['bridge','tron','soccer','tactics','boss'] as const;
-  const shelfX=1335,shelfY=214,shelfW=264,shelfH=86;
+  const shelfX=0,shelfY=0,shelfW=264,shelfH=86;
+  // Keep the trophy row on the wall below the task tracker in tall portraits.
+  // On short phones the free strip is beside Locations, above the tracker.
+  const {width,height}=app.screen;
+  const phone=width<860&&height>width,compact=phone&&height<760;
+  const unit=Math.max(1,height)/1080;
+  const factor=compact?Math.min(1,Math.max(1,width-198)/(shelfW*unit),40/(shelfH*unit)):1;
+  shelf.scale.set(factor);
+  shelf.position.set(compact?960+(width/2-8)/unit-shelfW*factor:phone?828:756,
+   compact?114/unit:phone?Math.max(258,Math.ceil(260/unit)):206);
   curioShelfLayer
    .roundRect(shelfX,shelfY,shelfW,shelfH,8)
    .fill({color:0x2b1c12,alpha:0.86})
@@ -755,6 +799,8 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    const cy=shelfY+32;
    const earned=trophies.earnedCups.includes(cupId);
    if(earned){
+    const textureId=cupId==='boss'?'wulin':cupId;
+    if(ornament('./art/arena/trophies/trophy-'+textureId+'.webp',shelf,cx-21,shelfY+3,42,42))return;
     curioShelfLayer
      .rect(cx-6,cy+6,12,4).fill(0x78350f)
      .moveTo(cx,cy+6).lineTo(cx,cy+1).stroke({color:0xf59e0b,width:2.4})
@@ -818,14 +864,16 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   }
 
   // 4. L-Fore (1.14x): Foreground Out-of-Focus Pendant Lamps & Botanical Monstera Frame
-  for(const lx of [340,960,1540]){
+  const foreground=(name:string)=>ornament(resolveUi5WorldArt('fg-'+name),foreParallaxContainer,0,0,1920,1080);
+  const lamps=foreground(era==='agi'?'agi-light-arch':'brass-pendant-lamps');
+  if(!lamps)for(const lx of [340,960,1540]){
    foreDecorGfx
     .moveTo(lx,-20).lineTo(lx,26).stroke({color:0x26170c,width:3,alpha:0.42})
     .poly([lx-34,48,lx+34,48,lx+18,24,lx-18,24]).fill({color:0x3b2415,alpha:0.46})
     .ellipse(lx,52,44,14).fill({color:0xfde68a,alpha:still?0.10:0.15});
   }
   // Soft foreground corner foliage silhouettes
-  foreDecorGfx
+  if(!foreground('pothos-canopy'))foreDecorGfx
    .ellipse(24,990,88,46).fill({color:0x14532d,alpha:0.18})
    .ellipse(68,1030,72,38).fill({color:0x166534,alpha:0.16})
    .ellipse(1896,995,92,48).fill({color:0x14532d,alpha:0.18});
@@ -871,11 +919,12 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   for(const i of items){
    if(!i.slot)continue;
    let object=objects.get(i.id);
-   if(object&&object.kind!==i.kind){object.back.destroy({children:true});object.front.destroy({children:true});objects.delete(i.id);object=undefined;}
+   const material=ui5FurnitureEra+':'+(peekUi5ArtCatalog().eraFurniture?'ready':'loading');
+   if(object&&(object.kind!==i.kind||object.material!==material)){object.back.destroy({children:true});object.front.destroy({children:true});objects.delete(i.id);object=undefined;}
    if(!object){
     const backRes=furniture(i.kind,'back'),frontRes=furniture(i.kind,'front'),fx=new FurnitureDynamicFx(i.kind);
     backRes.node.addChild(fx.backFx);frontRes.node.addChild(fx.frontFx);
-    object={kind:i.kind,slot:i.slot,back:backRes.node,front:frontRes.node,backSprite:backRes.sprite,frontSprite:frontRes.sprite,hasBack:backRes.key!==null,hasFront:frontRes.key!==null,fx};
+    object={material,backKey:backRes.key,frontKey:frontRes.key,kind:i.kind,slot:i.slot,back:backRes.node,front:frontRes.node,backSprite:backRes.sprite,frontSprite:frontRes.sprite,hasBack:backRes.key!==null,hasFront:frontRes.key!==null,fx};
     objects.set(i.id,object);world.addChild(object.back,object.front);
     for(const entry of [{node:object.back,key:backRes.key,side:'back' as const},{node:object.front,key:frontRes.key,side:'front' as const}]){
      if(!entry.key){entry.node.eventMode='none';continue;}
@@ -893,6 +942,11 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    object.front.eventMode=layout||!object.hasFront?'none':'static';
   }
 
+  // Expose the mounted layers, not just a requested URL or the saved theme.
+  app.canvas.dataset.deskLayers=[...new Set([...objects.values()].flatMap(o=>[
+   o.backSprite&&o.backKey,o.frontSprite&&o.frontKey
+  ]).filter((key):key is string=>!!key&&!fallbackLayers.has(key)))].join(' ');
+  app.canvas.dataset.ornaments=[...ornaments].filter(([,sp])=>sp.visible).map(([url])=>url.split('/').at(-1)).join(' ');
   const members=v.actors.filter(a=>a.location===scene&&visibleOnDuty(v,a.id));
   for(const [id,a] of walkers){a.root.visible=members.some(m=>m.id===id);a.badge.visible=a.root.visible;}
   const placements=actorPlacements(v);

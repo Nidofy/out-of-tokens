@@ -1,7 +1,7 @@
 import {insertTender,pendingTenders} from './tender-directory.js';
 import type {CityState,MarketRules,MarketOpportunity,OrganizationState,RivalProject,TenderState} from './model.js';
 import type {Content,DomainEvent,State} from '../model.js';
-import {phaseWork} from './windows.js';
+import {allocate,phaseWork} from './windows.js';
 import {deadlineAfterWorkSlots} from '../clock.js';
 import {rules,definition,record,ordered,requireCity as check} from './invariants.js';
 import {pricePhase} from './contract.js';
@@ -57,7 +57,7 @@ function bulletin(s:State,events:DomainEvent[],kind:string,orgId:string,sourceId
 // Two shorter paid on-call rotations replace the weekly maintenance block
 // in M7. Each must fit cash left after sealed bids. Timely service earns
 // the same 15% margin, and consumes real shifts in the same EDF queue.
-const rotation={maintenanceSlots:4,maintenancePermille:[600,900,1000]} as const;
+const rotation={maintenanceSlots:4,maintenancePermille:[550,900,975]} as const;
 const workload=(c:Content,config:MarketRules)=>c.campaign?.origins?rotation:config;
 export function updateRest(c:Content,city:CityState,id:string){
     const r=rules(c),config=r.market;
@@ -84,19 +84,23 @@ export function bookMaintenance(s:State,c:Content,events:DomainEvent[],initial=f
         const recent=studio.recentActions;
         const cautious=!initial&&c.campaign?.origins&&recent.at(-1)==='failed';
         const cap=recent.at(-2)==='failed'?config.maintenancePermille[1]!:rotation.maintenancePermille[0];
-        const load=cautious?Math.min(roll,cap):roll;
+        // With no trusted outlet, keep one more shift free. Preserve working
+        // capital for a public bid before accepting optional maintenance.
+        const native=!initial&&!!c.campaign?.origins;
+        const rate=native&&studio.relation<config.subcontractRelation-5?Math.min(roll,600):roll;
+        const load=cautious?Math.min(rate,cap):rate;
         const work=(rate:number)=>Math.ceil(studio.capacity*maintenanceSlots*rate/100000)*100;
         const remainingWork=work(load),costCents=remainingWork*p.costPerWP;
         const reserved=pending
             .reduce((sum,t)=>sum+(t.sealedRivals.find(b=>b.orgId===id)?.costCents??0),0);
-        const available=studio.cashCents-reserved;
+        const available=studio.cashCents-reserved-(native?studio.capacity*3*p.costPerWP:0);
         if(load&&costCents<=available){
             studio.cashCents-=costCents;
             studio.projects.push({sourceId,phaseIndex:0,phaseStart:slot,dueSlot:deadlineAfterWorkSlots(slot,maintenanceSlots),
                 remainingWork,reservedHeads:0,costCents,feeCents:Math.round(costCents*115/100),rescueIssued:false,background:true});
             bulletin(s,events,'MaintenanceStarted',id,sourceId);
-        }else if(!midweek&&!initial&&studio.resting&&studio.cashCents<work(maintenancePermille[1]!)*p.costPerWP){
-            studio.cashCents+=config.recoveryCents;
+        }else if(!midweek&&!initial&&(native?available<costCents:studio.resting&&studio.cashCents<work(maintenancePermille[1]!)*p.costPerWP)){
+            studio.cashCents+=config.recoveryCents*(c.campaign?.origins?2:1);
             bulletin(s,events,'MaintenanceIncome',id,sourceId);
         }
         updateRest(c,city,id);
@@ -137,6 +141,33 @@ export function studioPenalty(c:Content,source:TenderState,p:RivalProject,points
     if(!c.campaign?.origins||!full||p.remainingWork>=full)return points;
     return Math.max(1,Math.round(points*p.remainingWork/full));
 }
+// The forecast sees only booked work. Simulate the exact EDF order on a private
+// queue, including phase starts, non-work shifts and background contracts.
+export function shareOverflow(s:State,c:Content,events:DomainEvent[],id:string){
+    const city=s.campaign!.city!,studio=city.rivals[id]!,slot=s.absoluteSlot;
+    const r=rules(c),config=r.market;
+    if(!config||studio.relation<config.subcontractRelation-5)return;
+    const eligible=studio.projects.filter(p=>!p.background&&!p.rescueIssued&&p.phaseStart<=slot&&
+        p.dueSlot>slot&&p.remainingWork>0&&!city.tenders[p.sourceId]!.relayScheduled);
+    if(!eligible.length)return;
+    const queue=studio.projects.map(p=>({...p}));
+    const end=Math.max(...eligible.map(p=>p.dueSlot));
+    for(let at=slot;at<end;at++)if(at%4<2)allocate(queue,at,studio.capacity);
+    for(const p of eligible){
+        const source=city.tenders[p.sourceId]!,org=city.organizations[source.orgId]!;
+        const missingWP=queue[studio.projects.indexOf(p)]!.remainingWork,full=source.phaseWP[p.phaseIndex]!;
+        if(!missingWP||source.kind!=='public'||source.publicWinner!==id||source.relayScheduled||
+            (org.relayAfter??0)>slot||missingWP>=full)continue;
+        p.remainingWork-=missingWP;
+        p.feeCents=Math.floor(p.feeCents*(full-missingWP)/full);
+        p.rescueIssued=true;
+        source.relayScheduled=true;
+        org.relayAfter=slot+r.cadence.noticeSlots;
+        city.market.scheduledOpportunities.push({orgId:source.orgId,sourceId:p.sourceId,kind:'subcontract',
+            templateId:source.templateId,slot,expires:slot+r.cadence.offerSlots,missingWP,phaseIndex:p.phaseIndex,studioId:id});
+        bulletin(s,events,'StudioSubcontracted',id,p.sourceId,missingWP);
+    }
+}
 export function studioOutcome(s:State,c:Content,events:DomainEvent[],id:string,p:RivalProject){
     const city=s.campaign!.city!,r=rules(c),config=r.market;
     if(!config||p.background)return;
@@ -150,8 +181,8 @@ export function studioOutcome(s:State,c:Content,events:DomainEvent[],id:string,p
         source.publicWinner!==id||p.remainingWork>source.phaseWP[p.phaseIndex]!||!source.phaseWP[p.phaseIndex])return;
     const slot=s.absoluteSlot,org=city.organizations[source.orgId]!;
     if((org.relayAfter??0)>slot)return;
-    // The first earned +5 relationship step can open a subcontract.
-    const sub=studio.relation>=config.subcontractRelation-(c.campaign?.origins?5:0);
+    // Only legacy rules choose a subcontract after a missed deadline.
+    const sub=!c.campaign?.origins&&studio.relation>=config.subcontractRelation;
     const [low,high]=config.rescueDelay;
     // Clients can call for help one day sooner in M7. Keep the spread,
     // the single market draw, and the same signed phase deadline.

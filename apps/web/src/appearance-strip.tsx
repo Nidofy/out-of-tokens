@@ -75,13 +75,12 @@ async function prepare(id:string,enabled:boolean){
     }catch{return false;}
 }
 
-type Props={view:GameView;id:string;english:boolean;send:(cmd:Command)=>Promise<boolean>;locked:boolean};
-export function AppearanceStrip({view,id,english,send,locked}:Props){
+type Props={view:GameView;id:string;english:boolean;send:(cmd:Command)=>Promise<boolean>;locked:boolean;drawerOpen:boolean;setDrawerOpen:(open:boolean)=>void};
+export function AppearanceStrip({view,id,english,send,locked,drawerOpen,setDrawerOpen}:Props){
     useUi5WardrobeRevision();
     const d=view.campaign!.duty!,dragon=!!d.dragon,academy=!!d.academy?.includes(id);
     const canDress=!!view.career&&!!appearances[id+'_academy'];
     const [status,set]=useState<'idle'|'wait'|'missing'>('idle');
-    const [drawerOpen,setDrawerOpen]=useState(false);
     const live=useRef(true);
     useEffect(()=>{live.current=true;return ()=>{live.current=false;};},[]);
     const [equipLine,setEquipLine]=useState<string|null>(null);
@@ -161,7 +160,7 @@ export function AppearanceStrip({view,id,english,send,locked}:Props){
                 tag:`${unlockedAccCount}/16`,
                 note:tr('自由混搭常服 / 学院装 / 首席风衣 / AGI 礼装与 16 款锚点小配饰（零随机推进）','Mix outfit series & 16 universal accessories with 0 simulation RNG cost')
             })}
-            onClick={()=>setDrawerOpen(v=>!v)}
+            onClick={()=>setDrawerOpen(!drawerOpen)}
         >
             <GameGlyph name="wardrobe" size={14}/> <span>{drawerOpen?tr('收起衣橱','Hide'):tr('衣橱配饰','Wardrobe')}</span>
         </button>

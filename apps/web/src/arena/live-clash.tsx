@@ -63,7 +63,7 @@ export function deriveArenaClashFrames(r: ArenaReplay): ArenaClashFrame[] {
 
 /**
  * UI 5.0 4.6s Real-Time Jelly Dango Arena Clash (`LiveDangoClash`):
- * Plays before/above the 3-panel comic strip with `1× / 2× / Skip` controls.
+ * Plays before the 3-panel comic strip with `1× / 2× / Skip` controls.
  * Under `?motion=still`, callers bypass directly to the static 3-panel report.
  */
 export function LiveDangoClash({
@@ -169,8 +169,7 @@ export function LiveDangoClash({
       data-skip-clash
       onClick={() => {
        setElapsedMs(LIVE_CLASH_DURATION_MS);
-       onSkip?.();
-       onComplete?.();
+       (onSkip??onComplete)?.();
       }}
      >
       {t('跳过直看战报', 'Skip to strip')}

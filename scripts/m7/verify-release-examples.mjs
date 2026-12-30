@@ -1,4 +1,4 @@
-// Reproduce the same commands with the unpatched 0.20.0 branch. Check every
+// Reproduce the same commands with the unpatched 0.20.1 branch. Check every
 // intermediate state, including the new Monday bid and the six halftime plays.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -6,11 +6,10 @@ import {join} from 'node:path';
 import {loadCityCandidate} from '../../packages/oot-content/dist/index.js';
 import {createInitialState,dispatchCommand} from '../../packages/oot-core/dist/index.js';
 import {hash} from '../../packages/oot-persistence/dist/index.js';
-import {loadReference} from './reference-engine.mjs';
+import {loadReference,reference} from './reference-engine.mjs';
 import {moves,releaseExamples} from './release-examples.mjs';
 import {verifyPackage} from './verify-package.mjs';
 
-const reference='5e7031d65ebe25cb2a89d34f0517a172fa8beb97';
 const {engine}=await loadReference(reference);
 const c=loadCityCandidate(),folder=process.argv[2];
 const check=folder?verifyPackage(folder):null;

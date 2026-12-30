@@ -24,11 +24,12 @@ const fullSources=[
 ].map(source=>({...source,protocol:1,mapping:3}));
 const nativeSources=[
     {sourceEngine:'0.19.0',sourceSHA:'80cde556e517b42be7b32193b9a152dc771582dc'},
-    {sourceEngine:'0.19.1',sourceSHA:'1d919b65953204723a4a5f702e2af20a50be69d2'}
+    {sourceEngine:'0.19.1',sourceSHA:'1d919b65953204723a4a5f702e2af20a50be69d2'},
+    {sourceEngine:'0.20.0',sourceSHA:'714076bb594403ab9cc59423026a47bd8dc91d52'}
 ].map(source=>({...source,protocol:1,mapping:4,sourceContent:'m7-seasons',
     sourceContentHash:'1ae8d9348115d68469ad3879d52a59af3f5b72bcb2213196424a7dcba77fb830',
     sourceRulesHash:'3bb3f3d5cf1962d4201478b662cbe6e721cb540688aca3e497a217e76e9332c9'}));
-export const legacySources=[...previous,...fullSources,...nativeSources].map(source=>({...source,targetEngine:'0.20.0',targetContent:'m7-seasons'}));
+export const legacySources=[...previous,...fullSources,...nativeSources].map(source=>({...source,targetEngine:'0.20.1',targetContent:'m7-seasons'}));
 
 export type LegacySource=typeof legacySources[number];
 export type LegacyAsset=LegacySource & {path:string;hash:string;bytes:number};

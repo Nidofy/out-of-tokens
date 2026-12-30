@@ -1,0 +1,82 @@
+{
+  "reference": "1f447cdcea5a1d9def6791ab5e2a57092bab7093",
+  "implementation": "candidate",
+  "content": "1ae8d9348115d68469ad3879d52a59af3f5b72bcb2213196424a7dcba77fb830",
+  "rejections": [
+    {
+      "name": "week",
+      "index": 427,
+      "error": "STALE_TENDER"
+    }
+  ],
+  "commandsByType": {
+    "accept": 4910,
+    "buy": 3045,
+    "assign": 4861,
+    "advance": 27610,
+    "decorTheme": 2297,
+    "accessory": 2400,
+    "reject": 2330,
+    "visit": 2351,
+    "deliver": 4287,
+    "choose": 3115,
+    "outfit": 2378,
+    "clarify": 1442,
+    "overtime": 266,
+    "rework": 224,
+    "study": 1115,
+    "software": 264,
+    "meal": 219,
+    "office": 124,
+    "chapter": 58,
+    "project-start": 21,
+    "project-next": 94,
+    "recruit": 132,
+    "hardware": 29,
+    "duo": 16,
+    "unlock": 77,
+    "switch": 73,
+    "respond": 130,
+    "expedition": 8,
+    "ending": 4,
+    "graduate": 1,
+    "enter": 91,
+    "play": 91,
+    "policy": 3,
+    "start-demo": 16,
+    "train": 3,
+    "endless": 2,
+    "academy": 5,
+    "appearance": 1,
+    "submit-bid": 13,
+    "defend-round": 14,
+    "loan": 1,
+    "seal": 1,
+    "fan": 2,
+    "gift": 9,
+    "confirm-contract": 12,
+    "scout": 5
+  },
+  "commandHash": "a97a6bcdd4c53fcc1121294616975517499286b727f2bb4e212c129fd9d5def1",
+  "node": {
+    "version": "v24.16.0",
+    "trajectories": 1064,
+    "commands": 64150,
+    "digest": "08a0532dbc5c7ea14851ede636cc64a01c142d716f6ccc79f9e230880dca14f7",
+    "stateHashDiff": 0
+  },
+  "chromium": {
+    "version": "151.0.7922.34",
+    "trajectories": 1064,
+    "commands": 64150,
+    "digest": "08a0532dbc5c7ea14851ede636cc64a01c142d716f6ccc79f9e230880dca14f7",
+    "stateHashDiff": 0
+  },
+  "webkit": {
+    "version": "26.5",
+    "trajectories": 1064,
+    "commands": 64150,
+    "digest": "08a0532dbc5c7ea14851ede636cc64a01c142d716f6ccc79f9e230880dca14f7",
+    "stateHashDiff": 0
+  }
+}

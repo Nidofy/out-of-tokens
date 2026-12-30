@@ -115,7 +115,7 @@ function champions(commands){
 
 official();
 inFlight();
-const path='harness/m7/0200/native-sources.json.gz';
+const path='harness/m7/0201/native-sources.json.gz';
 const packed=[];
 if(!process.argv.includes('--short')){
     const legacy=read('0200/seasons'),commands=legacy.codes.map(i=>legacy.dictionary[i]);
@@ -146,6 +146,27 @@ for(const version of ['0.19.0','0.19.1']){
     });
 }
 if(!process.argv.includes('--short')){
+    const readArchive=key=>JSON.parse(gunzipSync(readFileSync('harness/m7/0200/'+key+'.json.gz')));
+    assert.deepEqual(packed,readArchive('native-sources'));
+    const archive=readArchive('trajectories-tuned');
+    await withOriginal('0.20.0',async(exportGame,row)=>{
+        for(const name of ['chapter-4','wardrobe','champions-26']){
+            const {seed,commands,hashes}=archive.rows.find(r=>r.name===name);
+            const extra=name==='champions-26'?[
+                {type:'staff',action:'accessory',character:'gpt',accessory:'acc_champion_crown'},
+                {type:'staff',action:'accessory',character:'qwen',accessory:'acc_bluelight_glasses'},
+                {type:'office',action:'decorTheme',era:'agi',vinylTrack:'jade_canal'}
+            ]:[];
+            const raw=await exportGame(seed,[...commands,...extra]),doc=JSON.parse(raw);
+            assert.equal(doc.engineVersion,row.sourceEngine);
+            if(!extra.length)assert.equal(doc.stateHash,hashes.at(-1));
+            packed.push([row.sourceEngine+'/'+name,raw]);
+            console.log(row.sourceEngine,name,doc.commands.length,doc.stateHash);
+        }
+        const inherited=execFileSync('git',['show',row.sourceSHA+':harness/m7/scenarios/metro/success.json'],{encoding:'utf8'});
+        assert.ok(JSON.parse(inherited).baseSnapshot.v2);
+        packed.push([row.sourceEngine+'/metro-success',inherited]);
+    });
     if(process.argv.includes('--write'))writeFileSync(path,gzipSync(JSON.stringify(packed),{level:9}));
     else assert.deepEqual(packed,JSON.parse(gunzipSync(readFileSync(path))));
 }

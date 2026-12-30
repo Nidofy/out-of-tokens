@@ -39,6 +39,6 @@ const report={engineVersion,content:c.version,node:process.version,os:platform()
     computeMs:Math.round(computeMs),wallMs:Math.round(performance.now()-now),batchesMs:batches,
     endHashDigest:digest.digest('hex')};
 console.log(report);
-const folder='harness/m7/0200/'+(scratch?'artifacts/':'');
+const folder='harness/m7/0201/'+(scratch?'artifacts/':'');
 if(scratch)mkdirSync(folder,{recursive:true});
 writeFileSync(folder+'throughput-'+name+'.json',JSON.stringify(report,null,2)+'\n');

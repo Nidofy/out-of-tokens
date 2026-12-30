@@ -7,7 +7,7 @@ import {loadCityCandidate} from '../../packages/oot-content/dist/index.js';
 import {createInitialState,dispatchCommand,replayCommands,engineVersion} from '../../packages/oot-core/dist/index.js';
 import {hash} from '../../packages/oot-persistence/dist/index.js';
 
-export const root='harness/m7/0200/';
+export const root='harness/m7/0201/';
 export const c=loadCityCandidate();
 export const args=process.argv.slice(2);
 export const quick=args.includes('--quick'),write=args.includes('--write');

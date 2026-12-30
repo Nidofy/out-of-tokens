@@ -1,4 +1,4 @@
-// A read-only reference graph at the checkpoint immediately before optimization.
+// A read-only reference graph pinned to the immutable packages/ Git tree.
 import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
@@ -6,12 +6,13 @@ import {posix} from 'node:path';
 import assert from 'node:assert/strict';
 export const preBalance=process.argv.includes('--pre-balance');
 export const preCandidate='b5ef9ab0ac907f9014858e454815ea0fd1ad2a3d';
-export const reference=preBalance?'2c165e689efd46ad21722af745cc1f13dc9ff8bc':'7b55e5411a0422f6b8ac1d6eed188a9ad20b1026';
+export const reference=preBalance?'2c165e689efd46ad21722af745cc1f13dc9ff8bc':'1f447cdcea5a1d9def6791ab5e2a57092bab7093';
 export const corpusFile=preBalance?'trajectories.json.gz':'trajectories-tuned.json.gz';
 const require=createRequire(new URL('../../apps/web/package.json',import.meta.url));
-export async function loadReference(revision=reference){
+export async function loadReference(revision=reference,observer=false){
     const {build}=await import(pathToFileURL(require.resolve('vite')));
-    const roots=['packages/oot-core/src','packages/oot-persistence/src'];
+    const roots=revision===reference&&!preBalance?['oot-core/src','oot-persistence/src']:['packages/oot-core/src','packages/oot-persistence/src'];
+    if(observer)roots.push('packages/oot-platform/src');
     const list=execFileSync('git',['ls-tree','-r','--name-only',revision,'--',...roots],{encoding:'utf8'})
         .trim().split(/\r?\n/).filter(p=>p.endsWith('.ts'));
     const bytes=execFileSync('git',['cat-file','--batch'],{input:list.map(p=>revision+':'+p+'\n').join(''),maxBuffer:16<<20});
@@ -26,7 +27,8 @@ export async function loadReference(revision=reference){
     assert.equal(offset,bytes.length);
     const entry='reference.ts',prefix='/pinned-m7/';
     files.set(entry,`export {createInitialState,dispatchCommand,arenaView,${revision===preCandidate?'runIsolated':''}} from 'oot-core';
-        export {hashBrowser} from 'oot-persistence/browser';`);
+        export {hashBrowser} from 'oot-persistence/browser';
+        ${observer?"export {observeDecisions} from './packages/oot-platform/src/decision-view.js';":''}`);
     const result=await build({configFile:false,publicDir:false,logLevel:'error',
         build:{target:'es2022',minify:false,write:false,lib:{entry:'reference',name:'M7Reference',formats:['iife']}},
         plugins:[{name:'checkpoint',enforce:'pre',
