@@ -1,0 +1,976 @@
+{
+  "engineVersion": "0.21.0",
+  "contentHash": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+  "rowsHash": "ee5da82fd292ca3a4d0f63d8c23c471c0c30b54994451379534404a5fd2e1da4",
+  "cases": 24,
+  "steps": 21780,
+  "incidents": 23,
+  "penalty": -6900,
+  "tokens": 575,
+  "electricity": 57.5,
+  "results": [
+    {
+      "name": "grid/open",
+      "seed": 738142,
+      "commandHash": "92cbb56a2c46e2236bdecd5bbb7a7e118f7630c3623577d3ea1b129b8d3ab060",
+      "final": {
+        "at": 384,
+        "index": 843,
+        "digest": "1e37ce419fc387d35a36c95679392491164342aaf3ef778133a055887e6429a9"
+      },
+      "begin": 356,
+      "invitation": {
+        "at": 384,
+        "index": 842,
+        "digest": "2d8967cf91a34e3f43fe7fad0a241245f5bdd217e855999574d57389bfe109c0"
+      },
+      "steps": [
+        {
+          "template": "m8-project-ledger",
+          "at": 361,
+          "quality": 100
+        },
+        {
+          "template": "m8-project-tiles",
+          "at": 369,
+          "quality": 96.97
+        },
+        {
+          "template": "m8-project-snow",
+          "at": 377,
+          "quality": 94.93
+        }
+      ],
+      "offer": "fallback:1:356",
+      "error": "FALLBACK_EXPIRED"
+    },
+    {
+      "name": "grid/signed",
+      "seed": 738142,
+      "commandHash": "56e024c7959e518f7f3f15e51263646bd8bf55d674b009c3d5083b9fb6524c54",
+      "final": {
+        "at": 390,
+        "index": 854,
+        "digest": "c5b6834fad886c1305f03f224d33d52bc3f50a30191652c27a73edfa0cf93296"
+      },
+      "begin": 356,
+      "invitation": {
+        "at": 384,
+        "index": 842,
+        "digest": "2d8967cf91a34e3f43fe7fad0a241245f5bdd217e855999574d57389bfe109c0"
+      },
+      "steps": [
+        {
+          "template": "m8-project-ledger",
+          "at": 361,
+          "quality": 100
+        },
+        {
+          "template": "m8-project-tiles",
+          "at": 369,
+          "quality": 96.97
+        },
+        {
+          "template": "m8-project-snow",
+          "at": 377,
+          "quality": 94.93
+        }
+      ],
+      "offer": "fallback:1:356",
+      "partial": {
+        "at": 386,
+        "index": 847,
+        "digest": "fc33b2c1d440b41c323ce43d37e184f93bd26bfa2d2765e8aadde364e82dabb8"
+      },
+      "crossed": {
+        "at": 386,
+        "index": 849,
+        "digest": "8187de9e6ccb9ad26b851567b78c97b33f3cd6e9d2ede915f4c243c80c4e5874"
+      },
+      "receipts": [
+        {
+          "slot": 384,
+          "reason": "advance:job:fallback:1:356",
+          "amount": 415
+        },
+        {
+          "slot": 386,
+          "reason": "delivery:job:fallback:1:356",
+          "amount": 705.5
+        },
+        {
+          "slot": 390,
+          "reason": "delivery:job:fallback:1:356",
+          "amount": 1120.5
+        }
+      ]
+    },
+    {
+      "name": "m8-midnight-elevator/52/breach",
+      "seed": 710011,
+      "commandHash": "324544b15999d28a8341f634c20e8afbecffb6b98b3056ea44dda9680f001cd1",
+      "final": {
+        "at": 238,
+        "index": 750,
+        "digest": "17a336a4fcf7eff59ca7739a98877bb3f79770ab1baf4a518cd3e3e12f4e2a1d"
+      },
+      "template": "m8-midnight-elevator",
+      "job": "handover:12",
+      "quality": 61.47,
+      "baseline": 52
+    },
+    {
+      "name": "m8-ancient-ocr/74/skip",
+      "seed": 710011,
+      "commandHash": "f738d669e942ae3e69bb3de43f22305c37b0e20d978cd075893fff8d8e2d1100",
+      "final": {
+        "at": 288,
+        "index": 800,
+        "digest": "c0724d88564e391bec337eae5f585fb7db4855fc79b3446ffd435cc3e469049d"
+      },
+      "template": "m8-ancient-ocr",
+      "job": "handover:14",
+      "quality": 78.44,
+      "baseline": 74,
+      "report": {
+        "at": 245,
+        "index": 757,
+        "digest": "ca6dfd0f7c1aace6bc16cc01a8fead9c602ebafbf3dda4d6a92c7539bc71aff5"
+      },
+      "incidents": [
+        {
+          "hazardId": "variant-flatten",
+          "at": 284,
+          "deadline": 286
+        },
+        {
+          "hazardId": "phantom-line",
+          "at": 285,
+          "deadline": 287
+        }
+      ],
+      "penalty": -600
+    },
+    {
+      "name": "m8-ancient-ocr/74/root",
+      "seed": 710011,
+      "commandHash": "b00450d61a7c7671fea04c1d48cbff8a2b7ac64955d627e4df193c4bbda94745",
+      "final": {
+        "at": 285,
+        "index": 799,
+        "digest": "dff74e8af1561f26d48efd30d3bbf26df38b7352e94031e5f7957d44bd8d2cca"
+      },
+      "template": "m8-ancient-ocr",
+      "job": "handover:14",
+      "quality": 78.44,
+      "baseline": 74,
+      "report": {
+        "at": 245,
+        "index": 757,
+        "digest": "ca6dfd0f7c1aace6bc16cc01a8fead9c602ebafbf3dda4d6a92c7539bc71aff5"
+      },
+      "incidents": [
+        {
+          "hazardId": "variant-flatten",
+          "at": 284,
+          "deadline": 286
+        },
+        {
+          "hazardId": "phantom-line",
+          "at": 285,
+          "deadline": 287
+        }
+      ],
+      "labels": [
+        [
+          "variant-flatten",
+          "异体字被统一成今字",
+          "Variant characters silently modernized"
+        ],
+        [
+          "phantom-line",
+          "残页凭空补出整行文字",
+          "A missing line invented on a torn page"
+        ]
+      ],
+      "tokens": 50,
+      "electricity": 5,
+      "stamp": false
+    },
+    {
+      "name": "m8-coldchain-drift/52/skip",
+      "seed": 710011,
+      "commandHash": "333203225674af2db7268bb87847ed94eb4842f5e9b95fba50675a3b32b576be",
+      "final": {
+        "at": 313,
+        "index": 825,
+        "digest": "e9632d63f8b63322de6997b2aae399c691fc12f63ed7a06fddb5f44520ae1948"
+      },
+      "template": "m8-coldchain-drift",
+      "job": "handover:16",
+      "quality": 69.14,
+      "baseline": 52,
+      "report": {
+        "at": 270,
+        "index": 782,
+        "digest": "a156e621da5dac6f65599e03ebf75ca81b13fd12d6fa1c1ce31d266b1e0d68b0"
+      },
+      "incidents": [
+        {
+          "hazardId": "probe-bias",
+          "at": 309,
+          "deadline": 311
+        },
+        {
+          "hazardId": "gap-fill",
+          "at": 310,
+          "deadline": 312
+        },
+        {
+          "hazardId": "handoff-zone",
+          "at": 306,
+          "deadline": 308
+        }
+      ],
+      "penalty": -900
+    },
+    {
+      "name": "m8-coldchain-drift/52/root",
+      "seed": 710011,
+      "commandHash": "4caf54ccdfac5bb553416dbee40415457986e03bad28331458536716f89cfc34",
+      "final": {
+        "at": 310,
+        "index": 825,
+        "digest": "92bbf8a0f38284d4c5e38326072e256ecb0340517643113830d0894b403138a2"
+      },
+      "template": "m8-coldchain-drift",
+      "job": "handover:16",
+      "quality": 69.14,
+      "baseline": 52,
+      "report": {
+        "at": 270,
+        "index": 782,
+        "digest": "a156e621da5dac6f65599e03ebf75ca81b13fd12d6fa1c1ce31d266b1e0d68b0"
+      },
+      "incidents": [
+        {
+          "hazardId": "probe-bias",
+          "at": 309,
+          "deadline": 311
+        },
+        {
+          "hazardId": "gap-fill",
+          "at": 310,
+          "deadline": 312
+        },
+        {
+          "hazardId": "handoff-zone",
+          "at": 306,
+          "deadline": 308
+        }
+      ],
+      "labels": [
+        [
+          "probe-bias",
+          "备用探头零点偏移",
+          "Backup probe has a zero offset"
+        ],
+        [
+          "gap-fill",
+          "断电空窗被旧读数填满",
+          "Old readings fill a power outage"
+        ],
+        [
+          "handoff-zone",
+          "跨站交接时间错位",
+          "Transfer clocks disagree across depots"
+        ]
+      ],
+      "tokens": 75,
+      "electricity": 7.5,
+      "stamp": false
+    },
+    {
+      "name": "m8-clinic-records/74/skip",
+      "seed": 710011,
+      "commandHash": "bdd4946ecdfa8bb58cf3c9820f0f5047a671818809bd5bdc95a164854a2424b8",
+      "final": {
+        "at": 336,
+        "index": 848,
+        "digest": "39b9b82e3e406add728cafb32655478245199be6f7fe047da63c4f66dc18463b"
+      },
+      "template": "m8-clinic-records",
+      "job": "handover:18",
+      "quality": 78.55,
+      "baseline": 74,
+      "report": {
+        "at": 293,
+        "index": 805,
+        "digest": "6393a53dc8fb077fb3dd94c4abd83367b54653b0efbe1e3bd0861686afb3d1b1"
+      },
+      "incidents": [
+        {
+          "hazardId": "record-collision",
+          "at": 332,
+          "deadline": 334
+        },
+        {
+          "hazardId": "footer-name",
+          "at": 333,
+          "deadline": 335
+        }
+      ],
+      "penalty": -600
+    },
+    {
+      "name": "m8-clinic-records/74/root",
+      "seed": 710011,
+      "commandHash": "dbfc53c0d312c0da54000c57463c8a953dd833e5c2973efeaf85e5f9a8f5286b",
+      "final": {
+        "at": 333,
+        "index": 847,
+        "digest": "baeb0653d57ac778d5104ddc63104d49fc3372e3093321c00b25176bc373569c"
+      },
+      "template": "m8-clinic-records",
+      "job": "handover:18",
+      "quality": 78.55,
+      "baseline": 74,
+      "report": {
+        "at": 293,
+        "index": 805,
+        "digest": "6393a53dc8fb077fb3dd94c4abd83367b54653b0efbe1e3bd0861686afb3d1b1"
+      },
+      "incidents": [
+        {
+          "hazardId": "record-collision",
+          "at": 332,
+          "deadline": 334
+        },
+        {
+          "hazardId": "footer-name",
+          "at": 333,
+          "deadline": 335
+        }
+      ],
+      "labels": [
+        [
+          "record-collision",
+          "跨院同号病历误合并",
+          "Identical chart numbers merge different patients"
+        ],
+        [
+          "footer-name",
+          "扫描件页脚残留真名",
+          "Scanned footers still show patient names"
+        ]
+      ],
+      "tokens": 50,
+      "electricity": 5,
+      "stamp": false
+    },
+    {
+      "name": "m8-festival-subtitles/52/breach",
+      "seed": 710011,
+      "commandHash": "41fc231f4e2fcbe81059f333961734ce2cb2df1fc2d01048f02e719953452612",
+      "final": {
+        "at": 328,
+        "index": 840,
+        "digest": "1ee69b0caaeb1ec77228cda7309b227bf23f8f993c872f2975381319f580b0e7"
+      },
+      "template": "m8-festival-subtitles",
+      "job": "handover:20",
+      "quality": 62.01,
+      "baseline": 52
+    },
+    {
+      "name": "m7-book/74/skip",
+      "seed": 710011,
+      "commandHash": "ac9e3876f8b96bc727beed28920f9ab595ad3da31691296fb16f598da67ccf23",
+      "final": {
+        "at": 384,
+        "index": 896,
+        "digest": "6812fb98f8961be2ec3d279031033caca5273539caa6b8bf8366114d9fa0fb66"
+      },
+      "template": "m7-book",
+      "job": "handover:22",
+      "quality": 78.6,
+      "baseline": 74,
+      "report": {
+        "at": 341,
+        "index": 853,
+        "digest": "85f6c8c32f39215f80da6b3292b1460d6f44d1082ee02c507cfa84328b32db3f"
+      },
+      "incidents": [
+        {
+          "hazardId": "access",
+          "at": 380,
+          "deadline": 382
+        },
+        {
+          "hazardId": "renew",
+          "at": 381,
+          "deadline": 383
+        }
+      ],
+      "penalty": -600
+    },
+    {
+      "name": "m7-book/74/root",
+      "seed": 710011,
+      "commandHash": "b4ca43e8fb336517dd8828bc67c20d855b98626747c5492e83bbead9efe6d07d",
+      "final": {
+        "at": 381,
+        "index": 895,
+        "digest": "2777af87776f84d8e554949599d8906a007ed7e40fef17122501e2f486b6cc5a"
+      },
+      "template": "m7-book",
+      "job": "handover:22",
+      "quality": 78.6,
+      "baseline": 74,
+      "report": {
+        "at": 341,
+        "index": 853,
+        "digest": "85f6c8c32f39215f80da6b3292b1460d6f44d1082ee02c507cfa84328b32db3f"
+      },
+      "incidents": [
+        {
+          "hazardId": "access",
+          "at": 380,
+          "deadline": 382
+        },
+        {
+          "hazardId": "renew",
+          "at": 381,
+          "deadline": 383
+        }
+      ],
+      "labels": [
+        [
+          "access",
+          "新卡无法借阅",
+          "New cards refused"
+        ],
+        [
+          "renew",
+          "跨夜续借失效",
+          "Overnight renewals lost"
+        ]
+      ],
+      "tokens": 50,
+      "electricity": 5,
+      "stamp": true
+    },
+    {
+      "name": "m8-midnight-elevator/74/skip",
+      "seed": 710011,
+      "commandHash": "ea500ad9c91584808feb9346cf381a1493cff64531b62d54aec1fb0f40fca534",
+      "final": {
+        "at": 408,
+        "index": 920,
+        "digest": "c58b10e18cefdf881b112182f67f3688ec418e9038896d6c3f85bc5278156b2e"
+      },
+      "template": "m8-midnight-elevator",
+      "job": "handover:24",
+      "quality": 75.77,
+      "baseline": 74,
+      "report": {
+        "at": 365,
+        "index": 877,
+        "digest": "317201819cb4055f895438548243f40b7ebdd81dd7536d5beb0759877856247d"
+      },
+      "incidents": [
+        {
+          "hazardId": "day-wrap",
+          "at": 404,
+          "deadline": 406
+        },
+        {
+          "hazardId": "twin-claim",
+          "at": 405,
+          "deadline": 407
+        },
+        {
+          "hazardId": "night-skip",
+          "at": 401,
+          "deadline": 403
+        }
+      ],
+      "penalty": -900
+    },
+    {
+      "name": "m8-midnight-elevator/74/root",
+      "seed": 710011,
+      "commandHash": "0415ef35ea5246bc98e35583cbeaf35aad892fbd3ff57c8c8d12264c3f20a9a1",
+      "final": {
+        "at": 405,
+        "index": 920,
+        "digest": "697b74afeefc77d11d4b876332413a055bca646a5364dc23cce25452205562d7"
+      },
+      "template": "m8-midnight-elevator",
+      "job": "handover:24",
+      "quality": 75.77,
+      "baseline": 74,
+      "report": {
+        "at": 365,
+        "index": 877,
+        "digest": "317201819cb4055f895438548243f40b7ebdd81dd7536d5beb0759877856247d"
+      },
+      "incidents": [
+        {
+          "hazardId": "day-wrap",
+          "at": 404,
+          "deadline": 406
+        },
+        {
+          "hazardId": "twin-claim",
+          "at": 405,
+          "deadline": 407
+        },
+        {
+          "hazardId": "night-skip",
+          "at": 401,
+          "deadline": 403
+        }
+      ],
+      "labels": [
+        [
+          "day-wrap",
+          "零点清空未响应楼层",
+          "Midnight drops outstanding floor calls"
+        ],
+        [
+          "twin-claim",
+          "双轿厢争抢同一请求",
+          "Both cars claim the same call"
+        ],
+        [
+          "night-skip",
+          "夜班清扫层被跳过",
+          "Night service skips the cleaning floor"
+        ]
+      ],
+      "tokens": 75,
+      "electricity": 7.5,
+      "stamp": false
+    },
+    {
+      "name": "m8-ancient-ocr/52/skip",
+      "seed": 710011,
+      "commandHash": "d7e75c95143085ab42330d528ff5133fb91ca68bde3fe739020934633606af91",
+      "final": {
+        "at": 432,
+        "index": 944,
+        "digest": "e2789800b64bcb9b5e290eaaaf1d4a23dd67c89250db7c98167b498e1bc0cbae"
+      },
+      "template": "m8-ancient-ocr",
+      "job": "handover:26",
+      "quality": 64.13,
+      "baseline": 52,
+      "report": {
+        "at": 389,
+        "index": 901,
+        "digest": "43fb6896f2afbfe32a237674aff84097f2573d41e337d20691b250c68a962e31"
+      },
+      "incidents": [
+        {
+          "hazardId": "variant-flatten",
+          "at": 428,
+          "deadline": 430
+        },
+        {
+          "hazardId": "phantom-line",
+          "at": 429,
+          "deadline": 431
+        }
+      ],
+      "penalty": -600
+    },
+    {
+      "name": "m8-ancient-ocr/52/root",
+      "seed": 710011,
+      "commandHash": "9ffa93e9acd1999c63b14e27c69282fcda7f74f02a571d2ce083f3cabf83cc98",
+      "final": {
+        "at": 429,
+        "index": 943,
+        "digest": "dae38c53bf5a89841478adfbd22116d4cc0e02fb4111f6b0264e3ffae1e9dfa1"
+      },
+      "template": "m8-ancient-ocr",
+      "job": "handover:26",
+      "quality": 64.13,
+      "baseline": 52,
+      "report": {
+        "at": 389,
+        "index": 901,
+        "digest": "43fb6896f2afbfe32a237674aff84097f2573d41e337d20691b250c68a962e31"
+      },
+      "incidents": [
+        {
+          "hazardId": "variant-flatten",
+          "at": 428,
+          "deadline": 430
+        },
+        {
+          "hazardId": "phantom-line",
+          "at": 429,
+          "deadline": 431
+        }
+      ],
+      "labels": [
+        [
+          "variant-flatten",
+          "异体字被统一成今字",
+          "Variant characters silently modernized"
+        ],
+        [
+          "phantom-line",
+          "残页凭空补出整行文字",
+          "A missing line invented on a torn page"
+        ]
+      ],
+      "tokens": 50,
+      "electricity": 5,
+      "stamp": false
+    },
+    {
+      "name": "m8-coldchain-drift/74/skip",
+      "seed": 710011,
+      "commandHash": "4349602e0d0b40bb6655bccd747754b2cd018cd1bb8bbe6f470341e0af8b6ad7",
+      "final": {
+        "at": 457,
+        "index": 969,
+        "digest": "a1b24dac097c2766088885e863e3544565fe1bb794c4c73f2fe4973ec85b1d79"
+      },
+      "template": "m8-coldchain-drift",
+      "job": "handover:28",
+      "quality": 83.45,
+      "baseline": 74,
+      "report": {
+        "at": 414,
+        "index": 926,
+        "digest": "ae15ef319370dccc6a6eee05dd16af5f5e029d160731d6b461a9f053193a1c21"
+      },
+      "incidents": [
+        {
+          "hazardId": "probe-bias",
+          "at": 453,
+          "deadline": 455
+        },
+        {
+          "hazardId": "gap-fill",
+          "at": 454,
+          "deadline": 456
+        },
+        {
+          "hazardId": "handoff-zone",
+          "at": 450,
+          "deadline": 452
+        }
+      ],
+      "penalty": -900
+    },
+    {
+      "name": "m8-coldchain-drift/74/root",
+      "seed": 710011,
+      "commandHash": "4ff7c6c8cf184f47d70beca472a0661aeaf1bdab611418983658e4b5837bf193",
+      "final": {
+        "at": 454,
+        "index": 969,
+        "digest": "37af12196b1c6ac2a33d4fd285b1f12e5ff392efba413f68db1bdb41dde35993"
+      },
+      "template": "m8-coldchain-drift",
+      "job": "handover:28",
+      "quality": 83.45,
+      "baseline": 74,
+      "report": {
+        "at": 414,
+        "index": 926,
+        "digest": "ae15ef319370dccc6a6eee05dd16af5f5e029d160731d6b461a9f053193a1c21"
+      },
+      "incidents": [
+        {
+          "hazardId": "probe-bias",
+          "at": 453,
+          "deadline": 455
+        },
+        {
+          "hazardId": "gap-fill",
+          "at": 454,
+          "deadline": 456
+        },
+        {
+          "hazardId": "handoff-zone",
+          "at": 450,
+          "deadline": 452
+        }
+      ],
+      "labels": [
+        [
+          "probe-bias",
+          "备用探头零点偏移",
+          "Backup probe has a zero offset"
+        ],
+        [
+          "gap-fill",
+          "断电空窗被旧读数填满",
+          "Old readings fill a power outage"
+        ],
+        [
+          "handoff-zone",
+          "跨站交接时间错位",
+          "Transfer clocks disagree across depots"
+        ]
+      ],
+      "tokens": 75,
+      "electricity": 7.5,
+      "stamp": false
+    },
+    {
+      "name": "m8-clinic-records/52/skip",
+      "seed": 710011,
+      "commandHash": "1ac8d802a7b1c5d120abdf90ce9c00859a3a1cbaa5363c34600568ed059c59ac",
+      "final": {
+        "at": 480,
+        "index": 992,
+        "digest": "9e54bfbdec2e00eea333241ab7ea5369906a7c035063176a12410ee847678e9b"
+      },
+      "template": "m8-clinic-records",
+      "job": "handover:30",
+      "quality": 64.25,
+      "baseline": 52,
+      "report": {
+        "at": 437,
+        "index": 949,
+        "digest": "f351bbb77f72859285266abae7c88388109723200c431c8654cc0cf9f32cf06e"
+      },
+      "incidents": [
+        {
+          "hazardId": "record-collision",
+          "at": 476,
+          "deadline": 478
+        },
+        {
+          "hazardId": "footer-name",
+          "at": 477,
+          "deadline": 479
+        }
+      ],
+      "penalty": -600
+    },
+    {
+      "name": "m8-clinic-records/52/root",
+      "seed": 710011,
+      "commandHash": "2e0935dc5fdc592e0ea7604689f955d414091c3bde22b8998f7bcbfb94fc7550",
+      "final": {
+        "at": 477,
+        "index": 991,
+        "digest": "3bf1f7ce9e14ab187823e2d6ca91a79c0728c375e2e4bcfb584c24e8fcd7eb85"
+      },
+      "template": "m8-clinic-records",
+      "job": "handover:30",
+      "quality": 64.25,
+      "baseline": 52,
+      "report": {
+        "at": 437,
+        "index": 949,
+        "digest": "f351bbb77f72859285266abae7c88388109723200c431c8654cc0cf9f32cf06e"
+      },
+      "incidents": [
+        {
+          "hazardId": "record-collision",
+          "at": 476,
+          "deadline": 478
+        },
+        {
+          "hazardId": "footer-name",
+          "at": 477,
+          "deadline": 479
+        }
+      ],
+      "labels": [
+        [
+          "record-collision",
+          "跨院同号病历误合并",
+          "Identical chart numbers merge different patients"
+        ],
+        [
+          "footer-name",
+          "扫描件页脚残留真名",
+          "Scanned footers still show patient names"
+        ]
+      ],
+      "tokens": 50,
+      "electricity": 5,
+      "stamp": false
+    },
+    {
+      "name": "m8-festival-subtitles/74/skip",
+      "seed": 710011,
+      "commandHash": "7f7e842431ffe822f65d02c6ca97ef194d0620637560a2e075a1470d08f4e5e0",
+      "final": {
+        "at": 504,
+        "index": 1016,
+        "digest": "9af160fed6ba11b31ed6259f9650dc35691658ecb834c46216838d725e07fd7d"
+      },
+      "template": "m8-festival-subtitles",
+      "job": "handover:32",
+      "quality": 76.31,
+      "baseline": 74,
+      "report": {
+        "at": 461,
+        "index": 973,
+        "digest": "8f2be8c745960c3c3e79e4defdde3ec20536449546f801a933534943fa490189"
+      },
+      "incidents": [
+        {
+          "hazardId": "frame-slip",
+          "at": 500,
+          "deadline": 502
+        },
+        {
+          "hazardId": "credit-trim",
+          "at": 501,
+          "deadline": 503
+        }
+      ],
+      "penalty": -600
+    },
+    {
+      "name": "m8-festival-subtitles/74/root",
+      "seed": 710011,
+      "commandHash": "04e25d4122756caed9dd97601070e7eea8a99af065f43a75f4433d4958ca6a2d",
+      "final": {
+        "at": 501,
+        "index": 1015,
+        "digest": "48ad7b432ac80913f88117d9aa8e81eef39e0eea04af993c41d1681967bffac7"
+      },
+      "template": "m8-festival-subtitles",
+      "job": "handover:32",
+      "quality": 76.31,
+      "baseline": 74,
+      "report": {
+        "at": 461,
+        "index": 973,
+        "digest": "8f2be8c745960c3c3e79e4defdde3ec20536449546f801a933534943fa490189"
+      },
+      "incidents": [
+        {
+          "hazardId": "frame-slip",
+          "at": 500,
+          "deadline": 502
+        },
+        {
+          "hazardId": "credit-trim",
+          "at": 501,
+          "deadline": 503
+        }
+      ],
+      "labels": [
+        [
+          "frame-slip",
+          "换帧率后字幕逐场漂移",
+          "Subtitles drift after frame conversion"
+        ],
+        [
+          "credit-trim",
+          "片尾译名被误裁",
+          "Translator credits cut off"
+        ]
+      ],
+      "tokens": 50,
+      "electricity": 5,
+      "stamp": false
+    },
+    {
+      "name": "m7-book/52/skip",
+      "seed": 710011,
+      "commandHash": "918e332214970b7c5cefd2d9b8e6b2e7f7c25f0ecba25e41f7d86eb8e5f91a5c",
+      "final": {
+        "at": 528,
+        "index": 1040,
+        "digest": "47b4443ed64c09dcf4db21cc1c6d0797a042aee437ebde390b05c5a36e820d10"
+      },
+      "template": "m7-book",
+      "job": "handover:34",
+      "quality": 64.31,
+      "baseline": 52,
+      "report": {
+        "at": 485,
+        "index": 997,
+        "digest": "90d5c495c1fa28e29320b674d957187038c266f511609aa503c9fede5e9bdfca"
+      },
+      "incidents": [
+        {
+          "hazardId": "access",
+          "at": 524,
+          "deadline": 526
+        },
+        {
+          "hazardId": "renew",
+          "at": 525,
+          "deadline": 527
+        }
+      ],
+      "penalty": -600
+    },
+    {
+      "name": "m7-book/52/root",
+      "seed": 710011,
+      "commandHash": "46697cb3a279486f3711a745dabe0b61aae6b38b2ed8d866ce84f46d6dbd0e8f",
+      "final": {
+        "at": 525,
+        "index": 1039,
+        "digest": "1807aa1ad26fca2b27b5f8ccef7507eed0f58725d4e16a6ceb575b87f1d04464"
+      },
+      "template": "m7-book",
+      "job": "handover:34",
+      "quality": 64.31,
+      "baseline": 52,
+      "report": {
+        "at": 485,
+        "index": 997,
+        "digest": "90d5c495c1fa28e29320b674d957187038c266f511609aa503c9fede5e9bdfca"
+      },
+      "incidents": [
+        {
+          "hazardId": "access",
+          "at": 524,
+          "deadline": 526
+        },
+        {
+          "hazardId": "renew",
+          "at": 525,
+          "deadline": 527
+        }
+      ],
+      "labels": [
+        [
+          "access",
+          "新卡无法借阅",
+          "New cards refused"
+        ],
+        [
+          "renew",
+          "跨夜续借失效",
+          "Overnight renewals lost"
+        ]
+      ],
+      "tokens": 50,
+      "electricity": 5,
+      "stamp": true
+    }
+  ],
+  "hosts": {
+    "node": {
+      "version": "v24.16.0",
+      "digest": "ce13d8313e9573de4f879e1e631a5c8fe186c41ca2f4d557135496e5ed389911"
+    },
+    "chromium": {
+      "version": "151.0.7922.34",
+      "digest": "ce13d8313e9573de4f879e1e631a5c8fe186c41ca2f4d557135496e5ed389911"
+    },
+    "webkit": {
+      "version": "26.5",
+      "digest": "ce13d8313e9573de4f879e1e631a5c8fe186c41ca2f4d557135496e5ed389911"
+    }
+  }
+}

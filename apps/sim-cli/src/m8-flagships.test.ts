@@ -4,7 +4,7 @@ import {expect,it} from 'vitest';
 import {loadCityCandidate,loadFullContent} from 'oot-content';
 import {chapterGoal,createInitialState,dispatchCommand,getViewModel,replayCommands,settlement,
     type State,type Command} from 'oot-core';
-import {hash,hashRules} from 'oot-persistence';
+import {hash,hashRules,restore,save} from 'oot-persistence';
 
 const c=loadCityCandidate();
 const records=JSON.parse(gunzipSync(readFileSync(new URL(
@@ -111,16 +111,22 @@ it('rejects chapter skips and route swaps without a board roll',()=>{
     refuse(a,next(atlas),'PROJECT_NOT_READY');
 });
 
-it('counts winter-grid alone, retires an open fallback and honors a signed one across chapter 4',()=>{
-    const {commands,seed}=records.find(r=>r.name===grid+'/rehearsal')!;
-    const before=replayCommands(createInitialState(c,seed),commands.slice(0,-1),c);
-    // Isolate the fallback guard. The three completed project contracts and
-    // all subsequent fallback work and settlement are real commands.
-    const p=before.campaign!,id='fallback:1:198',job='job:'+id;
-    p.city!.achievements={legacyWin:false,majorDelivered:false};p.finale!.bids=[];
-    p.hardware.network=2;
-    p.fallback={anchor:before.absoluteSlot,windowHadNatural:false,offer:{id,templateId:c.campaign!.city!.rules!.fallbackTemplateId,
-        issuedAt:before.absoluteSlot,offerUntil:before.absoluteSlot+28,status:'open'}};
+// Recorded from the public cash career. Stay in chapter 2 until slot 356,
+// then take the rehearsal route in a week with no ordinary major posting.
+interface Mark {index:number;digest:string}
+interface GridCase {
+    name:string;seed:number;commands:Command[];offer:string;
+    invitation:Mark;partial:Mark;crossed:Mark;final:Mark;
+}
+const gridCase=(JSON.parse(gunzipSync(readFileSync(new URL(
+    '../../../harness/m7/0210/boundaries.json.gz',import.meta.url))).toString()) as GridCase[])
+    .find(r=>r.name==='grid/signed')!;
+
+it('counts winter-grid alone, retires a natural offer and honors a fresh signature across chapter 4',()=>{
+    const {commands,seed,invitation,offer:id}=gridCase,job='job:'+id;
+    const before=replayCommands(createInitialState(c,seed),commands.slice(0,invitation.index),c);
+    expect(hash(before)).toBe(invitation.digest);
+    expect(getViewModel(before,c).fallbackOffer).toMatchObject({id,issuedAt:384,legal:true});
     expect(chapterGoal(before,c).ready).toBe(false);
     const alone=replayCommands(before,[next(grid)],c);
     expect(chapterGoal(alone,c).ready).toBe(true);
@@ -144,4 +150,25 @@ it('counts winter-grid alone, retires an open fallback and honors a signed one a
     }
     expect(current(s)).toMatchObject({status:'delivered',phase:2});
     expect(s.ledger.filter(l=>l.reason==='delivery:'+job)).toHaveLength(2);
+});
+
+it('restores a paid first phase, crosses on winter-grid and collects the remaining installment once',()=>{
+    const {commands,seed,partial,crossed,final,offer}=gridCase;
+    const current=(s:State)=>s.jobs.find(j=>j.id==='job:'+offer)!;
+    const receipts=(s:State)=>s.ledger.filter(l=>l.reason==='delivery:job:'+offer).map(l=>l.amount);
+    const prior=replayCommands(createInitialState(c,seed),commands.slice(0,partial.index),c);
+    const s=restore(c,save(c,seed,commands.slice(0,partial.index),prior)).state;
+    expect(hash(s)).toBe(partial.digest);
+    expect(current(s)).toMatchObject({phase:1,status:'working'});
+    expect(receipts(s)).toEqual([705.5]);
+    expect(chapterGoal(s,c).requirements.filter(r=>!r.met).map(r=>r.id)).toEqual(['bid']);
+    const after=replayCommands(s,commands.slice(partial.index,crossed.index),c);
+    expect(hash(after)).toBe(crossed.digest);
+    expect(after.campaign!.chapter).toBe(4);
+    expect(current(after)).toStrictEqual(current(s));
+    expect(after.ledger).toEqual(s.ledger);
+    const end=replayCommands(after,commands.slice(crossed.index),c);
+    expect(hash(end)).toBe(final.digest);
+    expect(current(end)).toMatchObject({phase:2,status:'delivered'});
+    expect(receipts(end)).toEqual([705.5,1120.5]);
 });
