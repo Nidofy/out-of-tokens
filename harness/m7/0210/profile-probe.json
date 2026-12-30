@@ -1,0 +1,315 @@
+{
+  "key": "probe",
+  "workload": {
+    "engineVersion": "0.21.0",
+    "content": "m8-living-world",
+    "contentHash": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+    "rulesHash": "457d6a6df53753ba7e20030df5bafde96080a5f3c92f986ddd5c0879163545b7",
+    "node": "v24.16.0",
+    "os": "win32",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285H",
+    "threads": 1,
+    "first": 721001,
+    "last": 721100,
+    "n": 100,
+    "policy": "cash",
+    "scenario": "natural",
+    "days": 60,
+    "commands": 83891,
+    "slots": 24000,
+    "bankrupt": 0,
+    "crises": 3,
+    "computeMs": 3555,
+    "wallMs": 3566,
+    "batchesMs": [
+      3555
+    ],
+    "endHashDigest": "86252c9a34e10ea54f557f8d64265bb17762affc9af2071353c0b297f735d909"
+  },
+  "total": 2527,
+  "durationMs": 3997,
+  "selfPercent": [
+    [
+      "step simulation.js:407",
+      4.08
+    ],
+    [
+      "runItem scheduler.js:112",
+      4
+    ],
+    [
+      "scoreTeam city-work-policy.js:78",
+      3.44
+    ],
+    [
+      "(program) :0",
+      3.32
+    ],
+    [
+      "planOffice office.js:16",
+      3.24
+    ],
+    [
+      "(garbage collector) :0",
+      3.09
+    ],
+    [
+      "scheduleWork scheduler.js:395",
+      2.1
+    ],
+    [
+      "serialize shared.js:28",
+      2.1
+    ],
+    [
+      "update hash:134",
+      1.9
+    ],
+    [
+      "cards work-observation.js:50",
+      1.82
+    ],
+    [
+      "internalModuleStat :0",
+      1.74
+    ],
+    [
+      "runIsolated simulation.js:382",
+      1.74
+    ],
+    [
+      "record city-measures.js:24",
+      1.7
+    ],
+    [
+      "actorScene campaign.js:47",
+      1.42
+    ],
+    [
+      "campaign work-observation.js:94",
+      1.42
+    ],
+    [
+      "contractSettlement settlement.js:16",
+      1.27
+    ],
+    [
+      "get living work-observation.js:198",
+      1.15
+    ],
+    [
+      "(anonymous) city-work-policy.js:67",
+      1.15
+    ],
+    [
+      "resolve simulation.js:177",
+      1.15
+    ],
+    [
+      "cityMethods decision-view.js:14",
+      1.11
+    ],
+    [
+      "open :0",
+      1.07
+    ],
+    [
+      "get jobs work-observation.js:196",
+      1.03
+    ],
+    [
+      "stationDetail office.js:239",
+      1.03
+    ],
+    [
+      "closeCityWeek weekly.js:20",
+      0.95
+    ],
+    [
+      "finishCrewSlot simulation.js:111",
+      0.91
+    ],
+    [
+      "assignmentLocks availability.js:5",
+      0.87
+    ],
+    [
+      "context rival-economy.js:8",
+      0.83
+    ],
+    [
+      "dataFields simulation.js:224",
+      0.83
+    ],
+    [
+      "compileSourceTextModule utils:316",
+      0.79
+    ],
+    [
+      "effectiveVersion campaign.js:68",
+      0.79
+    ],
+    [
+      "crewFor city-work-policy.js:65",
+      0.75
+    ],
+    [
+      "takeJob city-work-policy.js:332",
+      0.71
+    ],
+    [
+      "upgrade city-work-policy.js:239",
+      0.67
+    ],
+    [
+      "crisis economy.js:40",
+      0.67
+    ],
+    [
+      "matchesCard events.js:24",
+      0.59
+    ]
+  ],
+  "inclusivePercent": [
+    [
+      "(root) :0",
+      100
+    ],
+    [
+      "evaluate :0",
+      87.3
+    ],
+    [
+      "run module_job:428",
+      87.14
+    ],
+    [
+      "(anonymous) throughput.mjs:1",
+      86.86
+    ],
+    [
+      "timedCash city-panel.js:29",
+      83.46
+    ],
+    [
+      "trial city-panel.js:14",
+      82.75
+    ],
+    [
+      "measuredEpisode measured-episode.js:9",
+      77.52
+    ],
+    [
+      "runIsolated simulation.js:382",
+      76.97
+    ],
+    [
+      "getOrCreateModuleJob loader:586",
+      43.85
+    ],
+    [
+      "#getOrCreateModuleJobAfterResolve loader:511",
+      40.68
+    ],
+    [
+      "step simulation.js:407",
+      38.11
+    ],
+    [
+      "afterResolve loader:596",
+      38.07
+    ],
+    [
+      "syncLink module_job:147",
+      37.59
+    ],
+    [
+      "link module_job:249",
+      37.59
+    ],
+    [
+      "ModuleJob module_job:218",
+      37.59
+    ],
+    [
+      "(anonymous) measured-episode.js:15",
+      33.99
+    ],
+    [
+      "decideWork city-work-policy.js:382",
+      32.53
+    ],
+    [
+      "(anonymous) city-market-policy.js:194",
+      32.49
+    ],
+    [
+      "resolve simulation.js:177",
+      16.22
+    ],
+    [
+      "serialize shared.js:28",
+      11.63
+    ],
+    [
+      "scheduleWork scheduler.js:395",
+      10.49
+    ],
+    [
+      "upgrade city-work-policy.js:239",
+      7.8
+    ],
+    [
+      "runItem scheduler.js:112",
+      7.8
+    ],
+    [
+      "takeJob city-work-policy.js:332",
+      7.56
+    ],
+    [
+      "priorities city-work-policy.js:154",
+      6.93
+    ],
+    [
+      "resolveMarket market.js:126",
+      6.53
+    ],
+    [
+      "executeUserEntryPoint run_main:140",
+      6.41
+    ],
+    [
+      "(anonymous) run_main_module:1",
+      6.41
+    ],
+    [
+      "(anonymous) loader:618",
+      6.33
+    ],
+    [
+      "tracePromise node:diagnostics_channel:360",
+      6.33
+    ],
+    [
+      "import loader:617",
+      6.33
+    ],
+    [
+      "(anonymous) run_main:159",
+      6.33
+    ],
+    [
+      "asyncRunEntryPointWithESMLoader run_main:89",
+      6.33
+    ],
+    [
+      "runEntryPointWithESMLoader run_main:122",
+      6.33
+    ],
+    [
+      "supply city-work-policy.js:322",
+      5.74
+    ]
+  ]
+}

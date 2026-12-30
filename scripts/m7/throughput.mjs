@@ -3,6 +3,7 @@ import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {platform,cpus} from 'node:os';
 import {createHash} from 'node:crypto';
 import {loadCityCandidate} from '../../packages/oot-content/dist/index.js';
+import {hash,hashRules} from '../../packages/oot-persistence/dist/index.js';
 import {engineVersion} from '../../packages/oot-core/dist/index.js';
 import {timedCash} from '../../apps/sim-cli/dist/city-panel.js';
 
@@ -34,11 +35,11 @@ for(let seed=first;seed<=last;seed++){
         batch=0;
     }
 }
-const report={engineVersion,content:c.version,node:process.version,os:platform(),cpu:cpus()[0].model,
+const report={engineVersion,content:c.version,contentHash:hash(c),rulesHash:hashRules(c),node:process.version,os:platform(),cpu:cpus()[0].model,
     threads:1,first,last,n,policy:'cash',scenario:'natural',days:60,commands,slots,bankrupt,crises,
-    computeMs:Math.round(computeMs),wallMs:Math.round(performance.now()-now),batchesMs:batches,
+    computeMs:Math.round(computeMs),wallMs:Math.ceil(performance.now()-now),batchesMs:batches,
     endHashDigest:digest.digest('hex')};
 console.log(report);
-const folder='harness/m7/0201/'+(scratch?'artifacts/':'');
+const folder='harness/m7/0210/'+(scratch?'.scratch/':'');
 if(scratch)mkdirSync(folder,{recursive:true});
 writeFileSync(folder+'throughput-'+name+'.json',JSON.stringify(report,null,2)+'\n');

@@ -1,0 +1,71 @@
+{
+  "engineVersion": "0.21.0",
+  "content": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+  "rules": "457d6a6df53753ba7e20030df5bafde96080a5f3c92f986ddd5c0879163545b7",
+  "diagnosticMs": [
+    39599,
+    29596
+  ],
+  "processTimes": {
+    "default": [
+      28250,
+      29116,
+      29430
+    ],
+    "pinned": [
+      27381,
+      27444,
+      26980
+    ]
+  },
+  "defaultSchedulingMs": [
+    27622,
+    28495,
+    28892
+  ],
+  "scheduling": {
+    "processorMask": 15363,
+    "priority": "AboveNormal"
+  },
+  "measurementsMs": [
+    26788,
+    26697,
+    26273
+  ],
+  "medianWallMs": 26697,
+  "maxWallMs": 26788,
+  "commands": 832684,
+  "slots": 240000,
+  "bankrupt": 0,
+  "crises": 29,
+  "endHashDigest": "ddf9b937b82fa3cd042dc9520816305822fe95a8a447094d0a39f9cacbcfb2cd",
+  "workload": "7fe1b5d776f96df4efa92447db42852a48a8eae9afd0bb515223297a86b437cd",
+  "profile": "ea6cf43eb92b32f8e8cf9b094d2a589208744f720465a33fe3f4dcfa84712bc0",
+  "parity": 18,
+  "long": {
+    "replay": 265,
+    "replayJournal": 231,
+    "encode": 241,
+    "restore": 287,
+    "export": 248
+  },
+  "trace": {
+    "reference": "76a86f225c85d7b79701a8526abc4b2531cb6b29",
+    "controlModules": {
+      "oot-core/src/city/scheduler.ts": "e923dbe3402b8484916f04fe5d485c1ddadec68c",
+      "oot-persistence/src/shared.ts": "e923dbe3402b8484916f04fe5d485c1ddadec68c"
+    },
+    "implementations": [
+      "reference",
+      "candidate",
+      "public"
+    ],
+    "random": 1024,
+    "trajectories": 1114,
+    "commands": 105249,
+    "rejections": 4,
+    "commandHash": "4ba7435757b3e5ed9fb26fd78bfca9eb28d8fbca9ab90e13a0a2db89e7a62d18",
+    "digest": "84e831d23dddbecae2cc94b7b54df50a420290074143ee344ae3a35ee14fff45",
+    "stateHashDiff": 0
+  }
+}
