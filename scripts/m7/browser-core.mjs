@@ -2,7 +2,7 @@
 // the deliberately supplied replay data are accessible on this ephemeral origin.
 import {createRequire} from 'node:module';
 import {homedir} from 'node:os';
-import {readFileSync,existsSync,readdirSync} from 'node:fs';
+import {readFileSync,existsSync,readdirSync,mkdirSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {createServer} from 'node:http';
 import {once} from 'node:events';
@@ -13,10 +13,10 @@ const require=createRequire(new URL('../../apps/web/package.json',import.meta.ur
 const local=resolve('harness/m7/0210/.scratch/browsers');
 if(existsSync(local))process.env.PLAYWRIGHT_BROWSERS_PATH??=local;
 export const playwright=require(process.env.M7_PLAYWRIGHT??join(homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
-export async function probeBundle(entry){
+export async function probeBundle(entry,plugins=[],name='M7Probe'){
     const {build}=await import(pathToFileURL(require.resolve('vite')));
-    const result=await build({configFile:false,logLevel:'error',publicDir:false,
-        build:{target:'es2022',write:false,minify:false,lib:{entry:resolve(entry),formats:['iife'],name:'M7Probe'}}});
+    const result=await build({configFile:false,logLevel:'error',publicDir:false,plugins,
+        build:{target:'es2022',write:false,minify:false,lib:{entry:resolve(entry),formats:['iife'],name}}});
     const files=(Array.isArray(result)?result[0]:result).output;
     assert.equal(files.length,1);
     return files[0].code;
@@ -57,7 +57,11 @@ export async function runBrowsers(entry,handler,extra=new Map(),concurrent=false
     const results={};
     try{
         async function run(name){
-            const browser=await playwright[name].launch({headless:true});
+            const logDir=resolve('harness/m7/0210/.scratch');
+            mkdirSync(logDir,{recursive:true});
+            const browser=await playwright[name].launch({headless:true,
+                ...(name==='chromium'?{env:{...process.env,CHROME_LOG_FILE:join(logDir,'chromium.log')},
+                    args:['--log-file='+join(logDir,'chromium.log')]}:{})});
             const errors=[];
             try{
                 const page=await browser.newPage();
