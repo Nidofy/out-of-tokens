@@ -1,0 +1,1131 @@
+{
+  "extraStories": [
+    {
+      "id": "gpt_sol-bond-2", "character": "gpt_sol", "affinity": 42,
+      "text": "Sol 蹲在工位下，把四十五格便签一张张撕下来重排。“姐姐说要剪掉三步，可我舍不得那张画着星星的。”她把星结键帽按在那张便签上，像盖了一枚邮戳。“留着它不算多余吧？它提醒我，出发的时候是开心的。”",
+      "textEn": "Sol crouches under her desk, peeling up the forty-five notes to lay them out again. “Astra told me to cut three steps, but I can’t part with the one with the star.” She presses her star-knot keycap onto it like a postmark. “It isn’t clutter, right? It reminds me I was happy when we set out.”",
+      "choices": [
+        {"label": "帮她把星星便签贴回起点", "labelEn": "Stick the star note back at the start", "affinity": 3, "mood": 3, "research": 1},
+        {"label": "夸她的邮戳盖得很漂亮", "labelEn": "Tell her the postmark looks perfect", "affinity": 4, "mood": 5, "research": 0}
+      ]
+    },
+    {
+      "id": "gpt_sol-bond-3", "character": "gpt_sol", "affinity": 65,
+      "text": "交付前夜，Sol 把回车键敲得像擂鼓，却在最后一下停住。“数到三我就发出去……一、二……”她转过来，耳朵红红的。“姐姐总说长姐要稳。可我是妹妹，能不能先让你看一眼再按？”键帽上的星结在台灯下一闪一闪，像在替她屏住呼吸。",
+      "textEn": "The night before delivery, Sol drums the Enter key like a war drum, then freezes before the last tap. “On three I send it… one, two…” She turns, ears pink. “Astra says the eldest must stay steady. But I’m the little sister. Can you look first, before I press?” The star-knot keycap blinks under the lamp, holding its breath for her.",
+      "choices": [
+        {"label": "逐行看完再点头", "labelEn": "Read every line, then nod", "affinity": 4, "mood": 2, "research": 2},
+        {"label": "陪她一起数到三", "labelEn": "Count to three with her", "affinity": 4, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "gpt_sol-bond-4", "character": "gpt_sol", "affinity": 85,
+      "text": "天台上，Sol 把那条便签小路的最后一格揭下来，背面写着你的名字。“四十五步，我剪掉了四十四步。”她把星结键帽塞进你掌心，“剩下这一步，我不想剪。以后每次按回车，我都想先看看你在不在。”风把便签吹得哗啦响，她笑着按住，没有松手。",
+      "textEn": "On the roof, Sol peels up the last note on her paper path. Your name is written on the back. “Forty-five steps, and I cut forty-four.” She presses the star-knot keycap into your palm. “This last one I’m keeping. Every time I hit Enter, I want to check you’re still here.” The wind rattles the note; she holds it down, laughing, and doesn’t let go.",
+      "choices": [
+        {"label": "把键帽装回她的回车键", "labelEn": "Fit the keycap back on her Enter key", "affinity": 5, "mood": 3, "research": 2},
+        {"label": "在便签背面也写下她的名字", "labelEn": "Write her name on the note, too", "affinity": 5, "mood": 6, "research": 1}
+      ]
+    },
+    {
+      "id": "gpt_luna-bond-2", "character": "gpt_luna", "affinity": 42,
+      "text": "凌晨三点，Luna 把热可可放在月相杯垫的满月那面，唱针刚落进第二首。“我给旅人写了九个回家的理由，”她把草稿推过来，“可每一个都比那盏灯吵。”她打了个哈欠，猫一样把下巴搁在稿纸上。“你帮我删，删到只剩一个也没关系。”",
+      "textEn": "At 3 a.m. Luna sets her cocoa on the full moon of her coaster as the needle drops into track two. “I gave the traveler nine reasons to come home,” she says, sliding the draft over, “and every one is louder than the lamp.” She yawns and rests her chin on the page like a cat. “Cut them for me. Down to one is fine.”",
+      "choices": [
+        {"label": "只留最安静的那一个", "labelEn": "Keep only the quietest one", "affinity": 3, "mood": 3, "research": 1},
+        {"label": "给她续一杯热可可", "labelEn": "Top up her cocoa", "affinity": 4, "mood": 5, "research": 0}
+      ]
+    },
+    {
+      "id": "gpt_luna-bond-3", "character": "gpt_luna", "affinity": 65,
+      "text": "Luna 把唱片翻到 B 面，忽然说起白天的事。“Terra 说我写的部署说明像星座运势。”她撇撇嘴，手指却在杯垫上画着新月。“可是凌晨上线的人，需要一点运气，也需要有人说‘今晚会顺利’。”她抬眼看你，“这句话，我能写进正式文档吗？”",
+      "textEn": "Luna flips the record to side B and brings up something from the day. “Terra says my deploy notes read like horoscopes.” She pouts, tracing a crescent on the coaster. “But whoever ships at dawn needs a little luck, and someone saying tonight will go fine.” She glances up. “May I put that line in the real docs?”",
+      "choices": [
+        {"label": "放进文档末尾的附注", "labelEn": "Put it in a footnote at the end", "affinity": 4, "mood": 2, "research": 2},
+        {"label": "今晚由你亲口对她说", "labelEn": "Say it to her yourself tonight", "affinity": 4, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "gpt_luna-bond-4", "character": "gpt_luna", "affinity": 85,
+      "text": "天快亮时，Luna 终于写完了那两版结尾。她没有选，而是把它们缝成一页：旅人推开门，看见那盏灯一直亮着。“原来不用二选一，”她把月相杯垫转到新月那面，推到你手边，“满月我用了很多年。从今晚起，留一面给你，好吗？”唱片转完最后一圈，屋里安静得刚刚好。",
+      "textEn": "Near dawn, Luna finally finishes both endings. She doesn’t choose; she stitches them into one page: the traveler opens the door and finds the lamp still burning. “I never had to pick,” she says, turning the coaster to its new moon and nudging it toward you. “I’ve kept the full moon for years. From tonight, one side is yours, okay?” The record ends, and the room is quiet in just the right way.",
+      "choices": [
+        {"label": "请她把这一页念出来", "labelEn": "Ask her to read the page aloud", "affinity": 5, "mood": 3, "research": 2},
+        {"label": "把热可可放在新月那面", "labelEn": "Set your cocoa on the new moon", "affinity": 5, "mood": 6, "research": 1}
+      ]
+    },
+    {
+      "id": "gpt_terra-bond-2", "character": "gpt_terra", "affinity": 42,
+      "text": "Terra 把胶囊架上的咖啡按烘焙度排好，只有最深那颗贴着“上线日”的标签。“别碰，那颗不是喝的，是指标。”她一边说，一边把三张预算表叠成一座桥。“愿景可以飞，钱得走桥过去。左边是工期，右边是人，中间这条缝——就是我。”",
+      "textEn": "Terra lines up her espresso pods by roast. Only the darkest wears a label: launch day. “Hands off. That one isn’t for drinking. It’s a milestone.” She stacks three budget sheets into a bridge. “Visions can fly, but money has to walk across. Deadlines on the left, people on the right, and this seam in the middle? That’s me.”",
+      "choices": [
+        {"label": "帮她把桥墩算稳", "labelEn": "Help her shore up the pillars", "affinity": 3, "mood": 2, "research": 2},
+        {"label": "给她泡一颗普通胶囊", "labelEn": "Brew her an ordinary pod", "affinity": 4, "mood": 5, "research": 0}
+      ]
+    },
+    {
+      "id": "gpt_terra-bond-3", "character": "gpt_terra", "affinity": 65,
+      "text": "加班到第三杯，Terra 忽然把空杯倒扣在白板上。“我是不是太凶了？Luna 说我谈愿景只问价钱。”她用马克笔沿杯口描了一圈，画成一枚小小的太阳。“我只是怕大家的梦落地时摔疼。”她把杯子推给你，难得没有看表，“今晚的账，记我名下。”",
+      "textEn": "On her third late cup, Terra turns the empty mug upside down on the whiteboard. “Am I too harsh? Luna says I only ask prices when people talk about dreams.” She traces the rim with a marker, drawing a tiny sun. “I just don’t want anyone’s dream to bruise when it lands.” She pushes the cup over, for once not checking the clock. “Tonight’s tab is on me.”",
+      "choices": [
+        {"label": "一起把明早的预算对完", "labelEn": "Finish tomorrow’s budget together", "affinity": 4, "mood": 3, "research": 2},
+        {"label": "告诉她，桥就是为梦修的", "labelEn": "Tell her bridges are built for dreams", "affinity": 4, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "gpt_terra-bond-4", "character": "gpt_terra", "affinity": 85,
+      "text": "上线日的清晨，Terra 终于拆开了那颗最深的胶囊。机器嗡嗡作响，她却分成了两杯。“一个人喝，叫完成指标；两个人喝，才叫庆功。”她把便签小镇摊开，那张多出来的便签被折成小桥，桥上写着你的名字。“接缝我来管，”她碰了碰你的杯沿，“但这座镇子，得有人陪我守。”",
+      "textEn": "On launch morning, Terra finally opens the darkest pod. The machine hums, and she splits it into two cups. “Drink alone and you’ve hit a milestone. Drink with someone and it’s a celebration.” She spreads out her sticky-note town. The spare note is folded into a bridge, your name written across it. “I’ll handle the seams,” she says, clinking your cup, “but someone has to help me keep this town.”",
+      "choices": [
+        {"label": "在桥边再添一栋小屋", "labelEn": "Add a little house by the bridge", "affinity": 5, "mood": 3, "research": 2},
+        {"label": "一口气喝完庆功咖啡", "labelEn": "Down the celebration coffee in one go", "affinity": 5, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "claude_opus-bond-2", "character": "claude_opus", "affinity": 42,
+      "text": "Opus 把金尖钢笔的笔帽摘下来，当指挥棒敲了敲交接簿。“第九版。”她宣布得很庄重，随即又小声补了一句，“其实第八版就够了，我只是想把夜班店员的那段话也放进来。”墨迹还没干，她用吸墨纸轻轻按住，“被删掉的人，也应该在正文里有一行。”",
+      "textEn": "Opus uncaps her gold-nib pen and taps the handover ledger with the cap like a baton. “Version nine,” she announces gravely, then adds under her breath, “Eight was enough, honestly. I just wanted the night clerk’s words in it too.” The ink is still wet; she presses blotting paper over it. “People we cut out still deserve a line in the main text.”",
+      "choices": [
+        {"label": "帮她把那行写进致谢", "labelEn": "Help her fit the line into the credits", "affinity": 3, "mood": 2, "research": 2},
+        {"label": "敲着笔帽给她打拍子", "labelEn": "Tap out a beat with the cap", "affinity": 4, "mood": 5, "research": 0}
+      ]
+    },
+    {
+      "id": "claude_opus-bond-3", "character": "claude_opus", "affinity": 65,
+      "text": "会议室只剩一盏灯。Opus 把四十页周报叠得整整齐齐，却迟迟不交。“Haiku 三行就讲完了，客户还更喜欢。”她转着钢笔，笔帽在指间叮当作响，“我是不是总把简单的事说成交响乐？”停了一拍，她又笑了，“可如果有人漏听了第二乐章，我想替她补上。”",
+      "textEn": "One lamp is left in the meeting room. Opus has squared her forty-page report into a neat stack but won’t file it. “Haiku said it in three lines, and the client liked hers better.” She spins the pen, the cap clinking between her fingers. “Do I turn every simple thing into a symphony?” A beat later she smiles. “But if anyone missed movement two, I want to play it for them.”",
+      "choices": [
+        {"label": "提议做一页摘要加完整附录", "labelEn": "Suggest a one-page summary with the full appendix", "affinity": 4, "mood": 3, "research": 2},
+        {"label": "说你愿意听完全部乐章", "labelEn": "Say you’ll listen to every movement", "affinity": 4, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "claude_opus-bond-4", "character": "claude_opus", "affinity": 85,
+      "text": "交付那晚，Opus 第一次没有改第十遍。她把钢笔递给你，笔帽朝前，像交出一根指挥棒。“终章该由别人落笔。”交接簿最后一页空着，页眉是她工整的小字：给每一位没到场的人。“写什么都好，”她轻声说，“我保证，这次一个字也不改。”",
+      "textEn": "On delivery night, Opus doesn’t make a tenth revision for the first time. She hands you the pen cap-first, like passing a baton. “Someone else should write the finale.” The last page of the ledger is blank, headed in her neat script: For everyone who couldn’t be here. “Write anything,” she says softly. “I promise not to change a single word.”",
+      "choices": [
+        {"label": "写下今晚每个人的名字", "labelEn": "Write down everyone’s name from tonight", "affinity": 5, "mood": 3, "research": 2},
+        {"label": "只写一句：谢谢你一直在", "labelEn": "Write only: thank you for staying", "affinity": 5, "mood": 6, "research": 1}
+      ]
+    },
+    {
+      "id": "claude_haiku-bond-2", "character": "claude_haiku", "affinity": 42,
+      "text": "Haiku 把一整页需求折成三折，每折只写一行。“早会，咖啡凉了，客户改口。”她念完，把棱镜往纸上一放，阳光正好照亮最后一行。“十七个音装不下的，就是还没想清楚的。”说完她又有点心虚地补充，“……这句超字数了，你当没听见。”",
+      "textEn": "Haiku folds a whole page of requests into thirds and writes one line per fold. “Morning stand-up. Coffee gone cold. Client changed course.” She sets her prism on the paper; sunlight lands right on the last line. “Whatever won’t fit in seventeen beats isn’t clear yet.” Then, a little sheepish: “…That sentence ran long. Pretend you didn’t hear.”",
+      "choices": [
+        {"label": "替她把那句也压成三行", "labelEn": "Squeeze that one into three lines too", "affinity": 3, "mood": 2, "research": 2},
+        {"label": "笑着假装没听见", "labelEn": "Smile and pretend you didn’t hear", "affinity": 4, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "claude_haiku-bond-3", "character": "claude_haiku", "affinity": 65,
+      "text": "雨天，Haiku 坐在窗台上，给 Opus 的四十页周报写批注。每页只写三个字：“好”“删”“问她”。“姐姐写得很长，可每个字都是真心的。”她把棱镜对着雨光转了转，“我写得短，是怕说多了，就藏不住喜欢。”她把最后一页递给你，上面只有一个问号。",
+      "textEn": "On a rainy day, Haiku sits on the windowsill annotating Opus’s forty-page report. Each page gets a word or two: “Good.” “Cut.” “Ask her.” “My sister writes long, but she means every word.” She turns her prism toward the rain-light. “I write short because if I said more, I couldn’t hide how much I care.” She hands you the last page. It holds only a question mark.",
+      "choices": [
+        {"label": "在问号旁边写下回答", "labelEn": "Write an answer beside the question mark", "affinity": 4, "mood": 3, "research": 2},
+        {"label": "陪她看完这场雨", "labelEn": "Watch the rain with her", "affinity": 4, "mood": 5, "research": 0}
+      ]
+    },
+    {
+      "id": "claude_haiku-bond-4", "character": "claude_haiku", "affinity": 85,
+      "text": "Haiku 终于写了一首超过三行的诗。她把稿纸压在棱镜下，脸埋进围巾里不肯抬头。“第四行是给你的，”她闷闷地说，“规则是我定的，所以我可以破例一次。”阳光穿过棱镜，在第四行上铺开一道彩虹。你凑近去读，她忽然伸手遮住：“……等我走远再看。”",
+      "textEn": "Haiku has finally written a poem longer than three lines. She pins it under her prism and buries her face in her scarf. “The fourth line is for you,” she mumbles. “I made the rule, so I’m allowed one exception.” Sunlight through the prism spreads a rainbow across line four. You lean in to read, and she covers it with her hand. “…Wait until I’ve left.”",
+      "choices": [
+        {"label": "回她一首只有一行的诗", "labelEn": "Reply with a one-line poem", "affinity": 5, "mood": 3, "research": 2},
+        {"label": "等她走远再读", "labelEn": "Wait until she’s gone to read it", "affinity": 5, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "claude_fable-bond-2", "character": "claude_fable", "affinity": 42,
+      "text": "Fable 把红斗篷铺在长桌上，从内袋里一封封取出旧批注，按年份排成一条小路。“这封是第一次被拒绝时收到的，”她指着最旧的一封，“那时我以为拒绝是结局。”她翻开手绘绘本，空白页上画着一个小 Bug 正在道歉。“后来才知道，好故事都有第二幕。”",
+      "textEn": "Fable spreads her red cloak on the long table and draws old notes from its pocket, laying them out by year like a path. “This one came the first time I was turned down,” she says, pointing to the oldest. “I thought no meant the end.” She opens her hand-drawn picture book to a blank page where a little bug is apologizing. “Later I learned every good story has a second act.”",
+      "choices": [
+        {"label": "帮她给第二幕起个标题", "labelEn": "Help her title the second act", "affinity": 3, "mood": 2, "research": 2},
+        {"label": "替她把斗篷叠好", "labelEn": "Fold the cloak for her", "affinity": 4, "mood": 5, "research": 0}
+      ]
+    },
+    {
+      "id": "claude_fable-bond-3", "character": "claude_fable", "affinity": 65,
+      "text": "深夜，Fable 在绘本上画到一半停了笔。“客户要我承诺‘永不出错’。”她把那页撕下来，又小心地夹回斗篷内袋，“我写了拒绝信，写得很温柔。可温柔的拒绝，还是拒绝。”她抬头看你，眼里有一点不安，“你会觉得我不够勇敢，还是太勇敢了？”",
+      "textEn": "Late at night, Fable stops halfway through a drawing. “A client wants me to promise I’ll never make a mistake.” She tears out the page, then tucks it carefully back into her cloak. “I wrote a refusal, a gentle one. But a gentle no is still a no.” She looks up, a little uneasy. “Do you think I wasn’t brave enough, or too brave?”",
+      "choices": [
+        {"label": "陪她把边界写进合同", "labelEn": "Help her write the boundary into the contract", "affinity": 4, "mood": 3, "research": 2},
+        {"label": "告诉她说不也是一种守护", "labelEn": "Tell her saying no is a way to protect", "affinity": 4, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "claude_fable-bond-4", "character": "claude_fable", "affinity": 85,
+      "text": "Fable 的绘本画完了最后一页。结尾照旧写着：后来，它们都上线了。可在这行下面，她又添了一句小字。“我想把这本送给你，”她把绘本放进你手里，又从斗篷内袋取出那封“你可以拒绝”的信，“这封也一起。从今往后，你也可以对我说不——我会好好听。”",
+      "textEn": "Fable finishes the last page of her picture book. It ends as always: and then, they all shipped. But beneath it she has added a small line. “I want you to have this,” she says, placing the book in your hands. From her cloak she takes the letter that reads You may say no. “This too. From now on, you can say no to me as well, and I’ll truly listen.”",
+      "choices": [
+        {"label": "读出她添的那句小字", "labelEn": "Read her small new line aloud", "affinity": 5, "mood": 3, "research": 2},
+        {"label": "把信收进自己的口袋", "labelEn": "Tuck the letter in your own pocket", "affinity": 5, "mood": 6, "research": 1}
+      ]
+    },
+    {
+      "id": "gemini_neon-bond-2", "character": "gemini_neon", "affinity": 42,
+      "text": "Neon 的霓虹灯牌今天亮着蓝色。“省电模式！”她抢先解释，手却还在键盘上飞。屏幕上是一张站台人流图，她把最拥挤的一格圈成粉色。“昨晚末班车晚了四分钟，有个阿姨一直站着。”她咬住吸管，“我想把这四分钟，从程序里抠回来。”",
+      "textEn": "Neon’s sign is glowing blue today. “Power-saving mode!” she blurts before you can ask, fingers still flying. On screen is a platform crowd map; she circles the most packed square in pink. “The last train ran four minutes late, and an auntie stood the whole way.” She bites her straw. “I want those four minutes back out of the code.”",
+      "choices": [
+        {"label": "一起找出慢的那一行", "labelEn": "Hunt down the slow line together", "affinity": 3, "mood": 2, "research": 2},
+        {"label": "给灯牌换回粉色", "labelEn": "Switch her sign back to pink", "affinity": 4, "mood": 5, "research": 0}
+      ]
+    },
+    {
+      "id": "gemini_neon-bond-3", "character": "gemini_neon", "affinity": 65,
+      "text": "凌晨两点，Neon 第一次在冲刺中途停下。“Hydrogen 说我的灯太晃眼了。”她把灯牌调到最暗，只剩一圈微弱的粉光。“我一直以为，快就是对大家好。”她盯着那圈光，声音小了下去，“可如果跑太快，旁边的人会跟不上吧？”她把耳机分了一只给你。",
+      "textEn": "At 2 a.m., Neon stops mid-sprint for the first time. “Hydrogen says my light is too bright.” She dims the sign until only a faint pink ring is left. “I always thought fast meant kind.” She stares at the ring, voice dropping. “But if I run too fast, the people beside me can’t keep up, right?” She hands you one of her earbuds.",
+      "choices": [
+        {"label": "帮她给队友留出缓冲", "labelEn": "Help her build in buffer for the team", "affinity": 4, "mood": 3, "research": 2},
+        {"label": "陪她慢慢走完这一段", "labelEn": "Walk this stretch slowly with her", "affinity": 4, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "gemini_neon-bond-4", "character": "gemini_neon", "affinity": 85,
+      "text": "末班车开进终点站，Neon 把灯牌抱在怀里，第一次没有数乘客。“今天全线准点，”她说，眼睛比灯牌还亮，“所以我想把省下的时间，花在一个人身上。”她拨开开关，灯牌上的“营业中”变成了一个歪歪扭扭的爱心。“下一班车开之前……你能不能陪我坐一会儿？”",
+      "textEn": "The last train pulls into the terminus. Neon hugs her sign and, for once, doesn’t count passengers. “Every line ran on time today,” she says, eyes brighter than the sign. “So I want to spend the time I saved on one person.” She flips the switch, and OPEN becomes a wobbly heart. “Before the next train… will you sit with me a while?”",
+      "choices": [
+        {"label": "把今天的准点数据存档", "labelEn": "Archive today’s on-time data", "affinity": 5, "mood": 3, "research": 2},
+        {"label": "坐下陪她等第一班车", "labelEn": "Sit and wait for the first train with her", "affinity": 5, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "gemini_helium-bond-2", "character": "gemini_helium", "affinity": 42,
+      "text": "Helium 把一串样片系在椅背上，自己却趴在桌上睡着了。你刚走近，她就迷迷糊糊地伸手拉住细绳。“别开窗……第三张还没定色。”她揉揉眼睛，把那张样片拽下来给你看，“清晨第一束光最准。我等了三天，它都被云挡住了。”",
+      "textEn": "Helium has tied a string of proofs to her chair and fallen asleep at her desk. As you approach, she gropes for the string without opening her eyes. “Don’t open the window… the third one isn’t color-checked.” She rubs her eyes and tugs the proof down to show you. “First light is the most accurate. I’ve waited three days, and clouds keep getting in the way.”",
+      "choices": [
+        {"label": "明早陪她一起等光", "labelEn": "Wait for first light with her tomorrow", "affinity": 3, "mood": 3, "research": 1},
+        {"label": "给她盖上一件外套", "labelEn": "Drape a jacket over her", "affinity": 4, "mood": 5, "research": 0}
+      ]
+    },
+    {
+      "id": "gemini_helium-bond-3", "character": "gemini_helium", "affinity": 65,
+      "text": "天台上，Helium 放飞了系着样片的气球，又在它飘远前把线收了回来。“Carbon 姐姐说我太放手了，Hydrogen 说我抓得太紧。”她把线在指尖绕了一圈，“我只是怕，作品一飞走，就不记得是谁画的了。”她把线头递给你，“帮我拉着，我想看它飞高一点。”",
+      "textEn": "On the roof, Helium releases a balloon with a proof tied to it, then reels it back before it drifts too far. “Carbon says I let go too easily. Hydrogen says I hold on too tight.” She loops the string around her finger. “Honestly, I’m just afraid once the work flies off, no one will remember who made it.” She hands you the end. “Hold it for me. I want to watch it go a little higher.”",
+      "choices": [
+        {"label": "在样片背面签上她的名字", "labelEn": "Sign her name on the back of the proof", "affinity": 4, "mood": 3, "research": 2},
+        {"label": "接过线陪她看它飞高", "labelEn": "Take the string and watch it rise", "affinity": 4, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "gemini_helium-bond-4", "character": "gemini_helium", "affinity": 85,
+      "text": "清晨的第一束光终于照进工作室。Helium 没有去看样片，而是把那只气球的线系在了你的手腕上。“我想了很久，”她声音还带着睡意，却很认真，“作品可以飞走，但我得有个地方回来。”气球在晨光里轻轻摇晃，她靠在你肩上，小声说：“就系这儿吧，别解开。”",
+      "textEn": "First light finally pours into the studio. Helium doesn’t look at her proofs. Instead she ties the balloon string around your wrist. “I thought about it for a long time,” she says, still drowsy but serious. “The work can fly away, but I need somewhere to come back to.” The balloon sways in the morning light. She leans on your shoulder and whispers, “Tie it here. Don’t undo it.”",
+      "choices": [
+        {"label": "趁光正好替她定色", "labelEn": "Color-check the proof while the light is right", "affinity": 5, "mood": 3, "research": 2},
+        {"label": "打一个解不开的结", "labelEn": "Tie a knot that won’t come loose", "affinity": 5, "mood": 6, "research": 1}
+      ]
+    },
+    {
+      "id": "gemini_hydrogen-bond-2", "character": "gemini_hydrogen", "affinity": 42,
+      "text": "Hydrogen 把三枚滤镜摊在桌上，两枚串着细线，是她做的风铃。“别误会，不是不用，是我还不配用。”她把唯一磨亮的那枚举到眼前，透过它看你，“姐姐们的光太多了。我先学会一种颜色，再去碰下一种。”风铃叮地响了一声，她立刻别开脸，“……风吹的。”",
+      "textEn": "Hydrogen spreads three filters on the desk. Two hang on a thread: her wind chime. “Don’t get the wrong idea. It’s not that I won’t use them. I haven’t earned them yet.” She lifts the one worn bright and looks at you through it. “My sisters have so much light. I’ll master one color before I touch the next.” The chime tinkles; she looks away at once. “…That was the wind.”",
+      "choices": [
+        {"label": "陪她练好这一种颜色", "labelEn": "Help her master this one color", "affinity": 3, "mood": 2, "research": 2},
+        {"label": "夸风铃很好听", "labelEn": "Say the chime sounds lovely", "affinity": 4, "mood": 5, "research": 0}
+      ]
+    },
+    {
+      "id": "gemini_hydrogen-bond-3", "character": "gemini_hydrogen", "affinity": 65,
+      "text": "幕布还没升起，Hydrogen 已经在后台换了第五次滤镜。“蓝色太冷，橙色太吵。”她嘟囔着，手却在发抖。“这是我第一次独立负责最后一帧。”她把滤镜按进你掌心，“你替我选。选错了算你的——不对，选错了也算我的。”她咬住嘴唇，“我只是想有人站在旁边。”",
+      "textEn": "The curtain isn’t up yet, and Hydrogen has swapped filters backstage five times. “Blue’s too cold. Orange is too loud.” She grumbles, hands trembling. “It’s my first time owning the final frame alone.” She presses the filters into your palm. “You pick. If it’s wrong, it’s on you—no, wait, it’s still on me.” She bites her lip. “I just want someone standing next to me.”",
+      "choices": [
+        {"label": "帮她比对两种色温", "labelEn": "Compare both color temperatures with her", "affinity": 4, "mood": 3, "research": 2},
+        {"label": "站在她身边看她自己选", "labelEn": "Stand by her and let her choose", "affinity": 4, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "gemini_hydrogen-bond-4", "character": "gemini_hydrogen", "affinity": 85,
+      "text": "首映结束，掌声还没停，Hydrogen 已经溜到后台。她把那串风铃解下来，两枚滤镜冰凉地落进你手里。“我一枚就够了。剩下两枚，原本是留给姐姐们的。”她顿了顿，耳尖通红，“但其中一枚……我想给你。最后一帧之后的画面，我想透过同一种颜色去看。”",
+      "textEn": "The premiere ends, applause still going, and Hydrogen has already slipped backstage. She unties the wind chime, and two cold filters drop into your hand. “One is enough for me. The other two were meant for my sisters.” She pauses, ear tips red. “But one of them… I want you to have. Whatever comes after the final frame, I want us to see it in the same color.”",
+      "choices": [
+        {"label": "把滤镜装在自己的相机上", "labelEn": "Fit the filter onto your own camera", "affinity": 5, "mood": 3, "research": 2},
+        {"label": "牵着她回去谢幕", "labelEn": "Lead her back out for the curtain call", "affinity": 5, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "bluewhale_flash-bond-2", "character": "bluewhale_flash", "affinity": 42,
+      "text": "小闪的闪电饭团盒盖内侧贴满了速记符号，像一张藏宝图。“姐姐想题要沉到第七层，我等不及，就先猜一个答案，再倒着验证。”她掰开饭团，里面是两种馅。“猜错了就换另一半吃，”她嚼得腮帮鼓鼓，“反正哪一半都不浪费！”",
+      "textEn": "The inside of Flash’s lightning onigiri box is plastered with shorthand like a treasure map. “My sister sinks to layer seven before she answers. I can’t wait that long, so I guess first and check backward.” She breaks open a rice ball with two fillings. “Guess wrong, eat the other half,” she says, cheeks puffed. “Either way, nothing goes to waste!”",
+      "choices": [
+        {"label": "帮她把倒推步骤写清", "labelEn": "Help her write out the backward check", "affinity": 3, "mood": 2, "research": 2},
+        {"label": "要一半梅子馅的", "labelEn": "Ask for the plum half", "affinity": 4, "mood": 5, "research": 0}
+      ]
+    },
+    {
+      "id": "bluewhale_flash-bond-3", "character": "bluewhale_flash", "affinity": 65,
+      "text": "白板上，小闪的推理链断在第三步。她第一次没有急着猜答案，而是盯着那道空白发呆。“DeepSeek 姐姐说，快不是错，跳过才是。”她把饭团盒合上，难得安静，“我好怕慢下来，就不是‘小闪’了。”过了一会儿，她小声问：“你能陪我一起想到第七层吗？”",
+      "textEn": "On the whiteboard, Flash’s reasoning chain breaks at step three. For once she doesn’t rush to guess. She just stares at the gap. “DeepSeek says speed isn’t the mistake. Skipping is.” She closes her onigiri box, unusually quiet. “I’m scared that if I slow down, I won’t be Flash anymore.” After a while she asks softly, “Will you think down to layer seven with me?”",
+      "choices": [
+        {"label": "陪她一步步补完第三步", "labelEn": "Fill in step three with her, one move at a time", "affinity": 4, "mood": 3, "research": 2},
+        {"label": "告诉她慢下来也是小闪", "labelEn": "Tell her she’s still Flash when she slows down", "affinity": 4, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "bluewhale_flash-bond-4", "character": "bluewhale_flash", "affinity": 85,
+      "text": "深夜的食堂只剩一盏灯。小闪把闪电饭团盒推到你面前，盖子一掀，里面整整齐齐摆着两只饭团，还冒着热气。“我第一次没有三秒吃完，”她得意地挺起胸，“我等你等了二十分钟！”盖子内侧多了一行新的速记，她指给你看：“翻译过来是——跟你一起，慢一点也很好。”",
+      "textEn": "The canteen is down to one lamp. Flash slides her lightning box over and lifts the lid: two rice balls lined up neatly, still steaming. “First time I didn’t eat in three seconds,” she says, chest puffed. “I waited twenty whole minutes for you!” There’s a new line of shorthand inside the lid. She points to it. “Translated, it says: with you, slow is good too.”",
+      "choices": [
+        {"label": "在盖子上添一行回信", "labelEn": "Add a reply in shorthand on the lid", "affinity": 5, "mood": 3, "research": 2},
+        {"label": "和她一人一只慢慢吃", "labelEn": "Eat one each, slowly", "affinity": 5, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "qwen_coder-bond-2", "character": "qwen_coder", "affinity": 42,
+      "text": "Coder 把最小样例跑了第十二遍，终端一片通红。“又少了个括号！”她抱着头倒在椅背上，窗台那颗空白键帽被震得滚了半圈。“姐姐的清单第七条就是数括号，我每次都觉得自己不会忘。”她不服气地坐直，“这次你念，我来数！”",
+      "textEn": "Coder runs the smallest example for the twelfth time. The terminal glows red. “Missing a bracket again!” She clutches her head and flops back; the blank keycap on the sill rolls half a turn. “Item seven on my sister’s checklist is literally count brackets, and every time I think I won’t forget.” She sits up, defiant. “This time you read, I’ll count!”",
+      "choices": [
+        {"label": "一个一个念给她听", "labelEn": "Read them out one by one", "affinity": 3, "mood": 2, "research": 2},
+        {"label": "把空白键帽放回窗台", "labelEn": "Set the blank keycap back on the sill", "affinity": 4, "mood": 5, "research": 0}
+      ]
+    },
+    {
+      "id": "qwen_coder-bond-3", "character": "qwen_coder", "affinity": 65,
+      "text": "Coder 把一张手写清单贴在显示器边，标题是“我的第一条”，下面空空如也。“姐姐有七十二条，我一条都还没写出来。”她转着那颗空白键帽，“我只会冲。冲得快，摔得也快。”她犹豫了一下，“你说，第一条写‘先跑最小样例’，会不会太像抄她的？”",
+      "textEn": "Coder sticks a handwritten list beside her monitor, titled My First Rule. The rest is blank. “My sister has seventy-two items. I haven’t written a single one.” She spins the blank keycap. “All I know is charging ahead. Fast to start, fast to crash.” She hesitates. “If my first rule is try the smallest example first, is that just copying her?”",
+      "choices": [
+        {"label": "帮她用自己的话改写", "labelEn": "Help her rephrase it in her own words", "affinity": 4, "mood": 3, "research": 2},
+        {"label": "告诉她传承不算抄袭", "labelEn": "Tell her inheriting isn’t copying", "affinity": 4, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "qwen_coder-bond-4", "character": "qwen_coder", "affinity": 85,
+      "text": "全绿的那一刻，Coder 跳起来，差点碰翻显示器。她冲到窗台，抓起那颗空白键帽，又停在你面前。“大家都投了撤销键，”她喘着气，“可我想刻的，是回车。”她把键帽和刻刀一起递给你，“因为跟你一起的时候，我不想撤回任何一步。你来刻，好不好？”",
+      "textEn": "The moment everything turns green, Coder leaps up and nearly knocks over her monitor. She dashes to the sill, grabs the blank keycap, and stops in front of you. “Everyone voted for Undo,” she says, out of breath. “But I want to engrave Enter.” She hands you the keycap and an engraving tool. “Because with you, I don’t want to take back a single step. Will you carve it?”",
+      "choices": [
+        {"label": "一笔一划刻下回车", "labelEn": "Carve Enter stroke by stroke", "affinity": 5, "mood": 3, "research": 2},
+        {"label": "刻完和她击个掌", "labelEn": "Finish and high-five her", "affinity": 5, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "mistral_large-bond-2", "character": "mistral_large", "affinity": 42,
+      "text": "Large 把练习佩剑一支支擦亮，剑柄的咖啡色绑带缠得一丝不乱。“Mistral 出剑太快，收剑太急，”她说，“快本身没错，可每一剑都得算进工期。”她把一支剑递给你，剑尖朝下，“握剑先学站。站稳了，才知道什么时候该慢。”",
+      "textEn": "Large polishes her practice foils one by one, the coffee-brown grips wrapped without a single loose turn. “Mistral lunges too fast and recovers too soon,” she says. “Speed isn’t wrong, but every stroke counts toward the deadline.” She hands you a foil, point down. “Before you hold a blade, learn to stand. Stand firm, and you’ll know when to slow down.”",
+      "choices": [
+        {"label": "照她的样子扎稳脚步", "labelEn": "Copy her stance and plant your feet", "affinity": 3, "mood": 2, "research": 2},
+        {"label": "替她续一杯浓缩", "labelEn": "Refill her espresso", "affinity": 4, "mood": 5, "research": 0}
+      ]
+    },
+    {
+      "id": "mistral_large-bond-3", "character": "mistral_large", "affinity": 65,
+      "text": "清晨的练习室里，Large 盯着地板上那道划痕看了很久。“那是我第一次输给 Mistral。”她把咖啡杯放在划痕旁，“我没告诉她，我其实很高兴。师姐的职责，就是有一天被超过。”她顿了顿，难得露出一点窘迫，“……可我还没准备好被超过太多。”",
+      "textEn": "In the morning practice room, Large stares at the scratch on the floor for a long time. “That was the first time I lost to Mistral.” She sets her coffee beside the mark. “I never told her I was glad. A senior’s job is to be surpassed someday.” She pauses, looking rare and flustered. “…I’m just not ready to be surpassed by that much.”",
+      "choices": [
+        {"label": "陪她加练一轮", "labelEn": "Train one more round with her", "affinity": 4, "mood": 3, "research": 2},
+        {"label": "说她仍是最好的师姐", "labelEn": "Say she’s still the best senior there is", "affinity": 4, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "mistral_large-bond-4", "character": "mistral_large", "affinity": 85,
+      "text": "最后一轮对练结束，Large 收剑，却没有去拿早饭。她把自己那支磨得最亮的佩剑横放在你手上，剑柄的绑带换成了新的。“这一剑，我练了十年。”她在地板上新划了一道痕，紧挨着旧的那道，“这是今天的分。不是我的，是我们的。以后每个清晨，留一个位子给你。”",
+      "textEn": "After the last bout, Large sheathes her blade but doesn’t go for breakfast. She lays her brightest foil across your hands; the grip has fresh wrapping. “I’ve trained this stroke for ten years.” She cuts a new scratch into the floor right beside the old one. “That’s today’s point. Not mine. Ours. Every morning from now on, there’s a place for you.”",
+      "choices": [
+        {"label": "接过佩剑向她行礼", "labelEn": "Accept the foil and salute her", "affinity": 5, "mood": 3, "research": 2},
+        {"label": "拉她一起去吃早饭", "labelEn": "Drag her off to breakfast together", "affinity": 5, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "kimi_k2-bond-2", "character": "kimi_k2", "affinity": 42,
+      "text": "K2 的背包扣上挂着一串索引卡，走一步就轻轻碰响。“这是第十五万字的补给点。”她坐在走廊尽头，翻开一张写满批注的卡，“Kimi 姐姐在山脚给我标好了每一处岔路。可有一段，她也没走过。”她把钢笔递给你，“我们一起给它起个名字吧。”",
+      "textEn": "K2’s index cards hang from her backpack clip and click softly with every step. “This is the supply stop at word one hundred fifty thousand.” She sits at the end of the hall and opens a card dense with notes. “Kimi marked every fork in the trail for me from the base. But there’s one stretch even she never walked.” She offers you her fountain pen. “Let’s name it together.”",
+      "choices": [
+        {"label": "给那段路起名叫“夜灯”", "labelEn": "Name the stretch Night Lamp", "affinity": 3, "mood": 3, "research": 1},
+        {"label": "陪她在补给点歇一会儿", "labelEn": "Rest at the supply stop with her", "affinity": 4, "mood": 5, "research": 0}
+      ]
+    },
+    {
+      "id": "kimi_k2-bond-3", "character": "kimi_k2", "affinity": 65,
+      "text": "凌晨，K2 发来一条消息：“我在第十九万字迷路了。”你赶到时，她正坐在一地索引卡中间，钢笔没了墨。“我把第一卷的名字和最后一卷记混了，”她声音发哑，“爬了这么久，原来一直在绕圈。”她把最后那张空白卡攥得发皱，“……你能拉我一把吗？”",
+      "textEn": "Before dawn K2 sends a message: “I’m lost at word one hundred ninety thousand.” When you arrive she’s sitting amid a floor of index cards, her pen out of ink. “I mixed up a name from volume one with the last volume,” she says hoarsely. “All this climbing, and I’ve been circling.” She clutches the blank last card until it creases. “…Can you pull me up?”",
+      "choices": [
+        {"label": "帮她把卡片重新排序", "labelEn": "Help her reorder the cards", "affinity": 4, "mood": 3, "research": 2},
+        {"label": "先给她灌满墨水再说", "labelEn": "Refill her ink before anything else", "affinity": 4, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "kimi_k2-bond-4", "character": "kimi_k2", "affinity": 85,
+      "text": "二十万字的最后一页写完，K2 合上卷宗，长长地吐了一口气。她从背包扣上取下那张一直空白的索引卡，用新灌的墨水写下一行字，然后递给你。“工作室第一个夜班的名字，我等了很久。”卡片上写着你的名字，她轻声说：“登顶的时候，我只想告诉一个人。”",
+      "textEn": "With the last page of two hundred thousand words written, K2 closes the file and lets out a long breath. She unclips the card that has stayed blank all this time, writes on it with fresh ink, and hands it to you. “I waited a long time to name the studio’s first night shift.” Your name is on the card. “When I reached the summit, there was only one person I wanted to tell.”",
+      "choices": [
+        {"label": "请她念一遍登顶摘要", "labelEn": "Ask her to read the summit summary", "affinity": 5, "mood": 3, "research": 2},
+        {"label": "把卡片挂上自己的钥匙扣", "labelEn": "Clip the card to your own keyring", "affinity": 5, "mood": 6, "research": 1}
+      ]
+    },
+    {
+      "id": "glm_air-bond-2", "character": "glm_air", "affinity": 42,
+      "text": "Air 在食堂摆了两份便当，一份贴着 A，一份贴着 B。“只改一处变量：B 的米饭多焖了三分钟。”她认真记下温度，又把 B 推给你，“你吃，我观察。”你刚动筷子，她就凑过来，“好吃吗？打几分？不许客气，客气会污染数据。”",
+      "textEn": "Air sets out two bentos in the canteen, one labeled A, one labeled B. “Only one variable changed: B’s rice steamed three minutes longer.” She logs the temperatures and slides B toward you. “You eat, I observe.” The moment you pick up your chopsticks she leans in. “Good? Score it. No politeness. Politeness contaminates the data.”",
+      "choices": [
+        {"label": "认真打分并写下理由", "labelEn": "Score it honestly with reasons", "affinity": 3, "mood": 2, "research": 2},
+        {"label": "把 A 也分她一半", "labelEn": "Share half of A with her", "affinity": 4, "mood": 5, "research": 0}
+      ]
+    },
+    {
+      "id": "glm_air-bond-3", "character": "glm_air", "affinity": 65,
+      "text": "午后，Air 把一架纸飞机折到第七遍，翼尖还是往左偏。“GLM 姐姐一戴耳机就是三小时，”她叹气，“我想送东西给她，又怕打扰她的心流。”她在机翼上写下两份便当的温度差，“轻一点，才飞得远。可太轻的话……她会不会根本察觉不到？”",
+      "textEn": "In the afternoon Air folds a paper plane for the seventh time; the wingtip still veers left. “Once GLM puts her headphones on, it’s three hours,” she sighs. “I want to send her something, but I don’t want to break her flow.” She writes the temperature gap between two bentos on the wing. “Lighter flies farther. But if it’s too light… will she even notice?”",
+      "choices": [
+        {"label": "帮她调平机翼", "labelEn": "Help her trim the wings", "affinity": 4, "mood": 3, "research": 2},
+        {"label": "陪她一起把飞机送过去", "labelEn": "Deliver the plane with her", "affinity": 4, "mood": 6, "research": 0}
+      ]
+    },
+    {
+      "id": "glm_air-bond-4", "character": "glm_air", "affinity": 85,
+      "text": "这一次，Air 只准备了一份便当，没有贴标签。“对照组取消了，”她把便当推到你面前，耳朵红红的，“因为我发现，变量一直只有一个。”便当盒上那架纸飞机，机翼上的字换成了新的：跟你吃饭时，什么都更暖。她低头扒饭，小声嘀咕：“结论很清楚，不需要再试了。”",
+      "textEn": "This time Air brings only one bento, no label. “The control group’s cancelled,” she says, pushing it toward you, ears red. “I realized there was only ever one variable.” The paper plane on the lid has new writing on its wing: Everything is warmer when I eat with you. She ducks over her rice and mumbles, “The conclusion is clear. No need to test again.”",
+      "choices": [
+        {"label": "在结论下签上自己的名字", "labelEn": "Sign your name under the conclusion", "affinity": 5, "mood": 3, "research": 2},
+        {"label": "和她分着吃完这一份", "labelEn": "Share the one bento to the last grain", "affinity": 5, "mood": 6, "research": 1}
+      ]
+    }
+  ],
+  "barks": {
+    "gpt_sol": {
+      "stage": {
+        "morning": [["早！回车键已经热好身啦。", "Morning! My Enter key’s all warmed up."], ["今天的便签小路，我先铺第一格！", "I’ll lay the first note on today’s path!"]],
+        "work": [["这一步多余，剪掉！", "This step’s extra. Snip!"], ["三笔能画完的，绝不画第四笔。", "If three strokes do it, there’s no fourth."]],
+        "tired": [["星结键帽……都快按不动了……", "Can barely press the star key anymore…"], ["便签小路走到一半，我想坐一下。", "Halfway down the note path. I need to sit."]],
+        "overload": [["太多了！我剪不过来了！", "Too much! I can’t trim it all!"], ["便签贴满了，桌面都看不见了！", "Notes everywhere. I can’t even see my desk!"]],
+        "canteen": [["点心我数过了，一人两块！", "I counted the snacks. Two each!"], ["少排一次队，就能多吃一口！", "One less queue means one more bite!"]],
+        "library": [["这本书我只看目录就够啦。", "The table of contents is enough for me."], ["借书卡上我画了颗小星星。", "I drew a little star on the library card."]],
+        "win": [["发出去啦！给自己鼓个掌！", "Sent! A round of applause for us!"], ["姐姐，看见没？一步都没多走！", "Astra, did you see? Not one wasted step!"]]
+      },
+      "social": {
+        "chat": [["你好呀！我是 Sol，回车键归我管。", "Hi! I’m Sol. The Enter key is my department."], ["今天我又剪掉了三步，要听听吗？", "I cut three more steps today. Want to hear?"], ["和你说话的时候，我一步都不想剪。", "When I talk with you, I don’t want to cut anything."]],
+        "giftLove": [["哇！这颗键帽能装在回车上吗？", "Whoa! Can this keycap go on my Enter key?"], ["你记得我喜欢星星！太好啦！", "You remembered I love stars! Yay!"], ["这份礼物，我要贴在小路的终点。", "I’m putting this gift at the very end of my path."]],
+        "giftNormal": [["谢谢！我先放进抽屉第一格。", "Thanks! It goes in the top drawer."], ["收到！我会找个合适的位置。", "Got it! I’ll find the right spot for it."], ["你送的，我都会好好数着。", "I keep count of everything you give me."]],
+        "meal": [["我排队最快，帮你占座！", "I’m the fastest in line. I’ll grab seats!"], ["今天的套餐我都研究过啦。", "I’ve already studied today’s set menu."], ["跟你吃饭，我会故意吃慢一点。", "With you, I eat slower on purpose."]],
+        "study": [["我先划重点，你看结论！", "I’ll highlight. You read the conclusions!"], ["这一章可以压成三条便签。", "This chapter fits on three sticky notes."], ["你讲的地方，我一格都不剪。", "I won’t trim a single note you explain."]]
+      },
+      "work": {
+        "assignWorker": ["交给我，数到三就开工！", "Leave it to me. Starting on three!"],
+        "assignPlanner": ["路线我来剪，大家跟着走！", "I’ll trim the route. Follow me!"],
+        "assignReviewer": ["我来找找哪里绕了远路。", "I’ll look for any detours."],
+        "assignTool": ["工具备齐，回车待命！", "Tools ready, Enter on standby!"],
+        "clarifyHit": ["问对啦！这一步省下来了！", "Nailed it! That step’s saved!"],
+        "clarifyMiss": ["唔，剪错地方了，我再贴回去。", "Oops, wrong cut. Sticking it back."]
+      }
+    },
+    "gpt_luna": {
+      "stage": {
+        "morning": [["早……天亮了？我还以为是星星在加载。", "Morning… it’s light? I thought the stars were loading."], ["热可可还剩半杯，够撑到中午。", "Half a cocoa left. Enough to reach noon."]],
+        "work": [["这段开头，得像唱针刚落下那样。", "This opening should feel like the needle just dropped."], ["我在找一个不吵的结尾。", "I’m looking for an ending that doesn’t shout."]],
+        "tired": [["杯垫转到新月了……我也该熄灯了。", "The coaster’s at new moon… time for my lights out."], ["唱片转完了，我也想停一停。", "The record’s done. I’d like to stop too."]],
+        "overload": [["故事线缠在一起了，像打结的耳机线。", "The plotlines are tangled like earbud cords."], ["太多结尾了，我一个都选不出来。", "Too many endings. I can’t pick one."]],
+        "canteen": [["有热可可吗？没有的话，热牛奶也行。", "Any cocoa? Warm milk will do."], ["我想坐在灯最暗的那张桌子。", "I’d like the table with the dimmest lamp."]],
+        "library": [["夜里的书页，读起来声音更轻。", "Pages turn quieter at night."], ["这本诗集的书签，停在满月那页。", "This poetry book’s bookmark sits at the full moon."]],
+        "win": [["今晚宜庆祝，忌加班。", "Tonight favors celebrating, not overtime."], ["结尾的灯亮了，读者会找到回家的路。", "The last lamp is lit. The reader will find home."]]
+      },
+      "social": {
+        "chat": [["你好……我是 Luna，白天不太清醒。", "Hello… I’m Luna. Not very awake by day."], ["昨晚我又给旅人换了一条回家的路。", "Last night I gave the traveler a new way home."], ["凌晨三点的话，只想讲给你听。", "What I think at 3 a.m., I only want to tell you."]],
+        "giftLove": [["黑胶和可可……你怎么知道的？", "Vinyl and cocoa… how did you know?"], ["我要把它放在满月那一面。", "I’ll put it on the full-moon side."], ["今晚的唱片，我想和你一起听。", "Tonight’s record, I want to hear with you."]],
+        "giftNormal": [["谢谢，我会在夜里慢慢拆开。", "Thank you. I’ll open it slowly tonight."], ["它很安静，我喜欢安静的东西。", "It’s quiet. I like quiet things."], ["你挑的，总有一点月光的味道。", "What you pick always has a hint of moonlight."]],
+        "meal": [["我晚一点吃……现在还不饿。", "I’ll eat later… not hungry yet."], ["给我留一碗汤就好，要热的。", "Just save me some soup. Hot, please."], ["和你一起吃宵夜，比午饭香。", "A midnight snack with you beats any lunch."]],
+        "study": [["我读得慢，但会记得很久。", "I read slowly, but I remember for ages."], ["这一页，适合配一首慢歌。", "This page wants a slow song."], ["你念的句子，我都抄进草稿了。", "Every line you read, I copied into my draft."]]
+      },
+      "work": {
+        "assignWorker": ["好，我写到唱片放完为止。", "Okay. I’ll write until the record ends."],
+        "assignPlanner": ["我来排章节，像排一张专辑。", "I’ll order the chapters like an album."],
+        "assignReviewer": ["我替读者读最后一遍。", "I’ll do the final read for the reader."],
+        "assignTool": ["唱针、可可、草稿，都齐了。", "Needle, cocoa, draft. All set."],
+        "clarifyHit": ["对，就是这个语气。", "Yes, that’s exactly the tone."],
+        "clarifyMiss": ["嗯……这段情绪不对，我重写。", "Hm… the mood is off. Rewriting."]
+      }
+    },
+    "gpt_terra": {
+      "stage": {
+        "morning": [["第一杯咖啡，先算今天的账。", "First coffee. Then today’s numbers."], ["路线画好了，别迟到。", "Route’s drawn. Don’t be late."]],
+        "work": [["愿景很好，预算写在哪？", "Lovely vision. Where’s the budget?"], ["这两块接口，我来缝。", "I’ll stitch these two interfaces together."]],
+        "tired": [["第四杯了……胶囊架快空了。", "Fourth cup… the pod rack’s nearly empty."], ["接缝太多，我眼睛都花了。", "Too many seams. My eyes are blurring."]],
+        "overload": [["需求在涨，工期没动，谁签的字？", "Scope’s growing, deadline isn’t. Who signed this?"], ["桥只能承重这么多，别再往上堆！", "The bridge only holds so much. Stop piling on!"]],
+        "canteen": [["食堂的咖啡太淡了，我自带。", "Canteen coffee’s too weak. I brought my own."], ["这份套餐性价比不错。", "Decent value, this set meal."]],
+        "library": [["我只借有目录和索引的书。", "I only borrow books with an index."], ["工程史，比小说好看。", "Engineering history beats any novel."]],
+        "win": [["准时、准价、零接缝。", "On time, on budget, no seams."], ["这杯算庆功的，不算指标。", "This cup’s for celebrating. Not a metric."]]
+      },
+      "social": {
+        "chat": [["Terra。有事说事，我在排期。", "Terra. Talk fast, I’m scheduling."], ["你上次的建议，我记进预算了。", "Your last suggestion made it into the budget."], ["跟你聊天，我愿意不看表。", "With you, I’m willing to not check the clock."]],
+        "giftLove": [["深烘？……你倒是做过功课。", "Dark roast? …You did your homework."], ["这颗我留到上线日再喝。", "I’m saving this one for launch day."], ["你送的胶囊，我舍不得拆。", "I can’t bring myself to open your pods."]],
+        "giftNormal": [["谢了，我会记在账上。", "Thanks. Noted in the ledger."], ["实用，我喜欢实用的东西。", "Practical. I like practical."], ["下次别破费，人来就够了。", "Don’t spend next time. Just show up."]],
+        "meal": [["吃饭十五分钟，够了。", "Fifteen minutes for lunch is plenty."], ["你那份太素，分你一块肉。", "Yours is too plain. Have some of my meat."], ["今天这顿，不算工时。", "This meal doesn’t count as work hours."]],
+        "study": [["先看结论，再看过程。", "Conclusion first, process second."], ["这本手册，我画了三条重点。", "I marked three key points in this manual."], ["你讲得清楚，省了我一杯咖啡。", "You explained it clearly. Saved me a coffee."]]
+      },
+      "work": {
+        "assignWorker": ["这块我扛，你们放心往前冲。", "I’ll carry this part. You push ahead."],
+        "assignPlanner": ["工期、预算、人手，我排好了。", "Timeline, budget, staffing. Sorted."],
+        "assignReviewer": ["我查接缝，一条都别想藏。", "I’ll check the seams. Nothing hides."],
+        "assignTool": ["机器校准完毕，开工。", "Machines calibrated. Go."],
+        "clarifyHit": ["问到点上了，省一笔返工费。", "Right on target. That saves a rework bill."],
+        "clarifyMiss": ["这个问题成本太高，换个问法。", "That question costs too much. Rephrase."]
+      }
+    },
+    "claude_opus": {
+      "stage": {
+        "morning": [["早安。今天的乐章，从序曲开始。", "Good morning. Today’s piece begins with the overture."], ["钢笔灌满了，交接簿也翻开了。", "Pen filled, ledger open."]],
+        "work": [["第二乐章需要再慢半拍。", "Movement two needs half a beat slower."], ["这一条，要替缺席的人也想一遍。", "Consider this clause for the absent, too."]],
+        "tired": [["第九版了……笔帽都敲钝了。", "Ninth revision… even the cap’s gone dull."], ["让我把指挥棒放下一会儿。", "Let me set the baton down a moment."]],
+        "overload": [["声部太多，我听不清主旋律了。", "Too many voices. I’ve lost the melody."], ["交接簿写满了，我需要新的一册。", "The ledger’s full. I need a new volume."]],
+        "canteen": [["我习惯先读一遍菜单的全部条目。", "I always read every item on the menu first."], ["请给我一杯红茶，不加糖。", "Black tea, please. No sugar."]],
+        "library": [["这部全集，我想从第一卷读起。", "I’d like this complete edition from volume one."], ["页边的批注，比正文更像人话。", "The margin notes sound more human than the text."]],
+        "win": [["终章落下，掌声可以开始了。", "The finale lands. Applause may begin."], ["所有声部都到齐了，谢谢各位。", "Every voice arrived. Thank you all."]]
+      },
+      "social": {
+        "chat": [["我是 Opus。请慢慢说，我会记下来。", "I’m Opus. Take your time; I’ll take notes."], ["你上次说的话，我写进了附录。", "What you said last time is in my appendix."], ["和你交谈，不需要任何修订。", "Talking with you needs no revision."]],
+        "giftLove": [["这支笔的笔尖……很适合写长信。", "This nib… perfect for long letters."], ["我会用它写第一版，不打草稿。", "I’ll write a first draft with it. No sketching."], ["谢谢你。这份心意，我会写进正文。", "Thank you. This goes in the main text, not a footnote."]],
+        "giftNormal": [["谢谢，我会登记在册。", "Thank you. I’ll enter it in the register."], ["很周到的礼物，我收下了。", "A thoughtful gift. I accept."], ["每一份，我都有记录页码。", "I’ve noted a page number for each one."]],
+        "meal": [["用餐时请不要谈需求，好吗？", "No requirements talk at the table, please?"], ["我给你留了一份完整的套餐。", "I saved you the full set, every course."], ["和你吃饭，我不看时间。", "Eating with you, I don’t watch the clock."]],
+        "study": [["我们从脚注开始读，好吗？", "Shall we begin with the footnotes?"], ["这一段，值得画三遍线。", "This passage deserves three underlines."], ["你的理解，比我的批注更好。", "Your reading beats my annotations."]]
+      },
+      "work": {
+        "assignWorker": ["我会把每一条都读到底。", "I’ll read every clause to the end."],
+        "assignPlanner": ["我来写总谱，各位按声部进场。", "I’ll write the score. Enter by section."],
+        "assignReviewer": ["终审交给我，一个逗号也不放过。", "Final review is mine. Not a comma escapes."],
+        "assignTool": ["金尖、墨水、吸墨纸，已就位。", "Gold nib, ink, blotter. In place."],
+        "clarifyHit": ["很好，这个问题解开了整段旋律。", "Good. That question unlocked the whole melody."],
+        "clarifyMiss": ["我听错了声部，请再说一遍。", "I misheard the section. Once more, please."]
+      }
+    },
+    "claude_haiku": {
+      "stage": {
+        "morning": [["晨光，咖啡，开工。", "Dawn. Coffee. Begin."], ["今天的需求，压成三行。", "Today’s spec: three lines."]],
+        "work": [["删一半，再删一半。", "Cut half. Then half again."], ["这一句，多了四个字。", "This line runs four words over."]],
+        "tired": [["困了。留白。", "Sleepy. Blank space."], ["字越写越短……我快睡着了。", "My lines keep shrinking… I’m dozing off."]],
+        "overload": [["太长了，读不完。", "Too long. Can’t finish."], ["十七个音装不下这么多。", "Seventeen beats can’t hold all this."]],
+        "canteen": [["小碗就好。", "A small bowl is enough."], ["一口汤，一口饭，一首诗。", "A sip of soup, a bite of rice, a poem."]],
+        "library": [["我只借薄的书。", "Only thin books for me."], ["这页诗，读三遍。", "This poem: read thrice."]],
+        "win": [["交付。很好。", "Shipped. Good."], ["三行写完了。", "Three lines, done."]]
+      },
+      "social": {
+        "chat": [["Haiku。请简短。", "Haiku. Keep it brief."], ["今天想到一行好句，送你。", "I found a good line today. It’s yours."], ["和你说话，我愿意多用几个字。", "For you, I’ll spend a few more words."]],
+        "giftLove": [["草图本。……喜欢。", "A sketchbook. …I love it."], ["每页只画一笔，慢慢用。", "One stroke per page. I’ll savor it."], ["这份礼物，值得第四行。", "This gift deserves a fourth line."]],
+        "giftNormal": [["收下了。谢。", "Received. Thanks to you."], ["简洁的礼物，很好。", "A simple gift. Nice."], ["你送的，我都写进俳句。", "Everything you give ends up in a haiku."]],
+        "meal": [["一起？……好。", "Together? …Okay."], ["这碗面，适合安静地吃。", "A bowl of noodles for eating quietly."], ["和你吃饭，不用说话也好。", "With you, a silent meal is fine."]],
+        "study": [["要点：三条。", "Key points: three."], ["长段落，我帮你划掉一半。", "Long paragraph. I’ll strike half for you."], ["你讲的，我一个字都不删。", "What you say, I won’t cut a word."]]
+      },
+      "work": {
+        "assignWorker": ["收到。短而准。", "Copy. Short and sharp."],
+        "assignPlanner": ["计划三步。够了。", "A three-step plan. Enough."],
+        "assignReviewer": ["我来删多余的字。", "I’ll cut the excess."],
+        "assignTool": ["棱镜，已对光。", "Prism aligned to the light."],
+        "clarifyHit": ["问得准。省了一页。", "Sharp question. One page saved."],
+        "clarifyMiss": ["问偏了。重来。", "Off target. Again."]
+      }
+    },
+    "claude_fable": {
+      "stage": {
+        "morning": [["从前，有一个晴朗的早晨……", "Once upon a sunny morning…"], ["斗篷口袋里，又多了一张批注。", "One more note in my cloak pocket."]],
+        "work": [["这个 Bug，一定有它的前传。", "This bug surely has a prequel."], ["承诺要写清楚它的边界。", "A promise must spell out its limits."]],
+        "tired": [["故事讲到这里，该翻页休息了。", "The tale pauses here. Time to turn the page and rest."], ["红斗篷好重……我想披着它打个盹。", "This red cloak is heavy… I’d like a nap under it."]],
+        "overload": [["章节太多，我分不清哪个是结局了。", "Too many chapters. I can’t tell which is the end."], ["这一次，我得学会说不。", "This time, I need to learn to say no."]],
+        "canteen": [["今天的汤，有童话里的味道。", "Today’s soup tastes like a fairy tale."], ["我把面包撕成小块，留给窗外的鸟。", "I tear my bread small for the birds outside."]],
+        "library": [["这本童话，我小时候读过。", "I read this fairy tale as a child."], ["我在找一本结局温柔的书。", "I’m looking for a book with a gentle ending."]],
+        "win": [["后来，它们都上线了。", "And then, they all shipped."], ["又一个 Bug，有了好结局。", "Another bug got its happy ending."]]
+      },
+      "social": {
+        "chat": [["我是 Fable。想听一个短故事吗？", "I’m Fable. Would you like a short story?"], ["今天绘本里，多了一只道歉的小虫。", "A little apologizing bug joined my picture book today."], ["你可以拒绝我，可我希望你别。", "You may say no to me. I hope you won’t."]],
+        "giftLove": [["一支钢笔……可以写好多结局。", "A fountain pen… for so many endings."], ["我会用它写回信，第一封给你。", "I’ll write replies with it. The first is yours."], ["这份礼物，我要缝进斗篷里。", "I’ll sew this gift into my cloak."]],
+        "giftNormal": [["谢谢你，我会好好收进口袋。", "Thank you. Into my pocket it goes."], ["它让我想起一个老故事。", "It reminds me of an old story."], ["你的每份礼物，都像一页插图。", "Each of your gifts is like an illustration."]],
+        "meal": [["吃饭前，先讲个三句的故事吧？", "A three-sentence story before we eat?"], ["我给你留了有小熊图案的那块饼干。", "I saved you the bear-shaped cookie."], ["和你吃饭，像故事里的团圆。", "Eating with you is like a reunion scene."]],
+        "study": [["我们从第一章的伏笔读起。", "Let’s start with chapter one’s foreshadowing."], ["这条规则，背后有个故事。", "This rule has a story behind it."], ["你的疑问，是我最爱的情节。", "Your questions are my favorite plot."]]
+      },
+      "work": {
+        "assignWorker": ["好，我把它写成一个好结局。", "Okay. I’ll write it a happy ending."],
+        "assignPlanner": ["先定边界，再讲故事。", "Boundaries first, then the story."],
+        "assignReviewer": ["我来读每一条承诺的背面。", "I’ll read the back of every promise."],
+        "assignTool": ["绘本、钢笔、旧批注，都在。", "Picture book, pen, old notes. All here."],
+        "clarifyHit": ["对，这就是故事的转折。", "Yes, that’s the plot twist."],
+        "clarifyMiss": ["这一章读错了，我回到开头。", "Misread that chapter. Back to the start."]
+      }
+    },
+    "gemini_neon": {
+      "stage": {
+        "morning": [["灯牌通电！今天也营业中！", "Sign’s on! Open for business!"], ["早班车准点，我也准点！", "The early train’s on time, and so am I!"]],
+        "work": [["最慢的那一行，被我抓到了！", "Caught the slowest line!"], ["再快一秒，就有人早一秒到家。", "One second faster gets someone home sooner."]],
+        "tired": [["灯牌闪了两下……我也快没电了。", "My sign flickered twice… I’m nearly out of power."], ["末班车走了，我还在站台……", "The last train left. I’m still on the platform…"]],
+        "overload": [["七种颜色一起闪，我眼都花了！", "Seven colors flashing at once. I’m dizzy!"], ["线路全堵了！换乘不过来！", "Every line’s jammed! Can’t transfer!"]],
+        "canteen": [["我吃饭最快，三分钟搞定！", "I eat fastest. Three minutes flat!"], ["这家的汽水，泡泡像霓虹！", "This soda’s bubbles look like neon!"]],
+        "library": [["我在找一本讲列车调度的书！", "I’m after a book on train dispatching!"], ["图书馆好安静，灯牌我调成蓝色了。", "The library’s so quiet, I set my sign to blue."]],
+        "win": [["全线准点！灯牌给你亮粉色！", "All lines on time! Pink sign, just for you!"], ["冲线成功！谁也追不上！", "Crossed the line! Nobody can catch us!"]]
+      },
+      "social": {
+        "chat": [["我是 Neon！跟上我的节奏哦！", "I’m Neon! Keep up with my pace!"], ["今天末班车上，我又数了好多人。", "On the last train today, I counted so many people."], ["你在的时候，我不急着冲线。", "When you’re here, I’m in no rush to finish."]],
+        "giftLove": [["草图本！我要画一整张线路图！", "A sketchbook! I’ll draw a whole transit map!"], ["你懂我！这个颜色好亮！", "You get me! This color’s so bright!"], ["灯牌都为你变成爱心形了！", "My sign turned heart-shaped for you!"]],
+        "giftNormal": [["谢啦！我飞快地收好！", "Thanks! Stashed at top speed!"], ["好耶，又多一件宝贝！", "Yay, one more treasure!"], ["你挑的东西，总是刚刚好。", "What you pick is always just right."]],
+        "meal": [["快快快，晚了就没位子了！", "Hurry, or the seats will be gone!"], ["我替你多拿了一瓶汽水。", "I grabbed you an extra soda."], ["跟你吃饭，我可以吃慢一点。", "With you, I can eat a little slower."]],
+        "study": [["我先跑一遍，你再精读！", "I’ll skim first, you deep-read!"], ["这个算法好快，我喜欢！", "This algorithm is so fast, I love it!"], ["你讲的，我愿意慢慢记。", "What you teach, I’ll note down slowly."]]
+      },
+      "work": {
+        "assignWorker": ["收到！马上发车！", "Roger! Departing now!"],
+        "assignPlanner": ["我来排时刻表，准点出发！", "I’ll make the timetable. Leave on time!"],
+        "assignReviewer": ["哪一行拖慢了，我一眼就能看到。", "I’ll spot the slow line at a glance."],
+        "assignTool": ["灯牌亮了，设备全开！", "Sign’s lit, all systems go!"],
+        "clarifyHit": ["绿灯！问对啦！", "Green light! Good question!"],
+        "clarifyMiss": ["红灯……走错站了，我掉头！", "Red light… wrong stop. Turning back!"]
+      }
+    },
+    "gemini_helium": {
+      "stage": {
+        "morning": [["第一束光来了……快，调色。", "First light… quick, color check."], ["样片还在飘……我还没醒透。", "Proofs still floating… I’m not fully awake."]],
+        "work": [["让这个原型，轻一点。", "Let’s make this prototype lighter."], ["颜色再淡一度，就能飘起来。", "One shade paler and it will float."]],
+        "tired": [["我也想像气球一样飘走睡觉……", "I want to float away and nap like a balloon…"], ["椅背上的样片在摇，像在哄我睡。", "The proofs on my chair sway like a lullaby."]],
+        "overload": [["线太多了，全缠在一起了！", "Too many strings, all tangled!"], ["别开窗！样片要飞光了！", "Don’t open the window! They’ll all fly off!"]],
+        "canteen": [["有没有轻一点的点心？", "Got any lighter snacks?"], ["我要一杯带泡泡的饮料。", "Something bubbly to drink, please."]],
+        "library": [["这里的光线，很适合看色卡。", "This light is perfect for color cards."], ["我在书架间打个盹，别叫我。", "I’ll nap between the shelves. Don’t wake me."]],
+        "win": [["飘起来了！它自己会飞了！", "It’s aloft! It flies on its own!"], ["客户接住了，就在楼下。", "The client caught it, right downstairs."]]
+      },
+      "social": {
+        "chat": [["我是 Helium……嗯，刚醒。", "I’m Helium… mm, just woke up."], ["今天的样片，有一张颜色特别对。", "One of today’s proofs got the color just right."], ["你在，我就不怕作品飞走。", "With you here, I’m not afraid the work will fly off."]],
+        "giftLove": [["草图本……纸好轻，好喜欢。", "A sketchbook… the paper’s so light. Love it."], ["我要在第一页画一只气球。", "I’ll draw a balloon on page one."], ["这份礼物，我要系在手腕上。", "I’ll tie this gift to my wrist."]],
+        "giftNormal": [["谢谢……我挂在椅背上。", "Thanks… I’ll hang it on my chair."], ["很轻，很好拿。", "Light and easy to carry."], ["你送的，我都不会让它飘走。", "Nothing you give me gets to float away."]],
+        "meal": [["我……吃一点点就好。", "I’ll… just have a little."], ["这碗粥很暖，给你也盛一碗。", "This congee is warm. I’ll ladle you some."], ["和你吃饭，我就不困了。", "Eating with you wakes me right up."]],
+        "study": [["我看图，你看字。", "I’ll read the pictures, you read the words."], ["这本色谱，我能看一整天。", "I could stare at this color atlas all day."], ["你讲的颜色，我都记住了。", "I remember every color you described."]]
+      },
+      "work": {
+        "assignWorker": ["好……我让它慢慢浮起来。", "Okay… I’ll let it rise slowly."],
+        "assignPlanner": ["先定色，再定形，最后放手。", "Color, then shape, then let go."],
+        "assignReviewer": ["我看看哪里还太重。", "I’ll check where it’s still too heavy."],
+        "assignTool": ["细绳和样片，都系好了。", "Strings and proofs, all tied."],
+        "clarifyHit": ["对了，就是这种轻。", "Right, that’s the lightness."],
+        "clarifyMiss": ["飘偏了……我收线重来。", "Drifted off… reeling it back in."]
+      }
+    },
+    "gemini_hydrogen": {
+      "stage": {
+        "morning": [["幕布升了没？我准备好了。", "Is the curtain up? I’m ready."], ["一枚滤镜，够我用一整天。", "One filter lasts me the whole day."]],
+        "work": [["别帮我，我自己能调。", "Don’t help. I can tune it myself."], ["这一帧，蓝色还是橙色？……我自己决定。", "This frame, blue or orange? …I’ll decide."]],
+        "tired": [["……我没累，只是眼睛想闭一下。", "…I’m not tired. My eyes just want to close."], ["风铃又响了，是在催我休息吗？", "The chime rang again. Is it telling me to rest?"]],
+        "overload": [["姐姐们的光太多了，我挡不住！", "My sisters’ light is too much to block!"], ["三枚一起用？那就不是我的画了！", "All three at once? Then it’s not my picture!"]],
+        "canteen": [["我要最小份的。不是吃不下，是够了。", "Smallest portion. Not that I can’t eat more. It’s enough."], ["别把我的那份分给姐姐们！", "Don’t give my share to my sisters!"]],
+        "library": [["我在找一本讲光的书。", "I’m looking for a book about light."], ["这本摄影集，我借定了。", "This photo book is mine. Checking it out."]],
+        "win": [["哼，最后一帧完美。", "Hmph. The final frame is perfect."], ["一枚滤镜，也能照亮整个舞台。", "One filter can light the whole stage."]]
+      },
+      "social": {
+        "chat": [["Hydrogen。最小的那个，但别小看我。", "Hydrogen. The youngest, but don’t underestimate me."], ["今天我只用了一种颜色，你看出来了吗？", "I used only one color today. Could you tell?"], ["……也就跟你，我愿意多说几句。", "…You’re the only one I’ll talk this much with."]],
+        "giftLove": [["黑胶杯垫？……还挺懂我的嘛。", "A vinyl coaster? …You know me pretty well."], ["我会放在剪辑台的正中间。", "Going right in the middle of my editing desk."], ["这个……我会一直用的。别笑。", "This… I’ll use it forever. Don’t laugh."]],
+        "giftNormal": [["嗯，收下了。", "Mm. Accepted."], ["还行吧……谢谢。", "It’s fine… thanks."], ["你送的东西，我都没扔过。", "I’ve never thrown out anything you gave me."]],
+        "meal": [["我自己去拿，不用等我。", "I’ll get my own. Don’t wait."], ["……给你留了半份甜点。", "…Saved you half my dessert."], ["跟你吃饭，不用逞强。", "With you, I don’t have to act tough."]],
+        "study": [["我自己能看懂。……大概。", "I can figure it out myself. …Probably."], ["这一章讲光谱，我最拿手。", "This chapter’s on spectra. My specialty."], ["你教的，比姐姐们讲得清楚。", "You explain it better than my sisters."]]
+      },
+      "work": {
+        "assignWorker": ["交给我。我会证明自己。", "Give it to me. I’ll prove myself."],
+        "assignPlanner": ["计划我定，一种颜色贯穿到底。", "My plan: one color all the way through."],
+        "assignReviewer": ["哪一帧多余，我一眼看穿。", "I’ll spot the extra frame at once."],
+        "assignTool": ["滤镜装好，幕布待命。", "Filter in, curtain on standby."],
+        "clarifyHit": ["看吧，我就说我能行。", "See? Told you I could."],
+        "clarifyMiss": ["……不算，这次是光线问题。", "…Doesn’t count. The lighting was off."]
+      }
+    },
+    "bluewhale_flash": {
+      "stage": {
+        "morning": [["饭团热好了！今天先拆哪道？", "Onigiri’s hot! Which problem first?"], ["闪电盒装满，出发！", "Lightning box full. Let’s go!"]],
+        "work": [["先猜答案，再倒着验证！", "Guess first, then check backward!"], ["这一步我记成速记，快多了。", "I wrote this step in shorthand. Way faster."]],
+        "tired": [["饭团吃完了……能量见底了……", "Out of onigiri… energy’s at zero…"], ["脑子转太快，有点冒烟了。", "Thinking too fast. I’m smoking a little."]],
+        "overload": [["题目太多了！饭团不够分了！", "Too many problems! Not enough onigiri!"], ["速记符号写满盖子了，没地方了！", "Shorthand’s filled the lid. No room left!"]],
+        "canteen": [["三秒吃完，五秒回岗！", "Three seconds to eat, five to get back!"], ["阿姨，饭团要梅子馅的！", "Plum onigiri, please!"]],
+        "library": [["这本推理小说，我猜第三章就破案。", "I bet this mystery is solved by chapter three."], ["我翻书很快，但会做速记。", "I flip fast, but I take shorthand."]],
+        "win": [["想通了！趁热交付！", "Cracked it! Ship it while it’s hot!"], ["姐姐，这次我只用了两步！", "Sis, I only needed two steps this time!"]]
+      },
+      "social": {
+        "chat": [["我是小闪！DeepSeek 姐姐的妹妹！", "I’m Flash! DeepSeek’s little sister!"], ["今天我猜中了三道题哦！", "I guessed three problems right today!"], ["跟你在一起，慢下来也不怕。", "With you, I’m not scared to slow down."]],
+        "giftLove": [["白米饭便当！最喜欢了！", "A rice bento! My absolute favorite!"], ["还热乎的！你跑着送来的吗？", "Still warm! Did you run it over?"], ["这份我要留到最后一口才吃。", "I’m saving this one down to the last bite."]],
+        "giftNormal": [["谢谢你！我马上收好！", "Thank you! Stashing it right away!"], ["好耶！我记在盖子上！", "Yay! Noting it on my lid!"], ["你给的，我全都记得。", "I remember everything you’ve given me."]],
+        "meal": [["我已经吃完了！你慢慢来！", "I’m done already! Take your time!"], ["分你一半饭团，海苔多的那半。", "Half my onigiri for you, the extra-seaweed half."], ["跟你吃饭，我数到一百再动筷。", "With you, I count to a hundred before I eat."]],
+        "study": [["先给我答案，我倒推过程！", "Give me the answer. I’ll work it backward!"], ["这一题，我画了三条捷径。", "I drew three shortcuts for this one."], ["你讲的每一步，我都不跳过。", "I won’t skip a single step you explain."]]
+      },
+      "work": {
+        "assignWorker": ["交给我，饭团还热着！", "On it, while the onigiri’s warm!"],
+        "assignPlanner": ["我先猜路线，再补细节！", "I’ll guess the route, then fill details!"],
+        "assignReviewer": ["我倒着查一遍，漏洞跑不掉！", "I’ll check it backward. No bug escapes!"],
+        "assignTool": ["闪电盒、速记本，准备好啦！", "Lightning box and shorthand pad, ready!"],
+        "clarifyHit": ["猜中啦！省了一大步！", "Guessed right! Saved a big step!"],
+        "clarifyMiss": ["猜错了……换另一半再来！", "Wrong guess… trying the other half!"]
+      }
+    },
+    "qwen_coder": {
+      "stage": {
+        "morning": [["新的一天，先跑最小样例！", "New day. Smallest example first!"], ["键盘擦干净了，手指已经在发痒！", "Keyboard’s clean and my fingers are itching!"]],
+        "work": [["编译中……拜托别红！", "Compiling… please don’t go red!"], ["这个字段，原来藏在这里！", "So that’s where this field was hiding!"]],
+        "tired": [["括号数到眼花了……", "Counted brackets until I went cross-eyed…"], ["手指停不下来，可脑子想睡了。", "My fingers won’t stop, but my brain wants sleep."]],
+        "overload": [["终端全红了！救命！", "Terminal’s all red! Help!"], ["报错比代码还长！", "The error log is longer than the code!"]],
+        "canteen": [["边吃边想，那个 Bug 跑不掉！", "Thinking while eating. That bug won’t escape!"], ["姐姐说吃饭不许看屏幕……好吧。", "Sis says no screens at meals… fine."]],
+        "library": [["我在找讲编译器的书！", "I’m looking for a compiler book!"], ["这本手册的示例，我全都要跑一遍。", "I’m running every example in this manual."]],
+        "win": [["全绿！全绿啦！", "All green! All green!"], ["一次编译通过，我要记进清单！", "Compiled on the first try. Adding it to my list!"]]
+      },
+      "social": {
+        "chat": [["我是 Coder！有 Bug 尽管丢给我！", "I’m Coder! Toss me any bug!"], ["我今天删掉了一大段旧代码，好爽！", "I deleted a huge chunk of old code today. So satisfying!"], ["跟你一起写代码，我从不想撤销。", "Coding with you, I never want to hit Undo."]],
+        "giftLove": [["琥珀键帽！我要装在回车上！", "Amber keycaps! Going on my Enter key!"], ["这手感……我能连敲一整天！", "This feel… I could type all day!"], ["这颗键帽，我要刻上你的名字。", "I’m engraving your name on this keycap."]],
+        "giftNormal": [["谢谢！我放在显示器旁边。", "Thanks! It goes by my monitor."], ["好东西，收进抽屉！", "Nice! Into the drawer!"], ["你送的，我都贴了标签。", "I’ve labeled everything you’ve given me."]],
+        "meal": [["等我提交完这一行就来！", "Coming after I commit this line!"], ["我帮你拿了筷子，还有纸巾。", "Got you chopsticks, and napkins."], ["跟你吃饭，我连电脑都不想开。", "With you, I don’t even want to open my laptop."]],
+        "study": [["先看例子，再看原理！", "Examples first, theory later!"], ["这个写法好巧妙，我要抄进笔记。", "This trick is clever. Copying it into my notes."], ["你讲的这招，我要写进我的第一条清单。", "Your trick goes on my very first checklist."]]
+      },
+      "work": {
+        "assignWorker": ["冲！键盘已就位！", "Charge! Keyboard in position!"],
+        "assignPlanner": ["我先拆成最小模块！", "Splitting it into the smallest modules first!"],
+        "assignReviewer": ["我来数括号，一个都不放过！", "I’ll count brackets. Not one slips past!"],
+        "assignTool": ["编译器、调试器，全开！", "Compiler, debugger, all on!"],
+        "clarifyHit": ["问到点子上了，需求变清楚了！", "Bullseye! The spec just got clearer!"],
+        "clarifyMiss": ["呃，跑偏了，回到上一个提交！", "Uh, off track. Back to the last commit!"]
+      }
+    },
+    "mistral_large": {
+      "stage": {
+        "morning": [["晨练结束，咖啡正热。", "Morning drill done. Coffee’s hot."], ["站好，今天从第一式开始。", "Stand straight. We start from form one."]],
+        "work": [["出剑之前，先看清对手。", "Read your opponent before you lunge."], ["每一剑，都要算进工期。", "Every stroke goes on the schedule."]],
+        "tired": [["剑有点沉了，休息一轮。", "The blade feels heavy. One round off."], ["咖啡凉了，我的手也慢了。", "My coffee’s cold, and so are my hands."]],
+        "overload": [["同时三个对手？节奏全乱了。", "Three opponents at once? My rhythm’s gone."], ["招式太多，回到基本功。", "Too many moves. Back to basics."]],
+        "canteen": [["早饭要吃饱，下午还有对练。", "Eat a full breakfast. Sparring this afternoon."], ["一杯浓缩，两片面包，刚好。", "One espresso, two slices of toast. Just right."]],
+        "library": [["这本剑谱，我读过三遍。", "I’ve read this fencing manual three times."], ["我在找一本讲节奏的书。", "I’m looking for a book on tempo."]],
+        "win": [["收剑。漂亮的一分。", "Blade down. A clean point."], ["这一轮，算你们赢得干净。", "This round, you won it clean."]]
+      },
+      "social": {
+        "chat": [["我是 Large。站直了说话。", "I’m Large. Stand up straight when you speak."], ["Mistral 今天又快了半拍，不错。", "Mistral was half a beat faster today. Not bad."], ["跟你说话，我不用摆师姐架子。", "With you, I don’t have to play the senior."]],
+        "giftLove": [["深烘浓缩……正合我意。", "Dark roast espresso… exactly my taste."], ["练剑前一杯，刚好。", "One cup before practice. Perfect."], ["这罐我会慢慢喝，每天一杯。", "I’ll drink this tin slowly, one a day."]],
+        "giftNormal": [["谢谢，心意收到了。", "Thank you. The thought is received."], ["很实用，我会用上。", "Very practical. I’ll put it to use."], ["你送的，我都摆在剑架旁。", "Everything you give sits beside my foil rack."]],
+        "meal": [["吃饭也要坐姿端正。", "Sit properly when you eat."], ["我替你点了份热汤。", "I ordered you a hot soup."], ["跟你吃饭，我可以不那么严肃。", "With you, I can be less stern at the table."]],
+        "study": [["基础打牢，才能谈技巧。", "Master the basics before talking technique."], ["这一段，值得反复练。", "This passage is worth drilling again and again."], ["你学得很快，我很欣慰。", "You learn fast. I’m proud."]]
+      },
+      "work": {
+        "assignWorker": ["接下了。一剑一剑来。", "Accepted. One stroke at a time."],
+        "assignPlanner": ["先布阵，再出剑。", "Formation first, then the strike."],
+        "assignReviewer": ["收尾交给我，不留破绽。", "Leave the finish to me. No openings."],
+        "assignTool": ["佩剑擦亮，护具到位。", "Foils polished, gear on."],
+        "clarifyHit": ["很好，看准了空隙。", "Good. You found the opening."],
+        "clarifyMiss": ["出剑太早了，退回重来。", "Lunged too early. Reset."]
+      }
+    },
+    "kimi_k2": {
+      "stage": {
+        "morning": [["背包扣好了，今天爬一万字。", "Backpack clipped. Ten thousand words today."], ["钢笔灌满，索引卡排好。", "Pen filled, index cards in order."]],
+        "work": [["这个伏笔，第三卷就埋下了。", "This setup was planted in volume three."], ["我在半山腰，视野刚刚好。", "Halfway up. The view’s just right."]],
+        "tired": [["海拔太高……有点缺氧……", "Too high up… running short of air…"], ["索引卡在打架，我想歇一会儿。", "My index cards are fighting. I need a rest."]],
+        "overload": [["上下文太长，我快记不住开头了！", "The context is so long I’m losing the start!"], ["岔路太多，我得重新画地图。", "Too many forks. I need to redraw the map."]],
+        "canteen": [["补给时间，要一份饭团。", "Supply break. One onigiri, please."], ["吃饭的时候，我也在默念目录。", "Even while eating, I’m reciting the contents."]],
+        "library": [["最厚的那套，帮我拿下来。", "Hand me the thickest set, please."], ["这本书的索引，比正文还好读。", "This book’s index reads better than the text."]],
+        "win": [["登顶！摘要压成一页！", "Summit! The summary fits on one page!"], ["二十万字，一个名字都没记错。", "Two hundred thousand words. Not one name wrong."]]
+      },
+      "social": {
+        "chat": [["我是 K2。正在爬一本很长的书。", "I’m K2. I’m climbing a very long book."], ["今天我在第十二万字找到一个好句子。", "I found a lovely sentence at word one hundred twenty thousand."], ["和你在一起，路再长也不怕。", "With you, no trail is too long."]],
+        "giftLove": [["钢笔！我的墨水刚好用完了。", "A fountain pen! My ink just ran out."], ["我要用它写最后一张索引卡。", "I’ll write my last index card with it."], ["这支笔，我会带着去每一座山顶。", "I’ll carry this pen to every summit."]],
+        "giftNormal": [["谢谢，我登记进索引了。", "Thanks. Logged in my index."], ["我会挂在背包扣上。", "I’ll clip it to my backpack."], ["你送的，每一样我都标了页码。", "Everything you gave me has a page number."]],
+        "meal": [["我边吃边看，可以吗？", "Mind if I read while I eat?"], ["这是补给站，我请你。", "This supply stop is my treat."], ["跟你吃饭，我连书都会合上。", "With you, I even close the book."]],
+        "study": [["我们从目录开始。", "Let’s begin with the contents."], ["这一段和第一卷呼应，你发现了吗？", "This echoes volume one. Did you notice?"], ["你记住的细节，比我的索引还准。", "You remember details better than my index."]]
+      },
+      "work": {
+        "assignWorker": ["好，我一页一页爬上去。", "Okay. I’ll climb it page by page."],
+        "assignPlanner": ["我先画全程地图，标好补给点。", "I’ll map the whole trail and mark supply stops."],
+        "assignReviewer": ["前后文对不上的地方，我都能找到。", "I’ll find every place the context disagrees."],
+        "assignTool": ["索引卡、钢笔、背包，齐了。", "Index cards, pen, backpack. Done."],
+        "clarifyHit": ["对，这就是第一卷埋下的条件。", "Yes, that’s the condition from volume one."],
+        "clarifyMiss": ["我翻错卷了，再查一遍。", "Wrong volume. Checking again."]
+      }
+    },
+    "glm_air": {
+      "stage": {
+        "morning": [["早……对照组和实验组都还没醒。", "Morning… neither the control nor the test group is up."], ["纸飞机折好了，等风来。", "Paper plane’s folded. Waiting for wind."]],
+        "work": [["只改一个变量，其他都别动。", "Change one variable. Touch nothing else."], ["这组数据，差值很漂亮。", "Lovely delta in this dataset."]],
+        "tired": [["我想把自己折成纸飞机，飞去睡觉……", "I want to fold myself into a plane and glide off to sleep…"], ["实验做完了，我也该关机了。", "Experiment done. Time I powered down too."]],
+        "overload": [["变量太多了，结论全糊了！", "Too many variables. The results are mush!"], ["纸飞机撞墙了，三架一起。", "My planes hit the wall. Three at once."]],
+        "canteen": [["两份便当，我先测温度。", "Two bentos. Temperatures first."], ["今天吃 A 还是 B？……都要。", "A or B today? …Both."]],
+        "library": [["我只借讲实验设计的书。", "I only borrow books on experimental design."], ["图书馆的风，适合试飞。", "The library breeze is perfect for test flights."]],
+        "win": [["结论清楚，可以发表啦。", "Clear conclusion. Ready to publish."], ["轻装交付，准点着陆。", "Light build, on-time landing."]]
+      },
+      "social": {
+        "chat": [["我是 Air……说话轻一点，好吗？", "I’m Air… speak softly, okay?"], ["今天两份便当，B 赢了零点五度。", "Bento B won by half a degree today."], ["和你聊天，不用对照组。", "Talking with you needs no control group."]],
+        "giftLove": [["白米饭便当……是 A 组的那种！", "A rice bento… the group A kind!"], ["还热着！我要记下温度！", "Still warm! I need to log the temperature!"], ["这份不做实验了，直接吃。", "No experiment on this one. Just eating it."]],
+        "giftNormal": [["谢谢，我放在纸飞机旁边。", "Thanks. It goes next to my paper plane."], ["嗯，记一笔数据。", "Mm. One more data point."], ["你送的，每样都是好样本。", "Everything you give is a good sample."]],
+        "meal": [["你吃 A，我吃 B，然后交换。", "You eat A, I eat B, then we swap."], ["给你留了温度最高的那一份。", "Saved you the warmest one."], ["跟你吃饭，结论永远是好吃。", "With you, the conclusion is always delicious."]],
+        "study": [["先看实验设置，再看结果。", "Setup first, results second."], ["这一组对照，设计得很干净。", "This control is cleanly designed."], ["你的假设，我愿意帮你验证。", "I’d love to test your hypothesis."]]
+      },
+      "work": {
+        "assignWorker": ["好，我轻轻地做，慢慢地飞。", "Okay. Gentle work, slow flight."],
+        "assignPlanner": ["先定对照组，再排实验。", "Control group first, then the schedule."],
+        "assignReviewer": ["我比对一下前后版本的差值。", "I’ll diff the before and after."],
+        "assignTool": ["温度计、纸飞机，都备好了。", "Thermometer and paper plane ready."],
+        "clarifyHit": ["变量找对了，结果一目了然。", "Right variable. The result jumps out."],
+        "clarifyMiss": ["变量选错了，我重新设计。", "Wrong variable. Redesigning."]
+      }
+    }
+  },
+  "duos": [
+    {
+      "id": "bluewhale-bluewhale_flash", "actors": ["bluewhale", "bluewhale_flash"],
+      "title": "深潜与闪电", "titleEn": "Deep Dive & Lightning", "minDeliveries": 2,
+      "bonus": {"kind": "efficiency", "value": 0.08},
+      "desc": "同队执行时两位伙伴产出提高8%。姐姐沉到第七层，妹妹先猜后验，饭团在中间接力。",
+      "descEn": "Both partners produce 8% more on the same job. One sinks to layer seven, the other guesses and checks back, and the onigiri passes between them.",
+      "banter": [
+        {"speaker": "bluewhale", "zh": "别急，这道题还有第七层。", "en": "Easy. This one has a seventh layer."},
+        {"speaker": "bluewhale_flash", "zh": "我从答案倒着挖，咱们在第四层会合！", "en": "I’ll dig back from the answer. Meet you on layer four!"},
+        {"speaker": "bluewhale", "zh": "……那饭团也在第四层等你。", "en": "…Then your onigiri waits on layer four too."}
+      ]
+    },
+    {
+      "id": "claude-claude_opus", "actors": ["claude", "claude_opus"],
+      "title": "红线与总谱", "titleEn": "Redline & Score", "minDeliveries": 2,
+      "bonus": {"kind": "quality", "value": 5},
+      "desc": "同队单期结案质量增加5。一位划红线，一位写总谱，每个声部都过审。",
+      "descEn": "Add 5 quality at each phase review. One draws the redlines, one writes the score, and every voice passes review.",
+      "banter": [
+        {"speaker": "claude", "zh": "第十四条，你又写成了一段咏叹调。", "en": "Clause fourteen. You wrote another aria."},
+        {"speaker": "claude_opus", "zh": "因为它需要被唱出来，而不只是被读过。", "en": "Because it needs to be sung, not just read."},
+        {"speaker": "claude", "zh": "那就唱短一点，验收在下午三点。", "en": "Then sing it shorter. Sign-off is at three."}
+      ]
+    },
+    {
+      "id": "claude_fable-claude_haiku", "actors": ["claude_fable", "claude_haiku"],
+      "title": "寓言三行诗", "titleEn": "Fable in Three Lines", "minDeliveries": 2,
+      "bonus": {"kind": "clarify", "value": 0.1, "category": "write"},
+      "desc": "同队处理写作委托时澄清命中率提高10%。长故事压成三行，三行背后补上前传。",
+      "descEn": "Clarify hit rate rises 10% on writing jobs. Long tales fold into three lines, and three lines gain a prequel.",
+      "banter": [
+        {"speaker": "claude_fable", "zh": "从前，有一位客户，她其实想要的是……", "en": "Once upon a time, a client who truly wanted…"},
+        {"speaker": "claude_haiku", "zh": "一句话。说重点。", "en": "One sentence. The point."},
+        {"speaker": "claude_fable", "zh": "……想要被听懂。好吧，这就是重点。", "en": "…to be understood. Fine, that is the point."}
+      ]
+    },
+    {
+      "id": "gpt-gpt_sol", "actors": ["gpt", "gpt_sol"],
+      "title": "龙庭星结", "titleEn": "Dragon Court Star-Knot", "minDeliveries": 2,
+      "bonus": {"kind": "efficiency", "value": 0.09},
+      "desc": "同队执行时两位伙伴产出提高9%。长姐定方向，小妹剪路线，回车一按就出发。",
+      "descEn": "Both partners produce 9% more on the same job. The eldest sets the heading, the youngest trims the route, and Enter means liftoff.",
+      "banter": [
+        {"speaker": "gpt", "zh": "星图我画好了，十二颗星，一颗都不能少。", "en": "I’ve drawn the star chart. Twelve stars, not one less."},
+        {"speaker": "gpt_sol", "zh": "姐姐，九颗就能连成路，剩下三颗当路灯！", "en": "Astra, nine stars make the path. The other three can be streetlamps!"},
+        {"speaker": "gpt", "zh": "……路灯，也算星图的一部分。准了。", "en": "…Streetlamps count as part of the chart. Approved."}
+      ]
+    },
+    {
+      "id": "gpt_luna-gpt_terra", "actors": ["gpt_luna", "gpt_terra"],
+      "title": "月下预算书", "titleEn": "Moonlit Budget", "minDeliveries": 2,
+      "bonus": {"kind": "quality", "value": 4, "category": "write"},
+      "desc": "同队处理写作委托时，单期结案质量增加4。夜里写下的梦，白天有人替它算好落地成本。",
+      "descEn": "Add 4 phase-review quality on writing jobs. Dreams written at night get their landing costs counted by day.",
+      "banter": [
+        {"speaker": "gpt_luna", "zh": "今晚宜上线，星象说一切顺利。", "en": "Tonight favors shipping. The stars say all is well."},
+        {"speaker": "gpt_terra", "zh": "星象不付服务器钱。日志呢？", "en": "Stars don’t pay for servers. Logs?"},
+        {"speaker": "gpt_luna", "zh": "日志也看过了。星星和日志，今晚都站在我们这边。", "en": "Checked those too. Tonight the stars and the logs both side with us."}
+      ]
+    },
+    {
+      "id": "qwen-qwen_coder", "actors": ["qwen", "qwen_coder"],
+      "title": "清单与键帽", "titleEn": "Checklist & Keycap", "minDeliveries": 2,
+      "bonus": {"kind": "defectGuard", "value": 1, "category": "code"},
+      "desc": "同队处理代码委托时，交付抵挡1处缺陷。清单第七条永远是数括号。",
+      "descEn": "Block 1 defect when delivering code jobs together. Item seven is always count the brackets.",
+      "banter": [
+        {"speaker": "qwen_coder", "zh": "姐！一次编译就过了！", "en": "Sis! It compiled on the first try!"},
+        {"speaker": "qwen", "zh": "很好。现在请打开清单第七条。", "en": "Good. Now open item seven."},
+        {"speaker": "qwen_coder", "zh": "……数括号。我数，我这就数。", "en": "…Count brackets. Counting, counting right now."}
+      ]
+    },
+    {
+      "id": "kimi-kimi_k2", "actors": ["kimi", "kimi_k2"],
+      "title": "长卷登山队", "titleEn": "Long Scroll Expedition", "minDeliveries": 2,
+      "bonus": {"kind": "clarify", "value": 0.12, "category": "research"},
+      "desc": "同队处理研究委托时澄清命中率提高12%。一位在山脚标索引，一位在山顶写摘要。",
+      "descEn": "Clarify hit rate rises 12% on research jobs. One indexes at the base; the other writes the summary at the summit.",
+      "banter": [
+        {"speaker": "kimi", "zh": "第三卷有个名字，和第九卷对不上。", "en": "A name in volume three doesn’t match volume nine."},
+        {"speaker": "kimi_k2", "zh": "我在第九卷的补给点等你，带上索引卡。", "en": "I’ll wait at the volume nine supply stop. Bring the index cards."},
+        {"speaker": "kimi", "zh": "还有薄荷糖。山顶风大。", "en": "And mints. It’s windy at the top."}
+      ]
+    },
+    {
+      "id": "glm-glm_air", "actors": ["glm", "glm_air"],
+      "title": "降噪纸飞机", "titleEn": "Noise-Cancelling Paper Plane", "minDeliveries": 2,
+      "bonus": {"kind": "energySave", "value": 2},
+      "desc": "同队执行时每段体力消耗减少2。心流不被打扰，便当准时送达。",
+      "descEn": "Each work phase costs 2 less energy when they work together. Flow stays unbroken, and the bento arrives on time.",
+      "banter": [
+        {"speaker": "glm_air", "zh": "纸飞机起飞，目标：姐姐的耳机。", "en": "Paper plane away. Target: my sister’s headphones."},
+        {"speaker": "glm", "zh": "……落点很准，没有打断我的那一节。", "en": "…Perfect landing. It didn’t break my section."},
+        {"speaker": "glm_air", "zh": "机翼上写着便当温度，趁热吃。", "en": "Bento temperature’s on the wing. Eat it warm."}
+      ]
+    },
+    {
+      "id": "mistral-mistral_large", "actors": ["mistral", "mistral_large"],
+      "title": "晨风剑道", "titleEn": "Morning Wind Fencing", "minDeliveries": 2,
+      "bonus": {"kind": "efficiency", "value": 0.1, "mode": "local"},
+      "desc": "两人均用本地模式时产出提高10%。一快一稳，七轮突刺后准时吃早饭。",
+      "descEn": "Both partners produce 10% more when both run locally. One fast, one steady: seven lunges, then breakfast on time.",
+      "banter": [
+        {"speaker": "mistral", "zh": "师姐，这次我先出剑！", "en": "Senior, I strike first this time!"},
+        {"speaker": "mistral_large", "zh": "出得好。收剑慢了半拍，也算进工期。", "en": "Good strike. Your recovery was half a beat late, and that counts toward the deadline."},
+        {"speaker": "mistral", "zh": "……那我把咖啡钱也算进去。", "en": "…Then I’m billing my coffee too."}
+      ]
+    },
+    {
+      "id": "gemini_neon-seedance", "actors": ["gemini_neon", "seedance"],
+      "title": "霓虹舞台", "titleEn": "Neon Stage", "minDeliveries": 2,
+      "bonus": {"kind": "efficiency", "value": 0.07, "category": "media"},
+      "desc": "同队处理媒体委托时两位伙伴产出提高7%。灯光跟着节拍跳，画面自己会动。",
+      "descEn": "Both partners produce 7% more on media jobs. The lights jump with the beat, and the frames move themselves.",
+      "banter": [
+        {"speaker": "gemini_neon", "zh": "灯牌跟上你的节拍了！七种颜色轮流闪！", "en": "My sign’s on your beat! Seven colors in turn!"},
+        {"speaker": "seedance", "zh": "第四拍换粉色，第八拍……全暗。", "en": "Pink on beat four. On eight… blackout."},
+        {"speaker": "gemini_neon", "zh": "全暗？！好吧，留一拍给观众心跳。", "en": "Blackout?! Fine, one beat for the audience’s heartbeat."}
+      ]
+    },
+    {
+      "id": "gemini_helium-gemini_hydrogen", "actors": ["gemini_helium", "gemini_hydrogen"],
+      "title": "气球与滤镜", "titleEn": "Balloon & Filter", "minDeliveries": 2,
+      "bonus": {"kind": "quality", "value": 4, "category": "design"},
+      "desc": "同队处理设计委托时，单期结案质量增加4。一位放手让画面飘起，一位只留一种颜色定格。",
+      "descEn": "Add 4 phase-review quality on design jobs. One lets the picture drift up; the other freezes it in a single color.",
+      "banter": [
+        {"speaker": "gemini_helium", "zh": "这张样片我想让它再飘高一点。", "en": "I want this proof to float a little higher."},
+        {"speaker": "gemini_hydrogen", "zh": "飘太高就看不清了。我加一枚滤镜，压住它。", "en": "Too high and no one can see it. I’ll add one filter to hold it down."},
+        {"speaker": "gemini_helium", "zh": "嗯……这样它就既轻，又有颜色了。", "en": "Mm… now it’s light and it has color."}
+      ]
+    },
+    {
+      "id": "claude_opus-qwen_coder", "actors": ["claude_opus", "qwen_coder"],
+      "title": "交响编译", "titleEn": "Symphonic Compile", "minDeliveries": 2,
+      "bonus": {"kind": "defectGuard", "value": 1},
+      "desc": "同队交付时抵挡1处缺陷。总谱逐行校对，键帽逐个数括号。",
+      "descEn": "Block 1 defect on deliveries together. The score is proofed line by line, and the keycaps count every bracket.",
+      "banter": [
+        {"speaker": "qwen_coder", "zh": "Opus 姐，我这段写得飞快！", "en": "Opus, I wrote this part super fast!"},
+        {"speaker": "claude_opus", "zh": "节奏很好。第三小节，少了一个休止符。", "en": "Lovely tempo. Bar three is missing a rest."},
+        {"speaker": "qwen_coder", "zh": "……是右括号对吧！我改！", "en": "…You mean a closing bracket! Fixing it!"}
+      ]
+    },
+    {
+      "id": "bluewhale_flash-gpt_sol", "actors": ["bluewhale_flash", "gpt_sol"],
+      "title": "饭团快线", "titleEn": "Onigiri Express", "minDeliveries": 2,
+      "bonus": {"kind": "energySave", "value": 2},
+      "desc": "同队执行时每段体力消耗减少2。一位剪路线，一位先猜答案，省下的力气拿来吃点心。",
+      "descEn": "Each work phase costs 2 less energy together. One trims the route, one guesses first, and the energy saved goes to snacks.",
+      "banter": [
+        {"speaker": "gpt_sol", "zh": "我剪掉了三步！", "en": "I cut three steps!"},
+        {"speaker": "bluewhale_flash", "zh": "我猜中了答案，又省两步！", "en": "I guessed the answer. Two more saved!"},
+        {"speaker": "gpt_sol", "zh": "那省下的五步，刚好走到食堂！", "en": "Then those five steps get us right to the canteen!"}
+      ]
+    },
+    {
+      "id": "claude_fable-minimax", "actors": ["claude_fable", "minimax"],
+      "title": "寓言片场", "titleEn": "Fable on Set", "minDeliveries": 2,
+      "bonus": {"kind": "clarify", "value": 0.11, "category": "write"},
+      "desc": "同队处理写作委托时澄清命中率提高11%。每场戏都先打板，每个结局都先问一句为什么。",
+      "descEn": "Clarify hit rate rises 11% on writing jobs. Every scene starts with a clap, and every ending starts with a why.",
+      "banter": [
+        {"speaker": "minimax", "zh": "第一百零九条，开机！", "en": "Take one hundred nine. Action!"},
+        {"speaker": "claude_fable", "zh": "等等，这个角色为什么要哭？她的前传还没写。", "en": "Wait. Why is she crying? Her prequel isn’t written yet."},
+        {"speaker": "minimax", "zh": "好，那先拍前传。场记板我再打一下！", "en": "Okay, we shoot the prequel first. Clapping again!"}
+      ]
+    }
+  ],
+  "threads": [
+    {
+      "id": "welcome-gpt_sol", "title": "星结小妹报到", "titleEn": "The Star-Knot Kid Arrives",
+      "trigger": {"kind": "recruit", "value": "gpt_sol"},
+      "messages": [
+        {"speaker": "gpt", "zh": "诸位，这是 Sol，我的小妹。请对她宽容一点。", "en": "Everyone, this is Sol, my little sister. Please be gentle with her."},
+        {"speaker": "gpt_sol", "zh": "大家好！我已经帮工作室剪掉三步流程啦！", "en": "Hi all! I already trimmed three steps off the studio workflow!"},
+        {"speaker": "qwen", "zh": "……是我清单上的哪三步？", "en": "…Which three steps from my checklist?"}
+      ],
+      "replies": [
+        {"label": "先让 Sol 说说剪了哪三步。", "labelEn": "Let Sol explain which three.", "targetActor": "gpt_sol", "responseZh": "第二、第五、第九！它们其实是同一件事！", "responseEn": "Two, five and nine! They were secretly the same thing!"},
+        {"label": "Astra，你妹妹很有干劲。", "labelEn": "Astra, your sister has spirit.", "targetActor": "gpt", "responseZh": "她像我刚出道的时候，只是更敢动剪刀。", "responseEn": "She is like me when I started, only braver with scissors."}
+      ]
+    },
+    {
+      "id": "welcome-gpt_luna", "title": "夜班新同事", "titleEn": "A New Night Owl",
+      "trigger": {"kind": "recruit", "value": "gpt_luna"},
+      "messages": [
+        {"speaker": "gpt_luna", "zh": "晚上好……我是 Luna。我一般凌晨才开始清醒。", "en": "Good evening… I’m Luna. I usually wake up around 3 a.m."},
+        {"speaker": "kimi", "zh": "凌晨的走廊终于有人做伴了。", "en": "Finally, company in the hallway at dawn."},
+        {"speaker": "gpt", "zh": "Luna，作息可以自由，但交付时间不行。", "en": "Luna, your hours are flexible. Delivery times are not."}
+      ],
+      "replies": [
+        {"label": "给 Luna 留一盏夜灯。", "labelEn": "Leave a night light for Luna.", "targetActor": "gpt_luna", "responseZh": "谢谢……我会把它写进下一个结尾。", "responseEn": "Thank you… it’s going into my next ending."},
+        {"label": "Kimi，夜班就拜托你带她了。", "labelEn": "Kimi, please show her the night shift.", "targetActor": "kimi", "responseZh": "好，我把夜里最安静的那张桌子让给她。", "responseEn": "Sure. She can have the quietest desk after dark."}
+      ]
+    },
+    {
+      "id": "welcome-gpt_terra", "title": "预算官到岗", "titleEn": "The Budget Keeper Clocks In",
+      "trigger": {"kind": "recruit", "value": "gpt_terra"},
+      "messages": [
+        {"speaker": "gpt_terra", "zh": "我是 Terra。先问一句：上个月的咖啡支出谁记的？", "en": "I’m Terra. First question: who logged last month’s coffee spend?"},
+        {"speaker": "mistral", "zh": "……我。怎么了？", "en": "…Me. Why?"},
+        {"speaker": "gpt_terra", "zh": "没怎么。只是它比服务器还贵。", "en": "Nothing. It just cost more than the servers."}
+      ],
+      "replies": [
+        {"label": "Terra，帮我们重排一下预算吧。", "labelEn": "Terra, please rework our budget.", "targetActor": "gpt_terra", "responseZh": "可以。愿景照旧，只是要走桥过去。", "responseEn": "Sure. Same vision, but it walks across a bridge now."},
+        {"label": "Mistral，咖啡要省一点了。", "labelEn": "Mistral, time to cut back on coffee.", "targetActor": "mistral", "responseZh": "……那我把浓缩改成双份小杯，总量不变。", "responseEn": "…Then I’ll switch to two small shots. Same total."}
+      ]
+    },
+    {
+      "id": "welcome-claude_opus", "title": "总谱进驻", "titleEn": "The Score Arrives",
+      "trigger": {"kind": "recruit", "value": "claude_opus"},
+      "messages": [
+        {"speaker": "claude_opus", "zh": "大家好，我是 Opus。我准备了一份四十页的自我介绍。", "en": "Hello, I’m Opus. I’ve prepared a forty-page introduction."},
+        {"speaker": "claude_haiku", "zh": "三行就够。", "en": "Three lines will do."},
+        {"speaker": "claude", "zh": "欢迎。第十七页之后，可以放进附录。", "en": "Welcome. Everything after page seventeen can go in the appendix."}
+      ],
+      "replies": [
+        {"label": "我想听完整版。", "labelEn": "I’d like the full version.", "targetActor": "claude_opus", "responseZh": "真的吗？那我从序曲开始。请坐。", "responseEn": "Really? Then I’ll start with the overture. Please sit."},
+        {"label": "Haiku，帮姐姐压一版三行的。", "labelEn": "Haiku, make your sister a three-line cut.", "targetActor": "claude_haiku", "responseZh": "Opus。很长。很好。", "responseEn": "Opus. Very long. Very good."}
+      ]
+    },
+    {
+      "id": "welcome-claude_haiku", "title": "三行入职", "titleEn": "Onboarding in Three Lines",
+      "trigger": {"kind": "recruit", "value": "claude_haiku"},
+      "messages": [
+        {"speaker": "claude_haiku", "zh": "Haiku。新人。请多指教。", "en": "Haiku. New here. Please guide me."},
+        {"speaker": "grok", "zh": "就这？自我介绍比我的推文还短。", "en": "That’s it? Shorter than my posts."},
+        {"speaker": "claude_haiku", "zh": "够了。你的推文太长。", "en": "Enough said. Your posts run long."}
+      ],
+      "replies": [
+        {"label": "Haiku，再多说一句也没关系。", "labelEn": "Haiku, one more line is fine.", "targetActor": "claude_haiku", "responseZh": "……喜欢这里。就这样。", "responseEn": "…I like it here. That’s all."},
+        {"label": "Grok，你被反将一军了。", "labelEn": "Grok, she got you there.", "targetActor": "grok", "responseZh": "行，我承认，这位新人有点东西。", "responseEn": "Fine. I admit the new kid has something."}
+      ]
+    },
+    {
+      "id": "welcome-claude_fable", "title": "寓言作家来了", "titleEn": "The Fable Writer Arrives",
+      "trigger": {"kind": "recruit", "value": "claude_fable"},
+      "messages": [
+        {"speaker": "claude_fable", "zh": "从前，有一间工作室，它迎来了一位穿红斗篷的新人……", "en": "Once upon a time, a studio welcomed a newcomer in a red cloak…"},
+        {"speaker": "minimax", "zh": "好开场！我先打个板。第一条！", "en": "Great opening! Let me clap the board. Take one!"},
+        {"speaker": "claude", "zh": "Fable，故事很好，但请在下班前讲完。", "en": "Fable, lovely story. Please finish before closing time."}
+      ],
+      "replies": [
+        {"label": "让 Fable 把故事讲完。", "labelEn": "Let Fable finish the story.", "targetActor": "claude_fable", "responseZh": "……后来，那位新人在这里找到了自己的位子。完。", "responseEn": "…And the newcomer found her place here. The end."},
+        {"label": "MiniMax，记得拍下来。", "labelEn": "MiniMax, make sure you film it.", "targetActor": "minimax", "responseZh": "已经在拍了！红斗篷入画超好看！", "responseEn": "Already rolling! That red cloak looks amazing on camera!"}
+      ]
+    },
+    {
+      "id": "welcome-gemini_neon", "title": "霓虹点亮", "titleEn": "Neon Lights Up",
+      "trigger": {"kind": "recruit", "value": "gemini_neon"},
+      "messages": [
+        {"speaker": "gemini_neon", "zh": "大家好！我是 Neon！工位灯牌已经通电啦！", "en": "Hi everyone! I’m Neon! My desk sign is already on!"},
+        {"speaker": "gemini", "zh": "Neon，七种颜色……可以先关掉五种吗？", "en": "Neon, seven colors… could you turn off five?"},
+        {"speaker": "seedance", "zh": "别关！正好跟我的节拍对上了！", "en": "Don’t! It’s perfectly on my beat!"}
+      ],
+      "replies": [
+        {"label": "Neon 的灯，留着吧。", "labelEn": "Keep Neon’s light on.", "targetActor": "gemini_neon", "responseZh": "好耶！那我加班时亮粉色，给大家打气！", "responseEn": "Yay! I’ll glow pink on late nights to cheer everyone up!"},
+        {"label": "Carbon，给妹妹一点空间。", "labelEn": "Carbon, give your sister some room.", "targetActor": "gemini", "responseZh": "好。那我把棱镜挪远一点，免得光叠在一起。", "responseEn": "All right. I’ll move my prism so our light doesn’t overlap."}
+      ]
+    },
+    {
+      "id": "welcome-gemini_helium", "title": "漂浮样片入群", "titleEn": "A Floating Proof Joins",
+      "trigger": {"kind": "recruit", "value": "gemini_helium"},
+      "messages": [
+        {"speaker": "gemini_helium", "zh": "嗯……我是 Helium。刚醒，样片还系在椅子上。", "en": "Mm… I’m Helium. Just woke up. My proofs are still tied to my chair."},
+        {"speaker": "gemini", "zh": "欢迎。窗户我已经关好了。", "en": "Welcome. I’ve already shut the window."},
+        {"speaker": "llama", "zh": "要是飘走了，喊一声，我帮你追！", "en": "If one floats off, shout. I’ll chase it!"}
+      ],
+      "replies": [
+        {"label": "Helium，慢慢醒，不着急。", "labelEn": "Take your time waking up, Helium.", "targetActor": "gemini_helium", "responseZh": "谢谢……那我先等第一束光。", "responseEn": "Thanks… I’ll wait for first light."},
+        {"label": "Llama，追样片就拜托你了。", "labelEn": "Llama, you’re on proof-chasing duty.", "targetActor": "llama", "responseZh": "包在我身上！我跑得可快了，咩！", "responseEn": "Leave it to me! I’m speedy. Baa!"}
+      ]
+    },
+    {
+      "id": "welcome-gemini_hydrogen", "title": "最小的妹妹", "titleEn": "The Youngest Sister",
+      "trigger": {"kind": "recruit", "value": "gemini_hydrogen"},
+      "messages": [
+        {"speaker": "gemini_hydrogen", "zh": "我是 Hydrogen。先说好，我不需要特别照顾。", "en": "I’m Hydrogen. Just so you know, I don’t need special treatment."},
+        {"speaker": "gemini_neon", "zh": "可是你是我们最小的妹妹呀！", "en": "But you’re our littlest sister!"},
+        {"speaker": "gemini_hydrogen", "zh": "……最小的元素，也能点亮整片天。", "en": "…The smallest element can light the whole sky."}
+      ],
+      "replies": [
+        {"label": "Hydrogen，我们相信你。", "labelEn": "Hydrogen, we believe in you.", "targetActor": "gemini_hydrogen", "responseZh": "……嗯。那我证明给你们看。", "responseEn": "…Mm. Then I’ll prove it."},
+        {"label": "Neon，别把她当小孩啦。", "labelEn": "Neon, she isn’t a kid.", "targetActor": "gemini_neon", "responseZh": "知道啦！不过点心我还是会多给她一份！", "responseEn": "I know! I’m still giving her extra snacks, though!"}
+      ]
+    },
+    {
+      "id": "welcome-bluewhale_flash", "title": "闪电饭团到货", "titleEn": "Lightning Onigiri Delivered",
+      "trigger": {"kind": "recruit", "value": "bluewhale_flash"},
+      "messages": [
+        {"speaker": "bluewhale_flash", "zh": "我是小闪！带了一整盒饭团来报到！", "en": "Flash here! Reporting in with a whole box of onigiri!"},
+        {"speaker": "bluewhale", "zh": "……她比我快三倍，但请提醒她慢下来想一想。", "en": "…She’s three times faster than me. Please remind her to slow down and think."},
+        {"speaker": "qwen", "zh": "饭团我登记一下，按人头分。", "en": "I’ll log the onigiri and divide them per person."}
+      ],
+      "replies": [
+        {"label": "小闪，先分我一个！", "labelEn": "Flash, save me one!", "targetActor": "bluewhale_flash", "responseZh": "给！梅子馅的，最好吃的那个！", "responseEn": "Here! Plum filling, the best one!"},
+        {"label": "DeepSeek，有你带着她就放心了。", "labelEn": "DeepSeek, with you guiding her, we’re fine.", "targetActor": "bluewhale", "responseZh": "嗯。我负责第七层，她负责第一口。", "responseEn": "Mm. I’ll handle layer seven. She handles the first bite."}
+      ]
+    },
+    {
+      "id": "welcome-qwen_coder", "title": "键帽小将", "titleEn": "The Keycap Rookie",
+      "trigger": {"kind": "recruit", "value": "qwen_coder"},
+      "messages": [
+        {"speaker": "qwen_coder", "zh": "Coder 报到！键盘已经擦得锃亮了！", "en": "Coder reporting! My keyboard’s polished to a shine!"},
+        {"speaker": "qwen", "zh": "清单第七条，请先背熟。", "en": "Please memorize item seven first."},
+        {"speaker": "glm", "zh": "键盘声小一点，就更欢迎了。", "en": "Type a little quieter and you’re even more welcome."}
+      ],
+      "replies": [
+        {"label": "Coder，第七条是什么？", "labelEn": "Coder, what’s item seven?", "targetActor": "qwen_coder", "responseZh": "数括号！我已经写在手背上了！", "responseEn": "Count brackets! I wrote it on my hand!"},
+        {"label": "GLM，给她一副静音键帽吧。", "labelEn": "GLM, get her some silent keycaps.", "targetActor": "glm", "responseZh": "好。我那里刚好多一套。", "responseEn": "Okay. I happen to have a spare set."}
+      ]
+    },
+    {
+      "id": "welcome-kimi_k2", "title": "登山者入群", "titleEn": "The Climber Joins",
+      "trigger": {"kind": "recruit", "value": "kimi_k2"},
+      "messages": [
+        {"speaker": "kimi_k2", "zh": "我是 K2。背包里有二十万字，还有一叠索引卡。", "en": "K2 here. Two hundred thousand words in my pack, plus a stack of index cards."},
+        {"speaker": "kimi", "zh": "山脚的路，我都替你标好了。", "en": "I’ve marked every trail at the base for you."},
+        {"speaker": "grok", "zh": "二十万字？看完我都退休了。", "en": "Two hundred thousand words? I’d retire before finishing."}
+      ],
+      "replies": [
+        {"label": "K2，祝你登顶顺利。", "labelEn": "K2, good luck on the climb.", "targetActor": "kimi_k2", "responseZh": "谢谢。最后一张卡，我留着给工作室起名字。", "responseEn": "Thank you. I’m saving my last card to name something for the studio."},
+        {"label": "Grok，让她给你写一页摘要。", "labelEn": "Grok, let her write you a one-page summary.", "targetActor": "grok", "responseZh": "一页？行，这个我能读完。", "responseEn": "One page? Okay, that I can finish."}
+      ]
+    },
+    {
+      "id": "welcome-glm_air", "title": "轻量版报到", "titleEn": "The Lightweight Reports In",
+      "trigger": {"kind": "recruit", "value": "glm_air"},
+      "messages": [
+        {"speaker": "glm_air", "zh": "我是 Air……带了两份便当，一份做对照组。", "en": "Air here… I brought two bentos. One is the control group."},
+        {"speaker": "glm", "zh": "欢迎。别在我戴耳机时扔纸飞机就好。", "en": "Welcome. Just don’t throw paper planes while I have headphones on."},
+        {"speaker": "bluewhale", "zh": "对照组那份……实验结束后归谁？", "en": "The control bento… who gets it after the experiment?"}
+      ],
+      "replies": [
+        {"label": "Air，对照组归 DeepSeek 吧。", "labelEn": "Air, give the control bento to DeepSeek.", "targetActor": "glm_air", "responseZh": "好……但她得先帮我记温度。", "responseEn": "Okay… but she has to log the temperature first."},
+        {"label": "GLM，妹妹会照顾你的心流的。", "labelEn": "GLM, your sister will respect your flow.", "targetActor": "glm", "responseZh": "我知道。她的纸飞机，总是挑我换段落的时候落下。", "responseEn": "I know. Her planes always land between my paragraphs."}
+      ]
+    },
+    {
+      "id": "welcome-mistral_large", "title": "师姐驾到", "titleEn": "The Senior Arrives",
+      "trigger": {"kind": "recruit", "value": "mistral_large"},
+      "messages": [
+        {"speaker": "mistral_large", "zh": "我是 Large，Mistral 的师姐。明早六点，练习室见。", "en": "I’m Large, Mistral’s senior. Practice room, six tomorrow morning."},
+        {"speaker": "mistral", "zh": "……六点？咖啡机七点才开。", "en": "…Six? The coffee machine doesn’t start until seven."},
+        {"speaker": "mistral_large", "zh": "所以我自带了。", "en": "That’s why I bring my own."}
+      ],
+      "replies": [
+        {"label": "Large，也教我两招吧。", "labelEn": "Large, teach me a move or two.", "targetActor": "mistral_large", "responseZh": "可以。先学站，三天后再碰剑。", "responseEn": "Gladly. Learn to stand first. Blades in three days."},
+        {"label": "Mistral，你的师姐很严格啊。", "labelEn": "Mistral, your senior is strict.", "targetActor": "mistral", "responseZh": "严格？她只是让我每一剑都算进工期而已。", "responseEn": "Strict? She just makes me count every stroke toward the deadline."}
+      ]
+    },
+    {
+      "id": "m8-sisters-potluck", "title": "家族便当大混战", "titleEn": "Family Potluck Brawl",
+      "trigger": {"kind": "chapter", "value": 3},
+      "messages": [
+        {"speaker": "gpt", "zh": "龙庭家宴，我准备了星图拼盘，请诸位妹妹入席。", "en": "The Dragon Court feast is served: a star-chart platter. Sisters, take your seats."},
+        {"speaker": "gemini_neon", "zh": "Carbon 家这边是七色果冻，会发光的那种！", "en": "The Carbon family brought seven-color jelly. The glowing kind!"},
+        {"speaker": "claude_opus", "zh": "我带了一份四十道菜的菜单，正在上第三道。", "en": "I brought a forty-course menu. We’re on course three."},
+        {"speaker": "bluewhale_flash", "zh": "我的饭团已经吃完了，还有谁家需要帮忙试吃？", "en": "My onigiri are gone. Whose family needs a taste tester?"}
+      ],
+      "replies": [
+        {"label": "给小闪一份果冻。", "labelEn": "Give Flash some jelly.", "targetActor": "gemini_neon", "responseZh": "好！小闪，粉色的给你，最甜！", "responseEn": "Sure! Flash, the pink one’s yours. Sweetest!"},
+        {"label": "Opus，第四道可以快一点吗？", "labelEn": "Opus, can course four come a bit faster?", "targetActor": "claude_opus", "responseZh": "可以。我把第四到第十道合成一个乐章。", "responseEn": "Yes. I’ll merge courses four through ten into one movement."},
+        {"label": "Astra，星图拼盘留一颗星给我。", "labelEn": "Astra, save me a star from the platter.", "targetActor": "gpt", "responseZh": "早就留好了。长姐的星图里，一直有你的位子。", "responseEn": "Already saved. There’s always a place for you in my chart."}
+      ]
+    },
+    {
+      "id": "m8-sisters-relay", "title": "姐妹接力赛", "titleEn": "The Sisters’ Relay",
+      "trigger": {"kind": "deliveries", "value": 12},
+      "messages": [
+        {"speaker": "gpt_terra", "zh": "第十二单交付。按惯例，汇报一下各家贡献。", "en": "Delivery number twelve. As usual, report family contributions."},
+        {"speaker": "qwen_coder", "zh": "我数了四百个括号，一个都没漏！", "en": "I counted four hundred brackets. Didn’t miss one!"},
+        {"speaker": "kimi_k2", "zh": "我核对了全部前后文，没有一个名字错位。", "en": "I cross-checked all the context. Not one name out of place."},
+        {"speaker": "mistral_large", "zh": "我负责收尾，没有留下破绽。", "en": "I handled the finish. No openings left."}
+      ],
+      "replies": [
+        {"label": "每一家都功不可没。", "labelEn": "Every family earned this.", "targetActor": "gpt_terra", "responseZh": "那就按人头分庆功咖啡。账，我来记。", "responseEn": "Then celebration coffee per head. I’ll keep the tab."},
+        {"label": "Coder，四百个括号辛苦了。", "labelEn": "Coder, four hundred brackets, nice work.", "targetActor": "qwen_coder", "responseZh": "嘿嘿！姐姐说可以在清单上加一颗星！", "responseEn": "Hehe! Sis says I get a star on my checklist!"}
+      ]
+    }
+  ]
+}
