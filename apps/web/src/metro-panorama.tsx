@@ -1,6 +1,8 @@
 import type { CityPublicView, CityTenderView, GameView } from 'oot-platform';
 import { rigId } from './art/appearance.js';
+import { resolveActorChibiRigTarget } from './art/chibi-loader.js';
 import { resolveAvatarArt } from './art/portrait-resolver.js';
+import { isUi5AssetAvailableSync } from './art/ui5-art-loader.js';
 import {
  SILICON_METRO_MAP_PINS,
  resolveSiliconMetroBackdropArt
@@ -41,12 +43,19 @@ export function resolveMetroScoutChibiArt(
  actorId: string,
  focus?: string
 ): string {
- const rig = rigId(view, actorId);
- const cleanRig = rig.replace(/_academy$/, '');
+ const pose = focus === 'tech-dd' ? 'work_front' : 'stand_3q';
+ const target = resolveActorChibiRigTarget(view, actorId);
+ if (target) {
+  const candidate = `${target.baseDir}${pose}.webp`;
+  if (!target.isOutfitOverride || isUi5AssetAvailableSync(candidate)) {
+   return candidate;
+  }
+  const fallbackBase = chibiCharacterBase(target.fallbackActorId);
+  return `${fallbackBase}${pose}.webp`;
+ }
+ const cleanRig = actorId.replace(/_academy$/, '');
  if (hasChibiRig(cleanRig)) {
-  const pose = focus === 'tech-dd' ? 'work_front' : 'stand_3q';
-  // Academy outfits walk the metro arcade in their UI 5.0 workshop rig.
-  return `${chibiCharacterBase(rig.endsWith('_academy') ? rig : cleanRig)}${pose}.webp`;
+  return `${chibiCharacterBase(cleanRig)}${pose}.webp`;
  }
  return resolveComicExpressionArt(cleanRig, 'focused');
 }

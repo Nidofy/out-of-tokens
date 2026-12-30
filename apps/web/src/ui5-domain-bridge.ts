@@ -6,6 +6,7 @@ import type {
 } from 'oot-core';
 import type {GameSession, GameView} from 'oot-platform';
 import {isFlagshipVersion} from './art/portrait-resolver.js';
+import {peekUi5CatalogRevision, subscribeUi5Catalog} from './art/ui5-art-loader.js';
 import {
  UI5_WARDROBE_FLAVOR,
  WEB_VINYL_ALIAS,
@@ -84,7 +85,7 @@ export interface OutfitSeriesMeta {
 
 const OUTFIT_HINTS: Readonly<Record<OutfitSeriesId, readonly [string, string]>> = {
  base: ['初始默认解锁', 'Unlocked by default'],
- academy: ['学院五人组专属：Claude · Qwen · GLM · Gemini · Grok', 'Academy five: Claude, Qwen, GLM, Gemini, Grok'],
+ academy: ['学院九人组专属：Claude · Qwen · GLM · Gemini · Grok · DeepSeek · Kimi · MiniMax · Seedance', 'Academy nine: Claude, Qwen, GLM, Gemini, Grok, DeepSeek, Kimi, MiniMax, Seedance'],
  astra_dragon: ['GPT 专属 · 龙庭正式礼装', 'GPT exclusive · Dragon Court regalia'],
  astra_star: ['GPT 专属 · 日常星结常服', 'GPT exclusive · everyday star knot'],
  career_pro: ['研发该伙伴任一进阶版本后解锁', 'Research any advanced version of this teammate'],
@@ -128,8 +129,18 @@ export const UNIVERSAL_ACCESSORY_META: readonly AccessoryMeta[] = UNIVERSAL_ACCE
  return {id, anchor, nameZh: f.nameZh, nameEn: f.nameEn, unlockHintZh, unlockHintEn, flavorZh: f.flavorZh, flavorEn: f.flavorEn};
 });
 
-/** Academy wardrobe set verified by both the 0.20.0 kernel (`wardrobe.ts:6`) and the art tree rigs. */
-export const SHIPPED_ACADEMY_ACTORS: ReadonlySet<string> = new Set(['claude', 'qwen', 'glm', 'gemini', 'grok']);
+/** M8 locked 9-scholar Academy wardrobe roster (synchronized across Threads 1, 2, and 3). */
+export const SHIPPED_ACADEMY_ACTORS: ReadonlySet<string> = new Set([
+ 'grok',
+ 'claude',
+ 'glm',
+ 'gemini',
+ 'qwen',
+ 'bluewhale',
+ 'kimi',
+ 'minimax',
+ 'seedance'
+]);
 
 /**
  * Pure, deterministic session-memory overlay used ONLY when running on a pre-merge 0.19.1 kernel
@@ -160,8 +171,16 @@ export function subscribeUi5Wardrobe(listener: () => void): () => void {
 }
 
 export function useUi5WardrobeRevision(): number {
- const [rev, setRev] = useState(overlayStore.revision);
- useEffect(() => subscribeUi5Wardrobe(() => setRev(overlayStore.revision)), []);
+ const [rev, setRev] = useState(() => overlayStore.revision + peekUi5CatalogRevision());
+ useEffect(() => {
+  const sync = () => setRev(overlayStore.revision + peekUi5CatalogRevision());
+  const unsubWardrobe = subscribeUi5Wardrobe(sync);
+  const unsubCatalog = subscribeUi5Catalog(sync);
+  return () => {
+   unsubWardrobe();
+   unsubCatalog();
+  };
+ }, []);
  return rev;
 }
 

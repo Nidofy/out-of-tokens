@@ -5,7 +5,7 @@ import {CareerBook,Graduate,endingHint,Reunion} from './career.js';
 import {morningLines} from './m7-notes.js';
 import {Icon} from './icons.js';
 import {GameGlyph} from './game-glyphs.js';
-import {downloadShareCardPng} from './share-card-exporter.js';
+import {downloadShareCardPng, resolveSharePosterAvatarArt} from './share-card-exporter.js';
 import {formatFactLine,receiptKey,workLabel} from './experience-adapter.js';
 import {resolveCommissionOutcomeSlot,resolveEndingArt,resolveWorldArt} from './art/story-expansion-resolver.js';
 import {storyClientArt} from './story-art.js';
@@ -182,7 +182,8 @@ export function JournalHub({
           {[...receipts].reverse().map(r=>{
            const job=view.jobs.find(j=>j.id===r.jobId);
            const copy=experienceReceiptCopy(r,job);
-           const slotId=resolveCommissionOutcomeSlot(job?.template);
+           const linkedProj=job?view.projects.find(pr=>pr.job===job.id)?.id:undefined;
+           const slotId=resolveCommissionOutcomeSlot(job?.template,undefined,linkedProj);
            const passed=r.facts.some(f=>f.certainty==='certain'&&f.reason==='delivery-passed');
            const rework=r.facts.some(f=>f.certainty==='certain'&&f.reason==='delivery-rework');
            const badge=passed?tr('验收通过','Accepted'):rework?tr('返工修正','Rework'):tr('未通过','Failed');
@@ -421,7 +422,7 @@ export function JournalHub({
           dayLabel:tr(`第 ${view.day} 天`,`Day ${view.day}`),
           sealText:`DAY ${view.day}`,
           filenameSlug:latestSnap?`polaroid-${latestSnap.slot}`:`studio-day${view.day}`,
-          avatarUrls:leadActors.map(id=>resolveComicExpressionArt(id,'happy')),
+          avatarUrls:leadActors.map(id=>resolveSharePosterAvatarArt(view,id,resolveComicExpressionArt(id,'happy'))),
           metrics:[
            {label:tr('运营天数','Days Active'),value:`${view.day}`},
            {label:tr('工作室声望','Reputation'),value:`${view.reputation}`},
@@ -439,9 +440,13 @@ export function JournalHub({
       ):(
        <div class="ui3-album-grid">
         {polaroids.map(entry=>{
-         const primaryImg=resolveComicExpressionArt(entry.actorId,entry.kind==='deal'?'smug':'happy');
+         const primaryImg=resolveSharePosterAvatarArt(
+          view,
+          entry.actorId,
+          resolveComicExpressionArt(entry.actorId,entry.kind==='deal'?'smug':'happy')
+         );
          const secondaryImg=entry.partnerId
-          ?resolveComicExpressionArt(entry.partnerId,'happy')
+          ?resolveSharePosterAvatarArt(view,entry.partnerId,resolveComicExpressionArt(entry.partnerId,'happy'))
           :entry.clientOrgId
            ?storyClientArt(({
               'book-house':'book-zhou',

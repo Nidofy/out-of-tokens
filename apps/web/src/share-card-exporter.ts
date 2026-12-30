@@ -1,8 +1,35 @@
+import type {GameView} from 'oot-platform';
+import {academyLooks} from './portraits-art.js';
+import {isUi5AssetAvailableSync, resolveUi5OutfitArt} from './art/ui5-art-loader.js';
+import {resolveActorOutfitSeries} from './ui5-domain-bridge.js';
+
 /**
- * UI 5.0 Pure Local Offscreen/HTML5 Canvas Commemorative Share Poster Exporter (`.png`).
+ * UI 5.0 / M8 Pure Local Offscreen/HTML5 Canvas Commemorative Share Poster Exporter (`.png`).
  * 100% compliant with strict CSP (`img-src 'self' data: blob:`): uses pure Canvas 2D primitives
  * and same-origin shipped WebP portraits/avatars — zero external fonts, zero `foreignObject` SVG tainting.
  */
+
+export function resolveSharePosterAvatarArt(
+ view: GameView | null | undefined,
+ actorId: string,
+ fallbackSrc: string
+): string {
+ if (!view) return fallbackSrc;
+ const series = resolveActorOutfitSeries(view, actorId);
+ if (series !== 'base' && series !== 'astra_dragon' && series !== 'astra_star') {
+  const outfitArt = resolveUi5OutfitArt(actorId, series);
+  if (outfitArt?.avatar && isUi5AssetAvailableSync(outfitArt.avatar)) {
+   return outfitArt.avatar;
+  }
+  if (series === 'academy' && academyLooks.includes(`${actorId}_academy`)) {
+   return `./art/portraits/academy/${actorId}-avatar.webp`;
+  }
+ }
+ if (actorId === 'gpt' && series === 'astra_star') {
+  return './art/portraits/avatars/gpt_astra_star.webp';
+ }
+ return fallbackSrc;
+}
 
 export interface ShareCardSpec {
  kind: 'delivery' | 'polaroid' | 'arena';

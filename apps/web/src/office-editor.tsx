@@ -5,7 +5,7 @@ import type {OfficeFocus} from './office-scene-spec.js';
 import type {Command,Furniture} from 'oot-core';
 import type {GameView,GameSession} from 'oot-platform';
 import {slotPoint,officeCamera} from './office-scene-spec.js';
-import {loadUi5ArtCatalog, resolveUi5EraFurnitureArt} from './art/ui5-art-loader.js';
+import {loadUi5ArtCatalog} from './art/ui5-art-loader.js';
 import {resolveFurniturePreviewUrl} from './art/furniture-rig.js';
 import {Icon} from './icons.js';
 import {GameGlyph} from './game-glyphs.js';
@@ -33,7 +33,7 @@ export function OfficeEditor({view,session,english,send,onPreview,close}:{view:G
  const era=resolveEffectiveFurnitureEra(view);
  const [,setReady]=useState(false);
  useEffect(()=>{let live=true;void loadUi5ArtCatalog().then(()=>{if(live)setReady(true);});return()=>{live=false;};},[]);
- const preview=(kind:string)=>resolveUi5EraFurnitureArt(kind,era,'preview')??resolveFurniturePreviewUrl(kind);
+ const preview=(kind:string)=>resolveFurniturePreviewUrl(kind,era);
  const activeEraSetting=readEffectiveWardrobe(view).furnitureEra;
  const [items,setItems]=useState(()=>original.items.map(i=>({...i})));
  const [selected,setSelected]=useState(original.items[0]?.id??'');
@@ -53,8 +53,18 @@ export function OfficeEditor({view,session,english,send,onPreview,close}:{view:G
  const workCount=items.filter(i=>i.slot?.startsWith('work')).length,workMax=original.slots.filter(s=>s.startsWith('work')).length;
  const meetCount=items.filter(i=>i.slot?.startsWith('meeting')).length,meetMax=original.slots.filter(s=>s.startsWith('meeting')).length;
  const kindBadge=(kind:string)=>({
-  'dual-coder':tr('✦ 联排+6%','✦ Pair+6%'),standard:tr('✦ 标准+10%','✦ +10%'), basic:tr('Ⅰ 基础','Ⅰ Base'), whiteboard:tr('会议','Meeting'),
-  coffee:tr('咖啡','Coffee'), sofa:tr('休闲','Lounge'), server:tr('机柜','Server rack'),
+  'dual-coder':tr('✦ 联排+6%','✦ Pair+6%'),
+  'focus-pod':tr('✦ 隔音舱','✦ Focus'),
+  'ergo-creative':tr('✦ 人体工学','✦ Ergo'),
+  standard:tr('✦ 标准+10%','✦ +10%'),
+  basic:tr('Ⅰ 基础','Ⅰ Base'),
+  whiteboard:tr('会议','Meeting'),
+  'arch-board':tr('✦ 架构板','✦ Arch'),
+  coffee:tr('咖啡','Coffee'),
+  sofa:tr('休闲','Lounge'),
+  server:tr('机柜','Server rack'),
+  'gpu-rack':tr('✦ GPU机架','✦ GPU rack'),
+  'liquid-rack':tr('✦ 液冷机架','✦ Liquid')
  } as Record<string,string>)[kind]??tr('设施','Facility');
 
  const compatibleSlots=original.slots.filter(s=>slotZone(s)===def?.zone);

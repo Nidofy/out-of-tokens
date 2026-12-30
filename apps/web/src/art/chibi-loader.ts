@@ -1,8 +1,10 @@
 import {Assets, Texture} from 'pixi.js';
 import type {GameView} from 'oot-platform';
-import {rigId,visibleOnDuty} from './appearance.js';
+import {visibleOnDuty} from './appearance.js';
 import {additionalRigs} from '../portraits-art.js';
 import {chibiCharacterBase, chibiFxArt, chibiFxIds, chibiRigPath, hasChibiRig} from '../chibi-art.js';
+import {resolveActorOutfitSeries, type OutfitSeriesId} from '../ui5-domain-bridge.js';
+import {isUi5AssetAvailableSync, resolveUi5AcademyRig, resolveUi5OutfitArt} from './ui5-art-loader.js';
 import type {
  ChibiFxCatalogItem,
  ChibiFxId,
@@ -21,6 +23,14 @@ export interface LoadedMapleChibi {
 export interface LoadedChibiFxBundle {
  catalog: ReadonlyMap<ChibiFxId, ChibiFxCatalogItem>;
  textures: ReadonlyMap<ChibiFxId, Texture>;
+}
+
+export interface ResolvedActorChibiTarget {
+ cacheKey: string;
+ rigUrl: string;
+ baseDir: string;
+ fallbackActorId: string;
+ isOutfitOverride: boolean;
 }
 
 const DEFAULT_FX_CATALOG: readonly Omit<ChibiFxCatalogItem, 'sha256' | 'bytes'>[] = [
@@ -71,7 +81,69 @@ export function isLegacyChibiFallbackActive(): boolean {
 }
 
 export function shouldUseChibiRig(characterId: string): boolean {
- return hasChibiRig(characterId) && (additionalRigs.includes(characterId)||!isLegacyChibiFallbackActive());
+ const baseId = characterId.includes('__')
+  ? characterId.split('__')[0]!
+  : characterId.replace(/_academy$/, '');
+ return hasChibiRig(baseId) && (additionalRigs.includes(baseId) || !isLegacyChibiFallbackActive());
+}
+
+/**
+ * Resolves the active 5-pose MapleChibi rig target for `actorId`, honoring equipped UI5 wardrobe outfits
+ * (`career_pro`, `career_agi`, `season_*`, 9-scholar `academy`, and `gpt_astra_star`) with 0-404 availability checks.
+ */
+export function resolveActorChibiRigTarget(
+ view: GameView,
+ actorId: string
+): ResolvedActorChibiTarget | null {
+ const series = resolveActorOutfitSeries(view, actorId);
+ if (!isLegacyChibiFallbackActive() && series !== 'base') {
+  const outfitArt = resolveUi5OutfitArt(actorId, series);
+  if (outfitArt?.rig && isUi5AssetAvailableSync(outfitArt.rig)) {
+   const baseDir = outfitArt.rig.slice(0, outfitArt.rig.lastIndexOf('/') + 1);
+   return {
+    cacheKey: `${actorId}__${series}`,
+    rigUrl: outfitArt.rig,
+    baseDir,
+    fallbackActorId: actorId === 'gpt' && !view.campaign?.duty?.dragon ? 'gpt_astra_star' : actorId,
+    isOutfitOverride: true
+   };
+  }
+  if (series === 'academy') {
+   const acadRig = resolveUi5AcademyRig(actorId);
+   if (acadRig && isUi5AssetAvailableSync(acadRig)) {
+    const baseDir = acadRig.slice(0, acadRig.lastIndexOf('/') + 1);
+    return {
+     cacheKey: `${actorId}_academy`,
+     rigUrl: acadRig,
+     baseDir,
+     fallbackActorId: actorId,
+     isOutfitOverride: true
+    };
+   }
+  }
+  if (actorId === 'gpt' && series === 'astra_star' && hasChibiRig('gpt_astra_star')) {
+   const baseDir = chibiCharacterBase('gpt_astra_star');
+   return {
+    cacheKey: 'gpt_astra_star',
+    rigUrl: `${baseDir}rig.json`,
+    baseDir,
+    fallbackActorId: 'gpt',
+    isOutfitOverride: false
+   };
+  }
+ }
+
+ const fallbackId =
+  actorId === 'gpt' && view.campaign?.duty && !view.campaign.duty.dragon ? 'gpt_astra_star' : actorId;
+ if (!hasChibiRig(fallbackId)) return null;
+ const baseDir = chibiCharacterBase(fallbackId);
+ return {
+  cacheKey: fallbackId,
+  rigUrl: `${baseDir}rig.json`,
+  baseDir,
+  fallbackActorId: actorId,
+  isOutfitOverride: false
+ };
 }
 
 export function loadChibiFxBundle(): Promise<LoadedChibiFxBundle> {
@@ -115,40 +187,79 @@ export function loadChibiFxBundle(): Promise<LoadedChibiFxBundle> {
  return task;
 }
 
-const missingPoses=new Set<string>();
-async function poseTexture(url:string,canvas:[number,number]){
- const request=missingPoses.has(url)?url+'?vcr4Retry=pose':url;
- const texture=await Assets.load<Texture>(request);
+const missingPoses = new Set<string>();
+async function poseTexture(url: string, canvas: [number, number]) {
+ const request = missingPoses.has(url) ? url + '?vcr4Retry=pose' : url;
+ const texture = await Assets.load<Texture>(request);
  // A partially warmed set may have a rig but still lack one of the poses.
  // Do not keep the 256px emergency sticker in Pixi's long-lived rig cache.
- if(texture.width!==canvas[0]||texture.height!==canvas[1]){
+ if (texture.width !== canvas[0] || texture.height !== canvas[1]) {
   missingPoses.add(url);
-  await Assets.unload(request).catch(()=>{});
+  await Assets.unload(request).catch(() => {});
   throw Error('CHIBI_INCOMPLETE_POSE');
  }
  missingPoses.delete(url);
  return texture;
 }
-export function loadMapleChibiRig(characterId: string): Promise<LoadedMapleChibi> {
- const rigUrl = chibiRigPath(characterId);
- if (!rigUrl) return Promise.reject(Error('CHIBI_RIG_UNAVAILABLE'));
- const existing = rigCache.get(characterId);
+
+function resolveRigUrlAndBase(
+ characterOrKey: string,
+ explicitRigUrl?: string
+): {rigUrl: string; baseDir: string} | null {
+ if (explicitRigUrl) {
+  return {
+   rigUrl: explicitRigUrl,
+   baseDir: explicitRigUrl.slice(0, explicitRigUrl.lastIndexOf('/') + 1)
+  };
+ }
+ if (characterOrKey.includes('__')) {
+  const [actorId, series] = characterOrKey.split('__') as [string, OutfitSeriesId];
+  const outfitRig = resolveUi5OutfitArt(actorId, series)?.rig;
+  if (!outfitRig) return null;
+  return {
+   rigUrl: outfitRig,
+   baseDir: outfitRig.slice(0, outfitRig.lastIndexOf('/') + 1)
+  };
+ }
+ if (characterOrKey.endsWith('_academy')) {
+  const acadRig = resolveUi5AcademyRig(characterOrKey) ?? `${chibiCharacterBase(characterOrKey)}rig.json`;
+  return {
+   rigUrl: acadRig,
+   baseDir: acadRig.slice(0, acadRig.lastIndexOf('/') + 1)
+  };
+ }
+ const rigUrl = chibiRigPath(characterOrKey);
+ if (!rigUrl) return null;
+ return {
+  rigUrl,
+  baseDir: chibiCharacterBase(characterOrKey)
+ };
+}
+
+export function loadMapleChibiRig(
+ characterOrKey: string,
+ explicitRigUrl?: string
+): Promise<LoadedMapleChibi> {
+ const resolved = resolveRigUrlAndBase(characterOrKey, explicitRigUrl);
+ if (!resolved) return Promise.reject(Error('CHIBI_RIG_UNAVAILABLE'));
+ const cacheKey = explicitRigUrl ? `${characterOrKey}::${explicitRigUrl}` : characterOrKey;
+ const existing = rigCache.get(cacheKey);
  if (existing) return existing;
 
  const task = (async (): Promise<LoadedMapleChibi> => {
-  const response = await fetch(rigUrl);
+  const response = await fetch(resolved.rigUrl);
   if (!response.ok) throw Error('CHIBI_RIG_HTTP_' + response.status);
   const data = (await response.json()) as MapleChibiRigData;
   if ((data.schemaVersion !== 2 && data.schemaVersion !== 3) || data.renderer !== 'maple-chibi') {
    throw Error('CHIBI_RIG_SCHEMA_MISMATCH');
   }
-  const base = chibiCharacterBase(characterId);
+  const base = resolved.baseDir;
   const poseKeys: readonly ChibiPoseKey[] = ['stand_3q', 'walk_3q', 'work_front', 'rest_3q'];
   const entries = await Promise.all(
    poseKeys.map(async key => {
     const spec = data.poses[key];
     if (!spec?.file) throw Error(`CHIBI_POSE_MISSING:${key}`);
-    const tex = await poseTexture(base+spec.file,data.canvas);
+    const tex = await poseTexture(base + spec.file, data.canvas);
     return [key, tex] as const;
    })
   );
@@ -165,7 +276,7 @@ export function loadMapleChibiRig(characterId: string): Promise<LoadedMapleChibi
     const spec = data.optionalPoses?.[key];
     if (!spec?.file) return null;
     try {
-     const tex = await poseTexture(base+spec.file,data.canvas);
+     const tex = await poseTexture(base + spec.file, data.canvas);
      return [key, tex] as const;
     } catch {
      return null;
@@ -184,9 +295,9 @@ export function loadMapleChibiRig(characterId: string): Promise<LoadedMapleChibi
   return {data, textures};
  })();
 
- rigCache.set(characterId, task);
+ rigCache.set(cacheKey, task);
  void task.catch(() => {
-  if (rigCache.get(characterId) === task) rigCache.delete(characterId);
+  if (rigCache.get(cacheKey) === task) rigCache.delete(cacheKey);
  });
  return task;
 }
@@ -196,9 +307,10 @@ export function warmChibiAssets(view: GameView): void {
  const scene = view.campaign?.scene ?? 'workshop';
  let anyChibi = false;
  for (const a of view.actors) {
-  if (a.location === scene && visibleOnDuty(view,a.id) && hasChibiRig(a.id)) {
+  if (a.location === scene && visibleOnDuty(view, a.id) && hasChibiRig(a.id)) {
    anyChibi = true;
-   void loadMapleChibiRig(rigId(view,a.id)).catch(() => {});
+   const target = resolveActorChibiRigTarget(view, a.id);
+   if (target) void loadMapleChibiRig(target.cacheKey, target.rigUrl).catch(() => {});
   }
  }
  if (anyChibi) void loadChibiFxBundle().catch(() => {});
