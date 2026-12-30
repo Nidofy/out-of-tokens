@@ -16,7 +16,7 @@ if (run.error) throw run.error;
 if (run.status !== 0) process.exit(run.status ?? 1);
 
 const catalog = JSON.parse(readFileSync('apps/web/public/art/ui5/catalog.json'));
-const counts = {21: 30, 22: 378, 23: 108, 24: 108, 25: 27, 26: 216, 27: 108};
+const counts = {21: 30, 22: 378, 23: 108, 24: 108, 25: 27, 26: 216, 27: 108, 28: 36};
 assert.equal(catalog.assets.length, Object.values(counts).reduce((a, b) => a + b));
 for (const [batch, expected] of Object.entries(counts)) {
   assert.equal(catalog.assets.filter(a => a.batch === Number(batch)).length, expected, 'Batch ' + batch);
@@ -64,6 +64,18 @@ if (args.includes('--dist')) {
   }
   assert.equal(Object.keys(normalized.facePatches).length, 54);
   assert.equal(Object.keys(normalized.chibiV3Frames).length, 27);
+  for (const era of ['studio', 'agi']) {
+    const table = normalized.eraFurniture[era];
+    const kinds = ['basic','standard','dual-coder','focus-pod','ergo-creative',
+      'whiteboard','arch-board','gpu-rack','liquid-rack','sofa','coffee'];
+    for (const [i, kind] of kinds.entries()) {
+      const layers = i < 5 ? ['back','front','preview'] : ['back','preview'];
+      for (const layer of layers) {
+        const key = kind + '-' + layer;
+        assert.equal(table[key], 'ui5/furniture-eras/' + era + '/' + key + '.webp');
+      }
+    }
+  }
   console.log('Loader', {urls: urls.length, deadLinks: 0, academy: scholars.length});
   for (const root of ['apps/web/dist', 'apps/dsh/dist/web']) {
     const m = JSON.parse(readFileSync(join(root, 'offline-assets.json')));

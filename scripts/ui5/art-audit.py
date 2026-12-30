@@ -13,7 +13,7 @@ CHECK = '--check' in sys.argv
 CAT = dict(schemaVersion=1, fileBase='./art/', assets=[])
 SEEN = set()
 HASHES = set()
-COMPLETE = [21,22,23,24,25,26,27]
+COMPLETE = [21,22,23,24,25,26,27,28]
 M8 = run_path(str(Path(__file__).with_name('art-m8-export.py')))
 OUTFITS = run_path(str(Path(__file__).with_name('art-m8-outfits.py')))
 
@@ -177,6 +177,50 @@ def wardrobe_batch():
     proof('desk-370', desks, 4, 360, 309)
 
 
+def era_furniture():
+    f = run_path(str(Path(__file__).with_name('art-m8-furniture.py')))
+    for sheet in f['LAYOUT']:
+        path = batch(N)/'review'/(sheet+'-guide.png')
+        emit(path, png_bytes(f['guide'](sheet)))
+        reviews.append(stats(path))
+    for era in f['ERAS']:
+        previews, pieces = [], []
+        folder = 'furniture-eras/'+era
+        for kind in f['KINDS']:
+            work = kind in f['DESKS']
+            anchors = f['anchors'](era,kind)
+            assert anchors['worldOriginPx'] == [280,400] and anchors['pixelsPerWorldUnit'] == 2
+            layers = {}
+            for layer in (['back','front','preview'] if work else ['back','preview']):
+                rel = f'{folder}/{kind}-{layer}.webp'
+                im = register(rel, 'furniture', era=era, kind=kind, layer=layer, anchors=anchors)
+                png = Image.open(master(N, rel))
+                if layer == 'preview':
+                    assert png_bytes(f['preview'](**layers)) == master(N, rel).read_bytes(), rel
+                    previews.append(im)
+                    continue
+                layers[layer] = png
+                pieces.append(im)
+                ref = f['original'](kind, layer)
+                assert bounds(ref) == bounds(im), (rel, bounds(ref), bounds(im))
+                if layer == 'front':
+                    a = np.asarray(im.getchannel('A'))
+                    assert f['ledge'](im) == f['ledge'](ref) == anchors['ledgeY'] == 223
+                    assert anchors['deskClipY'] == 370 and not a[:217,206:346].any(), rel
+                    x,y,w,h = anchors['screenRect']
+                    assert a[y:y+h,x:x+w].min() >= 248, rel
+                    for actor in ('bluewhale','kimi','minimax','seedance'):
+                        person = Image.open(ROOT/'chibi/characters'/(actor+'_academy')/'work_front.webp')
+                        desks.append(seated(person,kind,ROOT/folder))
+                if kind == 'coffee':
+                    assert im.getpixel(tuple(anchors['steamAnchor']))[3] >= 200
+                for point in anchors.get('ledPoints', []):
+                    assert im.getpixel(tuple(point))[3] >= 200
+        proof(era+'-layers', pieces, 2, 450, 386)
+        proof(era+'-preview', previews, 2, 562, 482)
+    proof('desk-370', desks, 4, 414, 355)
+
+
 for N in COMPLETE:
     records, reviews, originals = [], [], set()
     frames, desks = [], []
@@ -334,6 +378,8 @@ for N in COMPLETE:
         assert hashlib.sha256(legacy).hexdigest() == '3573b8ea9501d62af7bf8ee4ff5fe54f9863a8c5f624ee6c420eb02861b6adb3'
     if N in (26,27):
         wardrobe_batch()
+    if N == 28:
+        era_furniture()
     assert originals == set((batch(N)/'masters').rglob('*.png')), f'Orphan PNG in {N}'
     doc = dict(schemaVersion=1, batch=N, sourceCommit='3f9b6af9' if N <= 25 else M8['BASE'], fileBase='./art/',
                license='Project artwork. Retain upstream rights and project terms. No separate redistribution grant.',
