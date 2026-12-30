@@ -16,7 +16,7 @@ if (run.error) throw run.error;
 if (run.status !== 0) process.exit(run.status ?? 1);
 
 const catalog = JSON.parse(readFileSync('apps/web/public/art/ui5/catalog.json'));
-const counts = {21: 30, 22: 378, 23: 108, 24: 108, 25: 27, 26: 216, 27: 108, 28: 36, 29: 10};
+const counts = {21: 30, 22: 378, 23: 108, 24: 108, 25: 27, 26: 216, 27: 108, 28: 36, 29: 10, 30: 40};
 assert.equal(catalog.assets.length, Object.values(counts).reduce((a, b) => a + b));
 for (const [batch, expected] of Object.entries(counts)) {
   assert.equal(catalog.assets.filter(a => a.batch === Number(batch)).length, expected, 'Batch ' + batch);
@@ -46,6 +46,132 @@ for (const key of cards) {
   assert.deepEqual([item.width, item.height, item.mode], [960, 540, 'RGB']);
 }
 
+const ui5 = 'apps/web/public/art/ui5';
+const rigs = ['bluewhale', 'gpt_astra_star', 'gemini_neon', 'claude_opus'];
+const components = ['hair_back', 'body_torso', 'prop_accent', 'head_face',
+  'eye_iris', 'eyelid_blink', 'mouth_parts', 'hair_front'];
+const bindings = ['hair_back_chain', 'chest', 'prop_float', 'neck_head',
+  'eye_gaze', 'neck_head', 'jaw_mouth', 'hair_front_chain'];
+assert.deepEqual(Object.keys(catalog.meshRigs).sort(), [...rigs].sort());
+for (const id of rigs) {
+  const row = catalog.meshRigs[id];
+  const folder = 'mesh-rigs/' + id + '/';
+  assert.equal(row.rigJson, 'ui5/' + folder + 'mesh-rig.json');
+  assert.deepEqual(Object.keys(row.parts).sort(), [...components].sort());
+  const meta = index.get(row.rigJson);
+  assert.equal(meta.category, 'mesh-rig');
+  assert.equal(meta.rigId, id);
+  const data = JSON.parse(readFileSync(join(ui5, folder, 'mesh-rig.json')));
+  assert.equal(data.schemaVersion, 1);
+  assert.equal(data.rigKey, id);
+  assert.deepEqual(data.canvas, [768, 1024]);
+  assert.deepEqual([meta.width, meta.height], data.canvas);
+  const bones = new Map();
+  for (const {id: name, parent, pivot} of data.bones) {
+    assert(!bones.has(name) && (name === 'root' ? parent === null : bones.has(parent)));
+    assert(pivot.length === 2 && pivot.every(Number.isFinite));
+    bones.set(name, pivot);
+  }
+  assert.deepEqual(new Set(bones.keys()), new Set(['root', ...bindings]));
+  for (const name of ['headTop', 'faceCenter', 'propHand']) {
+    const {bone, pos, local} = data.accessoryAnchors[name];
+    assert.equal(bone, name === 'propHand' ? 'prop_float' : 'neck_head');
+    assert.equal(pos.length, 2);
+    assert.equal(local.length, 2);
+    pos.forEach((v, j) => {
+      assert(v > 0 && v < data.canvas[j]);
+      assert(Math.abs(v - bones.get(bone)[j] - local[j]) < 0.001);
+    });
+  }
+  assert.deepEqual(data.layers.map(l => l.id), components);
+  for (const [i, layer] of data.layers.entries()) {
+    const {id: part, file, crop, grid, mesh} = layer;
+    const [x, y, w, h] = crop;
+    assert(crop.every(Number.isInteger) && x >= 0 && y >= 0 && x + w <= 768 && y + h <= 1024);
+    assert.equal(layer.bone, bindings[i]);
+    assert.equal(layer.opacity, part === 'eyelid_blink' ? 0 : 1);
+    assert(!i || layer.z > data.layers[i - 1].z);
+    assert.equal(file, part + '.webp');
+    assert.equal(row.parts[part], 'ui5/' + folder + file);
+    const item = index.get(row.parts[part]);
+    assert.deepEqual([item.rigId, item.layer, item.width, item.height, item.mode], [id, part, w, h, 'RGBA']);
+    const [cols, rows] = grid;
+    assert.deepEqual(grid, [mesh.cols, mesh.rows]);
+    assert(cols >= 1 && rows >= 1 && cols <= 16 && rows <= 20);
+    const count = (cols + 1) * (rows + 1);
+    assert.deepEqual([mesh.vertices.length, mesh.uv.length, mesh.weights.length], [count, count, count]);
+    assert.equal(mesh.triangles.length, 2 * cols * rows);
+    for (let j = 0; j < count; j++) {
+      const [u, v] = mesh.uv[j];
+      assert(Math.abs(j % (cols+1) / cols - u) < 1e-6 && Math.abs(Math.floor(j/(cols+1)) / rows - v) < 1e-6);
+      const [a, b] = mesh.vertices[j];
+      assert(Math.abs(a - x - w*u) < .001 && Math.abs(b - y - h*v) < .001);
+      assert(mesh.weights[j] >= 0 && mesh.weights[j] <= 1);
+    }
+    for (const face of mesh.triangles) {
+      assert.equal(new Set(face).size, 3);
+      assert(face.every(p => Number.isInteger(p) && p >= 0 && p < count));
+    }
+    if (part.startsWith('hair_')) {
+      assert(layer.softBody.stiffness > 0 && layer.softBody.damping > 0);
+      assert.equal(mesh.weights[0], 0);
+      assert.equal(mesh.weights.at(-1), layer.softBody.amplitude);
+    }
+  }
+}
+
+const songs = ['daylight_lofi','jade_canal','midnight_rhodes','agi_pulse'];
+assert.deepEqual(Object.keys(catalog.audio).sort(), [...songs].sort());
+let musicBytes = 0;
+for (const name of songs) {
+  const rel = 'audio/' + name + '.opus';
+  const track = catalog.audio[name];
+  const item = index.get(track);
+  assert.equal(track, 'ui5/' + rel);
+  assert.deepEqual([item.category, item.kind, item.channels, item.sampleRate], ['audio', name, 2, 48000]);
+  const bytes = readFileSync(join(ui5, rel));
+  musicBytes += bytes.length;
+  assert.equal(bytes.length, item.bytes);
+  assert(bytes.length <= 450000);
+  let page = 0, serial, skip, granule = 0;
+  for (let start = 0; start < bytes.length; page++) {
+    assert.equal(bytes.toString('ascii', start, start + 4), 'OggS');
+    assert.equal(bytes[start + 4], 0);
+    assert.equal(bytes.readUInt32LE(start + 18), page);
+    const sid = bytes.readUInt32LE(start + 14);
+    if (!page) serial = sid;
+    assert.equal(sid, serial);
+    const pos = Number(bytes.readBigUInt64LE(start + 6));
+    assert(pos >= granule);
+    granule = pos;
+    const offset = start + 27 + bytes[start + 26];
+    const end = offset + bytes.subarray(start + 27, offset).reduce((s, n) => s + n, 0);
+    assert(end > offset && end <= bytes.length);
+    assert.equal(!!(bytes[start+5] & 2), page === 0);
+    assert.equal(!!(bytes[start+5] & 4), end === bytes.length);
+    if (page < 2) {
+      assert.equal(bytes.toString('ascii', offset, offset + 8), page ? 'OpusTags' : 'OpusHead');
+      if (!page) {
+        assert.equal(end - offset, 19);
+        assert.equal(bytes[offset + 8], 1);
+        assert.equal(bytes[offset + 9], 2);
+        assert.equal(bytes.readUInt32LE(offset + 12), 48000);
+        skip = bytes.readUInt16LE(offset + 10);
+      }
+    }
+    start = end;
+  }
+  assert(page > 3 && skip > 0);
+  const frames = granule - skip;
+  assert.equal(frames, item.frames);
+  assert.equal(frames, Math.round(item.beats * 60 * 48000 / item.bpm));
+  assert(frames >= 36 * 48000 && frames <= 48 * 48000);
+  const rate = 8 * bytes.length / (frames / 48000);
+  assert(rate >= 64000 && rate <= 80000);
+}
+assert(musicBytes <= 1700000);
+console.log('M8', {rigs: rigs.length, cards: cards.length, tracks: songs.length, musicBytes});
+
 if (args.includes('--dist')) {
   const prefix = 'art/ui5/';
   const pub = 'apps/web/public';
@@ -59,6 +185,8 @@ if (args.includes('--dist')) {
   const normalized = normalizeUi5Catalog(catalog);
   const urls = ui5CatalogAssetUrls(catalog);
   const shipped = new Set(added.map(file => './' + file));
+  assert.equal(toUrl('ui5/world/fg-pothos-canopy.webp'), './art/ui5/world/fg-pothos-canopy.webp');
+  assert.equal(toUrl('face-patches/qwen/smug.webp'), './art/ui5/face-patches/qwen/smug.webp');
   assert.deepEqual(urls, catalog.assets.map(a => toUrl(a.file)).sort());
   for (const url of urls) assert(!url.includes('ui5/ui5/') && shipped.has(url), url);
   const scholars = ['grok','claude','glm','gemini','qwen','bluewhale','kimi','minimax','seedance'];
@@ -74,7 +202,10 @@ if (args.includes('--dist')) {
     }
   }
   assert.equal(Object.keys(normalized.facePatches).length, 54);
+  assert.equal(normalized.facePatches.qwen_flagship.confident.file, 'ui5/face-patches/qwen_flagship/smug.webp');
   assert.equal(Object.keys(normalized.chibiV3Frames).length, 27);
+  assert.equal(Object.keys(normalized.world).length, 9);
+  assert.equal(normalized.outfitPortraits.bluewhale.career_pro.base, 'ui5/outfits/career_pro/bluewhale-portrait.webp');
   for (const era of ['studio', 'agi']) {
     const table = normalized.eraFurniture[era];
     const kinds = ['basic','standard','dual-coder','focus-pod','ergo-creative',

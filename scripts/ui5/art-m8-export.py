@@ -1,6 +1,7 @@
 """M8-only image export. The reference encoder and archived batches 21–25 stay sealed."""
 from pathlib import Path
 from runpy import run_path
+from functools import cache
 
 globals().update({k:v for k,v in run_path(str(Path(__file__).with_name('art-common.py'))).items()
                   if not k.startswith('__')})
@@ -22,6 +23,12 @@ def m8_spec(n, rel):
         return 560, 480, 'RGBA', 28000 if rel.endswith('-preview.webp') else 24000
     if n == 29 and rel.startswith('outcomes/'):
         return 960, 540, 'RGB', 150000
+    if n == 30 and rel.startswith('mesh-rigs/'):
+        path = ROOT / rel
+        rig = read(path.with_name('mesh-rig.json'))
+        layer, = [part for part in rig['layers'] if part['file']==path.name]
+        _,_,w,h = layer['crop']
+        return w,h,'RGBA',100000 if path.stem in ('hair_back','body_torso') else 78000
     raise ValueError((n, rel))
 
 
@@ -50,10 +57,21 @@ def write_master(n, rel, im):
     path.write_bytes(png_bytes(warm_ink(im)))
 
 
+@cache
+def sealed_paths():
+    # Match case-insensitive filesystems, even for a misnamed staging PNG.
+    return frozenset((PUBLIC / row['runtime']['file']).resolve().as_posix().casefold()
+                     for b in range(21,26)
+                     for row in read(batch(b) / 'manifest.json')['assets'])
+
+
 def export(n, png):
     key = png.relative_to(batch(n) / 'masters').with_suffix('.webp').as_posix()
-    data = m8_encode(Image.open(png), n, key)
     path = ROOT / key
+    target = path.resolve()
+    if not target.is_relative_to(ROOT.resolve()) or target.as_posix().casefold() in sealed_paths():
+        raise ValueError(f'Refusing to export over a sealed or external path: {path}')
+    data = m8_encode(Image.open(png), n, key)
     path.parent.mkdir(exist_ok=True, parents=True)
     if not path.exists() or data != path.read_bytes():
         path.write_bytes(data)

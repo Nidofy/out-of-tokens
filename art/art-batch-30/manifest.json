@@ -1,0 +1,1246 @@
+{
+  "schemaVersion": 1,
+  "batch": 30,
+  "sourceCommit": "d4ef5b4bb975f0aa5fa7fb25a077290f423175c9",
+  "fileBase": "./art/",
+  "license": "Project artwork. Retain upstream rights and project terms. No separate redistribution grant.",
+  "provenance": {
+    "file": "art/art-batch-30/PROMPTS.md",
+    "bytes": 18422,
+    "sha256": "66b668e881dcdbee9bdec12b1923a55e295ec7750742f69362750388da33c073"
+  },
+  "assets": [
+    {
+      "runtime": {
+        "file": "ui5/mesh-rigs/bluewhale/mesh-rig.json",
+        "bytes": 28764,
+        "sha256": "d322919d994e032f0afe0e659c610399ae5c5aab3f788cfd4a12c0ae0a00ed85",
+        "id": "mesh-rigs/bluewhale/mesh-rig",
+        "batch": 30,
+        "category": "mesh-rig",
+        "rigId": "bluewhale",
+        "characterId": "bluewhale",
+        "width": 768,
+        "height": 1024,
+        "mode": "JSON",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/bluewhale/hair_back.png",
+        "bytes": 505083,
+        "sha256": "840fb3890fa0eeabee4d009cd391e578b4286c037e5b2a2d434002eaa820b8b6"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/bluewhale/hair_back.webp",
+        "bytes": 90442,
+        "sha256": "36a7008bf1ea1ec6e25b4c3bf0e4cbf1b03a74bd5d8a62a0aea279265d4da95c",
+        "id": "mesh-rigs/bluewhale/hair_back",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "hair_back",
+        "rigId": "bluewhale",
+        "characterId": "bluewhale",
+        "width": 660,
+        "height": 614,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          655,
+          609
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/bluewhale/body_torso.png",
+        "bytes": 339806,
+        "sha256": "da310b5224bc355b57271f5208bf227b86cf20ae7d26215cb19044eb55a75c6a"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/bluewhale/body_torso.webp",
+        "bytes": 64894,
+        "sha256": "75484c61a0a37ec26c5f199d7d527dcb7825a9244ae8eed3819e04d86633eb26",
+        "id": "mesh-rigs/bluewhale/body_torso",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "body_torso",
+        "rigId": "bluewhale",
+        "characterId": "bluewhale",
+        "width": 630,
+        "height": 667,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          625,
+          662
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/bluewhale/prop_accent.png",
+        "bytes": 34295,
+        "sha256": "421eafec834a11da429fa1f546ab4991b4197df2549493446a1919d5acad2644"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/bluewhale/prop_accent.webp",
+        "bytes": 7612,
+        "sha256": "cb9c165406239ecfb71544c13b0608f583c0b4b085baa788e960181ed1ea3059",
+        "id": "mesh-rigs/bluewhale/prop_accent",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "prop_accent",
+        "rigId": "bluewhale",
+        "characterId": "bluewhale",
+        "width": 380,
+        "height": 567,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          236,
+          372,
+          375,
+          562
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/bluewhale/head_face.png",
+        "bytes": 29922,
+        "sha256": "a113ba982d441c82b3710e070618860ee7f266e5cfe170a84f99035e109ff1a6"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/bluewhale/head_face.webp",
+        "bytes": 7652,
+        "sha256": "e4ec3dcc239a318728969203d9c6969240203f644781616338112b1408227cc5",
+        "id": "mesh-rigs/bluewhale/head_face",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "head_face",
+        "rigId": "bluewhale",
+        "characterId": "bluewhale",
+        "width": 198,
+        "height": 209,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          193,
+          204
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/bluewhale/eye_iris.png",
+        "bytes": 3115,
+        "sha256": "958fdbd3cab1cace90b3f780ba5a1bb2459c49cf3606ce56b98a99e4eb288147"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/bluewhale/eye_iris.webp",
+        "bytes": 1162,
+        "sha256": "7d02b690d16fcc3161e73b1478aa7e88c2de7ffdbc783add20d7c434f6f8adef",
+        "id": "mesh-rigs/bluewhale/eye_iris",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "eye_iris",
+        "rigId": "bluewhale",
+        "characterId": "bluewhale",
+        "width": 44,
+        "height": 45,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          39,
+          40
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/bluewhale/eyelid_blink.png",
+        "bytes": 3641,
+        "sha256": "b28348161ee4b4f02305e0dbdd52e88d850cb21f0ffc7b239c11461bb1c42560"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/bluewhale/eyelid_blink.webp",
+        "bytes": 1468,
+        "sha256": "811a4c845bbbe9126b13b02cdc3b0466afa7a2b8a68b6d9a5f556d8313c13608",
+        "id": "mesh-rigs/bluewhale/eyelid_blink",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "eyelid_blink",
+        "rigId": "bluewhale",
+        "characterId": "bluewhale",
+        "width": 77,
+        "height": 64,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          72,
+          59
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/bluewhale/mouth_parts.png",
+        "bytes": 2694,
+        "sha256": "af962f58429ad4c0181697930badcd2aabf19f50c6805225b5bd188f97416423"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/bluewhale/mouth_parts.webp",
+        "bytes": 948,
+        "sha256": "6e632a6fee1786603c7716dad9cdf459592ac8aab061ca4f306b0de9c00729bd",
+        "id": "mesh-rigs/bluewhale/mouth_parts",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "mouth_parts",
+        "rigId": "bluewhale",
+        "characterId": "bluewhale",
+        "width": 56,
+        "height": 48,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          51,
+          43
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/bluewhale/hair_front.png",
+        "bytes": 126377,
+        "sha256": "d03aedb9aea8555f2092aae1b557e972f701d75bd18b57971698ea4018ac67ca"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/bluewhale/hair_front.webp",
+        "bytes": 30348,
+        "sha256": "03731bdbd9cb9873a53e05cb21b9d91a5516ec8eb426f3aa76ef590f0358ef3a",
+        "id": "mesh-rigs/bluewhale/hair_front",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "hair_front",
+        "rigId": "bluewhale",
+        "characterId": "bluewhale",
+        "width": 374,
+        "height": 435,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          369,
+          430
+        ]
+      }
+    },
+    {
+      "runtime": {
+        "file": "ui5/mesh-rigs/gpt_astra_star/mesh-rig.json",
+        "bytes": 28694,
+        "sha256": "1d93368938f737ff2f7d778bb39d42b715ee8c1ff598d01b9a7b691f179cc3c0",
+        "id": "mesh-rigs/gpt_astra_star/mesh-rig",
+        "batch": 30,
+        "category": "mesh-rig",
+        "rigId": "gpt_astra_star",
+        "characterId": "gpt_astra_star",
+        "width": 768,
+        "height": 1024,
+        "mode": "JSON",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gpt_astra_star/hair_back.png",
+        "bytes": 320426,
+        "sha256": "78e355d6f042a69f23e5e85fc0155e8ab8224a7715baa0dc60ebe5ccbef2cceb"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gpt_astra_star/hair_back.webp",
+        "bytes": 66698,
+        "sha256": "4079185ddb8a6502dce37644a8d06c6187981af019762d9c9ffb784769339e65",
+        "id": "mesh-rigs/gpt_astra_star/hair_back",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "hair_back",
+        "rigId": "gpt_astra_star",
+        "characterId": "gpt_astra_star",
+        "width": 507,
+        "height": 460,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          502,
+          455
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gpt_astra_star/body_torso.png",
+        "bytes": 415485,
+        "sha256": "b004e1439332729309c246ba7c80012234abde41fb5b40bf713bdd1fb4746ee1"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gpt_astra_star/body_torso.webp",
+        "bytes": 78774,
+        "sha256": "f2e8776541192178a47183b68b1da9dfce1b545fd8fb856c6a8199bb667b55b5",
+        "id": "mesh-rigs/gpt_astra_star/body_torso",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "body_torso",
+        "rigId": "gpt_astra_star",
+        "characterId": "gpt_astra_star",
+        "width": 509,
+        "height": 833,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          504,
+          828
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gpt_astra_star/prop_accent.png",
+        "bytes": 21669,
+        "sha256": "dd304387553458d98f66b35d810b6a8696c363be6b5b9888f89c96ecc4441dbb"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gpt_astra_star/prop_accent.webp",
+        "bytes": 5192,
+        "sha256": "fecae6b3294e1409bad9dfbc939e91b3fdfec4568a17d546b29272110bcd495d",
+        "id": "mesh-rigs/gpt_astra_star/prop_accent",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "prop_accent",
+        "rigId": "gpt_astra_star",
+        "characterId": "gpt_astra_star",
+        "width": 316,
+        "height": 297,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          214,
+          5,
+          311,
+          151
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gpt_astra_star/head_face.png",
+        "bytes": 17749,
+        "sha256": "c08a5b41d4e7efab175ca603f7d5964873ac389d4407a4b22362649f6bfa8c82"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gpt_astra_star/head_face.webp",
+        "bytes": 4464,
+        "sha256": "5e18c3bedf39f68ccd0c22d77d6e410b080a5471d308d53a819e7f5f57cad76a",
+        "id": "mesh-rigs/gpt_astra_star/head_face",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "head_face",
+        "rigId": "gpt_astra_star",
+        "characterId": "gpt_astra_star",
+        "width": 152,
+        "height": 135,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          147,
+          130
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gpt_astra_star/eye_iris.png",
+        "bytes": 2785,
+        "sha256": "1d077be1ef10f6eeac8336ed0a3045fb0ec6d40e6f51de76bafb7f35aa7d7190"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gpt_astra_star/eye_iris.webp",
+        "bytes": 1178,
+        "sha256": "128733b56b029eb42d6219a3be672bb867b8a9678e505f533606c351fffaee53",
+        "id": "mesh-rigs/gpt_astra_star/eye_iris",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "eye_iris",
+        "rigId": "gpt_astra_star",
+        "characterId": "gpt_astra_star",
+        "width": 75,
+        "height": 48,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          70,
+          43
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gpt_astra_star/eyelid_blink.png",
+        "bytes": 4084,
+        "sha256": "c71c8b07aa6d740c9df84f0b0b8dc04faa0ad08d51deb9b4c8ca95f103e224a1"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gpt_astra_star/eyelid_blink.webp",
+        "bytes": 1726,
+        "sha256": "4256ba98e9a05243e84c4e1b55c732503e1a41f38188e437089eb0d8f15621a4",
+        "id": "mesh-rigs/gpt_astra_star/eyelid_blink",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "eyelid_blink",
+        "rigId": "gpt_astra_star",
+        "characterId": "gpt_astra_star",
+        "width": 104,
+        "height": 63,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          99,
+          58
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gpt_astra_star/mouth_parts.png",
+        "bytes": 884,
+        "sha256": "fe2839d5ae1e676796a667ac02531ae639daad7003be0a4037a41f0ca6db8f09"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gpt_astra_star/mouth_parts.webp",
+        "bytes": 474,
+        "sha256": "85ae2b723fda8d7cfc48a90c6382bdde6d8537c4f85d71e5e016e6b01ce91186",
+        "id": "mesh-rigs/gpt_astra_star/mouth_parts",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "mouth_parts",
+        "rigId": "gpt_astra_star",
+        "characterId": "gpt_astra_star",
+        "width": 36,
+        "height": 30,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          31,
+          25
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gpt_astra_star/hair_front.png",
+        "bytes": 76768,
+        "sha256": "c2366b3ac6203b3be61ae396824134f7a76273f07a43369679faea6cc681772c"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gpt_astra_star/hair_front.webp",
+        "bytes": 20860,
+        "sha256": "9f1a4e6976c5d0fcfac102747f81c9bebb77745bcc8ef3ef0b004c02b42b69b9",
+        "id": "mesh-rigs/gpt_astra_star/hair_front",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "hair_front",
+        "rigId": "gpt_astra_star",
+        "characterId": "gpt_astra_star",
+        "width": 221,
+        "height": 297,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          216,
+          292
+        ]
+      }
+    },
+    {
+      "runtime": {
+        "file": "ui5/mesh-rigs/gemini_neon/mesh-rig.json",
+        "bytes": 29003,
+        "sha256": "63c866ce387d8b045a95564dc603cb1d36ee8602d519af8edaa3ce8d560efa93",
+        "id": "mesh-rigs/gemini_neon/mesh-rig",
+        "batch": 30,
+        "category": "mesh-rig",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "width": 768,
+        "height": 1024,
+        "mode": "JSON",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gemini_neon/hair_back.png",
+        "bytes": 117863,
+        "sha256": "e8a0f7b45979b74eb16a2caeccece50f50c392964f0c48e8871826d1fb0b133a"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gemini_neon/hair_back.webp",
+        "bytes": 30960,
+        "sha256": "786a540b745a2871603b8e91dd8f4cddd53a07b04f365e7c53636aa722181fb0",
+        "id": "mesh-rigs/gemini_neon/hair_back",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "hair_back",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "width": 361,
+        "height": 484,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          356,
+          479
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gemini_neon/body_torso.png",
+        "bytes": 311986,
+        "sha256": "9ba09150f50c02855a0f02971d9b6e0fea8fc83e2b0250163cef0de4d3ecaeea"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gemini_neon/body_torso.webp",
+        "bytes": 67080,
+        "sha256": "bb25e2dc4371ec2779658768e136c962c785967e3168e40c350de042945945a8",
+        "id": "mesh-rigs/gemini_neon/body_torso",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "body_torso",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "width": 484,
+        "height": 816,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          479,
+          811
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gemini_neon/prop_accent.png",
+        "bytes": 37627,
+        "sha256": "3d959839ec775a96f93addb74df5af7ca2f3c9b7710e33621a343e350f9291a8"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gemini_neon/prop_accent.webp",
+        "bytes": 12952,
+        "sha256": "b95b1d5980fbd3d92161eaa1e3d4db53b6b755f9dc719a69508bb9924ef5e67b",
+        "id": "mesh-rigs/gemini_neon/prop_accent",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "prop_accent",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "width": 282,
+        "height": 389,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          90,
+          5,
+          277,
+          109
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gemini_neon/head_face.png",
+        "bytes": 17771,
+        "sha256": "a750d2c78c4a51071fb63a02441ee9e52a31506cc8d57e180c7a6f57127eb26a"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gemini_neon/head_face.webp",
+        "bytes": 5222,
+        "sha256": "c8bcbc57bfa2fca7a5e7d8f912a4595317eae5ec6593ec44009aee91b3b16e31",
+        "id": "mesh-rigs/gemini_neon/head_face",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "head_face",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "width": 131,
+        "height": 131,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          126,
+          126
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gemini_neon/eye_iris.png",
+        "bytes": 3162,
+        "sha256": "54d7423afd1f1a6df15af7299711d5ca55c135955317699faea5f6d6fbef33fc"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gemini_neon/eye_iris.webp",
+        "bytes": 1252,
+        "sha256": "3e647afc07088b2ec7b94ac168f136764f00f0eb65ae2b733f0d66afca2f3e35",
+        "id": "mesh-rigs/gemini_neon/eye_iris",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "eye_iris",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "width": 81,
+        "height": 43,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          76,
+          38
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gemini_neon/eyelid_blink.png",
+        "bytes": 4015,
+        "sha256": "8406dc8393cabfd691dff4e18dea5df726b23393e37d047e4240b7295303a06e"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gemini_neon/eyelid_blink.webp",
+        "bytes": 1738,
+        "sha256": "108f11c8928b465b0fd8a8cad42936c43bb21ae13b669417d829d8af1dae09f8",
+        "id": "mesh-rigs/gemini_neon/eyelid_blink",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "eyelid_blink",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "width": 109,
+        "height": 55,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          104,
+          50
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gemini_neon/mouth_parts.png",
+        "bytes": 750,
+        "sha256": "e1ba2440f7aed4f7ecc818ed3a6d3544cdc47eb4cd4923452c0a8cb820de9881"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gemini_neon/mouth_parts.webp",
+        "bytes": 438,
+        "sha256": "23717cf8d9b08993c01db06b586a872000f57eb3ce853a3d395c1d958b5bd495",
+        "id": "mesh-rigs/gemini_neon/mouth_parts",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "mouth_parts",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "width": 35,
+        "height": 27,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          30,
+          22
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gemini_neon/hair_front.png",
+        "bytes": 39844,
+        "sha256": "73ddb98cea4811cefe7d7015a1213a585ae10b25b3fab504b494d3f2e6ce8e82"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gemini_neon/hair_front.webp",
+        "bytes": 12058,
+        "sha256": "3d8ca80d15430b7103275fbcdac95249cd33b60ab051c0d42b5815d8dae0bfc7",
+        "id": "mesh-rigs/gemini_neon/hair_front",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "hair_front",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "width": 174,
+        "height": 197,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          169,
+          192
+        ]
+      }
+    },
+    {
+      "runtime": {
+        "file": "ui5/mesh-rigs/claude_opus/mesh-rig.json",
+        "bytes": 28558,
+        "sha256": "6c547e2189babaa61cca0ecfcb3ad97f7e60bd50d975d50f0eef2292c754910a",
+        "id": "mesh-rigs/claude_opus/mesh-rig",
+        "batch": 30,
+        "category": "mesh-rig",
+        "rigId": "claude_opus",
+        "characterId": "claude_opus",
+        "width": 768,
+        "height": 1024,
+        "mode": "JSON",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/claude_opus/hair_back.png",
+        "bytes": 8724,
+        "sha256": "95928dc4e3c96836c6572a4c138410fbe7bc77f2bdcb967aa8da58de8a1111f1"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/claude_opus/hair_back.webp",
+        "bytes": 2622,
+        "sha256": "61bc542e1d10b36281904fa1202dc08ee1d9eefbb84233f265773a1ec71066ea",
+        "id": "mesh-rigs/claude_opus/hair_back",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "hair_back",
+        "rigId": "claude_opus",
+        "characterId": "claude_opus",
+        "width": 138,
+        "height": 76,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          133,
+          71
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/claude_opus/body_torso.png",
+        "bytes": 204518,
+        "sha256": "fc5d8165903f9322ac227ad4c16a7b934e568d4331081fe0419b867c2d9f63f3"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/claude_opus/body_torso.webp",
+        "bytes": 42706,
+        "sha256": "f72e16e80e25426307dfae6a92b46bd67e215b18207f3dd1e9ddf893fde10eae",
+        "id": "mesh-rigs/claude_opus/body_torso",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "body_torso",
+        "rigId": "claude_opus",
+        "characterId": "claude_opus",
+        "width": 379,
+        "height": 833,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          374,
+          828
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/claude_opus/prop_accent.png",
+        "bytes": 29044,
+        "sha256": "6aae257e469c3863b08232d361d0fa144a2b4aa9bc137769ebe0dd33fb929706"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/claude_opus/prop_accent.webp",
+        "bytes": 6580,
+        "sha256": "b040e3ca1c654db64270d2b1d288efbfc57a60f54a4a5649ae074953555d2c74",
+        "id": "mesh-rigs/claude_opus/prop_accent",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "prop_accent",
+        "rigId": "claude_opus",
+        "characterId": "claude_opus",
+        "width": 182,
+        "height": 395,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          47,
+          5,
+          177,
+          182
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/claude_opus/head_face.png",
+        "bytes": 18490,
+        "sha256": "4b666905666fb03301b6d4784a970d5ac18a1da3f04260deb47fe1ac74fe6f0e"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/claude_opus/head_face.webp",
+        "bytes": 5192,
+        "sha256": "6dbc9187792d052b8ffac4af12bc3d306edc858d3174dabeca51858ee14269d9",
+        "id": "mesh-rigs/claude_opus/head_face",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "head_face",
+        "rigId": "claude_opus",
+        "characterId": "claude_opus",
+        "width": 139,
+        "height": 140,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          134,
+          135
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/claude_opus/eye_iris.png",
+        "bytes": 2753,
+        "sha256": "569c8223993319f32539ee71dcc1c7d47dfed2173ad9afd3d1b951eb4df54448"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/claude_opus/eye_iris.webp",
+        "bytes": 1200,
+        "sha256": "e8fc3cadd61287c4f99aea1a5067bd7be4e6ba86b731956ad5e7f1961272006b",
+        "id": "mesh-rigs/claude_opus/eye_iris",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "eye_iris",
+        "rigId": "claude_opus",
+        "characterId": "claude_opus",
+        "width": 77,
+        "height": 39,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          72,
+          34
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/claude_opus/eyelid_blink.png",
+        "bytes": 3856,
+        "sha256": "ed86bb29e23f867e9eef117db31d1dc5be74948cbbed98788dd0515cbcd3475b"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/claude_opus/eyelid_blink.webp",
+        "bytes": 1650,
+        "sha256": "3796a126dabdc6b6452ffcc46909ab1d738fec2f5e7420ab51bf079bc183c85c",
+        "id": "mesh-rigs/claude_opus/eyelid_blink",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "eyelid_blink",
+        "rigId": "claude_opus",
+        "characterId": "claude_opus",
+        "width": 108,
+        "height": 54,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          103,
+          49
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/claude_opus/mouth_parts.png",
+        "bytes": 668,
+        "sha256": "2e4bc697eb10752229a02b093719d840f5f5961e3eeccd9f3c877dff40d19319"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/claude_opus/mouth_parts.webp",
+        "bytes": 440,
+        "sha256": "9e91c68d808783a2d94cc8c497a85d7b5dc9a4241594b4ce1c56dff1dbc93ea4",
+        "id": "mesh-rigs/claude_opus/mouth_parts",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "mouth_parts",
+        "rigId": "claude_opus",
+        "characterId": "claude_opus",
+        "width": 35,
+        "height": 26,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          30,
+          21
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/claude_opus/hair_front.png",
+        "bytes": 21773,
+        "sha256": "19103c886154918e5cf0fca874ffa7c8a483be896af64b53e01bcb92cef00e85"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/claude_opus/hair_front.webp",
+        "bytes": 6176,
+        "sha256": "2ac89e0e92b8895bd5af3931480255fca493469831ad178eba09704f55c1e526",
+        "id": "mesh-rigs/claude_opus/hair_front",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "hair_front",
+        "rigId": "claude_opus",
+        "characterId": "claude_opus",
+        "width": 143,
+        "height": 114,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          138,
+          109
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/audio/daylight_lofi.wav",
+        "bytes": 8270812,
+        "sha256": "7616fe7bace3bfb812aae881f29e0bf7eeaa3ea416ad5f92a4d6fcf78c588db1"
+      },
+      "runtime": {
+        "file": "ui5/audio/daylight_lofi.opus",
+        "bytes": 393598,
+        "sha256": "c19f378af41f759c16027d49a3586bd6bd7fe2abe296cc08e9b5718fc4901914",
+        "id": "audio/daylight_lofi",
+        "category": "audio",
+        "kind": "daylight_lofi",
+        "trackId": "daylight_lofi",
+        "batch": 30,
+        "mode": "OPUS",
+        "sampleRate": 48000,
+        "channels": 2,
+        "beats": 56,
+        "bpm": 78,
+        "frames": 2067692,
+        "durationSeconds": 43.0769167
+      },
+      "measurements": {
+        "wav": {
+          "integratedLUFS": -16.0,
+          "truePeakDbTP": -3.32,
+          "rangeLU": 1.7,
+          "stereoCorrelation": 0.89239,
+          "seamStep": 0.0
+        },
+        "opus": {
+          "integratedLUFS": -15.99,
+          "truePeakDbTP": -2.97,
+          "rangeLU": 1.7,
+          "stereoCorrelation": 0.89591,
+          "seamStep": 0.0002379
+        }
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/audio/jade_canal.wav",
+        "bytes": 8037252,
+        "sha256": "0b607a12a1976071ef2329207b54085d4963c004bf41136abb7a17d5282454e3"
+      },
+      "runtime": {
+        "file": "ui5/audio/jade_canal.opus",
+        "bytes": 382430,
+        "sha256": "2e5e38d3f9c7217f29b160c3a43dd8ba04de001895cc5630643e4b57ac123404",
+        "id": "audio/jade_canal",
+        "category": "audio",
+        "kind": "jade_canal",
+        "trackId": "jade_canal",
+        "batch": 30,
+        "mode": "OPUS",
+        "sampleRate": 48000,
+        "channels": 2,
+        "beats": 60,
+        "bpm": 86,
+        "frames": 2009302,
+        "durationSeconds": 41.8604583
+      },
+      "measurements": {
+        "wav": {
+          "integratedLUFS": -15.99,
+          "truePeakDbTP": -6.16,
+          "rangeLU": 3.3,
+          "stereoCorrelation": 0.82069,
+          "seamStep": 0.0
+        },
+        "opus": {
+          "integratedLUFS": -15.97,
+          "truePeakDbTP": -5.83,
+          "rangeLU": 3.3,
+          "stereoCorrelation": 0.82651,
+          "seamStep": 0.0005319
+        }
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/audio/midnight_rhodes.wav",
+        "bytes": 8131808,
+        "sha256": "0c3499f66c5e0b6561884b09e1e3765d5acdcfae030c65b072ecf45e98e2bd58"
+      },
+      "runtime": {
+        "file": "ui5/audio/midnight_rhodes.opus",
+        "bytes": 386882,
+        "sha256": "e68f587fb1aca7f81ee038263bcf7b142f3f726d034f9cf38349485b75ac7bb0",
+        "id": "audio/midnight_rhodes",
+        "category": "audio",
+        "kind": "midnight_rhodes",
+        "trackId": "midnight_rhodes",
+        "batch": 30,
+        "mode": "OPUS",
+        "sampleRate": 48000,
+        "channels": 2,
+        "beats": 48,
+        "bpm": 68,
+        "frames": 2032941,
+        "durationSeconds": 42.3529375
+      },
+      "measurements": {
+        "wav": {
+          "integratedLUFS": -16.0,
+          "truePeakDbTP": -3.85,
+          "rangeLU": 1.9,
+          "stereoCorrelation": 0.87167,
+          "seamStep": 0.0
+        },
+        "opus": {
+          "integratedLUFS": -15.98,
+          "truePeakDbTP": -3.32,
+          "rangeLU": 1.9,
+          "stereoCorrelation": 0.87681,
+          "seamStep": 0.0007017
+        }
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-30/masters/audio/agi_pulse.wav",
+        "bytes": 8228616,
+        "sha256": "39f9b4392df0d4a629b2c077f0501064064109e014bb9b73c16b7ac6190e2def"
+      },
+      "runtime": {
+        "file": "ui5/audio/agi_pulse.opus",
+        "bytes": 391577,
+        "sha256": "a9185294a35cb68998f516800ec2fddc2637ad02ee985f2df91d5979028b96dc",
+        "id": "audio/agi_pulse",
+        "category": "audio",
+        "kind": "agi_pulse",
+        "trackId": "agi_pulse",
+        "batch": 30,
+        "mode": "OPUS",
+        "sampleRate": 48000,
+        "channels": 2,
+        "beats": 80,
+        "bpm": 112,
+        "frames": 2057143,
+        "durationSeconds": 42.8571458
+      },
+      "measurements": {
+        "wav": {
+          "integratedLUFS": -16.0,
+          "truePeakDbTP": -4.05,
+          "rangeLU": 1.4,
+          "stereoCorrelation": 0.79437,
+          "seamStep": 0.0
+        },
+        "opus": {
+          "integratedLUFS": -15.99,
+          "truePeakDbTP": -4.0,
+          "rangeLU": 1.4,
+          "stereoCorrelation": 0.79674,
+          "seamStep": 0.0009544
+        }
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "file": "art/art-batch-30/review/mesh-rigs-envelope.png",
+      "bytes": 3321569,
+      "sha256": "13cddf8642bef3a71941ddbf26ee81403016983c949b81af7ed58c08110cbe21"
+    },
+    {
+      "file": "art/art-batch-30/review/mesh-rigs-stage.png",
+      "bytes": 2458751,
+      "sha256": "67a446bee4a3b8a03faabc902c67b99430cff40887598304dec7950e359c6d72"
+    },
+    {
+      "file": "art/art-batch-30/review/mesh-rigs-layers.png",
+      "bytes": 1295378,
+      "sha256": "1dde09f5df3da94b4f29d95f473489aed7f9d673590baaf2e50792721cd7c3af"
+    },
+    {
+      "file": "art/art-batch-30/review/audio-loops.png",
+      "bytes": 1001122,
+      "sha256": "711d67d274ad7152031f59fe6136a15adc8366f84dd59ce58fbcb50efb11a10f"
+    }
+  ],
+  "meshEnvelope": {
+    "bluewhale": {
+      "restOpaquePixels": 380066,
+      "restMissingPixels": 0,
+      "restRgbMAE": 2.195,
+      "poses": 77,
+      "coveragePixels": 5613608,
+      "exposedPixels": 0,
+      "minimumNeckOverlapPx": 4,
+      "foldedTriangles": 0
+    },
+    "gpt_astra_star": {
+      "restOpaquePixels": 289639,
+      "restMissingPixels": 0,
+      "restRgbMAE": 1.9775,
+      "poses": 77,
+      "coveragePixels": 1891659,
+      "exposedPixels": 0,
+      "minimumNeckOverlapPx": 8,
+      "foldedTriangles": 0
+    },
+    "gemini_neon": {
+      "restOpaquePixels": 206821,
+      "restMissingPixels": 0,
+      "restRgbMAE": 2.0996,
+      "poses": 77,
+      "coveragePixels": 2213211,
+      "exposedPixels": 0,
+      "minimumNeckOverlapPx": 4,
+      "foldedTriangles": 0
+    },
+    "claude_opus": {
+      "restOpaquePixels": 201571,
+      "restMissingPixels": 0,
+      "restRgbMAE": 1.2946,
+      "poses": 77,
+      "coveragePixels": 2469313,
+      "exposedPixels": 0,
+      "minimumNeckOverlapPx": 8,
+      "foldedTriangles": 0
+    }
+  },
+  "repairSources": [
+    {
+      "file": "art/art-batch-30/sources/bluewhale-cloth.png",
+      "bytes": 61399,
+      "sha256": "6fb2d25e2b022bfe9cbd0ae179d3afd22a9766c671c80f4924eda2c28b8bdccd"
+    },
+    {
+      "file": "art/art-batch-30/sources/bluewhale-shoulders.png",
+      "bytes": 174676,
+      "sha256": "98a80ca3380eacc08ef10360afa888e84e6392744de5be5bbb330d5f248bcff3"
+    },
+    {
+      "file": "art/art-batch-30/sources/bluewhale-waves.png",
+      "bytes": 592888,
+      "sha256": "74066b1107c058f88a87166a61b3e05dfa09104205559e6722ecb723284233ac"
+    },
+    {
+      "file": "art/art-batch-30/sources/claude_opus-cloth.png",
+      "bytes": 42722,
+      "sha256": "206bd6c8e94f75edd1a229de11536a3a1d29ff30ffdd786cb15a31ea9a018d7e"
+    },
+    {
+      "file": "art/art-batch-30/sources/gemini_neon-cloth.png",
+      "bytes": 51793,
+      "sha256": "efd2d6992cf774ef24c8e101012c6215697e463f253649a0c9a0a9373fbf8c25"
+    },
+    {
+      "file": "art/art-batch-30/sources/gemini_neon-shoulders.png",
+      "bytes": 10740,
+      "sha256": "6d0c0c0143f1a8e96a1f259eebf5d26b7ef48b12b5d45033fa9a6a1c1014a80c"
+    },
+    {
+      "file": "art/art-batch-30/sources/gpt_astra_star-cloth.png",
+      "bytes": 41652,
+      "sha256": "948a0c913aae171735a3226910edb241addbcf46b10e66c28803106cf30dcccd"
+    },
+    {
+      "file": "art/art-batch-30/sources/gpt_astra_star-shoulders.png",
+      "bytes": 59177,
+      "sha256": "da503cdb239af6fa28f0c7a082dfd2989d12366fb9d717d10d5e1627dd65d778"
+    },
+    {
+      "file": "art/art-batch-30/sources/gpt_astra_star-waves.png",
+      "bytes": 356130,
+      "sha256": "412eec4db534053adb5b3b6edc540df8dad79ba3b4b1a9aa834b93e1ee219cef"
+    }
+  ],
+  "audioBytes": 1554487
+}

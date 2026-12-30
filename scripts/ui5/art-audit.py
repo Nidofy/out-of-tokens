@@ -13,7 +13,7 @@ CHECK = '--check' in sys.argv
 CAT = dict(schemaVersion=1, fileBase='./art/', assets=[])
 SEEN = set()
 HASHES = set()
-COMPLETE = [21,22,23,24,25,26,27,28,29]
+COMPLETE = [21,22,23,24,25,26,27,28,29,30]
 M8 = run_path(str(Path(__file__).with_name('art-m8-export.py')))
 OUTFITS = run_path(str(Path(__file__).with_name('art-m8-outfits.py')))
 
@@ -64,7 +64,8 @@ def register(rel, category, **extra):
     item.update(id=rel.rsplit('.', 1)[0], batch=N, category=category, file='ui5/'+rel, **extra)
     CAT['assets'].append(item)
     if rel.endswith('.json'):
-        item.update(width=512, height=512, mode='JSON', visiblePureBlackPixels=0)
+        w,h = (768,1024) if category=='mesh-rig' else (512,512)
+        item.update(width=w, height=h, mode='JSON', visiblePureBlackPixels=0)
         records.append(dict(runtime=item))
         return
     png = master(N, rel)
@@ -219,6 +220,84 @@ def era_furniture():
         proof(era+'-layers', pieces, 2, 450, 386)
         proof(era+'-preview', previews, 2, 562, 482)
     proof('desk-370', desks, 4, 414, 355)
+
+
+def mesh_art():
+    env = run_path(str(Path(__file__).with_name('art-m8-envelope.py')))
+    table = CAT['meshRigs'] = {}
+    envelope, parts, stage, summary = [], [], [], {}
+    for key in env['DESIGNS']:
+        folder = f'mesh-rigs/{key}/'
+        base = f'ui5/{folder}'
+        tags = dict(rigId=key,characterId=key)
+        register(folder+'mesh-rig.json','mesh-rig', **tags)
+        filenames = {}
+        table[key] = dict(rigJson=base+'mesh-rig.json',parts=filenames)
+        generated = env['separate'](key)
+        boxes = {}
+        for name in env['NAMES']:
+            rect,pic = env['crop_layer'](generated[name],name)
+            boxes[name] = rect
+            rel = folder+name+'.webp'
+            filenames[name] = 'ui5/'+rel
+            assert png_bytes(pic)==master(N,rel).read_bytes(), ('Unregistered cut',rel)
+            layer = register(rel,'mesh-rig',layer=name,**tags)
+            assert list(layer.size)==rect[2:]
+            parts.append(layer.crop(bounds(layer)))
+        spec = env['specification'](key,boxes)
+        base_image = Image.open(PUBLIC/'portraits/base'/(key+'.webp'))
+        for point in spec['accessoryAnchors'].values():
+            assert base_image.getpixel(tuple(map(round,point['pos'])))[3]>=245
+        px,py,pw,ph = boxes['prop_accent']
+        assert px+pw/2==384 and abs(py+ph/2-1024*.48)<.025
+        # Recreate the tree, texture boxes, UVs, weights and Z order from the cuts.
+        raw = (json.dumps(spec,separators=(',',':'))+'\n').encode()
+        assert (ROOT/folder/'mesh-rig.json').read_bytes()==raw, key
+        views, metrics = env['exercise'](key)
+        summary[key] = metrics
+        for frame in views.values():
+            envelope.append(frame.crop(env['CAMERAS'][key]))
+        stage.extend(views[i] for i in [5,0,6])
+    proof('mesh-rigs-envelope',envelope,7,342,342)
+    proof('mesh-rigs-stage',stage,3,482,642)
+    proof('mesh-rigs-layers',parts,8,222,302)
+    sources = sorted((batch(N)/'sources').glob('*.png'))
+    assert len(sources)==9
+    for source in sources:
+        assert black(Image.open(source))==0, source
+    return dict(meshEnvelope=summary,repairSources=[stats(p) for p in sources])
+
+
+def music_art():
+    audio = run_path(str(Path(__file__).with_name('art-m8-audio.py')))
+    table = CAT['audio'] = {}
+    tracks = []
+    total = 0
+    for key,(beats,bpm,_) in audio['CUES'].items():
+        rel = f'audio/{key}.opus'
+        path = ROOT/rel
+        runtime = stats(path)
+        assert rel not in SEEN and runtime['sha256'] not in HASHES, rel
+        SEEN.add(rel)
+        HASHES.add(runtime['sha256'])
+        decoded,meters = audio['check_audio'](key)
+        tracks.append(decoded)
+        table[key] = 'ui5/'+rel
+        total += runtime['bytes']
+        runtime.update(id='audio/'+key,category='audio',kind=key,trackId=key,batch=N,
+                       file=table[key],mode='OPUS',sampleRate=48000,channels=2,beats=beats,bpm=bpm,
+                       frames=len(decoded),durationSeconds=round(len(decoded)/48000,7))
+        CAT['assets'].append(runtime)
+        source = audio['AUDIO']/(key+'.wav')
+        records.append(dict(master=stats(source),runtime=runtime,measurements=meters))
+    assert {p.stem for p in audio['AUDIO'].glob('*.wav')}==set(table)
+    assert total<=1700000
+    path = batch(N)/'review'/'audio-loops.png'
+    board = audio['wave_proof'](tracks)
+    assert black(board)==0
+    emit(path,png_bytes(board))
+    reviews.append(stats(path))
+    return total
 
 
 for N in COMPLETE:
@@ -393,12 +472,22 @@ for N in COMPLETE:
                 assert np.asarray(im.crop(edge).convert('L')).std() > 3, ('Blank border', key)
             frames.append(im)
         proof('outcomes', frames, 2, 802, 452)
+    if N == 30:
+        extra = mesh_art()
+        extra['audioBytes'] = music_art()
     assert originals == set((batch(N)/'masters').rglob('*.png')), f'Orphan PNG in {N}'
     doc = dict(schemaVersion=1, batch=N, sourceCommit='3f9b6af9' if N <= 25 else M8['BASE'], fileBase='./art/',
                license='Project artwork. Retain upstream rights and project terms. No separate redistribution grant.',
                provenance=stats(batch(N)/'PROMPTS.md'), assets=records, reviews=reviews)
+    if N == 30:
+        doc.update(extra)
     document(batch(N)/'manifest.json', doc, True)
-    print('Batch', N, len(originals), 'WebP/PNG pairs,', len(records)-len(originals), 'rigs,',
+    assert {Path(item['master']['file']) for item in records if 'master' in item} == {
+        p for p in (batch(N)/'masters').rglob('*') if p.is_file()
+    }, f'Unregistered master in {N}'
+    print('Batch', N, len(originals), 'WebP/PNG pairs,',
+          sum(x['runtime']['mode']=='JSON' for x in records), 'rigs,',
+          sum(x['runtime']['mode']=='OPUS' for x in records), 'tracks,',
           sum(x['runtime']['bytes'] for x in records), 'bytes')
 
 inventory = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file()}
