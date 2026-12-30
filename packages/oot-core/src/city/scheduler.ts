@@ -69,8 +69,8 @@ function spend(pool:ResourcePool,slot:number,job:string,m:Member,units:number,ra
     }
     return {slot,job,character:m.character,mode:m.mode,units,quota,purchased,electricity};
 }
-function matchingScore(c:Content,j:WorkItem,v:Version){
-    const w=c.commissions.find(t=>t.id===j.template)!.weights;
+type Weights=Content['commissions'][number]['weights'];
+function matchingScore(w:Weights,v:Version){
     let sum=0;
     for(const k in w){
         const key=k as keyof typeof w;
@@ -78,7 +78,6 @@ function matchingScore(c:Content,j:WorkItem,v:Version){
     }
     return sum;
 }
-function tRecall(c: Content, j: WorkItem) { return c.commissions.find(t => t.id === j.template)!.weights.recall > 0; }
 
 // A conservative per-slot estimate: final partial work, events and outages can lower actual spend.
 export function estimateResources(s: State, c: Content, j: WorkItem, partial = false, plan?:WorkFrame) {
@@ -90,6 +89,7 @@ export function estimateResources(s: State, c: Content, j: WorkItem, partial = f
         return {...exact,stops:plan.stops.filter(r=>r.job===j.id).map(r=>({...r})),
             ...(available?{available}:{}),electricity:round(rows.reduce((n,r)=>n+r.electricity,0)),local:sum('local'),cloud:sum('cloud')};
     }
+    const template=c.commissions.find(t=>t.id===j.template)!;
     const duos=activeJobDuos(s,c,j);
     let cloud = 0, local = 0, electricity=0;
     let progress = j.progress, weighted = 0, coverage = 0;
@@ -107,7 +107,7 @@ export function estimateResources(s: State, c: Content, j: WorkItem, partial = f
         const v = effectiveVersion(s, c, a, m.mode);
         if (!attending(a.id) || !challengeAllows(s,c,a.version,m.mode))
             continue;
-        const match = j.id.startsWith('demo:')?matchingScore(c,j,v):matchFloor(s,j,a.id,matchingScore(c,j,v));
+        const match = j.id.startsWith('demo:')?matchingScore(template.weights,v):matchFloor(s,j,a.id,matchingScore(template.weights,v));
         const role = m.role === 'worker' ? (1 + (pv?.skills.reason ?? 0) * .015+(arch?.03:0)) * team.team*team.help : m.role === 'planner' || m.role === 'tool' ? .5 : .3;
         const station=stationEffects(s,c,a.id,j.id,m.role,projectedIds);
         const kit=kitFactors(s,j,m);
@@ -153,6 +153,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
             working=qualified;
         }
     }
+    const template=c.commissions.find(t=>t.id===j.template)!;
     const duos=activeJobDuos(s,c,j);
     let defectGuard=duoValue(duos,'defectGuard');
     let bonus = 1, toolReady = false,plannerId:string|undefined;
@@ -165,7 +166,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
         if (a.energy<10||a.busyUntil>s.absoluteSlot||(s.absoluteSlot%4>=2&&!s.overtime.includes(a.id)))continue;
         if (m.role==='worker'&&j.progress>=j.work)continue;
         const v=effectiveVersion(s,c,a,m.mode);
-        const matching=demo?matchingScore(c,j,v):matchFloor(s,j,a.id,matchingScore(c,j,v));
+        const matching=demo?matchingScore(template.weights,v):matchFloor(s,j,a.id,matchingScore(template.weights,v));
         const station=stationEffects(s,c,a.id,j.id,m.role,working);
         const kit=kitFactors(s,j,m,progressBefore);
         const energy = a.energy >= 60 ? 1 : a.energy >= 30 ? 0.85 : 0.6;
@@ -184,7 +185,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
         // Preserve the original floating point operation order for formal jobs.
         const factors=demo?[(v.speed+kit.speed)*kit.output,office,1+station.efficiency,mood,needs,overloaded?.7:1]:null;
         let units=factors
-            ? demoOutput(c,j,v,[...factors,prompt,efficiency,energy],[rhythm])/100
+            ? demoOutput(template.weights,v,[...factors,prompt,efficiency,energy],[rhythm])/100
             : round(prompt*10*matching*(v.speed+kit.speed)*kit.output*office*(1+station.efficiency)*efficiency*energy*
                 mood*needs*rhythm*(overloaded?.7:1)*effect*role);
         if (m.role === 'worker' || m.role === 'planner' || m.role === 'tool')
@@ -206,7 +207,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
                     return false;
                 const stationW=stationEffects(s,c,wa.id,j.id,w.role,working);
                 const gear=kitFactors(s,j,w,progressBefore);
-                const wp = Math.min(Math.max(0, round(j.work - j.progress - units)), round((owns(s, 'prompt') && progressBefore === 0 ? 1.2 : 1) * (1 + (s.campaign?.hardware.office ?? 0) * .1) * (1+stationW.efficiency) * duoEfficiency(duos,wa.id) * 10 * (demo?matchingScore(c,j,wv):matchFloor(s,j,wa.id,matchingScore(c,j,wv))) * (wv.speed+gear.speed) * gear.output * shiftRhythm(wa, wv, s.absoluteSlot) * (wa.energy >= 60 ? 1 : wa.energy >= 30 ? .85 : .6) * moodFactor(wa.mood) * needsFactor(s,wa.id) * (wa.load > wv.context+stationW.context ? .7 : 1) * wf * (m.role === 'planner' ? 1 + v.skills.reason * .015+(station.arch?.03:0) : bonus) * teamCost));
+                const wp = Math.min(Math.max(0, round(j.work - j.progress - units)), round((owns(s, 'prompt') && progressBefore === 0 ? 1.2 : 1) * (1 + (s.campaign?.hardware.office ?? 0) * .1) * (1+stationW.efficiency) * duoEfficiency(duos,wa.id) * 10 * (demo?matchingScore(template.weights,wv):matchFloor(s,j,wa.id,matchingScore(template.weights,wv))) * (wv.speed+gear.speed) * gear.output * shiftRhythm(wa, wv, s.absoluteSlot) * (wa.energy >= 60 ? 1 : wa.energy >= 30 ? .85 : .6) * moodFactor(wa.mood) * needsFactor(s,wa.id) * (wa.load > wv.context+stationW.context ? .7 : 1) * wf * (m.role === 'planner' ? 1 + v.skills.reason * .015+(station.arch?.03:0) : bonus) * teamCost));
                 const available = remaining(pool,w.mode) - (w.mode === m.mode ? cost : 0);
                 return round(available) >= round(wp * wv.price * gear.price * (workerAffected ? tokenRate : 1));
             });
@@ -222,7 +223,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
         }
         if(demo && factors && execution && !execution.projection){
             const stable=duos.filter(d=>d.id!=='mistral-seedance');
-            const wp=demoOutput(c,j,v,[...factors,duoEfficiency(stable,a.id)],[v.rhythm[0]??1,v.rhythm[1]??1]);
+            const wp=demoOutput(template.weights,v,[...factors,duoEfficiency(stable,a.id)],[v.rhythm[0]??1,v.rhythm[1]??1]);
             recordReference(demo,m,v,wp,s.absoluteSlot);
             noteProof(c,demo.tender,v);
             if(c.campaign?.city?.rules?.life)(demo.tender.demo!.contributorVersions??={})[m.character]??=v.id;
@@ -263,7 +264,7 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
             const delivered = Math.min(units, Math.max(0, j.work - j.progress));
             j.progress = round(j.progress + delivered);
             j.weighted = round(j.weighted + delivered * matching);
-            if (execution && !execution.projection && m.role === 'worker' && execution.quality() < 0.25 * (demo?1:defectStudy(s,a.id,c.commissions.find(x=>x.id===j.template)?.category)) * (owns(s, 'rag') ? 1 - .25 * (toolReady ? 2 : 1) : 1) * (owns(s, 'search') && tRecall(c, j) ? 1 - .2 * (toolReady ? 2 : 1) : 1) * (1 - v.stability / 10) * (energy === 0.6 ? 1.5 : 1) * (overloaded ? 1.5 : 1) * (station.station==='ergo-creative'&&['media','design','write'].includes(c.commissions.find(x=>x.id===j.template)!.category??'')?.85:1))
+            if (execution && !execution.projection && m.role === 'worker' && execution.quality() < 0.25 * (demo?1:defectStudy(s,a.id,template.category)) * (owns(s, 'rag') ? 1 - .25 * (toolReady ? 2 : 1) : 1) * (owns(s, 'search') && template.weights.recall>0 ? 1 - .2 * (toolReady ? 2 : 1) : 1) * (1 - v.stability / 10) * (energy === 0.6 ? 1.5 : 1) * (overloaded ? 1.5 : 1) * (station.station==='ergo-creative'&&['media','design','write'].includes(template.category??'')?.85:1))
                 { if(defectGuard>0)defectGuard--;else j.defects++; }
         }
         if ((execution||quote) && m.role === 'reviewer') {
@@ -271,11 +272,10 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
             // Credit only paid, attended review against this phase's authored
             // work. Inherited progress and a last-minute swap earn no free cover.
             if(!demo&&execution&&j.progress>progressBefore){
-                const t=c.commissions.find(t=>t.id===j.template)!;
-                const factor=t.highAssurance?rigor(v):0;
+                const factor=template.highAssurance?rigor(v):0;
                 if(factor){
                     const inherited=j.handover?.kind==='legacy'&&j.handover.route==='audit'?
-                        round(t.workload*c.campaign!.handover!.ratio):0;
+                        round(template.workload*c.campaign!.handover!.ratio):0;
                     j.assurance=clamp((j.assurance??0)+100*factor*(j.progress-progressBefore)/Math.max(1,j.work-inherited));
                 }
             }
@@ -317,7 +317,8 @@ function batchRun(s:State,c:Content,frame:WorkFrame,execution?:Execution){
         const workers=ordered(j.team.filter(m=>m.role==='worker'&&challengeAllows(s,c,s.actors.find(a=>a.id===m.character)!.version,m.mode)));
         if(!workers.length||budget<=0||j.progress>=j.work)continue;
         const versions=workers.map(m=>c.versions.find(v=>v.id===s.actors.find(a=>a.id===m.character)!.version)!);
-        const matching=versions.reduce((sum,v)=>sum+matchingScore(c,j,v),0)/workers.length;
+        const template=c.commissions.find(t=>t.id===j.template)!;
+        const matching=versions.reduce((sum,v)=>sum+matchingScore(template.weights,v),0)/workers.length;
         const price=versions.reduce((sum,v)=>sum+v.price,0)/workers.length;
         const take=round(Math.min(budget,j.work-j.progress,price>0?Math.floor(100*frame.pool.local/price)/100:budget));
         if(take<=0)continue;
@@ -430,8 +431,7 @@ function ratio(value:number):Ratio {
 }
 const times=(a:Ratio,b:Ratio):Ratio=>({n:a.n*b.n,d:a.d*b.d});
 const plus=(a:Ratio,b:Ratio):Ratio=>({n:a.n*b.d+b.n*a.d,d:a.d*b.d});
-function demoOutput(c:Content,j:WorkItem,v:Version,factors:number[],rhythm:number[]):number {
-    const weights=c.commissions.find(t=>t.id===j.template)!.weights;
+function demoOutput(weights:Weights,v:Version,factors:number[],rhythm:number[]):number {
     let score=ratio(0);
     for(const [key,w] of Object.entries(weights)){
         score=plus(score,times(ratio(w),ratio(v.skills[key as keyof Version['skills']])));

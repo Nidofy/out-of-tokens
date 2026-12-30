@@ -62,9 +62,9 @@ export async function continueImport(c,game){
     }
     const log=await game.exportSave(),bytes=new TextEncoder().encode(log).length;
     if(bytes>8000000)throw Error('CONTINUATION_TOO_LARGE');
-    const inherited=JSON.parse(log).baseSnapshot.v2;
-    const sourceHash=await hashBrowser(inherited.fullState??inherited.sourceArchive);
-    if(sourceHash!==inherited.sourceStateHash)throw Error('CONTINUATION_SOURCE_DRIFT');
+    const original=JSON.parse(log).baseSnapshot.v2;
+    const sourceHash=await hashBrowser(original.fullState??original.sourceArchive);
+    if(sourceHash!==original.sourceStateHash)throw Error('CONTINUATION_SOURCE_DRIFT');
     const copy=new GameSession(c,730003);
     await copy.importSave(log);
     const after=copy.getExperienceView().receipts;

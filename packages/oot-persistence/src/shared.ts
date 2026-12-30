@@ -46,7 +46,28 @@ export interface MigrationSnapshot {
 function jsonText(s:string){
     return !/[^\w .:@/-]/.test(s)?'"'+s+'"':JSON.stringify(s);
 }
+// A single save contains thousands of ledger, resource and job records.
+// Reuse sorted, escaped field names only for identical own-key sequences.
+// Values are always serialized afresh. No data survives a hash operation.
+interface RecordFormat {keys:string[];ordered:string[];prefix:string[]}
+function fields(record:Record<string,unknown>,formats:RecordFormat[]):RecordFormat{
+    const keys=Object.keys(record);
+    const slot=(keys.length*17+(keys[0]?.charCodeAt(0)??0))&127;
+    const found=formats[slot];
+    if(found&&found.keys.length===keys.length){
+        let i=0;
+        while(i<keys.length&&keys[i]===found.keys[i])i++;
+        if(i===keys.length)return found;
+    }
+    const ordered=keys.slice().sort();
+    const format={keys,ordered,prefix:ordered.map(k=>jsonText(k)+':')};
+    if(keys.length<=64)formats[slot]=format;
+    return format;
+}
 export function stable(value: unknown): string {
+    return serialize(value,[]);
+}
+function serialize(value:unknown,formats:RecordFormat[]):string {
     if(value===null)return 'null';
     if(typeof value==='string')return jsonText(value);
     if(typeof value==='number')return Number.isFinite(value)?String(value):'null';
@@ -56,16 +77,17 @@ export function stable(value: unknown): string {
         let out='[';
         for(let i=0;i<value.length;i++){
             if(i)out+=',';
-            out+=value[i]===undefined?'null':stable(value[i]);
+            out+=value[i]===undefined?'null':serialize(value[i],formats);
         }
         return out+']';
     }
     const record=value as Record<string,unknown>;
     let out='{',comma='';
-    for(const k of Object.keys(record).sort()){
-        const child=record[k];
+    const {ordered,prefix}=fields(record,formats);
+    for(let i=0;i<ordered.length;i++){
+        const child=record[ordered[i]!];
         if(child===undefined)continue;
-        out+=comma+jsonText(k)+':'+stable(child);
+        out+=comma+prefix[i]!+serialize(child,formats);
         comma=',';
     }
     return out+'}';
