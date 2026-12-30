@@ -1,3 +1,4 @@
+import {livingSchema,storySchema,exactRecord,stages} from './narrative.js';
 import {z} from 'zod';
 import type {CharacterBarkSet,Content,Families,Version} from 'oot-core';
 
@@ -65,4 +66,71 @@ export function addFamilies(c:Content,input:unknown):Families{
     p.office!.computerVersions=[...p.office!.computerVersions.map(rename),'opus.55','opus.56'];
     if(p.office!.computerVersions.some(id=>!c.versions.some(v=>v.id===id)))throw Error('INVALID_FAMILY');
     return {familyId,teachers:data.teachers,rename:data.rename};
+}
+
+// Both the Node loader and the bundled browser entry pass through this boundary.
+// The writing brief used 42 for bond-2. The game unlocks it at the shared stage 40.
+const bondChoice=storySchema.shape.choices.element.extend({
+    affinity:z.int().min(3).max(5),mood:z.int().min(2).max(6),research:z.int().min(0).max(2)
+});
+const bond=storySchema.extend({
+    affinity:z.union([z.literal(40),z.literal(42),z.literal(65),z.literal(85)]),
+    choices:z.array(bondChoice).length(2)
+});
+const bonuses={
+    efficiency:[.07,.10],quality:[4,5],clarify:[.10,.12],energySave:[2,2],defectGuard:[1,1]
+} as const;
+const duo=livingSchema.shape.duos.element.refine(d=>{
+    const [a,b]=d.actors,[low,high]=bonuses[d.bonus.kind];
+    return a<b&&d.id===a+'-'+b&&d.banter.every(m=>d.actors.includes(m.speaker))&&
+        d.bonus.value>=low&&d.bonus.value<=high;
+},'Invalid sister duo');
+const thread=livingSchema.shape.threads.element;
+export const sistersSoulPackSchema=z.strictObject({
+    extraStories:z.array(bond).length(42),
+    barks:z.record(word,livingSchema.shape.barks.valueType.extend({stage:exactRecord(stages,z.tuple([line,line]))})),
+    duos:z.array(duo).length(14),
+    threads:z.array(thread.extend({messages:thread.shape.messages.min(3)})).length(16)
+});
+export type SistersSoulPack=z.input<typeof sistersSoulPackSchema>;
+
+/** Merge into an already expanded catalog. Check every reference before mutating it. */
+export function applySistersSoulPack(c:Content,input:unknown):Content {
+    const p=c.campaign,l=p?.living,ids=p?.families?.familyId;
+    if(!l||!ids||!p?.stories)throw Error('INVALID_SISTERS_BASE');
+    const sisters=Object.keys(ids).filter(actor=>actor!==ids[actor]);
+    const pack=sistersSoulPackSchema.parse(input);
+    if(sisters.length!==14||Object.keys(pack.barks).length!==14||
+        sisters.some(actor=>!Object.hasOwn(pack.barks,actor)||!Object.hasOwn(l.barks,actor)||
+            !p.stories!.some(s=>s.id===actor+'-bond-1'&&s.character===actor&&s.affinity===20)))
+        throw Error('INVALID_SISTERS_ROSTER');
+    const used=new Set([...p.stories,...l.gifts,...l.duos,...l.threads,...l.clients].map(x=>x.id));
+    for(const {id} of [...pack.extraStories,...pack.duos,...pack.threads]){
+        if(used.has(id))throw Error('DUPLICATE_SOUL_ID');
+        used.add(id);
+    }
+    const stories=new Map(pack.extraStories.map(story=>[story.id,story]));
+    const ordered=sisters.flatMap(actor=>[40,65,85].map((affinity,i)=>{
+        const story=stories.get(actor+'-bond-'+(i+2));
+        if(!story||story.character!==actor||(story.affinity!==affinity&&!(i===0&&story.affinity===42)))
+            throw Error('INVALID_SISTERS_BOND');
+        return {...story,affinity};
+    }));
+    const known=(actor:string)=>Object.hasOwn(ids,actor);
+    const pairs=new Set(l.duos.map(x=>x.actors.join('-')));
+    if(pack.duos.some(d=>!d.actors.every(known)||pairs.has(d.id))||
+        sisters.some(actor=>!pack.duos.some(d=>d.actors.includes(actor))))throw Error('INVALID_SISTERS_DUO');
+    for(const t of pack.threads){
+        if(!t.messages.every(m=>known(m.speaker))||!t.replies.every(r=>known(r.targetActor))||
+            (t.trigger.kind==='recruit'&&!p.recruits.some(r=>r.character===t.trigger.value)))
+            throw Error('INVALID_SISTERS_THREAD');
+    }
+    Object.assign(l.barks,pack.barks);
+    p.stories.push(...ordered);
+    for(const d of pack.duos){
+        const {kind,value,mode,category}=d.bonus;
+        l.duos.push({...d,bonus:{kind,value,...(mode?{mode}:{}),...(category?{category}:{})}});
+    }
+    l.threads.push(...pack.threads);
+    return c;
 }

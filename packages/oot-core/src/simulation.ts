@@ -530,7 +530,7 @@ function step(original: State, input: unknown, c: Content, ownership:'borrowed'|
             else if (cmd.type === 'clarify') {
                 const a = prepareClarification(s, c, cmd);
                 creditWork(s,a.id);assist(s,c,a.id);
-                if((c.campaign?.maxChapter??0)<2 || clarifyRoll(s)<clarifyChance(s,c,a)){const requirement=t.requirements?.[j.revealed ?? 0];j.work+=requirement?.work ?? 0;j.revealed=(j.revealed ?? 0)+1;j.hidden=Math.max(0,j.hidden-1);if(s.campaign?.studio)s.campaign.relations[a.id]!.xp+=4;events.push({type:'Clarified',message:requirement?.label ?? '揭示一条隐藏要求'});}else{
+                if((c.campaign?.maxChapter??0)<2 || clarifyRoll(s)<clarifyChance(s,c,a,undefined,undefined,t.category)){const requirement=t.requirements?.[j.revealed ?? 0];j.work+=requirement?.work ?? 0;j.revealed=(j.revealed ?? 0)+1;j.hidden=Math.max(0,j.hidden-1);if(s.campaign?.studio)s.campaign.relations[a.id]!.xp+=4;events.push({type:'Clarified',message:requirement?.label ?? '揭示一条隐藏要求'});}else{
                     if(a.id==='claude_haiku'&&teacher(s,a.id)&&!j.haikuRefund){
                         a.energy=clamp(a.energy+5);j.haikuRefund=true;
                     }
@@ -642,6 +642,8 @@ export function getViewModel(s: State, c: Content, directory:'all'|'active'='all
     if(plan)possibleStops.push(...plan.stops.map(r=>r.character));
     else for(const j of s.jobs.filter(j=>j.status==='working'))for(const m of estimateResources(s,c,j).members){if(m.mode==='cloud'){if(cloudBudget<m.cost)possibleStops.push(m.character);else cloudBudget-=m.cost;}else{if(localBudget<m.cost)possibleStops.push(m.character);else localBudget-=m.cost;}}
     const card = s.pending ? c.events.find(e => e.id === s.pending!.card) : null;
+    const categoryClarify=s.campaign?.duos?.length&&c.campaign?.living?.duos.some(d=>
+        d.bonus.kind==='clarify'&&d.bonus.category&&s.campaign!.duos!.includes(d.id));
     return {
         ...chapterOffers(s,c),
         living:livingView(s,c), office:officeView(s,c), projects:projectViews(s,c), chapterGoal:chapterGoal(s,c), possibleStops,
@@ -664,6 +666,8 @@ export function getViewModel(s: State, c: Content, directory:'all'|'active'='all
             // An unaccepted ordinary board post has no private agreement in a legacy campaign.
             const j:Job=source.status==='posted'&&!c.campaign?.city?.rules&&!source.id.startsWith('job:')?publicJob(source):source;
             const t = c.commissions.find(t => t.id === j.template)!; return { ...publicJob(j),
+            ...(categoryClarify&&j.hidden?{clarifyByActor:Object.fromEntries(s.actors.map(a=>
+                [a.id,clarifyChance(s,c,a,undefined,undefined,t.category)]))}:{}),
             handover:j.handover?handoverCard(s,c,j):null,
             proposals:(t.proposals??[]).map(p=>{const target=c.commissions.find(x=>x.id===p.template)!;return {id:p.id, label:p.label, labelEn:p.labelEn, template:p.template, work:target.workload+(target.requirements??[]).reduce((n,r)=>n+r.work,0),pass:target.qualityLines?.[0]??60,phases:target.phases??1,reward:round(target.reward*balance(c).rewardScale),workSlots:target.workSlots};}), title: t.title, titleEn: t.titleEn ?? t.title, description: t.description, descriptionEn: t.descriptionEn ?? t.description,
             revealedRequirements: (j.originalTemplate?c.commissions.find(x=>x.id===j.originalTemplate)?.requirements??[]:(t.requirements ?? []).slice(0,j.revealed ?? 0)).map(({label,labelEn,work})=>({label,labelEn,work})), weights: publicSkills(t.weights), reward: j.cityTerms ? effectiveTerms(j,j.status==='delivered'?j.phase-1:j.phase,c)!.feeCents/100 : round(t.reward * (j.rewardFactor??1) * balance(c).rewardScale), delivery: t.delivery, phases: j.cityTerms?.phases.length ?? t.phases ?? 1, workSlots: j.handover?.kind==='legacy'?j.handover.workSlots:j.cityTerms ? j.duration/2 : t.workSlots, clarity: t.clarity, ...assessmentOf(j,t), resourceEstimate: estimateResources(s,c,j,false,plan), settlement: settlement(s,c,j), overdue: active(j) && s.absoluteSlot > j.deadline,

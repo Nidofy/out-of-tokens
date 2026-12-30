@@ -1,6 +1,6 @@
 import {arenaRules} from './arena.js';
 import {addOrigins} from './origins.js';
-import {addFamilies} from './families.js';
+import {addFamilies,applySistersSoulPack} from './families.js';
 import {z} from 'zod';
 import type {Content, Template} from 'oot-core';
 import {validateContent} from './browser.js';
@@ -57,9 +57,23 @@ function negotiate(c:Content, [id,focus,en]:[string,string,string]){
     }
 }
 
+// Vite replaces the literal eager glob with an empty object before the content
+// branch lands. In unbundled Node, index.ts supplies the optional JSON instead.
+declare global {
+    interface ImportMeta {
+        glob(path:string,options:{eager:true;import:'default'}):Record<string,unknown>;
+    }
+}
+function bundledSoul():unknown {
+    if(!(import.meta as ImportMeta & {env?:unknown}).env)return undefined;
+    const files=import.meta.glob('../../../content/campaign/m8-sisters-soul.json',{eager:true,import:'default'});
+    return Object.values(files)[0];
+}
+
 // Re-validate the entire expanded campaign including cross-references. The city
 // graph has already passed its independent schema and retains its own identity.
-export function withExpansion(base:Content,input:unknown,studio:unknown,handover:unknown,families:unknown,origins:unknown,arena:unknown):Content {
+export function withExpansion(base:Content,input:unknown,studio:unknown,handover:unknown,families:unknown,origins:unknown,arena:unknown,...optional:[]|[soul:unknown]):Content {
+    const soul=optional.length?optional[0]:bundledSoul();
     const data=activation.parse(input);
     if(base.version!=='office-2-city-v5.1'||!base.campaign?.city?.rules)throw Error('INVALID_EXPANSION_BASE');
     const c=structuredClone(base),p=c.campaign!,city=p.city!;
@@ -96,5 +110,5 @@ export function withExpansion(base:Content,input:unknown,studio:unknown,handover
     validated.campaign!.expansion=true;
     addOrigins(validated,origins);
     validated.campaign!.arena=arenaRules(arena);
-    return validated;
+    return soul===undefined?validated:applySistersSoulPack(validated,soul);
 }

@@ -233,12 +233,24 @@ export function applyCampaign(s: State, c: Content, cmd: Extract<Command, { type
 }
 
 export const clarifyChance=(s:State,c:Content,a:Actor,recall=effectiveVersion(s,c,a).skills.recall,
-    corner=s.campaign?.studio&&combos(s.campaign.office!.items,s.campaign.chapter).brainstorm)=>{
+    corner=s.campaign?.studio&&combos(s.campaign.office!.items,s.campaign.chapter).brainstorm,
+    category?:DuoDef['bonus']['category'])=>{
     const base=Math.min(.95,.35+.04*recall+(owns(s,'analyst')?.15:0));
     const chance=Math.min(1,base+(helper(s,c,a.id)?.10:0)+(a.id==='claude_haiku'&&teacher(s,a.id)?.15:0)+(corner?.05:0)+(equipped(s,a.id)==='qoder'?.1:0));
-    if(!s.campaign?.duos?.includes('qwen-kimi') || !['qwen','kimi'].includes(a.id))return chance;
-    const q=s.actors.find(a=>a.id==='qwen'),k=s.actors.find(a=>a.id==='kimi');
-    return q&&k&&actorScene(s,q)!=='expedition'&&actorScene(s,q)===actorScene(s,k)?Math.min(1,chance+.12):chance;
+    if(!s.campaign?.duos?.length)return chance;
+    let added=0;
+    for(const d of c.campaign?.living?.duos??[]){
+        if(d.bonus.kind!=='clarify'||!d.actors.includes(a.id)||!s.campaign.duos.includes(d.id))continue;
+        const {mode,category:filter}=d.bonus;
+        if(filter&&filter!==category)continue;
+        const partner=s.actors.find(b=>b.id!==a.id&&d.actors.includes(b.id));
+        if(!partner||actorScene(s,a)==='expedition'||actorScene(s,a)!==actorScene(s,partner))continue;
+        // Clarification precedes assignment. A deployment filter requires
+        // both current versions to support it, without booking either actor.
+        if(mode&&![a,partner].every(b=>effectiveVersion(s,c,b).modes.includes(mode)))continue;
+        added+=d.bonus.value;
+    }
+    return Math.min(1,chance+added);
 };
 export function clarifyRoll(s:State):number {let x=s.campaign!.clarifyRng;x^=x<<13;x^=x>>>17;x^=x<<5;s.campaign!.clarifyRng=x>>>0;return(x>>>0)/4294967296;}
 export const needsFactor=(s:State,id:string)=>{const r=s.campaign?.relations[id];return r&&s.campaign&&r.hunger>=70?.85:1;};
