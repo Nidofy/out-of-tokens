@@ -27,13 +27,17 @@ import { TacticalDrawer } from '../web/src/tactical-drawer.js';
 import { HudBar } from '../web/src/hud-bar.js';
 import { CommissionLog } from '../web/src/commission-log.js';
 import { CommissionWorkbench } from '../web/src/commission-workbench.js';
-import { HandoverPanel } from '../web/src/handover-panel.js';
+import { HandoverPanel, RoutePicker } from '../web/src/handover-panel.js';
+import { IncidentCard } from '../web/src/m7-notes.js';
+import { ProjectPanel } from '../web/src/project-panel.js';
+import { Pawn, CutIn } from '../web/src/appearance-strip.js';
+import { Token as ArenaToken, portrait as resolveArenaPortrait } from '../web/src/arena/look.js';
 import { CityDesk } from '../web/src/city-desk.js';
 import { QuoteControls } from '../web/src/city-quote.js';
-import { StaffPanel } from '../web/src/staff-panel.js';
+import { StaffPanel, computeDutyRosterPreset } from '../web/src/staff-panel.js';
 import { StudioPlanner } from '../web/src/studio-planner.js';
 import { StudioHub } from '../web/src/studio-hub.js';
-import { SquadSlotsGrid } from '../web/src/squad-slots.js';
+import { SquadSlotsGrid, computeAutoPickSquadDraft } from '../web/src/squad-slots.js';
 import { GameNumeral, WaxStarBurst } from '../web/src/game-numerals.js';
 import { PartnerProfile } from '../web/src/partner-profile.js';
 import { OfficeEditor } from '../web/src/office-editor.js';
@@ -46,7 +50,12 @@ import { hasIconPath } from '../web/src/icons.js';
 import { QualitySealSvg } from '../web/src/ornaments.js';
 import { QualityForecastBar } from '../web/src/quality-forecast-bar.js';
 import { MetroPanorama, resolveMetroScoutChibiArt } from '../web/src/metro-panorama.js';
-import { SILICON_METRO_MAP_PINS, resolveSiliconMetroBackdropArt } from '../web/src/art/story-expansion-resolver.js';
+import {
+ SILICON_METRO_MAP_PINS,
+ resolveCommissionOutcomeSlot,
+ resolveExperienceOrExpansionArt,
+ resolveSiliconMetroBackdropArt
+} from '../web/src/art/story-expansion-resolver.js';
 import { NegotiationTheater } from '../web/src/negotiation-theater.js';
 import {
  MANGA_SCRIPTS,
@@ -66,12 +75,40 @@ import {
  shouldRevealWalkerNameplate
 } from '../web/src/office-scene.js';
 import type { SceneWalkerSpawnState } from '../web/src/office-scene.js';
-import { BUST_CROP_BY_KEY, resolveBustCrop } from '../web/src/art/bust-crops.js';
+import { BUST_CROP_BY_KEY, resolveBustCrop, resolveBustCropStyle } from '../web/src/art/bust-crops.js';
 import {
  CharacterStageActor,
+ computeRenderedImageContentBoxForLayout,
  getRegisteredStageRigDrivers,
+ registerDefaultStageMeshDriver,
  registerStageRigDriver
 } from '../web/src/art/character-stage-actor.js';
+import {
+ STAGE_MESH_RIG_KEYS,
+ createInitialMeshKinematicState,
+ evaluateLayerMeshVertex,
+ mountStageMeshController,
+ normalizeStageMeshRigSpec,
+ resetStageMeshCachesForTest,
+ resolveCandidateMeshRigKey,
+ resolveStageMeshAccessoryTransform,
+ setStageMeshImageLoaderForTest,
+ stepStageMeshKinematics
+} from '../web/src/art/stage-mesh-driver.js';
+import {
+ resolveAppearanceSpecByLook,
+ rigId,
+ warmRigId
+} from '../web/src/art/appearance.js';
+import {
+ resolveAvatarArt,
+ resolveCharacterStageArt
+} from '../web/src/art/portrait-resolver.js';
+import { resolveActorChibiRigTarget } from '../web/src/art/chibi-loader.js';
+import {
+ resolveEraAwareFurnitureLayerUrl,
+ resolveFurniturePreviewUrl
+} from '../web/src/art/furniture-rig.js';
 import {
  AccessorySvgBadge,
  drawProceduralAccessoryPixi
@@ -80,11 +117,18 @@ import { DESK_TRINKETS, drawDeskTrinketPixi } from '../web/src/art/desk-trinkets
 import {
  isUi5AssetAvailable,
  loadUi5ArtCatalog,
- resolveUi5FacePatch
+ normalizeUi5Catalog,
+ resolveUi5AudioTrackUrl,
+ resolveUi5EraFurnitureArt,
+ resolveUi5FacePatch,
+ resolveUi5OutcomeArt,
+ setUi5CatalogForTest,
+ toUrl,
+ ui5CatalogAssetUrls
 } from '../web/src/art/ui5-art-loader.js';
-import { normalizeUi5Catalog, toUrl, ui5CatalogAssetUrls } from '../web/src/art/ui5-art-loader.js';
 import {
  OUTFIT_SERIES_IDS,
+ SHIPPED_ACADEMY_ACTORS,
  UNIVERSAL_ACCESSORY_IDS,
  UNIVERSAL_ACCESSORY_META,
  VINYL_TRACK_IDS,
@@ -96,6 +140,7 @@ import {
  isAccessoryUnlocked,
  isOutfitUnlocked,
  previewDeskSpatialSynergy,
+ resetUi5WardrobeOverlayForTest,
  resolveActorAccessory,
  resolveActorOutfitSeries,
  resolveEffectiveFurnitureEra,
@@ -113,8 +158,13 @@ import {
  deriveArenaClashFrames
 } from '../web/src/arena/live-clash.js';
 import {
+ BGM_CROSSFADE_SECONDS,
  BGM_TRACK_CATALOG,
- resolveContextualBgmTrack
+ peekBgmMixerState,
+ resetBgmForTest,
+ resolveContextualBgmTrack,
+ stopStudioBgm,
+ syncStudioBgm
 } from '../web/src/audio-bgm.js';
 import { VinylJukeboxModal } from '../web/src/vinyl-jukebox.js';
 import {
@@ -122,15 +172,19 @@ import {
  TitleScreenOverlay,
  shouldShowInitialTitleScreen
 } from '../web/src/title-screen.js';
-import { peekLastExportedShareCard } from '../web/src/share-card-exporter.js';
+import { peekLastExportedShareCard, resolveSharePosterAvatarArt } from '../web/src/share-card-exporter.js';
 import { formatAdvanceDisplay } from '../web/src/experience-adapter.js';
 import { getLivingCatalog, getLivingView } from '../web/src/living-adapter.js';
 import {
  appendPolaroidEntry,
  createMemoryUiStore,
+ filterValidLastTeamMembers,
  markCutsceneSeen,
+ readLastTeamByCategoryMap,
  readPolaroidAlbum,
- readSeenCutscenes
+ readSeenCutscenes,
+ resolveJobCrewCategoryKey,
+ writeLastTeamByCategory
 } from '../web/src/experience-ui-state.js';
 import { castIds } from '../web/src/studio-ui.js';
 
@@ -2399,5 +2453,1104 @@ describe('UI 5.0 Commercial Edition & Dual-Audit Regression Gates (VG-18 ~ VG-26
 
   const arenaCss = readFileSync(join(WEB_SRC_DIR, 'arena/arena.css'), 'utf8');
   expect(arenaCss).toContain('max(12px,');
+ });
+});
+
+describe('M8 (0.21.0) Plan B 2.5D Mesh Rig, 5-Surface Wardrobe, WebAudio .opus & 26-Member QoL Gates (VG-27 ~ VG-33)', () => {
+ const osEmojiRegex = /[\u{1F300}-\u{1FAFF}]|\uFE0F/u;
+
+ it('VG-27 (M8 Plan B): 4-character StageMeshDriver skeletal/soft-body kinematics, single-<img> contract, accessory bone follow, ?motion=still fallback & 320px fitting alignment', async () => {
+  registerDefaultStageMeshDriver();
+  expect(STAGE_MESH_RIG_KEYS).toEqual([
+   'bluewhale',
+   'gpt_astra_star',
+   'gemini_neon',
+   'claude_opus'
+  ]);
+  expect(getRegisteredStageRigDrivers()).toContain('spine-webgl');
+
+  // Candidate lock onto the exact 4 rigs (and null when wearing non-base outfits or on non-mesh actors)
+  expect(resolveCandidateMeshRigKey('bluewhale', 'bluewhale', 'base', 'base')).toBe('bluewhale');
+  expect(resolveCandidateMeshRigKey('gpt', 'gpt_astra_star', 'astra_star', 'base')).toBe('gpt_astra_star');
+  expect(resolveCandidateMeshRigKey('gpt', 'gpt', 'astra_dragon', 'base')).toBeNull();
+  expect(resolveCandidateMeshRigKey('gemini_neon', 'gemini_neon', 'base', 'base')).toBe('gemini_neon');
+  expect(resolveCandidateMeshRigKey('claude_opus', 'claude_opus', 'base', 'base')).toBe('claude_opus');
+  expect(resolveCandidateMeshRigKey('bluewhale', 'bluewhale_career_pro', 'career_pro', 'base')).toBeNull();
+  expect(resolveCandidateMeshRigKey('qwen', 'qwen', 'base', 'base')).toBeNull();
+
+  // Catalog normalization supports both top-level `meshRigs / audio / outcomes` and `assets[]` entries
+  const normalizedMock = normalizeUi5Catalog({
+   schemaVersion: 1,
+   meshRigs: {
+    bluewhale: {
+     rigJson: 'ui5/mesh-rigs/bluewhale/mesh-rig.json',
+     parts: {
+      torso: 'ui5/mesh-rigs/bluewhale/torso.webp',
+      head: 'ui5/mesh-rigs/bluewhale/head_face_base.webp'
+     }
+    }
+   },
+   audio: {
+    daylight_lofi: 'ui5/audio/daylight_lofi.opus'
+   },
+   outcomes: {
+    'outcome-m8-clinic': 'ui5/outcomes/outcome-m8-clinic.webp'
+   },
+   assets: [
+    {
+     id: 'mesh-rigs/gemini_neon/mesh-rig.json',
+     file: 'ui5/mesh-rigs/gemini_neon/mesh-rig.json',
+     category: 'mesh-rig',
+     rigId: 'gemini_neon',
+     bytes: 512
+    },
+    {
+     id: 'mesh-rigs/gemini_neon/hair_front.webp',
+     file: 'ui5/mesh-rigs/gemini_neon/hair_front.webp',
+     category: 'mesh-rig',
+     rigId: 'gemini_neon',
+     layer: 'hair_front',
+     bytes: 4096
+    },
+    {
+     id: 'audio/jade_canal.opus',
+     file: 'ui5/audio/jade_canal.opus',
+     category: 'audio',
+     kind: 'jade_canal',
+     bytes: 12000
+    },
+    {
+     id: 'outcomes/outcome-project-winter-grid.webp',
+     file: 'ui5/outcomes/outcome-project-winter-grid.webp',
+     category: 'outcome',
+     bytes: 8192
+    }
+   ]
+  });
+  expect(normalizedMock.meshRigs?.bluewhale?.rigJson).toBe('ui5/mesh-rigs/bluewhale/mesh-rig.json');
+  expect(normalizedMock.meshRigs?.gemini_neon?.parts?.hair_front).toBe(
+   'ui5/mesh-rigs/gemini_neon/hair_front.webp'
+  );
+  expect(normalizedMock.audio?.daylight_lofi).toBe('ui5/audio/daylight_lofi.opus');
+  expect(normalizedMock.audio?.jade_canal).toBe('ui5/audio/jade_canal.opus');
+  expect(normalizedMock.outcomes?.['outcome-m8-clinic']).toBe('ui5/outcomes/outcome-m8-clinic.webp');
+  expect(normalizedMock.outcomes?.['outcome-project-winter-grid']).toBe(
+   'ui5/outcomes/outcome-project-winter-grid.webp'
+  );
+
+  // Skeletal & soft-body kinematics: 0.36Hz chest breathing, ±4° head clamp, 2nd-order hair spring, 3.2..5.6s blink, lip-sync & accessory tracking
+  for (const rigKey of STAGE_MESH_RIG_KEYS) {
+   const spec = normalizeStageMeshRigSpec(rigKey, { schemaVersion: 1, rigKey, canvas: [768, 1024] });
+   const kState = createInitialMeshKinematicState(rigKey, 'neutral');
+   expect(kState.nextBlinkPeriodSec).toBeGreaterThanOrEqual(3.2);
+   expect(kState.nextBlinkPeriodSec).toBeLessThanOrEqual(5.6);
+
+   // Quarter-cycle of 0.36Hz (~0.694s) reaches peak chest inhalation
+   let pose = stepStageMeshKinematics(kState, 0);
+   const baseAccTop = resolveStageMeshAccessoryTransform(spec, pose, 'headTop');
+   const baseAccFace = resolveStageMeshAccessoryTransform(spec, pose, 'faceCenter');
+   for (let i = 0; i < 14; i++) pose = stepStageMeshKinematics(kState, 0.05);
+   expect(Math.abs(pose.chestDy)).toBeGreaterThan(2.5);
+   expect(pose.chestScaleY).toBeGreaterThan(1.004);
+
+   // Full pointer deflection (+1, -0.5) turns head smoothly within ±4° and excites 2nd-order damped hair springs
+   kState.pointerTargetX = 1;
+   kState.pointerTargetY = -0.5;
+   kState.speechRemainingSec = 0.45;
+   for (let i = 0; i < 8; i++) pose = stepStageMeshKinematics(kState, 0.03);
+   const headDeg = (pose.headRotRad * 180) / Math.PI;
+   expect(Math.abs(headDeg)).toBeLessThanOrEqual(5.3); // ±4° gaze + small speech nod
+   expect(headDeg).toBeGreaterThan(2.2);
+   expect(pose.mouthOpen).toBeGreaterThan(0.2);
+   expect(Math.abs(pose.hairFrontDispX)).toBeGreaterThan(0.05);
+   expect(Math.abs(pose.hairBackDispX)).toBeGreaterThan(0.05);
+
+   // Universal accessories on headTop & faceCenter follow head translation and rotation
+   const turnedAccTop = resolveStageMeshAccessoryTransform(spec, pose, 'headTop');
+   const turnedAccFace = resolveStageMeshAccessoryTransform(spec, pose, 'faceCenter');
+   expect(turnedAccTop.rotDeg).toBeCloseTo(headDeg, 2);
+   expect(turnedAccFace.leftPct).not.toBeCloseTo(baseAccFace.leftPct, 2);
+   expect(turnedAccTop.topPct).not.toBeCloseTo(baseAccTop.topPct, 2);
+
+   // Soft-body hair mesh tip deforms relative to hair root
+   const hairLayer = spec.layers.find(l => l.role === 'hair_front')!;
+   const rootPt = evaluateLayerMeshVertex(spec, hairLayer, pose, 0.5, 0);
+   const tipPt = evaluateLayerMeshVertex(spec, hairLayer, pose, 0.5, 1);
+   expect(tipPt[0] - rootPt[0]).not.toBe(0);
+
+   // Advance into blink window and verify smooth eyelid closure
+   const remToBlink = Math.max(0.01, kState.nextBlinkPeriodSec - kState.blinkTimerSec + 0.08);
+   let rem = remToBlink;
+   while (rem > 0) {
+    const step = Math.min(0.08, rem);
+    pose = stepStageMeshKinematics(kState, step);
+    rem -= step;
+   }
+   expect(pose.eyelidAlpha).toBeGreaterThan(0.5);
+  }
+
+  // Controller mount & canvas 2D strip-warp render across all 4 rigs + accessory callback + fallback when uncached
+  const gGlobal = globalThis as Record<string, unknown>;
+  const prevFetch = gGlobal.fetch;
+  const prevDoc = gGlobal.document;
+  const prevWin = gGlobal.window;
+  let drawImageCalls = 0;
+  const mountedCanvases: unknown[] = [];
+
+  try {
+   const mockMeshRigs = Object.fromEntries(
+    STAGE_MESH_RIG_KEYS.map(rk => [
+     rk,
+     {
+      rigJson: `ui5/mesh-rigs/${rk}/mesh-rig.json`,
+      parts: {
+       hair_back: `ui5/mesh-rigs/${rk}/hair_back.webp`,
+       torso: `ui5/mesh-rigs/${rk}/torso.webp`,
+       prop_float: `ui5/mesh-rigs/${rk}/prop_float.webp`,
+       head_face_base: `ui5/mesh-rigs/${rk}/head_face_base.webp`,
+       eye_iris: `ui5/mesh-rigs/${rk}/eye_iris.webp`,
+       eyelid_blink: `ui5/mesh-rigs/${rk}/eyelid_blink.webp`,
+       mouth_open: `ui5/mesh-rigs/${rk}/mouth_open.webp`,
+       hair_front: `ui5/mesh-rigs/${rk}/hair_front.webp`
+      }
+     }
+    ])
+   );
+   setUi5CatalogForTest({ schemaVersion: 1, meshRigs: mockMeshRigs });
+   setStageMeshImageLoaderForTest(async () => ({
+    image: {} as CanvasImageSource,
+    width: 256,
+    height: 256
+   }));
+   gGlobal.fetch = async (url: string) => ({
+    ok: true,
+    json: async () => ({
+     schemaVersion: 1,
+     rigKey: /mesh-rigs\/([^/]+)\//.exec(String(url))?.[1] ?? 'bluewhale',
+     canvas: [768, 1024]
+    })
+   });
+   const fakeCtx2d = {
+    clearRect: () => {},
+    save: () => {},
+    restore: () => {},
+    scale: () => {},
+    transform: () => {},
+    drawImage: () => {
+     drawImageCalls += 1;
+    },
+    globalAlpha: 1
+   };
+   const makeHost = () => ({
+    children: [] as unknown[],
+    appendChild(child: unknown) {
+     this.children.push(child);
+     mountedCanvases.push(child);
+     return child;
+    }
+   });
+   gGlobal.document = {
+    createElement: (tag: string) => ({
+     tagName: tag.toUpperCase(),
+     className: '',
+     width: 0,
+     height: 0,
+     dataset: {} as Record<string, string>,
+     setAttribute(k: string, v: string) {
+      if (k.startsWith('data-')) this.dataset[k.slice(5)] = v;
+     },
+     getContext: (kind: string) => (kind === '2d' ? fakeCtx2d : null),
+     remove() {}
+    })
+   };
+   gGlobal.window = {
+    devicePixelRatio: 1,
+    requestAnimationFrame: () => 1,
+    cancelAnimationFrame: () => {}
+   };
+
+   for (const rk of STAGE_MESH_RIG_KEYS) {
+    const host = makeHost();
+    let readyFired = false;
+    let lastAccRot = 0;
+    const ctrl = mountStageMeshController(host as unknown as HTMLElement, rk, 'happy', {
+     onReady: () => {
+      readyFired = true;
+     },
+     onFrameAccessory: resolveAnchor => {
+      lastAccRot = resolveAnchor('faceCenter').rotDeg;
+     }
+    });
+    await new Promise(r => setTimeout(r, 15));
+    expect(readyFired, `Mesh controller failed to mount for ${rk}`).toBe(true);
+    expect(ctrl?.isReady()).toBe(true);
+    expect(host.children).toHaveLength(1);
+    ctrl!.setPointerNormalized(0.85, -0.25);
+    ctrl!.triggerSpeech(3);
+    ctrl!.stepFrameForTest(0.04);
+    expect(Math.abs(lastAccRot)).toBeGreaterThan(0.2);
+    ctrl!.destroy();
+   }
+   expect(mountedCanvases).toHaveLength(4);
+   expect(drawImageCalls).toBeGreaterThan(40);
+
+   // Uncached asset guard: if a mesh texture is missing, falls back cleanly with 0 canvas mount
+   setUi5CatalogForTest(
+    { schemaVersion: 1, meshRigs: mockMeshRigs },
+    url => !url.includes('hair_front.webp')
+   );
+   resetStageMeshCachesForTest();
+   const fallbackHost = makeHost();
+   let fallbackFired = false;
+   const fbCtrl = mountStageMeshController(
+    fallbackHost as unknown as HTMLElement,
+    'bluewhale',
+    'neutral',
+    {
+     onFallback: () => {
+      fallbackFired = true;
+     }
+    }
+   );
+   await new Promise(r => setTimeout(r, 15));
+   expect(fallbackFired).toBe(true);
+   expect(fallbackHost.children).toHaveLength(0);
+   fbCtrl?.destroy();
+  } finally {
+   resetStageMeshCachesForTest();
+   setStageMeshImageLoaderForTest(null);
+   setUi5CatalogForTest(null);
+   if (prevFetch === undefined) delete gGlobal.fetch;
+   else gGlobal.fetch = prevFetch;
+   if (prevDoc === undefined) delete gGlobal.document;
+   else gGlobal.document = prevDoc;
+   if (prevWin === undefined) delete gGlobal.window;
+   else gGlobal.window = prevWin;
+  }
+
+  // Single-`<img>` DOM contract & `?motion=still` Plan A degradation on `CharacterStageActor`
+  const g = new GameSession(campaignContent(), 800027, 'vg-27-stage');
+  const viewWithGlasses = {
+   ...g.view,
+   wardrobe: g.view.wardrobe
+    ? {
+       ...g.view.wardrobe,
+       accessories: { ...g.view.wardrobe.accessories, bluewhale: 'acc_bluelight_glasses' as const }
+      }
+    : null
+  };
+  if (!viewWithGlasses.wardrobe) {
+   await dispatchWardrobeAccessory(viewWithGlasses, noopSend, 'bluewhale', 'acc_bluelight_glasses');
+  }
+  const stillActor = probeComponent(
+   CharacterStageActor,
+   {
+    view: viewWithGlasses,
+    characterId: 'bluewhale',
+    portraitSrc: './art/portraits/base/bluewhale.webp',
+    tier: 'base',
+    emotion: 'happy'
+   },
+   { search: '?motion=still' }
+  );
+  expect((stillActor.html.match(/<img\b/g) ?? []).length).toBe(1);
+  expect(stillActor.html).toContain('data-stage-driver="layered-25d"');
+  expect(stillActor.html).toContain('ui5-stage-fit-frame');
+  expect(stillActor.html).toContain('data-accessory-svg="acc_bluelight_glasses"');
+  expect(stillActor.html).not.toContain('ui5-stage-mesh-canvas');
+
+  // 320px portrait fitting-room coordinate alignment (`0.20.1` `fitting-320.jpg` fix)
+  const fittingBox = computeRenderedImageContentBoxForLayout({
+   imgWidth: 308,
+   imgHeight: 130,
+   naturalWidth: 768,
+   naturalHeight: 1024,
+   objectFit: 'contain',
+   objectPosition: '50% 0%'
+  });
+  expect(fittingBox).toEqual({
+   leftPx: 105.25,
+   topPx: 0,
+   widthPx: 97.5,
+   heightPx: 130
+  });
+  resetUi5WardrobeOverlayForTest();
+ });
+
+ it('VG-28: .opus WebAudio AudioBuffer decode cache, loop=true, 1.8s linearRampToValueAtTime crossfade & procedural synth fallback (zero <audio>/blob:)', async () => {
+  const bgmSrc = readFileSync(join(WEB_SRC_DIR, 'audio-bgm.ts'), 'utf8');
+  expect(bgmSrc).not.toContain('createObjectURL');
+  expect(bgmSrc).not.toContain('blob:');
+  expect(bgmSrc).not.toContain('new Audio(');
+  expect(bgmSrc).not.toMatch(/<audio\b/i);
+  expect(BGM_CROSSFADE_SECONDS).toBe(1.8);
+
+  const gGlobal = globalThis as Record<string, unknown>;
+  const prevWin = gGlobal.window;
+  const prevDoc = gGlobal.document;
+  const prevFetch = gGlobal.fetch;
+
+  const ramps: { value: number; endTime: number }[] = [];
+  const createdSources: { loop: boolean; buffer: unknown; started: boolean; stopped: boolean }[] = [];
+  const fetchCalls: string[] = [];
+
+  class FakeAudioParam {
+   value = 0;
+   cancelScheduledValues() {}
+   setValueAtTime(v: number) {
+    this.value = v;
+   }
+   setTargetAtTime(v: number) {
+    this.value = v;
+   }
+   linearRampToValueAtTime(v: number, endTime: number) {
+    this.value = v;
+    ramps.push({ value: Number(v.toFixed(4)), endTime: Number(endTime.toFixed(3)) });
+   }
+   exponentialRampToValueAtTime(v: number) {
+    this.value = v;
+   }
+  }
+
+  class FakeAudioContext {
+   state = 'running';
+   currentTime = 10;
+   destination = {};
+   resume() {
+    return Promise.resolve();
+   }
+   createGain() {
+    return {
+     gain: new FakeAudioParam(),
+     connect() {},
+     disconnect() {}
+    };
+   }
+   createOscillator() {
+    return {
+     type: 'sine',
+     frequency: new FakeAudioParam(),
+     connect() {},
+     start() {},
+     stop() {}
+    };
+   }
+   createBiquadFilter() {
+    return {
+     type: 'lowpass',
+     frequency: new FakeAudioParam(),
+     Q: new FakeAudioParam(),
+     connect() {}
+    };
+   }
+   createBufferSource() {
+    const node = {
+     loop: false,
+     buffer: null as unknown,
+     started: false,
+     stopped: false,
+     connect() {},
+     disconnect() {},
+     start() {
+      this.started = true;
+     },
+     stop() {
+      this.stopped = true;
+     }
+    };
+    createdSources.push(node);
+    return node;
+   }
+   async decodeAudioData(buf: ArrayBuffer) {
+    if (buf.byteLength === 0) throw new Error('CORRUPT_OPUS_STREAM');
+    return { duration: 48, sampleRate: 48000, length: 48 * 48000 };
+   }
+  }
+
+  try {
+   resetBgmForTest();
+   const storageMap = new Map<string, string>([
+    ['oot-audio-bgm', 'on'],
+    ['oot-audio-bgm-vol', '0.60']
+   ]);
+   gGlobal.document = {
+    hidden: false,
+    documentElement: { dataset: { motion: 'full' } }
+   };
+   gGlobal.window = {
+    location: { search: '' },
+    localStorage: {
+     getItem: (k: string) => storageMap.get(k) ?? null,
+     setItem: (k: string, v: string) => {
+      storageMap.set(k, v);
+     }
+    },
+    matchMedia: () => ({ matches: false }),
+    AudioContext: FakeAudioContext
+   };
+   gGlobal.fetch = async (url: string) => {
+    const u = String(url);
+    fetchCalls.push(u);
+    if (u.includes('midnight_rhodes.opus')) {
+     return { ok: true, arrayBuffer: async () => new ArrayBuffer(0) };
+    }
+    return { ok: true, arrayBuffer: async () => new ArrayBuffer(2048) };
+   };
+
+   const g = new GameSession(campaignContent(), 800028, 'vg-28-bgm');
+   const baseView = { ...g.view, absoluteSlot: 0, liquidCash: 1600, crisisSince: null, possibleStops: [] };
+
+   // 1. No `.opus` in catalog -> immediate procedural synth fallback
+   setUi5CatalogForTest({ schemaVersion: 1 });
+   syncStudioBgm({ view: baseView, preferredTrack: 'daylight_lofi' });
+   await new Promise(r => setTimeout(r, 15));
+   expect(peekBgmMixerState().playingTrack).toBe('daylight_lofi');
+   expect(peekBgmMixerState().activeMode).toBe('synth');
+
+   // 2. Enable `.opus` stems -> switch to `jade_canal`, decode once, loop=true, and execute 1.8s crossfade (`10 + 1.8 = 11.8s`)
+   stopStudioBgm();
+   ramps.length = 0;
+   setUi5CatalogForTest({
+    schemaVersion: 1,
+    audio: {
+     daylight_lofi: 'ui5/audio/daylight_lofi.opus',
+     jade_canal: 'ui5/audio/jade_canal.opus',
+     midnight_rhodes: 'ui5/audio/midnight_rhodes.opus'
+    }
+   });
+   expect(resolveUi5AudioTrackUrl('jade_canal')).toBe('./art/ui5/audio/jade_canal.opus');
+
+   syncStudioBgm({ view: baseView, preferredTrack: 'jade_canal' });
+   await new Promise(r => setTimeout(r, 25));
+   const snap1 = peekBgmMixerState();
+   expect(snap1.playingTrack).toBe('jade_canal');
+   expect(snap1.activeMode).toBe('opus');
+   expect(snap1.cachedStems).toContain('jade_canal');
+   expect(createdSources.at(-1)?.loop).toBe(true);
+   expect(createdSources.at(-1)?.started).toBe(true);
+   expect(ramps.some(r => r.endTime === 11.8 && r.value === 0)).toBe(true); // synth bus faded out over 1.8s
+   expect(ramps.some(r => r.endTime === 11.8 && r.value === 0.45)).toBe(true); // opus stem faded in over 1.8s
+
+   // 3. Switch `jade_canal` -> `daylight_lofi` -> back to `jade_canal`: AudioBuffer Map cache deduplicates fetch!
+   syncStudioBgm({ view: baseView, preferredTrack: 'daylight_lofi' });
+   await new Promise(r => setTimeout(r, 25));
+   expect(peekBgmMixerState().playingTrack).toBe('daylight_lofi');
+   expect(peekBgmMixerState().activeMode).toBe('opus');
+   const jadeFetchCountBefore = fetchCalls.filter(u => u.includes('jade_canal.opus')).length;
+   expect(jadeFetchCountBefore).toBe(1);
+
+   syncStudioBgm({ view: baseView, preferredTrack: 'jade_canal' });
+   await new Promise(r => setTimeout(r, 15));
+   expect(peekBgmMixerState().playingTrack).toBe('jade_canal');
+   expect(peekBgmMixerState().activeMode).toBe('opus');
+   expect(fetchCalls.filter(u => u.includes('jade_canal.opus')).length).toBe(1);
+
+   // 4. Corrupt / failing `.opus` decode (`midnight_rhodes`) -> 0 errors, seamless procedural synth continuity
+   syncStudioBgm({ view: baseView, preferredTrack: 'midnight_rhodes' });
+   await new Promise(r => setTimeout(r, 25));
+   expect(peekBgmMixerState().playingTrack).toBe('midnight_rhodes');
+   expect(peekBgmMixerState().activeMode).toBe('synth');
+  } finally {
+   resetBgmForTest();
+   setUi5CatalogForTest(null);
+   if (prevWin === undefined) delete gGlobal.window;
+   else gGlobal.window = prevWin;
+   if (prevDoc === undefined) delete gGlobal.document;
+   else gGlobal.document = prevDoc;
+   if (prevFetch === undefined) delete gGlobal.fetch;
+   else gGlobal.fetch = prevFetch;
+  }
+ });
+
+ it('VG-29: 9-scholar Academy roster & 5-surface outfitPortraits wiring (CharacterStageActor, Chibi rig, SquadSlotsGrid, Arena Pawn/CutIn & ShareCard poster) with 0-404 fallback', async () => {
+  expect([...SHIPPED_ACADEMY_ACTORS].sort()).toEqual([
+   'bluewhale',
+   'claude',
+   'gemini',
+   'glm',
+   'grok',
+   'kimi',
+   'minimax',
+   'qwen',
+   'seedance'
+  ]);
+
+  // All 9 Academy rigs have calibrated bust crops and safe non-crashing AppearanceSpec lookups
+  for (const scholar of SHIPPED_ACADEMY_ACTORS) {
+   expect(BUST_CROP_BY_KEY[`${scholar}_academy`]).toBeDefined();
+   const spec = resolveAppearanceSpecByLook(`${scholar}_academy`, scholar);
+   expect(spec.characterId).toBe(scholar);
+  }
+
+  const rawDiskCatalog = JSON.parse(
+   readFileSync(resolve(WEB_PUBLIC_DIR, 'art/ui5/catalog.json'), 'utf8')
+  );
+  try {
+   setUi5CatalogForTest({
+    ...rawDiskCatalog,
+    assets: [
+     ...rawDiskCatalog.assets,
+     {
+      id: 'academy-chibi/bluewhale/rig.json',
+      file: 'ui5/academy-chibi/bluewhale/rig.json',
+      category: 'rig',
+      series: 'academy',
+      characterId: 'bluewhale',
+      bytes: 420
+     }
+    ],
+    outfitPortraits: {
+     ...(rawDiskCatalog.outfitPortraits ?? {}),
+     bluewhale: {
+      ...(rawDiskCatalog.outfitPortraits?.bluewhale ?? {}),
+      academy: {
+       base: 'ui5/outfits/academy/bluewhale-portrait.webp',
+       avatar: 'ui5/outfits/academy/bluewhale-avatar.webp',
+       topper: 'ui5/outfits/academy/bluewhale-topper.webp',
+       rig: 'ui5/academy-chibi/bluewhale/rig.json',
+       avatarCropPx: [36, 30, 220, 214],
+       topperAnchorPx: [100, 32]
+      }
+     }
+    }
+   });
+
+   const g = new GameSession(campaignContent(), 800029, 'vg-29-outfits');
+   const withOutfit = (
+    actorId: string,
+    series: 'career_pro' | 'career_agi' | 'season_spring' | 'academy'
+   ) => ({
+    ...g.view,
+    wardrobe: g.view.wardrobe
+     ? {
+        ...g.view.wardrobe,
+        outfits: { ...g.view.wardrobe.outfits, [actorId]: series },
+        unlockedOutfits: {
+         ...g.view.wardrobe.unlockedOutfits,
+         [actorId]: ['base', 'academy', 'career_pro', 'career_agi', 'season_spring'] as const
+        }
+       }
+     : null
+   });
+   // `warmRigId` keeps SW WARM_MANIFEST restricted to canonical shipped warm packs
+   const proView = withOutfit('bluewhale', 'career_pro');
+   expect(rigId(proView, 'bluewhale')).toBe('bluewhale_career_pro');
+   expect(warmRigId(proView, 'bluewhale')).toBe('bluewhale');
+
+   // Surface 1: CharacterStageActor & portrait-resolver
+   const stageArt = resolveCharacterStageArt(rigId(proView, 'bluewhale'), { versionId: 'bluewhale.r1' });
+   expect(stageArt.src).toBe('./art/ui5/outfits/career_pro/bluewhale-portrait.webp');
+   const stageProbe = probeComponent(CharacterStageActor, {
+    view: proView,
+    characterId: 'bluewhale',
+    portraitSrc: './art/portraits/base/bluewhale.webp',
+    tier: 'base'
+   });
+   expect(stageProbe.html).toContain('./art/ui5/outfits/career_pro/bluewhale-portrait.webp');
+   expect(stageProbe.html).toContain('data-stage-outfit="career_pro"');
+
+   // Surface 2: Workshop / Silicon Metro 5-pose Chibi rig & scout idle frame
+   const chibiTarget = resolveActorChibiRigTarget(proView, 'bluewhale');
+   expect(chibiTarget.isOutfitOverride).toBe(true);
+   expect(chibiTarget.rigUrl).toBe('./art/ui5/outfits/career_pro/chibi/bluewhale/rig.json');
+   expect(chibiTarget.fallbackActorId).toBe('bluewhale');
+   expect(resolveMetroScoutChibiArt(proView, 'bluewhale')).toBe(
+    './art/ui5/outfits/career_pro/chibi/bluewhale/stand_3q.webp'
+   );
+
+   // Surface 3: SquadSlotsGrid break-frame bust standee & bottom enamel token
+   const job = proView.jobs[0]!;
+   const squadProbe = probeComponent(SquadSlotsGrid, {
+    view: proView,
+    job,
+    team: { bluewhale: { role: 'worker', mode: 'cloud' } },
+    maxSlots: 4,
+    english: false,
+    locked: false,
+    topSkills: [{ skill: 'code', pct: 60 }],
+    defaultModeFor: () => 'cloud',
+    onUpdateMember: () => {}
+   });
+   expect(squadProbe.html).toContain('./art/ui5/outfits/career_pro/bluewhale-portrait.webp');
+   expect(squadProbe.html).toContain('./art/ui5/outfits/career_pro/bluewhale-avatar.webp');
+   const outfitBustStyle = resolveBustCropStyle(
+    'bluewhale_career_pro',
+    'base',
+    './art/ui5/outfits/career_pro/bluewhale-portrait.webp'
+   );
+   expect(outfitBustStyle.objectPosition).toBe('50% 4%');
+
+   // Surface 4: Arena Pawn (dango avatar + topper) & CutIn / Arena look helpers
+   const pawnProbe = probeComponent(Pawn, { view: proView, id: 'bluewhale' });
+   expect(pawnProbe.html).toContain('./art/ui5/outfits/career_pro/bluewhale-avatar.webp');
+   expect(pawnProbe.html).toContain('./art/ui5/outfits/career_pro/toppers/bluewhale.webp');
+   const cutInProbe = probeComponent(CutIn, { view: proView, id: 'bluewhale' });
+   expect(cutInProbe.html).toContain('./art/ui5/outfits/career_pro/bluewhale-portrait.webp');
+   const arenaPlayer = { id: 'bluewhale', version: 'bluewhale.r1', look: 'bluewhale_career_pro', power: 50 };
+   expect(resolveArenaPortrait(arenaPlayer as never, proView)).toBe(
+    './art/ui5/outfits/career_pro/bluewhale-portrait.webp'
+   );
+   const tokenProbe = probeComponent(ArenaToken, {
+    player: arenaPlayer as never,
+    view: proView,
+    face: 'happy'
+   });
+   expect(tokenProbe.html).toContain('./art/ui5/outfits/career_pro/bluewhale-avatar.webp');
+
+   // Surface 5: Commemorative ShareCard PNG poster avatar resolver
+   expect(resolveSharePosterAvatarArt(proView, 'bluewhale', 'happy')).toBe(
+    './art/ui5/outfits/career_pro/bluewhale-avatar.webp'
+   );
+
+   // 9-scholar Academy outfit on `bluewhale` also resolves across all 5 surfaces when cataloged
+   const acadView = withOutfit('bluewhale', 'academy');
+   expect(resolveAvatarArt(rigId(acadView, 'bluewhale'))).toBe(
+    './art/ui5/outfits/academy/bluewhale-avatar.webp'
+   );
+   expect(resolveActorChibiRigTarget(acadView, 'bluewhale').rigUrl).toBe(
+    './art/ui5/academy-chibi/bluewhale/rig.json'
+   );
+
+   // Uncached / non-existent outfit fallback (e.g. `llama` wearing `academy` without catalog assets) -> 0 dead links!
+   const llamaFallbackView = withOutfit('llama', 'academy');
+   expect(resolveAvatarArt(rigId(llamaFallbackView, 'llama'))).toBe('./art/portraits/avatars/llama.webp');
+   expect(resolveCharacterStageArt(rigId(llamaFallbackView, 'llama')).src).toBe('./art/portraits/base/llama.webp');
+   expect(resolveActorChibiRigTarget(llamaFallbackView, 'llama').isOutfitOverride).toBe(false);
+  } finally {
+   resetUi5WardrobeOverlayForTest();
+   setUi5CatalogForTest(null);
+  }
+ });
+
+ it('VG-30: all 11 era furniture kinds hot-swap in studio & agi eras + Batch 29 template/project outcome art resolution', () => {
+  const all11EraKinds = [
+   'basic',
+   'standard',
+   'dual-coder',
+   'focus-pod',
+   'ergo-creative',
+   'whiteboard',
+   'arch-board',
+   'gpu-rack',
+   'liquid-rack',
+   'sofa',
+   'coffee'
+  ] as const;
+  const dualLayerKinds = new Set(['basic', 'standard', 'dual-coder', 'focus-pod', 'ergo-creative']);
+
+  const mockFurnitureAssets = (['studio', 'agi'] as const).flatMap(era =>
+   all11EraKinds.flatMap(kind => {
+    const layers = dualLayerKinds.has(kind) ? (['back', 'front'] as const) : (['back'] as const);
+    return layers.map(layer => ({
+     id: `furniture-eras/${era}/${kind}-${layer}.webp`,
+     file: `ui5/furniture-eras/${era}/${kind}-${layer}.webp`,
+     category: 'furniture',
+     era,
+     kind,
+     layer,
+     bytes: 4096
+    }));
+   })
+  );
+
+  try {
+   setUi5CatalogForTest({
+    schemaVersion: 1,
+    assets: mockFurnitureAssets,
+    outcomes: {
+     'outcome-m8-clinic': 'ui5/outcomes/outcome-m8-clinic.webp',
+     'outcome-m8-coldchain': 'ui5/outcomes/outcome-m8-coldchain.webp',
+     'outcome-project-canal-atlas': 'ui5/outcomes/outcome-project-canal-atlas.webp',
+     'outcome-project-winter-grid': 'ui5/outcomes/outcome-project-winter-grid.webp',
+     'outcome-project-open-eval': 'ui5/outcomes/outcome-project-open-eval.webp'
+    }
+   });
+
+   for (const era of ['studio', 'agi'] as const) {
+    for (const kind of all11EraKinds) {
+     const back = resolveEraAwareFurnitureLayerUrl(kind, 'back', era);
+     expect(back?.isEraSkin, `${era}:${kind}:back`).toBe(true);
+     expect(back?.url).toBe(`./art/ui5/furniture-eras/${era}/${kind}-back.webp`);
+
+     const preview = resolveFurniturePreviewUrl(kind, era);
+     expect(preview).toContain(`./art/ui5/furniture-eras/${era}/${kind}-`);
+
+     const front = resolveEraAwareFurnitureLayerUrl(kind, 'front', era);
+     if (dualLayerKinds.has(kind)) {
+      expect(front?.isEraSkin, `${era}:${kind}:front`).toBe(true);
+      expect(front?.url).toBe(`./art/ui5/furniture-eras/${era}/${kind}-front.webp`);
+     } else {
+      // Single-back-layer kinds (whiteboard, gpu-rack, sofa, coffee...) never emit a duplicate front sprite
+      expect(resolveUi5EraFurnitureArt(kind, era, 'front')).toBeNull();
+     }
+    }
+   }
+
+   // Garage era preserves canonical garage furniture art
+   expect(resolveEraAwareFurnitureLayerUrl('gpu-rack', 'back', 'garage')?.isEraSkin).toBe(false);
+
+   // Batch 29 template & flagship project outcome resolution + graceful category fallback
+   expect(resolveCommissionOutcomeSlot('m8-clinic-records')).toBe('outcome-m8-clinic');
+   expect(resolveExperienceOrExpansionArt('outcome-m8-clinic')).toBe(
+    './art/ui5/outcomes/outcome-m8-clinic.webp'
+   );
+   expect(resolveCommissionOutcomeSlot('any-step-template', undefined, 'winter-grid')).toBe(
+    'outcome-project-winter-grid'
+   );
+   expect(resolveExperienceOrExpansionArt('outcome-project-winter-grid')).toBe(
+    './art/ui5/outcomes/outcome-project-winter-grid.webp'
+   );
+   expect(resolveUi5OutcomeArt('outcome-project-open-eval')).toBe(
+    './art/ui5/outcomes/outcome-project-open-eval.webp'
+   );
+   // Uncached M8 template (`m8-festival-subtitles` not in mock catalog) falls back cleanly to shipped `outcome-museum-media`
+   expect(resolveCommissionOutcomeSlot('m8-festival-subtitles')).toBe('outcome-museum-media');
+  } finally {
+   setUi5CatalogForTest(null);
+  }
+ });
+
+ it('VG-31: empty squad slots hide floating brass rockers as -5deg filigree standby plinths; filled slots unite bust standee & rocker deck', () => {
+  const g = new GameSession(campaignContent(), 800031, 'vg-31-standee');
+  const job = g.view.jobs[0]!;
+
+  const emptyProbe = probeComponent(SquadSlotsGrid, {
+   view: g.view,
+   job,
+   team: Object.fromEntries(g.view.actors.map(a => [a.id, { role: 'none', mode: 'cloud' }])),
+   maxSlots: 4,
+   english: false,
+   locked: false,
+   topSkills: [{ skill: 'code', pct: 70 }],
+   defaultModeFor: () => 'cloud',
+   onAutoPick: () => {},
+   onApplyLastCrew: () => {},
+   lastCrewNames: ['DeepSeek'],
+   onUpdateMember: () => {}
+  });
+  expect((emptyProbe.html.match(/ui5-standby-plinth/g) ?? []).length).toBe(4);
+  expect(emptyProbe.html).toContain('点选或拖入伙伴');
+  expect(emptyProbe.html).not.toContain('data-brass-rocker');
+  expect(emptyProbe.html).not.toContain('ui5-brass-toggle-deck');
+  expect(emptyProbe.html).toContain('data-squad-autopick');
+  expect(emptyProbe.html).toContain('data-squad-last-crew');
+  expect(emptyProbe.html).not.toMatch(osEmojiRegex);
+
+  const oneFilledProbe = probeComponent(SquadSlotsGrid, {
+   view: g.view,
+   job,
+   team: {
+    ...Object.fromEntries(g.view.actors.map(a => [a.id, { role: 'none', mode: 'cloud' }])),
+    [g.view.actors[0]!.id]: { role: 'worker', mode: 'cloud' }
+   },
+   maxSlots: 4,
+   english: true,
+   locked: false,
+   topSkills: [{ skill: 'code', pct: 70 }],
+   defaultModeFor: () => 'cloud',
+   onAutoPick: () => {},
+   onApplyLastCrew: () => {},
+   lastCrewNames: ['DeepSeek'],
+   onUpdateMember: () => {}
+  });
+  expect((oneFilledProbe.html.match(/ui5-integrated-standee/g) ?? []).length).toBe(1);
+  expect((oneFilledProbe.html.match(/ui5-standby-plinth/g) ?? []).length).toBe(3);
+  expect((oneFilledProbe.html.match(/data-brass-rocker=/g) ?? []).length).toBe(2);
+  expect(oneFilledProbe.html).not.toMatch(/[\u4e00-\u9fff]/);
+  expect(oneFilledProbe.html).not.toMatch(osEmojiRegex);
+ });
+
+ it('VG-32: [Auto-Pick] & per-category [Last Crew] consume 0 kernel commands & 0 state.rng while honoring energy >= 38, hazard audit & Duo synergy', async () => {
+  const m7Content = campaignContent();
+  const state0 = createInitialState(m7Content, 800032);
+  const rngBefore = JSON.stringify(state0.rng);
+  const session = new GameSession(m7Content, 800032, 'vg-32-autopick');
+  const snapBefore = await session.exportSave();
+
+  const syntheticView = {
+   ...session.view,
+   actors: session.view.actors.map((a, idx) =>
+    idx === 0
+     ? { ...a, energy: 22 } // Tired teammate (< 38) should be deprioritized
+     : { ...a, energy: 84 }
+   ),
+   living: {
+    ...(session.view.living ?? { threads: [], duos: [], gifted: {} }),
+    duos: [
+     {
+      id: 'duo-test',
+      actors: [
+       session.view.actors[1]?.id ?? 'qwen',
+       session.view.actors[2]?.id ?? 'llama'
+      ] as [string, string],
+      unlocked: true,
+      sharedDeliveries: 3
+     }
+    ]
+   }
+  } as unknown as typeof session.view;
+
+  const legacyJob = {
+   ...session.view.jobs[0]!,
+   work: 56,
+   passQuality: 78,
+   handover: {
+    kind: 'legacy',
+    ratio: 0.45,
+    baseline: 64,
+    bountyPool: 260,
+    bounty: 0,
+    warning: true,
+    canReset: false,
+    fee: 0,
+    last: 20,
+    choices: [],
+    cost: { tokens: 0, electricity: 0, fee: 0 }
+   }
+  } as unknown as (typeof session.view.jobs)[number];
+
+  const picked = computeAutoPickSquadDraft({
+   view: syntheticView,
+   job: legacyJob,
+   maxSlots: 4,
+   route: 'audit'
+  });
+  expect(picked.length).toBeGreaterThanOrEqual(2);
+  expect(picked.some(m => m.role === 'worker')).toBe(true);
+  expect(picked.some(m => m.role === 'reviewer')).toBe(true);
+  // Rested (`energy: 84`) teammates beat tired (`energy: 22`) actor[0]
+  expect(picked.every(m => m.character !== syntheticView.actors[0]!.id)).toBe(true);
+
+  // Zero kernel command & zero RNG mutation
+  expect(JSON.stringify(state0.rng)).toBe(rngBefore);
+  expect(await session.exportSave()).toBe(snapBefore);
+
+  // Per-category Last Crew persistence & off-duty/busy filtering
+  const store = createMemoryUiStore();
+  const catLegacy = resolveJobCrewCategoryKey(legacyJob);
+  const catCode = resolveJobCrewCategoryKey({
+   weights: { code: 0.8, reason: 0.2, creative: 0, media: 0, recall: 0 },
+   handover: undefined
+  });
+  expect(catLegacy).toBe('handover:legacy');
+  expect(catCode).toBe('skill:code');
+
+  writeLastTeamByCategory(store, 'lin-1', catLegacy, [
+   { character: 'bluewhale', role: 'worker', mode: 'cloud' },
+   { character: 'qwen', role: 'reviewer', mode: 'local' }
+  ]);
+  writeLastTeamByCategory(store, 'lin-1', catCode, [
+   { character: 'llama', role: 'worker', mode: 'local' }
+  ]);
+  const map = readLastTeamByCategoryMap(store, 'lin-1');
+  expect(map[catLegacy]?.map(m => m.character)).toEqual(['bluewhale', 'qwen']);
+  expect(map[catCode]?.map(m => m.character)).toEqual(['llama']);
+
+  const filteredWithDuty = filterValidLastTeamMembers(
+   map[catLegacy]!,
+   {
+    ...session.view,
+    campaign: {
+     ...session.view.campaign!,
+     duty: {
+      ...session.view.campaign!.duty!,
+      front: ['qwen'] // `bluewhale` resting in lounge -> filtered out!
+     }
+    }
+   },
+   false
+  );
+  expect(filteredWithDuty.valid.map(m => m.character)).toEqual(['qwen']);
+  expect(filteredWithDuty.dropped).toEqual(['bluewhale']);
+ });
+
+ it('VG-33: 26-member weekly duty 1-tap presets, dynamic multi-industry handover hazards & Ch.2-4 multi-route flagship projects (0 CJK leaks in EN)', () => {
+  const m7Content = campaignContent();
+  const ch3 = chapterStarts(m7Content, createInitialState(m7Content, 710011), 3).starts.get(3);
+  expect(ch3).toBeDefined();
+  const view3 = getViewModel(ch3!.state, m7Content);
+  expect(view3.staff).toBeDefined();
+
+  for (const preset of ['energy', 'audit', 'arena'] as const) {
+   const roster = computeDutyRosterPreset(view3, preset);
+   const fronts = Object.entries(roster).filter(([, r]) => r === 'front').map(([id]) => id);
+   const aides = Object.entries(roster).filter(([, r]) => r === 'aide').map(([id]) => id);
+   expect(fronts.length).toBeGreaterThanOrEqual(1);
+   expect(fronts.length).toBeLessThanOrEqual(view3.staff!.limit);
+   expect(aides.length).toBeLessThanOrEqual(3);
+  }
+
+  const staffEn = probeComponent(StaffPanel, {
+   view: view3,
+   english: true,
+   locked: false,
+   send: noopSend
+  });
+  expect(staffEn.html).toContain('data-duty-preset="energy"');
+  expect(staffEn.html).toContain('data-duty-preset="audit"');
+  expect(staffEn.html).toContain('data-duty-preset="arena"');
+  expect(staffEn.html).not.toMatch(/[\u4e00-\u9fff]/);
+  expect(staffEn.html).not.toMatch(osEmojiRegex);
+
+  // Dynamic multi-industry handover hazards (clinic electronic records — zero hardcoded Ch.1 library-card copy)
+  const clinicHazards = [
+   { id: 'hl7-null-dob', name: 'HL7 出生日期空指针', nameEn: 'HL7 Null DOB Pointer', bounty: 140 },
+   { id: 'icd10-code-drift', name: 'ICD-10 诊断码错位', nameEn: 'ICD-10 Diagnosis Drift', bounty: 180 }
+  ];
+  const baseJob = view3.jobs[0]!;
+  const clinicLegacyUnpicked = {
+   ...baseJob,
+   id: 'm8-clinic-1',
+   template: 'm8-clinic-records',
+   title: '社区门诊病历迁移',
+   titleEn: 'Clinic Records Migration',
+   handover: {
+    kind: 'legacy',
+    ratio: 0.5,
+    baseline: 66,
+    bountyPool: 320,
+    bounty: 0,
+    warning: true,
+    canReset: false,
+    fee: 0,
+    last: view3.absoluteSlot + 12,
+    choices: [],
+    cost: { tokens: 0, electricity: 0, fee: 0 },
+    details: { cleared: 0, total: 2, hazards: clinicHazards }
+   }
+  } as unknown as typeof baseJob;
+
+  const pickerZh = probeComponent(RoutePicker, {
+   view: view3,
+   job: clinicLegacyUnpicked,
+   english: false,
+   locked: false,
+   send: noopSend,
+   close: () => {},
+   closePanel: () => {},
+   messages: {},
+   route: 'audit',
+   choose: () => {}
+  });
+  expect(pickerZh.html).toContain('HL7 出生日期空指针');
+  expect(pickerZh.html).toContain('ICD-10 诊断码错位');
+  expect(pickerZh.html).not.toContain('借书证');
+
+  const handoverEn = probeComponent(HandoverPanel, {
+   view: view3,
+   job: {
+    ...clinicLegacyUnpicked,
+    handover: { ...(clinicLegacyUnpicked.handover as object), route: 'audit' }
+   } as unknown as typeof baseJob,
+   english: true,
+   locked: false,
+   send: noopSend,
+   close: () => {},
+   closePanel: () => {},
+   messages: {},
+   route: 'audit',
+   choose: () => {}
+  });
+  expect(handoverEn.html).toContain('HL7 Null DOB Pointer');
+  expect(handoverEn.html).toContain('ICD-10 Diagnosis Drift');
+  expect(handoverEn.html).not.toMatch(/[\u4e00-\u9fff]/);
+
+  const incidentEn = probeComponent(IncidentCard, {
+   view: { ...view3, jobs: [clinicLegacyUnpicked] },
+   item: {
+    job: 'm8-clinic-1',
+    hazardId: 'hl7-null-dob',
+    severity: 'high-severity',
+    at: view3.absoluteSlot,
+    deadline: view3.absoluteSlot + 8,
+    resolved: false,
+    recurred: false
+   },
+   locked: false,
+   english: true,
+   send: noopSend
+  });
+  expect(incidentEn.html).toContain('HL7 Null DOB Pointer');
+  expect(incidentEn.html).not.toMatch(/[\u4e00-\u9fff]/);
+
+  // Ch.3 multi-route flagship project (`winter-grid`) in StudioHub & ProjectPanel without Ch.1 pitch assumptions
+  const winterProject = {
+   id: 'winter-grid',
+   chapter: view3.campaign!.chapter,
+   title: '寒潮电网负荷联防',
+   titleEn: 'Winter Grid Load Defense',
+   brief: '在寒潮峰值前重构区域变电站调度预测。',
+   briefEn: 'Rebuild substation load forecasting ahead of the polar cold wave.',
+   route: 'edge-dispatch',
+   step: 1,
+   attempts: 1,
+   completed: false,
+   closed: false,
+   canAdvance: true,
+   canRetry: false,
+   lastStep: true,
+   research: 8,
+   retryCost: 200,
+   target: 80,
+   quality: 86,
+   status: 'delivered',
+   job: null,
+   feedback: '调度曲线平稳渡过晚高峰。',
+   feedbackEn: 'Dispatch curve held steady through the evening peak.',
+   feedbackHistory: [],
+   accounting: { receipts: 2400, retries: 0, cloud: 90, purchased: 0, electricity: 18 },
+   routes: [
+    {
+     id: 'edge-dispatch',
+     label: '边缘自治预测',
+     labelEn: 'Edge Autonomous Forecast',
+     description: '下沉至变电站边缘节点实时推理。',
+     descriptionEn: 'Run low-latency inference on substation edge nodes.',
+     steps: [
+      { title: '遥测清洗', titleEn: 'Telemetry Scrub', phases: 1, quality: 76 },
+      { title: '寒潮演练', titleEn: 'Cold-Wave Drill', phases: 2, quality: 80 }
+     ]
+    },
+    {
+     id: 'central-twin',
+     label: '中心数字孪生',
+     labelEn: 'Central Digital Twin',
+     description: '全网集中潮流仿真。',
+     descriptionEn: 'Centralized grid-wide power-flow simulation.',
+     steps: [{ title: '孪生建模', titleEn: 'Twin Modeling', phases: 2, quality: 82 }]
+    }
+   ]
+  } as unknown as (typeof view3.projects)[number];
+
+  const viewWithWinter = { ...view3, projects: [winterProject] };
+  const g3 = new GameSession(m7Content, 800033, 'vg-33-fin');
+  const hubEn = probeComponent(StudioHub, {
+   view: viewWithWinter,
+   english: true,
+   locked: false,
+   tab: 'overview',
+   setTab: () => {},
+   send: noopSend,
+   onOpenOffice: () => {},
+   onSwitchHub: () => {},
+   onOpenMap: () => {},
+   finance: g3.explainFinance()
+  });
+  expect(hubEn.html).toContain('data-flagship-project="winter-grid"');
+  expect(hubEn.html).toContain('Winter Grid Load Defense');
+  expect(hubEn.html).toContain('Edge Autonomous Forecast');
+  expect(hubEn.html).not.toMatch(/[\u4e00-\u9fff]/);
+
+  const projEn = probeComponent(ProjectPanel, {
+   view: viewWithWinter,
+   english: true,
+   busy: false,
+   send: noopSend,
+   openJob: () => {}
+  });
+  expect(projEn.html).toContain('Archive flagship deliverable');
+  expect(projEn.html).not.toContain('Archive pitch materials');
+  expect(projEn.html).not.toContain('The pitch has no extra cash reward');
+  expect(projEn.html).not.toMatch(/[\u4e00-\u9fff]/);
  });
 });

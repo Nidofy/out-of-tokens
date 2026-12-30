@@ -1013,10 +1013,159 @@ await browserLab(async lab => {
    record.checks = {sealText};
   }
  );
+
+ // 8. M8 (0.21.0) 5-Surface Wardrobe (`outfitPortraits`), 320px Fitting Alignment, Empty Standee Plinth, 0-RNG Auto-Pick & 26-Member Duty Presets
+ await runCase(
+  '11-m8-wardrobe-fitting-standee-qol',
+  late,
+  {still: false},
+  async ({p, record}) => {
+   // A. Equip `bluewhale` with Batch 24 `career_pro` outfit + `acc_bluelight_glasses` and verify live portrait + 320px fitting alignment
+   await dock(p, 0);
+   await p.locator('.poster-card:visible').filter({hasText: 'DeepSeek'}).first().click();
+   await p.locator('.ui2-profile-shell').waitFor();
+   await settle(p);
+
+   const wardrobeBtn = p.locator('[data-wardrobe-toggle]');
+   await center(wardrobeBtn);
+   await wardrobeBtn.click();
+   await p.locator('.ui5-wardrobe-drawer').waitFor();
+
+   const beforeOutfit = JSON.parse((await slots(p)).auto.text);
+   const proPill = p.locator('[data-wardrobe-outfit="career_pro"]');
+   await center(proPill);
+   await proPill.click();
+   await savedCommand(p, beforeOutfit.commands);
+   await settle(p);
+
+   const stageImgSrc = await p
+    .locator('.ui3-profile-stage-hero .ui5-stage-actor > img')
+    .getAttribute('src');
+   assert.match(stageImgSrc ?? '', /ui5\/outfits\/career_pro\/bluewhale-portrait\.webp/);
+   assert.equal(
+    await p.locator('.ui3-profile-stage-hero .ui5-stage-actor').getAttribute('data-stage-outfit'),
+    'career_pro'
+   );
+
+   const beforeAcc = JSON.parse((await slots(p)).auto.text);
+   const glassesTile = p.locator('[data-wardrobe-accessory="acc_bluelight_glasses"]');
+   await center(glassesTile);
+   await glassesTile.click();
+   await savedCommand(p, beforeAcc.commands);
+   await settle(p);
+
+   if (!matrix) await resize(p, [320, 568]);
+   if ((await p.evaluate(() => innerWidth <= 420 && innerHeight > innerWidth))) {
+    const fittingAlign = await p.evaluate(() => {
+     const img = document.querySelector('.ui3-profile-stage-hero .ui5-stage-actor > img');
+     const fit = document.querySelector('.ui3-profile-stage-hero .ui5-stage-fit-frame');
+     const acc = document.querySelector('.ui3-profile-stage-hero .ui5-stage-accessory-anchor');
+     if (!img || !fit || !acc) return null;
+     const ir = img.getBoundingClientRect();
+     const fr = fit.getBoundingClientRect();
+     const ar = acc.getBoundingClientRect();
+     const expectedW = ir.height * (768 / 1024);
+     const expectedLeft = ir.left + (ir.width - expectedW) / 2;
+     return {
+      fitWidthDelta: Math.abs(fr.width - expectedW),
+      fitLeftDelta: Math.abs(fr.left - expectedLeft),
+      accInsidePaintedWidth: ar.left >= fr.left && ar.right <= fr.right,
+      accEyeBandRatio: (ar.top + ar.height / 2 - fr.top) / Math.max(1, fr.height)
+     };
+    });
+    assert.ok(fittingAlign, 'Expected live fitting-room stage elements');
+    assert.ok(fittingAlign.fitWidthDelta <= 2.5, `Fit frame width drifted: ${JSON.stringify(fittingAlign)}`);
+    assert.ok(fittingAlign.fitLeftDelta <= 2.5, `Fit frame left drifted: ${JSON.stringify(fittingAlign)}`);
+    assert.ok(fittingAlign.accInsidePaintedWidth, `Glasses drifted outside painted portrait: ${JSON.stringify(fittingAlign)}`);
+    assert.ok(
+     fittingAlign.accEyeBandRatio >= 0.14 && fittingAlign.accEyeBandRatio <= 0.34,
+     `Glasses drifted off eye line onto bangs/chin: ${JSON.stringify(fittingAlign)}`
+    );
+    record.fittingAlign = fittingAlign;
+   }
+   if (!matrix) await resize(p, [1280, 720]);
+   await p.locator('.stage-hub-close').click();
+   await settle(p);
+
+   // B. Open TacticalDrawer on posted commission -> verify empty slots have 0 floating brass rockers, and `[Auto-Pick]` mutates 0 save bytes!
+   await dock(p, 1);
+   await p.locator('.commission-tabs button').nth(1).click();
+   const postedCards = p.locator('.commission-card.ui5-kraft-dossier');
+   if ((await postedCards.count()) > 0) {
+    await postedCards.first().click();
+   } else {
+    await p.locator('.commission-tabs button').nth(0).click();
+    await p.locator('.commission-card[data-job="204-3"]').click();
+   }
+   await p.locator('.ui4-standee-grid').waitFor();
+   await settle(p);
+   await assertComputedFontFloor12(p, '.ui3-tactical-drawer');
+
+   const emptyRockers = await p.locator('.ui4-standee-slot.is-empty [data-brass-rocker]').count();
+   assert.equal(emptyRockers, 0, 'Empty squad slots must not render floating [Work | Cloud] brass rockers');
+
+   const saveBeforeAutoPick = (await slots(p)).auto.text;
+   const autoPickBtn = p.locator('[data-squad-autopick]');
+   assert.equal(await autoPickBtn.count(), 1);
+   await center(autoPickBtn);
+   await autoPickBtn.click();
+   await settle(p);
+   assert.equal((await slots(p)).auto.text, saveBeforeAutoPick, '[Auto-Pick] must be pure draft (0 save/RNG mutation)');
+   const filledAfterAutoPick = await p.locator('.ui4-standee-slot.is-filled.ui5-integrated-standee').count();
+   assert.ok(filledAfterAutoPick >= 1, 'Expected >= 1 filled integrated standee after [Auto-Pick]');
+   assert.equal(
+    await p.locator('.ui4-standee-slot.is-empty [data-brass-rocker]').count(),
+    0,
+    'Remaining empty slots must still have 0 floating rockers'
+   );
+   await p.locator('[data-drawer-close]').click();
+   await settle(p);
+
+   // C. Open StudioHub -> Tech -> Duty Roster -> verify 3 duty preset pills >= 44px & 0-save-mutation draft fill
+   await dock(p, 2);
+   await p.locator('.stage-hub[open] [role=tablist] button:visible').nth(2).click();
+   const dutySubtab = p.locator('.m7-tabs button').filter({hasText: /值班带教|Duty/});
+   await dutySubtab.waitFor();
+   await center(dutySubtab);
+   await dutySubtab.click();
+   const presetBtns = p.locator('[data-duty-preset]');
+   await presetBtns.first().waitFor();
+   assert.equal(await presetBtns.count(), 3);
+   await assertComputedFontFloor12(p, '.m7-staff');
+   const presetSizes = await presetBtns.evaluateAll(btns =>
+    btns.map(b => {
+     const r = b.getBoundingClientRect();
+     return {w: Math.round(r.width), h: Math.round(r.height)};
+    })
+   );
+   assert.ok(
+    presetSizes.every(s => s.w >= 44 && s.h >= 44),
+    `Duty preset pill < 44x44px: ${JSON.stringify(presetSizes)}`
+   );
+   const saveBeforeDutyPreset = (await slots(p)).auto.text;
+   await center(p.locator('[data-duty-preset="audit"]'));
+   await p.locator('[data-duty-preset="audit"]').click();
+   await settle(p);
+   assert.equal(
+    (await slots(p)).auto.text,
+    saveBeforeDutyPreset,
+    'Duty preset pill must update local draft only before Save is clicked'
+   );
+   await p.locator('.stage-hub-close').click();
+   await settle(p);
+
+   record.checks = {
+    stageImgSrc,
+    emptyRockers,
+    filledAfterAutoPick,
+    dutyPresets: presetSizes.length
+   };
+  }
+ );
 });
 
 assert.ok(report.cases.length);
-if (!filter) assert.equal(report.cases.length, 10 * sizes.length);
+if (!filter) assert.equal(report.cases.length, 11 * sizes.length);
 const outFile = join(out, `ui5-${channel}${matrix ? '-matrix' : ''}${filter || selected ? '-subset' : ''}${failures.length ? '-failed' : ''}.json`);
 store(outFile, report);
 assert.deepEqual(failures, [], `UI 5.0 Browser Gate failed cases: ${JSON.stringify(failures)}`);
