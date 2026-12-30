@@ -8,6 +8,7 @@ import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {tools,product,browserFiles,targetFile} from './package-inputs.mjs';
 import {exampleNames} from './release-examples.mjs';
+import {artSource} from './art-source.mjs';
 import {hash} from '../../packages/oot-persistence/dist/index.js';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 
@@ -115,16 +116,88 @@ export function verifyPackage(dir){
     assert.deepEqual(offline.tiers.ON_DEMAND_PACKS.filter(f=>f.startsWith('art/ui4/')).sort(),
         ['art/ui4/catalog.json','art/ui4/world-silicon-metro-map.webp']);
     const ui5=web.filter(f=>f.startsWith('web/art/ui5/'));
-    assert.equal(ui5.length,653);
+    assert.equal(ui5.length,1063);
     assert.equal(ui5.length,declared.ui5Files);
     assert.deepEqual(offline.tiers.ON_DEMAND_PACKS.filter(f=>f.startsWith('art/ui5/')).map(f=>'web/'+f).sort(),ui5);
     assert.deepEqual([...offline.tiers.CORE,...offline.tiers.WARM_DEFERRED,...offline.tiers.ON_DEMAND_PACKS].sort(),offline.assets.toSorted());
-    const art=JSON.parse(readFileSync(join(folder,'notices/m7-art.json'))).ui5;
+    assert.deepEqual(offline.legacy.map(a=>a.sourceEngine),['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0','0.18.5','0.19.0','0.19.1','0.20.0','0.20.1']);
+    assert.ok(offline.legacy.every(a=>a.targetEngine===declared.engineVersion&&a.targetContent===declared.contentVersion));
+    const notice=JSON.parse(readFileSync(join(folder,'notices/m7-art.json')));
+    const {ui5:art,remaster}=notice;
     assert.equal(art.sourceCommit,declared.sourceCommit);
-    assert.deepEqual(Object.keys(art.batches),[21,22,23,24,25].map(n=>'art/art-batch-'+n+'/manifest.json'));
+    assert.deepEqual(Object.keys(art.batches),[21,22,23,24,25,26,27,28,29,30].map(n=>'art/art-batch-'+n+'/manifest.json'));
     assert.deepEqual([...Object.values(art.batches).flatMap(b=>b.assets),...Object.keys(art.catalogs)].sort(),ui5);
     for(const [path,digest] of Object.entries(art.catalogs))assert.equal(digest,declared.files[path]);
     const hashes=new Map(inventory);
+    // Compare the decompressed bytes directly to the pinned manifests. A notice
+    // or a self-consistent replacement manifest alone cannot authorize new art.
+    const source=(revision,path)=>execFileSync('git',['show',revision+':'+path],{cwd:repo,windowsHide:true,maxBuffer:8<<20});
+    const checkAsset=({file,sha256,bytes,visiblePureBlackPixels})=>{
+        const path='art/'+file;
+        assert.equal(hashes.get(path),sha256,path);
+        assert.equal(sizes.get(path),bytes,path);
+        if(file.endsWith('.webp'))assert.equal(visiblePureBlackPixels,0,file);
+        return 'web/'+path;
+    };
+    for(const [path,batch] of Object.entries(art.batches)){
+        const bytes=source(target.sourceCommit,path),data=JSON.parse(bytes);
+        assert.deepEqual(batch,{sha256:sha(bytes),license:data.license,assets:data.assets.map(a=>checkAsset(a.runtime))});
+    }
+    const catalog=JSON.parse(readFileSync(join(folder,'web/art/ui5/catalog.json')));
+    assert.equal(catalog.assets.length,1061);
+    assert.deepEqual(catalog.assets.map(checkAsset).sort(),ui5.filter(f=>!f.endsWith('/catalog.json')));
+    assert.deepEqual(['.webp','.json','.opus'].map(ext=>ui5.filter(f=>f.endsWith(ext)).length),[1000,59,4]);
+    assert.equal(notice.artSource,artSource);
+    assert.equal(remaster.manifest,'art/art-batch-31/manifest.json');
+    const raw=source(target.sourceCommit,remaster.manifest),record=JSON.parse(raw);
+    assert.equal(record.remasterMap.file,'art/art-batch-31/neon-remaster-map.json');
+    const mapBytes=source(target.sourceCommit,record.remasterMap.file),neon=JSON.parse(mapBytes);
+    assert.deepEqual([sha(mapBytes),mapBytes.length],[record.remasterMap.sha256,record.remasterMap.bytes]);
+    assert.deepEqual(remaster,{sourceCommit:target.sourceCommit,originalSource:artSource,manifest:remaster.manifest,
+        sha256:sha(raw),license:record.license,remasterMap:record.remasterMap,base:neon.sourceCommit,
+        characterId:'gemini_neon',warm:neon.warm,catalog:neon.catalog,assets:neon.assets,images:record.assets.map(a=>checkAsset(a.runtime))});
+    assert.deepEqual([record.batch,record.sourceCommit,neon.characterId,neon.assets.length,remaster.images.length],
+        [31,neon.sourceCommit,'gemini_neon',15,65]);
+    assert.equal(new Set(remaster.images).size,65);
+    assert.deepEqual(remaster.images.filter(f=>!f.startsWith('web/art/ui5/')).sort(),
+        neon.assets.map(r=>'web/art/'+r.file).sort());
+    assert.equal(neon.catalog.file,'m7-expansion/catalogs/17/0.18.5/catalog.json');
+    const index='harness/m7/0190/extra-sha.json';
+    const previous=JSON.parse(source('d4ef5b4b',index)),current=JSON.parse(source(target.sourceCommit,index));
+    assert.equal(current.length,previous.length);
+    const changed=current.filter((r,i)=>r.sha256!==previous[i].sha256);
+    assert.deepEqual(changed.map(r=>r.file).sort(),neon.assets.map(r=>r.file).sort());
+    for(const [i,r] of current.entries()){
+        const old=previous[i],n=neon.assets.find(x=>x.file===r.file);
+        if(!n)assert.deepEqual(r,old);
+        else{
+            assert.deepEqual([old.file,old.sha256,old.bytes],[n.file,n.oldSha256,n.oldBytes]);
+            assert.deepEqual(r,{...old,sha256:n.newSha256,bytes:n.newBytes});
+        }
+    }
+    const remapped=new Map([...neon.assets,neon.catalog].map(x=>[x.file,x]));
+    assert.equal(remapped.size,16);
+    // Verify the untouched 379 records and both sides of every substitution.
+    // The batch-17 index itself is distinct from the 15 remastered bitmaps.
+    const keys=['15c','16a','16b','17','18a','18b','19'].map(id=>'art/art-batch-'+id+'/manifest.json');
+    assert.deepEqual(Object.keys(notice.batches),keys);
+    for(const file of keys){
+        const pinned=source(artSource,file),{runtime,license}=JSON.parse(pinned);
+        assert.deepEqual(notice.batches[file],{sha256:sha(pinned),license,assets:runtime.map(x=>'web/art/'+x.file)});
+        for(const old of runtime){
+            const r=remapped.get(old.file),path='art/'+old.file;
+            if(r){
+                assert.equal(file,'art/art-batch-17/manifest.json');
+                assert.deepEqual([r.oldSha256,r.oldBytes],[old.sha256,old.bytes],path);
+                remapped.delete(old.file);
+            }
+            assert.deepEqual([hashes.get(path),sizes.get(path)],r?[r.newSha256,r.newBytes]:[old.sha256,old.bytes],path);
+        }
+    }
+    assert.equal(remapped.size,0);
+    const m7Assets=Object.values(notice.batches).flatMap(x=>x.assets);
+    assert.deepEqual([m7Assets.length,new Set(m7Assets).size,declared.m7Files],[395,395,395]);
+    assert.equal(declared.m7Bytes,bytes(m7Assets.map(f=>f.slice(4))));
     const cacheKey='oot-alpha-'+sha(offline.assets.map(f=>f+hashes.get(f)).join('|')).slice(0,12);
     assert.equal(cacheKey,offline.key);
     assert.equal(cacheKey,target.cacheKey);

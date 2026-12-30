@@ -52,14 +52,28 @@ async function before(lab){
         assert.equal(lab.host.requests.filter(r=>m.deferredAssets.includes(r.file)).length,0);
         report.install=measure(lab.host.requests);
         await ctx.setOffline(true);lab.host.setOnline(false);
+        await page.addInitScript(()=>{
+            window.warmNetwork=[navigator.onLine];
+            for(const event of ['online','offline'])addEventListener(event,()=>window.warmNetwork.push(navigator.onLine));
+        });
         await v.start();
         await page.locator('.advance-period:enabled').waitFor();
         assert.equal((await slots(page)).auto.text,sample);
         await check(v,'beforeWarmOffline');
         const cache=await loaded(page);
         assert(!expected.some(f=>cache.includes(f)),'fallback must never poison actual cache entries');
+        assert.equal(await page.evaluate(()=>navigator.onLine),false);
         lab.host.setOnline(true);await ctx.setOffline(false);
-        await until(page,async()=>{const list=await loaded(page);return expected.every(f=>list.includes(f));},'reconnect warm');
+        try{
+            await until(page,async()=>{const list=await loaded(page);return expected.every(f=>list.includes(f));},'reconnect warm');
+        }finally{
+            const cached=await loaded(page);
+            report.reconnect={network:await page.evaluate(()=>window.warmNetwork),expected:expected.length,
+                missing:expected.filter(f=>!cached.includes(f)),requests:measure(lab.host.requests.slice(report.install.calls))};
+            console.log('Reconnect',report.reconnect);
+        }
+        assert.deepEqual(report.reconnect.network,[false,true]);
+        assert.deepEqual(report.reconnect.requests.failed,[]);
         await page.reload();await v.ready();
         await check(v,'reconnected');
     }catch(e){console.log(v.errors,(await textButtons(page)).slice(0,8));throw e;}

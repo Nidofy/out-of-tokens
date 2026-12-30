@@ -140,9 +140,10 @@ async function fill(cache,file) {
     if (!manifestUrls.has(url)) return false;
     if (await cache.match(url,{ignoreVary:true})) return true;
     if (!inflight.has(url)) inflight.set(url,(async()=>{
+        let r;
+        try {r = await fetch(url)} catch {return null}
+        if (!r.ok || r.status !== 200 || r.redirected) return false;
         try {
-            const r = await fetch(url);
-            if (!r.ok || r.status !== 200 || r.redirected) return false;
             await cache.put(url,r);
             return true;
         } catch {return false}
@@ -159,13 +160,23 @@ async function prepare(e) {
     let fetched=0, cursor=0;
     try {
         const cache = await caches.open(CACHE);
+        const interrupted = [];
         const next = async()=>{
             while(cursor<plan.paths.length && (full || warming.get(id)===plan)) {
-                if (await fill(cache,plan.paths[cursor++])) fetched++;
+                const file=plan.paths[cursor++],ok=await fill(cache,file);
+                if (ok) fetched++;
+                else if (!full && ok===null) interrupted.push(file);
                 if (full && fetched%25===0) reply({progress:fetched,total:plan.paths.length});
             }
         };
         await Promise.all([next(),next(),next(),next()]);
+        // The window may receive 'online' before the worker can fetch the first
+        // room textures. Retry interrupted transfers once after the rest of the
+        // same plan. Never retry HTTP, storage or validation errors.
+        for (const file of interrupted) {
+            if (warming.get(id)!==plan || self.navigator?.onLine===false) break;
+            if (await fill(cache,file)) fetched++;
+        }
     } finally {
         if (!full && warming.get(id)===plan) warming.delete(id);
         reply({ok:fetched===plan.paths.length,fetched,total:plan.paths.length,bytes:plan.bytes});
@@ -243,7 +254,7 @@ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE)
 self.addEventListener('message',e=>{if(e.data?.type==='ACTIVATE')self.skipWaiting();
     if(e.data?.type==='CHECK_ART')e.waitUntil((async()=>{
         const f=e.data.file,valid=typeof f==='string'&&f.startsWith('art/')&&f.endsWith('.webp')&&(DEFERRED.includes(f)||CORE.includes(f));
-        const ok=valid&&await fill(await caches.open(CACHE),f);
+        const ok=valid&&(await fill(await caches.open(CACHE),f))===true;
         e.ports?.[0]?.postMessage({ok,key:CACHE});
     })());
     if(['WARM_MANIFEST','DOWNLOAD_ALL'].includes(e.data?.type))e.waitUntil(prepare(e));});

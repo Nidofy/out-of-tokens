@@ -1,8 +1,8 @@
 {
-  "rowsHash": "e47af667286a98d06493f08b1140409c79551ea0ce4c1c3c6980365d8c1cac68",
-  "controlHash": "cd9391ed909005d6e909853634bc87ab5e89bb47fadc1662a40052992758cff7",
+  "rowsHash": "3dd57d17ab4ab93e80a48c09ba7110738113ef22a95dca81701b7086f170aa9a",
+  "controlHash": "000becff3150b9307339582895a3c27534e61c945cbe175bdc18dd320ccf21b6",
   "cases": 14,
-  "losses": 9,
+  "losses": 10,
   "examples": [
     {
       "panel": "rotation-business",
@@ -252,16 +252,6 @@
     },
     {
       "panel": "rotation-replication",
-      "key": "723201/garage/iron",
-      "policy": "warm",
-      "referrals": 0,
-      "on": 2114224,
-      "off": 2114224,
-      "change": 0,
-      "divergence": null
-    },
-    {
-      "panel": "rotation-replication",
       "key": "723204/garage/normal",
       "policy": "tech",
       "referrals": 202502,
@@ -331,6 +321,37 @@
             "tenderId": "city:2:6",
             "expectedVersion": 1,
             "action": "confirm-contract"
+          }
+        }
+      }
+    },
+    {
+      "panel": "rotation-replication",
+      "key": "723220/star/iron",
+      "policy": "warm",
+      "referrals": 734839,
+      "on": 5348484,
+      "off": 5509391,
+      "change": -160907,
+      "divergence": {
+        "on": {
+          "step": 377,
+          "at": 122,
+          "cash": 779541,
+          "liquid": 741230,
+          "input": {
+            "type": "campaign",
+            "action": "software",
+            "id": "contract"
+          }
+        },
+        "off": {
+          "step": 377,
+          "at": 122,
+          "cash": 464702,
+          "liquid": 426391,
+          "input": {
+            "type": "advance"
           }
         }
       }

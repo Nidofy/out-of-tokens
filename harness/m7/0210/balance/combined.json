@@ -1,46 +1,46 @@
 {
   "engineVersion": "0.21.0",
-  "contentHash": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
-  "rowsHash": "370ffb81f09e56b4233ee130e170172cb12f90eb2ec02c099fc746f777dd01ed",
+  "contentHash": "416258ac64522ea82053a6a2d4c4d247fba96bcc6676bdce8acca0f9389558ad",
+  "rowsHash": "690f6d71982dc4fbea8287ef8bcc9a18e0b2c8eb1486b1d85f67405e1e898b84",
   "all": {
     "starts": 180,
     "actors": 26,
     "seats": 2880,
     "scopes": {
-      "phased": 3366,
-      "noUniqueWin": 1230,
-      "original": 3702,
-      "small": 342
+      "phased": 3354,
+      "noUniqueWin": 1226,
+      "original": 3715,
+      "small": 345
     },
     "jobs": {
       "book-a": {
         "audit": 2523,
         "rewrite": 351,
         "noUniqueWin": 6,
-        "bothDelivered": 1799,
+        "bothDelivered": 1790,
         "neitherDelivered": 6
       },
       "book-b": {
-        "audit": 1881,
-        "noUniqueWin": 520,
-        "rewrite": 479,
-        "bothDelivered": 1567,
-        "neitherDelivered": 520
+        "audit": 1875,
+        "noUniqueWin": 528,
+        "rewrite": 477,
+        "bothDelivered": 1568,
+        "neitherDelivered": 528
       },
       "rescue-loop": {
-        "swap": 1183,
-        "keep": 749,
-        "noUniqueWin": 948,
-        "bothDelivered": 1427,
-        "neitherDelivered": 881,
+        "swap": 1178,
+        "keep": 759,
+        "noUniqueWin": 943,
+        "bothDelivered": 1429,
+        "neitherDelivered": 877,
         "noHotspot": 0
       },
       "rescue-retry": {
-        "keep": 1633,
-        "swap": 696,
-        "noUniqueWin": 551,
-        "bothDelivered": 1943,
-        "neitherDelivered": 536,
+        "keep": 1637,
+        "swap": 704,
+        "noUniqueWin": 539,
+        "bothDelivered": 1950,
+        "neitherDelivered": 523,
         "noHotspot": 0
       }
     },
@@ -78,7 +78,7 @@
         "rewrite": 126,
         "noUniqueWin": 2
       },
-      "both": 832,
+      "both": 823,
       "neither": 2
     },
     "m8-festival-subtitles": {
@@ -89,12 +89,12 @@
         "book-a": 288
       },
       "wins": {
-        "audit": 647,
-        "noUniqueWin": 471,
+        "audit": 639,
+        "noUniqueWin": 479,
         "rewrite": 34
       },
       "both": 69,
-      "neither": 471
+      "neither": 479
     },
     "m8-mirror-deadlock": {
       "n": 1392,
@@ -103,12 +103,12 @@
         "rescue-loop": 1392
       },
       "wins": {
-        "swap": 617,
-        "keep": 475,
-        "noUniqueWin": 300
+        "swap": 612,
+        "keep": 485,
+        "noUniqueWin": 295
       },
-      "both": 920,
-      "neither": 234
+      "both": 922,
+      "neither": 230
     },
     "m8-campus-enrollment": {
       "n": 1184,
@@ -177,12 +177,12 @@
         "rescue-loop": 16
       },
       "wins": {
-        "keep": 614,
-        "swap": 370,
-        "noUniqueWin": 40
+        "keep": 618,
+        "swap": 378,
+        "noUniqueWin": 28
       },
-      "both": 843,
-      "neither": 36
+      "both": 850,
+      "neither": 23
     },
     "m8-ancient-ocr": {
       "n": 592,
@@ -192,11 +192,11 @@
         "book-a": 288
       },
       "wins": {
-        "audit": 477,
+        "audit": 478,
         "noUniqueWin": 33,
-        "rewrite": 82
+        "rewrite": 81
       },
-      "both": 335,
+      "both": 336,
       "neither": 33
     },
     "m8-midnight-elevator": {
@@ -206,8 +206,8 @@
         "book-b": 1120
       },
       "wins": {
-        "rewrite": 283,
-        "audit": 830,
+        "rewrite": 282,
+        "audit": 831,
         "noUniqueWin": 7
       },
       "both": 927,
@@ -236,40 +236,40 @@
       "actors": 26,
       "seats": 320,
       "scopes": {
-        "phased": 367,
-        "noUniqueWin": 120,
-        "original": 428,
-        "small": 45
+        "phased": 365,
+        "noUniqueWin": 123,
+        "original": 429,
+        "small": 43
       },
       "jobs": {
         "book-a": {
           "audit": 267,
           "rewrite": 52,
           "noUniqueWin": 1,
-          "bothDelivered": 197,
+          "bothDelivered": 195,
           "neitherDelivered": 1
         },
         "book-b": {
-          "audit": 216,
-          "noUniqueWin": 49,
+          "audit": 211,
+          "noUniqueWin": 54,
           "rewrite": 55,
           "bothDelivered": 184,
-          "neitherDelivered": 49
+          "neitherDelivered": 54
         },
         "rescue-loop": {
           "swap": 146,
-          "keep": 86,
-          "noUniqueWin": 88,
-          "bothDelivered": 167,
-          "neitherDelivered": 83,
+          "keep": 87,
+          "noUniqueWin": 87,
+          "bothDelivered": 170,
+          "neitherDelivered": 80,
           "noHotspot": 0
         },
         "rescue-retry": {
           "keep": 190,
-          "swap": 77,
-          "noUniqueWin": 53,
-          "bothDelivered": 230,
-          "neitherDelivered": 51,
+          "swap": 83,
+          "noUniqueWin": 47,
+          "bothDelivered": 233,
+          "neitherDelivered": 45,
           "noHotspot": 0
         }
       },
@@ -300,39 +300,39 @@
       "seats": 320,
       "scopes": {
         "phased": 382,
-        "noUniqueWin": 143,
-        "original": 398,
-        "small": 37
+        "noUniqueWin": 144,
+        "original": 401,
+        "small": 33
       },
       "jobs": {
         "book-a": {
           "audit": 289,
           "rewrite": 30,
           "noUniqueWin": 1,
-          "bothDelivered": 197,
+          "bothDelivered": 195,
           "neitherDelivered": 1
         },
         "book-b": {
-          "audit": 212,
-          "noUniqueWin": 60,
+          "audit": 210,
+          "noUniqueWin": 62,
           "rewrite": 48,
           "bothDelivered": 165,
-          "neitherDelivered": 60
+          "neitherDelivered": 62
         },
         "rescue-loop": {
-          "swap": 131,
-          "noUniqueWin": 116,
-          "keep": 73,
-          "bothDelivered": 152,
-          "neitherDelivered": 103,
+          "swap": 127,
+          "noUniqueWin": 119,
+          "keep": 74,
+          "bothDelivered": 149,
+          "neitherDelivered": 107,
           "noHotspot": 0
         },
         "rescue-retry": {
-          "swap": 75,
+          "swap": 74,
           "keep": 177,
-          "noUniqueWin": 68,
-          "bothDelivered": 210,
-          "neitherDelivered": 68,
+          "noUniqueWin": 69,
+          "bothDelivered": 207,
+          "neitherDelivered": 69,
           "noHotspot": 0
         }
       },
@@ -362,39 +362,39 @@
       "actors": 26,
       "seats": 320,
       "scopes": {
-        "phased": 357,
-        "noUniqueWin": 137,
-        "original": 440,
-        "small": 26
+        "phased": 353,
+        "noUniqueWin": 135,
+        "original": 442,
+        "small": 30
       },
       "jobs": {
         "book-a": {
           "audit": 290,
           "rewrite": 30,
-          "bothDelivered": 206,
+          "bothDelivered": 200,
           "neitherDelivered": 0
         },
         "book-b": {
-          "audit": 185,
-          "noUniqueWin": 60,
-          "rewrite": 75,
-          "bothDelivered": 166,
-          "neitherDelivered": 60
+          "audit": 187,
+          "noUniqueWin": 59,
+          "rewrite": 74,
+          "bothDelivered": 167,
+          "neitherDelivered": 59
         },
         "rescue-loop": {
-          "swap": 136,
-          "noUniqueWin": 105,
+          "swap": 134,
+          "noUniqueWin": 107,
           "keep": 79,
-          "bothDelivered": 150,
-          "neitherDelivered": 99,
+          "bothDelivered": 144,
+          "neitherDelivered": 105,
           "noHotspot": 0
         },
         "rescue-retry": {
-          "swap": 81,
-          "noUniqueWin": 65,
-          "keep": 174,
-          "bothDelivered": 209,
-          "neitherDelivered": 62,
+          "swap": 79,
+          "noUniqueWin": 64,
+          "keep": 177,
+          "bothDelivered": 212,
+          "neitherDelivered": 61,
           "noHotspot": 0
         }
       },
@@ -424,40 +424,40 @@
       "actors": 26,
       "seats": 320,
       "scopes": {
-        "phased": 379,
-        "noUniqueWin": 131,
-        "original": 408,
-        "small": 42
+        "phased": 373,
+        "noUniqueWin": 129,
+        "original": 413,
+        "small": 45
       },
       "jobs": {
         "book-a": {
           "audit": 260,
           "rewrite": 58,
           "noUniqueWin": 2,
-          "bothDelivered": 206,
+          "bothDelivered": 208,
           "neitherDelivered": 2
         },
         "book-b": {
-          "audit": 202,
-          "noUniqueWin": 64,
+          "audit": 203,
+          "noUniqueWin": 63,
           "rewrite": 54,
           "bothDelivered": 183,
-          "neitherDelivered": 64
+          "neitherDelivered": 63
         },
         "rescue-loop": {
-          "swap": 125,
-          "noUniqueWin": 106,
+          "swap": 127,
+          "noUniqueWin": 104,
           "keep": 89,
-          "bothDelivered": 166,
-          "neitherDelivered": 96,
+          "bothDelivered": 169,
+          "neitherDelivered": 92,
           "noHotspot": 0
         },
         "rescue-retry": {
-          "swap": 72,
+          "swap": 77,
           "keep": 182,
-          "noUniqueWin": 66,
-          "bothDelivered": 212,
-          "neitherDelivered": 65,
+          "noUniqueWin": 61,
+          "bothDelivered": 215,
+          "neitherDelivered": 60,
           "noHotspot": 0
         }
       },
@@ -487,39 +487,39 @@
       "actors": 26,
       "seats": 320,
       "scopes": {
-        "phased": 384,
-        "noUniqueWin": 138,
-        "original": 409,
-        "small": 29
+        "phased": 381,
+        "noUniqueWin": 136,
+        "original": 410,
+        "small": 33
       },
       "jobs": {
         "book-a": {
           "audit": 283,
           "rewrite": 37,
-          "bothDelivered": 209,
+          "bothDelivered": 210,
           "neitherDelivered": 0
         },
         "book-b": {
-          "audit": 226,
-          "noUniqueWin": 56,
+          "audit": 224,
+          "noUniqueWin": 58,
           "rewrite": 38,
-          "bothDelivered": 171,
-          "neitherDelivered": 56
+          "bothDelivered": 173,
+          "neitherDelivered": 58
         },
         "rescue-loop": {
-          "swap": 134,
-          "noUniqueWin": 104,
-          "keep": 82,
-          "bothDelivered": 160,
-          "neitherDelivered": 97,
+          "swap": 136,
+          "noUniqueWin": 101,
+          "keep": 83,
+          "bothDelivered": 164,
+          "neitherDelivered": 93,
           "noHotspot": 0
         },
         "rescue-retry": {
-          "swap": 70,
-          "keep": 179,
+          "swap": 66,
+          "keep": 183,
           "noUniqueWin": 71,
-          "bothDelivered": 204,
-          "neitherDelivered": 70,
+          "bothDelivered": 209,
+          "neitherDelivered": 69,
           "noHotspot": 0
         }
       },
@@ -549,39 +549,39 @@
       "actors": 26,
       "seats": 320,
       "scopes": {
-        "phased": 382,
+        "phased": 384,
         "noUniqueWin": 145,
-        "original": 395,
+        "original": 393,
         "small": 38
       },
       "jobs": {
         "book-a": {
           "audit": 277,
           "rewrite": 43,
-          "bothDelivered": 184,
+          "bothDelivered": 185,
           "neitherDelivered": 0
         },
         "book-b": {
-          "audit": 205,
-          "noUniqueWin": 64,
+          "audit": 204,
+          "noUniqueWin": 65,
           "rewrite": 51,
           "bothDelivered": 171,
-          "neitherDelivered": 64
+          "neitherDelivered": 65
         },
         "rescue-loop": {
-          "swap": 129,
-          "keep": 95,
-          "noUniqueWin": 96,
-          "bothDelivered": 177,
-          "neitherDelivered": 87,
+          "swap": 130,
+          "keep": 98,
+          "noUniqueWin": 92,
+          "bothDelivered": 180,
+          "neitherDelivered": 83,
           "noHotspot": 0
         },
         "rescue-retry": {
-          "swap": 80,
-          "keep": 186,
+          "swap": 81,
+          "keep": 185,
           "noUniqueWin": 54,
           "bothDelivered": 229,
-          "neitherDelivered": 54,
+          "neitherDelivered": 53,
           "noHotspot": 0
         }
       },
@@ -611,9 +611,9 @@
       "actors": 26,
       "seats": 320,
       "scopes": {
-        "phased": 374,
-        "noUniqueWin": 142,
-        "original": 409,
+        "phased": 373,
+        "noUniqueWin": 139,
+        "original": 413,
         "small": 35
       },
       "jobs": {
@@ -621,30 +621,30 @@
           "audit": 279,
           "rewrite": 40,
           "noUniqueWin": 1,
-          "bothDelivered": 187,
+          "bothDelivered": 185,
           "neitherDelivered": 1
         },
         "book-b": {
-          "audit": 206,
-          "noUniqueWin": 55,
+          "audit": 203,
+          "noUniqueWin": 58,
           "rewrite": 59,
           "bothDelivered": 190,
-          "neitherDelivered": 55
+          "neitherDelivered": 58
         },
         "rescue-loop": {
-          "swap": 129,
+          "swap": 127,
           "noUniqueWin": 103,
-          "keep": 88,
-          "bothDelivered": 157,
-          "neitherDelivered": 100,
+          "keep": 90,
+          "bothDelivered": 159,
+          "neitherDelivered": 98,
           "noHotspot": 0
         },
         "rescue-retry": {
           "swap": 73,
-          "keep": 189,
-          "noUniqueWin": 58,
-          "bothDelivered": 220,
-          "neitherDelivered": 55,
+          "keep": 190,
+          "noUniqueWin": 57,
+          "bothDelivered": 221,
+          "neitherDelivered": 54,
           "noHotspot": 0
         }
       },
@@ -674,39 +674,39 @@
       "actors": 26,
       "seats": 320,
       "scopes": {
-        "phased": 354,
-        "noUniqueWin": 139,
-        "original": 426,
-        "small": 41
+        "phased": 356,
+        "noUniqueWin": 140,
+        "original": 425,
+        "small": 39
       },
       "jobs": {
         "book-a": {
           "audit": 277,
           "rewrite": 43,
-          "bothDelivered": 196,
+          "bothDelivered": 195,
           "neitherDelivered": 0
         },
         "book-b": {
-          "audit": 205,
-          "noUniqueWin": 64,
+          "audit": 206,
+          "noUniqueWin": 63,
           "rewrite": 51,
-          "bothDelivered": 187,
-          "neitherDelivered": 64
+          "bothDelivered": 185,
+          "neitherDelivered": 63
         },
         "rescue-loop": {
-          "swap": 130,
+          "swap": 128,
           "noUniqueWin": 105,
-          "keep": 85,
-          "bothDelivered": 159,
-          "neitherDelivered": 95,
+          "keep": 87,
+          "bothDelivered": 155,
+          "neitherDelivered": 98,
           "noHotspot": 0
         },
         "rescue-retry": {
-          "swap": 94,
+          "swap": 97,
           "noUniqueWin": 51,
-          "keep": 175,
-          "bothDelivered": 220,
-          "neitherDelivered": 49,
+          "keep": 172,
+          "bothDelivered": 215,
+          "neitherDelivered": 50,
           "noHotspot": 0
         }
       },
@@ -750,11 +750,11 @@
           "neitherDelivered": 1
         },
         "book-b": {
-          "audit": 224,
-          "noUniqueWin": 48,
-          "rewrite": 48,
+          "audit": 227,
+          "noUniqueWin": 46,
+          "rewrite": 47,
           "bothDelivered": 150,
-          "neitherDelivered": 48
+          "neitherDelivered": 46
         },
         "rescue-loop": {
           "swap": 123,
@@ -863,39 +863,39 @@
       "actors": 16,
       "seats": 576,
       "scopes": {
-        "original": 684,
-        "phased": 691,
-        "noUniqueWin": 261,
-        "small": 92
+        "original": 697,
+        "phased": 679,
+        "noUniqueWin": 257,
+        "small": 95
       },
       "jobs": {
         "book-a": {
           "audit": 547,
           "rewrite": 29,
-          "bothDelivered": 413,
+          "bothDelivered": 404,
           "neitherDelivered": 0
         },
         "book-b": {
-          "audit": 357,
-          "noUniqueWin": 161,
+          "audit": 347,
+          "noUniqueWin": 171,
           "rewrite": 58,
           "bothDelivered": 236,
-          "neitherDelivered": 161
+          "neitherDelivered": 171
         },
         "rescue-loop": {
-          "keep": 76,
-          "swap": 113,
-          "noUniqueWin": 387,
-          "bothDelivered": 181,
-          "neitherDelivered": 322,
+          "keep": 82,
+          "swap": 112,
+          "noUniqueWin": 382,
+          "bothDelivered": 183,
+          "neitherDelivered": 318,
           "noHotspot": 0
         },
         "rescue-retry": {
-          "keep": 298,
-          "noUniqueWin": 177,
-          "swap": 101,
-          "bothDelivered": 316,
-          "neitherDelivered": 162,
+          "keep": 301,
+          "noUniqueWin": 165,
+          "swap": 110,
+          "bothDelivered": 323,
+          "neitherDelivered": 149,
           "noHotspot": 0
         }
       },
@@ -938,23 +938,23 @@
           "neitherDelivered": 6
         },
         "book-b": {
-          "audit": 434,
-          "noUniqueWin": 38,
-          "rewrite": 104,
-          "bothDelivered": 402,
-          "neitherDelivered": 38
+          "audit": 438,
+          "noUniqueWin": 36,
+          "rewrite": 102,
+          "bothDelivered": 403,
+          "neitherDelivered": 36
         },
         "rescue-loop": {
-          "swap": 227,
-          "keep": 213,
+          "swap": 223,
+          "keep": 217,
           "noUniqueWin": 136,
           "bothDelivered": 355,
           "neitherDelivered": 136,
           "noHotspot": 0
         },
         "rescue-retry": {
-          "swap": 170,
-          "keep": 319,
+          "swap": 169,
+          "keep": 320,
           "noUniqueWin": 87,
           "bothDelivered": 414,
           "neitherDelivered": 87,
@@ -1113,39 +1113,39 @@
       "actors": 26,
       "seats": 1440,
       "scopes": {
-        "phased": 1182,
-        "noUniqueWin": 583,
-        "original": 2335,
-        "small": 220
+        "phased": 1170,
+        "noUniqueWin": 579,
+        "original": 2348,
+        "small": 223
       },
       "jobs": {
         "book-a": {
           "audit": 1292,
           "rewrite": 148,
-          "bothDelivered": 984,
+          "bothDelivered": 975,
           "neitherDelivered": 0
         },
         "book-b": {
-          "audit": 826,
-          "noUniqueWin": 505,
-          "rewrite": 109,
-          "bothDelivered": 373,
-          "neitherDelivered": 505
+          "audit": 819,
+          "noUniqueWin": 513,
+          "rewrite": 108,
+          "bothDelivered": 374,
+          "neitherDelivered": 513
         },
         "rescue-loop": {
-          "swap": 648,
-          "keep": 447,
-          "noUniqueWin": 345,
-          "bothDelivered": 889,
-          "neitherDelivered": 278,
+          "swap": 644,
+          "keep": 456,
+          "noUniqueWin": 340,
+          "bothDelivered": 891,
+          "neitherDelivered": 274,
           "noHotspot": 0
         },
         "rescue-retry": {
-          "keep": 718,
-          "swap": 400,
-          "noUniqueWin": 322,
-          "bothDelivered": 911,
-          "neitherDelivered": 312,
+          "keep": 722,
+          "swap": 408,
+          "noUniqueWin": 310,
+          "bothDelivered": 918,
+          "neitherDelivered": 299,
           "noHotspot": 0
         }
       },
@@ -1188,16 +1188,16 @@
           "neitherDelivered": 6
         },
         "book-b": {
-          "rewrite": 370,
-          "audit": 1055,
+          "rewrite": 369,
+          "audit": 1056,
           "noUniqueWin": 15,
           "bothDelivered": 1194,
           "neitherDelivered": 15
         },
         "rescue-loop": {
-          "swap": 535,
+          "swap": 534,
           "noUniqueWin": 603,
-          "keep": 302,
+          "keep": 303,
           "bothDelivered": 538,
           "neitherDelivered": 603,
           "noHotspot": 0

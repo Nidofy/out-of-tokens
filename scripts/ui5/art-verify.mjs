@@ -277,7 +277,9 @@ if (args.includes('--dist')) {
     )).digest('hex');
     assert.equal(signature(CORE), '79fe66bcf9f0d318468aa53b1be47e53da0996fe1415fca23fe0945f62b97907');
     assert.equal(signature(WARM_DEFERRED, warm31), '7afa9fc6f867011de62838c598b343c0656fed6dff3cc6fecafc474aadd08f9f');
-    assert.equal(m.coreBytes, 5980071);
+    // The integrated program and story bundle have grown. The sealed art budget has not.
+    assert.equal(bytes(CORE.filter(p => p.startsWith('art/'))), 2883208);
+    assert(m.coreBytes <= 6200000, 'CORE exceeds 6,200,000 bytes');
     assert.equal(bytes(WARM_DEFERRED), 11761215 + size - remaster.warm.oldBytes);
     assert(m.largestWarm > 0 && m.largestWarm <= 4449349, 'Warm load rose to ' + m.largestWarm);
     assert.equal(m.fullBytes, bytes(m.assets));

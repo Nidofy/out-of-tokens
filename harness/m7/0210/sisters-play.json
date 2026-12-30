@@ -2,8 +2,8 @@
   "engineVersion": "0.21.0",
   "fileHash": "a4931e16509ee9627291bad3b41b32d094431a9f0896b8d1998de53869bbd359",
   "trialCommands": 1817,
-  "pathsHash": "fddda075bded01ee479c10bfe37ec868c64a678044408ad9e5947e57a948d88f",
-  "standalone": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+  "pathsHash": "8e5dd6e944fa419e511a4ccb8e97bbb7b161ee762458207a7006136a860ba5d3",
+  "corpusContent": "416258ac64522ea82053a6a2d4c4d247fba96bcc6676bdce8acca0f9389558ad",
   "withPack": {
     "content": "416258ac64522ea82053a6a2d4c4d247fba96bcc6676bdce8acca0f9389558ad",
     "rules": "481cbce9bedd24801bfd8ac5db6d0691eed7ef0013d1158189ba0bd87562688c"
@@ -11,7 +11,7 @@
   "finalStates": {
     "routes": 1138,
     "changed": 0,
-    "hash": "ba76440532a3e21f9a73a4d5c2fcad342849fe4f2ed72eccf8704f6d11f73671"
+    "hash": "d413b7d47c27c98ad78ee7da2edabba7bb33ea192300ac46afeaf4d95752efab"
   },
   "inheritance": {
     "sources": 81,
@@ -58,9 +58,9 @@
     },
     {
       "seed": 710011,
-      "startHash": "ac955801fcddd2323c9e995c636fb583ca9bfa732283e7aa2eab9d015162df20",
+      "startHash": "ea283c8a27e31bbc9e830a1b9276d685f47c5645d90fc23ec411b5df449cf769",
       "commands": 1629,
-      "commandHash": "52e07c5aaf00dc1572388536cee6a7044378f46035466b7b8eb953e5da5fba5e",
+      "commandHash": "d509f56e2b6c43ef1d2a19e491dcd58cec3182a09e3f94e3c19b6cc4906370c8",
       "children": [
         "gpt_luna-gpt_terra/on",
         "gpt_luna-gpt_terra/off"
@@ -68,9 +68,9 @@
     },
     {
       "seed": 710011,
-      "startHash": "b971ebf759f7bc67569df122533c192d13ff970028a20c484bbd2e2216f0747f",
+      "startHash": "57cd0c4950db466c9e41fa97961117ac862f9dac6a72c2ccc85369e0fd0f8a7e",
       "commands": 1684,
-      "commandHash": "c416b702c2be7afda0bdcbb555bcf9aa8445a98ef511ffdda88b115a3adc4efb",
+      "commandHash": "940c83e22625eda96b222895de28cec5eb3005edb102cdd1266e31b6bab5b3d9",
       "children": [
         "claude_fable-claude_haiku/on",
         "claude_fable-claude_haiku/off",
@@ -563,20 +563,20 @@
       },
       "origin": "audit",
       "count": 38,
-      "stateHash": "c8c3f5fcc8d3e33636b9ef325a12f2a3a1b4fa45c81d53ded605326a9c60ce32",
+      "stateHash": "1864840ae197dfe1b42a2c8e867dfe2d61155fdf40b34a7a2b1cb98bb92695a4",
       "on": {
         "chance": 0.93,
         "hidden": 1,
         "revealed": 1,
         "commands": 38,
-        "stateHash": "c8c3f5fcc8d3e33636b9ef325a12f2a3a1b4fa45c81d53ded605326a9c60ce32"
+        "stateHash": "1864840ae197dfe1b42a2c8e867dfe2d61155fdf40b34a7a2b1cb98bb92695a4"
       },
       "off": {
         "chance": 0.8300000000000001,
         "hidden": 1,
         "revealed": 1,
         "commands": 37,
-        "stateHash": "8403b963f696a58146827048cea602fd64713b794ebd981b66f5e0662e2485fa"
+        "stateHash": "79591a571e30a1536a706c35bff185532007d6f191c30481860eb7a090597034"
       }
     },
     {
@@ -669,7 +669,7 @@
       },
       "origin": "star",
       "count": 41,
-      "stateHash": "17f7be98ec9e709c216844dff8bfdd28f8daa16f9ad14e42964fd367a113c5a0",
+      "stateHash": "9f2a0f9877a08a6960e4dc6ea9b5b4aeb0a1d138c29c6ac06ce4a62c3fd3cea4",
       "on": {
         "predictedWP": 16.5,
         "energyCost": 17,
@@ -683,7 +683,7 @@
         "defects": 0,
         "elapsed": 6,
         "commands": 47,
-        "stateHash": "1bbc9de81f2a737e7c7371a0f67bc48473a839f22e280ee6abdb243c8325bc44"
+        "stateHash": "98b152f0a274bb21097a99ce51d6614ca4a4caa7baff90f17a8a6adfcd83bf9b"
       },
       "off": {
         "predictedWP": 16.5,
@@ -698,7 +698,7 @@
         "defects": 0,
         "elapsed": 6,
         "commands": 46,
-        "stateHash": "fc71a699af76ebaab51c6ba9e966b3db5a4cb767f08a7ac05799256fc8e49d4a"
+        "stateHash": "e1d9de76f8f33eb7568d2ef52acaec0707fad00bd6cad30fb5500aa021f753e4"
       }
     },
     {
@@ -824,20 +824,20 @@
       },
       "origin": "audit",
       "count": 34,
-      "stateHash": "b148c95d8061188959583336ada14779c9cdee6d69e2fdd078434325a359bcec",
+      "stateHash": "da0e82ab7c0ccd4d2e2f0ba800818a2bd7e0a59bffe1837d90f487d7caffb5c1",
       "on": {
         "chance": 0.99,
         "hidden": 2,
         "revealed": 1,
         "commands": 34,
-        "stateHash": "b148c95d8061188959583336ada14779c9cdee6d69e2fdd078434325a359bcec"
+        "stateHash": "da0e82ab7c0ccd4d2e2f0ba800818a2bd7e0a59bffe1837d90f487d7caffb5c1"
       },
       "off": {
         "chance": 0.87,
         "hidden": 2,
         "revealed": 1,
         "commands": 33,
-        "stateHash": "f9e350b7923514c78280985c75f42aaf4a9855d9c991e1cd85ced61a7177048a"
+        "stateHash": "4c0d652d71d28534d9a2cb7010177a711059f9969a05b617397b0961acbd2715"
       }
     },
     {
@@ -875,7 +875,7 @@
       },
       "origin": "audit",
       "count": 48,
-      "stateHash": "fb80b3a3fdde6224dc9cca8d330f8b8daecc0917fec278e0bc62b9c37ded3a81",
+      "stateHash": "bf543a09ecf8f72d6bde10c20f39f5c1a6facff7e79029698d92dd6584e21721",
       "on": {
         "predictedWP": 17.93,
         "energyCost": 15,
@@ -889,7 +889,7 @@
         "defects": 0,
         "elapsed": 6,
         "commands": 54,
-        "stateHash": "23378cc2b0e4e138383f083572172eac7308f6088c737af30e542fa99d32653e"
+        "stateHash": "2bfe1159de55ac836d3627d14aafa2aa7805d0e33811833fbbec6b9a2a1e4129"
       },
       "off": {
         "predictedWP": 17.93,
@@ -904,7 +904,7 @@
         "defects": 0,
         "elapsed": 6,
         "commands": 53,
-        "stateHash": "6cea4de1e4146aa29bc0d37186c6fb225d77e7b647c473c381bd830cb51fdc9c"
+        "stateHash": "7c404b60399fb4de66741717f295c87c2f21e5b64a44141bbc1d5a7a90f655e1"
       }
     },
     {
@@ -1292,20 +1292,20 @@
       },
       "origin": "audit",
       "count": 37,
-      "stateHash": "095ad31d07914acd6d9cf5f0ac0eb8a99f48a2a53ddb6e4865429a6562a1e52d",
+      "stateHash": "be9a53e1e0470e9cb549d78b0164d4e787156659ebc2f49fa29a3ba7da9f2825",
       "on": {
         "chance": 0.8600000000000001,
         "hidden": 1,
         "revealed": 1,
         "commands": 37,
-        "stateHash": "095ad31d07914acd6d9cf5f0ac0eb8a99f48a2a53ddb6e4865429a6562a1e52d"
+        "stateHash": "be9a53e1e0470e9cb549d78b0164d4e787156659ebc2f49fa29a3ba7da9f2825"
       },
       "off": {
         "chance": 0.7500000000000001,
         "hidden": 1,
         "revealed": 0,
         "commands": 36,
-        "stateHash": "8992ee679d790895357064439591d1ff9b0da2b323f56ea5f1c2decd7684254b"
+        "stateHash": "6ffb13f3efb663e000749433ca7d97a321ec09e5d2c5b353836c00afb712a70c"
       }
     }
   ],
@@ -1409,52 +1409,52 @@
     },
     {
       "id": "gpt_luna-gpt_terra/on",
-      "state": "1bbc9de81f2a737e7c7371a0f67bc48473a839f22e280ee6abdb243c8325bc44",
+      "state": "98b152f0a274bb21097a99ce51d6614ca4a4caa7baff90f17a8a6adfcd83bf9b",
       "events": "dfb76a3b34747ef2d1180d2d89a41971ec3744ba39b13ffd9e2e2576dcf6dea9"
     },
     {
       "id": "gpt_luna-gpt_terra/off",
-      "state": "fc71a699af76ebaab51c6ba9e966b3db5a4cb767f08a7ac05799256fc8e49d4a",
+      "state": "e1d9de76f8f33eb7568d2ef52acaec0707fad00bd6cad30fb5500aa021f753e4",
       "events": "ea85586f9ee21443caee3961762d99a6e0923ae7767899f31859c39e7d89f2b0"
     },
     {
       "id": "claude_fable-claude_haiku/on",
-      "state": "c8c3f5fcc8d3e33636b9ef325a12f2a3a1b4fa45c81d53ded605326a9c60ce32",
+      "state": "1864840ae197dfe1b42a2c8e867dfe2d61155fdf40b34a7a2b1cb98bb92695a4",
       "events": "84d7bb3bc2e0fab35ace6a647b7f53c5cae239e5f56edcb341292ef83676398a"
     },
     {
       "id": "claude_fable-claude_haiku/off",
-      "state": "8403b963f696a58146827048cea602fd64713b794ebd981b66f5e0662e2485fa",
+      "state": "79591a571e30a1536a706c35bff185532007d6f191c30481860eb7a090597034",
       "events": "90ad4188575a7581ca87365813f47e211cab49e2effe08073a78b8744c85bbfa"
     },
     {
       "id": "kimi-kimi_k2/on",
-      "state": "b148c95d8061188959583336ada14779c9cdee6d69e2fdd078434325a359bcec",
+      "state": "da0e82ab7c0ccd4d2e2f0ba800818a2bd7e0a59bffe1837d90f487d7caffb5c1",
       "events": "9cbc1a0dbf34a2fb61c60df1caacf2729bc28dd6599164a78681767f12d9dd02"
     },
     {
       "id": "kimi-kimi_k2/off",
-      "state": "f9e350b7923514c78280985c75f42aaf4a9855d9c991e1cd85ced61a7177048a",
+      "state": "4c0d652d71d28534d9a2cb7010177a711059f9969a05b617397b0961acbd2715",
       "events": "87c4ff41f019b8ebaf40bc365573990478ec359c7c0743647f8ca67ba022a7a2"
     },
     {
       "id": "glm-glm_air/on",
-      "state": "23378cc2b0e4e138383f083572172eac7308f6088c737af30e542fa99d32653e",
+      "state": "2bfe1159de55ac836d3627d14aafa2aa7805d0e33811833fbbec6b9a2a1e4129",
       "events": "53e2444321d38f29872a5cd6abf38bb7309a722137f99b8e05423dfa3b234ae1"
     },
     {
       "id": "glm-glm_air/off",
-      "state": "6cea4de1e4146aa29bc0d37186c6fb225d77e7b647c473c381bd830cb51fdc9c",
+      "state": "7c404b60399fb4de66741717f295c87c2f21e5b64a44141bbc1d5a7a90f655e1",
       "events": "20c30e93d77ca964fdc475d4c621e641f4fcd84da734a750167988a963ab93b6"
     },
     {
       "id": "claude_fable-minimax/on",
-      "state": "095ad31d07914acd6d9cf5f0ac0eb8a99f48a2a53ddb6e4865429a6562a1e52d",
+      "state": "be9a53e1e0470e9cb549d78b0164d4e787156659ebc2f49fa29a3ba7da9f2825",
       "events": "4547edfcbb031b6a9c32b1d3c187f8973ee07306f62801fbc9abdff756ca3f76"
     },
     {
       "id": "claude_fable-minimax/off",
-      "state": "8992ee679d790895357064439591d1ff9b0da2b323f56ea5f1c2decd7684254b",
+      "state": "6ffb13f3efb663e000749433ca7d97a321ec09e5d2c5b353836c00afb712a70c",
       "events": "50439a0bee5bca1ae5484d962ff6b4c1276d2074490484f9607f62829fc99f2e"
     },
     {
@@ -1480,14 +1480,14 @@
   ],
   "node": {
     "version": "v24.16.0",
-    "digest": "834e175542bc1c5f28ef36e8befb8634feac6ff71981e43ddec5b398e3492d96"
+    "digest": "c43cf0e6102ef2a9b0ba9d950cf92c576e84ae61fa5703d36b1f01a84d3cacd9"
   },
   "chromium": {
     "version": "151.0.7922.34",
-    "digest": "834e175542bc1c5f28ef36e8befb8634feac6ff71981e43ddec5b398e3492d96"
+    "digest": "c43cf0e6102ef2a9b0ba9d950cf92c576e84ae61fa5703d36b1f01a84d3cacd9"
   },
   "webkit": {
     "version": "26.5",
-    "digest": "834e175542bc1c5f28ef36e8befb8634feac6ff71981e43ddec5b398e3492d96"
+    "digest": "c43cf0e6102ef2a9b0ba9d950cf92c576e84ae61fa5703d36b1f01a84d3cacd9"
   }
 }

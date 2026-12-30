@@ -745,11 +745,26 @@ export function AlphaApp(){
  useEffect(()=>{syncAmbience(p.scene,view.absoluteSlot%4>=2,audioPrefs.ambience&&!still);},[p.scene,view.absoluteSlot,audioPrefs.ambience,still]);
  useEffect(()=>subscribeBgmState(()=>setBgmTick(n=>n+1)),[]);
  useEffect(()=>{
-  syncStudioBgm({
+  const play=()=>syncStudioBgm({
    view,
    preferredTrack:resolveEffectiveVinylTrack(view),
    metroOpen:metro
   });
+  // A saved vinyl preference survives reload. A browser's permission to start
+  // Web Audio does not. Wait for a real gesture before creating that context.
+  if(navigator.userActivation?.hasBeenActive!==false||still){play();return;}
+  const clear=()=>{
+   window.removeEventListener('pointerup',activate);
+   window.removeEventListener('keydown',activate);
+   window.removeEventListener('click',activate);
+  };
+  const activate=()=>{
+   if(navigator.userActivation.hasBeenActive){clear();play();}
+  };
+  window.addEventListener('pointerup',activate);
+  window.addEventListener('keydown',activate);
+  window.addEventListener('click',activate);
+  return clear;
  },[view.absoluteSlot,view.liquidCash,view.crisisSince,view.possibleStops.length,metro,still,ui5WardrobeRev,view.wardrobe?.vinylTrack]);
  useEffect(()=>()=>stopStudioBgm(),[]);
  useEffect(()=>subscribeWorkshopDecorTap(decorId=>{

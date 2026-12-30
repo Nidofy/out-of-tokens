@@ -423,9 +423,10 @@ assert.ok(report.cases.length>0);
 const name='ui402-'+channel+(filter?'-subset':'');
 store(join(out,name+(failures.length?'-failed':'')+'.json'),report);
 assert.deepEqual(failures,[]);
-if(!filter&&channel==='chrome'){
+if(!filter){
     const {browser,key,core,full,worstWarm,first,cases}=report;
-    store(join(out,'x04.json'),{engineVersion,browser,key,core,full,worstWarm,first,
-        offline:cases.filter(r=>r.name.startsWith('offline-'))});
+    const sample={engineVersion,browser,key,core,full,worstWarm,first,offline:cases.filter(r=>r.name.startsWith('offline-'))};
+    store(join(out,'x04-'+channel+'.json'),sample);
+    if(channel==='chrome')store(join(out,'x04.json'),sample);
 }
 console.log('UI 4.0.2',channel,report.browser,report.key,report.cases.length,'cases, no console errors or CSP violations');

@@ -1,6 +1,4 @@
-// Integration rehearsal only. Both the base and the candidate stay in memory.
-// Compare final states on the frozen standalone sequences. A different final
-// state is useful information and is not a cross-runtime determinism error.
+// Run the integrated stories and duo controls against all frozen routes and imports.
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {gunzipSync,gzipSync} from 'node:zlib';
@@ -326,7 +324,7 @@ const browsers=await runBrowsers('scripts/m7/sisters-probe.mjs',async(page,engin
     assert.deepEqual(actual,checked,engine);
     return {digest};
 });
-const stats={engineVersion,fileHash,trialCommands,pathsHash:hash(branches),standalone:prior.content,withPack:source.node,
+const stats={engineVersion,fileHash,trialCommands,pathsHash:hash(branches),corpusContent:prior.content,withPack:source.node,
     finalStates:{routes:records.length,changed:changed.length,hash:hash(records)},
     inheritance:{sources:results.length,matches:results.filter(r=>r.at(-1)).length,hash:hash(results)},
     commands:commands.length,commandHash:hash(commands),starts:branches.map(({seed,startHash,prefix,children})=>

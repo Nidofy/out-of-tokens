@@ -1,4 +1,4 @@
-// UI 5.0 (Engine 0.20.1) browser acceptance suite
+// UI 5 (Engine 0.21.0) browser acceptance suite
 // Run from worktree root after `pnpm build`:
 //   $env:M7_CHANNEL='chrome'; node scripts/ui5/verify-ui5-browser.mjs
 //   $env:M7_CHANNEL='msedge'; node scripts/ui5/verify-ui5-browser.mjs
@@ -248,7 +248,7 @@ const selected = process.env.M7_VIEWPORT;
 const sizes = matrix ? NINE_VIEWPORTS.filter(v => !selected || v.join('x') === selected) : [null];
 assert.ok(sizes.length);
 const report = {
- suite: 'UI-5.0.1-Commercial-Gate',
+ suite: 'M8-UI5-Commercial-Gate',
  channel,
  engineVersion,
  key: manifest.key,
@@ -815,17 +815,26 @@ await browserLab(async lab => {
   // Pick up an enamel token with real mouse drag toward the live workshop canvas -> verify `.ui5-drag-chibi-ghost` activates!
   const token = p.locator('.ui5-enamel-token:enabled').first();
   await settle(p);
+  const dragSave = (await slots(p)).auto.text;
   await center(token);
   await token.hover();
-  assert.ok(await token.evaluate(el => {
+  // A tray hover can reflow the compact preview. Read the hit and the point
+  // in the same frame after that layout settles, then observe the real press.
+  await settle(p);
+  const start = await token.evaluate(el => {
    const rect = el.getBoundingClientRect();
-   return el.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2));
-  }), 'Drag must start on the visible teammate token');
-  const dragSave = (await slots(p)).auto.text;
-  const tokenBox = await token.boundingBox();
-  assert.ok(tokenBox);
-  await p.mouse.move(tokenBox.x + tokenBox.width / 2, tokenBox.y + tokenBox.height / 2);
+   const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+   if (el.disabled || !el.contains(document.elementFromPoint(x, y))) throw Error('Teammate token is occluded');
+   window.observedTrayPress = null;
+   window.addEventListener('pointerdown', e => {
+    window.observedTrayPress = e.target.closest('[data-token-actor]')?.dataset.tokenActor ?? null;
+   }, {capture: true, once: true});
+   return {x, y, id: el.dataset.tokenActor};
+  });
+  await p.mouse.move(start.x, start.y);
   await p.mouse.down();
+  record.picked = await p.evaluate(() => window.observedTrayPress);
+  assert.equal(record.picked, start.id, 'Drag must start on the visible teammate token');
   const {width, height} = p.viewportSize();
   await p.mouse.move(Math.min(420, width * 0.68), Math.min(360, height * 0.45), {steps: 8});
   await p.locator('.ui5-drag-chibi-ghost').waitFor({timeout: 2000});
@@ -1170,5 +1179,5 @@ const outFile = join(out, `ui5-${channel}${matrix ? '-matrix' : ''}${filter || s
 store(outFile, report);
 assert.deepEqual(failures, [], `UI 5.0 Browser Gate failed cases: ${JSON.stringify(failures)}`);
 console.log(
- `UI 5.0.1 Commercial Gate [${channel}] ${report.browser} — ${report.cases.length} passed across ${report.viewportsCovered.length} viewports (0 HTTP errors, 0 console errors, 0 CSP violations)`
+ `M8 UI 5 Commercial Gate [${channel}] ${report.browser} — ${report.cases.length} passed across ${report.viewportsCovered.length} viewports (0 HTTP errors, 0 console errors, 0 CSP violations)`
 );

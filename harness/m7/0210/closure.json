@@ -1,8 +1,8 @@
 {
   "engineVersion": "0.21.0",
   "contentVersion": "m8-living-world",
-  "content": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
-  "rules": "457d6a6df53753ba7e20030df5bafde96080a5f3c92f986ddd5c0879163545b7",
+  "content": "416258ac64522ea82053a6a2d4c4d247fba96bcc6676bdce8acca0f9389558ad",
+  "rules": "481cbce9bedd24801bfd8ac5db6d0691eed7ef0013d1158189ba0bd87562688c",
   "reference": "76a86f225c85d7b79701a8526abc4b2531cb6b29",
   "controlModules": {
     "oot-core/src/city/scheduler.ts": "e923dbe3402b8484916f04fe5d485c1ddadec68c",
@@ -19,18 +19,18 @@
     "harness/m7/0201/balance/origins-after.json": "466376b388245414ddd43b32d8bffd5015b6d3ddc67e249656933c635ebae47f",
     "harness/m7/0201/balance/rotation-business.json": "501baed940e617386145a84131b6b3755199e31b19af8325a250d2e4a73ded2a",
     "harness/m7/0210/balance/city-after.json": "4f185faa2c2e4fcd76bd153e2acc31746cbbdad41ac27b3434971f59e045121d",
-    "harness/m7/0210/balance/origins-after.json": "57c640597361b815585dd32ee58205194f500116687e99e7cf6f6d6270da86e6",
-    "harness/m7/0210/balance/rotation-business.json": "58b9bb27ca749e6ce0af45d8e8ba48afed5471efded5a4ee25ed2da85f4a8ce0",
-    "harness/m7/0210/balance/cast.json": "b1bcb681bf5e30caa9434b5fd87cb57faf06140468e1665ab9f9544b2e043b64",
+    "harness/m7/0210/balance/origins-after.json": "6df0e8d15d4565d248c1ca956fa2d59bc861e5e5b1e4e2d658869c0e2af867f7",
+    "harness/m7/0210/balance/rotation-business.json": "b572af2fd49dd7f343d7507575f5cf2f735d5e240ce0e526d8b87fe0587762fc",
+    "harness/m7/0210/balance/cast.json": "c94534e9dc730015d7a1a60f27dc392404af1717837ed55059f8e3c0e71ffb43",
     "harness/m7/0210/balance/solo.json": "80f30b60f27dd47b987fb1253705e2892b630d68788f07953ffa9b71839b2815",
     "harness/m7/0210/balance/writing.json": "96c9ef365784514fe68e545b21ea2d22f5492322444ceddd75892eb84e9bc180",
     "harness/m7/0210/balance/flagship-routes.json": "4ace9c5f9dbfa61c4a3d05588eb0919b643ec092ec49ddc3756e77c703fec611",
-    "harness/m7/0210/balance/m8.json": "d812859cae7ca4ecd0ed757dc63a9bd0a2155f17d06568d6ec38d7c595d56a90",
+    "harness/m7/0210/balance/m8.json": "07e3be8fea40c245e7cb3997fdb1530fe703408443379aafa793fbab35afe22f",
     "harness/m7/0210/balance/wardrobe.json": "d2c6bddf30bfd7fb26d984f6ab7afda2a2db8932894800e6e835fbf7d7e64ea9",
     "harness/m7/0210/balance/styles.json": "575bd6f06fe5d5b04dd114ffb9ad1b4ee5dc1b7cb03cae4547f1be5beff5ee80",
     "harness/m7/0210/balance/arena.json": "ff1f65d0a835f378905e210a84c15fce8a8f3ef29d03f35512458bc01d5e7aac",
     "harness/m7/0210/balance/classics.json": "023d6e3efbb77b80b1a3f316b81ed423262fac0542d9551aa14ab009689a2ad6",
-    "harness/m7/0210/balance/combined.json": "370ffb81f09e56b4233ee130e170172cb12f90eb2ec02c099fc746f777dd01ed",
+    "harness/m7/0210/balance/combined.json": "690f6d71982dc4fbea8287ef8bcc9a18e0b2c8eb1486b1d85f67405e1e898b84",
     "harness/m7/0210/balance/credit-after.json": "b962188356974263c795688b86f320c7c3b6b6b8b4e3e9b9510ba38b1060c723",
     "harness/m7/0210/balance/credit-follow.json": "2fd5479315aeb7f3e301ad14acd7cee8a1609435f912ab33c667c15e01972d92",
     "harness/m7/0210/balance/credit-panel-after.json": "4f73a92d142e0c1829fca1fd7b16448c068322146f61de4a9f57bb415ec2c8ce",
@@ -38,21 +38,21 @@
     "harness/m7/0210/balance/evening.json": "d4e550cd4123b23402b4b39f2f22faf73ce92994454e15a65b0ce38321196465",
     "harness/m7/0210/balance/events.json": "50fa419022d35e18438b227652d5b95202fd717a53826276513fb3eab66a529d",
     "harness/m7/0210/balance/rate-limit.json": "04c806fbf10f2a65f957449562d38d71de1272f76632c3504f0dad02bc016b4f",
-    "harness/m7/0210/balance/rotation-replication.json": "11dfaced9b495822983d85b58b5074b4b5efa9356d6ede30e7122a782ba9c7f8",
-    "harness/m7/0210/balance/rotation.json": "58f3758c9dbf619d929776b3753c66576d3939ba28986bf0e141db1dcb248b78",
+    "harness/m7/0210/balance/rotation-replication.json": "0d27cd04a4f2585efd992c060189b6a9ce8f27130a42e304df7c0339ec961599",
+    "harness/m7/0210/balance/rotation.json": "1d94303dca9d172d7ce3dfbb25dc0d081b89aa4fa1b0e0ff8b03bdfce0d8f212",
     "harness/m7/0210/balance/scope.json": "38602544b6b1574adbee821fbab88407f162b9c96d2478d5569a575eb858764a",
-    "harness/m7/0210/balance/witnesses.json": "562acc1317b6390b7accc8cc639a90e57d4283e37e59110f5f959dadb794911d"
+    "harness/m7/0210/balance/witnesses.json": "290d1c042f87c63b6cddb11a02ce97ef65dcd2502c29e6557dc2ec7849a309f5"
   },
   "launcher": {
     "engineVersion": "0.21.0",
-    "files": 1425,
-    "cacheKey": "oot-alpha-75dbc4804354",
-    "webHash": "f21e9d78e22f0e4a93638f0a5b57a95f93e00c6a980893a4172f6f343c5d70b8",
+    "files": 1835,
+    "cacheKey": "oot-alpha-3c0ae5e2ca67",
+    "webHash": "4133c056571a1e9dfec67b364a0399273e4e87d840a2aea1e1da0fcc9dcd6163",
     "legacy": 10,
     "rejections": 8,
-    "coreBytes": 6024887,
-    "largestWarm": 4449349,
-    "fullBytes": 47452926,
+    "coreBytes": 6196815,
+    "largestWarm": 4433633,
+    "fullBytes": 63739614,
     "headersOnly": true,
     "policy": "default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
     "status": 200,
@@ -76,7 +76,7 @@
     "total": 15,
     "steps": 3989,
     "stamps": 8,
-    "digest": "1bbbae3470d6500ee8085fc59a17de4350387c7ce59f8c7bfa59b348172ab676"
+    "digest": "d7584539507e58b9b44e5ac018fce9a0c820836330ab6f0ff1faaca08c863302"
   },
   "boundaries": {
     "cases": 24,
@@ -101,7 +101,7 @@
     "partialWeeks": 28,
     "referralPayments": 0,
     "maxBytes": 7115718,
-    "digest": "3273eb7afed489172db5e6d2879b1eaa7a6d16885bd9e86f59180808d8fb38ce"
+    "digest": "fe34c8c75c3b1ab7df0424a69bd9c037737b5e1c9179f492d92060ef53320756"
   },
   "resumes": {
     "cases": 32,
@@ -112,13 +112,13 @@
     ],
     "unique": 67,
     "maxBytes": 88905,
-    "digest": "c345f279ece7a0cd1de1497d9183ed0c9f73f49f7e3a16f80d358a797c1c9260"
+    "digest": "3d0700f4c850562e603042159db92f06adbe76a3c466a6f1c06fc2c65c7f9cfb"
   },
   "panels": {
-    "key": "oot-alpha-75dbc4804354",
-    "webHash": "f21e9d78e22f0e4a93638f0a5b57a95f93e00c6a980893a4172f6f343c5d70b8",
-    "examples": "1bbbae3470d6500ee8085fc59a17de4350387c7ce59f8c7bfa59b348172ab676",
-    "rowsHash": "77bc39e8b898e95df7bc36051cefc3a5eb7eba5038fc34834dea2c664b7c825f",
+    "key": "oot-alpha-3c0ae5e2ca67",
+    "webHash": "4133c056571a1e9dfec67b364a0399273e4e87d840a2aea1e1da0fcc9dcd6163",
+    "examples": "d7584539507e58b9b44e5ac018fce9a0c820836330ab6f0ff1faaca08c863302",
+    "rowsHash": "a3508f582f916d275a61af294e02d6d28bd27dfeb1b4eb53c59dc7cef3d1e6f7",
     "reports": [
       {
         "channel": "chrome",
@@ -164,15 +164,15 @@
   },
   "rehearsal": {
     "pack": "a4931e16509ee9627291bad3b41b32d094431a9f0896b8d1998de53869bbd359",
-    "paths": "fddda075bded01ee479c10bfe37ec868c64a678044408ad9e5947e57a948d88f",
-    "digest": "834e175542bc1c5f28ef36e8befb8634feac6ff71981e43ddec5b398e3492d96",
+    "paths": "8e5dd6e944fa419e511a4ccb8e97bbb7b161ee762458207a7006136a860ba5d3",
+    "digest": "c43cf0e6102ef2a9b0ba9d950cf92c576e84ae61fa5703d36b1f01a84d3cacd9",
     "branches": 33,
     "commands": 1817,
     "routes": 1138,
     "imports": 81
   },
   "budget": {
-    "key": "oot-alpha-75dbc4804354",
+    "key": "oot-alpha-3c0ae5e2ca67",
     "standalone": {
       "content": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
       "rules": "457d6a6df53753ba7e20030df5bafde96080a5f3c92f986ddd5c0879163545b7"
@@ -184,49 +184,49 @@
     "fileHash": "a4931e16509ee9627291bad3b41b32d094431a9f0896b8d1998de53869bbd359",
     "sourceBytes": 128900,
     "before": {
-      "bytes": 2621502,
+      "bytes": 2679038,
       "files": 30,
-      "digest": "15ec6c61e7b83757a70cd1630f79422b85f89f248f367593848e52010eb60f9c"
+      "digest": "b64e7bdf1e0a5bc064102f8d210de8b0f7def7524b7bb8afd4d8f21aaf1d6e54"
     },
     "after": {
-      "bytes": 2735919,
+      "bytes": 2793430,
       "files": 30,
-      "digest": "f724715b1173ce0f3bdcba4447e9ee5cd4f651c4a9e0bfc307ba45dc1e7f172f"
+      "digest": "4035225b75cf928b4138191766f14d23c48aada60c5ceb281f0c23177b0da60d"
     },
-    "delta": 114417,
-    "coreBytes": 6139304,
-    "headroom": 60696,
-    "fullBytes": 47567343,
-    "largestWarm": 4449349
+    "delta": 114392,
+    "coreBytes": 6196815,
+    "headroom": 3185,
+    "fullBytes": 63739614,
+    "largestWarm": 4433633
   },
-  "referralControl": "cd9391ed909005d6e909853634bc87ab5e89bb47fadc1662a40052992758cff7",
-  "referralCases": "e47af667286a98d06493f08b1140409c79551ea0ce4c1c3c6980365d8c1cac68",
+  "referralControl": "000becff3150b9307339582895a3c27534e61c945cbe175bdc18dd320ccf21b6",
+  "referralCases": "3dd57d17ab4ab93e80a48c09ba7110738113ef22a95dca81701b7086f170aa9a",
   "webImports": {
-    "digest": "66bfef293f09b5cf05705c631fb35053b3a41d42eaa55b8c9ea9e637fe57122f",
+    "digest": "b0c5b5da787102013c4a4070a908d1ae3c0cbd52c67e280b93e1cb5dbb455f5d",
     "channels": [
       {
         "channel": "chrome",
         "browser": "159.0.8154.113",
         "source": "web-dist",
-        "key": "oot-alpha-75dbc4804354",
-        "digest": "1f6fb65e3a9fca4d7ad254648dc179ab2a4fb7975c238e401c362ce1a3cadf5e",
+        "key": "oot-alpha-3c0ae5e2ca67",
+        "digest": "dbb176de90bc440f568b2cf4dc935c599cc9616d7e4fc5422b2a7c9685a49de1",
         "sources": 81,
         "imports": 162,
         "live": 16,
         "continued": 12,
-        "requests": 21058
+        "requests": 21289
       },
       {
         "channel": "msedge",
         "browser": "159.0.4402.78",
         "source": "web-dist",
-        "key": "oot-alpha-75dbc4804354",
-        "digest": "1f6fb65e3a9fca4d7ad254648dc179ab2a4fb7975c238e401c362ce1a3cadf5e",
+        "key": "oot-alpha-3c0ae5e2ca67",
+        "digest": "dbb176de90bc440f568b2cf4dc935c599cc9616d7e4fc5422b2a7c9685a49de1",
         "sources": 81,
         "imports": 162,
         "live": 16,
         "continued": 12,
-        "requests": 21055
+        "requests": 21254
       }
     ]
   },
@@ -466,8 +466,8 @@
         "n": 320,
         "first": 8,
         "tied": 0,
-        "win": 98,
-        "loss": 222,
+        "win": 100,
+        "loss": 220,
         "draw": 0
       }
     }
@@ -494,8 +494,8 @@
   "reversals": 36,
   "trace": {
     "trajectories": 1114,
-    "commands": 105249,
-    "digest": "84e831d23dddbecae2cc94b7b54df50a420290074143ee344ae3a35ee14fff45"
+    "commands": 105250,
+    "digest": "2dbcabce284ffbdd924ac6cffa5cc6e15f03ee1de0c0bc8595e41f3067278c1c"
   },
   "inheritance": {
     "count": 81,
@@ -511,23 +511,23 @@
       "0.20.0": 4,
       "0.20.1": 12
     },
-    "digest": "1f6fb65e3a9fca4d7ad254648dc179ab2a4fb7975c238e401c362ce1a3cadf5e",
-    "continued": "3a6bd603707e8599bb01e2c084e65e1f3413ae23518af9f6b8be1500839e40dc",
+    "digest": "dbb176de90bc440f568b2cf4dc935c599cc9616d7e4fc5422b2a7c9685a49de1",
+    "continued": "6d0b238acc8d8a7d23e24526f4d481cf118bf583d6b088e4d29a5392919aa7db",
     "slowest": {
       "engine": "webkit",
-      "name": "0.19.0/champions-26",
+      "name": "0.19.1/champions-26",
       "timeoutMs": 60000,
-      "prepareMs": 10310,
-      "confirmMs": 93
+      "prepareMs": 12980,
+      "confirmMs": 97
     }
   },
   "throughput": {
     "times": [
-      26788,
-      26697,
-      26273
+      23613,
+      23364,
+      23383
     ],
-    "max": 26788,
+    "max": 23613,
     "commands": 832684,
     "slots": 240000,
     "digest": "ddf9b937b82fa3cd042dc9520816305822fe95a8a447094d0a39f9cacbcfb2cd"

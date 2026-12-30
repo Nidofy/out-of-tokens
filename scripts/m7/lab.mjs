@@ -60,10 +60,12 @@ function source(dir){
 const current=source(resolve('apps/web/dist'));
 export async function serve(){
     let src=current,online=true;
+    let workerGate;
     const requests=[];
-    const server=createServer((req,res)=>{
+    const server=createServer(async(req,res)=>{
         const url=new URL(req.url,'http://127.0.0.1/');
         const file=url.pathname.slice(1)||'index.html';
+        if(file==='sw.js'&&workerGate)await workerGate;
         if(!online){req.socket.destroy();return;}
         if(file==='probe.html'){
             res.writeHead(200,{'Content-Type':types['.html'],'Cache-Control':'no-store'});
@@ -81,6 +83,7 @@ export async function serve(){
     server.listen(0,'127.0.0.1');await once(server,'listening');
     const url='http://127.0.0.1:'+server.address().port+'/';
     return {url,requests,setOnline(v){online=v;},use(dir){src=dir?source(resolve(dir)):current;return src.meta;},
+        delayWorker(){let release;workerGate=new Promise(resolve=>{release=resolve;});return release;},
         async close(){const finish=once(server,'close');server.close();server.closeAllConnections();await finish;}};
 }
 export async function browserLab(test){

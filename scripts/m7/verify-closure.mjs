@@ -125,6 +125,7 @@ const digest=hash(rows.map(r=>r.hashes)),commands=sum(rows,r=>r.commands.length)
 const inheritance=load(root+'inheritance.json'),continued=load(root+'continuations.json');
 assert.equal(continued.count,81);
 assert.equal(inheritance.engineVersion,engineVersion);
+assert.deepEqual(inheritance.target,{engineVersion,contentVersion:c.version,contentHash:content,rulesHash:rules});
 assert.equal(inheritance.count,81);
 assert.equal(hash(inheritance.results.map(({name,source,sourceHash,mapping,...proof})=>proof)),inheritance.digest);
 const lineage=by(inheritance.results,x=>x.source);
@@ -195,11 +196,11 @@ const rehearsal=verifyRehearsal({rows,cases,content,rules,inheritance,continued}
 const budget=load(root+'sisters-budget.json');
 assert.equal(budget.key,launcher.cacheKey);
 assert.equal(budget.fileHash,rehearsal.pack);
-assert.deepEqual(budget.standalone,{content,rules});
-assert.deepEqual(budget.withPack,load(root+'sisters-compatibility.json').node);
+assert.deepEqual(budget.standalone,load(root+'sisters-compatibility.json').standalone);
+assert.deepEqual(budget.withPack,{content,rules});
 assert.equal(budget.delta,budget.after.bytes-budget.before.bytes);
-assert.equal(budget.coreBytes,launcher.coreBytes+budget.delta);
-assert.equal(budget.fullBytes,launcher.fullBytes+budget.delta);
+assert.equal(budget.coreBytes,launcher.coreBytes);
+assert.equal(budget.fullBytes,launcher.fullBytes);
 assert.equal(budget.largestWarm,launcher.largestWarm);
 assert.equal(budget.headroom,6200000-budget.coreBytes);
 assert.ok(budget.delta>0&&budget.headroom>=0);

@@ -488,6 +488,24 @@ export function peekUi5ArtCatalog(): Ui5ArtCatalog {
  return testCatalogOverride ?? cachedCatalog ?? EMPTY_UI5_CATALOG;
 }
 
+// A first visit can load the on-demand catalog before sw.js owns the page.
+// Let the new worker cache that same URL so it can resolve saved outfits on
+// an offline reload. Don't populate another version's cache from the page.
+async function cacheCatalogAfterInstall(): Promise<void> {
+ if (!navigator.onLine) {
+  window.addEventListener('online', cacheCatalogAfterInstall, {once: true});
+  return;
+ }
+ try {
+  if (!await matchFromCacheStorage(UI5_CATALOG_URL)) {
+   const res = await fetch(UI5_CATALOG_URL);
+   if (res.ok) await res.arrayBuffer();
+  }
+ } catch {
+  // Installed art stays optional when storage or connectivity is unavailable.
+ }
+}
+
 export function setUi5CatalogForTest(
  override: Ui5ArtCatalog | RawUi5ArtCatalog | null,
  availabilityPredicate?: ((url: string) => boolean) | null
@@ -502,7 +520,11 @@ export function setUi5CatalogForTest(
 
 export async function loadUi5ArtCatalog(): Promise<Ui5ArtCatalog> {
  if (testCatalogOverride) return testCatalogOverride;
- if (cachedCatalog) return cachedCatalog;
+ if (cachedCatalog && cachedCatalog !== EMPTY_UI5_CATALOG) {
+  // A cached catalog loaded while offline has no online inventory until we reconnect.
+  if (!shippedAssetsCache && typeof navigator !== 'undefined' && navigator.onLine) await loadShippedAssetSet();
+  return cachedCatalog;
+ }
  if (catalogPromise) return catalogPromise;
 
  const task = (async (): Promise<Ui5ArtCatalog> => {
@@ -519,6 +541,18 @@ export async function loadUi5ArtCatalog(): Promise<Ui5ArtCatalog> {
     if (parsed && typeof parsed === 'object') {
      if (typeof navigator === 'undefined' || navigator.onLine !== false) {
       await loadShippedAssetSet();
+     } else {
+      // On an offline reload, synchronous wardrobe and furniture lookups may use only
+      // entries actually present in the game cache. Missing packs stay on base art.
+      const prefix = new URL('./art/ui5/', location.href).href;
+      for (const name of await window.caches.keys()) {
+       if (!name.startsWith('oot-alpha-')) continue;
+       const cache = await window.caches.open(name);
+       if (!await cache.match(UI5_CATALOG_URL)) continue;
+       for (const {url} of await cache.keys()) {
+        if (url.startsWith(prefix)) swVerifiedUrls.add('./art/ui5/' + url.slice(prefix.length));
+       }
+      }
      }
      cachedCatalog = normalizeUi5Catalog(parsed);
      notifyCatalogListeners();
@@ -552,11 +586,17 @@ export async function loadUi5ArtCatalog(): Promise<Ui5ArtCatalog> {
   }
 
   try {
+   const sw = navigator.serviceWorker;
+   const controlled = !!sw?.controller;
    const res = await fetch(UI5_CATALOG_URL);
    if (res.ok) {
     const data = (await res.json()) as RawUi5ArtCatalog;
     if (data && typeof data === 'object') {
      cachedCatalog = normalizeUi5Catalog(data);
+     if (sw && !controlled) {
+      if (sw.controller) void cacheCatalogAfterInstall();
+      else sw.addEventListener('controllerchange', cacheCatalogAfterInstall, {once: true});
+     }
      notifyCatalogListeners();
      return cachedCatalog;
     }
@@ -570,7 +610,12 @@ export async function loadUi5ArtCatalog(): Promise<Ui5ArtCatalog> {
  })();
 
  catalogPromise = task;
- return task;
+ try {
+  return await task;
+ } finally {
+  // A cold offline miss must not prevent an in-place retry once the pack is available.
+  if (catalogPromise === task) catalogPromise = null;
+ }
 }
 
 /**

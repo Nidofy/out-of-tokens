@@ -87,9 +87,11 @@ export const tools=[
     'scripts/m7/wardrobe-cases.mjs',
     'scripts/m7/work-fork.mjs',
     'scripts/m7/work-parity.mjs',
+    'scripts/m7/x04.mjs',
     'scripts/ui4/verify-ui402-browser.mjs',
     'scripts/ui4/ui402-layout.mjs',
     'scripts/ui5/verify-ui5-browser.mjs',
+    'scripts/ui5/verify-m8-browser.mjs',
     'scripts/ui5/closure-cases.mjs',
     'scripts/ui5/art-verify.mjs',
     'scripts/ui5/art-audit.py',
@@ -100,7 +102,7 @@ export const tools=[
 export const evidence='harness/m7/0210/';
 export const targetFile=evidence+'release-target.json';
 export const channels=['chrome','msedge'];
-export const browserFiles=['x04',...channels.flatMap(id=>['ui402-'+id,'ui5-'+id,'ui5-'+id+'-matrix'])]
+export const browserFiles=['x04',...channels.flatMap(id=>['x04-'+id,'ui402-'+id,'ui5-'+id,'ui5-'+id+'-matrix','m8-'+id])]
     .map(key=>evidence+key+'.json');
 export const product=['apps','packages','tools/m6-legacy-export','content','art','pnpm-lock.yaml','package.json',
     'pnpm-workspace.yaml','tsconfig.base.json','tsconfig.json',evidence+'vectors-0.21.0.json',

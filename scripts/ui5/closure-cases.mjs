@@ -77,7 +77,7 @@ export async function spatialCase(host,p,late){
 }
 
 export async function fittingCase(host,p,savedCommand){
- const root='harness/m7/0201/balance/wardrobe.json';
+ const root='harness/m7/0210/balance/wardrobe.json';
  const {seed,commands}=JSON.parse(gunzipSync(readFileSync(root+'.gz')));
  const log=commands.slice(0,json(root).wearableFrom);
  const state=replayCommands(createInitialState(c,seed),log,c);

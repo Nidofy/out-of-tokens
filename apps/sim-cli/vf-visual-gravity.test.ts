@@ -2358,28 +2358,74 @@ describe('UI 5.0 Commercial Edition & Dual-Audit Regression Gates (VG-18 ~ VG-26
 
  it('VG-27: every art/ui5 catalog asset resolves via normalizeUi5Catalog + toUrl to a real file (0 dead links, 0 double prefix)', () => {
   const raw = JSON.parse(readFileSync(resolve(WEB_PUBLIC_DIR, 'art/ui5/catalog.json'), 'utf8'));
-  expect(raw.assets).toHaveLength(651);
+  expect(raw.assets).toHaveLength(1061);
   expect(toUrl('ui5/world/fg-pothos-canopy.webp')).toBe('./art/ui5/world/fg-pothos-canopy.webp');
   expect(toUrl('face-patches/qwen/smug.webp')).toBe('./art/ui5/face-patches/qwen/smug.webp');
   const urls = ui5CatalogAssetUrls(raw);
-  expect(urls.length).toBeGreaterThanOrEqual(651);
+  const shipped = new Set<string>(raw.assets.map((a: {file: string}) => toUrl(a.file)));
+  expect(shipped.size).toBe(1061);
+  expect(urls).toEqual([...shipped].sort());
   const dead = urls.filter(u => u.includes('ui5/ui5/') || !existsSync(resolve(WEB_PUBLIC_DIR, u.replace(/^\.\//, ''))));
   expect(dead).toEqual([]);
   const cat = normalizeUi5Catalog(raw);
   expect(Object.keys(cat.facePatches ?? {})).toHaveLength(54);
   expect(cat.facePatches?.qwen_flagship?.confident?.file).toBe('ui5/face-patches/qwen_flagship/smug.webp');
   expect(Object.keys(cat.chibiV3Frames ?? {})).toHaveLength(27);
-  expect(Object.keys(cat.academyChibi ?? {}).sort()).toEqual(['claude', 'gemini', 'glm', 'grok', 'qwen']);
+  const scholars = ['bluewhale', 'claude', 'gemini', 'glm', 'grok', 'kimi', 'minimax', 'qwen', 'seedance'];
+  expect(Object.keys(cat.academyChibi ?? {}).sort()).toEqual(scholars);
+  expect([...SHIPPED_ACADEMY_ACTORS].sort()).toEqual(scholars);
+  const link = (file: string | undefined, ext: string) => {
+   expect(file?.endsWith(ext)).toBe(true);
+   expect(shipped.has(toUrl(file!)), file).toBe(true);
+  };
+  for (const id of scholars) {
+   const rig = cat.academyChibi?.[id]?.rigJson;
+   link(rig, '/rig.json');
+   const data = JSON.parse(readFileSync(resolve(WEB_PUBLIC_DIR, toUrl(rig!)), 'utf8'));
+   expect(data.id).toBe(id + '_academy');
+   for (const pose of ['stand_3q', 'walk_3q', 'work_front', 'rest_3q', 'back_3q']) {
+    const spec = data.poses[pose] ?? data.optionalPoses[pose];
+    link(rig!.replace(/rig\.json$/, spec.file), '/' + pose + '.webp');
+   }
+   if (['bluewhale', 'kimi', 'minimax', 'seedance'].includes(id)) {
+    const outfit = cat.outfitPortraits?.[id]?.academy;
+    expect(outfit?.rig).toBe(rig);
+    for (const key of ['base', 'avatar', 'topper'] as const) link(outfit?.[key], '.webp');
+   }
+  }
+  expect(Object.keys(cat.meshRigs ?? {}).sort()).toEqual([...STAGE_MESH_RIG_KEYS].sort());
+  for (const [key, mesh] of Object.entries(cat.meshRigs!)) {
+   link(mesh.rigJson, '/' + key + '/mesh-rig.json');
+   expect(Object.keys(mesh.parts ?? {})).toHaveLength(8);
+   for (const [part, file] of Object.entries(mesh.parts!)) link(file, '/' + key + '/' + part + '.webp');
+  }
+  expect(Object.keys(cat.audio ?? {}).sort()).toEqual(['agi_pulse', 'daylight_lofi', 'jade_canal', 'midnight_rhodes']);
+  for (const [id, file] of Object.entries(cat.audio!)) link(file, '/' + id + '.opus');
+  expect(Object.keys(cat.outcomes ?? {})).toHaveLength(10);
+  for (const [key, file] of Object.entries(cat.outcomes!)) link(file, '/' + key + '.webp');
   expect(Object.keys(cat.world ?? {})).toHaveLength(9);
-  expect(Object.keys(cat.eraFurniture?.studio ?? {})).toContain('dual-coder-back');
+  const desks = ['basic', 'standard', 'dual-coder', 'ergo-creative', 'focus-pod'];
+  const kinds = [...desks, 'whiteboard', 'arch-board', 'sofa', 'gpu-rack', 'liquid-rack', 'coffee'];
+  for (const era of ['studio', 'agi'] as const) {
+   const table = cat.eraFurniture?.[era] ?? {};
+   expect(Object.keys(table).filter(k => k.endsWith('-back'))).toHaveLength(11);
+   for (const kind of kinds) {
+    for (const layer of desks.includes(kind) ? ['back', 'preview', 'front'] : ['back', 'preview']) {
+     link(table[kind + '-' + layer], '/' + era + '/' + kind + '-' + layer + '.webp');
+    }
+   }
+  }
   expect(cat.outfitPortraits?.bluewhale?.career_pro?.base).toBe('ui5/outfits/career_pro/bluewhale-portrait.webp');
   // Offline tiers: every art/ui5 file ships as an on-demand pack; CORE and warm budgets stay intact.
   const offlinePath = resolve(WEB_PUBLIC_DIR, '../dist/offline-assets.json');
   if (existsSync(offlinePath)) {
    const offline = JSON.parse(readFileSync(offlinePath, 'utf8'));
    const ui5Files: string[] = offline.assets.filter((f: string) => f.startsWith('art/ui5/'));
-   expect(ui5Files.length).toBeGreaterThanOrEqual(651);
+   expect(ui5Files).toHaveLength(1063);
+   expect(ui5Files.filter(f => f.endsWith('/catalog.json'))).toHaveLength(2);
+   expect(ui5Files.filter(f => !f.endsWith('/catalog.json')).map(f => './' + f).sort()).toEqual(urls);
    expect(ui5Files.filter(f => !offline.tiers.ON_DEMAND_PACKS.includes(f))).toEqual([]);
+   expect([...offline.coreAssets, ...offline.warmAssets].filter(f => f.startsWith('art/ui5/'))).toEqual([]);
    expect(offline.coreBytes).toBeLessThanOrEqual(6_200_000);
    expect(offline.largestWarm).toBeLessThanOrEqual(4_500_000);
   }
@@ -2986,35 +3032,7 @@ describe('M8 (0.21.0) Plan B 2.5D Mesh Rig, 5-Surface Wardrobe, WebAudio .opus &
    readFileSync(resolve(WEB_PUBLIC_DIR, 'art/ui5/catalog.json'), 'utf8')
   );
   try {
-   setUi5CatalogForTest({
-    ...rawDiskCatalog,
-    assets: [
-     ...rawDiskCatalog.assets,
-     {
-      id: 'academy-chibi/bluewhale/rig.json',
-      file: 'ui5/academy-chibi/bluewhale/rig.json',
-      category: 'rig',
-      series: 'academy',
-      characterId: 'bluewhale',
-      bytes: 420
-     }
-    ],
-    outfitPortraits: {
-     ...(rawDiskCatalog.outfitPortraits ?? {}),
-     bluewhale: {
-      ...(rawDiskCatalog.outfitPortraits?.bluewhale ?? {}),
-      academy: {
-       base: 'ui5/outfits/academy/bluewhale-portrait.webp',
-       avatar: 'ui5/outfits/academy/bluewhale-avatar.webp',
-       topper: 'ui5/outfits/academy/bluewhale-topper.webp',
-       rig: 'ui5/academy-chibi/bluewhale/rig.json',
-       avatarCropPx: [36, 30, 220, 214],
-       topperAnchorPx: [100, 32]
-      }
-     }
-    }
-   });
-
+   setUi5CatalogForTest(rawDiskCatalog);
    const g = new GameSession(campaignContent(), 800029, 'vg-29-outfits');
    const withOutfit = (
     actorId: string,
@@ -3102,15 +3120,41 @@ describe('M8 (0.21.0) Plan B 2.5D Mesh Rig, 5-Surface Wardrobe, WebAudio .opus &
     './art/ui5/outfits/career_pro/bluewhale-avatar.webp'
    );
 
-   // 9-scholar Academy outfit on `bluewhale` also resolves across all 5 surfaces when cataloged
-   const acadView = withOutfit('bluewhale', 'academy');
-   expect(resolveAvatarArt(rigId(acadView, 'bluewhale'))).toBe(
-    './art/ui5/outfits/academy/bluewhale-avatar.webp'
-   );
-   expect(resolveActorChibiRigTarget(acadView, 'bluewhale').rigUrl).toBe(
-    './art/ui5/academy-chibi/bluewhale/rig.json'
-   );
-
+   // Exercise the production catalog on all five surfaces, including legacy portrait paths.
+   for (const id of SHIPPED_ACADEMY_ACTORS) {
+    // The fresh session has only four recruits. Include the selected actor in the roster strip.
+    const view = {...withOutfit(id, 'academy'), actors: [{...g.view.actors[0]!, id}]};
+    const look = id + '_academy';
+    const added = ['bluewhale', 'kimi', 'minimax', 'seedance'].includes(id);
+    const prefix = added ? './art/ui5/outfits/academy/' + id + '/' : './art/portraits/academy/' + id + '-';
+    const avatar = prefix + 'avatar.webp';
+    const portrait = prefix + (added ? 'portrait.webp' : 'base.webp');
+    expect(rigId(view, id)).toBe(look);
+    expect(resolveCharacterStageArt(look).src).toBe(portrait);
+    expect(resolveAvatarArt(look)).toBe(avatar);
+    expect(resolveActorChibiRigTarget(view, id)?.rigUrl).toBe('./art/ui5/chibi/characters/' + look + '/rig.json');
+    expect(resolveMetroScoutChibiArt(view, id)).toBe('./art/ui5/chibi/characters/' + look + '/stand_3q.webp');
+    const standee = probeComponent(SquadSlotsGrid, {
+     view, job, team: {[id]: {role: 'worker', mode: 'cloud'}}, maxSlots: 4, english: false,
+     locked: false, topSkills: [{skill: 'code', pct: 60}], defaultModeFor: () => 'cloud', onUpdateMember: () => {}
+    });
+    expect(standee.html).toContain(portrait);
+    expect(standee.html).toContain(avatar);
+    const player = {id, look, power: 50};
+    expect(resolveArenaPortrait(player as never, view)).toBe(portrait);
+    expect(probeComponent(ArenaToken, {player: player as never, view, face: 'happy'}).html).toContain(avatar);
+    expect(probeComponent(Pawn, {view, id}).html).toContain(avatar);
+    expect(probeComponent(CutIn, {view, id}).html).toContain(portrait);
+    expect(resolveSharePosterAvatarArt(view, id, 'happy')).toBe(avatar);
+   }
+   setUi5CatalogForTest(rawDiskCatalog, () => false);
+   for (const id of ['bluewhale', 'kimi', 'minimax', 'seedance']) {
+    const view = withOutfit(id, 'academy');
+    expect(rigId(view, id)).toBe(id);
+    expect(resolveActorChibiRigTarget(view, id)?.isOutfitOverride).toBe(false);
+    expect(resolveAppearanceSpecByLook(id + '_academy', id, view).avatar).toBe('portraits/avatars/' + id + '.webp');
+   }
+   setUi5CatalogForTest(rawDiskCatalog);
    // Uncached / non-existent outfit fallback (e.g. `llama` wearing `academy` without catalog assets) -> 0 dead links!
    const llamaFallbackView = withOutfit('llama', 'academy');
    expect(resolveAvatarArt(rigId(llamaFallbackView, 'llama'))).toBe('./art/portraits/avatars/llama.webp');

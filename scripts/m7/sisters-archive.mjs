@@ -1,5 +1,5 @@
-// Check the archived pre-merge exercise without a dependency on the writer's
-// worktree. verify-sisters-play re-runs it when the actual content is present.
+// The integrated catalog is the live target. Preserve the bare fingerprints as
+// the negative control, without relying on a sibling worktree at verification time.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
@@ -13,8 +13,11 @@ export function verifyRehearsal({rows,cases,content,rules,inheritance,continued}
     const paths=JSON.parse(gunzipSync(readFileSync(root+'sisters-play.json.gz')));
     assert.equal(trial.engineVersion,engineVersion);
     assert.equal(trial.fileHash,soul.sourceSHA256);
-    assert.deepEqual(soul.standalone,{content,rules});
-    assert.equal(trial.standalone,content);
+    assert.equal(soul.external,false);
+    assert.deepEqual(soul.node,{content,rules});
+    assert.notEqual(soul.standalone.content,content);
+    assert.notEqual(soul.standalone.rules,rules);
+    assert.equal(trial.corpusContent,content);
     assert.deepEqual(trial.withPack,soul.node);
     assert.deepEqual([soul.sisters,soul.stories,soul.duos,soul.threads],[14,42,14,16]);
     assert.deepEqual(soul.effective,[20,40,65,85]);

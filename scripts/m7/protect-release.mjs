@@ -4,7 +4,7 @@ import {readFileSync,readdirSync,statSync,writeFileSync} from 'node:fs';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
 
-const versions=['0.17.0','0.17.1','0.19.0','0.19.1','0.20.0'];
+const versions=['0.17.0','0.17.1','0.19.0','0.19.1','0.20.0','0.20.1'];
 const originals=execFileSync('git',['ls-files','--others','--exclude-standard','-z'],{encoding:'utf8'}).split('\0')
     .filter(p=>p.startsWith('docs/')||p.startsWith('harness/reviews/'));
 assert.equal(originals.length,3);
@@ -21,8 +21,8 @@ function tree(root){
 }
 const result=Object.fromEntries(versions.map(v=>[v,tree('../artifacts/'+v)]));
 result.originals=measure('',originals);
-result.evidence=tree('harness/m7/0200');
-const path='harness/m7/0201/delivery/protected.json.gz';
+result.evidence=tree('harness/m7/0201');
+const path='harness/m7/0210/delivery/protected.json.gz';
 if(process.argv.includes('--baseline'))writeFileSync(path,gzipSync(JSON.stringify(result)),{flag:'wx'});
 else assert.deepEqual(result,JSON.parse(gunzipSync(readFileSync(path))));
 const summary=Object.fromEntries(Object.entries(result).map(([k,v])=>[k,{files:v.length,pathSizeMtimeNsSha256:sha(JSON.stringify(v))}]));

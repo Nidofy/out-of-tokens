@@ -10,8 +10,10 @@ import {IDBFactory} from 'fake-indexeddb';
 import {BrowserSaves,GameSession} from '../../packages/oot-platform/dist/index.js';
 import {continueImport} from './continue-import.mjs';
 import {engineVersion,wardrobeView} from '../../packages/oot-core/dist/index.js';
+import {migrationTarget,assertTarget} from '../../tools/m6-legacy-export/target.mjs';
 
 const c=loadCityCandidate(),cases=inheritanceCases();
+const target=migrationTarget(c,JSON.parse(readFileSync('apps/web/dist/offline-assets.json')).legacy);
 assert.equal(cases.length,81);
 const official=version=>JSON.parse(readFileSync('harness/m7/'+(version==='0.19.0'?'0190/delivery/package-smoke':'0191/delivery/package-smoke-chrome')+'.json')).rows;
 const targets=new Map(),continuations=new Map();
@@ -35,6 +37,7 @@ for(const [name,text] of cases){
     const input=JSON.parse(text);
     assert.throws(()=>restore(c,text),/INCOMPATIBLE_SAVE/);
     const {converted,state,baseSnapshot:{v2}}=await convertLegacyNode(c,text);
+    assertTarget(JSON.parse(converted),target);
     assert.equal(v2.sourceEngine,input.engineVersion);
     assert.equal(v2.sourceStateHash,input.stateHash);
     assert.equal(v2.targetEngine,engineVersion);
@@ -139,7 +142,7 @@ const browsers=await runBrowsers('scripts/m7/inheritance-probe.mjs',async(page,e
     }
     return {matched:hashes.length,autoUnchanged:hashes.length,occupiedRejected:hashes.length,digest:hash(hashes)};
 },host.assets);
-const summary={engineVersion,node:{matched:targets.size,autoUnchanged:targets.size,occupiedRejected:targets.size},count:results.length,digest:hash([...targets.values()]),browsers,results};
+const summary={engineVersion,target,node:{matched:targets.size,autoUnchanged:targets.size,occupiedRejected:targets.size},count:results.length,digest:hash([...targets.values()]),browsers,results};
 const resumed={count:continuations.size,digest:hash([...continuations]),results:Object.fromEntries(continuations)};
 const resumedPath='harness/m7/0210/continuations.json';
 if(process.argv.includes('--record-continuations'))writeFileSync(resumedPath,JSON.stringify(resumed,null,2)+'\n');
@@ -152,6 +155,7 @@ if(process.argv.includes('--timings'))writeFileSync('harness/m7/0210/inheritance
 if(process.argv.includes('--write'))writeFileSync('harness/m7/0210/inheritance.json',JSON.stringify(summary,null,2)+'\n');
 else{
     const expected=JSON.parse(readFileSync('harness/m7/0210/inheritance.json'));
+    assert.deepEqual(target,expected.target);
     assert.deepEqual(results,expected.results);
     assert.equal(summary.digest,expected.digest);
 }

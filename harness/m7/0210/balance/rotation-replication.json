@@ -1,15 +1,15 @@
 {
   "engineVersion": "0.21.0",
-  "contentHash": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
-  "rowsHash": "11dfaced9b495822983d85b58b5074b4b5efa9356d6ede30e7122a782ba9c7f8",
+  "contentHash": "416258ac64522ea82053a6a2d4c4d247fba96bcc6676bdce8acca0f9389558ad",
+  "rowsHash": "0d27cd04a4f2585efd992c060189b6a9ce8f27130a42e304df7c0339ec961599",
   "scenarios": 320,
   "byPolicy": {
     "cash": {
       "n": 320,
       "bankrupt": 0,
       "chapter4": 318,
-      "meanDeltaCents": 6682153.4719,
-      "meanRest": 1511.4813,
+      "meanDeltaCents": 6686923.4531,
+      "meanRest": 1511.6969,
       "meanFulfilled": 0,
       "meanRelays": 3.5
     },
@@ -17,73 +17,73 @@
       "n": 320,
       "bankrupt": 0,
       "chapter4": 319,
-      "meanDeltaCents": 8029012.2875,
-      "meanRest": 1462.6438,
-      "meanFulfilled": 8.1281,
+      "meanDeltaCents": 8043240.2219,
+      "meanRest": 1463.3281,
+      "meanFulfilled": 8.1063,
       "meanRelays": 2.3031
     },
     "lean": {
       "n": 320,
       "bankrupt": 0,
       "chapter4": 318,
-      "meanDeltaCents": 7799495.4844,
-      "meanRest": 1476.3375,
-      "meanFulfilled": 6.5156,
-      "meanRelays": 3.7781
+      "meanDeltaCents": 7798675.4656,
+      "meanRest": 1476.7656,
+      "meanFulfilled": 6.525,
+      "meanRelays": 3.775
     },
     "tech": {
       "n": 320,
       "bankrupt": 0,
       "chapter4": 317,
-      "meanDeltaCents": 8055660.7438,
-      "meanRest": 1465.95,
-      "meanFulfilled": 7.2719,
+      "meanDeltaCents": 8070452.3719,
+      "meanRest": 1466.0031,
+      "meanFulfilled": 7.2844,
       "meanRelays": 2.9438
     },
     "intel": {
       "n": 320,
       "bankrupt": 0,
       "chapter4": 319,
-      "meanDeltaCents": 7951465.1219,
-      "meanRest": 1458.9156,
-      "meanFulfilled": 8.125,
-      "meanRelays": 2.2375
+      "meanDeltaCents": 7969831.175,
+      "meanRest": 1458.8188,
+      "meanFulfilled": 8.1344,
+      "meanRelays": 2.225
     },
     "risk": {
       "n": 320,
       "bankrupt": 0,
       "chapter4": 316,
-      "meanDeltaCents": 7831661.525,
-      "meanRest": 1456.2125,
-      "meanFulfilled": 8.0719,
-      "meanRelays": 2.2656
+      "meanDeltaCents": 7847983.7281,
+      "meanRest": 1456.0188,
+      "meanFulfilled": 8.0813,
+      "meanRelays": 2.2688
     },
     "trust": {
       "n": 320,
       "bankrupt": 0,
       "chapter4": 319,
-      "meanDeltaCents": 8077156.6625,
-      "meanRest": 1462.4,
-      "meanFulfilled": 8.325,
-      "meanRelays": 2.3594
+      "meanDeltaCents": 8076962.5781,
+      "meanRest": 1463.0156,
+      "meanFulfilled": 8.2969,
+      "meanRelays": 2.3563
     },
     "open": {
       "n": 320,
       "bankrupt": 0,
       "chapter4": 317,
-      "meanDeltaCents": 7861847.9094,
-      "meanRest": 1474.2844,
-      "meanFulfilled": 6.1813,
-      "meanRelays": 3.4375
+      "meanDeltaCents": 7870185.9125,
+      "meanRest": 1474.6844,
+      "meanFulfilled": 6.1594,
+      "meanRelays": 3.4313
     },
     "warm": {
       "n": 320,
       "bankrupt": 0,
       "chapter4": 316,
-      "meanDeltaCents": 6025061.3094,
-      "meanRest": 1534.5438,
-      "meanFulfilled": 8.2406,
-      "meanRelays": 2.1406
+      "meanDeltaCents": 6036008.2688,
+      "meanRest": 1534.9406,
+      "meanFulfilled": 8.2469,
+      "meanRelays": 2.1313
     }
   },
   "neverLowerCash": [],
@@ -95,43 +95,43 @@
       "noPayment": 320
     },
     "blind": {
-      "meanReferralsCents": 806446.0969,
-      "meanWeeks": 2.0281,
-      "noPayment": 35
+      "meanReferralsCents": 817083.7313,
+      "meanWeeks": 2.0531,
+      "noPayment": 33
     },
     "lean": {
-      "meanReferralsCents": 942653.5531,
+      "meanReferralsCents": 942425.2156,
       "meanWeeks": 2.4188,
       "noPayment": 24
     },
     "tech": {
-      "meanReferralsCents": 854062.925,
-      "meanWeeks": 2.15,
-      "noPayment": 32
+      "meanReferralsCents": 856709.5219,
+      "meanWeeks": 2.1563,
+      "noPayment": 35
     },
     "intel": {
-      "meanReferralsCents": 780747.7906,
-      "meanWeeks": 1.975,
-      "noPayment": 34
+      "meanReferralsCents": 784233.7063,
+      "meanWeeks": 1.9844,
+      "noPayment": 35
     },
     "risk": {
-      "meanReferralsCents": 679629.9688,
-      "meanWeeks": 1.7,
-      "noPayment": 60
+      "meanReferralsCents": 675062.8219,
+      "meanWeeks": 1.6875,
+      "noPayment": 62
     },
     "trust": {
-      "meanReferralsCents": 800509.0969,
-      "meanWeeks": 2.0281,
-      "noPayment": 34
+      "meanReferralsCents": 802834.8469,
+      "meanWeeks": 2.0344,
+      "noPayment": 36
     },
     "open": {
-      "meanReferralsCents": 885177.5219,
-      "meanWeeks": 2.2344,
+      "meanReferralsCents": 890698.6344,
+      "meanWeeks": 2.2469,
       "noPayment": 25
     },
     "warm": {
-      "meanReferralsCents": 1388363.5125,
-      "meanWeeks": 3.5,
+      "meanReferralsCents": 1390995.8719,
+      "meanWeeks": 3.5063,
       "noPayment": 3
     }
   },

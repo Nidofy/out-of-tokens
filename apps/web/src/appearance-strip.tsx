@@ -5,6 +5,7 @@ import {AccessorySvgBadge} from './art/accessories-procedural.js';
 import {outfit,appearances,resolveAppearanceSpecByLook} from './art/appearance.js';
 import {ensureArt} from './offline.js';
 import {resolveCharacterStageArt} from './art/portrait-resolver.js';
+import {isUi5AssetAvailable,loadUi5ArtCatalog,resolveUi5AcademyRig,resolveUi5OutfitArt} from './art/ui5-art-loader.js';
 import {GameGlyph} from './game-glyphs.js';
 import {names} from './presentation.js';
 import {resolveOutfitEquipLine} from './narrative/ui5-soul-pack.js';
@@ -61,23 +62,50 @@ export function CutIn({view,id,src}:{view:GameView;id:string;src?:string}){
 }
 
 async function prepare(id:string,enabled:boolean){
-    if(id!=='gpt'){
-        const spec=appearances[id+(enabled?'_academy':'_base')]!;
-        const paths=['./art/'+spec.avatar,...(spec.topper?['./art/'+spec.topper]:[]),
-            ...(enabled?['./art/portraits/academy/'+id+'-base.webp']:['base','flagship'].map(t=>'./art/portraits/'+t+'/'+id+'.webp'))];
-        return (await Promise.all(paths.map(ensureArt))).every(Boolean);
-    }
-    const dragon=enabled;
-    const look=dragon?'gpt':'gpt_astra_star';
-    const spec=appearances[dragon?'gpt_astra_dragon':'gpt_astra_star']!;
-    const base='./art/chibi/characters/'+look+'/';
     try{
-        const res=await fetch(base+'rig.json');
-        if(!res.ok||(await res.json() as {id?:string}).id!==look)return false;
-        const paths=['./art/'+spec.avatar,'./art/'+spec.topper,
-            ...['base','flagship'].map(t=>'./art/portraits/'+t+'/'+look+'.webp'),
-            ...['stand_3q','walk_3q','work_front','rest_3q','back_3q'].map(p=>base+p+'.webp')];
-        return (await Promise.all(paths.map(ensureArt))).every(Boolean);
+        const academy=id!=='gpt'&&enabled;
+        const look=academy?id+'_academy':id==='gpt'&&!enabled?'gpt_astra_star':id;
+        const spec=appearances[id==='gpt'?(enabled?'gpt_astra_dragon':look):academy?look:id+'_base'];
+        const paths:string[]=[];
+        if(academy){
+            // All nine use UI5 chibis. Only the first five have legacy portraits and arena toppers.
+            await loadUi5ArtCatalog();
+            const rig=resolveUi5AcademyRig(id);
+            if(!rig||!await isUi5AssetAvailable(rig))return false;
+            const res=await fetch(rig);
+            if(!res.ok||(await res.json() as {id?:string}).id!==look)return false;
+            if(spec)paths.push('./art/portraits/academy/'+id+'-base.webp');
+            else{
+                const art=resolveUi5OutfitArt(id,'academy');
+                if(!art?.base||!art.avatar||!art.topper)return false;
+                paths.push(art.base,art.avatar,art.topper);
+            }
+            for(const pose of ['stand_3q','walk_3q','work_front','rest_3q','back_3q']){
+                paths.push(rig.slice(0,rig.lastIndexOf('/')+1)+pose+'.webp');
+            }
+            // Prime the synchronous resolvers before the command changes the view.
+            if(!(await Promise.all(paths.filter(p=>p.startsWith('./art/ui5/')).map(isUi5AssetAvailable))).every(Boolean))return false;
+        }else{
+            if(!spec)return false;
+            for(const tier of ['base','flagship'])paths.push('./art/portraits/'+tier+'/'+look+'.webp');
+            if(id==='gpt'){
+                const base='./art/chibi/characters/'+look+'/';
+                const res=await fetch(base+'rig.json');
+                if(!res.ok||(await res.json() as {id?:string}).id!==look)return false;
+                for(const pose of ['stand_3q','walk_3q','work_front','rest_3q','back_3q'])paths.push(base+pose+'.webp');
+            }
+        }
+        if(spec){
+            paths.push('./art/'+spec.avatar);
+            if(spec.topper)paths.push('./art/'+spec.topper);
+        }
+        if(!(await Promise.all(paths.map(ensureArt))).every(Boolean))return false;
+        // The first online check only proved the files were shipped. Record actual
+        // cache hits before an immediate offline re-render can revert the outfit.
+        if(academy&&navigator.serviceWorker?.controller){
+            return (await Promise.all(paths.filter(p=>p.startsWith('./art/ui5/')).map(isUi5AssetAvailable))).every(Boolean);
+        }
+        return true;
     }catch{return false;}
 }
 
@@ -85,7 +113,8 @@ type Props={view:GameView;id:string;english:boolean;send:(cmd:Command)=>Promise<
 export function AppearanceStrip({view,id,english,send,locked,drawerOpen,setDrawerOpen}:Props){
     useUi5WardrobeRevision();
     const d=view.campaign!.duty!,dragon=!!d.dragon,academy=!!d.academy?.includes(id);
-    const canDress=!!view.career&&!!appearances[id+'_academy'];
+    const canDress=!!view.career&&SHIPPED_ACADEMY_ACTORS.has(id)&&isOutfitUnlocked(view,id,'academy');
+    useEffect(()=>{if(canDress)void loadUi5ArtCatalog();},[canDress,id]);
     const [status,set]=useState<'idle'|'wait'|'missing'>('idle');
     const live=useRef(true);
     useEffect(()=>{live.current=true;return ()=>{live.current=false;};},[]);
@@ -128,7 +157,7 @@ export function AppearanceStrip({view,id,english,send,locked,drawerOpen,setDrawe
                 return;
             }
         }
-        if(SHIPPED_ACADEMY_ACTORS.has(id)&&(series==='academy'||series==='base')&&canDress){
+        if(canDress&&(series==='academy'||series==='base')){
             const wantAcademy=series==='academy';
             if(wantAcademy!==academy){
                 await change();

@@ -2,6 +2,40 @@ import {test,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 
+test.each([
+    ['reconnect',true,2,true],
+    ['offline',false,1,false],
+    ['interrupted',true,2,false],
+    ['partial',true,1,false]
+] as const)('X04 · %s only retries interrupted warm files in a live online plan',async(mode,onLine,attempts,success)=>{
+    const scope='https://example.test/game/',events:Record<string,(e:unknown)=>void>={};
+    const files=['art/scenes/office.webp','art/scenes/office-night.webp','art/other.webp'];
+    const warm={rooms:{2:files},looks:{},owner:{},sizes:Object.fromEntries(files.map(f=>[f,10])),maxBytes:30};
+    const source=readFileSync(new URL('./build/offline-worker.js',import.meta.url),'utf8');
+    const script='const CORE=[],DEFERRED='+JSON.stringify(files)+',WARM_DEFERRED='+JSON.stringify(warm)+
+        ',CACHE="oot-alpha-test",OFFLINE_BYTES=30;\n'+source;
+    const self={registration:{scope},navigator:{onLine},addEventListener:(name:string,fn:(e:unknown)=>void)=>events[name]=fn};
+    const {stores,caches}=windowLab(scope,()=>['active']);
+    const seen=new Map<string,number>();
+    const fetch=async(url:string)=>{
+        const n=(seen.get(url)??0)+1;
+        seen.set(url,n);
+        if(url.includes('/scenes/')){
+            if(mode==='partial')return new Response('part',{status:206});
+            if(mode!=='reconnect'||n===1)throw new TypeError('Network unavailable');
+        }
+        return new Response('ok');
+    };
+    runInNewContext(script,{URL,self,Response,caches,fetch});
+    let finished:Promise<unknown>|undefined,reply:unknown;
+    events.message!({source:{id:'active'},data:{type:'WARM_MANIFEST',chapter:2,actors:[]},
+        ports:[{postMessage:(data:unknown)=>reply=data}],waitUntil:(p:Promise<unknown>)=>finished=p});
+    await finished;
+    expect(reply).toMatchObject({ok:success,fetched:success?3:1,total:3,bytes:30});
+    expect(files.map(file=>seen.get(scope+file))).toEqual([attempts,attempts,1]);
+    expect(stores.get('oot-alpha-test')!.size).toBe(success?3:1);
+});
+
 test.each(['http://localhost/assets/scene.js','http://localhost/deep-link'])('offline Vary: Origin cache serves %s',async url=>{
  const listeners:Record<string,(event:unknown)=>void>={};
  const scope='http://localhost/';const payload=new Response('offline-ok',{headers:{Vary:'Origin'}});
