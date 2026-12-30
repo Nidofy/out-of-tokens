@@ -2,17 +2,19 @@ name: check
 on: [push, pull_request]
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # The archived review PNGs use Pillow's Windows compression backend.
+    # Re-export checks compare the encoded bytes as well as the manifests.
+    runs-on: windows-2025
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 24.16.0
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.1.1 numpy==2.3.5 scipy==1.18.1
