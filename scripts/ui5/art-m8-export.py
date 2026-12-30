@@ -1,0 +1,63 @@
+"""M8-only image export. The reference encoder and archived batches 21–25 stay sealed."""
+from pathlib import Path
+from runpy import run_path
+
+globals().update({k:v for k,v in run_path(str(Path(__file__).with_name('art-common.py'))).items()
+                  if not k.startswith('__')})
+
+BASE = 'd4ef5b4bb975f0aa5fa7fb25a077290f423175c9'
+
+
+def m8_spec(n, rel):
+    if n in (26, 27):
+        if rel.endswith('/portrait.webp'):
+            return 768, 1024, 'RGBA', 125000
+        if rel.endswith('/avatar.webp'):
+            return 256, 256, 'RGBA', 22000
+        if rel.endswith('/topper.webp'):
+            return 128, 128, 'RGBA', 5000
+        if Path(rel).stem in POSES:
+            return 512, 512, 'RGBA', 36000
+    raise ValueError((n, rel))
+
+
+def warm_ink(im):
+    rgb = np.array(im)
+    rgb[:, :, :3] = np.maximum(rgb[:, :, :3], [36, 22, 14])
+    if im.mode == 'RGBA':
+        rgb[rgb[:, :, 3] == 0] = 0
+    return Image.fromarray(rgb)
+
+
+def m8_encode(im, n, rel):
+    w, h, mode, cap = m8_spec(n, rel)
+    if (im.width, im.height, im.mode) != (w, h, mode):
+        raise ValueError((rel, im.size, im.mode))
+    for quality in (92, 88, 84, 80, 76, 72, 68, 64, 60, 56, 52, 48, 44, 40):
+        data = payload(im, quality)
+        if len(data) <= cap and black(Image.open(io.BytesIO(data))) == 0:
+            return data
+    raise ValueError(f'No valid encode for {rel} under {cap} bytes')
+
+
+def write_master(n, rel, im):
+    path = master(n, rel)
+    path.parent.mkdir(exist_ok=True, parents=True)
+    path.write_bytes(png_bytes(warm_ink(im)))
+
+
+def export(n, png):
+    key = png.relative_to(batch(n) / 'masters').with_suffix('.webp').as_posix()
+    data = m8_encode(Image.open(png), n, key)
+    path = ROOT / key
+    path.parent.mkdir(exist_ok=True, parents=True)
+    if not path.exists() or data != path.read_bytes():
+        path.write_bytes(data)
+
+
+if __name__ == '__main__':
+    for n in map(int, sys.argv[1:]):
+        if n not in range(26, 31):
+            raise ValueError('Only M8 assets may be exported here')
+        for png in sorted((batch(n) / 'masters').rglob('*.png')):
+            export(n, png)

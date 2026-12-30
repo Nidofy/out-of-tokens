@@ -13,11 +13,13 @@ CHECK = '--check' in sys.argv
 CAT = dict(schemaVersion=1, fileBase='./art/', assets=[])
 SEEN = set()
 HASHES = set()
-COMPLETE = [21,22,23,24,25]
+COMPLETE = [21,22,23,24,25,26]
+M8 = run_path(str(Path(__file__).with_name('art-m8-export.py')))
+OUTFITS = run_path(str(Path(__file__).with_name('art-m8-outfits.py')))
 
 
 def emit(path, data):
-    if CHECK:
+    if CHECK or N <= 25:
         assert path.read_bytes() == data, f'Stale {path}'
     else:
         path.parent.mkdir(exist_ok=True, parents=True)
@@ -67,7 +69,7 @@ def register(rel, category, **extra):
         return
     png = master(N, rel)
     originals.add(png)
-    w, h, mode, cap = spec(N, rel)
+    w, h, mode, cap = (spec if N <= 25 else M8['m8_spec'])(N, rel)
     assert (4096 if N == 22 else 1) <= item['bytes'] <= cap, rel
     src, im = Image.open(png), Image.open(path)
     assert (src.format, im.format) == ('PNG', 'WEBP')
@@ -81,9 +83,13 @@ def register(rel, category, **extra):
         if not rel.startswith('world/') and category != 'portrait':
             assert not a[:, [0,-1]].any() and not a[[0,-1]].any(), rel
         item.update(alphaBounds=bounds(im))
+        if N >= 26:
+            left, top, right, bottom = bounds(im)
+            assert min(left, top, w-right, h-bottom) >= 3, ('Unsafe gutter', rel, bounds(im))
     # Re-encoding in check mode detects unrelated masters with the same alpha channel.
     if CHECK:
-        assert path.read_bytes() == encode(src, N, rel), 'Master mismatch '+rel
+        encoder = encode if N <= 25 else M8['m8_encode']
+        assert path.read_bytes() == encoder(src, N, rel), 'Master mismatch '+rel
     records.append(dict(master=stats(png), runtime=item))
     return im
 
@@ -120,9 +126,55 @@ def outfit_rig(folder, rig_id, actor, series):
         im = register(folder+'/'+pose['file'], 'chibi', **tags, pose=name, anchors=pose['anchors'])
         height = check_pose(im, pose['anchors'], name == 'work_front')
         assert 390 <= height == pose['visibleHeight'] <= 405
+        if N >= 26:
+            assert height == (392 if name in ('rest_3q', 'work_front') else 400), (folder, name)
+            assert rig['renderer'] == 'maple-chibi' and rig['schemaVersion'] == 2
+            assert rig['visibleHeight'] == 400 and pose['mirrorable'] == (name != 'work_front')
+            _, coords = OUTFITS['marks'](series, actor)
+            x, y, hx, hy = coords[POSES.index(name)]
+            assert pose['anchors'] == pose_anchors(im, [x, y], [hx, hy]), (folder, name)
+            stand_width = width_head(im) if name == 'stand_3q' else stand_width
+            assert pose['headWidthRatio'] == round(width_head(im)/stand_width, 6)
+            assert pose['poseScale'] == rig['heightScale'] == 1
         frames.append(im)
         if name == 'work_front':
             desks.append(seated(im))
+
+
+def wardrobe_batch():
+    lineup = []
+    looks = OUTFITS['LOOKS'][N]
+    assert len(set(looks)) == len(looks) == (24 if N == 26 else 12)
+    for actor in dict.fromkeys(actor for _, actor in looks):
+        if N == 26 or actor not in OUTFITS['CAREER']:
+            path = batch(N)/'review'/(actor+'-guide.png')
+            emit(path, png_bytes(OUTFITS['guide'](actor)))
+            reviews.append(stats(path))
+    for series, actor in looks:
+        rig_id = actor+'_'+series
+        files = OUTFITS['paths'](series, actor)
+        tags = dict(characterId=actor, rigId=rig_id, series=series)
+        row = CAT['outfits'].setdefault(series, {})
+        assert actor not in row
+        row[actor] = dict(rigId=rig_id, **{k:'ui5/'+v for k,v in files.items()},
+                          avatarCropPx=[69,69,187,187], topperAnchorPx=[64,108], suppressTopEarPatch=True)
+        eye, _ = OUTFITS['marks'](series, actor)
+        portrait = register(files['portrait'], 'portrait', **tags, anchors=dict(faceCenter=eye))
+        assert 24 <= bounds(portrait)[1] <= 178 and bounds(portrait)[3] == 1016
+        assert portrait.getpixel(tuple(eye))[3] > 200
+        head = register(files['avatar'], 'avatar', **tags, anchors=dict(faceCenter=[128,128]))
+        crop = OUTFITS['avatar'](Image.open(master(N, files['portrait'])), eye)
+        assert png_bytes(M8['warm_ink'](crop)) == master(N, files['avatar']).read_bytes()
+        hat = register(files['topper'], 'topper', **tags, anchors=dict(topperAnchorPx=[64,108]))
+        assert bounds(hat)[3] == 108
+        outfit_rig(files['rig'].removesuffix('/rig.json'), rig_id, actor, series)
+        lineup.extend([portrait, head, hat, *frames[-5:]])
+    pages = (['pro-1','pro-2','pro-3','agi-1','agi-2','agi-3'] if N == 26 else
+             ['academy','spring-summer','autumn-winter'])
+    for idx, page in enumerate(pages):
+        proof(page, lineup[idx*32:(idx+1)*32], 8, 218, 286)
+    proof('silhouettes', frames, 10, 96, 96, True)
+    proof('desk-370', desks, 4, 360, 309)
 
 
 for N in COMPLETE:
@@ -276,8 +328,14 @@ for N in COMPLETE:
             behind = ImageOps.fit(bg.convert('RGBA'),front.size,LAN)
             views.append(Image.alpha_composite(behind,front))
         proof('parallax', views, 1, 802, 452)
+    if N == 25:
+        # Pin every pre-M8 routing field and all 651 original inventory records.
+        legacy = (json.dumps(CAT, ensure_ascii=False, separators=(',', ':'))+'\n').encode()
+        assert hashlib.sha256(legacy).hexdigest() == '3573b8ea9501d62af7bf8ee4ff5fe54f9863a8c5f624ee6c420eb02861b6adb3'
+    if N in (26,27):
+        wardrobe_batch()
     assert originals == set((batch(N)/'masters').rglob('*.png')), f'Orphan PNG in {N}'
-    doc = dict(schemaVersion=1, batch=N, sourceCommit='3f9b6af9', fileBase='./art/',
+    doc = dict(schemaVersion=1, batch=N, sourceCommit='3f9b6af9' if N <= 25 else M8['BASE'], fileBase='./art/',
                license='Project artwork. Retain upstream rights and project terms. No separate redistribution grant.',
                provenance=stats(batch(N)/'PROMPTS.md'), assets=records, reviews=reviews)
     document(batch(N)/'manifest.json', doc, True)
