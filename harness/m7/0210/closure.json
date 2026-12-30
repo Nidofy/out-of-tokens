@@ -1,0 +1,521 @@
+{
+  "engineVersion": "0.21.0",
+  "contentVersion": "m8-living-world",
+  "content": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+  "rules": "457d6a6df53753ba7e20030df5bafde96080a5f3c92f986ddd5c0879163545b7",
+  "reference": "76a86f225c85d7b79701a8526abc4b2531cb6b29",
+  "controlModules": {
+    "oot-core/src/city/scheduler.ts": "e923dbe3402b8484916f04fe5d485c1ddadec68c",
+    "oot-persistence/src/shared.ts": "e923dbe3402b8484916f04fe5d485c1ddadec68c"
+  },
+  "candidate": "76a86f225c85d7b79701a8526abc4b2531cb6b29",
+  "archives": {
+    "harness/m7/0201/balance/historical-0191.json": "de8bf37c186cdd55aef1cc2b949591324312378657a431c946daf98816b41113",
+    "harness/m7/0210/balance/city-panel-after.json": "c4594445b0cb51fd2b27e15c76732dfddb86c72ffd74ffff295c6c5b80a5e7d6",
+    "harness/m7/0200/balance/city-panel-after.json": "cc3b6633a8006eb1ba5e7614e9c5d25533f3b7e1e36adb4b8927bacd5cd8faca",
+    "harness/m7/0200/balance/origins-after.json": "b092b5b530b553ee6185aa742a536965a4a827789154d21f713c0b2571027f8c",
+    "harness/m7/0200/balance/rotation.json": "20ef0c354fc91a706067e82aa76874d9e4c10cffbbb533bfb2a7287697b6e340",
+    "harness/m7/0201/balance/city-panel-after.json": "0e410e2ba355b672a11cec87a86469b5cfeafc4b820ed47640abbd6eebca3468",
+    "harness/m7/0201/balance/origins-after.json": "466376b388245414ddd43b32d8bffd5015b6d3ddc67e249656933c635ebae47f",
+    "harness/m7/0201/balance/rotation-business.json": "501baed940e617386145a84131b6b3755199e31b19af8325a250d2e4a73ded2a",
+    "harness/m7/0210/balance/city-after.json": "4f185faa2c2e4fcd76bd153e2acc31746cbbdad41ac27b3434971f59e045121d",
+    "harness/m7/0210/balance/origins-after.json": "57c640597361b815585dd32ee58205194f500116687e99e7cf6f6d6270da86e6",
+    "harness/m7/0210/balance/rotation-business.json": "58b9bb27ca749e6ce0af45d8e8ba48afed5471efded5a4ee25ed2da85f4a8ce0",
+    "harness/m7/0210/balance/cast.json": "b1bcb681bf5e30caa9434b5fd87cb57faf06140468e1665ab9f9544b2e043b64",
+    "harness/m7/0210/balance/solo.json": "80f30b60f27dd47b987fb1253705e2892b630d68788f07953ffa9b71839b2815",
+    "harness/m7/0210/balance/writing.json": "96c9ef365784514fe68e545b21ea2d22f5492322444ceddd75892eb84e9bc180",
+    "harness/m7/0210/balance/flagship-routes.json": "4ace9c5f9dbfa61c4a3d05588eb0919b643ec092ec49ddc3756e77c703fec611",
+    "harness/m7/0210/balance/m8.json": "d812859cae7ca4ecd0ed757dc63a9bd0a2155f17d06568d6ec38d7c595d56a90",
+    "harness/m7/0210/balance/wardrobe.json": "d2c6bddf30bfd7fb26d984f6ab7afda2a2db8932894800e6e835fbf7d7e64ea9",
+    "harness/m7/0210/balance/styles.json": "575bd6f06fe5d5b04dd114ffb9ad1b4ee5dc1b7cb03cae4547f1be5beff5ee80",
+    "harness/m7/0210/balance/arena.json": "ff1f65d0a835f378905e210a84c15fce8a8f3ef29d03f35512458bc01d5e7aac",
+    "harness/m7/0210/balance/classics.json": "023d6e3efbb77b80b1a3f316b81ed423262fac0542d9551aa14ab009689a2ad6",
+    "harness/m7/0210/balance/combined.json": "370ffb81f09e56b4233ee130e170172cb12f90eb2ec02c099fc746f777dd01ed",
+    "harness/m7/0210/balance/credit-after.json": "b962188356974263c795688b86f320c7c3b6b6b8b4e3e9b9510ba38b1060c723",
+    "harness/m7/0210/balance/credit-follow.json": "2fd5479315aeb7f3e301ad14acd7cee8a1609435f912ab33c667c15e01972d92",
+    "harness/m7/0210/balance/credit-panel-after.json": "4f73a92d142e0c1829fca1fd7b16448c068322146f61de4a9f57bb415ec2c8ce",
+    "harness/m7/0210/balance/endurance.json": "6ad0ee145f641fd147e289263e9493ce140198af625e9b5a5cd25a1ecb876dc1",
+    "harness/m7/0210/balance/evening.json": "d4e550cd4123b23402b4b39f2f22faf73ce92994454e15a65b0ce38321196465",
+    "harness/m7/0210/balance/events.json": "50fa419022d35e18438b227652d5b95202fd717a53826276513fb3eab66a529d",
+    "harness/m7/0210/balance/rate-limit.json": "04c806fbf10f2a65f957449562d38d71de1272f76632c3504f0dad02bc016b4f",
+    "harness/m7/0210/balance/rotation-replication.json": "11dfaced9b495822983d85b58b5074b4b5efa9356d6ede30e7122a782ba9c7f8",
+    "harness/m7/0210/balance/rotation.json": "58f3758c9dbf619d929776b3753c66576d3939ba28986bf0e141db1dcb248b78",
+    "harness/m7/0210/balance/scope.json": "38602544b6b1574adbee821fbab88407f162b9c96d2478d5569a575eb858764a",
+    "harness/m7/0210/balance/witnesses.json": "562acc1317b6390b7accc8cc639a90e57d4283e37e59110f5f959dadb794911d"
+  },
+  "launcher": {
+    "engineVersion": "0.21.0",
+    "files": 1425,
+    "cacheKey": "oot-alpha-75dbc4804354",
+    "webHash": "f21e9d78e22f0e4a93638f0a5b57a95f93e00c6a980893a4172f6f343c5d70b8",
+    "legacy": 10,
+    "rejections": 8,
+    "coreBytes": 6024887,
+    "largestWarm": 4449349,
+    "fullBytes": 47452926,
+    "headersOnly": true,
+    "policy": "default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+    "status": 200,
+    "formats": [
+      [
+        "headers.opus",
+        "audio/ogg; codecs=opus"
+      ],
+      [
+        "headers.ogg",
+        "audio/ogg"
+      ]
+    ],
+    "methods": [
+      "GET",
+      "HEAD"
+    ],
+    "nosniff": true
+  },
+  "examples": {
+    "total": 15,
+    "steps": 3989,
+    "stamps": 8,
+    "digest": "1bbbae3470d6500ee8085fc59a17de4350387c7ce59f8c7bfa59b348172ab676"
+  },
+  "boundaries": {
+    "cases": 24,
+    "commands": 21780,
+    "incidents": 23,
+    "digest": "ce13d8313e9573de4f879e1e631a5c8fe186c41ca2f4d557135496e5ed389911"
+  },
+  "careers": {
+    "cases": 8,
+    "steps": 6851,
+    "digest": "83c3f3ca2180b113a0d4b463fa6e111d1d72c715c68d2a06e2fefdeaa2fdac21"
+  },
+  "resumes": {
+    "cases": 32,
+    "steps": 28631,
+    "saves": [
+      40,
+      48
+    ],
+    "unique": 67,
+    "maxBytes": 88905,
+    "digest": "c345f279ece7a0cd1de1497d9183ed0c9f73f49f7e3a16f80d358a797c1c9260"
+  },
+  "panels": {
+    "key": "oot-alpha-75dbc4804354",
+    "webHash": "f21e9d78e22f0e4a93638f0a5b57a95f93e00c6a980893a4172f6f343c5d70b8",
+    "examples": "1bbbae3470d6500ee8085fc59a17de4350387c7ce59f8c7bfa59b348172ab676",
+    "rowsHash": "77bc39e8b898e95df7bc36051cefc3a5eb7eba5038fc34834dea2c664b7c825f",
+    "reports": [
+      {
+        "channel": "chrome",
+        "browser": "159.0.8154.113",
+        "suite": "panels-dist",
+        "total": 24,
+        "failed": 0,
+        "margin": 3.85,
+        "glyphMargin": 5.42,
+        "ribbonMargin": 1
+      },
+      {
+        "channel": "chrome",
+        "browser": "159.0.8154.113",
+        "suite": "panels-dist-matrix",
+        "total": 156,
+        "failed": 0,
+        "margin": 2.26,
+        "glyphMargin": 3.73,
+        "ribbonMargin": 1
+      },
+      {
+        "channel": "msedge",
+        "browser": "159.0.4402.78",
+        "suite": "panels-dist",
+        "total": 24,
+        "failed": 0,
+        "margin": 3.85,
+        "glyphMargin": 5.42,
+        "ribbonMargin": 1
+      },
+      {
+        "channel": "msedge",
+        "browser": "159.0.4402.78",
+        "suite": "panels-dist-matrix",
+        "total": 156,
+        "failed": 0,
+        "margin": 2.26,
+        "glyphMargin": 3.73,
+        "ribbonMargin": 1
+      }
+    ]
+  },
+  "rehearsal": {
+    "pack": "a4931e16509ee9627291bad3b41b32d094431a9f0896b8d1998de53869bbd359",
+    "paths": "fddda075bded01ee479c10bfe37ec868c64a678044408ad9e5947e57a948d88f",
+    "digest": "834e175542bc1c5f28ef36e8befb8634feac6ff71981e43ddec5b398e3492d96",
+    "branches": 33,
+    "commands": 1817,
+    "routes": 1138,
+    "imports": 81
+  },
+  "budget": {
+    "key": "oot-alpha-75dbc4804354",
+    "standalone": {
+      "content": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+      "rules": "457d6a6df53753ba7e20030df5bafde96080a5f3c92f986ddd5c0879163545b7"
+    },
+    "withPack": {
+      "content": "416258ac64522ea82053a6a2d4c4d247fba96bcc6676bdce8acca0f9389558ad",
+      "rules": "481cbce9bedd24801bfd8ac5db6d0691eed7ef0013d1158189ba0bd87562688c"
+    },
+    "fileHash": "a4931e16509ee9627291bad3b41b32d094431a9f0896b8d1998de53869bbd359",
+    "sourceBytes": 128900,
+    "before": {
+      "bytes": 2621502,
+      "files": 30,
+      "digest": "15ec6c61e7b83757a70cd1630f79422b85f89f248f367593848e52010eb60f9c"
+    },
+    "after": {
+      "bytes": 2735919,
+      "files": 30,
+      "digest": "f724715b1173ce0f3bdcba4447e9ee5cd4f651c4a9e0bfc307ba45dc1e7f172f"
+    },
+    "delta": 114417,
+    "coreBytes": 6139304,
+    "headroom": 60696,
+    "fullBytes": 47567343,
+    "largestWarm": 4449349
+  },
+  "referralControl": "cd9391ed909005d6e909853634bc87ab5e89bb47fadc1662a40052992758cff7",
+  "referralCases": "e47af667286a98d06493f08b1140409c79551ea0ce4c1c3c6980365d8c1cac68",
+  "webImports": {
+    "digest": "66bfef293f09b5cf05705c631fb35053b3a41d42eaa55b8c9ea9e637fe57122f",
+    "channels": [
+      {
+        "channel": "chrome",
+        "browser": "159.0.8154.113",
+        "source": "web-dist",
+        "key": "oot-alpha-75dbc4804354",
+        "digest": "1f6fb65e3a9fca4d7ad254648dc179ab2a4fb7975c238e401c362ce1a3cadf5e",
+        "sources": 81,
+        "imports": 162,
+        "live": 16,
+        "continued": 12,
+        "requests": 21058
+      },
+      {
+        "channel": "msedge",
+        "browser": "159.0.4402.78",
+        "source": "web-dist",
+        "key": "oot-alpha-75dbc4804354",
+        "digest": "1f6fb65e3a9fca4d7ad254648dc179ab2a4fb7975c238e401c362ce1a3cadf5e",
+        "sources": 81,
+        "imports": 162,
+        "live": 16,
+        "continued": 12,
+        "requests": 21055
+      }
+    ]
+  },
+  "history": {
+    "0.19.1": {
+      "three": {
+        "windows": 576,
+        "exposures": 66,
+        "zero": 521,
+        "delivered": 852,
+        "failed": 64,
+        "defaultRate": 0.06986899563318777,
+        "noBid": 0,
+        "exposureMean": 0.11458333333333333,
+        "zeroRate": 0.9045138888888888,
+        "chapter2": {
+          "windows": 192,
+          "exposures": 17,
+          "zero": 178,
+          "delivered": 280,
+          "failed": 24,
+          "defaultRate": 0.07894736842105263,
+          "noBid": 0,
+          "exposureMean": 0.08854166666666667,
+          "zeroRate": 0.9270833333333334
+        }
+      },
+      "nine": {
+        "windows": 1728,
+        "exposures": 189,
+        "zero": 1562,
+        "delivered": 2188,
+        "failed": 169,
+        "defaultRate": 0.07170131523122614,
+        "noBid": 0,
+        "exposureMean": 0.109375,
+        "zeroRate": 0.9039351851851852,
+        "chapter2": {
+          "windows": 576,
+          "exposures": 46,
+          "zero": 537,
+          "delivered": 735,
+          "failed": 58,
+          "defaultRate": 0.07313997477931904,
+          "noBid": 0,
+          "exposureMean": 0.0798611111111111,
+          "zeroRate": 0.9322916666666666
+        }
+      },
+      "fixed": {
+        "n": 20,
+        "first": 0,
+        "tied": 0,
+        "win": 0,
+        "loss": 20,
+        "draw": 0
+      }
+    },
+    "0.20.0": {
+      "three": {
+        "windows": 576,
+        "exposures": 1351,
+        "zero": 55,
+        "delivered": 1466,
+        "failed": 1132,
+        "defaultRate": 0.4357197844495766,
+        "noBid": 181,
+        "exposureMean": 2.345486111111111,
+        "zeroRate": 0.0954861111111111,
+        "chapter2": {
+          "windows": 192,
+          "exposures": 412,
+          "zero": 23,
+          "delivered": 414,
+          "failed": 438,
+          "defaultRate": 0.5140845070422535,
+          "noBid": 39,
+          "exposureMean": 2.1458333333333335,
+          "zeroRate": 0.11979166666666667
+        }
+      },
+      "nine": {
+        "windows": 1728,
+        "exposures": 3767,
+        "zero": 176,
+        "delivered": 3750,
+        "failed": 3044,
+        "defaultRate": 0.44804239034442156,
+        "noBid": 442,
+        "exposureMean": 2.1799768518518516,
+        "zeroRate": 0.10185185185185185,
+        "chapter2": {
+          "windows": 576,
+          "exposures": 1071,
+          "zero": 80,
+          "delivered": 1087,
+          "failed": 1121,
+          "defaultRate": 0.5076992753623188,
+          "noBid": 92,
+          "exposureMean": 1.859375,
+          "zeroRate": 0.1388888888888889
+        }
+      },
+      "fixed": {
+        "n": 20,
+        "first": 0,
+        "tied": 0,
+        "win": 0,
+        "loss": 20,
+        "draw": 0
+      },
+      "rotation": {
+        "n": 320,
+        "first": 3,
+        "tied": 0,
+        "win": 12,
+        "loss": 308,
+        "draw": 0
+      }
+    },
+    "0.20.1": {
+      "three": {
+        "windows": 576,
+        "exposures": 1201,
+        "zero": 66,
+        "delivered": 2104,
+        "failed": 557,
+        "defaultRate": 0.20931980458474259,
+        "noBid": 5,
+        "exposureMean": 2.0850694444444446,
+        "zeroRate": 0.11458333333333333,
+        "chapter2": {
+          "windows": 192,
+          "exposures": 328,
+          "zero": 31,
+          "delivered": 662,
+          "failed": 187,
+          "defaultRate": 0.22025912838633688,
+          "noBid": 1,
+          "exposureMean": 1.7083333333333333,
+          "zeroRate": 0.16145833333333334
+        }
+      },
+      "nine": {
+        "windows": 1728,
+        "exposures": 3730,
+        "zero": 194,
+        "delivered": 6221,
+        "failed": 949,
+        "defaultRate": 0.13235704323570432,
+        "noBid": 17,
+        "exposureMean": 2.158564814814815,
+        "zeroRate": 0.11226851851851852,
+        "chapter2": {
+          "windows": 576,
+          "exposures": 974,
+          "zero": 101,
+          "delivered": 2000,
+          "failed": 268,
+          "defaultRate": 0.11816578483245149,
+          "noBid": 1,
+          "exposureMean": 1.6909722222222223,
+          "zeroRate": 0.1753472222222222
+        }
+      },
+      "fixed": {
+        "n": 20,
+        "first": 0,
+        "tied": 0,
+        "win": 0,
+        "loss": 20,
+        "draw": 0
+      },
+      "rotation": {
+        "n": 320,
+        "first": 3,
+        "tied": 0,
+        "win": 14,
+        "loss": 306,
+        "draw": 0
+      }
+    },
+    "0.21.0": {
+      "three": {
+        "windows": 576,
+        "exposures": 1195,
+        "zero": 69,
+        "delivered": 2101,
+        "failed": 560,
+        "defaultRate": 0.21044720030063885,
+        "noBid": 5,
+        "exposureMean": 2.0746527777777777,
+        "zeroRate": 0.11979166666666667,
+        "chapter2": {
+          "windows": 192,
+          "exposures": 327,
+          "zero": 33,
+          "delivered": 670,
+          "failed": 187,
+          "defaultRate": 0.21820303383897316,
+          "noBid": 1,
+          "exposureMean": 1.703125,
+          "zeroRate": 0.171875
+        }
+      },
+      "nine": {
+        "windows": 1728,
+        "exposures": 3732,
+        "zero": 195,
+        "delivered": 6220,
+        "failed": 951,
+        "defaultRate": 0.13261748710082275,
+        "noBid": 17,
+        "exposureMean": 2.1597222222222223,
+        "zeroRate": 0.11284722222222222,
+        "chapter2": {
+          "windows": 576,
+          "exposures": 981,
+          "zero": 101,
+          "delivered": 2024,
+          "failed": 267,
+          "defaultRate": 0.116542994325622,
+          "noBid": 1,
+          "exposureMean": 1.703125,
+          "zeroRate": 0.1753472222222222
+        }
+      },
+      "fixed": {
+        "n": 20,
+        "first": 0,
+        "tied": 0,
+        "win": 3,
+        "loss": 17,
+        "draw": 0
+      },
+      "rotation": {
+        "n": 320,
+        "first": 8,
+        "tied": 0,
+        "win": 98,
+        "loss": 222,
+        "draw": 0
+      }
+    }
+  },
+  "daylight": {
+    "paid": 14490,
+    "mistral": 12811,
+    "llama": 1679
+  },
+  "local": {
+    "paid": 15295,
+    "mistral": 13485,
+    "llama": 1810
+  },
+  "cast": 26,
+  "replication": {
+    "n": 320,
+    "first": 13,
+    "tied": 0,
+    "win": 84,
+    "loss": 236,
+    "draw": 0
+  },
+  "reversals": 36,
+  "trace": {
+    "trajectories": 1114,
+    "commands": 105249,
+    "digest": "84e831d23dddbecae2cc94b7b54df50a420290074143ee344ae3a35ee14fff45"
+  },
+  "inheritance": {
+    "count": 81,
+    "counts": {
+      "0.16.0": 5,
+      "0.16.4": 5,
+      "0.17.1": 2,
+      "0.17.5": 2,
+      "0.18.0": 5,
+      "0.18.5": 2,
+      "0.19.0": 22,
+      "0.19.1": 22,
+      "0.20.0": 4,
+      "0.20.1": 12
+    },
+    "digest": "1f6fb65e3a9fca4d7ad254648dc179ab2a4fb7975c238e401c362ce1a3cadf5e",
+    "continued": "3a6bd603707e8599bb01e2c084e65e1f3413ae23518af9f6b8be1500839e40dc",
+    "slowest": {
+      "engine": "webkit",
+      "name": "0.19.0/champions-26",
+      "timeoutMs": 60000,
+      "prepareMs": 10310,
+      "confirmMs": 93
+    }
+  },
+  "throughput": {
+    "times": [
+      26788,
+      26697,
+      26273
+    ],
+    "max": 26788,
+    "commands": 832684,
+    "slots": 240000,
+    "digest": "ddf9b937b82fa3cd042dc9520816305822fe95a8a447094d0a39f9cacbcfb2cd"
+  }
+}
