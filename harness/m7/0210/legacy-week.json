@@ -1,0 +1,32 @@
+{
+  "engineVersion": "0.21.0",
+  "content": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+  "rules": "457d6a6df53753ba7e20030df5bafde96080a5f3c92f986ddd5c0879163545b7",
+  "prior": "3a6bd603707e8599bb01e2c084e65e1f3413ae23518af9f6b8be1500839e40dc",
+  "cases": 81,
+  "commands": 6681,
+  "slots": 2268,
+  "continuedEndings": 2,
+  "chooseRoute": 3,
+  "challengeTeam": 8,
+  "paidPhases": 711,
+  "breaches": 11,
+  "partialWeeks": 28,
+  "referralPayments": 0,
+  "maxBytes": 7115718,
+  "digest": "3273eb7afed489172db5e6d2879b1eaa7a6d16885bd9e86f59180808d8fb38ce",
+  "hosts": {
+    "node": {
+      "version": "v24.16.0",
+      "digest": "3273eb7afed489172db5e6d2879b1eaa7a6d16885bd9e86f59180808d8fb38ce"
+    },
+    "chromium": {
+      "version": "151.0.7922.34",
+      "digest": "3273eb7afed489172db5e6d2879b1eaa7a6d16885bd9e86f59180808d8fb38ce"
+    },
+    "webkit": {
+      "version": "26.5",
+      "digest": "3273eb7afed489172db5e6d2879b1eaa7a6d16885bd9e86f59180808d8fb38ce"
+    }
+  }
+}

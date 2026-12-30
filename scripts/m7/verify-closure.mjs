@@ -10,6 +10,7 @@ import {root,by,c,tally,sum,write} from './balance-kit.mjs';
 import {reference,controlModules} from './reference-engine.mjs';
 import {policies} from '../../apps/sim-cli/dist/city-work-policy.js';
 import {archive,old,prior} from './balance-archive.mjs';
+import {verifyLegacyWeek} from './verify-legacy-week.mjs';
 import {verifyResumes} from './verify-resumes.mjs';
 import {panelReport} from './verify-built-panels.mjs';
 import {referralReport} from './verify-referrals.mjs';
@@ -256,7 +257,7 @@ const closure={engineVersion,contentVersion:c.version,content,rules,reference,co
     launcher,examples:{total:examples.examples,steps:examples.steps,stamps:stamps.length,digest:hash(examples)},
     boundaries:{cases:cases.length,commands:boundaries.steps,incidents:boundaries.incidents,digest:boundaries.hosts.node.digest},
     careers:{cases:careers.cases,steps:careers.steps,digest:careerDigest},
-    resumes:verifyResumes(),panels:panelReport(),rehearsal,budget,referralControl:referralReport().controlHash,
+    legacyWeek:verifyLegacyWeek(),resumes:verifyResumes(),panels:panelReport(),rehearsal,budget,referralControl:referralReport().controlHash,
     referralCases:load(root+'referral-examples.json').rowsHash,
     webImports:{digest:hash(imports),channels:Object.values(imports.channels).map(c=>c.summary)},
     history,daylight,local,cast:cast.coverage.length,
