@@ -24,7 +24,7 @@ const launcher=join(dir,'start.mjs');
 const files={};
 function manifest(){
     const inventory=names.map(f=>[f,files['web/'+f]]);
-    return {engineVersion,contentVersion:'m7-seasons',files,webFiles:names.length,webHash:hash(inventory),
+    return {engineVersion,contentVersion:'m8-workshop',files,webFiles:names.length,webHash:hash(inventory),
         cacheKey:site.key,examples:[]};
 }
 function check(doc,error){
@@ -36,7 +36,7 @@ function check(doc,error){
         assert.ok(r.stderr.includes(error),r.stderr);
     }else{
         assert.equal(r.status,0,r.stderr);
-        assert.ok(r.stdout.startsWith(engineVersion+' m7-seasons '+names.length+' Web files verified'));
+        assert.ok(r.stdout.startsWith(engineVersion+' m8-workshop '+names.length+' Web files verified'));
     }
 }
 const formats=[['headers.opus','audio/ogg; codecs=opus'],['headers.ogg','audio/ogg']];

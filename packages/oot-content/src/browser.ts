@@ -1,4 +1,5 @@
 import './csp.js';
+import {isFlagship,isFlagshipStep} from './flagships.js';
 import {hazardsSchema} from './hazards.js';
 import { z } from 'zod';
 import type { Content } from 'oot-core';
@@ -20,7 +21,9 @@ const effect = z.object({ kind: z.enum(['work', 'quality', 'defects', 'mood', 'c
         ctx.addIssue({ code: 'custom', message: 'integer defects' });
 });
 const balanceSchema = z.object({ startingCash: positive, debt: positive, debtSlot: positive.int(), weekly: positive, dailyQuota: positive, upgradedQuota: positive, localCapacity: positive, loanLimit: positive, interest: z.number().min(0).max(1), eventChance: z.number().min(0).max(1), rewardScale: positive, crisisLength: positive.int(), bankruptcyFloor: z.number().negative() }).strict();
-const project = z.object({id:words,chapter:z.number().int().min(1).max(4),title:words,titleEn:words,brief:words,briefEn:words,requiredForChapter:z.boolean(),retryCost:z.number().finite().min(0),research:z.number().int().min(0).max(20),routes:z.array(z.object({id:words,label:words,labelEn:words,description:words,descriptionEn:words,steps:z.array(z.object({template:words,quality:z.number().min(1).max(100),feedback:words,feedbackEn:words}).strict()).min(1).max(8)}).strict()).min(1).max(3)}).strict();
+const project = z.object({id:words,chapter:z.number().int().min(1).max(4),title:words,titleEn:words,brief:words,briefEn:words,requiredForChapter:z.boolean(),retryCost:z.number().finite().min(0),research:z.number().int().min(0).max(20),
+    reputation:z.int().positive().max(30).optional(),oldStreetTrust:z.int().positive().max(20).optional(),honor:z.literal(true).optional(),
+    routes:z.array(z.object({id:words,label:words,labelEn:words,description:words,descriptionEn:words,steps:z.array(z.object({template:words,quality:z.number().min(1).max(100),feedback:words,feedbackEn:words}).strict()).min(1).max(8)}).strict()).min(1).max(3)}).strict();
 const officeSchema=z.object({catalog:z.array(z.object({id:words,name:words,nameEn:words,zone:z.enum(['work','meeting','lounge','server']),price:z.number().int().min(0),seats:z.number().int().min(0).max(4),minChapter:z.number().int().min(0).max(4).optional(),upgradeFrom:z.union([words,z.array(words).min(1)]).optional(),efficiency:z.number().min(0).max(.5).optional(),energyCost:z.number().int().min(-5).max(5).optional()}).strict()).min(5),computerVersions:z.array(words),computerTemplates:z.array(words)}).strict();
 const schema = z.object({ version: words,
     versions: z.array(z.object({ id: words, character: words, name: words, skills: vector(score), speed: positive.max(2), price: positive, stability: score, context: positive, modes: z.array(z.enum(['cloud', 'local'])).min(1), rhythm: z.array(positive.max(2)).length(4) }).strict()).min(1),
@@ -53,7 +56,7 @@ export function validateContent(input: unknown): Content {
         if(new Set(projects.map(d=>d.id)).size!==projects.length)throw Error('PROJECT_REFERENCE');
         for(const d of projects){
             if((d.routes.length===1&&d.id!=='night-shift')||d.chapter>(c.campaign.maxChapter??0)||new Set(d.routes.map(r=>r.id)).size!==d.routes.length)throw Error('PROJECT_REFERENCE');
-            for(const r of d.routes)for(const step of r.steps){const t=c.commissions.find(t=>t.id===step.template);if(!t||!t.offerOnly||t.proposals||(t.minChapter??0)>d.chapter||step.quality!==(t.qualityLines?.[0]??60))throw Error('PROJECT_REFERENCE');}
+            for(const r of d.routes)for(const step of r.steps){const t=c.commissions.find(t=>t.id===step.template);if(!t||!t.offerOnly||t.proposals||t.kind||(t.minChapter??0)>d.chapter||step.quality!==(t.qualityLines?.[0]??60))throw Error('PROJECT_REFERENCE');}
         }
         const p = c.campaign, roster = [...p.initial, ...p.recruits.map(r => r.character)];
         if (new Set(roster).size !== roster.length || roster.some(id => !c.versions.some(v => v.character === id)) || c.versions.some(v => !roster.includes(v.character))) throw Error('CAMPAIGN_REFERENCE');
@@ -86,6 +89,12 @@ export function validateContent(input: unknown): Content {
     }
     if (c.events.some(e => e.trigger === 'bluewhale-cloud') && !c.versions.some(v => v.character === 'bluewhale' && v.modes.includes('cloud')))
         throw Error('EVENT_REFERENCE');
+    // The shared authored files contain newer projects. Keep the embedded
+    // Office campaign and its replay fingerprint frozen until expansion.
+    if(c.version==='office-2'&&c.campaign?.projects){
+        c.campaign.projects=c.campaign.projects.filter(d=>!isFlagship(d));
+        c.commissions=c.commissions.filter(t=>!isFlagshipStep(t));
+    }
     // Strip explicit undefined optional keys while keeping the validated data shape.
     return JSON.parse(JSON.stringify(c)) as Content;
 }

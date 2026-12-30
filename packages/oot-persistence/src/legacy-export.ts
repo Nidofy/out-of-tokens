@@ -30,7 +30,7 @@ const nativeSources=[
 ].map(source=>({...source,protocol:1,mapping:4,sourceContent:'m7-seasons',
     sourceContentHash:'1ae8d9348115d68469ad3879d52a59af3f5b72bcb2213196424a7dcba77fb830',
     sourceRulesHash:'3bb3f3d5cf1962d4201478b662cbe6e721cb540688aca3e497a217e76e9332c9'}));
-export const legacySources=[...previous,...fullSources,...nativeSources].map(source=>({...source,targetEngine:'0.21.0',targetContent:'m7-seasons'}));
+export const legacySources=[...previous,...fullSources,...nativeSources].map(source=>({...source,targetEngine:'0.21.0',targetContent:'m8-workshop'}));
 
 export type LegacySource=typeof legacySources[number];
 export type LegacyAsset=LegacySource & {path:string;hash:string;bytes:number};

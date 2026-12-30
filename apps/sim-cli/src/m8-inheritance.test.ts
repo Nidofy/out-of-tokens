@@ -55,7 +55,8 @@ it('binds 0.20.1 to the sealed product, and preserves an in-flight native log an
     for(const name of ['wardrobe','computer','metro-success']){
         const raw=samples.get('0.20.1/'+name)!;
         const {state,baseSnapshot,converted}=await convertLegacyNode(c,raw);
-        expect(hash({...state,engineVersion:'0.20.1'})).toBe(JSON.parse(raw).stateHash);
+        expect(state.contentVersion).toBe(c.version);
+        expect(hash({...state,engineVersion:'0.20.1',contentVersion:'m7-seasons'})).toBe(JSON.parse(raw).stateHash);
         expect(hash(restore(c,converted).state)).toBe(hash(state));
         const cmd={type:'office',action:'decorTheme',era:'studio',vinylTrack:'jade_canal'} as const;
         const next=dispatchCommand(state,cmd,c);

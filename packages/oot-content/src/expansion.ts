@@ -1,3 +1,4 @@
+import {flagshipProjects,flagshipSteps,checkFlagships} from './flagships.js';
 import {arenaRules} from './arena.js';
 import {addOrigins} from './origins.js';
 import {addFamilies,applySistersSoulPack} from './families.js';
@@ -94,8 +95,9 @@ export function withExpansion(base:Content,input:unknown,studio:unknown,handover
         new Set(tools.plugins.map(x=>x.id)).size!==8)throw Error('INVALID_STUDIO');
     const {briefs,...inherited}=handoverData.parse(handover);
     const family=addFamilies(c,families);
-    const validated=validateContent({...c,version:'m7-seasons',versions:[...c.versions,...data.versions],
-        campaign:{...p,office:{...p.office,catalog:[...p.office!.catalog,...furniture]},projects:[...p.projects!,data.project]},commissions:[...c.commissions,...data.steps,...briefs]});
+    const validated=validateContent({...c,version:'m8-workshop',versions:[...c.versions,...data.versions],
+        campaign:{...p,office:{...p.office,catalog:[...p.office!.catalog,...furniture]},projects:[...p.projects!,...flagshipProjects,data.project]},commissions:[...c.commissions,...flagshipSteps,...data.steps,...briefs]});
+    checkFlagships(validated);
     const flagship=validated.campaign!.projects!.at(-1)!;
     if(flagship.id!=='night-shift'||flagship.chapter!==2||flagship.routes.length!==1||flagship.requiredForChapter||
         flagship.routes[0]!.steps.length!==3)throw Error('INVALID_FLAGSHIP_PROJECT');

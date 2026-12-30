@@ -68,6 +68,7 @@ export type Scene = 'workshop' | 'canteen' | 'library';
 export interface ProjectDefinition {
     id: string; chapter: number; title: string; titleEn: string; brief: string; briefEn: string;
     requiredForChapter: boolean; retryCost: number; research: number;
+    reputation?: number; oldStreetTrust?: number; honor?: true;
     routes: {id: string; label: string; labelEn: string; description: string; descriptionEn: string;
         steps: {template: string; quality: number; feedback: string; feedbackEn: string}[]}[];
 }

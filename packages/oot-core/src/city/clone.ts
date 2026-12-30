@@ -151,7 +151,7 @@ export function publicCatalog(p:CampaignContent, versions:Content['versions']) {
             computerVersions:[...p.office.computerVersions],computerTemplates:[...p.office.computerTemplates],
         } : undefined,
         projects:p.projects?.map(d=>({
-            ...fields(d,'id','chapter','title','titleEn','brief','briefEn','requiredForChapter','retryCost','research'),
+            ...fields(d,'id','chapter','title','titleEn','brief','briefEn','requiredForChapter','retryCost','research','reputation','oldStreetTrust','honor'),
             routes:d.routes.map(r=>({...fields(r,'id','label','labelEn','description','descriptionEn'),
                 steps:r.steps.map(step=>fields(step,'template','quality','feedback','feedbackEn'))})),
         })),

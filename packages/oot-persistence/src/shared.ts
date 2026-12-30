@@ -173,6 +173,9 @@ export function simulationContent(c: Content): unknown {
                 requiredForChapter: p.requiredForChapter,
                 retryCost: p.retryCost,
                 research: p.research,
+                ...(p.reputation!==undefined?{reputation:p.reputation}:{}),
+                ...(p.oldStreetTrust!==undefined?{oldStreetTrust:p.oldStreetTrust}:{}),
+                ...(p.honor?{honor:p.honor}:{}),
                 routes: p.routes.map(r => ({
                     id: r.id,
                     steps: r.steps.map(st => ({ template: st.template, quality: st.quality })),

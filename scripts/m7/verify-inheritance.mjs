@@ -39,6 +39,7 @@ for(const [name,text] of cases){
     assert.equal(v2.sourceStateHash,input.stateHash);
     assert.equal(v2.targetEngine,engineVersion);
     assert.equal(state.engineVersion,engineVersion);
+    assert.equal(state.contentVersion,c.version);
     assert.equal(hash(restore(c,converted).state),hash(state));
     assert.equal(hash((await restoreBrowser(c,converted)).state),hash(state));
     assert.equal((await convertLegacyNode(c,text)).converted,converted);
@@ -75,6 +76,7 @@ for(const [name,text] of cases){
             delete roundtrip.campaign.wardrobeProgress;
         }
         roundtrip.engineVersion=input.engineVersion;
+        roundtrip.contentVersion=input.contentVersion;
         assert.equal(hash(roundtrip),input.stateHash);
         const original=!nativeWardrobe&&official(input.engineVersion).find(x=>x.key===sample);
         if(original)assert.equal(original.imported,input.stateHash);
