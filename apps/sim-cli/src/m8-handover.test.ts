@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import {expect,it} from 'vitest';
 import {loadCityCandidate,loadLivingCityContent} from 'oot-content';
 import {withExpansion} from 'oot-content/browser';
-import {createInitialState,dispatchCommand,getViewModel,forecastAssignment,replayCommands,
+import {createInitialState,dispatchCommand,getViewModel,forecastAssignment,replayCommands,settlement,
     type State,type Command,type Member,type Content} from 'oot-core';
 import {hash,hashRules} from 'oot-persistence';
 
@@ -101,11 +101,17 @@ it('keeps the cause private until diagnosis, pays only the measured side once an
         const paid=(state:State)=>state.ledger.filter(l=>l.reason.startsWith('hazard:'));
         expect(paid(send(s,finish))).toEqual([]);
         j.handover.speedup=3;
+        const quote=getViewModel(s,c).jobs.find(x=>x.id===rescue)!.settlement;
+        expect(quote).toMatchObject({rescueBounty:cause.bounty});
+        expect(quote).toEqual(settlement(s,c,j));
         const result=send(s,finish);
+        expect(result.cash-s.cash).toBeCloseTo(quote.net,2);
+        expect(settlement(result,c,find(result,rescue)).net).toBe(quote.net);
         expect(paid(result)).toEqual([{reason:'hazard:'+rescue+':'+cause.id,amount:cause.bounty,slot:s.absoluteSlot}]);
         expect(dispatchCommand(result,finish,c).state).toBe(result);
         const old=structuredClone(result);old.ledger=old.ledger.filter(l=>!l.reason.startsWith('hazard:'));
         expect(paid(old)).toEqual([]);
+        expect(settlement(old,c,find(old,rescue)).net).toBeCloseTo(quote.net-cause.bounty,2);
         expect(old.campaign!.rewardedHazards).toHaveLength(1);
     }
 });

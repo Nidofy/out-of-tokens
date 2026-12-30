@@ -36,10 +36,14 @@ function sample(s:State){
     p.incidentRng=xorshift32(p.incidentRng!);
     return p.incidentRng/4294967296;
 }
+const hazardKey=(job:string,hazardId:string)=>JSON.stringify([job,hazardId]);
+export function hasHazardReward(s:State,job:string,hazardId:string){
+    return s.campaign?.rewardedHazards?.includes(hazardKey(job,hazardId))??false;
+}
 export function rewardHazard(s:State,job:string,hazardId:string){
-    const p=s.campaign!,key=JSON.stringify([job,hazardId]);
-    if(p.rewardedHazards?.includes(key))return false;
-    (p.rewardedHazards??=[]).push(key);
+    const p=s.campaign!;
+    if(hasHazardReward(s,job,hazardId))return false;
+    (p.rewardedHazards??=[]).push(hazardKey(job,hazardId));
     p.research++;
     return true;
 }

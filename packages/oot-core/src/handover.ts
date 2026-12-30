@@ -5,7 +5,7 @@ import {round} from './economy.js';
 import {postedJob} from './jobs.js';
 import {owns,effectiveVersion} from './campaign.js';
 import {stationDetail} from './office.js';
-import {rewardHazard,scheduleIncident} from './m7-life.js';
+import {hasHazardReward,rewardHazard,scheduleIncident} from './m7-life.js';
 import {equipped,adjustQuality} from './studio.js';
 
 export type AuditRoute='audit'|'rewrite';
@@ -121,6 +121,17 @@ export function clearHazards(s:State,c:Content,j:Job,n:number,reviewer?:string){
     const hazards=hazardsFor(c,j);
     for(let i=0;i<n&&h.cleared<hazards.length;i++)payBounty(s,j,hazards[h.cleared++]!,reviewer);
 }
+// A rescue pays at delivery. A historical receipt must use the actual ledger
+// (an older engine might not have paid this bounty at all).
+export function rescueAward(s:State,c:Content,j:Job){
+    const h=j.handover;
+    if(h?.kind!=='rescue'||h.speedup<3)return 0;
+    const cause=hotspotFor(c,j);
+    if(!cause)return 0;
+    if(j.status==='delivered')
+        return s.ledger.find(l=>l.reason==='hazard:'+j.id+':'+cause.id)?.amount??0;
+    return j.status==='review'&&!hasHazardReward(s,j.id,cause.id)?cause.bounty:0;
+}
 export function handoverDelivery(s:State,c:Content,j:Job){
     const h=j.handover;
     j.closedSlot=s.absoluteSlot;
@@ -131,7 +142,7 @@ export function handoverDelivery(s:State,c:Content,j:Job){
             s.campaign!.libraryStamp??={job:j.id,slot:s.absoluteSlot,remedy:false};
     }else if(h?.kind==='rescue'){
         const cause=hotspotFor(c,j);
-        if(cause&&h.speedup>=3)payBounty(s,j,cause);
+        if(cause&&rescueAward(s,c,j)>0)payBounty(s,j,cause);
         if(h.speedup>=4.5)s.campaign!.research+=2;
     }
 }

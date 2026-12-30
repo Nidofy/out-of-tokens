@@ -27,7 +27,7 @@ import { eventTargets, matchesCard, applyEffects } from './events.js';
 import { engineVersion } from './version.js';
 import { estimateResources, scheduleWork, releaseSlot } from './city/scheduler.js';
 import { availability, restEligible } from './city/availability.js';
-import { settlement } from './settlement.js';
+import { contractSettlement,settlement } from './settlement.js';
 import {challengeAllows,endingReady} from './finale.js';
 import {postedJob} from './jobs.js';
 import {postHandover,lockRoute,seal,handoverDelivery,resetAudit,hazardsFor} from './handover.js';
@@ -576,7 +576,7 @@ function step(original: State, input: unknown, c: Content, ownership:'borrowed'|
                 }
                 else {
                     if(cmd.lesson)mentorDelivery(s,c,j,cmd.lesson);
-                    const outcome = settlement(s,c,j);
+                    const outcome = contractSettlement(s,c,j);
                     money(s, outcome.net, `delivery:${j.id}`);
                     s.reputation += outcome.reputation;
                     onTimeDelivery(s,j,outcome.gross,outcome.late);

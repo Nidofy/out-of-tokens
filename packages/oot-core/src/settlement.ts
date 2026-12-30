@@ -1,10 +1,19 @@
 import {cityGrossCents,effectiveTerms,penaltyOf} from './city/contract.js';
 import type {Content,Job,State} from './model.js';
-import {premium} from './handover.js';
+import {premium,rescueAward} from './handover.js';
 import {balance} from './economy.js';
 import {owns} from './campaign.js';
 const round=(n:number)=>Math.round(n*100)/100;
+// Contract income feeds referrals and its own ledger row. The public
+// settlement also quotes the separate payment due at the same stamp.
 export function settlement(s:State,c:Content,j:Job){
+ const terms=contractSettlement(s,c,j);
+ const bonus=terms.tier!=='fail'&&j.handover?.kind==='rescue'?rescueAward(s,c,j):0;
+ if(!bonus)return terms;
+ return {...terms,rescueBounty:bonus,contractGross:terms.gross,contractNet:terms.net,
+     net:round(terms.net+bonus),gross:round(terms.gross+bonus)};
+}
+export function contractSettlement(s:State,c:Content,j:Job){
  const t=c.commissions.find(t=>t.id===j.template)!;
  const lines=t.qualityLines??[60,75,90];
  const tier:'excellent'|'good'|'pass'|'fail'=j.handover?.kind==='rescue'&&j.handover.speedup<1.8?'fail':j.quality>=lines[2]!?'excellent':j.quality>=lines[1]!?'good':j.quality>=lines[0]!?'pass':'fail';
