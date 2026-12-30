@@ -10,6 +10,8 @@ import {validateContent} from './browser.js';
 const line=z.string().trim().min(1).max(100);
 const activation=z.strictObject({
     versions:z.array(z.unknown()).length(4),
+    newsletter:z.strictObject({id:z.literal('newsletter'),description:z.string().trim().min(1),
+        descriptionEn:z.string().trim().min(1),workSlots:z.int().min(4).max(8),weights:z.unknown()}),
     project:z.unknown(),steps:z.array(z.unknown()).length(3),
     scopes:z.array(z.tuple([line,line,line])).min(3).max(16)
 });
@@ -80,6 +82,11 @@ export function withExpansion(base:Content,input:unknown,studio:unknown,handover
     if(base.version!=='office-2-city-v5.1'||!base.campaign?.city?.rules)throw Error('INVALID_EXPANSION_BASE');
     const c=structuredClone(base),p=c.campaign!,city=p.city!;
     delete p.city;
+    // A multi-issue newsletter must check last week's names and corrections.
+    // Keep the frozen Office campaign and single-format cafe notice intact.
+    const issue=c.commissions.find(t=>t.id===data.newsletter.id);
+    if(issue?.delivery!=='retainer'||issue.phases!==3)throw Error('INVALID_NEWSLETTER');
+    Object.assign(issue,data.newsletter);
     if(new Set(data.scopes.map(([id])=>id)).size!==data.scopes.length)throw Error('DUPLICATE_SCOPE');
     for(const item of data.scopes)negotiate(c,item);
     const counts=new Map<string,number>();

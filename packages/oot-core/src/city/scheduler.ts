@@ -1,6 +1,6 @@
 import {demoCandidates} from './tender-directory.js';
 import {candidates} from '../job-directory.js';
-import {matchFloor,creditWork,lessonWork,hiddenCost,defectStudy} from '../staff.js';
+import {coachShift,matchFloor,creditWork,lessonWork,hiddenCost,defectStudy} from '../staff.js';
 import {pauseAudit,handoverShift,clearHazards,seal,hazardsFor,rigor} from '../handover.js';
 import {adjustQuality,policy,repairOf,kitFactors,teamFactors} from '../studio.js';
 import {availableCompute} from '../m7-life.js';
@@ -410,6 +410,7 @@ export function scheduleWork(s:State,c:Content,execution?:Execution,stopsOnly=fa
     }
     batchRun(s,c,frame,execution);
     runDemos(s,c,frame,execution);
+    if(s.campaign?.duty?.aides.length)coachShift(s,c,frame.spent,!!execution);
     if(execution){
         s.quota=frame.pool.quota;
         s.purchased=frame.pool.purchased;

@@ -339,6 +339,8 @@ export interface Result {
     error: string | null;
 }
 export interface ResourceEntry {
+    aide?:string;
+    aideXP?:1;
     scan?:true;
     automatic?:true;
     versionName?:string;

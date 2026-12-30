@@ -6,6 +6,7 @@ import {exact,observeWorkshop,parseStaff,parseLesson,applyStaff,staffView,startD
 import {combos} from './office.js';
 import {weekendBan,creditDelivery,phaseSwap,startPhase,startStudioWeek,closeStudioWeek,rewardProject,harnessQuote} from './studio.js';
 import {affinityStage,hungerChange,morningNotes,ordinaryIncident,resolveIncident,expireIncident,remember} from './m7-life.js';
+import {observeTeam,onTimeDelivery,closeReferrals,referralView} from './referrals.js';
 import {observeRest} from './city/weekly.js';
 
 import {activate,effectiveTerms,reworkOf,applyPhaseTerms,checkDeployment} from './city/contract.js';
@@ -155,6 +156,7 @@ function resolve(s: State, c: Content, events: DomainEvent[], multiplier = 1, ta
     for (const j of candidates(s))
         if (j.status === 'waiting' && s.absoluteSlot >= j.resumeAt)
             j.status = 'working';
+    observeTeam(s);
     const {worked}=scheduleWork(s,c,{events,quality:()=>draw(s,'quality'),multiplier,target,eventJob,tokenRate});
     if(s.campaign?.wardrobe){
         const p=s.campaign;
@@ -179,6 +181,7 @@ function resolve(s: State, c: Content, events: DomainEvent[], multiplier = 1, ta
         if (s.loan > 0)
             money(s, -round(s.loan * balance(c).interest), 'loan-interest');
         const featured=closeStudioWeek(s,c,money);
+        closeReferrals(s,money);
         s.reputation = Math.floor(s.reputation * (featured?.99:.98));
         s.electricity = 0;
         events.push({ type: 'WeekEnd', message: '周结：房租、订阅、电费' });
@@ -576,6 +579,7 @@ function step(original: State, input: unknown, c: Content, ownership:'borrowed'|
                     const outcome = settlement(s,c,j);
                     money(s, outcome.net, `delivery:${j.id}`);
                     s.reputation += outcome.reputation;
+                    onTimeDelivery(s,j,outcome.gross,outcome.late);
                     creditDelivery(s,c,j);
                     if(j.handover)handoverDelivery(s,c,j);
                     if(s.campaign?.researchedVersions){
@@ -660,7 +664,7 @@ export function getViewModel(s: State, c: Content, directory:'all'|'active'='all
         endingChoices:s.campaign?.finale?['independent','acquired','open-source','warm-shop','paperclip'].filter(id=>endingReady(s,c,id)):[],
         wardrobe:wardrobeView(s,c),spatialSynergy:currentSynergies(s,c,plan),
         arena:arenaView(s,c),staff:staffView(s,c),career:careerView(s,c),loanLimit:s.campaign?.career?.iron?0:balance(c).loanLimit,
-        campaign,
+        campaign,referrals:referralView(s),
         harnessQuotes:c.campaign?.studio?.harnesses.map(h=>harnessQuote(s,h))??[],
         catalog:c.campaign ? publicCatalog(c.campaign,c.versions) : null,
         liquidCash: liquidCash(s), overtime: [...s.overtime], loanGraceUntil: s.loanGraceUntil ?? 0, crisisLength: crisisWindow(s,c), absoluteSlot: s.absoluteSlot, day: Math.floor(s.absoluteSlot / 4) + 1, slot: ['上午', '下午', '晚上', '深夜'][s.absoluteSlot % 4], cash: s.cash, quota: s.quota, purchased: s.purchased, localCapacity: s.localCapacity, electricity: s.electricity, loan: s.loan, crises: s.crises.length, reputation: s.reputation, founderXP: s.founderXP, nextWeeklyBill: balance(c).weekly + [0,120,420][s.campaign?.subscription ?? 0]! + s.electricity + round(s.loan * balance(c).interest), debtDue: s.debtPaid ? 0 : balance(c).debt, debtSlot: balance(c).debtSlot, bankrupt: s.bankrupt, crisisSince: s.crisisSince,

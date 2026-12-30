@@ -16,6 +16,8 @@ export interface StudioContent {
     plugins:{id:string;name:string;nameEn:string;skill:Skill;season:number}[];
 }
 export interface StudioState {
+    referrals?:import('./referrals.js').Referrals;
+    lastReferrals?:NonNullable<ReturnType<typeof import('./referrals.js').referralView>>;
     kits:{id:string;serial:string;created:number;actor?:string}[];
     policies:string[];
     plugins:Record<string,{progress:number;weighted:number;stars:number;by:string[];quality?:number}>;

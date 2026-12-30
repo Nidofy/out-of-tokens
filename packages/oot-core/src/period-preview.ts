@@ -1,3 +1,4 @@
+import {referralView} from './referrals.js';
 import {candidates} from './job-directory.js';
 import type { Content, State } from './model.js';
 import { balance, round } from './economy.js';
@@ -6,7 +7,7 @@ import { restEligible } from './city/availability.js';
 import { eventTargets, matchesCard } from './events.js';
 
 type Certainty = {certainty:'certain'} | {certainty:'conditional';conditions:readonly ['no-event-interference']};
-type Fact<R extends string> = Certainty & {reason:R;actorId?:string;jobId?:string;amount?:number;electricity?:number;until?:number;title?:string;titleEn?:string;templateId?:string;unit?:'energy'|'cash'|'quota'|'capacity'};
+type Fact<R extends string> = Certainty & {reason:R;actorId?:string;aideId?:string;aideXP?:number;jobId?:string;amount?:number;electricity?:number;until?:number;title?:string;titleEn?:string;templateId?:string;unit?:'energy'|'cash'|'quota'|'capacity'};
 export interface PeriodFacts {
     slot:number;nextSlot:number;
     working:Fact<'contract-work'|'demo-work'|'overtime'|'night-batch'|'deep-scan'>[];
@@ -16,6 +17,7 @@ export interface PeriodFacts {
     stops:Fact<'cloud-quota'|'local-capacity'>[];
     deadlines:Fact<'due-this-slot'|'due-next-day'>[];
     bills:Fact<'weekly-bill'|'debt-due'|'electricity'>[];
+    referrals?:NonNullable<ReturnType<typeof referralView>>;
     blocked:null|'arena-halftime'|'pending-choice'|'bankrupt'|'ending'|'arranging';
 }
 // Keep historical demo labels usable after the tender has been archived.
@@ -42,7 +44,7 @@ export function previewPeriod(s:State,c:Content):PeriodFacts {
     };
     for(const r of spent)if(r.automatic)working.push({...certainty,reason:'night-batch',jobId:r.job,amount:r.units,electricity:r.electricity,unit:'capacity'});
     else working.push({...certainty,reason:r.scan?'deep-scan':r.job.startsWith('demo:')?'demo-work':'contract-work',
-        actorId:r.character,jobId:r.job,...title(r.job)});
+        actorId:r.character,jobId:r.job,...(r.aide?{aideId:r.aide,aideXP:r.aideXP!}:{}),...title(r.job)});
     for(const r of blocked)stops.push({...certainty,actorId:r.character,jobId:r.job,...title(r.job),
         ...(s.campaign?.city?{amount:r.shortage,...(r.until===null?{}:{until:r.until}),unit:r.mode==='cloud'?'quota' as const:'capacity' as const}:{}),
         reason:r.mode==='cloud'?'cloud-quota':'local-capacity'});
@@ -62,6 +64,8 @@ export function previewPeriod(s:State,c:Content):PeriodFacts {
         }
     }
     if(result.nextSlot%28===0){
+        const referrals=referralView(s,true);
+        if(referrals)result.referrals=referrals;
         bills.push({...certainty,reason:'weekly-bill',amount:balance(c).weekly+[0,120,420][s.campaign?.subscription??0]!+round(s.loan*balance(c).interest),unit:'cash'});
         bills.push({...certainty,reason:'electricity',amount:electricity,unit:'cash'});
     }

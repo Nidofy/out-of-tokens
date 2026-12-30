@@ -58,7 +58,7 @@ function plans(c: Content, t: Template, available: Version[], strategy: Strategy
     }
     return options.sort((a, b) => b.score - a.score);
 }
-export function runBot(c: Content, seed: number, strategy: Strategy, days: number,forecast:Forecast='daylight') {
+export function runBot(c: Content, seed: number, strategy: Strategy, days: number,forecast:Forecast='daylight',deployment:Member['mode']='cloud') {
     let s = createInitialState(c, seed);
     const commands: unknown[] = [];
     let rng = (Math.imul(seed, 2654435761) >>> 0) || 1;
@@ -135,7 +135,7 @@ export function runBot(c: Content, seed: number, strategy: Strategy, days: numbe
                 const occupied=busy();
                 return c.versions.filter(v=>{
                     const a=s.actors.find(x=>x.id===v.character);
-                    return a&&a.version===v.id&&!occupied.has(a.id)&&a.busyUntil<=s.absoluteSlot&&a.energy>=15&&
+                    return a&&v.modes.includes(deployment)&&a.version===v.id&&!occupied.has(a.id)&&a.busyUntil<=s.absoluteSlot&&a.energy>=15&&
                         (!s.campaign?.duty||s.campaign.duty.front.includes(a.id));
                 });
             };
@@ -170,11 +170,12 @@ export function runBot(c: Content, seed: number, strategy: Strategy, days: numbe
                 }
                 else
                     team = best!.team;
+                if(deployment==='local')team=team.map(m=>({...m,mode:'local'}));
                 send({ type: 'accept', job: j.id });
                 send({ type: 'assign', job: j.id, team });
             }
         }
-        if (s.absoluteSlot % 4 < 2 && s.quota + s.purchased < 40 && s.cash >= 50 && s.jobs.some(j => j.status === 'working'))
+        if (deployment==='cloud' && s.absoluteSlot % 4 < 2 && s.quota + s.purchased < 40 && s.cash >= 50 && s.jobs.some(j => j.status === 'working'))
             send({ type: 'buy', amount: 100 });
         if (s.bankrupt) {
             track();
