@@ -13,7 +13,7 @@ CHECK = '--check' in sys.argv
 CAT = dict(schemaVersion=1, fileBase='./art/', assets=[])
 SEEN = set()
 HASHES = set()
-COMPLETE = [21,22,23,24,25,26]
+COMPLETE = [21,22,23,24,25,26,27]
 M8 = run_path(str(Path(__file__).with_name('art-m8-export.py')))
 OUTFITS = run_path(str(Path(__file__).with_name('art-m8-outfits.py')))
 

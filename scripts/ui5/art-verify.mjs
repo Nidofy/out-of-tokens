@@ -16,7 +16,7 @@ if (run.error) throw run.error;
 if (run.status !== 0) process.exit(run.status ?? 1);
 
 const catalog = JSON.parse(readFileSync('apps/web/public/art/ui5/catalog.json'));
-const counts = {21: 30, 22: 378, 23: 108, 24: 108, 25: 27, 26: 216};
+const counts = {21: 30, 22: 378, 23: 108, 24: 108, 25: 27, 26: 216, 27: 108};
 assert.equal(catalog.assets.length, Object.values(counts).reduce((a, b) => a + b));
 for (const [batch, expected] of Object.entries(counts)) {
   assert.equal(catalog.assets.filter(a => a.batch === Number(batch)).length, expected, 'Batch ' + batch);
@@ -40,6 +40,31 @@ if (args.includes('--dist')) {
   const pub = 'apps/web/public';
   const added = readdirSync(join(pub, prefix), {recursive: true})
     .map(p => prefix + p.replaceAll('\\', '/')).filter(f => statSync(join(pub, f)).isFile()).sort();
+  // Check the actual project loader as well as raw asset paths. This covers
+  // the expanded academy roster even on the isolated, pre-M8 web baseline.
+  const {tsImport} = await import('tsx/esm/api');
+  const {normalizeUi5Catalog, ui5CatalogAssetUrls, toUrl} = await tsImport(
+    '../../apps/web/src/art/ui5-art-loader.ts', import.meta.url);
+  const normalized = normalizeUi5Catalog(catalog);
+  const urls = ui5CatalogAssetUrls(catalog);
+  const shipped = new Set(added.map(file => './' + file));
+  assert.deepEqual(urls, catalog.assets.map(a => toUrl(a.file)).sort());
+  for (const url of urls) assert(!url.includes('ui5/ui5/') && shipped.has(url), url);
+  const scholars = ['grok','claude','glm','gemini','qwen','bluewhale','kimi','minimax','seedance'];
+  assert.deepEqual(Object.keys(normalized.academyChibi).sort(), scholars.sort());
+  for (const actor of scholars) {
+    assert.equal(normalized.academyChibi[actor].rigJson, 'ui5/chibi/characters/' + actor + '_academy/rig.json');
+  }
+  for (const [series, looks] of Object.entries(catalog.outfits)) {
+    for (const [actor, row] of Object.entries(looks)) {
+      const norm = normalized.outfitPortraits[actor][series];
+      assert.equal(norm.base, row.portrait);
+      for (const key of ['avatar','topper','rig']) assert.equal(norm[key], row[key]);
+    }
+  }
+  assert.equal(Object.keys(normalized.facePatches).length, 54);
+  assert.equal(Object.keys(normalized.chibiV3Frames).length, 27);
+  console.log('Loader', {urls: urls.length, deadLinks: 0, academy: scholars.length});
   for (const root of ['apps/web/dist', 'apps/dsh/dist/web']) {
     const m = JSON.parse(readFileSync(join(root, 'offline-assets.json')));
     const {CORE, WARM_DEFERRED, ON_DEMAND_PACKS} = m.tiers;

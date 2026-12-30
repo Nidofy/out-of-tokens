@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 2,
+  "renderer": "maple-chibi",
+  "id": "claude_season_spring",
+  "canvas": [
+    512,
+    512
+  ],
+  "feet": [
+    256,
+    480
+  ],
+  "visibleHeight": 400,
+  "facingDefault": "right",
+  "heightScale": 1,
+  "anchors": {
+    "headTop": [
+      243,
+      81
+    ],
+    "faceCenter": [
+      292,
+      222
+    ],
+    "emoteLeft": [
+      138,
+      133
+    ],
+    "emoteRight": [
+      348,
+      133
+    ],
+    "propHand": [
+      200,
+      370
+    ],
+    "deskClipY": 370
+  },
+  "poses": {
+    "stand_3q": {
+      "file": "stand_3q.webp",
+      "mirrorable": true,
+      "feet": [
+        256,
+        480
+      ],
+      "visibleHeight": 400,
+      "poseScale": 1,
+      "headWidthRatio": 1.0,
+      "anchors": {
+        "headTop": [
+          243,
+          81
+        ],
+        "faceCenter": [
+          292,
+          222
+        ],
+        "emoteLeft": [
+          138,
+          133
+        ],
+        "emoteRight": [
+          348,
+          133
+        ],
+        "propHand": [
+          200,
+          370
+        ],
+        "deskClipY": 370
+      }
+    },
+    "walk_3q": {
+      "file": "walk_3q.webp",
+      "mirrorable": true,
+      "feet": [
+        256,
+        480
+      ],
+      "visibleHeight": 400,
+      "poseScale": 1,
+      "headWidthRatio": 1.02509,
+      "anchors": {
+        "headTop": [
+          237,
+          81
+        ],
+        "faceCenter": [
+          288,
+          230
+        ],
+        "emoteLeft": [
+          129,
+          133
+        ],
+        "emoteRight": [
+          345,
+          133
+        ],
+        "propHand": [
+          344,
+          334
+        ],
+        "deskClipY": 370
+      }
+    },
+    "work_front": {
+      "file": "work_front.webp",
+      "mirrorable": false,
+      "feet": [
+        256,
+        480
+      ],
+      "visibleHeight": 392,
+      "poseScale": 1,
+      "headWidthRatio": 1.007168,
+      "anchors": {
+        "headTop": [
+          250,
+          89
+        ],
+        "faceCenter": [
+          262,
+          248
+        ],
+        "emoteLeft": [
+          144,
+          141
+        ],
+        "emoteRight": [
+          356,
+          141
+        ],
+        "propHand": [
+          288,
+          310
+        ],
+        "deskClipY": 370
+      }
+    },
+    "rest_3q": {
+      "file": "rest_3q.webp",
+      "mirrorable": true,
+      "feet": [
+        256,
+        480
+      ],
+      "visibleHeight": 392,
+      "poseScale": 1,
+      "headWidthRatio": 0.992832,
+      "anchors": {
+        "headTop": [
+          238,
+          89
+        ],
+        "faceCenter": [
+          270,
+          240
+        ],
+        "emoteLeft": [
+          134,
+          141
+        ],
+        "emoteRight": [
+          342,
+          141
+        ],
+        "propHand": [
+          302,
+          332
+        ],
+        "deskClipY": 370
+      }
+    }
+  },
+  "optionalPoses": {
+    "back_3q": {
+      "file": "back_3q.webp",
+      "mirrorable": true,
+      "feet": [
+        256,
+        480
+      ],
+      "visibleHeight": 400,
+      "poseScale": 1,
+      "headWidthRatio": 0.953405,
+      "anchors": {
+        "headTop": [
+          228,
+          81
+        ],
+        "faceCenter": [
+          292,
+          224
+        ],
+        "emoteLeft": [
+          128,
+          133
+        ],
+        "emoteRight": [
+          328,
+          133
+        ],
+        "propHand": [
+          354,
+          254
+        ],
+        "deskClipY": 370
+      }
+    },
+    "react_front": null
+  },
+  "faceOverrides": null,
+  "motionProfile": {
+    "walkSpeed": 0.98,
+    "hopHeight": 8.5,
+    "stepCadenceHz": 2.95,
+    "squashAmount": 0.05,
+    "breathAmp": 0.022
+  }
+}
