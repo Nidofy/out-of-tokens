@@ -1,4 +1,4 @@
-import {browserLab,tab,screenshot,c,slots,assertLayout,out,store,json,textButtons} from './lab.mjs';
+import {browserLab,tab,screenshot,c,slots,assertLayout,out,store,json,textButtons,manifest} from './lab.mjs';
 import {dispatchCommand,wardrobeView} from '../../packages/oot-core/dist/index.js';
 import {digestText} from '../../packages/oot-persistence/dist/browser.js';
 import {restore,hash,convertLegacyNode} from '../../packages/oot-persistence/dist/index.js';
@@ -48,12 +48,21 @@ const all=process.argv.includes('--all'),probe=process.argv.includes('--probe');
 assert.ok(!(all&&probe));
 const playable=['0.16.0/advance','0.16.4/advance',...['0.17.1','0.17.5','0.18.0','0.18.5'].map(v=>'source-'+v+'.json'),
     '0.19.0/champions-26','0.19.1/champions-26','0.20.0/champions-26','0.20.0/wardrobe','0.20.1/champions-26','0.20.1/wardrobe'];
-const folder=process.argv.slice(2).find(x=>!x.startsWith('--'))??(all?'../artifacts/0.21.0':null);
+// Standalone engine gate before the other worktrees have a release ZIP.
+// Keep the packaged --all gate separate: never fall back from a bad ZIP to dist.
+const dist=process.argv.includes('--dist');
+const explicit=process.argv.slice(2).find(x=>!x.startsWith('--'));
+if(dist)assert.ok(all&&!explicit,'--dist requires --all and no release directory');
+const folder=explicit??(all&&!dist?'../artifacts/0.21.0':null);
 const verified=folder?verifyPackage(folder):null;
 const baseline=probe?null:json('harness/m7/0210/inheritance.json');
 const extra=probe?cases.filter(([key])=>playable.includes(key)&&
     (!process.argv.includes('--early')||playable.indexOf(key)<6)):all?cases.filter(([key])=>!key.startsWith('0185/migration/')):[];
-if(all)assert.equal(extra.length,77);
+if(all){
+    assert.equal(baseline.count,81);
+    assert.equal(extra.length,77);
+    assert.equal(playable.length,12);
+}
 await browserLab(async lab=>{
  if(verified)assert.equal(lab.host.use(join(folder,verified.name,'web')).key,verified.cacheKey);
  for(const [name,mobile,source,key] of [['computer',false],['training',true],['review',false],['two-upgrades',true],
@@ -211,13 +220,14 @@ await browserLab(async lab=>{
  }
  if(all){
     assert.deepEqual(report.map(r=>r.original).sort(),baseline.results.map(r=>r.name).sort());
-    assert.equal(report.flatMap(r=>r.imported).length,138);
-    assert.equal(report.filter(r=>r.live).length,14);
+    assert.equal(report.flatMap(r=>r.imported).length,162);
+    assert.equal(report.filter(r=>r.live).length,16);
     assert.deepEqual(report.filter(r=>r.steps?.length===2).map(r=>r.original).sort(),[...playable].sort());
-    assert.equal(new Set(report.filter(r=>r.steps).map(r=>r.source)).size,9);
+    assert.equal(new Set(report.filter(r=>r.steps).map(r=>r.source)).size,10);
     assert.deepEqual(lab.host.requests.filter(r=>r.status!==200),[]);
-    const summary={channel:process.env.M7_CHANNEL??'chrome',browser:lab.version,zipSHA256:verified.zipSHA256,
-        key:verified.cacheKey,digest:baseline.digest,sources:report.length,imports:report.length*2,
+    const summary={channel:process.env.M7_CHANNEL??'chrome',browser:lab.version,
+        ...(dist?{source:'web-dist',key:manifest.key}:{zipSHA256:verified.zipSHA256,key:verified.cacheKey}),
+        digest:baseline.digest,sources:report.length,imports:report.length*2,
         live:report.filter(r=>r.live).length,continued:playable.length,requests:lab.host.requests.length};
     store(out+'/import-summary.json',summary);
     console.log(summary);
