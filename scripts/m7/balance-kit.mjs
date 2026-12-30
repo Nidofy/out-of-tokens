@@ -7,7 +7,7 @@ import {loadCityCandidate} from '../../packages/oot-content/dist/index.js';
 import {createInitialState,dispatchCommand,replayCommands,engineVersion} from '../../packages/oot-core/dist/index.js';
 import {hash} from '../../packages/oot-persistence/dist/index.js';
 
-export const root='harness/m7/0201/';
+export const root='harness/m7/0210/';
 export const c=loadCityCandidate();
 export const args=process.argv.slice(2);
 export const quick=args.includes('--quick'),write=args.includes('--write');
@@ -57,7 +57,7 @@ export function mapGroups(rows,key,summary){
 }
 export function report(name,summary,data){
     const scratch=quick||trainOnly||args.includes('--scratch');
-    const folder=root+(scratch?'artifacts/':'balance/');
+    const folder=root+(scratch?'.scratch/':'balance/');
     const file=folder+name;
     const rows=JSON.parse(JSON.stringify(data));
     const meta=JSON.parse(JSON.stringify({engineVersion,contentHash:hash(c),rowsHash:hash(rows),...summary}));

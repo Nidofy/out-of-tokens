@@ -11,7 +11,11 @@ export interface Version {
     modes: ('cloud' | 'local')[];
     rhythm: number[];
 }
+export interface Hazard {id:string;name:string;nameEn:string;bounty:number}
 export interface Template {
+    kind?: 'legacy' | 'rescue';
+    hazards?: Hazard[];
+    highAssurance?: true;
     offerOnly?: boolean;
     proposals?: {id:string;label:string;labelEn:string;template:string}[];
     minChapter?: number;
@@ -170,6 +174,8 @@ export interface CampaignState {
 }
 export interface Incident {
     job:string;at:number;deadline:number;resolved:boolean;
+    /** Localized names are resolved on the public view, never persisted in a replay. */
+    hazardName?:string; hazardNameEn?:string;
     hazardId?:string; severity?:'ordinary'|'high-severity'; recurred?:boolean;
     remedy?:'hotfix'|'root'|'vendor'|'penalty';
 }
@@ -188,6 +194,8 @@ export interface Actor {
     lastOvertimeSlot?: number;
 }
 export interface Job {
+    /** Percent of high-assurance work checked by a qualified reviewer. */
+    assurance?:number;
     flashRolled?:true;
     flashMoment?:true;
     mediaLesson?:true;

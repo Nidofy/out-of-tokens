@@ -1,7 +1,7 @@
 import {demoCandidates} from './tender-directory.js';
 import {candidates} from '../job-directory.js';
 import {matchFloor,creditWork,lessonWork,hiddenCost,defectStudy} from '../staff.js';
-import {pauseAudit,handoverShift,clearHazards,seal} from '../handover.js';
+import {pauseAudit,handoverShift,clearHazards,seal,hazardsFor,rigor} from '../handover.js';
 import {adjustQuality,policy,repairOf,kitFactors,teamFactors} from '../studio.js';
 import {availableCompute} from '../m7-life.js';
 import {archivePartners} from './partners.js';
@@ -20,7 +20,7 @@ import { drawCity } from './rng.js';
 import { effectiveVersion, owns, needsFactor, activeJobDuos, duoEfficiency, duoValue, duoEnergyCost } from '../campaign.js';
 
 const clamp = (n:number) => Math.max(0, Math.min(100, round(n)));
-type WorkItem = Pick<Job,'deadline'|'id'|'template'|'team'|'work'|'progress'|'weighted'|'defects'|'reviewCoverage'> & Partial<Pick<Job,'phase'|'cityTerms'|'strictGate'|'previousCrew'|'changedCrew'|'credits'>>;
+type WorkItem = Pick<Job,'deadline'|'id'|'template'|'team'|'work'|'progress'|'weighted'|'defects'|'reviewCoverage'> & Partial<Pick<Job,'assurance'|'handover'|'phase'|'cityTerms'|'strictGate'|'previousCrew'|'changedCrew'|'credits'>>;
 interface Execution {
     events:DomainEvent[];
     projection?:boolean;
@@ -268,6 +268,17 @@ function runItem(s:State,c:Content,j:WorkItem,frame:WorkFrame,execution?:Executi
         }
         if ((execution||quote) && m.role === 'reviewer') {
             j.reviewCoverage = round(j.reviewCoverage + (j.progress - progressBefore) * matching * 10 * kit.coverage);
+            // Credit only paid, attended review against this phase's authored
+            // work. Inherited progress and a last-minute swap earn no free cover.
+            if(!demo&&execution&&j.progress>progressBefore){
+                const t=c.commissions.find(t=>t.id===j.template)!;
+                const factor=t.highAssurance?rigor(v):0;
+                if(factor){
+                    const inherited=j.handover?.kind==='legacy'&&j.handover.route==='audit'?
+                        round(t.workload*c.campaign!.handover!.ratio):0;
+                    j.assurance=clamp((j.assurance??0)+100*factor*(j.progress-progressBefore)/Math.max(1,j.work-inherited));
+                }
+            }
             if(!execution||execution.projection)continue;
             const defects = j.defects;
             for (let n = 0; n < defects; n++)
@@ -358,7 +369,7 @@ function scanBookings(s:State,c:Content,frame:WorkFrame,execution?:Execution){
         s.resources.push(entry);
         clearHazards(s,c,j,r.count,a.id);
         execution.events.push({type:'DeepScan',message:j.id});
-        if(j.handover.cleared===c.campaign!.handover!.hazards.length)seal(j,execution.quality);
+        if(j.handover.cleared===hazardsFor(c,j).length)seal(j,execution.quality);
     }
 }
 

@@ -48,7 +48,248 @@
       "title": "社区书店 · 关门前的最后一张借书证",
       "titleEn": "The last library card before closing",
       "description": "老读者的卡都能刷，唯独昨天办卡的小学生借不了书。店长在交接簿上圈了两行字，提醒你别漏掉跨夜续借。",
-      "descriptionEn": "Old cards work, but a child who signed up yesterday cannot borrow a book. The owner circled two lines in the ledger and asked you to check overnight renewals."
+      "descriptionEn": "Old cards work, but a child who signed up yesterday cannot borrow a book. The owner circled two lines in the ledger and asked you to check overnight renewals.",
+      "kind": "legacy"
+    },
+    {
+      "id": "m8-clinic-records",
+      "kind": "legacy",
+      "offerOnly": true,
+      "minChapter": 2,
+      "category": "data",
+      "client": "expert",
+      "title": "老街医馆 · 跨院病历脱敏归档",
+      "titleEn": "Old Street Clinic · A private archive",
+      "description": "转院后，同一个孩子在档案里长出了两个生日。核对旧索引，再查查扫描件页脚，别让病人的姓名跟着影印本出门。",
+      "descriptionEn": "A transfer gave one child two birthdays in the archive. Reconcile the old index and check every scan footer before a name travels with the copy.",
+      "weights": {
+        "code": 0.08,
+        "write": 0.08,
+        "reason": 0.37,
+        "create": 0,
+        "media": 0,
+        "recall": 0.47
+      },
+      "workload": 63,
+      "workSlots": 6,
+      "reward": 2760,
+      "clarity": 100,
+      "delivery": "oneshot",
+      "phases": 1,
+      "qualityLines": [
+        62,
+        75,
+        90
+      ],
+      "highAssurance": true,
+      "hazards": [
+        {
+          "id": "record-collision",
+          "name": "跨院同号病历误合并",
+          "nameEn": "Identical chart numbers merge different patients",
+          "bounty": 230
+        },
+        {
+          "id": "footer-name",
+          "name": "扫描件页脚残留真名",
+          "nameEn": "Scanned footers still show patient names",
+          "bounty": 260
+        }
+      ]
+    },
+    {
+      "id": "m8-midnight-elevator",
+      "kind": "legacy",
+      "offerOnly": true,
+      "minChapter": 3,
+      "category": "code",
+      "client": "expert",
+      "title": "午夜写字楼 · 20 层双轿厢跨零点调度",
+      "titleEn": "Midnight Towers · Two lifts, twenty floors",
+      "description": "保洁员在十九楼按下行，两部电梯却一起驶回一楼。重放零点前后的楼层请求，给每次换班留一辆能接人的轿厢。",
+      "descriptionEn": "A cleaner calls from floor nineteen. Both lifts return to the lobby. Replay the calls across midnight and keep one car available through the shift change.",
+      "weights": {
+        "code": 0.46,
+        "write": 0,
+        "reason": 0.43,
+        "create": 0,
+        "media": 0,
+        "recall": 0.11
+      },
+      "workload": 84,
+      "workSlots": 7,
+      "reward": 3480,
+      "clarity": 100,
+      "delivery": "oneshot",
+      "phases": 1,
+      "qualityLines": [
+        65,
+        75,
+        90
+      ],
+      "highAssurance": true,
+      "hazards": [
+        {
+          "id": "day-wrap",
+          "name": "零点清空未响应楼层",
+          "nameEn": "Midnight drops outstanding floor calls",
+          "bounty": 190
+        },
+        {
+          "id": "twin-claim",
+          "name": "双轿厢争抢同一请求",
+          "nameEn": "Both cars claim the same call",
+          "bounty": 230
+        },
+        {
+          "id": "night-skip",
+          "name": "夜班清扫层被跳过",
+          "nameEn": "Night service skips the cleaning floor",
+          "bounty": 210
+        }
+      ]
+    },
+    {
+      "id": "m8-ancient-ocr",
+      "kind": "legacy",
+      "offerOnly": true,
+      "minChapter": 2,
+      "category": "write",
+      "client": "normal",
+      "title": "古籍善本馆 · 异体字幻觉校勘",
+      "titleEn": "Rare Books Room · A character out of time",
+      "description": "两种刻本各写了一个不同的“归”字。馆员要保留两处原貌，逐行比对残页和旁批，给看不清的字留个空位。",
+      "descriptionEn": "Two editions print different forms of the same character. Keep both readings, compare torn pages with marginal notes, and leave a gap wherever the ink has gone.",
+      "weights": {
+        "code": 0,
+        "write": 0.46,
+        "reason": 0.08,
+        "create": 0.05,
+        "media": 0,
+        "recall": 0.41
+      },
+      "workload": 58,
+      "workSlots": 5,
+      "reward": 2580,
+      "clarity": 100,
+      "delivery": "oneshot",
+      "phases": 1,
+      "qualityLines": [
+        61,
+        75,
+        90
+      ],
+      "hazards": [
+        {
+          "id": "variant-flatten",
+          "name": "异体字被统一成今字",
+          "nameEn": "Variant characters silently modernized",
+          "bounty": 210
+        },
+        {
+          "id": "phantom-line",
+          "name": "残页凭空补出整行文字",
+          "nameEn": "A missing line invented on a torn page",
+          "bounty": 250
+        }
+      ]
+    },
+    {
+      "id": "m8-festival-subtitles",
+      "kind": "legacy",
+      "offerOnly": true,
+      "minChapter": 3,
+      "category": "media",
+      "client": "rush",
+      "title": "独立电影节 · 多语种母带时间轴对齐",
+      "titleEn": "Indie Film Festival · Subtitles on cue",
+      "description": "导演剪掉了片头的三秒沉默。让六种字幕跟着新母带走，尤其留意一声叹息后的笑点和片尾那串译者名字。",
+      "descriptionEn": "The director cut three seconds of silence. Retime six subtitle tracks to the new master, from the joke after a sigh to the translators’ closing credits.",
+      "weights": {
+        "code": 0,
+        "write": 0.36,
+        "reason": 0.05,
+        "create": 0.04,
+        "media": 0.5,
+        "recall": 0.05
+      },
+      "workload": 76,
+      "workSlots": 5,
+      "reward": 3360,
+      "clarity": 100,
+      "delivery": "oneshot",
+      "phases": 1,
+      "qualityLines": [
+        64,
+        75,
+        90
+      ],
+      "hazards": [
+        {
+          "id": "frame-slip",
+          "name": "换帧率后字幕逐场漂移",
+          "nameEn": "Subtitles drift after frame conversion",
+          "bounty": 245
+        },
+        {
+          "id": "credit-trim",
+          "name": "片尾译名被误裁",
+          "nameEn": "Translator credits cut off",
+          "bounty": 275
+        }
+      ]
+    },
+    {
+      "id": "m8-coldchain-drift",
+      "kind": "legacy",
+      "offerOnly": true,
+      "minChapter": 4,
+      "category": "data",
+      "client": "expert",
+      "title": "城际冷链 · 温控传感器漂移审计",
+      "titleEn": "Intercity Cold Chain · The drifting probe",
+      "description": "运单说全程恒温，司机却记得换过两次电池。把沿途交接条和双探头记录排在一起，找出那段过于平直的温度曲线。",
+      "descriptionEn": "The manifest shows a steady temperature. The driver remembers two battery changes. Align the handoff slips with both probe logs and explain the suspiciously flat line.",
+      "weights": {
+        "code": 0.34,
+        "write": 0,
+        "reason": 0.51,
+        "create": 0,
+        "media": 0,
+        "recall": 0.15
+      },
+      "workload": 96,
+      "workSlots": 8,
+      "reward": 4090,
+      "clarity": 100,
+      "delivery": "oneshot",
+      "phases": 1,
+      "qualityLines": [
+        67,
+        77,
+        90
+      ],
+      "highAssurance": true,
+      "hazards": [
+        {
+          "id": "probe-bias",
+          "name": "备用探头零点偏移",
+          "nameEn": "Backup probe has a zero offset",
+          "bounty": 215
+        },
+        {
+          "id": "gap-fill",
+          "name": "断电空窗被旧读数填满",
+          "nameEn": "Old readings fill a power outage",
+          "bounty": 265
+        },
+        {
+          "id": "handoff-zone",
+          "name": "跨站交接时间错位",
+          "nameEn": "Transfer clocks disagree across depots",
+          "bounty": 240
+        }
+      ]
     },
     {
       "offerOnly": true,
@@ -62,9 +303,9 @@
         90
       ],
       "weights": {
-        "code": 0.48,
+        "code": 0.6,
         "write": 0,
-        "reason": 0.48,
+        "reason": 0.36,
         "create": 0,
         "media": 0,
         "recall": 0.04
@@ -78,7 +319,249 @@
       "title": "性能抢救 · 末班车的千人队列",
       "titleEn": "Performance rescue · A thousand in line",
       "description": "每晚放票，满屏都是转圈的候车人。售票员无法分辨是计算太慢还是重试太多。先定位热点，再决定换人还是交给原班人马。",
-      "descriptionEn": "The ticket booth freezes every night. Is a slow loop to blame, or a storm of retries? Trace the fault, then decide who finishes the repair."
+      "descriptionEn": "The ticket booth freezes every night. Is a slow loop to blame, or a storm of retries? Trace the fault, then decide who finishes the repair.",
+      "kind": "rescue",
+      "hazards": [
+        {
+          "id": "waitlist-resort",
+          "name": "每次退票重排全部候补",
+          "nameEn": "Every cancellation sorts the entire waitlist",
+          "bounty": 120
+        },
+        {
+          "id": "duplicate-poll",
+          "name": "候车页重复轮询余票",
+          "nameEn": "Waiting tabs all poll for the same seat",
+          "bounty": 140
+        }
+      ]
+    },
+    {
+      "id": "m8-livestream-avalanche",
+      "kind": "rescue",
+      "offerOnly": true,
+      "minChapter": 2,
+      "category": "media",
+      "client": "rush",
+      "title": "直播夜 · 双语实时字幕流雪崩",
+      "titleEn": "Live Tonight · A subtitle avalanche",
+      "description": "主持人已经谢幕，屏幕还在滚开场白。追一段双语字幕经过的每个队列，分清重绘太慢和断线整段重发。",
+      "descriptionEn": "The host has bowed out, yet the opening speech is still rolling. Trace both caption streams to distinguish slow redraws from full replays after a disconnect.",
+      "weights": {
+        "code": 0.1,
+        "write": 0.05,
+        "reason": 0,
+        "create": 0.37,
+        "media": 0.48,
+        "recall": 0
+      },
+      "workload": 75,
+      "workSlots": 6,
+      "reward": 2370,
+      "clarity": 100,
+      "delivery": "oneshot",
+      "phases": 1,
+      "qualityLines": [
+        60,
+        75,
+        90
+      ],
+      "hazards": [
+        {
+          "id": "caption-redraw",
+          "name": "新词触发全屏逐帧重绘",
+          "nameEn": "A new word redraws every caption",
+          "bounty": 145
+        },
+        {
+          "id": "caption-replay",
+          "name": "断线后从片头重发字幕",
+          "nameEn": "Reconnecting replays captions from the start",
+          "bounty": 155
+        }
+      ]
+    },
+    {
+      "id": "m8-campus-enrollment",
+      "kind": "rescue",
+      "offerOnly": true,
+      "minChapter": 2,
+      "category": "code",
+      "client": "normal",
+      "title": "选课日 · 整点刷课重试风暴",
+      "titleEn": "Enrollment Day · The eight o’clock rush",
+      "description": "铃声一响，选课大厅便停在“还剩一席”。先追踪一张选课单，再判断该缩短冲突检查，还是保住同学们的排队次序。",
+      "descriptionEn": "At the bell the portal freezes on “one seat left”. Trace a request before deciding whether to speed up timetable checks or preserve the queue through retries.",
+      "weights": {
+        "code": 0.51,
+        "write": 0,
+        "reason": 0.38,
+        "create": 0,
+        "media": 0,
+        "recall": 0.11
+      },
+      "workload": 78,
+      "workSlots": 6,
+      "reward": 2480,
+      "clarity": 100,
+      "delivery": "oneshot",
+      "phases": 1,
+      "qualityLines": [
+        62,
+        75,
+        90
+      ],
+      "hazards": [
+        {
+          "id": "timetable-scan",
+          "name": "每次选课都重查全校课表",
+          "nameEn": "Every choice scans the campus timetable",
+          "bounty": 155
+        },
+        {
+          "id": "queue-stampede",
+          "name": "刷新页面生成重复排队号",
+          "nameEn": "Page refreshes duplicate queue tickets",
+          "bounty": 165
+        }
+      ]
+    },
+    {
+      "id": "m8-webgl-gallery",
+      "kind": "rescue",
+      "offerOnly": true,
+      "minChapter": 3,
+      "category": "design",
+      "client": "expert",
+      "title": "三维展馆 · 着色器帧率塌陷",
+      "titleEn": "WebGL Gallery · The frozen atrium",
+      "description": "转过玻璃穹顶，导览画面就像一本卡页的翻书动画。沿着观众的路线试走一遍，查清卡在光影运算还是材质回传。",
+      "descriptionEn": "The tour stutters at the glass dome. Walk the visitor route to see whether the light pass is too expensive or the same material keeps getting uploaded.",
+      "weights": {
+        "code": 0.35,
+        "write": 0,
+        "reason": 0.04,
+        "create": 0.46,
+        "media": 0.15,
+        "recall": 0
+      },
+      "workload": 85,
+      "workSlots": 7,
+      "reward": 2980,
+      "clarity": 100,
+      "delivery": "oneshot",
+      "phases": 1,
+      "qualityLines": [
+        64,
+        75,
+        90
+      ],
+      "hazards": [
+        {
+          "id": "shadow-loop",
+          "name": "穹顶阴影反复逐灯计算",
+          "nameEn": "Dome shadows recalculated for every light",
+          "bounty": 185
+        },
+        {
+          "id": "material-reload",
+          "name": "切换视角重新上传全部材质",
+          "nameEn": "Camera changes resend every material",
+          "bounty": 195
+        }
+      ]
+    },
+    {
+      "id": "m8-mirror-deadlock",
+      "kind": "rescue",
+      "offerOnly": true,
+      "minChapter": 3,
+      "category": "code",
+      "client": "expert",
+      "title": "开源镜像站 · 跨洋同步死锁",
+      "titleEn": "Open Source Mirrors · Across the ocean",
+      "description": "两地志愿者各守着一行“等待对端”。把目录比对耗时和双方的锁记录拼成一张时间表，赶在下次同步前打破僵局。",
+      "descriptionEn": "Volunteers on both shores see “waiting for peer”. Match directory timings with the lock logs and break the deadlock before the next sync.",
+      "weights": {
+        "code": 0.47,
+        "write": 0,
+        "reason": 0.16,
+        "create": 0,
+        "media": 0,
+        "recall": 0.37
+      },
+      "workload": 90,
+      "workSlots": 7,
+      "reward": 3270,
+      "clarity": 100,
+      "delivery": "oneshot",
+      "phases": 1,
+      "qualityLines": [
+        65,
+        75,
+        90
+      ],
+      "highAssurance": true,
+      "hazards": [
+        {
+          "id": "manifest-walk",
+          "name": "增量任务反复遍历旧目录",
+          "nameEn": "Incremental sync walks old directories repeatedly",
+          "bounty": 195
+        },
+        {
+          "id": "peer-lock",
+          "name": "两端重试互相等待文件锁",
+          "nameEn": "Retrying peers wait on each other’s locks",
+          "bounty": 210
+        }
+      ]
+    },
+    {
+      "id": "m8-morning-digest",
+      "kind": "rescue",
+      "offerOnly": true,
+      "minChapter": 4,
+      "category": "write",
+      "client": "rush",
+      "title": "算力城早报 · 百万订阅晨间推送堵塞",
+      "titleEn": "Compute City Daily · One million breakfasts",
+      "description": "早餐摊已经摆开，头版还堵在发件箱。跟着一份个性化早报跑完全程，找出反复排版的栏目或迟迟等不到的回执。",
+      "descriptionEn": "Breakfast stalls are open, but the front page is stuck in the outbox. Follow one edition to find a column being laid out repeatedly or an acknowledgement that never arrives.",
+      "weights": {
+        "code": 0.32,
+        "write": 0.45,
+        "reason": 0.08,
+        "create": 0.05,
+        "media": 0,
+        "recall": 0.1
+      },
+      "workload": 102,
+      "workSlots": 8,
+      "reward": 3740,
+      "clarity": 100,
+      "delivery": "oneshot",
+      "phases": 1,
+      "qualityLines": [
+        66,
+        76,
+        90
+      ],
+      "highAssurance": true,
+      "hazards": [
+        {
+          "id": "edition-layout",
+          "name": "相同专栏逐户重新排版",
+          "nameEn": "Identical columns laid out for every reader",
+          "bounty": 220
+        },
+        {
+          "id": "receipt-backlog",
+          "name": "回执超时重复推送整期早报",
+          "nameEn": "A late receipt resends the entire edition",
+          "bounty": 240
+        }
+      ]
     }
   ]
 }

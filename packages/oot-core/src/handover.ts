@@ -1,5 +1,6 @@
 import {handovers} from './job-directory.js';
-import type {Content,State,Job,Member,DomainEvent,ResourceEntry} from './model.js';
+import {mix} from './city/rng.js';
+import type {Content,State,Job,Member,DomainEvent,ResourceEntry,Hazard,Version} from './model.js';
 import {round} from './economy.js';
 import {postedJob} from './jobs.js';
 import {owns,effectiveVersion} from './campaign.js';
@@ -13,7 +14,7 @@ export interface HandoverContent {
     fridayWorkSlots:number;
     ratio:number;
     legacyQualityBaseline:[number,number];
-    hazards:{id:string;name:string;nameEn:string;bounty:number}[];
+    hazards:Hazard[];
 }
 export interface Scan {
     character:string; mode:Member['mode'];slot:number;units:number;energy:number;count:number;rate:number;
@@ -36,6 +37,38 @@ export interface Rescue {
 }
 export type Handover=Inherited|Rescue;
 export type HandoverCommand={type:'seal'|'reset-audit';job:string}|{type:'deep-scan';job:string;character:string;mode:Member['mode']};
+// Unrank just the requested card of a chapter-local permutation. For a fixed
+// chapter, *any* consecutive pool.length visits to that kind cover it once.
+// No cursor is stored, and entering a chapter midway through a cycle is safe.
+function brief(c:Content,seed:number,chapter:number,n:number){
+    const kind=n%2?'rescue':'legacy';
+    const turn=Math.floor(n/2);
+    if(chapter<2)return {t:c.commissions.find(t=>t.id===(kind==='legacy'?'m7-book':'m7-rescue'))!,variant:turn%2};
+    const pool=c.commissions.filter(t=>t.kind===kind&&(t.minChapter??0)<=chapter);
+    let word=mix(seed^(chapter<<16)^(kind==='legacy'?0:0x52534355));
+    const index=turn%pool.length;
+    // Odd decks already invert A/B on each return. For an even deck flip
+    // the starting side every lap so each brief still exercises both cases.
+    const variant=(turn+(pool.length%2?0:(word&1)+Math.floor(turn/pool.length)))%2;
+    for(let i=0;i<index;i++){
+        pool.splice(word%pool.length,1);
+        word=mix(word);
+    }
+    return {t:pool[word%pool.length]!,variant};
+}
+export function hazardsFor(c:Content,j:Pick<Job,'template'>):Hazard[]{
+    return c.commissions.find(t=>t.id===j.template)?.hazards??c.campaign!.handover!.hazards;
+}
+// A rescue exposes exactly one cause. Classic saves can have no diagnosis yet.
+export function hotspotFor(c:Content,j:Job){
+    const h=j.handover;
+    if(h?.kind!=='rescue'||!h.diagnosed)return;
+    return c.commissions.find(t=>t.id===j.template)?.hazards?.[h.hotspot==='loop'?0:1];
+}
+/** Both dimensions matter. A speed upgrade alone cannot qualify a review. */
+export function rigor(v:Version){
+    return Math.max(0,Math.min(1,(v.skills.reason-7)/2,(v.stability-5)/2));
+}
 /** A separate, deterministic client queue never consumes one of the five board rolls. */
 export function postHandover(s:State,c:Content){
     const p=s.campaign,d=c.campaign?.handover;
@@ -49,8 +82,8 @@ export function postHandover(s:State,c:Content){
         if(age>=4&&last.status==='posted')last.status='expired';
         if(age<(rescue?6:12))return;
     }
-    const legacy=n%2===0,variant=Math.floor(n/2)%2;
-    const t=c.commissions.find(t=>t.id===(legacy?'m7-book':'m7-rescue'))!;
+    const legacy=n%2===0;
+    const {t,variant}=brief(c,s.seed,p.chapter,n);
     const j=postedJob(t,'handover:'+n,s.absoluteSlot);
     j.handover=legacy?{
         kind:'legacy',...(opening?{practice:true as const}:{}),legacyQualityBaseline:d.legacyQualityBaseline[variant]!,
@@ -75,27 +108,32 @@ export function lockRoute(s:State,c:Content,j:Job,team:Member[],route?:AuditRout
         }
     }else if(j.status==='accepted')h.originalCrew=team.map(m=>m.character);
 }
-export const bountyOf=(d:HandoverContent,count:number)=>d.hazards.slice(0,count).reduce((n,r)=>n+r.bounty,0);
+export const bountyOf=(hazards:Hazard[],count:number)=>hazards.slice(0,count).reduce((n,r)=>n+r.bounty,0);
+function payBounty(s:State,j:Job,r:Hazard,reviewer?:string){
+    if(!rewardHazard(s,j.id,r.id))return;
+    s.cash=round(s.cash+r.bounty);
+    s.ledger.push({slot:s.absoluteSlot,reason:'hazard:'+j.id+':'+r.id,amount:r.bounty});
+    if(reviewer)s.campaign!.relations[reviewer]!.xp+=4;
+}
 export function clearHazards(s:State,c:Content,j:Job,n:number,reviewer?:string){
-    const h=j.handover,d=c.campaign!.handover!;
+    const h=j.handover;
     if(h?.kind!=='legacy'||h.route!=='audit')return;
-    for(let i=0;i<n&&h.cleared<d.hazards.length;i++){
-        const r=d.hazards[h.cleared++]!;
-        if(rewardHazard(s,j.id,r.id)){
-            s.cash=round(s.cash+r.bounty);
-            s.ledger.push({slot:s.absoluteSlot,reason:'hazard:'+j.id+':'+r.id,amount:r.bounty});
-            if(reviewer)s.campaign!.relations[reviewer]!.xp+=4;
-        }
-    }
+    const hazards=hazardsFor(c,j);
+    for(let i=0;i<n&&h.cleared<hazards.length;i++)payBounty(s,j,hazards[h.cleared++]!,reviewer);
 }
 export function handoverDelivery(s:State,c:Content,j:Job){
     const h=j.handover;
     j.closedSlot=s.absoluteSlot;
-    if(h?.kind==='legacy'&&h.route==='audit'){
-        for(const r of c.campaign!.handover!.hazards.slice(h.cleared))scheduleIncident(s,j.id,r.id,true);
-    }else if(h?.kind==='rescue'&&h.speedup>=4.5)s.campaign!.research+=2;
-    if(h?.kind==='legacy'&&(h.route==='rewrite'||h.cleared===c.campaign!.handover!.hazards.length))
-        s.campaign!.libraryStamp??={job:j.id,slot:s.absoluteSlot,remedy:false};
+    if(h?.kind==='legacy'){
+        const hazards=hazardsFor(c,j);
+        if(h.route==='audit')for(const r of hazards.slice(h.cleared))scheduleIncident(s,j.id,r.id,true);
+        if(h.route==='rewrite'||h.cleared===hazards.length)
+            s.campaign!.libraryStamp??={job:j.id,slot:s.absoluteSlot,remedy:false};
+    }else if(h?.kind==='rescue'){
+        const cause=hotspotFor(c,j);
+        if(cause&&h.speedup>=3)payBounty(s,j,cause);
+        if(h.speedup>=4.5)s.campaign!.research+=2;
+    }
 }
 export function premium(j:Job,grade:string,late:number){
     const h=j.handover;
@@ -117,7 +155,9 @@ export function handoverShift(s:State,c:Content,j:Job,rows:ResourceEntry[],befor
         const software=owns(s,'explain');
         if(software)h.informed=true;
         if(!h.informed)return;
-        const points=reviewer?10+version(reviewer).skills.reason*5+
+        const v=reviewer&&version(reviewer);
+        const points=reviewer&&v?10+v.skills.reason*5+
+            (c.commissions.find(t=>t.id===j.template)?.highAssurance?35*rigor(v):0)+
             stationDetail(s,c,reviewer.character,j.id,'reviewer').reviewBonus*100+
             (equipped(s,reviewer.character)==='claude-code'?18:0):0;
         h.detection=round(h.detection+points+(software?15:0));
@@ -129,11 +169,21 @@ export function handoverShift(s:State,c:Content,j:Job,rows:ResourceEntry[],befor
     }
     const workers=actual.filter(m=>m.role==='worker');
     const average=(f:(m:Member)=>number)=>workers.length?workers.reduce((n,m)=>n+f(m),0)/workers.length:0;
-    let pace=workers.length?Math.min(2.2,1.14+average(m=>version(m).skills.code*.1+(version(m).skills.reason-5)*.03)):1.8;
+    const template=c.commissions.find(t=>t.id===j.template)!;
+    // A caption encoder and a shader lab need different specialists. Preserve
+    // the classic queue's original tight-loop measurement in old saves.
+    const skill=(v:Version)=>{
+        if(template.id==='m7-rescue')return v.skills.code;
+        let score=0;
+        for(const key of Object.keys(template.weights) as (keyof Version['skills'])[])
+            score+=template.weights[key]*v.skills[key];
+        return score;
+    };
+    let pace=workers.length?Math.min(2.2,1.14+average(m=>skill(version(m))*.1+(version(m).skills.reason-5)*.03)):1.8;
     if(h.diagnosed&&workers.length){
         const same=j.team.length===h.originalCrew.length&&j.team.every(m=>h.originalCrew.includes(m.character));
         if(h.hotspot==='loop'){
-            const throughput=average(m=>version(m).skills.code*(version(m).speed+(equipped(s,m.character)==='antigravity'?.15:0)));
+            const throughput=average(m=>skill(version(m))*(version(m).speed+(equipped(s,m.character)==='antigravity'?.15:0)));
             pace=Math.max(1.4,1.8+(throughput-5)*.9);
         }else if(reviewer){
             const v=version(reviewer);
@@ -173,7 +223,7 @@ export function resetAudit(s:State,j:Job,pay:import('./city/contract.js').Pay){
     if(j.status!=='working'||h?.kind!=='legacy'||h.route!=='audit'||h.cleared||h.frozen)throw Error('ROUTE_LOCKED');
     if(s.cash<restartFee)throw Error('INSUFFICIENT_CASH');
     pay(s,-restartFee,'rewrite:'+j.id);
-    h.route='rewrite';h.detection=0;h.informed=false;
+    h.route='rewrite';h.detection=0;h.informed=false;delete j.assurance;
     j.progress=0;j.weighted=0;j.defects=0;j.review=0;j.reviewCoverage=0;j.qualityBonus=0;
 }
 export function seal(j:Job,quality:()=>number){

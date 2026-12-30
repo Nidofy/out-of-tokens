@@ -3,6 +3,7 @@ import {addOrigins} from './origins.js';
 import {addFamilies,applySistersSoulPack} from './families.js';
 import {z} from 'zod';
 import type {Content, Template} from 'oot-core';
+import {hazardsSchema} from './hazards.js';
 import {validateContent} from './browser.js';
 
 const line=z.string().trim().min(1).max(100);
@@ -16,8 +17,8 @@ const cost=z.number().int().min(0);
 const handoverData=z.strictObject({
     fridayWorkSlots:z.number().int().min(2).max(4),ratio:z.number().min(.5).max(.8),
     legacyQualityBaseline:z.tuple([z.number().min(72).max(76),z.number().min(50).max(56)]),
-    hazards:z.array(z.strictObject({id:line,name:line,nameEn:line,bounty:cost.min(1).max(300)})).length(2),
-    briefs:z.array(z.unknown()).length(2)
+    hazards:hazardsSchema.length(2),
+    briefs:z.array(z.unknown()).length(12)
 });
 const studioData=z.strictObject({
     furniture:z.array(z.unknown()).length(12),
@@ -92,7 +93,6 @@ export function withExpansion(base:Content,input:unknown,studio:unknown,handover
         tools.policies.map(h=>h.id).join()!=='weekend,sprint,night,shared,strict,solo'||
         new Set(tools.plugins.map(x=>x.id)).size!==8)throw Error('INVALID_STUDIO');
     const {briefs,...inherited}=handoverData.parse(handover);
-    if(new Set(inherited.hazards.map(h=>h.id)).size!==inherited.hazards.length)throw Error('INVALID_HAZARDS');
     const family=addFamilies(c,families);
     const validated=validateContent({...c,version:'m7-seasons',versions:[...c.versions,...data.versions],
         campaign:{...p,office:{...p.office,catalog:[...p.office!.catalog,...furniture]},projects:[...p.projects!,data.project]},commissions:[...c.commissions,...data.steps,...briefs]});
@@ -101,8 +101,13 @@ export function withExpansion(base:Content,input:unknown,studio:unknown,handover
         flagship.routes[0]!.steps.length!==3)throw Error('INVALID_FLAGSHIP_PROJECT');
     if(validated.versions.slice(-4).map(v=>v.id).join()!=='grok.3,glm.plus,minimax.01,seedance.pro')
         throw Error('INVALID_FLAGSHIPS');
-    if(!validated.commissions.slice(-2).every((t,i)=>t.id===(i?'m7-rescue':'m7-book')&&t.offerOnly&&
-        t.delivery==='oneshot'&&t.minChapter===2&&!t.requirements?.length))throw Error('INVALID_HANDOVER');
+    const legacy=['m7-book','m8-clinic-records','m8-midnight-elevator','m8-ancient-ocr','m8-festival-subtitles','m8-coldchain-drift'];
+    const rescue=['m7-rescue','m8-livestream-avalanche','m8-campus-enrollment','m8-webgl-gallery','m8-mirror-deadlock','m8-morning-digest'];
+    const contracts=validated.commissions.slice(-briefs.length);
+    if(validated.commissions.filter(t=>t.kind).length!==briefs.length||
+        contracts.some(t=>!t.kind||!(t.kind==='legacy'?legacy:rescue).includes(t.id)||
+            (t.minChapter??0)<2||t.id.startsWith('m7-')&&t.minChapter!==2))
+        throw Error('INVALID_HANDOVER');
     validated.campaign!.families=family;
     validated.campaign!.handover=inherited;
     validated.campaign!.studio=tools;

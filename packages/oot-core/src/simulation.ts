@@ -29,7 +29,7 @@ import { availability, restEligible } from './city/availability.js';
 import { settlement } from './settlement.js';
 import {challengeAllows,endingReady} from './finale.js';
 import {postedJob} from './jobs.js';
-import {postHandover,lockRoute,seal,handoverDelivery,resetAudit} from './handover.js';
+import {postHandover,lockRoute,seal,handoverDelivery,resetAudit,hazardsFor} from './handover.js';
 import {requestScan,checkScans,handoverCard} from './scan.js';
 import {projectViews} from './projects.js';
 import {chapterGoal} from './chapter-goal.js';
@@ -642,6 +642,16 @@ export function getViewModel(s: State, c: Content, directory:'all'|'active'='all
     if(plan)possibleStops.push(...plan.stops.map(r=>r.character));
     else for(const j of s.jobs.filter(j=>j.status==='working'))for(const m of estimateResources(s,c,j).members){if(m.mode==='cloud'){if(cloudBudget<m.cost)possibleStops.push(m.character);else cloudBudget-=m.cost;}else{if(localBudget<m.cost)possibleStops.push(m.character);else localBudget-=m.cost;}}
     const card = s.pending ? c.events.find(e => e.id === s.pending!.card) : null;
+    const campaign=s.campaign?publicCampaign(s.campaign):null;
+    if(c.campaign?.handover&&campaign)for(const incident of campaign.incidents){
+        if(incident.severity!=='high-severity')continue;
+        const job=jobById(s,incident.job);
+        const hazard=job?.handover&&hazardsFor(c,job).find(r=>r.id===incident.hazardId);
+        if(hazard){
+            incident.hazardName=hazard.name;
+            incident.hazardNameEn=hazard.nameEn;
+        }
+    }
     const categoryClarify=s.campaign?.duos?.length&&c.campaign?.living?.duos.some(d=>
         d.bonus.kind==='clarify'&&d.bonus.category&&s.campaign!.duos!.includes(d.id));
     return {
@@ -650,7 +660,7 @@ export function getViewModel(s: State, c: Content, directory:'all'|'active'='all
         endingChoices:s.campaign?.finale?['independent','acquired','open-source','warm-shop','paperclip'].filter(id=>endingReady(s,c,id)):[],
         wardrobe:wardrobeView(s,c),spatialSynergy:currentSynergies(s,c,plan),
         arena:arenaView(s,c),staff:staffView(s,c),career:careerView(s,c),loanLimit:s.campaign?.career?.iron?0:balance(c).loanLimit,
-        campaign:s.campaign ? publicCampaign(s.campaign) : null,
+        campaign,
         harnessQuotes:c.campaign?.studio?.harnesses.map(h=>harnessQuote(s,h))??[],
         catalog:c.campaign ? publicCatalog(c.campaign,c.versions) : null,
         liquidCash: liquidCash(s), overtime: [...s.overtime], loanGraceUntil: s.loanGraceUntil ?? 0, crisisLength: crisisWindow(s,c), absoluteSlot: s.absoluteSlot, day: Math.floor(s.absoluteSlot / 4) + 1, slot: ['上午', '下午', '晚上', '深夜'][s.absoluteSlot % 4], cash: s.cash, quota: s.quota, purchased: s.purchased, localCapacity: s.localCapacity, electricity: s.electricity, loan: s.loan, crises: s.crises.length, reputation: s.reputation, founderXP: s.founderXP, nextWeeklyBill: balance(c).weekly + [0,120,420][s.campaign?.subscription ?? 0]! + s.electricity + round(s.loan * balance(c).interest), debtDue: s.debtPaid ? 0 : balance(c).debt, debtSlot: balance(c).debtSlot, bankrupt: s.bankrupt, crisisSince: s.crisisSince,

@@ -90,6 +90,8 @@ export function simulationContent(c: Content): unknown {
             rhythm: v.rhythm,
         })),
         commissions: c.commissions.map(t => ({
+            kind:t.kind,highAssurance:t.highAssurance,
+            hazards:t.hazards?.map(({id,bounty})=>({id,bounty})),
             offerOnly: t.offerOnly,
             proposals: t.proposals?.map(p => ({ id: p.id, template: p.template })),
             minChapter: t.minChapter,

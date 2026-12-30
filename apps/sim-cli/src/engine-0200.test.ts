@@ -284,8 +284,8 @@ it('distinguishes an announced incident, a recurring repair and a completed reme
     expect(cool()).toBe(true);
 });
 
-it('replays every wardrobe milestone and every selector through the recorded 0.20 route',()=>{
-    const log=readFileSync(new URL('../../../harness/m7/0201/balance/wardrobe.json.gz',import.meta.url));
+it('replays every wardrobe milestone and every selector through the recorded 0.21 cold-chain route',()=>{
+    const log=readFileSync(new URL('../../../harness/m7/0210/balance/wardrobe.json.gz',import.meta.url));
     const {seed,commands}=JSON.parse(gunzipSync(log).toString()) as {seed:number;commands:Command[]};
     const first=commands.findIndex(x=>x.type==='staff'&&x.action==='outfit');
     expect(first).toBeGreaterThan(0);
@@ -293,7 +293,8 @@ it('replays every wardrobe milestone and every selector through the recorded 0.2
     const wardrobe=wardrobeView(current,c)!;
     expect(wardrobe.unlockedAccessories).toEqual(universalAccessories);
     expect(new Set(Object.values(wardrobe.unlockedOutfits).flat())).toEqual(new Set(outfitSeries));
-    expect(current.jobs.find(j=>j.id==='handover:12')).toMatchObject({status:'delivered',quality:91.65});
+    expect(current.jobs.find(j=>j.id==='handover:12')).toMatchObject({template:'m8-coldchain-drift',status:'delivered',quality:93.21,
+        handover:{kind:'legacy',cleared:3}});
     const changed=replayCommands(current,commands.slice(first),c);
     const gameOnly=(s:State)=>{
         const {campaign:p,...state}=s;

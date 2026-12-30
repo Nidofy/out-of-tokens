@@ -230,6 +230,7 @@ export function startStudioWeek(s:State){
 
 export function startPhase(s:State,j:Job){
     if(!s.campaign?.studio)return;
+    if(j.assurance!==undefined)delete j.assurance;
     if(!j.phase)j.acceptedOrder=s.ledger.length;
     j.strictGate=policy(s,'strict');
     if(j.strictGate)j.work=round(j.work*1.08);
@@ -286,5 +287,6 @@ export function adjustQuality(s:State,j:Job,value:number,random:number){
     if(!s.campaign?.studio)return value+random;
     const reviewer=j.credits?.some(id=>equipped(s,id)==='claude-code');
     const solo=policy(s,'solo')&&j.team.filter(m=>m.role==='worker').length===1;
-    return value+Math.max(reviewer?-2:-5,random)-(solo?2:0);
+    const covered=(j.assurance??0)/100;
+    return value+4*covered+Math.max(reviewer?-2:-5,-5+5*covered,random)-(solo?2:0);
 }

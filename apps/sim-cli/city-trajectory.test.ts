@@ -13,7 +13,8 @@ test('M7 standalone campaign identity',()=>{
     const expanded=loadCityCandidate();
     expect(m7).toMatchObject({engineVersion,contentVersion:expanded.version,contentHash:hash(expanded),rulesHash:hashRules(expanded)});
     expect(seasons.engineVersion).toBe('0.19.0');
-    for(const key of ['contentVersion','contentHash','rulesHash'])expect(m7[key]).toBe(seasons[key]);
+    expect(m7.contentVersion).toBe(seasons.contentVersion);
+    for(const key of ['contentHash','rulesHash'])expect(m7[key]).not.toBe(seasons[key]);
 });
 const old=JSON.parse(readFileSync(new URL('../../harness/m6/R01/b43179d/contract-24ab/before/traces.json',import.meta.url),'utf8'));
 const release=JSON.parse(readFileSync(new URL('../../harness/m6/R51a/30f0373/vectors-01/expected.json',import.meta.url),'utf8'));

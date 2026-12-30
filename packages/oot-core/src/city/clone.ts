@@ -114,7 +114,7 @@ export function publicCampaign(p: CampaignState): Omit<CampaignState,'clarifyRng
 
 export function publicJob(j: Job): Omit<Job,'cityTerms'|'handover'> {
     return {
-        ...fields(j,'interfaceLesson','mediaLesson','flashMoment','haikuRefund','strictGate','scope','originalTemplate','rewardFactor','challengeWeek','id','template','status','posted','deadline','duration',
+        ...fields(j,'assurance','interfaceLesson','mediaLesson','flashMoment','haikuRefund','strictGate','scope','originalTemplate','rewardFactor','challengeWeek','id','template','status','posted','deadline','duration',
             'hidden','work','progress','weighted','review','defects','reworked','advance','quality','phase',
             'resumeAt','qualityBonus','clarifyingUntil','reviewCoverage','revealed'),
         team:j.team.map((m:Member)=>fields(m,'character','role','mode')),
