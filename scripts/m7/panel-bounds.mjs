@@ -47,7 +47,7 @@ if(process.argv[1]===import.meta.filename){
         'Usage: node scripts/m7/panel-bounds.mjs RELEASE_FOLDER|--dist [--matrix]');
     const check=folder==='--dist'?null:verifyPackage(folder);
     const generated=new Map();
-    if(!check)releaseExamples(c,(file,raw)=>generated.set(file,raw));
+    if(!check)await releaseExamples(c,(file,raw)=>generated.set(file,raw));
     const sizes=matrix?[[320,568],[360,640],[390,844],[540,740],[541,740],[560,800],
         [568,320],[667,375],[768,1024],[840,560],[841,560],[844,390],[1280,720]]:[[390,844],[1280,720]];
     const rows=[];

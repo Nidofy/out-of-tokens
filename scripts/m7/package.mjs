@@ -24,20 +24,22 @@ const get=f=>JSON.parse(readFileSync(f,'utf8'));
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const c=loadCityCandidate(),preview=mode==='preview';
 // Reuse immutable command inputs only. UI and traffic measurements must be new.
-const stamp=get('harness/m7/vectors-0.20.1.json');
+const stamp=get(evidence+'vectors-0.21.0.json');
 const sample=get(evidence+'x04.json');
 const target=lock?null:get(targetFile);
 const candidate=lock?git('rev-parse','HEAD'):target.sourceCommit;
 const packagerCommit=preview||lock?null:git('log','-1','--format=%H','--',...tools);
 const contentHash=hash(c),rulesHash=hashRules(c);
-assert.equal(engineVersion,'0.20.1');
-assert.equal(c.version,'m7-seasons');
+assert.equal(engineVersion,'0.21.0');
+assert.equal(c.version,'m8-living-world');
 assert.match(candidate,/^[0-9a-f]{40}$/);
 const verifySource=()=>{
-    for(const revision of ['6416ed35','5e7031d6','14dd8f61','962da165','00865f8f','f39355dc'])
+    for(const revision of ['d4ef5b4bb975f0aa5fa7fb25a077290f423175c9','6416ed35','5e7031d6','14dd8f61','962da165','00865f8f','f39355dc'])
         git('merge-base','--is-ancestor',revision,candidate);
     git('diff','--exit-code',candidate,'--',...product);
-    git('diff','--exit-code','6416ed35','--','content','harness/m7/0190','harness/m7/0191',
+    git('diff','--exit-code','d4ef5b4bb975f0aa5fa7fb25a077290f423175c9','--','content',
+        ...['m7-handover','m7-activation','projects-b1','commissions-m5','m8-sisters-soul'].map(f=>':!content/campaign/'+f+'.json'),
+        'harness/m7/0201','harness/m7/vectors-0.20.1.json','harness/m7/0190','harness/m7/0191',
         'harness/m7/0200','harness/m7/vectors-0.20.0.json');
     git('diff','--exit-code','00865f8f','--','apps/web/public/art/ui5','art/art-batch-2[1-5]');
     assert.equal(git('status','--porcelain','--',...product,'scripts'),'');
@@ -157,8 +159,9 @@ const ui5Paths=paths.filter(f=>f.startsWith('art/ui5/'));
 assert.equal(ui5Paths.length,653);
 assert.deepEqual(site.tiers.ON_DEMAND_PACKS.filter(f=>f.startsWith('art/ui5/')).sort(),ui5Paths);
 assert.deepEqual([...site.tiers.CORE,...site.tiers.WARM_DEFERRED,...site.tiers.ON_DEMAND_PACKS].sort(),site.assets.toSorted());
-assert.deepEqual(site.legacy.map(x=>x.sourceEngine),['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0','0.18.5','0.19.0','0.19.1','0.20.0']);
-assert.equal(site.legacy.at(-1).sourceSHA,'714076bb594403ab9cc59423026a47bd8dc91d52');
+assert.deepEqual(site.legacy.map(x=>x.sourceEngine),['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0','0.18.5','0.19.0','0.19.1','0.20.0','0.20.1']);
+assert.equal(site.legacy.at(-2).sourceSHA,'714076bb594403ab9cc59423026a47bd8dc91d52');
+assert.equal(site.legacy.at(-1).sourceSHA,'39dbef58c7330eb5a5500a9c9efddaab6d845d51');
 assert.equal(site.legacy.at(-1).mapping,4);
 assert.ok(site.legacy.every(asset=>asset.targetEngine===engineVersion&&files[asset.path]===asset.hash));
 assert.equal(site.largestWarm,sample.worstWarm);
@@ -169,7 +172,7 @@ assert.equal(coreBytes,sample.core);
 assert.equal(coreBytes+deferredBytes,sample.full);
 assert.ok(coreBytes<=6200000&&sample.worstWarm<=4500000);
 assert.deepEqual(sample.first.failed,[]);
-const examples=releaseExamples(c,add);
+const examples=await releaseExamples(c,add);
 const browserHash=hash(browserFiles.map(f=>[f,sha(readFileSync(f))]));
 const examplesHash=hash(examples.map(e=>[e,sha(entries[e.file])]));
 const measured={sourceCommit:candidate,browserHash,examplesHash,ui5Files:ui5Paths.length,engineVersion,contentVersion:c.version,contentHash,rulesHash,
@@ -248,7 +251,7 @@ assert.deepEqual([...registered].sort(),ui5Paths);
 const sources=notices((file,data)=>{
     if(file==='notices/README.txt'){
         data=[
-            '《Out of Tokens》0.20.1 · 本地 Web 版',
+            '《Out of Tokens》0.21.0 · 本地 Web 版',
             '既有美术清单摘要见 art-provenance.json。七批扩展美术来自经用户授权的项目预产素材。',
             'm7-art.json 记录源提交、批次、原始许可说明和交付文件。每份文件的 SHA-256 见 manifest.json。',
             '算力城地图来自本次产品提交的第 20 批原创美术，来源与用途见 m7-art.json 的 metro 项。',
