@@ -1,7 +1,7 @@
 {
   "engineVersion": "0.21.0",
-  "contentHash": "3c6d9f22cb2d52320030dbea33af3bff47ddec8c77f64342fbb608050f4bad61",
-  "rowsHash": "0583258205612c26b31c7da1d7688fe73fa1f7416347b4bb1cea01a6ced91a8d",
+  "contentHash": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+  "rowsHash": "4ace9c5f9dbfa61c4a3d05588eb0919b643ec092ec49ddc3756e77c703fec611",
   "seed": 710011,
   "flagshipRoutes": 6,
   "steps": 18,
@@ -55,7 +55,7 @@
         "electricity": 23.07,
         "retries": 0
       },
-      "stateHash": "d1e3b7a6b6f2aab1d47507f4b764dc73387795cb267fb7723f9856aa8163521b",
+      "stateHash": "2311752d7f4c4f52d8d558be73d983e6c4efb1a4a814c0088e3c6d9995296554",
       "commandHash": "76da95a8b47345d19ba8c40714a795fc3a766afa8147782b2dc0760acde3a17f"
     },
     {
@@ -105,7 +105,7 @@
         "electricity": 80.42,
         "retries": 0
       },
-      "stateHash": "07e8fd124a5635bc67add4d44020e37aedb9738927810266b88f5ed61788c710",
+      "stateHash": "dc2c7c85de47757c01de70ac7fa995ee2f97bd4368fa1400dee6fb2fc2edb178",
       "commandHash": "e196fa598bb7648e2417532f4324817048db21dac36b07c7209147af051b10d3"
     },
     {
@@ -155,7 +155,7 @@
         "electricity": 36.94,
         "retries": 0
       },
-      "stateHash": "0ec2ba35f36142db7910db5d80396e23bdbe7ef5f35efba9c4b7618e05415d9e",
+      "stateHash": "a13c9c98e770ad02bfd9e8abdce331fcfdbdd91059156975ce88bcd0d9886b99",
       "commandHash": "83780acb0d3cb34aa4a4fc180a2856d85d631e6ea849fa437edf93781051d0c1"
     },
     {
@@ -205,7 +205,7 @@
         "electricity": 104.96,
         "retries": 0
       },
-      "stateHash": "b22e3e182c5573298e0dd6152733575b1cfda7d3d6b448ff0b250511eca603fb",
+      "stateHash": "fc953c647d46a901bb29ed841ee78535f8eef63be18bf0a413fb319cbd680597",
       "commandHash": "d4746bce360adc218bc93ee426afd5f963cf1093164fa177e0a31d144248bd89"
     },
     {
@@ -255,7 +255,7 @@
         "electricity": 42.55,
         "retries": 0
       },
-      "stateHash": "9acf511a4c6aecc24a6fba8f928f275950fcc160da8cef28ac57ed01c57d439b",
+      "stateHash": "73e61f9730c318b066c537905ad39a109ccbd9015ea046bda0b52dde346ca4ca",
       "commandHash": "3cffa4a8da81475561b596cca1f3f6a22aa70fe798b72fc7c2b4074648841836"
     },
     {
@@ -305,7 +305,7 @@
         "electricity": 133.55,
         "retries": 0
       },
-      "stateHash": "d12a8fb3ac85fb39a826f8c239d3be2417c9a3768375536590352087215ffed1",
+      "stateHash": "c23369d3cdf7e330a11b23e2440e35e56a3ce4cb42326511bbf1b04f663812c3",
       "commandHash": "34339a83d56144d286f513d89991840b2ea1c307ff4cc89ed7597865b618d28f"
     },
     {
@@ -349,7 +349,7 @@
         "electricity": 38.18,
         "retries": 140
       },
-      "stateHash": "6ee822eb8c40349f94977ab2e6d16b50dd936c9b3d6c7f6675f4ddfb2ca83b8f",
+      "stateHash": "0d90f71ffe438efe67e47664163e164b096ec1b161d690819dbdc65686d3c41b",
       "commandHash": "9387cfdefdcef195e2df83dff1d6044e61f0246e4055e48fba0fd1a27e05453d"
     },
     {
@@ -363,10 +363,11 @@
           "late": 0,
           "net": 287108,
           "bounty": 630,
+          "netWithBounty": 350108,
           "assurance": 100
         }
       ],
-      "stateHash": "856b1cf20570ba05553a11b4535d1f13616ac4bb56036cf839c0f702d49a31ba",
+      "stateHash": "e124c53b6ef93b71c6a93dd3a6619fb44134eb006884fd5c464f1e9a75fab189",
       "commandHash": "9ad70bc3b60f17cf473acfe5212d0ad7939faa8abe39d88d6dd7b24854b4aab0"
     },
     {
@@ -380,11 +381,12 @@
           "late": 0,
           "net": 350616,
           "bounty": 185,
+          "netWithBounty": 369116,
           "speedup": 3.32,
           "assurance": 0
         }
       ],
-      "stateHash": "f8918941b331f565cdc25cd4d75770ee1973d1175c38d0bb1b2a59292998e6a9",
+      "stateHash": "9f1a2cd2f934e555a049bba76ced4d7ddcd3b8f64c7fb7f3e7e7dc41358593f8",
       "commandHash": "3e2d1f045d185db384ffb83ae318d6a233ebda017e5466ee08d146bece347453"
     },
     {
@@ -398,10 +400,11 @@
           "late": 0,
           "net": 245050,
           "bounty": 460,
+          "netWithBounty": 291050,
           "assurance": 0
         }
       ],
-      "stateHash": "d881be2d616e0526c21e8ff41b60b1ed90be6645013c383eec7c461c13a6a6eb",
+      "stateHash": "e03b2eabeba7827a288289c1dc8be3c04731a852abf0701711a5ab5ee2ffcbb2",
       "commandHash": "06546ae0fa8f35c269a6700de6f3a9df6cb4a46d230700e4d38a493b2dedfaf5"
     },
     {
@@ -415,11 +418,12 @@
           "late": 0,
           "net": 505118,
           "bounty": 240,
+          "netWithBounty": 529118,
           "speedup": 4.56,
           "assurance": 100
         }
       ],
-      "stateHash": "c44b7c6149976b21227c066160f88b569e958f94abcb57999cead06e1d25a7c5",
+      "stateHash": "6e27d9a3e421d0b0ec4dfe0b89e606dc15d6f4fc87f6af020009eee83f8c852e",
       "commandHash": "140dea82fe647329a08ca66dd40cf074cbaee02ddc244136ff88f42ce90ff67a"
     },
     {
@@ -433,10 +437,11 @@
           "late": 0,
           "net": 337594,
           "bounty": 720,
+          "netWithBounty": 409594,
           "assurance": 100
         }
       ],
-      "stateHash": "0249ac8daded63796ee98aaf349230adf4e9476a712122d5693b0c54a7d47646",
+      "stateHash": "b390947ef354a39716345ed3284e9bb5a44dee52020038b43b3218916b2a282c",
       "commandHash": "76ba440c0771a36a652670f734978cd1dfca49f397ad30129ca64a685793d41f"
     },
     {
@@ -450,11 +455,12 @@
           "late": 0,
           "net": 279487,
           "bounty": 145,
+          "netWithBounty": 293987,
           "speedup": 3.78,
           "assurance": 0
         }
       ],
-      "stateHash": "747b9774669ce774a316c3452c4a8aa72161cfa5e8af6454665c2193c4767cb4",
+      "stateHash": "1b6bc56fa0e68ab41260792ebe02adc67aafa9965404aaec12581ac4535fdf9a",
       "commandHash": "933fd7a2c2897ca7d841496a9aa5562aee3c756cb09c93bd0500833b602d8b3a"
     },
     {
@@ -468,10 +474,11 @@
           "late": 0,
           "net": 262353,
           "bounty": 490,
+          "netWithBounty": 311353,
           "assurance": 100
         }
       ],
-      "stateHash": "206036e2881d0f00428ca795c74f1cb5814b7b3acd13c03d55c003d7d42984fa",
+      "stateHash": "b2f5c89f3db0dc9c8889aad39716fb43fbbf4860a296e76aafa44223b363c4a6",
       "commandHash": "bde0540688b262408b42b80041f8f1f2b81b39dac5ca9ee4323934cb4ce056cb"
     },
     {
@@ -485,11 +492,12 @@
           "late": 0,
           "net": 350665,
           "bounty": 165,
+          "netWithBounty": 367165,
           "speedup": 5.13,
           "assurance": 0
         }
       ],
-      "stateHash": "c21098752f028376b2f512dfdcffa62963c5705129a160d78cbffdbd276e843b",
+      "stateHash": "1becabac53f46dba0b1e89d91076c4e03f7e94dd29b84aa034fbd6d0bafdf84c",
       "commandHash": "de043294cdfeaf7529f61f271851a6e56a9a461a333b5662f2739ad26274a876"
     },
     {
@@ -503,10 +511,11 @@
           "late": 0,
           "net": 275676,
           "bounty": 520,
+          "netWithBounty": 327676,
           "assurance": 0
         }
       ],
-      "stateHash": "524410dab3c7322865b067fd862d2044649c2734a0c325e32677d54d17d0ebe9",
+      "stateHash": "49cbcd8b344bcc945ad6b56d266117c0e0866af6e44171fbbdf2c1bd7a0fbdc3",
       "commandHash": "02b036b14024118831f0b527eccdd6563f54d9c7fa0721feaf1fd528a6d0b891"
     },
     {
@@ -520,11 +529,12 @@
           "late": 0,
           "net": 410501,
           "bounty": 195,
+          "netWithBounty": 430001,
           "speedup": 3.5,
           "assurance": 99.99
         }
       ],
-      "stateHash": "8f13d76d8f266e9ec2396580ca27ef0ddd8d211bbdd0fd49901a50eb91131c36",
+      "stateHash": "c21c53d222b833417526b51ecbc5fb12a993817fab1c2d6644e399e5cedb774c",
       "commandHash": "1375eeb37093a766f3b917a4950be0feeedcedf33e5c78278c44bfcde6c25656"
     },
     {
@@ -538,10 +548,11 @@
           "late": 0,
           "net": 227698,
           "bounty": 440,
+          "netWithBounty": 271698,
           "assurance": 0
         }
       ],
-      "stateHash": "9e99752f6378fce218128093fc023e09c3788cea004a93d702507ddf6e0a6a4e",
+      "stateHash": "39b13dd651fd2e02e07eef35f62e32eb532375c48b336e0335f23427d1d847f4",
       "commandHash": "e197b18a972c36e176637c24baca00e9cd33c0680d20ec2999ef5b1f2036fc62"
     },
     {
@@ -555,11 +566,12 @@
           "late": 0,
           "net": 304240,
           "bounty": 140,
+          "netWithBounty": 318240,
           "speedup": 5.02,
           "assurance": 0
         }
       ],
-      "stateHash": "48e7a0d19873ce299c480c3732f1751fe4642ea3f410a1b17af4afd14706812b",
+      "stateHash": "ea48f252c6de135de6a2c8759a61d3927c60e4fbf0f7f32c03c6b6ed24101abf",
       "commandHash": "61d1bfaf468a29e42d50852c11c66a93396ebcd4ff388ee5904593d7606f833b"
     },
     {
@@ -573,10 +585,11 @@
           "late": 0,
           "net": 330434,
           "bounty": 630,
+          "netWithBounty": 393434,
           "assurance": 100
         }
       ],
-      "stateHash": "af5703a6212225f1fe106752a31651f5f1959aabc25b9c932a5387c4ea9963be",
+      "stateHash": "1b0c4424c8f3b714ad6de452e1940c641446e7941077103daf2269caa733f0a4",
       "commandHash": "d4abc1896cd8126fc5f913457db9f60eed4587c14485b04bb30dd7045f03428e"
     },
     {
@@ -590,11 +603,12 @@
           "late": 0,
           "net": 350616,
           "bounty": 195,
+          "netWithBounty": 370116,
           "speedup": 4.35,
           "assurance": 0
         }
       ],
-      "stateHash": "f967a496e38b5bdc6086d0c6dffe879caf47bb878e89c22241829c94cae8c766",
+      "stateHash": "fa26d803f2fd73b2addac643b9aff5b1ec4abe84b6b4689552670ac036e4c790",
       "commandHash": "1edb05e3ce39e03acafbc1ce50a2100003690ae4f67478cee6c73b49816411ff"
     },
     {
@@ -608,10 +622,11 @@
           "late": 0,
           "net": 212929,
           "bounty": 460,
+          "netWithBounty": 258929,
           "assurance": 0
         }
       ],
-      "stateHash": "4bf0115931ea8f0bc004c185740ab5213ecbe3758363050306422f313897c890",
+      "stateHash": "e9e3e0d13a4b468db90ef2f42c194e25a16af3a5cf973a219ae3c48ff8ea3f3e",
       "commandHash": "cdfdb209a1cedb6ccde203558ef10e296c681193cdc3efd8bda67844042e8ebd"
     },
     {
@@ -625,11 +640,12 @@
           "late": 0,
           "net": 443034,
           "bounty": 220,
+          "netWithBounty": 465034,
           "speedup": 3.82,
           "assurance": 100
         }
       ],
-      "stateHash": "ea771989e3ddc9ebb6ea9fe15efe15ef4903f7ab5c31b47609568da703ba4196",
+      "stateHash": "6a0dd82c6f722fe9065dd05dd6ef0752b97e2ab3b6a40eb20fc4c2a59e002b8a",
       "commandHash": "495f8b8f6b94def590e079aa8f4f172c85e77f428035e7b11ecab2a3b4ae0cfa"
     },
     {
@@ -643,10 +659,11 @@
           "late": 0,
           "net": 456409,
           "bounty": 720,
+          "netWithBounty": 528409,
           "assurance": 100
         }
       ],
-      "stateHash": "39cffb22d30bee4d9be295fd7b2dbcd5631371369639bdfa90088f1558abbc4b",
+      "stateHash": "17468c2cf6e9e7694c86dbead1baedb3885578701eae7494003b8d2f6f5cf37e",
       "commandHash": "76050da5c42aae05db6486e0701657e2075ea1067ac7e46b075a9b0b60c753e5"
     },
     {
@@ -660,11 +677,12 @@
           "late": 0,
           "net": 318829,
           "bounty": 155,
+          "netWithBounty": 334329,
           "speedup": 5.1,
           "assurance": 0
         }
       ],
-      "stateHash": "18da41f8e61660a7e6ec399d4ff4945ef594635fdfedd60bd55f85552e5f41e1",
+      "stateHash": "a17b46ed87b8581b17efab6b1b82271be9256d02ac65a6c35f1b3edb7b1271e8",
       "commandHash": "80b7c76fd16ec6145fae7c326c8d7f6c092db77445258f0ce9d791d364f61ca9"
     },
     {
@@ -678,10 +696,11 @@
           "late": 0,
           "net": 227991,
           "bounty": 490,
+          "netWithBounty": 276991,
           "assurance": 100
         }
       ],
-      "stateHash": "f7abd1680e3a2377d17827bd86fe8332d16720d6ca562c89846934b986bf76f3",
+      "stateHash": "6f042b3233de0150589bf62266b93387f9be59b8859dda68ed27a64c5454f93b",
       "commandHash": "a0a740a1a0e41dcfe577374c3473d8a64ea9cc3c187e055b32a5b05cdc5d4c31"
     },
     {
@@ -695,11 +714,12 @@
           "late": 0,
           "net": 309497,
           "bounty": 155,
+          "netWithBounty": 324997,
           "speedup": 3.86,
           "assurance": 0
         }
       ],
-      "stateHash": "40f27410ac0da58be2b37a2d22b9256693c9247e3ad4d40fedbb3711af399f22",
+      "stateHash": "e888207060e8fae075fccb6187e2fbcd50447aacc8f6ee9a79113e23cf35fb15",
       "commandHash": "29b6c919a2de8260576b7f6a18661ad15d9d48a283f3e20fa587250ac1238af3"
     },
     {
@@ -713,10 +733,11 @@
           "late": 0,
           "net": 319164,
           "bounty": 520,
+          "netWithBounty": 371164,
           "assurance": 0
         }
       ],
-      "stateHash": "78c3855f39625251e4329c0df83f999ee374f34418d3d5c9df667c64453c6357",
+      "stateHash": "0b88b0c98411b84092c3e868f9d3256a82482d34bea63e545fda63eae29a206f",
       "commandHash": "8603a5b313e840af874aae2c297bc1f799ff10657d6d7d5699bffdb6d934d185"
     },
     {
@@ -730,11 +751,12 @@
           "late": 0,
           "net": 464784,
           "bounty": 210,
+          "netWithBounty": 485784,
           "speedup": 4.66,
           "assurance": 99.99
         }
       ],
-      "stateHash": "d486c9516db34c45b0f92abc350783f2bf860635b987767d2ee3178d06a6b7ff",
+      "stateHash": "124b3f07123257d5335ea88c8a25cf12d7a809607cfbc8e149f07dcba31bafdd",
       "commandHash": "887d5c50156497d5727066a21dbdc8dd35618cb60400b9148ae3f0c47929c6f1"
     },
     {
@@ -748,10 +770,11 @@
           "late": 0,
           "net": 197818,
           "bounty": 440,
+          "netWithBounty": 241818,
           "assurance": 0
         }
       ],
-      "stateHash": "1476025359882e084ef323186344ec02fc5fba0aef34030069a6c985f0ad7e88",
+      "stateHash": "ba8e582d41d8f279186c8fcd9e7115bea694637f0356d069ab93191b297fb7f8",
       "commandHash": "8722535feb3087b1c8cd20c7a0792caebe81290c9ba553ab4255c38524847b42"
     },
     {
@@ -765,11 +788,12 @@
           "late": 0,
           "net": 268550,
           "bounty": 120,
+          "netWithBounty": 280550,
           "speedup": 3.84,
           "assurance": 0
         }
       ],
-      "stateHash": "009e141172c16d9189b505093978ced6ed505e5730186a664a553a0c662ecb35",
+      "stateHash": "f1ba1b328c7e72e1375522436283a8b09f24a1d1f234a7d092d6eda3dbe351fe",
       "commandHash": "a689df711ace6a9738b6a67eb5f24b300aa5bee275d573f4dc709f28bce190a5"
     }
   ]

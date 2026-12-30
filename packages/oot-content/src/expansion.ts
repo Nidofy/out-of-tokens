@@ -102,7 +102,7 @@ export function withExpansion(base:Content,input:unknown,studio:unknown,handover
         new Set(tools.plugins.map(x=>x.id)).size!==8)throw Error('INVALID_STUDIO');
     const {briefs,...inherited}=handoverData.parse(handover);
     const family=addFamilies(c,families);
-    const validated=validateContent({...c,version:'m8-workshop',versions:[...c.versions,...data.versions],
+    const validated=validateContent({...c,version:'m8-living-world',versions:[...c.versions,...data.versions],
         campaign:{...p,office:{...p.office,catalog:[...p.office!.catalog,...furniture]},projects:[...p.projects!,...flagshipProjects,data.project]},commissions:[...c.commissions,...flagshipSteps,...data.steps,...briefs]});
     checkFlagships(validated);
     const flagship=validated.campaign!.projects!.at(-1)!;

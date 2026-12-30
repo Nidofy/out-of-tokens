@@ -155,6 +155,8 @@ while(seen.size<24){
         const paid=h.kind==='legacy'?hazards:[hazards[Number(h.hotspot==='retry')]];
         if(h.kind==='rescue')assert.ok(h.diagnosed&&h.speedup>=3,t.id+' '+h.speedup);
         assert.equal(item.bounty,sum(paid,r=>r.bounty));
+        assert.equal(item.netWithBounty,item.net+Math.round(item.bounty*100));
+        if(!cursor.s().campaign.libraryStamp)assert.equal(replay.s().campaign.libraryStamp?.job,t.id==='m7-book'?j.id:undefined);
         assert.deepEqual(item.payments.map(p=>p.reason),paid.map(r=>'hazard:'+j.id+':'+r.id));
         replay.archive(t.id+'/'+(h.hotspot??h.legacyQualityBaseline),{steps:[item]});
     }
@@ -163,6 +165,6 @@ while(seen.size<24){
 assert.equal(new Set(rows.map(r=>r.name)).size,31);
 const summary={seed,flagshipRoutes:6,steps:18,retryControls:1,handoverCases:24,
     cases:rows.map(({name,start,end,steps,reward,accounting,stateHash,commandHash})=>({name,start,end,
-        steps:steps.map(({template,quality,late,net,bounty,handover,assurance})=>({template,quality,late,net,bounty,speedup:handover?.speedup,assurance})),
+        steps:steps.map(({template,quality,late,net,bounty,netWithBounty,handover,assurance})=>({template,quality,late,net,bounty,netWithBounty,speedup:handover?.speedup,assurance})),
         reward,accounting,stateHash,commandHash}))};
 report('flagship-routes',summary,rows);

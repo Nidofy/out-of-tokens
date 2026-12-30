@@ -92,7 +92,7 @@ export function resolveIncident(s:State,c:Content,j:Job,cmd:Extract<Command,{typ
             s.tokensUsed=round(s.tokensUsed+25);s.quota=round(s.quota-quota);
             s.purchased=round(s.purchased-purchased);s.electricity=round(s.electricity+electricity);
             rewardHazard(s,j.id,incident.hazardId??'legacy');
-            if(incident.severity==='high-severity'&&j.handover?.kind==='legacy'&&
+            if(j.template==='m7-book'&&incident.severity==='high-severity'&&j.handover?.kind==='legacy'&&
                 !s.campaign!.incidents.some(x=>x!==incident&&x.job===j.id&&x.severity==='high-severity'&&(!x.resolved||x.remedy==='penalty')))
                 s.campaign!.libraryStamp??={job:j.id,slot:s.absoluteSlot,remedy:true};
         }else if(v.skills.code<5&&Math.max(...Object.values(v.skills))<6)throw Error('SLA_SKILL');

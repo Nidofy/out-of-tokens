@@ -63,7 +63,7 @@ export function hazardsFor(c:Content,j:Pick<Job,'template'>):Hazard[]{
 export function hotspotFor(c:Content,j:Job){
     const h=j.handover;
     if(h?.kind!=='rescue'||!h.diagnosed)return;
-    return c.commissions.find(t=>t.id===j.template)?.hazards?.[h.hotspot==='loop'?0:1];
+    return hazardsFor(c,j)[h.hotspot==='loop'?0:1];
 }
 /** Both dimensions matter. A speed upgrade alone cannot qualify a review. */
 export function rigor(v:Version){
@@ -138,7 +138,7 @@ export function handoverDelivery(s:State,c:Content,j:Job){
     if(h?.kind==='legacy'){
         const hazards=hazardsFor(c,j);
         if(h.route==='audit')for(const r of hazards.slice(h.cleared))scheduleIncident(s,j.id,r.id,true);
-        if(h.route==='rewrite'||h.cleared===hazards.length)
+        if(j.template==='m7-book'&&(h.route==='rewrite'||h.cleared===hazards.length))
             s.campaign!.libraryStamp??={job:j.id,slot:s.absoluteSlot,remedy:false};
     }else if(h?.kind==='rescue'){
         const cause=hotspotFor(c,j);

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "engineVersion": "0.21.0",
-  "contentVersion": "m8-workshop",
-  "contentHash": "3c6d9f22cb2d52320030dbea33af3bff47ddec8c77f64342fbb608050f4bad61",
-  "rulesHash": "e60373bb0b26fcf13adf0b3a10d1548b870ad36686b5ea94c21b3b3738cc63ae",
+  "contentVersion": "m8-living-world",
+  "contentHash": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+  "rulesHash": "457d6a6df53753ba7e20030df5bafde96080a5f3c92f986ddd5c0879163545b7",
   "seed": 2,
   "migrationVersion": 2,
-  "baseSnapshotHash": "6349b4d3b0a7b6720e8d44b7f41c74073c2bf8f3faf1fd80b12e3f442de443bd",
+  "baseSnapshotHash": "c22788f4b2fb3015dc30a58bb4149c909f21e7641ddec5f99478ba900e382ec1",
   "baseSnapshot": {
     "seed": 2,
     "cash": 5440.52,
@@ -129,7 +129,7 @@
       "protocol": 1,
       "mapping": 2,
       "targetEngine": "0.21.0",
-      "targetContent": "m8-workshop",
+      "targetContent": "m8-living-world",
       "migrationVersion": 2,
       "sourceTextHash": "38f4481b23f147f4caae63a7f80002a2212c744dadf89c3c844f2bccad0af2a0",
       "sourceStateHash": "6c37dab29565a15f6286a7c66256d897d15c7d24f0eca6a816bce6e9bc3bf8f4",
@@ -7382,7 +7382,7 @@
       "job": "job:city:1:1"
     }
   ],
-  "stateHash": "a12ad49edaa4c86517d2984724afa31d57ea9066a69889f5e3b04ac734263020",
+  "stateHash": "ecb360c37b34d117ee9d85256559aad7c189a680b25ea6d7dc6a1e515228a462",
   "snapshot": {
     "seed": 2,
     "cash": 5043.91,

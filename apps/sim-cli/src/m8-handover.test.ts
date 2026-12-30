@@ -77,6 +77,7 @@ it.each([730000,730002,730003,730004,730006,730007])('quotes, seals and pays exa
     expect(dispatchCommand(done,scan('qwen'),c).error).toBe('NO_SCAN');
     const end=send(done,deliver);
     expect(end.campaign!.incidents.filter(i=>i.job===audit&&i.severity==='high-severity')).toEqual([]);
+    expect(end.campaign!.libraryStamp?.job).toBe(t.id==='m7-book'?audit:undefined);
     const partial=send(s,scan('qwen'),step,step,step);
     expect(find(partial).status).toBe('pre-review');
     expect(info(partial)).toMatchObject({bounty:rows[0]!.bounty,warning:true});
@@ -87,6 +88,16 @@ it.each([730000,730002,730003,730004,730006,730007])('quotes, seals and pays exa
         .toEqual(rows.slice(1).map(r=>[r.id,r.name,r.nameEn]));
     expect(hash(early)).toBe(before);
     expect(early.campaign!.rewardedHazards).toHaveLength(1);
+    // Project the final unresolved incident into the current response window.
+    const response=structuredClone(early);
+    const waiting=response.campaign!.incidents.filter(i=>i.job===audit&&i.severity==='high-severity');
+    for(const other of waiting.slice(1))Object.assign(other,{resolved:true,remedy:'root'});
+    const incident=waiting[0]!;
+    incident.at=response.absoluteSlot;incident.deadline=response.absoluteSlot+2;
+    const repaired=send(response,{type:'respond',job:audit,hazardId:incident.hazardId!,
+        character:'bluewhale',method:'root',mode:'local'});
+    expect(repaired.campaign!.incidents.find(i=>i.hazardId===incident.hazardId)).toMatchObject({resolved:true,remedy:'root'});
+    expect(repaired.campaign!.libraryStamp?.remedy).toBe(t.id==='m7-book'?true:undefined);
 });
 it('keeps the cause private until diagnosis, pays only the measured side once and never invents old cash',()=>{
     for(const seed of [730000,730002,730003,730004,730005,730006]){
@@ -113,6 +124,27 @@ it('keeps the cause private until diagnosis, pays only the measured side once an
         expect(paid(old)).toEqual([]);
         expect(settlement(old,c,find(old,rescue)).net).toBeCloseTo(quote.net-cause.bounty,2);
         expect(old.campaign!.rewardedHazards).toHaveLength(1);
+    }
+});
+it('uses the default table for both kinds when a brief omits hazards',()=>{
+    const catalog=structuredClone(c);
+    for(const t of catalog.commissions)if(t.kind)delete t.hazards;
+    const table=catalog.campaign!.handover!.hazards;
+    const seed=730003;
+    expect(getViewModel(setup(seed,1,4,catalog),catalog).jobs.find(j=>j.id===audit)!.handover)
+        .toMatchObject({bountyPool:sum(table)});
+    for(const [index,hotspot] of (['loop','retry'] as const).entries()){
+        const s=setup(seed,13,4,catalog),j=find(s,rescue);
+        if(j.handover?.kind!=='rescue')throw Error('rescue');
+        j.status='review';j.deadline=20;j.quality=97;
+        Object.assign(j.handover,{hotspot,speedup:3,diagnosed:true});
+        const cause=table[index]!,vm=getViewModel(s,catalog).jobs.find(x=>x.id===rescue)!;
+        expect(vm.handover).toMatchObject({cause});
+        expect(vm.settlement).toMatchObject({rescueBounty:cause.bounty});
+        const end=replayCommands(s,[{type:'deliver',job:rescue}],catalog);
+        expect(end.ledger.filter(row=>row.reason.startsWith('hazard:'))).toEqual([
+            {reason:'hazard:'+rescue+':'+cause.id,amount:cause.bounty,slot:s.absoluteSlot}
+        ]);
     }
 });
 it('uses actual R1 and QwQ coverage for detection, forecast and the frozen noise floor',()=>{
