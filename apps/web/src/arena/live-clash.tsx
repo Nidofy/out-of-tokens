@@ -253,7 +253,7 @@ export function LiveDangoClash({
     {/* -12° Diagonal Character Slash Cut-In Banner */}
     {phase === 'skill_cutin' && (
      <div class="ui5-clash-cutin" aria-hidden="true">
-      <img src={portrait(lead)} alt="" />
+      <img src={portrait(lead, view)} alt="" />
       <div class="ui5-clash-cutin-copy">
        <small>✦ {callSign(lead.id)}</small>
        <strong>{tacticName(r.end.move, r.match.board, t)}</strong>

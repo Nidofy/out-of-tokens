@@ -13,7 +13,7 @@ import {runningScore} from './timeline.js';
 import {alertLine,tacticName,outcome,receipt,rivalName,sign,title,type T} from './copy.js';
 import {callSign} from '../career.js';
 import {GameGlyph} from '../game-glyphs.js';
-import {downloadShareCardPng} from '../share-card-exporter.js';
+import {downloadShareCardPng, resolveSharePosterAvatarArt} from '../share-card-exporter.js';
 
 export type BoardProps={match:Match;view:GameView;t:T;seconds?:number;result?:ArenaReplay};
 export function Field({match,view,t,seconds=0,result:r,still=false}:BoardProps & {still?:boolean}){
@@ -39,7 +39,7 @@ export function Field({match,view,t,seconds=0,result:r,still=false}:BoardProps &
             {seconds>=1.3&&<span>{t('看好右边！','Watch the right!')}</span>}
         </div>}
         {cut&&<div class="arena-cut" style={{transform:'translateX('+(-112*(1-Math.min(1,(seconds-4)*5)))+'%)'}}>
-            <img src={portrait(lead)} alt=""/>
+            <img src={portrait(lead, view)} alt=""/>
             <div><small>{callSign(lead.id)}</small><strong>{tacticName(r.end.move,r.match.board,t)}</strong></div>
         </div>}
         {done&&<span class="arena-stamp" data-win={r.won}>{outcome(r,t)}</span>}
@@ -58,9 +58,9 @@ export function Score({match,result,t,seconds=0}:{match:Match;result?:ArenaRepla
         <span><small>{other}</small><strong>{m.away}</strong></span>
     </div>;
 }
-export function CausalLine({r,t}:{r:ArenaReplay;t:T}){
+export function CausalLine({r,t,view}:{r:ArenaReplay;t:T;view?:GameView}){
     return <div class="arena-receipt" role="status" data-basin={r.basin}>
-        <MedalFace player={r.match.team.players[0]!} basin={r.basin} won={r.won}/>
+        <MedalFace player={r.match.team.players[0]!} basin={r.basin} won={r.won} {...(view?{view}:{})}/>
         <div><b>{outcome(r,t)} · {sign(r.delta)} BT {r.mood?t(' · 全员心情 +1',' · Mood +1'):''}</b>
             <p>{receipt(r,t)}</p></div>
     </div>;
@@ -83,7 +83,7 @@ export function FrameStory({r,t,view,still,exit}:{r:ArenaReplay;t:T;view:GameVie
             dayLabel:t(`第 ${view.day} 天`,`Day ${view.day}`),
             sealText:r.won?'VICTORY':'ARENA',
             filenameSlug:`arena-${match.board.cup}-day${view.day}`,
-            avatarUrls:match.team.players.map(pl=>expression(pl,r.basin?'iron_basin':r.won?'happy':'flustered')),
+            avatarUrls:match.team.players.map(pl=>resolveSharePosterAvatarArt(view,pl.id,expression(pl,r.basin?'iron_basin':r.won?'happy':'flustered',view))),
             metrics:[
                 {label:t('终场比分','Final Score'),value:`${r.end.home} - ${r.end.away}`},
                 {label:t('评级变动','Rating Delta'),value:`${sign(r.delta)} BT`},
@@ -105,7 +105,7 @@ export function FrameStory({r,t,view,still,exit}:{r:ArenaReplay;t:T;view:GameVie
                 <LiveDangoClash r={r} view={view} t={t} still={false} onComplete={()=>setFinished(match.id)}/>
             </div>}
         {done&&<div class="arena-film-foot">
-            <CausalLine r={r} t={t}/>
+            <CausalLine r={r} t={t} view={view}/>
             <div class="arena-foot-actions">
                 {!still&&<button type="button" data-watch-again onClick={()=>setFinished('')}>{t('再看一次','Replay')}</button>}
                 <button type="button" class="ui5-share-poster-btn" data-share-poster="arena" onClick={handleExportArenaPoster}>

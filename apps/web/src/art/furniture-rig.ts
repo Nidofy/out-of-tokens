@@ -4,6 +4,8 @@ import {studioFurniture,decorPropArt,decorPropIds,furnitureKinds,furnitureLayerA
 import type {ChibiFxId} from './chibi-types.js';
 import type {LoadedChibiFxBundle} from './chibi-loader.js';
 import {slotPoint} from '../office-scene-spec.js';
+import {resolveEffectiveFurnitureEra, type FurnitureEraTheme} from '../ui5-domain-bridge.js';
+import {resolveUi5EraFurnitureArt} from './ui5-art-loader.js';
 
 export type FurnitureLayer='back'|'front';
 export type FurnitureKind=(typeof furnitureKinds)[number];
@@ -28,17 +30,34 @@ export interface DecorPlacement {
 export const DAY_FURNITURE_TINT=0xffffff;
 export const NIGHT_FURNITURE_TINT=0xdccab8;
 
-/** Anchors synced with apps/web/public/art/furniture/catalog.json (560x480 -> 2px per world unit, origin (280,400)). */
-export const FURNITURE_FX_ANCHORS:Readonly<Record<FurnitureKind,FurnitureFxAnchors>>={
+/** Anchors synced with apps/web/public/art/furniture/catalog.json & Batch 28 era skins (560x480 -> 2px per world unit, origin (280,400)). */
+export const FURNITURE_FX_ANCHORS:Readonly<Record<string,FurnitureFxAnchors>>={
  basic:{screenRect:[377,175,118,54],seatY:280},
  standard:{screenRect:[380,169,116,56],seatY:265},
+ 'dual-coder':{screenRect:[364,162,138,58],seatY:265},
+ 'focus-pod':{screenRect:[374,164,120,54],seatY:268},
+ 'ergo-creative':{screenRect:[372,162,126,56],seatY:266},
  whiteboard:{},
+ 'arch-board':{},
  coffee:{steamAnchor:[231,209]},
+ 'espresso-bar':{steamAnchor:[236,204]},
  sofa:{seatY:319},
  server:{
   ledPoints:[
    [343,113],[343,149],[343,184],[343,219],
    [343,254],[343,289],[343,324],[343,359]
+  ]
+ },
+ 'gpu-rack':{
+  ledPoints:[
+   [343,118],[343,154],[343,190],[343,226],
+   [343,262],[343,298],[343,334],[343,366]
+  ]
+ },
+ 'liquid-rack':{
+  ledPoints:[
+   [343,120],[343,160],[343,200],[343,240],
+   [343,280],[343,320]
   ]
  },
  dining:{},
@@ -109,8 +128,25 @@ export function resolveFurnitureLayerUrl(kind:string,layer:FurnitureLayer):{url:
  return {url:`./art/office/${kind}-${layer}.svg`,isLegacy:true};
 }
 
-export function resolveFurniturePreviewUrl(kind:string):string{
+export function resolveEraAwareFurnitureLayerUrl(
+ kind:string,
+ layer:FurnitureLayer,
+ era:Exclude<FurnitureEraTheme,'auto'>='garage'
+):{url:string;isLegacy:boolean;isEraSkin:boolean}|null{
+ if(!isLegacyFurnitureFallbackActive()&&era!=='garage'){
+  const ui5Url=resolveUi5EraFurnitureArt(kind,era,layer);
+  if(ui5Url)return {url:ui5Url,isLegacy:false,isEraSkin:true};
+ }
+ const base=resolveFurnitureLayerUrl(kind,layer);
+ return base?{...base,isEraSkin:false}:null;
+}
+
+export function resolveFurniturePreviewUrl(kind:string,era?:Exclude<FurnitureEraTheme,'auto'>):string{
  if(isLegacyFurnitureFallbackActive()&&!Object.hasOwn(studioFurniture,kind))return `./art/office/${kind}-front.svg`;
+ if(era&&era!=='garage'){
+  const ui5Preview=resolveUi5EraFurnitureArt(kind,era,'preview');
+  if(ui5Preview)return ui5Preview;
+ }
  return furniturePreviewArt(kind);
 }
 
@@ -131,12 +167,13 @@ export function resolveServerLoadLevel(view:GameView,anyOverloaded:boolean):Serv
 export function warmModernFurnitureAssets(view:GameView):void{
  const scene=view.campaign?.scene??'workshop';
  const legacy=isLegacyFurnitureFallbackActive();
+ const era=resolveEffectiveFurnitureEra(view);
  const items=scene==='workshop'?(view.office?.items??[]):[{id:'public-table',kind:scene==='canteen'?'dining':'reading',slot:'meeting-1'}];
  const seen=new Set<string>();
  for(const i of items){
   if(!i.slot)continue;
   for(const layer of ['back','front'] as const){
-   const resolved=resolveFurnitureLayerUrl(i.kind,layer);
+   const resolved=resolveEraAwareFurnitureLayerUrl(i.kind,layer,era);
    if(resolved&&!seen.has(resolved.url)){
     seen.add(resolved.url);
     void Assets.load<Texture>(resolved.url).catch(()=>{});
@@ -203,7 +240,7 @@ export class FurnitureDynamicFx {
  }):void{
   const {elapsed,dtMs,occupied,overloaded,coffeeActive,serverLoad,night,still,backSprite}=params;
   const dtSec=Math.max(0,dtMs)/1000;
-  const anchors=FURNITURE_FX_ANCHORS[this.kind as FurnitureKind];
+  const anchors=FURNITURE_FX_ANCHORS[this.kind];
 
   // 1. Workstation chair sit recoil & monitor glow
   if(['basic','standard','dual-coder','focus-pod','ergo-creative'].includes(this.kind)){
@@ -238,7 +275,7 @@ export class FurnitureDynamicFx {
   }
 
   // 2. Server compute LED indicators
-  if(this.kind==='server'&&anchors?.ledPoints){
+  if(['server','gpu-rack','liquid-rack'].includes(this.kind)&&anchors?.ledPoints){
    this.ledGraphics.visible=true;
    this.ledGraphics.clear();
    anchors.ledPoints.forEach((pt,idx)=>{
@@ -256,7 +293,7 @@ export class FurnitureDynamicFx {
   }
 
   // 3. Coffee machine gentle steam wisps
-  if(this.kind==='coffee'&&anchors?.steamAnchor){
+  if(['coffee','espresso-bar'].includes(this.kind)&&anchors?.steamAnchor){
    const origin=canvasToFurnitureWorld(anchors.steamAnchor[0],anchors.steamAnchor[1]);
    const show=!still&&(coffeeActive||!night);
    const baseAlpha=coffeeActive?0.62:0.28;

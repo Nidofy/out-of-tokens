@@ -1,4 +1,4 @@
-import {rigId,visibleOnDuty} from './art/appearance.js';
+import {visibleOnDuty,warmRigId} from './art/appearance.js';
 import {isFlagshipVersion} from './art/portrait-resolver.js';
 import {useEffect,useState} from 'preact/hooks';
 import type {GameView} from 'oot-platform';
@@ -31,7 +31,7 @@ export function useOffline(view:GameView,started:boolean,enabled:boolean){
     const [prepared,setPrepared]=useState('');
     const chapter=view.campaign!.chapter;
     const actors=view.actors.filter(a=>visibleOnDuty(view,a.id)).slice(0,12).map(a=>{
-        const key=rigId(view,a.id);
+        const key=warmRigId(view,a.id);
         return key+(!key.endsWith('_academy')&&isFlagshipVersion(a.id,a.version)?'_flagship':'');
     }).join(',');
     useEffect(()=>{if(started)setReady(true);},[started]);

@@ -10,9 +10,10 @@ import {BrassCornerFrame,formatSealScore} from './ornaments.js';
 import {GameNumeral,WaxStarBurst} from './game-numerals.js';
 import {playFoley,readAudioPrefs} from './audio-foley.js';
 import {emitDeliveryCoinFlyaway} from './particle-flyaway.js';
-import {downloadShareCardPng} from './share-card-exporter.js';
+import {downloadShareCardPng, resolveSharePosterAvatarArt} from './share-card-exporter.js';
 import {resolveClientPersona} from './living-adapter.js';
 import type {ClientPersonaDef,LivingContent,LivingView} from './living-adapter.js';
+import {rigId} from './art/appearance.js';
 import {resolveExpressionAvatarArt} from './art/portrait-resolver.js';
 import {resolveClientAvatarArt,resolveCommissionOutcomeSlot} from './art/story-expansion-resolver.js';
 import {stampSealCrestArt} from './generated-art.js';
@@ -37,6 +38,7 @@ export interface DeliveryFeedbackPayload {
  outcome:'passed'|'rework'|'failed';
  persona?:ClientPersonaDef|undefined;
  receipt?:ExperienceView['receipts'][number]|undefined;
+ projectId?:string|undefined;
  duoStages:DeliveryDuoStageNote[];
 }
 
@@ -88,6 +90,7 @@ export function buildDeliveryFeedbackPayload(
    }
   }
  }
+ const linkedProject=afterView.projects.find(p=>p.job===jobId)?.id;
  return {
   job,
   assessment,
@@ -96,6 +99,7 @@ export function buildDeliveryFeedbackPayload(
   outcome,
   persona:resolveClientPersona(livingCatalog,job),
   receipt,
+  ...(linkedProject?{projectId:linkedProject}:{}),
   duoStages
  };
 }
@@ -108,12 +112,14 @@ function prefersReducedMotionNow():boolean{
 
 export function DeliveryFeedbackModal({
  payload,
+ view,
  english,
  still,
  returnFocus,
  close
 }:{
  payload:DeliveryFeedbackPayload;
+ view?:GameView|undefined;
  english:boolean;
  still:boolean;
  returnFocus?:()=>HTMLElement|null;
@@ -149,9 +155,10 @@ export function DeliveryFeedbackModal({
   };
  },[payload,instantStatic]);
 
- const {job,assessment,cashDelta,action,outcome,persona,receipt,duoStages}=payload;
+ const {job,assessment,cashDelta,action,outcome,persona,receipt,projectId,duoStages}=payload;
  const receiptCopy=experienceReceiptCopy(receipt,job);
- const slotId=resolveCommissionOutcomeSlot(job.template);
+ const linkedProjId=projectId??view?.projects.find(p=>p.job===job.id)?.id;
+ const slotId=resolveCommissionOutcomeSlot(job.template,undefined,linkedProjId);
  const gradeTier:'excellent'|'good'|'pass'|'fail'=outcome==='rework'||outcome==='failed'
   ?'fail'
   :assessment===null
@@ -279,7 +286,7 @@ export function DeliveryFeedbackModal({
       {receiptCopy.participants.map(id=>(
        <img
         key={id}
-        src={resolveExpressionAvatarArt(id,crewEmotion)}
+        src={resolveExpressionAvatarArt(view?rigId(view,id):id,crewEmotion)}
         alt={names[id]??id}
         data-tip={buildTipText({
          title:names[id]??id,
@@ -324,7 +331,9 @@ export function DeliveryFeedbackModal({
          dayLabel:scoreSummaryText,
          sealText:sealScore?String(sealScore.value):sealBadge.slice(0,4),
          filenameSlug:`delivery-${job.id}`,
-         avatarUrls:receiptCopy.participants.map(id=>resolveExpressionAvatarArt(id,crewEmotion)),
+         avatarUrls:receiptCopy.participants.map(id=>
+          resolveSharePosterAvatarArt(view,id,resolveExpressionAvatarArt(view?rigId(view,id):id,crewEmotion))
+         ),
          metrics:[
           {label:tr('最终质量','Quality'),value:assessment?`${assessment.quality}`:'—'},
           {label:tr('验收标准','Pass Line'),value:assessment?`${assessment.passQuality}`:`${job.passQuality}`},

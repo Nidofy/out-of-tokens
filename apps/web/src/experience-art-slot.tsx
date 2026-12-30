@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'preact/hooks';
 import {resolveExperienceOrExpansionArt} from './art/story-expansion-resolver.js';
+import {loadUi5ArtCatalog, peekUi5CatalogRevision, subscribeUi5Catalog} from './art/ui5-art-loader.js';
 import {Icon} from './icons.js';
 import {visualReviewEnabled} from './visual-review.js';
 
@@ -46,6 +47,12 @@ export function ExperienceArtSlot({
  badgeText,
  state='neutral'
 }:ExperienceArtSlotProps){
+ const [,setCatalogRev]=useState(peekUi5CatalogRevision);
+ useEffect(()=>{
+  const unsub=subscribeUi5Catalog(()=>setCatalogRev(peekUi5CatalogRevision()));
+  void loadUi5ArtCatalog();
+  return unsub;
+ },[]);
  const src=resolveExperienceOrExpansionArt(slotId);
  const forceFault=(import.meta.env.DEV||visualReviewEnabled)&&new URLSearchParams(location.search).get('test-fault')==='art';
  const [failed,setFailed]=useState(forceFault);

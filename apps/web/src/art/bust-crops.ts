@@ -1,8 +1,9 @@
 /**
- * UI 5.0 Calibrated Golden Bust Crops & Portrait Face Coordinates (All 27+ Characters & Forms).
+ * UI 5.0 / M8 Calibrated Golden Bust Crops & Portrait Face Coordinates (All 27+ Characters, 9 Academy & UI5 Outfits).
  * Authored against measured alpha bounds & eye-line centroids of every `768×1024` shipped portrait:
- * - Core 12 rigs have head top ~10.2% (`y ≈ 104`) and eye line ~28%–35% (`y ≈ 284–362`).
- * - M7 expansion 15 rigs + 5 Academy rigs have head top ~3.2% (`y ≈ 33`) and eye line ~17.9% (`y ≈ 183`).
+ * - Core 12 rigs have head top ~10.2% (`y ≈ 104–205`) and eye line ~28%–35% (`y ≈ 284–362`).
+ * - M7 expansion 15 rigs + 9 Academy rigs + UI5 `outfits/*` portraits have high-frame composition
+ *   with head top ~3.2%–5.1% (`y ≈ 33–52`) and eye line ~17.9%–19.2% (`y ≈ 183–196`).
  */
 
 export interface BustCropSpec {
@@ -126,23 +127,56 @@ export const BUST_CROP_BY_KEY: Readonly<Record<string, BustCropSpec>> = {
  qwen_coder: makeHighFrameSpec(365, 183, 205, 33, 524, 301),
  qwen_coder_flagship: makeHighFrameSpec(378, 183, 220, 33, 538, 301),
 
- // Academy Portrait Outfits
+ // 9 Academy Portrait Outfits
  claude_academy: makeHighFrameSpec(380, 183, 215, 33, 545, 301),
  gemini_academy: makeHighFrameSpec(394, 183, 225, 33, 558, 301),
  glm_academy: makeHighFrameSpec(371, 183, 233, 33, 509, 301),
  grok_academy: makeHighFrameSpec(383, 183, 215, 33, 548, 301),
  qwen_academy: makeHighFrameSpec(392, 183, 225, 33, 555, 301),
- seedance_academy: makeHighFrameSpec(384, 183, 220, 33, 548, 301)
+ bluewhale_academy: makeHighFrameSpec(376, 192, 216, 48, 536, 310),
+ kimi_academy: makeHighFrameSpec(382, 192, 218, 48, 542, 310),
+ minimax_academy: makeHighFrameSpec(382, 192, 218, 48, 542, 310),
+ seedance_academy: makeHighFrameSpec(384, 183, 220, 33, 548, 301),
+
+ // Shipped UI5 Wardrobe Outfits (`top = 52px` high-frame composition)
+ bluewhale_career_pro: makeHighFrameSpec(382, 196, 222, 52, 542, 316),
+ bluewhale_career_agi: makeHighFrameSpec(378, 196, 218, 52, 538, 316),
+ bluewhale_season_summer: makeHighFrameSpec(355, 196, 204, 52, 516, 316),
+ qwen_career_pro: makeHighFrameSpec(336, 196, 196, 52, 504, 316),
+ qwen_career_agi: makeHighFrameSpec(346, 196, 202, 52, 512, 316),
+ qwen_season_spring: makeHighFrameSpec(348, 196, 202, 52, 512, 316),
+ llama_career_pro: makeHighFrameSpec(356, 196, 208, 52, 516, 316),
+ llama_career_agi: makeHighFrameSpec(368, 196, 214, 52, 524, 316),
+ llama_season_winter: makeHighFrameSpec(350, 196, 204, 52, 512, 316),
+ mistral_career_pro: makeHighFrameSpec(379, 196, 220, 52, 538, 316),
+ mistral_career_agi: makeHighFrameSpec(390, 196, 228, 52, 548, 316),
+ mistral_season_autumn: makeHighFrameSpec(366, 196, 212, 52, 526, 316)
 };
 
 const DEFAULT_BUST_SPEC: BustCropSpec = makeCoreSpec(388, 318, 260, 165, 495, 398);
+const DEFAULT_UI5_OUTFIT_SPEC: BustCropSpec = makeHighFrameSpec(376, 194, 216, 50, 536, 314);
 
 export function resolveBustCrop(
  rigOrActorId: string,
- tier: 'base' | 'flagship' = 'base'
+ tier: 'base' | 'flagship' | 'academy' = 'base',
+ portraitSrc?: string
 ): BustCropSpec {
- if (rigOrActorId.endsWith('_academy')) {
-  return BUST_CROP_BY_KEY[rigOrActorId] ?? makeHighFrameSpec(384, 183);
+ if (tier === 'academy' || rigOrActorId.endsWith('_academy')) {
+  const acadKey = rigOrActorId.endsWith('_academy') ? rigOrActorId : `${rigOrActorId}_academy`;
+  return BUST_CROP_BY_KEY[acadKey] ?? makeHighFrameSpec(384, 188, 218, 44, 546, 308);
+ }
+ if (BUST_CROP_BY_KEY[rigOrActorId] && /_(?:career_|season_)/.test(rigOrActorId)) {
+  return BUST_CROP_BY_KEY[rigOrActorId]!;
+ }
+ if (portraitSrc && portraitSrc.includes('/ui5/outfits/')) {
+  const m = /\/ui5\/outfits\/([^/]+)\/(?:([^/]+)\/portrait|([^/.]+)-portrait)\.webp/.exec(portraitSrc);
+  if (m) {
+   const series = m[1]!;
+   const actor = m[2] ?? m[3]!;
+   const outfitKey = `${actor}_${series}`;
+   return BUST_CROP_BY_KEY[outfitKey] ?? DEFAULT_UI5_OUTFIT_SPEC;
+  }
+  return DEFAULT_UI5_OUTFIT_SPEC;
  }
  if (tier === 'flagship') {
   const flagKey = `${rigOrActorId}_flagship`;
@@ -153,9 +187,10 @@ export function resolveBustCrop(
 
 export function resolveBustCropStyle(
  rigOrActorId: string,
- tier: 'base' | 'flagship' = 'base'
+ tier: 'base' | 'flagship' = 'base',
+ portraitSrc?: string
 ): Record<string, string> {
- const spec = resolveBustCrop(rigOrActorId, tier);
+ const spec = resolveBustCrop(rigOrActorId, tier, portraitSrc);
  return {
   objectPosition: spec.objectPosition,
   transform: `scale(${spec.scale.toFixed(2)})`,

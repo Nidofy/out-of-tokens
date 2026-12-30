@@ -18,6 +18,7 @@ import {
  resolveFlagshipPortraitArt
 } from './art/portrait-resolver.js';
 import {names} from './presentation.js';
+import {resolveActorOutfitSeries} from './ui5-domain-bridge.js';
 import {sceneText,skillText} from './ui-labels.js';
 import {partnerAvailability} from './partner-state.js';
 import {AppearanceStrip} from './appearance-strip.js';
@@ -99,12 +100,23 @@ export function PartnerProfile(props:Props){
  const flagshipSrc=resolveFlagshipPortraitArt(artId);
  const flagshipReady=isFlagshipUnlocked(view,characterId,stageBId);
  const wantsFlagship=!!flagshipSrc&&(stageForm==='auto'?(stageBId?v.id===stageBId:flagshipReady):stageForm==='flagship');
- const requested=resolveCharacterStageArt(artId,{versionId:v.id,forceForm:wantsFlagship?'flagship':'base'});
+ const activeOutfit=resolveActorOutfitSeries(view,characterId);
+ const requested=resolveCharacterStageArt(artId,{
+  versionId:v.id,
+  forceForm:wantsFlagship?'flagship':'base',
+  explicitFormToggle:stageForm!=='auto',
+  outfitSeries:activeOutfit
+ });
  const [shown,setShown]=useState<{id:string;flagship:boolean}|null>(null);
  const [artUnavailable,explainArt]=useState(false);
  const [attempt,retry]=useState(0);
  const isFlagshipShown=shown?.id===characterId?shown.flagship:wantsFlagship;
- const stageVisual=resolveCharacterStageArt(artId,{versionId:v.id,forceForm:isFlagshipShown?'flagship':'base'});
+ const stageVisual=resolveCharacterStageArt(artId,{
+  versionId:v.id,
+  forceForm:isFlagshipShown?'flagship':'base',
+  explicitFormToggle:stageForm!=='auto',
+  outfitSeries:activeOutfit
+ });
  const tryForm=(form:'standard'|'flagship'|'auto',versionId=v.id)=>{
   setPreviewVersionId(versionId);setStageForm(form);retry(n=>n+1);
  };

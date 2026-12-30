@@ -20,13 +20,22 @@ type Props=Pick<WorkbenchProps,'job'|'english'|'locked'|'send'|'close'|'closePan
     choose:(route:Selection)=>void;
     draftWorkSlots?:number|null|undefined;
 };
+type HazardItem={id:string;name:string;nameEn:string;bounty:number;cleared?:boolean|undefined};
 const cash=(n:number)=>'¥'+n.toFixed(0);
 const cashExact=(n:number)=>'¥'+n.toFixed(2);
 const copy=(en:boolean)=>(a:string,b:string)=>en?b:a;
 
+function extractLegacyHazards(h:Legacy):readonly HazardItem[]{
+    const fromDetails=h.details?.hazards as readonly HazardItem[]|undefined;
+    if(fromDetails&&fromDetails.length>0)return fromDetails;
+    const topLevel=(h as {hazards?:readonly HazardItem[]}).hazards;
+    return Array.isArray(topLevel)?topLevel:[];
+}
+
 export function RoutePicker({job,english,locked,route,choose}:Props){
     const h=job.handover,t=copy(english);
     if(h?.kind!=='legacy'||h.route)return null;
+    const briefHazards=extractLegacyHazards(h);
     return <section class="handover-note" data-route={route??'none'}>
         <div class="ui3-job-kpi-bar">
             <span class="ui3-kpi-pill" data-tip={buildTipText({
@@ -40,10 +49,24 @@ export function RoutePicker({job,english,locked,route,choose}:Props){
             })}><GameGlyph name="ruler" size={14}/> {Math.round(h.ratio*100)}% · {t('底子','Base')} {h.baseline}</span>
             <span class="ui3-kpi-pill is-reward" data-tip={buildTipText({
                 title:t('拆雷额外悬赏','Hazard disarm bounty'),
-                lines:[`${t('悬赏上限','Total bounty')}: +${cashExact(h.bountyPool)}`],
+                lines:[
+                    `${t('悬赏上限','Total bounty')}: +${cashExact(h.bountyPool)}`,
+                    ...briefHazards.map(r=>`✦ ${t(r.name,r.nameEn)} (+${cashExact(r.bounty)})`)
+                ],
                 note:t('安排审校或封版前深扫即可拆雷领赏','Assign a reviewer or run a pre-seal deep scan to claim')
             })}><GameGlyph name="hazard" size={14}/> +{cash(h.bountyPool)}</span>
         </div>
+        {briefHazards.length>0&&(
+            <div class="ui5-hazard-pills" aria-label={t('交接隐患清单','Handover hazards')}>
+                {briefHazards.map(r=>(
+                    <span key={r.id} class={`ui5-hazard-pill${r.cleared?' is-cleared':''}`} data-hazard-id={r.id}>
+                        <GameGlyph name={r.cleared?'shield':'hazard'} size={12}/>
+                        <span>{t(r.name,r.nameEn)}</span>
+                        <b>+{cash(r.bounty)}</b>
+                    </span>
+                ))}
+            </div>
+        )}
         <div class="audit-grid">
             <button type="button" disabled={locked} aria-pressed={route==='audit'}
                 data-tip={buildTipText({
@@ -263,7 +286,8 @@ export function HandoverPanel(props:Props){
     const legacyPct=h.route==='audit'?Math.round(h.ratio*100):0;
     const totalPct=Math.min(100,Math.round((job.progress/Math.max(1,job.work))*100));
     const ourPct=Math.max(0,totalPct-legacyPct);
-    const totalMines=h.details?.total??(h.warning?1:0);
+    const briefHazards=extractLegacyHazards(h);
+    const totalMines=h.details?.total??(briefHazards.length>0?briefHazards.length:h.warning?1:0);
     const clearedMines=h.details?.cleared??0;
     const remainMines=Math.max(0,totalMines-clearedMines);
 
@@ -278,13 +302,24 @@ export function HandoverPanel(props:Props){
                         lines:[
                             h.details?`${t('拆雷进度','Disarmed')}: ${h.details.cleared} / ${h.details.total}`:null,
                             h.bounty>0?`${t('已获悬赏','Earned bounty')}: +${cashExact(h.bounty)}`:null,
-                            ...(h.details?.hazards.map(r=>`✦ ${t(r.name,r.nameEn)} (+${cashExact(r.bounty)})`)??[])
+                            ...briefHazards.map(r=>`✦ ${t(r.name,r.nameEn)} (+${cashExact(r.bounty)})`)
                         ],
                         note:h.warning?t('若带雷强行交单，1–1.5 周内必爆高危 SLA 事故','Shipping with active mines triggers a critical SLA outage in 1–1.5 weeks'):undefined
                     })}>
                     {h.warning?<><GameGlyph name="hazard" size={14}/> ×{Math.max(1,remainMines)}</>:<><GameGlyph name="shield" size={14}/> {t('安全','Clear')}</>}
                 </span>
             </div>
+            {briefHazards.length>0&&(
+                <div class="ui5-hazard-pills" aria-label={t('交接隐患清单','Handover hazards')}>
+                    {briefHazards.map(r=>(
+                        <span key={r.id} class={`ui5-hazard-pill${r.cleared?' is-cleared':''}`} data-hazard-id={r.id}>
+                            <GameGlyph name={r.cleared?'shield':'hazard'} size={12}/>
+                            <span>{t(r.name,r.nameEn)}</span>
+                            <b>+{cash(r.bounty)}</b>
+                        </span>
+                    ))}
+                </div>
+            )}
             <div class="ui3-blueprint-track">
                 {legacyPct>0&&(
                     <div class={`ui3-blueprint-legacy${h.baseline<68?' is-rusty':''}`}

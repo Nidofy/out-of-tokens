@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'preact/hooks';
 import type {GameView} from 'oot-platform';
 import type {Command} from 'oot-core';
 import {AccessorySvgBadge} from './art/accessories-procedural.js';
-import {outfit,appearances} from './art/appearance.js';
+import {outfit,appearances,resolveAppearanceSpecByLook} from './art/appearance.js';
 import {ensureArt} from './offline.js';
 import {resolveCharacterStageArt} from './art/portrait-resolver.js';
 import {GameGlyph} from './game-glyphs.js';
@@ -30,15 +30,19 @@ import {
 // avatarCropPx is [left, top, right, bottom], not a width / height pair.
 export function Pawn({view,id,expression,snapshot}:{view:GameView;id:string;expression?:string|undefined;snapshot?:{look:string;advanced:boolean}}){
     useUi5WardrobeRevision();
-    const {spec,advanced}=snapshot?{spec:appearances[snapshot.look]!,advanced:snapshot.advanced}:outfit(view,id);
+    const {spec,advanced}=snapshot
+        ?{spec:resolveAppearanceSpecByLook(snapshot.look,id,view),advanced:snapshot.advanced}
+        :outfit(view,id);
     const [x,y,r,b]=spec.avatarCropPx as [number,number,number,number];
     const [ax,ay]=spec.topperAnchorPx??[0,0];
     const equippedAcc=!snapshot?resolveActorAccessory(view,id):null;
+    const avatarSrc=expression??(spec.avatar.startsWith('./')?spec.avatar:'./art/'+spec.avatar);
+    const topperSrc=spec.topper?(spec.topper.startsWith('./')?spec.topper:'./art/'+spec.topper):null;
     return <span class="m7-pawn" data-appearance={spec.appearanceId} data-advanced={advanced} data-accessory={equippedAcc??undefined} aria-label={names[id]}>
         <span class="m7-round">
-            <img src={expression??'./art/'+spec.avatar} alt="" style={{width:25600/(r-x)+'%',height:25600/(b-y)+'%',left:-100*x/(r-x)+'%',top:-100*y/(b-y)+'%'}}/>
+            <img src={avatarSrc} alt="" style={{width:25600/(r-x)+'%',height:25600/(b-y)+'%',left:-100*x/(r-x)+'%',top:-100*y/(b-y)+'%'}}/>
         </span>
-        {spec.topper&&<img alt="" class="m7-topper" src={'./art/'+spec.topper}
+        {topperSrc&&<img alt="" class="m7-topper" src={topperSrc}
             style={{left:(100-ax!)/2+'%',top:(101-ay!)/2.24+'%'}}/>}
         {equippedAcc&&<span class="ui5-pawn-accessory" aria-hidden="true"><AccessorySvgBadge id={equippedAcc} size={22}/></span>}
         {advanced&&<b>★</b>}
@@ -46,10 +50,12 @@ export function Pawn({view,id,expression,snapshot}:{view:GameView;id:string;expr
 }
 
 export function CutIn({view,id,src}:{view:GameView;id:string;src?:string}){
+    useUi5WardrobeRevision();
     const {spec,rig,advanced}=outfit(view,id);
     const versionId=view.actors.find(a=>a.id===id)?.version;
+    const outfitSeries=resolveActorOutfitSeries(view,id);
     return <span class="m7-cut" data-appearance={spec.appearanceId} data-advanced={advanced}>
-        <img src={src??resolveCharacterStageArt(rig,{versionId}).src} alt=""/>
+        <img src={src??resolveCharacterStageArt(rig,{versionId,outfitSeries}).src} alt=""/>
         <b>{advanced?'★ ':''}{id==='bluewhale_flash'?'Flash':names[id]}</b>
     </span>;
 }

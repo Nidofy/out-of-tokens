@@ -5,10 +5,10 @@ import 'pixi.js/unsafe-eval';
 import {isLiquid,seasonAt} from 'oot-core';
 import type {CapacityExplanation,GameView} from 'oot-platform';
 import {MapleChibiRig,PaperDollRigAdapter} from './art/maple-chibi-rig.js';
-import {rigId,visibleOnDuty} from './art/appearance.js';
+import {visibleOnDuty} from './art/appearance.js';
 import {isFlagshipVersion} from './art/portrait-resolver.js';
 import {castPosters as characterPosters} from './character-profiles.js';
-import {loadChibiFxBundle,loadMapleChibiRig,shouldUseChibiRig,warmChibiAssets} from './art/chibi-loader.js';
+import {loadChibiFxBundle,loadMapleChibiRig,resolveActorChibiRigTarget,shouldUseChibiRig,warmChibiAssets} from './art/chibi-loader.js';
 import {resolveActorBrain} from './art/actor-brain.js';
 import type {CharacterVisualRig,Facing,PoiKind} from './art/chibi-types.js';
 import {loadVillageCharacter,characterHeight} from './village-characters.js';
@@ -52,7 +52,7 @@ import {
  resolveServerLoadLevel,
  warmModernFurnitureAssets
 } from './art/furniture-rig.js';
-import {loadUi5ArtCatalog, peekUi5ArtCatalog, resolveUi5EraFurnitureArt, resolveUi5WorldArt} from './art/ui5-art-loader.js';
+import {loadUi5ArtCatalog, peekUi5ArtCatalog, resolveUi5EraFurnitureArt, resolveUi5WorldArt, subscribeUi5Catalog} from './art/ui5-art-loader.js';
 
 const pixiEnvReady=typeof window!=='undefined'&&WebGLRenderer?loadEnvironmentExtensions(false):Promise.resolve();
 
@@ -430,7 +430,7 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
   });
  }
 
- function mountActorRig(target:Walker,id:string){
+ function mountActorRig(target:Walker,id:string,rigUrl?:string,fallbackActorId?:string){
   if(target.requested===id)return;
   target.requested=id;
   if(target.lastLook===id&&target.rig)return;
@@ -452,16 +452,21 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
      .circle(-11,-103,4).fill(0x304048).circle(11,-103,4).fill(0x304048);
     target.root.addChild(target.fallback);
    }
-   const retry=()=>{if(pending()){delete target.requested;mountActorRig(target,id);}};
+   const retry=()=>{if(pending()){delete target.requested;mountActorRig(target,id,rigUrl,fallbackActorId);}};
    window.addEventListener('online',retry,{once:true,signal:inputAbort.signal});
    queueSync();
   };
-  if(shouldUseChibiRig(id)){
-   void Promise.all([loadMapleChibiRig(id),loadChibiFxBundle()]).then(([chibi,fx])=>{
+  const baseActor=fallbackActorId??id;
+  if(shouldUseChibiRig(baseActor)){
+   const primaryLoad=loadMapleChibiRig(id,rigUrl).catch(err=>{
+    if(id!==baseActor)return loadMapleChibiRig(baseActor);
+    throw err;
+   });
+   void Promise.all([primaryLoad,loadChibiFxBundle()]).then(([chibi,fx])=>{
     if(pending())install(new MapleChibiRig(chibi.data,chibi.textures,fx));
    }).catch(standIn);
   }else{
-   void loadVillageCharacter(id).then(rig=>{
+   void loadVillageCharacter(baseActor).then(rig=>{
     if(pending())install(new PaperDollRigAdapter(rig.character,rig.textures));
    }).catch(standIn);
   }
@@ -1009,7 +1014,8 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
     }
     effPlacement={...placement,x:px,y:py};
    }
-   mountActorRig(w,rigId(v,a.id).replace(/_academy$/,''));
+   const chibiTarget=resolveActorChibiRigTarget(v,a.id);
+   mountActorRig(w,chibiTarget?chibiTarget.cacheKey:a.id,chibiTarget?.rigUrl,chibiTarget?.fallbackActorId??a.id);
    w.root.visible=true;w.root.alpha=layout?.28:1;w.badge.visible=!layout;
    w.height=characterHeight(a.id,effPlacement.y);
    const prev=prevTargets.get(a.id);
@@ -1410,6 +1416,9 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
  const unsubWardrobe=subscribeUi5Wardrobe(()=>{
   if(!dead)queueSync();
  });
+ const unsubCatalog=subscribeUi5Catalog(()=>{
+  if(!dead)queueSync();
+ });
  const unsubSitBounce=subscribeWorkstationSitBounce((slot,droppedId)=>{
   if(dead)return;
   for(const obj of objects.values()){
@@ -1460,6 +1469,6 @@ export async function createWorkshop(host:HTMLElement,onSelect:(id:string)=>void
    syncedOnce=true;
    sync();
   },
-  destroy(){dead=true;unsubWardrobe();unsubSitBounce();publishWorkstationScreenAnchors([]);inputAbort.abort();decorProps.clear();background.destroy();app.destroy(true,{children:true});}
+  destroy(){dead=true;unsubWardrobe();unsubCatalog();unsubSitBounce();publishWorkstationScreenAnchors([]);inputAbort.abort();decorProps.clear();background.destroy();app.destroy(true,{children:true});}
  };
 }
