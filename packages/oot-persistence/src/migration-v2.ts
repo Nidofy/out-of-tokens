@@ -24,12 +24,16 @@ function validateOrigin(s:State,snap:MigrationSnapshot,v:MigrationV2){
         Object.entries(v.wardrobeProgress).every(([key,value])=>
             ['stopped','cleanChapter','acoustic','night','partial'].includes(key)&&value===true));
     if(row.mapping>=3){
+        need(v.sourceArchive===undefined);
         const source=v.fullState;
         need(v.memory&&Array.isArray(v.memory.worked)&&v.memory.worked.every(id=>source?.actors.some(a=>a.id===id))&&Array.isArray(v.memory.receipts)&&Array.isArray(v.memory.learned)&&Array.isArray(v.memory.open));
         need(source?.campaign&&source.engineVersion===row.sourceEngine&&source.contentVersion===row.sourceContent&&
             source.seed===snap.seed&&source.cash===snap.cash&&source.absoluteSlot===v.sourceAbsoluteSlot&&v.resets.length===0);
         return;
     }
+    const archived=v.sourceArchive;
+    need(archived&&archived.engineVersion===row.sourceEngine&&archived.contentVersion===row.sourceContent&&
+        archived.seed===snap.seed&&archived.absoluteSlot===v.sourceAbsoluteSlot);
     need(!v.fullState&&!v.memory&&JSON.stringify(v.resets)===JSON.stringify(migrationResets));
     need(natural(v.sourceAbsoluteSlot)&&v.debtDue===56&&(snap.debtPaid||v.sourceAbsoluteSlot<v.debtDue));
     need(v.graceWeek===null||v.graceWeek===Math.floor(v.sourceAbsoluteSlot/28));

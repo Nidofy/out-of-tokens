@@ -43,8 +43,12 @@ for(const [name,text] of cases){
     assert.equal(hash(restore(c,converted).state),hash(state));
     assert.equal(hash((await restoreBrowser(c,converted)).state),hash(state));
     assert.equal((await convertLegacyNode(c,text)).converted,converted);
-    if(v2.mapping>=3){
-        assert.equal(hash(v2.fullState),input.stateHash);
+    assert.equal(hash(v2.fullState??v2.sourceArchive),input.stateHash);
+    if(v2.mapping===2){
+        assert.ok(v2.resets.length>0&&!v2.fullState);
+        assert.ok(v2.sourceArchive.jobs&&v2.sourceArchive.rng);
+    }else{
+        assert.equal(v2.resets.length,0);
         assert.ok(Array.isArray(v2.memory.receipts));
     }
     const receipts=v2.memory?.receipts??[];
@@ -56,6 +60,7 @@ for(const [name,text] of cases){
     await game.importSave(converted);
     const next=await continueImport(c,game);
     assert.equal(next.priorReceipts,receipts.length);
+    assert.equal(next.sourceHash,input.stateHash);
     continuations.set(name,next);
     if(v2.mapping===4){
         const sample=name.split('/')[1],p=state.campaign;
@@ -108,11 +113,13 @@ for(const [name,text] of cases){
     results.push({name,source:v2.sourceEngine,sourceHash:input.stateHash,mapping:v2.mapping,...proof});
     console.log(name,proof.receipts,proof.targetHash);
 }
-for(const v of ['0.19.0','0.19.1']){
-    const expected=new Set(official(v).map(x=>x.key));
-    assert.equal(expected.size,15);
-    for(const key of expected)assert.ok(targets.has(v+'/'+key));
-    const invalid=JSON.parse(cases.find(([name])=>name===v+'/review')[1]);
+for(const v of ['0.19.0','0.19.1','0.20.0','0.20.1']){
+    if(v.startsWith('0.19.')){
+        const expected=new Set(official(v).map(x=>x.key));
+        assert.equal(expected.size,15);
+        for(const key of expected)assert.ok(targets.has(v+'/'+key));
+    }
+    const invalid=JSON.parse(cases.find(([name])=>name.startsWith(v+'/'))[1]);
     invalid.stateHash='0'.repeat(64);
     await assert.rejects(convertLegacyNode(c,JSON.stringify(invalid)),/HASH_MISMATCH/);
 }

@@ -46,6 +46,9 @@ export interface MigrationV2 extends LegacySource {
     resets:readonly string[];
     /** Verified by the pinned source worker. Never copied from an input snapshot. */
     fullState?:State;
+    /** Exact pre-city state, retained as evidence only. Never drive new jobs
+     * or bill a pre-city loan a second time from this sealed copy. */
+    sourceArchive?:Pick<State,'seed'|'engineVersion'|'contentVersion'|'absoluteSlot'>;
     wardrobeProgress?:NonNullable<State['campaign']>['wardrobeProgress'];
     // Transport only. The versioned game session owns receipt interpretation.
     memory?:{worked:string[];learned:string[];receipts:unknown[];open:[string,[string,string[],string[]][]][]};
@@ -95,5 +98,5 @@ export function progressOf(s:State,c:Content,source:LegacySource,sourceTextHash:
             (t.delivery==='multi'||t.delivery==='retainer')),
         completedProjectIds:Object.entries(p.projects!).filter(([,v])=>v.completed).map(([id])=>id),
         chatLog:{...p.chatLog},office:{items:office.items.map(({id,kind,slot})=>({id,kind,slot})),nextId:office.nextId},
-        ...(source.mapping>=3?{resets:[],fullState:s}:{resets:[...migrationResets]})};
+        ...(source.mapping>=3?{resets:[],fullState:s}:{resets:[...migrationResets],sourceArchive:s})};
 }

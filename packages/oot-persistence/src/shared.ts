@@ -407,7 +407,7 @@ export function encode(
         ...(extras?.snapshot ? { snapshot: extras.snapshot, snapshotHash: extras.snapshotHash } : {}),
     // Native dossiers include every job and receipt. Omit formatting only,
     // keeping the original JSON fields and the existing 8 MB file boundary.
-    }, null, extras?.baseSnapshot?.v2?.mapping===4?0:2);
+    }, null, extras?.baseSnapshot?.v2?.mapping===4||extras?.baseSnapshot?.v2?.sourceArchive?0:2);
 }
 
 const isSha256Hex = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9]{64}$/.test(v);

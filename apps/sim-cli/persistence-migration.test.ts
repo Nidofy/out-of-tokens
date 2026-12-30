@@ -169,6 +169,22 @@ describe.each(['0.16.0','0.16.4'])('original %s, isolated export',version=>{
             await expect(restoreBrowser(candidate,JSON.stringify(wrong))).rejects.toThrow('INCOMPATIBLE_SAVE');
         }
     });
+    it('keeps the verified pre-city state through play without reactivating its jobs or debts',async()=>{
+        const text=input('advance'),{state,baseSnapshot}=await convertLegacyNode(candidate,text);
+        const original=JSON.parse(text),archive=baseSnapshot.v2.sourceArchive!;
+        expect(hash(archive)).toBe(original.stateHash);
+        expect(archive).toMatchObject({engineVersion:version,loan:5000});
+        expect(state.loan).toBe(0);
+        const command={type:'advance'},next=dispatchCommand(state,command,candidate);
+        const log=save(candidate,state.seed,[command],next.state,baseSnapshot);
+        for(const copy of [restore(candidate,log),await restoreBrowser(candidate,log)])
+            expect(hash(copy.baseSnapshot!.v2!.sourceArchive)).toBe(original.stateHash);
+        const wrong=JSON.parse(log);
+        wrong.baseSnapshot.v2.sourceArchive.cash+=1;
+        wrong.baseSnapshotHash=hash(wrong.baseSnapshot);
+        expect(()=>restore(candidate,JSON.stringify(wrong))).toThrow('HASH_MISMATCH');
+        await expect(restoreBrowser(candidate,JSON.stringify(wrong))).rejects.toThrow('HASH_MISMATCH');
+    });
     it('settles principal, holds balances, bills week before inherited debt, and replays without a second charge',async()=>{
         for(const [name,slot,cash] of [['week',27,2700],['debt',55,-7600]] as const){
             const {state,baseSnapshot}=await convertLegacyNode(candidate,input(name));
