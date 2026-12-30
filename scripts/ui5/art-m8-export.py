@@ -20,6 +20,8 @@ def m8_spec(n, rel):
             return 512, 512, 'RGBA', 36000
     if n == 28 and rel.startswith('furniture-eras/'):
         return 560, 480, 'RGBA', 28000 if rel.endswith('-preview.webp') else 24000
+    if n == 29 and rel.startswith('outcomes/'):
+        return 960, 540, 'RGB', 150000
     raise ValueError((n, rel))
 
 

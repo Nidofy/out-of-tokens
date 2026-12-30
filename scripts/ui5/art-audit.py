@@ -13,7 +13,7 @@ CHECK = '--check' in sys.argv
 CAT = dict(schemaVersion=1, fileBase='./art/', assets=[])
 SEEN = set()
 HASHES = set()
-COMPLETE = [21,22,23,24,25,26,27,28]
+COMPLETE = [21,22,23,24,25,26,27,28,29]
 M8 = run_path(str(Path(__file__).with_name('art-m8-export.py')))
 OUTFITS = run_path(str(Path(__file__).with_name('art-m8-outfits.py')))
 
@@ -380,6 +380,19 @@ for N in COMPLETE:
         wardrobe_batch()
     if N == 28:
         era_furniture()
+    if N == 29:
+        outcomes = CAT['outcomes'] = {}
+        cards = run_path(str(Path(__file__).with_name('art-m8-outcomes.py')))['CARDS']
+        assert len(set(cards.values())) == len(cards) == 10
+        for key, case in cards.items():
+            rel = 'outcomes/'+key+'.webp'
+            outcomes[key] = 'ui5/'+rel
+            im = register(rel, 'outcome', outcomeId=key, contentId=case)
+            assert im.size == (960,540) and im.mode == 'RGB'
+            for edge in ((0,0,960,8),(0,532,960,540),(0,0,8,540),(952,0,960,540)):
+                assert np.asarray(im.crop(edge).convert('L')).std() > 3, ('Blank border', key)
+            frames.append(im)
+        proof('outcomes', frames, 2, 802, 452)
     assert originals == set((batch(N)/'masters').rglob('*.png')), f'Orphan PNG in {N}'
     doc = dict(schemaVersion=1, batch=N, sourceCommit='3f9b6af9' if N <= 25 else M8['BASE'], fileBase='./art/',
                license='Project artwork. Retain upstream rights and project terms. No separate redistribution grant.',

@@ -16,7 +16,7 @@ if (run.error) throw run.error;
 if (run.status !== 0) process.exit(run.status ?? 1);
 
 const catalog = JSON.parse(readFileSync('apps/web/public/art/ui5/catalog.json'));
-const counts = {21: 30, 22: 378, 23: 108, 24: 108, 25: 27, 26: 216, 27: 108, 28: 36};
+const counts = {21: 30, 22: 378, 23: 108, 24: 108, 25: 27, 26: 216, 27: 108, 28: 36, 29: 10};
 assert.equal(catalog.assets.length, Object.values(counts).reduce((a, b) => a + b));
 for (const [batch, expected] of Object.entries(counts)) {
   assert.equal(catalog.assets.filter(a => a.batch === Number(batch)).length, expected, 'Batch ' + batch);
@@ -33,6 +33,17 @@ for (const [series, looks] of Object.entries(catalog.outfits)) {
       assert.equal(item.series, series);
     }
   }
+}
+
+const cards = ['project-canal', 'project-winter-grid', 'project-commons', 'm8-clinic', 'm8-elevator',
+  'm8-ocr', 'm8-festival', 'm8-coldchain', 'm8-livestream', 'm8-gallery'].map(id => 'outcome-' + id);
+assert.deepEqual(Object.keys(catalog.outcomes).sort(), cards.sort());
+for (const key of cards) {
+  const file = 'ui5/outcomes/' + key + '.webp';
+  assert.equal(catalog.outcomes[key], file);
+  const item = index.get(file);
+  assert.equal(item?.category, 'outcome');
+  assert.deepEqual([item.width, item.height, item.mode], [960, 540, 'RGB']);
 }
 
 if (args.includes('--dist')) {
