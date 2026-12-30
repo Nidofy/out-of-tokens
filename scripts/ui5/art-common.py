@@ -1,5 +1,6 @@
 """UI 5 bitmap finishing and deterministic WebP export. Run from the worktree root."""
 from pathlib import Path
+from runpy import run_path
 import hashlib
 import io
 import json
@@ -20,6 +21,7 @@ FACES = 'blink_closed mouth_open smug flustered focused speechless sparkle'.spli
 LAN = Image.Resampling.LANCZOS
 INK = '#3d261a'
 PAPER = '#fcf2df'
+NEON_CODEC = run_path(str(Path(__file__).with_name('art-neon-webp.py')))
 cv2.setNumThreads(1)
 
 
@@ -152,6 +154,8 @@ def payload(im, quality):
 def encode(im, n, rel):
     w, h, mode, cap = spec(n, rel)
     assert (im.width, im.height, im.mode) == (w, h, mode), (n, rel, im.mode, im.size)
+    if n in (22,23) and Path(rel).parent.name in ('gemini_neon','gemini_neon_flagship'):
+        return NEON_CODEC['encode_ui'](im,rel,cap,payload)
     # Check the decoder too. Lossy YUV ringing can reintroduce black even on warm ink.
     low, high = (4096 if n == 22 else 0), cap
     trials = [83, 77, 70, 63, 55, 47, 38, 29, 21, 14, 9, 91, 96, 100] if n == 22 else [90, 86, 82, 78, 73, 67, 60, 52, 46, 38, 30]

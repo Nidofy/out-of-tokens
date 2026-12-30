@@ -1,0 +1,1505 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "ae1beea162900778697cf2983b6a94e0afb0bbef",
+  "assets": {
+    "portraits/base/gemini_neon.webp": {
+      "before": {
+        "bytes": 80730,
+        "sha256": "933f9b357fb71c751f2a0c6770fd68538559a5683f27dcaf1463ea7266ac0eae"
+      },
+      "width": 768,
+      "height": 1024,
+      "alphaBounds": [
+        106,
+        33,
+        662,
+        991
+      ],
+      "alphaSha256": "91f87d092bc0698c09c91b850fe3b9215c73ab14b7e8c2824310e35b1d90c6e5",
+      "mask": {
+        "editedPixels": 60707,
+        "protectedPixels": 161608,
+        "protectedSha256": "5028db25181623d7150bf9fa084e7439401bcfb522efd21f23b72419db003262",
+        "eyePixels": 1466,
+        "violetMedianDeg": 274,
+        "streakPixels": 5653
+      }
+    },
+    "portraits/flagship/gemini_neon.webp": {
+      "before": {
+        "bytes": 114782,
+        "sha256": "b24f6cdf2b9daedb6173f88c3e654c73b1d03624994e1991c341c3020e758ddd"
+      },
+      "width": 768,
+      "height": 1024,
+      "alphaBounds": [
+        106,
+        33,
+        661,
+        991
+      ],
+      "alphaSha256": "45133c683c343a82c1e498271a47083653a17ff8b4aae589db65987430669ceb",
+      "mask": {
+        "editedPixels": 61993,
+        "protectedPixels": 236020,
+        "protectedSha256": "b36c92c42649395086136e08765a4e473570a2d53130f6337918a7517cef3234",
+        "eyePixels": 1378,
+        "violetMedianDeg": 274,
+        "streakPixels": 5380
+      }
+    },
+    "portraits/avatars/gemini_neon.webp": {
+      "before": {
+        "bytes": 21576,
+        "sha256": "f397890c4cfb5dddda2f5fe211df6e50d9eae7683f5609a858d3d1f98769f5fe"
+      },
+      "width": 256,
+      "height": 256,
+      "alphaBounds": [
+        21,
+        18,
+        234,
+        238
+      ],
+      "alphaSha256": "9722a1ba075287dab505c633221edd4da5bdff6b832f83201c81107ef3305998",
+      "mask": {
+        "editedPixels": 19426,
+        "protectedPixels": 14666,
+        "protectedSha256": "7deb875d198a6447a406db1dd36085c40c5f9095041d7d5f293a7596b39613bd",
+        "eyePixels": 1140,
+        "violetMedianDeg": 274,
+        "streakPixels": 1469
+      }
+    },
+    "chibi/characters/gemini_neon/stand_3q.webp": {
+      "before": {
+        "bytes": 44484,
+        "sha256": "628783ab4b75096661ec060dabb1a8d5d9e1490b13eb4d8fb6069550af0edb5b"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        73,
+        81,
+        403,
+        481
+      ],
+      "alphaSha256": "0ccc49293430fa75ed2608faceaf2c955d66910380ad7073fa39c9ea6daa4442",
+      "mask": {
+        "editedPixels": 46668,
+        "protectedPixels": 40989,
+        "protectedSha256": "ad40e2b688903c8a4deb38812e104e0c3756edb48327e84098313e6eb65502ba",
+        "eyePixels": 2142,
+        "violetMedianDeg": 274,
+        "streakPixels": 3752
+      }
+    },
+    "chibi/characters/gemini_neon/walk_3q.webp": {
+      "before": {
+        "bytes": 43440,
+        "sha256": "8a6781a66c3f4a00f29ce38f80bc13d5a6ef44875519b4cd7918057b248338b7"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        41,
+        81,
+        372,
+        481
+      ],
+      "alphaSha256": "e92f6e0e488a6d45a082dac280cf11f092e73e91422495380874b4330d21756a",
+      "mask": {
+        "editedPixels": 43032,
+        "protectedPixels": 41953,
+        "protectedSha256": "8765c5ab05660761c7a75a4f35e7b8d0c22cb91a9bdad70651b8da0ed3d73886",
+        "eyePixels": 2204,
+        "violetMedianDeg": 274,
+        "streakPixels": 3409
+      }
+    },
+    "chibi/characters/gemini_neon/work_front.webp": {
+      "before": {
+        "bytes": 43796,
+        "sha256": "97b48cba56a8c72ac112599b2e97228d555bbb9c86d6b9662747bad65b00e98d"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        77,
+        87,
+        389,
+        481
+      ],
+      "alphaSha256": "40ecfc03ec0ddcb045c178875f635ea729fbf58c784a28873b717f3101ebe042",
+      "mask": {
+        "editedPixels": 45154,
+        "protectedPixels": 42609,
+        "protectedSha256": "bd1e266780a91f8fa5eae36efa03acde7f9e2909f53573a92c10c1f6f45ccac0",
+        "eyePixels": 2886,
+        "violetMedianDeg": 274,
+        "streakPixels": 3649
+      }
+    },
+    "chibi/characters/gemini_neon/rest_3q.webp": {
+      "before": {
+        "bytes": 41602,
+        "sha256": "13ed8e9f6422bb6509ba951d70146ef4c76cca87fa5c9b2817c9501dea30cbe7"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        74,
+        106,
+        420,
+        473
+      ],
+      "alphaSha256": "54eb1f7fd78e1f26850948c1f1821f36617c52a56657c7aea32edb6b807d59fb",
+      "mask": {
+        "editedPixels": 49290,
+        "protectedPixels": 39485,
+        "protectedSha256": "7f1f7239e9bd16e90aa1c727e39aac0d367d3d90d9625f250b6113cb2ded2858",
+        "eyePixels": 1990,
+        "violetMedianDeg": 274,
+        "streakPixels": 4136
+      }
+    },
+    "chibi/characters/gemini_neon/back_3q.webp": {
+      "before": {
+        "bytes": 36076,
+        "sha256": "f172e5682b9279cb20a4796d7517763837bec1b8520324e1965a824a9b1a3c6d"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        136,
+        81,
+        449,
+        481
+      ],
+      "alphaSha256": "52de1ace34e3dc44d669bea7fbeef5304215a8b98eaa2ef65ee98996f4baee4e",
+      "mask": {
+        "editedPixels": 54348,
+        "protectedPixels": 26888,
+        "protectedSha256": "28653ddf3bf8635a853b2537bf8bde8ed7a3b48584d72758127489994268247d",
+        "eyePixels": 0,
+        "violetMedianDeg": 274,
+        "streakPixels": 4087
+      }
+    },
+    "portraits/expressions/gemini_neon-drool.webp": {
+      "before": {
+        "bytes": 21222,
+        "sha256": "6a7a14406c205c5b6e743c5ca1eddc6fb512a07c2e5e224b259e76c278d48dfa"
+      },
+      "width": 256,
+      "height": 256,
+      "alphaBounds": [
+        21,
+        17,
+        233,
+        237
+      ],
+      "alphaSha256": "c3ff015b4f547387a77383603ff33b62bf0543ed954dfb40747407f0722a4210",
+      "mask": {
+        "editedPixels": 19554,
+        "protectedPixels": 14748,
+        "protectedSha256": "3b9e52985cef64f2a1259776624cf661c5b8144c2f65c32ac14067badfef5120",
+        "eyePixels": 1140,
+        "violetMedianDeg": 274,
+        "streakPixels": 1471
+      }
+    },
+    "portraits/expressions/gemini_neon-flustered.webp": {
+      "before": {
+        "bytes": 21416,
+        "sha256": "2c9fc02743dfc6931f43007c6043273ca55e71bc257c9b8a63408221ba021c92"
+      },
+      "width": 256,
+      "height": 256,
+      "alphaBounds": [
+        21,
+        18,
+        234,
+        238
+      ],
+      "alphaSha256": "37f1fc772bab684788fbff66b3ded23bebc6f7dcf453bf80fccff3e08207dd5a",
+      "mask": {
+        "editedPixels": 19612,
+        "protectedPixels": 15006,
+        "protectedSha256": "f8260fc5151df3e7789a4fb730a1f2bd3d41e70decd12d74781e16d7564d547c",
+        "eyePixels": 1140,
+        "violetMedianDeg": 274,
+        "streakPixels": 1477
+      }
+    },
+    "portraits/expressions/gemini_neon-focused.webp": {
+      "before": {
+        "bytes": 21198,
+        "sha256": "978fb6143afc3986c3c5436e898072b293aa7f009d6cd89a78b0ae4df08e707b"
+      },
+      "width": 256,
+      "height": 256,
+      "alphaBounds": [
+        22,
+        18,
+        234,
+        238
+      ],
+      "alphaSha256": "be7213c419d8cb300081a2b0e02c31efcc2f618d2777b0a87066ffc52bbd3e81",
+      "mask": {
+        "editedPixels": 19535,
+        "protectedPixels": 14743,
+        "protectedSha256": "727f8da759479b1fd4f7abcf9133f12e8ffb77f529d047177b866a70ab1d03bd",
+        "eyePixels": 1140,
+        "violetMedianDeg": 274,
+        "streakPixels": 1480
+      }
+    },
+    "portraits/expressions/gemini_neon-happy.webp": {
+      "before": {
+        "bytes": 20820,
+        "sha256": "4720be6cafbd2d9a8e3d94fb2ba9a102a2b2af3a81fb23160767ea76a569a45d"
+      },
+      "width": 256,
+      "height": 256,
+      "alphaBounds": [
+        22,
+        18,
+        234,
+        238
+      ],
+      "alphaSha256": "e84541ab8fc71ff9a7549b582cc63dbfc959c98cc47ddcd5e2474ddfab4f6072",
+      "mask": {
+        "editedPixels": 19608,
+        "protectedPixels": 14801,
+        "protectedSha256": "1f257d1c2a0cfcc8ec983be16a656d91b605fd3b4c2b2b931a0857723b629c7b",
+        "eyePixels": 1140,
+        "violetMedianDeg": 274,
+        "streakPixels": 1459
+      }
+    },
+    "portraits/expressions/gemini_neon-iron_basin.webp": {
+      "before": {
+        "bytes": 21994,
+        "sha256": "9d089a45f3ac4c7f75134886be702f8b87fec09bf14c00a9f6d340f68f91393b"
+      },
+      "width": 256,
+      "height": 256,
+      "alphaBounds": [
+        21,
+        17,
+        236,
+        237
+      ],
+      "alphaSha256": "c485baf9ea6e9379a91736970658a404789f83d36c3a9de7d95573621de8c89f",
+      "mask": {
+        "editedPixels": 18477,
+        "protectedPixels": 17164,
+        "protectedSha256": "3c19cbeb2b3cab7f8307a311b2e86498f99c8f627b491e9b20caab1d2af462c3",
+        "eyePixels": 1140,
+        "violetMedianDeg": 274,
+        "streakPixels": 1494
+      }
+    },
+    "portraits/expressions/gemini_neon-smug.webp": {
+      "before": {
+        "bytes": 21352,
+        "sha256": "f853388146c01164a41d739b2e57f63657135fd1ce0160f6e38fa9d9e1ef79c6"
+      },
+      "width": 256,
+      "height": 256,
+      "alphaBounds": [
+        22,
+        18,
+        234,
+        238
+      ],
+      "alphaSha256": "53e409b5b47b77c43c8fdc5192a89662af3cbc59a3c842cab3145e6819e62e9c",
+      "mask": {
+        "editedPixels": 19614,
+        "protectedPixels": 14925,
+        "protectedSha256": "117b9b6da17525a16016fd07519b16b6f753ef045036463e7f1a3f6ffcbdfb5b",
+        "eyePixels": 1140,
+        "violetMedianDeg": 274,
+        "streakPixels": 1463
+      }
+    },
+    "portraits/expressions/gemini_neon-speechless.webp": {
+      "before": {
+        "bytes": 21200,
+        "sha256": "abf6086b2f82990fbb2badacf13e299cb77b403eb7fcc7b3dd3da1fd1d90febd"
+      },
+      "width": 256,
+      "height": 256,
+      "alphaBounds": [
+        21,
+        18,
+        233,
+        238
+      ],
+      "alphaSha256": "ff4b04be28aa481045f6b97b90c6ba5b2e9937b4ae005309620ed5be096c6a5a",
+      "mask": {
+        "editedPixels": 19475,
+        "protectedPixels": 14912,
+        "protectedSha256": "ee4161ab7f6339567eb69508079c6abd59503f12c83696420413b01b60ad57d1",
+        "eyePixels": 1140,
+        "violetMedianDeg": 274,
+        "streakPixels": 1506
+      }
+    },
+    "ui5/face-patches/gemini_neon/blink_closed.webp": {
+      "before": {
+        "bytes": 7128,
+        "sha256": "ebb84a4a6547644f5918f494651b6309a93858d44b77a1990d9b4ba3686bd0e3"
+      },
+      "width": 220,
+      "height": 220,
+      "alphaBounds": [
+        22,
+        32,
+        198,
+        193
+      ],
+      "alphaSha256": "580f5659f4c0efc66ede65101d455e9e29e94aca3b54019135f70dc13b5133e7",
+      "beforeMaster": {
+        "bytes": 45854,
+        "sha256": "a7f658c995fc2ba61d2769cb3ac20e1e88d270030b37003441b89f530c0d1092"
+      }
+    },
+    "ui5/face-patches/gemini_neon/mouth_open.webp": {
+      "before": {
+        "bytes": 6950,
+        "sha256": "5201e095a3bd3eeb583a50e3f3d0c3185c4d5cca26ac16b2c4687b02b7dfce6f"
+      },
+      "width": 220,
+      "height": 220,
+      "alphaBounds": [
+        22,
+        32,
+        198,
+        193
+      ],
+      "alphaSha256": "580f5659f4c0efc66ede65101d455e9e29e94aca3b54019135f70dc13b5133e7",
+      "beforeMaster": {
+        "bytes": 48296,
+        "sha256": "5989d0d6bcfcf18ee6181ee28f026dd26fc71ddd6fdc56871e67205589d07341"
+      }
+    },
+    "ui5/face-patches/gemini_neon/smug.webp": {
+      "before": {
+        "bytes": 7264,
+        "sha256": "67fa171288af68f655731e468501bccaf4996fcedd767cfb114fcfdd855f0c18"
+      },
+      "width": 220,
+      "height": 220,
+      "alphaBounds": [
+        22,
+        32,
+        198,
+        193
+      ],
+      "alphaSha256": "580f5659f4c0efc66ede65101d455e9e29e94aca3b54019135f70dc13b5133e7",
+      "beforeMaster": {
+        "bytes": 46614,
+        "sha256": "991ec06a8df590bb5f42f9e546175f851bd187fbea24238e104ec996a5b1c165"
+      }
+    },
+    "ui5/face-patches/gemini_neon/flustered.webp": {
+      "before": {
+        "bytes": 7498,
+        "sha256": "87c1f35a94dd58ba4ba1cec2abf6adb33b42f20ebee01344ee5235eec5469e91"
+      },
+      "width": 220,
+      "height": 220,
+      "alphaBounds": [
+        22,
+        32,
+        198,
+        193
+      ],
+      "alphaSha256": "580f5659f4c0efc66ede65101d455e9e29e94aca3b54019135f70dc13b5133e7",
+      "beforeMaster": {
+        "bytes": 48704,
+        "sha256": "529e163f722afa3c6bcedf008450be25b04c114672035644b9e261ac71e7951b"
+      }
+    },
+    "ui5/face-patches/gemini_neon/focused.webp": {
+      "before": {
+        "bytes": 7290,
+        "sha256": "e391e94244c55245266930de88d6bcfad0128a16695be2e2b670e9e32aa6c3fe"
+      },
+      "width": 220,
+      "height": 220,
+      "alphaBounds": [
+        22,
+        32,
+        198,
+        193
+      ],
+      "alphaSha256": "580f5659f4c0efc66ede65101d455e9e29e94aca3b54019135f70dc13b5133e7",
+      "beforeMaster": {
+        "bytes": 46833,
+        "sha256": "45d8a8db28c45dde9883379c674d22b73d03212df064fd4923ae37379855835d"
+      }
+    },
+    "ui5/face-patches/gemini_neon/speechless.webp": {
+      "before": {
+        "bytes": 7402,
+        "sha256": "56947b81df8276f8928ce9daf5c188c0e6304be25cb2150f60b06c4bac78568f"
+      },
+      "width": 220,
+      "height": 220,
+      "alphaBounds": [
+        22,
+        32,
+        198,
+        193
+      ],
+      "alphaSha256": "580f5659f4c0efc66ede65101d455e9e29e94aca3b54019135f70dc13b5133e7",
+      "beforeMaster": {
+        "bytes": 47459,
+        "sha256": "8e2f517a03456758103f043ca9a6ff41867f395d9f43dabc67dfcbf24a5a863b"
+      }
+    },
+    "ui5/face-patches/gemini_neon/sparkle.webp": {
+      "before": {
+        "bytes": 6970,
+        "sha256": "c75779012fb89cbf6d0bd2a65d11adc81aff262d99ba27f6bf939795d68e2f16"
+      },
+      "width": 220,
+      "height": 220,
+      "alphaBounds": [
+        22,
+        32,
+        198,
+        193
+      ],
+      "alphaSha256": "580f5659f4c0efc66ede65101d455e9e29e94aca3b54019135f70dc13b5133e7",
+      "beforeMaster": {
+        "bytes": 48932,
+        "sha256": "c52f891fc506133c764deaa99c4238623d8ff771e096f4b66aeefa4950b129ef"
+      }
+    },
+    "ui5/face-patches/gemini_neon_flagship/blink_closed.webp": {
+      "before": {
+        "bytes": 7344,
+        "sha256": "ce4139af3798b80c0bb557fb8968871692cb122fd2079630596e90064432db48"
+      },
+      "width": 220,
+      "height": 220,
+      "alphaBounds": [
+        22,
+        32,
+        198,
+        193
+      ],
+      "alphaSha256": "3f5066ea0cd4bfdec7eb34b7cb86215f44e1dfe12b717d636293f8d36b2efb89",
+      "beforeMaster": {
+        "bytes": 51624,
+        "sha256": "a7063d048c6a47e4de7b9474a1cc861b47d37d619e27cb1205ffee891a7fc092"
+      }
+    },
+    "ui5/face-patches/gemini_neon_flagship/mouth_open.webp": {
+      "before": {
+        "bytes": 7208,
+        "sha256": "c8eb58eb9dc968e07a16720944bbf0d59f1c40200c17d6f2de08a40c24151123"
+      },
+      "width": 220,
+      "height": 220,
+      "alphaBounds": [
+        22,
+        32,
+        198,
+        193
+      ],
+      "alphaSha256": "3f5066ea0cd4bfdec7eb34b7cb86215f44e1dfe12b717d636293f8d36b2efb89",
+      "beforeMaster": {
+        "bytes": 53903,
+        "sha256": "c1cb039aa8d2e41f5b4f5b4544539af04698d2e46fc6b6f406e42a4251923e24"
+      }
+    },
+    "ui5/face-patches/gemini_neon_flagship/smug.webp": {
+      "before": {
+        "bytes": 7442,
+        "sha256": "86cf67dff765e6d307173b162ba9f918a189ec21eb18042ad255b6d8237de0f1"
+      },
+      "width": 220,
+      "height": 220,
+      "alphaBounds": [
+        22,
+        32,
+        198,
+        193
+      ],
+      "alphaSha256": "3f5066ea0cd4bfdec7eb34b7cb86215f44e1dfe12b717d636293f8d36b2efb89",
+      "beforeMaster": {
+        "bytes": 52337,
+        "sha256": "d1a1c62b508aae8d9321d49a9c62d69f019a711dfd703f35ae6a982f623689d0"
+      }
+    },
+    "ui5/face-patches/gemini_neon_flagship/flustered.webp": {
+      "before": {
+        "bytes": 7200,
+        "sha256": "015a701c72a51de507210387569ee397f28b403db1059d37aaee796f523cb5fc"
+      },
+      "width": 220,
+      "height": 220,
+      "alphaBounds": [
+        22,
+        32,
+        198,
+        193
+      ],
+      "alphaSha256": "3f5066ea0cd4bfdec7eb34b7cb86215f44e1dfe12b717d636293f8d36b2efb89",
+      "beforeMaster": {
+        "bytes": 54346,
+        "sha256": "05224f722430cc89f3449600a298450bcca9f9c9403d22e4eaa423e5cbc9b03e"
+      }
+    },
+    "ui5/face-patches/gemini_neon_flagship/focused.webp": {
+      "before": {
+        "bytes": 7482,
+        "sha256": "36f10605b4c381fc66970d6e0dcaf36a2025ea80c85a34c2fa96e487269c6d6a"
+      },
+      "width": 220,
+      "height": 220,
+      "alphaBounds": [
+        22,
+        32,
+        198,
+        193
+      ],
+      "alphaSha256": "3f5066ea0cd4bfdec7eb34b7cb86215f44e1dfe12b717d636293f8d36b2efb89",
+      "beforeMaster": {
+        "bytes": 52425,
+        "sha256": "20f75791792f48e0a4f7910dbb1334779a3214c732404013c27669a4d07bae44"
+      }
+    },
+    "ui5/face-patches/gemini_neon_flagship/speechless.webp": {
+      "before": {
+        "bytes": 7112,
+        "sha256": "ff355da1a5d837fe7e7deeb696188e583956c31530a0e0ca24e49702260c2f17"
+      },
+      "width": 220,
+      "height": 220,
+      "alphaBounds": [
+        22,
+        32,
+        198,
+        193
+      ],
+      "alphaSha256": "3f5066ea0cd4bfdec7eb34b7cb86215f44e1dfe12b717d636293f8d36b2efb89",
+      "beforeMaster": {
+        "bytes": 53066,
+        "sha256": "886b9c9ef3795bc1a67a852f697e6195e74c11daaed84e2ea4780e9fcc54009f"
+      }
+    },
+    "ui5/face-patches/gemini_neon_flagship/sparkle.webp": {
+      "before": {
+        "bytes": 7228,
+        "sha256": "897802115ebc433272e23c7d5438c241d6f1680b045e308c11062aba8d8c8ab5"
+      },
+      "width": 220,
+      "height": 220,
+      "alphaBounds": [
+        22,
+        32,
+        198,
+        193
+      ],
+      "alphaSha256": "3f5066ea0cd4bfdec7eb34b7cb86215f44e1dfe12b717d636293f8d36b2efb89",
+      "beforeMaster": {
+        "bytes": 54546,
+        "sha256": "08e463609d1d031e0219e1a75a161f7128b01969e47d10be1e48b34441c69dff"
+      }
+    },
+    "ui5/chibi-ext/gemini_neon/walk_b_3q.webp": {
+      "before": {
+        "bytes": 32498,
+        "sha256": "222f3e9911fece35437c26d18bb90b959a481b9d3f6c34250495640d0e86941a"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        52,
+        81,
+        359,
+        481
+      ],
+      "alphaSha256": "1f1981e72687674211d136eb09b72ac539b4a051b2d3abf9a6de7ab7d7e30e24",
+      "beforeMaster": {
+        "bytes": 214006,
+        "sha256": "e4f9fce6f53c6a87ec3cef5a05f1c5322c23e50a40989dafbe2b6ed6ef21565e"
+      },
+      "mask": {
+        "editedPixels": 39212,
+        "protectedPixels": 35604,
+        "protectedSha256": "b004afea4aa8767ed861f958279a3b254e7c34c269704b89539d18046bb1f881",
+        "eyePixels": 1918,
+        "violetMedianDeg": 276,
+        "streakPixels": 2991
+      }
+    },
+    "ui5/chibi-ext/gemini_neon/work_b_front.webp": {
+      "before": {
+        "bytes": 32104,
+        "sha256": "70899106a5d90f51caafe3e201ee4e165a93045456e78d083a8bc7af8a0d95d5"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        62,
+        87,
+        386,
+        481
+      ],
+      "alphaSha256": "a00668338ebf2ea7cc57f024a341481440eaad794050164fcae995c36a60cc79",
+      "beforeMaster": {
+        "bytes": 242844,
+        "sha256": "cace63ff2378d84455543d4679e90cade7c865f8498255279663fad2c8b42913"
+      },
+      "mask": {
+        "editedPixels": 46591,
+        "protectedPixels": 41569,
+        "protectedSha256": "95c19af1701b72650cfaf2d13f51659959163a9cd59154d56ec1ccd87227e3b9",
+        "eyePixels": 2202,
+        "violetMedianDeg": 274,
+        "streakPixels": 3458
+      }
+    },
+    "ui5/chibi-ext/gemini_neon/work_sip_front.webp": {
+      "before": {
+        "bytes": 31062,
+        "sha256": "f57d9aba91c59554811d7055752ee4424763217a24353647b40c937e8b2e1b55"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        62,
+        88,
+        387,
+        481
+      ],
+      "alphaSha256": "ef5ebd61c03fb255fc28a06cc7bda016d7e0fd661a5938f2da9310348fc2c3fa",
+      "beforeMaster": {
+        "bytes": 240806,
+        "sha256": "d55a617ecbe9c163ce8f302566040e9d6c4f63f05362f2cd40cd6e1242ce1d30"
+      },
+      "mask": {
+        "editedPixels": 46515,
+        "protectedPixels": 41860,
+        "protectedSha256": "90eb8f764196fd5cb89c3cd40d5826228a12a94a58877671afb8733a56349581",
+        "eyePixels": 1848,
+        "violetMedianDeg": 274,
+        "streakPixels": 3484
+      }
+    },
+    "ui5/chibi-ext/gemini_neon/react_front.webp": {
+      "before": {
+        "bytes": 33154,
+        "sha256": "c0ae0f852d3cc7a43d3bd14b11509d3dee68719f3bc1b1048807283857347d57"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        82,
+        79,
+        411,
+        445
+      ],
+      "alphaSha256": "58063336856c4e3fa660b2ebb855485cb634e1fad06936c781cae70d17091bbe",
+      "beforeMaster": {
+        "bytes": 231227,
+        "sha256": "d4b005d591f336e9a5deb178019cc80ee7b68928f6acf512a55453aaf57102f5"
+      },
+      "mask": {
+        "editedPixels": 37703,
+        "protectedPixels": 43651,
+        "protectedSha256": "2545d3467d568056abd5482b886f344639b91b699cba6f96acd75f5a9a6780d5",
+        "eyePixels": 2316,
+        "violetMedianDeg": 274,
+        "streakPixels": 3652
+      }
+    },
+    "ui5/outfits/career_pro/gemini_neon/portrait.webp": {
+      "before": {
+        "bytes": 124680,
+        "sha256": "a3516d60a1f5ac16f2e787ef4893e89b9b0173a173a9fa063c4ecd3c007d3bf3"
+      },
+      "width": 768,
+      "height": 1024,
+      "alphaBounds": [
+        104,
+        44,
+        664,
+        1016
+      ],
+      "alphaSha256": "6aea2185c159594780a8b6bf5912d4956d293ce0c77242d9e1f967d524c75596",
+      "beforeMaster": {
+        "bytes": 756508,
+        "sha256": "05baaa2cbcd1630a8f6e67d38166396ced0175160d728bae1e5695d571419afb"
+      },
+      "mask": {
+        "editedPixels": 70013,
+        "protectedPixels": 226098,
+        "protectedSha256": "50d9ebb6cd3c6a448f512a51919e0d4518ef71d411719a8c578b49a64a042456",
+        "eyePixels": 1348,
+        "violetMedianDeg": 276,
+        "streakPixels": 4736
+      }
+    },
+    "ui5/outfits/career_pro/gemini_neon/avatar.webp": {
+      "before": {
+        "bytes": 20222,
+        "sha256": "2f2b7f7fd5d4009dcea9ab663a1b0056f57a9023209851dc384a4db87c159542"
+      },
+      "width": 256,
+      "height": 256,
+      "alphaBounds": [
+        4,
+        20,
+        216,
+        252
+      ],
+      "alphaSha256": "83991fc1ca687bb2bc6defaa85f429cf9edeca17a68c821a8d4146b2318708e5",
+      "beforeMaster": {
+        "bytes": 97551,
+        "sha256": "5a5a42d126aeb20d042b976727e2a805234a63ae0631af9247f84777c12daa74"
+      }
+    },
+    "ui5/outfits/career_pro/gemini_neon/topper.webp": {
+      "before": {
+        "bytes": 4422,
+        "sha256": "ac61e5ab89b4b2889c03778cdcef9be70432da192f0dc5e58b7a9490353aeaa9"
+      },
+      "width": 128,
+      "height": 128,
+      "alphaBounds": [
+        18,
+        8,
+        109,
+        108
+      ],
+      "alphaSha256": "a4880715e61477d513849b00fa834ef14f563afebc175c15e492fda03f029b71",
+      "beforeMaster": {
+        "bytes": 14607,
+        "sha256": "e84c618a60e95b07ac67b8661a8e175d63e7d8ca3a772e5ab52a4d95ef8100fc"
+      },
+      "mask": {
+        "editedPixels": 92,
+        "protectedPixels": 4734,
+        "protectedSha256": "6fe7f2e11fcce5b288331e5be2e360d56e1f773a860b127946166e4d16a7246c",
+        "eyePixels": 0
+      }
+    },
+    "ui5/outfits/career_pro/chibi/gemini_neon/stand_3q.webp": {
+      "before": {
+        "bytes": 35506,
+        "sha256": "b71c244dc07c58b26c5e2637699f9fc73ddcabc84d4ca7eddfcf92e78d6da05a"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        64,
+        81,
+        400,
+        481
+      ],
+      "alphaSha256": "c2143247a035109b7542355dcdfbe2f5bb9006d605910f4dc69716048c726296",
+      "beforeMaster": {
+        "bytes": 249647,
+        "sha256": "5fe817fe4ae2d356c1884ab2d5d81f60d4eb37866dd2df01f266e4efebc09682"
+      },
+      "mask": {
+        "editedPixels": 43132,
+        "protectedPixels": 47558,
+        "protectedSha256": "db9986ce8ad671f9851b896cb8a26fc7e858763013e570423a588221bdfb1666",
+        "eyePixels": 2058,
+        "violetMedianDeg": 276,
+        "streakPixels": 3071
+      }
+    },
+    "ui5/outfits/career_pro/chibi/gemini_neon/walk_3q.webp": {
+      "before": {
+        "bytes": 34328,
+        "sha256": "447dadc9ecdfa78d4fd3125b4950f34785f4465a93e36ff44ea50f0333595116"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        24,
+        81,
+        362,
+        481
+      ],
+      "alphaSha256": "b6af4ef9ac5adf4a26ee47c133d00f7ac92aec37b22b1898c77231d45ab045e6",
+      "beforeMaster": {
+        "bytes": 244741,
+        "sha256": "63ae1e3d7ebc6e6273c6888d95f9032f12dc42f9ddf898c8313f72a925ee31ea"
+      },
+      "mask": {
+        "editedPixels": 40233,
+        "protectedPixels": 48735,
+        "protectedSha256": "10b567eb90f578a147ebc8a9cd6b0a7f078738a56f92a485ccc84ef5407adbd6",
+        "eyePixels": 2088,
+        "violetMedianDeg": 274,
+        "streakPixels": 2458
+      }
+    },
+    "ui5/outfits/career_pro/chibi/gemini_neon/work_front.webp": {
+      "before": {
+        "bytes": 32892,
+        "sha256": "629256879dabc8d98e79c361aa3f6152bae2681c918cba14e945f94d8dc8d6ef"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        65,
+        89,
+        374,
+        481
+      ],
+      "alphaSha256": "571a477803530e8603fb81aa8dedbeed37cbd8f00276713b7361abcf1ee12335",
+      "beforeMaster": {
+        "bytes": 238098,
+        "sha256": "2ae8bd25cc64830fab6a7d3e4fee6a501ff58ec12e4852f8cf2a20b98e4802a9"
+      },
+      "mask": {
+        "editedPixels": 39328,
+        "protectedPixels": 47402,
+        "protectedSha256": "95705aa35fc71b2085cac8e9bd8180019d6a97765d88ac0520487ac7773711f0",
+        "eyePixels": 2428,
+        "violetMedianDeg": 274,
+        "streakPixels": 2707
+      }
+    },
+    "ui5/outfits/career_pro/chibi/gemini_neon/rest_3q.webp": {
+      "before": {
+        "bytes": 33456,
+        "sha256": "dc16d9dc5bba86c2ee717bb8ae47ee4aa48ec34b006eb9ef4cc2e7abad1ad049"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        49,
+        89,
+        398,
+        481
+      ],
+      "alphaSha256": "72aaa6ebd2c739e22287d99a499c8a6d4d4a95ec9a4521846e23da00127c88b8",
+      "beforeMaster": {
+        "bytes": 256434,
+        "sha256": "a2761eb5b8e654e4831da5c681f086453c045286777ecc377d5ca68c18c6309d"
+      },
+      "mask": {
+        "editedPixels": 47165,
+        "protectedPixels": 49474,
+        "protectedSha256": "fb1280e15301b712761694c05f2104eb9fdb41c18f7436c8fbd08d37d0254a35",
+        "eyePixels": 1994,
+        "violetMedianDeg": 274,
+        "streakPixels": 3522
+      }
+    },
+    "ui5/outfits/career_pro/chibi/gemini_neon/back_3q.webp": {
+      "before": {
+        "bytes": 35968,
+        "sha256": "5fd051668003f276f887002deb88f46bad21ed46427b75f539242d9ed6b18b33"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        142,
+        81,
+        445,
+        481
+      ],
+      "alphaSha256": "8df18c031cb878cab91b1490cd537dc0c84bb3c3ccfc93adc8ffaa0cf30665bc",
+      "beforeMaster": {
+        "bytes": 209982,
+        "sha256": "ffeacb6a1d81b7dfc9bdc6b16d2208a5a8a01a5b614cb7f218d1c4bb780e0268"
+      },
+      "mask": {
+        "editedPixels": 43464,
+        "protectedPixels": 34615,
+        "protectedSha256": "602a6728004d972fa8d578453fe858848cbc113b1ec90d85fad64a8703c28222",
+        "eyePixels": 0,
+        "violetMedianDeg": 276,
+        "streakPixels": 3179
+      }
+    },
+    "ui5/outfits/career_agi/gemini_neon/portrait.webp": {
+      "before": {
+        "bytes": 119478,
+        "sha256": "5a6eb469f64a02b7bcdb15fda5ef0061730ca3a5f15539eeca9e8852ca26a4bc"
+      },
+      "width": 768,
+      "height": 1024,
+      "alphaBounds": [
+        26,
+        44,
+        741,
+        1016
+      ],
+      "alphaSha256": "7ac614e0da94862a2e3a18485f18b1b505870ef011874c33b4844bc4235c341f",
+      "beforeMaster": {
+        "bytes": 1024699,
+        "sha256": "9d9f0eeed3241d6433d72583ca44fcb45b880174618e6cbb6e64e9d8b5ff0661"
+      },
+      "mask": {
+        "editedPixels": 97236,
+        "protectedPixels": 299589,
+        "protectedSha256": "bb9a30aa1782d1fb550bdb90c8b2a645b3bb1b6d618d3521d4c0ab1d7eeb6005",
+        "eyePixels": 1766,
+        "violetMedianDeg": 276,
+        "streakPixels": 6067
+      }
+    },
+    "ui5/outfits/career_agi/gemini_neon/avatar.webp": {
+      "before": {
+        "bytes": 21028,
+        "sha256": "e1abbdcf587151cf7d18c5554c119f7772aca076373593faee2ebb2bfcafde07"
+      },
+      "width": 256,
+      "height": 256,
+      "alphaBounds": [
+        4,
+        15,
+        223,
+        252
+      ],
+      "alphaSha256": "f0ec52dc77c32b774f814128000a074747f9d51562b90afe4664530779d8bede",
+      "beforeMaster": {
+        "bytes": 102811,
+        "sha256": "949f59f0479de91a837eb230ef9f9a3715d526848e513f79b62e7950dc5d6ca0"
+      }
+    },
+    "ui5/outfits/career_agi/gemini_neon/topper.webp": {
+      "before": {
+        "bytes": 4804,
+        "sha256": "5983f50634bcbadda1fcaa741edfe1b13d7031f49c7deb30f7cb0a32b4362090"
+      },
+      "width": 128,
+      "height": 128,
+      "alphaBounds": [
+        6,
+        20,
+        122,
+        108
+      ],
+      "alphaSha256": "2f1670b76b737481b3776e37c159f477ee423a58b090a02f35af80460e60ae65",
+      "beforeMaster": {
+        "bytes": 12905,
+        "sha256": "be6cbf104bd099aacddfbfd20a2a8374be12810daccfb6635e20992273a3ee95"
+      },
+      "mask": {
+        "editedPixels": 71,
+        "protectedPixels": 3196,
+        "protectedSha256": "e332cc70a8473500956503be0df9e0e21e8c24bbf5ef2177e81aa5be4d1e7f98",
+        "eyePixels": 0
+      }
+    },
+    "ui5/outfits/career_agi/chibi/gemini_neon/stand_3q.webp": {
+      "before": {
+        "bytes": 35074,
+        "sha256": "cd5ed0403780779e4459313bb5c10152f2ef9f5dc6b2c98c6de33bdd10eb388a"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        50,
+        81,
+        420,
+        481
+      ],
+      "alphaSha256": "f7ece0197dcd917a1926bf91a0c048fddee624d0cfb1ae5945536f44db10406a",
+      "beforeMaster": {
+        "bytes": 271949,
+        "sha256": "43f21e9b2a3df6bf0a75f83d3922737c9291ba0dacc1e100b5a38b8cdeff2607"
+      },
+      "mask": {
+        "editedPixels": 47529,
+        "protectedPixels": 48202,
+        "protectedSha256": "adf0dd3e47cdeca65f60b23dc211e631f29b7c37f6768702d9f9cef2850848dd",
+        "eyePixels": 2096,
+        "violetMedianDeg": 274,
+        "streakPixels": 4122
+      }
+    },
+    "ui5/outfits/career_agi/chibi/gemini_neon/walk_3q.webp": {
+      "before": {
+        "bytes": 35304,
+        "sha256": "7aab8044bbb26cb646b6ed969e7a3b53f382fcd7bc6cd2b08e3d6b0b8f24e601"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        17,
+        81,
+        365,
+        481
+      ],
+      "alphaSha256": "1d1b52afcdb67319c351625e7c78c92fff5623a3edd9c2bcda3bc3113ba52aeb",
+      "beforeMaster": {
+        "bytes": 275539,
+        "sha256": "3cc240efac7fa54847406d37c466b7a13825f7e96dc18761fca49cf4f1602fa6"
+      },
+      "mask": {
+        "editedPixels": 45146,
+        "protectedPixels": 51127,
+        "protectedSha256": "785a77ee55007359a6138b86425e46165ce2f58cbdb75534eeb77036bec5bdfb",
+        "eyePixels": 2204,
+        "violetMedianDeg": 274,
+        "streakPixels": 3991
+      }
+    },
+    "ui5/outfits/career_agi/chibi/gemini_neon/work_front.webp": {
+      "before": {
+        "bytes": 35976,
+        "sha256": "20f3ba0a4072f30d111db1adbf9e6c28338a1467f21a5c168282262377378198"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        57,
+        89,
+        385,
+        481
+      ],
+      "alphaSha256": "b15344519995cf5cc6d5382d0edcc8a61e05c3ce034034b7f821ce911db51c9f",
+      "beforeMaster": {
+        "bytes": 263076,
+        "sha256": "abb49502171b2ab82933a76e0e2845236ae5dc0c5c124ffbe900b0bebf294c70"
+      },
+      "mask": {
+        "editedPixels": 41078,
+        "protectedPixels": 50115,
+        "protectedSha256": "1b81eac2a58e45b27b4bfaf207f3651bba7a8e411688fb414cdd21ce054d1a42",
+        "eyePixels": 2548,
+        "violetMedianDeg": 274,
+        "streakPixels": 3526
+      }
+    },
+    "ui5/outfits/career_agi/chibi/gemini_neon/rest_3q.webp": {
+      "before": {
+        "bytes": 35098,
+        "sha256": "c3a40fad6dd4f8464904a82ac7018d20333cf1b9f2c23a417cab4f69d62c9463"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        39,
+        89,
+        409,
+        481
+      ],
+      "alphaSha256": "8bb7d60ba0e7cf46acd72f8d83552d2b05a5448a63435ffcca8ef19a5aeaca2d",
+      "beforeMaster": {
+        "bytes": 278236,
+        "sha256": "31e354032f8551fa85395d221c2c5ea14f164e06f2fe361385ff3da65854eb62"
+      },
+      "mask": {
+        "editedPixels": 48664,
+        "protectedPixels": 51314,
+        "protectedSha256": "8068f192e5cdd88aa2e9d2fe642a5c74822352cf9efc9009c91adc91940f5421",
+        "eyePixels": 2072,
+        "violetMedianDeg": 274,
+        "streakPixels": 4061
+      }
+    },
+    "ui5/outfits/career_agi/chibi/gemini_neon/back_3q.webp": {
+      "before": {
+        "bytes": 34806,
+        "sha256": "4555c3da2e12161a2c4568293f90b87e674748c3dd295c73a9520cda97a422fb"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        137,
+        81,
+        447,
+        481
+      ],
+      "alphaSha256": "422d906fc378dbc72a83d9a2f74fa0ab3bd3a56d706d91beeabb5da13e12cc21",
+      "beforeMaster": {
+        "bytes": 235311,
+        "sha256": "1ebbd0c6c15f171e88888923142209814bffc66ad0b522d84468f883c2f6122d"
+      },
+      "mask": {
+        "editedPixels": 47396,
+        "protectedPixels": 34802,
+        "protectedSha256": "c604f7d3de8b6df07e1f11a5c17b854e976aed103fff34102d1ce2052f1f51a9",
+        "eyePixels": 0,
+        "violetMedianDeg": 274,
+        "streakPixels": 3981
+      }
+    },
+    "ui5/outfits/season_summer/gemini_neon/portrait.webp": {
+      "before": {
+        "bytes": 114310,
+        "sha256": "723e5b3662bb016ca13df44a6be643e13069a0277bef4432c8e161f80f38d36c"
+      },
+      "width": 768,
+      "height": 1024,
+      "alphaBounds": [
+        40,
+        44,
+        728,
+        1016
+      ],
+      "alphaSha256": "ca3898399eddfd7d6254382042c149ee484820c0fae57d97d3fede30c2449e7a",
+      "beforeMaster": {
+        "bytes": 972492,
+        "sha256": "2d76c384d39b909e5ba96865183f72db9324f34950bb075bec14e7e19c37268a"
+      },
+      "mask": {
+        "editedPixels": 96916,
+        "protectedPixels": 272470,
+        "protectedSha256": "3ebff68f1737ee2ed51f066be341d2a3f0198ec2728f7803dd1e39a8117a59ce",
+        "eyePixels": 1932,
+        "violetMedianDeg": 276,
+        "streakPixels": 7361
+      }
+    },
+    "ui5/outfits/season_summer/gemini_neon/avatar.webp": {
+      "before": {
+        "bytes": 20944,
+        "sha256": "0181d8dbfada3ff24dd0ccfd54552f856a183c70186bd93b55c3c27435f0ec5e"
+      },
+      "width": 256,
+      "height": 256,
+      "alphaBounds": [
+        4,
+        17,
+        218,
+        252
+      ],
+      "alphaSha256": "60f5c08bb25843dce1ca755bc24dabea411d60c1c6d9566333765faa20449f0f",
+      "beforeMaster": {
+        "bytes": 102101,
+        "sha256": "b7f6e3fd22edf7b577c7fd6b509261f60c2ef0f2a92dded958a8eb7d49ae7cdf"
+      }
+    },
+    "ui5/outfits/season_summer/gemini_neon/topper.webp": {
+      "before": {
+        "bytes": 4790,
+        "sha256": "32079ed74628035cca691b92696a1f696c4b86ae5f4fcf8bce3bf77b87b518e4"
+      },
+      "width": 128,
+      "height": 128,
+      "alphaBounds": [
+        6,
+        17,
+        122,
+        108
+      ],
+      "alphaSha256": "48bdcc99b09caabb9e6dd4447cd8bd6b27b6aca465688350da666b8a02fa3950",
+      "beforeMaster": {
+        "bytes": 19461,
+        "sha256": "d32f3f3c751d4b250e1e95c632c262913509e4a9d4a0a7f70d2c06e517916f5e"
+      },
+      "mask": {
+        "editedPixels": 79,
+        "protectedPixels": 5798,
+        "protectedSha256": "0147fcffdce9270eb611e188d405e4f612263c913b9387946bf5143adf3aa9be",
+        "eyePixels": 0
+      }
+    },
+    "ui5/outfits/season_summer/chibi/gemini_neon/stand_3q.webp": {
+      "before": {
+        "bytes": 34856,
+        "sha256": "c79b29e95e2b19f9349fd9e7eaa62b7a15f5d6cbdf8e0c275b06c63e05bc47f6"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        55,
+        81,
+        397,
+        481
+      ],
+      "alphaSha256": "13a28b020fe9446445ece3af576a2e47874a3d6850b0a6acd7629755ed136e0f",
+      "beforeMaster": {
+        "bytes": 253895,
+        "sha256": "bcd5a9ab960ec4eec4c4916bb0583b1a8afaa91ac1a45d6479f5383778cc8350"
+      },
+      "mask": {
+        "editedPixels": 41589,
+        "protectedPixels": 45862,
+        "protectedSha256": "9a554143e0155ba7cd18c25a6fcd964c57fcde3657ae7c8cffec0154225a92c3",
+        "eyePixels": 2034,
+        "violetMedianDeg": 276,
+        "streakPixels": 2952
+      }
+    },
+    "ui5/outfits/season_summer/chibi/gemini_neon/walk_3q.webp": {
+      "before": {
+        "bytes": 35174,
+        "sha256": "d45dd2c673fd136fb5ec87a98b2aaa7949a45c4d26484df29c284184d75c799d"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        24,
+        81,
+        364,
+        481
+      ],
+      "alphaSha256": "c262cff8ace43636c22f3939e048be30455879e1c72f1e682ca026e2dc993c72",
+      "beforeMaster": {
+        "bytes": 266730,
+        "sha256": "6f5cc6f5eea734f42bb9e79d3c7c4ced951d9c13ed33d5d1bad4b99f05c2bded"
+      },
+      "mask": {
+        "editedPixels": 40142,
+        "protectedPixels": 50670,
+        "protectedSha256": "49d4634f23b3efe09677ab6e7a8ab64fb0daab8dfbc06c5b90f2d84de27689f3",
+        "eyePixels": 2088,
+        "violetMedianDeg": 276,
+        "streakPixels": 3236
+      }
+    },
+    "ui5/outfits/season_summer/chibi/gemini_neon/work_front.webp": {
+      "before": {
+        "bytes": 35578,
+        "sha256": "4a04b3418d388d58483f61c77d7dbb081079aa64c3e7476332b4c1489c73216c"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        60,
+        89,
+        396,
+        481
+      ],
+      "alphaSha256": "503ec2232c829eb543a767416ba0db019aa249f52e96bd859695c95a5732736d",
+      "beforeMaster": {
+        "bytes": 270228,
+        "sha256": "9c447dc04478665cbff9ecd636f6cdf98e6ae77c48f5902b45fbfd0f6ca4ff86"
+      },
+      "mask": {
+        "editedPixels": 43226,
+        "protectedPixels": 51413,
+        "protectedSha256": "4a23dacf660e40fb0c662721434e639027952992b7845e1d70978e2f3ddffc82",
+        "eyePixels": 2614,
+        "violetMedianDeg": 276,
+        "streakPixels": 3444
+      }
+    },
+    "ui5/outfits/season_summer/chibi/gemini_neon/rest_3q.webp": {
+      "before": {
+        "bytes": 35214,
+        "sha256": "09701ed8476648d3023f5d85679ca3cb65e27133920affb2d760ef91cb3374ae"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        38,
+        89,
+        414,
+        481
+      ],
+      "alphaSha256": "de87ee527f2a3e73298c706b32f93ce0ab9c0ed1b718c1eb78463388eb454b1f",
+      "beforeMaster": {
+        "bytes": 282414,
+        "sha256": "627a19661a6477bf77931281f922eebeecc2d8eab103e1b352201eea489ff803"
+      },
+      "mask": {
+        "editedPixels": 49403,
+        "protectedPixels": 51588,
+        "protectedSha256": "3cc6d4c336ef0c68a02147bfd3dc51571cf32ecbca92871cff43f43ce76c4721",
+        "eyePixels": 1890,
+        "violetMedianDeg": 276,
+        "streakPixels": 3885
+      }
+    },
+    "ui5/outfits/season_summer/chibi/gemini_neon/back_3q.webp": {
+      "before": {
+        "bytes": 34718,
+        "sha256": "b988facd791bc80aee6e181baa2bcf5b2e09c673847cd8d0f968bd84c8cf9aae"
+      },
+      "width": 512,
+      "height": 512,
+      "alphaBounds": [
+        121,
+        81,
+        451,
+        481
+      ],
+      "alphaSha256": "c0ea27d8090fdcc1b451b3f43618afa14ac67ec9f81693c2eeb5b6a3f6f44c8b",
+      "beforeMaster": {
+        "bytes": 246518,
+        "sha256": "0d15a485bc52297774aa013df29c053db491a6e9101ace33890db0aac372dd35"
+      },
+      "mask": {
+        "editedPixels": 42635,
+        "protectedPixels": 41352,
+        "protectedSha256": "3cd5db41613150f4d9d63d00a6e5a5bbaa6eed4b68626b1b33a34e9f4c415833",
+        "eyePixels": 0,
+        "violetMedianDeg": 276,
+        "streakPixels": 4140
+      }
+    },
+    "ui5/mesh-rigs/gemini_neon/hair_back.webp": {
+      "before": {
+        "bytes": 30960,
+        "sha256": "786a540b745a2871603b8e91dd8f4cddd53a07b04f365e7c53636aa722181fb0"
+      },
+      "width": 361,
+      "height": 484,
+      "alphaBounds": [
+        5,
+        5,
+        356,
+        479
+      ],
+      "alphaSha256": "ecb5f4d95a55168aa452c886ff6a5c14f077dbdd71e6f09a980d966c011bd080",
+      "beforeMaster": {
+        "bytes": 117863,
+        "sha256": "e8a0f7b45979b74eb16a2caeccece50f50c392964f0c48e8871826d1fb0b133a"
+      }
+    },
+    "ui5/mesh-rigs/gemini_neon/body_torso.webp": {
+      "before": {
+        "bytes": 67080,
+        "sha256": "bb25e2dc4371ec2779658768e136c962c785967e3168e40c350de042945945a8"
+      },
+      "width": 484,
+      "height": 816,
+      "alphaBounds": [
+        5,
+        5,
+        479,
+        811
+      ],
+      "alphaSha256": "2d12379d69d96614fceaa2f3e3b1707f44abe05c2de2e48f419a562a4b41ef63",
+      "beforeMaster": {
+        "bytes": 311986,
+        "sha256": "9ba09150f50c02855a0f02971d9b6e0fea8fc83e2b0250163cef0de4d3ecaeea"
+      }
+    },
+    "ui5/mesh-rigs/gemini_neon/prop_accent.webp": {
+      "before": {
+        "bytes": 12952,
+        "sha256": "b95b1d5980fbd3d92161eaa1e3d4db53b6b755f9dc719a69508bb9924ef5e67b"
+      },
+      "width": 282,
+      "height": 389,
+      "alphaBounds": [
+        90,
+        5,
+        277,
+        109
+      ],
+      "alphaSha256": "408aa6427a96a89d05a41e9685e317d019795684596cdb1724a1f158175746d9",
+      "beforeMaster": {
+        "bytes": 37627,
+        "sha256": "3d959839ec775a96f93addb74df5af7ca2f3c9b7710e33621a343e350f9291a8"
+      }
+    },
+    "ui5/mesh-rigs/gemini_neon/head_face.webp": {
+      "before": {
+        "bytes": 5222,
+        "sha256": "c8bcbc57bfa2fca7a5e7d8f912a4595317eae5ec6593ec44009aee91b3b16e31"
+      },
+      "width": 131,
+      "height": 131,
+      "alphaBounds": [
+        5,
+        5,
+        126,
+        126
+      ],
+      "alphaSha256": "a0f0c2cbc4e5061aab4831f1b3174cf20a87cc3de18683691244a24d16a7b350",
+      "beforeMaster": {
+        "bytes": 17771,
+        "sha256": "a750d2c78c4a51071fb63a02441ee9e52a31506cc8d57e180c7a6f57127eb26a"
+      }
+    },
+    "ui5/mesh-rigs/gemini_neon/eye_iris.webp": {
+      "before": {
+        "bytes": 1252,
+        "sha256": "3e647afc07088b2ec7b94ac168f136764f00f0eb65ae2b733f0d66afca2f3e35"
+      },
+      "width": 81,
+      "height": 43,
+      "alphaBounds": [
+        5,
+        5,
+        76,
+        38
+      ],
+      "alphaSha256": "c95894eae2dc4cace7318e043fbee1b2b10b0dcf0ba1a3c379edf4898e1e2d11",
+      "beforeMaster": {
+        "bytes": 3162,
+        "sha256": "54d7423afd1f1a6df15af7299711d5ca55c135955317699faea5f6d6fbef33fc"
+      }
+    },
+    "ui5/mesh-rigs/gemini_neon/eyelid_blink.webp": {
+      "before": {
+        "bytes": 1738,
+        "sha256": "108f11c8928b465b0fd8a8cad42936c43bb21ae13b669417d829d8af1dae09f8"
+      },
+      "width": 109,
+      "height": 55,
+      "alphaBounds": [
+        5,
+        5,
+        104,
+        50
+      ],
+      "alphaSha256": "bfb710c18e549a113c2527bcf0b3928f991b179642a7c0b3b3e5f6beddcc06e6",
+      "beforeMaster": {
+        "bytes": 4015,
+        "sha256": "8406dc8393cabfd691dff4e18dea5df726b23393e37d047e4240b7295303a06e"
+      }
+    },
+    "ui5/mesh-rigs/gemini_neon/mouth_parts.webp": {
+      "before": {
+        "bytes": 438,
+        "sha256": "23717cf8d9b08993c01db06b586a872000f57eb3ce853a3d395c1d958b5bd495"
+      },
+      "width": 35,
+      "height": 27,
+      "alphaBounds": [
+        5,
+        5,
+        30,
+        22
+      ],
+      "alphaSha256": "ac699aa736b76e26f60bcc87641ba91b70046175fcfc98cc8d8a261807fe0e99",
+      "beforeMaster": {
+        "bytes": 750,
+        "sha256": "e1ba2440f7aed4f7ecc818ed3a6d3544cdc47eb4cd4923452c0a8cb820de9881"
+      }
+    },
+    "ui5/mesh-rigs/gemini_neon/hair_front.webp": {
+      "before": {
+        "bytes": 12058,
+        "sha256": "3d8ca80d15430b7103275fbcdac95249cd33b60ab051c0d42b5815d8dae0bfc7"
+      },
+      "width": 174,
+      "height": 197,
+      "alphaBounds": [
+        5,
+        5,
+        169,
+        192
+      ],
+      "alphaSha256": "6f67086a21215fead6d7046a12f48ec5d56b1d5787d7d6c043b9b37d4a1ee566",
+      "beforeMaster": {
+        "bytes": 39844,
+        "sha256": "73ddb98cea4811cefe7d7015a1213a585ae10b25b3fab504b494d3f2e6ce8e82"
+      }
+    }
+  },
+  "repairSources": {
+    "art/art-batch-30/sources/gemini_neon-cloth.png": {
+      "bytes": 51793,
+      "sha256": "efd2d6992cf774ef24c8e101012c6215697e463f253649a0c9a0a9373fbf8c25"
+    },
+    "art/art-batch-30/sources/gemini_neon-shoulders.png": {
+      "bytes": 10740,
+      "sha256": "6d0c0c0143f1a8e96a1f259eebf5d26b7ef48b12b5d45033fa9a6a1c1014a80c"
+    }
+  }
+}

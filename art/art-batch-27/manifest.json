@@ -1,0 +1,4870 @@
+{
+  "schemaVersion": 1,
+  "batch": 27,
+  "sourceCommit": "d4ef5b4bb975f0aa5fa7fb25a077290f423175c9",
+  "fileBase": "./art/",
+  "license": "Project artwork. Retain upstream rights and project terms. No separate redistribution grant.",
+  "provenance": {
+    "file": "art/art-batch-27/PROMPTS.md",
+    "bytes": 25898,
+    "sha256": "d0967b8220bbc48f4e9645077425b3d0e4de59e180e6e537b6f024fc47e3ac65"
+  },
+  "assets": [
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/academy/bluewhale/portrait.png",
+        "bytes": 1044770,
+        "sha256": "c2dce6395fc042c1d016482b5021f132c32951e5235017d7fea212add98b4164"
+      },
+      "runtime": {
+        "file": "ui5/outfits/academy/bluewhale/portrait.webp",
+        "bytes": 119514,
+        "sha256": "00eec4788c737a9132a14224cf620f52ee069a00291da52e849692fd99d54911",
+        "id": "outfits/academy/bluewhale/portrait",
+        "batch": 27,
+        "category": "portrait",
+        "characterId": "bluewhale",
+        "rigId": "bluewhale_academy",
+        "series": "academy",
+        "anchors": {
+          "faceCenter": [
+            384,
+            278
+          ]
+        },
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          23,
+          44,
+          745,
+          1016
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/academy/bluewhale/avatar.png",
+        "bytes": 99445,
+        "sha256": "39737e6c83ee7749736e0a39a1e61e6a3b707c179f9a15a66c0236dd5d7a1b22"
+      },
+      "runtime": {
+        "file": "ui5/outfits/academy/bluewhale/avatar.webp",
+        "bytes": 20960,
+        "sha256": "8c8f6a4038e4817bdb4021ce8086d458be7e97a19266fb8e8b11e1c3b7a3d3f6",
+        "id": "outfits/academy/bluewhale/avatar",
+        "batch": 27,
+        "category": "avatar",
+        "characterId": "bluewhale",
+        "rigId": "bluewhale_academy",
+        "series": "academy",
+        "anchors": {
+          "faceCenter": [
+            128,
+            128
+          ]
+        },
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          23,
+          12,
+          239,
+          252
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/academy/bluewhale/topper.png",
+        "bytes": 18518,
+        "sha256": "f475d190afd11c15919427a6144582a9ec4c335ad1c7641e70932b4f840b3dfa"
+      },
+      "runtime": {
+        "file": "ui5/outfits/academy/bluewhale/topper.webp",
+        "bytes": 4984,
+        "sha256": "64c5689232dfecbc936e0308530e47e72e5561f4c9aad938e09aa16b05736456",
+        "id": "outfits/academy/bluewhale/topper",
+        "batch": 27,
+        "category": "topper",
+        "characterId": "bluewhale",
+        "rigId": "bluewhale_academy",
+        "series": "academy",
+        "anchors": {
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          7,
+          8,
+          121,
+          108
+        ]
+      }
+    },
+    {
+      "runtime": {
+        "file": "ui5/chibi/characters/bluewhale_academy/rig.json",
+        "bytes": 3634,
+        "sha256": "a31bbe3e9d5f0bed2a1cffe7f7e8c52f9e7221b995ffe6538c7396519e5d240b",
+        "id": "chibi/characters/bluewhale_academy/rig",
+        "batch": 27,
+        "category": "rig",
+        "characterId": "bluewhale",
+        "rigId": "bluewhale_academy",
+        "series": "academy",
+        "anchors": {
+          "headTop": [
+            263,
+            81
+          ],
+          "faceCenter": [
+            292,
+            238
+          ],
+          "emoteLeft": [
+            174,
+            133
+          ],
+          "emoteRight": [
+            352,
+            133
+          ],
+          "propHand": [
+            204,
+            376
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "JSON",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/bluewhale_academy/stand_3q.png",
+        "bytes": 185739,
+        "sha256": "47779acfdf382aaf81f58f587162f4d93eb672760f68705d2cecf75948223f82"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/bluewhale_academy/stand_3q.webp",
+        "bytes": 34392,
+        "sha256": "f4a1aab308917f6d4202bc9ed20c1ec4491a61187edaf321634af1f5225ea001",
+        "id": "chibi/characters/bluewhale_academy/stand_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "bluewhale",
+        "rigId": "bluewhale_academy",
+        "series": "academy",
+        "pose": "stand_3q",
+        "anchors": {
+          "headTop": [
+            263,
+            81
+          ],
+          "faceCenter": [
+            292,
+            238
+          ],
+          "emoteLeft": [
+            174,
+            133
+          ],
+          "emoteRight": [
+            352,
+            133
+          ],
+          "propHand": [
+            204,
+            376
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          122,
+          81,
+          395,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/bluewhale_academy/walk_3q.png",
+        "bytes": 187685,
+        "sha256": "09c5177b0fff319cef54af0ba6a87ed5e06e52b29627147c114c3b342d50f00d"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/bluewhale_academy/walk_3q.webp",
+        "bytes": 34356,
+        "sha256": "5f66652a5513dd30d16fa3f9c498efdaa3cd42a743f890376bc2841046351207",
+        "id": "chibi/characters/bluewhale_academy/walk_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "bluewhale",
+        "rigId": "bluewhale_academy",
+        "series": "academy",
+        "pose": "walk_3q",
+        "anchors": {
+          "headTop": [
+            258,
+            81
+          ],
+          "faceCenter": [
+            292,
+            236
+          ],
+          "emoteLeft": [
+            168,
+            133
+          ],
+          "emoteRight": [
+            348,
+            133
+          ],
+          "propHand": [
+            346,
+            314
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          108,
+          81,
+          391,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/bluewhale_academy/work_front.png",
+        "bytes": 191548,
+        "sha256": "7a4e2675b7e7accc605a4e99723695818c49211d2859e032e028fb0b273e4044"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/bluewhale_academy/work_front.webp",
+        "bytes": 35352,
+        "sha256": "83b8f734da8f72c11b102189c48fd9eae93559f13db86d0da5f944e00d263090",
+        "id": "chibi/characters/bluewhale_academy/work_front",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "bluewhale",
+        "rigId": "bluewhale_academy",
+        "series": "academy",
+        "pose": "work_front",
+        "anchors": {
+          "headTop": [
+            249,
+            89
+          ],
+          "faceCenter": [
+            252,
+            258
+          ],
+          "emoteLeft": [
+            158,
+            141
+          ],
+          "emoteRight": [
+            340,
+            141
+          ],
+          "propHand": [
+            282,
+            334
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          113,
+          89,
+          393,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/bluewhale_academy/rest_3q.png",
+        "bytes": 183507,
+        "sha256": "3d64312e43d94b8914f7b0dd79bd4ebfa944d86bc1b18aebe7f66e278bc7b811"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/bluewhale_academy/rest_3q.webp",
+        "bytes": 33190,
+        "sha256": "db77841a3bf2f1259d991eabbb44c4a2b6ff23c10260c790582acdd613918e2f",
+        "id": "chibi/characters/bluewhale_academy/rest_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "bluewhale",
+        "rigId": "bluewhale_academy",
+        "series": "academy",
+        "pose": "rest_3q",
+        "anchors": {
+          "headTop": [
+            245,
+            89
+          ],
+          "faceCenter": [
+            272,
+            238
+          ],
+          "emoteLeft": [
+            159,
+            141
+          ],
+          "emoteRight": [
+            331,
+            141
+          ],
+          "propHand": [
+            312,
+            322
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          105,
+          89,
+          398,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/bluewhale_academy/back_3q.png",
+        "bytes": 171616,
+        "sha256": "0fd12bc2c45239df3b7f1627af965da902570225e08fc51ed5c23f9493cc9ad9"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/bluewhale_academy/back_3q.webp",
+        "bytes": 31852,
+        "sha256": "5a552b7310da2052e31fcbabab7dd3818eace6890bd28795c65d63300cb6865c",
+        "id": "chibi/characters/bluewhale_academy/back_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "bluewhale",
+        "rigId": "bluewhale_academy",
+        "series": "academy",
+        "pose": "back_3q",
+        "anchors": {
+          "headTop": [
+            250,
+            81
+          ],
+          "faceCenter": [
+            302,
+            240
+          ],
+          "emoteLeft": [
+            162,
+            133
+          ],
+          "emoteRight": [
+            338,
+            133
+          ],
+          "propHand": [
+            344,
+            298
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          118,
+          81,
+          364,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/academy/kimi/portrait.png",
+        "bytes": 1218040,
+        "sha256": "4f46131a4f46727249f61a3ff0bf57df8943c0ae90a1517870cc4fd644472c9a"
+      },
+      "runtime": {
+        "file": "ui5/outfits/academy/kimi/portrait.webp",
+        "bytes": 115552,
+        "sha256": "0a428e4b20447f0b86c3487a978d55d141ce6e1e71a809ee1da6250b9509c24d",
+        "id": "outfits/academy/kimi/portrait",
+        "batch": 27,
+        "category": "portrait",
+        "characterId": "kimi",
+        "rigId": "kimi_academy",
+        "series": "academy",
+        "anchors": {
+          "faceCenter": [
+            392,
+            268
+          ]
+        },
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          16,
+          44,
+          751,
+          1016
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/academy/kimi/avatar.png",
+        "bytes": 107750,
+        "sha256": "6d8cddfc02a2bc3274e0abfd7688b3a224754a82eaa6b6609bf280060c451939"
+      },
+      "runtime": {
+        "file": "ui5/outfits/academy/kimi/avatar.webp",
+        "bytes": 20092,
+        "sha256": "c3d6835e7c6ac232862d75cb9fa147bd4b162ca88b038773c66c0427afe1e160",
+        "id": "outfits/academy/kimi/avatar",
+        "batch": 27,
+        "category": "avatar",
+        "characterId": "kimi",
+        "rigId": "kimi_academy",
+        "series": "academy",
+        "anchors": {
+          "faceCenter": [
+            128,
+            128
+          ]
+        },
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          17,
+          12,
+          238,
+          252
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/academy/kimi/topper.png",
+        "bytes": 16839,
+        "sha256": "c7211416b8245f66b335286c2bfae6dd9ddac19a269df172be96f7983a001130"
+      },
+      "runtime": {
+        "file": "ui5/outfits/academy/kimi/topper.webp",
+        "bytes": 4790,
+        "sha256": "7f64e2620d5b1369329237f7a459680266c39998092ad988054f245fe0228316",
+        "id": "outfits/academy/kimi/topper",
+        "batch": 27,
+        "category": "topper",
+        "characterId": "kimi",
+        "rigId": "kimi_academy",
+        "series": "academy",
+        "anchors": {
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          6,
+          20,
+          122,
+          108
+        ]
+      }
+    },
+    {
+      "runtime": {
+        "file": "ui5/chibi/characters/kimi_academy/rig.json",
+        "bytes": 3629,
+        "sha256": "0af9b8ab59a8d5457b2a73d0f2eae5392b9706c840b45fcf7493c6914a252199",
+        "id": "chibi/characters/kimi_academy/rig",
+        "batch": 27,
+        "category": "rig",
+        "characterId": "kimi",
+        "rigId": "kimi_academy",
+        "series": "academy",
+        "anchors": {
+          "headTop": [
+            257,
+            81
+          ],
+          "faceCenter": [
+            286,
+            214
+          ],
+          "emoteLeft": [
+            164,
+            133
+          ],
+          "emoteRight": [
+            350,
+            133
+          ],
+          "propHand": [
+            224,
+            358
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "JSON",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/kimi_academy/stand_3q.png",
+        "bytes": 229238,
+        "sha256": "69ddddd4428086de5f0a7270784102f925db3ea7c14594b899bb580682fa7cd2"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/kimi_academy/stand_3q.webp",
+        "bytes": 32382,
+        "sha256": "366e836f15fbfb524e8d7075608e69a27756d609b1bcfaaf50d3df3b16edf39b",
+        "id": "chibi/characters/kimi_academy/stand_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "kimi",
+        "rigId": "kimi_academy",
+        "series": "academy",
+        "pose": "stand_3q",
+        "anchors": {
+          "headTop": [
+            257,
+            81
+          ],
+          "faceCenter": [
+            286,
+            214
+          ],
+          "emoteLeft": [
+            164,
+            133
+          ],
+          "emoteRight": [
+            350,
+            133
+          ],
+          "propHand": [
+            224,
+            358
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          100,
+          81,
+          382,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/kimi_academy/walk_3q.png",
+        "bytes": 230582,
+        "sha256": "6ccbd35496c117030f202e6a4046ff5acaf95de1b4d86cd46c2b43fee6baac5a"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/kimi_academy/walk_3q.webp",
+        "bytes": 32420,
+        "sha256": "991ab63d2934c01a903283deeb39f7dc9ef4dd09fe9dd43ad67b30f0fd48a146",
+        "id": "chibi/characters/kimi_academy/walk_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "kimi",
+        "rigId": "kimi_academy",
+        "series": "academy",
+        "pose": "walk_3q",
+        "anchors": {
+          "headTop": [
+            260,
+            81
+          ],
+          "faceCenter": [
+            300,
+            220
+          ],
+          "emoteLeft": [
+            158,
+            133
+          ],
+          "emoteRight": [
+            362,
+            133
+          ],
+          "propHand": [
+            354,
+            296
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          76,
+          81,
+          382,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/kimi_academy/work_front.png",
+        "bytes": 236295,
+        "sha256": "672f3881c2784093e51d183dc537dd0e59fc7381e8797c42b8d2c301881151ce"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/kimi_academy/work_front.webp",
+        "bytes": 32972,
+        "sha256": "6ae0f11c6352211565b0f24330280001e1e0f440c9072dfa8abb486879f60a8c",
+        "id": "chibi/characters/kimi_academy/work_front",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "kimi",
+        "rigId": "kimi_academy",
+        "series": "academy",
+        "pose": "work_front",
+        "anchors": {
+          "headTop": [
+            257,
+            89
+          ],
+          "faceCenter": [
+            262,
+            248
+          ],
+          "emoteLeft": [
+            162,
+            141
+          ],
+          "emoteRight": [
+            352,
+            141
+          ],
+          "propHand": [
+            286,
+            328
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          110,
+          89,
+          399,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/kimi_academy/rest_3q.png",
+        "bytes": 236443,
+        "sha256": "e1f8393a488d9606e15c596191766d1a58575d6c548bf3c96b99673b569442d9"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/kimi_academy/rest_3q.webp",
+        "bytes": 32730,
+        "sha256": "4d83dd6ff1c3614e33e0e328f28764ea8cc2cdae5bb60a0c4dec6e165e4517be",
+        "id": "chibi/characters/kimi_academy/rest_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "kimi",
+        "rigId": "kimi_academy",
+        "series": "academy",
+        "pose": "rest_3q",
+        "anchors": {
+          "headTop": [
+            246,
+            89
+          ],
+          "faceCenter": [
+            266,
+            236
+          ],
+          "emoteLeft": [
+            148,
+            141
+          ],
+          "emoteRight": [
+            344,
+            141
+          ],
+          "propHand": [
+            296,
+            338
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          82,
+          89,
+          397,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/kimi_academy/back_3q.png",
+        "bytes": 196321,
+        "sha256": "932d97ea56f15ff05ddf68044889b990dde1b691100a577695477d0a1640728e"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/kimi_academy/back_3q.webp",
+        "bytes": 35122,
+        "sha256": "f592c16a252ebd2cbd044b15ea8714b1f9865c1f3dfbd40baba1fd744f8b87f5",
+        "id": "chibi/characters/kimi_academy/back_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "kimi",
+        "rigId": "kimi_academy",
+        "series": "academy",
+        "pose": "back_3q",
+        "anchors": {
+          "headTop": [
+            244,
+            81
+          ],
+          "faceCenter": [
+            294,
+            230
+          ],
+          "emoteLeft": [
+            152,
+            133
+          ],
+          "emoteRight": [
+            336,
+            133
+          ],
+          "propHand": [
+            366,
+            256
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          114,
+          81,
+          382,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/academy/minimax/portrait.png",
+        "bytes": 1073629,
+        "sha256": "2cb7e562b81633b18bc505975d6d4abbc0ed558ece3d1fd329b62fab9157ec8b"
+      },
+      "runtime": {
+        "file": "ui5/outfits/academy/minimax/portrait.webp",
+        "bytes": 114042,
+        "sha256": "b3b9ed2fd9f8692b139c131fcb22c495d1add019d2ea7203724a05f27428d8a6",
+        "id": "outfits/academy/minimax/portrait",
+        "batch": 27,
+        "category": "portrait",
+        "characterId": "minimax",
+        "rigId": "minimax_academy",
+        "series": "academy",
+        "anchors": {
+          "faceCenter": [
+            366,
+            248
+          ]
+        },
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          34,
+          44,
+          734,
+          1016
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/academy/minimax/avatar.png",
+        "bytes": 106443,
+        "sha256": "2376a6319981096a0d2e6c38703d7054e59a5374fdaeb76c054c7be7a26e5e58"
+      },
+      "runtime": {
+        "file": "ui5/outfits/academy/minimax/avatar.webp",
+        "bytes": 21374,
+        "sha256": "8a19fd8c5f2a1cf8f4c9b829a7737839b360dc19a08746f20976e4019472995d",
+        "id": "outfits/academy/minimax/avatar",
+        "batch": 27,
+        "category": "avatar",
+        "characterId": "minimax",
+        "rigId": "minimax_academy",
+        "series": "academy",
+        "anchors": {
+          "faceCenter": [
+            128,
+            128
+          ]
+        },
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          9,
+          13,
+          233,
+          252
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/academy/minimax/topper.png",
+        "bytes": 19142,
+        "sha256": "e7cb381672842d646b1bf8aa9ba746ae31f194db0043e269d28a2e521b6aa178"
+      },
+      "runtime": {
+        "file": "ui5/outfits/academy/minimax/topper.webp",
+        "bytes": 4922,
+        "sha256": "777fd5ac5f01ec76fb8bd2ee5115b6e662eec9eb31a4c1721526eaff288509a8",
+        "id": "outfits/academy/minimax/topper",
+        "batch": 27,
+        "category": "topper",
+        "characterId": "minimax",
+        "rigId": "minimax_academy",
+        "series": "academy",
+        "anchors": {
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          6,
+          14,
+          122,
+          108
+        ]
+      }
+    },
+    {
+      "runtime": {
+        "file": "ui5/chibi/characters/minimax_academy/rig.json",
+        "bytes": 3622,
+        "sha256": "df7814723a3712d26084127f8e3ffcf350e85d36fcbf403f3287dfab8ac8444a",
+        "id": "chibi/characters/minimax_academy/rig",
+        "batch": 27,
+        "category": "rig",
+        "characterId": "minimax",
+        "rigId": "minimax_academy",
+        "series": "academy",
+        "anchors": {
+          "headTop": [
+            237,
+            81
+          ],
+          "faceCenter": [
+            288,
+            236
+          ],
+          "emoteLeft": [
+            142,
+            133
+          ],
+          "emoteRight": [
+            332,
+            133
+          ],
+          "propHand": [
+            194,
+            380
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "JSON",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/minimax_academy/stand_3q.png",
+        "bytes": 190811,
+        "sha256": "60bdf034f5978ba0f5e71e07ca52c3a70aaf4c965025e273072ae85d39d7e010"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/minimax_academy/stand_3q.webp",
+        "bytes": 33738,
+        "sha256": "8d9b3ebd5f4ad22380ef3ca36efa983c204440533d24076f300d25dfb93b9513",
+        "id": "chibi/characters/minimax_academy/stand_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "minimax",
+        "rigId": "minimax_academy",
+        "series": "academy",
+        "pose": "stand_3q",
+        "anchors": {
+          "headTop": [
+            237,
+            81
+          ],
+          "faceCenter": [
+            288,
+            236
+          ],
+          "emoteLeft": [
+            142,
+            133
+          ],
+          "emoteRight": [
+            332,
+            133
+          ],
+          "propHand": [
+            194,
+            380
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          117,
+          81,
+          369,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/minimax_academy/walk_3q.png",
+        "bytes": 191342,
+        "sha256": "2d9ae3e7bc3ca5fe58ba8c7de824cf1d185c4bba309c03c6882677c8167110ed"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/minimax_academy/walk_3q.webp",
+        "bytes": 33488,
+        "sha256": "cd3ae2ea83b9c9fd3d24f949fe4c4228fe71f20fbca8cf3e476a591f46d250dd",
+        "id": "chibi/characters/minimax_academy/walk_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "minimax",
+        "rigId": "minimax_academy",
+        "series": "academy",
+        "pose": "walk_3q",
+        "anchors": {
+          "headTop": [
+            233,
+            81
+          ],
+          "faceCenter": [
+            284,
+            236
+          ],
+          "emoteLeft": [
+            139,
+            133
+          ],
+          "emoteRight": [
+            327,
+            133
+          ],
+          "propHand": [
+            338,
+            312
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          97,
+          81,
+          359,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/minimax_academy/work_front.png",
+        "bytes": 192131,
+        "sha256": "79c41a968e92dd105f1e4389a49277494e8d169c4d266398de3a21b36780b64a"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/minimax_academy/work_front.webp",
+        "bytes": 31780,
+        "sha256": "f5466e5513748daaccffe586ad00acba3da892d956d768b6fc26fdcbdffc475f",
+        "id": "chibi/characters/minimax_academy/work_front",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "minimax",
+        "rigId": "minimax_academy",
+        "series": "academy",
+        "pose": "work_front",
+        "anchors": {
+          "headTop": [
+            243,
+            89
+          ],
+          "faceCenter": [
+            264,
+            262
+          ],
+          "emoteLeft": [
+            145,
+            141
+          ],
+          "emoteRight": [
+            341,
+            141
+          ],
+          "propHand": [
+            284,
+            320
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          121,
+          89,
+          383,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/minimax_academy/rest_3q.png",
+        "bytes": 188193,
+        "sha256": "ad62bf7e32e985d1e67653dc49b8aed2279eab7843798bcbffffa93e6cdfb526"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/minimax_academy/rest_3q.webp",
+        "bytes": 30840,
+        "sha256": "9eee3ce69b2e465634c2ff5c3d450756477b225e19bbe1c98c55dae21d6adbe9",
+        "id": "chibi/characters/minimax_academy/rest_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "minimax",
+        "rigId": "minimax_academy",
+        "series": "academy",
+        "pose": "rest_3q",
+        "anchors": {
+          "headTop": [
+            233,
+            89
+          ],
+          "faceCenter": [
+            272,
+            246
+          ],
+          "emoteLeft": [
+            138,
+            141
+          ],
+          "emoteRight": [
+            328,
+            141
+          ],
+          "propHand": [
+            306,
+            322
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          109,
+          89,
+          367,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/minimax_academy/back_3q.png",
+        "bytes": 183980,
+        "sha256": "46eeaa812994c397e2ccbad3fc8d3485bad74e08574e1619fdeee8e2d805f5de"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/minimax_academy/back_3q.webp",
+        "bytes": 35886,
+        "sha256": "169d94975e3eb17fcb2ac2d56d9c196887773654664ca0cfd993d593751e1aa0",
+        "id": "chibi/characters/minimax_academy/back_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "minimax",
+        "rigId": "minimax_academy",
+        "series": "academy",
+        "pose": "back_3q",
+        "anchors": {
+          "headTop": [
+            262,
+            81
+          ],
+          "faceCenter": [
+            302,
+            236
+          ],
+          "emoteLeft": [
+            171,
+            133
+          ],
+          "emoteRight": [
+            353,
+            133
+          ],
+          "propHand": [
+            382,
+            290
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          132,
+          81,
+          400,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/academy/seedance/portrait.png",
+        "bytes": 1114290,
+        "sha256": "ec95ebe5a52e7e830874ecc3a2f56780f5125cf29fb1471e8bb8cda9b4f16106"
+      },
+      "runtime": {
+        "file": "ui5/outfits/academy/seedance/portrait.webp",
+        "bytes": 113018,
+        "sha256": "f2079ea1bff702f497851d314595e1274dedf09ca67da750cd286df965e026fc",
+        "id": "outfits/academy/seedance/portrait",
+        "batch": 27,
+        "category": "portrait",
+        "characterId": "seedance",
+        "rigId": "seedance_academy",
+        "series": "academy",
+        "anchors": {
+          "faceCenter": [
+            382,
+            254
+          ]
+        },
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          40,
+          44,
+          727,
+          1016
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/academy/seedance/avatar.png",
+        "bytes": 111143,
+        "sha256": "5519208ab425f81ca1ffeafd342a0be676ca7362767def23d41c049c6eb04869"
+      },
+      "runtime": {
+        "file": "ui5/outfits/academy/seedance/avatar.webp",
+        "bytes": 20576,
+        "sha256": "ef5ed5419a8afde59a1ebcb1e9d59db63df03df7464bd065f01bf2943b72a039",
+        "id": "outfits/academy/seedance/avatar",
+        "batch": 27,
+        "category": "avatar",
+        "characterId": "seedance",
+        "rigId": "seedance_academy",
+        "series": "academy",
+        "anchors": {
+          "faceCenter": [
+            128,
+            128
+          ]
+        },
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          44,
+          13,
+          252,
+          252
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/academy/seedance/topper.png",
+        "bytes": 16038,
+        "sha256": "9551c3c8e93ba29ac4343a4e9d0097445c0bdc9b8148bb882122265ac6827974"
+      },
+      "runtime": {
+        "file": "ui5/outfits/academy/seedance/topper.webp",
+        "bytes": 4962,
+        "sha256": "373acbbf689c5de03b71c0de5837b8beef43951134b8a96f6d0d20a879a4e56a",
+        "id": "outfits/academy/seedance/topper",
+        "batch": 27,
+        "category": "topper",
+        "characterId": "seedance",
+        "rigId": "seedance_academy",
+        "series": "academy",
+        "anchors": {
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          6,
+          29,
+          122,
+          108
+        ]
+      }
+    },
+    {
+      "runtime": {
+        "file": "ui5/chibi/characters/seedance_academy/rig.json",
+        "bytes": 3635,
+        "sha256": "0800b5cbe058cf970e8c3ebce5435bd26e440f851090e4c39403f8f1c17a78a5",
+        "id": "chibi/characters/seedance_academy/rig",
+        "batch": 27,
+        "category": "rig",
+        "characterId": "seedance",
+        "rigId": "seedance_academy",
+        "series": "academy",
+        "anchors": {
+          "headTop": [
+            244,
+            81
+          ],
+          "faceCenter": [
+            276,
+            238
+          ],
+          "emoteLeft": [
+            140,
+            133
+          ],
+          "emoteRight": [
+            348,
+            133
+          ],
+          "propHand": [
+            208,
+            382
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "JSON",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/seedance_academy/stand_3q.png",
+        "bytes": 219136,
+        "sha256": "e8735a9f327b49bdec588e18b66a45a3f4093174319751d4f2856eb4fd69fbd4"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/seedance_academy/stand_3q.webp",
+        "bytes": 32674,
+        "sha256": "dcc1d2a7cfea6f5bd88ea972a8e92413c740724c819c1200416488a1e0d3347a",
+        "id": "chibi/characters/seedance_academy/stand_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "seedance",
+        "rigId": "seedance_academy",
+        "series": "academy",
+        "pose": "stand_3q",
+        "anchors": {
+          "headTop": [
+            244,
+            81
+          ],
+          "faceCenter": [
+            276,
+            238
+          ],
+          "emoteLeft": [
+            140,
+            133
+          ],
+          "emoteRight": [
+            348,
+            133
+          ],
+          "propHand": [
+            208,
+            382
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          106,
+          81,
+          385,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/seedance_academy/walk_3q.png",
+        "bytes": 215083,
+        "sha256": "880dcdcdc6c1a049ce16903438dc8e2715fadd9991bc9f31bcf8cdf4beb3d657"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/seedance_academy/walk_3q.webp",
+        "bytes": 32786,
+        "sha256": "7ad428d080067c5ef589e62bbb2f741dc3c9067fce1e0edbb37276945c71e94f",
+        "id": "chibi/characters/seedance_academy/walk_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "seedance",
+        "rigId": "seedance_academy",
+        "series": "academy",
+        "pose": "walk_3q",
+        "anchors": {
+          "headTop": [
+            233,
+            81
+          ],
+          "faceCenter": [
+            276,
+            240
+          ],
+          "emoteLeft": [
+            126,
+            133
+          ],
+          "emoteRight": [
+            340,
+            133
+          ],
+          "propHand": [
+            330,
+            316
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          85,
+          81,
+          368,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/seedance_academy/work_front.png",
+        "bytes": 220061,
+        "sha256": "2b16b2897f0526e3c68ec70b5ef35cbf5a3ffd552ca73b334cca47d376988361"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/seedance_academy/work_front.webp",
+        "bytes": 32310,
+        "sha256": "2d184c4dcf457d29a7eece60131f2f5a52dc1992444e38a211d2874d1f8b93ea",
+        "id": "chibi/characters/seedance_academy/work_front",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "seedance",
+        "rigId": "seedance_academy",
+        "series": "academy",
+        "pose": "work_front",
+        "anchors": {
+          "headTop": [
+            264,
+            89
+          ],
+          "faceCenter": [
+            264,
+            258
+          ],
+          "emoteLeft": [
+            165,
+            141
+          ],
+          "emoteRight": [
+            363,
+            141
+          ],
+          "propHand": [
+            294,
+            334
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          129,
+          89,
+          394,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/seedance_academy/rest_3q.png",
+        "bytes": 208593,
+        "sha256": "66f66cfcd91d343854734fd8691d6df169ed796fe6d9b60567fd20f605801d8d"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/seedance_academy/rest_3q.webp",
+        "bytes": 35058,
+        "sha256": "ae0e39da20c89d5f523391d96687bfd5f479b2a6f2105dfe07cffce36a8daa06",
+        "id": "chibi/characters/seedance_academy/rest_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "seedance",
+        "rigId": "seedance_academy",
+        "series": "academy",
+        "pose": "rest_3q",
+        "anchors": {
+          "headTop": [
+            249,
+            89
+          ],
+          "faceCenter": [
+            270,
+            240
+          ],
+          "emoteLeft": [
+            152,
+            141
+          ],
+          "emoteRight": [
+            346,
+            141
+          ],
+          "propHand": [
+            304,
+            320
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          118,
+          89,
+          378,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/chibi/characters/seedance_academy/back_3q.png",
+        "bytes": 202767,
+        "sha256": "ae26af7333d708600293a22a5d19ccb87f82c801ad5e85af23c3ee0094c5dc57"
+      },
+      "runtime": {
+        "file": "ui5/chibi/characters/seedance_academy/back_3q.webp",
+        "bytes": 34368,
+        "sha256": "2f43b34a9c99c945548e2e62a8e696ae61e3dea5ceba05c90540cf1a648f13f9",
+        "id": "chibi/characters/seedance_academy/back_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "seedance",
+        "rigId": "seedance_academy",
+        "series": "academy",
+        "pose": "back_3q",
+        "anchors": {
+          "headTop": [
+            234,
+            81
+          ],
+          "faceCenter": [
+            294,
+            234
+          ],
+          "emoteLeft": [
+            136,
+            133
+          ],
+          "emoteRight": [
+            332,
+            133
+          ],
+          "propHand": [
+            374,
+            272
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          98,
+          81,
+          392,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_spring/claude/portrait.png",
+        "bytes": 1188633,
+        "sha256": "14c4e71288db38f8f10554d84d49217f68e1d707b30a75183e2deb929be50560"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_spring/claude/portrait.webp",
+        "bytes": 124128,
+        "sha256": "b615083a07973d58a3115ce2f722daa7c0d799eeadb4168838d4653a865bc139",
+        "id": "outfits/season_spring/claude/portrait",
+        "batch": 27,
+        "category": "portrait",
+        "characterId": "claude",
+        "rigId": "claude_season_spring",
+        "series": "season_spring",
+        "anchors": {
+          "faceCenter": [
+            420,
+            252
+          ]
+        },
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          36,
+          44,
+          732,
+          1016
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_spring/claude/avatar.png",
+        "bytes": 116512,
+        "sha256": "ad04314778351a75c25d953478c336b6d3222667c1877675f54fed0058e1419e"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_spring/claude/avatar.webp",
+        "bytes": 21580,
+        "sha256": "79db4bb497449a9a38b68d1ddd5c1967c3a8f99dc3226ca5c4e07d00db7d2fe5",
+        "id": "outfits/season_spring/claude/avatar",
+        "batch": 27,
+        "category": "avatar",
+        "characterId": "claude",
+        "rigId": "claude_season_spring",
+        "series": "season_spring",
+        "anchors": {
+          "faceCenter": [
+            128,
+            128
+          ]
+        },
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          4,
+          12,
+          234,
+          252
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_spring/claude/topper.png",
+        "bytes": 20245,
+        "sha256": "076c4968fb1a7a0deb4aadb8e36793cf5d12f21db054dfcfcea1b1b20ab445f1"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_spring/claude/topper.webp",
+        "bytes": 4922,
+        "sha256": "903089c5f801f5548a51d1ae7b2a42192b1bde14d5b9f6625726ed07bc87e5d2",
+        "id": "outfits/season_spring/claude/topper",
+        "batch": 27,
+        "category": "topper",
+        "characterId": "claude",
+        "rigId": "claude_season_spring",
+        "series": "season_spring",
+        "anchors": {
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          6,
+          14,
+          122,
+          108
+        ]
+      }
+    },
+    {
+      "runtime": {
+        "file": "ui5/outfits/season_spring/chibi/claude/rig.json",
+        "bytes": 3639,
+        "sha256": "188e3a25ecda72d1ac0e986858d458f365f9302fd990bbec73946ba8a31fb4a8",
+        "id": "outfits/season_spring/chibi/claude/rig",
+        "batch": 27,
+        "category": "rig",
+        "characterId": "claude",
+        "rigId": "claude_season_spring",
+        "series": "season_spring",
+        "anchors": {
+          "headTop": [
+            243,
+            81
+          ],
+          "faceCenter": [
+            292,
+            222
+          ],
+          "emoteLeft": [
+            138,
+            133
+          ],
+          "emoteRight": [
+            348,
+            133
+          ],
+          "propHand": [
+            200,
+            370
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "JSON",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_spring/chibi/claude/stand_3q.png",
+        "bytes": 223173,
+        "sha256": "6dde1a148298542922c37b90ac47e179488fdd27e01b8b980b430f4a11742de7"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_spring/chibi/claude/stand_3q.webp",
+        "bytes": 33828,
+        "sha256": "032a776dc5b380511397cf8ad0f0b37aaa360aeccc7e2159439507d4cc8fa663",
+        "id": "outfits/season_spring/chibi/claude/stand_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "claude",
+        "rigId": "claude_season_spring",
+        "series": "season_spring",
+        "pose": "stand_3q",
+        "anchors": {
+          "headTop": [
+            243,
+            81
+          ],
+          "faceCenter": [
+            292,
+            222
+          ],
+          "emoteLeft": [
+            138,
+            133
+          ],
+          "emoteRight": [
+            348,
+            133
+          ],
+          "propHand": [
+            200,
+            370
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          102,
+          81,
+          383,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_spring/chibi/claude/walk_3q.png",
+        "bytes": 235510,
+        "sha256": "d68238b5b7ea353e0c071b0977353565fbcba2559e16f9e440176d141e67886c"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_spring/chibi/claude/walk_3q.webp",
+        "bytes": 34736,
+        "sha256": "39742b953abeff1a5160fafb6c63dca325a3e4ad6659780d9b5f2ebd6c4b3052",
+        "id": "outfits/season_spring/chibi/claude/walk_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "claude",
+        "rigId": "claude_season_spring",
+        "series": "season_spring",
+        "pose": "walk_3q",
+        "anchors": {
+          "headTop": [
+            237,
+            81
+          ],
+          "faceCenter": [
+            288,
+            230
+          ],
+          "emoteLeft": [
+            129,
+            133
+          ],
+          "emoteRight": [
+            345,
+            133
+          ],
+          "propHand": [
+            344,
+            334
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          69,
+          81,
+          379,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_spring/chibi/claude/work_front.png",
+        "bytes": 227781,
+        "sha256": "7a266142e599d26d71d6b18b30d309e211b5ff8305267bb690d08d7805f7ed02"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_spring/chibi/claude/work_front.webp",
+        "bytes": 32802,
+        "sha256": "12ea7f513fa27fcaa9002b77093b1ad4ce5151b73fa4d02d52b4683a9cd1ef0e",
+        "id": "outfits/season_spring/chibi/claude/work_front",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "claude",
+        "rigId": "claude_season_spring",
+        "series": "season_spring",
+        "pose": "work_front",
+        "anchors": {
+          "headTop": [
+            250,
+            89
+          ],
+          "faceCenter": [
+            262,
+            248
+          ],
+          "emoteLeft": [
+            144,
+            141
+          ],
+          "emoteRight": [
+            356,
+            141
+          ],
+          "propHand": [
+            288,
+            310
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          105,
+          89,
+          386,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_spring/chibi/claude/rest_3q.png",
+        "bytes": 212773,
+        "sha256": "b5ffe88be626d50c30528d291e48d96c9f4b3ee963036932bda2a5de5aadecf2"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_spring/chibi/claude/rest_3q.webp",
+        "bytes": 31858,
+        "sha256": "59dfb8dbfd4a813f13ea06bac0a4c4aad09be26d734e78795240d9f83fbe7254",
+        "id": "outfits/season_spring/chibi/claude/rest_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "claude",
+        "rigId": "claude_season_spring",
+        "series": "season_spring",
+        "pose": "rest_3q",
+        "anchors": {
+          "headTop": [
+            238,
+            89
+          ],
+          "faceCenter": [
+            270,
+            240
+          ],
+          "emoteLeft": [
+            134,
+            141
+          ],
+          "emoteRight": [
+            342,
+            141
+          ],
+          "propHand": [
+            302,
+            332
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          94,
+          89,
+          371,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_spring/chibi/claude/back_3q.png",
+        "bytes": 207975,
+        "sha256": "fef647db2851dd26050abe8ee37887fe3311f9fcf0202fc55f3926cbd834d096"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_spring/chibi/claude/back_3q.webp",
+        "bytes": 33934,
+        "sha256": "eb13a769cff89240511ccc6964ef144deb924a934bcaf187b8a4cb9999d1d659",
+        "id": "outfits/season_spring/chibi/claude/back_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "claude",
+        "rigId": "claude_season_spring",
+        "series": "season_spring",
+        "pose": "back_3q",
+        "anchors": {
+          "headTop": [
+            228,
+            81
+          ],
+          "faceCenter": [
+            292,
+            224
+          ],
+          "emoteLeft": [
+            128,
+            133
+          ],
+          "emoteRight": [
+            328,
+            133
+          ],
+          "propHand": [
+            354,
+            254
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          97,
+          81,
+          367,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_spring/gpt_sol/portrait.png",
+        "bytes": 612486,
+        "sha256": "86e299f0c3ba7a1d7524c8a432fd80d01f5abc479aec8fed9f788f8a6cefd23c"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_spring/gpt_sol/portrait.webp",
+        "bytes": 111928,
+        "sha256": "9e554b4080c2fd09197f0437ed070851a9131b507b7907d7b6612c1be9fb572d",
+        "id": "outfits/season_spring/gpt_sol/portrait",
+        "batch": 27,
+        "category": "portrait",
+        "characterId": "gpt_sol",
+        "rigId": "gpt_sol_season_spring",
+        "series": "season_spring",
+        "anchors": {
+          "faceCenter": [
+            398,
+            212
+          ]
+        },
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          136,
+          44,
+          633,
+          1016
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_spring/gpt_sol/avatar.png",
+        "bytes": 94716,
+        "sha256": "d80e3e9b53ebdb2d6e0dcf82382f20715b22a89d181690e7c3769681087ed2b3"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_spring/gpt_sol/avatar.webp",
+        "bytes": 20572,
+        "sha256": "3162b082cc0b682e5d2257fcec1d9eab0d0427882ce7dd0a760540fb7254c50c",
+        "id": "outfits/season_spring/gpt_sol/avatar",
+        "batch": 27,
+        "category": "avatar",
+        "characterId": "gpt_sol",
+        "rigId": "gpt_sol_season_spring",
+        "series": "season_spring",
+        "anchors": {
+          "faceCenter": [
+            128,
+            128
+          ]
+        },
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          27,
+          16,
+          237,
+          252
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_spring/gpt_sol/topper.png",
+        "bytes": 15608,
+        "sha256": "b87508f37f3d650333ecbb2a96df695685b1ca90bfcba27b22183954e4120424"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_spring/gpt_sol/topper.webp",
+        "bytes": 4828,
+        "sha256": "f97c407f09fa7d293e41a3f17f398eb4f171aaa17c5545c234b3c1590d128ab6",
+        "id": "outfits/season_spring/gpt_sol/topper",
+        "batch": 27,
+        "category": "topper",
+        "characterId": "gpt_sol",
+        "rigId": "gpt_sol_season_spring",
+        "series": "season_spring",
+        "anchors": {
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          6,
+          28,
+          122,
+          108
+        ]
+      }
+    },
+    {
+      "runtime": {
+        "file": "ui5/outfits/season_spring/chibi/gpt_sol/rig.json",
+        "bytes": 3637,
+        "sha256": "c02e2c1b5b15158c9bc1589d50d9e4dccb8fe70258dcea6ae0ca68a77516cbad",
+        "id": "outfits/season_spring/chibi/gpt_sol/rig",
+        "batch": 27,
+        "category": "rig",
+        "characterId": "gpt_sol",
+        "rigId": "gpt_sol_season_spring",
+        "series": "season_spring",
+        "anchors": {
+          "headTop": [
+            251,
+            81
+          ],
+          "faceCenter": [
+            290,
+            254
+          ],
+          "emoteLeft": [
+            152,
+            133
+          ],
+          "emoteRight": [
+            350,
+            133
+          ],
+          "propHand": [
+            202,
+            376
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "JSON",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_spring/chibi/gpt_sol/stand_3q.png",
+        "bytes": 181927,
+        "sha256": "179d1934e37de133372d921711508160e890f59f4bb300ec929288461dc8fe92"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_spring/chibi/gpt_sol/stand_3q.webp",
+        "bytes": 34742,
+        "sha256": "6af9556fc0e4ba05cf4ecd0e6486358ef25344a11aadfd096b6c29c5c8122b83",
+        "id": "outfits/season_spring/chibi/gpt_sol/stand_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "gpt_sol",
+        "rigId": "gpt_sol_season_spring",
+        "series": "season_spring",
+        "pose": "stand_3q",
+        "anchors": {
+          "headTop": [
+            251,
+            81
+          ],
+          "faceCenter": [
+            290,
+            254
+          ],
+          "emoteLeft": [
+            152,
+            133
+          ],
+          "emoteRight": [
+            350,
+            133
+          ],
+          "propHand": [
+            202,
+            376
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          107,
+          81,
+          393,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_spring/chibi/gpt_sol/walk_3q.png",
+        "bytes": 199784,
+        "sha256": "db13602d63a96fe8260cfa78354856fe929bd6abc9f323de7e0bea5a788a3b46"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_spring/chibi/gpt_sol/walk_3q.webp",
+        "bytes": 35114,
+        "sha256": "7149b6f0b563bbae7de9138236ea2b1df052c944b61b3845209b04cdfa9c549a",
+        "id": "outfits/season_spring/chibi/gpt_sol/walk_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "gpt_sol",
+        "rigId": "gpt_sol_season_spring",
+        "series": "season_spring",
+        "pose": "walk_3q",
+        "anchors": {
+          "headTop": [
+            255,
+            81
+          ],
+          "faceCenter": [
+            298,
+            262
+          ],
+          "emoteLeft": [
+            153,
+            133
+          ],
+          "emoteRight": [
+            357,
+            133
+          ],
+          "propHand": [
+            340,
+            336
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          108,
+          81,
+          409,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_spring/chibi/gpt_sol/work_front.png",
+        "bytes": 191664,
+        "sha256": "e70cdc1e133066a4a5fba61c9071862e52c3896f88ddde5c94e6818924a20214"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_spring/chibi/gpt_sol/work_front.webp",
+        "bytes": 35850,
+        "sha256": "17f6fd471b5b724134c5b298dc5ab17259c7a068cebaffc73e49ca73668f02a1",
+        "id": "outfits/season_spring/chibi/gpt_sol/work_front",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "gpt_sol",
+        "rigId": "gpt_sol_season_spring",
+        "series": "season_spring",
+        "pose": "work_front",
+        "anchors": {
+          "headTop": [
+            256,
+            89
+          ],
+          "faceCenter": [
+            260,
+            274
+          ],
+          "emoteLeft": [
+            158,
+            141
+          ],
+          "emoteRight": [
+            354,
+            141
+          ],
+          "propHand": [
+            286,
+            342
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          112,
+          89,
+          400,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_spring/chibi/gpt_sol/rest_3q.png",
+        "bytes": 194649,
+        "sha256": "4bc326a44c6b0e4c67bf1f6b8953c87a627a95750c904f371477a5c35dd1aa90"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_spring/chibi/gpt_sol/rest_3q.webp",
+        "bytes": 35972,
+        "sha256": "f9ff1546ee37208a04c3b7a5b97f965b14b956b11b27e39308ef9adcd5b93c3d",
+        "id": "outfits/season_spring/chibi/gpt_sol/rest_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "gpt_sol",
+        "rigId": "gpt_sol_season_spring",
+        "series": "season_spring",
+        "pose": "rest_3q",
+        "anchors": {
+          "headTop": [
+            247,
+            89
+          ],
+          "faceCenter": [
+            282,
+            274
+          ],
+          "emoteLeft": [
+            148,
+            141
+          ],
+          "emoteRight": [
+            346,
+            141
+          ],
+          "propHand": [
+            316,
+            344
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          99,
+          89,
+          407,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_spring/chibi/gpt_sol/back_3q.png",
+        "bytes": 164349,
+        "sha256": "5a2c87584a47b4e1af53a6e4d3f1cfe5453bcf747e72a984c2e998152f59f4e8"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_spring/chibi/gpt_sol/back_3q.webp",
+        "bytes": 32436,
+        "sha256": "7a8c05c9ed5afcb2159a0a18b43ee455e0bcc40d95dbe8d2524eb42a987efe14",
+        "id": "outfits/season_spring/chibi/gpt_sol/back_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "gpt_sol",
+        "rigId": "gpt_sol_season_spring",
+        "series": "season_spring",
+        "pose": "back_3q",
+        "anchors": {
+          "headTop": [
+            259,
+            81
+          ],
+          "faceCenter": [
+            290,
+            242
+          ],
+          "emoteLeft": [
+            170,
+            133
+          ],
+          "emoteRight": [
+            348,
+            133
+          ],
+          "propHand": [
+            320,
+            362
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          125,
+          81,
+          383,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/gemini_neon/portrait.png",
+        "bytes": 969203,
+        "sha256": "c6fb646ee158504924e1b09d13df339fc8e01f26bf76453f87597e9a8247fab2"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/gemini_neon/portrait.webp",
+        "bytes": 123046,
+        "sha256": "11d99624630b618d1f7a1a42016b1fe557349ddfa2b0417bea0db165019b3a3b",
+        "id": "outfits/season_summer/gemini_neon/portrait",
+        "batch": 27,
+        "category": "portrait",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_season_summer",
+        "series": "season_summer",
+        "anchors": {
+          "faceCenter": [
+            428,
+            212
+          ]
+        },
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          40,
+          44,
+          728,
+          1016
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/gemini_neon/avatar.png",
+        "bytes": 102655,
+        "sha256": "d1b3ab1cc6829be0529e62e0f06cb1d0b8b9d5743ff52ebf77970fca34ee9760"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/gemini_neon/avatar.webp",
+        "bytes": 21980,
+        "sha256": "0caf5aba6940f4884b1dc355c0d79eee2f4f84e47dc66f357b7aa9cf869ed2a3",
+        "id": "outfits/season_summer/gemini_neon/avatar",
+        "batch": 27,
+        "category": "avatar",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_season_summer",
+        "series": "season_summer",
+        "anchors": {
+          "faceCenter": [
+            128,
+            128
+          ]
+        },
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          4,
+          17,
+          218,
+          252
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/gemini_neon/topper.png",
+        "bytes": 19468,
+        "sha256": "16f46883655c08e195cc8a112be37441984f4d040ed47bde3b94e5e9022ecd7a"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/gemini_neon/topper.webp",
+        "bytes": 4854,
+        "sha256": "d4219215aaf825dfe0e305e4ab06addf66475dcbe9b2e9e4a8a26cd538163285",
+        "id": "outfits/season_summer/gemini_neon/topper",
+        "batch": 27,
+        "category": "topper",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_season_summer",
+        "series": "season_summer",
+        "anchors": {
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          6,
+          17,
+          122,
+          108
+        ]
+      }
+    },
+    {
+      "runtime": {
+        "file": "ui5/outfits/season_summer/chibi/gemini_neon/rig.json",
+        "bytes": 3641,
+        "sha256": "d118be1565169052b0dfb491231c4bf8046166c8540e67b57d390ecff404dbfa",
+        "id": "outfits/season_summer/chibi/gemini_neon/rig",
+        "batch": 27,
+        "category": "rig",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_season_summer",
+        "series": "season_summer",
+        "anchors": {
+          "headTop": [
+            215,
+            81
+          ],
+          "faceCenter": [
+            300,
+            238
+          ],
+          "emoteLeft": [
+            97,
+            133
+          ],
+          "emoteRight": [
+            333,
+            133
+          ],
+          "propHand": [
+            210,
+            374
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "JSON",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/chibi/gemini_neon/stand_3q.png",
+        "bytes": 254214,
+        "sha256": "44a5dce0a1b547c3809812ab1f94d2d8e1ade20cd62a77e2deeaad0c18e9ea5c"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/chibi/gemini_neon/stand_3q.webp",
+        "bytes": 35974,
+        "sha256": "2f4c394cdd44781e7ebff6707ccf9f8b5fcd179fa3c9e305fe51c442332f18b9",
+        "id": "outfits/season_summer/chibi/gemini_neon/stand_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_season_summer",
+        "series": "season_summer",
+        "pose": "stand_3q",
+        "anchors": {
+          "headTop": [
+            215,
+            81
+          ],
+          "faceCenter": [
+            300,
+            238
+          ],
+          "emoteLeft": [
+            97,
+            133
+          ],
+          "emoteRight": [
+            333,
+            133
+          ],
+          "propHand": [
+            210,
+            374
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          55,
+          81,
+          397,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/chibi/gemini_neon/walk_3q.png",
+        "bytes": 267121,
+        "sha256": "7d03c0a65e9c8fec329194d3beec22f8a9225a1317fcd729e293a1c24d353c24"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/chibi/gemini_neon/walk_3q.webp",
+        "bytes": 35910,
+        "sha256": "5d6015f7276c9b689a0a42a60c653444c886a7abc8390fa1c8dbd6ca5bdf7663",
+        "id": "outfits/season_summer/chibi/gemini_neon/walk_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_season_summer",
+        "series": "season_summer",
+        "pose": "walk_3q",
+        "anchors": {
+          "headTop": [
+            204,
+            81
+          ],
+          "faceCenter": [
+            296,
+            240
+          ],
+          "emoteLeft": [
+            79,
+            133
+          ],
+          "emoteRight": [
+            329,
+            133
+          ],
+          "propHand": [
+            342,
+            314
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          24,
+          81,
+          364,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/chibi/gemini_neon/work_front.png",
+        "bytes": 270962,
+        "sha256": "25513295009f1843c8011120be3585e86c7accd7c04ecf683118893276a938aa"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/chibi/gemini_neon/work_front.webp",
+        "bytes": 35766,
+        "sha256": "3fbea8ee85a4d80ebff7aab511ed7090c6bbf5fde3c9a9f30c6320474d2725b5",
+        "id": "outfits/season_summer/chibi/gemini_neon/work_front",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_season_summer",
+        "series": "season_summer",
+        "pose": "work_front",
+        "anchors": {
+          "headTop": [
+            226,
+            89
+          ],
+          "faceCenter": [
+            280,
+            264
+          ],
+          "emoteLeft": [
+            104,
+            141
+          ],
+          "emoteRight": [
+            348,
+            141
+          ],
+          "propHand": [
+            298,
+            324
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          60,
+          89,
+          396,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/chibi/gemini_neon/rest_3q.png",
+        "bytes": 282427,
+        "sha256": "c78b3161a5002f1b3674e45258323f6cbe58a499ffe1746e8ba8e52c304ff1f7"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/chibi/gemini_neon/rest_3q.webp",
+        "bytes": 35778,
+        "sha256": "d7ec8ced7f21bf62c8006156ad55d818f164bbc05d527e03d2a055961872edce",
+        "id": "outfits/season_summer/chibi/gemini_neon/rest_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_season_summer",
+        "series": "season_summer",
+        "pose": "rest_3q",
+        "anchors": {
+          "headTop": [
+            208,
+            89
+          ],
+          "faceCenter": [
+            290,
+            262
+          ],
+          "emoteLeft": [
+            85,
+            141
+          ],
+          "emoteRight": [
+            331,
+            141
+          ],
+          "propHand": [
+            328,
+            356
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          38,
+          89,
+          414,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/chibi/gemini_neon/back_3q.png",
+        "bytes": 246398,
+        "sha256": "fe753e00a19b35c07c2b43f2e4bf06bca543f43e1b6caefb3eba5c8b0c319552"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/chibi/gemini_neon/back_3q.webp",
+        "bytes": 35958,
+        "sha256": "648b2116271615662b0fe99e2afaa565cbb178f9aa56500652f212961c5ce507",
+        "id": "outfits/season_summer/chibi/gemini_neon/back_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_season_summer",
+        "series": "season_summer",
+        "pose": "back_3q",
+        "anchors": {
+          "headTop": [
+            294,
+            81
+          ],
+          "faceCenter": [
+            292,
+            240
+          ],
+          "emoteLeft": [
+            181,
+            133
+          ],
+          "emoteRight": [
+            407,
+            133
+          ],
+          "propHand": [
+            326,
+            364
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          121,
+          81,
+          451,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/bluewhale_flash/portrait.png",
+        "bytes": 626884,
+        "sha256": "71dfc4d02d10533ab5bbce28e0e6d938259b561441d1d68fb179ce53d62c740e"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/bluewhale_flash/portrait.webp",
+        "bytes": 112312,
+        "sha256": "6b0401330a7e1137724f34eb2f9c333e2a4d282a43a472a6a51bb8339d625a7b",
+        "id": "outfits/season_summer/bluewhale_flash/portrait",
+        "batch": 27,
+        "category": "portrait",
+        "characterId": "bluewhale_flash",
+        "rigId": "bluewhale_flash_season_summer",
+        "series": "season_summer",
+        "anchors": {
+          "faceCenter": [
+            398,
+            196
+          ]
+        },
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          142,
+          45,
+          626,
+          1016
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/bluewhale_flash/avatar.png",
+        "bytes": 114057,
+        "sha256": "e3b0db440a97dbb3a8eb21e150f3401524d80c779bb836ff761283effe29b346"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/bluewhale_flash/avatar.webp",
+        "bytes": 21194,
+        "sha256": "88b2b005f85a421dd453ac5a78d79d95dc70309efddef796750e9f109688bd9b",
+        "id": "outfits/season_summer/bluewhale_flash/avatar",
+        "batch": 27,
+        "category": "avatar",
+        "characterId": "bluewhale_flash",
+        "rigId": "bluewhale_flash_season_summer",
+        "series": "season_summer",
+        "anchors": {
+          "faceCenter": [
+            128,
+            128
+          ]
+        },
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          24,
+          17,
+          246,
+          252
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/bluewhale_flash/topper.png",
+        "bytes": 15976,
+        "sha256": "d8b2c3f2920b14516d66540b8cf81d231618c78bc1bf351d8786bd5d94710da4"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/bluewhale_flash/topper.webp",
+        "bytes": 4584,
+        "sha256": "44c3a1765cd693bd33fcd0b46a71a50e16f2df36edfd0066c3c56b917ba6548d",
+        "id": "outfits/season_summer/bluewhale_flash/topper",
+        "batch": 27,
+        "category": "topper",
+        "characterId": "bluewhale_flash",
+        "rigId": "bluewhale_flash_season_summer",
+        "series": "season_summer",
+        "anchors": {
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          6,
+          26,
+          122,
+          108
+        ]
+      }
+    },
+    {
+      "runtime": {
+        "file": "ui5/outfits/season_summer/chibi/bluewhale_flash/rig.json",
+        "bytes": 3645,
+        "sha256": "20588ce1d4bf400a2dd477ddfd94349f4f80d7aa411d4c2182ecb3315a6f94bc",
+        "id": "outfits/season_summer/chibi/bluewhale_flash/rig",
+        "batch": 27,
+        "category": "rig",
+        "characterId": "bluewhale_flash",
+        "rigId": "bluewhale_flash_season_summer",
+        "series": "season_summer",
+        "anchors": {
+          "headTop": [
+            237,
+            81
+          ],
+          "faceCenter": [
+            294,
+            232
+          ],
+          "emoteLeft": [
+            119,
+            133
+          ],
+          "emoteRight": [
+            355,
+            133
+          ],
+          "propHand": [
+            202,
+            362
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "JSON",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/chibi/bluewhale_flash/stand_3q.png",
+        "bytes": 236640,
+        "sha256": "0d21b6081ee3851ba68d4cd81bfa922165ce7c0ed4d90df428c946c7c788e3d4"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/chibi/bluewhale_flash/stand_3q.webp",
+        "bytes": 35502,
+        "sha256": "bd68aee18dd0caa3db9f4f586f201cf273e38a38b81af63fbb8db20bcec255cb",
+        "id": "outfits/season_summer/chibi/bluewhale_flash/stand_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "bluewhale_flash",
+        "rigId": "bluewhale_flash_season_summer",
+        "series": "season_summer",
+        "pose": "stand_3q",
+        "anchors": {
+          "headTop": [
+            237,
+            81
+          ],
+          "faceCenter": [
+            294,
+            232
+          ],
+          "emoteLeft": [
+            119,
+            133
+          ],
+          "emoteRight": [
+            355,
+            133
+          ],
+          "propHand": [
+            202,
+            362
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          74,
+          81,
+          390,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/chibi/bluewhale_flash/walk_3q.png",
+        "bytes": 244411,
+        "sha256": "86af9abedff5a2471c99d3d73651f75a97d9e24740248dc9d7b3996cb8e2206c"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/chibi/bluewhale_flash/walk_3q.webp",
+        "bytes": 33662,
+        "sha256": "0164b64e0dc3a98f88565bed9f69e5aec855a5d778091818b941530014b5a168",
+        "id": "outfits/season_summer/chibi/bluewhale_flash/walk_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "bluewhale_flash",
+        "rigId": "bluewhale_flash_season_summer",
+        "series": "season_summer",
+        "pose": "walk_3q",
+        "anchors": {
+          "headTop": [
+            242,
+            81
+          ],
+          "faceCenter": [
+            298,
+            234
+          ],
+          "emoteLeft": [
+            125,
+            133
+          ],
+          "emoteRight": [
+            359,
+            133
+          ],
+          "propHand": [
+            350,
+            308
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          81,
+          81,
+          396,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/chibi/bluewhale_flash/work_front.png",
+        "bytes": 222029,
+        "sha256": "77429fe9475ee51f7dcdaf20700ef2577dbf26a0babdba6aba5142c9bc398779"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/chibi/bluewhale_flash/work_front.webp",
+        "bytes": 33402,
+        "sha256": "8e307601019fa6e466ee0979b5dc1f23559789a5a40c27c840c2099a641cc8af",
+        "id": "outfits/season_summer/chibi/bluewhale_flash/work_front",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "bluewhale_flash",
+        "rigId": "bluewhale_flash_season_summer",
+        "series": "season_summer",
+        "pose": "work_front",
+        "anchors": {
+          "headTop": [
+            262,
+            89
+          ],
+          "faceCenter": [
+            258,
+            246
+          ],
+          "emoteLeft": [
+            151,
+            141
+          ],
+          "emoteRight": [
+            373,
+            141
+          ],
+          "propHand": [
+            284,
+            328
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          116,
+          89,
+          412,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/chibi/bluewhale_flash/rest_3q.png",
+        "bytes": 220890,
+        "sha256": "47727038f3dce0b7b78c6a58072f5e5ec5cca30e5c9628fb2ad3b3f3fd255d97"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/chibi/bluewhale_flash/rest_3q.webp",
+        "bytes": 34072,
+        "sha256": "d1fe17060dc18b5da62357319d3eec2929d58e6be07aadb0c0d3af1e684808ab",
+        "id": "outfits/season_summer/chibi/bluewhale_flash/rest_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "bluewhale_flash",
+        "rigId": "bluewhale_flash_season_summer",
+        "series": "season_summer",
+        "pose": "rest_3q",
+        "anchors": {
+          "headTop": [
+            251,
+            89
+          ],
+          "faceCenter": [
+            268,
+            240
+          ],
+          "emoteLeft": [
+            145,
+            141
+          ],
+          "emoteRight": [
+            357,
+            141
+          ],
+          "propHand": [
+            310,
+            330
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          113,
+          89,
+          396,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/chibi/bluewhale_flash/back_3q.png",
+        "bytes": 203721,
+        "sha256": "9ac81f25b62a9a0b0f2f357bb100cc5d91c272f9b106a60051df51fd02377e81"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/chibi/bluewhale_flash/back_3q.webp",
+        "bytes": 33376,
+        "sha256": "a866332b5ac10e992f46174af55aa5ee431b5ecb80f3c81d73961f4ea993cdc7",
+        "id": "outfits/season_summer/chibi/bluewhale_flash/back_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "bluewhale_flash",
+        "rigId": "bluewhale_flash_season_summer",
+        "series": "season_summer",
+        "pose": "back_3q",
+        "anchors": {
+          "headTop": [
+            234,
+            81
+          ],
+          "faceCenter": [
+            306,
+            230
+          ],
+          "emoteLeft": [
+            136,
+            133
+          ],
+          "emoteRight": [
+            332,
+            133
+          ],
+          "propHand": [
+            326,
+            352
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          100,
+          81,
+          361,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_autumn/claude_opus/portrait.png",
+        "bytes": 657484,
+        "sha256": "fcac3a18d5dba353e0e312d921140b3e6a51e74c28c01a90af57594cae33b9c7"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_autumn/claude_opus/portrait.webp",
+        "bytes": 102634,
+        "sha256": "e6f828eedfb392ff3949ee5ec707dc06f1f3b634ad67a7924d8c424bbf6cf51d",
+        "id": "outfits/season_autumn/claude_opus/portrait",
+        "batch": 27,
+        "category": "portrait",
+        "characterId": "claude_opus",
+        "rigId": "claude_opus_season_autumn",
+        "series": "season_autumn",
+        "anchors": {
+          "faceCenter": [
+            386,
+            188
+          ]
+        },
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          136,
+          44,
+          631,
+          1016
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_autumn/claude_opus/avatar.png",
+        "bytes": 77870,
+        "sha256": "7b42ae61da87bed948a0971db26b278dc3cea6173f5bed312feeecf3b095bc2a"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_autumn/claude_opus/avatar.webp",
+        "bytes": 20880,
+        "sha256": "51410548f8edde8443c7d7c2e716dfbf0ecace9c697b49a3ba9c3c220a304689",
+        "id": "outfits/season_autumn/claude_opus/avatar",
+        "batch": 27,
+        "category": "avatar",
+        "characterId": "claude_opus",
+        "rigId": "claude_opus_season_autumn",
+        "series": "season_autumn",
+        "anchors": {
+          "faceCenter": [
+            128,
+            128
+          ]
+        },
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          19,
+          18,
+          211,
+          252
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_autumn/claude_opus/topper.png",
+        "bytes": 17242,
+        "sha256": "c0edc79c7cc50381005287e1d93ebb2cad0aeb5b944e29370cd027d5b08b9c08"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_autumn/claude_opus/topper.webp",
+        "bytes": 4820,
+        "sha256": "1e358336e6f675a448cb4e040de84b4953716b0a9f1ae263725d34a06e57e4a3",
+        "id": "outfits/season_autumn/claude_opus/topper",
+        "batch": 27,
+        "category": "topper",
+        "characterId": "claude_opus",
+        "rigId": "claude_opus_season_autumn",
+        "series": "season_autumn",
+        "anchors": {
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          6,
+          11,
+          122,
+          108
+        ]
+      }
+    },
+    {
+      "runtime": {
+        "file": "ui5/outfits/season_autumn/chibi/claude_opus/rig.json",
+        "bytes": 3640,
+        "sha256": "dafbcad54ca158fdc2e762e05473f4e6ff3ede10e6110c5fb8dafbc14b7f3957",
+        "id": "outfits/season_autumn/chibi/claude_opus/rig",
+        "batch": 27,
+        "category": "rig",
+        "characterId": "claude_opus",
+        "rigId": "claude_opus_season_autumn",
+        "series": "season_autumn",
+        "anchors": {
+          "headTop": [
+            227,
+            81
+          ],
+          "faceCenter": [
+            292,
+            240
+          ],
+          "emoteLeft": [
+            143,
+            133
+          ],
+          "emoteRight": [
+            311,
+            133
+          ],
+          "propHand": [
+            198,
+            374
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "JSON",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_autumn/chibi/claude_opus/stand_3q.png",
+        "bytes": 152158,
+        "sha256": "ec9b669ecde60fc073c94685622bd9ef73434237f29f9d668d08257e1bb83391"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_autumn/chibi/claude_opus/stand_3q.webp",
+        "bytes": 32440,
+        "sha256": "97c559f121b515a5f1d3e369f7622f969a9a79bdad6b6e3bf2aa98d3f836ee73",
+        "id": "outfits/season_autumn/chibi/claude_opus/stand_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "claude_opus",
+        "rigId": "claude_opus_season_autumn",
+        "series": "season_autumn",
+        "pose": "stand_3q",
+        "anchors": {
+          "headTop": [
+            227,
+            81
+          ],
+          "faceCenter": [
+            292,
+            240
+          ],
+          "emoteLeft": [
+            143,
+            133
+          ],
+          "emoteRight": [
+            311,
+            133
+          ],
+          "propHand": [
+            198,
+            374
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          117,
+          81,
+          344,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_autumn/chibi/claude_opus/walk_3q.png",
+        "bytes": 167341,
+        "sha256": "b832a41d6f3b8c5284a43413c15f96ffbbb2539d5cc682c4c2fb9e19f58a0713"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_autumn/chibi/claude_opus/walk_3q.webp",
+        "bytes": 35748,
+        "sha256": "e56f77f1691b40e25dabb77b85c51fbf67b6738df190fad8e3dca0e5b56dabd7",
+        "id": "outfits/season_autumn/chibi/claude_opus/walk_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "claude_opus",
+        "rigId": "claude_opus_season_autumn",
+        "series": "season_autumn",
+        "pose": "walk_3q",
+        "anchors": {
+          "headTop": [
+            224,
+            81
+          ],
+          "faceCenter": [
+            290,
+            244
+          ],
+          "emoteLeft": [
+            141,
+            133
+          ],
+          "emoteRight": [
+            307,
+            133
+          ],
+          "propHand": [
+            340,
+            330
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          113,
+          81,
+          368,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_autumn/chibi/claude_opus/work_front.png",
+        "bytes": 164278,
+        "sha256": "fb09b94476646fe987205fd3cd8775dd603283a4166f9bc6360fa41f64e29919"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_autumn/chibi/claude_opus/work_front.webp",
+        "bytes": 31912,
+        "sha256": "356e996a59ba214e2c53ed5614e01c8505002402296cdb1335afc18c75f8cf25",
+        "id": "outfits/season_autumn/chibi/claude_opus/work_front",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "claude_opus",
+        "rigId": "claude_opus_season_autumn",
+        "series": "season_autumn",
+        "pose": "work_front",
+        "anchors": {
+          "headTop": [
+            236,
+            89
+          ],
+          "faceCenter": [
+            258,
+            262
+          ],
+          "emoteLeft": [
+            151,
+            141
+          ],
+          "emoteRight": [
+            321,
+            141
+          ],
+          "propHand": [
+            280,
+            348
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          117,
+          89,
+          363,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_autumn/chibi/claude_opus/rest_3q.png",
+        "bytes": 171219,
+        "sha256": "072c164a8ed0623b46a3c654d7e91ddfb536454c51864fc309dea69198d710ee"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_autumn/chibi/claude_opus/rest_3q.webp",
+        "bytes": 32168,
+        "sha256": "0d8f452ce10b4f3fd2c4770fc4246bae30e8303be4b4677f4397127d1d64bce7",
+        "id": "outfits/season_autumn/chibi/claude_opus/rest_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "claude_opus",
+        "rigId": "claude_opus_season_autumn",
+        "series": "season_autumn",
+        "pose": "rest_3q",
+        "anchors": {
+          "headTop": [
+            205,
+            89
+          ],
+          "faceCenter": [
+            266,
+            262
+          ],
+          "emoteLeft": [
+            113,
+            141
+          ],
+          "emoteRight": [
+            297,
+            141
+          ],
+          "propHand": [
+            258,
+            348
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          81,
+          89,
+          361,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_autumn/chibi/claude_opus/back_3q.png",
+        "bytes": 142309,
+        "sha256": "37114bb18e5e8ee8995c5f72160bf45eceab5fa2cf05ac50fb3ce070e83c63c6"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_autumn/chibi/claude_opus/back_3q.webp",
+        "bytes": 29744,
+        "sha256": "7baa56326cc727bd6fd1a55247e8656a1e400d7a7692b0d4908f18e80ec4e40f",
+        "id": "outfits/season_autumn/chibi/claude_opus/back_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "claude_opus",
+        "rigId": "claude_opus_season_autumn",
+        "series": "season_autumn",
+        "pose": "back_3q",
+        "anchors": {
+          "headTop": [
+            238,
+            81
+          ],
+          "faceCenter": [
+            288,
+            234
+          ],
+          "emoteLeft": [
+            165,
+            133
+          ],
+          "emoteRight": [
+            311,
+            133
+          ],
+          "propHand": [
+            320,
+            366
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          148,
+          81,
+          341,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_autumn/kimi/portrait.png",
+        "bytes": 1184263,
+        "sha256": "55721813f7f56c49124ce4bfa507cd503c16fadb0d6ff7cfc2265f4d4f210e93"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_autumn/kimi/portrait.webp",
+        "bytes": 116198,
+        "sha256": "ac87817ab35486e5666a5632ed542a89750aff4a6dd0764720bc65e5461d5274",
+        "id": "outfits/season_autumn/kimi/portrait",
+        "batch": 27,
+        "category": "portrait",
+        "characterId": "kimi",
+        "rigId": "kimi_season_autumn",
+        "series": "season_autumn",
+        "anchors": {
+          "faceCenter": [
+            380,
+            292
+          ]
+        },
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          50,
+          44,
+          719,
+          1016
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_autumn/kimi/avatar.png",
+        "bytes": 104427,
+        "sha256": "7441baab69f0a9b242388aa361f86520de679f47cc479d59cdd6994f1693be34"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_autumn/kimi/avatar.webp",
+        "bytes": 21142,
+        "sha256": "423c32b63026ed9b1fda7d614a591973e320b9ac854a1c3d1d7879399b690add",
+        "id": "outfits/season_autumn/kimi/avatar",
+        "batch": 27,
+        "category": "avatar",
+        "characterId": "kimi",
+        "rigId": "kimi_season_autumn",
+        "series": "season_autumn",
+        "anchors": {
+          "faceCenter": [
+            128,
+            128
+          ]
+        },
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          13,
+          11,
+          240,
+          252
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_autumn/kimi/topper.png",
+        "bytes": 17731,
+        "sha256": "4b7129c4dd5950c5c480ce21d4fbd2e5455f3af7c09e1d38e8202cebf3d09247"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_autumn/kimi/topper.webp",
+        "bytes": 4538,
+        "sha256": "06c27e579ffa0178fa80c0a583c9242b3bde9e8df6d80a3c4727b70db91b6345",
+        "id": "outfits/season_autumn/kimi/topper",
+        "batch": 27,
+        "category": "topper",
+        "characterId": "kimi",
+        "rigId": "kimi_season_autumn",
+        "series": "season_autumn",
+        "anchors": {
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          8,
+          8,
+          121,
+          108
+        ]
+      }
+    },
+    {
+      "runtime": {
+        "file": "ui5/outfits/season_autumn/chibi/kimi/rig.json",
+        "bytes": 3635,
+        "sha256": "0468af924e164a574bd90c5c814709dd10ca7ec5281504cd5e4e8991d38baf9d",
+        "id": "outfits/season_autumn/chibi/kimi/rig",
+        "batch": 27,
+        "category": "rig",
+        "characterId": "kimi",
+        "rigId": "kimi_season_autumn",
+        "series": "season_autumn",
+        "anchors": {
+          "headTop": [
+            248,
+            81
+          ],
+          "faceCenter": [
+            280,
+            234
+          ],
+          "emoteLeft": [
+            160,
+            133
+          ],
+          "emoteRight": [
+            336,
+            133
+          ],
+          "propHand": [
+            216,
+            352
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "JSON",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_autumn/chibi/kimi/stand_3q.png",
+        "bytes": 197729,
+        "sha256": "af8cf88e1fe093733d51a0aa6359159267685a992a4f82e5d5249a60144ba68d"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_autumn/chibi/kimi/stand_3q.webp",
+        "bytes": 33026,
+        "sha256": "c45d7cbe35c4547d3dca86e1104178d0feb07ac50d847c1a889e769aa8164b2e",
+        "id": "outfits/season_autumn/chibi/kimi/stand_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "kimi",
+        "rigId": "kimi_season_autumn",
+        "series": "season_autumn",
+        "pose": "stand_3q",
+        "anchors": {
+          "headTop": [
+            248,
+            81
+          ],
+          "faceCenter": [
+            280,
+            234
+          ],
+          "emoteLeft": [
+            160,
+            133
+          ],
+          "emoteRight": [
+            336,
+            133
+          ],
+          "propHand": [
+            216,
+            352
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          119,
+          81,
+          369,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_autumn/chibi/kimi/walk_3q.png",
+        "bytes": 193696,
+        "sha256": "e25a522706338db6076136bea197f1812f92cb1201b095966ce4b0a66aa5e6a7"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_autumn/chibi/kimi/walk_3q.webp",
+        "bytes": 33450,
+        "sha256": "66097d4aae1224905a209dfa0089e8d426329bd98ed9bba04905955be95498e6",
+        "id": "outfits/season_autumn/chibi/kimi/walk_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "kimi",
+        "rigId": "kimi_season_autumn",
+        "series": "season_autumn",
+        "pose": "walk_3q",
+        "anchors": {
+          "headTop": [
+            245,
+            81
+          ],
+          "faceCenter": [
+            280,
+            238
+          ],
+          "emoteLeft": [
+            155,
+            133
+          ],
+          "emoteRight": [
+            335,
+            133
+          ],
+          "propHand": [
+            332,
+            312
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          91,
+          81,
+          363,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_autumn/chibi/kimi/work_front.png",
+        "bytes": 213852,
+        "sha256": "017c93fd037eef8d7ce05872ab8d5df8fa2d9b879a0ae1ca9540101aebb6d42e"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_autumn/chibi/kimi/work_front.webp",
+        "bytes": 32874,
+        "sha256": "f421e56c581d810c34b84d25b21c237413f7019b81de9cb9c4a0d711f4343cb6",
+        "id": "outfits/season_autumn/chibi/kimi/work_front",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "kimi",
+        "rigId": "kimi_season_autumn",
+        "series": "season_autumn",
+        "pose": "work_front",
+        "anchors": {
+          "headTop": [
+            254,
+            89
+          ],
+          "faceCenter": [
+            258,
+            256
+          ],
+          "emoteLeft": [
+            164,
+            141
+          ],
+          "emoteRight": [
+            344,
+            141
+          ],
+          "propHand": [
+            286,
+            326
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          117,
+          89,
+          385,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_autumn/chibi/kimi/rest_3q.png",
+        "bytes": 217908,
+        "sha256": "645d9b0062ee6627bd17e73167baea42c5a5b86806e0a66b8a3ba2b5fe10977c"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_autumn/chibi/kimi/rest_3q.webp",
+        "bytes": 35594,
+        "sha256": "450d2d17ef75472191c64426776d1b48da51275d93071a5085bcf5da4cfcd6a1",
+        "id": "outfits/season_autumn/chibi/kimi/rest_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "kimi",
+        "rigId": "kimi_season_autumn",
+        "series": "season_autumn",
+        "pose": "rest_3q",
+        "anchors": {
+          "headTop": [
+            250,
+            89
+          ],
+          "faceCenter": [
+            278,
+            246
+          ],
+          "emoteLeft": [
+            154,
+            141
+          ],
+          "emoteRight": [
+            346,
+            141
+          ],
+          "propHand": [
+            302,
+            330
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          97,
+          89,
+          389,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_autumn/chibi/kimi/back_3q.png",
+        "bytes": 176873,
+        "sha256": "073a534e1c01d6573b377153011a3d976a10f7c34f615549e4b01336701db0cc"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_autumn/chibi/kimi/back_3q.webp",
+        "bytes": 30110,
+        "sha256": "39634e3dba8d9348c9387ad17de00a752d176788242cc9a8068c0bb339cbef8f",
+        "id": "outfits/season_autumn/chibi/kimi/back_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "kimi",
+        "rigId": "kimi_season_autumn",
+        "series": "season_autumn",
+        "pose": "back_3q",
+        "anchors": {
+          "headTop": [
+            252,
+            81
+          ],
+          "faceCenter": [
+            304,
+            238
+          ],
+          "emoteLeft": [
+            163,
+            133
+          ],
+          "emoteRight": [
+            341,
+            133
+          ],
+          "propHand": [
+            362,
+            262
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          124,
+          81,
+          380,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_winter/minimax/portrait.png",
+        "bytes": 1097557,
+        "sha256": "2ae32ef2dc389e9476130c70120ecfd69ee3aca3854b67973c8f0f0a27688947"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_winter/minimax/portrait.webp",
+        "bytes": 112198,
+        "sha256": "32b729ac12aadaf4adf2d0ec780757476a244d22f0b7028732815b4c74c84ca9",
+        "id": "outfits/season_winter/minimax/portrait",
+        "batch": 27,
+        "category": "portrait",
+        "characterId": "minimax",
+        "rigId": "minimax_season_winter",
+        "series": "season_winter",
+        "anchors": {
+          "faceCenter": [
+            372,
+            256
+          ]
+        },
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          43,
+          44,
+          725,
+          1016
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_winter/minimax/avatar.png",
+        "bytes": 104159,
+        "sha256": "6e31f212f4fb45d2c3dfd15938527382eb052e5eefa5a4069c280f87feb18e82"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_winter/minimax/avatar.webp",
+        "bytes": 20448,
+        "sha256": "53aa9383f56f8bd50bd860094108ec4fd99deae8d84a877af7eefbd9a745065f",
+        "id": "outfits/season_winter/minimax/avatar",
+        "batch": 27,
+        "category": "avatar",
+        "characterId": "minimax",
+        "rigId": "minimax_season_winter",
+        "series": "season_winter",
+        "anchors": {
+          "faceCenter": [
+            128,
+            128
+          ]
+        },
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          8,
+          20,
+          228,
+          252
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_winter/minimax/topper.png",
+        "bytes": 18829,
+        "sha256": "3dbb048c694c729af2fdf94f5496697725e4a3805c43821b55c04fac3517ff01"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_winter/minimax/topper.webp",
+        "bytes": 4714,
+        "sha256": "4a40c08a0477577f6158e9015747c08807a8fdaa717750a0c18b5d5148485f19",
+        "id": "outfits/season_winter/minimax/topper",
+        "batch": 27,
+        "category": "topper",
+        "characterId": "minimax",
+        "rigId": "minimax_season_winter",
+        "series": "season_winter",
+        "anchors": {
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          8,
+          8,
+          121,
+          108
+        ]
+      }
+    },
+    {
+      "runtime": {
+        "file": "ui5/outfits/season_winter/chibi/minimax/rig.json",
+        "bytes": 3637,
+        "sha256": "8227d39a64f1d4c3a1737aced36fa6ce6b9fb735e567010cdacba9c9dfa49d48",
+        "id": "outfits/season_winter/chibi/minimax/rig",
+        "batch": 27,
+        "category": "rig",
+        "characterId": "minimax",
+        "rigId": "minimax_season_winter",
+        "series": "season_winter",
+        "anchors": {
+          "headTop": [
+            229,
+            81
+          ],
+          "faceCenter": [
+            282,
+            228
+          ],
+          "emoteLeft": [
+            136,
+            133
+          ],
+          "emoteRight": [
+            322,
+            133
+          ],
+          "propHand": [
+            192,
+            364
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "JSON",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_winter/chibi/minimax/stand_3q.png",
+        "bytes": 196059,
+        "sha256": "99f8a00d2c069454f6e1aeb30b2e61d1cd84c4515dc5af7d735082d84e2c30fd"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_winter/chibi/minimax/stand_3q.webp",
+        "bytes": 34912,
+        "sha256": "c816e1e05b5a57bb1e47f8c17e707568404a8c5a746a6b30f703f50a0dfc0a62",
+        "id": "outfits/season_winter/chibi/minimax/stand_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "minimax",
+        "rigId": "minimax_season_winter",
+        "series": "season_winter",
+        "pose": "stand_3q",
+        "anchors": {
+          "headTop": [
+            229,
+            81
+          ],
+          "faceCenter": [
+            282,
+            228
+          ],
+          "emoteLeft": [
+            136,
+            133
+          ],
+          "emoteRight": [
+            322,
+            133
+          ],
+          "propHand": [
+            192,
+            364
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          116,
+          81,
+          363,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_winter/chibi/minimax/walk_3q.png",
+        "bytes": 198384,
+        "sha256": "5067139bdd58a5fb70e02c4f8623c4ac7a4092854d3755bf9c4f90209d9af924"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_winter/chibi/minimax/walk_3q.webp",
+        "bytes": 34324,
+        "sha256": "a96da8efd2aba6eef47a27595ef52a67450a47583bd2197f663a584ac7e5cf0a",
+        "id": "outfits/season_winter/chibi/minimax/walk_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "minimax",
+        "rigId": "minimax_season_winter",
+        "series": "season_winter",
+        "pose": "walk_3q",
+        "anchors": {
+          "headTop": [
+            218,
+            81
+          ],
+          "faceCenter": [
+            280,
+            228
+          ],
+          "emoteLeft": [
+            125,
+            133
+          ],
+          "emoteRight": [
+            311,
+            133
+          ],
+          "propHand": [
+            328,
+            304
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          90,
+          81,
+          373,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_winter/chibi/minimax/work_front.png",
+        "bytes": 191058,
+        "sha256": "e2b89eceba9397f8e2ef5d5c58c1ffc848ee91ebeabdd8fcfef272d26067ecfa"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_winter/chibi/minimax/work_front.webp",
+        "bytes": 31808,
+        "sha256": "b848a77ceb0e7604c778ae39d9d3612ddc9896c75b931faa4ea9fe396a008130",
+        "id": "outfits/season_winter/chibi/minimax/work_front",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "minimax",
+        "rigId": "minimax_season_winter",
+        "series": "season_winter",
+        "pose": "work_front",
+        "anchors": {
+          "headTop": [
+            243,
+            89
+          ],
+          "faceCenter": [
+            264,
+            262
+          ],
+          "emoteLeft": [
+            149,
+            141
+          ],
+          "emoteRight": [
+            337,
+            141
+          ],
+          "propHand": [
+            288,
+            324
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          125,
+          89,
+          376,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_winter/chibi/minimax/rest_3q.png",
+        "bytes": 197059,
+        "sha256": "4069fd97b0f8ffdd849899d8d7d9bff12b296e99e5273dee9a968edd73e705da"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_winter/chibi/minimax/rest_3q.webp",
+        "bytes": 34258,
+        "sha256": "5221eb630d25d0a61c45cf73ac76c16f2d78052b7be6bf1c00f44cb8be25cdbc",
+        "id": "outfits/season_winter/chibi/minimax/rest_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "minimax",
+        "rigId": "minimax_season_winter",
+        "series": "season_winter",
+        "pose": "rest_3q",
+        "anchors": {
+          "headTop": [
+            224,
+            89
+          ],
+          "faceCenter": [
+            270,
+            248
+          ],
+          "emoteLeft": [
+            126,
+            141
+          ],
+          "emoteRight": [
+            322,
+            141
+          ],
+          "propHand": [
+            298,
+            330
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          105,
+          89,
+          363,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_winter/chibi/minimax/back_3q.png",
+        "bytes": 186571,
+        "sha256": "a7b4c08753398902efcf543189a9f1fea3b602862b7e8a36a6baf3fc803539a0"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_winter/chibi/minimax/back_3q.webp",
+        "bytes": 30628,
+        "sha256": "599187428c14b6846ccfaf5eb919278e531f4824019438b8b554f4c433574205",
+        "id": "outfits/season_winter/chibi/minimax/back_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "minimax",
+        "rigId": "minimax_season_winter",
+        "series": "season_winter",
+        "pose": "back_3q",
+        "anchors": {
+          "headTop": [
+            240,
+            81
+          ],
+          "faceCenter": [
+            296,
+            228
+          ],
+          "emoteLeft": [
+            158,
+            133
+          ],
+          "emoteRight": [
+            322,
+            133
+          ],
+          "propHand": [
+            368,
+            278
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          119,
+          81,
+          390,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_winter/seedance/portrait.png",
+        "bytes": 1056113,
+        "sha256": "9bda4ceb40b4e4f4015836cf31c56efe851f2ada938d19d58520e492cf3ebc0b"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_winter/seedance/portrait.webp",
+        "bytes": 121978,
+        "sha256": "1df68e8d61d07c08ca9d712f4c5ed182bd76a904564140cb9142ef4dacc7b037",
+        "id": "outfits/season_winter/seedance/portrait",
+        "batch": 27,
+        "category": "portrait",
+        "characterId": "seedance",
+        "rigId": "seedance_season_winter",
+        "series": "season_winter",
+        "anchors": {
+          "faceCenter": [
+            384,
+            252
+          ]
+        },
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          69,
+          44,
+          699,
+          1016
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_winter/seedance/avatar.png",
+        "bytes": 116912,
+        "sha256": "ecaa6ac24c7d8f885bb18827ddaa159a010531386097d661b89667d75d456760"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_winter/seedance/avatar.webp",
+        "bytes": 21520,
+        "sha256": "1e3df88d7e3d842094bede0192751d68a7195db6c9c1304cecf7c0fdcf9345f5",
+        "id": "outfits/season_winter/seedance/avatar",
+        "batch": 27,
+        "category": "avatar",
+        "characterId": "seedance",
+        "rigId": "seedance_season_winter",
+        "series": "season_winter",
+        "anchors": {
+          "faceCenter": [
+            128,
+            128
+          ]
+        },
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          41,
+          16,
+          252,
+          252
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_winter/seedance/topper.png",
+        "bytes": 20734,
+        "sha256": "7c14fc18cff1cbd98201245d1540ef0db8b2ffecef3f8ab703f19118ae2c4fdb"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_winter/seedance/topper.webp",
+        "bytes": 4842,
+        "sha256": "30b4f254d93ed0a203e662b056b517606c4e45504ed2bcb1f96f80f3b3aa8b37",
+        "id": "outfits/season_winter/seedance/topper",
+        "batch": 27,
+        "category": "topper",
+        "characterId": "seedance",
+        "rigId": "seedance_season_winter",
+        "series": "season_winter",
+        "anchors": {
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          6,
+          19,
+          122,
+          108
+        ]
+      }
+    },
+    {
+      "runtime": {
+        "file": "ui5/outfits/season_winter/chibi/seedance/rig.json",
+        "bytes": 3641,
+        "sha256": "3e04e9d07dcbffabd8d2ee09ad77af14533e5b2238d8d1bacf819f6041c49526",
+        "id": "outfits/season_winter/chibi/seedance/rig",
+        "batch": 27,
+        "category": "rig",
+        "characterId": "seedance",
+        "rigId": "seedance_season_winter",
+        "series": "season_winter",
+        "anchors": {
+          "headTop": [
+            240,
+            81
+          ],
+          "faceCenter": [
+            276,
+            222
+          ],
+          "emoteLeft": [
+            143,
+            133
+          ],
+          "emoteRight": [
+            337,
+            133
+          ],
+          "propHand": [
+            222,
+            350
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "JSON",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_winter/chibi/seedance/stand_3q.png",
+        "bytes": 209153,
+        "sha256": "adcb967c5998ce4552a7693c455e7ecb9cc428238ad0a4c53b69816b228d9266"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_winter/chibi/seedance/stand_3q.webp",
+        "bytes": 34064,
+        "sha256": "99341e67e054905144391a9747ae80d6153623158fc2bea1b927c7a1819c2c95",
+        "id": "outfits/season_winter/chibi/seedance/stand_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "seedance",
+        "rigId": "seedance_season_winter",
+        "series": "season_winter",
+        "pose": "stand_3q",
+        "anchors": {
+          "headTop": [
+            240,
+            81
+          ],
+          "faceCenter": [
+            276,
+            222
+          ],
+          "emoteLeft": [
+            143,
+            133
+          ],
+          "emoteRight": [
+            337,
+            133
+          ],
+          "propHand": [
+            222,
+            350
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          116,
+          81,
+          376,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_winter/chibi/seedance/walk_3q.png",
+        "bytes": 206826,
+        "sha256": "c2f7ab8882bfe3b48369457a066d223847a2b3320b1c30d2de96b46b75197456"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_winter/chibi/seedance/walk_3q.webp",
+        "bytes": 31792,
+        "sha256": "2c8e72a30139c2fc8e0a162f9af8dd1e9c24a8cb82a9bc900f2ae3ccdd532462",
+        "id": "outfits/season_winter/chibi/seedance/walk_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "seedance",
+        "rigId": "seedance_season_winter",
+        "series": "season_winter",
+        "pose": "walk_3q",
+        "anchors": {
+          "headTop": [
+            244,
+            81
+          ],
+          "faceCenter": [
+            288,
+            228
+          ],
+          "emoteLeft": [
+            147,
+            133
+          ],
+          "emoteRight": [
+            341,
+            133
+          ],
+          "propHand": [
+            336,
+            302
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          110,
+          81,
+          376,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_winter/chibi/seedance/work_front.png",
+        "bytes": 220358,
+        "sha256": "52b81a8e366097be0913dad1f6f46ce70a7f73363037d526f4d5e7bd80e084eb"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_winter/chibi/seedance/work_front.webp",
+        "bytes": 34088,
+        "sha256": "9cf86a27edc82b76ef6d2657e62ca5d0b9af5c219fb954c11f38351ec436223c",
+        "id": "outfits/season_winter/chibi/seedance/work_front",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "seedance",
+        "rigId": "seedance_season_winter",
+        "series": "season_winter",
+        "pose": "work_front",
+        "anchors": {
+          "headTop": [
+            248,
+            89
+          ],
+          "faceCenter": [
+            258,
+            254
+          ],
+          "emoteLeft": [
+            148,
+            141
+          ],
+          "emoteRight": [
+            348,
+            141
+          ],
+          "propHand": [
+            288,
+            332
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          121,
+          89,
+          390,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_winter/chibi/seedance/rest_3q.png",
+        "bytes": 219802,
+        "sha256": "a156129ed0a46d752124801d766446dcd83683c982c3712146c065fbbd720afe"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_winter/chibi/seedance/rest_3q.webp",
+        "bytes": 31894,
+        "sha256": "9e4478325844f70147cf0a23dc67ccd8ce25b440d0094bd739e830e6fa430068",
+        "id": "outfits/season_winter/chibi/seedance/rest_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "seedance",
+        "rigId": "seedance_season_winter",
+        "series": "season_winter",
+        "pose": "rest_3q",
+        "anchors": {
+          "headTop": [
+            234,
+            89
+          ],
+          "faceCenter": [
+            266,
+            242
+          ],
+          "emoteLeft": [
+            133,
+            141
+          ],
+          "emoteRight": [
+            335,
+            141
+          ],
+          "propHand": [
+            300,
+            314
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          105,
+          89,
+          372,
+          481
+        ]
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_winter/chibi/seedance/back_3q.png",
+        "bytes": 198974,
+        "sha256": "283adef202447df52e2485476610acd0a1445e636b6b08803f81be001b5f75dc"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_winter/chibi/seedance/back_3q.webp",
+        "bytes": 31540,
+        "sha256": "467de0c30291a7a3acad6d898a961e5e0f3bfbfd8d8346b10aeba93c4336d6a1",
+        "id": "outfits/season_winter/chibi/seedance/back_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "seedance",
+        "rigId": "seedance_season_winter",
+        "series": "season_winter",
+        "pose": "back_3q",
+        "anchors": {
+          "headTop": [
+            235,
+            81
+          ],
+          "faceCenter": [
+            290,
+            224
+          ],
+          "emoteLeft": [
+            134,
+            133
+          ],
+          "emoteRight": [
+            336,
+            133
+          ],
+          "propHand": [
+            372,
+            260
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          110,
+          81,
+          386,
+          481
+        ]
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "file": "art/art-batch-27/review/bluewhale-guide.png",
+      "bytes": 1284167,
+      "sha256": "c54aeddbdfb7315b76c29ed132ca99238bec3a6a7111ac76adf411187e4d8625"
+    },
+    {
+      "file": "art/art-batch-27/review/academy.png",
+      "bytes": 1552416,
+      "sha256": "97764395e51a5f6732b1ec343ec9a50854d83a48f9e61f640f887c06e3c0c171"
+    },
+    {
+      "file": "art/art-batch-27/review/spring-summer.png",
+      "bytes": 1518521,
+      "sha256": "f472dc01adef9693576315bf880f0028d1fe432e8d66c3ca7a767ddf82428122"
+    },
+    {
+      "file": "art/art-batch-27/review/autumn-winter.png",
+      "bytes": 1446448,
+      "sha256": "d18f6254c870f9b899efb7548cbc665f2ae4b9194b31acd71e4bfa8d2ea9e5b0"
+    },
+    {
+      "file": "art/art-batch-27/review/silhouettes.png",
+      "bytes": 425568,
+      "sha256": "72b0a7542ae6fe877e2085087d8837f1668e4ed3c577411a55e78127995e114b"
+    },
+    {
+      "file": "art/art-batch-27/review/desk-370.png",
+      "bytes": 574119,
+      "sha256": "307c504b38f1577809153e0364d83f0efdcfd6f61e09f1f7f4a1678286e27cbc"
+    }
+  ]
+}

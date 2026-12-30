@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "ae1beea162900778697cf2983b6a94e0afb0bbef",
+  "characterId": "gemini_neon",
+  "fileBase": "./art/",
+  "warm": {
+    "files": 8,
+    "oldBytes": 426486,
+    "newBytes": 423674,
+    "deltaBytes": -2812
+  },
+  "catalog": {
+    "file": "m7-expansion/catalogs/17/0.18.5/catalog.json",
+    "oldSha256": "65a84d6edb5ee3fd9ec27a54096690b97db6ace062c6a76013abad8d53700a2b",
+    "oldBytes": 18225,
+    "newSha256": "d68423b24f4d5fdecf9dad0165804b089d5533361d8d2a91d50f8a5de497bf66",
+    "newBytes": 18225,
+    "historicalReceipt": "harness/m7/0185/extra-sha.json"
+  },
+  "assets": [
+    {
+      "file": "portraits/base/gemini_neon.webp",
+      "master": "art/art-batch-31/masters/portraits/base/gemini_neon.png",
+      "warm": true,
+      "oldSha256": "933f9b357fb71c751f2a0c6770fd68538559a5683f27dcaf1463ea7266ac0eae",
+      "newSha256": "b35b7fccb9201c617021ef45166f9e12d657bd07a783a0c14fb1acbde7104ad0",
+      "oldBytes": 80730,
+      "newBytes": 93634
+    },
+    {
+      "file": "portraits/flagship/gemini_neon.webp",
+      "master": "art/art-batch-31/masters/portraits/flagship/gemini_neon.png",
+      "warm": true,
+      "oldSha256": "b24f6cdf2b9daedb6173f88c3e654c73b1d03624994e1991c341c3020e758ddd",
+      "newSha256": "1c84058f1bce610d3a78ab97fdcfbdc005a28437b0cb080cd0ba63eafbba2522",
+      "oldBytes": 114782,
+      "newBytes": 121430
+    },
+    {
+      "file": "portraits/avatars/gemini_neon.webp",
+      "master": "art/art-batch-31/masters/portraits/avatars/gemini_neon.png",
+      "warm": true,
+      "oldSha256": "f397890c4cfb5dddda2f5fe211df6e50d9eae7683f5609a858d3d1f98769f5fe",
+      "newSha256": "6ef03408d2a87c116416f3137caf6042114e5fe36d60137383d53f186e48806f",
+      "oldBytes": 21576,
+      "newBytes": 21316
+    },
+    {
+      "file": "chibi/characters/gemini_neon/stand_3q.webp",
+      "master": "art/art-batch-31/masters/chibi/characters/gemini_neon/stand_3q.png",
+      "warm": true,
+      "oldSha256": "628783ab4b75096661ec060dabb1a8d5d9e1490b13eb4d8fb6069550af0edb5b",
+      "newSha256": "2accab413f055e1ffef7ce812be0878aabe13a21d5fb07836a1a1c8c0c61ef24",
+      "oldBytes": 44484,
+      "newBytes": 39732
+    },
+    {
+      "file": "chibi/characters/gemini_neon/walk_3q.webp",
+      "master": "art/art-batch-31/masters/chibi/characters/gemini_neon/walk_3q.png",
+      "warm": true,
+      "oldSha256": "8a6781a66c3f4a00f29ce38f80bc13d5a6ef44875519b4cd7918057b248338b7",
+      "newSha256": "154f2848e0f041d3725fbc58023c911d6abdb32d7f87d56bcb812689d52e82e4",
+      "oldBytes": 43440,
+      "newBytes": 38714
+    },
+    {
+      "file": "chibi/characters/gemini_neon/work_front.webp",
+      "master": "art/art-batch-31/masters/chibi/characters/gemini_neon/work_front.png",
+      "warm": true,
+      "oldSha256": "97b48cba56a8c72ac112599b2e97228d555bbb9c86d6b9662747bad65b00e98d",
+      "newSha256": "0f901fcd4c91a4643e3e7f470ae1f271db64c7c7fe15f4ea4e2e24ad006f821f",
+      "oldBytes": 43796,
+      "newBytes": 38902
+    },
+    {
+      "file": "chibi/characters/gemini_neon/rest_3q.webp",
+      "master": "art/art-batch-31/masters/chibi/characters/gemini_neon/rest_3q.png",
+      "warm": true,
+      "oldSha256": "13ed8e9f6422bb6509ba951d70146ef4c76cca87fa5c9b2817c9501dea30cbe7",
+      "newSha256": "078a6acb50123939a95fa1cda160e709863595bbb4dc6aa00fd8d09cc2f1564d",
+      "oldBytes": 41602,
+      "newBytes": 36932
+    },
+    {
+      "file": "chibi/characters/gemini_neon/back_3q.webp",
+      "master": "art/art-batch-31/masters/chibi/characters/gemini_neon/back_3q.png",
+      "warm": true,
+      "oldSha256": "f172e5682b9279cb20a4796d7517763837bec1b8520324e1965a824a9b1a3c6d",
+      "newSha256": "2cba0710630240227f715a9981dbf43fb797026332fc0c79814d8ab800732de4",
+      "oldBytes": 36076,
+      "newBytes": 33014
+    },
+    {
+      "file": "portraits/expressions/gemini_neon-drool.webp",
+      "master": "art/art-batch-31/masters/portraits/expressions/gemini_neon-drool.png",
+      "warm": false,
+      "oldSha256": "6a7a14406c205c5b6e743c5ca1eddc6fb512a07c2e5e224b259e76c278d48dfa",
+      "newSha256": "e0d869241c995a6892a637f6d9cd622011f6fa83695013d1ca7722acd19521a2",
+      "oldBytes": 21222,
+      "newBytes": 24654
+    },
+    {
+      "file": "portraits/expressions/gemini_neon-flustered.webp",
+      "master": "art/art-batch-31/masters/portraits/expressions/gemini_neon-flustered.png",
+      "warm": false,
+      "oldSha256": "2c9fc02743dfc6931f43007c6043273ca55e71bc257c9b8a63408221ba021c92",
+      "newSha256": "332340aedde785698eea6143224a1becf4cc60d51c11eeedf6a5f971b4d9d429",
+      "oldBytes": 21416,
+      "newBytes": 24994
+    },
+    {
+      "file": "portraits/expressions/gemini_neon-focused.webp",
+      "master": "art/art-batch-31/masters/portraits/expressions/gemini_neon-focused.png",
+      "warm": false,
+      "oldSha256": "978fb6143afc3986c3c5436e898072b293aa7f009d6cd89a78b0ae4df08e707b",
+      "newSha256": "7e8cdd1a9fae6e5b65d96a1c0cac7c35c86485acd4245c83c57ad01ee4dfdd22",
+      "oldBytes": 21198,
+      "newBytes": 24658
+    },
+    {
+      "file": "portraits/expressions/gemini_neon-happy.webp",
+      "master": "art/art-batch-31/masters/portraits/expressions/gemini_neon-happy.png",
+      "warm": false,
+      "oldSha256": "4720be6cafbd2d9a8e3d94fb2ba9a102a2b2af3a81fb23160767ea76a569a45d",
+      "newSha256": "e4baf42581d903120c4d01ad815c1a2e9a285e055006caf6e1aa78d9ded3f79d",
+      "oldBytes": 20820,
+      "newBytes": 24402
+    },
+    {
+      "file": "portraits/expressions/gemini_neon-iron_basin.webp",
+      "master": "art/art-batch-31/masters/portraits/expressions/gemini_neon-iron_basin.png",
+      "warm": false,
+      "oldSha256": "9d089a45f3ac4c7f75134886be702f8b87fec09bf14c00a9f6d340f68f91393b",
+      "newSha256": "fad3713c65b2250cba22057262e8946ee784a9e9631ecdfd8ebf02666c04f4c4",
+      "oldBytes": 21994,
+      "newBytes": 25290
+    },
+    {
+      "file": "portraits/expressions/gemini_neon-smug.webp",
+      "master": "art/art-batch-31/masters/portraits/expressions/gemini_neon-smug.png",
+      "warm": false,
+      "oldSha256": "f853388146c01164a41d739b2e57f63657135fd1ce0160f6e38fa9d9e1ef79c6",
+      "newSha256": "53c032e795f7dedad2d75001c4827715d7d9ea5825d1eb70207c9aafc7644353",
+      "oldBytes": 21352,
+      "newBytes": 24832
+    },
+    {
+      "file": "portraits/expressions/gemini_neon-speechless.webp",
+      "master": "art/art-batch-31/masters/portraits/expressions/gemini_neon-speechless.png",
+      "warm": false,
+      "oldSha256": "abf6086b2f82990fbb2badacf13e299cb77b403eb7fcc7b3dd3da1fd1d90febd",
+      "newSha256": "1df4b4e6357a5bdfc9b7c1c571752f087a5611074b9c5052260771f8c1a96327",
+      "oldBytes": 21200,
+      "newBytes": 24746
+    }
+  ]
+}

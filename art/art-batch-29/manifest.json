@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "batch": 29,
+  "sourceCommit": "d4ef5b4bb975f0aa5fa7fb25a077290f423175c9",
+  "fileBase": "./art/",
+  "license": "Project artwork. Retain upstream rights and project terms. No separate redistribution grant.",
+  "provenance": {
+    "file": "art/art-batch-29/PROMPTS.md",
+    "bytes": 21410,
+    "sha256": "801e6fb10e97933d73af6b0e8ce8aaad96791f9155600e83b899d355283adaaf"
+  },
+  "assets": [
+    {
+      "master": {
+        "file": "art/art-batch-29/masters/outcomes/outcome-project-canal.png",
+        "bytes": 1180290,
+        "sha256": "936bba962cd941dad2f746f635f6d9047d4dda734c7b3c7e0d129bafecd50dc2"
+      },
+      "runtime": {
+        "file": "ui5/outcomes/outcome-project-canal.webp",
+        "bytes": 147944,
+        "sha256": "37062b15273b0c9de9cf0ec34b9a0421fbdc275ff441f4b853f9de34f9eedaa5",
+        "id": "outcomes/outcome-project-canal",
+        "batch": 29,
+        "category": "outcome",
+        "outcomeId": "outcome-project-canal",
+        "contentId": "canal-artisan-atlas",
+        "width": 960,
+        "height": 540,
+        "mode": "RGB",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-29/masters/outcomes/outcome-project-winter-grid.png",
+        "bytes": 1198524,
+        "sha256": "f09d3edf338add20f591b9d3259f840f69acfc8a10ff2047986d7d7f2b47e72a"
+      },
+      "runtime": {
+        "file": "ui5/outcomes/outcome-project-winter-grid.webp",
+        "bytes": 147546,
+        "sha256": "490df792489d057448dd6f81be6e38444073099b5e1fae7e618193b498597127",
+        "id": "outcomes/outcome-project-winter-grid",
+        "batch": 29,
+        "category": "outcome",
+        "outcomeId": "outcome-project-winter-grid",
+        "contentId": "winter-grid",
+        "width": 960,
+        "height": 540,
+        "mode": "RGB",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-29/masters/outcomes/outcome-project-commons.png",
+        "bytes": 1072715,
+        "sha256": "ca49fc0be77c78fcda00b1faefc99d9de3748b9e9eda0008f42e602d55825957"
+      },
+      "runtime": {
+        "file": "ui5/outcomes/outcome-project-commons.webp",
+        "bytes": 131412,
+        "sha256": "2eab14147726e9831a27cc03d3c1930f1ec9c8cd6d2787e48a2fb8987f5f4f19",
+        "id": "outcomes/outcome-project-commons",
+        "batch": 29,
+        "category": "outcome",
+        "outcomeId": "outcome-project-commons",
+        "contentId": "open-eval-commons",
+        "width": 960,
+        "height": 540,
+        "mode": "RGB",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-29/masters/outcomes/outcome-m8-clinic.png",
+        "bytes": 987321,
+        "sha256": "08000ab29bcf6db36ecfe48d07e431c821dac7df58b146b169bf0b49e6adfec2"
+      },
+      "runtime": {
+        "file": "ui5/outcomes/outcome-m8-clinic.webp",
+        "bytes": 125186,
+        "sha256": "db09b9cb0cdf1aed1f941ec18f618260e7ee551382185a4bda4f155f1d1bfa26",
+        "id": "outcomes/outcome-m8-clinic",
+        "batch": 29,
+        "category": "outcome",
+        "outcomeId": "outcome-m8-clinic",
+        "contentId": "m8-clinic-records",
+        "width": 960,
+        "height": 540,
+        "mode": "RGB",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-29/masters/outcomes/outcome-m8-elevator.png",
+        "bytes": 1050495,
+        "sha256": "5a991c4ad375e6060f1251faa4dc13125017d13224e8ee7d61c7622983a0a11d"
+      },
+      "runtime": {
+        "file": "ui5/outcomes/outcome-m8-elevator.webp",
+        "bytes": 135382,
+        "sha256": "9cbecbe520034c4c26a816cce3c48e952605b0d45056c5c76698e79a5abda74b",
+        "id": "outcomes/outcome-m8-elevator",
+        "batch": 29,
+        "category": "outcome",
+        "outcomeId": "outcome-m8-elevator",
+        "contentId": "m8-midnight-elevator",
+        "width": 960,
+        "height": 540,
+        "mode": "RGB",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-29/masters/outcomes/outcome-m8-ocr.png",
+        "bytes": 1077632,
+        "sha256": "db536e107a900da29805df410ff2593a4d095d5216a05eb0be45380afd28e379"
+      },
+      "runtime": {
+        "file": "ui5/outcomes/outcome-m8-ocr.webp",
+        "bytes": 132156,
+        "sha256": "65c345125cc8e1074cb8852e2c537142285c44cc0b14768dec682ca67fd1d622",
+        "id": "outcomes/outcome-m8-ocr",
+        "batch": 29,
+        "category": "outcome",
+        "outcomeId": "outcome-m8-ocr",
+        "contentId": "m8-ancient-ocr",
+        "width": 960,
+        "height": 540,
+        "mode": "RGB",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-29/masters/outcomes/outcome-m8-festival.png",
+        "bytes": 986631,
+        "sha256": "dac920a8054c55731cf3def931086bffb68e9037b90251b80a4b4fccd03f458f"
+      },
+      "runtime": {
+        "file": "ui5/outcomes/outcome-m8-festival.webp",
+        "bytes": 122724,
+        "sha256": "6840d30451d80fe788881e77ad5e5216469f808a042807d4dd02e5908e6a52f9",
+        "id": "outcomes/outcome-m8-festival",
+        "batch": 29,
+        "category": "outcome",
+        "outcomeId": "outcome-m8-festival",
+        "contentId": "m8-festival-subtitles",
+        "width": 960,
+        "height": 540,
+        "mode": "RGB",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-29/masters/outcomes/outcome-m8-coldchain.png",
+        "bytes": 1017633,
+        "sha256": "e982509204360cc1264281c88754a1dc1ce8ced57519ccf30af1c9bd1d4b4774"
+      },
+      "runtime": {
+        "file": "ui5/outcomes/outcome-m8-coldchain.webp",
+        "bytes": 130786,
+        "sha256": "ab137038c4e0b2807b8132d4447bbd1617885554d9c14fb75790932b3bf7adc6",
+        "id": "outcomes/outcome-m8-coldchain",
+        "batch": 29,
+        "category": "outcome",
+        "outcomeId": "outcome-m8-coldchain",
+        "contentId": "m8-coldchain-drift",
+        "width": 960,
+        "height": 540,
+        "mode": "RGB",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-29/masters/outcomes/outcome-m8-livestream.png",
+        "bytes": 1035543,
+        "sha256": "02b65caeae7830a657c099866b2bc45019d445b47b73b44a3ae2e25700849884"
+      },
+      "runtime": {
+        "file": "ui5/outcomes/outcome-m8-livestream.webp",
+        "bytes": 146008,
+        "sha256": "5c05817adc6d298f3c2cbf20e2ac13f4e226cbf63664729b27c6627fde4b9e65",
+        "id": "outcomes/outcome-m8-livestream",
+        "batch": 29,
+        "category": "outcome",
+        "outcomeId": "outcome-m8-livestream",
+        "contentId": "m8-livestream-avalanche",
+        "width": 960,
+        "height": 540,
+        "mode": "RGB",
+        "visiblePureBlackPixels": 0
+      }
+    },
+    {
+      "master": {
+        "file": "art/art-batch-29/masters/outcomes/outcome-m8-gallery.png",
+        "bytes": 985567,
+        "sha256": "a527379ce2ef15594ea773e071aff3b556f54bab7c604d71d36b3a1261fbc680"
+      },
+      "runtime": {
+        "file": "ui5/outcomes/outcome-m8-gallery.webp",
+        "bytes": 143418,
+        "sha256": "9301ad476bfbed57c6303ece97dace055c1b0672e170707cbe6e5c2a7c799a87",
+        "id": "outcomes/outcome-m8-gallery",
+        "batch": 29,
+        "category": "outcome",
+        "outcomeId": "outcome-m8-gallery",
+        "contentId": "m8-webgl-gallery",
+        "width": 960,
+        "height": 540,
+        "mode": "RGB",
+        "visiblePureBlackPixels": 0
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "file": "art/art-batch-29/review/outcomes.png",
+      "bytes": 7287896,
+      "sha256": "3d02784744cc705691542f309e485faf3ee5a245174d032891680aaff6fbe560"
+    }
+  ]
+}
