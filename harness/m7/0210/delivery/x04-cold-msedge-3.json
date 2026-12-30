@@ -1,0 +1,123 @@
+{
+  "key": "oot-alpha-3c0ae5e2ca67",
+  "core": 6196815,
+  "full": 63739614,
+  "worstWarm": 4433633,
+  "browser": "159.0.4402.78",
+  "install": {
+    "bytes": 6336225,
+    "calls": 163,
+    "files": 163,
+    "failed": []
+  },
+  "beforeWarmOffline": {
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": []
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "reconnect": {
+    "network": [
+      false,
+      true
+    ],
+    "expected": 36,
+    "missing": [],
+    "requests": {
+      "bytes": 1787409,
+      "calls": 36,
+      "files": 36,
+      "failed": []
+    }
+  },
+  "reconnected": {
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": []
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "firstPlay": {
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": []
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "first": {
+    "bytes": 12494091,
+    "calls": 252,
+    "files": 178,
+    "failed": [],
+    "warm": [
+      "art/arena/toppers/dango-top-bluewhale_fin.webp",
+      "art/arena/toppers/dango-top-qwen_beret.webp",
+      "art/arena/toppers/dango-top-mistral_hat.webp",
+      "art/portraits/base/bluewhale.webp",
+      "art/portraits/base/qwen.webp",
+      "art/portraits/base/llama.webp",
+      "art/portraits/base/mistral.webp"
+    ]
+  },
+  "saveSwitch": {
+    "warm": {
+      "ok": true,
+      "fetched": 36,
+      "total": 36,
+      "bytes": 1787409,
+      "key": "oot-alpha-3c0ae5e2ca67",
+      "fullBytes": 63739614
+    },
+    "ids": [
+      "bluewhale",
+      "qwen",
+      "llama",
+      "mistral",
+      "gpt_astra_star",
+      "kimi",
+      "claude"
+    ],
+    "room": "office",
+    "unrelated": 0
+  },
+  "fill": {
+    "bytes": 55043356,
+    "calls": 1632,
+    "files": 1632,
+    "failed": []
+  },
+  "allPacks": {
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "cold": {
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0
+      ]
+    },
+    "errors": [],
+    "warnings": []
+  }
+}

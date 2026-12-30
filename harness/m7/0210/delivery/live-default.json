@@ -1,0 +1,126 @@
+[
+  {
+    "name": "start.mjs",
+    "url": "http://127.0.0.1:4200/",
+    "checks": [
+      {
+        "file": "index.html",
+        "status": 200,
+        "mime": "text/html; charset=utf-8",
+        "bytes": 992,
+        "sha256": "c411588abc52bdc31584488c90eba239b93124f8a5bf4fd0801302f4cc201b64"
+      },
+      {
+        "file": "offline-assets.json",
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 586761,
+        "sha256": "1820f7454ee678288bd54701c8a4183e6e269db58e512088d5c1d56686527945"
+      },
+      {
+        "file": "sw.js",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "bytes": 139410,
+        "sha256": "ed7a56798e9833e495bf4268e240dd1508b91db564a64cee6fff9168f67e2cd6"
+      },
+      {
+        "file": "art/ui5/catalog.json",
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 685814,
+        "sha256": "05a1b28c6c72b285a2e977e728fca7e3ad0568269d3140827bebe0eb7e8516c2"
+      },
+      {
+        "file": "art/ui5/audio/jade_canal.opus",
+        "status": 200,
+        "mime": "audio/ogg; codecs=opus",
+        "bytes": 382430,
+        "sha256": "2e5e38d3f9c7217f29b160c3a43dd8ba04de001895cc5630643e4b57ac123404"
+      },
+      {
+        "file": "art/ui5/audio/midnight_rhodes.opus",
+        "status": 200,
+        "mime": "audio/ogg; codecs=opus",
+        "bytes": 386882,
+        "sha256": "e68f587fb1aca7f81ee038263bcf7b142f3f726d034f9cf38349485b75ac7bb0"
+      },
+      {
+        "file": "art/ui5/audio/agi_pulse.opus",
+        "status": 200,
+        "mime": "audio/ogg; codecs=opus",
+        "bytes": 391577,
+        "sha256": "a9185294a35cb68998f516800ec2fddc2637ad02ee985f2df91d5979028b96dc"
+      },
+      {
+        "file": "art/ui5/audio/daylight_lofi.opus",
+        "status": 200,
+        "mime": "audio/ogg; codecs=opus",
+        "bytes": 393598,
+        "sha256": "c19f378af41f759c16027d49a3586bd6bd7fe2abe296cc08e9b5718fc4901914"
+      }
+    ]
+  },
+  {
+    "name": "start.cmd",
+    "url": "http://127.0.0.1:4200/",
+    "checks": [
+      {
+        "file": "index.html",
+        "status": 200,
+        "mime": "text/html; charset=utf-8",
+        "bytes": 992,
+        "sha256": "c411588abc52bdc31584488c90eba239b93124f8a5bf4fd0801302f4cc201b64"
+      },
+      {
+        "file": "offline-assets.json",
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 586761,
+        "sha256": "1820f7454ee678288bd54701c8a4183e6e269db58e512088d5c1d56686527945"
+      },
+      {
+        "file": "sw.js",
+        "status": 200,
+        "mime": "text/javascript; charset=utf-8",
+        "bytes": 139410,
+        "sha256": "ed7a56798e9833e495bf4268e240dd1508b91db564a64cee6fff9168f67e2cd6"
+      },
+      {
+        "file": "art/ui5/catalog.json",
+        "status": 200,
+        "mime": "application/json",
+        "bytes": 685814,
+        "sha256": "05a1b28c6c72b285a2e977e728fca7e3ad0568269d3140827bebe0eb7e8516c2"
+      },
+      {
+        "file": "art/ui5/audio/jade_canal.opus",
+        "status": 200,
+        "mime": "audio/ogg; codecs=opus",
+        "bytes": 382430,
+        "sha256": "2e5e38d3f9c7217f29b160c3a43dd8ba04de001895cc5630643e4b57ac123404"
+      },
+      {
+        "file": "art/ui5/audio/midnight_rhodes.opus",
+        "status": 200,
+        "mime": "audio/ogg; codecs=opus",
+        "bytes": 386882,
+        "sha256": "e68f587fb1aca7f81ee038263bcf7b142f3f726d034f9cf38349485b75ac7bb0"
+      },
+      {
+        "file": "art/ui5/audio/agi_pulse.opus",
+        "status": 200,
+        "mime": "audio/ogg; codecs=opus",
+        "bytes": 391577,
+        "sha256": "a9185294a35cb68998f516800ec2fddc2637ad02ee985f2df91d5979028b96dc"
+      },
+      {
+        "file": "art/ui5/audio/daylight_lofi.opus",
+        "status": 200,
+        "mime": "audio/ogg; codecs=opus",
+        "bytes": 393598,
+        "sha256": "c19f378af41f759c16027d49a3586bd6bd7fe2abe296cc08e9b5718fc4901914"
+      }
+    ]
+  }
+]

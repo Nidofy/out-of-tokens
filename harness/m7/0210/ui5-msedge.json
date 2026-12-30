@@ -1,0 +1,828 @@
+{
+  "suite": "M8-UI5-Commercial-Gate",
+  "channel": "msedge",
+  "engineVersion": "0.21.0",
+  "key": "oot-alpha-3c0ae5e2ca67",
+  "coreBytes": 6196815,
+  "largestWarmBytes": 4433633,
+  "viewportsCovered": [
+    [
+      320,
+      568
+    ],
+    [
+      360,
+      640
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      560,
+      800
+    ],
+    [
+      568,
+      320
+    ],
+    [
+      667,
+      375
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      1280,
+      720
+    ]
+  ],
+  "matrix": false,
+  "cases": [
+    {
+      "name": "01-nine-viewports-hud-dock-ring",
+      "ok": true,
+      "checks": {
+        "sweepCount": 9,
+        "dock": [
+          {
+            "vp": [
+              320,
+              568
+            ],
+            "dockRows": [
+              {
+                "top": 512,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 512,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 512,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 512,
+                "height": 46,
+                "lines": 1
+              }
+            ]
+          },
+          {
+            "vp": [
+              360,
+              640
+            ],
+            "dockRows": [
+              {
+                "top": 584,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 584,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 584,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 584,
+                "height": 46,
+                "lines": 1
+              }
+            ]
+          },
+          {
+            "vp": [
+              390,
+              844
+            ],
+            "dockRows": [
+              {
+                "top": 782,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 782,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 782,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 782,
+                "height": 46,
+                "lines": 1
+              }
+            ]
+          },
+          {
+            "vp": [
+              560,
+              800
+            ],
+            "dockRows": [
+              {
+                "top": 738,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 738,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 738,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 738,
+                "height": 46,
+                "lines": 1
+              }
+            ]
+          },
+          {
+            "vp": [
+              568,
+              320
+            ],
+            "dockRows": [
+              {
+                "top": 264,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 264,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 264,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 264,
+                "height": 44,
+                "lines": 1
+              }
+            ]
+          },
+          {
+            "vp": [
+              667,
+              375
+            ],
+            "dockRows": [
+              {
+                "top": 319,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 319,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 319,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 319,
+                "height": 44,
+                "lines": 1
+              }
+            ]
+          },
+          {
+            "vp": [
+              768,
+              1024
+            ],
+            "dockRows": [
+              {
+                "top": 963,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 963,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 963,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 963,
+                "height": 44,
+                "lines": 1
+              }
+            ]
+          },
+          {
+            "vp": [
+              844,
+              390
+            ],
+            "dockRows": [
+              {
+                "top": 335,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 335,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 335,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 335,
+                "height": 44,
+                "lines": 1
+              }
+            ]
+          },
+          {
+            "vp": [
+              1280,
+              720
+            ],
+            "dockRows": [
+              {
+                "top": 659,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 659,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 659,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 659,
+                "height": 44,
+                "lines": 1
+              }
+            ]
+          }
+        ],
+        "goldContrast": 16.86,
+        "hasLocate": 0
+      },
+      "viewport": null,
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 118
+    },
+    {
+      "name": "02-partner-profile-subtabs-latch-touch-wardrobe",
+      "ok": true,
+      "checks": {
+        "fitting": {
+          "height": 194.109375,
+          "ready": true,
+          "hits": 180
+        },
+        "portraitChecks": [
+          {
+            "vp": [
+              320,
+              568
+            ],
+            "hits": 180
+          },
+          {
+            "vp": [
+              360,
+              640
+            ],
+            "hits": 180
+          },
+          {
+            "vp": [
+              390,
+              844
+            ],
+            "hits": 180
+          },
+          {
+            "vp": [
+              560,
+              800
+            ],
+            "hits": 180
+          },
+          {
+            "vp": [
+              768,
+              1024
+            ],
+            "hits": 180
+          }
+        ],
+        "holdMs": 560,
+        "holdFee": 0,
+        "repeatUnlocks": 1,
+        "ritualHeading": "进阶版本觉醒 · DeepSeek R1",
+        "switchHash": "45d78662f7102680ac454a63dcf609b268f7496c15fdb457f968f8170a87f59d"
+      },
+      "viewport": null,
+      "wardrobeHash": "5d8b3f2d67d647c634efd8f66c8098ac6163e09342efa508c01e1626b9bc9123",
+      "collection": {
+        "comic": "dragon_sisters",
+        "panels": 3,
+        "outfits": [
+          {
+            "id": "gpt",
+            "outfit": "astra_dragon",
+            "stateHash": "ad71956ff82fd394b9f768f8f7de23be98e41323bfa9548c4091815a6d6292a2"
+          },
+          {
+            "id": "gpt",
+            "outfit": "astra_star",
+            "stateHash": "c65e28daf5451b92049382a750fbfcac55341934362eb39215292363d2973fa3"
+          },
+          {
+            "id": "qwen",
+            "outfit": "academy",
+            "stateHash": "6e3775117b49f22f3e469d07b50266fbb78e966e88aa05d58118ab693cdf92f8"
+          },
+          {
+            "id": "qwen",
+            "outfit": "career_pro",
+            "stateHash": "5b19e4034e25c2440acc2947839ab00a5937e5dca5fd789138196949c549445b"
+          },
+          {
+            "id": "qwen",
+            "outfit": "career_agi",
+            "stateHash": "a2acbbbd71fc74e92eeedb1bd17a4786216eb1a398845521550a609576984c92"
+          },
+          {
+            "id": "qwen",
+            "outfit": "season_spring",
+            "stateHash": "ad81dceabccc117cd3b937986b48336c43f53954b01cd1e0152b4784c7f15a62"
+          },
+          {
+            "id": "qwen",
+            "outfit": "season_summer",
+            "stateHash": "d6c1972f66bd28f8adf3b9b9c8314fba2196123a351e5c4be1b6be81ea9f58b8"
+          },
+          {
+            "id": "qwen",
+            "outfit": "season_autumn",
+            "stateHash": "b438e93ec103f1c3ed303ddaa6b95f243c8b64f5b9744c0f0d46e123b80eb29c"
+          },
+          {
+            "id": "qwen",
+            "outfit": "season_winter",
+            "stateHash": "3f1d16adc6388fdd1ba62ca4d3286038084d77202443229262ed5f677613b1e3"
+          },
+          {
+            "id": "qwen",
+            "outfit": "base",
+            "stateHash": "48d223efff48d1a83890f8081abc9d8895edfcf6f7c08eed7f9faab32e0f1830"
+          }
+        ],
+        "accessories": [
+          {
+            "accessory": "acc_bluelight_glasses",
+            "stateHash": "2afb4b2f1d89a9c4d708a62627e2f15b73ca7c3c34d973eb780896d857039814"
+          },
+          {
+            "accessory": "acc_cat_headphones",
+            "stateHash": "ff8dea7030a93e978ba9658c9d07aac0d18d748eebb951067c17b5e99c696ed7"
+          },
+          {
+            "accessory": "acc_cooling_patch",
+            "stateHash": "1de642d7fec968b1b7730d538e9716d5370a65c3ac102afaa736848ce3a7e349"
+          },
+          {
+            "accessory": "acc_duck_clip",
+            "stateHash": "17beec76780798457200fa3243f9c628e84a2506bd494bfcc8731a6b37570d90"
+          },
+          {
+            "accessory": "acc_champion_crown",
+            "stateHash": "77abd9831d9525dcce337ae29317454e08de7b6e2f38bc5e14cd06fd7656c202"
+          },
+          {
+            "accessory": "acc_jade_mini_horn",
+            "stateHash": "733887d761d27df8502e2dda3d24cb2dec85b16504859213a551d58c2c9c679a"
+          },
+          {
+            "accessory": "acc_coffee_beret",
+            "stateHash": "69da3c2d22cec89a6673203bc02bd05665a9b1f4b7072456fd6932339fb2f572"
+          },
+          {
+            "accessory": "acc_star_monocle",
+            "stateHash": "281bd32be9216ad79c2ab2870e7588a012291dbdc7bf3ea13f22afbcaa79d83c"
+          },
+          {
+            "accessory": "acc_sakura_pin",
+            "stateHash": "b152fdf5b2b73294af29d40f7b7ffd38242a34099ed3d87ff6cd9754517e5c76"
+          },
+          {
+            "accessory": "acc_clover_sprout",
+            "stateHash": "70e4178b452a8d6e075e600d411119b653148cd7005708b6fac63e755510f000"
+          },
+          {
+            "accessory": "acc_sleep_mask",
+            "stateHash": "1ac350705cd67f0bcee1217b498de2f2de75534a35b6a08d79cb180d63a891be"
+          },
+          {
+            "accessory": "acc_brass_badge",
+            "stateHash": "2b4b204d4f8c423c7aa98478909c25b2cde32e5f8a1b44a8bae2f657fe81254c"
+          },
+          {
+            "accessory": "acc_halo_ring",
+            "stateHash": "b857f89e4a520edbeeb7dd3fad5f3f41221f97f8648eea6b0950c585afdfe2d6"
+          },
+          {
+            "accessory": "acc_pixel_shades",
+            "stateHash": "0373597f4cde9d1017b8e7325a2a02a522524b851f2b38cfb2a2832be7aca831"
+          },
+          {
+            "accessory": "acc_winter_earmuffs",
+            "stateHash": "495ce24feb1775ab98cdc6190b458a32a3de8bb8c93b5ad628cd8015f75359ee"
+          },
+          {
+            "accessory": "acc_cat_paw_pin",
+            "stateHash": "9dbd4fe9e404a15a65534cd4bc503b965f8ad9f1fedc88a59ce695e755b9eefb"
+          }
+        ]
+      },
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 335
+    },
+    {
+      "name": "03-event-theater-contrast-tooltip-tone",
+      "ok": true,
+      "checks": {
+        "toneAndContrast": [
+          {
+            "text": "速度 ×0.8 · 缺陷 -1",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          },
+          {
+            "text": "速度 ×1.1 · 质量 -7",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          }
+        ],
+        "bladeHits": 90
+      },
+      "viewport": null,
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 90
+    },
+    {
+      "name": "04-defense-short-landscapes-and-reasons",
+      "ok": true,
+      "checks": {
+        "defenseChecks": [
+          {
+            "vp": [
+              568,
+              320
+            ],
+            "previewNote": "A speaker is busy. Choose an available partner o"
+          },
+          {
+            "vp": [
+              667,
+              375
+            ],
+            "previewNote": "A speaker is busy. Choose an available partner o"
+          },
+          {
+            "vp": [
+              320,
+              568
+            ],
+            "previewNote": "A speaker is busy. Choose an available partner o"
+          },
+          {
+            "vp": [
+              844,
+              390
+            ],
+            "previewNote": "A speaker is busy. Choose an available partner o"
+          }
+        ]
+      },
+      "viewport": null,
+      "layout": {
+        "width": 844,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 111
+    },
+    {
+      "name": "05-scope-esc-focus-and-drawer-inspect",
+      "ok": true,
+      "checks": {
+        "restored": true
+      },
+      "viewport": null,
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 112
+    },
+    {
+      "name": "06-office-constellation-metro-seal",
+      "ok": true,
+      "checks": {
+        "firstScreenFurn": 11,
+        "metroMobile": {
+          "smokeHidden": true,
+          "gapToScout": 20.2
+        }
+      },
+      "viewport": null,
+      "studio": "ui5-studio:basic-back ui5-studio:basic-front ui5-studio:whiteboard-back ui5-studio:coffee-back webp:mini-node-back",
+      "themeHash": "cb7cb9eedfa5937be5a620397c5462964b7c9609bafcff9de8ccae71f098d0a0",
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 143
+    },
+    {
+      "name": "07-ui5-drag-jukebox-poster-english-lexical",
+      "ok": true,
+      "checks": {
+        "rockerToggled": "worker->reviewer",
+        "posterFilename": "out-of-tokens-studio-day53.png"
+      },
+      "viewport": null,
+      "agi": "ui5-agi:basic-back ui5-agi:basic-front ui5-agi:whiteboard-back ui5-agi:coffee-back ui5-agi:gpu-rack-back",
+      "picked": "bluewhale",
+      "hoverHash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+      "dropCommands": [],
+      "vinylHash": "7a81980c922150f65cd6babf253e6c7fdaae5c890e382f7c8f667e38b41e4d4b",
+      "spatial": {
+        "expected": {
+          "actorId": "glm",
+          "targetSlot": "work-4",
+          "legal": true,
+          "active": true,
+          "effects": [
+            {
+              "kind": "pair",
+              "partnerId": "qwen",
+              "sourceSlot": "work-3",
+              "metric": "efficiency",
+              "multiplier": 1.06
+            },
+            {
+              "kind": "whitenoise",
+              "sourceSlot": "server-1",
+              "metric": "efficiency",
+              "multiplier": 1.05
+            },
+            {
+              "kind": "thermal",
+              "sourceSlot": "server-1",
+              "metric": "electricity",
+              "multiplier": 0.9
+            }
+          ],
+          "efficiency": 0.29,
+          "stress": 0,
+          "electricityMultiplier": 0.9900000000000001
+        },
+        "arcs": [
+          {
+            "ice": false,
+            "gold": true,
+            "length": 200.73834228515625,
+            "from": "M 912 368"
+          },
+          {
+            "ice": true,
+            "gold": false,
+            "length": 251.45089721679688,
+            "from": "M 912 368"
+          },
+          {
+            "ice": true,
+            "gold": false,
+            "length": 258.0779724121094,
+            "from": "M 912 368"
+          }
+        ],
+        "pills": [
+          {
+            "label": "✦ Adjacent Pair +6%",
+            "kind": "is-duo_adjacent"
+          },
+          {
+            "label": "✦ White-Noise Focus +5%",
+            "kind": "is-white_noise"
+          },
+          {
+            "label": "✦ Liquid Cooling -10%",
+            "kind": "is-thermal"
+          }
+        ],
+        "plaque": "Checklist Clipboard\n“Item seventy-three: drink water.”\nAn old wooden clipboard holding seventy-two handwritten checks. She nods softly at every line she strikes.",
+        "unchanged": true,
+        "layers": "ui5-agi:basic-back ui5-agi:basic-front ui5-agi:dual-coder-back ui5-agi:dual-coder-front ui5-agi:whiteboard-back ui5-agi:coffee-back ui5-agi:liquid-rack-back"
+      },
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 353
+    },
+    {
+      "name": "08-title-screen-zero-neighbor-leak",
+      "ok": true,
+      "checks": {
+        "buttons": 5,
+        "leakedNeighbors": 0,
+        "contrast": [
+          12.65470654976909,
+          9.672273621106699,
+          11.032791889234266,
+          8.790880773353823,
+          13.779748039966337,
+          13.779748039966337,
+          10.02020862690714,
+          10.02020862690714
+        ],
+        "minContrast": 8.790880773353823
+      },
+      "viewport": null,
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 87
+    },
+    {
+      "name": "09-arena-live-dango-clash-and-poster",
+      "ok": true,
+      "checks": {
+        "liveClashVerified": true,
+        "skipButtons": 1,
+        "staticDuringLive": 0,
+        "panels": 3,
+        "naturalFinish": true
+      },
+      "viewport": null,
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 134
+    },
+    {
+      "name": "10-arena-still-instant-strip-and-threshold-seal",
+      "ok": true,
+      "checks": {
+        "sealText": "59.62"
+      },
+      "viewport": null,
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 92
+    },
+    {
+      "name": "11-m8-wardrobe-fitting-standee-qol",
+      "ok": true,
+      "checks": {
+        "stageImgSrc": "./art/ui5/outfits/career_pro/bluewhale-portrait.webp",
+        "emptyRockers": 0,
+        "filledAfterAutoPick": 1,
+        "dutyPresets": 3
+      },
+      "viewport": null,
+      "fittingAlign": {
+        "fitWidthDelta": 0.14296722412109375,
+        "fitLeftDelta": 0.055858612060546875,
+        "accInsidePaintedWidth": true,
+        "accEyeBandRatio": 0.19635626641447015
+      },
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 217
+    }
+  ],
+  "browser": "159.0.4402.78"
+}

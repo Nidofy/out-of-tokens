@@ -1,0 +1,83 @@
+{ more: 494, same: 76, less: 6 }
+┌─────────────┬──────┬──────┬────────┬───────────┬────────┬──────────┬─────────┬────────┬─────────┬─────┬────┬────────┬────┬─────┬────────┬───────────┐
+│ (index)     │ n    │ used │ closed │ fulfilled │ failed │ declined │ expired │ signed │ offered │ min │ q1 │ median │ q3 │ max │ meanWP │ meanDelay │
+├─────────────┼──────┼──────┼────────┼───────────┼────────┼──────────┼─────────┼────────┼─────────┼─────┼────┼────────┼────┼─────┼────────┼───────────┤
+│ before      │ 66   │ 19   │ 19     │ 19        │ 0      │ 4        │ 41      │ 0      │ 2       │ 1   │ 2  │ 7      │ 17 │ 23  │ 9.8788 │ 9.9242    │
+│ after       │ 1195 │ 315  │ 309    │ 300       │ 9      │ 396      │ 459     │ 6      │ 25      │ 1   │ 4  │ 7      │ 10 │ 28  │ 7.7121 │ 3.4661    │
+│ panel       │ 3732 │ 1610 │ 1582   │ 1550      │ 32     │ 1585     │ 459     │ 28     │ 78      │ 1   │ 4  │ 7      │ 11 │ 28  │ 7.877  │ 2.1755    │
+│ rescue      │ 1238 │ 594  │ 594    │ 585       │ 9      │ 179      │ 459     │ 0      │ 6       │ 1   │ 5  │ 7      │ 10 │ 26  │ 7.1922 │ 6.1583    │
+│ subcontract │ 2494 │ 1016 │ 988    │ 965       │ 23     │ 1406     │ 0       │ 28     │ 72      │ 1   │ 4  │ 6      │ 12 │ 28  │ 8.2169 │ 0.1985    │
+└─────────────┴──────┴──────┴────────┴───────────┴────────┴──────────┴─────────┴────────┴─────────┴─────┴────┴────────┴────┴─────┴────────┴───────────┘
+Strict reversals over 36 pairs 27 36
+rotation-business 723101 90
+rotation-business 723102 180
+rotation-business 723103 270
+rotation-business 723104 360
+rotation-business 723105 450
+rotation-business 723106 540
+rotation-business 723107 630
+rotation-business 723108 720
+rotation-business 723109 810
+rotation-business 723110 900
+rotation-business 723111 990
+rotation-business 723112 1080
+rotation-business 723113 1170
+rotation-business 723114 1260
+rotation-business 723115 1350
+rotation-business 723116 1440
+rotation-business 723117 1530
+rotation-business 723118 1620
+rotation-business 723119 1710
+rotation-business 723120 1800
+rotation-business 723121 1890
+rotation-business 723122 1980
+rotation-business 723123 2070
+rotation-business 723124 2160
+rotation-business 723125 2250
+rotation-business 723126 2340
+rotation-business 723127 2430
+rotation-business 723128 2520
+rotation-business 723129 2610
+rotation-business 723130 2700
+rotation-business 723131 2790
+rotation-business 723132 2880
+rotation-replication 723201 90
+rotation-replication 723202 180
+rotation-replication 723203 270
+rotation-replication 723204 360
+rotation-replication 723205 450
+rotation-replication 723206 540
+rotation-replication 723207 630
+rotation-replication 723208 720
+rotation-replication 723209 810
+rotation-replication 723210 900
+rotation-replication 723211 990
+rotation-replication 723212 1080
+rotation-replication 723213 1170
+rotation-replication 723214 1260
+rotation-replication 723215 1350
+rotation-replication 723216 1440
+rotation-replication 723217 1530
+rotation-replication 723218 1620
+rotation-replication 723219 1710
+rotation-replication 723220 1800
+rotation-replication 723221 1890
+rotation-replication 723222 1980
+rotation-replication 723223 2070
+rotation-replication 723224 2160
+rotation-replication 723225 2250
+rotation-replication 723226 2340
+rotation-replication 723227 2430
+rotation-replication 723228 2520
+rotation-replication 723229 2610
+rotation-replication 723230 2700
+rotation-replication 723231 2790
+rotation-replication 723232 2880
+Control rows 000becff3150b9307339582895a3c27534e61c945cbe175bdc18dd320ccf21b6
+rotation-business rate=0 13 rate=.30 100 changed inputs 168 / 2880
+rotation-replication rate=0 19 rate=.30 84 changed inputs 167 / 2880
+referral-control 000becff3150b9307339582895a3c27534e61c945cbe175bdc18dd320ccf21b6
+Paired referral cases 14 worse outcomes 10 3dd57d17ab4ab93e80a48c09ba7110738113ef22a95dca81701b7086f170aa9a
+city-after chapter means [ 1.7031, 2.2344, 2.2865 ] outside 1.8..3.0 4 / 18
+city-panel-after chapter means [ 1.7031, 2.3247, 2.4514 ] outside 1.8..3.0 14 / 54
+{"engineVersion":"0.21.0","replayed":0,"archives":28,"digest":"9ff8fc28ef8d4add9eabbfb4f8a9bb18997029683fb40fb770ce7f2bfdadf9f3"}

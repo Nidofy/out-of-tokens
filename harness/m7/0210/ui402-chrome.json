@@ -1,0 +1,3401 @@
+{
+  "channel": "chrome",
+  "engineVersion": "0.21.0",
+  "key": "oot-alpha-3c0ae5e2ca67",
+  "core": 6196815,
+  "full": 63739614,
+  "worstWarm": 4433633,
+  "cases": [
+    {
+      "name": "offline-new",
+      "errors": [],
+      "checks": [],
+      "first": {
+        "bytes": 11310341,
+        "calls": 221,
+        "files": 178,
+        "failed": []
+      },
+      "cached": 172,
+      "offlineReload": true,
+      "commands": 0,
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "offline-chapter4",
+      "errors": [],
+      "checks": [],
+      "first": {
+        "bytes": 16753835,
+        "calls": 365,
+        "files": 248,
+        "failed": []
+      },
+      "cached": 234,
+      "offlineReload": true,
+      "commands": 716,
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "01-event-false",
+      "errors": [],
+      "checks": [
+        {
+          "expected": {
+            "type": "advance"
+          },
+          "count": 12,
+          "before": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 4
+          },
+          "after": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 4
+          },
+          "hash": "3c861f942ff648cdbeb1803335ce1b3fdc4bf3cb3cc5225f470e83e6891f1fbd"
+        },
+        {
+          "expected": {
+            "type": "choose",
+            "index": 0
+          },
+          "count": 13,
+          "before": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 4
+          },
+          "after": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 5
+          },
+          "hash": "c26359fb4da464bb13036f519facd1a6b69884a6fc9eb6037eb222945694f938"
+        }
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "01-event-true",
+      "errors": [],
+      "checks": [
+        {
+          "expected": {
+            "type": "advance"
+          },
+          "count": 12,
+          "before": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 4
+          },
+          "after": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 4
+          },
+          "hash": "3c861f942ff648cdbeb1803335ce1b3fdc4bf3cb3cc5225f470e83e6891f1fbd"
+        },
+        {
+          "expected": {
+            "type": "choose",
+            "index": 0
+          },
+          "count": 13,
+          "before": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 4
+          },
+          "after": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 5
+          },
+          "hash": "c26359fb4da464bb13036f519facd1a6b69884a6fc9eb6037eb222945694f938"
+        }
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "05-inspect-accept",
+      "errors": [],
+      "checks": [
+        {
+          "expected": null,
+          "count": 2,
+          "before": {
+            "cash": 5273.9,
+            "rp": 0,
+            "slot": 0
+          },
+          "after": {
+            "cash": 5273.9,
+            "rp": 0,
+            "slot": 0
+          },
+          "hash": "ff4c218c0a932d3f25c4b8afa2988bec6b04d2c01bf1ad4de9f4ab0b19d94b03"
+        },
+        {
+          "expected": null,
+          "count": 2,
+          "before": {
+            "cash": 5273.9,
+            "rp": 0,
+            "slot": 0
+          },
+          "after": {
+            "cash": 5273.9,
+            "rp": 0,
+            "slot": 0
+          },
+          "hash": "ff4c218c0a932d3f25c4b8afa2988bec6b04d2c01bf1ad4de9f4ab0b19d94b03"
+        },
+        {
+          "expected": {
+            "type": "accept",
+            "job": "0-4"
+          },
+          "count": 3,
+          "before": {
+            "cash": 5273.9,
+            "rp": 0,
+            "slot": 0
+          },
+          "after": {
+            "cash": 5597.6,
+            "rp": 0,
+            "slot": 0
+          },
+          "hash": "0085e26cc25bda99048372e80ad15ea7b46b4ad8432f37373615b4857238761c"
+        }
+      ],
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "05-inspect-deliver",
+      "errors": [],
+      "checks": [
+        {
+          "expected": null,
+          "count": 13,
+          "before": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 5
+          },
+          "after": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 5
+          },
+          "hash": "c26359fb4da464bb13036f519facd1a6b69884a6fc9eb6037eb222945694f938"
+        },
+        {
+          "expected": {
+            "type": "deliver",
+            "job": "0-0"
+          },
+          "count": 14,
+          "before": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 5
+          },
+          "after": {
+            "cash": 5913,
+            "rp": 2,
+            "slot": 5
+          },
+          "hash": "dff0f188a8542aadb7bf21193012c351704cde2b7f1cee25718bdbbc2e3514d7"
+        }
+      ],
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "03-07-preview-0",
+      "errors": [],
+      "checks": [
+        {
+          "expected": null,
+          "count": 12,
+          "before": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 4
+          },
+          "after": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 4
+          },
+          "hash": "3c861f942ff648cdbeb1803335ce1b3fdc4bf3cb3cc5225f470e83e6891f1fbd"
+        },
+        {
+          "expected": {
+            "type": "choose",
+            "index": 0
+          },
+          "count": 13,
+          "before": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 4
+          },
+          "after": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 5
+          },
+          "hash": "c26359fb4da464bb13036f519facd1a6b69884a6fc9eb6037eb222945694f938"
+        }
+      ],
+      "armed": true,
+      "breakdown": "基础 59.05\n审校 +5.7\n修正 +1.73\n= 66.48",
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "03-07-preview-1",
+      "errors": [],
+      "checks": [
+        {
+          "expected": null,
+          "count": 12,
+          "before": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 4
+          },
+          "after": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 4
+          },
+          "hash": "3c861f942ff648cdbeb1803335ce1b3fdc4bf3cb3cc5225f470e83e6891f1fbd"
+        },
+        {
+          "expected": {
+            "type": "choose",
+            "index": 1
+          },
+          "count": 13,
+          "before": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 4
+          },
+          "after": {
+            "cash": 5273.9,
+            "rp": 2,
+            "slot": 5
+          },
+          "hash": "01f66830880e97726b1a01a721852ef0ea6eb184023a5852e875d1630309834f"
+        }
+      ],
+      "armed": true,
+      "breakdown": "基础 59.05\n审校 +5.7\n事件 −7\n修正 +1.73\n= 59.48",
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "07-threshold",
+      "errors": [],
+      "checks": [],
+      "score": "59.62",
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "06-scope-chat",
+      "errors": [],
+      "checks": [
+        {
+          "expected": {
+            "type": "scope",
+            "job": "4-0",
+            "option": "small"
+          },
+          "count": 15,
+          "before": {
+            "cash": 5913,
+            "rp": 2,
+            "slot": 5
+          },
+          "after": {
+            "cash": 5913,
+            "rp": 2,
+            "slot": 5
+          },
+          "hash": "5d3d4d86bccd0f7198e20062170a15e8dd4cf168b541f2ffa56cc3e7b0a45ec5"
+        },
+        {
+          "expected": null,
+          "count": 15,
+          "before": {
+            "cash": 5913,
+            "rp": 2,
+            "slot": 5
+          },
+          "after": {
+            "cash": 5913,
+            "rp": 2,
+            "slot": 5
+          },
+          "hash": "5d3d4d86bccd0f7198e20062170a15e8dd4cf168b541f2ffa56cc3e7b0a45ec5"
+        }
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "06-scope-advance",
+      "errors": [],
+      "checks": [
+        {
+          "expected": {
+            "type": "scope",
+            "job": "4-0",
+            "option": "small"
+          },
+          "count": 15,
+          "before": {
+            "cash": 5913,
+            "rp": 2,
+            "slot": 5
+          },
+          "after": {
+            "cash": 5913,
+            "rp": 2,
+            "slot": 5
+          },
+          "hash": "5d3d4d86bccd0f7198e20062170a15e8dd4cf168b541f2ffa56cc3e7b0a45ec5"
+        },
+        {
+          "expected": {
+            "type": "advance"
+          },
+          "count": 16,
+          "before": {
+            "cash": 5913,
+            "rp": 2,
+            "slot": 5
+          },
+          "after": {
+            "cash": 5913,
+            "rp": 2,
+            "slot": 6
+          },
+          "hash": "7a44f8302e453dc9acef0c2881ca6b7130d825db267f5f7f745a6e2e82961b51"
+        }
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "03-11-defense",
+      "errors": [],
+      "checks": [
+        {
+          "expected": null,
+          "count": 258,
+          "before": {
+            "cash": 2208.39,
+            "rp": 28,
+            "slot": 85
+          },
+          "after": {
+            "cash": 2208.39,
+            "rp": 28,
+            "slot": 85
+          },
+          "hash": "df886a5fe796201f06109ea38ab067de9840cbb6aaf686394af0a745c7c29644"
+        },
+        {
+          "expected": {
+            "type": "city",
+            "action": "defend-round",
+            "tenderId": "city:1:1",
+            "expectedVersion": 8,
+            "round": 1,
+            "optionId": "written"
+          },
+          "count": 259,
+          "before": {
+            "cash": 2208.39,
+            "rp": 28,
+            "slot": 85
+          },
+          "after": {
+            "cash": 2208.39,
+            "rp": 28,
+            "slot": 85
+          },
+          "hash": "c43c5e2d244a02d50123dd36a45c614605a6a75e6615180d5dc2cc94dbc82a45"
+        }
+      ],
+      "answers": [
+        {
+          "disabled": true,
+          "label": "1「Include in this delivery」\n50 WP · D +3 ✕",
+          "hit": true
+        },
+        {
+          "disabled": true,
+          "label": "2「Quote separately as a follow-up lead only」\n40 WP · D +1 ✕",
+          "hit": true
+        },
+        {
+          "disabled": true,
+          "label": "3「Hold the original scope」\n40 WP · D -1 ✕",
+          "hit": true
+        },
+        {
+          "disabled": false,
+          "label": "4「Keep terms in writing」\n40 WP · D 0 ✓",
+          "hit": true
+        }
+      ],
+      "guidance": true,
+      "layout": {
+        "width": 844,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "04-tech",
+      "errors": [],
+      "checks": [
+        {
+          "expected": null,
+          "count": 716,
+          "before": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "after": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "hash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc"
+        },
+        {
+          "expected": null,
+          "count": 716,
+          "before": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "after": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "hash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc"
+        },
+        {
+          "expected": null,
+          "count": 716,
+          "before": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "after": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "hash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc"
+        },
+        {
+          "expected": {
+            "type": "campaign",
+            "action": "hardware",
+            "id": "storage"
+          },
+          "count": 717,
+          "before": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "after": {
+            "cash": 35564.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "hash": "71f192520a5268e599c72cdf8a6958cb3bb6812e774eb54ed615ee6fd9e85b47"
+        }
+      ],
+      "keys": [
+        false,
+        true
+      ],
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "02-12-tech-true",
+      "errors": [],
+      "checks": [
+        {
+          "expected": null,
+          "count": 716,
+          "before": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "after": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "hash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc"
+        }
+      ],
+      "sizes": [
+        {
+          "size": [
+            390,
+            844
+          ],
+          "tech": 0,
+          "duty": 0,
+          "prices": [
+            {
+              "text": "Upgrade ¥600",
+              "margin": 140.984375,
+              "hit": true
+            },
+            {
+              "text": "Upgrade ¥4,500",
+              "margin": 135.40625,
+              "hit": true
+            }
+          ],
+          "tree": {
+            "nodes": 21,
+            "labels": 21,
+            "intersections": [
+              [],
+              []
+            ],
+            "visible": true,
+            "lines": 14,
+            "maxOffset": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "size": [
+            560,
+            800
+          ],
+          "tech": 0,
+          "duty": 0,
+          "prices": [
+            {
+              "text": "Upgrade ¥600",
+              "margin": 225.984375,
+              "hit": true
+            },
+            {
+              "text": "Upgrade ¥4,500",
+              "margin": 220.40625,
+              "hit": true
+            }
+          ],
+          "tree": {
+            "nodes": 21,
+            "labels": 21,
+            "intersections": [
+              [],
+              []
+            ],
+            "visible": true,
+            "lines": 14,
+            "maxOffset": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "size": [
+            768,
+            1024
+          ],
+          "tech": 0,
+          "duty": 0,
+          "prices": [
+            {
+              "text": "Upgrade ¥600",
+              "margin": 147.984375,
+              "hit": true
+            },
+            {
+              "text": "Upgrade ¥4,500",
+              "margin": 142.421875,
+              "hit": true
+            }
+          ],
+          "tree": {
+            "nodes": 21,
+            "labels": 21,
+            "intersections": [
+              [],
+              []
+            ],
+            "visible": true,
+            "lines": 14,
+            "maxOffset": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "size": [
+            844,
+            390
+          ],
+          "tech": 0,
+          "duty": 0,
+          "prices": [
+            {
+              "text": "Upgrade ¥600",
+              "margin": 147.8125,
+              "hit": true
+            },
+            {
+              "text": "Upgrade ¥4,500",
+              "margin": 145.921875,
+              "hit": true
+            }
+          ],
+          "tree": {
+            "nodes": 21,
+            "labels": 21,
+            "intersections": [
+              [],
+              []
+            ],
+            "visible": true,
+            "lines": 14,
+            "maxOffset": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "size": [
+            1280,
+            720
+          ],
+          "tech": 0,
+          "duty": 0,
+          "prices": [
+            {
+              "text": "Upgrade ¥600",
+              "margin": 142.65625,
+              "hit": true
+            },
+            {
+              "text": "Upgrade ¥4,500",
+              "margin": 286.671875,
+              "hit": true
+            }
+          ],
+          "tree": {
+            "nodes": 21,
+            "labels": 21,
+            "intersections": [
+              [],
+              []
+            ],
+            "visible": true,
+            "lines": 14,
+            "maxOffset": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "02-12-tech-false",
+      "errors": [],
+      "checks": [
+        {
+          "expected": null,
+          "count": 716,
+          "before": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "after": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "hash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc"
+        }
+      ],
+      "sizes": [
+        {
+          "size": [
+            390,
+            844
+          ],
+          "tech": 0,
+          "duty": 0,
+          "prices": [
+            {
+              "text": "升级 ¥600",
+              "margin": 152.640625,
+              "hit": true
+            },
+            {
+              "text": "升级 ¥4,500",
+              "margin": 146.328125,
+              "hit": true
+            }
+          ],
+          "tree": {
+            "nodes": 21,
+            "labels": 21,
+            "intersections": [
+              [],
+              []
+            ],
+            "visible": true,
+            "lines": 14,
+            "maxOffset": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "size": [
+            560,
+            800
+          ],
+          "tech": 0,
+          "duty": 0,
+          "prices": [
+            {
+              "text": "升级 ¥600",
+              "margin": 237.640625,
+              "hit": true
+            },
+            {
+              "text": "升级 ¥4,500",
+              "margin": 231.328125,
+              "hit": true
+            }
+          ],
+          "tree": {
+            "nodes": 21,
+            "labels": 21,
+            "intersections": [
+              [],
+              []
+            ],
+            "visible": true,
+            "lines": 14,
+            "maxOffset": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "size": [
+            768,
+            1024
+          ],
+          "tech": 0,
+          "duty": 0,
+          "prices": [
+            {
+              "text": "升级 ¥600",
+              "margin": 159.640625,
+              "hit": true
+            },
+            {
+              "text": "升级 ¥4,500",
+              "margin": 153.328125,
+              "hit": true
+            }
+          ],
+          "tree": {
+            "nodes": 21,
+            "labels": 21,
+            "intersections": [
+              [],
+              []
+            ],
+            "visible": true,
+            "lines": 14,
+            "maxOffset": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "size": [
+            844,
+            390
+          ],
+          "tech": 0,
+          "duty": 0,
+          "prices": [
+            {
+              "text": "升级 ¥600",
+              "margin": 147.671875,
+              "hit": true
+            },
+            {
+              "text": "升级 ¥4,500",
+              "margin": 147.671875,
+              "hit": true
+            }
+          ],
+          "tree": {
+            "nodes": 21,
+            "labels": 21,
+            "intersections": [
+              [],
+              []
+            ],
+            "visible": true,
+            "lines": 14,
+            "maxOffset": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "size": [
+            1280,
+            720
+          ],
+          "tech": 0,
+          "duty": 0,
+          "prices": [
+            {
+              "text": "升级 ¥600",
+              "margin": 154.296875,
+              "hit": true
+            },
+            {
+              "text": "升级 ¥4,500",
+              "margin": 286.609375,
+              "hit": true
+            }
+          ],
+          "tree": {
+            "nodes": 21,
+            "labels": 21,
+            "intersections": [
+              [],
+              []
+            ],
+            "visible": true,
+            "lines": 14,
+            "maxOffset": 0,
+            "scale": [
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "08-09-16-crew-4-true",
+      "errors": [],
+      "checks": [
+        {
+          "expected": null,
+          "count": 716,
+          "before": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "after": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "hash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc"
+        },
+        {
+          "expected": {
+            "type": "assign",
+            "job": "204-3",
+            "team": [
+              {
+                "character": "bluewhale",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "qwen",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "gpt",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "seedance",
+                "role": "worker",
+                "mode": "cloud"
+              }
+            ]
+          },
+          "count": 717,
+          "before": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "after": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "hash": "eee967061ce39e1299d4093184ebb80f481114e116a5fa6e8c29461096e2785c"
+        }
+      ],
+      "sizes": {
+        "actors": [
+          "bluewhale",
+          "qwen",
+          "gpt",
+          "seedance"
+        ],
+        "dark": false,
+        "colors": [
+          "rgb(38, 23, 12)"
+        ],
+        "sizes": [
+          {
+            "size": [
+              390,
+              844
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 39,
+              "contentHeight": 39
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              560,
+              800
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 22,
+              "contentHeight": 22
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              768,
+              1024
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 22,
+              "contentHeight": 22
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              844,
+              390
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 20,
+              "contentHeight": 20
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              1280,
+              720
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 39,
+              "contentHeight": 39
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "08-09-16-crew-4-false",
+      "errors": [],
+      "checks": [
+        {
+          "expected": null,
+          "count": 716,
+          "before": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "after": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "hash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc"
+        },
+        {
+          "expected": {
+            "type": "assign",
+            "job": "204-3",
+            "team": [
+              {
+                "character": "bluewhale",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "qwen",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "gpt",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "seedance",
+                "role": "worker",
+                "mode": "cloud"
+              }
+            ]
+          },
+          "count": 717,
+          "before": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "after": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "hash": "eee967061ce39e1299d4093184ebb80f481114e116a5fa6e8c29461096e2785c"
+        }
+      ],
+      "sizes": {
+        "actors": [
+          "bluewhale",
+          "qwen",
+          "gpt",
+          "seedance"
+        ],
+        "dark": false,
+        "colors": [
+          "rgb(38, 23, 12)"
+        ],
+        "sizes": [
+          {
+            "size": [
+              390,
+              844
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 39,
+              "contentHeight": 39
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              560,
+              800
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 22,
+              "contentHeight": 22
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              768,
+              1024
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 22,
+              "contentHeight": 22
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              844,
+              390
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 20,
+              "contentHeight": 20
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              1280,
+              720
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 39,
+              "contentHeight": 39
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "08-09-16-crew-4-true-dark",
+      "errors": [],
+      "checks": [
+        {
+          "expected": null,
+          "count": 716,
+          "before": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "after": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "hash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc"
+        },
+        {
+          "expected": {
+            "type": "assign",
+            "job": "204-3",
+            "team": [
+              {
+                "character": "bluewhale",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "qwen",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "gpt",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "seedance",
+                "role": "worker",
+                "mode": "cloud"
+              }
+            ]
+          },
+          "count": 717,
+          "before": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "after": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "hash": "eee967061ce39e1299d4093184ebb80f481114e116a5fa6e8c29461096e2785c"
+        }
+      ],
+      "sizes": {
+        "actors": [
+          "bluewhale",
+          "qwen",
+          "gpt",
+          "seedance"
+        ],
+        "dark": true,
+        "colors": [
+          "rgb(255, 248, 235)"
+        ],
+        "sizes": [
+          {
+            "size": [
+              390,
+              844
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 39,
+              "contentHeight": 39
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              560,
+              800
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 22,
+              "contentHeight": 22
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              768,
+              1024
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 22,
+              "contentHeight": 22
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              844,
+              390
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 20,
+              "contentHeight": 20
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              1280,
+              720
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 39,
+              "contentHeight": 39
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "08-09-16-crew-4-false-dark",
+      "errors": [],
+      "checks": [
+        {
+          "expected": null,
+          "count": 716,
+          "before": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "after": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "hash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc"
+        },
+        {
+          "expected": {
+            "type": "assign",
+            "job": "204-3",
+            "team": [
+              {
+                "character": "bluewhale",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "qwen",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "gpt",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "seedance",
+                "role": "worker",
+                "mode": "cloud"
+              }
+            ]
+          },
+          "count": 717,
+          "before": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "after": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "hash": "eee967061ce39e1299d4093184ebb80f481114e116a5fa6e8c29461096e2785c"
+        }
+      ],
+      "sizes": {
+        "actors": [
+          "bluewhale",
+          "qwen",
+          "gpt",
+          "seedance"
+        ],
+        "dark": true,
+        "colors": [
+          "rgb(255, 248, 235)"
+        ],
+        "sizes": [
+          {
+            "size": [
+              390,
+              844
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 39,
+              "contentHeight": 39
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              560,
+              800
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 22,
+              "contentHeight": 22
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              768,
+              1024
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 22,
+              "contentHeight": 22
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              844,
+              390
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 20,
+              "contentHeight": 20
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              1280,
+              720
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 39,
+              "contentHeight": 39
+            },
+            "hits": 60,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "08-09-16-crew-6-true",
+      "errors": [],
+      "checks": [
+        {
+          "expected": null,
+          "count": 717,
+          "before": {
+            "cash": 34764.79,
+            "rp": 24,
+            "slot": 209
+          },
+          "after": {
+            "cash": 34764.79,
+            "rp": 24,
+            "slot": 209
+          },
+          "hash": "08d2d6db283a0dca00e78446501d321b6f44585534a56a855d4fec048e10cd16"
+        },
+        {
+          "expected": {
+            "type": "assign",
+            "job": "204-3",
+            "team": [
+              {
+                "character": "bluewhale",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "qwen",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "llama",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "mistral",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "gpt",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "seedance",
+                "role": "worker",
+                "mode": "cloud"
+              }
+            ]
+          },
+          "count": 718,
+          "before": {
+            "cash": 34764.79,
+            "rp": 24,
+            "slot": 209
+          },
+          "after": {
+            "cash": 34764.79,
+            "rp": 24,
+            "slot": 209
+          },
+          "hash": "58c7e24f77dd87a093016a9aaf0d3e73d0d15c82933379abaac630cc11b04ce0"
+        }
+      ],
+      "sizes": {
+        "actors": [
+          "bluewhale",
+          "qwen",
+          "llama",
+          "mistral",
+          "gpt",
+          "seedance"
+        ],
+        "dark": false,
+        "colors": [
+          "rgb(38, 23, 12)"
+        ],
+        "sizes": [
+          {
+            "size": [
+              390,
+              844
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 39,
+              "contentHeight": 39
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              560,
+              800
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 22,
+              "contentHeight": 22
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              768,
+              1024
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 22,
+              "contentHeight": 22
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              844,
+              390
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 20,
+              "contentHeight": 20
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              1280,
+              720
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 39,
+              "contentHeight": 39
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "08-09-16-crew-6-false",
+      "errors": [],
+      "checks": [
+        {
+          "expected": null,
+          "count": 717,
+          "before": {
+            "cash": 34764.79,
+            "rp": 24,
+            "slot": 209
+          },
+          "after": {
+            "cash": 34764.79,
+            "rp": 24,
+            "slot": 209
+          },
+          "hash": "08d2d6db283a0dca00e78446501d321b6f44585534a56a855d4fec048e10cd16"
+        },
+        {
+          "expected": {
+            "type": "assign",
+            "job": "204-3",
+            "team": [
+              {
+                "character": "bluewhale",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "qwen",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "llama",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "mistral",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "gpt",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "seedance",
+                "role": "worker",
+                "mode": "cloud"
+              }
+            ]
+          },
+          "count": 718,
+          "before": {
+            "cash": 34764.79,
+            "rp": 24,
+            "slot": 209
+          },
+          "after": {
+            "cash": 34764.79,
+            "rp": 24,
+            "slot": 209
+          },
+          "hash": "58c7e24f77dd87a093016a9aaf0d3e73d0d15c82933379abaac630cc11b04ce0"
+        }
+      ],
+      "sizes": {
+        "actors": [
+          "bluewhale",
+          "qwen",
+          "llama",
+          "mistral",
+          "gpt",
+          "seedance"
+        ],
+        "dark": false,
+        "colors": [
+          "rgb(38, 23, 12)"
+        ],
+        "sizes": [
+          {
+            "size": [
+              390,
+              844
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 39,
+              "contentHeight": 39
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              560,
+              800
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 22,
+              "contentHeight": 22
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              768,
+              1024
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 22,
+              "contentHeight": 22
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              844,
+              390
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 20,
+              "contentHeight": 20
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              1280,
+              720
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 39,
+              "contentHeight": 39
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "08-09-16-crew-6-true-dark",
+      "errors": [],
+      "checks": [
+        {
+          "expected": null,
+          "count": 717,
+          "before": {
+            "cash": 34764.79,
+            "rp": 24,
+            "slot": 209
+          },
+          "after": {
+            "cash": 34764.79,
+            "rp": 24,
+            "slot": 209
+          },
+          "hash": "08d2d6db283a0dca00e78446501d321b6f44585534a56a855d4fec048e10cd16"
+        },
+        {
+          "expected": {
+            "type": "assign",
+            "job": "204-3",
+            "team": [
+              {
+                "character": "bluewhale",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "qwen",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "llama",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "mistral",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "gpt",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "seedance",
+                "role": "worker",
+                "mode": "cloud"
+              }
+            ]
+          },
+          "count": 718,
+          "before": {
+            "cash": 34764.79,
+            "rp": 24,
+            "slot": 209
+          },
+          "after": {
+            "cash": 34764.79,
+            "rp": 24,
+            "slot": 209
+          },
+          "hash": "58c7e24f77dd87a093016a9aaf0d3e73d0d15c82933379abaac630cc11b04ce0"
+        }
+      ],
+      "sizes": {
+        "actors": [
+          "bluewhale",
+          "qwen",
+          "llama",
+          "mistral",
+          "gpt",
+          "seedance"
+        ],
+        "dark": true,
+        "colors": [
+          "rgb(255, 248, 235)"
+        ],
+        "sizes": [
+          {
+            "size": [
+              390,
+              844
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 39,
+              "contentHeight": 39
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              560,
+              800
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 22,
+              "contentHeight": 22
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              768,
+              1024
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 22,
+              "contentHeight": 22
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              844,
+              390
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 20,
+              "contentHeight": 20
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              1280,
+              720
+            ],
+            "title": {
+              "text": "A colorful black logo",
+              "overflow": 0,
+              "clipped": false,
+              "height": 39,
+              "contentHeight": 39
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "08-09-16-crew-6-false-dark",
+      "errors": [],
+      "checks": [
+        {
+          "expected": null,
+          "count": 717,
+          "before": {
+            "cash": 34764.79,
+            "rp": 24,
+            "slot": 209
+          },
+          "after": {
+            "cash": 34764.79,
+            "rp": 24,
+            "slot": 209
+          },
+          "hash": "08d2d6db283a0dca00e78446501d321b6f44585534a56a855d4fec048e10cd16"
+        },
+        {
+          "expected": {
+            "type": "assign",
+            "job": "204-3",
+            "team": [
+              {
+                "character": "bluewhale",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "qwen",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "llama",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "mistral",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "gpt",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "seedance",
+                "role": "worker",
+                "mode": "cloud"
+              }
+            ]
+          },
+          "count": 718,
+          "before": {
+            "cash": 34764.79,
+            "rp": 24,
+            "slot": 209
+          },
+          "after": {
+            "cash": 34764.79,
+            "rp": 24,
+            "slot": 209
+          },
+          "hash": "58c7e24f77dd87a093016a9aaf0d3e73d0d15c82933379abaac630cc11b04ce0"
+        }
+      ],
+      "sizes": {
+        "actors": [
+          "bluewhale",
+          "qwen",
+          "llama",
+          "mistral",
+          "gpt",
+          "seedance"
+        ],
+        "dark": true,
+        "colors": [
+          "rgb(255, 248, 235)"
+        ],
+        "sizes": [
+          {
+            "size": [
+              390,
+              844
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 39,
+              "contentHeight": 39
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              560,
+              800
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 22,
+              "contentHeight": 22
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              768,
+              1024
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 22,
+              "contentHeight": 22
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              844,
+              390
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 20,
+              "contentHeight": 20
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          },
+          {
+            "size": [
+              1280,
+              720
+            ],
+            "title": {
+              "text": "五彩斑斓的黑色标志",
+              "overflow": 0,
+              "clipped": false,
+              "height": 39,
+              "contentHeight": 39
+            },
+            "hits": 90,
+            "misses": [],
+            "clipped": [],
+            "names": [
+              "DeepSeek ★",
+              "Qwen ★",
+              "Llama ★",
+              "Mistral ★",
+              "GPT ★",
+              "Seedance"
+            ]
+          }
+        ]
+      },
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "08-presets",
+      "errors": [],
+      "checks": [
+        {
+          "expected": null,
+          "count": 0,
+          "before": {
+            "cash": 5000,
+            "rp": 0,
+            "slot": 0
+          },
+          "after": {
+            "cash": 5000,
+            "rp": 0,
+            "slot": 0
+          },
+          "hash": "5b11647fb2faa5a35ebbcab1fe1141ad1d164dbd359b899f8dd73dede61c2e42"
+        }
+      ],
+      "compare": [
+        "省流\n4 时段 · 90U\nQ49–59",
+        "稳质\n4 时段 · 36.96T+210U\nQ67.7–77.7",
+        "极速\n2 时段 · 54.72T+48.96U\nQ50.37–60.37"
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "10-portrait",
+      "errors": [],
+      "checks": [],
+      "frames": [
+        {
+          "size": [
+            390,
+            844
+          ],
+          "height": 219.4375,
+          "visible": 219.4375,
+          "head": 65.83125000000001
+        },
+        {
+          "size": [
+            844,
+            390
+          ],
+          "height": 152,
+          "visible": 152,
+          "head": 45.599999999999994
+        }
+      ],
+      "layout": {
+        "width": 844,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "13-14-album",
+      "errors": [],
+      "checks": [
+        {
+          "expected": null,
+          "count": 716,
+          "before": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "after": {
+            "cash": 36164.79,
+            "rp": 36,
+            "slot": 209
+          },
+          "hash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc"
+        }
+      ],
+      "seen": "0/27",
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "15-production",
+      "errors": [],
+      "checks": [
+        {
+          "expected": {
+            "type": "advance"
+          },
+          "count": 3,
+          "before": {
+            "cash": 5273.9,
+            "rp": 0,
+            "slot": 0
+          },
+          "after": {
+            "cash": 5273.9,
+            "rp": 0,
+            "slot": 1
+          },
+          "hash": "ad5f7742cb26d02f80b26d3b8b8f3b306a68b9d74db338b53d4e6e2326908c92"
+        }
+      ],
+      "beats": [
+        "团队 +12.5 WP ✦",
+        " 下时段算力预警"
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "17-ring",
+      "errors": [],
+      "checks": [],
+      "ring": {
+        "offset": 0,
+        "name": "Mistral",
+        "labels": [
+          [
+            "寒暄",
+            1
+          ],
+          [
+            "心意",
+            1
+          ],
+          [
+            "档案",
+            1
+          ]
+        ]
+      },
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "18-preferences",
+      "errors": [],
+      "checks": [],
+      "plain": {
+        "stored": [
+          "0",
+          "0",
+          "0"
+        ],
+        "applied": [
+          "zh-CN",
+          "full",
+          "light"
+        ]
+      },
+      "url": {
+        "stored": [
+          "0",
+          "0",
+          "0"
+        ],
+        "applied": [
+          "en",
+          "still",
+          "dark"
+        ]
+      },
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "journal",
+      "errors": [],
+      "checks": [],
+      "spreads": [
+        {
+          "tab": "chronicle",
+          "mid": 678,
+          "spine": 28,
+          "cards": 87,
+          "crossing": []
+        },
+        {
+          "tab": "ledger",
+          "mid": 678,
+          "spine": 28,
+          "cards": 7,
+          "crossing": []
+        },
+        {
+          "tab": "expedition",
+          "mid": 678,
+          "spine": 28,
+          "cards": 5,
+          "crossing": []
+        }
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "metro-scout-true",
+      "errors": [],
+      "checks": [],
+      "pins": [
+        {
+          "size": [
+            390,
+            844
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "tea-chain"
+          ],
+          "gap": 4,
+          "scoutLoaded": true,
+          "gapToScout": 11,
+          "header": 8,
+          "margin": 12
+        },
+        {
+          "size": [
+            560,
+            800
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "tea-chain"
+          ],
+          "gap": 4,
+          "scoutLoaded": true,
+          "gapToScout": 53.46875,
+          "header": 8,
+          "margin": 12
+        },
+        {
+          "size": [
+            768,
+            1024
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "tea-chain"
+          ],
+          "gap": 4,
+          "scoutLoaded": true,
+          "gapToScout": 11,
+          "header": 9.796875,
+          "margin": 61.390625
+        },
+        {
+          "size": [
+            844,
+            390
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "tea-chain"
+          ],
+          "gap": 4,
+          "scoutLoaded": true,
+          "gapToScout": 11,
+          "header": 17.109375,
+          "margin": 67
+        },
+        {
+          "size": [
+            1280,
+            720
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "tea-chain"
+          ],
+          "gap": 4,
+          "scoutLoaded": true,
+          "gapToScout": 18,
+          "header": 61.1796875,
+          "margin": 101.3125
+        }
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "metro-hearing-true",
+      "errors": [],
+      "checks": [],
+      "pins": [
+        {
+          "size": [
+            390,
+            844
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "collective",
+            "commons",
+            "infra",
+            "launch",
+            "museum",
+            "tea-chain",
+            "wrapper"
+          ],
+          "gap": 4,
+          "scoutLoaded": false,
+          "gapToScout": null,
+          "header": 8,
+          "margin": 12
+        },
+        {
+          "size": [
+            560,
+            800
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "collective",
+            "commons",
+            "infra",
+            "launch",
+            "museum",
+            "tea-chain",
+            "wrapper"
+          ],
+          "gap": 4,
+          "scoutLoaded": false,
+          "gapToScout": null,
+          "header": 8,
+          "margin": 12
+        },
+        {
+          "size": [
+            768,
+            1024
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "collective",
+            "commons",
+            "infra",
+            "launch",
+            "museum",
+            "tea-chain",
+            "wrapper"
+          ],
+          "gap": 4,
+          "scoutLoaded": false,
+          "gapToScout": null,
+          "header": 9.796875,
+          "margin": 47.03125
+        },
+        {
+          "size": [
+            844,
+            390
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "collective",
+            "commons",
+            "infra",
+            "launch",
+            "museum",
+            "tea-chain",
+            "wrapper"
+          ],
+          "gap": 4,
+          "scoutLoaded": false,
+          "gapToScout": null,
+          "header": 17.109375,
+          "margin": 51.171875
+        },
+        {
+          "size": [
+            1280,
+            720
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "collective",
+            "commons",
+            "infra",
+            "launch",
+            "museum",
+            "tea-chain",
+            "wrapper"
+          ],
+          "gap": 4,
+          "scoutLoaded": false,
+          "gapToScout": null,
+          "header": 57.171875,
+          "margin": 75.703125
+        }
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "metro-scout-false",
+      "errors": [],
+      "checks": [],
+      "pins": [
+        {
+          "size": [
+            390,
+            844
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "tea-chain"
+          ],
+          "gap": 4,
+          "scoutLoaded": true,
+          "gapToScout": 20.1875,
+          "header": 8,
+          "margin": 12
+        },
+        {
+          "size": [
+            560,
+            800
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "tea-chain"
+          ],
+          "gap": 4,
+          "scoutLoaded": true,
+          "gapToScout": 101.796875,
+          "header": 8,
+          "margin": 12
+        },
+        {
+          "size": [
+            768,
+            1024
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "tea-chain"
+          ],
+          "gap": 4,
+          "scoutLoaded": true,
+          "gapToScout": 20.5,
+          "header": 9.796875,
+          "margin": 61.390625
+        },
+        {
+          "size": [
+            844,
+            390
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "tea-chain"
+          ],
+          "gap": 4,
+          "scoutLoaded": true,
+          "gapToScout": 20.5,
+          "header": 17.109375,
+          "margin": 67
+        },
+        {
+          "size": [
+            1280,
+            720
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "tea-chain"
+          ],
+          "gap": 4,
+          "scoutLoaded": true,
+          "gapToScout": 18,
+          "header": 61.1796875,
+          "margin": 101.3125
+        }
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "metro-hearing-false",
+      "errors": [],
+      "checks": [],
+      "pins": [
+        {
+          "size": [
+            390,
+            844
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "collective",
+            "commons",
+            "infra",
+            "launch",
+            "museum",
+            "tea-chain",
+            "wrapper"
+          ],
+          "gap": 4,
+          "scoutLoaded": false,
+          "gapToScout": null,
+          "header": 8,
+          "margin": 12
+        },
+        {
+          "size": [
+            560,
+            800
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "collective",
+            "commons",
+            "infra",
+            "launch",
+            "museum",
+            "tea-chain",
+            "wrapper"
+          ],
+          "gap": 4,
+          "scoutLoaded": false,
+          "gapToScout": null,
+          "header": 8,
+          "margin": 12
+        },
+        {
+          "size": [
+            768,
+            1024
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "collective",
+            "commons",
+            "infra",
+            "launch",
+            "museum",
+            "tea-chain",
+            "wrapper"
+          ],
+          "gap": 4,
+          "scoutLoaded": false,
+          "gapToScout": null,
+          "header": 9.796875,
+          "margin": 47.03125
+        },
+        {
+          "size": [
+            844,
+            390
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "collective",
+            "commons",
+            "infra",
+            "launch",
+            "museum",
+            "tea-chain",
+            "wrapper"
+          ],
+          "gap": 4,
+          "scoutLoaded": false,
+          "gapToScout": null,
+          "header": 17.109375,
+          "margin": 51.171875
+        },
+        {
+          "size": [
+            1280,
+            720
+          ],
+          "ids": [
+            "book-house",
+            "boutique",
+            "budget",
+            "collective",
+            "commons",
+            "infra",
+            "launch",
+            "museum",
+            "tea-chain",
+            "wrapper"
+          ],
+          "gap": 4,
+          "scoutLoaded": false,
+          "gapToScout": null,
+          "header": 57.171875,
+          "margin": 75.703125
+        }
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "csp": [],
+      "ok": true
+    }
+  ],
+  "browser": "159.0.8154.113",
+  "first": {
+    "bytes": 11310341,
+    "calls": 221,
+    "files": 178,
+    "failed": []
+  },
+  "requests": 4883
+}

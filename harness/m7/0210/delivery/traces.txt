@@ -1,0 +1,513 @@
+candidate node random-713001
+candidate chromium 0 random-713020
+candidate webkit 0 random-713020
+candidate node random-713201
+candidate chromium 200 random-713220
+candidate node random-713401
+candidate chromium 400 random-713420
+candidate node random-713601
+candidate chromium 600 random-713620
+candidate node random-713801
+candidate webkit 200 random-713220
+candidate chromium 800 random-713820
+candidate node random-714001
+candidate chromium 1000 random-714020
+candidate webkit 400 random-713420
+candidate node seasons-20
+verified-prefix seasons-20 1200
+candidate webkit 600 random-713620
+chromium verified-prefix seasons-20 1200
+verified-prefix seasons-20 2400
+candidate webkit 800 random-713820
+chromium verified-prefix seasons-20 2400
+candidate webkit 1000 random-714020
+chromium verified-prefix seasons-20 3600
+verified-prefix seasons-20 3600
+webkit verified-prefix seasons-20 1200
+webkit verified-prefix seasons-20 2400
+chromium verified-prefix seasons-20 4800
+verified-prefix seasons-20 4800
+webkit verified-prefix seasons-20 3600
+chromium verified-prefix champions-26 1200
+candidate node champions-26
+verified-prefix champions-26 1200
+chromium verified-prefix champions-26 2400
+verified-prefix champions-26 2400
+chromium verified-prefix champions-26 3600
+webkit verified-prefix seasons-20 4800
+verified-prefix champions-26 3600
+webkit verified-prefix champions-26 1200
+chromium verified-prefix champions-26 4800
+webkit verified-prefix champions-26 2400
+verified-prefix champions-26 4800
+chromium verified-prefix champions-26 6000
+webkit verified-prefix champions-26 3600
+verified-prefix champions-26 6000
+webkit verified-prefix champions-26 4800
+chromium verified-prefix champions-26 7200
+verified-prefix champions-26 7200
+webkit verified-prefix champions-26 6000
+chromium verified-prefix champions-26 8400
+verified-prefix champions-26 8400
+webkit verified-prefix champions-26 7200
+chromium verified-prefix champions-26 9600
+webkit verified-prefix champions-26 8400
+verified-prefix champions-26 9600
+chromium verified-prefix champions-26 10800
+webkit verified-prefix champions-26 9600
+chromium verified-prefix champions-26 12000
+verified-prefix champions-26 10800
+webkit verified-prefix champions-26 10800
+candidate chromium 1100 m8-shop-loss-cash
+chromium verified-prefix m8-shop-win-warm 1200
+chromium verified-prefix m8-shop-win-cash 1200
+chromium verified-prefix m8-shop-loss-warm 1200
+chromium verified-prefix m8-shop-loss-cash 1200
+verified-prefix champions-26 12000
+candidate node wardrobe
+webkit verified-prefix champions-26 12000
+candidate node m8-m7-rescue/loop
+candidate node m8-shop-win-warm
+verified-prefix m8-shop-win-warm 1200
+candidate node m8-shop-win-cash
+verified-prefix m8-shop-win-cash 1200
+candidate node m8-shop-loss-warm
+verified-prefix m8-shop-loss-warm 1200
+candidate node m8-shop-loss-cash
+verified-prefix m8-shop-loss-cash 1200
+candidate webkit 1100 m8-shop-loss-cash
+webkit verified-prefix m8-shop-win-warm 1200
+webkit verified-prefix m8-shop-win-cash 1200
+webkit verified-prefix m8-shop-loss-warm 1200
+webkit verified-prefix m8-shop-loss-cash 1200
+{
+  reference: '76a86f225c85d7b79701a8526abc4b2531cb6b29',
+  controlModules: {
+    'oot-core/src/city/scheduler.ts': 'e923dbe3402b8484916f04fe5d485c1ddadec68c',
+    'oot-persistence/src/shared.ts': 'e923dbe3402b8484916f04fe5d485c1ddadec68c'
+  },
+  testedTree: '76a86f225c85d7b79701a8526abc4b2531cb6b29',
+  implementation: 'candidate',
+  content: '416258ac64522ea82053a6a2d4c4d247fba96bcc6676bdce8acca0f9389558ad',
+  rejections: [
+    { name: 'week', index: 427, error: 'STALE_TENDER' },
+    { name: 'old-random-713641', index: 36, error: 'NOT_READY' },
+    { name: 'old-random-713905', index: 27, error: 'REWORK_AVAILABLE' },
+    { name: 'old-wardrobe-seal', index: 824, error: 'NOT_SEALABLE' }
+  ],
+  commandsByType: {
+    accept: 8259,
+    buy: 5970,
+    assign: 8244,
+    advance: 42563,
+    decorTheme: 2302,
+    accessory: 2404,
+    reject: 2331,
+    visit: 2407,
+    deliver: 8393,
+    choose: 4693,
+    outfit: 2386,
+    clarify: 2790,
+    overtime: 266,
+    rework: 254,
+    study: 6123,
+    software: 1131,
+    meal: 1284,
+    office: 436,
+    chapter: 255,
+    'project-start': 82,
+    'project-next': 327,
+    recruit: 483,
+    hardware: 131,
+    duo: 77,
+    unlock: 481,
+    switch: 486,
+    respond: 281,
+    expedition: 16,
+    ending: 8,
+    graduate: 5,
+    enter: 91,
+    play: 91,
+    policy: 3,
+    'start-demo': 33,
+    train: 3,
+    endless: 2,
+    academy: 5,
+    appearance: 1,
+    'submit-bid': 30,
+    'defend-round': 46,
+    loan: 1,
+    seal: 8,
+    fan: 2,
+    gift: 9,
+    'confirm-contract': 31,
+    scout: 6,
+    'decline-contract': 6,
+    'deep-scan': 12,
+    roster: 2
+  },
+  commandHash: '5cb4bec3ad8bd3d9e8676fcfad470095ba2c6017466700eb09053d2e8c7e66d5',
+  node: {
+    version: 'v24.16.0',
+    trajectories: 1114,
+    commands: 105250,
+    digest: '2dbcabce284ffbdd924ac6cffa5cc6e15f03ee1de0c0bc8595e41f3067278c1c',
+    stateHashDiff: 0
+  },
+  chromium: {
+    version: '151.0.7922.34',
+    trajectories: 1114,
+    commands: 105250,
+    digest: '2dbcabce284ffbdd924ac6cffa5cc6e15f03ee1de0c0bc8595e41f3067278c1c',
+    stateHashDiff: 0
+  },
+  webkit: {
+    version: '26.5',
+    trajectories: 1114,
+    commands: 105250,
+    digest: '2dbcabce284ffbdd924ac6cffa5cc6e15f03ee1de0c0bc8595e41f3067278c1c',
+    stateHashDiff: 0
+  }
+}
+reference node random-713001
+reference chromium 0 random-713020
+reference node random-713201
+reference webkit 0 random-713020
+reference chromium 200 random-713220
+reference node random-713401
+reference chromium 400 random-713420
+reference node random-713601
+reference webkit 200 random-713220
+reference chromium 600 random-713620
+reference chromium 800 random-713820
+reference node random-713801
+reference chromium 1000 random-714020
+reference webkit 400 random-713420
+reference node random-714001
+reference webkit 600 random-713620
+reference node seasons-20
+chromium verified-prefix seasons-20 1200
+reference webkit 800 random-713820
+verified-prefix seasons-20 1200
+reference webkit 1000 random-714020
+chromium verified-prefix seasons-20 2400
+verified-prefix seasons-20 2400
+webkit verified-prefix seasons-20 1200
+chromium verified-prefix seasons-20 3600
+webkit verified-prefix seasons-20 2400
+verified-prefix seasons-20 3600
+chromium verified-prefix seasons-20 4800
+chromium verified-prefix champions-26 1200
+webkit verified-prefix seasons-20 3600
+chromium verified-prefix champions-26 2400
+verified-prefix seasons-20 4800
+chromium verified-prefix champions-26 3600
+reference node champions-26
+chromium verified-prefix champions-26 4800
+verified-prefix champions-26 1200
+webkit verified-prefix seasons-20 4800
+verified-prefix champions-26 2400
+chromium verified-prefix champions-26 6000
+webkit verified-prefix champions-26 1200
+verified-prefix champions-26 3600
+webkit verified-prefix champions-26 2400
+chromium verified-prefix champions-26 7200
+verified-prefix champions-26 4800
+webkit verified-prefix champions-26 3600
+webkit verified-prefix champions-26 4800
+verified-prefix champions-26 6000
+chromium verified-prefix champions-26 8400
+webkit verified-prefix champions-26 6000
+chromium verified-prefix champions-26 9600
+verified-prefix champions-26 7200
+webkit verified-prefix champions-26 7200
+chromium verified-prefix champions-26 10800
+verified-prefix champions-26 8400
+webkit verified-prefix champions-26 8400
+chromium verified-prefix champions-26 12000
+verified-prefix champions-26 9600
+reference chromium 1100 m8-shop-loss-cash
+webkit verified-prefix champions-26 9600
+chromium verified-prefix m8-shop-win-warm 1200
+chromium verified-prefix m8-shop-win-cash 1200
+chromium verified-prefix m8-shop-loss-warm 1200
+chromium verified-prefix m8-shop-loss-cash 1200
+verified-prefix champions-26 10800
+webkit verified-prefix champions-26 10800
+webkit verified-prefix champions-26 12000
+verified-prefix champions-26 12000
+reference node wardrobe
+reference node m8-m7-rescue/loop
+reference webkit 1100 m8-shop-loss-cash
+reference node m8-shop-win-warm
+verified-prefix m8-shop-win-warm 1200
+reference node m8-shop-win-cash
+verified-prefix m8-shop-win-cash 1200
+reference node m8-shop-loss-warm
+verified-prefix m8-shop-loss-warm 1200
+reference node m8-shop-loss-cash
+webkit verified-prefix m8-shop-win-warm 1200
+verified-prefix m8-shop-loss-cash 1200
+webkit verified-prefix m8-shop-win-cash 1200
+webkit verified-prefix m8-shop-loss-warm 1200
+webkit verified-prefix m8-shop-loss-cash 1200
+{
+  reference: '76a86f225c85d7b79701a8526abc4b2531cb6b29',
+  controlModules: {
+    'oot-core/src/city/scheduler.ts': 'e923dbe3402b8484916f04fe5d485c1ddadec68c',
+    'oot-persistence/src/shared.ts': 'e923dbe3402b8484916f04fe5d485c1ddadec68c'
+  },
+  testedTree: '76a86f225c85d7b79701a8526abc4b2531cb6b29',
+  implementation: 'reference',
+  content: '416258ac64522ea82053a6a2d4c4d247fba96bcc6676bdce8acca0f9389558ad',
+  rejections: [
+    { name: 'week', index: 427, error: 'STALE_TENDER' },
+    { name: 'old-random-713641', index: 36, error: 'NOT_READY' },
+    { name: 'old-random-713905', index: 27, error: 'REWORK_AVAILABLE' },
+    { name: 'old-wardrobe-seal', index: 824, error: 'NOT_SEALABLE' }
+  ],
+  commandsByType: {
+    accept: 8259,
+    buy: 5970,
+    assign: 8244,
+    advance: 42563,
+    decorTheme: 2302,
+    accessory: 2404,
+    reject: 2331,
+    visit: 2407,
+    deliver: 8393,
+    choose: 4693,
+    outfit: 2386,
+    clarify: 2790,
+    overtime: 266,
+    rework: 254,
+    study: 6123,
+    software: 1131,
+    meal: 1284,
+    office: 436,
+    chapter: 255,
+    'project-start': 82,
+    'project-next': 327,
+    recruit: 483,
+    hardware: 131,
+    duo: 77,
+    unlock: 481,
+    switch: 486,
+    respond: 281,
+    expedition: 16,
+    ending: 8,
+    graduate: 5,
+    enter: 91,
+    play: 91,
+    policy: 3,
+    'start-demo': 33,
+    train: 3,
+    endless: 2,
+    academy: 5,
+    appearance: 1,
+    'submit-bid': 30,
+    'defend-round': 46,
+    loan: 1,
+    seal: 8,
+    fan: 2,
+    gift: 9,
+    'confirm-contract': 31,
+    scout: 6,
+    'decline-contract': 6,
+    'deep-scan': 12,
+    roster: 2
+  },
+  commandHash: '5cb4bec3ad8bd3d9e8676fcfad470095ba2c6017466700eb09053d2e8c7e66d5',
+  node: {
+    version: 'v24.16.0',
+    trajectories: 1114,
+    commands: 105250,
+    digest: '2dbcabce284ffbdd924ac6cffa5cc6e15f03ee1de0c0bc8595e41f3067278c1c',
+    stateHashDiff: 0
+  },
+  chromium: {
+    version: '151.0.7922.34',
+    trajectories: 1114,
+    commands: 105250,
+    digest: '2dbcabce284ffbdd924ac6cffa5cc6e15f03ee1de0c0bc8595e41f3067278c1c',
+    stateHashDiff: 0
+  },
+  webkit: {
+    version: '26.5',
+    trajectories: 1114,
+    commands: 105250,
+    digest: '2dbcabce284ffbdd924ac6cffa5cc6e15f03ee1de0c0bc8595e41f3067278c1c',
+    stateHashDiff: 0
+  }
+}
+public node random-713001
+public chromium 0 random-713020
+public webkit 0 random-713020
+public node random-713201
+public chromium 200 random-713220
+public node random-713401
+public chromium 400 random-713420
+public node random-713601
+public webkit 200 random-713220
+public chromium 600 random-713620
+public node random-713801
+public chromium 800 random-713820
+public node random-714001
+public chromium 1000 random-714020
+public webkit 400 random-713420
+public node seasons-20
+public webkit 600 random-713620
+chromium verified-prefix seasons-20 1200
+verified-prefix seasons-20 1200
+public webkit 800 random-713820
+chromium verified-prefix seasons-20 2400
+public webkit 1000 random-714020
+verified-prefix seasons-20 2400
+chromium verified-prefix seasons-20 3600
+webkit verified-prefix seasons-20 1200
+verified-prefix seasons-20 3600
+webkit verified-prefix seasons-20 2400
+chromium verified-prefix seasons-20 4800
+webkit verified-prefix seasons-20 3600
+verified-prefix seasons-20 4800
+chromium verified-prefix champions-26 1200
+chromium verified-prefix champions-26 2400
+public node champions-26
+verified-prefix champions-26 1200
+webkit verified-prefix seasons-20 4800
+chromium verified-prefix champions-26 3600
+verified-prefix champions-26 2400
+webkit verified-prefix champions-26 1200
+chromium verified-prefix champions-26 4800
+verified-prefix champions-26 3600
+webkit verified-prefix champions-26 2400
+webkit verified-prefix champions-26 3600
+chromium verified-prefix champions-26 6000
+verified-prefix champions-26 4800
+webkit verified-prefix champions-26 4800
+chromium verified-prefix champions-26 7200
+verified-prefix champions-26 6000
+webkit verified-prefix champions-26 6000
+chromium verified-prefix champions-26 8400
+verified-prefix champions-26 7200
+webkit verified-prefix champions-26 7200
+chromium verified-prefix champions-26 9600
+verified-prefix champions-26 8400
+webkit verified-prefix champions-26 8400
+chromium verified-prefix champions-26 10800
+verified-prefix champions-26 9600
+webkit verified-prefix champions-26 9600
+chromium verified-prefix champions-26 12000
+verified-prefix champions-26 10800
+webkit verified-prefix champions-26 10800
+public chromium 1100 m8-shop-loss-cash
+chromium verified-prefix m8-shop-win-warm 1200
+chromium verified-prefix m8-shop-win-cash 1200
+chromium verified-prefix m8-shop-loss-warm 1200
+chromium verified-prefix m8-shop-loss-cash 1200
+verified-prefix champions-26 12000
+webkit verified-prefix champions-26 12000
+public node wardrobe
+public node m8-m7-rescue/loop
+public webkit 1100 m8-shop-loss-cash
+public node m8-shop-win-warm
+verified-prefix m8-shop-win-warm 1200
+public node m8-shop-win-cash
+verified-prefix m8-shop-win-cash 1200
+public node m8-shop-loss-warm
+verified-prefix m8-shop-loss-warm 1200
+webkit verified-prefix m8-shop-win-warm 1200
+public node m8-shop-loss-cash
+verified-prefix m8-shop-loss-cash 1200
+webkit verified-prefix m8-shop-win-cash 1200
+webkit verified-prefix m8-shop-loss-warm 1200
+webkit verified-prefix m8-shop-loss-cash 1200
+{
+  reference: '76a86f225c85d7b79701a8526abc4b2531cb6b29',
+  controlModules: {
+    'oot-core/src/city/scheduler.ts': 'e923dbe3402b8484916f04fe5d485c1ddadec68c',
+    'oot-persistence/src/shared.ts': 'e923dbe3402b8484916f04fe5d485c1ddadec68c'
+  },
+  testedTree: '76a86f225c85d7b79701a8526abc4b2531cb6b29',
+  implementation: 'public',
+  content: '416258ac64522ea82053a6a2d4c4d247fba96bcc6676bdce8acca0f9389558ad',
+  rejections: [
+    { name: 'week', index: 427, error: 'STALE_TENDER' },
+    { name: 'old-random-713641', index: 36, error: 'NOT_READY' },
+    { name: 'old-random-713905', index: 27, error: 'REWORK_AVAILABLE' },
+    { name: 'old-wardrobe-seal', index: 824, error: 'NOT_SEALABLE' }
+  ],
+  commandsByType: {
+    accept: 8259,
+    buy: 5970,
+    assign: 8244,
+    advance: 42563,
+    decorTheme: 2302,
+    accessory: 2404,
+    reject: 2331,
+    visit: 2407,
+    deliver: 8393,
+    choose: 4693,
+    outfit: 2386,
+    clarify: 2790,
+    overtime: 266,
+    rework: 254,
+    study: 6123,
+    software: 1131,
+    meal: 1284,
+    office: 436,
+    chapter: 255,
+    'project-start': 82,
+    'project-next': 327,
+    recruit: 483,
+    hardware: 131,
+    duo: 77,
+    unlock: 481,
+    switch: 486,
+    respond: 281,
+    expedition: 16,
+    ending: 8,
+    graduate: 5,
+    enter: 91,
+    play: 91,
+    policy: 3,
+    'start-demo': 33,
+    train: 3,
+    endless: 2,
+    academy: 5,
+    appearance: 1,
+    'submit-bid': 30,
+    'defend-round': 46,
+    loan: 1,
+    seal: 8,
+    fan: 2,
+    gift: 9,
+    'confirm-contract': 31,
+    scout: 6,
+    'decline-contract': 6,
+    'deep-scan': 12,
+    roster: 2
+  },
+  commandHash: '5cb4bec3ad8bd3d9e8676fcfad470095ba2c6017466700eb09053d2e8c7e66d5',
+  node: {
+    version: 'v24.16.0',
+    trajectories: 1114,
+    commands: 105250,
+    digest: '2dbcabce284ffbdd924ac6cffa5cc6e15f03ee1de0c0bc8595e41f3067278c1c',
+    stateHashDiff: 0
+  },
+  chromium: {
+    version: '151.0.7922.34',
+    trajectories: 1114,
+    commands: 105250,
+    digest: '2dbcabce284ffbdd924ac6cffa5cc6e15f03ee1de0c0bc8595e41f3067278c1c',
+    stateHashDiff: 0
+  },
+  webkit: {
+    version: '26.5',
+    trajectories: 1114,
+    commands: 105250,
+    digest: '2dbcabce284ffbdd924ac6cffa5cc6e15f03ee1de0c0bc8595e41f3067278c1c',
+    stateHashDiff: 0
+  }
+}

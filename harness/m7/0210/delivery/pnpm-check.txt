@@ -1,0 +1,241 @@
+$ pnpm typecheck && node apps/sim-cli/dist/city.js seeds && pnpm lint && pnpm test && pnpm build
+$ tsc -b --pretty false
+legacy 7001..8000 closed
+train 260001..260300 open
+validation 261001..261200 open
+formal 270001..271000 closed
+replication 280001..281100 closed
+$ eslint packages apps
+$ pnpm build && vitest run
+$ pnpm build:core && pnpm --filter oot-web build && pnpm --filter oot-dsh build
+$ tsc -b
+$ vite build
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 1090 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/experience-module-graph.json            0.58 kB │ gzip:   0.20 kB
+dist/index.html                                     0.99 kB │ gzip:   0.56 kB
+dist/assets/flavor-worker-Cr3n_bg4.js               2.78 kB
+dist/assets/secondary-panels-B6GpEpN3.css          29.88 kB │ gzip:   7.35 kB
+dist/assets/index-Bl6Gaemq.css                    295.69 kB │ gzip:  55.82 kB
+dist/assets/webworkerAll-BdudS_5i.js                0.06 kB │ gzip:   0.07 kB
+dist/assets/save-encoder-worker-XMv6IxEa.js         0.22 kB │ gzip:   0.18 kB
+dist/assets/getTextureBatchBindGroup-BcW_6oHb.js    0.34 kB │ gzip:   0.26 kB
+dist/assets/experience-worker-I5m9_4u7.js           0.36 kB │ gzip:   0.26 kB
+dist/assets/getPo2TextureFromSource-OjcUkfC8.js     0.50 kB │ gzip:   0.33 kB
+dist/assets/rolldown-runtime-XKyaHtl9.js            0.72 kB │ gzip:   0.42 kB
+dist/assets/Cache-BLvqy-61.js                       1.10 kB │ gzip:   0.55 kB
+dist/assets/worker-w2GxUgek.js                      3.88 kB │ gzip:   1.76 kB
+dist/assets/canvasUtils-DMxTMT1Q.js                 6.01 kB │ gzip:   2.04 kB
+dist/assets/getTexelRangeRects-DLtXlbwG.js         11.35 kB │ gzip:   2.99 kB
+dist/assets/legacy-export-host-Duums-0a.js         13.55 kB │ gzip:   3.12 kB
+dist/assets/init-yBP7qhj9.js                       14.86 kB │ gzip:   4.60 kB
+dist/assets/GCManagedHash-DgMCJ7Lg.js              19.32 kB │ gzip:   6.27 kB
+dist/assets/browser-BvxVXMmB.js                    28.17 kB │ gzip:   9.79 kB
+dist/assets/Filter-Bie18jwJ.js                     41.95 kB │ gzip:  12.01 kB
+dist/assets/browserAll-CbR7U_yE.js                 43.50 kB │ gzip:  11.25 kB
+dist/assets/RenderTargetSystem-BMmWpi6z.js         58.80 kB │ gzip:  16.47 kB
+dist/assets/GraphicsContext-CWBm0H6G.js            61.67 kB │ gzip:  20.62 kB
+dist/assets/CanvasPool-D7opOFUa.js                 70.51 kB │ gzip:  23.05 kB
+dist/assets/scene-Or-oF59n.js                      90.29 kB │ gzip:  32.09 kB
+dist/assets/dist-C505I-Ae.js                      231.95 kB │ gzip:  80.94 kB
+dist/assets/furniture-rig-DWG27TW1.js             252.05 kB │ gzip:  74.01 kB
+dist/assets/secondary-panels-w80rASB1.js          275.28 kB │ gzip: 103.02 kB
+dist/assets/content-CJzWdnSP.js                   607.97 kB │ gzip: 212.84 kB
+dist/assets/index-CXW5GPhx.js                     628.96 kB │ gzip: 234.67 kB
+
+✓ built in 2.34s
+$ node build.mjs
+vite v8.3.6 building ssr environment for production...
+transforming...
+✓ 193 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.js  652.77 kB │ gzip: 169.94 kB
+
+✓ built in 243ms
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 2 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client.js  4.20 kB │ gzip: 1.88 kB
+
+✓ built in 22ms
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+warning: in the working copy of 'harness/m6/openings/formal.json', LF will be replaced by CRLF the next time Git touches it
+
+ Test Files  129 passed (129)
+      Tests  1195 passed (1195)
+   Start at  18:26:35
+   Duration  53.59s (transform 6.81s, setup 0ms, import 49.91s, tests 125.44s, environment 10ms)
+
+$ pnpm build:core && pnpm --filter oot-web build && pnpm --filter oot-dsh build
+$ tsc -b
+$ vite build
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 1090 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/experience-module-graph.json            0.58 kB │ gzip:   0.20 kB
+dist/index.html                                     0.99 kB │ gzip:   0.56 kB
+dist/assets/flavor-worker-Cr3n_bg4.js               2.78 kB
+dist/assets/secondary-panels-B6GpEpN3.css          29.88 kB │ gzip:   7.35 kB
+dist/assets/index-Bl6Gaemq.css                    295.69 kB │ gzip:  55.82 kB
+dist/assets/webworkerAll-BdudS_5i.js                0.06 kB │ gzip:   0.07 kB
+dist/assets/save-encoder-worker-XMv6IxEa.js         0.22 kB │ gzip:   0.18 kB
+dist/assets/getTextureBatchBindGroup-BcW_6oHb.js    0.34 kB │ gzip:   0.26 kB
+dist/assets/experience-worker-I5m9_4u7.js           0.36 kB │ gzip:   0.26 kB
+dist/assets/getPo2TextureFromSource-OjcUkfC8.js     0.50 kB │ gzip:   0.33 kB
+dist/assets/rolldown-runtime-XKyaHtl9.js            0.72 kB │ gzip:   0.42 kB
+dist/assets/Cache-BLvqy-61.js                       1.10 kB │ gzip:   0.55 kB
+dist/assets/worker-w2GxUgek.js                      3.88 kB │ gzip:   1.76 kB
+dist/assets/canvasUtils-DMxTMT1Q.js                 6.01 kB │ gzip:   2.04 kB
+dist/assets/getTexelRangeRects-DLtXlbwG.js         11.35 kB │ gzip:   2.99 kB
+dist/assets/legacy-export-host-Duums-0a.js         13.55 kB │ gzip:   3.12 kB
+dist/assets/init-yBP7qhj9.js                       14.86 kB │ gzip:   4.60 kB
+dist/assets/GCManagedHash-DgMCJ7Lg.js              19.32 kB │ gzip:   6.27 kB
+dist/assets/browser-BvxVXMmB.js                    28.17 kB │ gzip:   9.79 kB
+dist/assets/Filter-Bie18jwJ.js                     41.95 kB │ gzip:  12.01 kB
+dist/assets/browserAll-CbR7U_yE.js                 43.50 kB │ gzip:  11.25 kB
+dist/assets/RenderTargetSystem-BMmWpi6z.js         58.80 kB │ gzip:  16.47 kB
+dist/assets/GraphicsContext-CWBm0H6G.js            61.67 kB │ gzip:  20.62 kB
+dist/assets/CanvasPool-D7opOFUa.js                 70.51 kB │ gzip:  23.05 kB
+dist/assets/scene-Or-oF59n.js                      90.29 kB │ gzip:  32.09 kB
+dist/assets/dist-C505I-Ae.js                      231.95 kB │ gzip:  80.94 kB
+dist/assets/furniture-rig-DWG27TW1.js             252.05 kB │ gzip:  74.01 kB
+dist/assets/secondary-panels-w80rASB1.js          275.28 kB │ gzip: 103.02 kB
+dist/assets/content-CJzWdnSP.js                   607.97 kB │ gzip: 212.84 kB
+dist/assets/index-CXW5GPhx.js                     628.96 kB │ gzip: 234.67 kB
+
+✓ built in 1.91s
+$ node build.mjs
+vite v8.3.6 building ssr environment for production...
+transforming...
+✓ 193 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.js  652.77 kB │ gzip: 169.94 kB
+
+✓ built in 302ms
+vite v8.3.6 building client environment for production...
+transforming...
+✓ 2 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client.js  4.20 kB │ gzip: 1.88 kB
+
+✓ built in 19ms
+{
+  engineVersion: '0.21.0',
+  files: 1835,
+  cacheKey: 'oot-alpha-3c0ae5e2ca67',
+  webHash: '4133c056571a1e9dfec67b364a0399273e4e87d840a2aea1e1da0fcc9dcd6163',
+  legacy: 10,
+  rejections: 8,
+  coreBytes: 6196815,
+  largestWarm: 4433633,
+  fullBytes: 63739614,
+  headersOnly: true,
+  policy: "default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'",
+  status: 200,
+  formats: [
+    [ 'headers.opus', 'audio/ogg; codecs=opus' ],
+    [ 'headers.ogg', 'audio/ogg' ]
+  ],
+  methods: [ 'GET', 'HEAD' ],
+  nosniff: true
+}
+{
+  key: 'oot-alpha-3c0ae5e2ca67',
+  standalone: {
+    content: 'e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7',
+    rules: '457d6a6df53753ba7e20030df5bafde96080a5f3c92f986ddd5c0879163545b7'
+  },
+  withPack: {
+    content: '416258ac64522ea82053a6a2d4c4d247fba96bcc6676bdce8acca0f9389558ad',
+    rules: '481cbce9bedd24801bfd8ac5db6d0691eed7ef0013d1158189ba0bd87562688c'
+  },
+  fileHash: 'a4931e16509ee9627291bad3b41b32d094431a9f0896b8d1998de53869bbd359',
+  sourceBytes: 128900,
+  before: {
+    bytes: 2679038,
+    files: 30,
+    digest: 'b64e7bdf1e0a5bc064102f8d210de8b0f7def7524b7bb8afd4d8f21aaf1d6e54'
+  },
+  after: {
+    bytes: 2793430,
+    files: 30,
+    digest: '4035225b75cf928b4138191766f14d23c48aada60c5ceb281f0c23177b0da60d'
+  },
+  delta: 114392,
+  coreBytes: 6196815,
+  headroom: 3185,
+  fullBytes: 63739614,
+  largestWarm: 4433633
+}
+{
+  engineVersion: '0.21.0',
+  contentVersion: 'm8-living-world',
+  contentHash: '416258ac64522ea82053a6a2d4c4d247fba96bcc6676bdce8acca0f9389558ad',
+  rulesHash: '481cbce9bedd24801bfd8ac5db6d0691eed7ef0013d1158189ba0bd87562688c',
+  projected: {
+    'build-2': {
+      length: 530,
+      digest: '57e9a2628202eb831c880a04f03b83143b10c013543d321ac2b6e70bb01c2cc7',
+      final: '193f042efb4ca3ea461559d082badab81345cb9c46fa49a793d7ab955ea64759'
+    },
+    'guide-1': {
+      length: 420,
+      digest: '93f2e372c46d8baa3c65e47d13acf56b8657a9c986befc72c58d28baf97f796b',
+      final: '30f14a190d55cf254a2a8ec592b646a6daa28d6111147171e7419b5bde357d80'
+    },
+    restart: {
+      length: 83,
+      digest: 'f8976964b83f075ace3c6f05f8613767ad779c87b655e75c598fc3d5ce533339',
+      final: 'ff6faf104cd42366de762fbefddc7b5b585c64a83e4734399b086ef71589d515'
+    }
+  }
+}
+{
+  "external": false,
+  "sourceSHA256": "a4931e16509ee9627291bad3b41b32d094431a9f0896b8d1998de53869bbd359",
+  "sourceBond2": [
+    42
+  ],
+  "effective": [
+    20,
+    40,
+    65,
+    85
+  ],
+  "sisters": 14,
+  "stories": 42,
+  "duos": 14,
+  "threads": 16,
+  "standalone": {
+    "content": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+    "rules": "457d6a6df53753ba7e20030df5bafde96080a5f3c92f986ddd5c0879163545b7"
+  },
+  "node": {
+    "content": "416258ac64522ea82053a6a2d4c4d247fba96bcc6676bdce8acca0f9389558ad",
+    "rules": "481cbce9bedd24801bfd8ac5db6d0691eed7ef0013d1158189ba0bd87562688c"
+  },
+  "browsers": {
+    "chromium": {
+      "version": "151.0.7922.34",
+      "content": "416258ac64522ea82053a6a2d4c4d247fba96bcc6676bdce8acca0f9389558ad",
+      "rules": "481cbce9bedd24801bfd8ac5db6d0691eed7ef0013d1158189ba0bd87562688c"
+    },
+    "webkit": {
+      "version": "26.5",
+      "content": "416258ac64522ea82053a6a2d4c4d247fba96bcc6676bdce8acca0f9389558ad",
+      "rules": "481cbce9bedd24801bfd8ac5db6d0691eed7ef0013d1158189ba0bd87562688c"
+    }
+  }
+}

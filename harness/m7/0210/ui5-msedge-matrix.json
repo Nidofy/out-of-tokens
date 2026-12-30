@@ -1,0 +1,3177 @@
+{
+  "suite": "M8-UI5-Commercial-Gate",
+  "channel": "msedge",
+  "engineVersion": "0.21.0",
+  "key": "oot-alpha-3c0ae5e2ca67",
+  "coreBytes": 6196815,
+  "largestWarmBytes": 4433633,
+  "viewportsCovered": [
+    [
+      320,
+      568
+    ],
+    [
+      360,
+      640
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      560,
+      800
+    ],
+    [
+      568,
+      320
+    ],
+    [
+      667,
+      375
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      1280,
+      720
+    ]
+  ],
+  "matrix": true,
+  "cases": [
+    {
+      "name": "01-nine-viewports-hud-dock-ring",
+      "ok": true,
+      "checks": {
+        "sweepCount": 1,
+        "dock": [
+          {
+            "vp": [
+              320,
+              568
+            ],
+            "dockRows": [
+              {
+                "top": 512,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 512,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 512,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 512,
+                "height": 46,
+                "lines": 1
+              }
+            ]
+          }
+        ],
+        "goldContrast": 16.86,
+        "hasLocate": 0
+      },
+      "viewport": [
+        320,
+        568
+      ],
+      "layout": {
+        "width": 320,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 115
+    },
+    {
+      "name": "01-nine-viewports-hud-dock-ring",
+      "ok": true,
+      "checks": {
+        "sweepCount": 1,
+        "dock": [
+          {
+            "vp": [
+              360,
+              640
+            ],
+            "dockRows": [
+              {
+                "top": 584,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 584,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 584,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 584,
+                "height": 46,
+                "lines": 1
+              }
+            ]
+          }
+        ],
+        "goldContrast": 16.86,
+        "hasLocate": 0
+      },
+      "viewport": [
+        360,
+        640
+      ],
+      "layout": {
+        "width": 360,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 116
+    },
+    {
+      "name": "01-nine-viewports-hud-dock-ring",
+      "ok": true,
+      "checks": {
+        "sweepCount": 1,
+        "dock": [
+          {
+            "vp": [
+              390,
+              844
+            ],
+            "dockRows": [
+              {
+                "top": 782,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 782,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 782,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 782,
+                "height": 46,
+                "lines": 1
+              }
+            ]
+          }
+        ],
+        "goldContrast": 16.86,
+        "hasLocate": 0
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 109
+    },
+    {
+      "name": "01-nine-viewports-hud-dock-ring",
+      "ok": true,
+      "checks": {
+        "sweepCount": 1,
+        "dock": [
+          {
+            "vp": [
+              560,
+              800
+            ],
+            "dockRows": [
+              {
+                "top": 738,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 738,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 738,
+                "height": 46,
+                "lines": 1
+              },
+              {
+                "top": 738,
+                "height": 46,
+                "lines": 1
+              }
+            ]
+          }
+        ],
+        "goldContrast": 16.86,
+        "hasLocate": 0
+      },
+      "viewport": [
+        560,
+        800
+      ],
+      "layout": {
+        "width": 560,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 120
+    },
+    {
+      "name": "01-nine-viewports-hud-dock-ring",
+      "ok": true,
+      "checks": {
+        "sweepCount": 1,
+        "dock": [
+          {
+            "vp": [
+              568,
+              320
+            ],
+            "dockRows": [
+              {
+                "top": 264,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 264,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 264,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 264,
+                "height": 44,
+                "lines": 1
+              }
+            ]
+          }
+        ],
+        "goldContrast": 16.86,
+        "hasLocate": 0
+      },
+      "viewport": [
+        568,
+        320
+      ],
+      "layout": {
+        "width": 568,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 119
+    },
+    {
+      "name": "01-nine-viewports-hud-dock-ring",
+      "ok": true,
+      "checks": {
+        "sweepCount": 1,
+        "dock": [
+          {
+            "vp": [
+              667,
+              375
+            ],
+            "dockRows": [
+              {
+                "top": 319,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 319,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 319,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 319,
+                "height": 44,
+                "lines": 1
+              }
+            ]
+          }
+        ],
+        "goldContrast": 16.86,
+        "hasLocate": 0
+      },
+      "viewport": [
+        667,
+        375
+      ],
+      "layout": {
+        "width": 667,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 123
+    },
+    {
+      "name": "01-nine-viewports-hud-dock-ring",
+      "ok": true,
+      "checks": {
+        "sweepCount": 1,
+        "dock": [
+          {
+            "vp": [
+              768,
+              1024
+            ],
+            "dockRows": [
+              {
+                "top": 963,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 963,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 963,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 963,
+                "height": 44,
+                "lines": 1
+              }
+            ]
+          }
+        ],
+        "goldContrast": 16.86,
+        "hasLocate": 0
+      },
+      "viewport": [
+        768,
+        1024
+      ],
+      "layout": {
+        "width": 768,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 129
+    },
+    {
+      "name": "01-nine-viewports-hud-dock-ring",
+      "ok": true,
+      "checks": {
+        "sweepCount": 1,
+        "dock": [
+          {
+            "vp": [
+              844,
+              390
+            ],
+            "dockRows": [
+              {
+                "top": 335,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 335,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 335,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 335,
+                "height": 44,
+                "lines": 1
+              }
+            ]
+          }
+        ],
+        "goldContrast": 16.86,
+        "hasLocate": 0
+      },
+      "viewport": [
+        844,
+        390
+      ],
+      "layout": {
+        "width": 844,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 131
+    },
+    {
+      "name": "01-nine-viewports-hud-dock-ring",
+      "ok": true,
+      "checks": {
+        "sweepCount": 1,
+        "dock": [
+          {
+            "vp": [
+              1280,
+              720
+            ],
+            "dockRows": [
+              {
+                "top": 659,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 659,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 659,
+                "height": 44,
+                "lines": 1
+              },
+              {
+                "top": 659,
+                "height": 44,
+                "lines": 1
+              }
+            ]
+          }
+        ],
+        "goldContrast": 16.86,
+        "hasLocate": 0
+      },
+      "viewport": [
+        1280,
+        720
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 135
+    },
+    {
+      "name": "02-partner-profile-subtabs-latch-touch-wardrobe",
+      "ok": true,
+      "checks": {
+        "fitting": {
+          "height": 130.625,
+          "ready": true,
+          "hits": 180
+        },
+        "portraitChecks": [
+          {
+            "vp": [
+              320,
+              568
+            ],
+            "hits": 180
+          }
+        ],
+        "holdMs": 560,
+        "holdFee": 0,
+        "repeatUnlocks": 1,
+        "ritualHeading": "进阶版本觉醒 · DeepSeek R1",
+        "switchHash": "45d78662f7102680ac454a63dcf609b268f7496c15fdb457f968f8170a87f59d"
+      },
+      "viewport": [
+        320,
+        568
+      ],
+      "wardrobeHash": "5d8b3f2d67d647c634efd8f66c8098ac6163e09342efa508c01e1626b9bc9123",
+      "layout": {
+        "width": 320,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 118
+    },
+    {
+      "name": "02-partner-profile-subtabs-latch-touch-wardrobe",
+      "ok": true,
+      "checks": {
+        "fitting": {
+          "height": 147.1875,
+          "ready": true,
+          "hits": 180
+        },
+        "portraitChecks": [
+          {
+            "vp": [
+              360,
+              640
+            ],
+            "hits": 180
+          }
+        ],
+        "holdMs": 560,
+        "holdFee": 0,
+        "repeatUnlocks": 1,
+        "ritualHeading": "进阶版本觉醒 · DeepSeek R1",
+        "switchHash": "45d78662f7102680ac454a63dcf609b268f7496c15fdb457f968f8170a87f59d"
+      },
+      "viewport": [
+        360,
+        640
+      ],
+      "wardrobeHash": "5d8b3f2d67d647c634efd8f66c8098ac6163e09342efa508c01e1626b9bc9123",
+      "layout": {
+        "width": 360,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 120
+    },
+    {
+      "name": "02-partner-profile-subtabs-latch-touch-wardrobe",
+      "ok": true,
+      "checks": {
+        "fitting": {
+          "height": 194.109375,
+          "ready": true,
+          "hits": 180
+        },
+        "portraitChecks": [
+          {
+            "vp": [
+              390,
+              844
+            ],
+            "hits": 180
+          }
+        ],
+        "holdMs": 560,
+        "holdFee": 0,
+        "repeatUnlocks": 1,
+        "ritualHeading": "进阶版本觉醒 · DeepSeek R1",
+        "switchHash": "45d78662f7102680ac454a63dcf609b268f7496c15fdb457f968f8170a87f59d"
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "wardrobeHash": "5d8b3f2d67d647c634efd8f66c8098ac6163e09342efa508c01e1626b9bc9123",
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 120
+    },
+    {
+      "name": "02-partner-profile-subtabs-latch-touch-wardrobe",
+      "ok": true,
+      "checks": {
+        "fitting": {
+          "height": 184,
+          "ready": true,
+          "hits": 180
+        },
+        "portraitChecks": [
+          {
+            "vp": [
+              560,
+              800
+            ],
+            "hits": 180
+          }
+        ],
+        "holdMs": 560,
+        "holdFee": 0,
+        "repeatUnlocks": 1,
+        "ritualHeading": "进阶版本觉醒 · DeepSeek R1",
+        "switchHash": "45d78662f7102680ac454a63dcf609b268f7496c15fdb457f968f8170a87f59d"
+      },
+      "viewport": [
+        560,
+        800
+      ],
+      "wardrobeHash": "5d8b3f2d67d647c634efd8f66c8098ac6163e09342efa508c01e1626b9bc9123",
+      "layout": {
+        "width": 560,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 123
+    },
+    {
+      "name": "02-partner-profile-subtabs-latch-touch-wardrobe",
+      "ok": true,
+      "checks": {
+        "portraitChecks": [
+          {
+            "vp": [
+              568,
+              320
+            ],
+            "hits": 180
+          }
+        ],
+        "holdMs": 560,
+        "holdFee": 0,
+        "repeatUnlocks": 1,
+        "ritualHeading": "进阶版本觉醒 · DeepSeek R1",
+        "switchHash": "45d78662f7102680ac454a63dcf609b268f7496c15fdb457f968f8170a87f59d"
+      },
+      "viewport": [
+        568,
+        320
+      ],
+      "wardrobeHash": "5d8b3f2d67d647c634efd8f66c8098ac6163e09342efa508c01e1626b9bc9123",
+      "layout": {
+        "width": 568,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 121
+    },
+    {
+      "name": "02-partner-profile-subtabs-latch-touch-wardrobe",
+      "ok": true,
+      "checks": {
+        "portraitChecks": [
+          {
+            "vp": [
+              667,
+              375
+            ],
+            "hits": 180
+          }
+        ],
+        "holdMs": 560,
+        "holdFee": 0,
+        "repeatUnlocks": 1,
+        "ritualHeading": "进阶版本觉醒 · DeepSeek R1",
+        "switchHash": "45d78662f7102680ac454a63dcf609b268f7496c15fdb457f968f8170a87f59d"
+      },
+      "viewport": [
+        667,
+        375
+      ],
+      "wardrobeHash": "5d8b3f2d67d647c634efd8f66c8098ac6163e09342efa508c01e1626b9bc9123",
+      "layout": {
+        "width": 667,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 126
+    },
+    {
+      "name": "02-partner-profile-subtabs-latch-touch-wardrobe",
+      "ok": true,
+      "checks": {
+        "fitting": {
+          "height": 220,
+          "ready": true,
+          "hits": 180
+        },
+        "portraitChecks": [
+          {
+            "vp": [
+              768,
+              1024
+            ],
+            "hits": 180
+          }
+        ],
+        "holdMs": 560,
+        "holdFee": 0,
+        "repeatUnlocks": 1,
+        "ritualHeading": "进阶版本觉醒 · DeepSeek R1",
+        "switchHash": "45d78662f7102680ac454a63dcf609b268f7496c15fdb457f968f8170a87f59d"
+      },
+      "viewport": [
+        768,
+        1024
+      ],
+      "wardrobeHash": "5d8b3f2d67d647c634efd8f66c8098ac6163e09342efa508c01e1626b9bc9123",
+      "layout": {
+        "width": 768,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 132
+    },
+    {
+      "name": "02-partner-profile-subtabs-latch-touch-wardrobe",
+      "ok": true,
+      "checks": {
+        "portraitChecks": [
+          {
+            "vp": [
+              844,
+              390
+            ],
+            "hits": 180
+          }
+        ],
+        "holdMs": 560,
+        "holdFee": 0,
+        "repeatUnlocks": 1,
+        "ritualHeading": "进阶版本觉醒 · DeepSeek R1",
+        "switchHash": "45d78662f7102680ac454a63dcf609b268f7496c15fdb457f968f8170a87f59d"
+      },
+      "viewport": [
+        844,
+        390
+      ],
+      "wardrobeHash": "5d8b3f2d67d647c634efd8f66c8098ac6163e09342efa508c01e1626b9bc9123",
+      "layout": {
+        "width": 844,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 133
+    },
+    {
+      "name": "02-partner-profile-subtabs-latch-touch-wardrobe",
+      "ok": true,
+      "checks": {
+        "portraitChecks": [
+          {
+            "vp": [
+              1280,
+              720
+            ],
+            "hits": 180
+          }
+        ],
+        "holdMs": 560,
+        "holdFee": 0,
+        "repeatUnlocks": 1,
+        "ritualHeading": "进阶版本觉醒 · DeepSeek R1",
+        "switchHash": "45d78662f7102680ac454a63dcf609b268f7496c15fdb457f968f8170a87f59d"
+      },
+      "viewport": [
+        1280,
+        720
+      ],
+      "wardrobeHash": "5d8b3f2d67d647c634efd8f66c8098ac6163e09342efa508c01e1626b9bc9123",
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 137
+    },
+    {
+      "name": "03-event-theater-contrast-tooltip-tone",
+      "ok": true,
+      "checks": {
+        "toneAndContrast": [
+          {
+            "text": "速度 ×0.8 · 缺陷 -1",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          },
+          {
+            "text": "速度 ×1.1 · 质量 -7",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          }
+        ],
+        "bladeHits": 90
+      },
+      "viewport": [
+        320,
+        568
+      ],
+      "layout": {
+        "width": 320,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 90
+    },
+    {
+      "name": "03-event-theater-contrast-tooltip-tone",
+      "ok": true,
+      "checks": {
+        "toneAndContrast": [
+          {
+            "text": "速度 ×0.8 · 缺陷 -1",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          },
+          {
+            "text": "速度 ×1.1 · 质量 -7",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          }
+        ],
+        "bladeHits": 90
+      },
+      "viewport": [
+        360,
+        640
+      ],
+      "layout": {
+        "width": 360,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 90
+    },
+    {
+      "name": "03-event-theater-contrast-tooltip-tone",
+      "ok": true,
+      "checks": {
+        "toneAndContrast": [
+          {
+            "text": "速度 ×0.8 · 缺陷 -1",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          },
+          {
+            "text": "速度 ×1.1 · 质量 -7",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          }
+        ],
+        "bladeHits": 90
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 90
+    },
+    {
+      "name": "03-event-theater-contrast-tooltip-tone",
+      "ok": true,
+      "checks": {
+        "toneAndContrast": [
+          {
+            "text": "速度 ×0.8 · 缺陷 -1",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          },
+          {
+            "text": "速度 ×1.1 · 质量 -7",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          }
+        ],
+        "bladeHits": 90
+      },
+      "viewport": [
+        560,
+        800
+      ],
+      "layout": {
+        "width": 560,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 90
+    },
+    {
+      "name": "03-event-theater-contrast-tooltip-tone",
+      "ok": true,
+      "checks": {
+        "toneAndContrast": [
+          {
+            "text": "速度 ×0.8 · 缺陷 -1",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          },
+          {
+            "text": "速度 ×1.1 · 质量 -7",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          }
+        ],
+        "bladeHits": 90
+      },
+      "viewport": [
+        568,
+        320
+      ],
+      "layout": {
+        "width": 568,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 90
+    },
+    {
+      "name": "03-event-theater-contrast-tooltip-tone",
+      "ok": true,
+      "checks": {
+        "toneAndContrast": [
+          {
+            "text": "速度 ×0.8 · 缺陷 -1",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          },
+          {
+            "text": "速度 ×1.1 · 质量 -7",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          }
+        ],
+        "bladeHits": 90
+      },
+      "viewport": [
+        667,
+        375
+      ],
+      "layout": {
+        "width": 667,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 90
+    },
+    {
+      "name": "03-event-theater-contrast-tooltip-tone",
+      "ok": true,
+      "checks": {
+        "toneAndContrast": [
+          {
+            "text": "速度 ×0.8 · 缺陷 -1",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          },
+          {
+            "text": "速度 ×1.1 · 质量 -7",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          }
+        ],
+        "bladeHits": 90
+      },
+      "viewport": [
+        768,
+        1024
+      ],
+      "layout": {
+        "width": 768,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 90
+    },
+    {
+      "name": "03-event-theater-contrast-tooltip-tone",
+      "ok": true,
+      "checks": {
+        "toneAndContrast": [
+          {
+            "text": "速度 ×0.8 · 缺陷 -1",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          },
+          {
+            "text": "速度 ×1.1 · 质量 -7",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          }
+        ],
+        "bladeHits": 90
+      },
+      "viewport": [
+        844,
+        390
+      ],
+      "layout": {
+        "width": 844,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 90
+    },
+    {
+      "name": "03-event-theater-contrast-tooltip-tone",
+      "ok": true,
+      "checks": {
+        "toneAndContrast": [
+          {
+            "text": "速度 ×0.8 · 缺陷 -1",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          },
+          {
+            "text": "速度 ×1.1 · 质量 -7",
+            "className": "ui3-theater-opt-badge tone-warn",
+            "ratio": 12.63
+          }
+        ],
+        "bladeHits": 90
+      },
+      "viewport": [
+        1280,
+        720
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 90
+    },
+    {
+      "name": "04-defense-short-landscapes-and-reasons",
+      "ok": true,
+      "checks": {
+        "defenseChecks": [
+          {
+            "vp": [
+              320,
+              568
+            ],
+            "previewNote": "A speaker is busy. Choose an available partner o"
+          }
+        ]
+      },
+      "viewport": [
+        320,
+        568
+      ],
+      "layout": {
+        "width": 320,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 111
+    },
+    {
+      "name": "04-defense-short-landscapes-and-reasons",
+      "ok": true,
+      "checks": {
+        "defenseChecks": [
+          {
+            "vp": [
+              360,
+              640
+            ],
+            "previewNote": "A speaker is busy. Choose an available partner o"
+          }
+        ]
+      },
+      "viewport": [
+        360,
+        640
+      ],
+      "layout": {
+        "width": 360,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 111
+    },
+    {
+      "name": "04-defense-short-landscapes-and-reasons",
+      "ok": true,
+      "checks": {
+        "defenseChecks": [
+          {
+            "vp": [
+              390,
+              844
+            ],
+            "previewNote": "A speaker is busy. Choose an available partner o"
+          }
+        ]
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 111
+    },
+    {
+      "name": "04-defense-short-landscapes-and-reasons",
+      "ok": true,
+      "checks": {
+        "defenseChecks": [
+          {
+            "vp": [
+              560,
+              800
+            ],
+            "previewNote": "A speaker is busy. Choose an available partner o"
+          }
+        ]
+      },
+      "viewport": [
+        560,
+        800
+      ],
+      "layout": {
+        "width": 560,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 111
+    },
+    {
+      "name": "04-defense-short-landscapes-and-reasons",
+      "ok": true,
+      "checks": {
+        "defenseChecks": [
+          {
+            "vp": [
+              568,
+              320
+            ],
+            "previewNote": "A speaker is busy. Choose an available partner o"
+          }
+        ]
+      },
+      "viewport": [
+        568,
+        320
+      ],
+      "layout": {
+        "width": 568,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 111
+    },
+    {
+      "name": "04-defense-short-landscapes-and-reasons",
+      "ok": true,
+      "checks": {
+        "defenseChecks": [
+          {
+            "vp": [
+              667,
+              375
+            ],
+            "previewNote": "A speaker is busy. Choose an available partner o"
+          }
+        ]
+      },
+      "viewport": [
+        667,
+        375
+      ],
+      "layout": {
+        "width": 667,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 111
+    },
+    {
+      "name": "04-defense-short-landscapes-and-reasons",
+      "ok": true,
+      "checks": {
+        "defenseChecks": [
+          {
+            "vp": [
+              768,
+              1024
+            ],
+            "previewNote": "A speaker is busy. Choose an available partner o"
+          }
+        ]
+      },
+      "viewport": [
+        768,
+        1024
+      ],
+      "layout": {
+        "width": 768,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 111
+    },
+    {
+      "name": "04-defense-short-landscapes-and-reasons",
+      "ok": true,
+      "checks": {
+        "defenseChecks": [
+          {
+            "vp": [
+              844,
+              390
+            ],
+            "previewNote": "A speaker is busy. Choose an available partner o"
+          }
+        ]
+      },
+      "viewport": [
+        844,
+        390
+      ],
+      "layout": {
+        "width": 844,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 111
+    },
+    {
+      "name": "04-defense-short-landscapes-and-reasons",
+      "ok": true,
+      "checks": {
+        "defenseChecks": [
+          {
+            "vp": [
+              1280,
+              720
+            ],
+            "previewNote": "A speaker is busy. Choose an available partner o"
+          }
+        ]
+      },
+      "viewport": [
+        1280,
+        720
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 111
+    },
+    {
+      "name": "05-scope-esc-focus-and-drawer-inspect",
+      "ok": true,
+      "checks": {
+        "restored": true
+      },
+      "viewport": [
+        320,
+        568
+      ],
+      "layout": {
+        "width": 320,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 111
+    },
+    {
+      "name": "05-scope-esc-focus-and-drawer-inspect",
+      "ok": true,
+      "checks": {
+        "restored": true
+      },
+      "viewport": [
+        360,
+        640
+      ],
+      "layout": {
+        "width": 360,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 113
+    },
+    {
+      "name": "05-scope-esc-focus-and-drawer-inspect",
+      "ok": true,
+      "checks": {
+        "restored": true
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 115
+    },
+    {
+      "name": "05-scope-esc-focus-and-drawer-inspect",
+      "ok": true,
+      "checks": {
+        "restored": true
+      },
+      "viewport": [
+        560,
+        800
+      ],
+      "layout": {
+        "width": 560,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 110
+    },
+    {
+      "name": "05-scope-esc-focus-and-drawer-inspect",
+      "ok": true,
+      "checks": {
+        "restored": true
+      },
+      "viewport": [
+        568,
+        320
+      ],
+      "layout": {
+        "width": 568,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 112
+    },
+    {
+      "name": "05-scope-esc-focus-and-drawer-inspect",
+      "ok": true,
+      "checks": {
+        "restored": true
+      },
+      "viewport": [
+        667,
+        375
+      ],
+      "layout": {
+        "width": 667,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 110
+    },
+    {
+      "name": "05-scope-esc-focus-and-drawer-inspect",
+      "ok": true,
+      "checks": {
+        "restored": true
+      },
+      "viewport": [
+        768,
+        1024
+      ],
+      "layout": {
+        "width": 768,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 109
+    },
+    {
+      "name": "05-scope-esc-focus-and-drawer-inspect",
+      "ok": true,
+      "checks": {
+        "restored": true
+      },
+      "viewport": [
+        844,
+        390
+      ],
+      "layout": {
+        "width": 844,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 113
+    },
+    {
+      "name": "05-scope-esc-focus-and-drawer-inspect",
+      "ok": true,
+      "checks": {
+        "restored": true
+      },
+      "viewport": [
+        1280,
+        720
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 112
+    },
+    {
+      "name": "06-office-constellation-metro-seal",
+      "ok": true,
+      "checks": {
+        "firstScreenFurn": 11,
+        "metroMobile": {
+          "smokeHidden": true,
+          "gapToScout": 28.6
+        }
+      },
+      "viewport": [
+        320,
+        568
+      ],
+      "studio": "ui5-studio:basic-back ui5-studio:basic-front ui5-studio:whiteboard-back ui5-studio:coffee-back webp:mini-node-back",
+      "themeHash": "cb7cb9eedfa5937be5a620397c5462964b7c9609bafcff9de8ccae71f098d0a0",
+      "layout": {
+        "width": 320,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 143
+    },
+    {
+      "name": "06-office-constellation-metro-seal",
+      "ok": true,
+      "checks": {
+        "firstScreenFurn": 11,
+        "metroMobile": {
+          "smokeHidden": true,
+          "gapToScout": 47.8
+        }
+      },
+      "viewport": [
+        360,
+        640
+      ],
+      "studio": "ui5-studio:basic-back ui5-studio:basic-front ui5-studio:whiteboard-back ui5-studio:coffee-back webp:mini-node-back",
+      "themeHash": "cb7cb9eedfa5937be5a620397c5462964b7c9609bafcff9de8ccae71f098d0a0",
+      "layout": {
+        "width": 360,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 143
+    },
+    {
+      "name": "06-office-constellation-metro-seal",
+      "ok": true,
+      "checks": {
+        "firstScreenFurn": 11,
+        "metroMobile": {
+          "smokeHidden": true,
+          "gapToScout": 20.2
+        }
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "studio": "ui5-studio:basic-back ui5-studio:basic-front ui5-studio:whiteboard-back ui5-studio:coffee-back webp:mini-node-back",
+      "themeHash": "cb7cb9eedfa5937be5a620397c5462964b7c9609bafcff9de8ccae71f098d0a0",
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 143
+    },
+    {
+      "name": "06-office-constellation-metro-seal",
+      "ok": true,
+      "checks": {
+        "firstScreenFurn": 11,
+        "metroMobile": {
+          "smokeHidden": true,
+          "gapToScout": 94.3
+        }
+      },
+      "viewport": [
+        560,
+        800
+      ],
+      "studio": "ui5-studio:basic-back ui5-studio:basic-front ui5-studio:whiteboard-back ui5-studio:coffee-back webp:mini-node-back",
+      "themeHash": "cb7cb9eedfa5937be5a620397c5462964b7c9609bafcff9de8ccae71f098d0a0",
+      "layout": {
+        "width": 560,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 143
+    },
+    {
+      "name": "06-office-constellation-metro-seal",
+      "ok": true,
+      "checks": {
+        "firstScreenFurn": 11,
+        "metroMobile": {
+          "smokeHidden": true,
+          "gapToScout": 98.1
+        }
+      },
+      "viewport": [
+        568,
+        320
+      ],
+      "studio": "ui5-studio:basic-back ui5-studio:basic-front ui5-studio:whiteboard-back ui5-studio:coffee-back webp:mini-node-back",
+      "themeHash": "cb7cb9eedfa5937be5a620397c5462964b7c9609bafcff9de8ccae71f098d0a0",
+      "layout": {
+        "width": 568,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 143
+    },
+    {
+      "name": "06-office-constellation-metro-seal",
+      "ok": true,
+      "checks": {
+        "firstScreenFurn": 11,
+        "metroMobile": {
+          "smokeHidden": true,
+          "gapToScout": 20.5
+        }
+      },
+      "viewport": [
+        667,
+        375
+      ],
+      "studio": "ui5-studio:basic-back ui5-studio:basic-front ui5-studio:whiteboard-back ui5-studio:coffee-back webp:mini-node-back",
+      "themeHash": "cb7cb9eedfa5937be5a620397c5462964b7c9609bafcff9de8ccae71f098d0a0",
+      "layout": {
+        "width": 667,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 143
+    },
+    {
+      "name": "06-office-constellation-metro-seal",
+      "ok": true,
+      "checks": {
+        "firstScreenFurn": 11,
+        "metroMobile": {
+          "smokeHidden": false,
+          "gapToScout": 20.5
+        }
+      },
+      "viewport": [
+        768,
+        1024
+      ],
+      "studio": "ui5-studio:basic-back ui5-studio:basic-front ui5-studio:whiteboard-back ui5-studio:coffee-back webp:mini-node-back",
+      "themeHash": "cb7cb9eedfa5937be5a620397c5462964b7c9609bafcff9de8ccae71f098d0a0",
+      "layout": {
+        "width": 768,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 143
+    },
+    {
+      "name": "06-office-constellation-metro-seal",
+      "ok": true,
+      "checks": {
+        "firstScreenFurn": 11,
+        "metroMobile": {
+          "smokeHidden": false,
+          "gapToScout": 20.5
+        }
+      },
+      "viewport": [
+        844,
+        390
+      ],
+      "studio": "ui5-studio:basic-back ui5-studio:basic-front ui5-studio:whiteboard-back ui5-studio:coffee-back webp:mini-node-back",
+      "themeHash": "cb7cb9eedfa5937be5a620397c5462964b7c9609bafcff9de8ccae71f098d0a0",
+      "layout": {
+        "width": 844,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 143
+    },
+    {
+      "name": "06-office-constellation-metro-seal",
+      "ok": true,
+      "checks": {
+        "firstScreenFurn": 11,
+        "metroMobile": {
+          "smokeHidden": false,
+          "gapToScout": 18
+        }
+      },
+      "viewport": [
+        1280,
+        720
+      ],
+      "studio": "ui5-studio:basic-back ui5-studio:basic-front ui5-studio:whiteboard-back ui5-studio:coffee-back webp:mini-node-back",
+      "themeHash": "cb7cb9eedfa5937be5a620397c5462964b7c9609bafcff9de8ccae71f098d0a0",
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 143
+    },
+    {
+      "name": "07-ui5-drag-jukebox-poster-english-lexical",
+      "ok": true,
+      "checks": {
+        "rockerToggled": "worker->reviewer",
+        "posterFilename": "out-of-tokens-studio-day53.png"
+      },
+      "viewport": [
+        320,
+        568
+      ],
+      "agi": "ui5-agi:basic-back ui5-agi:basic-front ui5-agi:whiteboard-back ui5-agi:coffee-back ui5-agi:gpu-rack-back",
+      "picked": "bluewhale",
+      "hoverHash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+      "dropCommands": [
+        {
+          "type": "campaign",
+          "action": "pin",
+          "id": "bluewhale",
+          "target": "work-7"
+        }
+      ],
+      "vinylHash": "4d3b41df941bc17a4f512c485545181f880753713d50cd939d5e66b5f9f4070e",
+      "layout": {
+        "width": 320,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 192
+    },
+    {
+      "name": "07-ui5-drag-jukebox-poster-english-lexical",
+      "ok": true,
+      "checks": {
+        "rockerToggled": "worker->reviewer",
+        "posterFilename": "out-of-tokens-studio-day53.png"
+      },
+      "viewport": [
+        360,
+        640
+      ],
+      "agi": "ui5-agi:basic-back ui5-agi:basic-front ui5-agi:whiteboard-back ui5-agi:coffee-back ui5-agi:gpu-rack-back",
+      "picked": "bluewhale",
+      "hoverHash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+      "dropCommands": [
+        {
+          "type": "campaign",
+          "action": "pin",
+          "id": "bluewhale",
+          "target": "work-7"
+        }
+      ],
+      "vinylHash": "4d3b41df941bc17a4f512c485545181f880753713d50cd939d5e66b5f9f4070e",
+      "layout": {
+        "width": 360,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 192
+    },
+    {
+      "name": "07-ui5-drag-jukebox-poster-english-lexical",
+      "ok": true,
+      "checks": {
+        "rockerToggled": "worker->reviewer",
+        "posterFilename": "out-of-tokens-studio-day53.png"
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "agi": "ui5-agi:basic-back ui5-agi:basic-front ui5-agi:whiteboard-back ui5-agi:coffee-back ui5-agi:gpu-rack-back",
+      "picked": "bluewhale",
+      "hoverHash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+      "dropCommands": [],
+      "vinylHash": "7a81980c922150f65cd6babf253e6c7fdaae5c890e382f7c8f667e38b41e4d4b",
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 192
+    },
+    {
+      "name": "07-ui5-drag-jukebox-poster-english-lexical",
+      "ok": true,
+      "checks": {
+        "rockerToggled": "worker->reviewer",
+        "posterFilename": "out-of-tokens-studio-day53.png"
+      },
+      "viewport": [
+        560,
+        800
+      ],
+      "agi": "ui5-agi:basic-back ui5-agi:basic-front ui5-agi:whiteboard-back ui5-agi:coffee-back ui5-agi:gpu-rack-back",
+      "picked": "bluewhale",
+      "hoverHash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+      "dropCommands": [
+        {
+          "type": "campaign",
+          "action": "pin",
+          "id": "bluewhale",
+          "target": "work-7"
+        }
+      ],
+      "vinylHash": "4d3b41df941bc17a4f512c485545181f880753713d50cd939d5e66b5f9f4070e",
+      "layout": {
+        "width": 560,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 192
+    },
+    {
+      "name": "07-ui5-drag-jukebox-poster-english-lexical",
+      "ok": true,
+      "checks": {
+        "rockerToggled": "worker->reviewer",
+        "posterFilename": "out-of-tokens-studio-day53.png"
+      },
+      "viewport": [
+        568,
+        320
+      ],
+      "agi": "ui5-agi:basic-back ui5-agi:basic-front ui5-agi:whiteboard-back ui5-agi:coffee-back ui5-agi:gpu-rack-back",
+      "picked": "bluewhale",
+      "hoverHash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+      "dropCommands": [
+        {
+          "type": "campaign",
+          "action": "pin",
+          "id": "bluewhale",
+          "target": "work-7"
+        }
+      ],
+      "vinylHash": "4d3b41df941bc17a4f512c485545181f880753713d50cd939d5e66b5f9f4070e",
+      "layout": {
+        "width": 568,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 193
+    },
+    {
+      "name": "07-ui5-drag-jukebox-poster-english-lexical",
+      "ok": true,
+      "checks": {
+        "rockerToggled": "worker->reviewer",
+        "posterFilename": "out-of-tokens-studio-day53.png"
+      },
+      "viewport": [
+        667,
+        375
+      ],
+      "agi": "ui5-agi:basic-back ui5-agi:basic-front ui5-agi:whiteboard-back ui5-agi:coffee-back ui5-agi:gpu-rack-back",
+      "picked": "bluewhale",
+      "hoverHash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+      "dropCommands": [
+        {
+          "type": "campaign",
+          "action": "pin",
+          "id": "bluewhale",
+          "target": "work-7"
+        }
+      ],
+      "vinylHash": "4d3b41df941bc17a4f512c485545181f880753713d50cd939d5e66b5f9f4070e",
+      "layout": {
+        "width": 667,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 193
+    },
+    {
+      "name": "07-ui5-drag-jukebox-poster-english-lexical",
+      "ok": true,
+      "checks": {
+        "rockerToggled": "worker->reviewer",
+        "posterFilename": "out-of-tokens-studio-day53.png"
+      },
+      "viewport": [
+        768,
+        1024
+      ],
+      "agi": "ui5-agi:basic-back ui5-agi:basic-front ui5-agi:whiteboard-back ui5-agi:coffee-back ui5-agi:gpu-rack-back",
+      "picked": "bluewhale",
+      "hoverHash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+      "dropCommands": [],
+      "vinylHash": "7a81980c922150f65cd6babf253e6c7fdaae5c890e382f7c8f667e38b41e4d4b",
+      "layout": {
+        "width": 768,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 192
+    },
+    {
+      "name": "07-ui5-drag-jukebox-poster-english-lexical",
+      "ok": true,
+      "checks": {
+        "rockerToggled": "worker->reviewer",
+        "posterFilename": "out-of-tokens-studio-day53.png"
+      },
+      "viewport": [
+        844,
+        390
+      ],
+      "agi": "ui5-agi:basic-back ui5-agi:basic-front ui5-agi:whiteboard-back ui5-agi:coffee-back ui5-agi:gpu-rack-back",
+      "picked": "bluewhale",
+      "hoverHash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+      "dropCommands": [
+        {
+          "type": "campaign",
+          "action": "pin",
+          "id": "bluewhale",
+          "target": "work-3"
+        }
+      ],
+      "vinylHash": "e4d6025050d57d3be40f99a06bcc91934ad2a9ccbfbb3bffe77032c885ff75ca",
+      "layout": {
+        "width": 844,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 193
+    },
+    {
+      "name": "07-ui5-drag-jukebox-poster-english-lexical",
+      "ok": true,
+      "checks": {
+        "rockerToggled": "worker->reviewer",
+        "posterFilename": "out-of-tokens-studio-day53.png"
+      },
+      "viewport": [
+        1280,
+        720
+      ],
+      "agi": "ui5-agi:basic-back ui5-agi:basic-front ui5-agi:whiteboard-back ui5-agi:coffee-back ui5-agi:gpu-rack-back",
+      "picked": "bluewhale",
+      "hoverHash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+      "dropCommands": [],
+      "vinylHash": "7a81980c922150f65cd6babf253e6c7fdaae5c890e382f7c8f667e38b41e4d4b",
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 193
+    },
+    {
+      "name": "08-title-screen-zero-neighbor-leak",
+      "ok": true,
+      "checks": {
+        "buttons": 5,
+        "leakedNeighbors": 0,
+        "contrast": [
+          12.65470654976909,
+          9.672273621106699,
+          11.032791889234266,
+          8.790880773353823,
+          13.779748039966337,
+          13.779748039966337,
+          10.02020862690714,
+          10.02020862690714
+        ],
+        "minContrast": 8.790880773353823
+      },
+      "viewport": [
+        320,
+        568
+      ],
+      "layout": {
+        "width": 320,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 87
+    },
+    {
+      "name": "08-title-screen-zero-neighbor-leak",
+      "ok": true,
+      "checks": {
+        "buttons": 5,
+        "leakedNeighbors": 0,
+        "contrast": [
+          12.65470654976909,
+          9.672273621106699,
+          11.032791889234266,
+          8.790880773353823,
+          13.779748039966337,
+          13.779748039966337,
+          10.02020862690714,
+          10.02020862690714
+        ],
+        "minContrast": 8.790880773353823
+      },
+      "viewport": [
+        360,
+        640
+      ],
+      "layout": {
+        "width": 360,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 87
+    },
+    {
+      "name": "08-title-screen-zero-neighbor-leak",
+      "ok": true,
+      "checks": {
+        "buttons": 5,
+        "leakedNeighbors": 0,
+        "contrast": [
+          12.65470654976909,
+          9.672273621106699,
+          11.032791889234266,
+          8.790880773353823,
+          13.779748039966337,
+          13.779748039966337,
+          10.02020862690714,
+          10.02020862690714
+        ],
+        "minContrast": 8.790880773353823
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 87
+    },
+    {
+      "name": "08-title-screen-zero-neighbor-leak",
+      "ok": true,
+      "checks": {
+        "buttons": 5,
+        "leakedNeighbors": 0,
+        "contrast": [
+          12.65470654976909,
+          9.672273621106699,
+          11.032791889234266,
+          8.790880773353823,
+          13.779748039966337,
+          13.779748039966337,
+          10.02020862690714,
+          10.02020862690714
+        ],
+        "minContrast": 8.790880773353823
+      },
+      "viewport": [
+        560,
+        800
+      ],
+      "layout": {
+        "width": 560,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 87
+    },
+    {
+      "name": "08-title-screen-zero-neighbor-leak",
+      "ok": true,
+      "checks": {
+        "buttons": 5,
+        "leakedNeighbors": 0,
+        "contrast": [
+          12.65470654976909,
+          9.672273621106699,
+          11.032791889234266,
+          8.790880773353823,
+          13.779748039966337,
+          13.779748039966337,
+          10.02020862690714,
+          10.02020862690714
+        ],
+        "minContrast": 8.790880773353823
+      },
+      "viewport": [
+        568,
+        320
+      ],
+      "layout": {
+        "width": 568,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 87
+    },
+    {
+      "name": "08-title-screen-zero-neighbor-leak",
+      "ok": true,
+      "checks": {
+        "buttons": 5,
+        "leakedNeighbors": 0,
+        "contrast": [
+          12.65470654976909,
+          9.672273621106699,
+          11.032791889234266,
+          8.790880773353823,
+          13.779748039966337,
+          13.779748039966337,
+          10.02020862690714,
+          10.02020862690714
+        ],
+        "minContrast": 8.790880773353823
+      },
+      "viewport": [
+        667,
+        375
+      ],
+      "layout": {
+        "width": 667,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 87
+    },
+    {
+      "name": "08-title-screen-zero-neighbor-leak",
+      "ok": true,
+      "checks": {
+        "buttons": 5,
+        "leakedNeighbors": 0,
+        "contrast": [
+          12.65470654976909,
+          9.672273621106699,
+          11.032791889234266,
+          8.790880773353823,
+          13.779748039966337,
+          13.779748039966337,
+          10.02020862690714,
+          10.02020862690714
+        ],
+        "minContrast": 8.790880773353823
+      },
+      "viewport": [
+        768,
+        1024
+      ],
+      "layout": {
+        "width": 768,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 87
+    },
+    {
+      "name": "08-title-screen-zero-neighbor-leak",
+      "ok": true,
+      "checks": {
+        "buttons": 5,
+        "leakedNeighbors": 0,
+        "contrast": [
+          12.65470654976909,
+          9.672273621106699,
+          11.032791889234266,
+          8.790880773353823,
+          13.779748039966337,
+          13.779748039966337,
+          10.02020862690714,
+          10.02020862690714
+        ],
+        "minContrast": 8.790880773353823
+      },
+      "viewport": [
+        844,
+        390
+      ],
+      "layout": {
+        "width": 844,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 87
+    },
+    {
+      "name": "08-title-screen-zero-neighbor-leak",
+      "ok": true,
+      "checks": {
+        "buttons": 5,
+        "leakedNeighbors": 0,
+        "contrast": [
+          12.65470654976909,
+          9.672273621106699,
+          11.032791889234266,
+          8.790880773353823,
+          13.779748039966337,
+          13.779748039966337,
+          10.02020862690714,
+          10.02020862690714
+        ],
+        "minContrast": 8.790880773353823
+      },
+      "viewport": [
+        1280,
+        720
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 87
+    },
+    {
+      "name": "09-arena-live-dango-clash-and-poster",
+      "ok": true,
+      "checks": {
+        "liveClashVerified": true,
+        "skipButtons": 1,
+        "staticDuringLive": 0,
+        "panels": 3,
+        "naturalFinish": false
+      },
+      "viewport": [
+        320,
+        568
+      ],
+      "layout": {
+        "width": 320,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 140
+    },
+    {
+      "name": "09-arena-live-dango-clash-and-poster",
+      "ok": true,
+      "checks": {
+        "liveClashVerified": true,
+        "skipButtons": 1,
+        "staticDuringLive": 0,
+        "panels": 3,
+        "naturalFinish": false
+      },
+      "viewport": [
+        360,
+        640
+      ],
+      "layout": {
+        "width": 360,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 140
+    },
+    {
+      "name": "09-arena-live-dango-clash-and-poster",
+      "ok": true,
+      "checks": {
+        "liveClashVerified": true,
+        "skipButtons": 1,
+        "staticDuringLive": 0,
+        "panels": 3,
+        "naturalFinish": false
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 137
+    },
+    {
+      "name": "09-arena-live-dango-clash-and-poster",
+      "ok": true,
+      "checks": {
+        "liveClashVerified": true,
+        "skipButtons": 1,
+        "staticDuringLive": 0,
+        "panels": 3,
+        "naturalFinish": false
+      },
+      "viewport": [
+        560,
+        800
+      ],
+      "layout": {
+        "width": 560,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 140
+    },
+    {
+      "name": "09-arena-live-dango-clash-and-poster",
+      "ok": true,
+      "checks": {
+        "liveClashVerified": true,
+        "skipButtons": 1,
+        "staticDuringLive": 0,
+        "panels": 3,
+        "naturalFinish": false
+      },
+      "viewport": [
+        568,
+        320
+      ],
+      "layout": {
+        "width": 568,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 140
+    },
+    {
+      "name": "09-arena-live-dango-clash-and-poster",
+      "ok": true,
+      "checks": {
+        "liveClashVerified": true,
+        "skipButtons": 1,
+        "staticDuringLive": 0,
+        "panels": 3,
+        "naturalFinish": false
+      },
+      "viewport": [
+        667,
+        375
+      ],
+      "layout": {
+        "width": 667,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 140
+    },
+    {
+      "name": "09-arena-live-dango-clash-and-poster",
+      "ok": true,
+      "checks": {
+        "liveClashVerified": true,
+        "skipButtons": 1,
+        "staticDuringLive": 0,
+        "panels": 3,
+        "naturalFinish": false
+      },
+      "viewport": [
+        768,
+        1024
+      ],
+      "layout": {
+        "width": 768,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 136
+    },
+    {
+      "name": "09-arena-live-dango-clash-and-poster",
+      "ok": true,
+      "checks": {
+        "liveClashVerified": true,
+        "skipButtons": 1,
+        "staticDuringLive": 0,
+        "panels": 3,
+        "naturalFinish": false
+      },
+      "viewport": [
+        844,
+        390
+      ],
+      "layout": {
+        "width": 844,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 140
+    },
+    {
+      "name": "09-arena-live-dango-clash-and-poster",
+      "ok": true,
+      "checks": {
+        "liveClashVerified": true,
+        "skipButtons": 1,
+        "staticDuringLive": 0,
+        "panels": 3,
+        "naturalFinish": false
+      },
+      "viewport": [
+        1280,
+        720
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 140
+    },
+    {
+      "name": "10-arena-still-instant-strip-and-threshold-seal",
+      "ok": true,
+      "checks": {
+        "sealText": "59.62"
+      },
+      "viewport": [
+        320,
+        568
+      ],
+      "layout": {
+        "width": 320,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 92
+    },
+    {
+      "name": "10-arena-still-instant-strip-and-threshold-seal",
+      "ok": true,
+      "checks": {
+        "sealText": "59.62"
+      },
+      "viewport": [
+        360,
+        640
+      ],
+      "layout": {
+        "width": 360,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 92
+    },
+    {
+      "name": "10-arena-still-instant-strip-and-threshold-seal",
+      "ok": true,
+      "checks": {
+        "sealText": "59.62"
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 92
+    },
+    {
+      "name": "10-arena-still-instant-strip-and-threshold-seal",
+      "ok": true,
+      "checks": {
+        "sealText": "59.62"
+      },
+      "viewport": [
+        560,
+        800
+      ],
+      "layout": {
+        "width": 560,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 92
+    },
+    {
+      "name": "10-arena-still-instant-strip-and-threshold-seal",
+      "ok": true,
+      "checks": {
+        "sealText": "59.62"
+      },
+      "viewport": [
+        568,
+        320
+      ],
+      "layout": {
+        "width": 568,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 92
+    },
+    {
+      "name": "10-arena-still-instant-strip-and-threshold-seal",
+      "ok": true,
+      "checks": {
+        "sealText": "59.62"
+      },
+      "viewport": [
+        667,
+        375
+      ],
+      "layout": {
+        "width": 667,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 92
+    },
+    {
+      "name": "10-arena-still-instant-strip-and-threshold-seal",
+      "ok": true,
+      "checks": {
+        "sealText": "59.62"
+      },
+      "viewport": [
+        768,
+        1024
+      ],
+      "layout": {
+        "width": 768,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 92
+    },
+    {
+      "name": "10-arena-still-instant-strip-and-threshold-seal",
+      "ok": true,
+      "checks": {
+        "sealText": "59.62"
+      },
+      "viewport": [
+        844,
+        390
+      ],
+      "layout": {
+        "width": 844,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 92
+    },
+    {
+      "name": "10-arena-still-instant-strip-and-threshold-seal",
+      "ok": true,
+      "checks": {
+        "sealText": "59.62"
+      },
+      "viewport": [
+        1280,
+        720
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 92
+    },
+    {
+      "name": "11-m8-wardrobe-fitting-standee-qol",
+      "ok": true,
+      "checks": {
+        "stageImgSrc": "./art/ui5/outfits/career_pro/bluewhale-portrait.webp",
+        "emptyRockers": 0,
+        "filledAfterAutoPick": 1,
+        "dutyPresets": 3
+      },
+      "viewport": [
+        320,
+        568
+      ],
+      "fittingAlign": {
+        "fitWidthDelta": 0.4198036193847656,
+        "fitLeftDelta": 0.2099018096923828,
+        "accInsidePaintedWidth": true,
+        "accEyeBandRatio": 0.19629186842924304
+      },
+      "layout": {
+        "width": 320,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 198
+    },
+    {
+      "name": "11-m8-wardrobe-fitting-standee-qol",
+      "ok": true,
+      "checks": {
+        "stageImgSrc": "./art/ui5/outfits/career_pro/bluewhale-portrait.webp",
+        "emptyRockers": 0,
+        "filledAfterAutoPick": 1,
+        "dutyPresets": 3
+      },
+      "viewport": [
+        360,
+        640
+      ],
+      "fittingAlign": {
+        "fitWidthDelta": 0.46013641357421875,
+        "fitLeftDelta": 0.21444320678710938,
+        "accInsidePaintedWidth": true,
+        "accEyeBandRatio": 0.19639065500475983
+      },
+      "layout": {
+        "width": 360,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 200
+    },
+    {
+      "name": "11-m8-wardrobe-fitting-standee-qol",
+      "ok": true,
+      "checks": {
+        "stageImgSrc": "./art/ui5/outfits/career_pro/bluewhale-portrait.webp",
+        "emptyRockers": 0,
+        "filledAfterAutoPick": 1,
+        "dutyPresets": 3
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "fittingAlign": {
+        "fitWidthDelta": 0.6570892333984375,
+        "fitLeftDelta": 0.32073211669921875,
+        "accInsidePaintedWidth": true,
+        "accEyeBandRatio": 0.1963292795627792
+      },
+      "layout": {
+        "width": 390,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 200
+    },
+    {
+      "name": "11-m8-wardrobe-fitting-standee-qol",
+      "ok": true,
+      "checks": {
+        "stageImgSrc": "./art/ui5/outfits/career_pro/bluewhale-portrait.webp",
+        "emptyRockers": 0,
+        "filledAfterAutoPick": 1,
+        "dutyPresets": 3
+      },
+      "viewport": [
+        560,
+        800
+      ],
+      "layout": {
+        "width": 560,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 202
+    },
+    {
+      "name": "11-m8-wardrobe-fitting-standee-qol",
+      "ok": true,
+      "checks": {
+        "stageImgSrc": "./art/ui5/outfits/career_pro/bluewhale-portrait.webp",
+        "emptyRockers": 0,
+        "filledAfterAutoPick": 1,
+        "dutyPresets": 3
+      },
+      "viewport": [
+        568,
+        320
+      ],
+      "layout": {
+        "width": 568,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 202
+    },
+    {
+      "name": "11-m8-wardrobe-fitting-standee-qol",
+      "ok": true,
+      "checks": {
+        "stageImgSrc": "./art/ui5/outfits/career_pro/bluewhale-portrait.webp",
+        "emptyRockers": 0,
+        "filledAfterAutoPick": 1,
+        "dutyPresets": 3
+      },
+      "viewport": [
+        667,
+        375
+      ],
+      "layout": {
+        "width": 667,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 206
+    },
+    {
+      "name": "11-m8-wardrobe-fitting-standee-qol",
+      "ok": true,
+      "checks": {
+        "stageImgSrc": "./art/ui5/outfits/career_pro/bluewhale-portrait.webp",
+        "emptyRockers": 0,
+        "filledAfterAutoPick": 1,
+        "dutyPresets": 3
+      },
+      "viewport": [
+        768,
+        1024
+      ],
+      "layout": {
+        "width": 768,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 211
+    },
+    {
+      "name": "11-m8-wardrobe-fitting-standee-qol",
+      "ok": true,
+      "checks": {
+        "stageImgSrc": "./art/ui5/outfits/career_pro/bluewhale-portrait.webp",
+        "emptyRockers": 0,
+        "filledAfterAutoPick": 1,
+        "dutyPresets": 3
+      },
+      "viewport": [
+        844,
+        390
+      ],
+      "layout": {
+        "width": 844,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 213
+    },
+    {
+      "name": "11-m8-wardrobe-fitting-standee-qol",
+      "ok": true,
+      "checks": {
+        "stageImgSrc": "./art/ui5/outfits/career_pro/bluewhale-portrait.webp",
+        "emptyRockers": 0,
+        "filledAfterAutoPick": 1,
+        "dutyPresets": 3
+      },
+      "viewport": [
+        1280,
+        720
+      ],
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 217
+    }
+  ],
+  "browser": "159.0.4402.78"
+}

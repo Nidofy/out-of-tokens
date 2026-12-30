@@ -1,0 +1,60 @@
+{
+  "engineVersion": "0.21.0",
+  "browser": "159.0.8154.113",
+  "key": "oot-alpha-3c0ae5e2ca67",
+  "core": 6196815,
+  "full": 63739614,
+  "worstWarm": 4433633,
+  "first": {
+    "bytes": 11310341,
+    "calls": 221,
+    "files": 178,
+    "failed": []
+  },
+  "offline": [
+    {
+      "name": "offline-new",
+      "errors": [],
+      "checks": [],
+      "first": {
+        "bytes": 11310341,
+        "calls": 221,
+        "files": 178,
+        "failed": []
+      },
+      "cached": 172,
+      "offlineReload": true,
+      "commands": 0,
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    },
+    {
+      "name": "offline-chapter4",
+      "errors": [],
+      "checks": [],
+      "first": {
+        "bytes": 16753835,
+        "calls": 365,
+        "files": 248,
+        "failed": []
+      },
+      "cached": 234,
+      "offlineReload": true,
+      "commands": 716,
+      "layout": {
+        "width": 1280,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": []
+      },
+      "csp": [],
+      "ok": true
+    }
+  ]
+}

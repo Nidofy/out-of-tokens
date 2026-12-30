@@ -1,0 +1,63 @@
+{
+  "scope": "本次 T0 集成的诊断记录。出错的早期构建与局部复测不计入最终套件分母。",
+  "environment": [
+    "最初的 pnpm 版本检查触发 Corepack 自动查找，沙盒 DNS 拒绝请求。后续指定本机已有 Corepack 缓存并禁用包管理器联网。",
+    "沙盒阻止了最初的 127.0.0.1 回环访问。实机测试使用许可的本机回环、一次性浏览器配置与合成存档。未连接 git 远端、上传或部署。"
+  ],
+  "observations": [
+    {
+      "gate": "VG-29",
+      "observed": "合流后的新学院头像为 bluewhale/avatar.webp，旧测试替身拼成了 bluewhale-avatar.webp。改读真实目录后又暴露四人开局里没有 Grok 的测试数据缺口。",
+      "change": "逐人构造配套视图，用发布目录核对九人五端和缺资源回退。浏览器另用真实公开指令招齐并实点。",
+      "recheck": "定向 8/8，完整工程 129 个文件、1195 项。另见 m8-chrome.json、m8-msedge.json。"
+    },
+    {
+      "gate": "art-verify",
+      "observed": "合流初版 CORE 为 6195999 B。预产分支旧断言要求整个程序恰为 5980071 B。",
+      "change": "保留原美术清单签名和 2883208 B 核心美术等值检查，程序总量单独遵守 6200000 B 上限。未改原素材或旧包。",
+      "recheck": "对公共目录及构建目录实扫，1,063 份按需，65 张 Neon，黑色可见像素为零。"
+    },
+    {
+      "gate": "spine-webgl",
+      "observed": "Chrome 读取交叉淡入中间帧时静态图透明度为 0.626059。",
+      "change": "等到透明度确实为 0，另读两个有像素且不同的 WebGL 绘制帧。",
+      "recheck": "双端四套网格均验证画布、零静态图遮挡和实际绘制。"
+    },
+    {
+      "gate": "首次安装与断网刷新",
+      "observed": "Edge 换装后断网刷新，Seedance 立绘回退。延迟 sw.js 响应复现，目录未缓存，立绘和骨骼已缓存。",
+      "change": "首次加载在接管前完成时让新 worker 补存已请求的目录。断网启动从游戏缓存实际键恢复可用集合。",
+      "recheck": "构建探针固定先画出第 4 章咖啡台再放行 sw.js。验证冷缺失无写档、缓存命中、断网刷新和逐字节保持自动档。"
+    },
+    {
+      "gate": "Web Audio",
+      "observed": "保留开启音乐的偏好刷新时，Chrome 与 Edge 都出现 AudioContext 需要用户操作的自动播放警告。",
+      "change": "等待真实输入再恢复音乐。测试同时断掉服务器和浏览器网络，第一次操作前不得启动采样，操作后必须成功循环。",
+      "recheck": "两端离线恢复 48 kHz 双声道，探针警告和错误均为零。"
+    },
+    {
+      "gate": "X04 重新联网",
+      "observed": "首次超时后加入诊断。Chrome 在线事件顺序为 false、true，36 个预期文件中缺 office.webp 和 office-night.webp。HTTP 错误为空。",
+      "change": "预热首轮结束后，只为当前有效计划补取一次传输中断的文件。离线、HTTP 部分响应、写入失败、已替换计划和 DOWNLOAD_ALL 均不走该重试。",
+      "recheck": "预热相关测试 11/11。Chrome 和 Edge 各 3 轮，每轮重新联网后取齐 36 项，1,787,409 B。见 x04-cold-*.json。"
+    },
+    {
+      "gate": "07-ui5 320×568",
+      "observed": "Chrome 一次在 2000 ms 内未出现拖拽小人，旧脚本在命中检测后才读取自动档和按钮位置。",
+      "change": "先读取自动档，悬停布局稳定后同帧获取坐标与命中，监听真实 pointerdown 核对角色。保留原 2000 ms 浮层要求和悬停不写档断言。",
+      "recheck": "见 drag-320-chrome.json、drag-320-msedge.json 和两套完整矩阵。"
+    },
+    {
+      "gate": "单线程千局",
+      "observed": "并发诊断启动时另有跨端回放、模拟与浏览器测试。首轮墙钟 52961 ms，超过 30 秒。",
+      "change": "保留并发结果和逐局校验。沿用原计时协议，等其他重任务完成后分别测默认调度和指定调度。",
+      "recheck": "诊断重测 24217 ms。默认调度三次墙钟 24293 / 23464 / 24206 ms，指定调度 23613 / 23364 / 23383 ms。计入启动和退出，最慢 24880 ms。见 performance.json、timing-default.json、timing-pinned.json。"
+    },
+    {
+      "gate": "正式包战报矩阵调用",
+      "observed": "首轮将 --matrix 放在发行目录之前，脚本在打开浏览器前拒绝了参数顺序。此前双端标准 24/24 已完成。",
+      "change": "按脚本的参数格式调用 node scripts/m7/panel-bounds.mjs ../artifacts/0.21.0 --matrix，沿用同一 ZIP。没有调整脚本、视口、验收阈值或正式包。",
+      "recheck": "两端的完整结果分别见 panels-matrix-chrome.json 和 panels-matrix-msedge.json。"
+    }
+  ]
+}

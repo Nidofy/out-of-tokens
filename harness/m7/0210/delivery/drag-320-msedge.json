@@ -1,0 +1,54 @@
+{
+  "suite": "M8-UI5-Commercial-Gate",
+  "channel": "msedge",
+  "engineVersion": "0.21.0",
+  "key": "oot-alpha-3c0ae5e2ca67",
+  "coreBytes": 6196815,
+  "largestWarmBytes": 4433633,
+  "viewportsCovered": [
+    [
+      320,
+      568
+    ]
+  ],
+  "matrix": true,
+  "cases": [
+    {
+      "name": "07-ui5-drag-jukebox-poster-english-lexical",
+      "ok": true,
+      "checks": {
+        "rockerToggled": "worker->reviewer",
+        "posterFilename": "out-of-tokens-studio-day53.png"
+      },
+      "viewport": [
+        320,
+        568
+      ],
+      "agi": "ui5-agi:basic-back ui5-agi:basic-front ui5-agi:whiteboard-back ui5-agi:coffee-back ui5-agi:gpu-rack-back",
+      "picked": "bluewhale",
+      "hoverHash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+      "dropCommands": [
+        {
+          "type": "campaign",
+          "action": "pin",
+          "id": "bluewhale",
+          "target": "work-7"
+        }
+      ],
+      "vinylHash": "4d3b41df941bc17a4f512c485545181f880753713d50cd939d5e66b5f9f4070e",
+      "layout": {
+        "width": 320,
+        "overflow": 0,
+        "broken": [],
+        "dialogs": [
+          0
+        ]
+      },
+      "httpFailures": [],
+      "errors": [],
+      "csp": [],
+      "requests": 193
+    }
+  ],
+  "browser": "159.0.4402.78"
+}

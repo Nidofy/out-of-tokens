@@ -1,0 +1,255 @@
+{
+  "channel": "msedge",
+  "engineVersion": "0.21.0",
+  "key": "oot-alpha-3c0ae5e2ca67",
+  "zipSHA256": "4b61fc2f16dce27da782ba883b631763a2a044c14674a67fde00106411968c0a",
+  "chapter": 4,
+  "seed": 710011,
+  "startCommands": 1005,
+  "startHash": "22e4d09789875e8b5d77092f8337683b2fc2b75e3db7ef80c8c9b412a8d8c957",
+  "mesh": [
+    {
+      "key": "bluewhale",
+      "driver": "spine-webgl",
+      "width": 768,
+      "height": 1024,
+      "display": [
+        205.1875,
+        273.578125
+      ],
+      "context": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "samples": [
+        {
+          "visible": 97505,
+          "signature": 2491875233
+        },
+        {
+          "visible": 97533,
+          "signature": 2913602977
+        }
+      ],
+      "files": 9
+    },
+    {
+      "key": "gpt_astra_star",
+      "driver": "spine-webgl",
+      "width": 768,
+      "height": 1024,
+      "display": [
+        205.1875,
+        273.578125
+      ],
+      "context": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "samples": [
+        {
+          "visible": 75707,
+          "signature": 765323498
+        },
+        {
+          "visible": 75723,
+          "signature": 2545560863
+        }
+      ],
+      "files": 9
+    },
+    {
+      "key": "gemini_neon",
+      "driver": "spine-webgl",
+      "width": 768,
+      "height": 1024,
+      "display": [
+        205.1875,
+        273.578125
+      ],
+      "context": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "samples": [
+        {
+          "visible": 55003,
+          "signature": 4281820513
+        },
+        {
+          "visible": 55011,
+          "signature": 3820891943
+        }
+      ],
+      "files": 9
+    },
+    {
+      "key": "claude_opus",
+      "driver": "spine-webgl",
+      "width": 768,
+      "height": 1024,
+      "display": [
+        205.1875,
+        273.578125
+      ],
+      "context": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "samples": [
+        {
+          "visible": 51184,
+          "signature": 461764031
+        },
+        {
+          "visible": 51193,
+          "signature": 225161115
+        }
+      ],
+      "files": 9
+    }
+  ],
+  "audio": [
+    {
+      "track": "jade_canal",
+      "file": "art/ui5/audio/jade_canal.opus",
+      "status": 200,
+      "mime": "audio/ogg; codecs=opus",
+      "loop": {
+        "seconds": 41.860458333333334,
+        "channels": 2,
+        "rate": 48000,
+        "state": "running"
+      },
+      "stateHash": "7da9f468439302eda7cda2f86130c1ad4475dcb4e41dd8f360542d2712716026"
+    },
+    {
+      "track": "midnight_rhodes",
+      "file": "art/ui5/audio/midnight_rhodes.opus",
+      "status": 200,
+      "mime": "audio/ogg; codecs=opus",
+      "loop": {
+        "seconds": 42.3529375,
+        "channels": 2,
+        "rate": 48000,
+        "state": "running"
+      },
+      "stateHash": "3de35bf0a08350db71f0384f5c90e65061de73358b73285fe5f712125a558727"
+    },
+    {
+      "track": "agi_pulse",
+      "file": "art/ui5/audio/agi_pulse.opus",
+      "status": 200,
+      "mime": "audio/ogg; codecs=opus",
+      "loop": {
+        "seconds": 42.857145833333334,
+        "channels": 2,
+        "rate": 48000,
+        "state": "running"
+      },
+      "stateHash": "80a7ae6fec7508d46e3d71d60edfb879e7d461ce782ddd34a7f87d053ecc351d"
+    },
+    {
+      "track": "daylight_lofi",
+      "file": "art/ui5/audio/daylight_lofi.opus",
+      "status": 200,
+      "mime": "audio/ogg; codecs=opus",
+      "loop": {
+        "seconds": 43.07691666666667,
+        "channels": 2,
+        "rate": 48000,
+        "state": "running"
+      },
+      "stateHash": "3352691821f39960725b261ff38ebf56cca070da2f8c94844e6523d5b1d77b63"
+    }
+  ],
+  "academy": [
+    {
+      "character": "bluewhale",
+      "quickHash": "03fa5749b9e3217d2706814159ed2d18cfba3ddc2b92a9f4fd620e12a5db6127",
+      "drawerHash": "03fa5749b9e3217d2706814159ed2d18cfba3ddc2b92a9f4fd620e12a5db6127",
+      "avatar": "./art/ui5/outfits/academy/bluewhale/avatar.webp",
+      "portrait": "./art/ui5/outfits/academy/bluewhale/portrait.webp",
+      "rig": "art/ui5/chibi/characters/bluewhale_academy/"
+    },
+    {
+      "character": "claude",
+      "quickHash": "9dd38f4941f980d38c376882e97d26a2f1e0d796a98e1ba7a05548b1b85391d3",
+      "drawerHash": "9dd38f4941f980d38c376882e97d26a2f1e0d796a98e1ba7a05548b1b85391d3",
+      "avatar": "./art/portraits/academy/claude-avatar.webp",
+      "portrait": "./art/portraits/academy/claude-base.webp",
+      "rig": "art/ui5/chibi/characters/claude_academy/"
+    },
+    {
+      "character": "gemini",
+      "quickHash": "94e5353054d7ec5bc851f560a1376ed3d54f660339962781ce4d8965e92f5f56",
+      "drawerHash": "94e5353054d7ec5bc851f560a1376ed3d54f660339962781ce4d8965e92f5f56",
+      "avatar": "./art/portraits/academy/gemini-avatar.webp",
+      "portrait": "./art/portraits/academy/gemini-base.webp",
+      "rig": "art/ui5/chibi/characters/gemini_academy/"
+    },
+    {
+      "character": "glm",
+      "quickHash": "a065fa8ffa8e445f9aaf0e3ab9bebfa9d0dad7036b588df7d3b9bbdb07a05da6",
+      "drawerHash": "a065fa8ffa8e445f9aaf0e3ab9bebfa9d0dad7036b588df7d3b9bbdb07a05da6",
+      "avatar": "./art/portraits/academy/glm-avatar.webp",
+      "portrait": "./art/portraits/academy/glm-base.webp",
+      "rig": "art/ui5/chibi/characters/glm_academy/"
+    },
+    {
+      "character": "grok",
+      "quickHash": "f2feb0f8cd418b9aa555f956c24fe86305560111e0d7d284b57b61aab4efaa1a",
+      "drawerHash": "f2feb0f8cd418b9aa555f956c24fe86305560111e0d7d284b57b61aab4efaa1a",
+      "avatar": "./art/portraits/academy/grok-avatar.webp",
+      "portrait": "./art/portraits/academy/grok-base.webp",
+      "rig": "art/ui5/chibi/characters/grok_academy/"
+    },
+    {
+      "character": "kimi",
+      "quickHash": "72e5b5da56c5d94749063d28b142540ad3b78d12a5d5b9810ee16ee8d9c2b859",
+      "drawerHash": "72e5b5da56c5d94749063d28b142540ad3b78d12a5d5b9810ee16ee8d9c2b859",
+      "avatar": "./art/ui5/outfits/academy/kimi/avatar.webp",
+      "portrait": "./art/ui5/outfits/academy/kimi/portrait.webp",
+      "rig": "art/ui5/chibi/characters/kimi_academy/"
+    },
+    {
+      "character": "minimax",
+      "quickHash": "1c1ce09cf257e2cbb2c295bc7645eb532e4cd0e219ffb40017c78a945a79f4f9",
+      "drawerHash": "1c1ce09cf257e2cbb2c295bc7645eb532e4cd0e219ffb40017c78a945a79f4f9",
+      "avatar": "./art/ui5/outfits/academy/minimax/avatar.webp",
+      "portrait": "./art/ui5/outfits/academy/minimax/portrait.webp",
+      "rig": "art/ui5/chibi/characters/minimax_academy/"
+    },
+    {
+      "character": "qwen",
+      "quickHash": "74438a4cebe8bea22784a686cf132ee37c7e55cb320a1f604a206ed500779d77",
+      "drawerHash": "74438a4cebe8bea22784a686cf132ee37c7e55cb320a1f604a206ed500779d77",
+      "avatar": "./art/portraits/academy/qwen-avatar.webp",
+      "portrait": "./art/portraits/academy/qwen-base.webp",
+      "rig": "art/ui5/chibi/characters/qwen_academy/"
+    },
+    {
+      "character": "seedance",
+      "quickHash": "1e718ddfc36ab5ed4f792d6f693d1e5e4b1752fbcc81fa0a7f673c7ceef17edd",
+      "drawerHash": "1e718ddfc36ab5ed4f792d6f693d1e5e4b1752fbcc81fa0a7f673c7ceef17edd",
+      "avatar": "./art/ui5/outfits/academy/seedance/avatar.webp",
+      "portrait": "./art/ui5/outfits/academy/seedance/portrait.webp",
+      "rig": "art/ui5/chibi/characters/seedance_academy/"
+    }
+  ],
+  "furniture": [
+    "ui5-agi:whiteboard-back",
+    "ui5-agi:gpu-rack-back",
+    "ui5-agi:sofa-back",
+    "ui5-agi:coffee-back"
+  ],
+  "csp": [],
+  "httpFailures": [],
+  "errors": [],
+  "browser": "159.0.4402.78",
+  "coldOfflineUnchanged": true,
+  "warmOffline": true,
+  "offlineInventory": {
+    "catalog": true,
+    "portrait": true,
+    "rig": true
+  },
+  "offlineAudio": {
+    "seconds": 43.07691666666667,
+    "channels": 2,
+    "rate": 48000,
+    "state": "running"
+  },
+  "offlineReload": true,
+  "endHash": "1e718ddfc36ab5ed4f792d6f693d1e5e4b1752fbcc81fa0a7f673c7ceef17edd",
+  "warnings": [],
+  "requests": 442
+}

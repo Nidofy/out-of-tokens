@@ -1,0 +1,976 @@
+{
+  "product": "fc6ca3d7e9ef30d26599abc26b1240c991b5dd81",
+  "engine": "0.21.0",
+  "content": "m8-living-world",
+  "key": "oot-alpha-3c0ae5e2ca67",
+  "zipSHA256": "4b61fc2f16dce27da782ba883b631763a2a044c14674a67fde00106411968c0a",
+  "zipBytes": 57205121,
+  "webHash": "4133c056571a1e9dfec67b364a0399273e4e87d840a2aea1e1da0fcc9dcd6163",
+  "webFiles": 1835,
+  "entries": 2013,
+  "expandedBytes": 65987404,
+  "budget": {
+    "core": 6196815,
+    "largestWarm": 4433633,
+    "eligibleWarm": 11758403,
+    "full": 63739614,
+    "cached": 1833,
+    "ui5Files": 1063,
+    "ui5Bytes": 28117061,
+    "visiblePureBlackPixels": 0
+  },
+  "trace": {
+    "trajectories": 1114,
+    "commands": 105250,
+    "digest": "2dbcabce284ffbdd924ac6cffa5cc6e15f03ee1de0c0bc8595e41f3067278c1c"
+  },
+  "balance": {
+    "engineVersion": "0.21.0",
+    "replayed": 24,
+    "archives": 28,
+    "digest": "9ff8fc28ef8d4add9eabbfb4f8a9bb18997029683fb40fb770ce7f2bfdadf9f3"
+  },
+  "throughputMs": [
+    23613,
+    23364,
+    23383
+  ],
+  "processMs": {
+    "default": [
+      24880,
+      24020,
+      24735
+    ],
+    "pinned": [
+      24139,
+      23872,
+      23894
+    ]
+  },
+  "defaultScheduleMs": [
+    24293,
+    23464,
+    24206
+  ],
+  "diagnosticsMs": [
+    52961,
+    24217
+  ],
+  "contentHash": "416258ac64522ea82053a6a2d4c4d247fba96bcc6676bdce8acca0f9389558ad",
+  "rulesHash": "481cbce9bedd24801bfd8ac5db6d0691eed7ef0013d1158189ba0bd87562688c",
+  "merges": [
+    "753d3e4eeb5f22cd2211e587287e2b8d596cfd73",
+    "28612c75a4478d1f3bf12fc69a20540b853c4914",
+    "3cc992675c2625049f3ed8e68128bf9ce7fb7a2f",
+    "f85708db5c6f3fa73cd7046eee304817e18fb1fc"
+  ],
+  "legacy": {
+    "0.16.0": 5,
+    "0.16.4": 5,
+    "0.17.1": 2,
+    "0.17.5": 2,
+    "0.18.0": 5,
+    "0.18.5": 2,
+    "0.19.0": 22,
+    "0.19.1": 22,
+    "0.20.0": 4,
+    "0.20.1": 12
+  },
+  "week": {
+    "cases": 81,
+    "commands": 6681,
+    "slots": 2268,
+    "continuedEndings": 2,
+    "chooseRoute": 3,
+    "challengeTeam": 8,
+    "paidPhases": 711,
+    "breaches": 11,
+    "partialWeeks": 28,
+    "referralPayments": 0,
+    "maxBytes": 7115718,
+    "digest": "fe34c8c75c3b1ab7df0424a69bd9c037737b5e1c9179f492d92060ef53320756"
+  },
+  "examples": {
+    "total": 15,
+    "steps": 3989,
+    "stamps": 8,
+    "digest": "d7584539507e58b9b44e5ac018fce9a0c820836330ab6f0ff1faaca08c863302"
+  },
+  "remasterMap": {
+    "file": "art/art-batch-31/neon-remaster-map.json",
+    "bytes": 6663,
+    "sha256": "c36e7451e98cfe82009f347157a0e1554faf177517697e7f4a7ca1f2eb68ce12"
+  },
+  "protected": {
+    "0.17.0": {
+      "files": 1066,
+      "pathSizeMtimeNsSha256": "bcdb89073203db276d856b0613f78b81144b041ff305a5676b90936bf524d34a"
+    },
+    "0.17.1": {
+      "files": 534,
+      "pathSizeMtimeNsSha256": "381a0cb31811a2955393296ee9fb43244017ef485e4d1bee2f5a76d2c2707c74"
+    },
+    "0.19.0": {
+      "files": 947,
+      "pathSizeMtimeNsSha256": "ba734ea98985df41ab7d4d4789068733e66406427f65cbb5d8167f34024c3791"
+    },
+    "0.19.1": {
+      "files": 949,
+      "pathSizeMtimeNsSha256": "4080544b452bae2c1bdd16f9e875b7601675b196d548d0a7de17f5ec99b63806"
+    },
+    "0.20.0": {
+      "files": 1603,
+      "pathSizeMtimeNsSha256": "404e60ab530e1c1cb3c497c1c472c67bb595e0e38c37f4a26e35d4b8b0177d0d"
+    },
+    "0.20.1": {
+      "files": 1604,
+      "pathSizeMtimeNsSha256": "83c16fe5cf7fb5a940b52ded40fb9cf3fa2e2a1e58985bf6dcad19a19ed72bca"
+    },
+    "originals": {
+      "files": 3,
+      "pathSizeMtimeNsSha256": "46d9f24d2de16b055cde480d2b05a54400d28a633f68014cf201ffd8ba2a9a19"
+    },
+    "evidence": {
+      "files": 18693,
+      "pathSizeMtimeNsSha256": "72ee5b55de5065162ff27ae368f07daaf97e49008e535f8cdd78d632d4ee3c1b"
+    }
+  },
+  "hashes": {
+    "vinylByDrop": {
+      "work-7": "4d3b41df941bc17a4f512c485545181f880753713d50cd939d5e66b5f9f4070e",
+      "no pin": "7a81980c922150f65cd6babf253e6c7fdaae5c890e382f7c8f667e38b41e4d4b",
+      "work-3": "e4d6025050d57d3be40f99a06bcc91934ad2a9ccbfbb3bffe77032c885ff75ca"
+    },
+    "wardrobeHash": "5d8b3f2d67d647c634efd8f66c8098ac6163e09342efa508c01e1626b9bc9123",
+    "themeHash": "cb7cb9eedfa5937be5a620397c5462964b7c9609bafcff9de8ccae71f098d0a0",
+    "hoverHash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc"
+  },
+  "dragResults": {
+    "chrome": [
+      [
+        [
+          320,
+          568
+        ],
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "4d3b41df941bc17a4f512c485545181f880753713d50cd939d5e66b5f9f4070e"
+      ],
+      [
+        [
+          360,
+          640
+        ],
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "4d3b41df941bc17a4f512c485545181f880753713d50cd939d5e66b5f9f4070e"
+      ],
+      [
+        [
+          390,
+          844
+        ],
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [],
+        "7a81980c922150f65cd6babf253e6c7fdaae5c890e382f7c8f667e38b41e4d4b"
+      ],
+      [
+        [
+          560,
+          800
+        ],
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "4d3b41df941bc17a4f512c485545181f880753713d50cd939d5e66b5f9f4070e"
+      ],
+      [
+        [
+          568,
+          320
+        ],
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "4d3b41df941bc17a4f512c485545181f880753713d50cd939d5e66b5f9f4070e"
+      ],
+      [
+        [
+          667,
+          375
+        ],
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "4d3b41df941bc17a4f512c485545181f880753713d50cd939d5e66b5f9f4070e"
+      ],
+      [
+        [
+          768,
+          1024
+        ],
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [],
+        "7a81980c922150f65cd6babf253e6c7fdaae5c890e382f7c8f667e38b41e4d4b"
+      ],
+      [
+        [
+          844,
+          390
+        ],
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-3"
+          }
+        ],
+        "e4d6025050d57d3be40f99a06bcc91934ad2a9ccbfbb3bffe77032c885ff75ca"
+      ],
+      [
+        [
+          1280,
+          720
+        ],
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [],
+        "7a81980c922150f65cd6babf253e6c7fdaae5c890e382f7c8f667e38b41e4d4b"
+      ],
+      [
+        null,
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [],
+        "7a81980c922150f65cd6babf253e6c7fdaae5c890e382f7c8f667e38b41e4d4b"
+      ]
+    ],
+    "msedge": [
+      [
+        [
+          320,
+          568
+        ],
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "4d3b41df941bc17a4f512c485545181f880753713d50cd939d5e66b5f9f4070e"
+      ],
+      [
+        [
+          360,
+          640
+        ],
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "4d3b41df941bc17a4f512c485545181f880753713d50cd939d5e66b5f9f4070e"
+      ],
+      [
+        [
+          390,
+          844
+        ],
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [],
+        "7a81980c922150f65cd6babf253e6c7fdaae5c890e382f7c8f667e38b41e4d4b"
+      ],
+      [
+        [
+          560,
+          800
+        ],
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "4d3b41df941bc17a4f512c485545181f880753713d50cd939d5e66b5f9f4070e"
+      ],
+      [
+        [
+          568,
+          320
+        ],
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "4d3b41df941bc17a4f512c485545181f880753713d50cd939d5e66b5f9f4070e"
+      ],
+      [
+        [
+          667,
+          375
+        ],
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "4d3b41df941bc17a4f512c485545181f880753713d50cd939d5e66b5f9f4070e"
+      ],
+      [
+        [
+          768,
+          1024
+        ],
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [],
+        "7a81980c922150f65cd6babf253e6c7fdaae5c890e382f7c8f667e38b41e4d4b"
+      ],
+      [
+        [
+          844,
+          390
+        ],
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-3"
+          }
+        ],
+        "e4d6025050d57d3be40f99a06bcc91934ad2a9ccbfbb3bffe77032c885ff75ca"
+      ],
+      [
+        [
+          1280,
+          720
+        ],
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [],
+        "7a81980c922150f65cd6babf253e6c7fdaae5c890e382f7c8f667e38b41e4d4b"
+      ],
+      [
+        null,
+        "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+        [],
+        "7a81980c922150f65cd6babf253e6c7fdaae5c890e382f7c8f667e38b41e4d4b"
+      ]
+    ]
+  },
+  "posters": {
+    "zh": "3fd4e018eef42357b039fc3854e88e267ac98f190dc3f1f5a12b18d1a97463bf",
+    "en": "d90aef245fce129697f449964fe0e2b025c7270e146d4b8334b88b748ca6bc31"
+  },
+  "channels": {
+    "chrome": {
+      "continued": 12,
+      "long": 4,
+      "captures": [
+        {
+          "file": "screens/chrome/m8-workshop.jpg",
+          "bytes": 199269,
+          "sha256": "b4bc93540437c4ff500180c8fa8751ebc12045135b6872747f06a991f3cb6495"
+        },
+        {
+          "file": "screens/chrome/m8-vinyl.jpg",
+          "bytes": 101335,
+          "sha256": "d39aa063f2a1960aacd684b34cfbad129ae70b4cf58400cf4efce865262b35c3"
+        },
+        {
+          "file": "screens/chrome/m8-academy.jpg",
+          "bytes": 148773,
+          "sha256": "e13edd160f043c8886a1080cc8a2c85cf61f9c649fc59c3f52b2603e7029fe49"
+        },
+        {
+          "file": "screens/chrome/m8-academy-portrait.jpg",
+          "bytes": 145529,
+          "sha256": "d0b7e2c24372946c4998adf9086c39da58763f59410f22de809fb1fe398a0861"
+        },
+        {
+          "file": "screens/chrome/m8-honors-1280.jpg",
+          "bytes": 98979,
+          "sha256": "77ee5eefd14313774f619fcf6a2d770da0d9c598979b7c2579c975278eecc386"
+        },
+        {
+          "file": "screens/chrome/m8-honors-390.jpg",
+          "bytes": 55492,
+          "sha256": "03e12815c71b7e15aa12dd77f63248d5b6d50312784233826aaac739acf335e9"
+        },
+        {
+          "file": "screens/chrome/m8-mesh-bluewhale.jpg",
+          "bytes": 146799,
+          "sha256": "67a84b46f641f341c4c72f7cef5ab063709e9e06b958f349b4223559a64384ba"
+        },
+        {
+          "file": "screens/chrome/m8-mesh-gpt_astra_star.jpg",
+          "bytes": 141878,
+          "sha256": "86f793bc43de968362ce485239f5d280dbe223d660877a0d6f276c88582d0ee1"
+        },
+        {
+          "file": "screens/chrome/m8-mesh-gemini_neon.jpg",
+          "bytes": 141263,
+          "sha256": "a433c60ca9792315f692e44426a1b31733b5f6d5e3433cef0131dd627cc0a4b9"
+        },
+        {
+          "file": "screens/chrome/m8-mesh-claude_opus.jpg",
+          "bytes": 135207,
+          "sha256": "b3c1dc9d6f97aef37fc14027f4b4f69e191d1246a5b3d65837d8b332e0c0dd62"
+        }
+      ],
+      "screens": {
+        "rigs": [
+          "bluewhale",
+          "gpt_astra_star",
+          "gemini_neon",
+          "claude_opus"
+        ],
+        "tracks": [
+          "jade_canal",
+          "midnight_rhodes",
+          "agi_pulse",
+          "daylight_lofi"
+        ],
+        "agi": [
+          "ui5-agi:whiteboard-back",
+          "ui5-agi:gpu-rack-back",
+          "ui5-agi:sofa-back",
+          "ui5-agi:coffee-back"
+        ],
+        "academy": [
+          "bluewhale",
+          "claude",
+          "gemini",
+          "glm",
+          "grok",
+          "kimi",
+          "minimax",
+          "qwen",
+          "seedance"
+        ],
+        "installedLate": true,
+        "coldOfflineUnchanged": true,
+        "cachedOffline": true,
+        "offlineReload": true,
+        "offlineAudio": "running",
+        "endHash": "1e718ddfc36ab5ed4f792d6f693d1e5e4b1752fbcc81fa0a7f673c7ceef17edd"
+      },
+      "x04Cold": {
+        "rounds": 3,
+        "install": {
+          "bytes": 6336225,
+          "calls": 163,
+          "files": 163,
+          "failed": []
+        },
+        "first": {
+          "bytes": 12494091,
+          "calls": 252,
+          "files": 178,
+          "failed": [],
+          "warm": [
+            "art/arena/toppers/dango-top-bluewhale_fin.webp",
+            "art/arena/toppers/dango-top-qwen_beret.webp",
+            "art/arena/toppers/dango-top-mistral_hat.webp",
+            "art/portraits/base/bluewhale.webp",
+            "art/portraits/base/qwen.webp",
+            "art/portraits/base/llama.webp",
+            "art/portraits/base/mistral.webp"
+          ]
+        },
+        "fill": {
+          "bytes": 55043356,
+          "calls": 1632,
+          "files": 1632,
+          "failed": []
+        },
+        "switchBytes": 1787409
+      },
+      "championsRoutes": [
+        [
+          "0.19.0",
+          "terminal"
+        ],
+        [
+          "0.19.1",
+          "terminal"
+        ],
+        [
+          "0.20.0",
+          "terminal"
+        ],
+        [
+          "0.20.1",
+          "terminal"
+        ],
+        [
+          "0.19.0",
+          "hud"
+        ],
+        [
+          "0.19.1",
+          "terminal"
+        ],
+        [
+          "0.20.0",
+          "terminal"
+        ],
+        [
+          "0.20.1",
+          "terminal"
+        ]
+      ],
+      "honors": [
+        {
+          "source": "0.19.0",
+          "entry": "hud",
+          "trophies": 5,
+          "history": 12,
+          "auto": "e455f9bcff6ad6173d20332e403074f2b8a079065f592c075a499a5c3ae6aac3"
+        },
+        {
+          "source": "0.19.0",
+          "entry": "terminal",
+          "trophies": 5,
+          "history": 12,
+          "auto": "e455f9bcff6ad6173d20332e403074f2b8a079065f592c075a499a5c3ae6aac3"
+        },
+        {
+          "source": "0.19.1",
+          "entry": "hud",
+          "trophies": 5,
+          "history": 12,
+          "auto": "aff6a34f7e113faad9d2132728b1b97907e5ad7aa110dbb5ec95845f6cdd5196"
+        },
+        {
+          "source": "0.19.1",
+          "entry": "terminal",
+          "trophies": 5,
+          "history": 12,
+          "auto": "aff6a34f7e113faad9d2132728b1b97907e5ad7aa110dbb5ec95845f6cdd5196"
+        },
+        {
+          "source": "0.20.0",
+          "entry": "hud",
+          "trophies": 5,
+          "history": 12,
+          "auto": "f55264bd261faf02e774b738a0e1f7565da0f033356b700db12f9d1b29f7b40a"
+        },
+        {
+          "source": "0.20.0",
+          "entry": "terminal",
+          "trophies": 5,
+          "history": 12,
+          "auto": "f55264bd261faf02e774b738a0e1f7565da0f033356b700db12f9d1b29f7b40a"
+        },
+        {
+          "source": "0.20.1",
+          "entry": "hud",
+          "trophies": 5,
+          "history": 12,
+          "auto": "602afb59a6d13fa5f07b354046da38fb1f204ee0b7d608180fbdb826cee3fe42"
+        },
+        {
+          "source": "0.20.1",
+          "entry": "terminal",
+          "trophies": 5,
+          "history": 12,
+          "auto": "602afb59a6d13fa5f07b354046da38fb1f204ee0b7d608180fbdb826cee3fe42"
+        }
+      ],
+      "minPortrait": 130.625,
+      "minContrast": 8.790880773353823,
+      "browser": "159.0.8154.113",
+      "ui5": 11,
+      "matrix": 99,
+      "ui402": 34,
+      "ui5Requests": 1819,
+      "matrixRequests": 12746,
+      "ui402Requests": 4883,
+      "firstBytes": 11310341,
+      "samples": 15,
+      "reloads": 19,
+      "commands": 76,
+      "settled": 6,
+      "packageRequests": 10151,
+      "importRequests": 21247,
+      "sources": 81,
+      "imports": 162,
+      "live": 16,
+      "cacheFixture": {
+        "previous": "oot-alpha-9e1de7ee1dff",
+        "onlineAndOffline": 16,
+        "manual": "b4a8900f800704b0841ab79da5f60b7e4cdd3765bf869090a6892c01f9b49934"
+      },
+      "failedRequests": 0,
+      "consoleErrors": 0,
+      "cspViolations": 0,
+      "touchExports": 6,
+      "panels": [
+        {
+          "rows": 24,
+          "widths": [
+            390,
+            1280
+          ],
+          "labels": 96,
+          "ribbon": 48,
+          "canvasMin": 3.85,
+          "ribbonMin": 1
+        },
+        {
+          "rows": 156,
+          "widths": [
+            320,
+            360,
+            390,
+            540,
+            541,
+            560,
+            568,
+            667,
+            768,
+            840,
+            841,
+            844,
+            1280
+          ],
+          "labels": 624,
+          "ribbon": 312,
+          "canvasMin": 2.26,
+          "ribbonMin": 1
+        }
+      ]
+    },
+    "msedge": {
+      "continued": 12,
+      "long": 4,
+      "captures": [
+        {
+          "file": "screens/msedge/m8-workshop.jpg",
+          "bytes": 199713,
+          "sha256": "c9fe9f37e9a1934d94c24f499a7bf242045f475590b05ba050fb1a0bb86fae8e"
+        },
+        {
+          "file": "screens/msedge/m8-vinyl.jpg",
+          "bytes": 101792,
+          "sha256": "26ddf548da937ff2515cd137d99d71a5c889a3322b3bd721fc112fa343198865"
+        },
+        {
+          "file": "screens/msedge/m8-academy.jpg",
+          "bytes": 148787,
+          "sha256": "2e74457fa30d3557ef1a11d326ea682a6970c7b1c9b8d100ab801588bd01f6da"
+        },
+        {
+          "file": "screens/msedge/m8-academy-portrait.jpg",
+          "bytes": 145545,
+          "sha256": "72bf4238896a4626a057bb92a1658c99a8350425dd021b82030aa524ad21fed3"
+        },
+        {
+          "file": "screens/msedge/m8-honors-1280.jpg",
+          "bytes": 98759,
+          "sha256": "0757ebb31188efd858bd3034c3ecc681d279645740dc3032b9e3783a94fcbfd2"
+        },
+        {
+          "file": "screens/msedge/m8-honors-390.jpg",
+          "bytes": 55492,
+          "sha256": "03e12815c71b7e15aa12dd77f63248d5b6d50312784233826aaac739acf335e9"
+        },
+        {
+          "file": "screens/msedge/m8-mesh-bluewhale.jpg",
+          "bytes": 146789,
+          "sha256": "19186211572390471ac22be3b5aac9f093045cb79569467f74cf48a4d219d717"
+        },
+        {
+          "file": "screens/msedge/m8-mesh-gpt_astra_star.jpg",
+          "bytes": 141878,
+          "sha256": "1dad3b034a59f570a33281cc8a343d1bce4ade9f1ee9486002d49b0faafbe187"
+        },
+        {
+          "file": "screens/msedge/m8-mesh-gemini_neon.jpg",
+          "bytes": 141234,
+          "sha256": "774d25cd4b03cf16277578db317feb98d0758929c1122d8a49d4a81960bdfb9f"
+        },
+        {
+          "file": "screens/msedge/m8-mesh-claude_opus.jpg",
+          "bytes": 135266,
+          "sha256": "e04dda000505946501f8a2d75070ba1786cc3f99ac20aa68b351a5bb7504f243"
+        }
+      ],
+      "screens": {
+        "rigs": [
+          "bluewhale",
+          "gpt_astra_star",
+          "gemini_neon",
+          "claude_opus"
+        ],
+        "tracks": [
+          "jade_canal",
+          "midnight_rhodes",
+          "agi_pulse",
+          "daylight_lofi"
+        ],
+        "agi": [
+          "ui5-agi:whiteboard-back",
+          "ui5-agi:gpu-rack-back",
+          "ui5-agi:sofa-back",
+          "ui5-agi:coffee-back"
+        ],
+        "academy": [
+          "bluewhale",
+          "claude",
+          "gemini",
+          "glm",
+          "grok",
+          "kimi",
+          "minimax",
+          "qwen",
+          "seedance"
+        ],
+        "installedLate": true,
+        "coldOfflineUnchanged": true,
+        "cachedOffline": true,
+        "offlineReload": true,
+        "offlineAudio": "running",
+        "endHash": "1e718ddfc36ab5ed4f792d6f693d1e5e4b1752fbcc81fa0a7f673c7ceef17edd"
+      },
+      "x04Cold": {
+        "rounds": 3,
+        "install": {
+          "bytes": 6336225,
+          "calls": 163,
+          "files": 163,
+          "failed": []
+        },
+        "first": {
+          "bytes": 12494091,
+          "calls": 252,
+          "files": 178,
+          "failed": [],
+          "warm": [
+            "art/arena/toppers/dango-top-bluewhale_fin.webp",
+            "art/arena/toppers/dango-top-qwen_beret.webp",
+            "art/arena/toppers/dango-top-mistral_hat.webp",
+            "art/portraits/base/bluewhale.webp",
+            "art/portraits/base/qwen.webp",
+            "art/portraits/base/llama.webp",
+            "art/portraits/base/mistral.webp"
+          ]
+        },
+        "fill": {
+          "bytes": 55043356,
+          "calls": 1632,
+          "files": 1632,
+          "failed": []
+        },
+        "switchBytes": 1787409
+      },
+      "championsRoutes": [
+        [
+          "0.19.0",
+          "terminal"
+        ],
+        [
+          "0.19.1",
+          "terminal"
+        ],
+        [
+          "0.20.0",
+          "terminal"
+        ],
+        [
+          "0.20.1",
+          "terminal"
+        ],
+        [
+          "0.19.0",
+          "hud"
+        ],
+        [
+          "0.19.1",
+          "terminal"
+        ],
+        [
+          "0.20.0",
+          "terminal"
+        ],
+        [
+          "0.20.1",
+          "terminal"
+        ]
+      ],
+      "honors": [
+        {
+          "source": "0.19.0",
+          "entry": "hud",
+          "trophies": 5,
+          "history": 12,
+          "auto": "e455f9bcff6ad6173d20332e403074f2b8a079065f592c075a499a5c3ae6aac3"
+        },
+        {
+          "source": "0.19.0",
+          "entry": "terminal",
+          "trophies": 5,
+          "history": 12,
+          "auto": "e455f9bcff6ad6173d20332e403074f2b8a079065f592c075a499a5c3ae6aac3"
+        },
+        {
+          "source": "0.19.1",
+          "entry": "hud",
+          "trophies": 5,
+          "history": 12,
+          "auto": "aff6a34f7e113faad9d2132728b1b97907e5ad7aa110dbb5ec95845f6cdd5196"
+        },
+        {
+          "source": "0.19.1",
+          "entry": "terminal",
+          "trophies": 5,
+          "history": 12,
+          "auto": "aff6a34f7e113faad9d2132728b1b97907e5ad7aa110dbb5ec95845f6cdd5196"
+        },
+        {
+          "source": "0.20.0",
+          "entry": "hud",
+          "trophies": 5,
+          "history": 12,
+          "auto": "f55264bd261faf02e774b738a0e1f7565da0f033356b700db12f9d1b29f7b40a"
+        },
+        {
+          "source": "0.20.0",
+          "entry": "terminal",
+          "trophies": 5,
+          "history": 12,
+          "auto": "f55264bd261faf02e774b738a0e1f7565da0f033356b700db12f9d1b29f7b40a"
+        },
+        {
+          "source": "0.20.1",
+          "entry": "hud",
+          "trophies": 5,
+          "history": 12,
+          "auto": "602afb59a6d13fa5f07b354046da38fb1f204ee0b7d608180fbdb826cee3fe42"
+        },
+        {
+          "source": "0.20.1",
+          "entry": "terminal",
+          "trophies": 5,
+          "history": 12,
+          "auto": "602afb59a6d13fa5f07b354046da38fb1f204ee0b7d608180fbdb826cee3fe42"
+        }
+      ],
+      "minPortrait": 130.625,
+      "minContrast": 8.790880773353823,
+      "browser": "159.0.4402.78",
+      "ui5": 11,
+      "matrix": 99,
+      "ui402": 34,
+      "ui5Requests": 1792,
+      "matrixRequests": 12773,
+      "ui402Requests": 4870,
+      "firstBytes": 11125259,
+      "samples": 15,
+      "reloads": 19,
+      "commands": 76,
+      "settled": 6,
+      "packageRequests": 10165,
+      "importRequests": 21244,
+      "sources": 81,
+      "imports": 162,
+      "live": 16,
+      "cacheFixture": {
+        "previous": "oot-alpha-9e1de7ee1dff",
+        "onlineAndOffline": 16,
+        "manual": "b4a8900f800704b0841ab79da5f60b7e4cdd3765bf869090a6892c01f9b49934"
+      },
+      "failedRequests": 0,
+      "consoleErrors": 0,
+      "cspViolations": 0,
+      "touchExports": 6,
+      "panels": [
+        {
+          "rows": 24,
+          "widths": [
+            390,
+            1280
+          ],
+          "labels": 96,
+          "ribbon": 48,
+          "canvasMin": 3.85,
+          "ribbonMin": 1
+        },
+        {
+          "rows": 156,
+          "widths": [
+            320,
+            360,
+            390,
+            540,
+            541,
+            560,
+            568,
+            667,
+            768,
+            840,
+            841,
+            844,
+            1280
+          ],
+          "labels": 624,
+          "ribbon": 312,
+          "canvasMin": 2.26,
+          "ribbonMin": 1
+        }
+      ]
+    }
+  }
+}

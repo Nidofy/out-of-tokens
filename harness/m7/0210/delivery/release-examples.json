@@ -1,0 +1,192 @@
+{
+  "reference": "76a86f225c85d7b79701a8526abc4b2531cb6b29",
+  "controlModules": {
+    "oot-core/src/city/scheduler.ts": "e923dbe3402b8484916f04fe5d485c1ddadec68c",
+    "oot-persistence/src/shared.ts": "e923dbe3402b8484916f04fe5d485c1ddadec68c"
+  },
+  "content": "416258ac64522ea82053a6a2d4c4d247fba96bcc6676bdce8acca0f9389558ad",
+  "zipSHA256": "4b61fc2f16dce27da782ba883b631763a2a044c14674a67fde00106411968c0a",
+  "examples": 15,
+  "unit": "CNY cents",
+  "steps": 3989,
+  "stateHashDiff": 0,
+  "eventDiff": 0,
+  "results": [
+    {
+      "file": "examples/chapter-2.json",
+      "commands": 206,
+      "stateHash": "a086099aa1182fb7d7bdcc50297cbecbba961c25a358448cbeb618b4ced8e7fc",
+      "digest": "0da1da3a4d80f51a9ab154573147a71e7ed80c00c12f92ccd5308883bb229ac1"
+    },
+    {
+      "file": "examples/chapter-4.json",
+      "commands": 716,
+      "stateHash": "b46330afb8cc8b4d254749249937e2c728876f56847828bb0f76b84c7f35bfcc",
+      "digest": "b0f6e74712958d59b5a583849dc3b0a8756a6ad72d7c94d1d4655222391eab5f"
+    },
+    {
+      "file": "examples/graduation.json",
+      "commands": 777,
+      "stateHash": "49f68b82442c69e8c00f24c95283c85cd004ab3fc417f69af9d2307c6d591a50",
+      "digest": "8c2a8f5e870c92199668d157ed09a4d3700b2cd74809ed691aa2726ef1cf827e"
+    },
+    {
+      "file": "examples/star-iron.json",
+      "commands": 777,
+      "stateHash": "cb1a14d262a29ea3404a01cc2f3a841a50aa843de98401a4c4638af472d336bb",
+      "digest": "1dcafc2079acfe23fbe8638372416d99ef0d705ed5e1707c86a1094aac3db943"
+    },
+    {
+      "file": "examples/bridge-sun.json",
+      "commands": 51,
+      "stateHash": "2cefcbbf52a0a267d8725013e5c897c44d297220d92a13cf9d0217d927cf81bc",
+      "move": "strip",
+      "settled": "2f63a86cc8233bdce007d1324471673b1fbbf87f24c0c1898327b097c047dde6",
+      "digest": "b99d15a092d7c2b14ccb3306f386c56ee9673b405897ab43e5e121de1c20792e"
+    },
+    {
+      "file": "examples/bridge-gale.json",
+      "commands": 51,
+      "stateHash": "19f689f6ab35a703ae5352cf304da239619053607da2f34ea4e5c96133610b62",
+      "move": "guard",
+      "settled": "efaf66d5b0ad1045326092ee8bb9dd3a77b00fb71d4c1fa726199156bfc7134e",
+      "digest": "8b0820a976c9b30efeed91331ca68ca4533c5f699cf2df00a96298da636ce5c4"
+    },
+    {
+      "file": "examples/soccer-press.json",
+      "commands": 51,
+      "stateHash": "efe8bd9ddd61f3268781681c865e08ee956a8b077ff73017ed83a185b6606742",
+      "move": "wing",
+      "settled": "0cdc9fd5f9a11b1a8a214a665a117231013896648626d5e335196eab35cc41fe",
+      "digest": "6bcde017d0c39b5edf2f6dcd5cab3c6920f73f78f04ad3107abb4db889b09b01"
+    },
+    {
+      "file": "examples/tron-corner.json",
+      "commands": 51,
+      "stateHash": "6328ed761377d6e85dd655dc8ce3950713b8c1ef33cb90958ddf11fe564de7f2",
+      "move": "edge",
+      "settled": "9150723c13fcce04331ca7ef9eaa8292e3c7dad9516049be16b08face4feda20",
+      "digest": "f7465d73a3a63ac6841b9bf4dfe68572d773cc415e2318d31778d8374babc86e"
+    },
+    {
+      "file": "examples/tactics-swap.json",
+      "commands": 51,
+      "stateHash": "0a88f77d87149e1235b6c007cd7e16a318a234ebc58d18b74255151760900c1a",
+      "move": "switch",
+      "settled": "e4bfac6285f7fe4c218cbe2bcd7f83e1f29c093fc050e4097063b2ccbd6bdd48",
+      "digest": "8db0d639bb76715609bfeaa6836db44601bc99426e4433058d024975b5313095"
+    },
+    {
+      "file": "examples/boss-partners.json",
+      "commands": 325,
+      "stateHash": "f3246668008d192c81b917051a386959e64cae0bed20358e1867050732a3d062",
+      "move": "combo",
+      "settled": "41d333a0ca3b28756620a4be0e71e10053fe6578f236900ae90376b0d72c1d21",
+      "digest": "9407910ce3b38089c4018d74a41651317cb3367323264c4f281fddc7cf7ed90d"
+    },
+    {
+      "file": "examples/book-a.json",
+      "commands": 207,
+      "stateHash": "db6b6612eda14e109aad13aaee8265c88fb8a60f00ab44f13fecf6a8790e99cd",
+      "branches": [
+        {
+          "route": "audit",
+          "commands": 10,
+          "quote": 100596,
+          "actual": 100596,
+          "award": 0,
+          "endHash": "b1992e89f7e3bcb5998129c475e15dde2d5dcfc623f39f678f6f1b202bb404fd"
+        },
+        {
+          "route": "rewrite",
+          "commands": 9,
+          "quote": 100596,
+          "actual": 100596,
+          "award": 0,
+          "endHash": "2de4410e0366da6b0e90c5b4f82142524514d793533595b44347d2f4a6a5f9fc"
+        }
+      ],
+      "digest": "e4db7d8e6d3b2461c20cc445b4d3df478357d1a2c2983ab678a36faa20922c5b"
+    },
+    {
+      "file": "examples/book-b.json",
+      "commands": 207,
+      "stateHash": "f76797420fb5cf327f764335c5863c20ff437817ff096718e0c05d577c7f48c4",
+      "branches": [
+        {
+          "route": "rewrite",
+          "commands": 9,
+          "quote": 219120,
+          "actual": 219120,
+          "award": 0,
+          "endHash": "eb58a28f06a5896091e1365258681c83160e8b0a1c3bce426eaec3969666f273"
+        },
+        {
+          "route": "audit",
+          "commands": 10,
+          "quote": 169320,
+          "actual": 169320,
+          "award": 0,
+          "endHash": "de15e6d87ceee32b4b71b19293aedf886b93a4feb0995aef1df7ff6df2e426a2"
+        }
+      ],
+      "digest": "cd2b0eed3b25a8b7ba375f463d3f1598da9250139a57176cf1a79a1fe60a4922"
+    },
+    {
+      "file": "examples/rescue-loop.json",
+      "source": "0.19.1/rescue-loop",
+      "commands": 0,
+      "stateHash": "1f5abf2d1d616bbbe008acc98f76fd95eb9589f009abf3e4eeeba80f4981ad84",
+      "branches": [
+        {
+          "route": "swap",
+          "commands": 8,
+          "quote": 199373,
+          "actual": 199373,
+          "award": 12000,
+          "endHash": "c90812c88eb11cffc55f1d3dd26e6d47ad78f92f7a564bf2198043a6a586f1f8"
+        },
+        {
+          "route": "keep",
+          "commands": 11,
+          "quote": 151682,
+          "actual": 151682,
+          "award": 0,
+          "endHash": "c27f8a8843165f8832e9d39e77bf4712862d4803111509c30aa1bf1b0ab3161b"
+        }
+      ],
+      "digest": "cc307d34b8caa56a0e21ac60adbeec05585c8e252e5dec0196eba7d3ca7697c5"
+    },
+    {
+      "file": "examples/rescue-retry.json",
+      "source": "0.19.1/rescue-retry",
+      "commands": 0,
+      "stateHash": "743ff69b897707044d3a275a413eb2abe1d0f71514a7c1f5c4f9d897bb59697c",
+      "branches": [
+        {
+          "route": "keep",
+          "commands": 11,
+          "quote": 201373,
+          "actual": 201373,
+          "award": 14000,
+          "endHash": "0fe415ce03062035a915cdbf7ce040cf49a812fb89ee362fc7e5d6859a380f9b"
+        },
+        {
+          "route": "swap",
+          "commands": 8,
+          "quote": 151682,
+          "actual": 151682,
+          "award": 0,
+          "endHash": "94f133794abbf259b6fbd6ba4d5b8bdb3b6f215c2f58ed360e8dbc8423ca16eb"
+        }
+      ],
+      "digest": "a58e21e07d46897df246006b4f47f7c301355b47d4fab33fc5affc70ac8643ee"
+    },
+    {
+      "file": "examples/week.json",
+      "commands": 437,
+      "stateHash": "d1d0bca5c895a4ad5ca2c76598b68a29156b516c8cdc325f02cb32c4be9908fe",
+      "digest": "b0712aaa496152139b18334a2192ce6555fa32c544d346a2b0253e3734a668ce"
+    }
+  ]
+}

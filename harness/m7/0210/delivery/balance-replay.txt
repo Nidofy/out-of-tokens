@@ -1,0 +1,765 @@
+Replaying flagship-routes
+canal-artisan-atlas/oral-history 222 m8-project-lantern/89.19/-/- m8-project-bell/95.34/-/- m8-project-walk/94.22/-/-
+canal-artisan-atlas/map 226 m8-project-alias/96.28/-/- m8-project-weather/97.24/-/- m8-project-ferry/94.04/-/-
+winter-grid/rehearsal 226 m8-project-ledger/99.7/-/- m8-project-tiles/100/-/- m8-project-snow/98.71/-/-
+winter-grid/dispatch 233 m8-project-meter/97.56/-/- m8-project-replay/100/-/- m8-project-reserve/100/-/-
+open-eval-commons/jury 241 m8-project-footnote/100/-/- m8-project-jury/100/-/- m8-project-errata/100/-/-
+open-eval-commons/reproduce 250 m8-project-envelope/100/-/- m8-project-replica/100/-/- m8-project-last-token/100/-/-
+canal-artisan-atlas/oral-history-retry 249 m8-project-lantern/90/-/- m8-project-bell/93.91/-/- m8-project-walk/0/-/- m8-project-walk/90.29/-/-
+m8-midnight-elevator/52 222 m8-midnight-elevator/70.81/-/630
+m8-webgl-gallery/loop 241 m8-webgl-gallery/91.78/3.32/185
+m8-ancient-ocr/74 246 m8-ancient-ocr/80.51/-/460
+m8-morning-digest/retry 265 m8-morning-digest/100/4.56/240
+m8-coldchain-drift/52 270 m8-coldchain-drift/76.02/-/720
+m8-livestream-avalanche/loop 286 m8-livestream-avalanche/100/3.78/145
+m8-clinic-records/74 293 m8-clinic-records/85.03/-/490
+m8-campus-enrollment/retry 310 m8-campus-enrollment/100/5.13/165
+m8-festival-subtitles/52 321 m8-festival-subtitles/70.4/-/520
+m8-mirror-deadlock/loop 337 m8-mirror-deadlock/100/3.5/195
+m7-book/74 342 m7-book/81.53/-/440
+m7-rescue/retry 358 m7-rescue/100/5.02/140
+m8-midnight-elevator/74 366 m8-midnight-elevator/85.11/-/630
+m8-webgl-gallery/retry 385 m8-webgl-gallery/91.78/4.35/195
+m8-ancient-ocr/52 390 m8-ancient-ocr/66.2/-/460
+m8-morning-digest/loop 409 m8-morning-digest/100/3.82/220
+m8-coldchain-drift/74 414 m8-coldchain-drift/90.33/-/720
+m8-livestream-avalanche/retry 430 m8-livestream-avalanche/100/5.1/155
+m8-clinic-records/52 437 m8-clinic-records/70.73/-/490
+m8-campus-enrollment/loop 454 m8-campus-enrollment/100/3.86/155
+m8-festival-subtitles/74 462 m8-festival-subtitles/77.59/-/520
+m8-mirror-deadlock/retry 481 m8-mirror-deadlock/100/4.66/210
+m7-book/52 486 m7-book/67.24/-/440
+m7-rescue/loop 502 m7-rescue/100/3.84/120
+harness/m7/0210/balance/flagship-routes.json 4ace9c5f9dbfa61c4a3d05588eb0919b643ec092ec49ddc3756e77c703fec611
+Replaying wardrobe-cases
+harness/m7/0210/balance/wardrobe.json d2c6bddf30bfd7fb26d984f6ab7afda2a2db8932894800e6e835fbf7d7e64ea9
+{
+  seed: 710506,
+  commands: 1382,
+  wearableFrom: 1335,
+  slot: 386,
+  accessories: 16,
+  outfits: 10,
+  themes: 4,
+  tracks: 5,
+  moments: {
+    acc_bluelight_glasses: { slot: 0, commands: 0 },
+    acc_sakura_pin: { slot: 0, commands: 0 },
+    acc_cooling_patch: { slot: 74, commands: 164 },
+    acc_coffee_beret: { slot: 94, commands: 234 },
+    acc_halo_ring: { slot: 165, commands: 491 },
+    acc_duck_clip: { slot: 249, commands: 822 },
+    acc_brass_badge: { slot: 254, commands: 831 },
+    acc_cat_headphones: { slot: 254, commands: 833 },
+    acc_sleep_mask: { slot: 256, commands: 842 },
+    acc_clover_sprout: { slot: 257, commands: 846 },
+    acc_cat_paw_pin: { slot: 260, commands: 854 },
+    acc_jade_mini_horn: { slot: 262, commands: 860 },
+    acc_pixel_shades: { slot: 270, commands: 869 },
+    acc_champion_crown: { slot: 274, commands: 875 },
+    acc_star_monocle: { slot: 281, commands: 907 },
+    acc_winter_earmuffs: { slot: 336, commands: 1114 }
+  },
+  audit: {
+    job: 'handover:12',
+    template: 'm8-coldchain-drift',
+    bounty: 720,
+    quality: 93.21
+  },
+  commandHash: '663981f4f47dca2e5664743fef18139b4e87f2d680d4530bf46737c8d5993a79',
+  stateHash: '796f476c9d0794284eb8ed70947fbb843cf1f01fe6fc7f910e508ee3981e7a4e',
+  gameplayHash: '79b29cbfac5f2b0ee11678df8b08e2ec91c5e9adbaa86859c2fda3d1b95edb20',
+  receipts: 185
+}
+Replaying styles
+710401 36
+710402 69
+710403 105
+710404 144
+710405 180
+710406 216
+710407 252
+710408 279
+710409 318
+710410 354
+710411 396
+710412 432
+710413 468
+710414 501
+710415 540
+710416 576
+720401 615
+720402 648
+720403 678
+720404 720
+720405 759
+720406 789
+720407 828
+720408 864
+720409 903
+720410 942
+720411 984
+720412 1017
+720413 1047
+720414 1086
+720415 1128
+720416 1158
+harness/m7/0210/balance/styles.json 575bd6f06fe5d5b04dd114ffb9ad1b4ee5dc1b7cb03cae4547f1be5beff5ee80
+{"n":1158,"matched":1158,"flips":270,"styles":{"experience":{"won":43,"alone":11,"lostAgainstOther":258},"technical":{"won":254,"alone":142,"lostAgainstOther":47},"local":{"won":148,"alone":35,"lostAgainstOther":153}}}
+Replaying endurance
+seasons 5350 2464 59 [
+  [ 'budget', 109, 0, 52, 4 ],
+  [ 'boutique', 51, 0, 26, 10 ],
+  [ 'wrapper', 10, 0, 9, 18 ],
+  [ 'collective', 68, 0, 49, 29 ]
+]
+extended 11801 5600 145 [
+  [ 'budget', 240, 0, 125, 14 ],
+  [ 'boutique', 73, 0, 49, 31 ],
+  [ 'wrapper', 24, 0, 24, 31 ],
+  [ 'collective', 141, 0, 113, 72 ]
+]
+harness/m7/0210/balance/endurance.json 6ad0ee145f641fd147e289263e9493ce140198af625e9b5a5cd25a1ecb876dc1
+Replaying rotation
+723101 90
+723102 180
+723103 270
+723104 360
+723105 450
+723106 540
+723107 630
+723108 720
+723109 810
+723110 900
+723111 990
+723112 1080
+723113 1170
+723114 1260
+723115 1350
+723116 1440
+723117 1530
+723118 1620
+723119 1710
+723120 1800
+723121 1890
+723122 1980
+723123 2070
+723124 2160
+723125 2250
+723126 2340
+723127 2430
+723128 2520
+723129 2610
+723130 2700
+723131 2790
+723132 2880
+warm/cash 100 220 reversals 36
+harness/m7/0210/balance/rotation-business.json b572af2fd49dd7f343d7507575f5cf2f735d5e240ce0e526d8b87fe0587762fc
+Replaying m8
+┌───────────────────┬────┬────────────────┬───────────────┬───────────────┬──────────────┬──────────┬────────────┬────────────┬───────────┬─────────────┬───────────┬──────────┬───────────────────────────┐
+│ (index)           │ n  │ forecastHigher │ meanFloorGain │ qualityHigher │ qualityLower │ paidBoth │ fewerScans │ fewerSlots │ moreSlots │ moreCleared │ netHigher │ netLower │ meanElectricityDeltaCents │
+├───────────────────┼────┼────────────────┼───────────────┼───────────────┼──────────────┼──────────┼────────────┼────────────┼───────────┼─────────────┼───────────┼──────────┼───────────────────────────┤
+│ project/bluewhale │ 12 │ 12             │ 10.9542       │ 9             │ 0            │ 12       │ 0          │ 0          │ 0         │ 0           │ 4         │ 8        │ 44.8333                   │
+│ project/qwen      │ 12 │ 12             │ 11.1767       │ 9             │ 0            │ 12       │ 0          │ 0          │ 0         │ 0           │ 3         │ 9        │ 346.25                    │
+│ audit/bluewhale   │ 6  │ 6              │ 9.82          │ 6             │ 0            │ 6        │ 6          │ 6          │ 0         │ 6           │ 6         │ 0        │ -503.6667                 │
+│ audit/qwen        │ 6  │ 6              │ 9.9067        │ 6             │ 0            │ 6        │ 6          │ 6          │ 0         │ 6           │ 5         │ 1        │ -281.6667                 │
+│ control/bluewhale │ 4  │ 4              │ 0.18          │ 4             │ 0            │ 4        │ 0          │ 0          │ 0         │ 0           │ 4         │ 0        │ -63                       │
+│ control/qwen      │ 4  │ 4              │ 0.415         │ 4             │ 0            │ 4        │ 0          │ 0          │ 0         │ 0           │ 0         │ 4        │ 213.5                     │
+│ rescue/bluewhale  │ 4  │ 4              │ 10.465        │ 4             │ 0            │ 4        │ 0          │ 0          │ 0         │ 0           │ 3         │ 1        │ 7.5                       │
+│ rescue/qwen       │ 4  │ 4              │ 10.675        │ 4             │ 0            │ 4        │ 0          │ 0          │ 0         │ 0           │ 2         │ 2        │ 336.5                     │
+└───────────────────┴────┴────────────────┴───────────────┴───────────────┴──────────────┴──────────┴────────────┴────────────┴───────────┴─────────────┴───────────┴──────────┴───────────────────────────┘
+harness/m7/0210/balance/m8.json 07e3be8fea40c245e7cb3997fdb1530fe703408443379aafa793fbab35afe22f
+┌─────────┬────────┬────────────────────────┬───────────┬──────────┬──────┐
+│ (index) │ label  │ key                    │ delta     │ warm     │ cash │
+├─────────┼────────┼────────────────────────┼───────────┼──────────┼──────┤
+│ 0       │ 'win'  │ '723101/star/normal'   │ 14488.44  │ 12527.71 │ 0    │
+│ 1       │ 'loss' │ '723101/garage/normal' │ -18809.32 │ 10674.6  │ 0    │
+└─────────┴────────┴────────────────────────┴───────────┴──────────┴──────┘
+Replaying city
+windows 710108 72
+windows 710116 144
+windows 710124 216
+windows 710132 288
+windows 720108 360
+windows 720116 432
+windows 720124 504
+windows 720132 576
+harness/m7/0210/balance/city-after.json 4f185faa2c2e4fcd76bd153e2acc31746cbbdad41ac27b3434971f59e045121d
+{"n":576,"complete":576,"mean":2.0747,"zero":69,"zeroFraction":0.1198,"inBand":356,"max":8,"rescue":660,"subcontract":535,"ordinaryHandover":9.5729,"meanPublic":9.5729,"meanDirect":0.7014,"meanPlayerWins":3.4774,"meanRivalWins":5.7917,"rivalDelivered":2101,"rivalFailed":560,"noBid":5,"meanLiquidDeltaCents":5812659.592,"meanRest":877.1701}
+rates [
+  0.21044720030063885,
+  0.21820303383897316,
+  0.21986607142857142,
+  0.19383259911894274
+]
+chapter means [ 1.7031, 2.2344, 2.2865 ] policy means [ 2.4219, 1.9219, 1.8802 ]
+Replaying city --panel
+windows 710108 216
+windows 710116 432
+windows 710124 648
+windows 710132 864
+windows 720108 1080
+windows 720116 1296
+windows 720124 1512
+windows 720132 1728
+harness/m7/0210/balance/city-panel-after.json c4594445b0cb51fd2b27e15c76732dfddb86c72ffd74ffff295c6c5b80a5e7d6
+{"n":1728,"complete":1728,"mean":2.1597,"zero":195,"zeroFraction":0.1128,"inBand":1031,"max":8,"rescue":1238,"subcontract":2494,"ordinaryHandover":9.5729,"meanPublic":9.5729,"meanDirect":0.8981,"meanPlayerWins":4.1314,"meanRivalWins":5.1412,"rivalDelivered":6220,"rivalFailed":951,"noBid":17,"meanLiquidDeltaCents":6278398.2946,"meanRest":852.9734}
+rates [
+  0.13261748710082275,
+  0.116542994325622,
+  0.1557207765386204,
+  0.12484749898332656
+]
+chapter means [ 1.7031, 2.3247, 2.4514 ] policy means [
+  2.4219, 1.8854,
+  2.5938,  2.276,
+  1.8646, 1.8906,
+  1.9219, 2.7031,
+  1.8802
+]
+Replaying credit
+train cash-idle-0 {"n":512,"crisis":10,"borrowable":10,"second":1,"bankrupt":0,"chapter2":433,"pairedBankrupt":0,"loanBankrupt":0,"rescued":0,"harmed":0,"secondAvoided":0,"recovered":10,"loanRecovered":10,"lowerNet":7,"meanInterestCents":7659.5}
+train warm-idle-0 {"n":512,"crisis":30,"borrowable":30,"second":1,"bankrupt":0,"chapter2":378,"pairedBankrupt":0,"loanBankrupt":0,"rescued":0,"harmed":0,"secondAvoided":0,"recovered":30,"loanRecovered":30,"lowerNet":17,"meanInterestCents":7666.6667}
+train warm-idle-8 {"n":256,"crisis":79,"borrowable":79,"second":10,"bankrupt":3,"chapter2":118,"pairedBankrupt":3,"loanBankrupt":0,"rescued":3,"harmed":0,"secondAvoided":1,"recovered":79,"loanRecovered":79,"lowerNet":53,"meanInterestCents":8705.1266}
+train cash-idle-12 {"n":256,"crisis":78,"borrowable":78,"second":5,"bankrupt":2,"chapter2":131,"pairedBankrupt":2,"loanBankrupt":0,"rescued":2,"harmed":0,"secondAvoided":1,"recovered":78,"loanRecovered":78,"lowerNet":48,"meanInterestCents":8542.2436}
+validation cash-idle-0 {"n":512,"crisis":8,"borrowable":8,"second":0,"bankrupt":0,"chapter2":450,"pairedBankrupt":0,"loanBankrupt":0,"rescued":0,"harmed":0,"secondAvoided":0,"recovered":8,"loanRecovered":8,"lowerNet":6,"meanInterestCents":10008.75}
+validation warm-idle-0 {"n":512,"crisis":30,"borrowable":30,"second":3,"bankrupt":0,"chapter2":383,"pairedBankrupt":0,"loanBankrupt":0,"rescued":0,"harmed":0,"secondAvoided":0,"recovered":30,"loanRecovered":30,"lowerNet":19,"meanInterestCents":8615.3333}
+validation warm-idle-8 {"n":256,"crisis":73,"borrowable":73,"second":11,"bankrupt":2,"chapter2":121,"pairedBankrupt":2,"loanBankrupt":2,"rescued":0,"harmed":0,"secondAvoided":0,"recovered":73,"loanRecovered":73,"lowerNet":53,"meanInterestCents":7643.7671}
+validation cash-idle-12 {"n":256,"crisis":93,"borrowable":92,"second":7,"bankrupt":2,"chapter2":129,"pairedBankrupt":2,"loanBankrupt":2,"rescued":0,"harmed":0,"secondAvoided":0,"recovered":91,"loanRecovered":91,"lowerNet":65,"meanInterestCents":9298.2609}
+harness/m7/0210/balance/credit-after.json b962188356974263c795688b86f320c7c3b6b6b8b4e3e9b9510ba38b1060c723
+Replaying credit --panel
+train cash-idle-12 {"n":1024,"crisis":348,"borrowable":348,"second":37,"bankrupt":11,"chapter2":536,"pairedBankrupt":11,"loanBankrupt":7,"rescued":6,"harmed":2,"secondAvoided":4,"recovered":348,"loanRecovered":348,"lowerNet":210,"meanInterestCents":9255.5891}
+train warm-idle-8 {"n":1024,"crisis":299,"borrowable":299,"second":32,"bankrupt":7,"chapter2":452,"pairedBankrupt":7,"loanBankrupt":2,"rescued":5,"harmed":0,"secondAvoided":2,"recovered":299,"loanRecovered":299,"lowerNet":189,"meanInterestCents":8418.0435}
+validation cash-idle-12 {"n":1024,"crisis":356,"borrowable":354,"second":52,"bankrupt":17,"chapter2":498,"pairedBankrupt":17,"loanBankrupt":5,"rescued":13,"harmed":1,"secondAvoided":9,"recovered":353,"loanRecovered":353,"lowerNet":208,"meanInterestCents":9944.322}
+validation warm-idle-8 {"n":1024,"crisis":304,"borrowable":304,"second":42,"bankrupt":8,"chapter2":464,"pairedBankrupt":8,"loanBankrupt":5,"rescued":4,"harmed":1,"secondAvoided":6,"recovered":303,"loanRecovered":303,"lowerNet":186,"meanInterestCents":9832.5493}
+harness/m7/0210/balance/credit-panel-after.json 4f73a92d142e0c1829fca1fd7b16448c068322146f61de4a9f57bb415ec2c8ce
+Replaying credit --follow
+follow 100 1305
+follow 200 1305
+follow 300 1305
+follow 400 1305
+follow 500 1305
+follow 600 1305
+follow 700 1305
+follow 800 1305
+follow 900 1305
+follow 1000 1305
+follow 1100 1305
+follow 1200 1305
+follow 1300 1305
+harness/m7/0210/balance/credit-follow.json 2fd5479315aeb7f3e301ad14acd7cee8a1609435f912ab33c667c15e01972d92
+{"n":1305,"bankrupt":43,"held":{"bankrupt":21,"rescued":27,"harmed":5,"bothAlive":1257,"lowerNet":763,"higherNet":494,"meanInterestCents":27642.613,"repaid":0},"repaid":{"bankrupt":19,"rescued":24,"harmed":0,"bothAlive":1262,"lowerNet":4,"higherNet":1,"meanInterestCents":34.2797,"repaid":1303}}
+Replaying origins
+train/garage/normal 9
+train/garage/iron 9
+train/star/normal 9
+train/star/iron 9
+train/audit/normal 9
+train/audit/iron 9
+train/spectrum/normal 9
+train/spectrum/iron 9
+train/rescue/normal 9
+train/rescue/iron 9
+validation/garage/normal 9
+validation/garage/iron 9
+validation/star/normal 9
+validation/star/iron 9
+validation/audit/normal 9
+validation/audit/iron 9
+validation/spectrum/normal 9
+validation/spectrum/iron 9
+validation/rescue/normal 9
+validation/rescue/iron 9
+harness/m7/0210/balance/origins-after.json 6df0e8d15d4565d248c1ca956fa2d59bc861e5e5b1e4e2d658869c0e2af867f7
+┌─────────┬────┬──────────┬──────────┬──────────────────────┬──────────┬────────────┬────────────┬───────────────┬────────────┐
+│ (index) │ n  │ bankrupt │ chapter4 │ meanLiquidDeltaCents │ meanRest │ meanCrises │ meanSigned │ meanFulfilled │ meanRelays │
+├─────────┼────┼──────────┼──────────┼──────────────────────┼──────────┼────────────┼────────────┼───────────────┼────────────┤
+│ cash    │ 20 │ 0        │ 20       │ 7197107.8            │ 1534.7   │ 0          │ 0          │ 0             │ 3.65       │
+│ blind   │ 20 │ 0        │ 20       │ 8728660.55           │ 1491.7   │ 0          │ 7.85       │ 6.95          │ 2.1        │
+│ lean    │ 20 │ 0        │ 20       │ 8280078.7            │ 1509.2   │ 0          │ 5.8        │ 5             │ 3.25       │
+│ tech    │ 20 │ 0        │ 20       │ 8794071.45           │ 1494.45  │ 0          │ 6.35       │ 5.55          │ 2.5        │
+│ intel   │ 20 │ 0        │ 20       │ 8578265.85           │ 1492.75  │ 0          │ 7.8        │ 6.95          │ 2.05       │
+│ risk    │ 20 │ 0        │ 20       │ 8358899.35           │ 1486.7   │ 0          │ 8.2        │ 7.2           │ 2.6        │
+│ trust   │ 20 │ 0        │ 20       │ 8658888.5            │ 1498.3   │ 0          │ 8.2        │ 7.25          │ 2.15       │
+│ open    │ 20 │ 0        │ 20       │ 8557708.15           │ 1505.35  │ 0          │ 6.4        │ 5.5           │ 3.15       │
+│ warm    │ 20 │ 0        │ 20       │ 6471451.55           │ 1569.65  │ 0          │ 6.85       │ 6.05          │ 2.55       │
+└─────────┴────┴──────────┴──────────┴──────────────────────┴──────────┴────────────┴────────────┴───────────────┴────────────┘
+Replaying solo
+value 717100 300
+value 717200 600
+value 717300 900
+value 717400 1200
+value 717500 1500
+value 727100 1800
+value 727200 2100
+value 727300 2400
+value 727400 2700
+value 727500 3000
+harness/m7/0210/balance/solo.json 80f30b60f27dd47b987fb1253705e2892b630d68788f07953ffa9b71839b2815
+{"flat":{"n":1000,"teamAvailable":{"mistral":1000,"llama":1000},"bankrupt":62,"meanCashChange":8072.1194,"posted":47254,"assigned":7809,"gamesWithSolo":987,"gamesWithPaidDelivery":936,"solo":2792,"worked":2791,"positivePayment":2315,"paidDelivery":1704,"breached":421,"open":667,"pairs":{"mistral/translation":{"solo":0,"worked":0,"positivePayment":0,"paidDelivery":0,"breached":0,"open":0},"mistral/newsletter":{"solo":0,"worked":0,"positivePayment":0,"paidDelivery":0,"breached":0,"open":0},"llama/translation":{"solo":0,"worked":0,"positivePayment":0,"paidDelivery":0,"breached":0,"open":0},"llama/newsletter":{"solo":2792,"worked":2791,"positivePayment":2315,"paidDelivery":1704,"breached":421,"open":667}}},"daylight":{"n":1000,"teamAvailable":{"mistral":1000,"llama":1000},"bankrupt":20,"meanCashChange":11871.749,"posted":48497,"assigned":16239,"gamesWithSolo":1000,"gamesWithPaidDelivery":1000,"solo":15855,"worked":15841,"positivePayment":15101,"paidDelivery":14490,"breached":414,"open":951,"pairs":{"mistral/translation":{"solo":13181,"worked":13171,"positivePayment":12811,"paidDelivery":12811,"breached":80,"open":290},"mistral/newsletter":{"solo":0,"worked":0,"positivePayment":0,"paidDelivery":0,"breached":0,"open":0},"llama/translation":{"solo":0,"worked":0,"positivePayment":0,"paidDelivery":0,"breached":0,"open":0},"llama/newsletter":{"solo":2674,"worked":2670,"positivePayment":2290,"paidDelivery":1679,"breached":334,"open":661}}},"local":{"n":1000,"teamAvailable":{"mistral":1000,"llama":1000},"bankrupt":9,"meanCashChange":13864.7031,"posted":48832,"assigned":16793,"gamesWithSolo":1000,"gamesWithPaidDelivery":1000,"solo":16423,"worked":16423,"positivePayment":15914,"paidDelivery":15295,"breached":200,"open":928,"pairs":{"mistral/translation":{"solo":13794,"worked":13794,"positivePayment":13485,"paidDelivery":13485,"breached":41,"open":268},"mistral/newsletter":{"solo":0,"worked":0,"positivePayment":0,"paidDelivery":0,"breached":0,"open":0},"llama/translation":{"solo":0,"worked":0,"positivePayment":0,"paidDelivery":0,"breached":0,"open":0},"llama/newsletter":{"solo":2629,"worked":2629,"positivePayment":2429,"paidDelivery":1810,"breached":159,"open":660}}}}
+Replaying writing
+harness/m7/0210/balance/writing.json 96c9ef365784514fe68e545b21ea2d22f5492322444ceddd75892eb84e9bc180
+{
+  missed: 545,
+  all: {
+    translation: {
+      n: 726,
+      fullyPaidBoth: 660,
+      neither: 1,
+      llamaOnly: 0,
+      mistralOnly: 65,
+      llamaPaidWins: 0,
+      mistralPaidWins: 725,
+      bothLlamaHigher: 0,
+      bothMistralHigher: 660,
+      bothTied: 0
+    },
+    newsletter: {
+      n: 729,
+      fullyPaidBoth: 456,
+      neither: 17,
+      llamaOnly: 238,
+      mistralOnly: 18,
+      llamaPaidWins: 320,
+      mistralPaidWins: 392,
+      bothLlamaHigher: 82,
+      bothMistralHigher: 374,
+      bothTied: 0
+    }
+  },
+  bySplit: {
+    'train/translation': {
+      n: 362,
+      fullyPaidBoth: 333,
+      neither: 0,
+      llamaOnly: 0,
+      mistralOnly: 29,
+      llamaPaidWins: 0,
+      mistralPaidWins: 362,
+      bothLlamaHigher: 0,
+      bothMistralHigher: 333,
+      bothTied: 0
+    },
+    'train/newsletter': {
+      n: 354,
+      fullyPaidBoth: 223,
+      neither: 8,
+      llamaOnly: 112,
+      mistralOnly: 11,
+      llamaPaidWins: 147,
+      mistralPaidWins: 199,
+      bothLlamaHigher: 35,
+      bothMistralHigher: 188,
+      bothTied: 0
+    },
+    'validation/newsletter': {
+      n: 375,
+      fullyPaidBoth: 233,
+      neither: 9,
+      llamaOnly: 126,
+      mistralOnly: 7,
+      llamaPaidWins: 173,
+      mistralPaidWins: 193,
+      bothLlamaHigher: 47,
+      bothMistralHigher: 186,
+      bothTied: 0
+    },
+    'validation/translation': {
+      n: 364,
+      fullyPaidBoth: 327,
+      neither: 1,
+      llamaOnly: 0,
+      mistralOnly: 36,
+      llamaPaidWins: 0,
+      mistralPaidWins: 363,
+      bothLlamaHigher: 0,
+      bothMistralHigher: 327,
+      bothTied: 0
+    }
+  }
+}
+Replaying evening
+{"llama":{"n":6696,"day":6144,"dusk":6444,"scheduled":6696,"moodPaid":6696,"saved":310,"lost":10,"improved":5640,"worse":111,"faster":2835,"meanDifferenceCents":20515.5915},"mistral":{"n":6696,"day":5264,"dusk":5314,"scheduled":6696,"moodPaid":6696,"saved":483,"lost":433,"improved":1326,"worse":1108,"faster":2474,"meanDifferenceCents":1996.9991}}
+harness/m7/0210/balance/evening.json d4e550cd4123b23402b4b39f2f22faf73ce92994454e15a65b0ce38321196465
+Replaying classics
+harness/m7/0210/balance/classics.json 023d6e3efbb77b80b1a3f316b81ed423262fac0542d9551aa14ab009689a2ad6
+┌─────────┬────────────────┬───────────┬───────────┬──────────┬───────────┬───────┬────────────┐
+│ (index) │ key            │ winner    │ loser     │ winCents │ loseCents │ delta │ priorDelta │
+├─────────┼────────────────┼───────────┼───────────┼──────────┼───────────┼───────┼────────────┤
+│ 0       │ 'book-a'       │ 'audit'   │ 'rewrite' │ 202426   │ 156547    │ 45879 │ 45879      │
+│ 1       │ 'book-b'       │ 'rewrite' │ 'audit'   │ 275071   │ 271150    │ 3921  │ 3921       │
+│ 2       │ 'rescue-loop'  │ 'swap'    │ 'keep'    │ 248268   │ 199475    │ 48793 │ 36784      │
+│ 3       │ 'rescue-retry' │ 'keep'    │ 'swap'    │ 249166   │ 200577    │ 48589 │ 34598      │
+└─────────┴────────────────┴───────────┴───────────┴──────────┴───────────┴───────┴────────────┘
+Replaying cast
+cast train garage 60
+cast train star 120
+cast train audit 180
+cast train spectrum 240
+cast train rescue 300
+cast validation garage 360
+cast validation star 420
+cast validation audit 480
+cast validation spectrum 540
+cast validation rescue 600
+harness/m7/0210/balance/cast.json c94534e9dc730015d7a1a60f27dc392404af1717837ed55059f8e3c0e71ffb43
+6540 80760 opposite results vs same actor 26 []
+Replaying scope
+711820 1000 706
+711840 1976 1356
+711860 2976 1649
+711880 3944 1758
+721820 5000 3030
+721840 5952 3305
+721860 6984 3429
+721880 7952 3494
+harness/m7/0210/balance/scope.json 38602544b6b1574adbee821fbab88407f162b9c96d2478d5569a575eb858764a
+{"n":7952,"options":{"original":{"uniqueNetWins":1342,"delivered":4488,"meanCents":37713.2443,"meanSlots":13.0523,"meanEffort":8.6774},"small":{"uniqueNetWins":653,"delivered":6007,"meanCents":51716.8803,"meanSlots":7.0099,"meanEffort":4.5573},"phased":{"uniqueNetWins":4323,"delivered":5434,"meanCents":76362.2606,"meanSlots":15.0057,"meanEffort":9.7379}}}
+harness/m7/0210/balance/events.json 50fa419022d35e18438b227652d5b95202fd717a53826276513fb3eab66a529d
+events 3494 1144 292 549 {"n":96,"netHigher":12,"netLower":84,"earlier":17,"betterQuality":13,"immediateMoreWork":86,"lessMood":0,"moreExpense":96}
+Replaying rate-limit
+429 718100 2000 147
+429 718200 4000 303
+429 718300 6000 448
+429 718400 8000 598
+429 728100 10000 712
+429 728200 12000 867
+429 728300 14000 1011
+429 728400 16000 1193
+harness/m7/0210/balance/rate-limit.json 04c806fbf10f2a65f957449562d38d71de1272f76632c3504f0dad02bc016b4f
+{
+  n: 1193,
+  wins: 244,
+  losses: 949,
+  ties: 0,
+  faster: 445,
+  saved: 78,
+  extraWP: 1080,
+  waitUnlocked: 1193,
+  paidUnlocked: 1193
+} [ 11, 1 ]
+Replaying arena
+harness/m7/0210/balance/arena.json ff1f65d0a835f378905e210a84c15fce8a8f3ef29d03f35512458bc01d5e7aac
+{"bridge":{"n":131,"stats":{"strip":{"first":68,"won":68,"behind":63,"example":0},"guard":{"first":41,"won":41,"behind":90,"example":1},"cable":{"first":22,"won":120,"behind":109,"example":2}},"neverOutscored":[]},"soccer":{"n":130,"stats":{"wall":{"first":33,"won":33,"behind":75,"example":4},"wing":{"first":21,"won":11,"behind":72,"example":3},"link":{"first":39,"won":37,"behind":54,"example":45}},"neverOutscored":[]},"tron":{"n":133,"stats":{"cut":{"first":70,"won":87,"behind":63,"example":6},"edge":{"first":61,"won":82,"behind":72,"example":5},"dash":{"first":2,"won":2,"behind":131,"example":7}},"neverOutscored":[]},"tactics":{"n":131,"stats":{"bait":{"first":53,"won":41,"behind":76,"example":12},"fort":{"first":17,"won":38,"behind":93,"example":11},"switch":{"first":38,"won":61,"behind":70,"example":10}},"neverOutscored":[]},"boss":{"n":123,"stats":{"ward":{"first":54,"won":0,"behind":69,"example":13},"combo":{"first":58,"won":58,"behind":65,"example":15},"greed":{"first":11,"won":68,"behind":112,"example":14}},"neverOutscored":[]}}
+Replaying witnesses
+harness/m7/0210/balance/witnesses.json 290d1c042f87c63b6cddb11a02ce97ef65dcd2502c29e6557dc2ec7849a309f5
+121 delivered branches 26 actors 721865 4-0
+Replaying combined
+1 train/garage/normal cash bugs/metrics/video 16
+2 train/garage/normal blind bugs/metrics/video 32
+3 train/garage/normal lean bugs/metrics/video 48
+4 train/garage/normal tech bugs/metrics/video 64
+5 train/garage/normal intel bugs/metrics/video 80
+6 train/garage/normal risk bugs/metrics/video 96
+7 train/garage/normal trust bugs/metrics/video 112
+8 train/garage/normal open bugs/metrics/video 128
+9 train/garage/normal warm bugs/metrics/video 144
+10 train/garage/iron cash bugs/metrics/video 160
+11 train/garage/iron blind bugs/metrics/video 176
+12 train/garage/iron lean bugs/metrics/video 192
+13 train/garage/iron tech bugs/metrics/video 208
+14 train/garage/iron intel bugs/metrics/video 224
+15 train/garage/iron risk bugs/metrics/video 240
+16 train/garage/iron trust bugs/metrics/video 256
+17 train/garage/iron open bugs/metrics/video 272
+18 train/garage/iron warm bugs/metrics/video 288
+19 train/star/normal cash bugs/metrics/video 304
+20 train/star/normal blind bugs/metrics/video 320
+21 train/star/normal lean bugs/metrics/video 336
+22 train/star/normal tech bugs/metrics/video 352
+23 train/star/normal intel bugs/metrics/video 368
+24 train/star/normal risk bugs/metrics/video 384
+25 train/star/normal trust bugs/metrics/video 400
+26 train/star/normal open bugs/metrics/video 416
+27 train/star/normal warm bugs/metrics/video 432
+28 train/star/iron cash bugs/metrics/video 448
+29 train/star/iron blind bugs/metrics/video 464
+30 train/star/iron lean bugs/metrics/video 480
+31 train/star/iron tech bugs/metrics/video 496
+32 train/star/iron intel bugs/metrics/video 512
+33 train/star/iron risk bugs/metrics/video 528
+34 train/star/iron trust bugs/metrics/video 544
+35 train/star/iron open bugs/metrics/video 560
+36 train/star/iron warm bugs/metrics/video 576
+37 train/audit/normal cash bugs/metrics/video 592
+38 train/audit/normal blind bugs/metrics/video 608
+39 train/audit/normal lean bugs/metrics/video 624
+40 train/audit/normal tech bugs/metrics/video 640
+41 train/audit/normal intel bugs/metrics/video 656
+42 train/audit/normal risk bugs/metrics/video 672
+43 train/audit/normal trust bugs/metrics/video 688
+44 train/audit/normal open bugs/metrics/video 704
+45 train/audit/normal warm bugs/metrics/video 720
+46 train/audit/iron cash bugs/metrics/video 736
+47 train/audit/iron blind bugs/metrics/video 752
+48 train/audit/iron lean bugs/metrics/video 768
+49 train/audit/iron tech bugs/metrics/video 784
+50 train/audit/iron intel bugs/metrics/video 800
+51 train/audit/iron risk bugs/metrics/video 816
+52 train/audit/iron trust bugs/metrics/video 832
+53 train/audit/iron open bugs/metrics/video 848
+54 train/audit/iron warm bugs/metrics/video 864
+55 train/spectrum/normal cash bugs/metrics/video 880
+56 train/spectrum/normal blind bugs/metrics/video 896
+57 train/spectrum/normal lean bugs/metrics/video 912
+58 train/spectrum/normal tech bugs/metrics/video 928
+59 train/spectrum/normal intel bugs/metrics/video 944
+60 train/spectrum/normal risk bugs/metrics/video 960
+61 train/spectrum/normal trust bugs/metrics/video 976
+62 train/spectrum/normal open bugs/metrics/video 992
+63 train/spectrum/normal warm bugs/metrics/video 1008
+64 train/spectrum/iron cash bugs/metrics/video 1024
+65 train/spectrum/iron blind bugs/metrics/video 1040
+66 train/spectrum/iron lean bugs/metrics/video 1056
+67 train/spectrum/iron tech bugs/metrics/video 1072
+68 train/spectrum/iron intel bugs/metrics/video 1088
+69 train/spectrum/iron risk bugs/metrics/video 1104
+70 train/spectrum/iron trust bugs/metrics/video 1120
+71 train/spectrum/iron open bugs/metrics/video 1136
+72 train/spectrum/iron warm bugs/metrics/video 1152
+73 train/rescue/normal cash bugs/metrics/video 1168
+74 train/rescue/normal blind bugs/metrics/video 1184
+75 train/rescue/normal lean bugs/metrics/video 1200
+76 train/rescue/normal tech bugs/metrics/video 1216
+77 train/rescue/normal intel bugs/metrics/video 1232
+78 train/rescue/normal risk bugs/metrics/video 1248
+79 train/rescue/normal trust bugs/metrics/video 1264
+80 train/rescue/normal open bugs/metrics/video 1280
+81 train/rescue/normal warm bugs/metrics/video 1296
+82 train/rescue/iron cash bugs/metrics/video 1312
+83 train/rescue/iron blind bugs/metrics/video 1328
+84 train/rescue/iron lean bugs/metrics/video 1344
+85 train/rescue/iron tech bugs/metrics/video 1360
+86 train/rescue/iron intel bugs/metrics/video 1376
+87 train/rescue/iron risk bugs/metrics/video 1392
+88 train/rescue/iron trust bugs/metrics/video 1408
+89 train/rescue/iron open bugs/metrics/video 1424
+90 train/rescue/iron warm bugs/metrics/video 1440
+91 validation/garage/normal cash inventory/icons/animation 1456
+92 validation/garage/normal blind inventory/icons/animation 1472
+93 validation/garage/normal lean inventory/icons/animation 1488
+94 validation/garage/normal tech inventory/icons/animation 1504
+95 validation/garage/normal intel inventory/icons/animation 1520
+96 validation/garage/normal risk inventory/icons/animation 1536
+97 validation/garage/normal trust inventory/icons/animation 1552
+98 validation/garage/normal open inventory/icons/animation 1568
+99 validation/garage/normal warm inventory/icons/animation 1584
+100 validation/garage/iron cash inventory/icons/animation 1600
+101 validation/garage/iron blind inventory/icons/animation 1616
+102 validation/garage/iron lean inventory/icons/animation 1632
+103 validation/garage/iron tech inventory/icons/animation 1648
+104 validation/garage/iron intel inventory/icons/animation 1664
+105 validation/garage/iron risk inventory/icons/animation 1680
+106 validation/garage/iron trust inventory/icons/animation 1696
+107 validation/garage/iron open inventory/icons/animation 1712
+108 validation/garage/iron warm inventory/icons/animation 1728
+109 validation/star/normal cash inventory/icons/animation 1744
+110 validation/star/normal blind inventory/icons/animation 1760
+111 validation/star/normal lean inventory/icons/animation 1776
+112 validation/star/normal tech inventory/icons/animation 1792
+113 validation/star/normal intel inventory/icons/animation 1808
+114 validation/star/normal risk inventory/icons/animation 1824
+115 validation/star/normal trust inventory/icons/animation 1840
+116 validation/star/normal open inventory/icons/animation 1856
+117 validation/star/normal warm inventory/icons/animation 1872
+118 validation/star/iron cash inventory/icons/animation 1888
+119 validation/star/iron blind inventory/icons/animation 1904
+120 validation/star/iron lean inventory/icons/animation 1920
+121 validation/star/iron tech inventory/icons/animation 1936
+122 validation/star/iron intel inventory/icons/animation 1952
+123 validation/star/iron risk inventory/icons/animation 1968
+124 validation/star/iron trust inventory/icons/animation 1984
+125 validation/star/iron open inventory/icons/animation 2000
+126 validation/star/iron warm inventory/icons/animation 2016
+127 validation/audit/normal cash inventory/icons/animation 2032
+128 validation/audit/normal blind inventory/icons/animation 2048
+129 validation/audit/normal lean inventory/icons/animation 2064
+130 validation/audit/normal tech inventory/icons/animation 2080
+131 validation/audit/normal intel inventory/icons/animation 2096
+132 validation/audit/normal risk inventory/icons/animation 2112
+133 validation/audit/normal trust inventory/icons/animation 2128
+134 validation/audit/normal open inventory/icons/animation 2144
+135 validation/audit/normal warm inventory/icons/animation 2160
+136 validation/audit/iron cash inventory/icons/animation 2176
+137 validation/audit/iron blind inventory/icons/animation 2192
+138 validation/audit/iron lean inventory/icons/animation 2208
+139 validation/audit/iron tech inventory/icons/animation 2224
+140 validation/audit/iron intel inventory/icons/animation 2240
+141 validation/audit/iron risk inventory/icons/animation 2256
+142 validation/audit/iron trust inventory/icons/animation 2272
+143 validation/audit/iron open inventory/icons/animation 2288
+144 validation/audit/iron warm inventory/icons/animation 2304
+145 validation/spectrum/normal cash inventory/icons/animation 2320
+146 validation/spectrum/normal blind inventory/icons/animation 2336
+147 validation/spectrum/normal lean inventory/icons/animation 2352
+148 validation/spectrum/normal tech inventory/icons/animation 2368
+149 validation/spectrum/normal intel inventory/icons/animation 2384
+150 validation/spectrum/normal risk inventory/icons/animation 2400
+151 validation/spectrum/normal trust inventory/icons/animation 2416
+152 validation/spectrum/normal open inventory/icons/animation 2432
+153 validation/spectrum/normal warm inventory/icons/animation 2448
+154 validation/spectrum/iron cash inventory/icons/animation 2464
+155 validation/spectrum/iron blind inventory/icons/animation 2480
+156 validation/spectrum/iron lean inventory/icons/animation 2496
+157 validation/spectrum/iron tech inventory/icons/animation 2512
+158 validation/spectrum/iron intel inventory/icons/animation 2528
+159 validation/spectrum/iron risk inventory/icons/animation 2544
+160 validation/spectrum/iron trust inventory/icons/animation 2560
+161 validation/spectrum/iron open inventory/icons/animation 2576
+162 validation/spectrum/iron warm inventory/icons/animation 2592
+163 validation/rescue/normal cash inventory/icons/animation 2608
+164 validation/rescue/normal blind inventory/icons/animation 2624
+165 validation/rescue/normal lean inventory/icons/animation 2640
+166 validation/rescue/normal tech inventory/icons/animation 2656
+167 validation/rescue/normal intel inventory/icons/animation 2672
+168 validation/rescue/normal risk inventory/icons/animation 2688
+169 validation/rescue/normal trust inventory/icons/animation 2704
+170 validation/rescue/normal open inventory/icons/animation 2720
+171 validation/rescue/normal warm inventory/icons/animation 2736
+172 validation/rescue/iron cash inventory/icons/animation 2752
+173 validation/rescue/iron blind inventory/icons/animation 2768
+174 validation/rescue/iron lean inventory/icons/animation 2784
+175 validation/rescue/iron tech inventory/icons/animation 2800
+176 validation/rescue/iron intel inventory/icons/animation 2816
+177 validation/rescue/iron risk inventory/icons/animation 2832
+178 validation/rescue/iron trust inventory/icons/animation 2848
+179 validation/rescue/iron open inventory/icons/animation 2864
+180 validation/rescue/iron warm inventory/icons/animation 2880
+harness/m7/0210/balance/combined.json 690f6d71982dc4fbea8287ef8bcc9a18e0b2c8eb1486b1d85f67405e1e898b84
+{"starts":180,"actors":26,"seats":2880,"scopes":{"phased":3354,"noUniqueWin":1226,"original":3715,"small":345},"jobs":{"book-a":{"audit":2523,"rewrite":351,"noUniqueWin":6,"bothDelivered":1790,"neitherDelivered":6},"book-b":{"audit":1875,"noUniqueWin":528,"rewrite":477,"bothDelivered":1568,"neitherDelivered":528},"rescue-loop":{"swap":1178,"keep":759,"noUniqueWin":943,"bothDelivered":1429,"neitherDelivered":877,"noHotspot":0},"rescue-retry":{"keep":1637,"swap":704,"noUniqueWin":539,"bothDelivered":1950,"neitherDelivered":523,"noHotspot":0}},"cups":{"boss":{"combo":2880},"bridge":{"strip":1510,"cable":1370},"soccer":{"link":2880},"tron":{"edge":2412,"cut":468},"tactics":{"bait":1440,"fort":1440}}}
+Replaying combined --rotation
+30 723101/star/iron tech logo/chart/survey 30
+60 723101/spectrum/normal trust logo/chart/survey 60
+90 723102/garage/normal cash bugs/website/video 90
+120 723102/star/iron intel bugs/website/video 120
+150 723102/spectrum/normal open bugs/website/video 150
+180 723103/garage/normal blind rivals/icons/metrics 180
+210 723103/star/iron intel rivals/icons/metrics 210
+240 723103/spectrum/normal open rivals/icons/metrics 240
+270 723104/garage/normal blind metrics/animation/icons 270
+300 723104/star/iron intel metrics/animation/icons 300
+330 723104/spectrum/normal open metrics/animation/icons 330
+360 723105/garage/normal blind metrics/forecast/logo 360
+390 723105/star/iron intel metrics/forecast/logo 390
+420 723105/spectrum/normal open metrics/forecast/logo 420
+450 723106/garage/normal blind metrics/speech/inventory 450
+480 723106/star/iron intel metrics/speech/inventory 480
+510 723106/spectrum/normal open metrics/speech/inventory 510
+540 723107/garage/normal blind website/animation/bugs 540
+570 723107/star/iron intel website/animation/bugs 570
+600 723107/spectrum/normal open website/animation/bugs 600
+630 723108/garage/normal blind mascot/animation/animation 630
+660 723108/star/iron intel mascot/animation/animation 660
+690 723108/spectrum/normal open mascot/animation/animation 690
+720 723109/garage/normal blind mascot/icons/chart 720
+750 723109/star/iron intel mascot/icons/chart 750
+780 723109/spectrum/normal open mascot/icons/chart 780
+810 723110/garage/normal blind speech/mascot/mascot 810
+840 723110/star/iron intel speech/mascot/mascot 840
+870 723110/spectrum/normal open speech/mascot/mascot 870
+900 723111/garage/normal blind survey/metrics/captions 900
+930 723111/star/iron intel survey/metrics/captions 930
+960 723111/spectrum/normal open survey/metrics/captions 960
+990 723112/garage/normal blind video/animation/captions 990
+1020 723112/star/iron intel video/animation/captions 1020
+1050 723112/spectrum/normal open video/animation/captions 1050
+1080 723113/garage/normal blind bugs/survey/speech 1080
+1110 723113/star/iron intel bugs/survey/speech 1110
+1140 723113/spectrum/normal warm bugs/survey/speech 1140
+1170 723114/garage/normal lean story/video/forecast 1170
+1200 723114/star/iron risk story/video/forecast 1200
+1230 723114/spectrum/normal warm story/video/forecast 1230
+1260 723115/garage/normal lean icons/icons/captions 1260
+1290 723115/star/iron risk icons/icons/captions 1290
+1320 723115/spectrum/normal warm icons/icons/captions 1320
+1350 723116/garage/normal intel captions/inventory/inventory 1350
+1380 723116/star/iron open captions/inventory/inventory 1380
+1410 723116/spectrum/iron blind captions/inventory/inventory 1410
+1440 723117/garage/normal intel story/bugs/chart 1440
+1470 723117/star/iron open story/bugs/chart 1470
+1500 723117/spectrum/iron blind story/bugs/chart 1500
+1530 723118/garage/normal intel icons/forecast/mascot 1530
+1560 723118/star/iron open icons/forecast/mascot 1560
+1590 723118/spectrum/iron blind icons/forecast/mascot 1590
+1620 723119/garage/normal intel speech/video/speech 1620
+1650 723119/star/iron open speech/video/speech 1650
+1680 723119/spectrum/iron blind speech/video/speech 1680
+1710 723120/garage/normal intel animation/inventory/forecast 1710
+1740 723120/star/iron open animation/inventory/forecast 1740
+1770 723120/spectrum/iron blind animation/inventory/forecast 1770
+1800 723121/garage/normal intel bugs/story/animation 1800
+1830 723121/star/iron open bugs/story/animation 1830
+1860 723121/spectrum/iron blind bugs/story/animation 1860
+1890 723122/garage/normal intel logo/video/logo 1890
+1920 723122/star/iron open logo/video/logo 1920
+1950 723122/spectrum/iron blind logo/video/logo 1950
+1980 723123/garage/normal risk icons/forecast/bugs 1980
+2010 723123/audit/normal open icons/forecast/bugs 2010
+2040 723123/rescue/normal blind icons/forecast/bugs 2040
+2070 723124/garage/iron intel survey/website/chart 2070
+2100 723124/audit/normal open survey/website/chart 2100
+2130 723124/rescue/normal blind survey/website/chart 2130
+2160 723125/star/normal tech mascot/animation/story 2160
+2190 723125/audit/iron trust mascot/animation/story 2190
+2220 723125/rescue/iron cash mascot/animation/story 2220
+2250 723126/star/normal tech mascot/mascot/chart 2250
+2280 723126/audit/iron trust mascot/mascot/chart 2280
+2310 723126/rescue/iron cash mascot/mascot/chart 2310
+2340 723127/star/normal tech website/inventory/metrics 2340
+2370 723127/audit/iron trust website/inventory/metrics 2370
+2400 723127/rescue/iron cash website/inventory/metrics 2400
+2430 723128/star/normal tech speech/inventory/animation 2430
+2460 723128/audit/iron trust speech/inventory/animation 2460
+2490 723128/rescue/iron cash speech/inventory/animation 2490
+2520 723129/star/normal tech captions/animation/website 2520
+2550 723129/audit/iron trust captions/animation/website 2550
+2580 723129/rescue/iron cash captions/animation/website 2580
+2610 723130/star/normal tech icons/video/animation 2610
+2640 723130/audit/iron trust icons/video/animation 2640
+2670 723130/rescue/iron cash icons/video/animation 2670
+2700 723131/star/normal tech logo/video/icons 2700
+2730 723131/audit/iron trust logo/video/icons 2730
+2760 723131/rescue/iron cash logo/video/icons 2760
+2790 723132/star/normal intel speech/icons/survey 2790
+2820 723132/audit/iron open speech/icons/survey 2820
+2850 723132/rescue/iron blind speech/icons/survey 2850
+harness/m7/0210/balance/rotation.json 1d94303dca9d172d7ce3dfbb25dc0d081b89aa4fa1b0e0ff8b03bdfce0d8f212
+{"starts":2857,"actors":26,"seats":2857,"scopes":{"noUniqueWin":1602,"phased":3112,"original":3461,"small":396},"jobs":{"book-a":{"rewrite":459,"audit":2374,"noUniqueWin":24,"bothDelivered":1697,"neitherDelivered":24},"book-b":{"audit":1681,"rewrite":708,"noUniqueWin":468,"bothDelivered":1703,"neitherDelivered":468},"rescue-loop":{"swap":1557,"keep":820,"noUniqueWin":480,"bothDelivered":1790,"neitherDelivered":409,"noHotspot":0},"rescue-retry":{"swap":926,"keep":1460,"noUniqueWin":471,"bothDelivered":1854,"neitherDelivered":465,"noHotspot":0}},"cups":{"boss":{"combo":2857},"bridge":{"guard":790,"strip":1626,"cable":441},"soccer":{"link":1432,"wall":852,"noUniqueWin":571,"wing":2},"tron":{"edge":368,"cut":2489},"tactics":{"noUniqueWin":279,"switch":529,"fort":897,"bait":1152}}}
+Replaying rotation --replication
+723201 90
+723202 180
+723203 270
+723204 360
+723205 450
+723206 540
+723207 630
+723208 720
+723209 810
+723210 900
+723211 990
+723212 1080
+723213 1170
+723214 1260
+723215 1350
+723216 1440
+723217 1530
+723218 1620
+723219 1710
+723220 1800
+723221 1890
+723222 1980
+723223 2070
+723224 2160
+723225 2250
+723226 2340
+723227 2430
+723228 2520
+723229 2610
+723230 2700
+723231 2790
+723232 2880
+warm/cash 84 236 reversals 36
+harness/m7/0210/balance/rotation-replication.json 0d27cd04a4f2585efd992c060189b6a9ce8f27130a42e304df7c0339ec961599
+city-after chapter means [ 1.7031, 2.2344, 2.2865 ] outside 1.8..3.0 4 / 18
+city-panel-after chapter means [ 1.7031, 2.3247, 2.4514 ] outside 1.8..3.0 14 / 54
+{"engineVersion":"0.21.0","replayed":24,"archives":28,"digest":"9ff8fc28ef8d4add9eabbfb4f8a9bb18997029683fb40fb770ce7f2bfdadf9f3"}

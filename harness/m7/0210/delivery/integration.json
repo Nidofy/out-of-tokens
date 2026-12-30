@@ -1,0 +1,144 @@
+{
+  "base": "d4ef5b4bb975f0aa5fa7fb25a077290f423175c9",
+  "trees": [
+    {
+      "branch": "codex/core-0.21.0-m8",
+      "commit": "ad6f9bd205687e13a9b75a0186a57e55c4f92259",
+      "parent": "d4ef5b4bb975f0aa5fa7fb25a077290f423175c9",
+      "merge": "753d3e4eeb5f22cd2211e587287e2b8d596cfd73",
+      "files": 223,
+      "rawDiffSHA256": "1f090672ae567e1ae302e263a48bec5de0d3fa6462438483df7fade9175d29f6"
+    },
+    {
+      "branch": "opus/m8-sisters-soul-pack",
+      "commit": "6a161c13069b323242b5723342f10fc0c5a10019",
+      "parent": "753d3e4eeb5f22cd2211e587287e2b8d596cfd73",
+      "merge": "28612c75a4478d1f3bf12fc69a20540b853c4914",
+      "files": 2,
+      "rawDiffSHA256": "2c65858611c7483ad57c3568461283a547ac496512dbbe6a59a19a0a9f4d2e26"
+    },
+    {
+      "branch": "art/m8-batches-26-30",
+      "commit": "e0204cd19dbaf1a89f57944a2535b367fa152ec2",
+      "parent": "28612c75a4478d1f3bf12fc69a20540b853c4914",
+      "merge": "3cc992675c2625049f3ed8e68128bf9ce7fb7a2f",
+      "files": 944,
+      "rawDiffSHA256": "11574889e95d6de29924b72fa63ed1fd59597cd3f6d62ef3864bee54ddaf6b98"
+    },
+    {
+      "branch": "carbon/m8-mesh-qol-web",
+      "commit": "073c68a6cae5dd135cd1cd46ebe1c46d72e4a698",
+      "parent": "3cc992675c2625049f3ed8e68128bf9ce7fb7a2f",
+      "merge": "f85708db5c6f3fa73cd7046eee304817e18fb1fc",
+      "files": 36,
+      "rawDiffSHA256": "2bf31831ba3c5c11a750dad02545bd5f081fac715e3b107d5d0defc15e5afbe5"
+    }
+  ],
+  "uniquePaths": 1205,
+  "overlap": 0,
+  "identicalMergeDiffs": 4,
+  "bare": {
+    "content": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+    "rules": "457d6a6df53753ba7e20030df5bafde96080a5f3c92f986ddd5c0879163545b7"
+  },
+  "integrated": {
+    "content": "416258ac64522ea82053a6a2d4c4d247fba96bcc6676bdce8acca0f9389558ad",
+    "rules": "481cbce9bedd24801bfd8ac5db6d0691eed7ef0013d1158189ba0bd87562688c"
+  },
+  "unchanged": 1113,
+  "changed": [
+    {
+      "name": "m8-shop-win-warm",
+      "seed": 723101,
+      "before": 1450,
+      "after": 1451,
+      "firstChangedCommand": 1280,
+      "priorAction": {
+        "type": "advance"
+      },
+      "currentAction": {
+        "type": "campaign",
+        "action": "duo",
+        "id": "qwen-qwen_coder"
+      },
+      "beforeEnd": "dd5920048c0a0e78f340121348a9ee378db41d33da8fa8fb39463858d29dd31a",
+      "afterEnd": "056927a3f4734f9d65549058f45b0a9f2eec5c5d65401820bb31c4ca272a9126"
+    }
+  ],
+  "panels": {
+    "rotation-business": {
+      "trials": 2880,
+      "counts": {
+        "key": 0,
+        "policy": 0,
+        "startHash": 0,
+        "commandHash": 1052,
+        "endHash": 1052,
+        "delta": 591,
+        "rest": 387,
+        "chapter": 0,
+        "bankrupt": 0,
+        "fulfilled": 34,
+        "referrals": 114,
+        "weeks": 56,
+        "relays": 30
+      },
+      "priorWins": 98,
+      "wins": 100,
+      "reversals": [
+        {
+          "key": "723110/star/normal",
+          "beforeCents": -138145,
+          "afterCents": 106874
+        },
+        {
+          "key": "723124/star/normal",
+          "beforeCents": -833484,
+          "afterCents": 141248
+        }
+      ]
+    },
+    "rotation-replication": {
+      "trials": 2880,
+      "counts": {
+        "key": 0,
+        "policy": 0,
+        "startHash": 0,
+        "commandHash": 1082,
+        "endHash": 1082,
+        "delta": 645,
+        "rest": 462,
+        "chapter": 0,
+        "bankrupt": 0,
+        "fulfilled": 61,
+        "referrals": 139,
+        "weeks": 89,
+        "relays": 53
+      },
+      "priorWins": 84,
+      "wins": 84,
+      "reversals": [
+        {
+          "key": "723203/audit/normal",
+          "beforeCents": -387449,
+          "afterCents": 73927
+        },
+        {
+          "key": "723205/star/normal",
+          "beforeCents": 440962,
+          "afterCents": -834066
+        },
+        {
+          "key": "723217/star/normal",
+          "beforeCents": 1004960,
+          "afterCents": -188950
+        },
+        {
+          "key": "723217/star/iron",
+          "beforeCents": -1242828,
+          "afterCents": 9769
+        }
+      ]
+    }
+  }
+}

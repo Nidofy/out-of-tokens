@@ -1,0 +1,61 @@
+
+ RUN  v4.1.8 D:/Documents/FeiyangChen/devApps/ai-game/out-of-tokens
+
+ ✓ apps/web/m7-pinned-224200.test.ts > fully decodes M7 masters, proofs, WebP and rig metadata against the independent path contract 57069ms
+ ✓ apps/web/m7-pinned-224200.test.ts > uses real chapter slot positions and checks six 44px hit areas and the label solver 4ms
+ ✓ apps/web/m7-pinned-224200.test.ts > keeps the lab portal inside the overview at desktop and tablet sizes without moving work-1 2ms
+ ✓ apps/web/m7-pinned-224200.test.ts > stages only the selected wave, defaults to dry run, preserves neighbors and converges byte for byte 19655ms
+ ✓ apps/web/m7-pinned-224200.test.ts > compares a read-only built CORE with a known legacy rule, even when the reference build drifts 13565ms
+ ✓ apps/web/m7-pinned-224200.test.ts > keeps save prewarming separate from staging and counts the currently equipped actors only 7629ms
+ ✓ apps/web/m7-pinned-224200.test.ts > prewarms the active 0.19.0 look without pulling other sisters or earlier waves into the delta 5791ms
+ ✓ apps/web/m7-pinned-224200.test.ts > resolves all 26 roster portraits and prewarms exactly twelve distinct actors from one save 2858ms
+ ✓ apps/web/m7-pinned-224200.test.ts > resolves 32 active looks through five surfaces while keeping only 26 actors 474ms
+ ✓ apps/web/m7-pinned-224200.test.ts > splits inventory and banners by release and never warms two looks on a single actor 9499ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  18:17:39
+   Duration  120.36s (transform 2.76s, setup 0ms, import 3.07s, tests 116.55s, environment 0ms)
+
+Batch 21 25 WebP/PNG pairs, 5 rigs, 0 tracks, 851647 bytes
+Batch 22 378 WebP/PNG pairs, 0 rigs, 0 tracks, 2563528 bytes
+Batch 23 108 WebP/PNG pairs, 0 rigs, 0 tracks, 3301836 bytes
+Batch 24 96 WebP/PNG pairs, 12 rigs, 0 tracks, 3788740 bytes
+Batch 25 27 WebP/PNG pairs, 0 rigs, 0 tracks, 1011954 bytes
+Batch 26 192 WebP/PNG pairs, 24 rigs, 0 tracks, 7532202 bytes
+Batch 27 96 WebP/PNG pairs, 12 rigs, 0 tracks, 3755003 bytes
+Batch 28 36 WebP/PNG pairs, 0 rigs, 0 tracks, 853396 bytes
+Batch 29 10 WebP/PNG pairs, 0 rigs, 0 tracks, 1362562 bytes
+Batch 30 32 WebP/PNG pairs, 4 rigs, 4 tracks, 2366564 bytes
+Batch 31 65 replaced pairs / 14 exact 12px borders / 65 identical alpha planes / visiblePureBlackPixels = 0 / premultipliedBlackPixels = 0 / WARM 8 426486 -> 423674 B
+Mesh {'poses': 308, 'coveragePixels': 12187791, 'exposedPixels': 0, 'foldedTriangles': 0, 'restMissingPixels': 0}
+M8 { rigs: 4, cards: 10, tracks: 4, musicBytes: 1554487 }
+Loader { urls: 1061, deadLinks: 0, academy: 9 }
+apps/web/dist {
+  onDemand: 1063,
+  addedBytes: 28117061,
+  ui5DeltaBytes: 16093198,
+  coreBytes: 6196815,
+  coreArtDelta: 0,
+  warmPoolBytes: 11758403,
+  warmDelta: -2812,
+  largestWarm: 4433633,
+  fullBytes: 63739614,
+  neonWebPs: 65,
+  neonWarmBytes: 423674,
+  visiblePureBlackPixels: 0
+}
+apps/dsh/dist/web {
+  onDemand: 1063,
+  addedBytes: 28117061,
+  ui5DeltaBytes: 16093198,
+  coreBytes: 6196815,
+  coreArtDelta: 0,
+  warmPoolBytes: 11758403,
+  warmDelta: -2812,
+  largestWarm: 4433633,
+  fullBytes: 63739614,
+  neonWebPs: 65,
+  neonWarmBytes: 423674,
+  visiblePureBlackPixels: 0
+}
