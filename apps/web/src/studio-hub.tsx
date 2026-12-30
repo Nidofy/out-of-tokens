@@ -51,7 +51,8 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
  const chapterTitles=[tr('开源车库联盟','Open-source garage'),tr('第一笔大订单','The first large order'),tr('模型更新之夜','Model release night'),tr('429危机','The 429 crisis'),tr('最后一个Token','The last token')];
  const [confirmProject,confirm]=useState('');
  const [selectedSwId,setSelectedSwId]=useState<string|null>(null);
- const unfinished=view.projects.find(x=>x.chapter===p.chapter&&x.id==='night-shift'&&!x.completed);
+ const unfinished=view.projects.find(x=>x.chapter===p.chapter&&!x.completed&&!x.closed);
+ const chapterProjects=view.projects.filter(x=>x.chapter===p.chapter&&!x.closed);
  const activeIncidents=p.incidents.filter(i=>!i.resolved&&i.at<=view.absoluteSlot+(p.software.includes('monitor')?1:0));
  const eligibleRecruits=catalog.recruits.filter(r=>!recruitmentBlock(view,r,locked)).length;
  const hardwareItems=Object.entries(p.hardware).filter(([id])=>(id!=='office'||!view.office)&&(id!=='compute'||!p.studio));
@@ -201,6 +202,18 @@ export function StudioHub({view,english,locked,tab,setTab,send,onOpenOffice,onSw
        <div class="ui2-shortcut-rows">
         <button onClick={()=>onSwitchHub('actors')}><span>{tr('在岗伙伴','Team')} {view.actors.length}/{castIds(view).length} · {tr('可招募','Eligible')} {eligibleRecruits}</span><Icon name="arrow"/></button>
         <button onClick={()=>onSwitchHub('jobs')}><span>{tr('客户大项目与委托中心','Client projects & commissions')} ({view.projects.length})</span><Icon name="arrow"/></button>
+        {chapterProjects.map(proj=>{
+         const chosenRoute=proj.routes.find(r=>r.id===proj.route);
+         const routeSummary=chosenRoute
+          ?`${tr(chosenRoute.label,chosenRoute.labelEn)} · ${proj.completed?tr('已归档','Archived'):`#${proj.step+1}/${chosenRoute.steps.length}`}`
+          :proj.routes.map(r=>tr(r.label,r.labelEn)).join(' / ');
+         return (
+          <button key={proj.id} data-flagship-project={proj.id} onClick={()=>onSwitchHub('jobs')}>
+           <span>{tr(proj.title,proj.titleEn)} · {routeSummary}</span>
+           <Icon name="arrow"/>
+          </button>
+         );
+        })}
        </div>
       </section>
      </div>

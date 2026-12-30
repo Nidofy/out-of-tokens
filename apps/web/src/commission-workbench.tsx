@@ -20,10 +20,10 @@ import type {GameGlyphName} from './game-glyphs.js';
 import {OrnamentDivider,QualitySealSvg,formatSealScore} from './ornaments.js';
 import {topJobSkillWeights} from './ui2-logic.js';
 import {resolveReasonCopy} from './experience-ui-copy.js';
-import {filterValidLastTeamMembers} from './experience-ui-state.js';
+import {filterValidLastTeamMembers, resolveJobCrewCategoryKey} from './experience-ui-state.js';
 import {getLivingCatalog,pickWorkBark,resolveClientPersona} from './living-adapter.js';
 import type {CharacterBarkSet,LivingContent,LivingView} from './living-adapter.js';
-import {SquadSlotsGrid} from './squad-slots.js';
+import {SquadSlotsGrid, computeAutoPickSquadDraft} from './squad-slots.js';
 import {QualityForecastBar} from './quality-forecast-bar.js';
 import {NegotiationTheater} from './negotiation-theater.js';
 import {buildTipText,formatCalendarSlot,formatSlotDuration,isDebugUiEnabled} from './tooltip-copy.js';
@@ -59,6 +59,7 @@ export type WorkbenchProps={
  notice:ComponentChildren;
  savedDraft?:DraftTeam|undefined;
  lastTeam?:readonly Member[]|undefined;
+ lastTeamByCategory?:Readonly<Record<string,readonly Member[]>>|undefined;
  onSaveDraft?:(jobId:string,draft:DraftTeam)=>void;
  onJumpToOffice?:(draft:DraftTeam)=>void;
  onJumpToFinance?:(draft:DraftTeam)=>void;
@@ -75,7 +76,7 @@ export type WorkbenchProps={
  onCinematicScopeChange?:((open:boolean)=>void)|undefined;
 };
 
-export function CommissionWorkbench({view,job,cityContracts,english,locked,send,previewAssignment,close,closePanel,messages,notice,locate,trackControl,onAccepted,onRejected,savedDraft,lastTeam,onSaveDraft,onJumpToOffice,onJumpToFinance,onJumpToActor,onOpenMap,livingView,livingCatalog,onWorkBark,onHoverActor,explainTeamDuos,requestSuggestions,experienceView,onCinematicScopeChange}:WorkbenchProps){
+export function CommissionWorkbench({view,job,cityContracts,english,locked,send,previewAssignment,close,closePanel,messages,notice,locate,trackControl,onAccepted,onRejected,savedDraft,lastTeam,lastTeamByCategory,onSaveDraft,onJumpToOffice,onJumpToFinance,onJumpToActor,onOpenMap,livingView,livingCatalog,onWorkBark,onHoverActor,explainTeamDuos,requestSuggestions,experienceView,onCinematicScopeChange}:WorkbenchProps){
  const tr=(zh:string,en:string)=>english?en:zh,p=view.campaign!,skill=(id:keyof typeof skillText)=>skillText[id][english?1:0];
  const [route,choose]=useState<'audit'|'rewrite'>();
  const dispatchRoute=job.handover?.kind==='legacy'&&!job.handover.route&&route?{route}:{};
@@ -182,13 +183,35 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
   });
  };
 
+ const currentJobActors=new Set(job.team.map(m=>m.character));
+ const categoryKey=resolveJobCrewCategoryKey(job);
+ const categorySavedCrew=lastTeamByCategory?.[categoryKey];
+ const rawLastCrew=categorySavedCrew&&categorySavedCrew.length>0?categorySavedCrew:lastTeam;
+ const validLastCrew=rawLastCrew&&rawLastCrew.length>0
+  ?filterValidLastTeamMembers(rawLastCrew,view,!!localOnly,currentJobActors).valid
+  :[];
+
+ const applyAutoPickDraft=()=>{
+  if(job.handover?.kind==='legacy'&&!job.handover.route&&!route)choose('audit');
+  const effectiveRoute=job.handover?.kind==='legacy'&&!job.handover.route?(route??'audit'):dispatchRoute.route;
+  const recommended=computeAutoPickSquadDraft({
+   view,
+   job,
+   maxSlots:maxTeamSlots,
+   localOnly,
+   minTeamSize:contract?.minTeamSize,
+   route:effectiveRoute,
+   previewAssignment
+  });
+  if(recommended.length===0)return;
+  applySuggestedDraft(recommended);
+ };
+
  const applyLastTeamDraft=()=>{
-  if(!lastTeam||lastTeam.length===0)return;
-  const {valid}=filterValidLastTeamMembers(lastTeam,view,!!localOnly);
-  if(valid.length===0)return;
+  if(validLastCrew.length===0)return;
   updateTeam(()=>{
    const blank:DraftTeam=Object.fromEntries(view.actors.map(a=>[a.id,{role:'none',mode:defaultMemberMode(a.modes,localOnly)}]));
-   for(const m of valid)blank[m.character]={role:m.role,mode:m.mode};
+   for(const m of validLastCrew)blank[m.character]={role:m.role,mode:m.mode};
    return blank;
   });
  };
@@ -502,9 +525,10 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
        const histQual=job.status==='delivered'&&experienceView
         ?findLatestJobReceipt(experienceView.receipts,job.id)?.assessment?.quality??null
         :null;
+       const linkedProjId=view.projects.find(pr=>pr.job===job.id)?.id;
        return (
         <ExperienceArtSlot
-         slotId={resolveCommissionOutcomeSlot(job.template)}
+         slotId={resolveCommissionOutcomeSlot(job.template,undefined,linkedProjId)}
          variant="outcome"
          english={english}
          state={job.status==='delivered'?'delivered':'preview'}
@@ -627,6 +651,9 @@ export function CommissionWorkbench({view,job,cityContracts,english,locked,send,
          locked={locked}
          topSkills={topSkills}
          defaultModeFor={defaultMemberMode}
+         onAutoPick={applyAutoPickDraft}
+         onApplyLastCrew={applyLastTeamDraft}
+         lastCrewNames={validLastCrew.map(m=>names[m.character]??m.character)}
          onHoverActor={onHoverActor}
          onUpdateMember={(actorId,next,triggeredRole)=>{
           updateTeam(prev=>({...prev,[actorId]:next}));

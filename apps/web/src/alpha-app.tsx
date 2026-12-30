@@ -75,6 +75,9 @@ import {
  countUnreadThreads,
  readLastTeamDraft,
  writeLastTeamDraft,
+ readLastTeamByCategoryMap,
+ writeLastTeamByCategory,
+ resolveJobCrewCategoryKey,
  readSeenCutscenes,
  markCutsceneSeen,
  readPolaroidAlbum,
@@ -356,12 +359,14 @@ export function AlphaApp(){
  const [uiStore]=useState(()=>game.lab?createMemoryUiStore():createBrowserUiStore());
  const [readThreadIds,setReadThreadIds]=useState<Set<string>>(()=>readThreadReadIds(uiStore,game.lineageId));
  const [lastTeam,setLastTeam]=useState<Member[]>(()=>readLastTeamDraft(uiStore,game.lineageId));
+ const [lastTeamByCategory,setLastTeamByCategory]=useState<Record<string,Member[]>>(()=>readLastTeamByCategoryMap(uiStore,game.lineageId));
  const [seenCutscenes,setSeenCutscenes]=useState<Set<string>>(()=>readSeenCutscenes(uiStore,game.lineageId));
  const [polaroidAlbum,setPolaroidAlbum]=useState<PolaroidSnapshotEntry[]>(()=>readPolaroidAlbum(uiStore,game.lineageId));
 
  useEffect(()=>{
   setReadThreadIds(readThreadReadIds(uiStore,game.lineageId));
   setLastTeam(readLastTeamDraft(uiStore,game.lineageId));
+  setLastTeamByCategory(readLastTeamByCategoryMap(uiStore,game.lineageId));
   setSeenCutscenes(readSeenCutscenes(uiStore,game.lineageId));
   setPolaroidAlbum(readPolaroidAlbum(uiStore,game.lineageId));
  },[uiStore,game.lineageId]);
@@ -1441,7 +1446,15 @@ export function AlphaApp(){
   if(ok&&(cmd.type==='assign'||cmd.type==='reject')){
    setDraftTeams(prev=>{if(!(cmd.job in prev))return prev;const next={...prev};delete next[cmd.job];return next;});
   }
-  if(ok&&cmd.type==='assign'){writeLastTeamDraft(uiStore,game.lineageId,cmd.team);setLastTeam(cmd.team);}
+  if(ok&&cmd.type==='assign'){
+   writeLastTeamDraft(uiStore,game.lineageId,cmd.team);
+   setLastTeam(cmd.team);
+   const assignedJob=game.session.view.jobs.find(j=>j.id===cmd.job)??view.jobs.find(j=>j.id===cmd.job);
+   if(assignedJob){
+    const nextMap=writeLastTeamByCategory(uiStore,game.lineageId,resolveJobCrewCategoryKey(assignedJob),cmd.team);
+    setLastTeamByCategory(nextMap);
+   }
+  }
   if(ok&&secondary&&(cmd.type==='deliver'||cmd.type==='rework')&&!game.session.view.pending&&!game.session.view.bankrupt){
    const afterView=game.session.view;
    const payload=secondary.buildDeliveryFeedbackPayload(beforeCash,afterView,game.session.getExperienceView(),getLivingCatalog(afterView),getLivingView(afterView),cmd.job,cmd.type);
@@ -1587,6 +1600,7 @@ export function AlphaApp(){
       locateJob={id=>jobFocus(view,id)?()=>locate(jobFocus(view,id)):undefined}
       drafts={draftTeams}
       lastTeam={lastTeam}
+      lastTeamByCategory={lastTeamByCategory}
       onSaveDraft={(id,draft)=>setDraftTeams(prev=>({...prev,[id]:draft}))}
       onJumpToOffice={draft=>{if(jobId){setDraftTeams(prev=>({...prev,[jobId]:draft}));openOffice({panel:'jobs',jobId});}}}
       onJumpToFinance={draft=>{if(jobId){setDraftTeams(prev=>({...prev,[jobId]:draft}));setReturnTo({panel:'jobs',jobId});setStudioTab('finance');updatePanel('studio');}}}
@@ -1987,6 +2001,7 @@ export function AlphaApp(){
    {deliveryFeedback&&!view.pending&&!view.bankrupt&&(secondary?(
     <secondary.DeliveryFeedbackModal
      payload={deliveryFeedback}
+     view={view}
      english={english}
      still={still}
      returnFocus={()=>jobsTrigger.current??moreTrigger.current}

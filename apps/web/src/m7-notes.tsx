@@ -39,11 +39,20 @@ export function IncidentCard({view,item,locked,english,send}:{view:GameView;item
     const tr=(zh:string,en:string)=>english?en:zh;
     const job=view.jobs.find(j=>j.id===item.job);
     const high=item.severity==='high-severity',early=view.absoluteSlot<item.at;
+    const extraItem=item as Incident & {hazardName?:string|undefined;hazardNameEn?:string|undefined};
+    const matchedHazard=job?.handover?.kind==='legacy'
+        ?(job.handover.details?.hazards??(job.handover as {hazards?:readonly {id:string;name:string;nameEn:string}[]}).hazards??[]).find(r=>r.id===item.hazardId)
+        :undefined;
+    const hazardLabel=extraItem.hazardName&&extraItem.hazardNameEn
+        ?tr(extraItem.hazardName,extraItem.hazardNameEn)
+        :matchedHazard
+            ?tr(matchedHazard.name,matchedHazard.nameEn)
+            :item.hazardId;
     const act=(method:'hotfix'|'root'|'vendor',character='',mode:'cloud'|'local'='cloud')=>
         void send({type:'respond',job:item.job,method,character,mode,...(item.hazardId?{hazardId:item.hazardId}:{})});
     return <article class="ui2-incident-row m7-incident">
         <b>{high?tr('高危隐患','Critical risk'):tr('线上缺陷','Live defect')} · {job?tr(job.title,job.titleEn):item.job}</b>
-        <p>{item.hazardId} · {formatCalendarRange(item.at,item.deadline,english,view.absoluteSlot)} · {high?'−¥300 / −6':'−¥150 / −3'} {tr('声望','reputation')}</p>
+        <p>{hazardLabel} · {formatCalendarRange(item.at,item.deadline,english,view.absoluteSlot)} · {high?'−¥300 / −6':'−¥150 / −3'} {tr('声望','reputation')}</p>
         {high&&<p>{job&&tr(job.description,job.descriptionEn)} {tr('上次直接封版留下了这处隐患。带审校或深扫可预防。','The last release shipped with this hazard. Use a reviewer or deep scan next time.')}</p>}
         <small>{tr('热修需 15 精力，代码 ≥5 或主属性 ≥6。','Hotfix costs 15 energy. Code ≥5 or a skill ≥6.')}
             {item.recurred?tr('已复发，本次修复永久有效。','Already recurred. This fix will last.'):tr('有 25% 概率复发一次。','25% chance of one recurrence.')}</small>

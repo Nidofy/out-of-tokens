@@ -2,11 +2,14 @@ import {useState} from 'preact/hooks';
 import type {GameView} from 'oot-platform';
 import type {Command} from 'oot-core';
 import {rigId} from './art/appearance.js';
-import {resolveAvatarArt} from './art/portrait-resolver.js';
+import {isFlagshipVersion, resolveAvatarArt} from './art/portrait-resolver.js';
+import {GameGlyph} from './game-glyphs.js';
 import {names} from './presentation.js';
 import {buildTipText,formatCalendarSlot} from './tooltip-copy.js';
 
 type Props={view:GameView;english:boolean;locked:boolean;send:(cmd:Command)=>Promise<boolean>};
+export type DutyPresetKind='energy'|'audit'|'arena';
+
 const FAMILY_LABELS:Record<string,[string,string]>={
     qwen:['通义谱系','Qwen family'],
     bluewhale:['深海谱系','DeepSeek family'],
@@ -36,9 +39,128 @@ const effects:Record<string,[string,string]>={
 };
 effects.claude_opus=effects.claude_fable!;
 
+/**
+ * Pure deterministic 26-member weekly duty roster preset solver (`0` kernel commands, `0` `state.rng`).
+ * Strictly respects mid-week locks (`held`, `helped`, `worked`, `staff.limit`, and `aides <= 3`).
+ */
+export function computeDutyRosterPreset(
+    view:GameView,
+    preset:DutyPresetKind
+):Record<string,'front'|'aide'|'rest'>{
+    const d=view.campaign?.duty;
+    const staff=view.staff;
+    if(!d||!staff)return {};
+
+    const saved=(id:string):'front'|'aide'|'rest'=>
+        d.front.includes(id)?'front':d.aides.includes(id)?'aide':'rest';
+
+    const actorMap=new Map(view.actors.map(a=>[a.id,a]));
+    const result:Record<string,'front'|'aide'|'rest'>={};
+    const frontSet=new Set<string>();
+    const aideSet=new Set<string>();
+
+    // 1. Keep locked front-duty members (`held`) and preserve forced constraints
+    for(const row of staff.actors){
+        const isHeld=!!row.lock&&saved(row.id)==='front';
+        if(isHeld&&frontSet.size<staff.limit){
+            frontSet.add(row.id);
+        }
+    }
+
+    const arenaPower=(id:string):number=>{
+        const a=actorMap.get(id);
+        if(!a)return 0;
+        const vals=Object.values(a.skills);
+        const top=Math.max(...vals);
+        const sum=vals.reduce((acc,n)=>acc+n,0);
+        return top*2.4+sum*0.45+(isFlagshipVersion(id,a.version)?6:0);
+    };
+
+    // For `'arena'`, reserve up to 3 unlocked arena aces in Lounge (`rest`) so they enter weekend cups fresh,
+    // while ensuring at least `min(staff.limit, max(1, total - 3))` high-energy teammates cover front duty.
+    const arenaRestIds=new Set<string>();
+    if(preset==='arena'){
+        const unlockedCandidates=staff.actors
+            .filter(r=>!frontSet.has(r.id)&&!d.worked.includes(r.id))
+            .sort((a,b)=>arenaPower(b.id)-arenaPower(a.id));
+        const maxReserve=Math.max(0,Math.min(3,staff.actors.length-Math.max(2,Math.min(4,staff.limit))));
+        for(const cand of unlockedCandidates.slice(0,maxReserve)){
+            arenaRestIds.add(cand.id);
+        }
+    }
+
+    const frontScore=(id:string):number=>{
+        const a=actorMap.get(id);
+        if(!a)return 0;
+        const stress=view.campaign?.relations[id]?.stress??0;
+        if(preset==='energy'){
+            const skillSum=Object.values(a.skills).reduce((s,n)=>s+n,0);
+            return a.energy*3.0+a.mood*0.45-stress*0.5+skillSum*0.2;
+        }
+        if(preset==='audit'){
+            return a.skills.reason*14+a.skills.recall*10+a.skills.code*7+a.clarifyChance*25+a.energy*0.45;
+        }
+        // `'arena'`: non-reserved high-energy shift crew keeps weekday commissions moving
+        const penalty=arenaRestIds.has(id)?-500:0;
+        const skillSum=Object.values(a.skills).reduce((s,n)=>s+n,0);
+        return penalty+a.energy*2.2+skillSum*0.65+a.mood*0.3;
+    };
+
+    const eligibleForFront=staff.actors
+        .filter(r=>!frontSet.has(r.id)&&!d.helped.includes(r.id))
+        .sort((a,b)=>frontScore(b.id)-frontScore(a.id));
+
+    for(const cand of eligibleForFront){
+        if(frontSet.size>=staff.limit)break;
+        if(preset==='arena'&&arenaRestIds.has(cand.id)&&frontSet.size>=1)continue;
+        frontSet.add(cand.id);
+    }
+    if(frontSet.size===0&&eligibleForFront[0]){
+        frontSet.add(eligibleForFront[0].id);
+    }
+
+    // 2. Pick up to 3 family aides covering distinct families present on front duty (`+10%` clarification)
+    const frontFamilies=new Set(
+        staff.actors.filter(r=>frontSet.has(r.id)).map(r=>r.familyId)
+    );
+    const coveredAideFamilies=new Set<string>();
+
+    // First retain already-assisted aides (`helped`) so we don't needlessly drop active weekly bonuses
+    for(const row of staff.actors){
+        if(aideSet.size>=3)break;
+        if(frontSet.has(row.id)||d.worked.includes(row.id)||!!row.lock)continue;
+        if(d.helped.includes(row.id)&&frontFamilies.has(row.familyId)&&!coveredAideFamilies.has(row.familyId)){
+            aideSet.add(row.id);
+            coveredAideFamilies.add(row.familyId);
+        }
+    }
+
+    const eligibleAides=staff.actors
+        .filter(r=>!frontSet.has(r.id)&&!aideSet.has(r.id)&&!d.worked.includes(r.id)&&!r.lock&&!arenaRestIds.has(r.id))
+        .sort((a,b)=>{
+            const famA=frontFamilies.has(a.familyId)&&!coveredAideFamilies.has(a.familyId)?1:0;
+            const famB=frontFamilies.has(b.familyId)&&!coveredAideFamilies.has(b.familyId)?1:0;
+            if(famB!==famA)return famB-famA;
+            return (actorMap.get(b.id)?.energy??0)-(actorMap.get(a.id)?.energy??0);
+        });
+
+    for(const cand of eligibleAides){
+        if(aideSet.size>=3)break;
+        if(!frontFamilies.has(cand.familyId)||coveredAideFamilies.has(cand.familyId))continue;
+        aideSet.add(cand.id);
+        coveredAideFamilies.add(cand.familyId);
+    }
+
+    for(const row of staff.actors){
+        result[row.id]=frontSet.has(row.id)?'front':aideSet.has(row.id)?'aide':'rest';
+    }
+    return result;
+}
+
 export function StaffPanel({view,english,locked,send}:Props){
     const d=view.campaign!.duty!,staff=view.staff!,slot=view.absoluteSlot,tr=(zh:string,en:string)=>english?en:zh;
     const [draft,edit]=useState<Record<string,string>>({});
+    const [activePreset,setActivePreset]=useState<DutyPresetKind|null>(null);
     const saved=(id:string)=>d.front.includes(id)?'front':d.aides.includes(id)?'aide':'rest';
     const role=(id:string)=>draft[id]??saved(id);
     const list=(which:string)=>staff.actors.filter(a=>role(a.id)===which).map(a=>a.id);
@@ -57,6 +179,11 @@ export function StaffPanel({view,english,locked,send}:Props){
         ['aide',tr('助教','Aide')],
         ['rest',tr('休息','Rest')]
     ];
+    const applyPreset=(kind:DutyPresetKind)=>{
+        const next=computeDutyRosterPreset(view,kind);
+        setActivePreset(kind);
+        edit(next);
+    };
     return <div class="m7-staff">
         <div class="m7-week-title">
             <h4>{tr('本周一线','On duty')} {front.length}/{staff.limit} · {tr('助教','Aides')} {aides.length}/3</h4>
@@ -70,6 +197,55 @@ export function StaffPanel({view,english,locked,send}:Props){
                     ]
                 })}>ⓘ {tr('规则','Rules')}</span>
         </div>
+
+        <div class="ui5-duty-presets" role="group" aria-label={tr('一键排班草稿预设','Quick duty roster presets')}>
+            <button
+                type="button"
+                class="ui5-duty-preset-pill"
+                data-duty-preset="energy"
+                aria-pressed={activePreset==='energy'&&changed}
+                disabled={locked}
+                data-tip={buildTipText({
+                    title:tr('✦ 满精力轮换（草稿预设）','✦ Fresh Energy Rotation (Draft)'),
+                    lines:[tr('优先换上高精力伙伴执勤一线，并自动匹配同族助教','Rotates high-energy teammates onto front duty with matching family aides')],
+                    note:tr('仅填入排班草稿，点击下方「保存排班」后生效','Updates draft only — click Save duty roster below to commit')
+                })}
+                onClick={()=>applyPreset('energy')}
+            >
+                <GameGlyph name="sparkle" size={13}/> <span>{tr('满精力轮换','Fresh Energy')}</span>
+            </button>
+            <button
+                type="button"
+                class="ui5-duty-preset-pill"
+                data-duty-preset="audit"
+                aria-pressed={activePreset==='audit'&&changed}
+                disabled={locked}
+                data-tip={buildTipText({
+                    title:tr('排雷审校优先（草稿预设）','Hazard Audit Priority (Draft)'),
+                    lines:[tr('优先调派高推理、高记忆伙伴出勤并配齐澄清助教','Prioritizes high Reasoning & Recall auditors with clarification aides')],
+                    note:tr('仅填入排班草稿，点击下方「保存排班」后生效','Updates draft only — click Save duty roster below to commit')
+                })}
+                onClick={()=>applyPreset('audit')}
+            >
+                <GameGlyph name="shield" size={13}/> <span>{tr('排雷审校优先','Hazard Audit')}</span>
+            </button>
+            <button
+                type="button"
+                class="ui5-duty-preset-pill"
+                data-duty-preset="arena"
+                aria-pressed={activePreset==='arena'&&changed}
+                disabled={locked}
+                data-tip={buildTipText({
+                    title:tr('擂台主力备战（草稿预设）','Arena Aces Reserve (Draft)'),
+                    lines:[tr('安排顶尖战力主力轮休蓄能备战周末喵喵擂台，其余高精力伙伴守一线','Rests top combat aces for weekend Meow Arena while rested crew covers shifts')],
+                    note:tr('仅填入排班草稿，点击下方「保存排班」后生效','Updates draft only — click Save duty roster below to commit')
+                })}
+                onClick={()=>applyPreset('arena')}
+            >
+                <GameGlyph name="trophy" size={13}/> <span>{tr('擂台主力备战','Arena Ready')}</span>
+            </button>
+        </div>
+
         <div class="m7-roster">{staff.actors.map(({id,lock,familyId,teacher})=>{
             const held=!!lock&&saved(id)==='front';
             const helped=d.helped.includes(id),worked=d.worked.includes(id);
@@ -101,7 +277,7 @@ export function StaffPanel({view,english,locked,send}:Props){
                             data-role-option={val}
                             aria-pressed={curRole===val}
                             disabled={optDisabled}
-                            onClick={()=>edit({...draft,[id]:val})}>
+                            onClick={()=>{setActivePreset(null);edit({...draft,[id]:val});}}>
                             {txt}
                         </button>;
                     })}
@@ -113,8 +289,8 @@ export function StaffPanel({view,english,locked,send}:Props){
             {remove.map(id=><p key={id}>{tr('换下 '+names[id]+' 将停用同门澄清 +10%','Removing '+names[id]+' ends +10% family clarification.')}</p>)}
         </div>
         <div class="button-row">
-            <button type="button" class="primary" data-save-roster disabled={locked||!changed||!ok} onClick={()=>void send({type:'staff',action:'roster',front,aides}).then(savedOk=>{if(savedOk)edit({});})}>{tr('保存排班','Save duty roster')}</button>
-            {changed&&<button type="button" onClick={()=>edit({})}>{tr('撤销','Reset')}</button>}
+            <button type="button" class="primary" data-save-roster disabled={locked||!changed||!ok} onClick={()=>void send({type:'staff',action:'roster',front,aides}).then(savedOk=>{if(savedOk){setActivePreset(null);edit({});}})}>{tr('保存排班','Save duty roster')}</button>
+            {changed&&<button type="button" onClick={()=>{setActivePreset(null);edit({});}}>{tr('撤销','Reset')}</button>}
         </div>
 
         <div class="m7-week-title">

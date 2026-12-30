@@ -36,8 +36,25 @@ export function createMemoryUiStore():UiKeyValueStore{
  };
 }
 
-function lineageKey(lineageId:string,suffix:'threads'|'learning'|'last-team'|'cutscenes'|'polaroids'){
+function lineageKey(lineageId:string,suffix:'threads'|'learning'|'last-team'|'last-team-by-cat'|'cutscenes'|'polaroids'){
  return `${UI_META_PREFIX}${lineageId}:${suffix}`;
+}
+
+export function resolveJobCrewCategoryKey(
+ job:Pick<GameView['jobs'][number],'weights'|'handover'> & {category?:string|undefined}
+):string{
+ if(job.handover?.kind==='legacy')return 'handover:legacy';
+ if(job.handover?.kind==='rescue')return 'handover:rescue';
+ if(typeof job.category==='string'&&job.category.trim().length>0)return `cat:${job.category.trim()}`;
+ let bestSkill='code';
+ let bestWeight=-1;
+ for(const [skill,w] of Object.entries(job.weights)){
+  if(typeof w==='number'&&w>bestWeight){
+   bestWeight=w;
+   bestSkill=skill;
+  }
+ }
+ return `skill:${bestSkill}`;
 }
 
 export function touchUiLineage(store:UiKeyValueStore,lineageId:string):string[]{
@@ -54,6 +71,7 @@ export function touchUiLineage(store:UiKeyValueStore,lineageId:string):string[]{
   store.removeItem(lineageKey(evicted,'threads'));
   store.removeItem(lineageKey(evicted,'learning'));
   store.removeItem(lineageKey(evicted,'last-team'));
+  store.removeItem(lineageKey(evicted,'last-team-by-cat'));
   store.removeItem(lineageKey(evicted,'cutscenes'));
   store.removeItem(lineageKey(evicted,'polaroids'));
  }
@@ -145,29 +163,73 @@ export function writeLastTeamDraft(store:UiKeyValueStore,lineageId:string,team:r
  store.setItem(lineageKey(lineageId,'last-team'),JSON.stringify(team.map(m=>({character:m.character,role:m.role,mode:m.mode}))));
 }
 
+function sanitizeSavedMembers(parsed:unknown):Member[]{
+ if(!Array.isArray(parsed))return [];
+ return parsed.filter((m):m is Member=>
+  typeof m==='object'&&m!==null&&typeof m.character==='string'
+  &&['worker','planner','reviewer','tool'].includes(m.role)
+  &&['cloud','local'].includes(m.mode)
+ );
+}
+
 export function readLastTeamDraft(store:UiKeyValueStore,lineageId:string):Member[]{
  if(!lineageId)return [];
  try{
   const raw=store.getItem(lineageKey(lineageId,'last-team'));
-  const parsed=raw?JSON.parse(raw):[];
-  if(!Array.isArray(parsed))return [];
-  return parsed.filter((m):m is Member=>
-   typeof m==='object'&&m!==null&&typeof m.character==='string'
-   &&['worker','planner','reviewer','tool'].includes(m.role)
-   &&['cloud','local'].includes(m.mode)
-  );
+  return sanitizeSavedMembers(raw?JSON.parse(raw):[]);
  }catch{return [];}
 }
 
-export function filterValidLastTeamMembers(saved:readonly Member[],view:GameView,localOnly=false):{valid:Member[];dropped:string[]}{
- const maxTeam=(view.campaign?.chapter??0)<=2?4:6;
+export function readLastTeamByCategoryMap(store:UiKeyValueStore,lineageId:string):Record<string,Member[]>{
+ if(!lineageId)return {};
+ try{
+  const raw=store.getItem(lineageKey(lineageId,'last-team-by-cat'));
+  if(!raw)return {};
+  const parsed=JSON.parse(raw) as Record<string,unknown>;
+  if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))return {};
+  const out:Record<string,Member[]>={};
+  for(const [k,v] of Object.entries(parsed)){
+   const members=sanitizeSavedMembers(v);
+   if(members.length>0)out[k]=members;
+  }
+  return out;
+ }catch{return {};}
+}
+
+export function writeLastTeamByCategory(
+ store:UiKeyValueStore,
+ lineageId:string,
+ categoryKey:string,
+ team:readonly Member[]
+):Record<string,Member[]>{
+ if(!lineageId||!categoryKey||team.length===0)return readLastTeamByCategoryMap(store,lineageId);
+ touchUiLineage(store,lineageId);
+ const cur=readLastTeamByCategoryMap(store,lineageId);
+ const next:Record<string,Member[]>={
+  ...cur,
+  [categoryKey]:team.map(m=>({character:m.character,role:m.role,mode:m.mode}))
+ };
+ store.setItem(lineageKey(lineageId,'last-team-by-cat'),JSON.stringify(next));
+ return next;
+}
+
+export function filterValidLastTeamMembers(
+ saved:readonly Member[],
+ view:GameView,
+ localOnly=false,
+ currentJobActors?:ReadonlySet<string>
+):{valid:Member[];dropped:string[]}{
+ const maxTeam=view.campaign?.software.includes('multiagent')?6:4;
  const hasToolUpgrade=!!view.campaign?.software.includes('mcp');
+ const dutyFront=view.campaign?.duty?.front;
  const valid:Member[]=[];
  const dropped:string[]=[];
  let toolCount=0,plannerCount=0,reviewerCount=0;
  for(const m of saved){
   const actor=view.actors.find(a=>a.id===m.character);
-  if(!actor||actor.busy||actor.location==='expedition'){dropped.push(m.character);continue;}
+  const inCurrentJob=currentJobActors?.has(m.character)??false;
+  const offDuty=!!dutyFront&&!dutyFront.includes(m.character);
+  if(!actor||offDuty||(!inCurrentJob&&actor.busy)||actor.location==='expedition'){dropped.push(m.character);continue;}
   const mode=localOnly?'local':m.mode;
   if(!actor.modes.includes(mode)){dropped.push(m.character);continue;}
   if(m.role==='tool'&&(!hasToolUpgrade||toolCount>=1)){dropped.push(m.character);continue;}
