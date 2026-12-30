@@ -16,10 +16,11 @@ HASHES = set()
 COMPLETE = [21,22,23,24,25,26,27,28,29,30]
 M8 = run_path(str(Path(__file__).with_name('art-m8-export.py')))
 OUTFITS = run_path(str(Path(__file__).with_name('art-m8-outfits.py')))
+NEON = run_path(str(Path(__file__).with_name('art-neon-audit.py')))
 
 
 def emit(path, data):
-    if CHECK or N <= 25:
+    if CHECK or path not in NEON['UPDATES']:
         assert path.read_bytes() == data, f'Stale {path}'
     else:
         path.parent.mkdir(exist_ok=True, parents=True)
@@ -240,7 +241,7 @@ def mesh_art():
             boxes[name] = rect
             rel = folder+name+'.webp'
             filenames[name] = 'ui5/'+rel
-            assert png_bytes(pic)==master(N,rel).read_bytes(), ('Unregistered cut',rel)
+            assert env['mesh_png'](key,name,pic)==master(N,rel).read_bytes(), ('Unregistered cut',rel)
             layer = register(rel,'mesh-rig',layer=name,**tags)
             assert list(layer.size)==rect[2:]
             parts.append(layer.crop(bounds(layer)))
@@ -452,9 +453,7 @@ for N in COMPLETE:
             views.append(Image.alpha_composite(behind,front))
         proof('parallax', views, 1, 802, 452)
     if N == 25:
-        # Pin every pre-M8 routing field and all 651 original inventory records.
-        legacy = (json.dumps(CAT, ensure_ascii=False, separators=(',', ':'))+'\n').encode()
-        assert hashlib.sha256(legacy).hexdigest() == '3573b8ea9501d62af7bf8ee4ff5fe54f9863a8c5f624ee6c420eb02861b6adb3'
+        NEON['verify_index'](CAT,legacy=True)
     if N in (26,27):
         wardrobe_batch()
     if N == 28:
@@ -493,4 +492,5 @@ for N in COMPLETE:
 inventory = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file()}
 inventory.discard('catalog.json')
 assert inventory == SEEN, sorted(inventory ^ SEEN)
+NEON['audit'](CAT,extra['meshEnvelope'],emit)
 document(ROOT/'catalog.json', CAT)

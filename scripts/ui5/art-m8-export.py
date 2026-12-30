@@ -44,6 +44,17 @@ def m8_encode(im, n, rel):
     w, h, mode, cap = m8_spec(n, rel)
     if (im.width, im.height, im.mode) != (w, h, mode):
         raise ValueError((rel, im.size, im.mode))
+    if n in (26,27,30) and 'gemini_neon' in Path(rel).parts:
+        # Seven Neon cuts are small enough for exact RGB and alpha. This
+        # keeps thin highlights and protected eyes intact through upload.
+        if n==30 and Path(rel).stem!='body_torso':
+            stream = io.BytesIO()
+            im.save(stream,'WEBP',lossless=True,quality=90,method=5,exact=True)
+            data = stream.getvalue()
+            if len(data)<=cap and not black(Image.open(io.BytesIO(data))):
+                return data
+            raise ValueError(f'Invalid lossless texture for {rel} at {len(data)} bytes')
+        return NEON_CODEC['encode_ui'](im,rel,cap,payload)
     for quality in (92, 88, 84, 80, 76, 72, 68, 64, 60, 56, 52, 48, 44, 40):
         data = payload(im, quality)
         if len(data) <= cap and black(Image.open(io.BytesIO(data))) == 0:

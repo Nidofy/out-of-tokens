@@ -172,6 +172,34 @@ for (const name of songs) {
 assert(musicBytes <= 1700000);
 console.log('M8', {rigs: rigs.length, cards: cards.length, tracks: songs.length, musicBytes});
 
+const archive = 'art/art-batch-31';
+const remaster = JSON.parse(readFileSync(join(archive, 'neon-remaster-map.json')));
+const neon = JSON.parse(readFileSync(join(archive, 'manifest.json')));
+const assets31 = new Map(neon.assets.map(({runtime: row}) => ['art/' + row.file, row]));
+const warm31 = new Map(remaster.assets.filter(a => a.warm).map(a => ['art/' + a.file, a.oldBytes]));
+assert.equal(assets31.size, 65);
+assert.equal(remaster.assets.length, 15);
+assert.equal(warm31.size, 8);
+assert.equal(remaster.warm.oldBytes, 426486);
+assert(remaster.warm.newBytes <= remaster.warm.oldBytes);
+assert.equal(neon.visiblePureBlackPixels, 0);
+assert.equal(neon.premultipliedBlackPixels, 0);
+assert.equal(neon.changedAlphaPixels, 0);
+for (const [file, row] of assets31) {
+  assert(file.includes('gemini_neon') && file.endsWith('.webp'));
+  assert.equal(row.visiblePureBlackPixels, 0);
+  const bytes = readFileSync(join('apps/web/public', file));
+  assert.equal(row.bytes, bytes.length, file);
+  assert.equal(row.sha256, createHash('sha256').update(bytes).digest('hex'), file);
+  if (file.startsWith('art/ui5/')) assert.deepEqual(index.get(row.file), row);
+}
+for (const file of remaster.assets) {
+  const row = assets31.get('art/' + file.file);
+  assert.equal(row.sha256, file.newSha256);
+  assert.notEqual(row.sha256, file.oldSha256);
+  assert.equal(row.bytes, file.newBytes);
+}
+
 if (args.includes('--dist')) {
   const prefix = 'art/ui5/';
   const pub = 'apps/web/public';
@@ -232,23 +260,33 @@ if (args.includes('--dist')) {
     // WARM_DEFERRED is the eligible pool. The budget applies to the largest single load.
     assert.equal(bytes(CORE), m.coreBytes);
     assert.equal(added.length, catalog.assets.length + 2); // Main index and face patch index.
-    // Freeze every art path and byte count in both early tiers against d4ef5b4b.
-    // Non-art chunks can change when the separate web and engine branches land.
-    const signature = files => createHash('sha256').update(JSON.stringify(
-      files.filter(p => p.startsWith('art/')).sort().map(p => [p, statSync(join(root, p)).size])
+    const onlyNeon = paths => paths.filter(p => p.includes('gemini_neon') && p.endsWith('.webp')).sort();
+    assert.deepEqual(onlyNeon(m.assets), [...assets31.keys()].sort());
+    assert.deepEqual(onlyNeon(CORE), []);
+    assert.deepEqual(onlyNeon(WARM_DEFERRED), [...warm31.keys()].sort());
+    assert.deepEqual(onlyNeon(ON_DEMAND_PACKS), [...assets31.keys()].filter(p => !warm31.has(p)).sort());
+    for (const p of [...assets31.keys(), 'art/' + remaster.catalog.file]) {
+      assert(readFileSync(join(root, p)).equals(readFileSync(join(pub, p))), p);
+    }
+    const size = bytes([...warm31.keys()]);
+    assert.equal(size, remaster.warm.newBytes);
+    // Reconstruct the original art signatures against d4ef5b4b. Only the eight
+    // individually verified Neon WebPs have replacements in the warm pool.
+    const signature = (files, original = new Map()) => createHash('sha256').update(JSON.stringify(
+      files.filter(p => p.startsWith('art/')).sort().map(p => [p, original.get(p) ?? statSync(join(root, p)).size])
     )).digest('hex');
     assert.equal(signature(CORE), '79fe66bcf9f0d318468aa53b1be47e53da0996fe1415fca23fe0945f62b97907');
-    assert.equal(signature(WARM_DEFERRED), '7afa9fc6f867011de62838c598b343c0656fed6dff3cc6fecafc474aadd08f9f');
-    assert(m.coreBytes <= 6200000);
-    assert.equal(bytes(WARM_DEFERRED), 11761215);
-    assert.equal(m.largestWarm, 4449349);
-    assert(m.largestWarm <= 4500000);
+    assert.equal(signature(WARM_DEFERRED, warm31), '7afa9fc6f867011de62838c598b343c0656fed6dff3cc6fecafc474aadd08f9f');
+    assert.equal(m.coreBytes, 5980071);
+    assert.equal(bytes(WARM_DEFERRED), 11761215 + size - remaster.warm.oldBytes);
+    assert(m.largestWarm > 0 && m.largestWarm <= 4449349, 'Warm load rose to ' + m.largestWarm);
     assert.equal(m.fullBytes, bytes(m.assets));
     assert.deepEqual([...CORE, ...WARM_DEFERRED, ...ON_DEMAND_PACKS].sort(), [...m.assets].sort());
     console.log(root, {onDemand: added.length, addedBytes: bytes(added),
       ui5DeltaBytes: bytes(added) - 12023863, coreBytes: m.coreBytes,
       coreArtDelta: bytes(CORE.filter(p => p.startsWith('art/'))) - 2883208,
       warmPoolBytes: bytes(WARM_DEFERRED), warmDelta: bytes(WARM_DEFERRED) - 11761215,
-      largestWarm: m.largestWarm, fullBytes: m.fullBytes});
+      largestWarm: m.largestWarm, fullBytes: m.fullBytes, neonWebPs: assets31.size,
+      neonWarmBytes: size, visiblePureBlackPixels: neon.visiblePureBlackPixels});
   }
 }

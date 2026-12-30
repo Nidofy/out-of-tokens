@@ -316,7 +316,14 @@ def cut_masks(key, p, a):
 
 def separate(key):
     p = DESIGNS[key]
-    rgb, a = base_image(key)
+    if key=='gemini_neon':
+        # Split the full resolution repaint. In particular the glass solver
+        # must see the original white shirt, without a WebP round trip.
+        plate = np.array(Image.open(master(31,f'portraits/base/{key}.webp')))
+        assert plate.shape==(1024,768,4)
+        rgb,a = plate[:,:,:3].copy(),plate[:,:,3].copy()
+    else:
+        rgb,a = base_image(key)
     face,fringe,coat,prop = cut_masks(key,p,a)
     torso = cloth_repair(key,p,rgb,a,coat,prop)
     obscured = (fringe | face) & coat
@@ -479,12 +486,24 @@ def specification(key, boxes):
     )
 
 
+def mesh_png(key,name,pic):
+    # These four small cuts carry only protected material. Repack without
+    # changing a single tint, lash or transparent edge in the master.
+    if key=='gemini_neon' and name in ('eye_iris','eyelid_blink','mouth_parts','prop_accent'):
+        stream = io.BytesIO()
+        pic.save(stream,'PNG',optimize=True)
+        return stream.getvalue()
+    return png_bytes(pic)
+
+
 def build(key):
     folder = 'mesh-rigs/'+key+'/'
     boxes = {}
     for name,img in separate(key).items():
         boxes[name], pic = crop_layer(img,name)
-        write_master(30,folder+name+'.webp',pic)
+        target = master(30,folder+name+'.webp')
+        target.parent.mkdir(exist_ok=True,parents=True)
+        target.write_bytes(mesh_png(key,name,pic))
     rig = specification(key,boxes)
     (ROOT/folder).mkdir(parents=True,exist_ok=True)
     (ROOT/folder/'mesh-rig.json').write_bytes((json.dumps(rig,separators=(',',':'))+'\n').encode())

@@ -110,7 +110,10 @@ def place(im, cel, center, w, h, angle):
 def paint(actor, tier, parts):
     meta = camera(actor,tier)
     l,t,_,_ = meta['faceRectPx']
-    orig = Image.open(PUBLIC/meta['portrait']).crop((l,t,l+220,t+220))
+    # Batch 31 retains lossless camera plates for Neon. Avoid a second
+    # chroma-subsampling pass over the iris, lip and hairline.
+    plate = master(31,meta['portrait']) if actor=='gemini_neon' else PUBLIC/meta['portrait']
+    orig = Image.open(plate).crop((l,t,l+220,t+220))
     eyes = np.array(meta['anchors']['eyes']) - [l,t]
     mouth = np.array(meta['anchors']['mouth']) - [l,t]
     mw,mh = MARKS[actor][TIERS.index(tier)][-2:]

@@ -1,0 +1,3126 @@
+{
+  "schemaVersion": 1,
+  "batch": 31,
+  "characterId": "gemini_neon",
+  "sourceCommit": "ae1beea162900778697cf2983b6a94e0afb0bbef",
+  "fileBase": "./art/",
+  "license": "Project artwork. Retain upstream rights and project terms. No separate redistribution grant.",
+  "provenance": {
+    "file": "art/art-batch-31/PROMPTS.md",
+    "bytes": 7608,
+    "sha256": "8eec36c14d1f4cde38a74e3a37cebb9ae0b6e24d99129e6e652a995507c87e62"
+  },
+  "registration": {
+    "file": "art/art-batch-31/registration.json",
+    "bytes": 44899,
+    "sha256": "d01f5fb11432dca8781a846f3f7c45eff7887820f5334512450dca2ce3259228"
+  },
+  "remasterMap": {
+    "file": "art/art-batch-31/neon-remaster-map.json",
+    "bytes": 6663,
+    "sha256": "c36e7451e98cfe82009f347157a0e1554faf177517697e7f4a7ca1f2eb68ce12"
+  },
+  "sources": [
+    {
+      "file": "art/art-batch-31/sources/neon-color-study.png",
+      "bytes": 1072826,
+      "sha256": "e5443cbdad9f2abc4553cc33ea96d477c8d486763bd2d4e3ae4cb8dde681406c"
+    },
+    {
+      "file": "art/art-batch-30/sources/gemini_neon-cloth.png",
+      "bytes": 51852,
+      "sha256": "0df3b4f4df6973be07b8c8d553538ec52c90b3cce8949db264608c0bb8787997"
+    },
+    {
+      "file": "art/art-batch-30/sources/gemini_neon-shoulders.png",
+      "bytes": 10796,
+      "sha256": "780b91a68e126b16e381752944e68a65153525aa7a81ef3bd5cdb05e3c3e7495"
+    }
+  ],
+  "baseRig": {
+    "file": "apps/web/public/art/chibi/characters/gemini_neon/rig.json",
+    "bytes": 4232,
+    "sha256": "930a3d6731a5b44c7921e290a94fcabdf7799518ed781b289088221bb8acb1ec"
+  },
+  "assets": [
+    {
+      "sourceBatch": 17,
+      "master": {
+        "file": "art/art-batch-31/masters/portraits/base/gemini_neon.png",
+        "bytes": 532691,
+        "sha256": "837e08ef0457c8bb54c41621ee33c9f129a6a9aea85eb480891ad19ed3621456"
+      },
+      "runtime": {
+        "file": "portraits/base/gemini_neon.webp",
+        "category": "base",
+        "characterId": "gemini_neon",
+        "bytes": 93634,
+        "sha256": "b35b7fccb9201c617021ef45166f9e12d657bd07a783a0c14fb1acbde7104ad0",
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "alphaBounds": [
+          106,
+          33,
+          662,
+          991
+        ],
+        "visiblePureBlackPixels": 0
+      },
+      "alphaSha256": "91f87d092bc0698c09c91b850fe3b9215c73ab14b7e8c2824310e35b1d90c6e5",
+      "encoding": "VP8",
+      "reviewNumber": 1
+    },
+    {
+      "sourceBatch": 17,
+      "master": {
+        "file": "art/art-batch-31/masters/portraits/flagship/gemini_neon.png",
+        "bytes": 765113,
+        "sha256": "9bb6065ce64abba70020e861b05f7ccddfa3136bee025c1b7bd986d5aa788769"
+      },
+      "runtime": {
+        "file": "portraits/flagship/gemini_neon.webp",
+        "category": "flagship",
+        "characterId": "gemini_neon",
+        "bytes": 121430,
+        "sha256": "1c84058f1bce610d3a78ab97fdcfbdc005a28437b0cb080cd0ba63eafbba2522",
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "alphaBounds": [
+          106,
+          33,
+          661,
+          991
+        ],
+        "visiblePureBlackPixels": 0
+      },
+      "alphaSha256": "45133c683c343a82c1e498271a47083653a17ff8b4aae589db65987430669ceb",
+      "encoding": "VP8",
+      "reviewNumber": 2
+    },
+    {
+      "sourceBatch": 17,
+      "master": {
+        "file": "art/art-batch-31/masters/portraits/avatars/gemini_neon.png",
+        "bytes": 102634,
+        "sha256": "e35638403a932ded874978d55d31b9f8918239f5666cb11efc34cc2115f8a194"
+      },
+      "runtime": {
+        "file": "portraits/avatars/gemini_neon.webp",
+        "category": "avatars",
+        "characterId": "gemini_neon",
+        "bytes": 21316,
+        "sha256": "6ef03408d2a87c116416f3137caf6042114e5fe36d60137383d53f186e48806f",
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alphaBounds": [
+          21,
+          18,
+          234,
+          238
+        ],
+        "visiblePureBlackPixels": 0
+      },
+      "alphaSha256": "9722a1ba075287dab505c633221edd4da5bdff6b832f83201c81107ef3305998",
+      "encoding": "VP8",
+      "reviewNumber": 3
+    },
+    {
+      "sourceBatch": 17,
+      "master": {
+        "file": "art/art-batch-31/masters/portraits/expressions/gemini_neon-drool.png",
+        "bytes": 102894,
+        "sha256": "8e5ae47510b1b5932f06f00cee3ecde666fe1a57f4e01f0cf9165f1229925bac"
+      },
+      "runtime": {
+        "file": "portraits/expressions/gemini_neon-drool.webp",
+        "category": "expressions",
+        "characterId": "gemini_neon",
+        "bytes": 24654,
+        "sha256": "e0d869241c995a6892a637f6d9cd622011f6fa83695013d1ca7722acd19521a2",
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alphaBounds": [
+          21,
+          17,
+          233,
+          237
+        ],
+        "visiblePureBlackPixels": 0
+      },
+      "alphaSha256": "c3ff015b4f547387a77383603ff33b62bf0543ed954dfb40747407f0722a4210",
+      "encoding": "VP8",
+      "reviewNumber": 4
+    },
+    {
+      "sourceBatch": 17,
+      "master": {
+        "file": "art/art-batch-31/masters/portraits/expressions/gemini_neon-flustered.png",
+        "bytes": 103904,
+        "sha256": "acd3205de9627871dacd99e5fef31a4213a874c27ccac5bf2b3258c92268f02a"
+      },
+      "runtime": {
+        "file": "portraits/expressions/gemini_neon-flustered.webp",
+        "category": "expressions",
+        "characterId": "gemini_neon",
+        "bytes": 24994,
+        "sha256": "332340aedde785698eea6143224a1becf4cc60d51c11eeedf6a5f971b4d9d429",
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alphaBounds": [
+          21,
+          18,
+          234,
+          238
+        ],
+        "visiblePureBlackPixels": 0
+      },
+      "alphaSha256": "37f1fc772bab684788fbff66b3ded23bebc6f7dcf453bf80fccff3e08207dd5a",
+      "encoding": "VP8",
+      "reviewNumber": 5
+    },
+    {
+      "sourceBatch": 17,
+      "master": {
+        "file": "art/art-batch-31/masters/portraits/expressions/gemini_neon-focused.png",
+        "bytes": 102366,
+        "sha256": "4f3bbd211314e93c9cf29241f8fd5f7b31ae00635cc0506edf37d951c67f8161"
+      },
+      "runtime": {
+        "file": "portraits/expressions/gemini_neon-focused.webp",
+        "category": "expressions",
+        "characterId": "gemini_neon",
+        "bytes": 24658,
+        "sha256": "7e8cdd1a9fae6e5b65d96a1c0cac7c35c86485acd4245c83c57ad01ee4dfdd22",
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alphaBounds": [
+          22,
+          18,
+          234,
+          238
+        ],
+        "visiblePureBlackPixels": 0
+      },
+      "alphaSha256": "be7213c419d8cb300081a2b0e02c31efcc2f618d2777b0a87066ffc52bbd3e81",
+      "encoding": "VP8",
+      "reviewNumber": 6
+    },
+    {
+      "sourceBatch": 17,
+      "master": {
+        "file": "art/art-batch-31/masters/portraits/expressions/gemini_neon-happy.png",
+        "bytes": 102386,
+        "sha256": "48c93df75c18209e51395c8f29a3dc2c2c99b92c0b943785c3674361ef1d10bd"
+      },
+      "runtime": {
+        "file": "portraits/expressions/gemini_neon-happy.webp",
+        "category": "expressions",
+        "characterId": "gemini_neon",
+        "bytes": 24402,
+        "sha256": "e4baf42581d903120c4d01ad815c1a2e9a285e055006caf6e1aa78d9ded3f79d",
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alphaBounds": [
+          22,
+          18,
+          234,
+          238
+        ],
+        "visiblePureBlackPixels": 0
+      },
+      "alphaSha256": "e84541ab8fc71ff9a7549b582cc63dbfc959c98cc47ddcd5e2474ddfab4f6072",
+      "encoding": "VP8",
+      "reviewNumber": 7
+    },
+    {
+      "sourceBatch": 17,
+      "master": {
+        "file": "art/art-batch-31/masters/portraits/expressions/gemini_neon-iron_basin.png",
+        "bytes": 105763,
+        "sha256": "4ccc887dff35bbb165d961f9f2ca171acb7c1b877bef7a9a94dd6bdf63887c40"
+      },
+      "runtime": {
+        "file": "portraits/expressions/gemini_neon-iron_basin.webp",
+        "category": "expressions",
+        "characterId": "gemini_neon",
+        "bytes": 25290,
+        "sha256": "fad3713c65b2250cba22057262e8946ee784a9e9631ecdfd8ebf02666c04f4c4",
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alphaBounds": [
+          21,
+          17,
+          236,
+          237
+        ],
+        "visiblePureBlackPixels": 0
+      },
+      "alphaSha256": "c485baf9ea6e9379a91736970658a404789f83d36c3a9de7d95573621de8c89f",
+      "encoding": "VP8",
+      "reviewNumber": 8
+    },
+    {
+      "sourceBatch": 17,
+      "master": {
+        "file": "art/art-batch-31/masters/portraits/expressions/gemini_neon-smug.png",
+        "bytes": 103206,
+        "sha256": "83017ccfcff6ca58cf829572e9cc2fe6ae66c8330348b84795dfc41ad95c09e5"
+      },
+      "runtime": {
+        "file": "portraits/expressions/gemini_neon-smug.webp",
+        "category": "expressions",
+        "characterId": "gemini_neon",
+        "bytes": 24832,
+        "sha256": "53c032e795f7dedad2d75001c4827715d7d9ea5825d1eb70207c9aafc7644353",
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alphaBounds": [
+          22,
+          18,
+          234,
+          238
+        ],
+        "visiblePureBlackPixels": 0
+      },
+      "alphaSha256": "53e409b5b47b77c43c8fdc5192a89662af3cbc59a3c842cab3145e6819e62e9c",
+      "encoding": "VP8",
+      "reviewNumber": 9
+    },
+    {
+      "sourceBatch": 17,
+      "master": {
+        "file": "art/art-batch-31/masters/portraits/expressions/gemini_neon-speechless.png",
+        "bytes": 102982,
+        "sha256": "522d6c46907d7119da6f669362664a0cee10dbde296aa55523c1fd7f205ada52"
+      },
+      "runtime": {
+        "file": "portraits/expressions/gemini_neon-speechless.webp",
+        "category": "expressions",
+        "characterId": "gemini_neon",
+        "bytes": 24746,
+        "sha256": "1df4b4e6357a5bdfc9b7c1c571752f087a5611074b9c5052260771f8c1a96327",
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "alphaBounds": [
+          21,
+          18,
+          233,
+          238
+        ],
+        "visiblePureBlackPixels": 0
+      },
+      "alphaSha256": "ff4b04be28aa481045f6b97b90c6ba5b2e9937b4ae005309620ed5be096c6a5a",
+      "encoding": "VP8",
+      "reviewNumber": 10
+    },
+    {
+      "sourceBatch": 17,
+      "master": {
+        "file": "art/art-batch-31/masters/chibi/characters/gemini_neon/stand_3q.png",
+        "bytes": 248941,
+        "sha256": "655c77686644ddd21c240f0134f2c5956178d0581a55662a15c1ddb67548c70e"
+      },
+      "runtime": {
+        "file": "chibi/characters/gemini_neon/stand_3q.webp",
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "bytes": 39732,
+        "sha256": "2accab413f055e1ffef7ce812be0878aabe13a21d5fb07836a1a1c8c0c61ef24",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "alphaBounds": [
+          73,
+          81,
+          403,
+          481
+        ],
+        "visiblePureBlackPixels": 0
+      },
+      "alphaSha256": "0ccc49293430fa75ed2608faceaf2c955d66910380ad7073fa39c9ea6daa4442",
+      "encoding": "VP8",
+      "reviewNumber": 11
+    },
+    {
+      "sourceBatch": 17,
+      "master": {
+        "file": "art/art-batch-31/masters/chibi/characters/gemini_neon/walk_3q.png",
+        "bytes": 245143,
+        "sha256": "18bfd1b38b92484770fccfd17aa311115270d821c104c11cba53f36c94b0b661"
+      },
+      "runtime": {
+        "file": "chibi/characters/gemini_neon/walk_3q.webp",
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "bytes": 38714,
+        "sha256": "154f2848e0f041d3725fbc58023c911d6abdb32d7f87d56bcb812689d52e82e4",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "alphaBounds": [
+          41,
+          81,
+          372,
+          481
+        ],
+        "visiblePureBlackPixels": 0
+      },
+      "alphaSha256": "e92f6e0e488a6d45a082dac280cf11f092e73e91422495380874b4330d21756a",
+      "encoding": "VP8",
+      "reviewNumber": 12
+    },
+    {
+      "sourceBatch": 17,
+      "master": {
+        "file": "art/art-batch-31/masters/chibi/characters/gemini_neon/work_front.png",
+        "bytes": 246306,
+        "sha256": "6b5ebc0846db6185fb8d13e253185c864097b243cd584ae9b24dc205d88a46b2"
+      },
+      "runtime": {
+        "file": "chibi/characters/gemini_neon/work_front.webp",
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "bytes": 38902,
+        "sha256": "0f901fcd4c91a4643e3e7f470ae1f271db64c7c7fe15f4ea4e2e24ad006f821f",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "alphaBounds": [
+          77,
+          87,
+          389,
+          481
+        ],
+        "visiblePureBlackPixels": 0
+      },
+      "alphaSha256": "40ecfc03ec0ddcb045c178875f635ea729fbf58c784a28873b717f3101ebe042",
+      "encoding": "VP8",
+      "reviewNumber": 13
+    },
+    {
+      "sourceBatch": 17,
+      "master": {
+        "file": "art/art-batch-31/masters/chibi/characters/gemini_neon/rest_3q.png",
+        "bytes": 241642,
+        "sha256": "902a80fc9897c96251c91b90674e385e51c59e2ce47ff9b967c5061f52a84bf4"
+      },
+      "runtime": {
+        "file": "chibi/characters/gemini_neon/rest_3q.webp",
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "bytes": 36932,
+        "sha256": "078a6acb50123939a95fa1cda160e709863595bbb4dc6aa00fd8d09cc2f1564d",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "alphaBounds": [
+          74,
+          106,
+          420,
+          473
+        ],
+        "visiblePureBlackPixels": 0
+      },
+      "alphaSha256": "54eb1f7fd78e1f26850948c1f1821f36617c52a56657c7aea32edb6b807d59fb",
+      "encoding": "VP8",
+      "reviewNumber": 14
+    },
+    {
+      "sourceBatch": 17,
+      "master": {
+        "file": "art/art-batch-31/masters/chibi/characters/gemini_neon/back_3q.png",
+        "bytes": 216041,
+        "sha256": "663123628ad0e525a5ad8396dedf68cbce248865c5c2860e12b27af5f5e4c225"
+      },
+      "runtime": {
+        "file": "chibi/characters/gemini_neon/back_3q.webp",
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "bytes": 33014,
+        "sha256": "2cba0710630240227f715a9981dbf43fb797026332fc0c79814d8ab800732de4",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "alphaBounds": [
+          136,
+          81,
+          449,
+          481
+        ],
+        "visiblePureBlackPixels": 0
+      },
+      "alphaSha256": "52de1ace34e3dc44d669bea7fbeef5304215a8b98eaa2ef65ee98996f4baee4e",
+      "encoding": "VP8",
+      "reviewNumber": 15
+    },
+    {
+      "sourceBatch": 23,
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini_neon/walk_b_3q.png",
+        "bytes": 212105,
+        "sha256": "649c828e7a7d3616c4d577674306729dc890d6f4a423392adf447c0febedef03"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini_neon/walk_b_3q.webp",
+        "bytes": 33518,
+        "sha256": "e7dc8c94f9bf28ac05d26e0680bf3c2b9d2a8b2ee1572f22756589db6e26186d",
+        "id": "chibi-ext/gemini_neon/walk_b_3q",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "pose": "walk_b_3q",
+        "anchors": {
+          "headTop": [
+            217,
+            81
+          ],
+          "faceCenter": [
+            299,
+            238
+          ],
+          "emoteLeft": [
+            105,
+            133
+          ],
+          "emoteRight": [
+            329,
+            133
+          ],
+          "propHand": [
+            303,
+            304
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          52,
+          81,
+          359,
+          481
+        ]
+      },
+      "alphaSha256": "1f1981e72687674211d136eb09b72ac539b4a051b2d3abf9a6de7ab7d7e30e24",
+      "encoding": "VP8",
+      "reviewNumber": 16
+    },
+    {
+      "sourceBatch": 23,
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini_neon/work_b_front.png",
+        "bytes": 240230,
+        "sha256": "8a71371881802f280dcb669a76bb779b2d825276d358b9f0e9b3eddb57619617"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini_neon/work_b_front.webp",
+        "bytes": 33850,
+        "sha256": "0bdc1dbb28502e542d63f38558ea6835d322276de44777a0afb41239433fc0e9",
+        "id": "chibi-ext/gemini_neon/work_b_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "pose": "work_b_front",
+        "anchors": {
+          "headTop": [
+            221,
+            87
+          ],
+          "faceCenter": [
+            270,
+            274
+          ],
+          "emoteLeft": [
+            105,
+            139
+          ],
+          "emoteRight": [
+            337,
+            139
+          ],
+          "propHand": [
+            306,
+            326
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          62,
+          87,
+          386,
+          481
+        ]
+      },
+      "alphaSha256": "a00668338ebf2ea7cc57f024a341481440eaad794050164fcae995c36a60cc79",
+      "encoding": "VP8",
+      "reviewNumber": 17
+    },
+    {
+      "sourceBatch": 23,
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini_neon/work_sip_front.png",
+        "bytes": 238272,
+        "sha256": "c9cc6840db378372417f186aba98672b389a5a448da1e0a2909c8106440dd795"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini_neon/work_sip_front.webp",
+        "bytes": 33718,
+        "sha256": "f766e349e06db5aa9723ba7d495e0c9351da2da51d838ca31e144a49e9fbefbe",
+        "id": "chibi-ext/gemini_neon/work_sip_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "pose": "work_sip_front",
+        "anchors": {
+          "headTop": [
+            222,
+            88
+          ],
+          "faceCenter": [
+            268,
+            268
+          ],
+          "emoteLeft": [
+            107,
+            140
+          ],
+          "emoteRight": [
+            337,
+            140
+          ],
+          "propHand": [
+            300,
+            320
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          62,
+          88,
+          387,
+          481
+        ]
+      },
+      "alphaSha256": "ef5ebd61c03fb255fc28a06cc7bda016d7e0fd661a5938f2da9310348fc2c3fa",
+      "encoding": "VP8",
+      "reviewNumber": 18
+    },
+    {
+      "sourceBatch": 23,
+      "master": {
+        "file": "art/art-batch-23/masters/chibi-ext/gemini_neon/react_front.png",
+        "bytes": 229626,
+        "sha256": "d2bb9192f5f1e38551f3b6e3ae636d16f9a3e788e84f19d369767b37a54304ad"
+      },
+      "runtime": {
+        "file": "ui5/chibi-ext/gemini_neon/react_front.webp",
+        "bytes": 33356,
+        "sha256": "0928307c4ed123281f62c330080b704e25316e4d8e887b58d38d3d1bf5f463e6",
+        "id": "chibi-ext/gemini_neon/react_front",
+        "batch": 23,
+        "category": "chibi-ext",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "pose": "react_front",
+        "anchors": {
+          "headTop": [
+            243,
+            79
+          ],
+          "faceCenter": [
+            300,
+            216
+          ],
+          "emoteLeft": [
+            122,
+            131
+          ],
+          "emoteRight": [
+            364,
+            131
+          ],
+          "propHand": [
+            388,
+            234
+          ],
+          "deskClipY": 370
+        },
+        "wave": "23b",
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          82,
+          79,
+          411,
+          445
+        ]
+      },
+      "alphaSha256": "58063336856c4e3fa660b2ebb855485cb634e1fad06936c781cae70d17091bbe",
+      "encoding": "VP8",
+      "reviewNumber": 19
+    },
+    {
+      "sourceBatch": 22,
+      "master": {
+        "file": "art/art-batch-22/masters/face-patches/gemini_neon/blink_closed.png",
+        "bytes": 46149,
+        "sha256": "6b8694212ccfe4b8d6738350c1cf82ae949cb13fbc25b4a50aded4834e342a2b"
+      },
+      "runtime": {
+        "file": "ui5/face-patches/gemini_neon/blink_closed.webp",
+        "bytes": 7392,
+        "sha256": "88645db0b5c1000539ef38165b35c02738fce3858c22fa9fca09da40cf0b9a36",
+        "id": "face-patches/gemini_neon/blink_closed",
+        "batch": 22,
+        "category": "face-patch",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "tier": "base",
+        "expression": "blink_closed",
+        "faceRectPct": [
+          38.151041666666664,
+          7.12890625,
+          28.645833333333332,
+          21.484375
+        ],
+        "faceRectPx": [
+          293,
+          73,
+          220,
+          220
+        ],
+        "bustCropPct": [
+          52.473958,
+          21.989643,
+          3.223846
+        ],
+        "anchors": {
+          "eyes": [
+            [
+              379.0,
+              173.0
+            ],
+            [
+              427.0,
+              163.0
+            ]
+          ],
+          "mouth": [
+            409,
+            197
+          ]
+        },
+        "portrait": "portraits/base/gemini_neon.webp",
+        "width": 220,
+        "height": 220,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          22,
+          32,
+          198,
+          193
+        ]
+      },
+      "alphaSha256": "580f5659f4c0efc66ede65101d455e9e29e94aca3b54019135f70dc13b5133e7",
+      "encoding": "VP8",
+      "reviewNumber": 20
+    },
+    {
+      "sourceBatch": 22,
+      "master": {
+        "file": "art/art-batch-22/masters/face-patches/gemini_neon/mouth_open.png",
+        "bytes": 48572,
+        "sha256": "62e0713fba5a4565fdf8aba23f11143ce532b1f2717f5ecb29184766683057ac"
+      },
+      "runtime": {
+        "file": "ui5/face-patches/gemini_neon/mouth_open.webp",
+        "bytes": 7392,
+        "sha256": "a50d31147a56b50e42c6f4b98a479cf333cba6cc851af09607dec32f17fccb27",
+        "id": "face-patches/gemini_neon/mouth_open",
+        "batch": 22,
+        "category": "face-patch",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "tier": "base",
+        "expression": "mouth_open",
+        "faceRectPct": [
+          38.151041666666664,
+          7.12890625,
+          28.645833333333332,
+          21.484375
+        ],
+        "faceRectPx": [
+          293,
+          73,
+          220,
+          220
+        ],
+        "bustCropPct": [
+          52.473958,
+          21.989643,
+          3.223846
+        ],
+        "anchors": {
+          "eyes": [
+            [
+              379.0,
+              173.0
+            ],
+            [
+              427.0,
+              163.0
+            ]
+          ],
+          "mouth": [
+            409,
+            197
+          ]
+        },
+        "portrait": "portraits/base/gemini_neon.webp",
+        "width": 220,
+        "height": 220,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          22,
+          32,
+          198,
+          193
+        ]
+      },
+      "alphaSha256": "580f5659f4c0efc66ede65101d455e9e29e94aca3b54019135f70dc13b5133e7",
+      "encoding": "VP8",
+      "reviewNumber": 21
+    },
+    {
+      "sourceBatch": 22,
+      "master": {
+        "file": "art/art-batch-22/masters/face-patches/gemini_neon/smug.png",
+        "bytes": 46922,
+        "sha256": "c4467b48aa4957db454a4780fa0560eb5a99c6603566002ccf21759fc3bfa167"
+      },
+      "runtime": {
+        "file": "ui5/face-patches/gemini_neon/smug.webp",
+        "bytes": 7312,
+        "sha256": "5c60f0ce1ac5f4112f2ce9b3b36b7d5106fd1f697bc1c52ceb258f98125f6263",
+        "id": "face-patches/gemini_neon/smug",
+        "batch": 22,
+        "category": "face-patch",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "tier": "base",
+        "expression": "smug",
+        "faceRectPct": [
+          38.151041666666664,
+          7.12890625,
+          28.645833333333332,
+          21.484375
+        ],
+        "faceRectPx": [
+          293,
+          73,
+          220,
+          220
+        ],
+        "bustCropPct": [
+          52.473958,
+          21.989643,
+          3.223846
+        ],
+        "anchors": {
+          "eyes": [
+            [
+              379.0,
+              173.0
+            ],
+            [
+              427.0,
+              163.0
+            ]
+          ],
+          "mouth": [
+            409,
+            197
+          ]
+        },
+        "portrait": "portraits/base/gemini_neon.webp",
+        "width": 220,
+        "height": 220,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          22,
+          32,
+          198,
+          193
+        ]
+      },
+      "alphaSha256": "580f5659f4c0efc66ede65101d455e9e29e94aca3b54019135f70dc13b5133e7",
+      "encoding": "VP8",
+      "reviewNumber": 22
+    },
+    {
+      "sourceBatch": 22,
+      "master": {
+        "file": "art/art-batch-22/masters/face-patches/gemini_neon/flustered.png",
+        "bytes": 48978,
+        "sha256": "32ffc6ca85cca3879db4a9a8879452df2b489e6a2acc59b4980b3cd16a52b280"
+      },
+      "runtime": {
+        "file": "ui5/face-patches/gemini_neon/flustered.webp",
+        "bytes": 7370,
+        "sha256": "4052ec9e12c6550d8b4179fce80a08c3bb3445e2bb6e2f3f8a82973a51f61833",
+        "id": "face-patches/gemini_neon/flustered",
+        "batch": 22,
+        "category": "face-patch",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "tier": "base",
+        "expression": "flustered",
+        "faceRectPct": [
+          38.151041666666664,
+          7.12890625,
+          28.645833333333332,
+          21.484375
+        ],
+        "faceRectPx": [
+          293,
+          73,
+          220,
+          220
+        ],
+        "bustCropPct": [
+          52.473958,
+          21.989643,
+          3.223846
+        ],
+        "anchors": {
+          "eyes": [
+            [
+              379.0,
+              173.0
+            ],
+            [
+              427.0,
+              163.0
+            ]
+          ],
+          "mouth": [
+            409,
+            197
+          ]
+        },
+        "portrait": "portraits/base/gemini_neon.webp",
+        "width": 220,
+        "height": 220,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          22,
+          32,
+          198,
+          193
+        ]
+      },
+      "alphaSha256": "580f5659f4c0efc66ede65101d455e9e29e94aca3b54019135f70dc13b5133e7",
+      "encoding": "VP8",
+      "reviewNumber": 23
+    },
+    {
+      "sourceBatch": 22,
+      "master": {
+        "file": "art/art-batch-22/masters/face-patches/gemini_neon/focused.png",
+        "bytes": 47145,
+        "sha256": "91ad838fb6e9b73f8e09171c49e2612e483db330e9768bfc07478a8a79ea365f"
+      },
+      "runtime": {
+        "file": "ui5/face-patches/gemini_neon/focused.webp",
+        "bytes": 7366,
+        "sha256": "c6547c075209c40197745af6f9d530c5d9601585c4a19867ff6251540e7a8f61",
+        "id": "face-patches/gemini_neon/focused",
+        "batch": 22,
+        "category": "face-patch",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "tier": "base",
+        "expression": "focused",
+        "faceRectPct": [
+          38.151041666666664,
+          7.12890625,
+          28.645833333333332,
+          21.484375
+        ],
+        "faceRectPx": [
+          293,
+          73,
+          220,
+          220
+        ],
+        "bustCropPct": [
+          52.473958,
+          21.989643,
+          3.223846
+        ],
+        "anchors": {
+          "eyes": [
+            [
+              379.0,
+              173.0
+            ],
+            [
+              427.0,
+              163.0
+            ]
+          ],
+          "mouth": [
+            409,
+            197
+          ]
+        },
+        "portrait": "portraits/base/gemini_neon.webp",
+        "width": 220,
+        "height": 220,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          22,
+          32,
+          198,
+          193
+        ]
+      },
+      "alphaSha256": "580f5659f4c0efc66ede65101d455e9e29e94aca3b54019135f70dc13b5133e7",
+      "encoding": "VP8",
+      "reviewNumber": 24
+    },
+    {
+      "sourceBatch": 22,
+      "master": {
+        "file": "art/art-batch-22/masters/face-patches/gemini_neon/speechless.png",
+        "bytes": 47785,
+        "sha256": "1e1ea65e9cf0ce51e6c037548d433bbe5cca5d69d519aa80378a68c123234fe4"
+      },
+      "runtime": {
+        "file": "ui5/face-patches/gemini_neon/speechless.webp",
+        "bytes": 7294,
+        "sha256": "0c635ed51f879feedf6cbaa9c9141475b6969043a2d40960f763f871ced547b0",
+        "id": "face-patches/gemini_neon/speechless",
+        "batch": 22,
+        "category": "face-patch",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "tier": "base",
+        "expression": "speechless",
+        "faceRectPct": [
+          38.151041666666664,
+          7.12890625,
+          28.645833333333332,
+          21.484375
+        ],
+        "faceRectPx": [
+          293,
+          73,
+          220,
+          220
+        ],
+        "bustCropPct": [
+          52.473958,
+          21.989643,
+          3.223846
+        ],
+        "anchors": {
+          "eyes": [
+            [
+              379.0,
+              173.0
+            ],
+            [
+              427.0,
+              163.0
+            ]
+          ],
+          "mouth": [
+            409,
+            197
+          ]
+        },
+        "portrait": "portraits/base/gemini_neon.webp",
+        "width": 220,
+        "height": 220,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          22,
+          32,
+          198,
+          193
+        ]
+      },
+      "alphaSha256": "580f5659f4c0efc66ede65101d455e9e29e94aca3b54019135f70dc13b5133e7",
+      "encoding": "VP8",
+      "reviewNumber": 25
+    },
+    {
+      "sourceBatch": 22,
+      "master": {
+        "file": "art/art-batch-22/masters/face-patches/gemini_neon/sparkle.png",
+        "bytes": 49174,
+        "sha256": "c1873709f991f4c134b626a83b11568a2648c7acbb0d6ef846c95a8a27223e33"
+      },
+      "runtime": {
+        "file": "ui5/face-patches/gemini_neon/sparkle.webp",
+        "bytes": 7436,
+        "sha256": "f2f8a88fca731ad6d35df3cdc9a960d0ed0ae47b721da2af682ba370b7aa16db",
+        "id": "face-patches/gemini_neon/sparkle",
+        "batch": 22,
+        "category": "face-patch",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "tier": "base",
+        "expression": "sparkle",
+        "faceRectPct": [
+          38.151041666666664,
+          7.12890625,
+          28.645833333333332,
+          21.484375
+        ],
+        "faceRectPx": [
+          293,
+          73,
+          220,
+          220
+        ],
+        "bustCropPct": [
+          52.473958,
+          21.989643,
+          3.223846
+        ],
+        "anchors": {
+          "eyes": [
+            [
+              379.0,
+              173.0
+            ],
+            [
+              427.0,
+              163.0
+            ]
+          ],
+          "mouth": [
+            409,
+            197
+          ]
+        },
+        "portrait": "portraits/base/gemini_neon.webp",
+        "width": 220,
+        "height": 220,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          22,
+          32,
+          198,
+          193
+        ]
+      },
+      "alphaSha256": "580f5659f4c0efc66ede65101d455e9e29e94aca3b54019135f70dc13b5133e7",
+      "encoding": "VP8",
+      "reviewNumber": 26
+    },
+    {
+      "sourceBatch": 22,
+      "master": {
+        "file": "art/art-batch-22/masters/face-patches/gemini_neon_flagship/blink_closed.png",
+        "bytes": 51952,
+        "sha256": "71aa5bfe466d0fab2f3d69e598c6473760cff497cdcadbd9ec4067f0c17f1226"
+      },
+      "runtime": {
+        "file": "ui5/face-patches/gemini_neon_flagship/blink_closed.webp",
+        "bytes": 7496,
+        "sha256": "4d7f7a3d05ef8382ae8cc69efc546ae41e6fdb4124df27de8157742841fb1051",
+        "id": "face-patches/gemini_neon_flagship/blink_closed",
+        "batch": 22,
+        "category": "face-patch",
+        "rigId": "gemini_neon_flagship",
+        "characterId": "gemini_neon",
+        "tier": "flagship",
+        "expression": "blink_closed",
+        "faceRectPct": [
+          39.453125,
+          6.640625,
+          28.645833333333332,
+          21.484375
+        ],
+        "faceRectPx": [
+          303,
+          68,
+          220,
+          220
+        ],
+        "bustCropPct": [
+          53.776042,
+          21.304397,
+          3.372302
+        ],
+        "anchors": {
+          "eyes": [
+            [
+              390.0,
+              168.0
+            ],
+            [
+              436.0,
+              159.0
+            ]
+          ],
+          "mouth": [
+            419,
+            191
+          ]
+        },
+        "portrait": "portraits/flagship/gemini_neon.webp",
+        "width": 220,
+        "height": 220,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          22,
+          32,
+          198,
+          193
+        ]
+      },
+      "alphaSha256": "3f5066ea0cd4bfdec7eb34b7cb86215f44e1dfe12b717d636293f8d36b2efb89",
+      "encoding": "VP8",
+      "reviewNumber": 27
+    },
+    {
+      "sourceBatch": 22,
+      "master": {
+        "file": "art/art-batch-22/masters/face-patches/gemini_neon_flagship/mouth_open.png",
+        "bytes": 54184,
+        "sha256": "f6438996c6f410212e804ec44f7ae5916770dee8516584a3a1ec8270e094363a"
+      },
+      "runtime": {
+        "file": "ui5/face-patches/gemini_neon_flagship/mouth_open.webp",
+        "bytes": 7464,
+        "sha256": "e81be438841acba31ce775017540c327fd8a4b7435dddb67d8cc3163baf70cca",
+        "id": "face-patches/gemini_neon_flagship/mouth_open",
+        "batch": 22,
+        "category": "face-patch",
+        "rigId": "gemini_neon_flagship",
+        "characterId": "gemini_neon",
+        "tier": "flagship",
+        "expression": "mouth_open",
+        "faceRectPct": [
+          39.453125,
+          6.640625,
+          28.645833333333332,
+          21.484375
+        ],
+        "faceRectPx": [
+          303,
+          68,
+          220,
+          220
+        ],
+        "bustCropPct": [
+          53.776042,
+          21.304397,
+          3.372302
+        ],
+        "anchors": {
+          "eyes": [
+            [
+              390.0,
+              168.0
+            ],
+            [
+              436.0,
+              159.0
+            ]
+          ],
+          "mouth": [
+            419,
+            191
+          ]
+        },
+        "portrait": "portraits/flagship/gemini_neon.webp",
+        "width": 220,
+        "height": 220,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          22,
+          32,
+          198,
+          193
+        ]
+      },
+      "alphaSha256": "3f5066ea0cd4bfdec7eb34b7cb86215f44e1dfe12b717d636293f8d36b2efb89",
+      "encoding": "VP8",
+      "reviewNumber": 28
+    },
+    {
+      "sourceBatch": 22,
+      "master": {
+        "file": "art/art-batch-22/masters/face-patches/gemini_neon_flagship/smug.png",
+        "bytes": 52657,
+        "sha256": "dfd4bf8130a709f29a222e2475f8568b9848a7bfea7dc1ed50000bfd876cbb51"
+      },
+      "runtime": {
+        "file": "ui5/face-patches/gemini_neon_flagship/smug.webp",
+        "bytes": 7402,
+        "sha256": "3c8c0f7b3580ac7dd24c55e12818707a150346ac5c312082e4d6672c1647b799",
+        "id": "face-patches/gemini_neon_flagship/smug",
+        "batch": 22,
+        "category": "face-patch",
+        "rigId": "gemini_neon_flagship",
+        "characterId": "gemini_neon",
+        "tier": "flagship",
+        "expression": "smug",
+        "faceRectPct": [
+          39.453125,
+          6.640625,
+          28.645833333333332,
+          21.484375
+        ],
+        "faceRectPx": [
+          303,
+          68,
+          220,
+          220
+        ],
+        "bustCropPct": [
+          53.776042,
+          21.304397,
+          3.372302
+        ],
+        "anchors": {
+          "eyes": [
+            [
+              390.0,
+              168.0
+            ],
+            [
+              436.0,
+              159.0
+            ]
+          ],
+          "mouth": [
+            419,
+            191
+          ]
+        },
+        "portrait": "portraits/flagship/gemini_neon.webp",
+        "width": 220,
+        "height": 220,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          22,
+          32,
+          198,
+          193
+        ]
+      },
+      "alphaSha256": "3f5066ea0cd4bfdec7eb34b7cb86215f44e1dfe12b717d636293f8d36b2efb89",
+      "encoding": "VP8",
+      "reviewNumber": 29
+    },
+    {
+      "sourceBatch": 22,
+      "master": {
+        "file": "art/art-batch-22/masters/face-patches/gemini_neon_flagship/flustered.png",
+        "bytes": 54569,
+        "sha256": "03733ededa10e09e8994787cd5f1e3689d089755072025421eaa03fed7a5560a"
+      },
+      "runtime": {
+        "file": "ui5/face-patches/gemini_neon_flagship/flustered.webp",
+        "bytes": 7402,
+        "sha256": "39d2d1fc56b67019b5fdf8e83abcca591162644615d6a0f21a0e1c5ba9f52e06",
+        "id": "face-patches/gemini_neon_flagship/flustered",
+        "batch": 22,
+        "category": "face-patch",
+        "rigId": "gemini_neon_flagship",
+        "characterId": "gemini_neon",
+        "tier": "flagship",
+        "expression": "flustered",
+        "faceRectPct": [
+          39.453125,
+          6.640625,
+          28.645833333333332,
+          21.484375
+        ],
+        "faceRectPx": [
+          303,
+          68,
+          220,
+          220
+        ],
+        "bustCropPct": [
+          53.776042,
+          21.304397,
+          3.372302
+        ],
+        "anchors": {
+          "eyes": [
+            [
+              390.0,
+              168.0
+            ],
+            [
+              436.0,
+              159.0
+            ]
+          ],
+          "mouth": [
+            419,
+            191
+          ]
+        },
+        "portrait": "portraits/flagship/gemini_neon.webp",
+        "width": 220,
+        "height": 220,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          22,
+          32,
+          198,
+          193
+        ]
+      },
+      "alphaSha256": "3f5066ea0cd4bfdec7eb34b7cb86215f44e1dfe12b717d636293f8d36b2efb89",
+      "encoding": "VP8",
+      "reviewNumber": 30
+    },
+    {
+      "sourceBatch": 22,
+      "master": {
+        "file": "art/art-batch-22/masters/face-patches/gemini_neon_flagship/focused.png",
+        "bytes": 52746,
+        "sha256": "89b1c98bb2a4812b32bacfcfc961a04453c71994cca36c9498ca3bfc0f6fa47b"
+      },
+      "runtime": {
+        "file": "ui5/face-patches/gemini_neon_flagship/focused.webp",
+        "bytes": 7444,
+        "sha256": "2331e243b594916735ced4d5a5f79b70c470e3048e1babb1bde4785f70cc17e8",
+        "id": "face-patches/gemini_neon_flagship/focused",
+        "batch": 22,
+        "category": "face-patch",
+        "rigId": "gemini_neon_flagship",
+        "characterId": "gemini_neon",
+        "tier": "flagship",
+        "expression": "focused",
+        "faceRectPct": [
+          39.453125,
+          6.640625,
+          28.645833333333332,
+          21.484375
+        ],
+        "faceRectPx": [
+          303,
+          68,
+          220,
+          220
+        ],
+        "bustCropPct": [
+          53.776042,
+          21.304397,
+          3.372302
+        ],
+        "anchors": {
+          "eyes": [
+            [
+              390.0,
+              168.0
+            ],
+            [
+              436.0,
+              159.0
+            ]
+          ],
+          "mouth": [
+            419,
+            191
+          ]
+        },
+        "portrait": "portraits/flagship/gemini_neon.webp",
+        "width": 220,
+        "height": 220,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          22,
+          32,
+          198,
+          193
+        ]
+      },
+      "alphaSha256": "3f5066ea0cd4bfdec7eb34b7cb86215f44e1dfe12b717d636293f8d36b2efb89",
+      "encoding": "VP8",
+      "reviewNumber": 31
+    },
+    {
+      "sourceBatch": 22,
+      "master": {
+        "file": "art/art-batch-22/masters/face-patches/gemini_neon_flagship/speechless.png",
+        "bytes": 53373,
+        "sha256": "91e744506a6d4b39c3320dfd8bf49b97198addf94868e3aa144aeac416e9259e"
+      },
+      "runtime": {
+        "file": "ui5/face-patches/gemini_neon_flagship/speechless.webp",
+        "bytes": 7468,
+        "sha256": "deffa63138ea7b4d86080fb343b9ab0d3f44f17ba951e2656519035fb2a80846",
+        "id": "face-patches/gemini_neon_flagship/speechless",
+        "batch": 22,
+        "category": "face-patch",
+        "rigId": "gemini_neon_flagship",
+        "characterId": "gemini_neon",
+        "tier": "flagship",
+        "expression": "speechless",
+        "faceRectPct": [
+          39.453125,
+          6.640625,
+          28.645833333333332,
+          21.484375
+        ],
+        "faceRectPx": [
+          303,
+          68,
+          220,
+          220
+        ],
+        "bustCropPct": [
+          53.776042,
+          21.304397,
+          3.372302
+        ],
+        "anchors": {
+          "eyes": [
+            [
+              390.0,
+              168.0
+            ],
+            [
+              436.0,
+              159.0
+            ]
+          ],
+          "mouth": [
+            419,
+            191
+          ]
+        },
+        "portrait": "portraits/flagship/gemini_neon.webp",
+        "width": 220,
+        "height": 220,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          22,
+          32,
+          198,
+          193
+        ]
+      },
+      "alphaSha256": "3f5066ea0cd4bfdec7eb34b7cb86215f44e1dfe12b717d636293f8d36b2efb89",
+      "encoding": "VP8",
+      "reviewNumber": 32
+    },
+    {
+      "sourceBatch": 22,
+      "master": {
+        "file": "art/art-batch-22/masters/face-patches/gemini_neon_flagship/sparkle.png",
+        "bytes": 54754,
+        "sha256": "8dd8f92a0736d2feaaaf2754509dffb291d563d1dfff65f0a2d1e43487c54e23"
+      },
+      "runtime": {
+        "file": "ui5/face-patches/gemini_neon_flagship/sparkle.webp",
+        "bytes": 7422,
+        "sha256": "36fc48f33bf4b6b5f8e43360abeab7f20dfa3aa5dae51fe81f89b4769a5bd6c2",
+        "id": "face-patches/gemini_neon_flagship/sparkle",
+        "batch": 22,
+        "category": "face-patch",
+        "rigId": "gemini_neon_flagship",
+        "characterId": "gemini_neon",
+        "tier": "flagship",
+        "expression": "sparkle",
+        "faceRectPct": [
+          39.453125,
+          6.640625,
+          28.645833333333332,
+          21.484375
+        ],
+        "faceRectPx": [
+          303,
+          68,
+          220,
+          220
+        ],
+        "bustCropPct": [
+          53.776042,
+          21.304397,
+          3.372302
+        ],
+        "anchors": {
+          "eyes": [
+            [
+              390.0,
+              168.0
+            ],
+            [
+              436.0,
+              159.0
+            ]
+          ],
+          "mouth": [
+            419,
+            191
+          ]
+        },
+        "portrait": "portraits/flagship/gemini_neon.webp",
+        "width": 220,
+        "height": 220,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          22,
+          32,
+          198,
+          193
+        ]
+      },
+      "alphaSha256": "3f5066ea0cd4bfdec7eb34b7cb86215f44e1dfe12b717d636293f8d36b2efb89",
+      "encoding": "VP8",
+      "reviewNumber": 33
+    },
+    {
+      "sourceBatch": 26,
+      "master": {
+        "file": "art/art-batch-26/masters/outfits/career_pro/gemini_neon/portrait.png",
+        "bytes": 755723,
+        "sha256": "e28100bffdbae15c2b84f01f543ab52a89da539ea8f4d8f77d80f3bec7e7e4ab"
+      },
+      "runtime": {
+        "file": "ui5/outfits/career_pro/gemini_neon/portrait.webp",
+        "bytes": 121480,
+        "sha256": "1c89f950b187501b2914c9643e3d426dd07a889433c3cc8b10c8df4fe83df600",
+        "id": "outfits/career_pro/gemini_neon/portrait",
+        "batch": 26,
+        "category": "portrait",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_career_pro",
+        "series": "career_pro",
+        "anchors": {
+          "faceCenter": [
+            414,
+            188
+          ]
+        },
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          104,
+          44,
+          664,
+          1016
+        ]
+      },
+      "alphaSha256": "6aea2185c159594780a8b6bf5912d4956d293ce0c77242d9e1f967d524c75596",
+      "encoding": "VP8",
+      "reviewNumber": 34
+    },
+    {
+      "sourceBatch": 26,
+      "master": {
+        "file": "art/art-batch-26/masters/outfits/career_pro/gemini_neon/avatar.png",
+        "bytes": 98205,
+        "sha256": "3ff198d0c6da7cfd1e34dfcced45fc6676bfa1a2857e79d33a67aed78e609ad9"
+      },
+      "runtime": {
+        "file": "ui5/outfits/career_pro/gemini_neon/avatar.webp",
+        "bytes": 21716,
+        "sha256": "1da715efb391f099d91db80786765b7012c5764660355dfb2200d4ad4fc944fb",
+        "id": "outfits/career_pro/gemini_neon/avatar",
+        "batch": 26,
+        "category": "avatar",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_career_pro",
+        "series": "career_pro",
+        "anchors": {
+          "faceCenter": [
+            128,
+            128
+          ]
+        },
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          4,
+          20,
+          216,
+          252
+        ]
+      },
+      "alphaSha256": "83991fc1ca687bb2bc6defaa85f429cf9edeca17a68c821a8d4146b2318708e5",
+      "encoding": "VP8",
+      "reviewNumber": 35
+    },
+    {
+      "sourceBatch": 26,
+      "master": {
+        "file": "art/art-batch-26/masters/outfits/career_pro/gemini_neon/topper.png",
+        "bytes": 14613,
+        "sha256": "5614fd074c984ba598c676f63438f368ce98e57ea080b17248618596c9d1320a"
+      },
+      "runtime": {
+        "file": "ui5/outfits/career_pro/gemini_neon/topper.webp",
+        "bytes": 4794,
+        "sha256": "667e41822e61b40777b315cda23a56b92d6a1cce702122f650d5b9df78e1e4f2",
+        "id": "outfits/career_pro/gemini_neon/topper",
+        "batch": 26,
+        "category": "topper",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_career_pro",
+        "series": "career_pro",
+        "anchors": {
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          18,
+          8,
+          109,
+          108
+        ]
+      },
+      "alphaSha256": "a4880715e61477d513849b00fa834ef14f563afebc175c15e492fda03f029b71",
+      "encoding": "VP8",
+      "reviewNumber": 36
+    },
+    {
+      "sourceBatch": 26,
+      "master": {
+        "file": "art/art-batch-26/masters/outfits/career_pro/chibi/gemini_neon/stand_3q.png",
+        "bytes": 251284,
+        "sha256": "d7dc36eebca715bd7419d510c8cb5c56790434d10bb5efe2ad7524a98563fb9e"
+      },
+      "runtime": {
+        "file": "ui5/outfits/career_pro/chibi/gemini_neon/stand_3q.webp",
+        "bytes": 35856,
+        "sha256": "c7e30de2029dd75c6340b97ec071d826be1e93799e02c5f168fc9cf89899bbeb",
+        "id": "outfits/career_pro/chibi/gemini_neon/stand_3q",
+        "batch": 26,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_career_pro",
+        "series": "career_pro",
+        "pose": "stand_3q",
+        "anchors": {
+          "headTop": [
+            220,
+            81
+          ],
+          "faceCenter": [
+            302,
+            238
+          ],
+          "emoteLeft": [
+            102,
+            133
+          ],
+          "emoteRight": [
+            338,
+            133
+          ],
+          "propHand": [
+            210,
+            368
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          64,
+          81,
+          400,
+          481
+        ]
+      },
+      "alphaSha256": "c2143247a035109b7542355dcdfbe2f5bb9006d605910f4dc69716048c726296",
+      "encoding": "VP8",
+      "reviewNumber": 37
+    },
+    {
+      "sourceBatch": 26,
+      "master": {
+        "file": "art/art-batch-26/masters/outfits/career_pro/chibi/gemini_neon/walk_3q.png",
+        "bytes": 246766,
+        "sha256": "2795391276c89067aa93ac05cd6bc02106141a2f76e29722e6635312eec9cb22"
+      },
+      "runtime": {
+        "file": "ui5/outfits/career_pro/chibi/gemini_neon/walk_3q.webp",
+        "bytes": 35964,
+        "sha256": "5b30f6bca4f20d3c93879fac91aa726ca2def5c96b5a6f4887fbe6928666b93b",
+        "id": "outfits/career_pro/chibi/gemini_neon/walk_3q",
+        "batch": 26,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_career_pro",
+        "series": "career_pro",
+        "pose": "walk_3q",
+        "anchors": {
+          "headTop": [
+            202,
+            81
+          ],
+          "faceCenter": [
+            288,
+            240
+          ],
+          "emoteLeft": [
+            78,
+            133
+          ],
+          "emoteRight": [
+            326,
+            133
+          ],
+          "propHand": [
+            332,
+            316
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          24,
+          81,
+          362,
+          481
+        ]
+      },
+      "alphaSha256": "b6af4ef9ac5adf4a26ee47c133d00f7ac92aec37b22b1898c77231d45ab045e6",
+      "encoding": "VP8",
+      "reviewNumber": 38
+    },
+    {
+      "sourceBatch": 26,
+      "master": {
+        "file": "art/art-batch-26/masters/outfits/career_pro/chibi/gemini_neon/work_front.png",
+        "bytes": 239271,
+        "sha256": "9ae7f2e24e8e7e116d5df4018e26a9d46bf728ca69334e3b9012c96c3b6cb1ed"
+      },
+      "runtime": {
+        "file": "ui5/outfits/career_pro/chibi/gemini_neon/work_front.webp",
+        "bytes": 35956,
+        "sha256": "6662d7a9b642de4419932547f4cd0f25a22e10f12f4df324ee4694ccc4640cc3",
+        "id": "outfits/career_pro/chibi/gemini_neon/work_front",
+        "batch": 26,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_career_pro",
+        "series": "career_pro",
+        "pose": "work_front",
+        "anchors": {
+          "headTop": [
+            219,
+            89
+          ],
+          "faceCenter": [
+            272,
+            254
+          ],
+          "emoteLeft": [
+            102,
+            141
+          ],
+          "emoteRight": [
+            336,
+            141
+          ],
+          "propHand": [
+            296,
+            332
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          65,
+          89,
+          374,
+          481
+        ]
+      },
+      "alphaSha256": "571a477803530e8603fb81aa8dedbeed37cbd8f00276713b7361abcf1ee12335",
+      "encoding": "VP8",
+      "reviewNumber": 39
+    },
+    {
+      "sourceBatch": 26,
+      "master": {
+        "file": "art/art-batch-26/masters/outfits/career_pro/chibi/gemini_neon/rest_3q.png",
+        "bytes": 257397,
+        "sha256": "a67d7b66acce85ef04dd7c3d9b8928c35b532861b750984bb187053488f2aeea"
+      },
+      "runtime": {
+        "file": "ui5/outfits/career_pro/chibi/gemini_neon/rest_3q.webp",
+        "bytes": 35792,
+        "sha256": "01341be1c8ddbd2d830e3dec8c45e8369340202e0887ba8be7da9ae8f1e36095",
+        "id": "outfits/career_pro/chibi/gemini_neon/rest_3q",
+        "batch": 26,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_career_pro",
+        "series": "career_pro",
+        "pose": "rest_3q",
+        "anchors": {
+          "headTop": [
+            209,
+            89
+          ],
+          "faceCenter": [
+            294,
+            258
+          ],
+          "emoteLeft": [
+            85,
+            141
+          ],
+          "emoteRight": [
+            333,
+            141
+          ],
+          "propHand": [
+            330,
+            344
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          49,
+          89,
+          398,
+          481
+        ]
+      },
+      "alphaSha256": "72aaa6ebd2c739e22287d99a499c8a6d4d4a95ec9a4521846e23da00127c88b8",
+      "encoding": "VP8",
+      "reviewNumber": 40
+    },
+    {
+      "sourceBatch": 26,
+      "master": {
+        "file": "art/art-batch-26/masters/outfits/career_pro/chibi/gemini_neon/back_3q.png",
+        "bytes": 210191,
+        "sha256": "a3e411fe2de5cd1f909de29fc9cacc5db6a1714886fdd542dd832eb102e91bc1"
+      },
+      "runtime": {
+        "file": "ui5/outfits/career_pro/chibi/gemini_neon/back_3q.webp",
+        "bytes": 35168,
+        "sha256": "6fc37c2ea5d3740b5bd56ac17bb9f25da39ac41f746b5aa972c2096ea1c7e088",
+        "id": "outfits/career_pro/chibi/gemini_neon/back_3q",
+        "batch": 26,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_career_pro",
+        "series": "career_pro",
+        "pose": "back_3q",
+        "anchors": {
+          "headTop": [
+            289,
+            81
+          ],
+          "faceCenter": [
+            286,
+            238
+          ],
+          "emoteLeft": [
+            175,
+            133
+          ],
+          "emoteRight": [
+            403,
+            133
+          ],
+          "propHand": [
+            310,
+            360
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          142,
+          81,
+          445,
+          481
+        ]
+      },
+      "alphaSha256": "8df18c031cb878cab91b1490cd537dc0c84bb3c3ccfc93adc8ffaa0cf30665bc",
+      "encoding": "VP8",
+      "reviewNumber": 41
+    },
+    {
+      "sourceBatch": 26,
+      "master": {
+        "file": "art/art-batch-26/masters/outfits/career_agi/gemini_neon/portrait.png",
+        "bytes": 1017993,
+        "sha256": "7c9d3683ffc822e931b6260d8f4470c83c54f54c10a098940e211eb41a75e663"
+      },
+      "runtime": {
+        "file": "ui5/outfits/career_agi/gemini_neon/portrait.webp",
+        "bytes": 123858,
+        "sha256": "a2c6a555136e879dcab29fd61740e18a61901c0edd4637a4946c097e2b3996d7",
+        "id": "outfits/career_agi/gemini_neon/portrait",
+        "batch": 26,
+        "category": "portrait",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_career_agi",
+        "series": "career_agi",
+        "anchors": {
+          "faceCenter": [
+            414,
+            208
+          ]
+        },
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          26,
+          44,
+          741,
+          1016
+        ]
+      },
+      "alphaSha256": "7ac614e0da94862a2e3a18485f18b1b505870ef011874c33b4844bc4235c341f",
+      "encoding": "VP8",
+      "reviewNumber": 42
+    },
+    {
+      "sourceBatch": 26,
+      "master": {
+        "file": "art/art-batch-26/masters/outfits/career_agi/gemini_neon/avatar.png",
+        "bytes": 102943,
+        "sha256": "5b3b2f8f87200b016a2a1eff3996e23324becabe282cc033d3d4a2c6b5707693"
+      },
+      "runtime": {
+        "file": "ui5/outfits/career_agi/gemini_neon/avatar.webp",
+        "bytes": 21828,
+        "sha256": "72f5deb7d1349ec904556c78e87add11332df9e00872f507b0a0f80d3edca3f7",
+        "id": "outfits/career_agi/gemini_neon/avatar",
+        "batch": 26,
+        "category": "avatar",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_career_agi",
+        "series": "career_agi",
+        "anchors": {
+          "faceCenter": [
+            128,
+            128
+          ]
+        },
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          4,
+          15,
+          223,
+          252
+        ]
+      },
+      "alphaSha256": "f0ec52dc77c32b774f814128000a074747f9d51562b90afe4664530779d8bede",
+      "encoding": "VP8",
+      "reviewNumber": 43
+    },
+    {
+      "sourceBatch": 26,
+      "master": {
+        "file": "art/art-batch-26/masters/outfits/career_agi/gemini_neon/topper.png",
+        "bytes": 12899,
+        "sha256": "426f7527cebec6e4e451650a078826117e2cd74ff0302b7d5676bdd3ffec8899"
+      },
+      "runtime": {
+        "file": "ui5/outfits/career_agi/gemini_neon/topper.webp",
+        "bytes": 4854,
+        "sha256": "e1cdcf4aae440449145224fb7f908644737b15c0f3d607e8442956f5b808f48d",
+        "id": "outfits/career_agi/gemini_neon/topper",
+        "batch": 26,
+        "category": "topper",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_career_agi",
+        "series": "career_agi",
+        "anchors": {
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          6,
+          20,
+          122,
+          108
+        ]
+      },
+      "alphaSha256": "2f1670b76b737481b3776e37c159f477ee423a58b090a02f35af80460e60ae65",
+      "encoding": "VP8",
+      "reviewNumber": 44
+    },
+    {
+      "sourceBatch": 26,
+      "master": {
+        "file": "art/art-batch-26/masters/outfits/career_agi/chibi/gemini_neon/stand_3q.png",
+        "bytes": 271139,
+        "sha256": "abc8b499added4746c9999e35652b4729c31e14e99693c79c20ca0f53b376fe4"
+      },
+      "runtime": {
+        "file": "ui5/outfits/career_agi/chibi/gemini_neon/stand_3q.webp",
+        "bytes": 35718,
+        "sha256": "993f0a9b4abd11d172020ac2bd3da1509c822e1db8d6c20f543cb527a8fcfc0d",
+        "id": "outfits/career_agi/chibi/gemini_neon/stand_3q",
+        "batch": 26,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_career_agi",
+        "series": "career_agi",
+        "pose": "stand_3q",
+        "anchors": {
+          "headTop": [
+            225,
+            81
+          ],
+          "faceCenter": [
+            316,
+            244
+          ],
+          "emoteLeft": [
+            98,
+            133
+          ],
+          "emoteRight": [
+            352,
+            133
+          ],
+          "propHand": [
+            222,
+            370
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          50,
+          81,
+          420,
+          481
+        ]
+      },
+      "alphaSha256": "f7ece0197dcd917a1926bf91a0c048fddee624d0cfb1ae5945536f44db10406a",
+      "encoding": "VP8",
+      "reviewNumber": 45
+    },
+    {
+      "sourceBatch": 26,
+      "master": {
+        "file": "art/art-batch-26/masters/outfits/career_agi/chibi/gemini_neon/walk_3q.png",
+        "bytes": 274892,
+        "sha256": "4ba677392f66989de975ee70e14734a92f710b4d311d37726d60b9b10f9c9137"
+      },
+      "runtime": {
+        "file": "ui5/outfits/career_agi/chibi/gemini_neon/walk_3q.webp",
+        "bytes": 35700,
+        "sha256": "cb417fccbee69e4f7b1299e2a388cbc2009fb5ca4e032eecaa69f6ff1a03b751",
+        "id": "outfits/career_agi/chibi/gemini_neon/walk_3q",
+        "batch": 26,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_career_agi",
+        "series": "career_agi",
+        "pose": "walk_3q",
+        "anchors": {
+          "headTop": [
+            195,
+            81
+          ],
+          "faceCenter": [
+            292,
+            250
+          ],
+          "emoteLeft": [
+            63,
+            133
+          ],
+          "emoteRight": [
+            327,
+            133
+          ],
+          "propHand": [
+            338,
+            320
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          17,
+          81,
+          365,
+          481
+        ]
+      },
+      "alphaSha256": "1d1b52afcdb67319c351625e7c78c92fff5623a3edd9c2bcda3bc3113ba52aeb",
+      "encoding": "VP8",
+      "reviewNumber": 46
+    },
+    {
+      "sourceBatch": 26,
+      "master": {
+        "file": "art/art-batch-26/masters/outfits/career_agi/chibi/gemini_neon/work_front.png",
+        "bytes": 262266,
+        "sha256": "8bcf4d798073f22e268ca213b822a5a7b18eb839f819cf99395bd048902840e3"
+      },
+      "runtime": {
+        "file": "ui5/outfits/career_agi/chibi/gemini_neon/work_front.webp",
+        "bytes": 35860,
+        "sha256": "57f5db23c25acf0e445a4ca66066fc1c6d24447d2ae4e757393c7697f5721ceb",
+        "id": "outfits/career_agi/chibi/gemini_neon/work_front",
+        "batch": 26,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_career_agi",
+        "series": "career_agi",
+        "pose": "work_front",
+        "anchors": {
+          "headTop": [
+            223,
+            89
+          ],
+          "faceCenter": [
+            272,
+            256
+          ],
+          "emoteLeft": [
+            101,
+            141
+          ],
+          "emoteRight": [
+            345,
+            141
+          ],
+          "propHand": [
+            292,
+            320
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          57,
+          89,
+          385,
+          481
+        ]
+      },
+      "alphaSha256": "b15344519995cf5cc6d5382d0edcc8a61e05c3ce034034b7f821ce911db51c9f",
+      "encoding": "VP8",
+      "reviewNumber": 47
+    },
+    {
+      "sourceBatch": 26,
+      "master": {
+        "file": "art/art-batch-26/masters/outfits/career_agi/chibi/gemini_neon/rest_3q.png",
+        "bytes": 276342,
+        "sha256": "e372dbe717667c2b9a006f742ac99ae576163866da0c2c087a7e9f05715e1756"
+      },
+      "runtime": {
+        "file": "ui5/outfits/career_agi/chibi/gemini_neon/rest_3q.webp",
+        "bytes": 35752,
+        "sha256": "3bb37e0747af15fc5b74402621a78f40add079d2a380ea991163c282bc65fd64",
+        "id": "outfits/career_agi/chibi/gemini_neon/rest_3q",
+        "batch": 26,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_career_agi",
+        "series": "career_agi",
+        "pose": "rest_3q",
+        "anchors": {
+          "headTop": [
+            211,
+            89
+          ],
+          "faceCenter": [
+            296,
+            258
+          ],
+          "emoteLeft": [
+            83,
+            141
+          ],
+          "emoteRight": [
+            339,
+            141
+          ],
+          "propHand": [
+            328,
+            324
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          39,
+          89,
+          409,
+          481
+        ]
+      },
+      "alphaSha256": "8bb7d60ba0e7cf46acd72f8d83552d2b05a5448a63435ffcca8ef19a5aeaca2d",
+      "encoding": "VP8",
+      "reviewNumber": 48
+    },
+    {
+      "sourceBatch": 26,
+      "master": {
+        "file": "art/art-batch-26/masters/outfits/career_agi/chibi/gemini_neon/back_3q.png",
+        "bytes": 231649,
+        "sha256": "1fc001e682a23551e264f56678444c0684dc253b4b3d5ed57a3b12a81c76b81c"
+      },
+      "runtime": {
+        "file": "ui5/outfits/career_agi/chibi/gemini_neon/back_3q.webp",
+        "bytes": 35946,
+        "sha256": "9fd336e54612670b714b29f25446375c22367c08db7030bbc36cb2048115963e",
+        "id": "outfits/career_agi/chibi/gemini_neon/back_3q",
+        "batch": 26,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_career_agi",
+        "series": "career_agi",
+        "pose": "back_3q",
+        "anchors": {
+          "headTop": [
+            298,
+            81
+          ],
+          "faceCenter": [
+            280,
+            232
+          ],
+          "emoteLeft": [
+            195,
+            133
+          ],
+          "emoteRight": [
+            401,
+            133
+          ],
+          "propHand": [
+            322,
+            352
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          137,
+          81,
+          447,
+          481
+        ]
+      },
+      "alphaSha256": "422d906fc378dbc72a83d9a2f74fa0ab3bd3a56d706d91beeabb5da13e12cc21",
+      "encoding": "VP8",
+      "reviewNumber": 49
+    },
+    {
+      "sourceBatch": 27,
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/gemini_neon/portrait.png",
+        "bytes": 969203,
+        "sha256": "c6fb646ee158504924e1b09d13df339fc8e01f26bf76453f87597e9a8247fab2"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/gemini_neon/portrait.webp",
+        "bytes": 123046,
+        "sha256": "11d99624630b618d1f7a1a42016b1fe557349ddfa2b0417bea0db165019b3a3b",
+        "id": "outfits/season_summer/gemini_neon/portrait",
+        "batch": 27,
+        "category": "portrait",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_season_summer",
+        "series": "season_summer",
+        "anchors": {
+          "faceCenter": [
+            428,
+            212
+          ]
+        },
+        "width": 768,
+        "height": 1024,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          40,
+          44,
+          728,
+          1016
+        ]
+      },
+      "alphaSha256": "ca3898399eddfd7d6254382042c149ee484820c0fae57d97d3fede30c2449e7a",
+      "encoding": "VP8",
+      "reviewNumber": 50
+    },
+    {
+      "sourceBatch": 27,
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/gemini_neon/avatar.png",
+        "bytes": 102655,
+        "sha256": "d1b3ab1cc6829be0529e62e0f06cb1d0b8b9d5743ff52ebf77970fca34ee9760"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/gemini_neon/avatar.webp",
+        "bytes": 21980,
+        "sha256": "0caf5aba6940f4884b1dc355c0d79eee2f4f84e47dc66f357b7aa9cf869ed2a3",
+        "id": "outfits/season_summer/gemini_neon/avatar",
+        "batch": 27,
+        "category": "avatar",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_season_summer",
+        "series": "season_summer",
+        "anchors": {
+          "faceCenter": [
+            128,
+            128
+          ]
+        },
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          4,
+          17,
+          218,
+          252
+        ]
+      },
+      "alphaSha256": "60f5c08bb25843dce1ca755bc24dabea411d60c1c6d9566333765faa20449f0f",
+      "encoding": "VP8",
+      "reviewNumber": 51
+    },
+    {
+      "sourceBatch": 27,
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/gemini_neon/topper.png",
+        "bytes": 19468,
+        "sha256": "16f46883655c08e195cc8a112be37441984f4d040ed47bde3b94e5e9022ecd7a"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/gemini_neon/topper.webp",
+        "bytes": 4854,
+        "sha256": "d4219215aaf825dfe0e305e4ab06addf66475dcbe9b2e9e4a8a26cd538163285",
+        "id": "outfits/season_summer/gemini_neon/topper",
+        "batch": 27,
+        "category": "topper",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_season_summer",
+        "series": "season_summer",
+        "anchors": {
+          "topperAnchorPx": [
+            64,
+            108
+          ]
+        },
+        "width": 128,
+        "height": 128,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          6,
+          17,
+          122,
+          108
+        ]
+      },
+      "alphaSha256": "48bdcc99b09caabb9e6dd4447cd8bd6b27b6aca465688350da666b8a02fa3950",
+      "encoding": "VP8",
+      "reviewNumber": 52
+    },
+    {
+      "sourceBatch": 27,
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/chibi/gemini_neon/stand_3q.png",
+        "bytes": 254214,
+        "sha256": "44a5dce0a1b547c3809812ab1f94d2d8e1ade20cd62a77e2deeaad0c18e9ea5c"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/chibi/gemini_neon/stand_3q.webp",
+        "bytes": 35974,
+        "sha256": "2f4c394cdd44781e7ebff6707ccf9f8b5fcd179fa3c9e305fe51c442332f18b9",
+        "id": "outfits/season_summer/chibi/gemini_neon/stand_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_season_summer",
+        "series": "season_summer",
+        "pose": "stand_3q",
+        "anchors": {
+          "headTop": [
+            215,
+            81
+          ],
+          "faceCenter": [
+            300,
+            238
+          ],
+          "emoteLeft": [
+            97,
+            133
+          ],
+          "emoteRight": [
+            333,
+            133
+          ],
+          "propHand": [
+            210,
+            374
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          55,
+          81,
+          397,
+          481
+        ]
+      },
+      "alphaSha256": "13a28b020fe9446445ece3af576a2e47874a3d6850b0a6acd7629755ed136e0f",
+      "encoding": "VP8",
+      "reviewNumber": 53
+    },
+    {
+      "sourceBatch": 27,
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/chibi/gemini_neon/walk_3q.png",
+        "bytes": 267121,
+        "sha256": "7d03c0a65e9c8fec329194d3beec22f8a9225a1317fcd729e293a1c24d353c24"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/chibi/gemini_neon/walk_3q.webp",
+        "bytes": 35910,
+        "sha256": "5d6015f7276c9b689a0a42a60c653444c886a7abc8390fa1c8dbd6ca5bdf7663",
+        "id": "outfits/season_summer/chibi/gemini_neon/walk_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_season_summer",
+        "series": "season_summer",
+        "pose": "walk_3q",
+        "anchors": {
+          "headTop": [
+            204,
+            81
+          ],
+          "faceCenter": [
+            296,
+            240
+          ],
+          "emoteLeft": [
+            79,
+            133
+          ],
+          "emoteRight": [
+            329,
+            133
+          ],
+          "propHand": [
+            342,
+            314
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          24,
+          81,
+          364,
+          481
+        ]
+      },
+      "alphaSha256": "c262cff8ace43636c22f3939e048be30455879e1c72f1e682ca026e2dc993c72",
+      "encoding": "VP8",
+      "reviewNumber": 54
+    },
+    {
+      "sourceBatch": 27,
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/chibi/gemini_neon/work_front.png",
+        "bytes": 270962,
+        "sha256": "25513295009f1843c8011120be3585e86c7accd7c04ecf683118893276a938aa"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/chibi/gemini_neon/work_front.webp",
+        "bytes": 35766,
+        "sha256": "3fbea8ee85a4d80ebff7aab511ed7090c6bbf5fde3c9a9f30c6320474d2725b5",
+        "id": "outfits/season_summer/chibi/gemini_neon/work_front",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_season_summer",
+        "series": "season_summer",
+        "pose": "work_front",
+        "anchors": {
+          "headTop": [
+            226,
+            89
+          ],
+          "faceCenter": [
+            280,
+            264
+          ],
+          "emoteLeft": [
+            104,
+            141
+          ],
+          "emoteRight": [
+            348,
+            141
+          ],
+          "propHand": [
+            298,
+            324
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          60,
+          89,
+          396,
+          481
+        ]
+      },
+      "alphaSha256": "503ec2232c829eb543a767416ba0db019aa249f52e96bd859695c95a5732736d",
+      "encoding": "VP8",
+      "reviewNumber": 55
+    },
+    {
+      "sourceBatch": 27,
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/chibi/gemini_neon/rest_3q.png",
+        "bytes": 282427,
+        "sha256": "c78b3161a5002f1b3674e45258323f6cbe58a499ffe1746e8ba8e52c304ff1f7"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/chibi/gemini_neon/rest_3q.webp",
+        "bytes": 35778,
+        "sha256": "d7ec8ced7f21bf62c8006156ad55d818f164bbc05d527e03d2a055961872edce",
+        "id": "outfits/season_summer/chibi/gemini_neon/rest_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_season_summer",
+        "series": "season_summer",
+        "pose": "rest_3q",
+        "anchors": {
+          "headTop": [
+            208,
+            89
+          ],
+          "faceCenter": [
+            290,
+            262
+          ],
+          "emoteLeft": [
+            85,
+            141
+          ],
+          "emoteRight": [
+            331,
+            141
+          ],
+          "propHand": [
+            328,
+            356
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          38,
+          89,
+          414,
+          481
+        ]
+      },
+      "alphaSha256": "de87ee527f2a3e73298c706b32f93ce0ab9c0ed1b718c1eb78463388eb454b1f",
+      "encoding": "VP8",
+      "reviewNumber": 56
+    },
+    {
+      "sourceBatch": 27,
+      "master": {
+        "file": "art/art-batch-27/masters/outfits/season_summer/chibi/gemini_neon/back_3q.png",
+        "bytes": 246398,
+        "sha256": "fe753e00a19b35c07c2b43f2e4bf06bca543f43e1b6caefb3eba5c8b0c319552"
+      },
+      "runtime": {
+        "file": "ui5/outfits/season_summer/chibi/gemini_neon/back_3q.webp",
+        "bytes": 35958,
+        "sha256": "648b2116271615662b0fe99e2afaa565cbb178f9aa56500652f212961c5ce507",
+        "id": "outfits/season_summer/chibi/gemini_neon/back_3q",
+        "batch": 27,
+        "category": "chibi",
+        "characterId": "gemini_neon",
+        "rigId": "gemini_neon_season_summer",
+        "series": "season_summer",
+        "pose": "back_3q",
+        "anchors": {
+          "headTop": [
+            294,
+            81
+          ],
+          "faceCenter": [
+            292,
+            240
+          ],
+          "emoteLeft": [
+            181,
+            133
+          ],
+          "emoteRight": [
+            407,
+            133
+          ],
+          "propHand": [
+            326,
+            364
+          ],
+          "deskClipY": 370
+        },
+        "width": 512,
+        "height": 512,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          121,
+          81,
+          451,
+          481
+        ]
+      },
+      "alphaSha256": "c0ea27d8090fdcc1b451b3f43618afa14ac67ec9f81693c2eeb5b6a3f6f44c8b",
+      "encoding": "VP8",
+      "reviewNumber": 57
+    },
+    {
+      "sourceBatch": 30,
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gemini_neon/hair_back.png",
+        "bytes": 117872,
+        "sha256": "94399f4434578c918b89967a6903fb83ecc0eabf54d2357b3089de95269ea21f"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gemini_neon/hair_back.webp",
+        "bytes": 75724,
+        "sha256": "d80fcd73cbd1d112f839d390b11a41cb23951b11581cc2e0371439e222345895",
+        "id": "mesh-rigs/gemini_neon/hair_back",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "hair_back",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "width": 361,
+        "height": 484,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          356,
+          479
+        ]
+      },
+      "alphaSha256": "ecb5f4d95a55168aa452c886ff6a5c14f077dbdd71e6f09a980d966c011bd080",
+      "encoding": "VP8L",
+      "reviewNumber": 58
+    },
+    {
+      "sourceBatch": 30,
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gemini_neon/body_torso.png",
+        "bytes": 312760,
+        "sha256": "1a8919b7a08f1aac4a68354c6ea81e8f2d7167478726d0b3508538e389cd07d2"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gemini_neon/body_torso.webp",
+        "bytes": 91814,
+        "sha256": "ec7ee8f5251d62c908177821692c7fa0a36aba150bf32cc3582dabbd38aeef71",
+        "id": "mesh-rigs/gemini_neon/body_torso",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "body_torso",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "width": 484,
+        "height": 816,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          479,
+          811
+        ]
+      },
+      "alphaSha256": "2d12379d69d96614fceaa2f3e3b1707f44abe05c2de2e48f419a562a4b41ef63",
+      "encoding": "VP8",
+      "reviewNumber": 59
+    },
+    {
+      "sourceBatch": 30,
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gemini_neon/prop_accent.png",
+        "bytes": 37020,
+        "sha256": "46b004b2f9a447beb0a2e25eb115209bd462e04f944374717999e8cd45f2c005"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gemini_neon/prop_accent.webp",
+        "bytes": 28878,
+        "sha256": "b0e58e1e40c2cc24c9efa6fa836e427b42783b24515c9809a1af4f5aa369d771",
+        "id": "mesh-rigs/gemini_neon/prop_accent",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "prop_accent",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "width": 282,
+        "height": 389,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          90,
+          5,
+          277,
+          109
+        ]
+      },
+      "alphaSha256": "408aa6427a96a89d05a41e9685e317d019795684596cdb1724a1f158175746d9",
+      "encoding": "VP8L",
+      "reviewNumber": 60
+    },
+    {
+      "sourceBatch": 30,
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gemini_neon/head_face.png",
+        "bytes": 17689,
+        "sha256": "fde4a0957d22f9b2822f74cb1e163b13928a8420a82ae06bd250513f7c47bf36"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gemini_neon/head_face.webp",
+        "bytes": 13170,
+        "sha256": "006cb4ce6143bfd157b4d5e23ea57f2f2dc417f3386905a02df939ae751cfcf7",
+        "id": "mesh-rigs/gemini_neon/head_face",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "head_face",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "width": 131,
+        "height": 131,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          126,
+          126
+        ]
+      },
+      "alphaSha256": "a0f0c2cbc4e5061aab4831f1b3174cf20a87cc3de18683691244a24d16a7b350",
+      "encoding": "VP8L",
+      "reviewNumber": 61
+    },
+    {
+      "sourceBatch": 30,
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gemini_neon/eye_iris.png",
+        "bytes": 3153,
+        "sha256": "bc29095e1fc2c4e78c2db70931d1eb9dc110b430cde32aa331c7d315966b7f98"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gemini_neon/eye_iris.webp",
+        "bytes": 2348,
+        "sha256": "99db1709e26ac8c358be9e48216bfeadccea8894e60d2026e2cbc456703c11d5",
+        "id": "mesh-rigs/gemini_neon/eye_iris",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "eye_iris",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "width": 81,
+        "height": 43,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          76,
+          38
+        ]
+      },
+      "alphaSha256": "c95894eae2dc4cace7318e043fbee1b2b10b0dcf0ba1a3c379edf4898e1e2d11",
+      "encoding": "VP8L",
+      "reviewNumber": 62
+    },
+    {
+      "sourceBatch": 30,
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gemini_neon/eyelid_blink.png",
+        "bytes": 3822,
+        "sha256": "3dc735f02b29faaa94ab00aeae4d9844523c97a4b4004df70eb0baec894f3b27"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gemini_neon/eyelid_blink.webp",
+        "bytes": 3110,
+        "sha256": "ebb0c826c4002167366eeb46e202f69fc3eab7e50581340dc74da9b996709392",
+        "id": "mesh-rigs/gemini_neon/eyelid_blink",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "eyelid_blink",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "width": 109,
+        "height": 55,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          104,
+          50
+        ]
+      },
+      "alphaSha256": "bfb710c18e549a113c2527bcf0b3928f991b179642a7c0b3b3e5f6beddcc06e6",
+      "encoding": "VP8L",
+      "reviewNumber": 63
+    },
+    {
+      "sourceBatch": 30,
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gemini_neon/mouth_parts.png",
+        "bytes": 732,
+        "sha256": "c27bcfbd52e61d699ae305c1ed0db17ba0b55ccb658bf6ceb5bf3525686d323b"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gemini_neon/mouth_parts.webp",
+        "bytes": 630,
+        "sha256": "0a0d14fdc5f80ac9e9b75ae7016b9dc98c1f75db0be7047d233b54525aca37a2",
+        "id": "mesh-rigs/gemini_neon/mouth_parts",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "mouth_parts",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "width": 35,
+        "height": 27,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          30,
+          22
+        ]
+      },
+      "alphaSha256": "ac699aa736b76e26f60bcc87641ba91b70046175fcfc98cc8d8a261807fe0e99",
+      "encoding": "VP8L",
+      "reviewNumber": 64
+    },
+    {
+      "sourceBatch": 30,
+      "master": {
+        "file": "art/art-batch-30/masters/mesh-rigs/gemini_neon/hair_front.png",
+        "bytes": 40164,
+        "sha256": "70b39eeabfd3a73da88b89055d434a2788575b81b0126809d63608b61fe15517"
+      },
+      "runtime": {
+        "file": "ui5/mesh-rigs/gemini_neon/hair_front.webp",
+        "bytes": 30926,
+        "sha256": "8f276d1dce0c0145d7b4d7ecdefc932b010de295078fc651a103855fb584f1f4",
+        "id": "mesh-rigs/gemini_neon/hair_front",
+        "batch": 30,
+        "category": "mesh-rig",
+        "layer": "hair_front",
+        "rigId": "gemini_neon",
+        "characterId": "gemini_neon",
+        "width": 174,
+        "height": 197,
+        "mode": "RGBA",
+        "visiblePureBlackPixels": 0,
+        "alphaBounds": [
+          5,
+          5,
+          169,
+          192
+        ]
+      },
+      "alphaSha256": "6f67086a21215fead6d7046a12f48ec5d56b1d5787d7d6c043b9b37d4a1ee566",
+      "encoding": "VP8L",
+      "reviewNumber": 65
+    }
+  ],
+  "warm": {
+    "files": 8,
+    "oldBytes": 426486,
+    "newBytes": 423674,
+    "deltaBytes": -2812
+  },
+  "visiblePureBlackPixels": 0,
+  "premultipliedBlackPixels": 0,
+  "changedAlphaPixels": 0,
+  "separation": {
+    "nativeMasks": 40,
+    "violetMedianRangeDeg": [
+      274,
+      276
+    ],
+    "editedPixels": 1611051,
+    "untouchedPixels": 2389315
+  },
+  "faceOverlay": {
+    "patches": 14,
+    "borderPx": 12,
+    "changedBorderPixels": 0
+  },
+  "meshEnvelope": {
+    "character": {
+      "restOpaquePixels": 206821,
+      "restMissingPixels": 0,
+      "restRgbMAE": 2.2566,
+      "poses": 77,
+      "coveragePixels": 2213211,
+      "exposedPixels": 0,
+      "minimumNeckOverlapPx": 4,
+      "foldedTriangles": 0
+    },
+    "allFour": {
+      "poses": 308,
+      "coveragePixels": 12187791,
+      "exposedPixels": 0,
+      "foldedTriangles": 0,
+      "restMissingPixels": 0
+    }
+  },
+  "reviews": [
+    {
+      "file": "art/art-batch-31/review/gemini-family-lineup.png",
+      "bytes": 10264087,
+      "sha256": "81675a426a7b6b072d0b02a1358cb6f749918f7dffe60ad77302a26dd53677c6"
+    },
+    {
+      "file": "art/art-batch-22/review/camera-18.png",
+      "bytes": 3288809,
+      "sha256": "d5f2983004061ffee8b84000aefb62d55a25d66f4982078f4e2646feb6e2fbf1"
+    },
+    {
+      "file": "art/art-batch-23/review/guide-18.png",
+      "bytes": 875943,
+      "sha256": "bd28f4513d5569eba8fd4494c6273050d5f5b88e6b075c0d2de55942a84cd891"
+    }
+  ]
+}
