@@ -1,0 +1,1436 @@
+{
+  "original": {
+    "scenarios": 20,
+    "summary": {
+      "cash": {
+        "first": 1,
+        "tiedTop": 0,
+        "belowTop": 19
+      },
+      "blind": {
+        "first": 2,
+        "tiedTop": 0,
+        "belowTop": 18
+      },
+      "lean": {
+        "first": 0,
+        "tiedTop": 0,
+        "belowTop": 20
+      },
+      "tech": {
+        "first": 2,
+        "tiedTop": 0,
+        "belowTop": 18
+      },
+      "intel": {
+        "first": 6,
+        "tiedTop": 0,
+        "belowTop": 14
+      },
+      "risk": {
+        "first": 4,
+        "tiedTop": 0,
+        "belowTop": 16
+      },
+      "trust": {
+        "first": 3,
+        "tiedTop": 0,
+        "belowTop": 17
+      },
+      "open": {
+        "first": 2,
+        "tiedTop": 0,
+        "belowTop": 18
+      },
+      "warm": {
+        "first": 0,
+        "tiedTop": 0,
+        "belowTop": 20
+      }
+    },
+    "pairs": [
+      {
+        "left": "cash",
+        "right": "blind",
+        "higher": 5,
+        "lower": 15,
+        "tied": 0,
+        "win": {
+          "key": "train/audit/iron",
+          "deltaCents": 1089698,
+          "rest": 28,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/normal",
+          "deltaCents": -1234472,
+          "rest": 77,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "cash",
+        "right": "lean",
+        "higher": 12,
+        "lower": 8,
+        "tied": 0,
+        "win": {
+          "key": "train/star/normal",
+          "deltaCents": 201832,
+          "rest": 1,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/normal",
+          "deltaCents": -1283733,
+          "rest": 61,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "cash",
+        "right": "tech",
+        "higher": 4,
+        "lower": 16,
+        "tied": 0,
+        "win": {
+          "key": "validation/garage/normal",
+          "deltaCents": 754888,
+          "rest": -2,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/normal",
+          "deltaCents": -1735429,
+          "rest": 86,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "cash",
+        "right": "intel",
+        "higher": 6,
+        "lower": 14,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 455642,
+          "rest": 12,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/iron",
+          "deltaCents": -547239,
+          "rest": 61,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "cash",
+        "right": "risk",
+        "higher": 6,
+        "lower": 14,
+        "tied": 0,
+        "win": {
+          "key": "train/star/normal",
+          "deltaCents": 146417,
+          "rest": 40,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/normal",
+          "deltaCents": -842741,
+          "rest": 42,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "cash",
+        "right": "trust",
+        "higher": 6,
+        "lower": 14,
+        "tied": 0,
+        "win": {
+          "key": "train/audit/normal",
+          "deltaCents": 74252,
+          "rest": 6,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/normal",
+          "deltaCents": -1175929,
+          "rest": 74,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "cash",
+        "right": "open",
+        "higher": 5,
+        "lower": 15,
+        "tied": 0,
+        "win": {
+          "key": "validation/garage/normal",
+          "deltaCents": 870865,
+          "rest": -2,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/normal",
+          "deltaCents": -1021415,
+          "rest": 62,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "cash",
+        "right": "warm",
+        "higher": 20,
+        "lower": 0,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 2975939,
+          "rest": 72,
+          "chapter": 0
+        },
+        "loss": null
+      },
+      {
+        "left": "blind",
+        "right": "lean",
+        "higher": 16,
+        "lower": 4,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/iron",
+          "deltaCents": 695147,
+          "rest": -3,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/normal",
+          "deltaCents": -49261,
+          "rest": -16,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "blind",
+        "right": "tech",
+        "higher": 10,
+        "lower": 10,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/iron",
+          "deltaCents": 159239,
+          "rest": 6,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/normal",
+          "deltaCents": -500957,
+          "rest": 9,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "blind",
+        "right": "intel",
+        "higher": 8,
+        "lower": 12,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 1690114,
+          "rest": -65,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/star/normal",
+          "deltaCents": -698151,
+          "rest": 30,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "blind",
+        "right": "risk",
+        "higher": 13,
+        "lower": 7,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 391731,
+          "rest": -35,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/star/iron",
+          "deltaCents": -197301,
+          "rest": 30,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "blind",
+        "right": "trust",
+        "higher": 13,
+        "lower": 7,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 58543,
+          "rest": -3,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/spectrum/normal",
+          "deltaCents": -137888,
+          "rest": 10,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "blind",
+        "right": "open",
+        "higher": 13,
+        "lower": 6,
+        "tied": 1,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 213057,
+          "rest": -15,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/audit/iron",
+          "deltaCents": -1478983,
+          "rest": -23,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "blind",
+        "right": "warm",
+        "higher": 20,
+        "lower": 0,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 4210411,
+          "rest": -5,
+          "chapter": 0
+        },
+        "loss": null
+      },
+      {
+        "left": "lean",
+        "right": "tech",
+        "higher": 2,
+        "lower": 18,
+        "tied": 0,
+        "win": {
+          "key": "validation/garage/normal",
+          "deltaCents": 249794,
+          "rest": 0,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/normal",
+          "deltaCents": -451696,
+          "rest": 25,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "lean",
+        "right": "intel",
+        "higher": 6,
+        "lower": 14,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 1739375,
+          "rest": -49,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/iron",
+          "deltaCents": -494447,
+          "rest": 42,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "lean",
+        "right": "risk",
+        "higher": 5,
+        "lower": 15,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 440992,
+          "rest": -19,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/iron",
+          "deltaCents": -386526,
+          "rest": 9,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "lean",
+        "right": "trust",
+        "higher": 7,
+        "lower": 13,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 107804,
+          "rest": 13,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/iron",
+          "deltaCents": -585154,
+          "rest": 2,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "lean",
+        "right": "open",
+        "higher": 5,
+        "lower": 15,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 262318,
+          "rest": 1,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/iron",
+          "deltaCents": -491288,
+          "rest": 5,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "lean",
+        "right": "warm",
+        "higher": 20,
+        "lower": 0,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 4259672,
+          "rest": 11,
+          "chapter": 0
+        },
+        "loss": null
+      },
+      {
+        "left": "tech",
+        "right": "intel",
+        "higher": 11,
+        "lower": 9,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 2191071,
+          "rest": -74,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/star/normal",
+          "deltaCents": -212617,
+          "rest": 34,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "tech",
+        "right": "risk",
+        "higher": 11,
+        "lower": 9,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 892688,
+          "rest": -44,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/star/iron",
+          "deltaCents": -351591,
+          "rest": 32,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "tech",
+        "right": "trust",
+        "higher": 12,
+        "lower": 8,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 559500,
+          "rest": -12,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/iron",
+          "deltaCents": -49246,
+          "rest": -7,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "tech",
+        "right": "open",
+        "higher": 14,
+        "lower": 6,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 714014,
+          "rest": -24,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/audit/normal",
+          "deltaCents": -129290,
+          "rest": -36,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "tech",
+        "right": "warm",
+        "higher": 20,
+        "lower": 0,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 4711368,
+          "rest": -14,
+          "chapter": 0
+        },
+        "loss": null
+      },
+      {
+        "left": "intel",
+        "right": "risk",
+        "higher": 12,
+        "lower": 8,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/iron",
+          "deltaCents": 107921,
+          "rest": -33,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/normal",
+          "deltaCents": -1298383,
+          "rest": 30,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "intel",
+        "right": "trust",
+        "higher": 10,
+        "lower": 10,
+        "tied": 0,
+        "win": {
+          "key": "train/star/normal",
+          "deltaCents": 859001,
+          "rest": -60,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/normal",
+          "deltaCents": -1631571,
+          "rest": 62,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "intel",
+        "right": "open",
+        "higher": 12,
+        "lower": 8,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/iron",
+          "deltaCents": 3159,
+          "rest": -37,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/normal",
+          "deltaCents": -1477057,
+          "rest": 50,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "intel",
+        "right": "warm",
+        "higher": 20,
+        "lower": 0,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 2520297,
+          "rest": 60,
+          "chapter": 0
+        },
+        "loss": null
+      },
+      {
+        "left": "risk",
+        "right": "trust",
+        "higher": 10,
+        "lower": 10,
+        "tied": 0,
+        "win": {
+          "key": "train/star/iron",
+          "deltaCents": 765716,
+          "rest": -47,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/normal",
+          "deltaCents": -333188,
+          "rest": 32,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "risk",
+        "right": "open",
+        "higher": 10,
+        "lower": 10,
+        "tied": 0,
+        "win": {
+          "key": "train/star/iron",
+          "deltaCents": 853612,
+          "rest": -35,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/garage/normal",
+          "deltaCents": -178674,
+          "rest": 20,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "risk",
+        "right": "warm",
+        "higher": 20,
+        "lower": 0,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 3818680,
+          "rest": 30,
+          "chapter": 0
+        },
+        "loss": null
+      },
+      {
+        "left": "trust",
+        "right": "open",
+        "higher": 12,
+        "lower": 8,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 154514,
+          "rest": -12,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "train/star/normal",
+          "deltaCents": -54229,
+          "rest": -3,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "trust",
+        "right": "warm",
+        "higher": 20,
+        "lower": 0,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 4151868,
+          "rest": -2,
+          "chapter": 0
+        },
+        "loss": null
+      },
+      {
+        "left": "open",
+        "right": "warm",
+        "higher": 20,
+        "lower": 0,
+        "tied": 0,
+        "win": {
+          "key": "train/garage/normal",
+          "deltaCents": 3997354,
+          "rest": 10,
+          "chapter": 0
+        },
+        "loss": null
+      }
+    ],
+    "reversals": 28
+  },
+  "fresh": {
+    "scenarios": 320,
+    "summary": {
+      "cash": {
+        "first": 15,
+        "tiedTop": 0,
+        "belowTop": 305
+      },
+      "blind": {
+        "first": 40,
+        "tiedTop": 1,
+        "belowTop": 279
+      },
+      "lean": {
+        "first": 17,
+        "tiedTop": 0,
+        "belowTop": 303
+      },
+      "tech": {
+        "first": 56,
+        "tiedTop": 0,
+        "belowTop": 264
+      },
+      "intel": {
+        "first": 56,
+        "tiedTop": 1,
+        "belowTop": 263
+      },
+      "risk": {
+        "first": 47,
+        "tiedTop": 0,
+        "belowTop": 273
+      },
+      "trust": {
+        "first": 64,
+        "tiedTop": 1,
+        "belowTop": 255
+      },
+      "open": {
+        "first": 20,
+        "tiedTop": 1,
+        "belowTop": 299
+      },
+      "warm": {
+        "first": 3,
+        "tiedTop": 0,
+        "belowTop": 317
+      }
+    },
+    "pairs": [
+      {
+        "left": "cash",
+        "right": "blind",
+        "higher": 72,
+        "lower": 248,
+        "tied": 0,
+        "win": {
+          "key": "723101/spectrum/iron",
+          "deltaCents": 38820,
+          "rest": 2,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -821445,
+          "rest": 13,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "cash",
+        "right": "lean",
+        "higher": 116,
+        "lower": 204,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/normal",
+          "deltaCents": 17598,
+          "rest": -1,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/star/normal",
+          "deltaCents": -868667,
+          "rest": 53,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "cash",
+        "right": "tech",
+        "higher": 69,
+        "lower": 251,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/normal",
+          "deltaCents": 258349,
+          "rest": -2,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/iron",
+          "deltaCents": -363737,
+          "rest": 73,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "cash",
+        "right": "intel",
+        "higher": 82,
+        "lower": 238,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/iron",
+          "deltaCents": 59590,
+          "rest": 49,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -158687,
+          "rest": 32,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "cash",
+        "right": "risk",
+        "higher": 78,
+        "lower": 242,
+        "tied": 0,
+        "win": {
+          "key": "723101/spectrum/iron",
+          "deltaCents": 251252,
+          "rest": -7,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -1181311,
+          "rest": 46,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "cash",
+        "right": "trust",
+        "higher": 72,
+        "lower": 248,
+        "tied": 0,
+        "win": {
+          "key": "723101/spectrum/iron",
+          "deltaCents": 205105,
+          "rest": -7,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -1289853,
+          "rest": 31,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "cash",
+        "right": "open",
+        "higher": 85,
+        "lower": 235,
+        "tied": 0,
+        "win": {
+          "key": "723101/audit/normal",
+          "deltaCents": 132370,
+          "rest": 0,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -490707,
+          "rest": 2,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "cash",
+        "right": "warm",
+        "higher": 306,
+        "lower": 14,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/normal",
+          "deltaCents": 2948392,
+          "rest": 74,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/star/normal",
+          "deltaCents": -174721,
+          "rest": 69,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "blind",
+        "right": "lean",
+        "higher": 225,
+        "lower": 95,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/normal",
+          "deltaCents": 839043,
+          "rest": -14,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/spectrum/iron",
+          "deltaCents": -391733,
+          "rest": 42,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "blind",
+        "right": "tech",
+        "higher": 161,
+        "lower": 159,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/normal",
+          "deltaCents": 1079794,
+          "rest": -15,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/audit/normal",
+          "deltaCents": -445580,
+          "rest": 31,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "blind",
+        "right": "intel",
+        "higher": 160,
+        "lower": 153,
+        "tied": 7,
+        "win": {
+          "key": "723101/garage/normal",
+          "deltaCents": 662758,
+          "rest": 19,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/audit/normal",
+          "deltaCents": -422778,
+          "rest": 40,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "blind",
+        "right": "risk",
+        "higher": 175,
+        "lower": 145,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/iron",
+          "deltaCents": 189781,
+          "rest": 25,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -359866,
+          "rest": 33,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "blind",
+        "right": "trust",
+        "higher": 137,
+        "lower": 181,
+        "tied": 2,
+        "win": {
+          "key": "723101/star/normal",
+          "deltaCents": 1191706,
+          "rest": -33,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -468408,
+          "rest": 18,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "blind",
+        "right": "open",
+        "higher": 206,
+        "lower": 100,
+        "tied": 14,
+        "win": {
+          "key": "723101/garage/normal",
+          "deltaCents": 330738,
+          "rest": -11,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/spectrum/normal",
+          "deltaCents": -96620,
+          "rest": 13,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "blind",
+        "right": "warm",
+        "higher": 312,
+        "lower": 8,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/normal",
+          "deltaCents": 3769837,
+          "rest": 61,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723102/spectrum/iron",
+          "deltaCents": -73641,
+          "rest": -50,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "lean",
+        "right": "tech",
+        "higher": 101,
+        "lower": 219,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/normal",
+          "deltaCents": 240751,
+          "rest": -1,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/iron",
+          "deltaCents": -581174,
+          "rest": 44,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "lean",
+        "right": "intel",
+        "higher": 101,
+        "lower": 219,
+        "tied": 0,
+        "win": {
+          "key": "723101/spectrum/iron",
+          "deltaCents": 143463,
+          "rest": -32,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -176285,
+          "rest": 33,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "lean",
+        "right": "risk",
+        "higher": 113,
+        "lower": 207,
+        "tied": 0,
+        "win": {
+          "key": "723101/spectrum/iron",
+          "deltaCents": 604165,
+          "rest": -51,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -1198909,
+          "rest": 47,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "lean",
+        "right": "trust",
+        "higher": 95,
+        "lower": 225,
+        "tied": 0,
+        "win": {
+          "key": "723101/spectrum/iron",
+          "deltaCents": 558018,
+          "rest": -51,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -1307451,
+          "rest": 32,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "lean",
+        "right": "open",
+        "higher": 128,
+        "lower": 192,
+        "tied": 0,
+        "win": {
+          "key": "723101/audit/normal",
+          "deltaCents": 41080,
+          "rest": -18,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -508305,
+          "rest": 3,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "lean",
+        "right": "warm",
+        "higher": 311,
+        "lower": 9,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/normal",
+          "deltaCents": 2930794,
+          "rest": 75,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723106/spectrum/normal",
+          "deltaCents": -120251,
+          "rest": -21,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "tech",
+        "right": "intel",
+        "higher": 164,
+        "lower": 156,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/iron",
+          "deltaCents": 423327,
+          "rest": -24,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -417036,
+          "rest": 34,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "tech",
+        "right": "risk",
+        "higher": 180,
+        "lower": 140,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/iron",
+          "deltaCents": 110106,
+          "rest": 4,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -1439660,
+          "rest": 48,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "tech",
+        "right": "trust",
+        "higher": 150,
+        "lower": 170,
+        "tied": 0,
+        "win": {
+          "key": "723101/star/normal",
+          "deltaCents": 1097083,
+          "rest": -20,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -1548202,
+          "rest": 33,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "tech",
+        "right": "open",
+        "higher": 208,
+        "lower": 112,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/iron",
+          "deltaCents": 249261,
+          "rest": -28,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -749056,
+          "rest": 4,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "tech",
+        "right": "warm",
+        "higher": 312,
+        "lower": 8,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/normal",
+          "deltaCents": 2690043,
+          "rest": 76,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723105/spectrum/normal",
+          "deltaCents": -594372,
+          "rest": -19,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "intel",
+        "right": "risk",
+        "higher": 178,
+        "lower": 142,
+        "tied": 0,
+        "win": {
+          "key": "723101/star/iron",
+          "deltaCents": 261266,
+          "rest": 9,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -1022624,
+          "rest": 14,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "intel",
+        "right": "trust",
+        "higher": 148,
+        "lower": 171,
+        "tied": 1,
+        "win": {
+          "key": "723101/star/normal",
+          "deltaCents": 541489,
+          "rest": -5,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -1131166,
+          "rest": -1,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "intel",
+        "right": "open",
+        "higher": 203,
+        "lower": 115,
+        "tied": 2,
+        "win": {
+          "key": "723101/star/normal",
+          "deltaCents": 478185,
+          "rest": -12,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -332020,
+          "rest": -30,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "intel",
+        "right": "warm",
+        "higher": 311,
+        "lower": 9,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/normal",
+          "deltaCents": 3107079,
+          "rest": 42,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723103/spectrum/normal",
+          "deltaCents": -155249,
+          "rest": -73,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "risk",
+        "right": "trust",
+        "higher": 128,
+        "lower": 192,
+        "tied": 0,
+        "win": {
+          "key": "723101/star/normal",
+          "deltaCents": 813348,
+          "rest": -46,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/garage/normal",
+          "deltaCents": -108542,
+          "rest": -15,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "risk",
+        "right": "open",
+        "higher": 194,
+        "lower": 126,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/normal",
+          "deltaCents": 690604,
+          "rest": -44,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/star/iron",
+          "deltaCents": -16929,
+          "rest": -18,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "risk",
+        "right": "warm",
+        "higher": 313,
+        "lower": 7,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/normal",
+          "deltaCents": 4129703,
+          "rest": 28,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723105/spectrum/normal",
+          "deltaCents": -463961,
+          "rest": -22,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "trust",
+        "right": "open",
+        "higher": 205,
+        "lower": 113,
+        "tied": 2,
+        "win": {
+          "key": "723101/garage/normal",
+          "deltaCents": 799146,
+          "rest": -29,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723101/star/normal",
+          "deltaCents": -63304,
+          "rest": -7,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "trust",
+        "right": "warm",
+        "higher": 313,
+        "lower": 7,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/normal",
+          "deltaCents": 4238245,
+          "rest": 43,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723102/audit/normal",
+          "deltaCents": -296485,
+          "rest": -161,
+          "chapter": 0
+        }
+      },
+      {
+        "left": "open",
+        "right": "warm",
+        "higher": 313,
+        "lower": 7,
+        "tied": 0,
+        "win": {
+          "key": "723101/garage/normal",
+          "deltaCents": 3439099,
+          "rest": 72,
+          "chapter": 0
+        },
+        "loss": {
+          "key": "723106/spectrum/iron",
+          "deltaCents": -34796,
+          "rest": -55,
+          "chapter": 0
+        }
+      }
+    ],
+    "reversals": 36
+  }
+}

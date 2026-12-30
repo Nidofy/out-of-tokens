@@ -1,0 +1,256 @@
+{
+  "engineVersion": "0.20.1",
+  "content": "1ae8d9348115d68469ad3879d52a59af3f5b72bcb2213196424a7dcba77fb830",
+  "reference": "1f447cdcea5a1d9def6791ab5e2a57092bab7093",
+  "archives": {
+    "harness/m7/0201/balance/historical-0191.json": "de8bf37c186cdd55aef1cc2b949591324312378657a431c946daf98816b41113",
+    "harness/m7/0201/balance/city-panel-after.json": "0e410e2ba355b672a11cec87a86469b5cfeafc4b820ed47640abbd6eebca3468",
+    "harness/m7/0200/balance/city-panel-after.json": "cc3b6633a8006eb1ba5e7614e9c5d25533f3b7e1e36adb4b8927bacd5cd8faca",
+    "harness/m7/0200/balance/origins-after.json": "b092b5b530b553ee6185aa742a536965a4a827789154d21f713c0b2571027f8c",
+    "harness/m7/0200/balance/rotation.json": "20ef0c354fc91a706067e82aa76874d9e4c10cffbbb533bfb2a7287697b6e340",
+    "harness/m7/0201/balance/city-after.json": "af2285383f4454d4ce302730f2ef240c831221a81af6113554435f0bec39a329",
+    "harness/m7/0201/balance/origins-after.json": "466376b388245414ddd43b32d8bffd5015b6d3ddc67e249656933c635ebae47f",
+    "harness/m7/0201/balance/rotation-business.json": "501baed940e617386145a84131b6b3755199e31b19af8325a250d2e4a73ded2a",
+    "harness/m7/0201/balance/cast.json": "020dd0b2206a758c0c7a6c9106dc3666f74e77f2a2bfc7dd9c38d3c9614ac305",
+    "harness/m7/0201/balance/solo.json": "b1aada69f958f330fb23d358502d666d314b1ea11ea580f98f8d394340d9abc2",
+    "harness/m7/0201/balance/wardrobe.json": "0ae3d2c50cdd84489059da3c826fe51dda97a6032998aee738ec2c9c94c9132b",
+    "harness/m7/0201/balance/styles.json": "99d4d0dce1c66bee48cae31d7fb2242a69ae7e4c7bfddb283b2eb7436f6ab2d5"
+  },
+  "history": {
+    "0.19.1": {
+      "three": {
+        "windows": 576,
+        "exposures": 66,
+        "zero": 521,
+        "delivered": 852,
+        "failed": 64,
+        "defaultRate": 0.06986899563318777,
+        "noBid": 0,
+        "exposureMean": 0.11458333333333333,
+        "zeroRate": 0.9045138888888888,
+        "chapter2": {
+          "windows": 192,
+          "exposures": 17,
+          "zero": 178,
+          "delivered": 280,
+          "failed": 24,
+          "defaultRate": 0.07894736842105263,
+          "noBid": 0,
+          "exposureMean": 0.08854166666666667,
+          "zeroRate": 0.9270833333333334
+        }
+      },
+      "nine": {
+        "windows": 1728,
+        "exposures": 189,
+        "zero": 1562,
+        "delivered": 2188,
+        "failed": 169,
+        "defaultRate": 0.07170131523122614,
+        "noBid": 0,
+        "exposureMean": 0.109375,
+        "zeroRate": 0.9039351851851852,
+        "chapter2": {
+          "windows": 576,
+          "exposures": 46,
+          "zero": 537,
+          "delivered": 735,
+          "failed": 58,
+          "defaultRate": 0.07313997477931904,
+          "noBid": 0,
+          "exposureMean": 0.0798611111111111,
+          "zeroRate": 0.9322916666666666
+        }
+      },
+      "fixed": {
+        "n": 20,
+        "first": 0,
+        "tied": 0,
+        "win": 0,
+        "loss": 20,
+        "draw": 0
+      }
+    },
+    "0.20.0": {
+      "three": {
+        "windows": 576,
+        "exposures": 1351,
+        "zero": 55,
+        "delivered": 1466,
+        "failed": 1132,
+        "defaultRate": 0.4357197844495766,
+        "noBid": 181,
+        "exposureMean": 2.345486111111111,
+        "zeroRate": 0.0954861111111111,
+        "chapter2": {
+          "windows": 192,
+          "exposures": 412,
+          "zero": 23,
+          "delivered": 414,
+          "failed": 438,
+          "defaultRate": 0.5140845070422535,
+          "noBid": 39,
+          "exposureMean": 2.1458333333333335,
+          "zeroRate": 0.11979166666666667
+        }
+      },
+      "nine": {
+        "windows": 1728,
+        "exposures": 3767,
+        "zero": 176,
+        "delivered": 3750,
+        "failed": 3044,
+        "defaultRate": 0.44804239034442156,
+        "noBid": 442,
+        "exposureMean": 2.1799768518518516,
+        "zeroRate": 0.10185185185185185,
+        "chapter2": {
+          "windows": 576,
+          "exposures": 1071,
+          "zero": 80,
+          "delivered": 1087,
+          "failed": 1121,
+          "defaultRate": 0.5076992753623188,
+          "noBid": 92,
+          "exposureMean": 1.859375,
+          "zeroRate": 0.1388888888888889
+        }
+      },
+      "fixed": {
+        "n": 20,
+        "first": 0,
+        "tied": 0,
+        "win": 0,
+        "loss": 20,
+        "draw": 0
+      },
+      "rotation": {
+        "n": 320,
+        "first": 3,
+        "tied": 0,
+        "win": 12,
+        "loss": 308,
+        "draw": 0
+      }
+    },
+    "0.20.1": {
+      "three": {
+        "windows": 576,
+        "exposures": 1201,
+        "zero": 66,
+        "delivered": 2104,
+        "failed": 557,
+        "defaultRate": 0.20931980458474259,
+        "noBid": 5,
+        "exposureMean": 2.0850694444444446,
+        "zeroRate": 0.11458333333333333,
+        "chapter2": {
+          "windows": 192,
+          "exposures": 328,
+          "zero": 31,
+          "delivered": 662,
+          "failed": 187,
+          "defaultRate": 0.22025912838633688,
+          "noBid": 1,
+          "exposureMean": 1.7083333333333333,
+          "zeroRate": 0.16145833333333334
+        }
+      },
+      "nine": {
+        "windows": 1728,
+        "exposures": 3730,
+        "zero": 194,
+        "delivered": 6221,
+        "failed": 949,
+        "defaultRate": 0.13235704323570432,
+        "noBid": 17,
+        "exposureMean": 2.158564814814815,
+        "zeroRate": 0.11226851851851852,
+        "chapter2": {
+          "windows": 576,
+          "exposures": 974,
+          "zero": 101,
+          "delivered": 2000,
+          "failed": 268,
+          "defaultRate": 0.11816578483245149,
+          "noBid": 1,
+          "exposureMean": 1.6909722222222223,
+          "zeroRate": 0.1753472222222222
+        }
+      },
+      "fixed": {
+        "n": 20,
+        "first": 0,
+        "tied": 0,
+        "win": 0,
+        "loss": 20,
+        "draw": 0
+      },
+      "rotation": {
+        "n": 320,
+        "first": 3,
+        "tied": 0,
+        "win": 14,
+        "loss": 306,
+        "draw": 0
+      }
+    }
+  },
+  "daylight": {
+    "paid": 9012,
+    "mistral": 9012,
+    "llama": 0
+  },
+  "cast": 26,
+  "reversals": 36,
+  "trace": {
+    "trajectories": 1064,
+    "commands": 64150,
+    "digest": "08a0532dbc5c7ea14851ede636cc64a01c142d716f6ccc79f9e230880dca14f7"
+  },
+  "inheritance": {
+    "count": 69,
+    "digest": "69db796a6da7e4814b7f055107f0860f885802232ef078a329a28179f272e885",
+    "continued": "520b2b049f50f8d7146d1fef265f253b7ac00ba58074dec70611d434778de83b",
+    "slowest": {
+      "engine": "webkit",
+      "name": "0.19.0/champions-26",
+      "timeoutMs": 60000,
+      "prepareMs": 18907,
+      "confirmMs": 95
+    }
+  },
+  "throughput": {
+    "engineVersion": "0.20.1",
+    "content": "m7-seasons",
+    "node": "v24.16.0",
+    "os": "win32",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285H",
+    "threads": 1,
+    "first": 721001,
+    "last": 722000,
+    "n": 1000,
+    "policy": "cash",
+    "scenario": "natural",
+    "days": 60,
+    "commands": 832603,
+    "slots": 240000,
+    "bankrupt": 0,
+    "crises": 29,
+    "computeMs": 28144,
+    "wallMs": 28161,
+    "batchesMs": [
+      3286,
+      2893,
+      2826,
+      2791,
+      2808,
+      2795,
+      2734,
+      2678,
+      2652,
+      2678
+    ],
+    "endHashDigest": "ea9efcdbd7a71285200c2b05d0d9efd82e0a5d3c90d2fd5ccaaf974fcd80d488"
+  }
+}

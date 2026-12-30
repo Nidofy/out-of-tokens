@@ -1,0 +1,62 @@
+[
+  {
+    "name": "start.mjs",
+    "url": "http://127.0.0.1:4200/",
+    "checks": [
+      {
+        "file": "index.html",
+        "status": 200,
+        "bytes": 992,
+        "sha256": "7503b106d054d9d2622cadc3ed11acaec114141f6e27e8277a1b3faa6c623245"
+      },
+      {
+        "file": "offline-assets.json",
+        "status": 200,
+        "bytes": 466341,
+        "sha256": "e0b8c8d6f595105a2b0ca207ef27f8087822badf51961a310ba37a1bcc48cf6e"
+      },
+      {
+        "file": "sw.js",
+        "status": 200,
+        "bytes": 116760,
+        "sha256": "8313bf90ff1d49bc4416db502bbde3c50617766796e14f17041928280ba9f353"
+      },
+      {
+        "file": "art/ui5/catalog.json",
+        "status": 200,
+        "bytes": 470109,
+        "sha256": "3573b8ea9501d62af7bf8ee4ff5fe54f9863a8c5f624ee6c420eb02861b6adb3"
+      }
+    ]
+  },
+  {
+    "name": "start.cmd",
+    "url": "http://127.0.0.1:4200/",
+    "checks": [
+      {
+        "file": "index.html",
+        "status": 200,
+        "bytes": 992,
+        "sha256": "7503b106d054d9d2622cadc3ed11acaec114141f6e27e8277a1b3faa6c623245"
+      },
+      {
+        "file": "offline-assets.json",
+        "status": 200,
+        "bytes": 466341,
+        "sha256": "e0b8c8d6f595105a2b0ca207ef27f8087822badf51961a310ba37a1bcc48cf6e"
+      },
+      {
+        "file": "sw.js",
+        "status": 200,
+        "bytes": 116760,
+        "sha256": "8313bf90ff1d49bc4416db502bbde3c50617766796e14f17041928280ba9f353"
+      },
+      {
+        "file": "art/ui5/catalog.json",
+        "status": 200,
+        "bytes": 470109,
+        "sha256": "3573b8ea9501d62af7bf8ee4ff5fe54f9863a8c5f624ee6c420eb02861b6adb3"
+      }
+    ]
+  }
+]

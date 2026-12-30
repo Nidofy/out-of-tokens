@@ -1,0 +1,486 @@
+{
+  "product": "39dbef58c7330eb5a5500a9c9efddaab6d845d51",
+  "engine": "0.20.1",
+  "content": "m7-seasons",
+  "key": "oot-alpha-9e1de7ee1dff",
+  "zipSHA256": "6a6a6c215c1f11c7d7d15ee7076e635a29ce3439b46d3ae84ce934550c1acd02",
+  "zipBytes": 41039925,
+  "webHash": "c46196cc65386a046ff477ee887b8a05cf0e45fa5381d711cc4e2cb6d85545c8",
+  "webFiles": 1424,
+  "entries": 1602,
+  "expandedBytes": 48563336,
+  "budget": {
+    "core": 5980071,
+    "largestWarm": 4449349,
+    "eligibleWarm": 11761215,
+    "full": 46707707,
+    "cached": 1422,
+    "ui5Files": 653,
+    "ui5Bytes": 12023863,
+    "visiblePureBlackPixels": 0
+  },
+  "trace": {
+    "trajectories": 1064,
+    "commands": 64150,
+    "digest": "08a0532dbc5c7ea14851ede636cc64a01c142d716f6ccc79f9e230880dca14f7"
+  },
+  "throughputMs": 28161,
+  "defaultScheduleMs": 23834,
+  "defaultDuringBuildMs": 33301,
+  "hashes": {
+    "vinylByDrop": {
+      "work-7": "d7021be6a6f58fd76e6a1d44c4642ec05343606817d348ccd3222a3e8927dcd1",
+      "no pin": "378957149338c3ba7dd0dc1a5cb8b79161c20fb64b03c4eed6711e5d2ede5758",
+      "work-3": "659a3869bda457c1d611fabeb047001fe0e0de154d82ac759336f4459f1c3e8e"
+    },
+    "wardrobeHash": "996a0c6979400b2e127280dcd8c9c84cad0815f41f648650fc0117cb9d619441",
+    "themeHash": "180f72159f910b84772410230fb1f8792f9eb7e494d046687efe1df79979c366",
+    "hoverHash": "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea"
+  },
+  "dragResults": {
+    "chrome": [
+      [
+        [
+          320,
+          568
+        ],
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "d7021be6a6f58fd76e6a1d44c4642ec05343606817d348ccd3222a3e8927dcd1"
+      ],
+      [
+        [
+          360,
+          640
+        ],
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "d7021be6a6f58fd76e6a1d44c4642ec05343606817d348ccd3222a3e8927dcd1"
+      ],
+      [
+        [
+          390,
+          844
+        ],
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [],
+        "378957149338c3ba7dd0dc1a5cb8b79161c20fb64b03c4eed6711e5d2ede5758"
+      ],
+      [
+        [
+          560,
+          800
+        ],
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "d7021be6a6f58fd76e6a1d44c4642ec05343606817d348ccd3222a3e8927dcd1"
+      ],
+      [
+        [
+          568,
+          320
+        ],
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "d7021be6a6f58fd76e6a1d44c4642ec05343606817d348ccd3222a3e8927dcd1"
+      ],
+      [
+        [
+          667,
+          375
+        ],
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "d7021be6a6f58fd76e6a1d44c4642ec05343606817d348ccd3222a3e8927dcd1"
+      ],
+      [
+        [
+          768,
+          1024
+        ],
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [],
+        "378957149338c3ba7dd0dc1a5cb8b79161c20fb64b03c4eed6711e5d2ede5758"
+      ],
+      [
+        [
+          844,
+          390
+        ],
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-3"
+          }
+        ],
+        "659a3869bda457c1d611fabeb047001fe0e0de154d82ac759336f4459f1c3e8e"
+      ],
+      [
+        [
+          1280,
+          720
+        ],
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [],
+        "378957149338c3ba7dd0dc1a5cb8b79161c20fb64b03c4eed6711e5d2ede5758"
+      ],
+      [
+        null,
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [],
+        "378957149338c3ba7dd0dc1a5cb8b79161c20fb64b03c4eed6711e5d2ede5758"
+      ]
+    ],
+    "msedge": [
+      [
+        [
+          320,
+          568
+        ],
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "d7021be6a6f58fd76e6a1d44c4642ec05343606817d348ccd3222a3e8927dcd1"
+      ],
+      [
+        [
+          360,
+          640
+        ],
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "d7021be6a6f58fd76e6a1d44c4642ec05343606817d348ccd3222a3e8927dcd1"
+      ],
+      [
+        [
+          390,
+          844
+        ],
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [],
+        "378957149338c3ba7dd0dc1a5cb8b79161c20fb64b03c4eed6711e5d2ede5758"
+      ],
+      [
+        [
+          560,
+          800
+        ],
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "d7021be6a6f58fd76e6a1d44c4642ec05343606817d348ccd3222a3e8927dcd1"
+      ],
+      [
+        [
+          568,
+          320
+        ],
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "d7021be6a6f58fd76e6a1d44c4642ec05343606817d348ccd3222a3e8927dcd1"
+      ],
+      [
+        [
+          667,
+          375
+        ],
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-7"
+          }
+        ],
+        "d7021be6a6f58fd76e6a1d44c4642ec05343606817d348ccd3222a3e8927dcd1"
+      ],
+      [
+        [
+          768,
+          1024
+        ],
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [],
+        "378957149338c3ba7dd0dc1a5cb8b79161c20fb64b03c4eed6711e5d2ede5758"
+      ],
+      [
+        [
+          844,
+          390
+        ],
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "bluewhale",
+            "target": "work-3"
+          }
+        ],
+        "659a3869bda457c1d611fabeb047001fe0e0de154d82ac759336f4459f1c3e8e"
+      ],
+      [
+        [
+          1280,
+          720
+        ],
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [],
+        "378957149338c3ba7dd0dc1a5cb8b79161c20fb64b03c4eed6711e5d2ede5758"
+      ],
+      [
+        null,
+        "2fe4c4cf4cf58741eea59b23a222d30b99d08b0a1a48e4a3f548c8662ddff9ea",
+        [],
+        "378957149338c3ba7dd0dc1a5cb8b79161c20fb64b03c4eed6711e5d2ede5758"
+      ]
+    ]
+  },
+  "posters": {
+    "zh": "1509ba2febef00221c8f25d8ebd35caefa46118d9251cdbd72b678a61b0fbeb4",
+    "en": "af1b895a25f7d18627d5af3f905e3ede2e218eb2d8a1b25aa7e3e8e891b68411"
+  },
+  "channels": {
+    "chrome": {
+      "continued": 10,
+      "long": 3,
+      "championsRoutes": [
+        [
+          "0.19.0",
+          "terminal"
+        ],
+        [
+          "0.19.1",
+          "terminal"
+        ],
+        [
+          "0.20.0",
+          "terminal"
+        ],
+        [
+          "0.19.0",
+          "hud"
+        ],
+        [
+          "0.19.1",
+          "terminal"
+        ],
+        [
+          "0.20.0",
+          "terminal"
+        ]
+      ],
+      "minPortrait": 130.625,
+      "minContrast": 8.790880773353823,
+      "browser": "159.0.8154.113",
+      "ui5": 10,
+      "matrix": 90,
+      "ui402": 34,
+      "ui5Requests": 1552,
+      "matrixRequests": 10953,
+      "ui402Requests": 4828,
+      "firstBytes": 10160566,
+      "samples": 15,
+      "reloads": 19,
+      "commands": 76,
+      "settled": 6,
+      "packageRequests": 9709,
+      "importRequests": 17849,
+      "sources": 69,
+      "imports": 138,
+      "live": 14,
+      "failedRequests": 0,
+      "consoleErrors": 0,
+      "cspViolations": 0,
+      "touchExports": 6,
+      "panels": [
+        {
+          "rows": 24,
+          "widths": [
+            390,
+            1280
+          ],
+          "labels": 96,
+          "ribbon": 48,
+          "canvasMin": 3.85,
+          "ribbonMin": 1
+        },
+        {
+          "rows": 156,
+          "widths": [
+            320,
+            360,
+            390,
+            540,
+            541,
+            560,
+            568,
+            667,
+            768,
+            840,
+            841,
+            844,
+            1280
+          ],
+          "labels": 624,
+          "ribbon": 312,
+          "canvasMin": 2.26,
+          "ribbonMin": 1
+        }
+      ]
+    },
+    "msedge": {
+      "continued": 10,
+      "long": 3,
+      "championsRoutes": [
+        [
+          "0.19.0",
+          "terminal"
+        ],
+        [
+          "0.19.1",
+          "terminal"
+        ],
+        [
+          "0.20.0",
+          "terminal"
+        ],
+        [
+          "0.19.0",
+          "hud"
+        ],
+        [
+          "0.19.1",
+          "terminal"
+        ],
+        [
+          "0.20.0",
+          "terminal"
+        ]
+      ],
+      "minPortrait": 130.625,
+      "minContrast": 8.790880773353823,
+      "browser": "159.0.4402.78",
+      "ui5": 10,
+      "matrix": 90,
+      "ui402": 34,
+      "ui5Requests": 1520,
+      "matrixRequests": 10693,
+      "ui402Requests": 4810,
+      "firstBytes": 10397944,
+      "samples": 15,
+      "reloads": 19,
+      "commands": 76,
+      "settled": 6,
+      "packageRequests": 9731,
+      "importRequests": 17855,
+      "sources": 69,
+      "imports": 138,
+      "live": 14,
+      "failedRequests": 0,
+      "consoleErrors": 0,
+      "cspViolations": 0,
+      "touchExports": 6,
+      "panels": [
+        {
+          "rows": 24,
+          "widths": [
+            390,
+            1280
+          ],
+          "labels": 96,
+          "ribbon": 48,
+          "canvasMin": 3.85,
+          "ribbonMin": 1
+        },
+        {
+          "rows": 156,
+          "widths": [
+            320,
+            360,
+            390,
+            540,
+            541,
+            560,
+            568,
+            667,
+            768,
+            840,
+            841,
+            844,
+            1280
+          ],
+          "labels": 624,
+          "ribbon": 312,
+          "canvasMin": 2.26,
+          "ribbonMin": 1
+        }
+      ]
+    }
+  }
+}

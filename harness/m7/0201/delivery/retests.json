@@ -1,0 +1,95 @@
+{
+  "engineering": [
+    {
+      "id": "check-start",
+      "lines": [
+        "× Authenticated route contract serves game and CAS while foreign namespaces fall through 2215ms",
+        "× Host refuses foreign origin, malformed JSON and unsupported methods 2932ms",
+        "× Host unload cancels incomplete request bodies and leaves neighboring routes usable 2175ms",
+        "× real CLI accepts JSON commands and produces the same state as the engine 576ms",
+        "× 0.17.1 · stacked dialog focus, localized city error codes, localOnly last-team reuse, and save encoder fallback 44ms",
+        "Caused by: Error: connect EACCES 127.0.0.1:64120",
+        "AssertionError: expected '0.20.0' to be '0.20.1' // Object.is equality",
+        "AssertionError: expected '9c46ee237bc260a2a365cb17357ccb26b27ae…' to be '2aa7a6357636f125933d70a2f1fc256d6a179…' // Object.is equality",
+        "Test Files  3 failed | 120 passed (123)",
+        "Tests  5 failed | 1129 passed (1134)"
+      ]
+    },
+    {
+      "id": "check1",
+      "lines": [
+        "× Authenticated route contract serves game and CAS while foreign namespaces fall through 5005ms",
+        "× isolates eight closed legacy graphs in deferred assets and binds every byte to the SW key 31ms",
+        "AssertionError: expected [ …(9) ] to have a length of 8 but got 9",
+        "Test Files  2 failed | 121 passed (123)",
+        "Tests  2 failed | 1132 passed (1134)"
+      ]
+    },
+    {
+      "id": "check2",
+      "lines": [
+        "× Authenticated route contract serves game and CAS while foreign namespaces fall through 5004ms",
+        "× Host refuses foreign origin, malformed JSON and unsupported methods 5013ms",
+        "× real CLI accepts commands, reports invalid input, saves, loads and replays 5773ms",
+        "Test Files  2 failed | 121 passed (123)",
+        "Tests  3 failed | 1132 passed (1135)"
+      ]
+    },
+    {
+      "id": "check3",
+      "lines": [
+        "Test Files  123 passed (123)",
+        "Tests  1135 passed (1135)"
+      ]
+    },
+    {
+      "id": "check4",
+      "lines": [
+        "Test Files  123 passed (123)",
+        "Tests  1135 passed (1135)"
+      ]
+    }
+  ],
+  "withdrawn": [
+    {
+      "product": "a56cb45835669f746d614a3c57dddced0431541d",
+      "cacheKey": "oot-alpha-61c755027254",
+      "zip": "c5881526cb3a55e08197a5d710bf97cb0eb2ad2ee101ce540a58306befbc3252",
+      "fix": "Use Studio terminal > Studio map on phones.",
+      "excerpts": {
+        "chrome": [
+          "0.19.0-champions-26 [] [",
+          "locator.click: Timeout 30000ms exceeded.",
+          "- waiting for locator('.hud-place')",
+          "- element is not visible"
+        ],
+        "msedge": [
+          "0.19.0-champions-26 [] [",
+          "locator.click: Timeout 30000ms exceeded.",
+          "- waiting for locator('.hud-place')",
+          "- element is not visible"
+        ]
+      }
+    },
+    {
+      "product": "cb7256a8935670ec9120073c46253bc6ec89a5ce",
+      "cacheKey": "oot-alpha-61c755027254",
+      "zip": "ac5abd5495253a3f47107ecc236b7a863bf162bd66eef001be893a4ec33ba0d7",
+      "fix": "Put both trophy sprites and shelf graphics in a Container. Reject browser warnings on import too.",
+      "excerpts": {
+        "chrome": [
+          "bridge-sun [] [",
+          "'    at Ot (http://127.0.0.1:63431/assets/scene-0sI6hdqu.js:16:45434)\\n' +",
+          "'    at http://127.0.0.1:63431/assets/scene-0sI6hdqu.js:16:51302\\n' +",
+          "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:"
+        ],
+        "msedge": [
+          "bridge-sun [] [",
+          "'    at Ot (http://127.0.0.1:63162/assets/scene-0sI6hdqu.js:16:45434)\\n' +",
+          "'    at http://127.0.0.1:63162/assets/scene-0sI6hdqu.js:16:51302\\n' +",
+          "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:"
+        ]
+      }
+    }
+  ]
+}

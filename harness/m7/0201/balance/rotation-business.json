@@ -1,0 +1,91 @@
+{
+  "engineVersion": "0.20.1",
+  "contentHash": "1ae8d9348115d68469ad3879d52a59af3f5b72bcb2213196424a7dcba77fb830",
+  "rowsHash": "501baed940e617386145a84131b6b3755199e31b19af8325a250d2e4a73ded2a",
+  "scenarios": 320,
+  "byPolicy": {
+    "cash": {
+      "n": 320,
+      "bankrupt": 0,
+      "chapter4": 317,
+      "meanDeltaCents": 6757537.3063,
+      "meanRest": 1520.1125,
+      "meanFulfilled": 0,
+      "meanRelays": 3.4094
+    },
+    "blind": {
+      "n": 320,
+      "bankrupt": 0,
+      "chapter4": 317,
+      "meanDeltaCents": 7267879.9563,
+      "meanRest": 1471.7438,
+      "meanFulfilled": 8.1375,
+      "meanRelays": 2.4125
+    },
+    "lean": {
+      "n": 320,
+      "bankrupt": 0,
+      "chapter4": 318,
+      "meanDeltaCents": 6986236.7,
+      "meanRest": 1483.225,
+      "meanFulfilled": 6.6156,
+      "meanRelays": 3.6625
+    },
+    "tech": {
+      "n": 320,
+      "bankrupt": 0,
+      "chapter4": 318,
+      "meanDeltaCents": 7255083.6375,
+      "meanRest": 1474.2281,
+      "meanFulfilled": 7.3156,
+      "meanRelays": 3.0063
+    },
+    "intel": {
+      "n": 320,
+      "bankrupt": 0,
+      "chapter4": 318,
+      "meanDeltaCents": 7268649.5406,
+      "meanRest": 1467.6375,
+      "meanFulfilled": 8.2344,
+      "meanRelays": 2.3375
+    },
+    "risk": {
+      "n": 320,
+      "bankrupt": 0,
+      "chapter4": 318,
+      "meanDeltaCents": 7207689.0844,
+      "meanRest": 1464.8656,
+      "meanFulfilled": 8.1344,
+      "meanRelays": 2.4594
+    },
+    "trust": {
+      "n": 320,
+      "bankrupt": 0,
+      "chapter4": 317,
+      "meanDeltaCents": 7324151.575,
+      "meanRest": 1472.3063,
+      "meanFulfilled": 8.3406,
+      "meanRelays": 2.3875
+    },
+    "open": {
+      "n": 320,
+      "bankrupt": 0,
+      "chapter4": 317,
+      "meanDeltaCents": 7104694.2156,
+      "meanRest": 1482.3375,
+      "meanFulfilled": 6.2594,
+      "meanRelays": 3.5688
+    },
+    "warm": {
+      "n": 320,
+      "bankrupt": 0,
+      "chapter4": 317,
+      "meanDeltaCents": 4781738.9344,
+      "meanRest": 1546.3125,
+      "meanFulfilled": 8.7375,
+      "meanRelays": 2.0563
+    }
+  },
+  "neverLowerCash": [],
+  "universal": []
+}

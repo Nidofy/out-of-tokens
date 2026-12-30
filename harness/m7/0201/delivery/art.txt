@@ -1,0 +1,19 @@
+Batch 21 25 WebP/PNG pairs, 5 rigs, 851647 bytes
+Batch 22 378 WebP/PNG pairs, 0 rigs, 2561386 bytes
+Batch 23 108 WebP/PNG pairs, 0 rigs, 3296212 bytes
+Batch 24 96 WebP/PNG pairs, 12 rigs, 3788740 bytes
+Batch 25 27 WebP/PNG pairs, 0 rigs, 1011954 bytes
+apps/web/dist {
+  onDemand: 653,
+  addedBytes: 12023863,
+  coreBytes: 5980071,
+  warmPoolBytes: 11761215,
+  largestWarm: 4449349
+}
+apps/dsh/dist/web {
+  onDemand: 653,
+  addedBytes: 12023863,
+  coreBytes: 5980071,
+  warmPoolBytes: 11761215,
+  largestWarm: 4449349
+}

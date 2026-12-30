@@ -1,0 +1,754 @@
+[
+  {
+    "name": "computer",
+    "original": "0185/migration/computer-source.json",
+    "sourceCommands": 222,
+    "source": "0.18.0",
+    "mobile": false,
+    "expected": "513a08c286d7767e4ac479dea937a2737d6dbdefaf587510632ce4395665d8e1",
+    "errors": [],
+    "warnings": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "513a08c286d7767e4ac479dea937a2737d6dbdefaf587510632ce4395665d8e1",
+        "bytes": 183198,
+        "textHash": "625ed429ac69ebd7b45ee7bd11f6d0eaf1f3aef6ad491c0334c21e299b6b4357"
+      },
+      {
+        "id": "manual-2",
+        "digest": "513a08c286d7767e4ac479dea937a2737d6dbdefaf587510632ce4395665d8e1",
+        "bytes": 183198,
+        "textHash": "625ed429ac69ebd7b45ee7bd11f6d0eaf1f3aef6ad491c0334c21e299b6b4357"
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "513a08c286d7767e4ac479dea937a2737d6dbdefaf587510632ce4395665d8e1",
+    "autoEqualsManual": true
+  },
+  {
+    "name": "training",
+    "original": "0185/migration/training-source.json",
+    "sourceCommands": 222,
+    "source": "0.18.0",
+    "mobile": true,
+    "expected": "ac5abd5d0ce86633930985184e2ed553cf96ad89a4e09e461ed8bbe4fd1a982b",
+    "errors": [],
+    "warnings": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "ac5abd5d0ce86633930985184e2ed553cf96ad89a4e09e461ed8bbe4fd1a982b",
+        "bytes": 181304,
+        "textHash": "7edbede80abdae6b55b5e53c741cffeda339366ec6efb7bb693405de17a696f3"
+      },
+      {
+        "id": "manual-2",
+        "digest": "ac5abd5d0ce86633930985184e2ed553cf96ad89a4e09e461ed8bbe4fd1a982b",
+        "bytes": 181304,
+        "textHash": "7edbede80abdae6b55b5e53c741cffeda339366ec6efb7bb693405de17a696f3"
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "ac5abd5d0ce86633930985184e2ed553cf96ad89a4e09e461ed8bbe4fd1a982b",
+    "autoEqualsManual": true
+  },
+  {
+    "name": "review",
+    "original": "0185/migration/review-source.json",
+    "sourceCommands": 217,
+    "source": "0.18.0",
+    "mobile": false,
+    "expected": "2aff0ccae4df73315bac75a44eed4bd273f40278f44d32b766de28fa6ed59305",
+    "errors": [],
+    "warnings": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "2aff0ccae4df73315bac75a44eed4bd273f40278f44d32b766de28fa6ed59305",
+        "bytes": 181169,
+        "textHash": "6f644bed86d5d7161b78a844c4679ae5b1f8f99575f1c0464f3e53763172e1ed"
+      },
+      {
+        "id": "manual-2",
+        "digest": "2aff0ccae4df73315bac75a44eed4bd273f40278f44d32b766de28fa6ed59305",
+        "bytes": 181169,
+        "textHash": "6f644bed86d5d7161b78a844c4679ae5b1f8f99575f1c0464f3e53763172e1ed"
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "2aff0ccae4df73315bac75a44eed4bd273f40278f44d32b766de28fa6ed59305",
+    "autoEqualsManual": true
+  },
+  {
+    "name": "two-upgrades",
+    "original": "0185/migration/two-upgrades-source.json",
+    "sourceCommands": 228,
+    "source": "0.18.0",
+    "mobile": true,
+    "expected": "a6de03f561c3badbe6d282541f21b7cdd181d4b4497a3d8e831fc45b7734e8f5",
+    "errors": [],
+    "warnings": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "a6de03f561c3badbe6d282541f21b7cdd181d4b4497a3d8e831fc45b7734e8f5",
+        "bytes": 181631,
+        "textHash": "23d35dcef4316975ddb84f1f92e25194798cd2b92d5bcf76ed295a557d6d4ec6"
+      },
+      {
+        "id": "manual-2",
+        "digest": "a6de03f561c3badbe6d282541f21b7cdd181d4b4497a3d8e831fc45b7734e8f5",
+        "bytes": 181631,
+        "textHash": "23d35dcef4316975ddb84f1f92e25194798cd2b92d5bcf76ed295a557d6d4ec6"
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "a6de03f561c3badbe6d282541f21b7cdd181d4b4497a3d8e831fc45b7734e8f5",
+    "autoEqualsManual": true
+  },
+  {
+    "name": "0.16.0-advance",
+    "original": "0.16.0/advance",
+    "sourceCommands": 2,
+    "source": "0.16.0",
+    "mobile": false,
+    "expected": "f545414691aa47b3ecefa6d8d62e09c3acbc71f8db2460b2bcf87326f5e475dd",
+    "errors": [],
+    "warnings": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "f545414691aa47b3ecefa6d8d62e09c3acbc71f8db2460b2bcf87326f5e475dd",
+        "bytes": 6375,
+        "textHash": "0eac40d76b55801ddb32e57c8ad1133b3815a59ca5195c4186942168b6189499"
+      },
+      {
+        "id": "manual-2",
+        "digest": "f545414691aa47b3ecefa6d8d62e09c3acbc71f8db2460b2bcf87326f5e475dd",
+        "bytes": 6375,
+        "textHash": "0eac40d76b55801ddb32e57c8ad1133b3815a59ca5195c4186942168b6189499"
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "f545414691aa47b3ecefa6d8d62e09c3acbc71f8db2460b2bcf87326f5e475dd",
+    "autoEqualsManual": true,
+    "steps": [
+      {
+        "slot": 1,
+        "stateHash": "64dab43e2ec3bd928d4696e1f477fb848f89e27ea9fecb8ecc340024eda4cfe8",
+        "commands": 1,
+        "prefixHash": "74787c73a2ce6847a6a9bfd62b9f70cbbec6e06355540e6e2eeb053c007e9a3c"
+      },
+      {
+        "slot": 2,
+        "stateHash": "eac3f3b121ad82d30989baf2c219805fa47c988d7819fa1d0c97ea35e7d4b427",
+        "commands": 2,
+        "prefixHash": "58a7932c96b6f7a05593c27885bfd2614de6831fb015af223f2c114b317c3174"
+      }
+    ]
+  },
+  {
+    "name": "0.16.4-advance",
+    "original": "0.16.4/advance",
+    "sourceCommands": 2,
+    "source": "0.16.4",
+    "mobile": true,
+    "expected": "f545414691aa47b3ecefa6d8d62e09c3acbc71f8db2460b2bcf87326f5e475dd",
+    "errors": [],
+    "warnings": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "f545414691aa47b3ecefa6d8d62e09c3acbc71f8db2460b2bcf87326f5e475dd",
+        "bytes": 6375,
+        "textHash": "cc4001c22e4be6910af9b8d394c35cd8d93c5a623dd2395bdf95bce40550fe13"
+      },
+      {
+        "id": "manual-2",
+        "digest": "f545414691aa47b3ecefa6d8d62e09c3acbc71f8db2460b2bcf87326f5e475dd",
+        "bytes": 6375,
+        "textHash": "cc4001c22e4be6910af9b8d394c35cd8d93c5a623dd2395bdf95bce40550fe13"
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "f545414691aa47b3ecefa6d8d62e09c3acbc71f8db2460b2bcf87326f5e475dd",
+    "autoEqualsManual": true,
+    "steps": [
+      {
+        "slot": 1,
+        "stateHash": "64dab43e2ec3bd928d4696e1f477fb848f89e27ea9fecb8ecc340024eda4cfe8",
+        "commands": 1,
+        "prefixHash": "74787c73a2ce6847a6a9bfd62b9f70cbbec6e06355540e6e2eeb053c007e9a3c"
+      },
+      {
+        "slot": 2,
+        "stateHash": "eac3f3b121ad82d30989baf2c219805fa47c988d7819fa1d0c97ea35e7d4b427",
+        "commands": 2,
+        "prefixHash": "58a7932c96b6f7a05593c27885bfd2614de6831fb015af223f2c114b317c3174"
+      }
+    ]
+  },
+  {
+    "name": "source-0.17.1.json",
+    "original": "source-0.17.1.json",
+    "sourceCommands": 3,
+    "source": "0.17.1",
+    "mobile": false,
+    "expected": "09e7228099d352b040e52dc14ddca568f860daf459e81cab6828068616ef85eb",
+    "errors": [],
+    "warnings": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "09e7228099d352b040e52dc14ddca568f860daf459e81cab6828068616ef85eb",
+        "bytes": 15025,
+        "textHash": "792ed0987f7cd16629c562b5fac1611cdefcb6a0dc51de0243cdefc1136c7275"
+      },
+      {
+        "id": "manual-2",
+        "digest": "09e7228099d352b040e52dc14ddca568f860daf459e81cab6828068616ef85eb",
+        "bytes": 15025,
+        "textHash": "792ed0987f7cd16629c562b5fac1611cdefcb6a0dc51de0243cdefc1136c7275"
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "09e7228099d352b040e52dc14ddca568f860daf459e81cab6828068616ef85eb",
+    "autoEqualsManual": true,
+    "steps": [
+      {
+        "slot": 2,
+        "stateHash": "83d240efa49f5e0a6003f28fffb5e58bda306fbf0e22818109be12208bee6245",
+        "commands": 1,
+        "prefixHash": "74787c73a2ce6847a6a9bfd62b9f70cbbec6e06355540e6e2eeb053c007e9a3c"
+      },
+      {
+        "slot": 3,
+        "stateHash": "1fc099048e549e06f5388acd19f1a839b34269f3429777683363bb976a6d25d5",
+        "commands": 2,
+        "prefixHash": "58a7932c96b6f7a05593c27885bfd2614de6831fb015af223f2c114b317c3174"
+      }
+    ]
+  },
+  {
+    "name": "source-0.17.5.json",
+    "original": "source-0.17.5.json",
+    "sourceCommands": 3,
+    "source": "0.17.5",
+    "mobile": true,
+    "expected": "09e7228099d352b040e52dc14ddca568f860daf459e81cab6828068616ef85eb",
+    "errors": [],
+    "warnings": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "09e7228099d352b040e52dc14ddca568f860daf459e81cab6828068616ef85eb",
+        "bytes": 15087,
+        "textHash": "f18c6209656d3e2e895b9465dcf2fb1b26001ae5ef771f1cb0d91829ba0808fa"
+      },
+      {
+        "id": "manual-2",
+        "digest": "09e7228099d352b040e52dc14ddca568f860daf459e81cab6828068616ef85eb",
+        "bytes": 15087,
+        "textHash": "f18c6209656d3e2e895b9465dcf2fb1b26001ae5ef771f1cb0d91829ba0808fa"
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "09e7228099d352b040e52dc14ddca568f860daf459e81cab6828068616ef85eb",
+    "autoEqualsManual": true,
+    "steps": [
+      {
+        "slot": 2,
+        "stateHash": "83d240efa49f5e0a6003f28fffb5e58bda306fbf0e22818109be12208bee6245",
+        "commands": 1,
+        "prefixHash": "74787c73a2ce6847a6a9bfd62b9f70cbbec6e06355540e6e2eeb053c007e9a3c"
+      },
+      {
+        "slot": 3,
+        "stateHash": "1fc099048e549e06f5388acd19f1a839b34269f3429777683363bb976a6d25d5",
+        "commands": 2,
+        "prefixHash": "58a7932c96b6f7a05593c27885bfd2614de6831fb015af223f2c114b317c3174"
+      }
+    ]
+  },
+  {
+    "name": "source-0.18.0.json",
+    "original": "source-0.18.0.json",
+    "sourceCommands": 3,
+    "source": "0.18.0",
+    "mobile": false,
+    "expected": "840a63c483a48bcd0682efc785395f24fc69f5d431b9365ed9392cbe97c20553",
+    "errors": [],
+    "warnings": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "840a63c483a48bcd0682efc785395f24fc69f5d431b9365ed9392cbe97c20553",
+        "bytes": 15450,
+        "textHash": "54df8edc1bfcdf2af4ac51448a1bba520a937a4d95a695e86cd9fcdb555b8d78"
+      },
+      {
+        "id": "manual-2",
+        "digest": "840a63c483a48bcd0682efc785395f24fc69f5d431b9365ed9392cbe97c20553",
+        "bytes": 15450,
+        "textHash": "54df8edc1bfcdf2af4ac51448a1bba520a937a4d95a695e86cd9fcdb555b8d78"
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "840a63c483a48bcd0682efc785395f24fc69f5d431b9365ed9392cbe97c20553",
+    "autoEqualsManual": true,
+    "steps": [
+      {
+        "slot": 2,
+        "stateHash": "da844de8db8e0548144a4e5773a1f4872ec1756ae3c3da7f1acdb664f8c0820a",
+        "commands": 1,
+        "prefixHash": "74787c73a2ce6847a6a9bfd62b9f70cbbec6e06355540e6e2eeb053c007e9a3c"
+      },
+      {
+        "slot": 3,
+        "stateHash": "17f99396194d562fa66c173fce158d6838b5d5552628dcc80e7336827bd62402",
+        "commands": 2,
+        "prefixHash": "58a7932c96b6f7a05593c27885bfd2614de6831fb015af223f2c114b317c3174"
+      }
+    ]
+  },
+  {
+    "name": "source-0.18.5.json",
+    "original": "source-0.18.5.json",
+    "sourceCommands": 3,
+    "source": "0.18.5",
+    "mobile": true,
+    "expected": "5b6f4bccdb594d730840ff2a623e7b4762d8ef6a1c793055d01113056253ce65",
+    "errors": [],
+    "warnings": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "5b6f4bccdb594d730840ff2a623e7b4762d8ef6a1c793055d01113056253ce65",
+        "bytes": 16458,
+        "textHash": "84ff85ae4d399f9a23cd37d401544a14b9a0fd04f813921c525551878f0f3a82"
+      },
+      {
+        "id": "manual-2",
+        "digest": "5b6f4bccdb594d730840ff2a623e7b4762d8ef6a1c793055d01113056253ce65",
+        "bytes": 16458,
+        "textHash": "84ff85ae4d399f9a23cd37d401544a14b9a0fd04f813921c525551878f0f3a82"
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "5b6f4bccdb594d730840ff2a623e7b4762d8ef6a1c793055d01113056253ce65",
+    "autoEqualsManual": true,
+    "steps": [
+      {
+        "slot": 2,
+        "stateHash": "94eeb4b6e079d3edf568e1056119bea6417920f054f9c0c6fcb65a79fd7d0dcf",
+        "commands": 1,
+        "prefixHash": "74787c73a2ce6847a6a9bfd62b9f70cbbec6e06355540e6e2eeb053c007e9a3c"
+      },
+      {
+        "slot": 3,
+        "stateHash": "a5241ef78148aeafba410c1ffbe7b878af990554c5d2117d281908ac18039dd7",
+        "commands": 2,
+        "prefixHash": "58a7932c96b6f7a05593c27885bfd2614de6831fb015af223f2c114b317c3174"
+      }
+    ]
+  },
+  {
+    "name": "0.19.0-champions-26",
+    "original": "0.19.0/champions-26",
+    "sourceCommands": 12216,
+    "source": "0.19.0",
+    "mobile": false,
+    "expected": "4a0ee6113f8e3c667ff291f82d52a68b75524da9e6ad6e36bccf31adb26ad407",
+    "errors": [],
+    "warnings": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "4a0ee6113f8e3c667ff291f82d52a68b75524da9e6ad6e36bccf31adb26ad407",
+        "bytes": 6337241,
+        "textHash": "d80d0468b4c3c563908fca18bbb08957a0afa973c38d1c5a47eae3d948bc3769"
+      },
+      {
+        "id": "manual-2",
+        "digest": "4a0ee6113f8e3c667ff291f82d52a68b75524da9e6ad6e36bccf31adb26ad407",
+        "bytes": 6337241,
+        "textHash": "d80d0468b4c3c563908fca18bbb08957a0afa973c38d1c5a47eae3d948bc3769"
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "4a0ee6113f8e3c667ff291f82d52a68b75524da9e6ad6e36bccf31adb26ad407",
+    "autoEqualsManual": true,
+    "album": {
+      "actors": 26,
+      "cups": [
+        "boss",
+        "bridge",
+        "soccer",
+        "tactics",
+        "tron"
+      ],
+      "receipts": 1664,
+      "academy": [
+        "claude",
+        "qwen",
+        "glm",
+        "gemini",
+        "grok"
+      ],
+      "wardrobe": {
+        "outfits": {
+          "claude": "academy",
+          "qwen": "academy",
+          "glm": "academy",
+          "gemini": "academy",
+          "grok": "academy",
+          "gpt": "astra_dragon"
+        },
+        "accessories": {},
+        "furnitureEra": "auto",
+        "vinylTrack": "auto"
+      }
+    },
+    "steps": [
+      {
+        "slot": 5987,
+        "stateHash": "2c5db4b035c7172b1ff2ec3516fd2402bfa2d3730ce451abd4832c77c1d3150a",
+        "commands": 1,
+        "prefixHash": "74787c73a2ce6847a6a9bfd62b9f70cbbec6e06355540e6e2eeb053c007e9a3c"
+      },
+      {
+        "slot": 5988,
+        "stateHash": "001bb758ea6c3cee5a7d4c5e8e606b43c2c72bd52b1247f849586d00727ae4b3",
+        "commands": 2,
+        "prefixHash": "58a7932c96b6f7a05593c27885bfd2614de6831fb015af223f2c114b317c3174"
+      }
+    ],
+    "comic": "dragon_sisters",
+    "mapEntry": "hud",
+    "visit": "0fd59c0bcaf820ef2b413fb325a3db56f239ee196324708f0f088256a6cc984d",
+    "mounted": "fg-pothos-canopy.webp trophy-tactics.webp trophy-bridge.webp trophy-wulin.webp trophy-tron.webp trophy-soccer.webp fg-agi-light-arch.webp"
+  },
+  {
+    "name": "0.19.1-champions-26",
+    "original": "0.19.1/champions-26",
+    "sourceCommands": 12216,
+    "source": "0.19.1",
+    "mobile": true,
+    "expected": "4a0ee6113f8e3c667ff291f82d52a68b75524da9e6ad6e36bccf31adb26ad407",
+    "errors": [],
+    "warnings": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "4a0ee6113f8e3c667ff291f82d52a68b75524da9e6ad6e36bccf31adb26ad407",
+        "bytes": 6337241,
+        "textHash": "68f8b4470e8a69098c60bdc383560a95a47b40673affb92a814b75300617a4da"
+      },
+      {
+        "id": "manual-2",
+        "digest": "4a0ee6113f8e3c667ff291f82d52a68b75524da9e6ad6e36bccf31adb26ad407",
+        "bytes": 6337241,
+        "textHash": "68f8b4470e8a69098c60bdc383560a95a47b40673affb92a814b75300617a4da"
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "4a0ee6113f8e3c667ff291f82d52a68b75524da9e6ad6e36bccf31adb26ad407",
+    "autoEqualsManual": true,
+    "album": {
+      "actors": 26,
+      "cups": [
+        "boss",
+        "bridge",
+        "soccer",
+        "tactics",
+        "tron"
+      ],
+      "receipts": 1664,
+      "academy": [
+        "claude",
+        "qwen",
+        "glm",
+        "gemini",
+        "grok"
+      ],
+      "wardrobe": {
+        "outfits": {
+          "claude": "academy",
+          "qwen": "academy",
+          "glm": "academy",
+          "gemini": "academy",
+          "grok": "academy",
+          "gpt": "astra_dragon"
+        },
+        "accessories": {},
+        "furnitureEra": "auto",
+        "vinylTrack": "auto"
+      }
+    },
+    "steps": [
+      {
+        "slot": 5987,
+        "stateHash": "2c5db4b035c7172b1ff2ec3516fd2402bfa2d3730ce451abd4832c77c1d3150a",
+        "commands": 1,
+        "prefixHash": "74787c73a2ce6847a6a9bfd62b9f70cbbec6e06355540e6e2eeb053c007e9a3c"
+      },
+      {
+        "slot": 5988,
+        "stateHash": "001bb758ea6c3cee5a7d4c5e8e606b43c2c72bd52b1247f849586d00727ae4b3",
+        "commands": 2,
+        "prefixHash": "58a7932c96b6f7a05593c27885bfd2614de6831fb015af223f2c114b317c3174"
+      }
+    ],
+    "comic": "dragon_sisters",
+    "mapEntry": "terminal",
+    "visit": "0fd59c0bcaf820ef2b413fb325a3db56f239ee196324708f0f088256a6cc984d",
+    "mounted": "fg-pothos-canopy.webp trophy-tron.webp trophy-soccer.webp trophy-tactics.webp trophy-bridge.webp trophy-wulin.webp fg-agi-light-arch.webp"
+  },
+  {
+    "name": "0.20.0-wardrobe",
+    "original": "0.20.0/wardrobe",
+    "sourceCommands": 1351,
+    "source": "0.20.0",
+    "mobile": false,
+    "expected": "fbcb7f999d5919bf514baa27729b35a8709675381e5666625e1d890d5aac3bbd",
+    "errors": [],
+    "warnings": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "fbcb7f999d5919bf514baa27729b35a8709675381e5666625e1d890d5aac3bbd",
+        "bytes": 601395,
+        "textHash": "22336e61f3f138229f1728539449323c0b15a6288f68ebd6cc875fa2bb7807cd"
+      },
+      {
+        "id": "manual-2",
+        "digest": "fbcb7f999d5919bf514baa27729b35a8709675381e5666625e1d890d5aac3bbd",
+        "bytes": 601395,
+        "textHash": "22336e61f3f138229f1728539449323c0b15a6288f68ebd6cc875fa2bb7807cd"
+      }
+    ],
+    "layout": {
+      "width": 1280,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "fbcb7f999d5919bf514baa27729b35a8709675381e5666625e1d890d5aac3bbd",
+    "autoEqualsManual": true,
+    "steps": [
+      {
+        "slot": 387,
+        "stateHash": "c5d1c77252b05a0f3fd61f30141572c28c6ddf5a6e96e84782fb61a2ca1a5a6b",
+        "commands": 1,
+        "prefixHash": "74787c73a2ce6847a6a9bfd62b9f70cbbec6e06355540e6e2eeb053c007e9a3c"
+      },
+      {
+        "slot": 388,
+        "stateHash": "660585b57596a3b183dbe2b706b9c439bf4be02e056120427adc82023530ded8",
+        "commands": 2,
+        "prefixHash": "58a7932c96b6f7a05593c27885bfd2614de6831fb015af223f2c114b317c3174"
+      }
+    ]
+  },
+  {
+    "name": "0.20.0-champions-26",
+    "original": "0.20.0/champions-26",
+    "sourceCommands": 12219,
+    "source": "0.20.0",
+    "mobile": true,
+    "expected": "5ed78e297498235af6c8f91ab5e77db1f6732f816e0c865b04106b702d13644d",
+    "errors": [],
+    "warnings": [],
+    "imported": [
+      {
+        "id": "manual-1",
+        "digest": "5ed78e297498235af6c8f91ab5e77db1f6732f816e0c865b04106b702d13644d",
+        "bytes": 6985786,
+        "textHash": "da75f7a8bc6b2f0b47659f19c09678778cbbda8e98825d8311f3127511abbb85"
+      },
+      {
+        "id": "manual-2",
+        "digest": "5ed78e297498235af6c8f91ab5e77db1f6732f816e0c865b04106b702d13644d",
+        "bytes": 6985786,
+        "textHash": "da75f7a8bc6b2f0b47659f19c09678778cbbda8e98825d8311f3127511abbb85"
+      }
+    ],
+    "layout": {
+      "width": 390,
+      "overflow": 0,
+      "broken": [],
+      "dialogs": [
+        0,
+        0
+      ]
+    },
+    "rotatingUnchanged": true,
+    "live": "5ed78e297498235af6c8f91ab5e77db1f6732f816e0c865b04106b702d13644d",
+    "autoEqualsManual": true,
+    "album": {
+      "actors": 26,
+      "cups": [
+        "boss",
+        "bridge",
+        "soccer",
+        "tactics",
+        "tron"
+      ],
+      "receipts": 1664,
+      "academy": [
+        "claude",
+        "qwen",
+        "glm",
+        "gemini",
+        "grok"
+      ],
+      "wardrobe": {
+        "outfits": {
+          "claude": "academy",
+          "gemini": "academy",
+          "glm": "academy",
+          "gpt": "astra_dragon",
+          "grok": "academy",
+          "qwen": "academy"
+        },
+        "accessories": {
+          "gpt": "acc_champion_crown",
+          "qwen": "acc_bluelight_glasses"
+        },
+        "furnitureEra": "agi",
+        "vinylTrack": "jade_canal"
+      }
+    },
+    "steps": [
+      {
+        "slot": 5987,
+        "stateHash": "1f5e7d7a4ec2bbda9f5dc2f3c75e857c08bdd17b580961d921855806927bf2d1",
+        "commands": 1,
+        "prefixHash": "74787c73a2ce6847a6a9bfd62b9f70cbbec6e06355540e6e2eeb053c007e9a3c"
+      },
+      {
+        "slot": 5988,
+        "stateHash": "62062b79db588b165a3c1d6f60104a7abf10ce309eb2ea391f29824cb51fcc01",
+        "commands": 2,
+        "prefixHash": "58a7932c96b6f7a05593c27885bfd2614de6831fb015af223f2c114b317c3174"
+      }
+    ],
+    "comic": "dragon_sisters",
+    "mapEntry": "terminal",
+    "visit": "aabf37cf63185d6bc180906baa32d047e9228c3964c9fd8493839325cfc45fa7",
+    "mounted": "fg-pothos-canopy.webp trophy-tactics.webp trophy-tron.webp trophy-wulin.webp trophy-bridge.webp trophy-soccer.webp fg-agi-light-arch.webp"
+  }
+]
