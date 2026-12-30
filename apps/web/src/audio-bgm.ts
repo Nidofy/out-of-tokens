@@ -19,6 +19,10 @@ export interface BgmTrackSpec {
  wave: OscillatorType;
 }
 
+export const BGM_CROSSFADE_SECONDS = 1.8;
+const SYNTH_BUS_GAIN = 0.09;
+const STEM_BUS_GAIN = 0.45;
+
 export const BGM_TRACK_CATALOG: Readonly<Record<ConcreteBgmTrackId, BgmTrackSpec>> = {
  daylight_lofi: {
   id: 'daylight_lofi',
@@ -94,15 +98,33 @@ export const BGM_TRACK_CATALOG: Readonly<Record<ConcreteBgmTrackId, BgmTrackSpec
  }
 };
 
+interface ActiveStemVoice {
+ trackId: ConcreteBgmTrackId;
+ source: AudioBufferSourceNode;
+ gain: GainNode;
+ targetGain: number;
+ startedAt: number;
+ fadingOut: boolean;
+ cleanupTimer: ReturnType<typeof globalThis.setTimeout> | null;
+}
+
 const BGM_ENABLED_KEY = 'oot-audio-bgm';
 const BGM_VOLUME_KEY = 'oot-audio-bgm-vol';
 
 let bgmCtx: AudioContext | null = null;
 let bgmMasterGain: GainNode | null = null;
+let synthBusGain: GainNode | null = null;
+let synthCurrentTarget = 0;
+let synthStopTimer: ReturnType<typeof globalThis.setTimeout> | null = null;
 let stepTimer: ReturnType<typeof globalThis.setInterval> | null = null;
-let activeStreamAudio: HTMLAudioElement | null = null;
+let activeStemVoice: ActiveStemVoice | null = null;
+const fadingStemVoices = new Set<ActiveStemVoice>();
+const decodedStemCache = new Map<ConcreteBgmTrackId, AudioBuffer>();
+const pendingStemLoads = new Map<ConcreteBgmTrackId, Promise<AudioBuffer | null>>();
+
 let currentPlayingTrack: ConcreteBgmTrackId | null = null;
 let stepIndex = 0;
+let transitionSeq = 0;
 
 const bgmListeners = new Set<() => void>();
 function notifyBgmListeners(): void {
@@ -140,10 +162,11 @@ export function writeBgmPrefs(next: {enabled?: boolean; volume?: number}): void 
   // Ignore storage restrictions.
  }
  if (bgmMasterGain && bgmCtx) {
-  bgmMasterGain.gain.setTargetAtTime(volume * 0.09, bgmCtx.currentTime, 0.08);
- }
- if (activeStreamAudio) {
-  activeStreamAudio.volume = volume * 0.45;
+  if (typeof bgmMasterGain.gain.setTargetAtTime === 'function') {
+   bgmMasterGain.gain.setTargetAtTime(volume, bgmCtx.currentTime, 0.08);
+  } else {
+   bgmMasterGain.gain.value = volume;
+  }
  }
  notifyBgmListeners();
 }
@@ -166,21 +189,88 @@ export function peekPlayingBgmTrack(): ConcreteBgmTrackId | null {
  return currentPlayingTrack;
 }
 
-function stopActiveLoop(): void {
+export interface BgmMixerSnapshot {
+ playingTrack: ConcreteBgmTrackId | null;
+ activeMode: 'stopped' | 'synth' | 'opus';
+ cachedStems: ConcreteBgmTrackId[];
+ activeStemVoices: number;
+ crossfadeSeconds: number;
+}
+
+export function peekBgmMixerState(): BgmMixerSnapshot {
+ return {
+  playingTrack: currentPlayingTrack,
+  activeMode:
+   currentPlayingTrack === null
+    ? 'stopped'
+    : activeStemVoice !== null
+      ? 'opus'
+      : 'synth',
+  cachedStems: [...decodedStemCache.keys()],
+  activeStemVoices: (activeStemVoice ? 1 : 0) + fadingStemVoices.size,
+  crossfadeSeconds: BGM_CROSSFADE_SECONDS
+ };
+}
+
+function disposeStemVoiceImmediate(voice: ActiveStemVoice): void {
+ if (voice.cleanupTimer !== null) {
+  globalThis.clearTimeout(voice.cleanupTimer);
+  voice.cleanupTimer = null;
+ }
+ try {
+  voice.source.stop();
+ } catch {
+  // Already stopped.
+ }
+ try {
+  voice.source.disconnect();
+  voice.gain.disconnect();
+ } catch {
+  // Ignore disconnect issues.
+ }
+ fadingStemVoices.delete(voice);
+}
+
+function clearSynthTimers(): void {
+ if (synthStopTimer !== null) {
+  globalThis.clearTimeout(synthStopTimer);
+  synthStopTimer = null;
+ }
  if (stepTimer !== null) {
   globalThis.clearInterval(stepTimer);
   stepTimer = null;
  }
- if (activeStreamAudio) {
+}
+
+function stopActiveLoop(): void {
+ transitionSeq += 1;
+ clearSynthTimers();
+ if (activeStemVoice) {
+  disposeStemVoiceImmediate(activeStemVoice);
+  activeStemVoice = null;
+ }
+ for (const v of [...fadingStemVoices]) {
+  disposeStemVoiceImmediate(v);
+ }
+ synthCurrentTarget = 0;
+ if (synthBusGain && bgmCtx) {
   try {
-   activeStreamAudio.pause();
-   activeStreamAudio.src = '';
+   synthBusGain.gain.cancelScheduledValues?.(bgmCtx.currentTime);
+   synthBusGain.gain.setValueAtTime(0, bgmCtx.currentTime);
   } catch {
-   // Ignore teardown issues.
+   synthBusGain.gain.value = 0;
   }
-  activeStreamAudio = null;
  }
  currentPlayingTrack = null;
+}
+
+export function resetBgmForTest(): void {
+ stopActiveLoop();
+ decodedStemCache.clear();
+ pendingStemLoads.clear();
+ bgmCtx = null;
+ bgmMasterGain = null;
+ synthBusGain = null;
 }
 
 function ensureBgmAudioContext(): AudioContext | null {
@@ -194,9 +284,16 @@ function ensureBgmAudioContext(): AudioContext | null {
   try {
    bgmCtx = new Ctor();
    bgmMasterGain = bgmCtx.createGain();
-   bgmMasterGain.gain.value = readBgmPrefs().volume * 0.09;
+   bgmMasterGain.gain.value = readBgmPrefs().volume;
    bgmMasterGain.connect(bgmCtx.destination);
+
+   synthBusGain = bgmCtx.createGain();
+   synthBusGain.gain.value = 0;
+   synthBusGain.connect(bgmMasterGain);
   } catch {
+   bgmCtx = null;
+   bgmMasterGain = null;
+   synthBusGain = null;
    return null;
   }
  }
@@ -250,9 +347,175 @@ function scheduleProceduralBeat(ac: AudioContext, out: GainNode, spec: BgmTrackS
  }
 }
 
+function rampAudioParamLinear(
+ param: AudioParam,
+ fromValue: number,
+ toValue: number,
+ now: number,
+ durationSec: number
+): void {
+ param.cancelScheduledValues?.(now);
+ param.setValueAtTime(fromValue, now);
+ param.linearRampToValueAtTime(toValue, now + durationSec);
+}
+
+function fadeOutStemVoice(ac: AudioContext, voice: ActiveStemVoice): void {
+ if (voice.fadingOut) return;
+ voice.fadingOut = true;
+ fadingStemVoices.add(voice);
+ const now = ac.currentTime;
+ const elapsed = Math.max(0, now - voice.startedAt);
+ const estGain =
+  elapsed < BGM_CROSSFADE_SECONDS
+   ? voice.targetGain * (elapsed / BGM_CROSSFADE_SECONDS)
+   : voice.targetGain;
+ rampAudioParamLinear(voice.gain.gain, Math.max(0, estGain), 0, now, BGM_CROSSFADE_SECONDS);
+ try {
+  voice.source.stop(now + BGM_CROSSFADE_SECONDS + 0.03);
+ } catch {
+  // Ignore stop scheduling issues on mock nodes.
+ }
+ voice.cleanupTimer = globalThis.setTimeout(
+  () => disposeStemVoiceImmediate(voice),
+  Math.round((BGM_CROSSFADE_SECONDS + 0.08) * 1000)
+ );
+}
+
+function startProceduralSynthLoop(
+ ac: AudioContext,
+ trackId: ConcreteBgmTrackId,
+ crossfadeIn: boolean
+): void {
+ if (!synthBusGain || !bgmMasterGain) return;
+ clearSynthTimers();
+ stepIndex = 0;
+ const spec = BGM_TRACK_CATALOG[trackId];
+ const now = ac.currentTime;
+ if (crossfadeIn) {
+  rampAudioParamLinear(synthBusGain.gain, 0, SYNTH_BUS_GAIN, now, BGM_CROSSFADE_SECONDS);
+ } else {
+  synthBusGain.gain.cancelScheduledValues?.(now);
+  synthBusGain.gain.setValueAtTime(SYNTH_BUS_GAIN, now);
+ }
+ synthCurrentTarget = SYNTH_BUS_GAIN;
+
+ scheduleProceduralBeat(ac, synthBusGain, spec, 0);
+ const eighthMs = Math.round((60 / spec.bpm / 2) * 1000);
+ stepTimer = globalThis.setInterval(() => {
+  if (isReducedMotionActive() || (typeof document !== 'undefined' && document.hidden)) return;
+  stepIndex = (stepIndex + 1) % 32;
+  if (synthBusGain) scheduleProceduralBeat(ac, synthBusGain, spec, stepIndex);
+ }, eighthMs);
+}
+
+function fadeOutProceduralSynthLoop(ac: AudioContext): void {
+ if (!synthBusGain) return;
+ if (stepTimer === null && synthCurrentTarget <= 0) return;
+ const now = ac.currentTime;
+ rampAudioParamLinear(
+  synthBusGain.gain,
+  synthCurrentTarget > 0 ? synthCurrentTarget : SYNTH_BUS_GAIN,
+  0,
+  now,
+  BGM_CROSSFADE_SECONDS
+ );
+ synthCurrentTarget = 0;
+ if (synthStopTimer !== null) globalThis.clearTimeout(synthStopTimer);
+ synthStopTimer = globalThis.setTimeout(() => {
+  synthStopTimer = null;
+  if (synthCurrentTarget === 0 && stepTimer !== null) {
+   globalThis.clearInterval(stepTimer);
+   stepTimer = null;
+  }
+ }, Math.round((BGM_CROSSFADE_SECONDS + 0.06) * 1000));
+}
+
 /**
- * Synchronizes the 4-track Lo-Fi arranger (`0 B` first-load procedural WebAudio,
- * with hot-plug support for optional Thread 1 `.opus` stems when cached).
+ * Fetches & decodes a mastered `.opus` stem into WebAudio `AudioBuffer` with memory caching.
+ * Strictly uses `fetch(stemUrl)` (`connect-src 'self'`) -> `ac.decodeAudioData(arrayBuffer)`,
+ * Decodes `.opus` tracks directly into WebAudio `AudioBuffer`s without HTMLMediaElement object URLs (`0` CSP `media-src` risk).
+ */
+async function loadAndDecodeStemBuffer(
+ ac: AudioContext,
+ trackId: ConcreteBgmTrackId,
+ stemUrl: string
+): Promise<AudioBuffer | null> {
+ const cached = decodedStemCache.get(trackId);
+ if (cached) return cached;
+
+ const inflight = pendingStemLoads.get(trackId);
+ if (inflight) return inflight;
+
+ const task = (async (): Promise<AudioBuffer | null> => {
+  try {
+   const res = await fetch(stemUrl);
+   if (!res.ok) return null;
+   const rawBuf = await res.arrayBuffer();
+   if (!rawBuf || rawBuf.byteLength === 0) return null;
+   // Slice a copy in case `decodeAudioData` detaches the ArrayBuffer
+   const copyBuf = rawBuf.slice(0);
+   const decoded = await ac.decodeAudioData(copyBuf);
+   if (decoded) {
+    decodedStemCache.set(trackId, decoded);
+    return decoded;
+   }
+   return null;
+  } catch {
+   return null;
+  }
+ })();
+
+ pendingStemLoads.set(trackId, task);
+ void task.finally(() => {
+  if (pendingStemLoads.get(trackId) === task) pendingStemLoads.delete(trackId);
+ });
+ return task;
+}
+
+function mountDecodedStemWithCrossfade(
+ ac: AudioContext,
+ trackId: ConcreteBgmTrackId,
+ buffer: AudioBuffer
+): void {
+ if (!bgmMasterGain) return;
+ if (activeStemVoice && activeStemVoice.trackId === trackId && !activeStemVoice.fadingOut) {
+  return;
+ }
+ if (activeStemVoice) {
+  fadeOutStemVoice(ac, activeStemVoice);
+  activeStemVoice = null;
+ }
+ fadeOutProceduralSynthLoop(ac);
+
+ const source = ac.createBufferSource();
+ source.buffer = buffer;
+ source.loop = true;
+
+ const trackGain = ac.createGain();
+ const now = ac.currentTime;
+ rampAudioParamLinear(trackGain.gain, 0, STEM_BUS_GAIN, now, BGM_CROSSFADE_SECONDS);
+
+ source.connect(trackGain);
+ trackGain.connect(bgmMasterGain);
+ source.start(now);
+
+ activeStemVoice = {
+  trackId,
+  source,
+  gain: trackGain,
+  targetGain: STEM_BUS_GAIN,
+  startedAt: now,
+  fadingOut: false,
+  cleanupTimer: null
+ };
+ notifyBgmListeners();
+}
+
+/**
+ * Synchronizes the 4-track studio soundtrack:
+ * - Zero-byte immediate procedural WebAudio synth fallback (`CORE +0 B`).
+ * - Seamless sample-accurate WebAudio `AudioBufferSourceNode` (`loop = true`) hot-takeover &
+ *   `1.8s` `linearRampToValueAtTime` crossfade when `.opus` stems are cached/available.
  */
 export function syncStudioBgm(params: {
  view: GameView;
@@ -270,51 +533,48 @@ export function syncStudioBgm(params: {
  }
 
  const targetTrack = resolveContextualBgmTrack(params.view, params.preferredTrack, params.metroOpen);
- if (currentPlayingTrack === targetTrack && (stepTimer !== null || activeStreamAudio !== null)) {
+ if (currentPlayingTrack === targetTrack && (stepTimer !== null || activeStemVoice !== null)) {
   return;
  }
 
- stopActiveLoop();
+ const hadPreviousAudio = currentPlayingTrack !== null && (stepTimer !== null || activeStemVoice !== null);
  currentPlayingTrack = targetTrack;
- stepIndex = 0;
+ const mySeq = ++transitionSeq;
 
- const spec = BGM_TRACK_CATALOG[targetTrack];
  const ac = ensureBgmAudioContext();
- if (ac && bgmMasterGain) {
-  bgmMasterGain.gain.setValueAtTime(prefs.volume * 0.09, ac.currentTime);
-  scheduleProceduralBeat(ac, bgmMasterGain, spec, 0);
-  const eighthMs = Math.round((60 / spec.bpm / 2) * 1000);
-  stepTimer = globalThis.setInterval(() => {
-   if (isReducedMotionActive() || (typeof document !== 'undefined' && document.hidden)) return;
-   stepIndex = (stepIndex + 1) % 32;
-   scheduleProceduralBeat(ac, bgmMasterGain!, spec, stepIndex);
-  }, eighthMs);
+ if (!ac || !bgmMasterGain) {
+  notifyBgmListeners();
+  return;
+ }
+ bgmMasterGain.gain.setValueAtTime(prefs.volume, ac.currentTime);
+
+ // Fast path: target `.opus` stem is already decoded in memory -> immediate 1.8s crossfade!
+ const alreadyDecoded = decodedStemCache.get(targetTrack);
+ if (alreadyDecoded) {
+  mountDecodedStemWithCrossfade(ac, targetTrack, alreadyDecoded);
+  return;
  }
 
- // Optional Thread 1 mastered stem hot-plug (0 404s via ui5-art-loader manifest check)
- void loadUi5ArtCatalog().then(async () => {
-  if (currentPlayingTrack !== targetTrack) return;
-  const stemUrl = resolveUi5AudioTrackUrl(targetTrack);
-  if (stemUrl && (await isUi5AssetAvailable(stemUrl))) {
-   if (currentPlayingTrack !== targetTrack) return;
-   const audio = new Audio(stemUrl);
-   audio.loop = true;
-   audio.volume = readBgmPrefs().volume * 0.45;
-   void audio.play().then(() => {
-    if (currentPlayingTrack !== targetTrack) {
-     audio.pause();
-     return;
-    }
-    if (stepTimer !== null) {
-     globalThis.clearInterval(stepTimer);
-     stepTimer = null;
-    }
-    activeStreamAudio = audio;
-   }).catch(() => {});
-  }
- });
-
+ // If switching from an active `.opus` stem while target stem isn't cached yet, keep outgoing stem
+ // fading out over 1.8s while either target `.opus` decodes or procedural synth crossfades in.
+ if (activeStemVoice) {
+  fadeOutStemVoice(ac, activeStemVoice);
+  activeStemVoice = null;
+ }
+ startProceduralSynthLoop(ac, targetTrack, hadPreviousAudio);
  notifyBgmListeners();
+
+ // Check `ui5-art-loader` manifest (0 HTTP 404s) for mastered `.opus` stem hot-takeover
+ void loadUi5ArtCatalog().then(async () => {
+  if (currentPlayingTrack !== targetTrack || transitionSeq !== mySeq) return;
+  const stemUrl = resolveUi5AudioTrackUrl(targetTrack);
+  if (!stemUrl || !(await isUi5AssetAvailable(stemUrl))) return;
+  if (currentPlayingTrack !== targetTrack || transitionSeq !== mySeq) return;
+
+  const decoded = await loadAndDecodeStemBuffer(ac, targetTrack, stemUrl);
+  if (!decoded || currentPlayingTrack !== targetTrack || transitionSeq !== mySeq) return;
+  mountDecodedStemWithCrossfade(ac, targetTrack, decoded);
+ });
 }
 
 export function stopStudioBgm(): void {
