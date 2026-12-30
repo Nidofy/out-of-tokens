@@ -6,15 +6,31 @@ import assert from 'node:assert/strict';
 import {loadCityCandidate} from '../../packages/oot-content/dist/index.js';
 import {convertLegacyNode,hash,restore} from '../../packages/oot-persistence/dist/index.js';
 import {restoreBrowser,digestText} from '../../packages/oot-persistence/dist/browser.js';
-import {GameSession} from '../../packages/oot-platform/dist/index.js';
+import {IDBFactory} from 'fake-indexeddb';
+import {BrowserSaves,GameSession} from '../../packages/oot-platform/dist/index.js';
 import {continueImport} from './continue-import.mjs';
 import {engineVersion,wardrobeView} from '../../packages/oot-core/dist/index.js';
 
 const c=loadCityCandidate(),cases=inheritanceCases();
-assert.equal(cases.length,69);
+assert.equal(cases.length,81);
 const official=version=>JSON.parse(readFileSync('harness/m7/'+(version==='0.19.0'?'0190/delivery/package-smoke':'0191/delivery/package-smoke-chrome')+'.json')).rows;
 const targets=new Map(),continuations=new Map();
 const results=[];
+const auto=await new GameSession(c,730001,'current').exportSave();
+async function verifySlots(text,converted){
+    const db=new BrowserSaves('node-inheritance',new IDBFactory());
+    try{
+        await db.write('auto',auto,0,'boundary',{lineageId:'current'});
+        const before=await db.list();
+        const put=()=>db.writeMigration('manual-1',converted,'imported',text,()=>true,new AbortController().signal);
+        assert.equal(await put(),1);
+        await assert.rejects(put(),/SAVE_CONFLICT/);
+        const after=await db.list();
+        assert.equal(after[0].text,converted);
+        assert.equal(after[0].revision,1);
+        assert.deepEqual(after.slice(1),before.slice(1));
+    }finally{await db.close();}
+}
 for(const [name,text] of cases){
     const input=JSON.parse(text);
     assert.throws(()=>restore(c,text),/INCOMPATIBLE_SAVE/);
@@ -33,6 +49,7 @@ for(const [name,text] of cases){
     const receipts=v2.memory?.receipts??[];
     assert.ok(Buffer.byteLength(converted)<=8000000,name+' save exceeds file cap');
     const proof={bytes:Buffer.byteLength(converted),targetHash:hash(state),textHash:await digestText(converted),receiptHash:hash(receipts),receipts:receipts.length};
+    await verifySlots(text,converted);
     targets.set(name,proof);
     const game=new GameSession(c,730002);
     await game.importSave(converted);
@@ -43,7 +60,8 @@ for(const [name,text] of cases){
         const sample=name.split('/')[1],p=state.campaign;
         // Every original field, including all streams, phase locks, prizes and raw album entries.
         const roundtrip=structuredClone(state);
-        if(input.engineVersion==='0.20.0'){
+        const nativeWardrobe=['0.20.0','0.20.1'].includes(input.engineVersion);
+        if(nativeWardrobe){
             assert.deepEqual(p.wardrobe,v2.fullState.campaign.wardrobe);
             assert.deepEqual(p.wardrobeProgress,v2.fullState.campaign.wardrobeProgress);
             if(sample==='champions-26'){
@@ -58,7 +76,7 @@ for(const [name,text] of cases){
         }
         roundtrip.engineVersion=input.engineVersion;
         assert.equal(hash(roundtrip),input.stateHash);
-        const original=input.engineVersion!=='0.20.0'&&official(input.engineVersion).find(x=>x.key===sample);
+        const original=!nativeWardrobe&&official(input.engineVersion).find(x=>x.key===sample);
         if(original)assert.equal(original.imported,input.stateHash);
         if(sample==='computer')assert.ok(Object.values(p.office.reservations).some(r=>r.zone==='work'));
         if(sample==='training')assert.ok(p.relations.qwen.training);
@@ -96,7 +114,7 @@ for(const v of ['0.19.0','0.19.1']){
     invalid.stateHash='0'.repeat(64);
     await assert.rejects(convertLegacyNode(c,JSON.stringify(invalid)),/HASH_MISMATCH/);
 }
-assert.deepEqual([...new Set(results.map(x=>x.source))].sort(),['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0','0.18.5','0.19.0','0.19.1','0.20.0']);
+assert.deepEqual([...new Set(results.map(x=>x.source))].sort(),['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0','0.18.5','0.19.0','0.19.1','0.20.0','0.20.1']);
 const host=legacyHost(),timings=[];
 const browsers=await runBrowsers('scripts/m7/inheritance-probe.mjs',async(page,engine)=>{
     await page.evaluate(([content,url])=>M7Probe.initialize(content,url),[c,host.url]);
@@ -112,19 +130,19 @@ const browsers=await runBrowsers('scripts/m7/inheritance-probe.mjs',async(page,e
     }
     return {matched:hashes.length,autoUnchanged:hashes.length,occupiedRejected:hashes.length,digest:hash(hashes)};
 },host.assets);
-const summary={engineVersion,count:results.length,digest:hash([...targets.values()]),browsers,results};
+const summary={engineVersion,node:{matched:targets.size,autoUnchanged:targets.size,occupiedRejected:targets.size},count:results.length,digest:hash([...targets.values()]),browsers,results};
 const resumed={count:continuations.size,digest:hash([...continuations]),results:Object.fromEntries(continuations)};
-const resumedPath='harness/m7/0201/continuations.json';
+const resumedPath='harness/m7/0210/continuations.json';
 if(process.argv.includes('--record-continuations'))writeFileSync(resumedPath,JSON.stringify(resumed,null,2)+'\n');
 else assert.deepEqual(resumed,JSON.parse(readFileSync(resumedPath)));
 console.log('Continued and restored',resumed.count,resumed.digest);
 const slowest=timings.slice().sort((a,b)=>b.prepareMs-a.prepareMs)[0];
 console.log('Slowest production preview',slowest);
-if(process.argv.includes('--timings'))writeFileSync('harness/m7/0201/inheritance-timing.json',
+if(process.argv.includes('--timings'))writeFileSync('harness/m7/0210/inheritance-timing.json',
     JSON.stringify({host:host.url,timeoutMs:15000,longTimeoutMs:60000,slowest,timings},null,2)+'\n');
-if(process.argv.includes('--write'))writeFileSync('harness/m7/0201/inheritance.json',JSON.stringify(summary,null,2)+'\n');
+if(process.argv.includes('--write'))writeFileSync('harness/m7/0210/inheritance.json',JSON.stringify(summary,null,2)+'\n');
 else{
-    const expected=JSON.parse(readFileSync('harness/m7/0201/inheritance.json'));
+    const expected=JSON.parse(readFileSync('harness/m7/0210/inheritance.json'));
     assert.deepEqual(results,expected.results);
     assert.equal(summary.digest,expected.digest);
 }

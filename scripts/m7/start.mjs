@@ -19,11 +19,12 @@ const sitePrefix=site.endsWith(sep)?site:site+sep;
 const mime={'.webp':'image/webp','.png':'image/png','.html':'text/html; charset=utf-8',
     '.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml',
     '.json':'application/json','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8',
+    '.opus':'audio/ogg; codecs=opus','.ogg':'audio/ogg',
     '.woff':'font/woff','.woff2':'font/woff2','.jpg':'image/jpeg'};
 const csp="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'self'";
 const web=new Map();
 const check=process.argv.includes('--check');
-if(manifest.engineVersion!=='0.20.1'||manifest.contentVersion!=='m7-seasons')throw Error('INCOMPATIBLE_WEB_PACKAGE');
+if(manifest.engineVersion!=='0.21.0'||manifest.contentVersion!=='m7-seasons')throw Error('INCOMPATIBLE_WEB_PACKAGE');
 if(!site.startsWith(rootPrefix))throw Error('INVALID_WEB_ROOT');
 for(const [name,expected] of Object.entries(manifest.files)){
     const served=name.startsWith('web/');
@@ -48,7 +49,7 @@ if(plan.key!==manifest.cacheKey||web.size!==manifest.webFiles||web.size!==plan.a
 const inventory=Array.from(web.keys(),key=>key.slice(1)).sort().map(f=>[f,digest(f)]);
 if(sha(JSON.stringify(inventory))!==manifest.webHash||
     plan.key!=='oot-alpha-'+sha(plan.assets.map(f=>f+digest(f)).join('|')).slice(0,12))throw Error('WEB_CONTENT_MISMATCH');
-const sources=['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0','0.18.5','0.19.0','0.19.1','0.20.0'];
+const sources=['0.16.0','0.16.4','0.17.1','0.17.5','0.18.0','0.18.5','0.19.0','0.19.1','0.20.0','0.20.1'];
 if(!Array.isArray(plan.legacy)||plan.legacy.length!==sources.length||
     plan.legacy.some((a,i)=>a.sourceEngine!==sources[i]||a.targetEngine!==manifest.engineVersion||
         a.mapping!==(i<2?2:i<6?3:4)||!web.has('/'+a.path)||digest(a.path)!==a.hash))

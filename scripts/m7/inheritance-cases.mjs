@@ -14,11 +14,12 @@ export function inheritanceCases(){
         ...['computer','training','review','two-upgrades'].map(k=>'0185/migration/'+k+'-source.json')
     ])cases.push([path,read('harness/m7/'+path)]);
     if(cases.length!==21)throw Error('INCOMPLETE_HISTORICAL_SET');
-    const native=JSON.parse(gunzipSync(readFileSync('harness/m7/0201/native-sources.json.gz')));
+    const native=JSON.parse(gunzipSync(readFileSync('harness/m7/0210/native-sources.json.gz')));
     for(const source of legacySources.filter(r=>r.mapping===4)){
         const names=native.filter(([key])=>key.startsWith(source.sourceEngine+'/')).map(([key])=>key.split('/')[1]);
-        const expected=source.sourceEngine==='0.20.0'?4:22;
-        if(source.targetEngine!=='0.20.1'||names.length!==expected||new Set(names).size!==expected)throw Error('INCOMPLETE_NATIVE_SET');
+        const expected={'0.19.0':22,'0.19.1':22,'0.20.0':4,'0.20.1':12}[source.sourceEngine];
+        if(source.targetEngine!=='0.21.0'||names.length!==expected||new Set(names).size!==expected)throw Error('INCOMPLETE_NATIVE_SET');
     }
+    if(native.length!==60||new Set(native.map(([name])=>name)).size!==60)throw Error('INVALID_NATIVE_SET');
     return [...cases,...native];
 }

@@ -7,7 +7,7 @@ import { hash, hashRules, save, restore } from 'oot-persistence';
 
 const c=loadFullContent();
 import {loadCityCandidate} from 'oot-content';
-const m7=JSON.parse(readFileSync(new URL('../../harness/m7/vectors-'+engineVersion+'.json',import.meta.url),'utf8'));
+const m7=JSON.parse(readFileSync(new URL('../../harness/m7/0210/vectors-'+engineVersion+'.json',import.meta.url),'utf8'));
 const seasons=JSON.parse(readFileSync(new URL('../../harness/m7/vectors-0.19.0.json',import.meta.url),'utf8'));
 test('M7 standalone campaign identity',()=>{
     const expanded=loadCityCandidate();
@@ -23,11 +23,11 @@ const expected=JSON.parse(readFileSync(new URL('../../harness/m6/R10/df87a9f/pre
 test('A02 same-version save roundtrip, reject previous and development engines',()=>{
     const s=createInitialState(c,41), text=save(c,41,[],s);
     expect(restore(c,text).state).toEqual(s);
-    for(const engineVersion of ['0.16.0','0.16.4','0.17.0-dev.r10','0.17.0','0.17.1','0.17.5','0.18.0','0.18.5','0.19.0','0.19.1','0.20.0']) {
+    for(const engineVersion of ['0.16.0','0.16.4','0.17.0-dev.r10','0.17.0','0.17.1','0.17.5','0.18.0','0.18.5','0.19.0','0.19.1','0.20.0','0.20.1']) {
         const legacy=JSON.stringify({...JSON.parse(text),engineVersion});
         expect(()=>restore(c,legacy)).toThrow('INCOMPATIBLE_SAVE');
     }
-    expect(engineVersion).toBe('0.20.1');
+    expect(engineVersion).toBe('0.21.0');
 });
 
 test('A01 unchanged complete campaign and rule fingerprints',()=>{

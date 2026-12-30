@@ -10,7 +10,7 @@ import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 
 const require=createRequire(new URL('../../apps/web/package.json',import.meta.url));
-const local=resolve('harness/m7/0201/artifacts/browsers');
+const local=resolve('harness/m7/0210/.scratch/browsers');
 if(existsSync(local))process.env.PLAYWRIGHT_BROWSERS_PATH??=local;
 export const playwright=require(process.env.M7_PLAYWRIGHT??join(homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 export async function probeBundle(entry){

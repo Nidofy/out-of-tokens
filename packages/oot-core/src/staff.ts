@@ -194,7 +194,7 @@ export function applyStaff(s:State,c:Content,cmd:StaffCommand){
             p.wardrobe.accessories[cmd.character]=cmd.accessory;
         }
     }else if(cmd.action==='academy'){
-        need(c.campaign?.origins&&['grok','claude','glm','gemini','qwen'].includes(cmd.character)&&s.actors.some(a=>a.id===cmd.character));
+        need(isOutfitUnlocked(s,c,cmd.character,'academy'));
         wear(p,cmd.character,cmd.enabled?'academy':'base');
     }else if(cmd.action==='appearance'){
         need(s.actors.some(a=>a.id==='gpt'));

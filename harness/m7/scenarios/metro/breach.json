@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "engineVersion": "0.20.1",
+  "engineVersion": "0.21.0",
   "contentVersion": "m7-seasons",
   "contentHash": "1ae8d9348115d68469ad3879d52a59af3f5b72bcb2213196424a7dcba77fb830",
   "rulesHash": "3bb3f3d5cf1962d4201478b662cbe6e721cb540688aca3e497a217e76e9332c9",
   "seed": 2,
   "migrationVersion": 2,
-  "baseSnapshotHash": "7c5f6619819d5df21f45c0a2b5b16cfc952723ad250b527291255b953c35b5ab",
+  "baseSnapshotHash": "2ebcf2b5aef820b53a5b7d27af597bc0cf35b72cd940f2e3054799389febd29f",
   "baseSnapshot": {
     "seed": 2,
     "cash": 5440.52,
@@ -128,7 +128,7 @@
       "sourceRulesHash": "20aad5da350fdaa420786d8c4c9afc474294421712aecea8613212bc6943b067",
       "protocol": 1,
       "mapping": 2,
-      "targetEngine": "0.20.1",
+      "targetEngine": "0.21.0",
       "targetContent": "m7-seasons",
       "migrationVersion": 2,
       "sourceTextHash": "38f4481b23f147f4caae63a7f80002a2212c744dadf89c3c844f2bccad0af2a0",
@@ -381,7 +381,7 @@
       "type": "advance"
     }
   ],
-  "stateHash": "5528f1fe6773c21040980a7c611116e81cec92f7cbf095b03a937fc2e814bf83",
+  "stateHash": "53122b7eeb7a0520031340ab8f2dfdb5e6761035b124161caa903827d6912e75",
   "snapshot": {
     "seed": 2,
     "cash": 2636.91,

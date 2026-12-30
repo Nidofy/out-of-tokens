@@ -42,7 +42,7 @@ export async function compileLegacy(build,root,row,vectors=false){
     // This observer inspects only the pinned engine's public state and model.
     // It cannot dispatch any of the target engine's rules.
     aliases.set('source-history','history.js');
-    if(row.mapping===4)files.set('milestones.mjs',row.sourceEngine==='0.20.0'?
+    if(row.mapping===4)files.set('milestones.mjs',['0.20.0','0.20.1'].includes(row.sourceEngine)?
         'export const milestones=()=>({});':readFileSync(resolve(root,'tools/m6-legacy-export/milestones.mjs'),'utf8'));
     files.set('history.js',row.mapping===4?`
         export {milestones} from './milestones.mjs';

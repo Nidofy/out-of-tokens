@@ -120,7 +120,7 @@ export function applyV2(c:Content,snap:MigrationSnapshot):State {
         const inherited=structuredClone(v.fullState!),campaign=inherited.campaign!;
         need(campaign.career&&campaign.duty&&campaign.runRosterIds&&campaign.office);
         inherited.engineVersion=s.engineVersion;
-        if(v.sourceEngine==='0.20.0'){
+        if(v.sourceEngine==='0.20.0'||v.sourceEngine==='0.20.1'){
             // Full native snapshots already contain the equipped wardrobe and
             // its earned flags. A second transport overlay would be ambiguous.
             need(campaign.wardrobe&&v.wardrobeProgress===undefined);

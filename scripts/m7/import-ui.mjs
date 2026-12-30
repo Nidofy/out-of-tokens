@@ -47,13 +47,13 @@ const cases=inheritanceCases();
 const all=process.argv.includes('--all'),probe=process.argv.includes('--probe');
 assert.ok(!(all&&probe));
 const playable=['0.16.0/advance','0.16.4/advance',...['0.17.1','0.17.5','0.18.0','0.18.5'].map(v=>'source-'+v+'.json'),
-    '0.19.0/champions-26','0.19.1/champions-26','0.20.0/champions-26','0.20.0/wardrobe'];
-const folder=process.argv.slice(2).find(x=>!x.startsWith('--'))??(all?'../artifacts/0.20.1':null);
+    '0.19.0/champions-26','0.19.1/champions-26','0.20.0/champions-26','0.20.0/wardrobe','0.20.1/champions-26','0.20.1/wardrobe'];
+const folder=process.argv.slice(2).find(x=>!x.startsWith('--'))??(all?'../artifacts/0.21.0':null);
 const verified=folder?verifyPackage(folder):null;
-const baseline=probe?null:json('harness/m7/0201/inheritance.json');
+const baseline=probe?null:json('harness/m7/0210/inheritance.json');
 const extra=probe?cases.filter(([key])=>playable.includes(key)&&
     (!process.argv.includes('--early')||playable.indexOf(key)<6)):all?cases.filter(([key])=>!key.startsWith('0185/migration/')):[];
-if(all)assert.equal(extra.length,65);
+if(all)assert.equal(extra.length,77);
 await browserLab(async lab=>{
  if(verified)assert.equal(lab.host.use(join(folder,verified.name,'web')).key,verified.cacheKey);
  for(const [name,mobile,source,key] of [['computer',false],['training',true],['review',false],['two-upgrades',true],
@@ -67,7 +67,7 @@ await browserLab(async lab=>{
         targetHash:expected,textHash:await digestText(target.converted)}:baseline.results.find(x=>x.name===original);
     assert.equal(prior.sourceHash,JSON.parse(text).stateHash);
     assert.equal(prior.targetHash,expected);
-    assert.equal(target.state.engineVersion,'0.20.1');
+    assert.equal(target.state.engineVersion,'0.21.0');
     const v=await tab(lab,{go:false,...(mobile?{width:390,height:844,english:true,dark:true}:{})});
     const {page,errors,warnings}=v,item={name,original,sourceCommands,source:prior.source,mobile,expected,errors,warnings,imported:[]};
     report.push(item);
@@ -139,12 +139,12 @@ await browserLab(async lab=>{
             for(const actor of p.duty.academy)assert.equal(wardrobe.outfits[actor],'academy');
             assert.equal(wardrobe.outfits.gpt,'astra_dragon');
             item.album={actors:26,cups,receipts:1664,academy:p.duty.academy,wardrobe:p.wardrobe};
-            if(prior.source==='0.20.0'){
+            if(['0.20.0','0.20.1'].includes(prior.source)){
                 assert.equal(p.wardrobe.accessories.gpt,'acc_champion_crown');
                 assert.equal(p.wardrobe.vinylTrack,'jade_canal');
             }
         }
-        if(prior.source==='0.20.0')assert.deepEqual(p.wardrobe,running.baseSnapshot.v2.fullState.campaign.wardrobe);
+        if(['0.20.0','0.20.1'].includes(prior.source))assert.deepEqual(p.wardrobe,running.baseSnapshot.v2.fullState.campaign.wardrobe);
         async function dismissComic(){
             const comic=page.locator('dialog.ui3-manga-overlay[open]');
             if(await comic.isVisible()){

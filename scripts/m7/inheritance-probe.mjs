@@ -15,7 +15,7 @@ export async function convert(text){
     let preview;
     try{
         await db.write('auto',auto,0,'boundary',{lineageId:'current'});
-        const before=await db.read('auto');
+        const before=(await db.list()).slice(1);
         const start=performance.now();
         preview=await previewLegacy(content,text,{saves:db,current:()=>true,signal:new AbortController().signal});
         const ready=performance.now();
@@ -34,7 +34,7 @@ export async function convert(text){
         const continued=await continueImport(content,game);
         const manual=await db.read('manual-1');
         if(stored.text!==manual.text||stored.revision!==manual.revision)throw Error('MANUAL_CHANGED');
-        if(JSON.stringify(before)!==JSON.stringify(await db.read('auto'))||await db.read('backup-1'))throw Error('AUTO_CHANGED');
+        if(JSON.stringify(before)!==JSON.stringify((await db.list()).slice(1)))throw Error('AUTO_CHANGED');
         return {continued,timing:{timeoutMs,prepareMs:Math.round(ready-start),confirmMs:Math.round(confirmed-ready)},proof:{bytes:new TextEncoder().encode(stored.text).length,targetHash:await hashBrowser(restored.state),textHash:await digestText(stored.text),
             receiptHash:await hashBrowser(receipts),receipts:receipts.length}};
     }finally{
