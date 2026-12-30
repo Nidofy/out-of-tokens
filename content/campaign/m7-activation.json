@@ -319,5 +319,19 @@
         "recall": 0
       }
     }
-  ]
+  ],
+  "newsletter": {
+    "id": "newsletter",
+    "description": "社区通讯连出三期。每期沿用版式，对照上一期核准署名、延续活动和勘误，再确认公告栏与手机群的发布要求。写作和检索都重要，每期留六个工作时段。",
+    "descriptionEn": "Publish three weekly editions. Check bylines, continuing events and corrections against the previous issue, then confirm noticeboard and mobile formats. Allow six shifts per issue for writing and recall.",
+    "workSlots": 6,
+    "weights": {
+      "code": 0,
+      "write": 0.6,
+      "reason": 0,
+      "create": 0,
+      "media": 0,
+      "recall": 0.4
+    }
+  }
 }

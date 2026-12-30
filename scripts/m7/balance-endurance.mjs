@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runIsolated} from '../../packages/oot-core/dist/index.js';
 import {hash} from '../../packages/oot-persistence/dist/index.js';
-import {c,root,fresh,tally,report} from './balance-kit.mjs';
+import {c,fresh,tally,report} from './balance-kit.mjs';
 
 // The frozen long saves play the exact same actions, including days off.
 // Record each market half-season, not just the last week's outcome.
 const rows=[];
 for(const file of ['seasons','extended']){
-    const {seed,dictionary,codes,commandHash}=JSON.parse(readFileSync(root+file+'.json'));
+    const {seed,dictionary,codes,commandHash}=JSON.parse(readFileSync('harness/m7/0200/'+file+'.json'));
     const commands=codes.map(i=>dictionary[i]);
     assert.equal(hash(commands),commandHash);
     const history=[];

@@ -23,7 +23,7 @@ export const manifest=json('apps/web/dist/offline-assets.json');
 export const out=process.env.M7_OUT??'../m7-test-browser';
 const types={'.js':'text/javascript','.css':'text/css','.html':'text/html; charset=utf-8','.json':'application/json',
     '.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png',
-    '.woff2':'font/woff2','.jpg':'image/jpeg','.txt':'text/plain','.woff':'font/woff'};
+    '.opus':'audio/ogg; codecs=opus','.ogg':'audio/ogg','.woff2':'font/woff2','.jpg':'image/jpeg','.txt':'text/plain','.woff':'font/woff'};
 const csp=readFileSync('scripts/m7/start.mjs','utf8').match(/const csp="([^"]+)"/)[1];
 export function game(seed,commands=[]){
     let state=createInitialState(c,seed);
@@ -87,7 +87,10 @@ export async function browserLab(test){
     const host=await serve();
     let browser;
     try{
-        browser=await chromium.launch({channel:process.env.M7_CHANNEL??'chrome',headless:true,args:['--enable-unsafe-swiftshader']});
+        const log=resolve('harness/m7/0210/.scratch','lab-'+process.pid+'.log');
+        mkdirSync(dirname(log),{recursive:true});
+        browser=await chromium.launch({channel:process.env.M7_CHANNEL??'chrome',headless:true,
+            env:{...process.env,CHROME_LOG_FILE:log},args:['--enable-unsafe-swiftshader','--log-file='+log]});
         await test({browser,host,version:browser.version()});
     }finally{await browser?.close();await host.close();}
 }

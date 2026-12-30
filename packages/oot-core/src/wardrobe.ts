@@ -3,7 +3,7 @@ import {outfitSeries,universalAccessories} from './model.js';
 import {affinityStage} from './m7-life.js';
 import {copyTree} from './city/clone.js';
 
-const scholars=['grok','claude','glm','gemini','qwen'];
+const scholars=['grok','claude','glm','gemini','qwen','bluewhale','kimi','minimax','seedance'];
 const seasons=['season_spring','season_summer','season_autumn','season_winter'] as const;
 const cups=['bridge','soccer','tron','tactics','boss'];
 

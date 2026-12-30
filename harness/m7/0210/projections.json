@@ -1,0 +1,2600 @@
+{
+  "hearing": {
+    "seed": 710011,
+    "slot": 85,
+    "commands": 258,
+    "commandHash": "805a725f402904e754c7bb49143102b194db67a9ebc02e5deea723b8e836b7ef",
+    "startHash": "df886a5fe796201f06109ea38ab067de9840cbb6aaf686394af0a745c7c29644",
+    "firstBlocked": [
+      {
+        "input": {
+          "tenderId": "city:1:1",
+          "round": 1,
+          "expectedVersion": 8,
+          "optionId": "accept-scope",
+          "speakerId": "bluewhale"
+        },
+        "allowed": false,
+        "disabledReason": {
+          "code": "ACTOR_BUSY",
+          "zh": "出席者正忙。请改派空闲的值班伙伴，或选择书面答复。",
+          "en": "A speaker is busy. Choose an available partner on duty or reply in writing."
+        }
+      },
+      {
+        "input": {
+          "tenderId": "city:1:1",
+          "round": 1,
+          "expectedVersion": 8,
+          "optionId": "quote-later",
+          "speakerId": "bluewhale"
+        },
+        "allowed": false,
+        "disabledReason": {
+          "code": "ACTOR_BUSY",
+          "zh": "出席者正忙。请改派空闲的值班伙伴，或选择书面答复。",
+          "en": "A speaker is busy. Choose an available partner on duty or reply in writing."
+        }
+      },
+      {
+        "input": {
+          "tenderId": "city:1:1",
+          "round": 1,
+          "expectedVersion": 8,
+          "optionId": "hold-scope",
+          "speakerId": "bluewhale"
+        },
+        "allowed": false,
+        "disabledReason": {
+          "code": "ACTOR_BUSY",
+          "zh": "出席者正忙。请改派空闲的值班伙伴，或选择书面答复。",
+          "en": "A speaker is busy. Choose an available partner on duty or reply in writing."
+        }
+      },
+      {
+        "input": {
+          "tenderId": "city:1:1",
+          "round": 1,
+          "expectedVersion": 8,
+          "optionId": "written"
+        },
+        "allowed": true
+      }
+    ],
+    "firstAvailable": [
+      {
+        "input": {
+          "tenderId": "city:1:1",
+          "round": 1,
+          "expectedVersion": 8,
+          "optionId": "accept-scope",
+          "speakerId": "gpt"
+        },
+        "allowed": true
+      },
+      {
+        "input": {
+          "tenderId": "city:1:1",
+          "round": 1,
+          "expectedVersion": 8,
+          "optionId": "quote-later",
+          "speakerId": "gpt"
+        },
+        "allowed": true
+      },
+      {
+        "input": {
+          "tenderId": "city:1:1",
+          "round": 1,
+          "expectedVersion": 8,
+          "optionId": "hold-scope",
+          "speakerId": "gpt"
+        },
+        "allowed": true
+      },
+      {
+        "input": {
+          "tenderId": "city:1:1",
+          "round": 1,
+          "expectedVersion": 8,
+          "optionId": "written"
+        },
+        "allowed": true
+      }
+    ],
+    "first": {
+      "type": "city",
+      "tenderId": "city:1:1",
+      "expectedVersion": 8,
+      "action": "defend-round",
+      "round": 1,
+      "optionId": "quote-later",
+      "speakerId": "gpt"
+    },
+    "afterFirst": "acf14c7531eef0a69dd96b2021dd65bd71d4c3ed861f33916f9064cb0e34e324",
+    "locked": [
+      {
+        "input": {
+          "tenderId": "city:1:1",
+          "round": 2,
+          "expectedVersion": 9,
+          "optionId": "show-proof",
+          "speakerId": "mistral"
+        },
+        "allowed": false,
+        "disabledReason": {
+          "code": "ACTOR_BUSY",
+          "zh": "本时段已锁定出席阵容。请沿用原主讲和助讲，或选择书面答复。",
+          "en": "The panel is locked for this slot. Keep the same speakers in their original roles or reply in writing."
+        }
+      },
+      {
+        "input": {
+          "tenderId": "city:1:1",
+          "round": 2,
+          "expectedVersion": 9,
+          "optionId": "retest",
+          "speakerId": "mistral"
+        },
+        "allowed": false,
+        "disabledReason": {
+          "code": "ALREADY_VERIFIED",
+          "zh": "已有验证证据，无需复测。请展示证据或改用书面答复。",
+          "en": "This point is already verified. Show the evidence or reply in writing."
+        }
+      },
+      {
+        "input": {
+          "tenderId": "city:1:1",
+          "round": 2,
+          "expectedVersion": 9,
+          "optionId": "state-limits",
+          "speakerId": "mistral"
+        },
+        "allowed": false,
+        "disabledReason": {
+          "code": "ACTOR_BUSY",
+          "zh": "本时段已锁定出席阵容。请沿用原主讲和助讲，或选择书面答复。",
+          "en": "The panel is locked for this slot. Keep the same speakers in their original roles or reply in writing."
+        }
+      },
+      {
+        "input": {
+          "tenderId": "city:1:1",
+          "round": 2,
+          "expectedVersion": 9,
+          "optionId": "written"
+        },
+        "allowed": true
+      }
+    ],
+    "sameSpeaker": [
+      {
+        "input": {
+          "tenderId": "city:1:1",
+          "round": 2,
+          "expectedVersion": 9,
+          "optionId": "show-proof",
+          "speakerId": "gpt"
+        },
+        "allowed": true
+      },
+      {
+        "input": {
+          "tenderId": "city:1:1",
+          "round": 2,
+          "expectedVersion": 9,
+          "optionId": "retest",
+          "speakerId": "gpt"
+        },
+        "allowed": false,
+        "disabledReason": {
+          "code": "ALREADY_VERIFIED",
+          "zh": "已有验证证据，无需复测。请展示证据或改用书面答复。",
+          "en": "This point is already verified. Show the evidence or reply in writing."
+        }
+      },
+      {
+        "input": {
+          "tenderId": "city:1:1",
+          "round": 2,
+          "expectedVersion": 9,
+          "optionId": "state-limits",
+          "speakerId": "gpt"
+        },
+        "allowed": true
+      },
+      {
+        "input": {
+          "tenderId": "city:1:1",
+          "round": 2,
+          "expectedVersion": 9,
+          "optionId": "written"
+        },
+        "allowed": true
+      }
+    ]
+  },
+  "spatial": {
+    "seed": 710506,
+    "prefix": 815,
+    "commandHash": "19db5b82cd9b869234314eba17b57e06d8f97c0bb3e0a353612beab781549006",
+    "cases": [
+      {
+        "actor": "llama",
+        "mode": "local",
+        "rack": "liquid-rack",
+        "startHash": "0d006cbe881d850ea6c0f76b2f7092d139aa8c4ea5c947f6aefb95fa73580d3f",
+        "forecast": {
+          "actorId": "llama",
+          "targetSlot": "work-4",
+          "legal": true,
+          "active": true,
+          "effects": [
+            {
+              "kind": "pair",
+              "partnerId": "qwen",
+              "sourceSlot": "work-3",
+              "metric": "efficiency",
+              "multiplier": 1.06
+            },
+            {
+              "kind": "thermal",
+              "sourceSlot": "server-2",
+              "metric": "electricity",
+              "multiplier": 0.9
+            }
+          ],
+          "efficiency": 0.24,
+          "stress": 3,
+          "electricityMultiplier": 0.9900000000000001
+        },
+        "log": [
+          {
+            "type": "office",
+            "items": [
+              {
+                "id": "f1",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f2",
+                "kind": "basic",
+                "slot": "work-2"
+              },
+              {
+                "id": "f3",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f4",
+                "kind": "whiteboard",
+                "slot": "meeting-1"
+              },
+              {
+                "id": "f5",
+                "kind": "coffee",
+                "slot": "lounge-1"
+              },
+              {
+                "id": "f6",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f7",
+                "kind": "basic",
+                "slot": "work-5"
+              },
+              {
+                "id": "f8",
+                "kind": "basic",
+                "slot": "work-6"
+              },
+              {
+                "id": "f9",
+                "kind": "whiteboard",
+                "slot": "meeting-2"
+              },
+              {
+                "id": "f10",
+                "kind": "gpu-rack",
+                "slot": "server-1"
+              },
+              {
+                "id": "f11",
+                "kind": "basic",
+                "slot": "work-7"
+              },
+              {
+                "id": "f12",
+                "kind": "basic",
+                "slot": "work-8"
+              },
+              {
+                "id": "f13",
+                "kind": "basic",
+                "slot": "work-9"
+              },
+              {
+                "slot": "work-1",
+                "id": "new:0",
+                "kind": "dual-coder"
+              },
+              {
+                "slot": "work-3",
+                "id": "new:1",
+                "kind": "dual-coder"
+              },
+              {
+                "slot": "work-4",
+                "id": "new:2",
+                "kind": "dual-coder"
+              },
+              {
+                "id": "new:3",
+                "kind": "liquid-rack",
+                "slot": "server-2"
+              }
+            ],
+            "revision": 7
+          },
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "llama",
+            "target": "work-1"
+          },
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "qwen",
+            "target": "work-3"
+          },
+          {
+            "type": "accept",
+            "job": "handover:12"
+          },
+          {
+            "type": "assign",
+            "job": "handover:12",
+            "route": "rewrite",
+            "team": [
+              {
+                "character": "llama",
+                "role": "worker",
+                "mode": "local"
+              },
+              {
+                "character": "qwen",
+                "role": "worker",
+                "mode": "local"
+              }
+            ]
+          },
+          {
+            "type": "office",
+            "items": [
+              {
+                "id": "f1",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f2",
+                "kind": "basic",
+                "slot": "work-2"
+              },
+              {
+                "id": "f3",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f4",
+                "kind": "whiteboard",
+                "slot": "meeting-1"
+              },
+              {
+                "id": "f5",
+                "kind": "coffee",
+                "slot": "lounge-1"
+              },
+              {
+                "id": "f6",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f7",
+                "kind": "basic",
+                "slot": "work-5"
+              },
+              {
+                "id": "f8",
+                "kind": "basic",
+                "slot": "work-6"
+              },
+              {
+                "id": "f9",
+                "kind": "whiteboard",
+                "slot": "meeting-2"
+              },
+              {
+                "id": "f10",
+                "kind": "gpu-rack",
+                "slot": "server-1"
+              },
+              {
+                "id": "f11",
+                "kind": "basic",
+                "slot": "work-7"
+              },
+              {
+                "id": "f12",
+                "kind": "basic",
+                "slot": "work-8"
+              },
+              {
+                "id": "f13",
+                "kind": "basic",
+                "slot": "work-9"
+              },
+              {
+                "id": "f14",
+                "kind": "dual-coder",
+                "slot": "work-4"
+              },
+              {
+                "id": "f15",
+                "kind": "dual-coder",
+                "slot": "work-3"
+              },
+              {
+                "id": "f16",
+                "kind": "dual-coder",
+                "slot": "work-1"
+              },
+              {
+                "id": "f17",
+                "kind": "liquid-rack",
+                "slot": "server-2"
+              }
+            ],
+            "revision": 8
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          }
+        ],
+        "card": "strawberry",
+        "charge": {
+          "slot": 245,
+          "job": "handover:12",
+          "character": "llama",
+          "mode": "local",
+          "units": 96.08,
+          "quota": 0,
+          "purchased": 0,
+          "electricity": 9.51,
+          "versionName": "Llama 3.1",
+          "role": "worker"
+        },
+        "endHash": "121c5450c22512d848a3704316da438c232d8e56d350d8736b10bffcacb93e0a"
+      },
+      {
+        "actor": "llama",
+        "mode": "local",
+        "rack": "quantum-cluster",
+        "startHash": "97b1ed8f305c1712fa755251e1800fe4ed5b238547b826a8c60cf0c8fca81274",
+        "forecast": {
+          "actorId": "llama",
+          "targetSlot": "work-4",
+          "legal": true,
+          "active": true,
+          "effects": [
+            {
+              "kind": "pair",
+              "partnerId": "qwen",
+              "sourceSlot": "work-3",
+              "metric": "efficiency",
+              "multiplier": 1.06
+            },
+            {
+              "kind": "thermal",
+              "sourceSlot": "server-2",
+              "metric": "electricity",
+              "multiplier": 0.85
+            }
+          ],
+          "efficiency": 0.24,
+          "stress": 3,
+          "electricityMultiplier": 0.935
+        },
+        "log": [
+          {
+            "type": "office",
+            "items": [
+              {
+                "id": "f1",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f2",
+                "kind": "basic",
+                "slot": "work-2"
+              },
+              {
+                "id": "f3",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f4",
+                "kind": "whiteboard",
+                "slot": "meeting-1"
+              },
+              {
+                "id": "f5",
+                "kind": "coffee",
+                "slot": "lounge-1"
+              },
+              {
+                "id": "f6",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f7",
+                "kind": "basic",
+                "slot": "work-5"
+              },
+              {
+                "id": "f8",
+                "kind": "basic",
+                "slot": "work-6"
+              },
+              {
+                "id": "f9",
+                "kind": "whiteboard",
+                "slot": "meeting-2"
+              },
+              {
+                "id": "f10",
+                "kind": "gpu-rack",
+                "slot": "server-1"
+              },
+              {
+                "id": "f11",
+                "kind": "basic",
+                "slot": "work-7"
+              },
+              {
+                "id": "f12",
+                "kind": "basic",
+                "slot": "work-8"
+              },
+              {
+                "id": "f13",
+                "kind": "basic",
+                "slot": "work-9"
+              },
+              {
+                "slot": "work-1",
+                "id": "new:0",
+                "kind": "dual-coder"
+              },
+              {
+                "slot": "work-3",
+                "id": "new:1",
+                "kind": "dual-coder"
+              },
+              {
+                "slot": "work-4",
+                "id": "new:2",
+                "kind": "dual-coder"
+              },
+              {
+                "id": "new:3",
+                "kind": "quantum-cluster",
+                "slot": "server-2"
+              }
+            ],
+            "revision": 7
+          },
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "llama",
+            "target": "work-1"
+          },
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "qwen",
+            "target": "work-3"
+          },
+          {
+            "type": "accept",
+            "job": "handover:12"
+          },
+          {
+            "type": "assign",
+            "job": "handover:12",
+            "route": "rewrite",
+            "team": [
+              {
+                "character": "llama",
+                "role": "worker",
+                "mode": "local"
+              },
+              {
+                "character": "qwen",
+                "role": "worker",
+                "mode": "local"
+              }
+            ]
+          },
+          {
+            "type": "office",
+            "items": [
+              {
+                "id": "f1",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f2",
+                "kind": "basic",
+                "slot": "work-2"
+              },
+              {
+                "id": "f3",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f4",
+                "kind": "whiteboard",
+                "slot": "meeting-1"
+              },
+              {
+                "id": "f5",
+                "kind": "coffee",
+                "slot": "lounge-1"
+              },
+              {
+                "id": "f6",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f7",
+                "kind": "basic",
+                "slot": "work-5"
+              },
+              {
+                "id": "f8",
+                "kind": "basic",
+                "slot": "work-6"
+              },
+              {
+                "id": "f9",
+                "kind": "whiteboard",
+                "slot": "meeting-2"
+              },
+              {
+                "id": "f10",
+                "kind": "gpu-rack",
+                "slot": "server-1"
+              },
+              {
+                "id": "f11",
+                "kind": "basic",
+                "slot": "work-7"
+              },
+              {
+                "id": "f12",
+                "kind": "basic",
+                "slot": "work-8"
+              },
+              {
+                "id": "f13",
+                "kind": "basic",
+                "slot": "work-9"
+              },
+              {
+                "id": "f14",
+                "kind": "dual-coder",
+                "slot": "work-4"
+              },
+              {
+                "id": "f15",
+                "kind": "dual-coder",
+                "slot": "work-3"
+              },
+              {
+                "id": "f16",
+                "kind": "dual-coder",
+                "slot": "work-1"
+              },
+              {
+                "id": "f17",
+                "kind": "quantum-cluster",
+                "slot": "server-2"
+              }
+            ],
+            "revision": 8
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          }
+        ],
+        "card": "strawberry",
+        "charge": {
+          "slot": 245,
+          "job": "handover:12",
+          "character": "llama",
+          "mode": "local",
+          "units": 96.08,
+          "quota": 0,
+          "purchased": 0,
+          "electricity": 8.98,
+          "versionName": "Llama 3.1",
+          "role": "worker"
+        },
+        "endHash": "a841d8a72c5becee16a8ce866549b6af36764e8caaf9662e95fc85d04a437237"
+      },
+      {
+        "actor": "glm",
+        "mode": "cloud",
+        "rack": "liquid-rack",
+        "startHash": "bbd7823f78263e8e94ea1f76c0255e88f1ddbf37149127c2fb764fcbc844be83",
+        "forecast": {
+          "actorId": "glm",
+          "targetSlot": "work-4",
+          "legal": true,
+          "active": true,
+          "effects": [
+            {
+              "kind": "pair",
+              "partnerId": "qwen",
+              "sourceSlot": "work-3",
+              "metric": "efficiency",
+              "multiplier": 1.06
+            },
+            {
+              "kind": "whitenoise",
+              "sourceSlot": "server-1",
+              "metric": "efficiency",
+              "multiplier": 1.05
+            }
+          ],
+          "efficiency": 0.29,
+          "stress": 0,
+          "electricityMultiplier": 1
+        },
+        "log": [
+          {
+            "type": "office",
+            "items": [
+              {
+                "id": "f1",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f2",
+                "kind": "basic",
+                "slot": "work-2"
+              },
+              {
+                "id": "f3",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f4",
+                "kind": "whiteboard",
+                "slot": "meeting-1"
+              },
+              {
+                "id": "f5",
+                "kind": "coffee",
+                "slot": "lounge-1"
+              },
+              {
+                "id": "f6",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f7",
+                "kind": "basic",
+                "slot": "work-5"
+              },
+              {
+                "id": "f8",
+                "kind": "basic",
+                "slot": "work-6"
+              },
+              {
+                "id": "f9",
+                "kind": "whiteboard",
+                "slot": "meeting-2"
+              },
+              {
+                "id": "f10",
+                "kind": "gpu-rack",
+                "slot": "server-1"
+              },
+              {
+                "id": "f11",
+                "kind": "basic",
+                "slot": "work-7"
+              },
+              {
+                "id": "f12",
+                "kind": "basic",
+                "slot": "work-8"
+              },
+              {
+                "id": "f13",
+                "kind": "basic",
+                "slot": "work-9"
+              },
+              {
+                "slot": "work-1",
+                "id": "new:0",
+                "kind": "dual-coder"
+              },
+              {
+                "slot": "work-3",
+                "id": "new:1",
+                "kind": "dual-coder"
+              },
+              {
+                "slot": "work-4",
+                "id": "new:2",
+                "kind": "dual-coder"
+              },
+              {
+                "id": "new:3",
+                "kind": "liquid-rack",
+                "slot": "server-2"
+              }
+            ],
+            "revision": 7
+          },
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "glm",
+            "target": "work-1"
+          },
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "qwen",
+            "target": "work-3"
+          },
+          {
+            "type": "accept",
+            "job": "handover:12"
+          },
+          {
+            "type": "assign",
+            "job": "handover:12",
+            "route": "rewrite",
+            "team": [
+              {
+                "character": "glm",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "qwen",
+                "role": "worker",
+                "mode": "local"
+              }
+            ]
+          },
+          {
+            "type": "office",
+            "items": [
+              {
+                "id": "f1",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f2",
+                "kind": "basic",
+                "slot": "work-2"
+              },
+              {
+                "id": "f3",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f4",
+                "kind": "whiteboard",
+                "slot": "meeting-1"
+              },
+              {
+                "id": "f5",
+                "kind": "coffee",
+                "slot": "lounge-1"
+              },
+              {
+                "id": "f6",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f7",
+                "kind": "basic",
+                "slot": "work-5"
+              },
+              {
+                "id": "f8",
+                "kind": "basic",
+                "slot": "work-6"
+              },
+              {
+                "id": "f9",
+                "kind": "whiteboard",
+                "slot": "meeting-2"
+              },
+              {
+                "id": "f10",
+                "kind": "gpu-rack",
+                "slot": "server-1"
+              },
+              {
+                "id": "f11",
+                "kind": "basic",
+                "slot": "work-7"
+              },
+              {
+                "id": "f12",
+                "kind": "basic",
+                "slot": "work-8"
+              },
+              {
+                "id": "f13",
+                "kind": "basic",
+                "slot": "work-9"
+              },
+              {
+                "id": "f14",
+                "kind": "dual-coder",
+                "slot": "work-4"
+              },
+              {
+                "id": "f15",
+                "kind": "dual-coder",
+                "slot": "work-3"
+              },
+              {
+                "id": "f16",
+                "kind": "dual-coder",
+                "slot": "work-1"
+              },
+              {
+                "id": "f17",
+                "kind": "liquid-rack",
+                "slot": "server-2"
+              }
+            ],
+            "revision": 8
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          }
+        ],
+        "card": "rate-limit",
+        "charge": {
+          "slot": 245,
+          "job": "handover:12",
+          "character": "glm",
+          "mode": "cloud",
+          "units": 46.76,
+          "quota": 46.76,
+          "purchased": 0,
+          "electricity": 0,
+          "versionName": "GLM 4",
+          "role": "worker"
+        },
+        "endHash": "51a75f45cd27942c6bcfce2dda8156320aa6668e08c78aa1f3cd62f8a728150c"
+      },
+      {
+        "actor": "glm",
+        "mode": "cloud",
+        "rack": "quantum-cluster",
+        "startHash": "0758abb6bffacd98a74e58b0ae93fa5a1f6d1739ee146ba99e50fcec9a28d867",
+        "forecast": {
+          "actorId": "glm",
+          "targetSlot": "work-4",
+          "legal": true,
+          "active": true,
+          "effects": [
+            {
+              "kind": "pair",
+              "partnerId": "qwen",
+              "sourceSlot": "work-3",
+              "metric": "efficiency",
+              "multiplier": 1.06
+            },
+            {
+              "kind": "whitenoise",
+              "sourceSlot": "server-1",
+              "metric": "efficiency",
+              "multiplier": 1.05
+            }
+          ],
+          "efficiency": 0.29,
+          "stress": 0,
+          "electricityMultiplier": 1
+        },
+        "log": [
+          {
+            "type": "office",
+            "items": [
+              {
+                "id": "f1",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f2",
+                "kind": "basic",
+                "slot": "work-2"
+              },
+              {
+                "id": "f3",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f4",
+                "kind": "whiteboard",
+                "slot": "meeting-1"
+              },
+              {
+                "id": "f5",
+                "kind": "coffee",
+                "slot": "lounge-1"
+              },
+              {
+                "id": "f6",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f7",
+                "kind": "basic",
+                "slot": "work-5"
+              },
+              {
+                "id": "f8",
+                "kind": "basic",
+                "slot": "work-6"
+              },
+              {
+                "id": "f9",
+                "kind": "whiteboard",
+                "slot": "meeting-2"
+              },
+              {
+                "id": "f10",
+                "kind": "gpu-rack",
+                "slot": "server-1"
+              },
+              {
+                "id": "f11",
+                "kind": "basic",
+                "slot": "work-7"
+              },
+              {
+                "id": "f12",
+                "kind": "basic",
+                "slot": "work-8"
+              },
+              {
+                "id": "f13",
+                "kind": "basic",
+                "slot": "work-9"
+              },
+              {
+                "slot": "work-1",
+                "id": "new:0",
+                "kind": "dual-coder"
+              },
+              {
+                "slot": "work-3",
+                "id": "new:1",
+                "kind": "dual-coder"
+              },
+              {
+                "slot": "work-4",
+                "id": "new:2",
+                "kind": "dual-coder"
+              },
+              {
+                "id": "new:3",
+                "kind": "quantum-cluster",
+                "slot": "server-2"
+              }
+            ],
+            "revision": 7
+          },
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "glm",
+            "target": "work-1"
+          },
+          {
+            "type": "campaign",
+            "action": "pin",
+            "id": "qwen",
+            "target": "work-3"
+          },
+          {
+            "type": "accept",
+            "job": "handover:12"
+          },
+          {
+            "type": "assign",
+            "job": "handover:12",
+            "route": "rewrite",
+            "team": [
+              {
+                "character": "glm",
+                "role": "worker",
+                "mode": "cloud"
+              },
+              {
+                "character": "qwen",
+                "role": "worker",
+                "mode": "local"
+              }
+            ]
+          },
+          {
+            "type": "office",
+            "items": [
+              {
+                "id": "f1",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f2",
+                "kind": "basic",
+                "slot": "work-2"
+              },
+              {
+                "id": "f3",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f4",
+                "kind": "whiteboard",
+                "slot": "meeting-1"
+              },
+              {
+                "id": "f5",
+                "kind": "coffee",
+                "slot": "lounge-1"
+              },
+              {
+                "id": "f6",
+                "kind": "basic",
+                "slot": null
+              },
+              {
+                "id": "f7",
+                "kind": "basic",
+                "slot": "work-5"
+              },
+              {
+                "id": "f8",
+                "kind": "basic",
+                "slot": "work-6"
+              },
+              {
+                "id": "f9",
+                "kind": "whiteboard",
+                "slot": "meeting-2"
+              },
+              {
+                "id": "f10",
+                "kind": "gpu-rack",
+                "slot": "server-1"
+              },
+              {
+                "id": "f11",
+                "kind": "basic",
+                "slot": "work-7"
+              },
+              {
+                "id": "f12",
+                "kind": "basic",
+                "slot": "work-8"
+              },
+              {
+                "id": "f13",
+                "kind": "basic",
+                "slot": "work-9"
+              },
+              {
+                "id": "f14",
+                "kind": "dual-coder",
+                "slot": "work-4"
+              },
+              {
+                "id": "f15",
+                "kind": "dual-coder",
+                "slot": "work-3"
+              },
+              {
+                "id": "f16",
+                "kind": "dual-coder",
+                "slot": "work-1"
+              },
+              {
+                "id": "f17",
+                "kind": "quantum-cluster",
+                "slot": "server-2"
+              }
+            ],
+            "revision": 8
+          },
+          {
+            "type": "advance"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          }
+        ],
+        "card": "rate-limit",
+        "charge": {
+          "slot": 245,
+          "job": "handover:12",
+          "character": "glm",
+          "mode": "cloud",
+          "units": 46.76,
+          "quota": 46.76,
+          "purchased": 0,
+          "electricity": 0,
+          "versionName": "GLM 4",
+          "role": "worker"
+        },
+        "endHash": "35b0c96b311a3cbd51ec9c3ad527c4598302b7884d8e2b1ba604781e287b3f3e"
+      }
+    ]
+  },
+  "clashes": [
+    {
+      "index": 0,
+      "cup": "bridge",
+      "move": "strip",
+      "frames": [
+        {
+          "atMs": 0,
+          "kind": "opening",
+          "cup": "bridge",
+          "home": 0,
+          "away": 0,
+          "homeDelta": 0,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 800,
+          "kind": "clash",
+          "cup": "bridge",
+          "home": 988,
+          "away": 1026,
+          "span": 1,
+          "trial": {
+            "load": 6,
+            "cost": 81,
+            "limit": 13,
+            "points": 988,
+            "rivalCost": 78,
+            "rivalLimit": 14,
+            "rivalPoints": 1026
+          },
+          "homeDelta": 988,
+          "awayDelta": 1026
+        },
+        {
+          "atMs": 1150,
+          "kind": "clash",
+          "cup": "bridge",
+          "home": 1978,
+          "away": 2059,
+          "span": 2,
+          "trial": {
+            "load": 7,
+            "cost": 96,
+            "limit": 13,
+            "points": 990,
+            "rivalCost": 92,
+            "rivalLimit": 14,
+            "rivalPoints": 1033
+          },
+          "homeDelta": 990,
+          "awayDelta": 1033
+        },
+        {
+          "atMs": 1500,
+          "kind": "clash",
+          "cup": "bridge",
+          "home": 2969,
+          "away": 3088,
+          "span": 3,
+          "trial": {
+            "load": 8,
+            "cost": 106,
+            "limit": 13,
+            "points": 991,
+            "rivalCost": 102,
+            "rivalLimit": 14,
+            "rivalPoints": 1029
+          },
+          "homeDelta": 991,
+          "awayDelta": 1029
+        },
+        {
+          "atMs": 1850,
+          "kind": "clash",
+          "cup": "bridge",
+          "home": 3960,
+          "away": 4116,
+          "span": 4,
+          "trial": {
+            "load": 9,
+            "cost": 111,
+            "limit": 13,
+            "points": 991,
+            "rivalCost": 107,
+            "rivalLimit": 14,
+            "rivalPoints": 1028
+          },
+          "homeDelta": 991,
+          "awayDelta": 1028
+        },
+        {
+          "atMs": 2000,
+          "kind": "tactic",
+          "cup": "bridge",
+          "home": 3960,
+          "away": 4116,
+          "move": "strip",
+          "homeDelta": 0,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 2250,
+          "kind": "clash",
+          "cup": "bridge",
+          "home": 5228,
+          "away": 5150,
+          "span": 5,
+          "trial": {
+            "load": 7,
+            "cost": 71,
+            "limit": 9,
+            "points": 1268,
+            "rivalCost": 87,
+            "rivalLimit": 14,
+            "rivalPoints": 1034
+          },
+          "homeDelta": 1268,
+          "awayDelta": 1034
+        },
+        {
+          "atMs": 2633,
+          "kind": "clash",
+          "cup": "bridge",
+          "home": 6495,
+          "away": 6177,
+          "span": 6,
+          "trial": {
+            "load": 8,
+            "cost": 90,
+            "limit": 9,
+            "points": 1267,
+            "rivalCost": 111,
+            "rivalLimit": 14,
+            "rivalPoints": 1027
+          },
+          "homeDelta": 1267,
+          "awayDelta": 1027
+        },
+        {
+          "atMs": 3017,
+          "kind": "clash",
+          "cup": "bridge",
+          "home": 7770,
+          "away": 7209,
+          "span": 7,
+          "trial": {
+            "load": 9,
+            "cost": 102,
+            "limit": 9,
+            "points": 1275,
+            "rivalCost": 126,
+            "rivalLimit": 14,
+            "rivalPoints": 1032
+          },
+          "homeDelta": 1275,
+          "awayDelta": 1032
+        },
+        {
+          "atMs": 3400,
+          "kind": "clash",
+          "cup": "bridge",
+          "home": 9033,
+          "away": 8243,
+          "span": 8,
+          "trial": {
+            "load": 8,
+            "cost": 95,
+            "limit": 9,
+            "points": 1263,
+            "rivalCost": 116,
+            "rivalLimit": 14,
+            "rivalPoints": 1034
+          },
+          "homeDelta": 1263,
+          "awayDelta": 1034
+        },
+        {
+          "atMs": 4600,
+          "kind": "finish",
+          "cup": "bridge",
+          "home": 9033,
+          "away": 8243,
+          "won": true,
+          "draw": false,
+          "homeDelta": 0,
+          "awayDelta": 0
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "cup": "soccer",
+      "move": "wing",
+      "frames": [
+        {
+          "atMs": 0,
+          "kind": "opening",
+          "cup": "soccer",
+          "home": 0,
+          "away": 0,
+          "homeDelta": 0,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 800,
+          "kind": "clash",
+          "cup": "soccer",
+          "home": 0,
+          "away": 1,
+          "table": 3,
+          "opponent": 4,
+          "homeDelta": 0,
+          "awayDelta": 1
+        },
+        {
+          "atMs": 2000,
+          "kind": "tactic",
+          "cup": "soccer",
+          "home": 0,
+          "away": 1,
+          "move": "wing",
+          "homeDelta": 0,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 2250,
+          "kind": "clash",
+          "cup": "soccer",
+          "home": 1,
+          "away": 1,
+          "homeDelta": 1,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 3400,
+          "kind": "clash",
+          "cup": "soccer",
+          "home": 2,
+          "away": 1,
+          "homeDelta": 1,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 4600,
+          "kind": "finish",
+          "cup": "soccer",
+          "home": 2,
+          "away": 1,
+          "won": true,
+          "draw": false,
+          "table": 6,
+          "opponent": 4,
+          "homeDelta": 0,
+          "awayDelta": 0
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "cup": "tron",
+      "move": "edge",
+      "frames": [
+        {
+          "atMs": 0,
+          "kind": "opening",
+          "cup": "tron",
+          "home": 0,
+          "away": 0,
+          "homeDelta": 0,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 800,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 5,
+          "away": 5,
+          "points": [
+            5,
+            5,
+            5,
+            5
+          ],
+          "homeDelta": 5,
+          "awayDelta": 5
+        },
+        {
+          "atMs": 875,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 8,
+          "away": 8,
+          "points": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "homeDelta": 3,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 950,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 11,
+          "away": 11,
+          "points": [
+            11,
+            11,
+            11,
+            11
+          ],
+          "homeDelta": 3,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 1025,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 14,
+          "away": 14,
+          "points": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "homeDelta": 3,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 1100,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 17,
+          "away": 17,
+          "points": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "homeDelta": 3,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 1175,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 20,
+          "away": 20,
+          "points": [
+            20,
+            20,
+            20,
+            20
+          ],
+          "homeDelta": 3,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 1250,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 23,
+          "away": 23,
+          "points": [
+            23,
+            23,
+            23,
+            23
+          ],
+          "homeDelta": 3,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 1325,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 26,
+          "away": 26,
+          "points": [
+            26,
+            26,
+            26,
+            26
+          ],
+          "homeDelta": 3,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 1400,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 29,
+          "away": 29,
+          "points": [
+            29,
+            29,
+            29,
+            29
+          ],
+          "homeDelta": 3,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 1475,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 32,
+          "away": 32,
+          "points": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "homeDelta": 3,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 1550,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 34,
+          "away": 34,
+          "points": [
+            34,
+            34,
+            34,
+            32
+          ],
+          "homeDelta": 2,
+          "awayDelta": 2
+        },
+        {
+          "atMs": 1625,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 37,
+          "away": 37,
+          "points": [
+            37,
+            37,
+            37,
+            32
+          ],
+          "homeDelta": 3,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 1700,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 37,
+          "away": 40,
+          "points": [
+            37,
+            40,
+            37,
+            32
+          ],
+          "homeDelta": 0,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 1775,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 37,
+          "away": 42,
+          "points": [
+            37,
+            42,
+            37,
+            32
+          ],
+          "homeDelta": 0,
+          "awayDelta": 2
+        },
+        {
+          "atMs": 1850,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 37,
+          "away": 45,
+          "points": [
+            37,
+            45,
+            37,
+            32
+          ],
+          "homeDelta": 0,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 2000,
+          "kind": "tactic",
+          "cup": "tron",
+          "home": 37,
+          "away": 45,
+          "move": "edge",
+          "homeDelta": 0,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 2250,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 40,
+          "away": 47,
+          "points": [
+            40,
+            47,
+            40,
+            34
+          ],
+          "homeDelta": 3,
+          "awayDelta": 2
+        },
+        {
+          "atMs": 2283,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 42,
+          "away": 50,
+          "points": [
+            42,
+            50,
+            42,
+            37
+          ],
+          "homeDelta": 2,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 2316,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 44,
+          "away": 52,
+          "points": [
+            44,
+            52,
+            44,
+            40
+          ],
+          "homeDelta": 2,
+          "awayDelta": 2
+        },
+        {
+          "atMs": 2349,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 46,
+          "away": 54,
+          "points": [
+            46,
+            54,
+            46,
+            42
+          ],
+          "homeDelta": 2,
+          "awayDelta": 2
+        },
+        {
+          "atMs": 2381,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 49,
+          "away": 56,
+          "points": [
+            49,
+            56,
+            48,
+            44
+          ],
+          "homeDelta": 3,
+          "awayDelta": 2
+        },
+        {
+          "atMs": 2414,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 52,
+          "away": 59,
+          "points": [
+            52,
+            59,
+            49,
+            46
+          ],
+          "homeDelta": 3,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 2447,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 55,
+          "away": 60,
+          "points": [
+            55,
+            60,
+            49,
+            48
+          ],
+          "homeDelta": 3,
+          "awayDelta": 1
+        },
+        {
+          "atMs": 2480,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 58,
+          "away": 62,
+          "points": [
+            58,
+            62,
+            49,
+            48
+          ],
+          "homeDelta": 3,
+          "awayDelta": 2
+        },
+        {
+          "atMs": 2513,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 61,
+          "away": 64,
+          "points": [
+            61,
+            64,
+            50,
+            48
+          ],
+          "homeDelta": 3,
+          "awayDelta": 2
+        },
+        {
+          "atMs": 2546,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 64,
+          "away": 67,
+          "points": [
+            64,
+            67,
+            51,
+            48
+          ],
+          "homeDelta": 3,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 2579,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 67,
+          "away": 70,
+          "points": [
+            67,
+            70,
+            52,
+            48
+          ],
+          "homeDelta": 3,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 2611,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 70,
+          "away": 73,
+          "points": [
+            70,
+            73,
+            53,
+            48
+          ],
+          "homeDelta": 3,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 2644,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 72,
+          "away": 76,
+          "points": [
+            72,
+            76,
+            54,
+            49
+          ],
+          "homeDelta": 2,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 2677,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 75,
+          "away": 79,
+          "points": [
+            75,
+            79,
+            54,
+            51
+          ],
+          "homeDelta": 3,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 2710,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 76,
+          "away": 82,
+          "points": [
+            76,
+            82,
+            54,
+            51
+          ],
+          "homeDelta": 1,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 2743,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 78,
+          "away": 85,
+          "points": [
+            78,
+            85,
+            54,
+            51
+          ],
+          "homeDelta": 2,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 2776,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 80,
+          "away": 88,
+          "points": [
+            80,
+            88,
+            54,
+            51
+          ],
+          "homeDelta": 2,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 2809,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 82,
+          "away": 90,
+          "points": [
+            82,
+            90,
+            54,
+            51
+          ],
+          "homeDelta": 2,
+          "awayDelta": 2
+        },
+        {
+          "atMs": 2841,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 83,
+          "away": 93,
+          "points": [
+            83,
+            93,
+            54,
+            51
+          ],
+          "homeDelta": 1,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 2874,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 84,
+          "away": 96,
+          "points": [
+            84,
+            96,
+            54,
+            51
+          ],
+          "homeDelta": 1,
+          "awayDelta": 3
+        },
+        {
+          "atMs": 2907,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 85,
+          "away": 98,
+          "points": [
+            85,
+            98,
+            54,
+            51
+          ],
+          "homeDelta": 1,
+          "awayDelta": 2
+        },
+        {
+          "atMs": 2940,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 86,
+          "away": 98,
+          "points": [
+            86,
+            98,
+            54,
+            51
+          ],
+          "homeDelta": 1,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 2973,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 87,
+          "away": 98,
+          "points": [
+            87,
+            98,
+            54,
+            51
+          ],
+          "homeDelta": 1,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 3006,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 88,
+          "away": 98,
+          "points": [
+            88,
+            98,
+            54,
+            51
+          ],
+          "homeDelta": 1,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 3039,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 89,
+          "away": 98,
+          "points": [
+            89,
+            98,
+            54,
+            51
+          ],
+          "homeDelta": 1,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 3071,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 90,
+          "away": 98,
+          "points": [
+            90,
+            98,
+            54,
+            51
+          ],
+          "homeDelta": 1,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 3104,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 91,
+          "away": 98,
+          "points": [
+            91,
+            98,
+            54,
+            51
+          ],
+          "homeDelta": 1,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 3137,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 92,
+          "away": 98,
+          "points": [
+            92,
+            98,
+            54,
+            51
+          ],
+          "homeDelta": 1,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 3170,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 94,
+          "away": 98,
+          "points": [
+            94,
+            98,
+            54,
+            51
+          ],
+          "homeDelta": 2,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 3203,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 96,
+          "away": 98,
+          "points": [
+            96,
+            98,
+            54,
+            51
+          ],
+          "homeDelta": 2,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 3236,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 98,
+          "away": 98,
+          "points": [
+            98,
+            98,
+            54,
+            51
+          ],
+          "homeDelta": 2,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 3269,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 100,
+          "away": 98,
+          "points": [
+            100,
+            98,
+            54,
+            51
+          ],
+          "homeDelta": 2,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 3301,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 102,
+          "away": 98,
+          "points": [
+            102,
+            98,
+            54,
+            51
+          ],
+          "homeDelta": 2,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 3334,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 104,
+          "away": 98,
+          "points": [
+            104,
+            98,
+            54,
+            51
+          ],
+          "homeDelta": 2,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 3367,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 106,
+          "away": 98,
+          "points": [
+            106,
+            98,
+            54,
+            51
+          ],
+          "homeDelta": 2,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 3400,
+          "kind": "clash",
+          "cup": "tron",
+          "home": 109,
+          "away": 98,
+          "points": [
+            109,
+            98,
+            54,
+            51
+          ],
+          "homeDelta": 3,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 4600,
+          "kind": "finish",
+          "cup": "tron",
+          "home": 109,
+          "away": 98,
+          "won": true,
+          "draw": false,
+          "rank": 1,
+          "homeDelta": 0,
+          "awayDelta": 0
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "cup": "tactics",
+      "move": "switch",
+      "frames": [
+        {
+          "atMs": 0,
+          "kind": "opening",
+          "cup": "tactics",
+          "home": 1,
+          "away": 1,
+          "homeDelta": 0,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 800,
+          "kind": "clash",
+          "cup": "tactics",
+          "home": 1,
+          "away": 1,
+          "homeDelta": 0,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 2000,
+          "kind": "tactic",
+          "cup": "tactics",
+          "home": 1,
+          "away": 1,
+          "move": "switch",
+          "homeDelta": 0,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 2250,
+          "kind": "clash",
+          "cup": "tactics",
+          "home": 1,
+          "away": 0,
+          "formation": "riders",
+          "swapped": true,
+          "read": true,
+          "power": 51,
+          "guard": 40,
+          "homeDelta": 0,
+          "awayDelta": -1
+        },
+        {
+          "atMs": 4600,
+          "kind": "finish",
+          "cup": "tactics",
+          "home": 1,
+          "away": 0,
+          "won": true,
+          "draw": false,
+          "homeDelta": 0,
+          "awayDelta": 0
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "cup": "boss",
+      "move": "greed",
+      "frames": [
+        {
+          "atMs": 0,
+          "kind": "opening",
+          "cup": "boss",
+          "home": 1000,
+          "away": 1500,
+          "stage": 1,
+          "homeDelta": 0,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 800,
+          "kind": "clash",
+          "cup": "boss",
+          "home": 864,
+          "away": 822,
+          "stage": 1,
+          "hit": 136,
+          "dealt": 678,
+          "friendly": 0,
+          "hazards": [
+            {
+              "id": "bluewhale",
+              "damage": 42
+            },
+            {
+              "id": "qwen",
+              "damage": 42
+            },
+            {
+              "id": "llama",
+              "damage": 52
+            }
+          ],
+          "homeDelta": -136,
+          "awayDelta": -678
+        },
+        {
+          "atMs": 2000,
+          "kind": "tactic",
+          "cup": "boss",
+          "home": 864,
+          "away": 822,
+          "move": "greed",
+          "stage": 1,
+          "homeDelta": 0,
+          "awayDelta": 0
+        },
+        {
+          "atMs": 2250,
+          "kind": "clash",
+          "cup": "boss",
+          "stage": 1,
+          "dealt": 598,
+          "hit": 48,
+          "friendly": 67,
+          "home": 749,
+          "away": 224,
+          "homeDelta": -115,
+          "awayDelta": -598
+        },
+        {
+          "atMs": 2394,
+          "kind": "clash",
+          "cup": "boss",
+          "stage": 1,
+          "dealt": 224,
+          "hit": 0,
+          "friendly": 0,
+          "home": 749,
+          "away": 0,
+          "homeDelta": 0,
+          "awayDelta": -224
+        },
+        {
+          "atMs": 2538,
+          "kind": "armorBreak",
+          "cup": "boss",
+          "stage": 2,
+          "home": 749,
+          "away": 3000,
+          "homeDelta": 0,
+          "awayDelta": 3000
+        },
+        {
+          "atMs": 2681,
+          "kind": "clash",
+          "cup": "boss",
+          "stage": 2,
+          "dealt": 598,
+          "hit": 66,
+          "friendly": 67,
+          "home": 616,
+          "away": 2402,
+          "homeDelta": -133,
+          "awayDelta": -598
+        },
+        {
+          "atMs": 2825,
+          "kind": "clash",
+          "cup": "boss",
+          "stage": 2,
+          "dealt": 598,
+          "hit": 66,
+          "friendly": 67,
+          "home": 483,
+          "away": 1804,
+          "homeDelta": -133,
+          "awayDelta": -598
+        },
+        {
+          "atMs": 2969,
+          "kind": "clash",
+          "cup": "boss",
+          "stage": 2,
+          "dealt": 598,
+          "hit": 66,
+          "friendly": 67,
+          "home": 350,
+          "away": 1206,
+          "homeDelta": -133,
+          "awayDelta": -598
+        },
+        {
+          "atMs": 3113,
+          "kind": "clash",
+          "cup": "boss",
+          "stage": 2,
+          "dealt": 598,
+          "hit": 66,
+          "friendly": 67,
+          "home": 217,
+          "away": 608,
+          "homeDelta": -133,
+          "awayDelta": -598
+        },
+        {
+          "atMs": 3256,
+          "kind": "clash",
+          "cup": "boss",
+          "stage": 2,
+          "dealt": 598,
+          "hit": 66,
+          "friendly": 67,
+          "home": 84,
+          "away": 10,
+          "homeDelta": -133,
+          "awayDelta": -598
+        },
+        {
+          "atMs": 3400,
+          "kind": "clash",
+          "cup": "boss",
+          "stage": 2,
+          "dealt": 10,
+          "hit": 0,
+          "friendly": 0,
+          "home": 84,
+          "away": 0,
+          "homeDelta": 0,
+          "awayDelta": -10
+        },
+        {
+          "atMs": 4600,
+          "kind": "finish",
+          "cup": "boss",
+          "home": 84,
+          "away": 0,
+          "won": true,
+          "draw": false,
+          "stage": 2,
+          "homeDelta": 0,
+          "awayDelta": 0
+        }
+      ]
+    }
+  ]
+}

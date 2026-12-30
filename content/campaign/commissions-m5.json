@@ -3822,5 +3822,560 @@
     "descriptionEn": "Phase one delivers events and signup; phase two adds announcement maintenance. Each phase is accepted and paid separately.",
     "requirements": [],
     "offerOnly": true
+  },
+  {
+    "id": "m8-project-lantern",
+    "title": "灯下的三张名片",
+    "titleEn": "Three cards under a lantern",
+    "description": "把师傅愿意公开的称呼、出摊地点和接活时段逐项复述给本人。拒绝录音的那一栏留白。",
+    "descriptionEn": "Read each public name, stall and opening time back to its owner. Leave the recording field empty if consent is withheld.",
+    "category": "write",
+    "client": "normal",
+    "offerOnly": true,
+    "minChapter": 2,
+    "clarity": 100,
+    "requirements": [],
+    "workload": 38,
+    "workSlots": 7,
+    "qualityLines": [
+      63,
+      71,
+      80
+    ],
+    "reward": 1480,
+    "delivery": "oneshot",
+    "weights": {
+      "code": 0,
+      "write": 0.53,
+      "reason": 0.08,
+      "create": 0,
+      "media": 0,
+      "recall": 0.39
+    }
+  },
+  {
+    "id": "m8-project-bell",
+    "title": "听声认铺",
+    "titleEn": "A shop by its sound",
+    "description": "把打铜、磨剪和修伞三段录音剪成短片。每段保留一秒环境声，再配上手艺名称与字幕。",
+    "descriptionEn": "Cut clips of copper hammering, scissor grinding and umbrella repair. Keep a second of street sound and caption every craft.",
+    "category": "media",
+    "client": "normal",
+    "offerOnly": true,
+    "minChapter": 2,
+    "clarity": 100,
+    "requirements": [],
+    "workload": 45,
+    "workSlots": 7,
+    "qualityLines": [
+      66,
+      74,
+      83
+    ],
+    "reward": 1630,
+    "delivery": "oneshot",
+    "weights": {
+      "code": 0,
+      "write": 0.24,
+      "reason": 0.05,
+      "create": 0.2,
+      "media": 0.51,
+      "recall": 0
+    }
+  },
+  {
+    "id": "m8-project-walk",
+    "title": "雨天也能走的导览",
+    "titleEn": "A rainy-day walk",
+    "description": "沿廊檐重排路线，给台阶补一条绕行提示。按下雨天播放键，第一站得是修伞摊。",
+    "descriptionEn": "Route the walk under the eaves, mark a step-free detour and make umbrella repairs the first stop in rain mode.",
+    "category": "design",
+    "client": "normal",
+    "offerOnly": true,
+    "minChapter": 2,
+    "clarity": 100,
+    "requirements": [],
+    "workload": 48,
+    "workSlots": 5,
+    "qualityLines": [
+      70,
+      78,
+      87
+    ],
+    "reward": 1290,
+    "delivery": "oneshot",
+    "weights": {
+      "code": 0,
+      "write": 0.38,
+      "reason": 0.16,
+      "create": 0.33,
+      "media": 0,
+      "recall": 0.13
+    }
+  },
+  {
+    "id": "m8-project-alias",
+    "title": "一铺三名",
+    "titleEn": "Three names, one shop",
+    "description": "街坊说的桥西老铺、门牌上的顺兴和发票里的顺兴号指向同一间店。保留别名和出处。",
+    "descriptionEn": "Merge a nickname, a signboard and a receipt name into one record while keeping the source of each alias.",
+    "category": "data",
+    "client": "normal",
+    "offerOnly": true,
+    "minChapter": 2,
+    "clarity": 100,
+    "requirements": [],
+    "workload": 34,
+    "workSlots": 5,
+    "qualityLines": [
+      64,
+      72,
+      81
+    ],
+    "reward": 830,
+    "delivery": "oneshot",
+    "weights": {
+      "code": 0.24,
+      "write": 0,
+      "reason": 0.28,
+      "create": 0,
+      "media": 0,
+      "recall": 0.48
+    }
+  },
+  {
+    "id": "m8-project-weather",
+    "title": "桥头的雨量计",
+    "titleEn": "Rain gauge at the bridge",
+    "description": "用摊主当天的报到记录覆盖常规时间表。过期的雨天预告不能让地图一直亮着。",
+    "descriptionEn": "Let a daily check-in override regular hours. An old rain alert must never keep a shuttered stall lit.",
+    "category": "code",
+    "client": "normal",
+    "offerOnly": true,
+    "minChapter": 2,
+    "clarity": 100,
+    "requirements": [],
+    "workload": 50,
+    "workSlots": 7,
+    "qualityLines": [
+      68,
+      76,
+      85
+    ],
+    "reward": 1280,
+    "delivery": "oneshot",
+    "weights": {
+      "code": 0.53,
+      "write": 0,
+      "reason": 0.37,
+      "create": 0,
+      "media": 0,
+      "recall": 0.1
+    }
+  },
+  {
+    "id": "m8-project-ferry",
+    "title": "渡口的离线地图",
+    "titleEn": "Offline at the ferry",
+    "description": "先交付无信号时可查的街区包，再验收摊主重新联网后撤回一条错误报到的流程。",
+    "descriptionEn": "Deliver a street map that works offline. In the second release, let a vendor retract an incorrect check-in on reconnecting.",
+    "category": "code",
+    "client": "normal",
+    "offerOnly": true,
+    "minChapter": 2,
+    "clarity": 100,
+    "requirements": [],
+    "workload": 42,
+    "workSlots": 7,
+    "qualityLines": [
+      72,
+      80,
+      89
+    ],
+    "reward": 1540,
+    "delivery": "multi",
+    "phases": 2,
+    "weights": {
+      "code": 0.46,
+      "write": 0,
+      "reason": 0.34,
+      "create": 0,
+      "media": 0,
+      "recall": 0.2
+    }
+  },
+  {
+    "id": "m8-project-ledger",
+    "title": "没对上的一小时",
+    "titleEn": "The missing hour",
+    "description": "对上洗衣房交班簿和温室的电量曲线。把两只慢钟分别标记，保留原来的手写时间。",
+    "descriptionEn": "Match the laundry log to the greenhouse readings. Flag two slow clocks and preserve the handwritten times.",
+    "category": "research",
+    "client": "expert",
+    "offerOnly": true,
+    "minChapter": 3,
+    "highAssurance": true,
+    "clarity": 100,
+    "requirements": [],
+    "workload": 52,
+    "workSlots": 8,
+    "qualityLines": [
+      70,
+      78,
+      87
+    ],
+    "reward": 2060,
+    "delivery": "oneshot",
+    "weights": {
+      "code": 0,
+      "write": 0.24,
+      "reason": 0.43,
+      "create": 0,
+      "media": 0,
+      "recall": 0.33
+    }
+  },
+  {
+    "id": "m8-project-tiles",
+    "title": "三色调度棋盘",
+    "titleEn": "Dispatch tiles",
+    "description": "把三栋楼的用电请求画成可移动的牌。颜色以外再加图形，让黑白复印件也能区分优先级。",
+    "descriptionEn": "Turn each building’s requests into movable cards. Add shapes to the colors so priorities survive a black-and-white photocopy.",
+    "category": "design",
+    "client": "expert",
+    "offerOnly": true,
+    "minChapter": 3,
+    "highAssurance": true,
+    "clarity": 100,
+    "requirements": [],
+    "workload": 57,
+    "workSlots": 8,
+    "qualityLines": [
+      73,
+      81,
+      90
+    ],
+    "reward": 2290,
+    "delivery": "oneshot",
+    "weights": {
+      "code": 0,
+      "write": 0.25,
+      "reason": 0.29,
+      "create": 0.37,
+      "media": 0.09,
+      "recall": 0
+    }
+  },
+  {
+    "id": "m8-project-snow",
+    "title": "第二场雪",
+    "titleEn": "A second snowfall",
+    "description": "把演练快进到凌晨三点，让值班员接手一张新的负荷卡。记录她为什么把一批床单留到天亮。",
+    "descriptionEn": "Fast-forward the drill to 3 a.m. and introduce a new load card. Record why the operator holds a batch of sheets until dawn.",
+    "category": "write",
+    "client": "expert",
+    "offerOnly": true,
+    "minChapter": 3,
+    "highAssurance": true,
+    "clarity": 100,
+    "requirements": [],
+    "workload": 61,
+    "workSlots": 6,
+    "qualityLines": [
+      76,
+      84,
+      93
+    ],
+    "reward": 1820,
+    "delivery": "oneshot",
+    "weights": {
+      "code": 0,
+      "write": 0.39,
+      "reason": 0.42,
+      "create": 0,
+      "media": 0,
+      "recall": 0.19
+    }
+  },
+  {
+    "id": "m8-project-meter",
+    "title": "十分钟的空白",
+    "titleEn": "A ten-minute gap",
+    "description": "在沙盘导入缺失读数的电表。给推算出的用量打上标记，报表里能单独关掉这一列。",
+    "descriptionEn": "Import a meter trace with missing readings. Label estimates so a reviewer can hide them in the report.",
+    "category": "data",
+    "client": "expert",
+    "offerOnly": true,
+    "minChapter": 3,
+    "highAssurance": true,
+    "clarity": 100,
+    "requirements": [],
+    "workload": 49,
+    "workSlots": 7,
+    "qualityLines": [
+      71,
+      79,
+      88
+    ],
+    "reward": 1180,
+    "delivery": "oneshot",
+    "weights": {
+      "code": 0.32,
+      "write": 0,
+      "reason": 0.42,
+      "create": 0,
+      "media": 0,
+      "recall": 0.26
+    }
+  },
+  {
+    "id": "m8-project-replay",
+    "title": "同一夜的两条曲线",
+    "titleEn": "Two curves for one night",
+    "description": "第一期回放原值班表，第二期在同样的天气记录上调换洗衣批次，列出两次模拟的峰值。",
+    "descriptionEn": "Replay the original roster first. In release two, move laundry batches under the same weather trace and compare the two peaks.",
+    "category": "code",
+    "client": "expert",
+    "offerOnly": true,
+    "minChapter": 3,
+    "highAssurance": true,
+    "clarity": 100,
+    "requirements": [],
+    "workload": 45,
+    "workSlots": 7,
+    "qualityLines": [
+      75,
+      83,
+      92
+    ],
+    "reward": 1540,
+    "delivery": "multi",
+    "phases": 2,
+    "weights": {
+      "code": 0.49,
+      "write": 0,
+      "reason": 0.42,
+      "create": 0,
+      "media": 0,
+      "recall": 0.09
+    }
+  },
+  {
+    "id": "m8-project-reserve",
+    "title": "天亮前的最后一格",
+    "titleEn": "A reserve until dawn",
+    "description": "把新调度器接进演练台。给夜校临时加一节课，交付每轮决策、预留电量和人工接手记录。",
+    "descriptionEn": "Connect the scheduler to the simulator. Add an extra class and deliver a trace of decisions, reserves and manual handovers.",
+    "category": "code",
+    "client": "expert",
+    "offerOnly": true,
+    "minChapter": 3,
+    "highAssurance": true,
+    "clarity": 100,
+    "requirements": [],
+    "workload": 78,
+    "workSlots": 10,
+    "qualityLines": [
+      79,
+      87,
+      96
+    ],
+    "reward": 2920,
+    "delivery": "oneshot",
+    "weights": {
+      "code": 0.43,
+      "write": 0,
+      "reason": 0.49,
+      "create": 0,
+      "media": 0,
+      "recall": 0.08
+    }
+  },
+  {
+    "id": "m8-project-footnote",
+    "title": "被删掉的脚注",
+    "titleEn": "A missing footnote",
+    "description": "从两份榜单追溯同一道题，给题目版本、计分口径和缺失的样本各配一个可查出处。",
+    "descriptionEn": "Trace one question through both tables. Cite its version, scoring convention and the missing observations.",
+    "category": "research",
+    "client": "expert",
+    "offerOnly": true,
+    "minChapter": 4,
+    "highAssurance": true,
+    "clarity": 100,
+    "requirements": [],
+    "workload": 64,
+    "workSlots": 8,
+    "qualityLines": [
+      76,
+      84,
+      93
+    ],
+    "reward": 2890,
+    "delivery": "oneshot",
+    "weights": {
+      "code": 0,
+      "write": 0.28,
+      "reason": 0.31,
+      "create": 0,
+      "media": 0,
+      "recall": 0.41
+    }
+  },
+  {
+    "id": "m8-project-jury",
+    "title": "先听完两种答案",
+    "titleEn": "Both answers on the record",
+    "description": "把盲评现场剪成双语短片，保留评审改判前后的理由。观众能按题号跳回原始片段。",
+    "descriptionEn": "Edit a bilingual account of the blind review. Keep the reasons on both sides of a changed vote and link to the original footage by question.",
+    "category": "media",
+    "client": "expert",
+    "offerOnly": true,
+    "minChapter": 4,
+    "highAssurance": true,
+    "clarity": 100,
+    "requirements": [],
+    "workload": 72,
+    "workSlots": 9,
+    "qualityLines": [
+      79,
+      87,
+      96
+    ],
+    "reward": 3200,
+    "delivery": "oneshot",
+    "weights": {
+      "code": 0,
+      "write": 0.31,
+      "reason": 0.23,
+      "create": 0.1,
+      "media": 0.36,
+      "recall": 0
+    }
+  },
+  {
+    "id": "m8-project-errata",
+    "title": "带勘误的头版",
+    "titleEn": "Corrections on page one",
+    "description": "在截稿前注明榜单适用范围、争议题和复议入口。两张图的数字必须能在听证实录中逐项找到。",
+    "descriptionEn": "Publish the scope, contested items and appeal channel before press time. Every number in both figures must be traceable to the record.",
+    "category": "write",
+    "client": "expert",
+    "offerOnly": true,
+    "minChapter": 4,
+    "highAssurance": true,
+    "clarity": 100,
+    "requirements": [],
+    "workload": 74,
+    "workSlots": 7,
+    "qualityLines": [
+      82,
+      90,
+      99
+    ],
+    "reward": 2580,
+    "delivery": "oneshot",
+    "weights": {
+      "code": 0,
+      "write": 0.4,
+      "reason": 0.38,
+      "create": 0,
+      "media": 0,
+      "recall": 0.22
+    }
+  },
+  {
+    "id": "m8-project-envelope",
+    "title": "封存最后一批题",
+    "titleEn": "The final packet",
+    "description": "为每道题记录许可、修订号与计分单位。把退出共享的样本从复跑清单移走，并注明空缺。",
+    "descriptionEn": "Record permission, revision and scoring unit for each item. Mark gaps where contributors withdrew a sample.",
+    "category": "data",
+    "client": "expert",
+    "offerOnly": true,
+    "minChapter": 4,
+    "highAssurance": true,
+    "clarity": 100,
+    "requirements": [],
+    "workload": 56,
+    "workSlots": 8,
+    "qualityLines": [
+      77,
+      85,
+      94
+    ],
+    "reward": 1500,
+    "delivery": "oneshot",
+    "weights": {
+      "code": 0.3,
+      "write": 0,
+      "reason": 0.31,
+      "create": 0,
+      "media": 0,
+      "recall": 0.39
+    }
+  },
+  {
+    "id": "m8-project-replica",
+    "title": "两张陌生的桌子",
+    "titleEn": "Two unfamiliar desks",
+    "description": "第一期交付最小复跑环境，第二期请另一组在空白机器重跑。列出无法复现的样本与误差范围。",
+    "descriptionEn": "Release a minimal runner, then have another group repeat it on a clean machine. List irreproducible items and the range of variation.",
+    "category": "code",
+    "client": "expert",
+    "offerOnly": true,
+    "minChapter": 4,
+    "highAssurance": true,
+    "clarity": 100,
+    "requirements": [],
+    "workload": 60,
+    "workSlots": 8,
+    "qualityLines": [
+      80,
+      88,
+      97
+    ],
+    "reward": 2250,
+    "delivery": "multi",
+    "phases": 2,
+    "weights": {
+      "code": 0.51,
+      "write": 0,
+      "reason": 0.38,
+      "create": 0,
+      "media": 0,
+      "recall": 0.11
+    }
+  },
+  {
+    "id": "m8-project-last-token",
+    "title": "把最后一个 Token 留给复核",
+    "titleEn": "One token left for review",
+    "description": "交接可重放的评测册，逐项链接输入、评分依据和异议。用最后一笔预算重算争议题并记录版本差异。",
+    "descriptionEn": "Hand over a replayable notebook linking inputs, scoring decisions and objections. Spend the final allowance on the disputed item and record the version difference.",
+    "category": "research",
+    "client": "expert",
+    "offerOnly": true,
+    "minChapter": 4,
+    "highAssurance": true,
+    "clarity": 100,
+    "requirements": [],
+    "workload": 92,
+    "workSlots": 11,
+    "qualityLines": [
+      84,
+      92,
+      99
+    ],
+    "reward": 4120,
+    "delivery": "oneshot",
+    "weights": {
+      "code": 0.33,
+      "write": 0,
+      "reason": 0.48,
+      "create": 0,
+      "media": 0,
+      "recall": 0.19
+    }
   }
 ]

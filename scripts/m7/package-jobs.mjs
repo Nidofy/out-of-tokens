@@ -105,8 +105,9 @@ export async function playJob(page,key,route,initial,count){
     assert.equal(get().status,'review');
     await open();
     const vm=getViewModel(state,c).jobs.find(j=>j.id===job);
-    const {gross,late}=vm.settlement,{cost}=vm.handover;
-    const bounty=vm.handover.bounty??0;
+    const {late}=vm.settlement,{cost}=vm.handover;
+    const gross=vm.settlement.contractGross??vm.settlement.gross;
+    const bounty=vm.settlement.rescueBounty??vm.handover.bounty??0;
     const net=round(gross+bounty-cost.electricity-cost.fee);
     const receipt=page.locator('.handover-receipt').first();
     await receipt.scrollIntoViewIfNeeded();

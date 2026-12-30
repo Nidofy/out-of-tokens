@@ -9,7 +9,7 @@ export {activeJob};
 export function assessmentOf(j:Job,t:Content['commissions'][number]){
     return {
         quality:j.quality,passQuality:t.qualityLines?.[0]??60,qualityLines:[...(t.qualityLines??[60,75,90])],
-        qualityBreakdown:{base:round(100*j.weighted/Math.max(1,j.progress)),review:j.review,
+        qualityBreakdown:{...(j.assurance?{assurance:round(j.assurance*.04)}:{}),base:round(100*j.weighted/Math.max(1,j.progress)),review:j.review,
             event:j.qualityBonus,hiddenPenalty:hiddenCost(j),defectPenalty:6*j.defects}
     };
 }

@@ -1,0 +1,297 @@
+{
+  "engineVersion": "0.21.0",
+  "contentHash": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+  "rowsHash": "562acc1317b6390b7accc8cc639a90e57d4283e37e59110f5f959dadb794911d",
+  "actors": 26,
+  "prefixes": 19,
+  "forks": 59,
+  "branches": 121,
+  "scope": {
+    "switches": {
+      "train": {
+        "n": 493,
+        "all": 130,
+        "allDelivered": 0
+      },
+      "validation": {
+        "n": 501,
+        "all": 133,
+        "allDelivered": 1
+      }
+    },
+    "seed": 721865,
+    "template": "story",
+    "job": "4-0",
+    "hash": "28b8528b2fe4e7c71d9f82c33a9aee2c581a5c4627f23df27a2004ddf4a84aad",
+    "winners": [
+      {
+        "witness": 52,
+        "option": "original",
+        "team": [
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "local"
+          }
+        ],
+        "net": [
+          131249,
+          85739,
+          117381
+        ],
+        "slots": [
+          11,
+          4,
+          15
+        ]
+      },
+      {
+        "witness": 53,
+        "option": "small",
+        "team": [
+          {
+            "character": "bluewhale",
+            "role": "worker",
+            "mode": "cloud"
+          }
+        ],
+        "net": [
+          66815,
+          78174,
+          78086
+        ],
+        "slots": [
+          16,
+          8,
+          23
+        ]
+      },
+      {
+        "witness": 54,
+        "option": "phased",
+        "team": [
+          {
+            "character": "llama",
+            "role": "worker",
+            "mode": "local"
+          }
+        ],
+        "net": [
+          103218,
+          74889,
+          110085
+        ],
+        "slots": [
+          12,
+          7,
+          16
+        ]
+      }
+    ]
+  },
+  "paid": {
+    "groups": 15,
+    "flips": 11,
+    "fees": [
+      {
+        "witness": 55,
+        "seed": 728051,
+        "job": "0-1",
+        "slot": 12,
+        "template": "bugs",
+        "team": [
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "cloud"
+          }
+        ],
+        "net": [
+          32370,
+          33160
+        ],
+        "elapsed": [
+          2,
+          1
+        ]
+      },
+      {
+        "witness": 56,
+        "seed": 728011,
+        "job": "0-1",
+        "slot": 8,
+        "template": "bugs",
+        "team": [
+          {
+            "character": "qwen",
+            "role": "worker",
+            "mode": "cloud"
+          }
+        ],
+        "net": [
+          43160,
+          33160
+        ],
+        "elapsed": [
+          5,
+          5
+        ]
+      }
+    ]
+  },
+  "morale": [
+    {
+      "witness": 57,
+      "seed": 721801,
+      "job": "8-0",
+      "slot": 33,
+      "mood": [
+        1,
+        -1
+      ],
+      "net": [
+        59720,
+        73166
+      ],
+      "quality": [
+        62.21,
+        70.21
+      ]
+    },
+    {
+      "witness": 58,
+      "seed": 721801,
+      "job": "0-1",
+      "slot": 25,
+      "mood": [
+        1,
+        -1
+      ],
+      "net": [
+        79306,
+        42081
+      ],
+      "quality": [
+        72.21,
+        74.85
+      ]
+    }
+  ],
+  "bt": {
+    "bridge": {
+      "strip": {
+        "higher": 0,
+        "lower": 63,
+        "draw": 0,
+        "won": 68,
+        "n": 131
+      },
+      "guard": {
+        "higher": 11,
+        "lower": 90,
+        "draw": 0,
+        "won": 41,
+        "n": 131
+      },
+      "cable": {
+        "higher": 22,
+        "lower": 11,
+        "draw": 0,
+        "won": 120,
+        "n": 131
+      }
+    },
+    "soccer": {
+      "wall": {
+        "higher": 33,
+        "lower": 48,
+        "draw": 44,
+        "won": 33,
+        "n": 130
+      },
+      "wing": {
+        "higher": 11,
+        "lower": 70,
+        "draw": 44,
+        "won": 11,
+        "n": 130
+      },
+      "link": {
+        "higher": 37,
+        "lower": 44,
+        "draw": 20,
+        "won": 37,
+        "n": 130
+      }
+    },
+    "tron": {
+      "cut": {
+        "higher": 49,
+        "lower": 46,
+        "draw": 46,
+        "won": 87,
+        "n": 133
+      },
+      "edge": {
+        "higher": 46,
+        "lower": 51,
+        "draw": 50,
+        "won": 82,
+        "n": 133
+      },
+      "dash": {
+        "higher": 0,
+        "lower": 131,
+        "draw": 118,
+        "won": 2,
+        "n": 133
+      }
+    },
+    "tactics": {
+      "bait": {
+        "higher": 53,
+        "lower": 76,
+        "draw": 36,
+        "won": 41,
+        "n": 131
+      },
+      "fort": {
+        "higher": 17,
+        "lower": 93,
+        "draw": 16,
+        "won": 38,
+        "n": 131
+      },
+      "switch": {
+        "higher": 38,
+        "lower": 70,
+        "draw": 0,
+        "won": 61,
+        "n": 131
+      }
+    },
+    "boss": {
+      "ward": {
+        "higher": 44,
+        "lower": 69,
+        "draw": 123,
+        "won": 0,
+        "n": 123
+      },
+      "combo": {
+        "higher": 1,
+        "lower": 55,
+        "draw": 21,
+        "won": 58,
+        "n": 123
+      },
+      "greed": {
+        "higher": 11,
+        "lower": 55,
+        "draw": 0,
+        "won": 68,
+        "n": 123
+      }
+    }
+  }
+}

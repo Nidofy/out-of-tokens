@@ -65,5 +65,211 @@
         ]
       }
     ]
+  },
+  {
+    "id": "canal-artisan-atlas",
+    "chapter": 2,
+    "title": "玉带河老街·手艺人数字名录",
+    "titleEn": "Crafts of the Jade Canal",
+    "brief": "桥头修伞的周师傅只在雨天出摊。街坊想做一份既能找到人，又不把私人住址贴上网的名录。交付后，每家老街客户信任增加 8 点，工作室获得 5 声望和 7 研发点。",
+    "briefEn": "The umbrella maker opens only when it rains. Neighbors want a directory that shows where to find a craft without publishing home addresses. Earn 8 trust with each Old Street client, 5 reputation and 7 RP.",
+    "requiredForChapter": false,
+    "retryCost": 140,
+    "research": 7,
+    "reputation": 5,
+    "oldStreetTrust": 8,
+    "routes": [
+      {
+        "id": "oral-history",
+        "label": "把声音留在巷子里",
+        "labelEn": "Voices in the alley",
+        "description": "走访、录音、编辑，擅长写作和影音的伙伴可以轮班。头两单各自收款，收尾要在五个工作时段内交稿。",
+        "descriptionEn": "Interview, record and edit. Rotate writers and media specialists for two substantial early payments, then finish the guide in five work shifts.",
+        "steps": [
+          {
+            "template": "m8-project-lantern",
+            "quality": 63,
+            "feedback": "刻章的方姨把名片压在砚台下。她圈掉了家里的电话，写上了摊位的铃号。",
+            "feedbackEn": "The seal maker crosses out her home number, adds the stall bell code and tucks the card under an inkstone."
+          },
+          {
+            "template": "m8-project-bell",
+            "quality": 66,
+            "feedback": "小孩先听出了磨剪刀的声音。师傅提议把字幕挪高些，别挡住握刀的手。",
+            "feedbackEn": "A child recognizes the grinder first. The maker asks to lift the captions clear of his hands."
+          },
+          {
+            "template": "m8-project-walk",
+            "quality": 70,
+            "feedback": "周师傅头一回在开摊前等到了客人。他把新糊的伞递给我们，指着廊外说，正好试试。",
+            "feedbackEn": "For the first time a customer is there before opening. Zhou hands us a freshly covered umbrella and points to the rain."
+          }
+        ]
+      },
+      {
+        "id": "map",
+        "label": "让摊位自己报到",
+        "labelEn": "A map the stalls can update",
+        "description": "先搭数据接口，首款较少。最后两期按验收分别付款。代码、推理和检索伙伴能把雨天改道做成长期服务。",
+        "descriptionEn": "Build a small data service for modest early pay. The last two releases pay separately. Coding, reasoning and recall keep the map useful when stalls move.",
+        "steps": [
+          {
+            "template": "m8-project-alias",
+            "quality": 64,
+            "feedback": "方姨用乳名搜到了自家的章铺。重名的两家木器行也终于分开了。",
+            "feedbackEn": "The seal maker finds her stall by its nickname. Two woodworkers with the same name now have separate entries."
+          },
+          {
+            "template": "m8-project-weather",
+            "quality": 68,
+            "feedback": "试营业那天只下了五分钟雨。水滴图标熄灭后，修伞摊还按师傅的报到亮着。",
+            "feedbackEn": "The shower lasts five minutes. Once the rain icon disappears, the umbrella stall stays lit on its own check-in."
+          },
+          {
+            "template": "m8-project-ferry",
+            "quality": 72,
+            "feedback": "渡船进了桥洞，地图还在。船靠岸时，已经收摊的木器行也从营业名单里退了下去。",
+            "feedbackEn": "The map stays up under the bridge. By the time the ferry docks, a closed workshop has slipped off the open list."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "winter-grid",
+    "chapter": 3,
+    "title": "寒潮前夜·园区微电网弹性调度",
+    "titleEn": "The microgrid before the freeze",
+    "brief": "寒潮将至，园区的洗衣房、夜校和温室共用一块蓄电池。值班长要先在沙盘里试完一整夜。任选路线完成即可计入重大合作，获得 9 声望和 12 研发点，已签的保底合同继续履行。",
+    "briefEn": "A laundry, night school and greenhouse share a battery. The shift lead wants a full night rehearsed in a simulator. Either route counts as a major partnership, awards 9 reputation and 12 RP, and leaves signed fallback contracts in place.",
+    "requiredForChapter": false,
+    "retryCost": 260,
+    "research": 12,
+    "reputation": 9,
+    "routes": [
+      {
+        "id": "rehearsal",
+        "label": "值班长的桌面演练",
+        "labelEn": "A shift lead’s rehearsal",
+        "description": "从交班记录写出演练剧本，做成一张值班图。前两笔款项较大，最后一次演练时间短，适合擅长推理和表达的小队。",
+        "descriptionEn": "Turn shift notes into a drill and an illustrated board. Two large early payments lead to a short final rehearsal for a team strong in reasoning and communication.",
+        "steps": [
+          {
+            "template": "m8-project-ledger",
+            "quality": 70,
+            "feedback": "两处记录终于能拼成同一个晚上。值班长把那张疑似重复的表格从废纸篓捡了回来。",
+            "feedbackEn": "The logs finally describe the same night. The shift lead rescues a supposed duplicate from the wastebasket."
+          },
+          {
+            "template": "m8-project-tiles",
+            "quality": 73,
+            "feedback": "夜班工把棋盘复印了十二份，各班都认得温室那枚小叶子。",
+            "feedbackEn": "The night crew copies the board a dozen times. Every shift recognizes the greenhouse leaf."
+          },
+          {
+            "template": "m8-project-snow",
+            "quality": 76,
+            "feedback": "第二场雪卡翻出来时，没有人抢着按暂停。接班的人沿着记录复述出了每一步选择。",
+            "feedbackEn": "Nobody reaches for pause when the second snow card turns up. The next shift can explain every move from the notes."
+          }
+        ]
+      },
+      {
+        "id": "dispatch",
+        "label": "留一格电的调度器",
+        "labelEn": "Dispatch with a reserve",
+        "description": "先做小样，两期回放后才结大头。全程需要代码与复核工位，工期更宽裕，最后一单报酬最高。",
+        "descriptionEn": "Start with a small prototype. Most of the fee follows a two-part replay. Reserve coding and review desks for longer shifts and the largest final payment.",
+        "steps": [
+          {
+            "template": "m8-project-meter",
+            "quality": 71,
+            "feedback": "温室管理员第一次看清，图上那条平线是缺数造成的。她给了我们一份温度记录。",
+            "feedbackEn": "The greenhouse keeper sees why the graph goes flat. She brings in the temperature log."
+          },
+          {
+            "template": "m8-project-replay",
+            "quality": 75,
+            "feedback": "夜班准备把洗衣批次错开。图上的两条曲线都能点回原始排班表。",
+            "feedbackEn": "The night shift plans staggered laundry runs. Both curves link back to their source rosters."
+          },
+          {
+            "template": "m8-project-reserve",
+            "quality": 79,
+            "feedback": "清晨，最后一班学员在温室门口看到了亮灯的苗床。调度日志里还留着一格电。",
+            "feedbackEn": "At dawn, the last students can see the seedling beds lit through the glass. The log still shows one bar of reserve."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "open-eval-commons",
+    "chapter": 4,
+    "title": "最后一个 Token · 开放模型评测公社",
+    "titleEn": "The last token · Open Evaluation Commons",
+    "brief": "公社收到两份互相矛盾的榜单，预算只够再做一轮。把最后一次评测留给后来的人检查。完成后获得 16 声望、20 研发点，项目即时记入荣誉履历。",
+    "briefEn": "The Commons has two contradictory leaderboards and funding for one final run. Leave an evaluation others can inspect. Earn 16 reputation, 20 RP and an immediate place in the gallery.",
+    "requiredForChapter": false,
+    "retryCost": 420,
+    "research": 20,
+    "reputation": 16,
+    "honor": true,
+    "routes": [
+      {
+        "id": "jury",
+        "label": "公开听证席",
+        "labelEn": "Open jury",
+        "description": "从争议样本写到听证会实录，编辑和影音伙伴先拿到两笔较高稿酬。最后的限时刊发要有人复核结论。",
+        "descriptionEn": "Edit contested examples and a public hearing for two large early fees. Bring a reviewer for the tight publication deadline.",
+        "steps": [
+          {
+            "template": "m8-project-footnote",
+            "quality": 76,
+            "feedback": "志愿者找到了初版题纸。多出来的半分来自题干里一行后来删掉的提示。",
+            "feedbackEn": "A volunteer finds the first printing. An extra half point came from a hint that disappeared in revision."
+          },
+          {
+            "template": "m8-project-jury",
+            "quality": 79,
+            "feedback": "剪辑台前，评委要求把自己犹豫的六秒钟放回去。这段停顿成了全场讨论最长的地方。",
+            "feedbackEn": "A judge asks to restore six seconds of hesitation. They become the most discussed part of the hearing."
+          },
+          {
+            "template": "m8-project-errata",
+            "quality": 82,
+            "feedback": "印刷机吐出第一张样报。有人沿着页边的索引找回了自己的质疑，旁边留着公社的答复。",
+            "feedbackEn": "The first proof rolls out. A reader follows the margin index to her objection, with the Commons’ answer beside it."
+          }
+        ]
+      },
+      {
+        "id": "reproduce",
+        "label": "留一台能复跑的机器",
+        "labelEn": "A machine for the next run",
+        "description": "先把环境和样本封好，首款小。两轮独立复跑后再交接，报酬后置。推理、代码与长上下文复核都要有余量。",
+        "descriptionEn": "Package the environment and samples for a small first fee. Two independent reproductions lead to a large handover payment. Leave room for reasoning, code and long-context review.",
+        "steps": [
+          {
+            "template": "m8-project-envelope",
+            "quality": 77,
+            "feedback": "一位出题人收到了撤回凭条。清单少了三题，计分说明也改好了分母。",
+            "feedbackEn": "A contributor receives a withdrawal receipt. The list is three items shorter, and the scoring notes use the new denominator."
+          },
+          {
+            "template": "m8-project-replica",
+            "quality": 80,
+            "feedback": "两组都在第七题停了一下，最后交回了相同的异常说明。那一格被标成待复议。",
+            "feedbackEn": "Both teams pause at item seven and return the same exception note. The row is marked for appeal."
+          },
+          {
+            "template": "m8-project-last-token",
+            "quality": 84,
+            "feedback": "最后一个 Token 落在一条注释里。第二天，公社门口贴出了第一份由陌生人独立复现的报告。",
+            "feedbackEn": "The last token lands in a note. The next morning a stranger’s independent replication is pinned to the Commons door."
+          }
+        ]
+      }
+    ]
   }
 ]

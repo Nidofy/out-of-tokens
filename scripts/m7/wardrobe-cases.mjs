@@ -41,12 +41,14 @@ while(audit().status==='working'){
     assert.ok(s.absoluteSlot<270);tick();
 }
 send({type:'seal',job});
-assert.equal(audit().quality,91.65);
+assert.equal(audit().template,'m8-coldchain-drift');
+assert.equal(audit().quality,93.21);
 assert.equal(isAccessoryUnlocked(s,c,'acc_brass_badge'),false);
 send({type:'deliver',job});
 assert.ok(isAccessoryUnlocked(s,c,'acc_brass_badge'));
 const bounty=s.ledger.filter(x=>x.reason.startsWith('hazard:'+job+':')).reduce((n,r)=>n+r.amount,0);
-assert.equal(bounty,440);
+const hazards=c.commissions.find(t=>t.id===audit().template).hazards??c.campaign.handover.hazards;
+assert.equal(bounty,hazards.reduce((n,h)=>n+h.bounty,0));
 
 const office=s.campaign.office;
 send(officeCommand([...office.items,{id:'new:0',kind:'liquid-rack',slot:'server-2'}],office.revision));
@@ -121,7 +123,7 @@ assert.equal(hash(game.workerSnapshot().state),hash(s));
 assert.deepEqual(game.view.wardrobe,wardrobeView(s,c));
 const summary={seed,commands:commands.length,wearableFrom,slot:s.absoluteSlot,accessories:universalAccessories.length,
     outfits:outfitSeries.length,themes:furnitureEras.length,tracks:vinylTracks.length,moments,
-    audit:{job,bounty,quality:audit().quality},commandHash:hash(commands),stateHash:hash(s),
+    audit:{job,template:audit().template,bounty,quality:audit().quality},commandHash:hash(commands),stateHash:hash(s),
     gameplayHash:hash(gameplay(s)),receipts:game.getExperienceView().receipts.length};
 report('wardrobe',summary,{seed,commands});
 console.log(summary);

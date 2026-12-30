@@ -1,44 +1,11 @@
 // Frozen-rule validation. Independent graduation attempts, then a balanced
 // rotation through the roster published for each origin, including iron mode.
 import assert from 'node:assert/strict';
-import {runIsolated,endingReady} from '../../packages/oot-core/dist/index.js';
-import {hash} from '../../packages/oot-persistence/dist/index.js';
-import {createWorkDecisions} from '../../packages/oot-platform/dist/index.js';
-import {decisionLimit,priorities} from '../../apps/sim-cli/dist/city-work-policy.js';
-import {policyFor} from '../../apps/sim-cli/dist/city-market-policy.js';
-import {c,fresh,quick,seeds,by,mean,tally,mapGroups} from './balance-kit.mjs';
+import {quick,seeds,by,mean,tally,mapGroups} from './balance-kit.mjs';
 
 export const rotationSplit=quick?'train':'validation';
 export const rotationIds=seeds(rotationSplit,quick?6801:3101,32);
-export function qualify(seed){
-    const observe=createWorkDecisions(c),cash=policyFor('cash');
-    const prefix=[];
-    let at=-1;
-    let count=0;
-    const state=runIsolated(fresh(seed),c,s=>{
-        if(s.bankrupt||s.campaign.finale.ending||s.absoluteSlot>=480)return null;
-        if(s.absoluteSlot!==at){at=s.absoluteSlot;count=0;}
-        assert.ok(++count<=decisionLimit);
-        const board=observe(s,prefix.length),v=board.view;
-        let input=priorities(v);
-        // Same visible route as the historical origins probe. Keep actual
-        // expeditions and costs, and choose the independent ending once ready.
-        if(!input&&s.campaign.chapter===4){
-            const world=['paper','slime'].find(id=>!s.campaign.finale.expeditions.some(x=>x.world===id));
-            const actor=v.actors.slice().reverse().find(a=>!a.busy&&a.energy>=30);
-            if(world&&actor&&v.cash>=500)input={type:'campaign',action:'expedition',id:actor.id,target:world};
-            else if(s.campaign.completed.includes(4)&&endingReady(s,c,'independent'))
-                input={type:'campaign',action:'ending',id:'independent'};
-            else if(v.chapterGoal.ready&&!s.campaign.completed.includes(4)&&v.liquidCash>=26500&&v.reputation>=36)
-                input={type:'campaign',action:'chapter',id:'next'};
-        }
-        input??=cash(board);
-        prefix.push(input);
-        return {input};
-    });
-    return {state,prefix,record:{seed,ending:state.campaign.finale.ending,slot:state.absoluteSlot,
-        bankrupt:state.bankrupt,commandHash:hash(prefix),stateHash:hash(state),prefix}};
-}
+export {qualify} from './balance-kit.mjs';
 
 export function business(rows){
     const describe=v=>({n:v.length,bankrupt:tally(v,x=>x.bankrupt),chapter4:tally(v,x=>x.chapter===4),

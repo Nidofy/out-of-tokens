@@ -1,0 +1,152 @@
+{
+  "engineVersion": "0.21.0",
+  "contentHash": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+  "rowsHash": "d812859cae7ca4ecd0ed757dc63a9bd0a2155f17d06568d6ec38d7c595d56a90",
+  "reviewers": {
+    "project/bluewhale": {
+      "n": 12,
+      "forecastHigher": 12,
+      "meanFloorGain": 10.9542,
+      "qualityHigher": 9,
+      "qualityLower": 0,
+      "paidBoth": 12,
+      "fewerScans": 0,
+      "fewerSlots": 0,
+      "moreSlots": 0,
+      "moreCleared": 0,
+      "netHigher": 4,
+      "netLower": 8,
+      "meanElectricityDeltaCents": 44.8333
+    },
+    "project/qwen": {
+      "n": 12,
+      "forecastHigher": 12,
+      "meanFloorGain": 11.1767,
+      "qualityHigher": 9,
+      "qualityLower": 0,
+      "paidBoth": 12,
+      "fewerScans": 0,
+      "fewerSlots": 0,
+      "moreSlots": 0,
+      "moreCleared": 0,
+      "netHigher": 3,
+      "netLower": 9,
+      "meanElectricityDeltaCents": 346.25
+    },
+    "audit/bluewhale": {
+      "n": 6,
+      "forecastHigher": 6,
+      "meanFloorGain": 9.82,
+      "qualityHigher": 6,
+      "qualityLower": 0,
+      "paidBoth": 6,
+      "fewerScans": 6,
+      "fewerSlots": 6,
+      "moreSlots": 0,
+      "moreCleared": 6,
+      "netHigher": 6,
+      "netLower": 0,
+      "meanElectricityDeltaCents": -503.6667
+    },
+    "audit/qwen": {
+      "n": 6,
+      "forecastHigher": 6,
+      "meanFloorGain": 9.9067,
+      "qualityHigher": 6,
+      "qualityLower": 0,
+      "paidBoth": 6,
+      "fewerScans": 6,
+      "fewerSlots": 6,
+      "moreSlots": 0,
+      "moreCleared": 6,
+      "netHigher": 5,
+      "netLower": 1,
+      "meanElectricityDeltaCents": -281.6667
+    },
+    "control/bluewhale": {
+      "n": 4,
+      "forecastHigher": 4,
+      "meanFloorGain": 0.18,
+      "qualityHigher": 4,
+      "qualityLower": 0,
+      "paidBoth": 4,
+      "fewerScans": 0,
+      "fewerSlots": 0,
+      "moreSlots": 0,
+      "moreCleared": 0,
+      "netHigher": 4,
+      "netLower": 0,
+      "meanElectricityDeltaCents": -63
+    },
+    "control/qwen": {
+      "n": 4,
+      "forecastHigher": 4,
+      "meanFloorGain": 0.415,
+      "qualityHigher": 4,
+      "qualityLower": 0,
+      "paidBoth": 4,
+      "fewerScans": 0,
+      "fewerSlots": 0,
+      "moreSlots": 0,
+      "moreCleared": 0,
+      "netHigher": 0,
+      "netLower": 4,
+      "meanElectricityDeltaCents": 213.5
+    },
+    "rescue/bluewhale": {
+      "n": 4,
+      "forecastHigher": 4,
+      "meanFloorGain": 10.465,
+      "qualityHigher": 4,
+      "qualityLower": 0,
+      "paidBoth": 4,
+      "fewerScans": 0,
+      "fewerSlots": 0,
+      "moreSlots": 0,
+      "moreCleared": 0,
+      "netHigher": 3,
+      "netLower": 1,
+      "meanElectricityDeltaCents": 7.5
+    },
+    "rescue/qwen": {
+      "n": 4,
+      "forecastHigher": 4,
+      "meanFloorGain": 10.675,
+      "qualityHigher": 4,
+      "qualityLower": 0,
+      "paidBoth": 4,
+      "fewerScans": 0,
+      "fewerSlots": 0,
+      "moreSlots": 0,
+      "moreCleared": 0,
+      "netHigher": 2,
+      "netLower": 2,
+      "meanElectricityDeltaCents": 336.5
+    }
+  },
+  "ranges": {
+    "n": 78,
+    "below": 0,
+    "above": 12,
+    "aboveWithDecision": 12
+  },
+  "comparisons": 52,
+  "aideXP": 1,
+  "shop": [
+    {
+      "label": "win",
+      "key": "723101/star/normal",
+      "delta": 14210.87,
+      "warm": 12463.66,
+      "cash": 0
+    },
+    {
+      "label": "loss",
+      "key": "723101/garage/normal",
+      "delta": -18809.32,
+      "warm": 10674.6,
+      "cash": 0
+    }
+  ],
+  "traces": 15
+}

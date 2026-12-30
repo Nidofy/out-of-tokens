@@ -1,0 +1,82 @@
+{
+  "engineVersion": "0.21.0",
+  "contentHash": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+  "rowsHash": "96c9ef365784514fe68e545b21ea2d22f5492322444ceddd75892eb84e9bc180",
+  "missed": 545,
+  "all": {
+    "translation": {
+      "n": 726,
+      "fullyPaidBoth": 660,
+      "neither": 1,
+      "llamaOnly": 0,
+      "mistralOnly": 65,
+      "llamaPaidWins": 0,
+      "mistralPaidWins": 725,
+      "bothLlamaHigher": 0,
+      "bothMistralHigher": 660,
+      "bothTied": 0
+    },
+    "newsletter": {
+      "n": 729,
+      "fullyPaidBoth": 456,
+      "neither": 17,
+      "llamaOnly": 238,
+      "mistralOnly": 18,
+      "llamaPaidWins": 320,
+      "mistralPaidWins": 392,
+      "bothLlamaHigher": 82,
+      "bothMistralHigher": 374,
+      "bothTied": 0
+    }
+  },
+  "bySplit": {
+    "train/translation": {
+      "n": 362,
+      "fullyPaidBoth": 333,
+      "neither": 0,
+      "llamaOnly": 0,
+      "mistralOnly": 29,
+      "llamaPaidWins": 0,
+      "mistralPaidWins": 362,
+      "bothLlamaHigher": 0,
+      "bothMistralHigher": 333,
+      "bothTied": 0
+    },
+    "train/newsletter": {
+      "n": 354,
+      "fullyPaidBoth": 223,
+      "neither": 8,
+      "llamaOnly": 112,
+      "mistralOnly": 11,
+      "llamaPaidWins": 147,
+      "mistralPaidWins": 199,
+      "bothLlamaHigher": 35,
+      "bothMistralHigher": 188,
+      "bothTied": 0
+    },
+    "validation/newsletter": {
+      "n": 375,
+      "fullyPaidBoth": 233,
+      "neither": 9,
+      "llamaOnly": 126,
+      "mistralOnly": 7,
+      "llamaPaidWins": 173,
+      "mistralPaidWins": 193,
+      "bothLlamaHigher": 47,
+      "bothMistralHigher": 186,
+      "bothTied": 0
+    },
+    "validation/translation": {
+      "n": 364,
+      "fullyPaidBoth": 327,
+      "neither": 1,
+      "llamaOnly": 0,
+      "mistralOnly": 36,
+      "llamaPaidWins": 0,
+      "mistralPaidWins": 363,
+      "bothLlamaHigher": 0,
+      "bothMistralHigher": 327,
+      "bothTied": 0
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import {browserLab,tab,screenshot,c,slots,assertLayout,out,store,json,textButtons} from './lab.mjs';
+import {browserLab,tab,screenshot,c,slots,assertLayout,out,store,json,textButtons,manifest} from './lab.mjs';
 import {dispatchCommand,wardrobeView} from '../../packages/oot-core/dist/index.js';
 import {digestText} from '../../packages/oot-persistence/dist/browser.js';
 import {restore,hash,convertLegacyNode} from '../../packages/oot-persistence/dist/index.js';
@@ -47,13 +47,22 @@ const cases=inheritanceCases();
 const all=process.argv.includes('--all'),probe=process.argv.includes('--probe');
 assert.ok(!(all&&probe));
 const playable=['0.16.0/advance','0.16.4/advance',...['0.17.1','0.17.5','0.18.0','0.18.5'].map(v=>'source-'+v+'.json'),
-    '0.19.0/champions-26','0.19.1/champions-26','0.20.0/champions-26','0.20.0/wardrobe'];
-const folder=process.argv.slice(2).find(x=>!x.startsWith('--'))??(all?'../artifacts/0.20.1':null);
+    '0.19.0/champions-26','0.19.1/champions-26','0.20.0/champions-26','0.20.0/wardrobe','0.20.1/champions-26','0.20.1/wardrobe'];
+// Standalone engine gate before the other worktrees have a release ZIP.
+// Keep the packaged --all gate separate: never fall back from a bad ZIP to dist.
+const dist=process.argv.includes('--dist');
+const explicit=process.argv.slice(2).find(x=>!x.startsWith('--'));
+if(dist)assert.ok(all&&!explicit,'--dist requires --all and no release directory');
+const folder=explicit??(all&&!dist?'../artifacts/0.21.0':null);
 const verified=folder?verifyPackage(folder):null;
-const baseline=probe?null:json('harness/m7/0201/inheritance.json');
+const baseline=probe?null:json('harness/m7/0210/inheritance.json');
 const extra=probe?cases.filter(([key])=>playable.includes(key)&&
     (!process.argv.includes('--early')||playable.indexOf(key)<6)):all?cases.filter(([key])=>!key.startsWith('0185/migration/')):[];
-if(all)assert.equal(extra.length,65);
+if(all){
+    assert.equal(baseline.count,81);
+    assert.equal(extra.length,77);
+    assert.equal(playable.length,12);
+}
 await browserLab(async lab=>{
  if(verified)assert.equal(lab.host.use(join(folder,verified.name,'web')).key,verified.cacheKey);
  for(const [name,mobile,source,key] of [['computer',false],['training',true],['review',false],['two-upgrades',true],
@@ -67,7 +76,7 @@ await browserLab(async lab=>{
         targetHash:expected,textHash:await digestText(target.converted)}:baseline.results.find(x=>x.name===original);
     assert.equal(prior.sourceHash,JSON.parse(text).stateHash);
     assert.equal(prior.targetHash,expected);
-    assert.equal(target.state.engineVersion,'0.20.1');
+    assert.equal(target.state.engineVersion,'0.21.0');
     const v=await tab(lab,{go:false,...(mobile?{width:390,height:844,english:true,dark:true}:{})});
     const {page,errors,warnings}=v,item={name,original,sourceCommands,source:prior.source,mobile,expected,errors,warnings,imported:[]};
     report.push(item);
@@ -139,12 +148,12 @@ await browserLab(async lab=>{
             for(const actor of p.duty.academy)assert.equal(wardrobe.outfits[actor],'academy');
             assert.equal(wardrobe.outfits.gpt,'astra_dragon');
             item.album={actors:26,cups,receipts:1664,academy:p.duty.academy,wardrobe:p.wardrobe};
-            if(prior.source==='0.20.0'){
+            if(['0.20.0','0.20.1'].includes(prior.source)){
                 assert.equal(p.wardrobe.accessories.gpt,'acc_champion_crown');
                 assert.equal(p.wardrobe.vinylTrack,'jade_canal');
             }
         }
-        if(prior.source==='0.20.0')assert.deepEqual(p.wardrobe,running.baseSnapshot.v2.fullState.campaign.wardrobe);
+        if(['0.20.0','0.20.1'].includes(prior.source))assert.deepEqual(p.wardrobe,running.baseSnapshot.v2.fullState.campaign.wardrobe);
         async function dismissComic(){
             const comic=page.locator('dialog.ui3-manga-overlay[open]');
             if(await comic.isVisible()){
@@ -211,13 +220,14 @@ await browserLab(async lab=>{
  }
  if(all){
     assert.deepEqual(report.map(r=>r.original).sort(),baseline.results.map(r=>r.name).sort());
-    assert.equal(report.flatMap(r=>r.imported).length,138);
-    assert.equal(report.filter(r=>r.live).length,14);
+    assert.equal(report.flatMap(r=>r.imported).length,162);
+    assert.equal(report.filter(r=>r.live).length,16);
     assert.deepEqual(report.filter(r=>r.steps?.length===2).map(r=>r.original).sort(),[...playable].sort());
-    assert.equal(new Set(report.filter(r=>r.steps).map(r=>r.source)).size,9);
+    assert.equal(new Set(report.filter(r=>r.steps).map(r=>r.source)).size,10);
     assert.deepEqual(lab.host.requests.filter(r=>r.status!==200),[]);
-    const summary={channel:process.env.M7_CHANNEL??'chrome',browser:lab.version,zipSHA256:verified.zipSHA256,
-        key:verified.cacheKey,digest:baseline.digest,sources:report.length,imports:report.length*2,
+    const summary={channel:process.env.M7_CHANNEL??'chrome',browser:lab.version,
+        ...(dist?{source:'web-dist',key:manifest.key}:{zipSHA256:verified.zipSHA256,key:verified.cacheKey}),
+        digest:baseline.digest,sources:report.length,imports:report.length*2,
         live:report.filter(r=>r.live).length,continued:playable.length,requests:lab.host.requests.length};
     store(out+'/import-summary.json',summary);
     console.log(summary);

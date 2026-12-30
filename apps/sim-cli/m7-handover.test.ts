@@ -6,7 +6,8 @@ import {hash,save,restore} from 'oot-persistence';
 import {chapterStarts} from './src/city-episode.js';
 
 const c=loadCityCandidate();
-const seed=730030,job='handover:0';
+// This fixture seed opens the chapter-2 cycle with both classic contracts.
+const seed=730011,job='handover:0';
 const fixture=loadCityCandidate();
 fixture.balance!.eventChance=0;
 const worker=(character:string,role:Member['role']='worker'):Member=>({character,role,mode:'local'});
@@ -51,6 +52,7 @@ it('C01 · an extra job never replaces an ordinary roll or opens an earlier chap
     expect(a.jobs.some(j=>j.handover)).toBe(false);
     expect(b.jobs.filter(j=>!j.handover&&j.status==='posted')).toHaveLength(5);
     expect(a.rng.board).toBe(b.rng.board);
+    expect(book(b).template).toBe('m7-book');
     expect(card(b)).toMatchObject({baseline:74,bountyPool:440,bounty:0,route:null,warning:null,details:null});
     const no=act(b,{type:'reject',job});
     expect(getViewModel(no,fixture).jobs.some(j=>j.id===job)).toBe(false);
@@ -175,6 +177,7 @@ it('C07 · saved gate and pending scan are replayable from the same natural chap
 it('C08 · only the first quarter can trigger a diagnostic stop, no loss of accumulated work',()=>{
     const s=start(13),id='handover:1';
     const find=(state:State)=>state.jobs.find(j=>j.id===id)!;
+    expect(find(s).template).toBe('m7-rescue');
     const team=[worker('llama'),worker('qwen'),worker('bluewhale','reviewer')];
     const request={type:'assign',job:id,team} as const;
     let a=act(s,{type:'accept',job:id},request);

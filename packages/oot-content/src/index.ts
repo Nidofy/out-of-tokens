@@ -1,6 +1,7 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import type { Content } from 'oot-core';
 import { validateContent, withExpansion, contentVersion, withMetro, withNegotiations, withCityLife, validateCitySlice } from './browser.js';
+export { applySistersSoulPack, sistersSoulPackSchema, type SistersSoulPack } from './browser.js';
 export { validateContent, validateCitySlice, cityFingerprints, type CitySlice } from './browser.js';
 export function loadContent(): Content {
     const read = (path: string): unknown => JSON.parse(readFileSync(new URL(`../../../content/${path}`, import.meta.url), 'utf8'));
@@ -34,7 +35,9 @@ export function loadCitySlice(){
 
 export function loadCityCandidate(){
     const read=(name:string)=>JSON.parse(readFileSync(new URL('../../../content/campaign/'+name+'.json',import.meta.url),'utf8'));
-    return withExpansion(loadLivingCityContent(),read('m7-activation'),read('m7-studio'),read('m7-handover'),read('m7-families'),read('m7-origins'),read('m7-arena'));
+    const soul=new URL('../../../content/campaign/m8-sisters-soul.json',import.meta.url);
+    return withExpansion(loadLivingCityContent(),read('m7-activation'),read('m7-studio'),read('m7-handover'),read('m7-families'),read('m7-origins'),read('m7-arena'),
+        existsSync(soul)?read('m8-sisters-soul'):undefined);
 }
 
 export function loadMetroContent(){

@@ -18,6 +18,22 @@ export function projectCompleted(s:State,id:string) {
  const p=s.campaign;
  return !!(p?.projects?.[id]?.completed||p?.completedProjectIds?.includes(id));
 }
+// Completion is an explicit, one-shot project-next command. No delivery
+// receipt or retry can independently grant the project-level reward.
+function complete(s:State,c:Content,d:ProjectDefinition,p:ProjectState){
+ const campaign=s.campaign!;
+ p.completed=true;
+ campaign.research+=d.research;
+ if(d.reputation)s.reputation+=d.reputation;
+ if(d.oldStreetTrust&&campaign.city){
+  for(const org of c.campaign!.city!.organizations){
+   const client=campaign.city.organizations[org.id];
+   if(client&&org.districtId==='old-street')client.trust=Math.min(100,client.trust+d.oldStreetTrust);
+  }
+ }
+ const honors=campaign.career?.gallery.projects;
+ if(d.honor&&honors&&!honors.includes(d.id))honors.push(d.id);
+}
 export function applyProject(s:State,c:Content,cmd:Extract<Command,{type:'campaign'}>):boolean {
  if(cmd.action!=='project-start'&&cmd.action!=='project-next')return false;
  const d=c.campaign?.projects?.find(d=>d.id===cmd.id),campaign=s.campaign!;
@@ -32,7 +48,7 @@ export function applyProject(s:State,c:Content,cmd:Extract<Command,{type:'campai
  check(p,'PROJECT_LOCKED');check(!p!.completed,'PROJECT_COMPLETE');
  const next=progress(s,d!,p!);check(next.successful||next.retry,'PROJECT_NOT_READY');
  if(next.successful){
-  if(p!.step===next.route.steps.length-1){p!.completed=true;campaign.research+=d!.research;return true;}
+  if(p!.step===next.route.steps.length-1){complete(s,c,d!,p!);return true;}
   p!.step++;p!.attempts=0;
  }else{
   check(s.cash>=d!.retryCost,'INSUFFICIENT_RESOURCES');s.cash=round(s.cash-d!.retryCost);
@@ -47,7 +63,8 @@ export function projectViews(s:State,c:Content){
   const receipts=s.ledger.filter(l=>['advance:','delivery:','breach:'].some(prefix=>l.reason.startsWith(prefix)&&ids.has(l.reason.slice(prefix.length))));
   const closed=d.chapter!==(s.campaign?.chapter??0);
   return {closed,id:d.id,chapter:d.chapter,title:d.title,titleEn:d.titleEn,brief:d.brief,briefEn:d.briefEn,research:d.research,retryCost:d.retryCost,
-   routes:d.routes.map(r=>({id:r.id,label:r.label,labelEn:r.labelEn,description:r.description,descriptionEn:r.descriptionEn,steps:r.steps.map(step=>{const t=c.commissions.find(t=>t.id===step.template)!;return {title:t.title,titleEn:t.titleEn??t.title,quality:step.quality,phases:t.phases??1};})})),
+   reputation:d.reputation??0,oldStreetTrust:d.oldStreetTrust??0,honor:!!d.honor,
+   routes:d.routes.map(r=>({id:r.id,label:r.label,labelEn:r.labelEn,description:r.description,descriptionEn:r.descriptionEn,steps:r.steps.map(step=>{const t=c.commissions.find(t=>t.id===step.template)!;return {title:t.title,titleEn:t.titleEn??t.title,template:t.id,quality:step.quality,phases:t.phases??1,workload:t.workload,workSlots:t.workSlots,reward:t.reward,weights:{...t.weights},highAssurance:!!t.highAssurance};})})),
    route:p?.route??null,step:p?.step??0,attempts:p?.attempts??0,completed:projectCompleted(s,d.id),job:p?.job??null,
    status:next?.job.status??null,quality:next?.job.quality??null,target:next?.step.quality??null,
    canAdvance:!closed&&!!next?.successful&&!p?.completed,canRetry:!closed&&!!next?.retry&&!p?.completed,

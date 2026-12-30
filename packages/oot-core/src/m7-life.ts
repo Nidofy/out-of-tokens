@@ -36,10 +36,14 @@ function sample(s:State){
     p.incidentRng=xorshift32(p.incidentRng!);
     return p.incidentRng/4294967296;
 }
+const hazardKey=(job:string,hazardId:string)=>JSON.stringify([job,hazardId]);
+export function hasHazardReward(s:State,job:string,hazardId:string){
+    return s.campaign?.rewardedHazards?.includes(hazardKey(job,hazardId))??false;
+}
 export function rewardHazard(s:State,job:string,hazardId:string){
-    const p=s.campaign!,key=JSON.stringify([job,hazardId]);
-    if(p.rewardedHazards?.includes(key))return false;
-    (p.rewardedHazards??=[]).push(key);
+    const p=s.campaign!;
+    if(hasHazardReward(s,job,hazardId))return false;
+    (p.rewardedHazards??=[]).push(hazardKey(job,hazardId));
     p.research++;
     return true;
 }
@@ -88,7 +92,7 @@ export function resolveIncident(s:State,c:Content,j:Job,cmd:Extract<Command,{typ
             s.tokensUsed=round(s.tokensUsed+25);s.quota=round(s.quota-quota);
             s.purchased=round(s.purchased-purchased);s.electricity=round(s.electricity+electricity);
             rewardHazard(s,j.id,incident.hazardId??'legacy');
-            if(incident.severity==='high-severity'&&j.handover?.kind==='legacy'&&
+            if(j.template==='m7-book'&&incident.severity==='high-severity'&&j.handover?.kind==='legacy'&&
                 !s.campaign!.incidents.some(x=>x!==incident&&x.job===j.id&&x.severity==='high-severity'&&(!x.resolved||x.remedy==='penalty')))
                 s.campaign!.libraryStamp??={job:j.id,slot:s.absoluteSlot,remedy:true};
         }else if(v.skills.code<5&&Math.max(...Object.values(v.skills))<6)throw Error('SLA_SKILL');

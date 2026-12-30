@@ -8,7 +8,8 @@ import {c,splits,seeds,report,mapGroups,sum,mean,tally,args,quick} from './balan
 const roles=['mistral','llama'],jobs=['translation','newsletter'];
 const rows=[];
 function play(seed,split,forecast){
-    const {state:s,metrics:m,commands}=runBot(c,seed,'value',60,forecast);
+    const mode=forecast==='local'?'local':'cloud';
+    const {state:s,metrics:m,commands}=runBot(c,seed,'value',60,forecast==='local'?'daylight':forecast,mode);
     assert.ok(s.bankrupt||s.absoluteSlot===240);
     const exposed=s.jobs.filter(j=>jobs.includes(j.template)&&j.posted<240);
     const eligible=roles.filter(id=>s.actors.some(a=>a.id===id));
@@ -22,7 +23,10 @@ function play(seed,split,forecast){
         const actual=s.resources.filter(r=>r.job===j.id&&r.character===actor&&!r.automatic);
         const paid=s.ledger.filter(r=>r.reason==='delivery:'+j.id&&r.amount>0);
         assert.ok(!paid.length||actual.length);
-        solo.push({job:j.id,actor,template:j.template,status:j.status,work:actual.length,
+        assert.ok(actual.every(t=>t.mode===mode));
+        const phases=c.commissions.find(t=>t.id===j.template).phases??1;
+        if(j.status==='delivered')assert.equal(j.phase,phases);
+        solo.push({job:j.id,actor,mode,phases,completed:j.phase,template:j.template,status:j.status,work:actual.length,
             paidCents:sum(paid,r=>Math.round(100*r.amount)),delivered:j.status==='delivered'});
     }
     assert.equal(exposed.filter(j=>j.team.length===1&&roles.includes(j.team[0].character)).length,solo.length);
@@ -43,7 +47,7 @@ function describe(group){
         gamesWithPaidDelivery:tally(group,x=>x.solo.some(y=>y.paidCents>0&&y.delivered)),...totals(cases),pairs};
 }
 for(const split of splits)for(const seed of seeds(split,7001,args.includes('--pilot')?20:500)){
-    for(const forecast of ['flat','daylight'])rows.push(play(seed,split,forecast));
+    for(const forecast of ['flat','daylight','local'])rows.push(play(seed,split,forecast));
     if(seed%100===0)console.log('value',seed,rows.length);
 }
 const summary={days:60,policy:'value',all:mapGroups(rows,r=>r.forecast,describe),
@@ -51,6 +55,12 @@ const summary={days:60,policy:'value',all:mapGroups(rows,r=>r.forecast,describe)
 report('solo',summary,rows);
 console.log(JSON.stringify(summary.all));
 if(!quick&&!args.includes('--pilot')){
+    for(const forecast of ['daylight','local']){
+        for(const pair of ['llama/newsletter','mistral/translation']){
+            assert.ok(summary.all[forecast].pairs[pair].paidDelivery>0);
+            for(const split of splits)assert.ok(summary.split[split+'/'+forecast].pairs[pair].paidDelivery>0);
+        }
+    }
     assert.ok(summary.all.daylight.worked>=summary.all.daylight.n/10);
     assert.ok(summary.all.daylight.paidDelivery>summary.all.flat.paidDelivery);
 }

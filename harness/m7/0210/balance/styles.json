@@ -1,0 +1,210 @@
+{
+  "engineVersion": "0.21.0",
+  "contentHash": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+  "rowsHash": "575bd6f06fe5d5b04dd114ffb9ad1b4ee5dc1b7cb03cae4547f1be5beff5ee80",
+  "starts": 32,
+  "notices": 386,
+  "unavailable": 11,
+  "all": {
+    "n": 1158,
+    "matched": 1158,
+    "flips": 270,
+    "styles": {
+      "experience": {
+        "won": 43,
+        "alone": 11,
+        "lostAgainstOther": 258
+      },
+      "technical": {
+        "won": 254,
+        "alone": 142,
+        "lostAgainstOther": 47
+      },
+      "local": {
+        "won": 148,
+        "alone": 35,
+        "lostAgainstOther": 153
+      }
+    }
+  },
+  "bySplit": {
+    "train": {
+      "n": 576,
+      "matched": 576,
+      "flips": 128,
+      "styles": {
+        "experience": {
+          "won": 19,
+          "alone": 5,
+          "lostAgainstOther": 123
+        },
+        "technical": {
+          "won": 119,
+          "alone": 72,
+          "lostAgainstOther": 23
+        },
+        "local": {
+          "won": 65,
+          "alone": 18,
+          "lostAgainstOther": 77
+        }
+      }
+    },
+    "validation": {
+      "n": 582,
+      "matched": 582,
+      "flips": 142,
+      "styles": {
+        "experience": {
+          "won": 24,
+          "alone": 6,
+          "lostAgainstOther": 135
+        },
+        "technical": {
+          "won": 135,
+          "alone": 70,
+          "lostAgainstOther": 24
+        },
+        "local": {
+          "won": 83,
+          "alone": 17,
+          "lostAgainstOther": 76
+        }
+      }
+    }
+  },
+  "byTemplate": {
+    "book-offline": {
+      "n": 279,
+      "matched": 279,
+      "flips": 122,
+      "styles": {
+        "experience": {
+          "won": 1,
+          "alone": 0,
+          "lostAgainstOther": 122
+        },
+        "technical": {
+          "won": 115,
+          "alone": 82,
+          "lostAgainstOther": 8
+        },
+        "local": {
+          "won": 41,
+          "alone": 8,
+          "lostAgainstOther": 82
+        }
+      }
+    },
+    "tea-window": {
+      "n": 255,
+      "matched": 255,
+      "flips": 0,
+      "styles": {
+        "experience": {
+          "won": 0,
+          "alone": 0,
+          "lostAgainstOther": 0
+        },
+        "technical": {
+          "won": 0,
+          "alone": 0,
+          "lostAgainstOther": 0
+        },
+        "local": {
+          "won": 0,
+          "alone": 0,
+          "lostAgainstOther": 0
+        }
+      }
+    },
+    "commons-schema": {
+      "n": 165,
+      "matched": 165,
+      "flips": 89,
+      "styles": {
+        "experience": {
+          "won": 3,
+          "alone": 0,
+          "lostAgainstOther": 89
+        },
+        "technical": {
+          "won": 89,
+          "alone": 60,
+          "lostAgainstOther": 3
+        },
+        "local": {
+          "won": 32,
+          "alone": 3,
+          "lostAgainstOther": 60
+        }
+      }
+    },
+    "launch-brief": {
+      "n": 153,
+      "matched": 153,
+      "flips": 0,
+      "styles": {
+        "experience": {
+          "won": 0,
+          "alone": 0,
+          "lostAgainstOther": 0
+        },
+        "technical": {
+          "won": 0,
+          "alone": 0,
+          "lostAgainstOther": 0
+        },
+        "local": {
+          "won": 0,
+          "alone": 0,
+          "lostAgainstOther": 0
+        }
+      }
+    },
+    "museum-silent": {
+      "n": 168,
+      "matched": 168,
+      "flips": 12,
+      "styles": {
+        "experience": {
+          "won": 12,
+          "alone": 11,
+          "lostAgainstOther": 0
+        },
+        "technical": {
+          "won": 0,
+          "alone": 0,
+          "lostAgainstOther": 12
+        },
+        "local": {
+          "won": 1,
+          "alone": 0,
+          "lostAgainstOther": 11
+        }
+      }
+    },
+    "infra-index": {
+      "n": 138,
+      "matched": 138,
+      "flips": 47,
+      "styles": {
+        "experience": {
+          "won": 27,
+          "alone": 0,
+          "lostAgainstOther": 47
+        },
+        "technical": {
+          "won": 50,
+          "alone": 0,
+          "lostAgainstOther": 24
+        },
+        "local": {
+          "won": 74,
+          "alone": 24,
+          "lostAgainstOther": 0
+        }
+      }
+    }
+  }
+}

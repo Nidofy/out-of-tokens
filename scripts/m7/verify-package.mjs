@@ -14,7 +14,7 @@ const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 export function verifyPackage(dir){
     const root=resolve(dir);
     const note=readFileSync(join(root,'SHA256SUMS.txt'),'utf8');
-    const match=/^([a-f0-9]{64})  (Out-of-Tokens-0\.20\.1-web(?:-preview)?)\.zip\r?\n$/.exec(note);
+    const match=/^([a-f0-9]{64})  (Out-of-Tokens-0\.21\.0-web(?:-preview)?)\.zip\r?\n$/.exec(note);
     assert(match,'Missing package checksum');
     const [,expected,name]=match;
     const zip=readFileSync(join(root,name+'.zip'));
@@ -26,8 +26,8 @@ export function verifyPackage(dir){
     }).map(item=>relative(folder,join(item.parentPath,item.name)).replaceAll('\\','/')).sort();
     const declared=JSON.parse(readFileSync(join(folder,'manifest.json'),'utf8'));
     assert.deepEqual([...Object.keys(declared.files),'manifest.json'].sort(),files);
-    assert.equal(declared.engineVersion,'0.20.1');
-    assert.equal(declared.contentVersion,'m7-seasons');
+    assert.equal(declared.engineVersion,'0.21.0');
+    assert.equal(declared.contentVersion,'m8-living-world');
     const repo=resolve(import.meta.dirname,'../..');
     const target=JSON.parse(readFileSync(join(repo,targetFile),'utf8'));
     assert.equal(target.browserHash,sha(JSON.stringify(browserFiles.map(f=>[f,sha(readFileSync(join(repo,f)))]))));
@@ -130,7 +130,7 @@ export function verifyPackage(dir){
     assert.equal(cacheKey,target.cacheKey);
     assert.equal(sha(readFileSync(join(folder,'start.mjs'))),sha(readFileSync(join(import.meta.dirname,'start.mjs'))));
     const check=execFileSync(process.execPath,[join(folder,'start.mjs'),'--check'],{encoding:'utf8',windowsHide:true}).trim();
-    assert.equal(check,'0.20.1 m7-seasons '+web.length+' Web files verified, '+(files.length-1)+' manifest entries verified');
+    assert.equal(check,'0.21.0 m8-living-world '+web.length+' Web files verified, '+(files.length-1)+' manifest entries verified');
     return {name,product:declared.sourceCommit,packagerCommit:declared.packagerCommit,
         cacheKey,webHash,zipSHA256:expected,zipBytes:zip.length,
         entries:files.length,expanded,webFiles:web.length,checked:files.length,differences:0,check};

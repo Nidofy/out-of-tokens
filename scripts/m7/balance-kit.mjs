@@ -1,13 +1,14 @@
 // M7-only deterministic comparison harness. Every fork starts at a real public
 // command boundary. Register seed ranges here, before any simulation is run.
+import {qualifyingRun} from './graduate.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {loadCityCandidate} from '../../packages/oot-content/dist/index.js';
 import {createInitialState,dispatchCommand,replayCommands,engineVersion} from '../../packages/oot-core/dist/index.js';
-import {hash} from '../../packages/oot-persistence/dist/index.js';
+import {convertLegacyNode,hash} from '../../packages/oot-persistence/dist/index.js';
 
-export const root='harness/m7/0201/';
+export const root='harness/m7/0210/';
 export const c=loadCityCandidate();
 export const args=process.argv.slice(2);
 export const quick=args.includes('--quick'),write=args.includes('--write');
@@ -29,19 +30,31 @@ export function step(s,cmd){
     return r.state;
 }
 export const run=(s,commands)=>replayCommands(s,commands,c);
+export const qualify=seed=>qualifyingRun(c,fresh(seed));
 export function graduation(split='train'){
     const dir=split==='train'?'origins':'validation';
-    const {seed,entry,dictionary}=JSON.parse(readFileSync('harness/m7/0190/'+dir+'/commands.json'));
+    const {seed}=JSON.parse(readFileSync('harness/m7/0190/'+dir+'/commands.json'));
     validate(seed,split);
-    const prefix=entry.map(i=>dictionary[i]),state=run(fresh(seed),prefix);
+    const {prefix,state}=qualify(seed);
     assert.ok(state.campaign.finale.ending);
     return {state,prefix,inSlot:0};
 }
 let fixtures;
-export function sample(name){
+function original(name){
     fixtures??=new Map(JSON.parse(gunzipSync(readFileSync(root+'native-sources.json.gz'))));
-    const {seed,commands}=JSON.parse(fixtures.get('0.19.1/'+name));
+    return fixtures.get('0.19.1/'+name);
+}
+export function sample(name){
+    const {seed,commands}=JSON.parse(original(name));
     return {state:run(fresh(seed),commands),prefix:commands,inSlot:0};
+}
+// A fresh M8 rotation need not open with this card. Import the original
+// save when comparing the exact, already-issued contract and its alternatives.
+export async function classicSample(name){
+    const raw=original(name);
+    const {commands}=JSON.parse(raw);
+    const {state,converted}=await convertLegacyNode(c,raw);
+    return {state,converted,prefix:commands,inSlot:0};
 }
 export function by(rows,key){
     const m=Object.create(null);
@@ -57,7 +70,7 @@ export function mapGroups(rows,key,summary){
 }
 export function report(name,summary,data){
     const scratch=quick||trainOnly||args.includes('--scratch');
-    const folder=root+(scratch?'artifacts/':'balance/');
+    const folder=root+(scratch?'.scratch/':'balance/');
     const file=folder+name;
     const rows=JSON.parse(JSON.stringify(data));
     const meta=JSON.parse(JSON.stringify({engineVersion,contentHash:hash(c),rowsHash:hash(rows),...summary}));

@@ -24,6 +24,6 @@ for(const [id,trace] of Object.entries(old.traces)){
 }
 const vector={engineVersion,contentVersion:current.version,contentHash:hash(current),rulesHash:hashRules(current),projected};
 console.log(vector);
-const target='harness/m7/vectors-'+engineVersion+'.json';
+const target='harness/m7/0210/vectors-'+engineVersion+'.json';
 if(process.argv.includes('--write'))writeFileSync(target,JSON.stringify(vector,null,2)+'\n');
 else assert.deepEqual(vector,JSON.parse(readFileSync(target,'utf8')));

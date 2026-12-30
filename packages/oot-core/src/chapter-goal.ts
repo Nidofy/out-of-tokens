@@ -37,7 +37,7 @@ function qualifies(s:State,c:Content,j:Job){
 }
 export function hasMajorCooperation(s:State,c:Content){
  const p=s.campaign!;
- if(p.finale?.bids.some(b=>b.won))return true;
+ if(p.finale?.bids.some(b=>b.won)||projectCompleted(s,'winter-grid'))return true;
  if(!c.campaign?.city?.rules||!p.city)return false;
  return p.city.achievements.legacyWin||p.city.achievements.majorDelivered||
     hasDelivery(s,j=>qualifies(s,c,j));

@@ -16,6 +16,8 @@ export interface StudioContent {
     plugins:{id:string;name:string;nameEn:string;skill:Skill;season:number}[];
 }
 export interface StudioState {
+    referrals?:import('./referrals.js').Referrals;
+    lastReferrals?:NonNullable<ReturnType<typeof import('./referrals.js').referralView>>;
     kits:{id:string;serial:string;created:number;actor?:string}[];
     policies:string[];
     plugins:Record<string,{progress:number;weighted:number;stars:number;by:string[];quality?:number}>;
@@ -230,6 +232,7 @@ export function startStudioWeek(s:State){
 
 export function startPhase(s:State,j:Job){
     if(!s.campaign?.studio)return;
+    if(j.assurance!==undefined)delete j.assurance;
     if(!j.phase)j.acceptedOrder=s.ledger.length;
     j.strictGate=policy(s,'strict');
     if(j.strictGate)j.work=round(j.work*1.08);
@@ -286,5 +289,6 @@ export function adjustQuality(s:State,j:Job,value:number,random:number){
     if(!s.campaign?.studio)return value+random;
     const reviewer=j.credits?.some(id=>equipped(s,id)==='claude-code');
     const solo=policy(s,'solo')&&j.team.filter(m=>m.role==='worker').length===1;
-    return value+Math.max(reviewer?-2:-5,random)-(solo?2:0);
+    const covered=(j.assurance??0)/100;
+    return value+4*covered+Math.max(reviewer?-2:-5,-5+5*covered,random)-(solo?2:0);
 }

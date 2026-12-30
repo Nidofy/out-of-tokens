@@ -11,7 +11,11 @@ export interface Version {
     modes: ('cloud' | 'local')[];
     rhythm: number[];
 }
+export interface Hazard {id:string;name:string;nameEn:string;bounty:number}
 export interface Template {
+    kind?: 'legacy' | 'rescue';
+    hazards?: Hazard[];
+    highAssurance?: true;
     offerOnly?: boolean;
     proposals?: {id:string;label:string;labelEn:string;template:string}[];
     minChapter?: number;
@@ -64,6 +68,7 @@ export type Scene = 'workshop' | 'canteen' | 'library';
 export interface ProjectDefinition {
     id: string; chapter: number; title: string; titleEn: string; brief: string; briefEn: string;
     requiredForChapter: boolean; retryCost: number; research: number;
+    reputation?: number; oldStreetTrust?: number; honor?: true;
     routes: {id: string; label: string; labelEn: string; description: string; descriptionEn: string;
         steps: {template: string; quality: number; feedback: string; feedbackEn: string}[]}[];
 }
@@ -170,6 +175,8 @@ export interface CampaignState {
 }
 export interface Incident {
     job:string;at:number;deadline:number;resolved:boolean;
+    /** Localized names are resolved on the public view, never persisted in a replay. */
+    hazardName?:string; hazardNameEn?:string;
     hazardId?:string; severity?:'ordinary'|'high-severity'; recurred?:boolean;
     remedy?:'hotfix'|'root'|'vendor'|'penalty';
 }
@@ -188,6 +195,8 @@ export interface Actor {
     lastOvertimeSlot?: number;
 }
 export interface Job {
+    /** Percent of high-assurance work checked by a qualified reviewer. */
+    assurance?:number;
     flashRolled?:true;
     flashMoment?:true;
     mediaLesson?:true;
@@ -330,6 +339,8 @@ export interface Result {
     error: string | null;
 }
 export interface ResourceEntry {
+    aide?:string;
+    aideXP?:1;
     scan?:true;
     automatic?:true;
     versionName?:string;

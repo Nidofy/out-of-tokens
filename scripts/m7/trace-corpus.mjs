@@ -3,9 +3,9 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {loadCityCandidate} from '../../packages/oot-content/dist/index.js';
 import {hash} from '../../packages/oot-persistence/dist/index.js';
-import {loadReference,reference,preBalance,corpusFile} from './reference-engine.mjs';
+import {loadReference,reference,preBalance,corpusFile,controlModules} from './reference-engine.mjs';
 import {initialize,trace} from './trace-probe.mjs';
-const root='harness/m7/0201/',c=loadCityCandidate();
+const root='harness/m7/0210/',c=loadCityCandidate();
 const {engine}=await loadReference();
 initialize(c);
 function randomRun(seed){
@@ -76,7 +76,6 @@ for(const [key,raw] of originals){
 }
 // Additional identical forks on the final rule set: a real 26-actor long
 // route, bidding at all three positions and a negative-cash bridge loan.
-if(!preBalance&&quick)rows.find(x=>x.name==='week').reject={index:427,error:'STALE_TENDER'};
 if(!preBalance&&!quick){
     const styles=JSON.parse(gunzipSync(readFileSync(root+'balance/styles.json.gz')));
     const sample=styles.rows.find(r=>r.flipped);
@@ -85,9 +84,7 @@ if(!preBalance&&!quick){
     const advance={type:'advance'};
     rows.push({name:'credit',seed:730133,commands:[...Array(56).fill(advance),{type:'loan',amount:5000},
         ...Array(28).fill(advance)]});
-    const earlier=JSON.parse(gunzipSync(readFileSync('harness/m7/0200/trajectories.json.gz')));
     const cases=new Map(rows.map(r=>[r.name,r]));
-    for(const {name,commands,seed} of earlier.rows)assert.deepEqual(cases.get(name),{name,commands,seed});
     // The archived itinerary still addresses public notice #3 at slot 132.
     // Keep the original step and prove the exact rejection is a no-op.
     const week=cases.get('week');
@@ -117,12 +114,42 @@ if(!preBalance&&!quick){
     rows.push({name:'week-monday',seed:week.seed,commands:monday});
     const wardrobe=JSON.parse(gunzipSync(readFileSync(root+'balance/wardrobe.json.gz')));
     rows.push({name:'wardrobe',...wardrobe});
+    // Preserve every historical named stream except the re-issued wardrobe
+    // mission. A new style reversal is additional evidence, never a substitute.
+    const old=JSON.parse(gunzipSync(readFileSync('harness/m7/0201/trajectories-tuned.json.gz')));
+    const prior=old.rows.slice(1024).map(({name,commands,seed})=>({name,commands,seed}));
+    assert.equal(hash(prior),'0eca9d8033f2e182f2965e89788e6f80b3e3a90d8de6d6d41d573fdbfe96b8c2');
+    for(const oldRow of prior){
+        if(oldRow.name==='wardrobe')continue;
+        const item=rows.find(x=>x.name===oldRow.name);
+        if(item.name.startsWith('demo-')&&hash(item)!==hash(oldRow)){
+            rows.push({...item,name:'m8-'+item.name});
+            Object.assign(item,oldRow);
+        }
+        assert.deepEqual({name:item.name,seed:item.seed,commands:item.commands},oldRow);
+    }
+    const before=old.rows.slice(0,1024);
+    const input=({name,commands,seed})=>({name,commands,seed});
+    assert.equal(hash(before.map(input)),'3e299b26ceceeb69bf79a75b61a43ffbf329e17be0ac19575afb25fafe59151e');
+    const changed=before.filter((r,i)=>hash(r.commands)!==hash(rows[i].commands));
+    assert.deepEqual(changed.map(x=>x.seed),[713267,713641,713905]);
+    // Retain all 1,024 prior random inputs. Two old commands now reject
+    // atomically, and the legacy wardrobe prefix ends at its obsolete seal.
+    const rejects={713641:{index:36,error:'NOT_READY'},713905:{index:27,error:'REWORK_AVAILABLE'}};
+    for(const x of changed)rows.push({...input(x),name:'old-'+x.name,...(rejects[x.seed]?{reject:rejects[x.seed]}:{})});
+    const sealed=prior.find(x=>x.name==='wardrobe');
+    rows.push({name:'old-wardrobe-seal',seed:sealed.seed,commands:sealed.commands.slice(0,825),
+        reject:{index:824,error:'NOT_SEALABLE'}});
+    const data=name=>JSON.parse(gunzipSync(readFileSync(root+'balance/'+name+'.json.gz')));
+    for(const {name,seed,commands} of [...data('flagship-routes'),...data('m8').traces])
+        rows.push({name:'m8-'+name,seed,commands});
+    assert.equal(new Set(rows.map(x=>x.name)).size,rows.length);
 }
 // Prepare the exact input stream so independent runtimes can work
 // concurrently with the reference. Never publish a hash-free corpus.
 if(process.argv.includes('--plan')){
     assert.ok(!quick&&!preBalance);
-    writeFileSync(root+'artifacts/plan.json.gz',gzipSync(JSON.stringify({reference,content:hash(c),rows})));
+    writeFileSync(root+'.scratch/plan.json.gz',gzipSync(JSON.stringify({reference,controlModules,content:hash(c),rows})));
     process.exit(0);
 }
 for(const [i,row] of rows.entries()){
@@ -130,7 +157,7 @@ for(const [i,row] of rows.entries()){
     row.hashes=await trace(row,'reference',engine);
     assert.equal(row.commands.length,row.hashes.length);
 }
-const result={reference,content:hash(c),rows};
+const result={reference,controlModules,content:hash(c),rows};
 const file=root+corpusFile;
 console.log({rows:rows.length,commands:rows.reduce((n,r)=>n+r.commands.length,0),digest:hash(rows.map(r=>r.hashes))});
 if(!quick){

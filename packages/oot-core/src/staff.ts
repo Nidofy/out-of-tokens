@@ -4,7 +4,7 @@ import {wear,isAccessoryUnlocked,isOutfitUnlocked} from './wardrobe.js';
 import {activeDemos} from './city/model.js';
 import {availability} from './city/availability.js';
 import {mix,xorshift32} from './city/rng.js';
-import type {Content,Job,Member,State} from './model.js';
+import type {Content,Job,Member,ResourceEntry,State} from './model.js';
 
 export interface Families {
     familyId:Record<string,string>;
@@ -24,6 +24,7 @@ export interface Duty {
     week:number;
     worked:string[];
     helped:string[];
+    coaching?:{day:number;tutors:string[];pupils:string[]};
     lessons:Record<string,Study>;
     extraStudy:number;
     reflective:boolean;
@@ -121,6 +122,7 @@ export function startDuty(s:State){
 export function refreshDuty(s:State){
     const duty=s.campaign?.duty;
     if(!duty||duty.week===week(s))return;
+    if(duty.coaching)delete duty.coaching;
     duty.week=week(s);duty.worked=[];duty.helped=[];duty.extraStudy=0;
 }
 export function fillDuty(s:State){
@@ -150,6 +152,33 @@ export function assist(s:State,c:Content,id:string){
     if(!tutor)return;
     const d=s.campaign!.duty!;
     if(!d.helped.includes(tutor))d.helped.push(tutor);
+}
+// The first paid daylight shift earns one note per tutor and pupil per
+// day. Spend order breaks ties. Blocked work and idle seats never claim it.
+function coachingFor(s:State,c:Content,id:string,log:NonNullable<Duty['coaching']>){
+    const d=s.campaign!.duty!,family=c.campaign!.families!.familyId;
+    if(!d.front.includes(id)||log.pupils.includes(id))return;
+    return d.aides.find(a=>a!==id&&family[a]===family[id]&&!d.worked.includes(a)&&
+        !log.tutors.includes(a)&&!dutyLock(s,a));
+}
+export function coachShift(s:State,c:Content,rows:ResourceEntry[],commit:boolean){
+    const d=s.campaign?.duty;
+    if(!d?.aides.length||s.absoluteSlot%4>=2)return;
+    const day=Math.floor(s.absoluteSlot/4);
+    const log=d.coaching?.day===day?{day,tutors:[...d.coaching.tutors],pupils:[...d.coaching.pupils]}:
+        {day,tutors:[] as string[],pupils:[] as string[]};
+    for(const row of rows){
+        if(row.automatic||row.units<=0)continue;
+        const actor=row.character,tutor=coachingFor(s,c,actor,log);
+        if(!tutor)continue;
+        row.aide=tutor;row.aideXP=1;
+        log.tutors.push(tutor);log.pupils.push(actor);
+        if(!commit)continue;
+        d.coaching=log;
+        if(!d.helped.includes(tutor))d.helped.push(tutor);
+        s.campaign!.relations[actor]!.xp+=row.aideXP;
+        s.ledger.push({slot:s.absoluteSlot,reason:'aide:'+tutor+':'+actor,amount:0});
+    }
 }
 function validateRoster(s:State,front:string[],aides:string[]){
     const p=s.campaign!,d=p.duty!,all=[...front,...aides];
@@ -194,7 +223,7 @@ export function applyStaff(s:State,c:Content,cmd:StaffCommand){
             p.wardrobe.accessories[cmd.character]=cmd.accessory;
         }
     }else if(cmd.action==='academy'){
-        need(c.campaign?.origins&&['grok','claude','glm','gemini','qwen'].includes(cmd.character)&&s.actors.some(a=>a.id===cmd.character));
+        need(isOutfitUnlocked(s,c,cmd.character,'academy'));
         wear(p,cmd.character,cmd.enabled?'academy':'base');
     }else if(cmd.action==='appearance'){
         need(s.actors.some(a=>a.id==='gpt'));
@@ -249,13 +278,16 @@ export function observeWorkshop(s:State,inRoom:(id:string)=>boolean){
 export function staffView(s:State,c:Content){
     const p=s.campaign,d=p?.duty,f=c.campaign?.families;
     if(!p||!d||!f)return null;
+    const day=Math.floor(s.absoluteSlot/4);
+    const log=d.coaching?.day===day?d.coaching:{day,tutors:[],pupils:[]};
     const actors=s.actors.map(a=>({id:a.id,familyId:f.familyId[a.id]!,lock:dutyLock(s,a.id),
+        coach:s.absoluteSlot%4<2?coachingFor(s,c,a.id,log)??null:null,
         helper:helper(s,c,a.id)??null,teacher:teacher(s,a.id)??null}));
     const pairs=actors.flatMap(a=>(f.teachers[a.id]??[]).filter(id=>actors.some(b=>b.id===id))
         .map(mentor=>({mentor,student:a.id})));
     const practical=s.jobs.filter(j=>j.status==='review').flatMap(j=>pairs.filter(pair=>lessonPossible(s,c,j,pair))
         .map(pair=>({...pair,job:j.id})));
-    return {actors,limit:dutyLimit(p.chapter),pairs,practical};
+    return {actors,coachingXP:1,limit:dutyLimit(p.chapter),pairs,practical};
 }
 export function matchFloor(s:State,j:{work:number},id:string,score:number){
     if(id==='gpt_sol'&&j.work<=45&&teacher(s,id)==='gpt')

@@ -46,7 +46,28 @@ export interface MigrationSnapshot {
 function jsonText(s:string){
     return !/[^\w .:@/-]/.test(s)?'"'+s+'"':JSON.stringify(s);
 }
+// A single save contains thousands of ledger, resource and job records.
+// Reuse sorted, escaped field names only for identical own-key sequences.
+// Values are always serialized afresh. No data survives a hash operation.
+interface RecordFormat {keys:string[];ordered:string[];prefix:string[]}
+function fields(record:Record<string,unknown>,formats:RecordFormat[]):RecordFormat{
+    const keys=Object.keys(record);
+    const slot=(keys.length*17+(keys[0]?.charCodeAt(0)??0))&127;
+    const found=formats[slot];
+    if(found&&found.keys.length===keys.length){
+        let i=0;
+        while(i<keys.length&&keys[i]===found.keys[i])i++;
+        if(i===keys.length)return found;
+    }
+    const ordered=keys.slice().sort();
+    const format={keys,ordered,prefix:ordered.map(k=>jsonText(k)+':')};
+    if(keys.length<=64)formats[slot]=format;
+    return format;
+}
 export function stable(value: unknown): string {
+    return serialize(value,[]);
+}
+function serialize(value:unknown,formats:RecordFormat[]):string {
     if(value===null)return 'null';
     if(typeof value==='string')return jsonText(value);
     if(typeof value==='number')return Number.isFinite(value)?String(value):'null';
@@ -56,16 +77,17 @@ export function stable(value: unknown): string {
         let out='[';
         for(let i=0;i<value.length;i++){
             if(i)out+=',';
-            out+=value[i]===undefined?'null':stable(value[i]);
+            out+=value[i]===undefined?'null':serialize(value[i],formats);
         }
         return out+']';
     }
     const record=value as Record<string,unknown>;
     let out='{',comma='';
-    for(const k of Object.keys(record).sort()){
-        const child=record[k];
+    const {ordered,prefix}=fields(record,formats);
+    for(let i=0;i<ordered.length;i++){
+        const child=record[ordered[i]!];
         if(child===undefined)continue;
-        out+=comma+jsonText(k)+':'+stable(child);
+        out+=comma+prefix[i]!+serialize(child,formats);
         comma=',';
     }
     return out+'}';
@@ -90,6 +112,8 @@ export function simulationContent(c: Content): unknown {
             rhythm: v.rhythm,
         })),
         commissions: c.commissions.map(t => ({
+            kind:t.kind,highAssurance:t.highAssurance,
+            hazards:t.hazards?.map(({id,bounty})=>({id,bounty})),
             offerOnly: t.offerOnly,
             proposals: t.proposals?.map(p => ({ id: p.id, template: p.template })),
             minChapter: t.minChapter,
@@ -171,6 +195,9 @@ export function simulationContent(c: Content): unknown {
                 requiredForChapter: p.requiredForChapter,
                 retryCost: p.retryCost,
                 research: p.research,
+                ...(p.reputation!==undefined?{reputation:p.reputation}:{}),
+                ...(p.oldStreetTrust!==undefined?{oldStreetTrust:p.oldStreetTrust}:{}),
+                ...(p.honor?{honor:p.honor}:{}),
                 routes: p.routes.map(r => ({
                     id: r.id,
                     steps: r.steps.map(st => ({ template: st.template, quality: st.quality })),
@@ -402,7 +429,7 @@ export function encode(
         ...(extras?.snapshot ? { snapshot: extras.snapshot, snapshotHash: extras.snapshotHash } : {}),
     // Native dossiers include every job and receipt. Omit formatting only,
     // keeping the original JSON fields and the existing 8 MB file boundary.
-    }, null, extras?.baseSnapshot?.v2?.mapping===4?0:2);
+    }, null, extras?.baseSnapshot?.v2?.mapping===4||extras?.baseSnapshot?.v2?.sourceArchive?0:2);
 }
 
 const isSha256Hex = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9]{64}$/.test(v);

@@ -1,0 +1,488 @@
+{
+  "engineVersion": "0.21.0",
+  "contentHash": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+  "rowsHash": "80f30b60f27dd47b987fb1253705e2892b630d68788f07953ffa9b71839b2815",
+  "days": 60,
+  "policy": "value",
+  "all": {
+    "flat": {
+      "n": 1000,
+      "teamAvailable": {
+        "mistral": 1000,
+        "llama": 1000
+      },
+      "bankrupt": 62,
+      "meanCashChange": 8072.1194,
+      "posted": 47254,
+      "assigned": 7809,
+      "gamesWithSolo": 987,
+      "gamesWithPaidDelivery": 936,
+      "solo": 2792,
+      "worked": 2791,
+      "positivePayment": 2315,
+      "paidDelivery": 1704,
+      "breached": 421,
+      "open": 667,
+      "pairs": {
+        "mistral/translation": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "mistral/newsletter": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "llama/translation": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "llama/newsletter": {
+          "solo": 2792,
+          "worked": 2791,
+          "positivePayment": 2315,
+          "paidDelivery": 1704,
+          "breached": 421,
+          "open": 667
+        }
+      }
+    },
+    "daylight": {
+      "n": 1000,
+      "teamAvailable": {
+        "mistral": 1000,
+        "llama": 1000
+      },
+      "bankrupt": 20,
+      "meanCashChange": 11871.749,
+      "posted": 48497,
+      "assigned": 16239,
+      "gamesWithSolo": 1000,
+      "gamesWithPaidDelivery": 1000,
+      "solo": 15855,
+      "worked": 15841,
+      "positivePayment": 15101,
+      "paidDelivery": 14490,
+      "breached": 414,
+      "open": 951,
+      "pairs": {
+        "mistral/translation": {
+          "solo": 13181,
+          "worked": 13171,
+          "positivePayment": 12811,
+          "paidDelivery": 12811,
+          "breached": 80,
+          "open": 290
+        },
+        "mistral/newsletter": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "llama/translation": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "llama/newsletter": {
+          "solo": 2674,
+          "worked": 2670,
+          "positivePayment": 2290,
+          "paidDelivery": 1679,
+          "breached": 334,
+          "open": 661
+        }
+      }
+    },
+    "local": {
+      "n": 1000,
+      "teamAvailable": {
+        "mistral": 1000,
+        "llama": 1000
+      },
+      "bankrupt": 9,
+      "meanCashChange": 13864.7031,
+      "posted": 48832,
+      "assigned": 16793,
+      "gamesWithSolo": 1000,
+      "gamesWithPaidDelivery": 1000,
+      "solo": 16423,
+      "worked": 16423,
+      "positivePayment": 15914,
+      "paidDelivery": 15295,
+      "breached": 200,
+      "open": 928,
+      "pairs": {
+        "mistral/translation": {
+          "solo": 13794,
+          "worked": 13794,
+          "positivePayment": 13485,
+          "paidDelivery": 13485,
+          "breached": 41,
+          "open": 268
+        },
+        "mistral/newsletter": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "llama/translation": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "llama/newsletter": {
+          "solo": 2629,
+          "worked": 2629,
+          "positivePayment": 2429,
+          "paidDelivery": 1810,
+          "breached": 159,
+          "open": 660
+        }
+      }
+    }
+  },
+  "split": {
+    "train/flat": {
+      "n": 500,
+      "teamAvailable": {
+        "mistral": 500,
+        "llama": 500
+      },
+      "bankrupt": 27,
+      "meanCashChange": 8167.2845,
+      "posted": 23727,
+      "assigned": 3904,
+      "gamesWithSolo": 494,
+      "gamesWithPaidDelivery": 469,
+      "solo": 1402,
+      "worked": 1402,
+      "positivePayment": 1155,
+      "paidDelivery": 857,
+      "breached": 224,
+      "open": 321,
+      "pairs": {
+        "mistral/translation": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "mistral/newsletter": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "llama/translation": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "llama/newsletter": {
+          "solo": 1402,
+          "worked": 1402,
+          "positivePayment": 1155,
+          "paidDelivery": 857,
+          "breached": 224,
+          "open": 321
+        }
+      }
+    },
+    "train/daylight": {
+      "n": 500,
+      "teamAvailable": {
+        "mistral": 500,
+        "llama": 500
+      },
+      "bankrupt": 8,
+      "meanCashChange": 12095.1434,
+      "posted": 24265,
+      "assigned": 8125,
+      "gamesWithSolo": 500,
+      "gamesWithPaidDelivery": 500,
+      "solo": 7937,
+      "worked": 7931,
+      "positivePayment": 7564,
+      "paidDelivery": 7240,
+      "breached": 201,
+      "open": 496,
+      "pairs": {
+        "mistral/translation": {
+          "solo": 6597,
+          "worked": 6593,
+          "positivePayment": 6403,
+          "paidDelivery": 6403,
+          "breached": 37,
+          "open": 157
+        },
+        "mistral/newsletter": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "llama/translation": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "llama/newsletter": {
+          "solo": 1340,
+          "worked": 1338,
+          "positivePayment": 1161,
+          "paidDelivery": 837,
+          "breached": 164,
+          "open": 339
+        }
+      }
+    },
+    "train/local": {
+      "n": 500,
+      "teamAvailable": {
+        "mistral": 500,
+        "llama": 500
+      },
+      "bankrupt": 2,
+      "meanCashChange": 14019.7408,
+      "posted": 24455,
+      "assigned": 8407,
+      "gamesWithSolo": 500,
+      "gamesWithPaidDelivery": 500,
+      "solo": 8238,
+      "worked": 8238,
+      "positivePayment": 7988,
+      "paidDelivery": 7691,
+      "breached": 82,
+      "open": 465,
+      "pairs": {
+        "mistral/translation": {
+          "solo": 6930,
+          "worked": 6930,
+          "positivePayment": 6775,
+          "paidDelivery": 6775,
+          "breached": 16,
+          "open": 139
+        },
+        "mistral/newsletter": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "llama/translation": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "llama/newsletter": {
+          "solo": 1308,
+          "worked": 1308,
+          "positivePayment": 1213,
+          "paidDelivery": 916,
+          "breached": 66,
+          "open": 326
+        }
+      }
+    },
+    "validation/flat": {
+      "n": 500,
+      "teamAvailable": {
+        "mistral": 500,
+        "llama": 500
+      },
+      "bankrupt": 35,
+      "meanCashChange": 7976.9543,
+      "posted": 23527,
+      "assigned": 3905,
+      "gamesWithSolo": 493,
+      "gamesWithPaidDelivery": 467,
+      "solo": 1390,
+      "worked": 1389,
+      "positivePayment": 1160,
+      "paidDelivery": 847,
+      "breached": 197,
+      "open": 346,
+      "pairs": {
+        "mistral/translation": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "mistral/newsletter": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "llama/translation": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "llama/newsletter": {
+          "solo": 1390,
+          "worked": 1389,
+          "positivePayment": 1160,
+          "paidDelivery": 847,
+          "breached": 197,
+          "open": 346
+        }
+      }
+    },
+    "validation/daylight": {
+      "n": 500,
+      "teamAvailable": {
+        "mistral": 500,
+        "llama": 500
+      },
+      "bankrupt": 12,
+      "meanCashChange": 11648.3545,
+      "posted": 24232,
+      "assigned": 8114,
+      "gamesWithSolo": 500,
+      "gamesWithPaidDelivery": 500,
+      "solo": 7918,
+      "worked": 7910,
+      "positivePayment": 7537,
+      "paidDelivery": 7250,
+      "breached": 213,
+      "open": 455,
+      "pairs": {
+        "mistral/translation": {
+          "solo": 6584,
+          "worked": 6578,
+          "positivePayment": 6408,
+          "paidDelivery": 6408,
+          "breached": 43,
+          "open": 133
+        },
+        "mistral/newsletter": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "llama/translation": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "llama/newsletter": {
+          "solo": 1334,
+          "worked": 1332,
+          "positivePayment": 1129,
+          "paidDelivery": 842,
+          "breached": 170,
+          "open": 322
+        }
+      }
+    },
+    "validation/local": {
+      "n": 500,
+      "teamAvailable": {
+        "mistral": 500,
+        "llama": 500
+      },
+      "bankrupt": 7,
+      "meanCashChange": 13709.6654,
+      "posted": 24377,
+      "assigned": 8386,
+      "gamesWithSolo": 500,
+      "gamesWithPaidDelivery": 500,
+      "solo": 8185,
+      "worked": 8185,
+      "positivePayment": 7926,
+      "paidDelivery": 7604,
+      "breached": 118,
+      "open": 463,
+      "pairs": {
+        "mistral/translation": {
+          "solo": 6864,
+          "worked": 6864,
+          "positivePayment": 6710,
+          "paidDelivery": 6710,
+          "breached": 25,
+          "open": 129
+        },
+        "mistral/newsletter": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "llama/translation": {
+          "solo": 0,
+          "worked": 0,
+          "positivePayment": 0,
+          "paidDelivery": 0,
+          "breached": 0,
+          "open": 0
+        },
+        "llama/newsletter": {
+          "solo": 1321,
+          "worked": 1321,
+          "positivePayment": 1216,
+          "paidDelivery": 894,
+          "breached": 93,
+          "open": 334
+        }
+      }
+    }
+  }
+}

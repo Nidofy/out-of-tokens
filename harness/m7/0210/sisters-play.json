@@ -1,0 +1,1493 @@
+{
+  "engineVersion": "0.21.0",
+  "fileHash": "a4931e16509ee9627291bad3b41b32d094431a9f0896b8d1998de53869bbd359",
+  "trialCommands": 1817,
+  "pathsHash": "fddda075bded01ee479c10bfe37ec868c64a678044408ad9e5947e57a948d88f",
+  "standalone": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+  "withPack": {
+    "content": "416258ac64522ea82053a6a2d4c4d247fba96bcc6676bdce8acca0f9389558ad",
+    "rules": "481cbce9bedd24801bfd8ac5db6d0691eed7ef0013d1158189ba0bd87562688c"
+  },
+  "finalStates": {
+    "routes": 1138,
+    "changed": 0,
+    "hash": "ba76440532a3e21f9a73a4d5c2fcad342849fe4f2ed72eccf8704f6d11f73671"
+  },
+  "inheritance": {
+    "sources": 81,
+    "matches": 81,
+    "hash": "f004cd91feb0e8a962e8fcba487dde53ff4a1ef1734b03ffe49ab3c07173dddb"
+  },
+  "commands": 961,
+  "commandHash": "10a16b4813e0877ea701170fc8a9b455de2f72eb237e16950e86fe623d4df9c1",
+  "starts": [
+    {
+      "seed": 710011,
+      "startHash": "d958fd8bcc0d31e6bf12b9c35a695fc1482b59fd3c5710a4183c724e4f99ad26",
+      "commands": 12216,
+      "commandHash": "574a4020079f95fb6298eadbf09015ac678839b2dda8f73e72a91065fb3a75e4",
+      "children": [
+        "stories"
+      ]
+    },
+    {
+      "seed": 710011,
+      "startHash": "e327eebe68dd27e77179edbee2c2ca0d8b0cf602fa0a182b97cdc2860464d192",
+      "commands": 1661,
+      "commandHash": "6d000d85ad6dc469e468a944693f4a79d8f430fb926897c9bd8a4b1f2551e9b0",
+      "children": [
+        "bluewhale-bluewhale_flash/on",
+        "bluewhale-bluewhale_flash/off",
+        "claude-claude_opus/on",
+        "claude-claude_opus/off",
+        "gpt-gpt_sol/on",
+        "gpt-gpt_sol/off",
+        "qwen-qwen_coder/on",
+        "qwen-qwen_coder/off",
+        "qwen-qwen_coder/unreviewed/on",
+        "qwen-qwen_coder/unreviewed/off",
+        "gemini_neon-seedance/on",
+        "gemini_neon-seedance/off",
+        "claude_opus-qwen_coder/on",
+        "claude_opus-qwen_coder/off",
+        "claude_opus-qwen_coder/unreviewed/on",
+        "claude_opus-qwen_coder/unreviewed/off",
+        "bluewhale_flash-gpt_sol/on",
+        "bluewhale_flash-gpt_sol/off"
+      ]
+    },
+    {
+      "seed": 710011,
+      "startHash": "ac955801fcddd2323c9e995c636fb583ca9bfa732283e7aa2eab9d015162df20",
+      "commands": 1629,
+      "commandHash": "52e07c5aaf00dc1572388536cee6a7044378f46035466b7b8eb953e5da5fba5e",
+      "children": [
+        "gpt_luna-gpt_terra/on",
+        "gpt_luna-gpt_terra/off"
+      ]
+    },
+    {
+      "seed": 710011,
+      "startHash": "b971ebf759f7bc67569df122533c192d13ff970028a20c484bbd2e2216f0747f",
+      "commands": 1684,
+      "commandHash": "c416b702c2be7afda0bdcbb555bcf9aa8445a98ef511ffdda88b115a3adc4efb",
+      "children": [
+        "claude_fable-claude_haiku/on",
+        "claude_fable-claude_haiku/off",
+        "kimi-kimi_k2/on",
+        "kimi-kimi_k2/off",
+        "glm-glm_air/on",
+        "glm-glm_air/off",
+        "claude_fable-minimax/on",
+        "claude_fable-minimax/off"
+      ]
+    },
+    {
+      "seed": 710011,
+      "startHash": "ebb2f43cc4f4780ba6576ffa13205e4acf0d09ada131741d44242b43aecee726",
+      "commands": 1647,
+      "commandHash": "dd5461fc1325b1340a600b79d8d28adef43381e9b262f729667bcd93bd7ee989",
+      "children": [
+        "gemini_helium-gemini_hydrogen/on",
+        "gemini_helium-gemini_hydrogen/off"
+      ]
+    },
+    {
+      "seed": 710011,
+      "startHash": "3a965d891f129551440269de10ba3f9b23beadd571ca6a4ca7cfa6eb1dc7afff",
+      "commands": 1675,
+      "commandHash": "e8d11a216412631b3931fb0d47933801c59dfe539d07094aa6fe4634671e34e5",
+      "children": [
+        "mistral-mistral_large/on",
+        "mistral-mistral_large/off"
+      ]
+    }
+  ],
+  "storyCommands": 386,
+  "stories": [
+    {
+      "id": "gpt_sol-bond-1",
+      "affinity": 20,
+      "gate": 20
+    },
+    {
+      "id": "gpt_luna-bond-1",
+      "affinity": 20,
+      "gate": 20
+    },
+    {
+      "id": "gpt_terra-bond-1",
+      "affinity": 20,
+      "gate": 20
+    },
+    {
+      "id": "claude_opus-bond-1",
+      "affinity": 20,
+      "gate": 20
+    },
+    {
+      "id": "claude_haiku-bond-1",
+      "affinity": 20,
+      "gate": 20
+    },
+    {
+      "id": "claude_fable-bond-1",
+      "affinity": 20,
+      "gate": 20
+    },
+    {
+      "id": "gemini_neon-bond-1",
+      "affinity": 20,
+      "gate": 20
+    },
+    {
+      "id": "gemini_helium-bond-1",
+      "affinity": 20,
+      "gate": 20
+    },
+    {
+      "id": "gemini_hydrogen-bond-1",
+      "affinity": 20,
+      "gate": 20
+    },
+    {
+      "id": "bluewhale_flash-bond-1",
+      "affinity": 20,
+      "gate": 20
+    },
+    {
+      "id": "qwen_coder-bond-1",
+      "affinity": 20,
+      "gate": 20
+    },
+    {
+      "id": "mistral_large-bond-1",
+      "affinity": 20,
+      "gate": 20
+    },
+    {
+      "id": "kimi_k2-bond-1",
+      "affinity": 20,
+      "gate": 20
+    },
+    {
+      "id": "glm_air-bond-1",
+      "affinity": 20,
+      "gate": 20
+    },
+    {
+      "id": "gpt_sol-bond-2",
+      "affinity": 40,
+      "gate": 40
+    },
+    {
+      "id": "gpt_luna-bond-2",
+      "affinity": 40,
+      "gate": 40
+    },
+    {
+      "id": "gpt_terra-bond-2",
+      "affinity": 40,
+      "gate": 40
+    },
+    {
+      "id": "claude_opus-bond-2",
+      "affinity": 40,
+      "gate": 40
+    },
+    {
+      "id": "claude_haiku-bond-2",
+      "affinity": 40,
+      "gate": 40
+    },
+    {
+      "id": "claude_fable-bond-2",
+      "affinity": 40,
+      "gate": 40
+    },
+    {
+      "id": "gemini_neon-bond-2",
+      "affinity": 40,
+      "gate": 40
+    },
+    {
+      "id": "gemini_helium-bond-2",
+      "affinity": 40,
+      "gate": 40
+    },
+    {
+      "id": "gemini_hydrogen-bond-2",
+      "affinity": 40,
+      "gate": 40
+    },
+    {
+      "id": "bluewhale_flash-bond-2",
+      "affinity": 40,
+      "gate": 40
+    },
+    {
+      "id": "qwen_coder-bond-2",
+      "affinity": 40,
+      "gate": 40
+    },
+    {
+      "id": "mistral_large-bond-2",
+      "affinity": 40,
+      "gate": 40
+    },
+    {
+      "id": "kimi_k2-bond-2",
+      "affinity": 40,
+      "gate": 40
+    },
+    {
+      "id": "glm_air-bond-2",
+      "affinity": 40,
+      "gate": 40
+    },
+    {
+      "id": "gpt_sol-bond-3",
+      "affinity": 65,
+      "gate": 65
+    },
+    {
+      "id": "gpt_luna-bond-3",
+      "affinity": 65,
+      "gate": 65
+    },
+    {
+      "id": "gpt_terra-bond-3",
+      "affinity": 65,
+      "gate": 65
+    },
+    {
+      "id": "claude_opus-bond-3",
+      "affinity": 65,
+      "gate": 65
+    },
+    {
+      "id": "claude_haiku-bond-3",
+      "affinity": 65,
+      "gate": 65
+    },
+    {
+      "id": "claude_fable-bond-3",
+      "affinity": 65,
+      "gate": 65
+    },
+    {
+      "id": "gemini_neon-bond-3",
+      "affinity": 65,
+      "gate": 65
+    },
+    {
+      "id": "gemini_helium-bond-3",
+      "affinity": 65,
+      "gate": 65
+    },
+    {
+      "id": "gemini_hydrogen-bond-3",
+      "affinity": 65,
+      "gate": 65
+    },
+    {
+      "id": "bluewhale_flash-bond-3",
+      "affinity": 65,
+      "gate": 65
+    },
+    {
+      "id": "qwen_coder-bond-3",
+      "affinity": 65,
+      "gate": 65
+    },
+    {
+      "id": "mistral_large-bond-3",
+      "affinity": 65,
+      "gate": 65
+    },
+    {
+      "id": "kimi_k2-bond-3",
+      "affinity": 65,
+      "gate": 65
+    },
+    {
+      "id": "glm_air-bond-3",
+      "affinity": 65,
+      "gate": 65
+    },
+    {
+      "id": "gpt_sol-bond-4",
+      "affinity": 85,
+      "gate": 85
+    },
+    {
+      "id": "gpt_luna-bond-4",
+      "affinity": 85,
+      "gate": 85
+    },
+    {
+      "id": "gpt_terra-bond-4",
+      "affinity": 85,
+      "gate": 85
+    },
+    {
+      "id": "claude_opus-bond-4",
+      "affinity": 85,
+      "gate": 85
+    },
+    {
+      "id": "claude_haiku-bond-4",
+      "affinity": 85,
+      "gate": 85
+    },
+    {
+      "id": "claude_fable-bond-4",
+      "affinity": 85,
+      "gate": 85
+    },
+    {
+      "id": "gemini_neon-bond-4",
+      "affinity": 85,
+      "gate": 85
+    },
+    {
+      "id": "gemini_helium-bond-4",
+      "affinity": 85,
+      "gate": 85
+    },
+    {
+      "id": "gemini_hydrogen-bond-4",
+      "affinity": 85,
+      "gate": 85
+    },
+    {
+      "id": "bluewhale_flash-bond-4",
+      "affinity": 85,
+      "gate": 85
+    },
+    {
+      "id": "qwen_coder-bond-4",
+      "affinity": 85,
+      "gate": 85
+    },
+    {
+      "id": "mistral_large-bond-4",
+      "affinity": 85,
+      "gate": 85
+    },
+    {
+      "id": "kimi_k2-bond-4",
+      "affinity": 85,
+      "gate": 85
+    },
+    {
+      "id": "glm_air-bond-4",
+      "affinity": 85,
+      "gate": 85
+    }
+  ],
+  "chats": [
+    "welcome-gpt_sol",
+    "welcome-gpt_luna",
+    "welcome-gpt_terra",
+    "welcome-claude_opus",
+    "welcome-claude_haiku",
+    "welcome-claude_fable",
+    "welcome-gemini_neon",
+    "welcome-gemini_helium",
+    "welcome-gemini_hydrogen",
+    "welcome-bluewhale_flash",
+    "welcome-qwen_coder",
+    "welcome-kimi_k2",
+    "welcome-glm_air",
+    "welcome-mistral_large",
+    "m8-sisters-potluck",
+    "m8-sisters-relay"
+  ],
+  "duos": [
+    {
+      "id": "bluewhale-bluewhale_flash",
+      "jobs": [
+        {
+          "job": "256-1",
+          "template": "logo",
+          "quality": 41.03,
+          "delivered": false
+        },
+        {
+          "job": "268-0",
+          "template": "icons",
+          "quality": 52.68,
+          "delivered": true
+        },
+        {
+          "job": "284-0",
+          "template": "alpha-20",
+          "quality": 59.74,
+          "delivered": true
+        }
+      ],
+      "at": 296,
+      "example": {
+        "job": "296-0",
+        "template": "guide",
+        "kind": "efficiency",
+        "at": 296,
+        "reason": "duo-active",
+        "predictedWP": 16.2,
+        "firstWP": 12.96,
+        "event": "fan-noise"
+      },
+      "origin": "garage",
+      "count": 67,
+      "stateHash": "cd8e53a4693931079e7d885c7f249436dfc028453b5d842d83f311cb246014b2",
+      "on": {
+        "predictedWP": 16.2,
+        "energyCost": 17,
+        "lower": 49.81,
+        "initialEnergy": 100,
+        "afterEnergy": 83,
+        "firstWP": 12.96,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 55.17,
+        "defects": 0,
+        "elapsed": 5,
+        "commands": 72,
+        "stateHash": "063d677b72d50a1ac6ee366f69a8922df76b8d85e9ce360f3426e38832858502"
+      },
+      "off": {
+        "predictedWP": 15,
+        "energyCost": 17,
+        "lower": 49.35,
+        "initialEnergy": 100,
+        "afterEnergy": 83,
+        "firstWP": 12,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 55.54,
+        "defects": 0,
+        "elapsed": 5,
+        "commands": 71,
+        "stateHash": "0aad42fad37ab09a1187387fcfdb9515e0fa9a0caea4aa966ba79281f641e909"
+      }
+    },
+    {
+      "id": "claude-claude_opus",
+      "jobs": [
+        {
+          "job": "256-1",
+          "template": "logo",
+          "quality": 66.21,
+          "delivered": true
+        },
+        {
+          "job": "268-0",
+          "template": "icons",
+          "quality": 53.67,
+          "delivered": true
+        }
+      ],
+      "at": 276,
+      "example": {
+        "job": "276-0",
+        "template": "finale-fair-bid",
+        "kind": "quality",
+        "at": 276,
+        "reason": "duo-active",
+        "predictedWP": 18.6,
+        "firstWP": 14.88,
+        "event": "format"
+      },
+      "origin": "garage",
+      "count": 38,
+      "stateHash": "97490554c349a1dce52077bd35c3ce9fe7c80f50f7cdd85e1e8b5c6dd7eb3d9a",
+      "on": {
+        "predictedWP": 18.6,
+        "energyCost": 17,
+        "lower": 66.91,
+        "initialEnergy": 100,
+        "afterEnergy": 83,
+        "firstWP": 14.88,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 88.95,
+        "defects": 0,
+        "elapsed": 6,
+        "commands": 45,
+        "stateHash": "1ce678ea17f6202b7c54080706a57d6417435262d41e6eeffa85e4d488bf6410"
+      },
+      "off": {
+        "predictedWP": 18.6,
+        "energyCost": 17,
+        "lower": 61.91,
+        "initialEnergy": 100,
+        "afterEnergy": 83,
+        "firstWP": 14.88,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 83.95,
+        "defects": 0,
+        "elapsed": 6,
+        "commands": 44,
+        "stateHash": "3225fbabdc274178c11dadd7430663afb5b7515720c863627c76e9d1cf4d1044"
+      }
+    },
+    {
+      "id": "claude_fable-claude_haiku",
+      "jobs": [
+        {
+          "job": "252-1",
+          "template": "alpha-47",
+          "quality": 56.37,
+          "delivered": true
+        },
+        {
+          "job": "260-0",
+          "template": "logo",
+          "quality": 62.64,
+          "delivered": true
+        }
+      ],
+      "at": 272,
+      "example": {
+        "job": "276-0",
+        "template": "finale-fair-bid",
+        "kind": "clarify",
+        "at": 276,
+        "reason": "duo-clarification-only",
+        "character": "claude_haiku",
+        "baseChance": 0.8300000000000001,
+        "chance": 0.93,
+        "revealed": 1
+      },
+      "origin": "audit",
+      "count": 38,
+      "stateHash": "c8c3f5fcc8d3e33636b9ef325a12f2a3a1b4fa45c81d53ded605326a9c60ce32",
+      "on": {
+        "chance": 0.93,
+        "hidden": 1,
+        "revealed": 1,
+        "commands": 38,
+        "stateHash": "c8c3f5fcc8d3e33636b9ef325a12f2a3a1b4fa45c81d53ded605326a9c60ce32"
+      },
+      "off": {
+        "chance": 0.8300000000000001,
+        "hidden": 1,
+        "revealed": 1,
+        "commands": 37,
+        "stateHash": "8403b963f696a58146827048cea602fd64713b794ebd981b66f5e0662e2485fa"
+      }
+    },
+    {
+      "id": "gpt-gpt_sol",
+      "jobs": [
+        {
+          "job": "256-1",
+          "template": "logo",
+          "quality": 66.26,
+          "delivered": true
+        },
+        {
+          "job": "264-2",
+          "template": "translation",
+          "quality": 76.56,
+          "delivered": true
+        }
+      ],
+      "at": 268,
+      "example": {
+        "job": "268-0",
+        "template": "icons",
+        "kind": "efficiency",
+        "at": 268,
+        "reason": "duo-active",
+        "predictedWP": 20.61,
+        "firstWP": 20.61,
+        "event": null
+      },
+      "origin": "garage",
+      "count": 28,
+      "stateHash": "046f804ce3d4f98f0ec0ef526ac4c5897c6ed864c09533101edaef6dba17f566",
+      "on": {
+        "predictedWP": 20.61,
+        "energyCost": 17,
+        "lower": 36.51,
+        "initialEnergy": 100,
+        "afterEnergy": 83,
+        "firstWP": 20.61,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 44.22,
+        "defects": 0,
+        "elapsed": 2,
+        "commands": 29,
+        "stateHash": "b638579ce0acc26484bf68df4e9d9d85d6b7ca44fdbc174a22363070043cebbd"
+      },
+      "off": {
+        "predictedWP": 18.9,
+        "energyCost": 17,
+        "lower": 36.34,
+        "initialEnergy": 100,
+        "afterEnergy": 83,
+        "firstWP": 18.9,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 42.07,
+        "defects": 0,
+        "elapsed": 5,
+        "commands": 31,
+        "stateHash": "99552992550a8faea8ff739f43bc3f01182c88a2e7b025c54cb38e94b77be4f7"
+      }
+    },
+    {
+      "id": "gpt_luna-gpt_terra",
+      "jobs": [
+        {
+          "job": "252-1",
+          "template": "alpha-47",
+          "quality": 63.36,
+          "delivered": true
+        },
+        {
+          "job": "260-0",
+          "template": "logo",
+          "quality": 73.48,
+          "delivered": true
+        }
+      ],
+      "at": 272,
+      "example": {
+        "job": "276-0",
+        "template": "finale-fair-bid",
+        "kind": "quality",
+        "at": 276,
+        "reason": "duo-active",
+        "predictedWP": 16.5,
+        "firstWP": 16.5,
+        "event": null
+      },
+      "origin": "star",
+      "count": 41,
+      "stateHash": "17f7be98ec9e709c216844dff8bfdd28f8daa16f9ad14e42964fd367a113c5a0",
+      "on": {
+        "predictedWP": 16.5,
+        "energyCost": 17,
+        "lower": 66.34,
+        "initialEnergy": 100,
+        "afterEnergy": 83,
+        "firstWP": 16.5,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 76.68,
+        "defects": 0,
+        "elapsed": 6,
+        "commands": 47,
+        "stateHash": "1bbc9de81f2a737e7c7371a0f67bc48473a839f22e280ee6abdb243c8325bc44"
+      },
+      "off": {
+        "predictedWP": 16.5,
+        "energyCost": 17,
+        "lower": 62.34,
+        "initialEnergy": 100,
+        "afterEnergy": 83,
+        "firstWP": 16.5,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 72.68,
+        "defects": 0,
+        "elapsed": 6,
+        "commands": 46,
+        "stateHash": "fc71a699af76ebaab51c6ba9e966b3db5a4cb767f08a7ac05799256fc8e49d4a"
+      }
+    },
+    {
+      "id": "qwen-qwen_coder",
+      "jobs": [
+        {
+          "job": "256-1",
+          "template": "logo",
+          "quality": 61.04,
+          "delivered": true
+        },
+        {
+          "job": "268-0",
+          "template": "icons",
+          "quality": 55.37,
+          "delivered": true
+        }
+      ],
+      "at": 280,
+      "example": {
+        "job": "280-0",
+        "template": "alpha-3",
+        "kind": "defectGuard",
+        "at": 280,
+        "reason": "duo-active",
+        "predictedWP": 23.4,
+        "firstWP": 23.4,
+        "event": null
+      },
+      "origin": "garage",
+      "count": 42,
+      "stateHash": "1e06e4ea2b782935c6906368ba03e12aebb0941e3a6c5060fad25a25654bd95d",
+      "on": {
+        "predictedWP": 23.4,
+        "energyCost": 17,
+        "lower": 56.57,
+        "initialEnergy": 100,
+        "afterEnergy": 83,
+        "firstWP": 23.4,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 66.17,
+        "defects": 0,
+        "elapsed": 2,
+        "commands": 44,
+        "stateHash": "54d57db913a2344b6ec788be5a49b6b2f49731790b880fd895816665beaac40e"
+      },
+      "off": {
+        "predictedWP": 23.4,
+        "energyCost": 17,
+        "lower": 56.57,
+        "initialEnergy": 100,
+        "afterEnergy": 83,
+        "firstWP": 23.4,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 66.17,
+        "defects": 0,
+        "elapsed": 2,
+        "commands": 43,
+        "stateHash": "af34b95d825b8c34d5e7156f9c4aafa298ce5218336d9a021ace4e1902c2ed92"
+      },
+      "unreviewed": {
+        "on": {
+          "predictedWP": 23.4,
+          "energyCost": 17,
+          "lower": 48.94,
+          "initialEnergy": 100,
+          "afterEnergy": 83,
+          "firstWP": 23.4,
+          "firstDefects": 0,
+          "status": "review",
+          "quality": 58.54,
+          "defects": 0,
+          "elapsed": 2,
+          "commands": 44,
+          "stateHash": "fc36dd4de0431bb613a54753ee2cbf6f328aea7c3c6df401e638136348e3958a"
+        },
+        "off": {
+          "predictedWP": 23.4,
+          "energyCost": 17,
+          "lower": 48.94,
+          "initialEnergy": 100,
+          "afterEnergy": 83,
+          "firstWP": 23.4,
+          "firstDefects": 0,
+          "status": "review",
+          "quality": 58.54,
+          "defects": 0,
+          "elapsed": 2,
+          "commands": 43,
+          "stateHash": "16792cd55b04644c1f3068470339cc3ee5ff41743acc24a757b2eb2c4a4e17a4"
+        }
+      }
+    },
+    {
+      "id": "kimi-kimi_k2",
+      "jobs": [
+        {
+          "job": "252-1",
+          "template": "alpha-47",
+          "quality": 66.12,
+          "delivered": true
+        },
+        {
+          "job": "264-2",
+          "template": "translation",
+          "quality": 66.9,
+          "delivered": true
+        }
+      ],
+      "at": 272,
+      "example": {
+        "job": "272-0",
+        "template": "survey",
+        "kind": "clarify",
+        "at": 272,
+        "reason": "duo-clarification-only",
+        "character": "kimi_k2",
+        "baseChance": 0.87,
+        "chance": 0.99,
+        "revealed": 1
+      },
+      "origin": "audit",
+      "count": 34,
+      "stateHash": "b148c95d8061188959583336ada14779c9cdee6d69e2fdd078434325a359bcec",
+      "on": {
+        "chance": 0.99,
+        "hidden": 2,
+        "revealed": 1,
+        "commands": 34,
+        "stateHash": "b148c95d8061188959583336ada14779c9cdee6d69e2fdd078434325a359bcec"
+      },
+      "off": {
+        "chance": 0.87,
+        "hidden": 2,
+        "revealed": 1,
+        "commands": 33,
+        "stateHash": "f9e350b7923514c78280985c75f42aaf4a9855d9c991e1cd85ced61a7177048a"
+      }
+    },
+    {
+      "id": "glm-glm_air",
+      "jobs": [
+        {
+          "job": "252-1",
+          "template": "alpha-47",
+          "quality": 68.43,
+          "delivered": true
+        },
+        {
+          "job": "260-0",
+          "template": "logo",
+          "quality": 47.55,
+          "delivered": false
+        },
+        {
+          "job": "268-0",
+          "template": "icons",
+          "quality": 55.85,
+          "delivered": true
+        }
+      ],
+      "at": 276,
+      "example": {
+        "job": "276-0",
+        "template": "finale-fair-bid",
+        "kind": "energySave",
+        "at": 276,
+        "reason": "duo-active",
+        "predictedWP": 17.93,
+        "firstWP": 12.55,
+        "event": "finale-event-2"
+      },
+      "origin": "audit",
+      "count": 48,
+      "stateHash": "fb80b3a3fdde6224dc9cca8d330f8b8daecc0917fec278e0bc62b9c37ded3a81",
+      "on": {
+        "predictedWP": 17.93,
+        "energyCost": 15,
+        "lower": 52.72,
+        "initialEnergy": 100,
+        "afterEnergy": 85,
+        "firstWP": 12.55,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 60.87,
+        "defects": 0,
+        "elapsed": 6,
+        "commands": 54,
+        "stateHash": "23378cc2b0e4e138383f083572172eac7308f6088c737af30e542fa99d32653e"
+      },
+      "off": {
+        "predictedWP": 17.93,
+        "energyCost": 17,
+        "lower": 52.72,
+        "initialEnergy": 100,
+        "afterEnergy": 83,
+        "firstWP": 12.55,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 60.87,
+        "defects": 0,
+        "elapsed": 6,
+        "commands": 53,
+        "stateHash": "6cea4de1e4146aa29bc0d37186c6fb225d77e7b647c473c381bd830cb51fdc9c"
+      }
+    },
+    {
+      "id": "mistral-mistral_large",
+      "jobs": [
+        {
+          "job": "252-1",
+          "template": "alpha-47",
+          "quality": 56.41,
+          "delivered": true
+        },
+        {
+          "job": "260-0",
+          "template": "logo",
+          "quality": 50.6,
+          "delivered": false
+        },
+        {
+          "job": "268-0",
+          "template": "icons",
+          "quality": 46.97,
+          "delivered": false
+        },
+        {
+          "job": "276-2",
+          "template": "podcast",
+          "quality": 57.49,
+          "delivered": true
+        }
+      ],
+      "at": 280,
+      "example": {
+        "job": "280-0",
+        "template": "alpha-3",
+        "kind": "efficiency",
+        "at": 280,
+        "reason": "duo-active",
+        "predictedWP": 27.12,
+        "firstWP": 18.98,
+        "event": "finale-event-2"
+      },
+      "origin": "rescue",
+      "count": 55,
+      "stateHash": "498676d82fae91584b038b201b2d4469a22c2fea09b0b82d3aa67f8d3ca90809",
+      "on": {
+        "predictedWP": 27.12,
+        "energyCost": 17,
+        "lower": 55.53,
+        "initialEnergy": 100,
+        "afterEnergy": 83,
+        "firstWP": 18.98,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 71.15,
+        "defects": 0,
+        "elapsed": 2,
+        "commands": 56,
+        "stateHash": "2daa583984bdfaeb042950271e8abdc5711d1fa76ee53f75f078f278007c31b1"
+      },
+      "off": {
+        "predictedWP": 24.65,
+        "energyCost": 17,
+        "lower": 54.21,
+        "initialEnergy": 100,
+        "afterEnergy": 83,
+        "firstWP": 17.26,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 72.74,
+        "defects": 0,
+        "elapsed": 2,
+        "commands": 55,
+        "stateHash": "af34bebc1cb5c47fad344ac00777583db09edb00c2a596254ae78989c028d6c2"
+      }
+    },
+    {
+      "id": "gemini_neon-seedance",
+      "jobs": [
+        {
+          "job": "256-1",
+          "template": "logo",
+          "quality": 74.86,
+          "delivered": true
+        },
+        {
+          "job": "264-2",
+          "template": "translation",
+          "quality": 44.92,
+          "delivered": false
+        },
+        {
+          "job": "276-2",
+          "template": "podcast",
+          "quality": 83.71,
+          "delivered": true
+        }
+      ],
+      "at": 280,
+      "example": {
+        "job": "284-3",
+        "template": "alpha-55",
+        "kind": "efficiency",
+        "at": 284,
+        "reason": "duo-active",
+        "predictedWP": 21.59,
+        "firstWP": 21.59,
+        "event": null
+      },
+      "origin": "garage",
+      "count": 48,
+      "stateHash": "29c3353b8376ce9e968a4e1a8b3da4d5783514da64dc1e3a5e5568509344f0df",
+      "on": {
+        "predictedWP": 21.59,
+        "energyCost": 17,
+        "lower": 63.87,
+        "initialEnergy": 100,
+        "afterEnergy": 83,
+        "firstWP": 21.59,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 79.81,
+        "defects": 0,
+        "elapsed": 5,
+        "commands": 54,
+        "stateHash": "a0e7b06f6edd1d109a628e49856d7a3c748937d6e3e175ee3801859124a1c4ed"
+      },
+      "off": {
+        "predictedWP": 20.18,
+        "energyCost": 17,
+        "lower": 64.44,
+        "initialEnergy": 100,
+        "afterEnergy": 83,
+        "firstWP": 20.18,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 79.39,
+        "defects": 0,
+        "elapsed": 5,
+        "commands": 53,
+        "stateHash": "6b3dd5e06c8ff274c5bddcfb39dece4b873d675eeb9dbb7716bac43100f0bebb"
+      }
+    },
+    {
+      "id": "gemini_helium-gemini_hydrogen",
+      "jobs": [
+        {
+          "job": "252-1",
+          "template": "alpha-47",
+          "quality": 60.83,
+          "delivered": true
+        },
+        {
+          "job": "256-1",
+          "template": "logo",
+          "quality": 63.27,
+          "delivered": true
+        }
+      ],
+      "at": 260,
+      "example": {
+        "job": "260-0",
+        "template": "logo",
+        "kind": "quality",
+        "at": 260,
+        "reason": "duo-active",
+        "predictedWP": 22.8,
+        "firstWP": 22.8,
+        "event": null
+      },
+      "origin": "spectrum",
+      "count": 23,
+      "stateHash": "e27dc679c02d18ba4af97fd42a34dfa69b1d337aa7ff2beec7add60402ab32e9",
+      "on": {
+        "predictedWP": 22.8,
+        "energyCost": 13,
+        "lower": 58.25,
+        "initialEnergy": 100,
+        "afterEnergy": 87,
+        "firstWP": 22.8,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 59.54,
+        "defects": 0,
+        "elapsed": 2,
+        "commands": 24,
+        "stateHash": "449dab50362c2854598c7fbd8ad4892dff6dd92c52baefb9a6311d068d34ae1c"
+      },
+      "off": {
+        "predictedWP": 22.8,
+        "energyCost": 13,
+        "lower": 54.25,
+        "initialEnergy": 100,
+        "afterEnergy": 87,
+        "firstWP": 22.8,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 55.54,
+        "defects": 0,
+        "elapsed": 2,
+        "commands": 23,
+        "stateHash": "c94d753202e7652effb9ed7ebb589e6c45da2231c452fe7a147f9f7cec8c57ce"
+      }
+    },
+    {
+      "id": "claude_opus-qwen_coder",
+      "jobs": [
+        {
+          "job": "256-1",
+          "template": "logo",
+          "quality": 63.12,
+          "delivered": true
+        },
+        {
+          "job": "268-0",
+          "template": "icons",
+          "quality": 58.92,
+          "delivered": true
+        }
+      ],
+      "at": 276,
+      "example": {
+        "job": "276-0",
+        "template": "finale-fair-bid",
+        "kind": "defectGuard",
+        "at": 276,
+        "reason": "duo-active",
+        "predictedWP": 16.79,
+        "firstWP": 13.43,
+        "event": "format"
+      },
+      "origin": "garage",
+      "count": 38,
+      "stateHash": "e4fb9c327936f576a2a2d1d4afaf560a0ec376cbbdf6673fb4c5a7bd0b5a60c6",
+      "on": {
+        "predictedWP": 16.79,
+        "energyCost": 17,
+        "lower": 55.02,
+        "initialEnergy": 100,
+        "afterEnergy": 83,
+        "firstWP": 13.43,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 77.17,
+        "defects": 0,
+        "elapsed": 9,
+        "commands": 48,
+        "stateHash": "947a087828c6f23d8f11d0d34dd6167e63e47e96e1db417eb7540d2912c3deda"
+      },
+      "off": {
+        "predictedWP": 16.79,
+        "energyCost": 17,
+        "lower": 55.02,
+        "initialEnergy": 100,
+        "afterEnergy": 83,
+        "firstWP": 13.43,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 74.84,
+        "defects": 0,
+        "elapsed": 9,
+        "commands": 47,
+        "stateHash": "50d8ac5a6c8d34f169e8a88fbd67b583925eae83bacc3f68c480e3e1648b9fc6"
+      },
+      "unreviewed": {
+        "on": {
+          "predictedWP": 16.79,
+          "energyCost": 17,
+          "lower": 49.32,
+          "initialEnergy": 100,
+          "afterEnergy": 83,
+          "firstWP": 13.43,
+          "firstDefects": 0,
+          "status": "review",
+          "quality": 71.47,
+          "defects": 0,
+          "elapsed": 9,
+          "commands": 48,
+          "stateHash": "304e2e30a3f31de1a17eb88ffcee8e08cc7f459e0a3c375f9d0d680fb74d32b4"
+        },
+        "off": {
+          "predictedWP": 16.79,
+          "energyCost": 17,
+          "lower": 49.32,
+          "initialEnergy": 100,
+          "afterEnergy": 83,
+          "firstWP": 13.43,
+          "firstDefects": 0,
+          "status": "review",
+          "quality": 65.47,
+          "defects": 1,
+          "elapsed": 9,
+          "commands": 47,
+          "stateHash": "190946794496914e680e1edeeeee0631f992b472bd32d575d9c7390567de9f7a"
+        }
+      }
+    },
+    {
+      "id": "bluewhale_flash-gpt_sol",
+      "jobs": [
+        {
+          "job": "256-1",
+          "template": "logo",
+          "quality": 60.45,
+          "delivered": true
+        },
+        {
+          "job": "268-0",
+          "template": "icons",
+          "quality": 50.09,
+          "delivered": true
+        }
+      ],
+      "at": 276,
+      "example": {
+        "job": "276-0",
+        "template": "finale-fair-bid",
+        "kind": "energySave",
+        "at": 276,
+        "reason": "duo-active",
+        "predictedWP": 16.81,
+        "firstWP": 13.45,
+        "event": "format"
+      },
+      "origin": "garage",
+      "count": 38,
+      "stateHash": "da910ca59795a9d9a97a1b346d8437731ec14ebd77c99af79d208c9b560f5d12",
+      "on": {
+        "predictedWP": 16.81,
+        "energyCost": 15,
+        "lower": 42.1,
+        "initialEnergy": 100,
+        "afterEnergy": 85,
+        "firstWP": 13.45,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 64.6,
+        "defects": 0,
+        "elapsed": 9,
+        "commands": 48,
+        "stateHash": "f8311597683f97576f7242fe398cddfde8494cffd45cf3a8a36747fdb2f1bea8"
+      },
+      "off": {
+        "predictedWP": 16.81,
+        "energyCost": 17,
+        "lower": 42.1,
+        "initialEnergy": 100,
+        "afterEnergy": 83,
+        "firstWP": 13.45,
+        "firstDefects": 0,
+        "status": "review",
+        "quality": 64.6,
+        "defects": 0,
+        "elapsed": 9,
+        "commands": 47,
+        "stateHash": "7da5a525c56685e66b884c7e8c91a9eb9614dcd253b4361e9322ed57460f2753"
+      }
+    },
+    {
+      "id": "claude_fable-minimax",
+      "jobs": [
+        {
+          "job": "252-1",
+          "template": "alpha-47",
+          "quality": 63.6,
+          "delivered": true
+        },
+        {
+          "job": "260-0",
+          "template": "logo",
+          "quality": 63.44,
+          "delivered": true
+        }
+      ],
+      "at": 268,
+      "example": {
+        "job": "276-0",
+        "template": "finale-fair-bid",
+        "kind": "clarify",
+        "at": 276,
+        "reason": "duo-clarification-only",
+        "character": "minimax",
+        "baseChance": 0.7500000000000001,
+        "chance": 0.8600000000000001,
+        "revealed": 1
+      },
+      "origin": "audit",
+      "count": 37,
+      "stateHash": "095ad31d07914acd6d9cf5f0ac0eb8a99f48a2a53ddb6e4865429a6562a1e52d",
+      "on": {
+        "chance": 0.8600000000000001,
+        "hidden": 1,
+        "revealed": 1,
+        "commands": 37,
+        "stateHash": "095ad31d07914acd6d9cf5f0ac0eb8a99f48a2a53ddb6e4865429a6562a1e52d"
+      },
+      "off": {
+        "chance": 0.7500000000000001,
+        "hidden": 1,
+        "revealed": 0,
+        "commands": 36,
+        "stateHash": "8992ee679d790895357064439591d1ff9b0da2b323f56ea5f1c2decd7684254b"
+      }
+    }
+  ],
+  "attempts": 33,
+  "delivered": 28,
+  "verified": [
+    {
+      "id": "stories",
+      "state": "ad7ba9376167f8f6aabc25fbe6e41b1d45d032720a43b5f59e0a85ecef09dcb8",
+      "events": "e9debbd8c9d448587d505118817efae98a505eef228c0d99d480a5647e85cc8d"
+    },
+    {
+      "id": "bluewhale-bluewhale_flash/on",
+      "state": "063d677b72d50a1ac6ee366f69a8922df76b8d85e9ce360f3426e38832858502",
+      "events": "0ee96bf8376e61c57d5bc706f7655684144eb607f06cfdf7e19b81a1ed494f94"
+    },
+    {
+      "id": "bluewhale-bluewhale_flash/off",
+      "state": "0aad42fad37ab09a1187387fcfdb9515e0fa9a0caea4aa966ba79281f641e909",
+      "events": "a37541c69de1b1ab93ba91ede8b10179b274952b35ecf15c0294dc15cffbcfba"
+    },
+    {
+      "id": "claude-claude_opus/on",
+      "state": "1ce678ea17f6202b7c54080706a57d6417435262d41e6eeffa85e4d488bf6410",
+      "events": "2e72f85cbd9225c1556438ca6e5fee05c3697e24c79f97f9f090e072442ec028"
+    },
+    {
+      "id": "claude-claude_opus/off",
+      "state": "3225fbabdc274178c11dadd7430663afb5b7515720c863627c76e9d1cf4d1044",
+      "events": "fc42ef07f38a835b712f4e179be994fe31c5e80645d709dc274608ef40869264"
+    },
+    {
+      "id": "gpt-gpt_sol/on",
+      "state": "b638579ce0acc26484bf68df4e9d9d85d6b7ca44fdbc174a22363070043cebbd",
+      "events": "18a544e2f6559c4739855947b518d8aabcfe90f242e4f589e4a8612534a4c617"
+    },
+    {
+      "id": "gpt-gpt_sol/off",
+      "state": "99552992550a8faea8ff739f43bc3f01182c88a2e7b025c54cb38e94b77be4f7",
+      "events": "f218224f3c84387eacd2bd6283826c294ec9e145c227b8835d390c6f1455608b"
+    },
+    {
+      "id": "qwen-qwen_coder/on",
+      "state": "54d57db913a2344b6ec788be5a49b6b2f49731790b880fd895816665beaac40e",
+      "events": "93512873be6afb3388e19345d46a5cc494367ba2a0c5f3a0ef20b57b42188f09"
+    },
+    {
+      "id": "qwen-qwen_coder/off",
+      "state": "af34b95d825b8c34d5e7156f9c4aafa298ce5218336d9a021ace4e1902c2ed92",
+      "events": "56b1704459c80dc2a50e18e11fe88efead19de5eb520b5d319bb9cc90b0622ed"
+    },
+    {
+      "id": "qwen-qwen_coder/unreviewed/on",
+      "state": "fc36dd4de0431bb613a54753ee2cbf6f328aea7c3c6df401e638136348e3958a",
+      "events": "7b23beb58f34a0bb6e473efff5f96b89979daa9437bdaff39e83b2b79c7f496a"
+    },
+    {
+      "id": "qwen-qwen_coder/unreviewed/off",
+      "state": "16792cd55b04644c1f3068470339cc3ee5ff41743acc24a757b2eb2c4a4e17a4",
+      "events": "8428602da3ac52d52632f6b381e9e51c18a8405958bddacca39556c0ca8c4b67"
+    },
+    {
+      "id": "gemini_neon-seedance/on",
+      "state": "a0e7b06f6edd1d109a628e49856d7a3c748937d6e3e175ee3801859124a1c4ed",
+      "events": "b06cf43a7db24a9e0d55e1dbb433435abc12fd6d704e487a1dffe416c21dcb54"
+    },
+    {
+      "id": "gemini_neon-seedance/off",
+      "state": "6b3dd5e06c8ff274c5bddcfb39dece4b873d675eeb9dbb7716bac43100f0bebb",
+      "events": "916a6462e7d3721c05e526108e11d21ef8bc17884cea43d9a7a33c77de480cc7"
+    },
+    {
+      "id": "claude_opus-qwen_coder/on",
+      "state": "947a087828c6f23d8f11d0d34dd6167e63e47e96e1db417eb7540d2912c3deda",
+      "events": "86f674fbb11c5c20e73e81cc3dcda974888d7dbc3134733612ec8837b7b54f2a"
+    },
+    {
+      "id": "claude_opus-qwen_coder/off",
+      "state": "50d8ac5a6c8d34f169e8a88fbd67b583925eae83bacc3f68c480e3e1648b9fc6",
+      "events": "48314d06051bbf23ac50fc64017f31db7bf38c46ef22a7177fb5d56103c6849d"
+    },
+    {
+      "id": "claude_opus-qwen_coder/unreviewed/on",
+      "state": "304e2e30a3f31de1a17eb88ffcee8e08cc7f459e0a3c375f9d0d680fb74d32b4",
+      "events": "8d986cc4ed14f9095cc80390f9e025303d7b21479a50929e6623dc8aa093890e"
+    },
+    {
+      "id": "claude_opus-qwen_coder/unreviewed/off",
+      "state": "190946794496914e680e1edeeeee0631f992b472bd32d575d9c7390567de9f7a",
+      "events": "f474e9e8dfb1348a2d099a374e46d104de8473b80afc59dde906a49ec9555107"
+    },
+    {
+      "id": "bluewhale_flash-gpt_sol/on",
+      "state": "f8311597683f97576f7242fe398cddfde8494cffd45cf3a8a36747fdb2f1bea8",
+      "events": "935175c844bf3a72baac340d892e09e502319989a723f464a18b3a6f4eb7628b"
+    },
+    {
+      "id": "bluewhale_flash-gpt_sol/off",
+      "state": "7da5a525c56685e66b884c7e8c91a9eb9614dcd253b4361e9322ed57460f2753",
+      "events": "77a4b1db30a6ca53b45c1e51738cd7b4d25d656837933ccc76f9c88dcfd12212"
+    },
+    {
+      "id": "gpt_luna-gpt_terra/on",
+      "state": "1bbc9de81f2a737e7c7371a0f67bc48473a839f22e280ee6abdb243c8325bc44",
+      "events": "dfb76a3b34747ef2d1180d2d89a41971ec3744ba39b13ffd9e2e2576dcf6dea9"
+    },
+    {
+      "id": "gpt_luna-gpt_terra/off",
+      "state": "fc71a699af76ebaab51c6ba9e966b3db5a4cb767f08a7ac05799256fc8e49d4a",
+      "events": "ea85586f9ee21443caee3961762d99a6e0923ae7767899f31859c39e7d89f2b0"
+    },
+    {
+      "id": "claude_fable-claude_haiku/on",
+      "state": "c8c3f5fcc8d3e33636b9ef325a12f2a3a1b4fa45c81d53ded605326a9c60ce32",
+      "events": "84d7bb3bc2e0fab35ace6a647b7f53c5cae239e5f56edcb341292ef83676398a"
+    },
+    {
+      "id": "claude_fable-claude_haiku/off",
+      "state": "8403b963f696a58146827048cea602fd64713b794ebd981b66f5e0662e2485fa",
+      "events": "90ad4188575a7581ca87365813f47e211cab49e2effe08073a78b8744c85bbfa"
+    },
+    {
+      "id": "kimi-kimi_k2/on",
+      "state": "b148c95d8061188959583336ada14779c9cdee6d69e2fdd078434325a359bcec",
+      "events": "9cbc1a0dbf34a2fb61c60df1caacf2729bc28dd6599164a78681767f12d9dd02"
+    },
+    {
+      "id": "kimi-kimi_k2/off",
+      "state": "f9e350b7923514c78280985c75f42aaf4a9855d9c991e1cd85ced61a7177048a",
+      "events": "87c4ff41f019b8ebaf40bc365573990478ec359c7c0743647f8ca67ba022a7a2"
+    },
+    {
+      "id": "glm-glm_air/on",
+      "state": "23378cc2b0e4e138383f083572172eac7308f6088c737af30e542fa99d32653e",
+      "events": "53e2444321d38f29872a5cd6abf38bb7309a722137f99b8e05423dfa3b234ae1"
+    },
+    {
+      "id": "glm-glm_air/off",
+      "state": "6cea4de1e4146aa29bc0d37186c6fb225d77e7b647c473c381bd830cb51fdc9c",
+      "events": "20c30e93d77ca964fdc475d4c621e641f4fcd84da734a750167988a963ab93b6"
+    },
+    {
+      "id": "claude_fable-minimax/on",
+      "state": "095ad31d07914acd6d9cf5f0ac0eb8a99f48a2a53ddb6e4865429a6562a1e52d",
+      "events": "4547edfcbb031b6a9c32b1d3c187f8973ee07306f62801fbc9abdff756ca3f76"
+    },
+    {
+      "id": "claude_fable-minimax/off",
+      "state": "8992ee679d790895357064439591d1ff9b0da2b323f56ea5f1c2decd7684254b",
+      "events": "50439a0bee5bca1ae5484d962ff6b4c1276d2074490484f9607f62829fc99f2e"
+    },
+    {
+      "id": "gemini_helium-gemini_hydrogen/on",
+      "state": "449dab50362c2854598c7fbd8ad4892dff6dd92c52baefb9a6311d068d34ae1c",
+      "events": "c4a6f75073039fd39a894a9dc8b941fcc206b4335d74e82d9d9701ba89dbb75a"
+    },
+    {
+      "id": "gemini_helium-gemini_hydrogen/off",
+      "state": "c94d753202e7652effb9ed7ebb589e6c45da2231c452fe7a147f9f7cec8c57ce",
+      "events": "1485730959a0b303d74541cf919a12279909c6b76061eacdcfcc91311beff099"
+    },
+    {
+      "id": "mistral-mistral_large/on",
+      "state": "2daa583984bdfaeb042950271e8abdc5711d1fa76ee53f75f078f278007c31b1",
+      "events": "6a6a9cfcafcbea290481109db1c8064bc67c86d326f03bcfad210edeeed1400b"
+    },
+    {
+      "id": "mistral-mistral_large/off",
+      "state": "af34bebc1cb5c47fad344ac00777583db09edb00c2a596254ae78989c028d6c2",
+      "events": "d3692cadc77f5cb2abe0d95e69d76f812f7356ee1ce4b5da679a2bbf6b96bb23"
+    }
+  ],
+  "node": {
+    "version": "v24.16.0",
+    "digest": "834e175542bc1c5f28ef36e8befb8634feac6ff71981e43ddec5b398e3492d96"
+  },
+  "chromium": {
+    "version": "151.0.7922.34",
+    "digest": "834e175542bc1c5f28ef36e8befb8634feac6ff71981e43ddec5b398e3492d96"
+  },
+  "webkit": {
+    "version": "26.5",
+    "digest": "834e175542bc1c5f28ef36e8befb8634feac6ff71981e43ddec5b398e3492d96"
+  }
+}

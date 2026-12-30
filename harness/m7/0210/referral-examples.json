@@ -1,0 +1,469 @@
+{
+  "rowsHash": "e47af667286a98d06493f08b1140409c79551ea0ce4c1c3c6980365d8c1cac68",
+  "controlHash": "cd9391ed909005d6e909853634bc87ab5e89bb47fadc1662a40052992758cff7",
+  "cases": 14,
+  "losses": 9,
+  "examples": [
+    {
+      "panel": "rotation-business",
+      "key": "723108/rescue/iron",
+      "policy": "warm",
+      "referrals": 1930102,
+      "on": 6359670,
+      "off": 3159726,
+      "change": 3199944,
+      "divergence": {
+        "on": {
+          "step": 314,
+          "at": 113,
+          "cash": 569094,
+          "liquid": 530783,
+          "input": {
+            "type": "campaign",
+            "action": "recruit",
+            "id": "seedance"
+          }
+        },
+        "off": {
+          "step": 314,
+          "at": 113,
+          "cash": 316705,
+          "liquid": 278394,
+          "input": {
+            "type": "accept",
+            "job": "112-0"
+          }
+        }
+      }
+    },
+    {
+      "panel": "rotation-business",
+      "key": "723112/garage/iron",
+      "policy": "intel",
+      "referrals": 279600,
+      "on": 4514135,
+      "off": 4660258,
+      "change": -146123,
+      "divergence": {
+        "on": {
+          "step": 399,
+          "at": 142,
+          "cash": 636603,
+          "liquid": 597510,
+          "input": {
+            "type": "campaign",
+            "action": "unlock",
+            "id": "mistral.rapid"
+          }
+        },
+        "off": {
+          "step": 399,
+          "at": 142,
+          "cash": 443700,
+          "liquid": 404607,
+          "input": {
+            "type": "campaign",
+            "action": "meal",
+            "id": "qwen"
+          }
+        }
+      }
+    },
+    {
+      "panel": "rotation-business",
+      "key": "723115/rescue/iron",
+      "policy": "lean",
+      "referrals": 1496049,
+      "on": 6955816,
+      "off": 7342158,
+      "change": -386342,
+      "divergence": {
+        "on": {
+          "step": 301,
+          "at": 112,
+          "cash": 454423,
+          "liquid": 424543,
+          "input": {
+            "type": "city",
+            "tenderId": "city:2:4",
+            "expectedVersion": 1,
+            "action": "start-demo",
+            "style": "experience",
+            "tier": "concept",
+            "team": [
+              {
+                "character": "minimax",
+                "mode": "cloud",
+                "role": "worker"
+              }
+            ]
+          }
+        },
+        "off": {
+          "step": 301,
+          "at": 112,
+          "cash": 193695,
+          "liquid": 163815,
+          "input": {
+            "type": "buy",
+            "amount": 120
+          }
+        }
+      }
+    },
+    {
+      "panel": "rotation-business",
+      "key": "723118/garage/iron",
+      "policy": "trust",
+      "referrals": 314998,
+      "on": 6507596,
+      "off": 6840030,
+      "change": -332434,
+      "divergence": {
+        "on": {
+          "step": 437,
+          "at": 142,
+          "cash": 604569,
+          "liquid": 514929,
+          "input": {
+            "type": "campaign",
+            "action": "software",
+            "id": "crm"
+          }
+        },
+        "off": {
+          "step": 437,
+          "at": 142,
+          "cash": 289571,
+          "liquid": 199931,
+          "input": {
+            "type": "campaign",
+            "action": "study",
+            "id": "kimi"
+          }
+        }
+      }
+    },
+    {
+      "panel": "rotation-business",
+      "key": "723122/garage/iron",
+      "policy": "lean",
+      "referrals": 1080018,
+      "on": 4893006,
+      "off": 5020999,
+      "change": -127993,
+      "divergence": {
+        "on": {
+          "step": 437,
+          "at": 146,
+          "cash": 489111,
+          "liquid": 446781,
+          "input": {
+            "type": "campaign",
+            "action": "unlock",
+            "id": "mistral.rapid"
+          }
+        },
+        "off": {
+          "step": 437,
+          "at": 146,
+          "cash": 249093,
+          "liquid": 206763,
+          "input": {
+            "type": "campaign",
+            "action": "study",
+            "id": "claude"
+          }
+        }
+      }
+    },
+    {
+      "panel": "rotation-business",
+      "key": "723123/garage/normal",
+      "policy": "lean",
+      "referrals": 235565,
+      "on": 2502247,
+      "off": 5038041,
+      "change": -2535794,
+      "divergence": {
+        "on": {
+          "step": 433,
+          "at": 141,
+          "cash": 511521,
+          "liquid": 511521,
+          "input": {
+            "type": "campaign",
+            "action": "unlock",
+            "id": "llama.3.1"
+          }
+        },
+        "off": {
+          "step": 433,
+          "at": 141,
+          "cash": 275956,
+          "liquid": 275956,
+          "input": {
+            "type": "accept",
+            "job": "140-4"
+          }
+        }
+      }
+    },
+    {
+      "panel": "rotation-business",
+      "key": "723123/garage/normal",
+      "policy": "trust",
+      "referrals": 917362,
+      "on": 2940157,
+      "off": 4873121,
+      "change": -1932964,
+      "divergence": {
+        "on": {
+          "step": 432,
+          "at": 140,
+          "cash": 459035,
+          "liquid": 459035,
+          "input": {
+            "type": "campaign",
+            "action": "software",
+            "id": "contract"
+          }
+        },
+        "off": {
+          "step": 432,
+          "at": 140,
+          "cash": 145118,
+          "liquid": 145118,
+          "input": {
+            "type": "advance"
+          }
+        }
+      }
+    },
+    {
+      "panel": "rotation-business",
+      "key": "723132/garage/normal",
+      "policy": "warm",
+      "referrals": 0,
+      "on": 2509548,
+      "off": 2509548,
+      "change": 0,
+      "divergence": null
+    },
+    {
+      "panel": "rotation-replication",
+      "key": "723201/garage/iron",
+      "policy": "warm",
+      "referrals": 0,
+      "on": 2114224,
+      "off": 2114224,
+      "change": 0,
+      "divergence": null
+    },
+    {
+      "panel": "rotation-replication",
+      "key": "723204/garage/normal",
+      "policy": "tech",
+      "referrals": 202502,
+      "on": 6639643,
+      "off": 6688470,
+      "change": -48827,
+      "divergence": {
+        "on": {
+          "step": 418,
+          "at": 142,
+          "cash": 527479,
+          "liquid": 496952,
+          "input": {
+            "type": "campaign",
+            "action": "software",
+            "id": "contract"
+          }
+        },
+        "off": {
+          "step": 418,
+          "at": 142,
+          "cash": 324977,
+          "liquid": 294450,
+          "input": {
+            "type": "advance"
+          }
+        }
+      }
+    },
+    {
+      "panel": "rotation-replication",
+      "key": "723207/spectrum/iron",
+      "policy": "warm",
+      "referrals": 2100000,
+      "on": 7413209,
+      "off": 5313209,
+      "change": 2100000,
+      "divergence": null
+    },
+    {
+      "panel": "rotation-replication",
+      "key": "723213/star/iron",
+      "policy": "lean",
+      "referrals": 1832159,
+      "on": 8411106,
+      "off": 6237835,
+      "change": 2173271,
+      "divergence": {
+        "on": {
+          "step": 343,
+          "at": 113,
+          "cash": 518266,
+          "liquid": 518266,
+          "input": {
+            "type": "campaign",
+            "action": "recruit",
+            "id": "seedance"
+          }
+        },
+        "off": {
+          "step": 343,
+          "at": 113,
+          "cash": 258312,
+          "liquid": 258312,
+          "input": {
+            "type": "city",
+            "tenderId": "city:2:6",
+            "expectedVersion": 1,
+            "action": "confirm-contract"
+          }
+        }
+      }
+    },
+    {
+      "panel": "rotation-replication",
+      "key": "723224/garage/normal",
+      "policy": "trust",
+      "referrals": 297435,
+      "on": 5284556,
+      "off": 5423030,
+      "change": -138474,
+      "divergence": {
+        "on": {
+          "step": 410,
+          "at": 142,
+          "cash": 667727,
+          "liquid": 667727,
+          "input": {
+            "type": "office",
+            "revision": 3,
+            "items": [
+              {
+                "id": "f1",
+                "kind": "basic",
+                "slot": "work-1"
+              },
+              {
+                "id": "f2",
+                "kind": "basic",
+                "slot": "work-2"
+              },
+              {
+                "id": "f3",
+                "kind": "basic",
+                "slot": "work-3"
+              },
+              {
+                "id": "f4",
+                "kind": "whiteboard",
+                "slot": "meeting-1"
+              },
+              {
+                "id": "f5",
+                "kind": "coffee",
+                "slot": "lounge-1"
+              },
+              {
+                "id": "f6",
+                "kind": "basic",
+                "slot": "work-4"
+              },
+              {
+                "id": "f7",
+                "kind": "whiteboard",
+                "slot": "meeting-2"
+              },
+              {
+                "id": "f8",
+                "kind": "basic",
+                "slot": "work-5"
+              },
+              {
+                "id": "f9",
+                "kind": "basic",
+                "slot": "work-6"
+              },
+              {
+                "id": "f10",
+                "kind": "basic",
+                "slot": "work-7"
+              },
+              {
+                "id": "f11",
+                "kind": "basic",
+                "slot": "work-8"
+              },
+              {
+                "id": "f12",
+                "kind": "basic",
+                "slot": "work-9"
+              },
+              {
+                "id": "new:0",
+                "slot": "server-1",
+                "kind": "gpu-rack"
+              }
+            ]
+          }
+        },
+        "off": {
+          "step": 410,
+          "at": 142,
+          "cash": 370292,
+          "liquid": 370292,
+          "input": {
+            "type": "campaign",
+            "action": "study",
+            "id": "claude"
+          }
+        }
+      }
+    },
+    {
+      "panel": "rotation-replication",
+      "key": "723226/garage/iron",
+      "policy": "tech",
+      "referrals": 373144,
+      "on": 5770383,
+      "off": 5842078,
+      "change": -71695,
+      "divergence": {
+        "on": {
+          "step": 414,
+          "at": 140,
+          "cash": 572279,
+          "liquid": 517499,
+          "input": {
+            "type": "campaign",
+            "action": "software",
+            "id": "management"
+          }
+        },
+        "off": {
+          "step": 414,
+          "at": 140,
+          "cash": 199135,
+          "liquid": 144355,
+          "input": {
+            "type": "advance"
+          }
+        }
+      }
+    }
+  ]
+}

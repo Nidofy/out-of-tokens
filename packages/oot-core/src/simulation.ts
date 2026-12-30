@@ -6,6 +6,7 @@ import {exact,observeWorkshop,parseStaff,parseLesson,applyStaff,staffView,startD
 import {combos} from './office.js';
 import {weekendBan,creditDelivery,phaseSwap,startPhase,startStudioWeek,closeStudioWeek,rewardProject,harnessQuote} from './studio.js';
 import {affinityStage,hungerChange,morningNotes,ordinaryIncident,resolveIncident,expireIncident,remember} from './m7-life.js';
+import {observeTeam,onTimeDelivery,closeReferrals,referralView} from './referrals.js';
 import {observeRest} from './city/weekly.js';
 
 import {activate,effectiveTerms,reworkOf,applyPhaseTerms,checkDeployment} from './city/contract.js';
@@ -26,10 +27,10 @@ import { eventTargets, matchesCard, applyEffects } from './events.js';
 import { engineVersion } from './version.js';
 import { estimateResources, scheduleWork, releaseSlot } from './city/scheduler.js';
 import { availability, restEligible } from './city/availability.js';
-import { settlement } from './settlement.js';
+import { contractSettlement,settlement } from './settlement.js';
 import {challengeAllows,endingReady} from './finale.js';
 import {postedJob} from './jobs.js';
-import {postHandover,lockRoute,seal,handoverDelivery,resetAudit} from './handover.js';
+import {postHandover,lockRoute,seal,handoverDelivery,resetAudit,hazardsFor} from './handover.js';
 import {requestScan,checkScans,handoverCard} from './scan.js';
 import {projectViews} from './projects.js';
 import {chapterGoal} from './chapter-goal.js';
@@ -155,6 +156,7 @@ function resolve(s: State, c: Content, events: DomainEvent[], multiplier = 1, ta
     for (const j of candidates(s))
         if (j.status === 'waiting' && s.absoluteSlot >= j.resumeAt)
             j.status = 'working';
+    observeTeam(s);
     const {worked}=scheduleWork(s,c,{events,quality:()=>draw(s,'quality'),multiplier,target,eventJob,tokenRate});
     if(s.campaign?.wardrobe){
         const p=s.campaign;
@@ -179,6 +181,7 @@ function resolve(s: State, c: Content, events: DomainEvent[], multiplier = 1, ta
         if (s.loan > 0)
             money(s, -round(s.loan * balance(c).interest), 'loan-interest');
         const featured=closeStudioWeek(s,c,money);
+        closeReferrals(s,money);
         s.reputation = Math.floor(s.reputation * (featured?.99:.98));
         s.electricity = 0;
         events.push({ type: 'WeekEnd', message: '周结：房租、订阅、电费' });
@@ -530,7 +533,7 @@ function step(original: State, input: unknown, c: Content, ownership:'borrowed'|
             else if (cmd.type === 'clarify') {
                 const a = prepareClarification(s, c, cmd);
                 creditWork(s,a.id);assist(s,c,a.id);
-                if((c.campaign?.maxChapter??0)<2 || clarifyRoll(s)<clarifyChance(s,c,a)){const requirement=t.requirements?.[j.revealed ?? 0];j.work+=requirement?.work ?? 0;j.revealed=(j.revealed ?? 0)+1;j.hidden=Math.max(0,j.hidden-1);if(s.campaign?.studio)s.campaign.relations[a.id]!.xp+=4;events.push({type:'Clarified',message:requirement?.label ?? '揭示一条隐藏要求'});}else{
+                if((c.campaign?.maxChapter??0)<2 || clarifyRoll(s)<clarifyChance(s,c,a,undefined,undefined,t.category)){const requirement=t.requirements?.[j.revealed ?? 0];j.work+=requirement?.work ?? 0;j.revealed=(j.revealed ?? 0)+1;j.hidden=Math.max(0,j.hidden-1);if(s.campaign?.studio)s.campaign.relations[a.id]!.xp+=4;events.push({type:'Clarified',message:requirement?.label ?? '揭示一条隐藏要求'});}else{
                     if(a.id==='claude_haiku'&&teacher(s,a.id)&&!j.haikuRefund){
                         a.energy=clamp(a.energy+5);j.haikuRefund=true;
                     }
@@ -573,9 +576,10 @@ function step(original: State, input: unknown, c: Content, ownership:'borrowed'|
                 }
                 else {
                     if(cmd.lesson)mentorDelivery(s,c,j,cmd.lesson);
-                    const outcome = settlement(s,c,j);
+                    const outcome = contractSettlement(s,c,j);
                     money(s, outcome.net, `delivery:${j.id}`);
                     s.reputation += outcome.reputation;
+                    onTimeDelivery(s,j,outcome.gross,outcome.late);
                     creditDelivery(s,c,j);
                     if(j.handover)handoverDelivery(s,c,j);
                     if(s.campaign?.researchedVersions){
@@ -642,13 +646,25 @@ export function getViewModel(s: State, c: Content, directory:'all'|'active'='all
     if(plan)possibleStops.push(...plan.stops.map(r=>r.character));
     else for(const j of s.jobs.filter(j=>j.status==='working'))for(const m of estimateResources(s,c,j).members){if(m.mode==='cloud'){if(cloudBudget<m.cost)possibleStops.push(m.character);else cloudBudget-=m.cost;}else{if(localBudget<m.cost)possibleStops.push(m.character);else localBudget-=m.cost;}}
     const card = s.pending ? c.events.find(e => e.id === s.pending!.card) : null;
+    const campaign=s.campaign?publicCampaign(s.campaign):null;
+    if(c.campaign?.handover&&campaign)for(const incident of campaign.incidents){
+        if(incident.severity!=='high-severity')continue;
+        const job=jobById(s,incident.job);
+        const hazard=job?.handover&&hazardsFor(c,job).find(r=>r.id===incident.hazardId);
+        if(hazard){
+            incident.hazardName=hazard.name;
+            incident.hazardNameEn=hazard.nameEn;
+        }
+    }
+    const categoryClarify=s.campaign?.duos?.length&&c.campaign?.living?.duos.some(d=>
+        d.bonus.kind==='clarify'&&d.bonus.category&&s.campaign!.duos!.includes(d.id));
     return {
         ...chapterOffers(s,c),
         living:livingView(s,c), office:officeView(s,c), projects:projectViews(s,c), chapterGoal:chapterGoal(s,c), possibleStops,
         endingChoices:s.campaign?.finale?['independent','acquired','open-source','warm-shop','paperclip'].filter(id=>endingReady(s,c,id)):[],
         wardrobe:wardrobeView(s,c),spatialSynergy:currentSynergies(s,c,plan),
         arena:arenaView(s,c),staff:staffView(s,c),career:careerView(s,c),loanLimit:s.campaign?.career?.iron?0:balance(c).loanLimit,
-        campaign:s.campaign ? publicCampaign(s.campaign) : null,
+        campaign,referrals:referralView(s),
         harnessQuotes:c.campaign?.studio?.harnesses.map(h=>harnessQuote(s,h))??[],
         catalog:c.campaign ? publicCatalog(c.campaign,c.versions) : null,
         liquidCash: liquidCash(s), overtime: [...s.overtime], loanGraceUntil: s.loanGraceUntil ?? 0, crisisLength: crisisWindow(s,c), absoluteSlot: s.absoluteSlot, day: Math.floor(s.absoluteSlot / 4) + 1, slot: ['上午', '下午', '晚上', '深夜'][s.absoluteSlot % 4], cash: s.cash, quota: s.quota, purchased: s.purchased, localCapacity: s.localCapacity, electricity: s.electricity, loan: s.loan, crises: s.crises.length, reputation: s.reputation, founderXP: s.founderXP, nextWeeklyBill: balance(c).weekly + [0,120,420][s.campaign?.subscription ?? 0]! + s.electricity + round(s.loan * balance(c).interest), debtDue: s.debtPaid ? 0 : balance(c).debt, debtSlot: balance(c).debtSlot, bankrupt: s.bankrupt, crisisSince: s.crisisSince,
@@ -664,6 +680,8 @@ export function getViewModel(s: State, c: Content, directory:'all'|'active'='all
             // An unaccepted ordinary board post has no private agreement in a legacy campaign.
             const j:Job=source.status==='posted'&&!c.campaign?.city?.rules&&!source.id.startsWith('job:')?publicJob(source):source;
             const t = c.commissions.find(t => t.id === j.template)!; return { ...publicJob(j),
+            ...(categoryClarify&&j.hidden?{clarifyByActor:Object.fromEntries(s.actors.map(a=>
+                [a.id,clarifyChance(s,c,a,undefined,undefined,t.category)]))}:{}),
             handover:j.handover?handoverCard(s,c,j):null,
             proposals:(t.proposals??[]).map(p=>{const target=c.commissions.find(x=>x.id===p.template)!;return {id:p.id, label:p.label, labelEn:p.labelEn, template:p.template, work:target.workload+(target.requirements??[]).reduce((n,r)=>n+r.work,0),pass:target.qualityLines?.[0]??60,phases:target.phases??1,reward:round(target.reward*balance(c).rewardScale),workSlots:target.workSlots};}), title: t.title, titleEn: t.titleEn ?? t.title, description: t.description, descriptionEn: t.descriptionEn ?? t.description,
             revealedRequirements: (j.originalTemplate?c.commissions.find(x=>x.id===j.originalTemplate)?.requirements??[]:(t.requirements ?? []).slice(0,j.revealed ?? 0)).map(({label,labelEn,work})=>({label,labelEn,work})), weights: publicSkills(t.weights), reward: j.cityTerms ? effectiveTerms(j,j.status==='delivered'?j.phase-1:j.phase,c)!.feeCents/100 : round(t.reward * (j.rewardFactor??1) * balance(c).rewardScale), delivery: t.delivery, phases: j.cityTerms?.phases.length ?? t.phases ?? 1, workSlots: j.handover?.kind==='legacy'?j.handover.workSlots:j.cityTerms ? j.duration/2 : t.workSlots, clarity: t.clarity, ...assessmentOf(j,t), resourceEstimate: estimateResources(s,c,j,false,plan), settlement: settlement(s,c,j), overdue: active(j) && s.absoluteSlot > j.deadline,

@@ -60,3 +60,13 @@ it('keeps canonical UTF-16 key order, control character escaping and JSON number
     const canonical='{"10":null,"2":0,"__proto__":"safe","ab\\n":"a\\"b\\\\\\t","中文":["龍",null,null,null]}';
     expect(hash(value)).toBe(createHash('sha256').update(canonical).digest('hex'));
 });
+
+it('rechecks every key on shape collisions and never reuses a previous row value',()=>{
+    const batch=[{z:2,b:'old',a:null},{z:3,b:'new',a:4},{z:0,c:5,a:6},
+        {z:0,c:undefined,a:7},{z:9,a:8,c:7},{'':1,'雪':2},{}];
+    const canonical='[{"a":null,"b":"old","z":2},{"a":4,"b":"new","z":3},{"a":6,"c":5,"z":0},'+
+        '{"a":7,"z":0},{"a":8,"c":7,"z":9},{"":1,"雪":2},{}]';
+    expect(hash(batch)).toBe(createHash('sha256').update(canonical).digest('hex'));
+    batch[0]!.z=99;
+    expect(hash(batch)).toBe(createHash('sha256').update(canonical.replace('"z":2','"z":99')).digest('hex'));
+});

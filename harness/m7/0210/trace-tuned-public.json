@@ -1,0 +1,105 @@
+{
+  "reference": "76a86f225c85d7b79701a8526abc4b2531cb6b29",
+  "controlModules": {
+    "oot-core/src/city/scheduler.ts": "e923dbe3402b8484916f04fe5d485c1ddadec68c",
+    "oot-persistence/src/shared.ts": "e923dbe3402b8484916f04fe5d485c1ddadec68c"
+  },
+  "testedTree": "76a86f225c85d7b79701a8526abc4b2531cb6b29",
+  "implementation": "public",
+  "content": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+  "rejections": [
+    {
+      "name": "week",
+      "index": 427,
+      "error": "STALE_TENDER"
+    },
+    {
+      "name": "old-random-713641",
+      "index": 36,
+      "error": "NOT_READY"
+    },
+    {
+      "name": "old-random-713905",
+      "index": 27,
+      "error": "REWORK_AVAILABLE"
+    },
+    {
+      "name": "old-wardrobe-seal",
+      "index": 824,
+      "error": "NOT_SEALABLE"
+    }
+  ],
+  "commandsByType": {
+    "accept": 8259,
+    "buy": 5970,
+    "assign": 8244,
+    "advance": 42563,
+    "decorTheme": 2302,
+    "accessory": 2404,
+    "reject": 2331,
+    "visit": 2407,
+    "deliver": 8393,
+    "choose": 4693,
+    "outfit": 2386,
+    "clarify": 2790,
+    "overtime": 266,
+    "rework": 254,
+    "study": 6123,
+    "software": 1131,
+    "meal": 1284,
+    "office": 436,
+    "chapter": 255,
+    "project-start": 82,
+    "project-next": 327,
+    "recruit": 483,
+    "hardware": 131,
+    "duo": 76,
+    "unlock": 481,
+    "switch": 486,
+    "respond": 281,
+    "expedition": 16,
+    "ending": 8,
+    "graduate": 5,
+    "enter": 91,
+    "play": 91,
+    "policy": 3,
+    "start-demo": 33,
+    "train": 3,
+    "endless": 2,
+    "academy": 5,
+    "appearance": 1,
+    "submit-bid": 30,
+    "defend-round": 46,
+    "loan": 1,
+    "seal": 8,
+    "fan": 2,
+    "gift": 9,
+    "confirm-contract": 31,
+    "scout": 6,
+    "decline-contract": 6,
+    "deep-scan": 12,
+    "roster": 2
+  },
+  "commandHash": "4ba7435757b3e5ed9fb26fd78bfca9eb28d8fbca9ab90e13a0a2db89e7a62d18",
+  "node": {
+    "version": "v24.16.0",
+    "trajectories": 1114,
+    "commands": 105249,
+    "digest": "84e831d23dddbecae2cc94b7b54df50a420290074143ee344ae3a35ee14fff45",
+    "stateHashDiff": 0
+  },
+  "chromium": {
+    "version": "151.0.7922.34",
+    "trajectories": 1114,
+    "commands": 105249,
+    "digest": "84e831d23dddbecae2cc94b7b54df50a420290074143ee344ae3a35ee14fff45",
+    "stateHashDiff": 0
+  },
+  "webkit": {
+    "version": "26.5",
+    "trajectories": 1114,
+    "commands": 105249,
+    "digest": "84e831d23dddbecae2cc94b7b54df50a420290074143ee344ae3a35ee14fff45",
+    "stateHashDiff": 0
+  }
+}

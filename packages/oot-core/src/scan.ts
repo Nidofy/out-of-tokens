@@ -2,7 +2,7 @@ import {candidates} from './job-directory.js';
 import type {Content,Job,Member,State} from './model.js';
 import type {Inherited,Scan} from './handover.js';
 import {starTokens} from './career.js';
-import {bountyOf,restartFee,sealedGrade} from './handover.js';
+import {bountyOf,hazardsFor,hotspotFor,restartFee,sealedGrade,rigor} from './handover.js';
 import {round,balance} from './economy.js';
 import {effectiveVersion} from './campaign.js';
 import {availability,challengeAllows} from './city/availability.js';
@@ -41,7 +41,8 @@ function scanSlot(s:State,id:string){
 }
 function quote(s:State,c:Content,j:Job,character:string,mode:Member['mode']):Scan{
     const h=j.handover,d=c.campaign!.handover;
-    if(j.status!=='pre-review'||h?.kind!=='legacy'||h.route!=='audit'||h.pendingDeepScan||!d||h.cleared>=d.hazards.length)
+    const hazards=d&&hazardsFor(c,j);
+    if(j.status!=='pre-review'||h?.kind!=='legacy'||h.route!=='audit'||h.pendingDeepScan||!hazards||h.cleared>=hazards.length)
         throw Error('NO_SCAN');
     const a=s.actors.find(a=>a.id===character);
     if(!a)throw Error('UNKNOWN_ACTOR');
@@ -58,9 +59,11 @@ function quote(s:State,c:Content,j:Job,character:string,mode:Member['mode']):Sca
     const energy=workEnergyCost(slot,station.energyCost);
     if(a.energy<Math.max(10,energy))throw Error('TIRED');
     const price=estimateResources(plan,c,{...j,team:[{character,mode,role:'worker'}]}).members[0]!;
-    const thorough=effectiveVersion(s,c,a,mode).skills.reason>=8||equipped(s,character)==='claude-code';
+    const v=effectiveVersion(s,c,a,mode);
+    const high=c.commissions.find(t=>t.id===j.template)?.highAssurance;
+    const thorough=(high?rigor(v)===1:v.skills.reason>=8)||equipped(s,character)==='claude-code';
     const scan={character,mode,energy,slot,units:price.cost,rate:.1*station.electricity,
-        count:thorough?d.hazards.length-h.cleared:1};
+        count:thorough?hazards.length-h.cleared:1};
     checkScans(s,c,scan);
     return scan;
 }
@@ -69,8 +72,8 @@ export function requestScan(s:State,c:Content,j:Job,cmd:Pick<Scan,'mode'|'charac
     (j.handover as Inherited).pendingDeepScan=r;
 }
 function bill(s:State,c:Content,j:Job,h:Inherited,finish:number,cleared:number,energyBill=0){
-    const d=c.campaign!.handover!;
-    const bounty=bountyOf(d,cleared),unpaid=bounty-bountyOf(d,h.cleared);
+    const hazards=hazardsFor(c,j);
+    const bounty=bountyOf(hazards,cleared),unpaid=bounty-bountyOf(hazards,h.cleared);
     function at(noise:number){
         const quality=sealedGrade(h,noise);
         const result=settlement({...s,absoluteSlot:finish},c,{...j,status:'review',quality});
@@ -78,21 +81,26 @@ function bill(s:State,c:Content,j:Job,h:Inherited,finish:number,cleared:number,e
             total:round(result.net+j.advance+bounty-energyBill),canRework:result.canRework};
     }
     const late=Math.max(0,finish-j.deadline);
-    return {finish,late,discount:Math.min(100,late*10),bounty,unpaid,residual:cleared<d.hazards.length,
+    return {finish,late,discount:Math.min(100,late*10),bounty,unpaid,residual:cleared<hazards.length,
         energyBill,invalid:finish>last(j),low:at(-5),base:at(0),high:at(5)};
 }
 export function handoverCard(s:State,c:Content,j:Job){
-    const h=j.handover!,d=c.campaign!.handover!;
+    const h=j.handover!,d=c.campaign!.handover!,hazards=hazardsFor(c,j);
     const paid=s.resources.filter(row=>row.job===j.id);
     const cost={
         electricity:round(paid.reduce((n,r)=>n+r.electricity,0)),
         tokens:round(paid.reduce((n,r)=>n+r.units,0)),
         fee:s.ledger.some(l=>l.reason==='rewrite:'+j.id)?restartFee:0
     };
-    if(h.kind==='rescue')return {kind:h.kind,diagnosed:h.diagnosed,hotspot:h.diagnosed?h.hotspot:null,
+    if(h.kind==='rescue'){
+        const cause=hotspotFor(c,j);
+        return {kind:h.kind,cause:cause?{...cause}:null,bountyAt:3,
+        bounty:cause?s.ledger.find(l=>l.reason==='hazard:'+j.id+':'+cause.id)?.amount??0:0,
+        diagnosed:h.diagnosed,hotspot:h.diagnosed?h.hotspot:null,
         speedup:h.speedup,profile:Math.min(100,round(h.profile*400/j.work)),passed:h.passed,
         cost,originalCrew:[...h.originalCrew]};
-    const audit=h.route==='audit',residual=h.cleared<d.hazards.length;
+    }
+    const audit=h.route==='audit',residual=h.cleared<hazards.length;
     const halted=j.status==='pre-review',pending=h.pendingDeepScan;
     const choices=halted&&residual&&!pending?s.actors.flatMap(a=>
         c.versions.find(v=>v.id===a.version)!.modes.map(mode=>{
@@ -118,10 +126,10 @@ export function handoverCard(s:State,c:Content,j:Job){
             }
         })):[];
     return {kind:h.kind,baseline:h.legacyQualityBaseline,practice:!!h.practice,route:h.route??null,ratio:d.ratio,
-        last:last(j),bountyPool:bountyOf(d,d.hazards.length),bounty:bountyOf(d,h.cleared),cost,fee:restartFee,
+        last:last(j),bountyPool:bountyOf(hazards,hazards.length),bounty:bountyOf(hazards,h.cleared),cost,fee:restartFee,
         canReset:j.status==='working'&&audit&&!h.cleared&&!h.frozen,
-        details:audit&&h.informed?{cleared:h.cleared,total:d.hazards.length,points:h.detection,
-            hazards:d.hazards.slice(h.cleared).map(r=>({...r}))}:null,
+        details:audit&&h.informed?{cleared:h.cleared,total:hazards.length,points:h.detection,
+            hazards:hazards.slice(h.cleared).map(r=>({...r}))}:null,
         warning:audit&&(h.informed||!!h.frozen)?residual:null,
         now:halted?bill(s,c,j,h,s.absoluteSlot,h.cleared):null,choices,
         pending:pending?{...pending,bill:bill(s,c,j,h,pending.slot+1,h.cleared+pending.count,

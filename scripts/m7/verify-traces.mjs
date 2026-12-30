@@ -1,22 +1,35 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
+import {execFileSync} from 'node:child_process';
 import {hash} from '../../packages/oot-persistence/dist/index.js';
 import {loadCityCandidate} from '../../packages/oot-content/dist/index.js';
 import {runBrowsers} from './browser-core.mjs';
-import {reference,loadReference,preBalance,preCandidate,corpusFile} from './reference-engine.mjs';
+import {reference,loadReference,preBalance,preCandidate,corpusFile,controlModules} from './reference-engine.mjs';
 import {initialize,trace} from './trace-probe.mjs';
 
-const root='harness/m7/0201/',c=loadCityCandidate();
+const root='harness/m7/0210/',c=loadCityCandidate();
 const concurrent=process.argv.includes('--concurrent');
 if(concurrent)assert.ok(!preBalance&&!process.argv.some(k=>['--quick','--control','--public'].includes(k)));
-const data=JSON.parse(gunzipSync(readFileSync(root+(concurrent?'artifacts/plan.json.gz':corpusFile))));
-assert.equal(data.reference,reference);assert.equal(data.content,hash(c));
+const data=JSON.parse(gunzipSync(readFileSync(root+(concurrent?'.scratch/plan.json.gz':corpusFile))));
+assert.equal(data.reference,reference);assert.deepEqual(data.controlModules,controlModules);assert.equal(data.content,hash(c));
 if(!preBalance){
-    assert.equal(data.rows.length,1064);
+    assert.equal(data.rows.length,1114);
+    const source=name=>JSON.parse(gunzipSync(readFileSync(root+'balance/'+name+'.json.gz')));
+    const branches=[...source('flagship-routes'),...source('m8').traces];
+    assert.equal(branches.length,46);
+    for(const x of branches){
+        const r=data.rows.find(r=>r.name==='m8-'+x.name);
+        assert.equal(r.seed,x.seed);
+        assert.deepEqual(r.commands,x.commands);
+        if(!concurrent)assert.equal(r.hashes.at(-1),x.stateHash,x.name);
+    }
     assert.equal(data.rows.find(x=>x.name==='champions-26').commands.length,12216);
     assert.deepEqual(data.rows.find(x=>x.name==='wardrobe').commands,JSON.parse(gunzipSync(readFileSync(root+'balance/wardrobe.json.gz'))).commands);
-    assert.deepEqual(data.rows.filter(x=>x.reject).map(x=>[x.name,x.reject]),[['week',{index:427,error:'STALE_TENDER'}]]);
+    assert.deepEqual(data.rows.filter(x=>x.reject).map(x=>[x.name,x.reject]),[
+        ['week',{index:427,error:'STALE_TENDER'}],['old-random-713641',{index:36,error:'NOT_READY'}],
+        ['old-random-713905',{index:27,error:'REWORK_AVAILABLE'}],['old-wardrobe-seal',{index:824,error:'NOT_SEALABLE'}]
+    ]);
 }
 assert.equal(data.rows.filter(x=>x.name.startsWith('random-')).length,1024);
 const rows=process.argv.includes('--quick')?data.rows.filter((x,i)=>i<16||i>=1024&&x.commands.length<1400):data.rows;
@@ -73,7 +86,9 @@ for(const [label,output] of Object.entries(observed)){
 }
 digest=hash(rows.map(r=>r.hashes));
 for(const v of Object.values(browsers))Object.assign(v,report());
-const result={reference,implementation:impl,content:data.content,
+const testedTree=control?reference:execFileSync('git',['rev-parse','HEAD:packages'],{encoding:'utf8'}).trim();
+if(!control)execFileSync('git',['diff','--exit-code','HEAD','--','packages']);
+const result={reference,controlModules,testedTree,implementation:impl,content:data.content,
     ...(!preBalance?{rejections:rows.filter(x=>x.reject).map(x=>({name:x.name,...x.reject}))}:{}),
     commandsByType:rows.flatMap(r=>r.commands).reduce((map,x)=>{map[x.action??x.type]=(map[x.action??x.type]??0)+1;return map;},{}),
     commandHash:hash(rows.map(({name,seed,commands})=>({name,seed,commands}))),

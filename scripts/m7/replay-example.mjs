@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {GameSession} from '../../packages/oot-platform/dist/index.js';
 import {hash,save} from '../../packages/oot-persistence/dist/index.js';
-import {c,args,root,run,fresh,sample} from './balance-kit.mjs';
+import {c,args,root,run,fresh,classicSample} from './balance-kit.mjs';
 import {projectResult} from './work-fork.mjs';
 
 const path=name=>root+'balance/'+name+'.json';
@@ -61,7 +61,8 @@ for(const [i,r] of records.entries()){
     }
 }
 for(const name of classics.filter(include)){
-    const {state,prefix}=sample(name);
+    const {state,prefix,converted}=await classicSample(name);
+    saved.set(hash(state),converted);
     for(const b of read('classics').filter(x=>x.key===name)){
         const key=name+'/'+b.route;
         const {seed,startHash}=b;
