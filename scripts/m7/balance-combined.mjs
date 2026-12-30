@@ -86,7 +86,9 @@ function findHandovers(base){
     // A promotion can post a job at any hour, and the rescue origin posts
     // every six slots. Sampling only mornings misses valid variants.
     runIsolated(base,c,s=>{
-        assert.ok(s.absoluteSlot<=base.absoluteSlot+56);
+        // A six-card deck reverses the A/B order at the lap boundary.
+        // Three visits per kind are sufficient even across that boundary.
+        assert.ok(s.absoluteSlot<=base.absoluteSlot+72);
         for(const j of s.jobs)if(j.handover&&j.status==='posted'&&j.posted===s.absoluteSlot){
             const kind=optionsOf(j);
             if(!posts[kind]){
@@ -132,9 +134,8 @@ function contract(start,j,actor,choice){
         return {input};
     });
     const r=projectResult(start,end,job,commands);
-    const bounty=end.ledger.slice(start.ledger.length).reduce((n,v)=>
-        n+(v.reason.startsWith('hazard:'+job+':')?Math.round(100*v.amount):0),0);
-    return {choice,net:r.net+bounty,delivered:r.delivered,quality:r.quality,elapsed:r.elapsed,
+    const bounty=r.bountyCents??0;
+    return {choice,net:r.netWithBounty??r.net,delivered:r.delivered,quality:r.quality,elapsed:r.elapsed,
         work:r.work,bounty,hotspot,commandHash:r.commandHash};
 }
 function fork(post,actor,choices){
@@ -240,7 +241,16 @@ const describe=rows=>({starts:unique(rows,r=>r.ref),actors:unique(rows,r=>r.acto
         neitherDelivered:tally(rows,r=>r.jobs[v].arms.every(a=>!a.delivered)),
         ...(v.startsWith('rescue')?{noHotspot:tally(rows,r=>r.jobs[v].arms[0].hotspot===null)}:{})}])),
     cups:Object.fromEntries(Object.keys(rows[0].arena).map(v=>[v,count(rows,r=>r.arena[v].best)]))});
-const summary={all:describe(seats),slots:240,postAt:commonStart,byPolicy:mapGroups(seats,r=>groups[r.ref].policy,describe),
+// The old variant keys describe a baseline or a hotspot. Attribute each
+// observed result to the real post as well, including runs without a winner.
+const byBrief=mapGroups(seats.flatMap(row=>variants.map(v=>({
+    ref:row.ref,template:groups[row.ref].posts[v].template,variant:v,...row.jobs[v]
+}))),x=>x.template,rows=>({
+    n:rows.length,starts:unique(rows,r=>r.ref),variants:count(rows,r=>r.variant),
+    wins:count(rows,r=>r.winner),both:tally(rows,r=>r.arms.every(a=>a.delivered)),
+    neither:tally(rows,r=>r.arms.every(a=>!a.delivered))
+}));
+const summary={all:describe(seats),byBrief,slots:240,postAt:commonStart,byPolicy:mapGroups(seats,r=>groups[r.ref].policy,describe),
     byOrigin:mapGroups(seats,r=>groups[r.ref].origin,describe),
     bySplit:mapGroups(seats,r=>groups[r.ref].split,describe),
     byActor:mapGroups(seats,r=>r.actor,x=>({n:x.length,policies:unique(x,r=>groups[r.ref].policy),

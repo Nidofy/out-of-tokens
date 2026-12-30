@@ -1,0 +1,178 @@
+{
+  "engineVersion": "0.21.0",
+  "contentHash": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+  "rowsHash": "2fd5479315aeb7f3e301ad14acd7cee8a1609435f912ab33c667c15e01972d92",
+  "through": 240,
+  "all": {
+    "n": 1305,
+    "bankrupt": 43,
+    "held": {
+      "bankrupt": 21,
+      "rescued": 27,
+      "harmed": 5,
+      "bothAlive": 1257,
+      "lowerNet": 763,
+      "higherNet": 494,
+      "meanInterestCents": 27642.613,
+      "repaid": 0
+    },
+    "repaid": {
+      "bankrupt": 19,
+      "rescued": 24,
+      "harmed": 0,
+      "bothAlive": 1262,
+      "lowerNet": 4,
+      "higherNet": 1,
+      "meanInterestCents": 34.2797,
+      "repaid": 1303
+    }
+  },
+  "bySplit": {
+    "train": {
+      "n": 647,
+      "bankrupt": 18,
+      "held": {
+        "bankrupt": 9,
+        "rescued": 11,
+        "harmed": 2,
+        "bothAlive": 627,
+        "lowerNet": 372,
+        "higherNet": 255,
+        "meanInterestCents": 26120.1546,
+        "repaid": 0
+      },
+      "repaid": {
+        "bankrupt": 9,
+        "rescued": 9,
+        "harmed": 0,
+        "bothAlive": 629,
+        "lowerNet": 0,
+        "higherNet": 0,
+        "meanInterestCents": 0,
+        "repaid": 647
+      }
+    },
+    "validation": {
+      "n": 658,
+      "bankrupt": 25,
+      "held": {
+        "bankrupt": 12,
+        "rescued": 16,
+        "harmed": 3,
+        "bothAlive": 630,
+        "lowerNet": 391,
+        "higherNet": 239,
+        "meanInterestCents": 29139.6201,
+        "repaid": 0
+      },
+      "repaid": {
+        "bankrupt": 10,
+        "rescued": 15,
+        "harmed": 0,
+        "bothAlive": 633,
+        "lowerNet": 4,
+        "higherNet": 1,
+        "meanInterestCents": 67.9863,
+        "repaid": 656
+      }
+    }
+  },
+  "groups": {
+    "train/cash-idle-12": {
+      "n": 348,
+      "bankrupt": 11,
+      "held": {
+        "bankrupt": 7,
+        "rescued": 6,
+        "harmed": 2,
+        "bothAlive": 335,
+        "lowerNet": 201,
+        "higherNet": 134,
+        "meanInterestCents": 27059.4397,
+        "repaid": 0
+      },
+      "repaid": {
+        "bankrupt": 7,
+        "rescued": 4,
+        "harmed": 0,
+        "bothAlive": 337,
+        "lowerNet": 0,
+        "higherNet": 0,
+        "meanInterestCents": 0,
+        "repaid": 348
+      }
+    },
+    "train/warm-idle-8": {
+      "n": 299,
+      "bankrupt": 7,
+      "held": {
+        "bankrupt": 2,
+        "rescued": 5,
+        "harmed": 0,
+        "bothAlive": 292,
+        "lowerNet": 171,
+        "higherNet": 121,
+        "meanInterestCents": 25026.9398,
+        "repaid": 0
+      },
+      "repaid": {
+        "bankrupt": 2,
+        "rescued": 5,
+        "harmed": 0,
+        "bothAlive": 292,
+        "lowerNet": 0,
+        "higherNet": 0,
+        "meanInterestCents": 0,
+        "repaid": 299
+      }
+    },
+    "validation/cash-idle-12": {
+      "n": 354,
+      "bankrupt": 17,
+      "held": {
+        "bankrupt": 6,
+        "rescued": 12,
+        "harmed": 1,
+        "bothAlive": 336,
+        "lowerNet": 218,
+        "higherNet": 118,
+        "meanInterestCents": 29209.8446,
+        "repaid": 0
+      },
+      "repaid": {
+        "bankrupt": 6,
+        "rescued": 11,
+        "harmed": 0,
+        "bothAlive": 337,
+        "lowerNet": 1,
+        "higherNet": 1,
+        "meanInterestCents": 69.5339,
+        "repaid": 353
+      }
+    },
+    "validation/warm-idle-8": {
+      "n": 304,
+      "bankrupt": 8,
+      "held": {
+        "bankrupt": 6,
+        "rescued": 4,
+        "harmed": 2,
+        "bothAlive": 294,
+        "lowerNet": 173,
+        "higherNet": 121,
+        "meanInterestCents": 29057.8454,
+        "repaid": 0
+      },
+      "repaid": {
+        "bankrupt": 4,
+        "rescued": 4,
+        "harmed": 0,
+        "bothAlive": 296,
+        "lowerNet": 3,
+        "higherNet": 0,
+        "meanInterestCents": 66.1842,
+        "repaid": 303
+      }
+    }
+  }
+}

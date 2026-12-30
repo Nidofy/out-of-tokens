@@ -1,0 +1,1398 @@
+{
+  "engineVersion": "0.21.0",
+  "contentHash": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+  "rowsHash": "370ffb81f09e56b4233ee130e170172cb12f90eb2ec02c099fc746f777dd01ed",
+  "all": {
+    "starts": 180,
+    "actors": 26,
+    "seats": 2880,
+    "scopes": {
+      "phased": 3366,
+      "noUniqueWin": 1230,
+      "original": 3702,
+      "small": 342
+    },
+    "jobs": {
+      "book-a": {
+        "audit": 2523,
+        "rewrite": 351,
+        "noUniqueWin": 6,
+        "bothDelivered": 1799,
+        "neitherDelivered": 6
+      },
+      "book-b": {
+        "audit": 1881,
+        "noUniqueWin": 520,
+        "rewrite": 479,
+        "bothDelivered": 1567,
+        "neitherDelivered": 520
+      },
+      "rescue-loop": {
+        "swap": 1183,
+        "keep": 749,
+        "noUniqueWin": 948,
+        "bothDelivered": 1427,
+        "neitherDelivered": 881,
+        "noHotspot": 0
+      },
+      "rescue-retry": {
+        "keep": 1633,
+        "swap": 696,
+        "noUniqueWin": 551,
+        "bothDelivered": 1943,
+        "neitherDelivered": 536,
+        "noHotspot": 0
+      }
+    },
+    "cups": {
+      "boss": {
+        "combo": 2880
+      },
+      "bridge": {
+        "strip": 1510,
+        "cable": 1370
+      },
+      "soccer": {
+        "link": 2880
+      },
+      "tron": {
+        "edge": 2412,
+        "cut": 468
+      },
+      "tactics": {
+        "bait": 1440,
+        "fort": 1440
+      }
+    }
+  },
+  "byBrief": {
+    "m7-book": {
+      "n": 1280,
+      "starts": 80,
+      "variants": {
+        "book-a": 992,
+        "book-b": 288
+      },
+      "wins": {
+        "audit": 1152,
+        "rewrite": 126,
+        "noUniqueWin": 2
+      },
+      "both": 832,
+      "neither": 2
+    },
+    "m8-festival-subtitles": {
+      "n": 1152,
+      "starts": 72,
+      "variants": {
+        "book-b": 864,
+        "book-a": 288
+      },
+      "wins": {
+        "audit": 647,
+        "noUniqueWin": 471,
+        "rewrite": 34
+      },
+      "both": 69,
+      "neither": 471
+    },
+    "m8-mirror-deadlock": {
+      "n": 1392,
+      "starts": 87,
+      "variants": {
+        "rescue-loop": 1392
+      },
+      "wins": {
+        "swap": 617,
+        "keep": 475,
+        "noUniqueWin": 300
+      },
+      "both": 920,
+      "neither": 234
+    },
+    "m8-campus-enrollment": {
+      "n": 1184,
+      "starts": 74,
+      "variants": {
+        "rescue-retry": 608,
+        "rescue-loop": 576
+      },
+      "wins": {
+        "keep": 535,
+        "swap": 460,
+        "noUniqueWin": 189
+      },
+      "both": 781,
+      "neither": 182
+    },
+    "m8-clinic-records": {
+      "n": 1312,
+      "starts": 82,
+      "variants": {
+        "book-a": 1024,
+        "book-b": 288
+      },
+      "wins": {
+        "rewrite": 260,
+        "audit": 1039,
+        "noUniqueWin": 13
+      },
+      "both": 937,
+      "neither": 13
+    },
+    "m8-coldchain-drift": {
+      "n": 304,
+      "starts": 19,
+      "variants": {
+        "book-b": 16,
+        "book-a": 288
+      },
+      "wins": {
+        "audit": 259,
+        "rewrite": 45
+      },
+      "both": 266,
+      "neither": 0
+    },
+    "m8-livestream-avalanche": {
+      "n": 1184,
+      "starts": 74,
+      "variants": {
+        "rescue-loop": 896,
+        "rescue-retry": 288
+      },
+      "wins": {
+        "swap": 279,
+        "noUniqueWin": 759,
+        "keep": 146
+      },
+      "both": 176,
+      "neither": 759
+    },
+    "m7-rescue": {
+      "n": 1024,
+      "starts": 64,
+      "variants": {
+        "rescue-retry": 1008,
+        "rescue-loop": 16
+      },
+      "wins": {
+        "keep": 614,
+        "swap": 370,
+        "noUniqueWin": 40
+      },
+      "both": 843,
+      "neither": 36
+    },
+    "m8-ancient-ocr": {
+      "n": 592,
+      "starts": 37,
+      "variants": {
+        "book-b": 304,
+        "book-a": 288
+      },
+      "wins": {
+        "audit": 477,
+        "noUniqueWin": 33,
+        "rewrite": 82
+      },
+      "both": 335,
+      "neither": 33
+    },
+    "m8-midnight-elevator": {
+      "n": 1120,
+      "starts": 70,
+      "variants": {
+        "book-b": 1120
+      },
+      "wins": {
+        "rewrite": 283,
+        "audit": 830,
+        "noUniqueWin": 7
+      },
+      "both": 927,
+      "neither": 7
+    },
+    "m8-morning-digest": {
+      "n": 976,
+      "starts": 61,
+      "variants": {
+        "rescue-retry": 976
+      },
+      "wins": {
+        "swap": 153,
+        "keep": 612,
+        "noUniqueWin": 211
+      },
+      "both": 650,
+      "neither": 206
+    }
+  },
+  "slots": 240,
+  "postAt": 308,
+  "byPolicy": {
+    "cash": {
+      "starts": 20,
+      "actors": 26,
+      "seats": 320,
+      "scopes": {
+        "phased": 367,
+        "noUniqueWin": 120,
+        "original": 428,
+        "small": 45
+      },
+      "jobs": {
+        "book-a": {
+          "audit": 267,
+          "rewrite": 52,
+          "noUniqueWin": 1,
+          "bothDelivered": 197,
+          "neitherDelivered": 1
+        },
+        "book-b": {
+          "audit": 216,
+          "noUniqueWin": 49,
+          "rewrite": 55,
+          "bothDelivered": 184,
+          "neitherDelivered": 49
+        },
+        "rescue-loop": {
+          "swap": 146,
+          "keep": 86,
+          "noUniqueWin": 88,
+          "bothDelivered": 167,
+          "neitherDelivered": 83,
+          "noHotspot": 0
+        },
+        "rescue-retry": {
+          "keep": 190,
+          "swap": 77,
+          "noUniqueWin": 53,
+          "bothDelivered": 230,
+          "neitherDelivered": 51,
+          "noHotspot": 0
+        }
+      },
+      "cups": {
+        "boss": {
+          "combo": 320
+        },
+        "bridge": {
+          "strip": 168,
+          "cable": 152
+        },
+        "soccer": {
+          "link": 320
+        },
+        "tron": {
+          "edge": 268,
+          "cut": 52
+        },
+        "tactics": {
+          "bait": 160,
+          "fort": 160
+        }
+      }
+    },
+    "blind": {
+      "starts": 20,
+      "actors": 26,
+      "seats": 320,
+      "scopes": {
+        "phased": 382,
+        "noUniqueWin": 143,
+        "original": 398,
+        "small": 37
+      },
+      "jobs": {
+        "book-a": {
+          "audit": 289,
+          "rewrite": 30,
+          "noUniqueWin": 1,
+          "bothDelivered": 197,
+          "neitherDelivered": 1
+        },
+        "book-b": {
+          "audit": 212,
+          "noUniqueWin": 60,
+          "rewrite": 48,
+          "bothDelivered": 165,
+          "neitherDelivered": 60
+        },
+        "rescue-loop": {
+          "swap": 131,
+          "noUniqueWin": 116,
+          "keep": 73,
+          "bothDelivered": 152,
+          "neitherDelivered": 103,
+          "noHotspot": 0
+        },
+        "rescue-retry": {
+          "swap": 75,
+          "keep": 177,
+          "noUniqueWin": 68,
+          "bothDelivered": 210,
+          "neitherDelivered": 68,
+          "noHotspot": 0
+        }
+      },
+      "cups": {
+        "boss": {
+          "combo": 320
+        },
+        "bridge": {
+          "strip": 168,
+          "cable": 152
+        },
+        "soccer": {
+          "link": 320
+        },
+        "tron": {
+          "edge": 268,
+          "cut": 52
+        },
+        "tactics": {
+          "bait": 160,
+          "fort": 160
+        }
+      }
+    },
+    "lean": {
+      "starts": 20,
+      "actors": 26,
+      "seats": 320,
+      "scopes": {
+        "phased": 357,
+        "noUniqueWin": 137,
+        "original": 440,
+        "small": 26
+      },
+      "jobs": {
+        "book-a": {
+          "audit": 290,
+          "rewrite": 30,
+          "bothDelivered": 206,
+          "neitherDelivered": 0
+        },
+        "book-b": {
+          "audit": 185,
+          "noUniqueWin": 60,
+          "rewrite": 75,
+          "bothDelivered": 166,
+          "neitherDelivered": 60
+        },
+        "rescue-loop": {
+          "swap": 136,
+          "noUniqueWin": 105,
+          "keep": 79,
+          "bothDelivered": 150,
+          "neitherDelivered": 99,
+          "noHotspot": 0
+        },
+        "rescue-retry": {
+          "swap": 81,
+          "noUniqueWin": 65,
+          "keep": 174,
+          "bothDelivered": 209,
+          "neitherDelivered": 62,
+          "noHotspot": 0
+        }
+      },
+      "cups": {
+        "boss": {
+          "combo": 320
+        },
+        "bridge": {
+          "strip": 168,
+          "cable": 152
+        },
+        "soccer": {
+          "link": 320
+        },
+        "tron": {
+          "edge": 268,
+          "cut": 52
+        },
+        "tactics": {
+          "bait": 160,
+          "fort": 160
+        }
+      }
+    },
+    "tech": {
+      "starts": 20,
+      "actors": 26,
+      "seats": 320,
+      "scopes": {
+        "phased": 379,
+        "noUniqueWin": 131,
+        "original": 408,
+        "small": 42
+      },
+      "jobs": {
+        "book-a": {
+          "audit": 260,
+          "rewrite": 58,
+          "noUniqueWin": 2,
+          "bothDelivered": 206,
+          "neitherDelivered": 2
+        },
+        "book-b": {
+          "audit": 202,
+          "noUniqueWin": 64,
+          "rewrite": 54,
+          "bothDelivered": 183,
+          "neitherDelivered": 64
+        },
+        "rescue-loop": {
+          "swap": 125,
+          "noUniqueWin": 106,
+          "keep": 89,
+          "bothDelivered": 166,
+          "neitherDelivered": 96,
+          "noHotspot": 0
+        },
+        "rescue-retry": {
+          "swap": 72,
+          "keep": 182,
+          "noUniqueWin": 66,
+          "bothDelivered": 212,
+          "neitherDelivered": 65,
+          "noHotspot": 0
+        }
+      },
+      "cups": {
+        "boss": {
+          "combo": 320
+        },
+        "bridge": {
+          "strip": 168,
+          "cable": 152
+        },
+        "soccer": {
+          "link": 320
+        },
+        "tron": {
+          "edge": 268,
+          "cut": 52
+        },
+        "tactics": {
+          "bait": 160,
+          "fort": 160
+        }
+      }
+    },
+    "intel": {
+      "starts": 20,
+      "actors": 26,
+      "seats": 320,
+      "scopes": {
+        "phased": 384,
+        "noUniqueWin": 138,
+        "original": 409,
+        "small": 29
+      },
+      "jobs": {
+        "book-a": {
+          "audit": 283,
+          "rewrite": 37,
+          "bothDelivered": 209,
+          "neitherDelivered": 0
+        },
+        "book-b": {
+          "audit": 226,
+          "noUniqueWin": 56,
+          "rewrite": 38,
+          "bothDelivered": 171,
+          "neitherDelivered": 56
+        },
+        "rescue-loop": {
+          "swap": 134,
+          "noUniqueWin": 104,
+          "keep": 82,
+          "bothDelivered": 160,
+          "neitherDelivered": 97,
+          "noHotspot": 0
+        },
+        "rescue-retry": {
+          "swap": 70,
+          "keep": 179,
+          "noUniqueWin": 71,
+          "bothDelivered": 204,
+          "neitherDelivered": 70,
+          "noHotspot": 0
+        }
+      },
+      "cups": {
+        "boss": {
+          "combo": 320
+        },
+        "bridge": {
+          "strip": 168,
+          "cable": 152
+        },
+        "soccer": {
+          "link": 320
+        },
+        "tron": {
+          "edge": 268,
+          "cut": 52
+        },
+        "tactics": {
+          "bait": 160,
+          "fort": 160
+        }
+      }
+    },
+    "risk": {
+      "starts": 20,
+      "actors": 26,
+      "seats": 320,
+      "scopes": {
+        "phased": 382,
+        "noUniqueWin": 145,
+        "original": 395,
+        "small": 38
+      },
+      "jobs": {
+        "book-a": {
+          "audit": 277,
+          "rewrite": 43,
+          "bothDelivered": 184,
+          "neitherDelivered": 0
+        },
+        "book-b": {
+          "audit": 205,
+          "noUniqueWin": 64,
+          "rewrite": 51,
+          "bothDelivered": 171,
+          "neitherDelivered": 64
+        },
+        "rescue-loop": {
+          "swap": 129,
+          "keep": 95,
+          "noUniqueWin": 96,
+          "bothDelivered": 177,
+          "neitherDelivered": 87,
+          "noHotspot": 0
+        },
+        "rescue-retry": {
+          "swap": 80,
+          "keep": 186,
+          "noUniqueWin": 54,
+          "bothDelivered": 229,
+          "neitherDelivered": 54,
+          "noHotspot": 0
+        }
+      },
+      "cups": {
+        "boss": {
+          "combo": 320
+        },
+        "bridge": {
+          "strip": 166,
+          "cable": 154
+        },
+        "soccer": {
+          "link": 320
+        },
+        "tron": {
+          "edge": 268,
+          "cut": 52
+        },
+        "tactics": {
+          "bait": 160,
+          "fort": 160
+        }
+      }
+    },
+    "trust": {
+      "starts": 20,
+      "actors": 26,
+      "seats": 320,
+      "scopes": {
+        "phased": 374,
+        "noUniqueWin": 142,
+        "original": 409,
+        "small": 35
+      },
+      "jobs": {
+        "book-a": {
+          "audit": 279,
+          "rewrite": 40,
+          "noUniqueWin": 1,
+          "bothDelivered": 187,
+          "neitherDelivered": 1
+        },
+        "book-b": {
+          "audit": 206,
+          "noUniqueWin": 55,
+          "rewrite": 59,
+          "bothDelivered": 190,
+          "neitherDelivered": 55
+        },
+        "rescue-loop": {
+          "swap": 129,
+          "noUniqueWin": 103,
+          "keep": 88,
+          "bothDelivered": 157,
+          "neitherDelivered": 100,
+          "noHotspot": 0
+        },
+        "rescue-retry": {
+          "swap": 73,
+          "keep": 189,
+          "noUniqueWin": 58,
+          "bothDelivered": 220,
+          "neitherDelivered": 55,
+          "noHotspot": 0
+        }
+      },
+      "cups": {
+        "boss": {
+          "combo": 320
+        },
+        "bridge": {
+          "strip": 168,
+          "cable": 152
+        },
+        "soccer": {
+          "link": 320
+        },
+        "tron": {
+          "edge": 268,
+          "cut": 52
+        },
+        "tactics": {
+          "bait": 160,
+          "fort": 160
+        }
+      }
+    },
+    "open": {
+      "starts": 20,
+      "actors": 26,
+      "seats": 320,
+      "scopes": {
+        "phased": 354,
+        "noUniqueWin": 139,
+        "original": 426,
+        "small": 41
+      },
+      "jobs": {
+        "book-a": {
+          "audit": 277,
+          "rewrite": 43,
+          "bothDelivered": 196,
+          "neitherDelivered": 0
+        },
+        "book-b": {
+          "audit": 205,
+          "noUniqueWin": 64,
+          "rewrite": 51,
+          "bothDelivered": 187,
+          "neitherDelivered": 64
+        },
+        "rescue-loop": {
+          "swap": 130,
+          "noUniqueWin": 105,
+          "keep": 85,
+          "bothDelivered": 159,
+          "neitherDelivered": 95,
+          "noHotspot": 0
+        },
+        "rescue-retry": {
+          "swap": 94,
+          "noUniqueWin": 51,
+          "keep": 175,
+          "bothDelivered": 220,
+          "neitherDelivered": 49,
+          "noHotspot": 0
+        }
+      },
+      "cups": {
+        "boss": {
+          "combo": 320
+        },
+        "bridge": {
+          "strip": 168,
+          "cable": 152
+        },
+        "soccer": {
+          "link": 320
+        },
+        "tron": {
+          "edge": 268,
+          "cut": 52
+        },
+        "tactics": {
+          "bait": 160,
+          "fort": 160
+        }
+      }
+    },
+    "warm": {
+      "starts": 20,
+      "actors": 26,
+      "seats": 320,
+      "scopes": {
+        "phased": 387,
+        "noUniqueWin": 135,
+        "original": 389,
+        "small": 49
+      },
+      "jobs": {
+        "book-a": {
+          "rewrite": 18,
+          "audit": 301,
+          "noUniqueWin": 1,
+          "bothDelivered": 217,
+          "neitherDelivered": 1
+        },
+        "book-b": {
+          "audit": 224,
+          "noUniqueWin": 48,
+          "rewrite": 48,
+          "bothDelivered": 150,
+          "neitherDelivered": 48
+        },
+        "rescue-loop": {
+          "swap": 123,
+          "noUniqueWin": 125,
+          "keep": 72,
+          "bothDelivered": 139,
+          "neitherDelivered": 121,
+          "noHotspot": 0
+        },
+        "rescue-retry": {
+          "swap": 74,
+          "noUniqueWin": 65,
+          "keep": 181,
+          "bothDelivered": 209,
+          "neitherDelivered": 62,
+          "noHotspot": 0
+        }
+      },
+      "cups": {
+        "boss": {
+          "combo": 320
+        },
+        "bridge": {
+          "strip": 168,
+          "cable": 152
+        },
+        "soccer": {
+          "link": 320
+        },
+        "tron": {
+          "edge": 268,
+          "cut": 52
+        },
+        "tactics": {
+          "bait": 160,
+          "fort": 160
+        }
+      }
+    }
+  },
+  "byOrigin": {
+    "garage": {
+      "starts": 36,
+      "actors": 16,
+      "seats": 576,
+      "scopes": {
+        "phased": 659,
+        "noUniqueWin": 303,
+        "original": 690,
+        "small": 76
+      },
+      "jobs": {
+        "book-a": {
+          "audit": 467,
+          "rewrite": 109,
+          "bothDelivered": 368,
+          "neitherDelivered": 0
+        },
+        "book-b": {
+          "audit": 304,
+          "noUniqueWin": 160,
+          "rewrite": 112,
+          "bothDelivered": 272,
+          "neitherDelivered": 160
+        },
+        "rescue-loop": {
+          "swap": 178,
+          "keep": 140,
+          "noUniqueWin": 258,
+          "bothDelivered": 226,
+          "neitherDelivered": 257,
+          "noHotspot": 0
+        },
+        "rescue-retry": {
+          "keep": 390,
+          "swap": 142,
+          "noUniqueWin": 44,
+          "bothDelivered": 443,
+          "neitherDelivered": 44,
+          "noHotspot": 0
+        }
+      },
+      "cups": {
+        "boss": {
+          "combo": 576
+        },
+        "bridge": {
+          "strip": 288,
+          "cable": 288
+        },
+        "soccer": {
+          "link": 576
+        },
+        "tron": {
+          "edge": 468,
+          "cut": 108
+        },
+        "tactics": {
+          "bait": 288,
+          "fort": 288
+        }
+      }
+    },
+    "star": {
+      "starts": 36,
+      "actors": 16,
+      "seats": 576,
+      "scopes": {
+        "original": 684,
+        "phased": 691,
+        "noUniqueWin": 261,
+        "small": 92
+      },
+      "jobs": {
+        "book-a": {
+          "audit": 547,
+          "rewrite": 29,
+          "bothDelivered": 413,
+          "neitherDelivered": 0
+        },
+        "book-b": {
+          "audit": 357,
+          "noUniqueWin": 161,
+          "rewrite": 58,
+          "bothDelivered": 236,
+          "neitherDelivered": 161
+        },
+        "rescue-loop": {
+          "keep": 76,
+          "swap": 113,
+          "noUniqueWin": 387,
+          "bothDelivered": 181,
+          "neitherDelivered": 322,
+          "noHotspot": 0
+        },
+        "rescue-retry": {
+          "keep": 298,
+          "noUniqueWin": 177,
+          "swap": 101,
+          "bothDelivered": 316,
+          "neitherDelivered": 162,
+          "noHotspot": 0
+        }
+      },
+      "cups": {
+        "boss": {
+          "combo": 576
+        },
+        "bridge": {
+          "strip": 288,
+          "cable": 288
+        },
+        "soccer": {
+          "link": 576
+        },
+        "tron": {
+          "edge": 432,
+          "cut": 144
+        },
+        "tactics": {
+          "bait": 288,
+          "fort": 288
+        }
+      }
+    },
+    "audit": {
+      "starts": 36,
+      "actors": 16,
+      "seats": 576,
+      "scopes": {
+        "original": 742,
+        "phased": 724,
+        "small": 57,
+        "noUniqueWin": 205
+      },
+      "jobs": {
+        "book-a": {
+          "audit": 570,
+          "noUniqueWin": 6,
+          "bothDelivered": 116,
+          "neitherDelivered": 6
+        },
+        "book-b": {
+          "audit": 434,
+          "noUniqueWin": 38,
+          "rewrite": 104,
+          "bothDelivered": 402,
+          "neitherDelivered": 38
+        },
+        "rescue-loop": {
+          "swap": 227,
+          "keep": 213,
+          "noUniqueWin": 136,
+          "bothDelivered": 355,
+          "neitherDelivered": 136,
+          "noHotspot": 0
+        },
+        "rescue-retry": {
+          "swap": 170,
+          "keep": 319,
+          "noUniqueWin": 87,
+          "bothDelivered": 414,
+          "neitherDelivered": 87,
+          "noHotspot": 0
+        }
+      },
+      "cups": {
+        "boss": {
+          "combo": 576
+        },
+        "bridge": {
+          "strip": 288,
+          "cable": 288
+        },
+        "soccer": {
+          "link": 576
+        },
+        "tron": {
+          "edge": 504,
+          "cut": 72
+        },
+        "tactics": {
+          "bait": 288,
+          "fort": 288
+        }
+      }
+    },
+    "spectrum": {
+      "starts": 36,
+      "actors": 16,
+      "seats": 576,
+      "scopes": {
+        "original": 793,
+        "phased": 623,
+        "noUniqueWin": 251,
+        "small": 61
+      },
+      "jobs": {
+        "book-a": {
+          "audit": 408,
+          "rewrite": 168,
+          "bothDelivered": 508,
+          "neitherDelivered": 0
+        },
+        "book-b": {
+          "audit": 305,
+          "noUniqueWin": 146,
+          "rewrite": 125,
+          "bothDelivered": 291,
+          "neitherDelivered": 146
+        },
+        "rescue-loop": {
+          "keep": 163,
+          "swap": 365,
+          "noUniqueWin": 48,
+          "bothDelivered": 317,
+          "neitherDelivered": 48,
+          "noHotspot": 0
+        },
+        "rescue-retry": {
+          "keep": 403,
+          "swap": 164,
+          "noUniqueWin": 9,
+          "bothDelivered": 492,
+          "neitherDelivered": 9,
+          "noHotspot": 0
+        }
+      },
+      "cups": {
+        "boss": {
+          "combo": 576
+        },
+        "bridge": {
+          "strip": 286,
+          "cable": 290
+        },
+        "soccer": {
+          "link": 576
+        },
+        "tron": {
+          "edge": 504,
+          "cut": 72
+        },
+        "tactics": {
+          "bait": 288,
+          "fort": 288
+        }
+      }
+    },
+    "rescue": {
+      "starts": 36,
+      "actors": 16,
+      "seats": 576,
+      "scopes": {
+        "original": 793,
+        "phased": 669,
+        "noUniqueWin": 210,
+        "small": 56
+      },
+      "jobs": {
+        "book-a": {
+          "audit": 531,
+          "rewrite": 45,
+          "bothDelivered": 394,
+          "neitherDelivered": 0
+        },
+        "book-b": {
+          "audit": 481,
+          "noUniqueWin": 15,
+          "rewrite": 80,
+          "bothDelivered": 366,
+          "neitherDelivered": 15
+        },
+        "rescue-loop": {
+          "keep": 157,
+          "swap": 300,
+          "noUniqueWin": 119,
+          "bothDelivered": 348,
+          "neitherDelivered": 118,
+          "noHotspot": 0
+        },
+        "rescue-retry": {
+          "noUniqueWin": 234,
+          "swap": 119,
+          "keep": 223,
+          "bothDelivered": 278,
+          "neitherDelivered": 234,
+          "noHotspot": 0
+        }
+      },
+      "cups": {
+        "boss": {
+          "combo": 576
+        },
+        "bridge": {
+          "cable": 216,
+          "strip": 360
+        },
+        "soccer": {
+          "link": 576
+        },
+        "tron": {
+          "cut": 72,
+          "edge": 504
+        },
+        "tactics": {
+          "bait": 288,
+          "fort": 288
+        }
+      }
+    }
+  },
+  "bySplit": {
+    "train": {
+      "starts": 90,
+      "actors": 26,
+      "seats": 1440,
+      "scopes": {
+        "phased": 1182,
+        "noUniqueWin": 583,
+        "original": 2335,
+        "small": 220
+      },
+      "jobs": {
+        "book-a": {
+          "audit": 1292,
+          "rewrite": 148,
+          "bothDelivered": 984,
+          "neitherDelivered": 0
+        },
+        "book-b": {
+          "audit": 826,
+          "noUniqueWin": 505,
+          "rewrite": 109,
+          "bothDelivered": 373,
+          "neitherDelivered": 505
+        },
+        "rescue-loop": {
+          "swap": 648,
+          "keep": 447,
+          "noUniqueWin": 345,
+          "bothDelivered": 889,
+          "neitherDelivered": 278,
+          "noHotspot": 0
+        },
+        "rescue-retry": {
+          "keep": 718,
+          "swap": 400,
+          "noUniqueWin": 322,
+          "bothDelivered": 911,
+          "neitherDelivered": 312,
+          "noHotspot": 0
+        }
+      },
+      "cups": {
+        "boss": {
+          "combo": 1440
+        },
+        "bridge": {
+          "strip": 754,
+          "cable": 686
+        },
+        "soccer": {
+          "link": 1440
+        },
+        "tron": {
+          "edge": 1206,
+          "cut": 234
+        },
+        "tactics": {
+          "bait": 1440
+        }
+      }
+    },
+    "validation": {
+      "starts": 90,
+      "actors": 26,
+      "seats": 1440,
+      "scopes": {
+        "phased": 2184,
+        "noUniqueWin": 647,
+        "small": 122,
+        "original": 1367
+      },
+      "jobs": {
+        "book-a": {
+          "audit": 1231,
+          "rewrite": 203,
+          "noUniqueWin": 6,
+          "bothDelivered": 815,
+          "neitherDelivered": 6
+        },
+        "book-b": {
+          "rewrite": 370,
+          "audit": 1055,
+          "noUniqueWin": 15,
+          "bothDelivered": 1194,
+          "neitherDelivered": 15
+        },
+        "rescue-loop": {
+          "swap": 535,
+          "noUniqueWin": 603,
+          "keep": 302,
+          "bothDelivered": 538,
+          "neitherDelivered": 603,
+          "noHotspot": 0
+        },
+        "rescue-retry": {
+          "swap": 296,
+          "keep": 915,
+          "noUniqueWin": 229,
+          "bothDelivered": 1032,
+          "neitherDelivered": 224,
+          "noHotspot": 0
+        }
+      },
+      "cups": {
+        "boss": {
+          "combo": 1440
+        },
+        "bridge": {
+          "strip": 756,
+          "cable": 684
+        },
+        "soccer": {
+          "link": 1440
+        },
+        "tron": {
+          "edge": 1206,
+          "cut": 234
+        },
+        "tactics": {
+          "fort": 1440
+        }
+      }
+    }
+  },
+  "byActor": {
+    "bluewhale": {
+      "n": 180,
+      "policies": 9,
+      "origins": 5,
+      "splits": 2
+    },
+    "qwen": {
+      "n": 144,
+      "policies": 9,
+      "origins": 4,
+      "splits": 2
+    },
+    "llama": {
+      "n": 36,
+      "policies": 9,
+      "origins": 1,
+      "splits": 2
+    },
+    "mistral": {
+      "n": 72,
+      "policies": 9,
+      "origins": 2,
+      "splits": 2
+    },
+    "gpt": {
+      "n": 180,
+      "policies": 9,
+      "origins": 5,
+      "splits": 2
+    },
+    "kimi": {
+      "n": 144,
+      "policies": 9,
+      "origins": 4,
+      "splits": 2
+    },
+    "claude": {
+      "n": 180,
+      "policies": 9,
+      "origins": 5,
+      "splits": 2
+    },
+    "gemini": {
+      "n": 180,
+      "policies": 9,
+      "origins": 5,
+      "splits": 2
+    },
+    "minimax": {
+      "n": 180,
+      "policies": 9,
+      "origins": 5,
+      "splits": 2
+    },
+    "seedance": {
+      "n": 180,
+      "policies": 9,
+      "origins": 5,
+      "splits": 2
+    },
+    "glm": {
+      "n": 108,
+      "policies": 9,
+      "origins": 3,
+      "splits": 2
+    },
+    "gemini_neon": {
+      "n": 180,
+      "policies": 9,
+      "origins": 5,
+      "splits": 2
+    },
+    "gpt_sol": {
+      "n": 72,
+      "policies": 9,
+      "origins": 2,
+      "splits": 2
+    },
+    "claude_opus": {
+      "n": 180,
+      "policies": 9,
+      "origins": 5,
+      "splits": 2
+    },
+    "bluewhale_flash": {
+      "n": 144,
+      "policies": 9,
+      "origins": 4,
+      "splits": 2
+    },
+    "qwen_coder": {
+      "n": 108,
+      "policies": 9,
+      "origins": 3,
+      "splits": 2
+    },
+    "gpt_luna": {
+      "n": 72,
+      "policies": 9,
+      "origins": 2,
+      "splits": 2
+    },
+    "gpt_terra": {
+      "n": 72,
+      "policies": 9,
+      "origins": 2,
+      "splits": 2
+    },
+    "claude_haiku": {
+      "n": 72,
+      "policies": 9,
+      "origins": 2,
+      "splits": 2
+    },
+    "glm_air": {
+      "n": 36,
+      "policies": 9,
+      "origins": 1,
+      "splits": 2
+    },
+    "grok": {
+      "n": 108,
+      "policies": 9,
+      "origins": 3,
+      "splits": 2
+    },
+    "claude_fable": {
+      "n": 72,
+      "policies": 9,
+      "origins": 2,
+      "splits": 2
+    },
+    "kimi_k2": {
+      "n": 36,
+      "policies": 9,
+      "origins": 1,
+      "splits": 2
+    },
+    "gemini_hydrogen": {
+      "n": 36,
+      "policies": 9,
+      "origins": 1,
+      "splits": 2
+    },
+    "gemini_helium": {
+      "n": 72,
+      "policies": 9,
+      "origins": 2,
+      "splits": 2
+    },
+    "mistral_large": {
+      "n": 36,
+      "policies": 9,
+      "origins": 1,
+      "splits": 2
+    }
+  },
+  "branches": {
+    "scopes": 25920,
+    "jobs": 23040,
+    "cups": 43200
+  }
+}
