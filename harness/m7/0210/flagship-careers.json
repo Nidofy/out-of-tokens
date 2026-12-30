@@ -1,0 +1,1556 @@
+{
+  "engineVersion": "0.21.0",
+  "contentHash": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+  "cases": 8,
+  "steps": 6851,
+  "checkpoints": 40,
+  "rowsHash": "654fd725bd9a550022a123edf4d3dfe4c494532d83fc46bb83ffa216f74b6059",
+  "hosts": {
+    "node": {
+      "version": "v24.16.0",
+      "digest": "83c3f3ca2180b113a0d4b463fa6e111d1d72c715c68d2a06e2fefdeaa2fdac21"
+    },
+    "chromium": {
+      "version": "151.0.7922.34",
+      "digest": "83c3f3ca2180b113a0d4b463fa6e111d1d72c715c68d2a06e2fefdeaa2fdac21"
+    },
+    "webkit": {
+      "version": "26.5",
+      "digest": "83c3f3ca2180b113a0d4b463fa6e111d1d72c715c68d2a06e2fefdeaa2fdac21"
+    }
+  },
+  "careers": [
+    {
+      "name": "oral-history/rehearsal/jury",
+      "seed": 710011,
+      "commandHash": "04e8345cbc6522dab577aa3401b94c5cda4609f33a237f5c553ab76b1700252d",
+      "marks": [
+        {
+          "label": "canal-artisan-atlas",
+          "index": 725,
+          "slot": 222,
+          "chapter": 2,
+          "bytes": 76992,
+          "digest": "2311752d7f4c4f52d8d558be73d983e6c4efb1a4a814c0088e3c6d9995296554",
+          "liquid": 37511.64,
+          "research": 35,
+          "reputation": 155
+        },
+        {
+          "label": "winter-grid",
+          "index": 770,
+          "slot": 246,
+          "chapter": 3,
+          "bytes": 80554,
+          "digest": "845de41bffa209ffe5c372a7b1b1a5e5edc37fffc52c906d9b56b44fc551ee43",
+          "liquid": 42057,
+          "research": 47,
+          "reputation": 172
+        },
+        {
+          "label": "open-eval-commons",
+          "index": 822,
+          "slot": 277,
+          "chapter": 4,
+          "bytes": 84432,
+          "digest": "fd0ae7117d8fb87bb5932949acb6b04c57d48c17ef42b8166b9c4ecbb81a3bc0",
+          "liquid": 48422.66,
+          "research": 67,
+          "reputation": 196
+        },
+        {
+          "label": "independent",
+          "index": 842,
+          "slot": 293,
+          "chapter": 4,
+          "bytes": 85491,
+          "digest": "2dcfea7d726dbae4c54dc498e2850c051bdbf37d51322b4b6699478c7fdb9eda",
+          "liquid": 45496.42,
+          "research": 82,
+          "reputation": 192
+        },
+        {
+          "label": "graduation",
+          "index": 843,
+          "slot": 0,
+          "chapter": 0,
+          "bytes": 83672,
+          "digest": "3cb8a67dafd06673edde4067815e10c04ddfdad5473d361ca34dbdd3434c68b3",
+          "liquid": 5000,
+          "research": 4,
+          "reputation": 0
+        }
+      ],
+      "projects": [
+        {
+          "id": "canal-artisan-atlas",
+          "route": "oral-history",
+          "attempts": [
+            {
+              "job": "project:canal-artisan-atlas:0",
+              "template": "m8-project-lantern",
+              "status": "delivered",
+              "quality": 89.19,
+              "paidAt": [
+                210
+              ]
+            },
+            {
+              "job": "project:canal-artisan-atlas:1",
+              "template": "m8-project-bell",
+              "status": "delivered",
+              "quality": 95.34,
+              "paidAt": [
+                217
+              ]
+            },
+            {
+              "job": "project:canal-artisan-atlas:2",
+              "template": "m8-project-walk",
+              "status": "delivered",
+              "quality": 94.22,
+              "paidAt": [
+                222
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 4930.21,
+            "cloud": 1687.3,
+            "purchased": 933.46,
+            "electricity": 23.07,
+            "retries": 0
+          }
+        },
+        {
+          "id": "winter-grid",
+          "route": "rehearsal",
+          "attempts": [
+            {
+              "job": "project:winter-grid:0",
+              "template": "m8-project-ledger",
+              "status": "delivered",
+              "quality": 99.22,
+              "paidAt": [
+                229
+              ]
+            },
+            {
+              "job": "project:winter-grid:1",
+              "template": "m8-project-tiles",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                237
+              ]
+            },
+            {
+              "job": "project:winter-grid:2",
+              "template": "m8-project-snow",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                246
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 6913.48,
+            "cloud": 2159.33,
+            "purchased": 1079.33,
+            "electricity": 34.63,
+            "retries": 0
+          }
+        },
+        {
+          "id": "open-eval-commons",
+          "route": "jury",
+          "attempts": [
+            {
+              "job": "project:open-eval-commons:0",
+              "template": "m8-project-footnote",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                257
+              ]
+            },
+            {
+              "job": "project:open-eval-commons:1",
+              "template": "m8-project-jury",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                266
+              ]
+            },
+            {
+              "job": "project:open-eval-commons:2",
+              "template": "m8-project-errata",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                277
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 9714.74,
+            "cloud": 2783.99,
+            "purchased": 1442.93,
+            "electricity": 40.69,
+            "retries": 0
+          }
+        }
+      ],
+      "honors": [
+        "open-eval-commons",
+        "canal-artisan-atlas",
+        "winter-grid"
+      ],
+      "count": 843
+    },
+    {
+      "name": "oral-history/rehearsal/reproduce",
+      "seed": 710011,
+      "commandHash": "d6181f5def924a307091f8eb7b7b3dbc4f15fbea03a9695cc0c52f6d10b983c6",
+      "marks": [
+        {
+          "label": "canal-artisan-atlas",
+          "index": 725,
+          "slot": 222,
+          "chapter": 2,
+          "bytes": 76992,
+          "digest": "2311752d7f4c4f52d8d558be73d983e6c4efb1a4a814c0088e3c6d9995296554",
+          "liquid": 37511.64,
+          "research": 35,
+          "reputation": 155
+        },
+        {
+          "label": "winter-grid",
+          "index": 770,
+          "slot": 246,
+          "chapter": 3,
+          "bytes": 80554,
+          "digest": "845de41bffa209ffe5c372a7b1b1a5e5edc37fffc52c906d9b56b44fc551ee43",
+          "liquid": 42057,
+          "research": 47,
+          "reputation": 172
+        },
+        {
+          "label": "open-eval-commons",
+          "index": 838,
+          "slot": 290,
+          "chapter": 4,
+          "bytes": 85142,
+          "digest": "79118f084efed5b04ca15dbdf1042679734bcd7cabdde3aadbeaf65dd5b87c5b",
+          "liquid": 46968.99,
+          "research": 67,
+          "reputation": 194
+        },
+        {
+          "label": "independent",
+          "index": 858,
+          "slot": 306,
+          "chapter": 4,
+          "bytes": 86201,
+          "digest": "5dca13d34387973fb05adb1047c8a2cfcd0fdcc2eaf9fb64b1162528da98c2da",
+          "liquid": 46368.99,
+          "research": 82,
+          "reputation": 194
+        },
+        {
+          "label": "graduation",
+          "index": 859,
+          "slot": 0,
+          "chapter": 0,
+          "bytes": 84383,
+          "digest": "da1e2d31f6e8c6ec8613d799b7f485849d29e3a7524fc994ffcb0f4565b952c7",
+          "liquid": 5000,
+          "research": 4,
+          "reputation": 0
+        }
+      ],
+      "projects": [
+        {
+          "id": "canal-artisan-atlas",
+          "route": "oral-history",
+          "attempts": [
+            {
+              "job": "project:canal-artisan-atlas:0",
+              "template": "m8-project-lantern",
+              "status": "delivered",
+              "quality": 89.19,
+              "paidAt": [
+                210
+              ]
+            },
+            {
+              "job": "project:canal-artisan-atlas:1",
+              "template": "m8-project-bell",
+              "status": "delivered",
+              "quality": 95.34,
+              "paidAt": [
+                217
+              ]
+            },
+            {
+              "job": "project:canal-artisan-atlas:2",
+              "template": "m8-project-walk",
+              "status": "delivered",
+              "quality": 94.22,
+              "paidAt": [
+                222
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 4930.21,
+            "cloud": 1687.3,
+            "purchased": 933.46,
+            "electricity": 23.07,
+            "retries": 0
+          }
+        },
+        {
+          "id": "winter-grid",
+          "route": "rehearsal",
+          "attempts": [
+            {
+              "job": "project:winter-grid:0",
+              "template": "m8-project-ledger",
+              "status": "delivered",
+              "quality": 99.22,
+              "paidAt": [
+                229
+              ]
+            },
+            {
+              "job": "project:winter-grid:1",
+              "template": "m8-project-tiles",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                237
+              ]
+            },
+            {
+              "job": "project:winter-grid:2",
+              "template": "m8-project-snow",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                246
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 6913.48,
+            "cloud": 2159.33,
+            "purchased": 1079.33,
+            "electricity": 34.63,
+            "retries": 0
+          }
+        },
+        {
+          "id": "open-eval-commons",
+          "route": "reproduce",
+          "attempts": [
+            {
+              "job": "project:open-eval-commons:0",
+              "template": "m8-project-envelope",
+              "status": "delivered",
+              "quality": 96.67,
+              "paidAt": [
+                254
+              ]
+            },
+            {
+              "job": "project:open-eval-commons:1",
+              "template": "m8-project-replica",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                265,
+                274
+              ]
+            },
+            {
+              "job": "project:open-eval-commons:2",
+              "template": "m8-project-last-token",
+              "status": "delivered",
+              "quality": 98.14,
+              "paidAt": [
+                290
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 10655.55,
+            "cloud": 2328.91,
+            "purchased": 434.31,
+            "electricity": 141.45,
+            "retries": 0
+          }
+        }
+      ],
+      "honors": [
+        "open-eval-commons",
+        "canal-artisan-atlas",
+        "winter-grid"
+      ],
+      "count": 859
+    },
+    {
+      "name": "oral-history/dispatch/jury",
+      "seed": 710011,
+      "commandHash": "ea17dcf30f12d7966dfb1affe50b29e81a674137eff4adf62933821ed88e933c",
+      "marks": [
+        {
+          "label": "canal-artisan-atlas",
+          "index": 725,
+          "slot": 222,
+          "chapter": 2,
+          "bytes": 76992,
+          "digest": "2311752d7f4c4f52d8d558be73d983e6c4efb1a4a814c0088e3c6d9995296554",
+          "liquid": 37511.64,
+          "research": 35,
+          "reputation": 155
+        },
+        {
+          "label": "winter-grid",
+          "index": 780,
+          "slot": 254,
+          "chapter": 3,
+          "bytes": 81018,
+          "digest": "5e229f50e2c58155adc2d483d926918622dcff7cbb9e54d4f9462051ee198b4f",
+          "liquid": 40794.61,
+          "research": 47,
+          "reputation": 172
+        },
+        {
+          "label": "open-eval-commons",
+          "index": 827,
+          "slot": 281,
+          "chapter": 4,
+          "bytes": 84684,
+          "digest": "ce636b52cacbf02a0d5749f5d79489cf0b16867edda61e9b148c8654d164bde8",
+          "liquid": 46728.87,
+          "research": 67,
+          "reputation": 194
+        },
+        {
+          "label": "independent",
+          "index": 847,
+          "slot": 297,
+          "chapter": 4,
+          "bytes": 85743,
+          "digest": "e8321d7a48e22cc5fa7561d0bd0f24e2fa834db9c102d72024681366b4565337",
+          "liquid": 46128.87,
+          "research": 82,
+          "reputation": 194
+        },
+        {
+          "label": "graduation",
+          "index": 848,
+          "slot": 0,
+          "chapter": 0,
+          "bytes": 83924,
+          "digest": "2c8753fd943262f82682149b8c2049c169713558f43980d810f43dc94a93aa6d",
+          "liquid": 5000,
+          "research": 4,
+          "reputation": 0
+        }
+      ],
+      "projects": [
+        {
+          "id": "canal-artisan-atlas",
+          "route": "oral-history",
+          "attempts": [
+            {
+              "job": "project:canal-artisan-atlas:0",
+              "template": "m8-project-lantern",
+              "status": "delivered",
+              "quality": 89.19,
+              "paidAt": [
+                210
+              ]
+            },
+            {
+              "job": "project:canal-artisan-atlas:1",
+              "template": "m8-project-bell",
+              "status": "delivered",
+              "quality": 95.34,
+              "paidAt": [
+                217
+              ]
+            },
+            {
+              "job": "project:canal-artisan-atlas:2",
+              "template": "m8-project-walk",
+              "status": "delivered",
+              "quality": 94.22,
+              "paidAt": [
+                222
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 4930.21,
+            "cloud": 1687.3,
+            "purchased": 933.46,
+            "electricity": 23.07,
+            "retries": 0
+          }
+        },
+        {
+          "id": "winter-grid",
+          "route": "dispatch",
+          "attempts": [
+            {
+              "job": "project:winter-grid:0",
+              "template": "m8-project-meter",
+              "status": "delivered",
+              "quality": 98.07,
+              "paidAt": [
+                229
+              ]
+            },
+            {
+              "job": "project:winter-grid:1",
+              "template": "m8-project-replay",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                234,
+                242
+              ]
+            },
+            {
+              "job": "project:winter-grid:2",
+              "template": "m8-project-reserve",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                254
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 8045.19,
+            "cloud": 1776.35,
+            "purchased": 339.95,
+            "electricity": 104.99,
+            "retries": 0
+          }
+        },
+        {
+          "id": "open-eval-commons",
+          "route": "jury",
+          "attempts": [
+            {
+              "job": "project:open-eval-commons:0",
+              "template": "m8-project-footnote",
+              "status": "delivered",
+              "quality": 98.92,
+              "paidAt": [
+                262
+              ]
+            },
+            {
+              "job": "project:open-eval-commons:1",
+              "template": "m8-project-jury",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                273
+              ]
+            },
+            {
+              "job": "project:open-eval-commons:2",
+              "template": "m8-project-errata",
+              "status": "delivered",
+              "quality": 94.21,
+              "paidAt": [
+                281
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 9286.46,
+            "cloud": 2664.3,
+            "purchased": 1404.3,
+            "electricity": 42.36,
+            "retries": 0
+          }
+        }
+      ],
+      "honors": [
+        "open-eval-commons",
+        "canal-artisan-atlas",
+        "winter-grid"
+      ],
+      "count": 848
+    },
+    {
+      "name": "oral-history/dispatch/reproduce",
+      "seed": 710011,
+      "commandHash": "3121ef4b070a47d993813fc1fad97c31efe6ec116c4725e90db7e11bf00dc4cd",
+      "marks": [
+        {
+          "label": "canal-artisan-atlas",
+          "index": 725,
+          "slot": 222,
+          "chapter": 2,
+          "bytes": 76992,
+          "digest": "2311752d7f4c4f52d8d558be73d983e6c4efb1a4a814c0088e3c6d9995296554",
+          "liquid": 37511.64,
+          "research": 35,
+          "reputation": 155
+        },
+        {
+          "label": "winter-grid",
+          "index": 780,
+          "slot": 254,
+          "chapter": 3,
+          "bytes": 81018,
+          "digest": "5e229f50e2c58155adc2d483d926918622dcff7cbb9e54d4f9462051ee198b4f",
+          "liquid": 40794.61,
+          "research": 47,
+          "reputation": 172
+        },
+        {
+          "label": "open-eval-commons",
+          "index": 842,
+          "slot": 294,
+          "chapter": 4,
+          "bytes": 85310,
+          "digest": "8d4bef255e589b04519171101643ee3474f15da919855d054522cbbb33333f19",
+          "liquid": 49734.61,
+          "research": 67,
+          "reputation": 200
+        },
+        {
+          "label": "independent",
+          "index": 862,
+          "slot": 310,
+          "chapter": 4,
+          "bytes": 86369,
+          "digest": "64e137526e3fde9adfbc5648c5abcf0c919486d4dcddd0545020f0407e894e11",
+          "liquid": 46782.48,
+          "research": 82,
+          "reputation": 196
+        },
+        {
+          "label": "graduation",
+          "index": 863,
+          "slot": 0,
+          "chapter": 0,
+          "bytes": 84551,
+          "digest": "592048dbcd14da37a3434bb11b0639f9cfb297d53fa28a8c4c8d498a28737b6b",
+          "liquid": 5000,
+          "research": 4,
+          "reputation": 0
+        }
+      ],
+      "projects": [
+        {
+          "id": "canal-artisan-atlas",
+          "route": "oral-history",
+          "attempts": [
+            {
+              "job": "project:canal-artisan-atlas:0",
+              "template": "m8-project-lantern",
+              "status": "delivered",
+              "quality": 89.19,
+              "paidAt": [
+                210
+              ]
+            },
+            {
+              "job": "project:canal-artisan-atlas:1",
+              "template": "m8-project-bell",
+              "status": "delivered",
+              "quality": 95.34,
+              "paidAt": [
+                217
+              ]
+            },
+            {
+              "job": "project:canal-artisan-atlas:2",
+              "template": "m8-project-walk",
+              "status": "delivered",
+              "quality": 94.22,
+              "paidAt": [
+                222
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 4930.21,
+            "cloud": 1687.3,
+            "purchased": 933.46,
+            "electricity": 23.07,
+            "retries": 0
+          }
+        },
+        {
+          "id": "winter-grid",
+          "route": "dispatch",
+          "attempts": [
+            {
+              "job": "project:winter-grid:0",
+              "template": "m8-project-meter",
+              "status": "delivered",
+              "quality": 98.07,
+              "paidAt": [
+                229
+              ]
+            },
+            {
+              "job": "project:winter-grid:1",
+              "template": "m8-project-replay",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                234,
+                242
+              ]
+            },
+            {
+              "job": "project:winter-grid:2",
+              "template": "m8-project-reserve",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                254
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 8045.19,
+            "cloud": 1776.35,
+            "purchased": 339.95,
+            "electricity": 104.99,
+            "retries": 0
+          }
+        },
+        {
+          "id": "open-eval-commons",
+          "route": "reproduce",
+          "attempts": [
+            {
+              "job": "project:open-eval-commons:0",
+              "template": "m8-project-envelope",
+              "status": "delivered",
+              "quality": 97.62,
+              "paidAt": [
+                262
+              ]
+            },
+            {
+              "job": "project:open-eval-commons:1",
+              "template": "m8-project-replica",
+              "status": "delivered",
+              "quality": 98.09,
+              "paidAt": [
+                273,
+                281
+              ]
+            },
+            {
+              "job": "project:open-eval-commons:2",
+              "template": "m8-project-last-token",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                294
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 11339.47,
+            "cloud": 2271.7,
+            "purchased": 536.38,
+            "electricity": 140.71,
+            "retries": 0
+          }
+        }
+      ],
+      "honors": [
+        "open-eval-commons",
+        "canal-artisan-atlas",
+        "winter-grid"
+      ],
+      "count": 863
+    },
+    {
+      "name": "map/rehearsal/jury",
+      "seed": 710011,
+      "commandHash": "2f884c43e28ffe4dcdd2941340f77c9ec047555831ef30811ad394e39e7cc58d",
+      "marks": [
+        {
+          "label": "canal-artisan-atlas",
+          "index": 730,
+          "slot": 226,
+          "chapter": 2,
+          "bytes": 77239,
+          "digest": "dc2c7c85de47757c01de70ac7fa995ee2f97bd4368fa1400dee6fb2fc2edb178",
+          "liquid": 35980.13,
+          "research": 35,
+          "reputation": 156
+        },
+        {
+          "label": "winter-grid",
+          "index": 776,
+          "slot": 250,
+          "chapter": 3,
+          "bytes": 80844,
+          "digest": "96bdd99ebec9b59714751624c55e70341be205ba9c12073354c93f42ab4b2800",
+          "liquid": 42893.61,
+          "research": 47,
+          "reputation": 177
+        },
+        {
+          "label": "open-eval-commons",
+          "index": 824,
+          "slot": 278,
+          "chapter": 4,
+          "bytes": 84533,
+          "digest": "2ed026d9ef56212628b26573c40e31c31933caaffae6ec99670b26c9ee2faeb8",
+          "liquid": 48838.92,
+          "research": 67,
+          "reputation": 199
+        },
+        {
+          "label": "independent",
+          "index": 844,
+          "slot": 294,
+          "chapter": 4,
+          "bytes": 85592,
+          "digest": "20ffd0530c94b4ab72c314adf99b80b211c16938fb0627e7d86f593c4067fb7e",
+          "liquid": 45894.32,
+          "research": 82,
+          "reputation": 195
+        },
+        {
+          "label": "graduation",
+          "index": 845,
+          "slot": 0,
+          "chapter": 0,
+          "bytes": 83774,
+          "digest": "a8e28c5528c7e0b6bc55c73f98d7c03fdef963dd96af28617a51263c26916571",
+          "liquid": 5000,
+          "research": 4,
+          "reputation": 0
+        }
+      ],
+      "projects": [
+        {
+          "id": "canal-artisan-atlas",
+          "route": "map",
+          "attempts": [
+            {
+              "job": "project:canal-artisan-atlas:0",
+              "template": "m8-project-alias",
+              "status": "delivered",
+              "quality": 96.28,
+              "paidAt": [
+                209
+              ]
+            },
+            {
+              "job": "project:canal-artisan-atlas:1",
+              "template": "m8-project-weather",
+              "status": "delivered",
+              "quality": 97.24,
+              "paidAt": [
+                214
+              ]
+            },
+            {
+              "job": "project:canal-artisan-atlas:2",
+              "template": "m8-project-ferry",
+              "status": "delivered",
+              "quality": 94.04,
+              "paidAt": [
+                221,
+                226
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 5815.4,
+            "cloud": 1413.43,
+            "purchased": 479.59,
+            "electricity": 80.42,
+            "retries": 0
+          }
+        },
+        {
+          "id": "winter-grid",
+          "route": "rehearsal",
+          "attempts": [
+            {
+              "job": "project:winter-grid:0",
+              "template": "m8-project-ledger",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                234
+              ]
+            },
+            {
+              "job": "project:winter-grid:1",
+              "template": "m8-project-tiles",
+              "status": "delivered",
+              "quality": 97.95,
+              "paidAt": [
+                242
+              ]
+            },
+            {
+              "job": "project:winter-grid:2",
+              "template": "m8-project-snow",
+              "status": "delivered",
+              "quality": 94.39,
+              "paidAt": [
+                250
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 6913.48,
+            "cloud": 2220.54,
+            "purchased": 1140.54,
+            "electricity": 32.38,
+            "retries": 0
+          }
+        },
+        {
+          "id": "open-eval-commons",
+          "route": "jury",
+          "attempts": [
+            {
+              "job": "project:open-eval-commons:0",
+              "template": "m8-project-footnote",
+              "status": "delivered",
+              "quality": 98.71,
+              "paidAt": [
+                261
+              ]
+            },
+            {
+              "job": "project:open-eval-commons:1",
+              "template": "m8-project-jury",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                270
+              ]
+            },
+            {
+              "job": "project:open-eval-commons:2",
+              "template": "m8-project-errata",
+              "status": "delivered",
+              "quality": 94.9,
+              "paidAt": [
+                278
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 9286.46,
+            "cloud": 2728.7,
+            "purchased": 1468.7,
+            "electricity": 44.6,
+            "retries": 0
+          }
+        }
+      ],
+      "honors": [
+        "open-eval-commons",
+        "canal-artisan-atlas",
+        "winter-grid"
+      ],
+      "count": 845
+    },
+    {
+      "name": "map/rehearsal/reproduce",
+      "seed": 710011,
+      "commandHash": "e9e284a11baeebae2d72ea834d45e4bd3b7c9242420dc4ca8dff33219d064027",
+      "marks": [
+        {
+          "label": "canal-artisan-atlas",
+          "index": 730,
+          "slot": 226,
+          "chapter": 2,
+          "bytes": 77239,
+          "digest": "dc2c7c85de47757c01de70ac7fa995ee2f97bd4368fa1400dee6fb2fc2edb178",
+          "liquid": 35980.13,
+          "research": 35,
+          "reputation": 156
+        },
+        {
+          "label": "winter-grid",
+          "index": 776,
+          "slot": 250,
+          "chapter": 3,
+          "bytes": 80844,
+          "digest": "96bdd99ebec9b59714751624c55e70341be205ba9c12073354c93f42ab4b2800",
+          "liquid": 42893.61,
+          "research": 47,
+          "reputation": 177
+        },
+        {
+          "label": "open-eval-commons",
+          "index": 838,
+          "slot": 290,
+          "chapter": 4,
+          "bytes": 85155,
+          "digest": "ce72584af309c9c8c26df7e284598db1cb78f75124c92c584e31ce065428fa1a",
+          "liquid": 48810.11,
+          "research": 67,
+          "reputation": 199
+        },
+        {
+          "label": "independent",
+          "index": 858,
+          "slot": 306,
+          "chapter": 4,
+          "bytes": 86214,
+          "digest": "953996a9b1f8fb1287c7e9921b8c9ec66da345e850139bd4c68d54345f8955f5",
+          "liquid": 48210.11,
+          "research": 82,
+          "reputation": 199
+        },
+        {
+          "label": "graduation",
+          "index": 859,
+          "slot": 0,
+          "chapter": 0,
+          "bytes": 84396,
+          "digest": "a019af02ad74c02cf035d3ba44f60207c06892ccb138f4dfbd95f42f75c96da4",
+          "liquid": 5000,
+          "research": 4,
+          "reputation": 0
+        }
+      ],
+      "projects": [
+        {
+          "id": "canal-artisan-atlas",
+          "route": "map",
+          "attempts": [
+            {
+              "job": "project:canal-artisan-atlas:0",
+              "template": "m8-project-alias",
+              "status": "delivered",
+              "quality": 96.28,
+              "paidAt": [
+                209
+              ]
+            },
+            {
+              "job": "project:canal-artisan-atlas:1",
+              "template": "m8-project-weather",
+              "status": "delivered",
+              "quality": 97.24,
+              "paidAt": [
+                214
+              ]
+            },
+            {
+              "job": "project:canal-artisan-atlas:2",
+              "template": "m8-project-ferry",
+              "status": "delivered",
+              "quality": 94.04,
+              "paidAt": [
+                221,
+                226
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 5815.4,
+            "cloud": 1413.43,
+            "purchased": 479.59,
+            "electricity": 80.42,
+            "retries": 0
+          }
+        },
+        {
+          "id": "winter-grid",
+          "route": "rehearsal",
+          "attempts": [
+            {
+              "job": "project:winter-grid:0",
+              "template": "m8-project-ledger",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                234
+              ]
+            },
+            {
+              "job": "project:winter-grid:1",
+              "template": "m8-project-tiles",
+              "status": "delivered",
+              "quality": 97.95,
+              "paidAt": [
+                242
+              ]
+            },
+            {
+              "job": "project:winter-grid:2",
+              "template": "m8-project-snow",
+              "status": "delivered",
+              "quality": 94.39,
+              "paidAt": [
+                250
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 6913.48,
+            "cloud": 2220.54,
+            "purchased": 1140.54,
+            "electricity": 32.38,
+            "retries": 0
+          }
+        },
+        {
+          "id": "open-eval-commons",
+          "route": "reproduce",
+          "attempts": [
+            {
+              "job": "project:open-eval-commons:0",
+              "template": "m8-project-envelope",
+              "status": "delivered",
+              "quality": 98.19,
+              "paidAt": [
+                258
+              ]
+            },
+            {
+              "job": "project:open-eval-commons:1",
+              "template": "m8-project-replica",
+              "status": "delivered",
+              "quality": 98.07,
+              "paidAt": [
+                269,
+                277
+              ]
+            },
+            {
+              "job": "project:open-eval-commons:2",
+              "template": "m8-project-last-token",
+              "status": "delivered",
+              "quality": 98.45,
+              "paidAt": [
+                290
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 10655.55,
+            "cloud": 2304.01,
+            "purchased": 529.82,
+            "electricity": 137.41,
+            "retries": 0
+          }
+        }
+      ],
+      "honors": [
+        "open-eval-commons",
+        "canal-artisan-atlas",
+        "winter-grid"
+      ],
+      "count": 859
+    },
+    {
+      "name": "map/dispatch/jury",
+      "seed": 710011,
+      "commandHash": "63a01ded1dcce1b53f60722600e7dec4e875eab7e41657b8a6d98f3169113e47",
+      "marks": [
+        {
+          "label": "canal-artisan-atlas",
+          "index": 730,
+          "slot": 226,
+          "chapter": 2,
+          "bytes": 77239,
+          "digest": "dc2c7c85de47757c01de70ac7fa995ee2f97bd4368fa1400dee6fb2fc2edb178",
+          "liquid": 35980.13,
+          "research": 35,
+          "reputation": 156
+        },
+        {
+          "label": "winter-grid",
+          "index": 790,
+          "slot": 262,
+          "chapter": 3,
+          "bytes": 81489,
+          "digest": "ef690840454a22cbffd205786480b0da2ad7e70a653ae2534da7874c54af90b8",
+          "liquid": 41646.8,
+          "research": 47,
+          "reputation": 177
+        },
+        {
+          "label": "open-eval-commons",
+          "index": 841,
+          "slot": 293,
+          "chapter": 4,
+          "bytes": 85312,
+          "digest": "96f717cc8719bbed1743a586e7388a78b1b4ec5d098d5986aedd6bc137ef24b2",
+          "liquid": 48021.35,
+          "research": 67,
+          "reputation": 197
+        },
+        {
+          "label": "independent",
+          "index": 861,
+          "slot": 309,
+          "chapter": 4,
+          "bytes": 86371,
+          "digest": "c6f6482b490126d5276daf24b13d1882061277851d6fb7ef2c1f2a0337303e5b",
+          "liquid": 45115.48,
+          "research": 82,
+          "reputation": 193
+        },
+        {
+          "label": "graduation",
+          "index": 862,
+          "slot": 0,
+          "chapter": 0,
+          "bytes": 84553,
+          "digest": "627656e4504836fdda3fdd98c8be5e8d70be9efb7a8f81471d5e1dc6d18fda97",
+          "liquid": 5000,
+          "research": 4,
+          "reputation": 0
+        }
+      ],
+      "projects": [
+        {
+          "id": "canal-artisan-atlas",
+          "route": "map",
+          "attempts": [
+            {
+              "job": "project:canal-artisan-atlas:0",
+              "template": "m8-project-alias",
+              "status": "delivered",
+              "quality": 96.28,
+              "paidAt": [
+                209
+              ]
+            },
+            {
+              "job": "project:canal-artisan-atlas:1",
+              "template": "m8-project-weather",
+              "status": "delivered",
+              "quality": 97.24,
+              "paidAt": [
+                214
+              ]
+            },
+            {
+              "job": "project:canal-artisan-atlas:2",
+              "template": "m8-project-ferry",
+              "status": "delivered",
+              "quality": 94.04,
+              "paidAt": [
+                221,
+                226
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 5815.4,
+            "cloud": 1413.43,
+            "purchased": 479.59,
+            "electricity": 80.42,
+            "retries": 0
+          }
+        },
+        {
+          "id": "winter-grid",
+          "route": "dispatch",
+          "attempts": [
+            {
+              "job": "project:winter-grid:0",
+              "template": "m8-project-meter",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                234
+              ]
+            },
+            {
+              "job": "project:winter-grid:1",
+              "template": "m8-project-replay",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                242,
+                250
+              ]
+            },
+            {
+              "job": "project:winter-grid:2",
+              "template": "m8-project-reserve",
+              "status": "delivered",
+              "quality": 99.2,
+              "paidAt": [
+                262
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 8045.19,
+            "cloud": 1805.34,
+            "purchased": 300.16,
+            "electricity": 115.16,
+            "retries": 0
+          }
+        },
+        {
+          "id": "open-eval-commons",
+          "route": "jury",
+          "attempts": [
+            {
+              "job": "project:open-eval-commons:0",
+              "template": "m8-project-footnote",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                273
+              ]
+            },
+            {
+              "job": "project:open-eval-commons:1",
+              "template": "m8-project-jury",
+              "status": "delivered",
+              "quality": 95.8,
+              "paidAt": [
+                282
+              ]
+            },
+            {
+              "job": "project:open-eval-commons:2",
+              "template": "m8-project-errata",
+              "status": "delivered",
+              "quality": 94.11,
+              "paidAt": [
+                293
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 8755.26,
+            "cloud": 2748.29,
+            "purchased": 1352.07,
+            "electricity": 41.17,
+            "retries": 0
+          }
+        }
+      ],
+      "honors": [
+        "open-eval-commons",
+        "canal-artisan-atlas",
+        "winter-grid"
+      ],
+      "count": 862
+    },
+    {
+      "name": "map/dispatch/reproduce",
+      "seed": 710011,
+      "commandHash": "3ddbc9ffdfcdb6f6e978d5884a1668266f01dfd7f46b39d803863a220eddcdef",
+      "marks": [
+        {
+          "label": "canal-artisan-atlas",
+          "index": 730,
+          "slot": 226,
+          "chapter": 2,
+          "bytes": 77239,
+          "digest": "dc2c7c85de47757c01de70ac7fa995ee2f97bd4368fa1400dee6fb2fc2edb178",
+          "liquid": 35980.13,
+          "research": 35,
+          "reputation": 156
+        },
+        {
+          "label": "winter-grid",
+          "index": 790,
+          "slot": 262,
+          "chapter": 3,
+          "bytes": 81489,
+          "digest": "ef690840454a22cbffd205786480b0da2ad7e70a653ae2534da7874c54af90b8",
+          "liquid": 41646.8,
+          "research": 47,
+          "reputation": 177
+        },
+        {
+          "label": "open-eval-commons",
+          "index": 851,
+          "slot": 301,
+          "chapter": 4,
+          "bytes": 85762,
+          "digest": "3966b52475c500b8927c55d52f9dc7ab5609981aa11e8a3804c9f1b694422b12",
+          "liquid": 49900.63,
+          "research": 67,
+          "reputation": 203
+        },
+        {
+          "label": "independent",
+          "index": 871,
+          "slot": 317,
+          "chapter": 4,
+          "bytes": 86821,
+          "digest": "ea5883c408e6465001b923fadc6c108b2037122b769357dcbbc1dd0a19cf1a32",
+          "liquid": 46925.46,
+          "research": 82,
+          "reputation": 198
+        },
+        {
+          "label": "graduation",
+          "index": 872,
+          "slot": 0,
+          "chapter": 0,
+          "bytes": 85003,
+          "digest": "3fa8997a37b196e7a8bc728bf16dca348ef62494203a9f3161084b12c9d0994c",
+          "liquid": 5000,
+          "research": 4,
+          "reputation": 0
+        }
+      ],
+      "projects": [
+        {
+          "id": "canal-artisan-atlas",
+          "route": "map",
+          "attempts": [
+            {
+              "job": "project:canal-artisan-atlas:0",
+              "template": "m8-project-alias",
+              "status": "delivered",
+              "quality": 96.28,
+              "paidAt": [
+                209
+              ]
+            },
+            {
+              "job": "project:canal-artisan-atlas:1",
+              "template": "m8-project-weather",
+              "status": "delivered",
+              "quality": 97.24,
+              "paidAt": [
+                214
+              ]
+            },
+            {
+              "job": "project:canal-artisan-atlas:2",
+              "template": "m8-project-ferry",
+              "status": "delivered",
+              "quality": 94.04,
+              "paidAt": [
+                221,
+                226
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 5815.4,
+            "cloud": 1413.43,
+            "purchased": 479.59,
+            "electricity": 80.42,
+            "retries": 0
+          }
+        },
+        {
+          "id": "winter-grid",
+          "route": "dispatch",
+          "attempts": [
+            {
+              "job": "project:winter-grid:0",
+              "template": "m8-project-meter",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                234
+              ]
+            },
+            {
+              "job": "project:winter-grid:1",
+              "template": "m8-project-replay",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                242,
+                250
+              ]
+            },
+            {
+              "job": "project:winter-grid:2",
+              "template": "m8-project-reserve",
+              "status": "delivered",
+              "quality": 99.2,
+              "paidAt": [
+                262
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 8045.19,
+            "cloud": 1805.34,
+            "purchased": 300.16,
+            "electricity": 115.16,
+            "retries": 0
+          }
+        },
+        {
+          "id": "open-eval-commons",
+          "route": "reproduce",
+          "attempts": [
+            {
+              "job": "project:open-eval-commons:0",
+              "template": "m8-project-envelope",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                270
+              ]
+            },
+            {
+              "job": "project:open-eval-commons:1",
+              "template": "m8-project-replica",
+              "status": "delivered",
+              "quality": 100,
+              "paidAt": [
+                278,
+                289
+              ]
+            },
+            {
+              "job": "project:open-eval-commons:2",
+              "template": "m8-project-last-token",
+              "status": "delivered",
+              "quality": 98.44,
+              "paidAt": [
+                301
+              ]
+            }
+          ],
+          "accounting": {
+            "receipts": 10655.55,
+            "cloud": 2316.4,
+            "purchased": 597.5,
+            "electricity": 131.48,
+            "retries": 0
+          }
+        }
+      ],
+      "honors": [
+        "open-eval-commons",
+        "canal-artisan-atlas",
+        "winter-grid"
+      ],
+      "count": 872
+    }
+  ]
+}
