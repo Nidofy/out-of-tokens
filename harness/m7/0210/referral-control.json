@@ -1,0 +1,953 @@
+{
+  "engineVersion": "0.21.0",
+  "contentHash": "e48601e016e9644625299560ae68836f420b0e33a377fbd595b3c05d776874f7",
+  "rate": 0,
+  "periods": 240,
+  "controlHash": "cd9391ed909005d6e909853634bc87ab5e89bb47fadc1662a40052992758cff7",
+  "panels": {
+    "rotation-business": {
+      "onHash": "58b9bb27ca749e6ce0af45d8e8ba48afed5471efded5a4ee25ed2da85f4a8ce0",
+      "offHash": "f9b66af64f425e7b6303189fab3dd9529b9e9ad94b55f2f79d6e326672b4b5cd",
+      "enabled": {
+        "scenarios": 320,
+        "wins": 98,
+        "losses": 222,
+        "ties": 0,
+        "first": 8,
+        "average": 76734.0197,
+        "shop": 62021.1357,
+        "gap": 14712.884,
+        "reversals": 36,
+        "byPolicy": {
+          "cash": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 317,
+            "meanDeltaCents": 6754864.2813,
+            "meanRest": 1519.2375,
+            "meanFulfilled": 0,
+            "meanRelays": 3.4094
+          },
+          "blind": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 317,
+            "meanDeltaCents": 8050409.3938,
+            "meanRest": 1471.1844,
+            "meanFulfilled": 8.1188,
+            "meanRelays": 2.4125
+          },
+          "lean": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 318,
+            "meanDeltaCents": 7853603.0625,
+            "meanRest": 1482.95,
+            "meanFulfilled": 6.5656,
+            "meanRelays": 3.6906
+          },
+          "tech": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 318,
+            "meanDeltaCents": 8102926.0594,
+            "meanRest": 1473.2594,
+            "meanFulfilled": 7.2469,
+            "meanRelays": 3.0063
+          },
+          "intel": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 318,
+            "meanDeltaCents": 8040830.0438,
+            "meanRest": 1466.7563,
+            "meanFulfilled": 8.225,
+            "meanRelays": 2.3531
+          },
+          "risk": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 318,
+            "meanDeltaCents": 7912157.8594,
+            "meanRest": 1463.7469,
+            "meanFulfilled": 8.1344,
+            "meanRelays": 2.4625
+          },
+          "trust": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 317,
+            "meanDeltaCents": 8155347.3625,
+            "meanRest": 1471.3875,
+            "meanFulfilled": 8.3938,
+            "meanRelays": 2.4094
+          },
+          "open": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 317,
+            "meanDeltaCents": 7988366.1375,
+            "meanRest": 1481.4875,
+            "meanFulfilled": 6.2688,
+            "meanRelays": 3.575
+          },
+          "warm": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 317,
+            "meanDeltaCents": 6202113.5656,
+            "meanRest": 1546.3469,
+            "meanFulfilled": 8.7063,
+            "meanRelays": 2.0594
+          }
+        }
+      },
+      "disabled": {
+        "scenarios": 320,
+        "wins": 13,
+        "losses": 307,
+        "ties": 0,
+        "first": 3,
+        "average": 68694.525,
+        "shop": 47786.7779,
+        "gap": 20907.7471,
+        "reversals": 36,
+        "byPolicy": {
+          "cash": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 317,
+            "meanDeltaCents": 6754864.2813,
+            "meanRest": 1519.2375,
+            "meanFulfilled": 0,
+            "meanRelays": 3.4094
+          },
+          "blind": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 317,
+            "meanDeltaCents": 7244117.525,
+            "meanRest": 1471.1406,
+            "meanFulfilled": 8.1156,
+            "meanRelays": 2.4125
+          },
+          "lean": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 318,
+            "meanDeltaCents": 6947652.6563,
+            "meanRest": 1483.0781,
+            "meanFulfilled": 6.5469,
+            "meanRelays": 3.6938
+          },
+          "tech": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 318,
+            "meanDeltaCents": 7258268.8938,
+            "meanRest": 1473.2219,
+            "meanFulfilled": 7.2406,
+            "meanRelays": 3.0125
+          },
+          "intel": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 318,
+            "meanDeltaCents": 7254766.8,
+            "meanRest": 1466.675,
+            "meanFulfilled": 8.2313,
+            "meanRelays": 2.3531
+          },
+          "risk": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 318,
+            "meanDeltaCents": 7193405.675,
+            "meanRest": 1463.9219,
+            "meanFulfilled": 8.1313,
+            "meanRelays": 2.4594
+          },
+          "trust": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 317,
+            "meanDeltaCents": 7308394.7344,
+            "meanRest": 1471.2219,
+            "meanFulfilled": 8.3906,
+            "meanRelays": 2.4063
+          },
+          "open": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 317,
+            "meanDeltaCents": 7084924.175,
+            "meanRest": 1481.5469,
+            "meanFulfilled": 6.2625,
+            "meanRelays": 3.575
+          },
+          "warm": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 317,
+            "meanDeltaCents": 4778677.7906,
+            "meanRest": 1545.2688,
+            "meanFulfilled": 8.7406,
+            "meanRelays": 2.0688
+          }
+        }
+      },
+      "gained": 85,
+      "lost": 0,
+      "firstGained": {
+        "key": "723101/audit/normal",
+        "on": 1089514,
+        "off": -544854
+      },
+      "firstLost": null,
+      "overall": {
+        "n": 2880,
+        "paid": 2322,
+        "changed": 167,
+        "positive": 2316,
+        "negative": 6,
+        "same": 558,
+        "changedLiquidBeyondReceipts": 111,
+        "meanEffectCents": 803949.4705,
+        "meanExtraCents": -3337.8931,
+        "lowest": {
+          "key": "723123/garage/normal",
+          "policy": "lean",
+          "referrals": 235565,
+          "change": -2535794,
+          "extra": -2771359,
+          "changed": true
+        },
+        "highest": {
+          "key": "723108/rescue/iron",
+          "policy": "warm",
+          "referrals": 1930102,
+          "change": 3199944,
+          "extra": 1269842,
+          "changed": true
+        }
+      },
+      "effects": {
+        "cash": {
+          "n": 320,
+          "paid": 0,
+          "changed": 0,
+          "positive": 0,
+          "negative": 0,
+          "same": 320,
+          "changedLiquidBeyondReceipts": 0,
+          "meanEffectCents": 0,
+          "meanExtraCents": 0,
+          "lowest": {
+            "key": "723101/garage/normal",
+            "policy": "cash",
+            "referrals": 0,
+            "change": 0,
+            "extra": 0,
+            "changed": false
+          },
+          "highest": {
+            "key": "723132/rescue/iron",
+            "policy": "cash",
+            "referrals": 0,
+            "change": 0,
+            "extra": 0,
+            "changed": false
+          }
+        },
+        "blind": {
+          "n": 320,
+          "paid": 279,
+          "changed": 15,
+          "positive": 279,
+          "negative": 0,
+          "same": 41,
+          "changedLiquidBeyondReceipts": 6,
+          "meanEffectCents": 806291.8688,
+          "meanExtraCents": -2057.9125,
+          "lowest": {
+            "key": "723101/rescue/normal",
+            "policy": "blind",
+            "referrals": 0,
+            "change": 0,
+            "extra": 0,
+            "changed": false
+          },
+          "highest": {
+            "key": "723121/audit/normal",
+            "policy": "blind",
+            "referrals": 2100000,
+            "change": 2100000,
+            "extra": 0,
+            "changed": false
+          }
+        },
+        "lean": {
+          "n": 320,
+          "paid": 297,
+          "changed": 19,
+          "positive": 294,
+          "negative": 3,
+          "same": 23,
+          "changedLiquidBeyondReceipts": 16,
+          "meanEffectCents": 905950.4063,
+          "meanExtraCents": -10977.175,
+          "lowest": {
+            "key": "723123/garage/normal",
+            "policy": "lean",
+            "referrals": 235565,
+            "change": -2535794,
+            "extra": -2771359,
+            "changed": true
+          },
+          "highest": {
+            "key": "723101/audit/iron",
+            "policy": "lean",
+            "referrals": 1520160,
+            "change": 2308541,
+            "extra": 788381,
+            "changed": true
+          }
+        },
+        "tech": {
+          "n": 320,
+          "paid": 289,
+          "changed": 13,
+          "positive": 289,
+          "negative": 0,
+          "same": 31,
+          "changedLiquidBeyondReceipts": 8,
+          "meanEffectCents": 844657.1656,
+          "meanExtraCents": 1408.4156,
+          "lowest": {
+            "key": "723101/spectrum/iron",
+            "policy": "tech",
+            "referrals": 0,
+            "change": 0,
+            "extra": 0,
+            "changed": false
+          },
+          "highest": {
+            "key": "723116/audit/normal",
+            "policy": "tech",
+            "referrals": 2100000,
+            "change": 2100000,
+            "extra": 0,
+            "changed": false
+          }
+        },
+        "intel": {
+          "n": 320,
+          "paid": 279,
+          "changed": 17,
+          "positive": 278,
+          "negative": 1,
+          "same": 41,
+          "changedLiquidBeyondReceipts": 8,
+          "meanEffectCents": 786063.2438,
+          "meanExtraCents": 509.0469,
+          "lowest": {
+            "key": "723112/garage/iron",
+            "policy": "intel",
+            "referrals": 279600,
+            "change": -146123,
+            "extra": -425723,
+            "changed": true
+          },
+          "highest": {
+            "key": "723112/audit/normal",
+            "policy": "intel",
+            "referrals": 2100000,
+            "change": 2100000,
+            "extra": 0,
+            "changed": false
+          }
+        },
+        "risk": {
+          "n": 320,
+          "paid": 264,
+          "changed": 7,
+          "positive": 264,
+          "negative": 0,
+          "same": 56,
+          "changedLiquidBeyondReceipts": 4,
+          "meanEffectCents": 718752.1844,
+          "meanExtraCents": 7514.3406,
+          "lowest": {
+            "key": "723102/garage/normal",
+            "policy": "risk",
+            "referrals": 0,
+            "change": 0,
+            "extra": 0,
+            "changed": false
+          },
+          "highest": {
+            "key": "723123/garage/normal",
+            "policy": "risk",
+            "referrals": 293338,
+            "change": 2637431,
+            "extra": 2344093,
+            "changed": true
+          }
+        },
+        "trust": {
+          "n": 320,
+          "paid": 292,
+          "changed": 12,
+          "positive": 290,
+          "negative": 2,
+          "same": 28,
+          "changedLiquidBeyondReceipts": 7,
+          "meanEffectCents": 846952.6281,
+          "meanExtraCents": -12302.0844,
+          "lowest": {
+            "key": "723123/garage/normal",
+            "policy": "trust",
+            "referrals": 917362,
+            "change": -1932964,
+            "extra": -2850326,
+            "changed": true
+          },
+          "highest": {
+            "key": "723121/audit/normal",
+            "policy": "trust",
+            "referrals": 2100000,
+            "change": 2100000,
+            "extra": 0,
+            "changed": false
+          }
+        },
+        "open": {
+          "n": 320,
+          "paid": 303,
+          "changed": 20,
+          "positive": 303,
+          "negative": 0,
+          "same": 17,
+          "changedLiquidBeyondReceipts": 10,
+          "meanEffectCents": 903441.9625,
+          "meanExtraCents": -806.3562,
+          "lowest": {
+            "key": "723101/spectrum/normal",
+            "policy": "open",
+            "referrals": 0,
+            "change": 0,
+            "extra": 0,
+            "changed": false
+          },
+          "highest": {
+            "key": "723121/audit/normal",
+            "policy": "open",
+            "referrals": 2100000,
+            "change": 2100000,
+            "extra": 0,
+            "changed": false
+          }
+        },
+        "warm": {
+          "n": 320,
+          "paid": 319,
+          "changed": 64,
+          "positive": 319,
+          "negative": 0,
+          "same": 1,
+          "changedLiquidBeyondReceipts": 52,
+          "meanEffectCents": 1423435.775,
+          "meanExtraCents": -13329.3125,
+          "lowest": {
+            "key": "723132/garage/normal",
+            "policy": "warm",
+            "referrals": 0,
+            "change": 0,
+            "extra": 0,
+            "changed": false
+          },
+          "highest": {
+            "key": "723108/rescue/iron",
+            "policy": "warm",
+            "referrals": 1930102,
+            "change": 3199944,
+            "extra": 1269842,
+            "changed": true
+          }
+        }
+      }
+    },
+    "rotation-replication": {
+      "onHash": "11dfaced9b495822983d85b58b5074b4b5efa9356d6ede30e7122a782ba9c7f8",
+      "offHash": "2ec3b1f48acb5758e73c85a6c9b049857c4aa57ac6134dd4cb0cb1db86aa051e",
+      "enabled": {
+        "scenarios": 320,
+        "wins": 84,
+        "losses": 236,
+        "ties": 0,
+        "first": 13,
+        "average": 75903.905,
+        "shop": 60250.6131,
+        "gap": 15653.2919,
+        "reversals": 36,
+        "byPolicy": {
+          "cash": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 318,
+            "meanDeltaCents": 6682153.4719,
+            "meanRest": 1511.4813,
+            "meanFulfilled": 0,
+            "meanRelays": 3.5
+          },
+          "blind": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 319,
+            "meanDeltaCents": 8029012.2875,
+            "meanRest": 1462.6438,
+            "meanFulfilled": 8.1281,
+            "meanRelays": 2.3031
+          },
+          "lean": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 318,
+            "meanDeltaCents": 7799495.4844,
+            "meanRest": 1476.3375,
+            "meanFulfilled": 6.5156,
+            "meanRelays": 3.7781
+          },
+          "tech": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 317,
+            "meanDeltaCents": 8055660.7438,
+            "meanRest": 1465.95,
+            "meanFulfilled": 7.2719,
+            "meanRelays": 2.9438
+          },
+          "intel": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 319,
+            "meanDeltaCents": 7951465.1219,
+            "meanRest": 1458.9156,
+            "meanFulfilled": 8.125,
+            "meanRelays": 2.2375
+          },
+          "risk": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 316,
+            "meanDeltaCents": 7831661.525,
+            "meanRest": 1456.2125,
+            "meanFulfilled": 8.0719,
+            "meanRelays": 2.2656
+          },
+          "trust": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 319,
+            "meanDeltaCents": 8077156.6625,
+            "meanRest": 1462.4,
+            "meanFulfilled": 8.325,
+            "meanRelays": 2.3594
+          },
+          "open": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 317,
+            "meanDeltaCents": 7861847.9094,
+            "meanRest": 1474.2844,
+            "meanFulfilled": 6.1813,
+            "meanRelays": 3.4375
+          },
+          "warm": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 316,
+            "meanDeltaCents": 6025061.3094,
+            "meanRest": 1534.5438,
+            "meanFulfilled": 8.2406,
+            "meanRelays": 2.1406
+          }
+        }
+      },
+      "disabled": {
+        "scenarios": 320,
+        "wins": 19,
+        "losses": 301,
+        "ties": 0,
+        "first": 6,
+        "average": 67988.0197,
+        "shop": 46543.852,
+        "gap": 21444.1677,
+        "reversals": 36,
+        "byPolicy": {
+          "cash": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 318,
+            "meanDeltaCents": 6682153.4719,
+            "meanRest": 1511.4813,
+            "meanFulfilled": 0,
+            "meanRelays": 3.5
+          },
+          "blind": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 319,
+            "meanDeltaCents": 7221829.0375,
+            "meanRest": 1462.725,
+            "meanFulfilled": 8.1344,
+            "meanRelays": 2.2969
+          },
+          "lean": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 318,
+            "meanDeltaCents": 6854544.9813,
+            "meanRest": 1476.5219,
+            "meanFulfilled": 6.4906,
+            "meanRelays": 3.7781
+          },
+          "tech": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 317,
+            "meanDeltaCents": 7197494.075,
+            "meanRest": 1466.1969,
+            "meanFulfilled": 7.2656,
+            "meanRelays": 2.9438
+          },
+          "intel": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 319,
+            "meanDeltaCents": 7169376.9438,
+            "meanRest": 1458.9281,
+            "meanFulfilled": 8.125,
+            "meanRelays": 2.2375
+          },
+          "risk": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 316,
+            "meanDeltaCents": 7154905.7875,
+            "meanRest": 1456.05,
+            "meanFulfilled": 8.075,
+            "meanRelays": 2.2625
+          },
+          "trust": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 319,
+            "meanDeltaCents": 7280302.1031,
+            "meanRest": 1462.3063,
+            "meanFulfilled": 8.3438,
+            "meanRelays": 2.3531
+          },
+          "open": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 317,
+            "meanDeltaCents": 6974226.1,
+            "meanRest": 1474.4188,
+            "meanFulfilled": 6.1813,
+            "meanRelays": 3.4375
+          },
+          "warm": {
+            "n": 320,
+            "bankrupt": 0,
+            "chapter4": 316,
+            "meanDeltaCents": 4654385.1969,
+            "meanRest": 1533.9688,
+            "meanFulfilled": 8.2563,
+            "meanRelays": 2.1469
+          }
+        }
+      },
+      "gained": 65,
+      "lost": 0,
+      "firstGained": {
+        "key": "723201/audit/iron",
+        "on": 765709,
+        "off": -549644
+      },
+      "firstLost": null,
+      "overall": {
+        "n": 2880,
+        "paid": 2313,
+        "changed": 168,
+        "positive": 2310,
+        "negative": 3,
+        "same": 567,
+        "changedLiquidBeyondReceipts": 110,
+        "meanEffectCents": 791588.5354,
+        "meanExtraCents": -1477.0719,
+        "lowest": {
+          "key": "723224/garage/normal",
+          "policy": "trust",
+          "referrals": 297435,
+          "change": -138474,
+          "extra": -435909,
+          "changed": true
+        },
+        "highest": {
+          "key": "723213/star/iron",
+          "policy": "lean",
+          "referrals": 1832159,
+          "change": 2173271,
+          "extra": 341112,
+          "changed": true
+        }
+      },
+      "effects": {
+        "cash": {
+          "n": 320,
+          "paid": 0,
+          "changed": 0,
+          "positive": 0,
+          "negative": 0,
+          "same": 320,
+          "changedLiquidBeyondReceipts": 0,
+          "meanEffectCents": 0,
+          "meanExtraCents": 0,
+          "lowest": {
+            "key": "723201/garage/normal",
+            "policy": "cash",
+            "referrals": 0,
+            "change": 0,
+            "extra": 0,
+            "changed": false
+          },
+          "highest": {
+            "key": "723232/rescue/iron",
+            "policy": "cash",
+            "referrals": 0,
+            "change": 0,
+            "extra": 0,
+            "changed": false
+          }
+        },
+        "blind": {
+          "n": 320,
+          "paid": 285,
+          "changed": 15,
+          "positive": 285,
+          "negative": 0,
+          "same": 35,
+          "changedLiquidBeyondReceipts": 11,
+          "meanEffectCents": 807183.25,
+          "meanExtraCents": 737.1531,
+          "lowest": {
+            "key": "723202/spectrum/iron",
+            "policy": "blind",
+            "referrals": 0,
+            "change": 0,
+            "extra": 0,
+            "changed": false
+          },
+          "highest": {
+            "key": "723201/audit/normal",
+            "policy": "blind",
+            "referrals": 2100000,
+            "change": 2100000,
+            "extra": 0,
+            "changed": false
+          }
+        },
+        "lean": {
+          "n": 320,
+          "paid": 296,
+          "changed": 22,
+          "positive": 296,
+          "negative": 0,
+          "same": 24,
+          "changedLiquidBeyondReceipts": 11,
+          "meanEffectCents": 944950.5031,
+          "meanExtraCents": 2296.95,
+          "lowest": {
+            "key": "723202/spectrum/normal",
+            "policy": "lean",
+            "referrals": 0,
+            "change": 0,
+            "extra": 0,
+            "changed": false
+          },
+          "highest": {
+            "key": "723213/star/iron",
+            "policy": "lean",
+            "referrals": 1832159,
+            "change": 2173271,
+            "extra": 341112,
+            "changed": true
+          }
+        },
+        "tech": {
+          "n": 320,
+          "paid": 288,
+          "changed": 18,
+          "positive": 286,
+          "negative": 2,
+          "same": 32,
+          "changedLiquidBeyondReceipts": 15,
+          "meanEffectCents": 858166.6688,
+          "meanExtraCents": 4103.7438,
+          "lowest": {
+            "key": "723226/garage/iron",
+            "policy": "tech",
+            "referrals": 373144,
+            "change": -71695,
+            "extra": -444839,
+            "changed": true
+          },
+          "highest": {
+            "key": "723216/audit/iron",
+            "policy": "tech",
+            "referrals": 2100000,
+            "change": 2100000,
+            "extra": 0,
+            "changed": false
+          }
+        },
+        "intel": {
+          "n": 320,
+          "paid": 286,
+          "changed": 14,
+          "positive": 286,
+          "negative": 0,
+          "same": 34,
+          "changedLiquidBeyondReceipts": 7,
+          "meanEffectCents": 782088.1781,
+          "meanExtraCents": 1340.3875,
+          "lowest": {
+            "key": "723201/spectrum/normal",
+            "policy": "intel",
+            "referrals": 0,
+            "change": 0,
+            "extra": 0,
+            "changed": false
+          },
+          "highest": {
+            "key": "723231/audit/iron",
+            "policy": "intel",
+            "referrals": 2074820,
+            "change": 2074820,
+            "extra": 0,
+            "changed": false
+          }
+        },
+        "risk": {
+          "n": 320,
+          "paid": 260,
+          "changed": 9,
+          "positive": 260,
+          "negative": 0,
+          "same": 60,
+          "changedLiquidBeyondReceipts": 8,
+          "meanEffectCents": 676755.7375,
+          "meanExtraCents": -2874.2312,
+          "lowest": {
+            "key": "723201/garage/iron",
+            "policy": "risk",
+            "referrals": 0,
+            "change": 0,
+            "extra": 0,
+            "changed": false
+          },
+          "highest": {
+            "key": "723231/audit/iron",
+            "policy": "risk",
+            "referrals": 2100000,
+            "change": 2100000,
+            "extra": 0,
+            "changed": false
+          }
+        },
+        "trust": {
+          "n": 320,
+          "paid": 286,
+          "changed": 16,
+          "positive": 285,
+          "negative": 1,
+          "same": 34,
+          "changedLiquidBeyondReceipts": 11,
+          "meanEffectCents": 796854.5594,
+          "meanExtraCents": -3654.5375,
+          "lowest": {
+            "key": "723224/garage/normal",
+            "policy": "trust",
+            "referrals": 297435,
+            "change": -138474,
+            "extra": -435909,
+            "changed": true
+          },
+          "highest": {
+            "key": "723201/audit/normal",
+            "policy": "trust",
+            "referrals": 2100000,
+            "change": 2100000,
+            "extra": 0,
+            "changed": false
+          }
+        },
+        "open": {
+          "n": 320,
+          "paid": 295,
+          "changed": 19,
+          "positive": 295,
+          "negative": 0,
+          "same": 25,
+          "changedLiquidBeyondReceipts": 9,
+          "meanEffectCents": 887621.8094,
+          "meanExtraCents": 2444.2875,
+          "lowest": {
+            "key": "723206/spectrum/iron",
+            "policy": "open",
+            "referrals": 0,
+            "change": 0,
+            "extra": 0,
+            "changed": false
+          },
+          "highest": {
+            "key": "723204/audit/normal",
+            "policy": "open",
+            "referrals": 2100000,
+            "change": 2100000,
+            "extra": 0,
+            "changed": true
+          }
+        },
+        "warm": {
+          "n": 320,
+          "paid": 317,
+          "changed": 55,
+          "positive": 317,
+          "negative": 0,
+          "same": 3,
+          "changedLiquidBeyondReceipts": 38,
+          "meanEffectCents": 1370676.1125,
+          "meanExtraCents": -17687.4,
+          "lowest": {
+            "key": "723201/garage/iron",
+            "policy": "warm",
+            "referrals": 0,
+            "change": 0,
+            "extra": 0,
+            "changed": false
+          },
+          "highest": {
+            "key": "723207/spectrum/iron",
+            "policy": "warm",
+            "referrals": 2100000,
+            "change": 2100000,
+            "extra": 0,
+            "changed": false
+          }
+        }
+      }
+    }
+  }
+}
